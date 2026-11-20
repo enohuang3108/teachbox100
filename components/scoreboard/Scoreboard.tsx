@@ -13,6 +13,7 @@ import {
   setOpen,
   useBuzzStore,
 } from "@/lib/scoreboard/buzz";
+import { Button } from "@/components/atoms/shadcn/button";
 import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 
@@ -166,16 +167,11 @@ export function BuzzToggle() {
   const label = open ? "搶答中，按此停止" : order.length > 0 ? "下一題" : "開始搶答";
 
   return (
-    // 跟上面「一次幾分」同一種圓鈕：小字講是什麼、大字講按了會怎樣
-    <button
-      type="button"
+    // 跟扭蛋「繼續抽」、一番賞「旋轉」同一顆右下角主鈕：小字講是什麼、大字講按了會怎樣
+    <Button
       aria-label={label}
       onClick={() => setOpen(!open)}
-      className={`flex size-20 flex-col items-center justify-center gap-0.5 rounded-full border shadow-sm transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.97] ${
-        open
-          ? "bg-brand-yellow border-brand-yellow text-ink"
-          : "bg-ink border-ink text-paper"
-      }`}
+      className="size-24 flex-col gap-0.5 rounded-full p-0 font-bold transition-transform duration-press ease-out active:scale-[0.97]"
     >
       <span className="flex items-center gap-1 text-xs font-semibold opacity-70">
         {/* 開放中才有的呼吸點：投影到教室後面，光看顏色分不出開沒開 */}
@@ -187,10 +183,10 @@ export function BuzzToggle() {
         )}
         {open ? "搶答中" : "搶答"}
       </span>
-      <span className="text-lg leading-tight font-bold">
+      <span className="text-xl leading-tight">
         {open ? "停止" : order.length > 0 ? "下一題" : "開始"}
       </span>
-    </button>
+    </Button>
   );
 }
 
@@ -209,25 +205,33 @@ function BuzzBar() {
     [sound, playBonusSound],
   );
 
-  if (!enabled || !code || order.length === 0) return null;
+  if (!enabled || !code) return null;
 
   return (
-    <ol className="flex flex-wrap items-center justify-center gap-2">
+    // 投影到教室後排也要讀得到：第一名最大，其他人仍比內文大一階
+    <ol className="flex flex-wrap items-center justify-center gap-3">
       {order.map((b, i) => (
         <li
           key={b.id}
           // 名次一個個進場，眼睛跟得上誰先誰後
           style={{ animationDelay: `${i * 50}ms` }}
-          className={`animate-in fade-in slide-in-from-bottom-2 fill-mode-both flex items-center gap-2 rounded-full border px-4 py-1.5 text-base font-semibold duration-200 ease-out ${
+          className={`animate-in fade-in slide-in-from-bottom-2 fill-mode-both flex items-center gap-2 rounded-full border font-semibold duration-200 ease-out ${
             i === 0
-              ? "bg-brand-yellow/25 border-brand-yellow text-ink text-xl"
-              : "bg-paper-warm border-ink/10 text-ink-soft"
+              ? "bg-brand-yellow/25 border-brand-yellow text-ink px-6 py-2 text-3xl"
+              : "bg-paper-warm border-ink/10 text-ink-soft px-4 py-1.5 text-xl"
           }`}
         >
           <span className="tabular-nums opacity-60">{i + 1}</span>
           {b.name}
         </li>
       ))}
+      {/* 還沒人按：放一顆隱形的第一名名牌撐住高度，有人按鈴時卡片不會被往下推 */}
+      {order.length === 0 && (
+        <li aria-hidden className="invisible rounded-full border px-6 py-2 text-3xl font-semibold">
+          {/* 要寫成字串：JSX 會吃掉單獨一行的空白，li 就撐不出行高 */}
+          {"　"}
+        </li>
+      )}
     </ol>
   );
 }
@@ -244,8 +248,9 @@ export function Scoreboard() {
     // 右邊留出右下角操作鈕的寬度，才不會蓋到卡片
     <div
       data-score-root
-      // 連線時右下角多一顆搶答鈕，底部留出它的高度才不會蓋到最後一排卡片
-      className={`flex flex-col items-center gap-6 pr-20 sm:px-20 ${buzzing ? "pb-24" : ""}`}
+      // 連線時右下角多一顆 size-24 搶答鈕：寬螢幕右邊讓出整顆鈕的寬度，
+      // 手機讓不出寬度，改在底部留出整疊按鈕的高度，才不會蓋到最後一排卡片
+      className={`flex flex-col items-center gap-6 pr-20 ${buzzing ? "pb-52 sm:px-32 sm:pb-0" : "sm:px-20"}`}
     >
       <BuzzBar />
 
