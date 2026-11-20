@@ -11,6 +11,19 @@ Sentry.init({
   // 用執行期判斷，因為 production 模式的 E2E 是拿預先 build 好的包，build 期環境變數帶不進來
   ...(window.location.hostname === "127.0.0.1" && { environment: "e2e" }),
 
+  // 本機 next dev 的錯誤在終端機就看得到，送上來只會跟正式站的混在一起
+  enabled: process.env.NODE_ENV === "production",
+
+  // 都是瀏覽器或環境自己的狀況，程式碼這端沒有可修的地方：
+  // 換頁的 view transition 被使用者切走／縮放打斷、service worker 註冊時網路斷掉、
+  // LINE 等 App 內建瀏覽器注入的腳本、Google 翻譯改了 DOM 讓 React 移除節點失敗
+  ignoreErrors: [
+    /view transition|Transition was (aborted|skipped)/i,
+    /ServiceWorker|sw\.js load failed/,
+    "window.webkit.messageHandlers",
+    "The object can not be found here.",
+  ],
+
   // Add optional integrations for additional features
   integrations: [Sentry.replayIntegration()],
 

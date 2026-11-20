@@ -224,6 +224,12 @@ function watchRelays(getSockets: () => Record<string, WebSocket>) {
   relayTimer = setInterval(tick, 1000);
 }
 
+/**
+ * data channel 正在關（息屏、切 App）時 send 會 reject InvalidStateError。
+ * 訊息本來就靠重連後補送，丟掉這次即可，不讓它變成未處理的 rejection。
+ */
+const quiet = (sent: Promise<unknown>) => void sent.catch(() => {});
+
 /** 立即送一次；部分瀏覽器的 data channel 剛打開時再補一次，避免漏掉狀態。 */
 export const STATE_RETRY_MS = 150;
 export function synchronizeNewPeer(
@@ -283,7 +289,7 @@ async function connect(code: string, host: boolean) {
             order: s.order,
           });
           // 暫停期間才打開舊 QR 的學生尚未被老師收進名單；恢復廣播時補報到。
-          if (myName) void join.send({ uid: myUid(), name: myName });
+          if (myName) quiet(join.send({ uid: myUid(), name: myName }));
         },
   });
 
@@ -328,7 +334,7 @@ async function connect(code: string, host: boolean) {
     const broadcast = () => {
       const { open, order } = get();
       // uid 是學生認回格子的憑據，不能廣播出去給全班拿去冒用
-      state.send({ open, order: order.map((b) => ({ ...b, uid: "" })) });
+      quiet(state.send({ open, order: order.map((b) => ({ ...b, uid: "" })) }));
     };
     // state 變動就同步給全班；新 peer 先立刻拿當前狀態，再短暫補送一次。
     // 舉手只亮在老師的名單上，不必推給全班
@@ -349,7 +355,7 @@ async function connect(code: string, host: boolean) {
       set({ connected: isConnectedToHost(hostPeer, r.getPeers()) });
     r.onPeerJoin = () => {
       sync();
-      if (myName) join.send({ uid: myUid(), name: myName });
+      if (myName) quiet(join.send({ uid: myUid(), name: myName }));
     };
     r.onPeerLeave = (peerId) => {
       if (peerId === hostPeer) hostPeer = null;
@@ -364,9 +370,9 @@ async function connect(code: string, host: boolean) {
       myName = name;
       // 老師若已經在線就立刻到，還沒連上就等 onPeerJoin 補送
       if (Object.keys(r.getPeers()).length)
-        void join.send({ uid: myUid(), name });
+        quiet(join.send({ uid: myUid(), name }));
     },
-    sendBuzz: () => void buzz.send(null),
+    sendBuzz: () => quiet(buzz.send(null)),
   };
   return room;
 }
