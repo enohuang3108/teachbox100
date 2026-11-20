@@ -41,6 +41,9 @@ test("live: 學生按鈴會顯示在老師端", async ({ browser }) => {
     const start = teacher.getByRole("button", { name: "開始搶答" });
     await expect(start).toBeVisible({ timeout: 10_000 });
     await start.click();
+    // 名次列沒人按時就先留好高度，有人按鈴時卡片不能被往下推
+    const gridTop = async () => (await teacher.locator("[data-score-grid]").boundingBox())!.y;
+    const before = await gridTop();
 
     const buzz = student.getByRole("button", { name: "搶答" });
     await expect(buzz).toBeEnabled({ timeout: 10_000 });
@@ -48,6 +51,7 @@ test("live: 學生按鈴會顯示在老師端", async ({ browser }) => {
 
     await expect(student.getByRole("button", { name: "第一個" })).toBeVisible({ timeout: 10_000 });
     await expect(teacher.getByRole("listitem").filter({ hasText: "小明" })).toBeVisible({ timeout: 10_000 });
+    expect(await gridTop()).toBe(before);
   } catch (error) {
     throw new Error(`${error instanceof Error ? error.message : String(error)}\n\n${signals.join("\n")}`);
   } finally {
