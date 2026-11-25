@@ -13,6 +13,8 @@ export interface UltimatePasswordSetup {
   low: number;
   high: number;
   minutes: TimeLimit;
+  /** 依照題庫順序出題；舊連結沒有 = 隨機 */
+  ordered?: boolean;
 }
 
 const VERSION = "1";
@@ -21,7 +23,7 @@ export const ultimatePasswordShare = defineCodec<UltimatePasswordSetup>(
   (s) =>
     [
       // 範圍與限時接在題庫名稱後面（沒名稱留空位）；舊連結沒有這三欄就用預設
-      [VERSION, s.cap[0], s.bank ? "c" : "d", s.bank && s.title ? clean(s.title) : "", s.low, s.high, s.minutes].join(US),
+      [VERSION, s.cap[0], s.bank ? "c" : "d", s.bank && s.title ? clean(s.title) : "", s.low, s.high, s.minutes, ...(s.ordered ? ["1"] : [])].join(US),
       ...(s.bank ?? []).map(questionRow),
     ].join(RS),
   (text) => {
@@ -33,8 +35,10 @@ export const ultimatePasswordShare = defineCodec<UltimatePasswordSetup>(
     const high = h[5] === undefined ? DEFAULT_BOUNDS.high : Number(h[5]);
     if (rangeError({ low, high })) fail();
     const minutes = h[6] === undefined ? 0 : (TIME_LIMITS.find((m) => String(m) === h[6]) ?? fail());
+    if (h[7] !== undefined && h[7] !== "1") fail();
     return {
       ...(h[3] ? { title: h[3] } : {}),
+      ...(h[7] === "1" ? { ordered: true } : {}),
       cap,
       low,
       high,

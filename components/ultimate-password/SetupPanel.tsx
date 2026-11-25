@@ -36,8 +36,10 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
   const {
     bankId,
     cap,
+    ordered,
     selectBank,
     setCap,
+    setOrdered,
     low,
     high,
     setRange,
@@ -86,6 +88,8 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
           onSelect={selectBank}
           allowShort={false}
           templateName="終極密碼題庫範本.xlsx"
+          ordered={ordered}
+          onOrderedChange={setOrdered}
         />
       ),
     },
@@ -213,6 +217,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
           low,
           high,
           minutes,
+          ordered,
         },
       }}
     />

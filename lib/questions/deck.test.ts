@@ -36,6 +36,19 @@ describe("題庫洗牌出題", () => {
     expect(drawFromDeck(bank.slice(0, 1), first.deck, () => 0).item).toEqual(bank[0]);
   });
 
+  it("依照題庫順序時照原順序出題，出完從第一題重來，切換順序就重排", () => {
+    const pool = ["a", "b", "c"];
+    let deck: QuestionDeck | null = null;
+    const seen: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      const drawn: { item: string | null; deck: QuestionDeck } = drawFromDeck(pool, deck, () => 0, true);
+      seen.push(drawn.item!);
+      deck = drawn.deck;
+    }
+    expect(seen).toEqual(["a", "b", "c", "a"]);
+    expect(drawFromDeck(pool, deck, () => 0).item).toBe("b");
+  });
+
   it("洗牌不會改到來源陣列", () => {
     const bank = [1, 2, 3];
     expect(shuffleQuestions(bank, () => 0)).toEqual([2, 3, 1]);

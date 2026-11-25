@@ -256,6 +256,8 @@ export function SetupPanel() {
           onSelect={selectBank}
           allowShort
           templateName="大富翁題庫範本.xlsx"
+          ordered={draftSettings.ordered ?? false}
+          onOrderedChange={(ordered) => updateSettings({ ordered })}
         />
       ),
     },

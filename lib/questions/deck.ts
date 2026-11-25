@@ -13,16 +13,23 @@ export function shuffleQuestions<T>(items: T[], random = Math.random): T[] {
   return shuffled;
 }
 
-/** 每題只出一次，整份耗盡後才重新洗牌；不修改傳入的題庫或進度。 */
+/** ordered = 老師選「依照題庫順序」：照題庫原本的順序，不洗牌 */
+export function orderQuestions<T>(items: T[], ordered: boolean, random = Math.random): T[] {
+  return ordered ? [...items] : shuffleQuestions(items, random);
+}
+
+/** 每題只出一次，整份耗盡後才重新排；不修改傳入的題庫或進度。 */
 export function drawFromDeck<T>(
   pool: T[],
   deck: QuestionDeck | null | undefined,
   random = Math.random,
+  ordered = false,
 ): { item: T | null; deck: QuestionDeck } {
-  const key = JSON.stringify(pool);
+  // 順序方式也算進 key：中途切換就照新的方式從頭排
+  const key = (ordered ? "ordered:" : "") + JSON.stringify(pool);
   const remaining = deck?.key === key && deck.remaining.length > 0
     ? deck.remaining
-    : shuffleQuestions(pool.map((_, index) => index), random);
+    : orderQuestions(pool.map((_, index) => index), ordered, random);
   return {
     item: pool[remaining[0]] ?? null,
     deck: { key, remaining: remaining.slice(1) },

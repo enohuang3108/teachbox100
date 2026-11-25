@@ -12,6 +12,8 @@ import type { Difficulty, Question } from "@/lib/questions/types";
 interface UltimatePasswordStore {
   bankId: string | null;
   cap: Difficulty;
+  /** 出題順序：true 依照題庫順序，false 隨機 */
+  ordered: boolean;
   sound: boolean;
   /** 密碼範圍（含頭尾） */
   low: number;
@@ -22,6 +24,7 @@ interface UltimatePasswordStore {
   setMinutes: (minutes: TimeLimit) => void;
   selectBank: (id: string | null) => void;
   setCap: (cap: Difficulty) => void;
+  setOrdered: (ordered: boolean) => void;
   setSound: (v: boolean) => void;
 }
 
@@ -39,6 +42,7 @@ export const useUltimatePasswordStore = create<UltimatePasswordStore>()(
     (set) => ({
       bankId: null,
       cap: "hard",
+      ordered: false,
       sound: true,
       ...DEFAULT_BOUNDS,
       minutes: 0,
@@ -46,6 +50,7 @@ export const useUltimatePasswordStore = create<UltimatePasswordStore>()(
       setMinutes: (minutes) => set({ minutes }),
       selectBank: (bankId) => set({ bankId }),
       setCap: (cap) => set({ cap }),
+      setOrdered: (ordered) => set({ ordered }),
       setSound: (sound) => set({ sound }),
     }),
     { name: "ultimate-password-game", version: 1, migrate: migrateUltimatePassword as never },

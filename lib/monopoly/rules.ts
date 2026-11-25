@@ -260,7 +260,7 @@ function drawQuestion(state: GameState, rng: Rng) {
     : [];
   const from = pool.length > 0 ? pool : state.questions;
   const scope = pool.length > 0 ? cap : "all";
-  const drawn = drawFromDeck(from, state.questionDecks?.[scope], rng);
+  const drawn = drawFromDeck(from, state.questionDecks?.[scope], rng, state.settings.ordered ?? false);
   if (!drawn.item) throw new Error("題庫至少需要一題");
   return {
     question: drawn.item,
