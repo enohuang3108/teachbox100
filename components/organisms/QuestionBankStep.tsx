@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Download, Pencil, Plus, Upload } from "lucide-react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-group";
+import { OptionPills } from "@/components/molecules/OptionPills";
 import { BankEditor } from "@/components/organisms/BankEditor";
 import { AnswerLengthNotice, DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
 import { aiQuestionPrompt, buildTemplateBlob, parseQuestions, rowsFromFile } from "@/lib/questions/excel";
@@ -34,6 +35,8 @@ export function QuestionBankStep({
   onSelect,
   allowShort,
   templateName,
+  ordered = false,
+  onOrderedChange,
 }: {
   builtIn: Question[];
   /** 這個遊戲出得了的題目；清單上的難度題數照這個算 */
@@ -43,6 +46,9 @@ export function QuestionBankStep({
   allowShort: boolean;
   /** 下載範本的檔名，例如「領地戰題庫範本.xlsx」 */
   templateName: string;
+  /** 出題順序：false 隨機、true 依照題庫順序；各遊戲自己記。兩隊搶答的遊戲不給，就不顯示 */
+  ordered?: boolean;
+  onOrderedChange?: (ordered: boolean) => void;
 }) {
   const { banks, saveBank, removeBank } = useQuestionLibrary();
   const [errors, setErrors] = useState<string[]>([]);
@@ -224,6 +230,20 @@ export function QuestionBankStep({
             <li key={i}>{er}</li>
           ))}
         </ul>
+      )}
+      {onOrderedChange && (
+        <div className="space-y-2">
+          <p className="text-sm font-semibold text-ink">出題順序</p>
+          <OptionPills
+            name="question-order"
+            value={ordered ? "ordered" : "random"}
+            options={[
+              { value: "random", label: "隨機" },
+              { value: "ordered", label: "依照題庫順序" },
+            ]}
+            onChange={(v) => onOrderedChange(v === "ordered")}
+          />
+        </div>
       )}
       <AnswerLengthNotice questions={playable(active)} />
       {editing && (

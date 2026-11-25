@@ -41,8 +41,9 @@ export function drawQuestion(
   questions: Question[],
   deck: QuestionDeck | null = null,
   random = Math.random,
+  ordered = false,
 ) {
-  const drawn = drawFromDeck(questions, deck, random);
+  const drawn = drawFromDeck(questions, deck, random, ordered);
   return { question: drawn.item, questionDeck: drawn.deck };
 }
 

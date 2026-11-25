@@ -114,3 +114,18 @@ it("各單元不會解別的單元的連結當成自己的", async () => {
   expect(await decodeFor("multiplication", hash)).toBeNull();
   expect(await decodeFor("wheel", hash)).toBeNull();
 });
+
+describe("出題順序跟著分享連結走", () => {
+  it.each(["ultimate-password"] as const)("%s", async (unit) => {
+    const hash = await encodeFor(unit, { ...samples[unit], ordered: true } as never);
+    expect(await decodeFor(unit, "#" + hash)).toMatchObject({ ...samples[unit], ordered: true });
+    // 沒選依序的連結解出來不帶這欄 = 隨機
+    const plain = await decodeFor(unit, "#" + (await encodeFor(unit, samples[unit] as never)));
+    expect(plain).not.toHaveProperty("ordered");
+  });
+
+  it("monopoly", async () => {
+    const setup = { ...samples.monopoly, settings: { ...DEFAULT_SETTINGS, ordered: true } };
+    expect(await decodeFor("monopoly", "#" + (await encodeFor("monopoly", setup)))).toEqual(setup);
+  });
+});

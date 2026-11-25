@@ -68,7 +68,7 @@ export function UltimatePasswordGame() {
   const [setupOpen, setSetupOpen] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
 
-  const { bankId, cap, sound, setSound, low, high, minutes } = useUltimatePasswordStore();
+  const { bankId, cap, ordered, sound, setSound, low, high, minutes } = useUltimatePasswordStore();
   const saved = useSelectedBank(bankId);
   useSharedSetup("ultimate-password", (setup) => {
     useUltimatePasswordStore.setState({
@@ -77,6 +77,7 @@ export function UltimatePasswordGame() {
       low: setup.low,
       high: setup.high,
       minutes: setup.minutes,
+      ordered: setup.ordered ?? false,
     });
     setSetupOpen(true);
   });
@@ -132,7 +133,7 @@ export function UltimatePasswordGame() {
   const resetGame = () => {
     clearFeedback();
     patch({
-      ...drawQuestion(playable),
+      ...drawQuestion(playable, null, Math.random, ordered),
       round: startRound({ bounds: { low, high }, minutes }),
       answerAccepted: false,
       numberGuess: Math.floor((low + high) / 2),
@@ -189,7 +190,7 @@ export function UltimatePasswordGame() {
         patch({
           round: result.round,
           answerAccepted: false,
-          ...drawQuestion(playable, useUltimatePasswordProgress.getState().questionDeck),
+          ...drawQuestion(playable, useUltimatePasswordProgress.getState().questionDeck, Math.random, ordered),
         });
         setSelectedAnswer("");
         setMessage("");
@@ -226,7 +227,7 @@ export function UltimatePasswordGame() {
       },
       () => {
         setSelectedAnswer("");
-        patch(drawQuestion(playable, useUltimatePasswordProgress.getState().questionDeck));
+        patch(drawQuestion(playable, useUltimatePasswordProgress.getState().questionDeck, Math.random, ordered));
         setMessage("");
       },
     );

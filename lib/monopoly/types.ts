@@ -123,6 +123,7 @@ export interface GameSettings {
   differentiated?: boolean; // 差異化教學：開啟才依玩家難度出題；舊 persist 沒有 = 關閉
   endCondition: EndCondition;
   bonuses?: BonusSettings; // 結算加分；有列出的項目才算，舊 persist 沒有 = 不加分
+  ordered?: boolean; // 出題依照題庫順序；舊 persist 沒有 = 隨機
 }
 
 // === 結算加分 ===

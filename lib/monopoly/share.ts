@@ -59,12 +59,14 @@ function serialize({ settings: s, players, questions, title }: SharedSetup): str
     endValue,
     players.length,
     questions ? "c" : "d",
-    // 第 13 欄題庫名稱、第 14 欄加分；沒有加分時維持舊格式，舊連結編出來一模一樣
-    ...(bonus
-      ? [questions && title ? clean(title) : "", bonus]
-      : questions && title
-        ? [clean(title)]
-        : []),
+    // 第 13 欄題庫名稱、第 14 欄加分、第 15 欄出題順序；沒有加分與依序時維持舊格式，舊連結編出來一模一樣
+    ...(s.ordered
+      ? [questions && title ? clean(title) : "", bonus, "1"]
+      : bonus
+        ? [questions && title ? clean(title) : "", bonus]
+        : questions && title
+          ? [clean(title)]
+          : []),
   ].join(US);
   const playerRows = players.map((p) =>
     [clean(p.name), p.color, p.character, diffCode(p.difficulty)].join(US),
@@ -122,6 +124,7 @@ function parse(text: string): SharedSetup {
     differentiated: optFlag(h[7]),
     endCondition: parseEnd(h[8], h[9]),
     bonuses: readBonus(h[13]),
+    ordered: h[14] === undefined ? undefined : h[14] === "1" ? true : fail(),
   };
   // undefined 的欄位直接拿掉，跟老師本機 persist 的形狀一致
   for (const k of Object.keys(settings) as (keyof GameSettings)[]) {
