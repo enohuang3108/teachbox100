@@ -9,6 +9,7 @@ import { memoryShare } from "@/lib/memory/share";
 import { ultimatePasswordShare } from "@/lib/ultimate-password/share";
 import { monopolyShare } from "@/lib/monopoly/share";
 import { morrisShare } from "@/lib/morris/share";
+import { questShare } from "@/lib/quest/share";
 import { scoreboardShare } from "@/lib/scoreboard/share";
 import { territoryShare } from "@/lib/territory/share";
 import { timerShare } from "@/lib/timer/share";
@@ -29,6 +30,7 @@ export const SHARE_CODECS = {
   scoreboard: scoreboardShare,
   "quiz-territory": territoryShare,
   "quiz-morris": morrisShare,
+  "quiz-quest": questShare,
   "ultimate-password": ultimatePasswordShare,
   dice: diceShare,
   ladder: ladderShare,

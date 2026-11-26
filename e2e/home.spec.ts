@@ -33,6 +33,7 @@ test("首頁列出分類與獨立單元，分類頁列出旗下所有單元", as
     "/multiplication",
     "/noise",
     "/quiz/morris",
+    "/quiz/quest",
     "/quiz/territory",
     "/scoreboard",
     "/timer",

@@ -2001,3 +2001,86 @@ main:has(> #game-stage[data-unit="ichiban"]) {
   border: 0;
   border-radius: 0;
 }
+
+/* 打怪闖關（QuestStage）：照真的被打的樣子動 —— 挨打往後縮一下、倒下往後翻、撲向答錯的那隊。基底都是靜止的樣子 */
+@keyframes quest-hit {
+  0%, 100% { transform: none; }
+  30% { transform: translateX(6%) scale(0.92, 1.06); }
+  60% { transform: translateX(-3%) scale(1.03, 0.97); }
+}
+.quest-hit { transform-origin: 50% 100%; animation: quest-hit 360ms var(--ease-out); }
+@keyframes quest-defeat {
+  0% { transform: none; opacity: 1; }
+  40% { transform: translateY(-6%) rotate(-8deg); opacity: 1; }
+  100% { transform: translateY(18%) rotate(80deg) scale(0.9); opacity: 0; }
+}
+.quest-defeat { transform-origin: 50% 100%; animation: quest-defeat 560ms var(--ease-in-out) both; }
+@keyframes quest-enter {
+  from { transform: translateY(8%) scale(0.95); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.quest-enter { animation: quest-enter var(--duration-enter) var(--ease-out) 420ms both; }
+@keyframes quest-lunge {
+  0%, 100% { transform: none; }
+  35% { transform: translateX(calc(var(--toward) * 18%)) scale(1.1); }
+}
+.quest-lunge { --toward: 1; transform-origin: 50% 100%; animation: quest-lunge 420ms var(--ease-out); }
+.quest-lunge[data-toward="red"] { --toward: -1; }
+@keyframes quest-heart-lost {
+  0% { transform: scale(1.3); }
+  100% { transform: none; }
+}
+.quest-heart-lost { animation: quest-heart-lost 320ms var(--ease-out); }
+/* 怪物配色（components/quest/Monster.tsx）：品牌色只拉亮度、保留彩度，整組亮而不灰；外框與眼睛用暖深咖啡，比純黑柔和。
+   不支援相對色的舊瀏覽器退回跟紙色混，顏色灰一點但不會變黑 */
+:root {
+  --quest-line: color-mix(in srgb, color-mix(in srgb, var(--brand-red), var(--brand-yellow)) 30%, var(--ink));
+  --quest-blush: color-mix(in oklch, var(--brand-red) 45%, var(--paper));
+  --quest-slime: color-mix(in oklch, var(--brand-blue) 60%, var(--paper));
+  --quest-goblin: color-mix(in oklch, var(--brand-green) 65%, var(--paper));
+  --quest-tunic: color-mix(in srgb, var(--brand-red) 65%, var(--ink));
+  --quest-horn: color-mix(in oklch, var(--brand-yellow) 30%, var(--paper));
+  --quest-horned: var(--brand-yellow);
+  --quest-puff: color-mix(in oklch, var(--brand-red) 70%, var(--paper));
+  --quest-cyclops: color-mix(in oklch, color-mix(in oklch, var(--brand-blue) 65%, var(--brand-red)) 70%, var(--paper));
+  --quest-crown: var(--brand-yellow);
+  --quest-boss: color-mix(in oklch, var(--brand-blue) 35%, var(--ink));
+  /* 地下城（Dungeon.tsx）：牆是亮的暖米色，教室投影才看得清牆上的心與血條；只有門洞是深的 */
+  --quest-wall: color-mix(in oklch, var(--brand-yellow) 16%, var(--paper));
+  --quest-brick: color-mix(in srgb, var(--quest-wall) 93%, var(--quest-line));
+  --quest-floor: color-mix(in srgb, color-mix(in oklch, var(--brand-yellow) 28%, var(--paper)) 86%, var(--quest-line));
+  --quest-stone: color-mix(in srgb, var(--quest-wall) 82%, var(--quest-line));
+  --quest-doorway: color-mix(in srgb, var(--quest-line) 78%, var(--quest-wall));
+  --quest-doorway-floor: color-mix(in srgb, var(--quest-line) 58%, var(--quest-wall));
+  --quest-iron: color-mix(in srgb, var(--quest-line) 45%, var(--paper));
+}
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --quest-blush: oklch(from var(--brand-red) calc(l + 0.22) calc(c * 0.8) h);
+    --quest-slime: oklch(from var(--brand-blue) calc(l + 0.26) c h);
+    --quest-goblin: oklch(from var(--brand-green) calc(l + 0.3) calc(c * 1.5) calc(h - 10));
+    --quest-tunic: oklch(from var(--brand-red) calc(l - 0.06) calc(c * 0.55) calc(h + 10));
+    --quest-horn: oklch(from var(--brand-yellow) calc(l + 0.1) calc(c * 0.35) h);
+    --quest-horned: oklch(from var(--brand-yellow) calc(l + 0.03) c calc(h - 4));
+    --quest-puff: oklch(from var(--brand-red) calc(l + 0.16) calc(c * 0.85) calc(h + 8));
+    --quest-cyclops: oklch(from var(--brand-blue) calc(l + 0.22) c calc(h + 55));
+    --quest-crown: var(--brand-yellow);
+    --quest-boss: oklch(from var(--brand-blue) calc(l - 0.12) calc(c * 0.6) h);
+  }
+}
+/* 待機浮動：站著時也像活的；SVG 座標，4 單位約是身高的 3% */
+@keyframes quest-idle {
+  50% { transform: translateY(-4px); }
+}
+.quest-idle { animation: quest-idle 2s var(--ease-in-out) infinite; }
+/* 火把的火：底部固定，尖端左右晃、忽高忽低 */
+@keyframes quest-flame {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  50% { transform: scale(0.94, 1.07) skewX(4deg); }
+  100% { transform: scale(1.05, 0.95) skewX(-3deg); }
+}
+.quest-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: quest-flame 0.9s var(--ease-in-out) infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .quest-hit, .quest-lunge, .quest-heart-lost, .quest-enter, .quest-idle, .quest-flame { animation: none; }
+  .quest-defeat { animation-duration: 1ms; }
+}

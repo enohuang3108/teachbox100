@@ -35,6 +35,7 @@ const UNITS: Record<string, { start: string; setup: boolean }> = {
   multiplication: { start: "開始使用", setup: true },
   "quiz-territory": { start: "開始使用", setup: true },
   "quiz-morris": { start: "開始使用", setup: true },
+  "quiz-quest": { start: "開始使用", setup: true },
   "ultimate-password": { start: "開始使用", setup: true },
   ladder: { start: "開始使用", setup: true },
   dice: { start: "開始使用", setup: true },

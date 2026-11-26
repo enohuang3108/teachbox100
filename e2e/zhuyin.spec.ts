@@ -4,7 +4,7 @@ import { pages } from "../app/pages.config";
 // 認識新臺幣與噪音計沒有遊戲設定面板。
 const units = Object.entries(pages).filter(([key]) => !["coin-introduction", "noise"].includes(key));
 // 注音只套在題目與作答選項：有題目可讀的單元才給開關，其他單元給了也沒東西可換
-const QUIZ = ["quiz-territory", "quiz-morris", "ultimate-password", "monopoly"];
+const QUIZ = ["quiz-territory", "quiz-morris", "quiz-quest", "ultimate-password", "monopoly"];
 const WITH_QUESTIONS = [...QUIZ, "coin-value", "coin-equivalent", "coin-pay", "coin-change", "coin-buy", "clock-current-time", "multiplication"];
 
 for (const [key, unit] of units) {

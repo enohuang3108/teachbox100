@@ -209,6 +209,16 @@ const pagesConfig = {
     intro:
       "紅藍兩隊各自看題、各自作答，答對就能在中央九宮格放下一枚棋。三枚棋都上場後還能搬動位置，先連成橫線、直線或斜線的一隊獲勝。",
   },
+  "quiz-quest": {
+    path: "/quiz/quest",
+    imageSrc: "/images/covers/warm/quiz-quest.webp",
+    blurDataURL:
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/Affw5QQEBPz7+wUGBvv7/AgHBgACAfj3+AQDAwPb3N3t7+8TEA8lJB/FycsMCgkpKCYC6+zs+fDtPCYi9vLx6NrAenl5rLC0BgkLAvz39OQBEXzeE+P6BxAaNhgYHLS3ufDv7wQLCQnzBP//AAH+BwwICgpaXFrY2NgEAgEB9/HmBwIAAQIA//8B+Pv9BwYGAgcH+fX1czZDVEjxQQkAAAAASUVORK5CYII=",
+    title: "打怪闖關",
+    slogan: "答對就打怪，兩隊比賽或一起過關",
+    intro:
+      "一排怪物擋在前面，答對扣牠一滴血，答錯怪物會反擊、扣掉一顆心。可以讓兩隊比賽，看誰先打倒全部怪物；也可以兩隊合作，一起打同一排怪物闖關。",
+  },
   "ultimate-password": {
     path: "/ultimate-password",
     imageSrc: "/images/covers/warm/ultimate-password-unlocked.png",

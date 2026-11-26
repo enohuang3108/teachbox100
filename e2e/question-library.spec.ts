@@ -8,7 +8,7 @@ async function openBank(page: import("@playwright/test").Page, path: string) {
   await expect(page.getByRole("radiogroup", { name: "題庫", exact: true })).toBeVisible();
 }
 
-test("瀏覽器建立題庫後四個遊戲共用，取消編輯與取消刪除不改資料", async ({ page }) => {
+test("瀏覽器建立題庫後五個遊戲共用，取消編輯與取消刪除不改資料", async ({ page }) => {
   test.slow();
   await openBank(page, "/quiz/territory");
   await page.getByRole("button", { name: "在瀏覽器出題", exact: true }).click();
@@ -18,7 +18,7 @@ test("瀏覽器建立題庫後四個遊戲共用，取消編輯與取消刪除�
   const library = page.getByRole("radiogroup", { name: "題庫", exact: true });
   await expect(library.getByRole("radio", { name: title })).toBeChecked();
 
-  for (const path of ["/quiz/morris", "/ultimate-password", "/monopoly"]) {
+  for (const path of ["/quiz/morris", "/quiz/quest", "/ultimate-password", "/monopoly"]) {
     await openBank(page, path);
     await expect(library.getByRole("radio", { name: title })).toBeVisible();
     await expect(library.getByRole("radio", { name: "內建題庫" })).toBeChecked();

@@ -79,6 +79,26 @@ const samples: { [K in ShareUnit]: SetupOf<K> } = {
       { id: "q1", type: "boolean", text: "鯨魚是魚類。", answer: "否" },
     ],
   },
+  "quiz-quest": {
+    cap: "hard",
+    mode: "coop",
+    monsters: 8,
+    hearts: 2,
+    names: ["勇者隊", "騎士隊"],
+    title: "自然科",
+    bank: [
+      {
+        id: "q0",
+        type: "choice",
+        text: "哪一種動物會冬眠？",
+        options: ["熊", "老鷹"],
+        answer: "熊",
+        difficulty: "normal",
+        explanation: "熊在冬天會進入冬眠。",
+      },
+      { id: "q1", type: "boolean", text: "水在零度會結冰。", answer: "是" },
+    ],
+  },
   "ultimate-password": {
     cap: "easy",
     low: 0,
