@@ -56,10 +56,10 @@ test("比賽：答對扣怪物血、答錯扣心，先打完全部怪物的隊�
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
 
-  const redFoe = page.locator('[data-quest-foe="red"]');
   await expect(page.getByRole("button", { name: "紅隊選 正確", exact: true })).toBeEnabled({ timeout: 10_000 });
   await pick(page, "紅隊", "正確");
-  await expect(redFoe).toContainText("第 2 / 3 關");
+  // 第幾關寫在題目框的心旁邊
+  await expect(page.locator('[data-quest-lane="red"]')).toContainText("第 2 / 3 關");
 
   await pick(page, "藍隊", "錯誤");
   await expect(page.getByRole("img", { name: "藍隊剩下的心 1 顆" })).toBeVisible();

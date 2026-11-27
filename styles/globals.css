@@ -2009,17 +2009,35 @@ main:has(> #game-stage[data-unit="ichiban"]) {
   60% { transform: translateX(-3%) scale(1.03, 0.97); }
 }
 .quest-hit { transform-origin: 50% 100%; animation: quest-hit 360ms var(--ease-out); }
-@keyframes quest-defeat {
-  0% { transform: none; opacity: 1; }
-  40% { transform: translateY(-6%) rotate(-8deg); opacity: 1; }
-  100% { transform: translateY(18%) rotate(80deg) scale(0.9); opacity: 0; }
+/* 打怪闖關：走廊要鋪滿整個畫面，舞台不受 max-w-4xl 限制；全螢幕時吃滿視窗、不留邊不縮放 */
+#game-stage[data-unit="quiz-quest"] {
+  max-width: none;
 }
-.quest-defeat { transform-origin: 50% 100%; animation: quest-defeat 560ms var(--ease-in-out) both; }
+#game-stage[data-unit="quiz-quest"]:fullscreen {
+  padding: 0;
+}
+#game-stage[data-unit="quiz-quest"]:fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+}
+#game-stage[data-unit="quiz-quest"]:fullscreen [data-quest-board] {
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+/* 打倒：先被打得往上一彈，再轉著飛進走廊深處（--fly-y 是到消失點的距離，元件算好給） */
+@keyframes quest-defeat {
+  0% { transform: none; }
+  12% { transform: translateY(-5%) scale(1.08) rotate(-8deg); }
+  100% { transform: translateY(var(--fly-y, -40%)) scale(0.03) rotate(-560deg); }
+}
+.quest-defeat { transform-origin: 50% 50%; animation: quest-defeat 650ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+/* 下一隻等鏡頭走完，從霧裡往前走出來 */
 @keyframes quest-enter {
-  from { transform: translateY(8%) scale(0.95); opacity: 0; }
+  from { transform: scale(0.55); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
-.quest-enter { animation: quest-enter var(--duration-enter) var(--ease-out) 420ms both; }
+.quest-enter { transform-origin: 50% 92%; animation: quest-enter 380ms var(--ease-out) var(--enter-delay, 420ms) both; }
 @keyframes quest-lunge {
   0%, 100% { transform: none; }
   35% { transform: translateX(calc(var(--toward) * 18%)) scale(1.1); }
@@ -2045,14 +2063,36 @@ main:has(> #game-stage[data-unit="ichiban"]) {
   --quest-cyclops: color-mix(in oklch, color-mix(in oklch, var(--brand-blue) 65%, var(--brand-red)) 70%, var(--paper));
   --quest-crown: var(--brand-yellow);
   --quest-boss: color-mix(in oklch, var(--brand-blue) 35%, var(--ink));
+  /* 第 6 隻以後的怪物：固定色，不跟品牌色連動 */
+  --quest-ghost: oklch(0.94 0.035 295);
+  --quest-cap: oklch(0.66 0.19 30);
+  --quest-bat: oklch(0.62 0.13 305);
+  --quest-flame: oklch(0.76 0.16 55);
+  --quest-rock: oklch(0.7 0.02 75);
+  --quest-coral: oklch(0.76 0.13 18);
+  --quest-wood: oklch(0.62 0.09 55);
+  --quest-pudding: oklch(0.9 0.12 92);
+  --quest-goo: oklch(0.86 0.18 128);
+  --quest-dino: oklch(0.76 0.11 178);
+  --quest-snow: oklch(0.96 0.015 235);
+  --quest-wax: oklch(0.95 0.035 90);
+  --quest-cloud: oklch(0.82 0.035 255);
+  --quest-spider: oklch(0.52 0.1 320);
+  --quest-blot: oklch(0.22 0.02 260);
+  --quest-orc: oklch(0.82 0.16 128);
   /* 地下城（Dungeon.tsx）：牆是亮的暖米色，教室投影才看得清牆上的心與血條；只有門洞是深的 */
   --quest-wall: color-mix(in oklch, var(--brand-yellow) 16%, var(--paper));
   --quest-brick: color-mix(in srgb, var(--quest-wall) 93%, var(--quest-line));
-  --quest-floor: color-mix(in srgb, color-mix(in oklch, var(--brand-yellow) 28%, var(--paper)) 86%, var(--quest-line));
+  /* 地板跟中間的石牆一樣用深褐色，怪物與題目框才浮得出來 */
+  --quest-floor: color-mix(in oklab, var(--quest-line) 70%, var(--quest-wall));
+  --quest-floor-tile: color-mix(in oklab, var(--quest-line) 52%, var(--quest-wall));
+  --quest-floor-tile-dark: color-mix(in oklab, var(--quest-line) 60%, var(--quest-wall));
   --quest-stone: color-mix(in srgb, var(--quest-wall) 82%, var(--quest-line));
   --quest-doorway: color-mix(in srgb, var(--quest-line) 78%, var(--quest-wall));
   --quest-doorway-floor: color-mix(in srgb, var(--quest-line) 58%, var(--quest-wall));
   --quest-iron: color-mix(in srgb, var(--quest-line) 45%, var(--paper));
+  --quest-ceiling: color-mix(in srgb, var(--quest-wall) 60%, var(--paper));
+  --quest-fog: color-mix(in srgb, var(--quest-wall) 25%, var(--paper));
 }
 @supports (color: oklch(from red l c h)) {
   :root {
@@ -2080,7 +2120,26 @@ main:has(> #game-stage[data-unit="ichiban"]) {
   100% { transform: scale(1.05, 0.95) skewX(-3deg); }
 }
 .quest-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: quest-flame 0.9s var(--ease-in-out) infinite alternate; }
+/* 獸人的待命：身體慢慢吸氣變高、頭跟著輕輕點；轉軸寫在元件的 transform-origin */
+@keyframes quest-breathe {
+  50% { transform: scale(1.015, 1.03); }
+}
+.quest-breathe { animation: quest-breathe 2.6s var(--ease-in-out) infinite; }
+@keyframes quest-nod {
+  50% { transform: rotate(-2.5deg) translateY(1px); }
+}
+.quest-nod { animation: quest-nod 2.6s var(--ease-in-out) infinite; }
+/* 獨眼黑球的待命：兩手輪流輕擺、眼睛四秒眨一次；轉軸在肩膀，寫在元件的 transform-origin */
+@keyframes quest-sway {
+  50% { transform: rotate(7deg); }
+}
+.quest-sway { animation: quest-sway 1.6s var(--ease-in-out) infinite; }
+@keyframes quest-blink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.1); }
+}
+.quest-blink { transform-box: fill-box; transform-origin: center; animation: quest-blink 4s infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .quest-hit, .quest-lunge, .quest-heart-lost, .quest-enter, .quest-idle, .quest-flame { animation: none; }
+  .quest-hit, .quest-lunge, .quest-heart-lost, .quest-enter, .quest-idle, .quest-flame, .quest-sway, .quest-blink, .quest-breathe, .quest-nod { animation: none; }
   .quest-defeat { animation-duration: 1ms; }
 }

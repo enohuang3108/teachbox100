@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>皮影偶待命動作（單隻）</title>
+<!--
+  build.py 跑完後把這個檔案和 rig.js 複製到同一個資料夾再打開。
+  沒帶 ?orc / ?slime 時看有沒有帽子判斷（用 open 指令打開本機檔案，Chrome 會丟掉 ? 參數）。
+  點角色擊飛。兩隻一起看用 preview.html。
+-->
+<style>
+  body { margin: 0; background: #f3ead8; display: grid; place-items: center; height: 100vh; }
+  .puppet { width: 470px; height: 500px; cursor: pointer; }
+  .stage { position: relative; width: 1024px; height: 1080px; zoom: 0.45; }
+  .stage img { position: absolute; will-change: transform; }
+  .shadow { position: absolute; height: 60px; border-radius: 50%; background: rgb(60 30 40 / 0.15); }
+</style>
+<div class="puppet"><div class="stage"></div></div>
+<script src="rig.js"></script>
+<script src="layout.js"></script>
+<script>
+  const kind = location.search.slice(1) || (window.LAYOUT.hat ? "slime" : "orc");
+  const puppet = createPuppet(document.querySelector(".puppet"), window.LAYOUT, ".", kind);
+  let now = 0;
+  document.querySelector(".puppet").addEventListener("click", () => puppet.knock(now));
+  window.pose = (t) => { now = t; puppet.pose(t); };
+  if (!location.hash) (function loop(t) { window.pose(t); requestAnimationFrame(loop); })(0);
+</script>
