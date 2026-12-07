@@ -336,7 +336,9 @@ export function GachaMachine({
       });
       if (!reduced) Body.setVelocity(body, v);
       Composite.add(engine.world, body);
-      const mesh = capsuleMesh(BALL_COLORS[id % BALL_COLORS.length], shared);
+      // 顏色不能跟著 id，否則學生記得「黃色就是某某」；放回箱子也重抽顏色
+      const color = BALL_COLORS[Math.floor(Math.random() * BALL_COLORS.length)];
+      const mesh = capsuleMesh(color, shared);
       mesh.scale.setScalar(r);
       scene.add(mesh);
       mesh.position.set(px, -py, 0);
