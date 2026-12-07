@@ -13,6 +13,7 @@ import {
 import { ANSWER_CONTENT, ANSWER_GRID, answerTextClass } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { useOptionReading } from "@/lib/questions/speech";
+import { ReleaseButton } from "@/components/atoms/ReleaseButton";
 import { SpokenOption } from "@/components/organisms/SpokenOption";
 import type { TerritoryGame } from "./useTerritoryGame";
 import { VictoryOverlay } from "./VictoryOverlay";
@@ -382,12 +383,7 @@ function QuestionText({
   );
 }
 
-/**
- * 一隊的答案鈕，貼著螢幕左右兩邊，兩隊站在螢幕邊就按得到。
- *
- * 用 pointerdown 不用 click：click 在觸控上有相容性延遲，而且同一塊螢幕上兩根手指
- * 同時按時，pointer 事件才會各自帶 pointerId 分別派送。
- */
+/** 一隊的答案鈕，貼著螢幕左右兩邊，兩隊站在螢幕邊就按得到。先放開的那隊算搶到。 */
 function AnswerPad({
   side,
   game,
@@ -431,29 +427,16 @@ function AnswerPad({
       </p>
       <div className={cn(ANSWER_GRID, "gap-[0.8cqw]")}>
         {optionsOf(question).map((option, i) => (
-          <SpokenOption key={option + i} option={option} speak={speak}>
-          <button
-            type="button"
+          <SpokenOption key={`${question.id}-${i}`} option={option} speak={speak}>
+          <ReleaseButton
             disabled={disabled}
             aria-label={`${name}選 ${option}`}
-            onPointerDown={(e) => {
-              // 滑鼠右鍵與中鍵不算作答
-              if (e.button !== 0) return;
-              e.preventDefault();
-              game.answer(side, option);
-            }}
-            // pointerdown 收不到鍵盤觸發的按鈕，Tab ＋ Enter 的路徑要自己補回來
-            onKeyDown={(e) => {
-              if (e.key !== "Enter" && e.key !== " ") return;
-              e.preventDefault();
-              game.answer(side, option);
-            }}
+            onRelease={() => game.answer(side, option)}
             className={cn(
               ANSWER_CONTENT,
               answerTextClass(option, "board"),
-              "flex min-h-[clamp(2.75rem,5.5cqw,6rem)] touch-manipulation items-center justify-center rounded-[clamp(10px,1.2cqw,20px)] border-[clamp(3px,0.35cqw,6px)] px-[1.2cqw] py-[0.6cqw] shadow-sm",
+              "flex min-h-[clamp(2.75rem,5.5cqw,6rem)] items-center justify-center rounded-[clamp(10px,1.2cqw,20px)] border-[clamp(3px,0.35cqw,6px)] px-[1.2cqw] py-[0.6cqw] shadow-sm",
               "transition-[transform,background-color,border-color] duration-press ease-out",
-              "active:scale-[0.97] disabled:pointer-events-none",
               option === picked && flash
                 ? cn(PAD_BORDER[flash.side], OWNER_BG[flash.side], "text-paper")
                 : // 出局不用半透明：鈕底下壓著隊色時會混出第三種顏色，改成不透明的灰
@@ -465,7 +448,7 @@ function AnswerPad({
             <span className="min-w-0 text-center font-bold">
               {option}
             </span>
-          </button>
+          </ReleaseButton>
           </SpokenOption>
         ))}
       </div>

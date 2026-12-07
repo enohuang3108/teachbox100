@@ -1,21 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/atoms/shadcn/button";
+import {
+  SIDE_BORDER,
+  SIDE_COLOR,
+  TeamMessage,
+  TeamQuestion,
+  TeamQuestionCard,
+  TeamReady,
+} from "@/components/organisms/TeamQuestionCard";
 import { MAX_HP, monsterHp, optionsOf, type Foe, type Side } from "@/lib/quest/game";
 import { puppetFor, puppetFrame } from "@/lib/quest/puppet";
-import { ANSWER_CONTENT, ANSWER_GRID, answerTextClass } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
-import { Check, Heart, X } from "lucide-react";
+import { Heart } from "lucide-react";
 import { Corridor, FLY_MS, lens, StoneWall, useCamera, useSize, WALK_MS } from "./Dungeon";
 import { Puppet } from "./Puppet";
 import { QuestResult } from "./QuestResult";
 import type { QuestGame } from "./useQuestGame";
-
-const SIDE_COLOR: Record<Side, string> = { red: "text-brand-red", blue: "text-brand-blue" };
-const SIDE_BORDER: Record<Side, string> = { red: "border-brand-red", blue: "border-brand-blue" };
-const SIDE_BG: Record<Side, string> = { red: "bg-brand-red", blue: "bg-brand-blue" };
-const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
 export function QuestStage({
   game,
@@ -94,157 +95,47 @@ function QuestionLane({ side, name, game }: { side: Side; name: string; game: Qu
   const { state } = game;
   const lane = state.lanes[side];
   const question = lane.current;
-  const answered = lane.feedback;
-  const disabled = state.phase !== "quiz" || lane.cooldown > 0;
-  const options = question ? optionsOf(question) : [];
   const versus = state.rules.mode === "versus";
 
   return (
-    <section
-      aria-label={`${name}題目`}
+    <TeamQuestionCard
+      side={side}
+      name={name}
       data-quest-lane={side}
-      className={cn(
-        // 粗隊色外框加一道實心的下緣陰影，像一張厚卡片立在走廊地板上；上緣留位置給標籤
-        "relative mt-5 flex min-h-0 flex-col rounded-[clamp(1rem,1.6cqw,1.75rem)] border-[clamp(3px,0.35cqw,6px)] bg-card px-4 pt-6 pb-4 shadow-[0_0.45cqw_0_rgb(0_0_0/0.14)] md:mt-[1.4cqw] md:px-[1.4cqw] md:pt-[1.8cqw] md:pb-[1.2cqw]",
-        SIDE_BORDER[side],
-      )}
-    >
-      {/* 隊名與心做成卡在上緣外框上的標籤 */}
-      <header className="pointer-events-none absolute inset-x-[1.2cqw] top-0 flex -translate-y-1/2 items-center justify-between gap-[0.8cqw]">
-        <span className={cn("rounded-full px-[1.3cqw] py-[0.25cqw] font-display text-[clamp(1rem,1.7cqw,1.9rem)] font-extrabold text-paper", SIDE_BG[side])}>
-          {name}
-        </span>
-        {/* 比賽各隊一條心，放在自己的題目區；合作共用的心放在中間 */}
-        {/* 心的右邊寫這一隊打到第幾關 */}
-        {versus && (
+      // 一道實心的下緣陰影，像一張厚卡片立在走廊地板上
+      className="shadow-[0_0.45cqw_0_rgb(0_0_0/0.14)]"
+      // 比賽各隊一條心，放在自己的題目區，右邊寫這一隊打到第幾關；合作共用的心放在中間
+      aside={
+        versus && (
           <span className={cn("flex items-center gap-[0.8cqw] rounded-full border-[clamp(2px,0.3cqw,5px)] bg-card px-[0.9cqw] py-[0.3cqw]", SIDE_BORDER[side])}>
             <Hearts left={state.hearts[side]} total={state.rules.hearts} label={`${name}剩下的心`} />
             <span aria-hidden className="h-[1.4cqw] w-0.5 rounded-full bg-border" />
             <Level index={state.foes[side].index} total={state.rules.monsters} className={SIDE_COLOR[side]} />
           </span>
-        )}
-      </header>
-
+        )
+      }
+    >
       {state.phase === "ready" ? (
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center text-center">
-          <Button
-            size="lg"
-            disabled={state.ready[side]}
-            onClick={() => game.markReady(side)}
-            className="h-auto min-h-14 min-w-40 rounded-full px-[2.5cqw] py-[1.2cqw] text-[clamp(1.1rem,1.7cqw,1.8rem)] transition-transform duration-press ease-out active:scale-[0.97]"
-          >
-            {state.ready[side] ? `${name}準備好了 ✓` : `${name}準備好了`}
-          </Button>
-        </div>
+        <TeamReady name={name} ready={state.ready[side]} onReady={() => game.markReady(side)} />
       ) : state.phase === "countdown" ? (
-        <LaneMessage title="準備出題" body="倒數結束後，兩隊會同時看到第一題。" />
+        <TeamMessage title="準備出題" body="倒數結束後，兩隊會同時看到第一題。" />
       ) : lane.exhausted ? (
-        <LaneMessage title="題目已答完" body={versus ? "等待另一隊完成題庫。" : "交給另一隊繼續打。"} />
+        <TeamMessage title="題目已答完" body={versus ? "等待另一隊完成題庫。" : "交給另一隊繼續打。"} />
       ) : lane.waiting || !question ? (
-        <LaneMessage title="等對方換題" body="下一題和對方相同，稍等一下。" />
+        <TeamMessage title="等對方換題" body="下一題和對方相同，稍等一下。" />
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col">
-          {/* 題目靠左，下面一條虛線跟選項分開 */}
-          <div className="flex flex-1 items-center border-b-2 border-dashed border-border pb-2">
-            <p className="zhuyin-text text-[clamp(1.1rem,1.9cqw,2.2rem)] leading-[1.5] font-bold text-balance text-ink">
-              {question.text}
-            </p>
-          </div>
-          <div className="min-h-12 md:min-h-[3cqw]">
-            {answered && (
-              <AnswerFeedback
-                correct={answered.correct}
-                cooldown={lane.cooldown}
-                explanation={answered.correct ? undefined : question.explanation}
-              />
-            )}
-          </div>
-          <div className={cn(ANSWER_GRID, "grid-cols-2 gap-[0.8cqw]")}>
-            {options.map((option, index) => {
-              const isAnswer = option === question.answer;
-              const isPicked = option === answered?.choice;
-              return (
-                <button
-                  key={`${option}-${index}`}
-                  type="button"
-                  disabled={disabled}
-                  aria-label={`${name}選 ${option}`}
-                  onPointerDown={(event) => {
-                    if (event.button !== 0) return;
-                    event.preventDefault();
-                    game.answer(side, option);
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key !== "Enter" && event.key !== " ") return;
-                    event.preventDefault();
-                    game.answer(side, option);
-                  }}
-                  // 淡底色的長條，左邊一塊隊色的字母方塊；答完照舊：正解轉綠、選錯轉紅、其他變灰
-                  className={cn(
-                    "flex min-h-14 touch-manipulation items-center gap-[0.8cqw] rounded-xl px-2 py-2 text-left font-bold md:min-h-[3.6cqw] md:px-[0.6cqw] md:py-[0.4cqw]",
-                    "transition-[transform,background-color] duration-press ease-out active:scale-[0.97] disabled:pointer-events-none",
-                    !answered && "bg-ink/[0.06] text-ink hover:bg-brand-yellow/25",
-                    answered && isAnswer && "bg-success text-paper dark:text-ink",
-                    answered && isPicked && !isAnswer && "quiz-shake bg-danger text-paper dark:text-ink",
-                    answered && !isAnswer && !isPicked && "bg-muted text-muted-foreground opacity-70",
-                  )}
-                >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "grid size-[clamp(1.75rem,2.6cqw,2.75rem)] shrink-0 place-items-center rounded-[0.6cqw] font-display text-[clamp(1rem,1.6cqw,1.7rem)] font-extrabold",
-                      answered ? "bg-paper/25 text-current" : cn(SIDE_BG[side], "text-paper"),
-                    )}
-                  >
-                    {LETTERS[index]}
-                  </span>
-                  <span className={cn(ANSWER_CONTENT, answerTextClass(option, "board"))}>
-                  {option}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <TeamQuestion
+          side={side}
+          name={name}
+          question={question}
+          options={optionsOf(question)}
+          disabled={state.phase !== "quiz" || lane.cooldown > 0}
+          feedback={lane.feedback}
+          message={lane.feedback?.correct ? "打中了！" : `怪物反擊！${lane.cooldown} 秒後換題`}
+          onAnswer={(option) => game.answer(side, option)}
+        />
       )}
-    </section>
-  );
-}
-
-/** 正解已經由轉綠的選項標出來，這裡只講怪物怎麼了 */
-function AnswerFeedback({
-  correct,
-  cooldown,
-  explanation,
-}: {
-  correct: boolean;
-  cooldown: number;
-  explanation?: string;
-}) {
-  return (
-    <div data-quest-feedback={correct ? "correct" : "incorrect"} aria-live="assertive" className="quiz-enter pb-[1cqw]">
-      <div className="flex items-center gap-2">
-        {correct ? (
-          <Check aria-hidden className="size-5 shrink-0 text-success md:size-[1.8cqw]" strokeWidth={3} />
-        ) : (
-          <X aria-hidden className="size-5 shrink-0 text-danger md:size-[1.8cqw]" strokeWidth={3} />
-        )}
-        <p className={cn("text-[clamp(1rem,1.5cqw,1.6rem)] font-bold", correct ? "text-success-ink" : "text-danger-ink")}>
-          {correct ? "打中了！" : `怪物反擊！${cooldown} 秒後換題`}
-        </p>
-      </div>
-      {explanation && (
-        <p className="mt-2 text-[clamp(0.85rem,1.2cqw,1.3rem)] text-muted-foreground">{explanation}</p>
-      )}
-    </div>
-  );
-}
-
-function LaneMessage({ title, body }: { title: string; body: string }) {
-  return (
-    <div className="flex flex-1 flex-col items-center justify-center text-center">
-      <p className="text-[clamp(1.25rem,2.4cqw,2.6rem)] font-bold text-ink">{title}</p>
-      <p className="mt-2 text-[clamp(0.95rem,1.4cqw,1.5rem)] text-muted-foreground">{body}</p>
-    </div>
+    </TeamQuestionCard>
   );
 }
 

@@ -219,6 +219,16 @@ const pagesConfig = {
     intro:
       "一排怪物擋在前面，答對扣牠一滴血，答錯怪物會反擊、扣掉一顆心。可以讓兩隊比賽，看誰先打倒全部怪物；也可以兩隊合作，一起打同一排怪物闖關。",
   },
+  "quiz-cannon": {
+    path: "/quiz/cannon",
+    imageSrc: "/images/covers/warm/quiz-cannon.webp",
+    blurDataURL:
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAmklEQVR42gXBTQ7BQBQA4PfejE5IU8ERnMHaLW1thI1wAPYWku4suvITEtEyzdBOh3ae70OrryTIe2ZmImJmQvAMhEKUlQNgpQJjTJpm3wYBgJSk5Wwxna8eTx1GUX/Q21107T0Vxdvkp/12cog37bDrqvIVr539oDX37Jykx2Q4GqtOBOy5rkFKtPlNBkrI1s9Z3zQAAIjA/Af/SFEe3nBQZQAAAABJRU5ErkJggg==",
+    title: "城堡戰",
+    slogan: "答對就開砲，打垮對方的城堡",
+    intro:
+      "紅藍兩隊各守一座浮島城堡，答對一題就朝對方城堡開一砲，連續答對三題還會放出火隕石或閃電。兩座城堡同在一個畫面，砲彈在空中交錯，先把對方城堡打垮的一隊獲勝。",
+  },
   "ultimate-password": {
     path: "/ultimate-password",
     imageSrc: "/images/covers/warm/ultimate-password-unlocked.png",

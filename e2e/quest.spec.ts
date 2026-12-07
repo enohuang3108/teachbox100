@@ -36,7 +36,7 @@ async function seed(page: import("@playwright/test").Page, questions: number, mo
 }
 
 const pick = (page: import("@playwright/test").Page, team: "紅隊" | "藍隊", choice: string) =>
-  page.getByRole("button", { name: `${team}選 ${choice}`, exact: true }).dispatchEvent("pointerdown", { button: 0 });
+  page.getByRole("button", { name: `${team}選 ${choice}`, exact: true }).click();
 
 test("題目不夠打完怪物並容許答錯時不能開始", async ({ page }) => {
   // 3 隻怪物共 6 滴血，2 顆心再留 1 題，至少 7 題

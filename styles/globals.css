@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* 全站字型：Chiron GoRound TC（OFL），中英文都用它；打包進來才會被 service worker 預先快取、離線可用 */
+@import "@fontsource-variable/chiron-goround-tc";
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant reduced-motion (@media (prefers-reduced-motion: reduce));
@@ -31,7 +33,7 @@
 
 /* 只標記題目與作答選項，設定、操作按鈕及其他介面維持原字體。 */
 html[data-zhuyin] .zhuyin-text {
-  font-family: "Bpmf Zihi Sans", var(--font-nunito, ui-sans-serif), var(--font-noto-tc, sans-serif), sans-serif;
+  font-family: "Bpmf Zihi Sans", "Chiron GoRound TC Variable", sans-serif;
 }
 
 @theme inline {
@@ -92,11 +94,9 @@ html[data-zhuyin] .zhuyin-text {
 
   /* Typography Tokens */
   --font-sans:
-    var(--font-nunito), var(--font-noto-tc), ui-sans-serif, system-ui,
-    sans-serif;
+    "Chiron GoRound TC Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display:
-    var(--font-nunito), var(--font-noto-tc), ui-sans-serif, system-ui,
-    sans-serif;
+    "Chiron GoRound TC Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* 字級階層。中文沒有斷詞也沒有小寫字母，行高一律 >= 1.7，標題才壓到 1.3 以下 */
   --text-display: clamp(2.75rem, 6vw, 4.5rem);
@@ -224,8 +224,7 @@ html[data-zhuyin] .zhuyin-text {
 
   /* Typography Tokens */
   --font-sans:
-    var(--font-nunito), var(--font-noto-tc), ui-sans-serif, system-ui,
-    sans-serif;
+    "Chiron GoRound TC Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Shadow System */
   --shadow-color: hsl(0 0% 0%);
@@ -2142,4 +2141,21 @@ main:has(> #game-stage[data-unit="ichiban"]) {
 @media (prefers-reduced-motion: reduce) {
   .quest-hit, .quest-lunge, .quest-heart-lost, .quest-enter, .quest-idle, .quest-flame, .quest-sway, .quest-blink, .quest-breathe, .quest-nod { animation: none; }
   .quest-defeat { animation-duration: 1ms; }
+}
+
+/* 城堡戰：場景鋪滿，全螢幕時整個畫面都是兩個視角與題目框 */
+#game-stage[data-unit="quiz-cannon"] {
+  max-width: none;
+}
+#game-stage[data-unit="quiz-cannon"]:fullscreen {
+  padding: 0;
+}
+#game-stage[data-unit="quiz-cannon"]:fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+}
+#game-stage[data-unit="quiz-cannon"]:fullscreen [data-cannon-board] {
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
 }

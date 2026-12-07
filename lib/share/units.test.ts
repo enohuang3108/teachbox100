@@ -99,6 +99,13 @@ const samples: { [K in ShareUnit]: SetupOf<K> } = {
       { id: "q1", type: "boolean", text: "水在零度會結冰。", answer: "是" },
     ],
   },
+  "quiz-cannon": {
+    cap: "normal",
+    durability: 5,
+    names: ["獅子隊", "老鷹隊"],
+    title: "自然科",
+    bank: [{ id: "q0", type: "boolean", text: "水在零度會結冰。", answer: "是" }],
+  },
   "ultimate-password": {
     cap: "easy",
     low: 0,

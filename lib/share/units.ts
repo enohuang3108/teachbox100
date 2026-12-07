@@ -1,4 +1,5 @@
 import { pages } from "@/app/pages.config";
+import { cannonShare } from "@/lib/cannon/share";
 import { clockShare } from "@/lib/clock/share";
 import { diceShare } from "@/lib/dice/share";
 import { gachaShare } from "@/lib/gacha/share";
@@ -31,6 +32,7 @@ export const SHARE_CODECS = {
   "quiz-territory": territoryShare,
   "quiz-morris": morrisShare,
   "quiz-quest": questShare,
+  "quiz-cannon": cannonShare,
   "ultimate-password": ultimatePasswordShare,
   dice: diceShare,
   ladder: ladderShare,

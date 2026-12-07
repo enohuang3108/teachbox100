@@ -68,6 +68,17 @@ Centre-left, FOUR tall evenly spaced vertical chunky black #0D0D0D lines stand o
 At the top end of each line sits a small solid round token, left to right: blue #02569B, gold #F8B003, green #2C5427, white #FFFFFF. At the bottom end of line 4 (the rightmost line) sits ONE solid gold #F8B003 star; the other bottom ends are bare.
 ONE path is traced in thick solid red #CB2108 exactly over the black lines, following the ladder rule of turning at EVERY rung it meets: it starts under the blue token at the top of line 1, runs down to rung A, crosses rung A to line 2, runs down line 2 to rung B, crosses rung B to line 3, runs down line 3 to rung C, crosses rung C to line 4, then runs down line 4 into the gold star. NO letters, NO numbers, NO text.
 Barkley STANDS UPRIGHT on his hind legs at the right of the diagram, roughly as tall as the lines, one front paw raised pointing at the red path, the other paw planted on his hip with the elbow bent out.""",
+    # 阿黃的頭照參考圖原樣（鼻子朝左）才不會多長耳朵；所以整個場景左右反著畫，生完再水平翻轉
+    # 2026-12-07 定稿：生出來的城牆跟紙同色，後製把兩座城牆塗成 #FFFFFF，去背版再清掉阿黃腿間、腋下被圍住的紙色
+    # 浮島土層不用隊色：定稿是後製把紅、藍土層換成土色 #8A5A3B；重生時直接照下面 prompt 畫土色
+    "quiz-cannon": """a two-team cannon duel between two little floating-island castles. EXTRA COLOUR for this scene only: soil brown #8A5A3B (the island earth only). (This picture will be mirrored afterwards, so draw it EXACTLY as described.)
+On the far RIGHT, ONE small floating island: a flat green #2C5427 grass top with a chunky soil-brown #8A5A3B earth block hanging underneath that tapers to a point, and on it ONE small castle made of solid cream-white #FFFFFF stone shapes with a red #CB2108 pointed roof and a tiny red flag. Thin cream gaps knock out a few brick lines and one arched door.
+On the far LEFT, ONE matching floating island with the same soil-brown #8A5A3B earth block underneath and a castle with a blue #02569B pointed roof and tiny blue flag. Leave wide empty cream paper between the two islands.
+Between them, ONE solid black #0D0D0D cannonball flies in a high arc from RIGHT to LEFT, shown as a chain of exactly four small black dots getting larger toward the ball, heading at the blue castle.
+Barkley STANDS UPRIGHT on his hind legs on the RIGHT (red) island, between the red castle and ONE chunky black #0D0D0D cannon on two gold #F8B003 wheels; the cannon is on his LEFT and its barrel points up-left toward the blue castle. He is roughly as tall as the castle, one front paw raised high pointing up-left at the flying ball, the other paw planted on his hip with the elbow bent out. Keep a clear cream-paper gap between both arms and his torso.
+HIS HEAD: copy the reference head EXACTLY, same silhouette, same direction: snout pointing LEFT, the big floppy ear up and back on the right, the small folded ear on the left, eyes looking up-left. Exactly TWO ears. Do not mirror, redraw or add anything to the head.
+NO text, NO numbers, NO letters, NO sparkles, NO motion lines, NO explosions, NO smoke.""",
+
     "quiz-quest": """a two-team quiz quest where every correct answer bonks a monster.
 EXTRA COLOURS for this scene only, on top of the palette: aqua water-blue #6CC4EE (the slime only) and dark stone grey #6E6A64 (the archway only).
 On the left, ONE big rounded stone archway stands on the paper like a dungeon door: a chunky arch built from solid stone-grey #9B968E blocks with thin cream gaps between the blocks, and the opening inside the arch is bare cream paper.

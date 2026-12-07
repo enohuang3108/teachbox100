@@ -143,7 +143,24 @@ test("圈叉搶答連線獲勝時畫出大圈叉並貼上獲勝紙膠帶", async
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
 
-  for (const cell of [1, 5, 9]) {
+  // 紅隊按著還沒放，藍隊先答對：紅隊這次按壓作廢，輪回來後同一顆還按得動
+  const red = page.getByRole("button", { name: "紅隊選 正確", exact: true });
+  await red.hover({ timeout: 6_000 });
+  await page.mouse.down();
+  await expect(red).toHaveAttribute("data-pressed");
+  await page.getByRole("button", { name: "藍隊選 正確", exact: true }).press("Enter");
+  await expect(red).toBeDisabled();
+  await page.mouse.up();
+  await page.getByRole("button", { name: "空格 1", exact: true }).click();
+  await expect(red).toBeEnabled();
+  await red.hover();
+  await page.mouse.down();
+  await expect(red).toHaveAttribute("data-pressed");
+  await page.mouse.move(2, 2);
+  await page.mouse.up();
+  await expect(red).toBeEnabled();
+
+  for (const cell of [5, 9]) {
     await page.getByRole("button", { name: "藍隊選 正確", exact: true }).click({ timeout: 6_000 });
     await page.getByRole("button", { name: `空格 ${cell}`, exact: true }).click();
   }

@@ -10,25 +10,9 @@ import { PostHogProvider } from "@/components/PostHogProvider";
 import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
 import { ViewTransitions } from "next-view-transitions";
-import { Noto_Sans_TC, Nunito } from "next/font/google";
 import Script from "next/script";
 import { Toaster } from "sonner";
 import type React from "react";
-
-// Nunito 負責拉丁字母與數字（圓潤幾何），Noto Sans TC 補中文字重
-const nunito = Nunito({
-  subsets: ["latin"],
-  variable: "--font-nunito",
-  display: "swap",
-});
-
-// 中文字檔大，不預載，交給 swap 後補
-const notoSansTC = Noto_Sans_TC({
-  subsets: ["latin"],
-  variable: "--font-noto-tc",
-  display: "swap",
-  preload: false,
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -101,7 +85,7 @@ export default function RootLayout({
           )}
         {/* overflow-x-hidden：背景色球會刻意出血到畫面外，不能讓它撐出橫向捲軸 */}
         <body
-          className={`${nunito.variable} ${notoSansTC.variable} font-sans m-0 overflow-x-hidden p-0`}
+          className="font-sans m-0 overflow-x-hidden p-0"
         >
           <div className="hidden noscript:block">
             <div className="fixed inset-0 bg-warning-soft z-(--z-modal) flex items-center justify-center p-4">

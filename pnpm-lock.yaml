@@ -25,6 +25,9 @@ importers:
       '@animateicons/react':
         specifier: ^0.5.0
         version: 0.5.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@fontsource-variable/chiron-goround-tc':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@google/model-viewer':
         specifier: ^4.3.1
         version: 4.3.1(three@0.183.2)
@@ -1030,6 +1033,9 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/chiron-goround-tc@5.3.2':
+    resolution: {integrity: sha512-7dBvtAmv33jX74zD7rBJla9cMQ9u4Xd4dSdNOv8UiRXJNK0yKAwLd2T+eZ/koXN+Yg+nqqDyx8P1IuAMtBmIhA==}
 
   '@google/model-viewer@4.3.1':
     resolution: {integrity: sha512-GP+inXhAtY31E8rILVmByA6z8CZZjdlNajddppyI1/j1eIaSQiZcMRaUqTFe7+jv4mzRzwKIOiKBud0apiv+WQ==}
@@ -5866,6 +5872,8 @@ snapshots:
       react-dom: 19.2.8(react@19.2.8)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource-variable/chiron-goround-tc@5.3.2': {}
 
   '@google/model-viewer@4.3.1(three@0.183.2)':
     dependencies:

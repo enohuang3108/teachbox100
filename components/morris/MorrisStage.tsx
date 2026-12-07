@@ -1,5 +1,6 @@
 "use client";
 
+import { ReleaseButton } from "@/components/atoms/ReleaseButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { MorrisVictory } from "./MorrisVictory";
 import {
@@ -201,26 +202,16 @@ function QuestionLane({
                   const isAnswer = option === question.answer;
                   const isPicked = option === answered?.choice;
                   return (
-                    <button
-                      key={`${option}-${index}`}
-                      type="button"
+                    <ReleaseButton
+                      key={`${question.id}-${index}`}
                       disabled={disabled}
                       aria-label={`${name}選 ${option}`}
-                      onPointerDown={(event) => {
-                        if (event.button !== 0) return;
-                        event.preventDefault();
-                        game.answer(side, option);
-                      }}
-                      onKeyDown={(event) => {
-                        if (event.key !== "Enter" && event.key !== " ") return;
-                        event.preventDefault();
-                        game.answer(side, option);
-                      }}
+                      onRelease={() => game.answer(side, option)}
                       className={cn(
                         ANSWER_CONTENT,
                         answerTextClass(option, "board"),
-                        "min-h-14 touch-manipulation rounded-xl border-2 px-3 py-2 font-bold shadow-sm md:min-h-[5cqw]",
-                        "transition-[transform,background-color,border-color] duration-press ease-out active:scale-[0.97] disabled:pointer-events-none",
+                        "min-h-14 rounded-xl border-2 px-3 py-2 font-bold shadow-sm md:min-h-[5cqw]",
+                        "transition-[transform,background-color,border-color] duration-press ease-out",
                         !answered && cn(SIDE_BORDER[side], "bg-paper text-ink"),
                         // 答對、選錯用實心紅綠配白字，投影時後排也看得出來；暗色模式的 ink 是淺色
                         answered && isAnswer && "border-success bg-success text-paper dark:text-ink",
@@ -230,7 +221,7 @@ function QuestionLane({
                       )}
                     >
                       {option}
-                    </button>
+                    </ReleaseButton>
                   );
                 })}
               </div>

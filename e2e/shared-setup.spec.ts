@@ -11,6 +11,7 @@ const units = [
   { path: "/quiz/territory", start: "開始使用" },
   { path: "/quiz/morris", start: "開始使用" },
   { path: "/quiz/quest", start: "開始使用" },
+  { path: "/quiz/cannon", start: "開始使用" },
   { path: "/ultimate-password", start: "開始使用" },
 ] as const;
 
