@@ -13,6 +13,7 @@ const units = [
   { path: "/quiz/quest", start: "開始使用" },
   { path: "/quiz/cannon", start: "開始使用" },
   { path: "/ultimate-password", start: "開始使用" },
+  { path: "/rail-rush", start: "開始使用" },
 ] as const;
 
 for (const unit of units) {

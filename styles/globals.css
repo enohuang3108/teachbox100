@@ -2143,6 +2143,16 @@ main:has(> #game-stage[data-unit="ichiban"]) {
   .quest-defeat { animation-duration: 1ms; }
 }
 
+/* 鋪軌大作戰：地圖越大越好點，不受模板寬度限制 */
+#game-stage[data-unit="rail-rush"],
+#game-stage[data-unit="rail-rush"]:fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+}
+#game-stage[data-unit="rail-rush"]:fullscreen {
+  padding: 0;
+}
+
 /* 城堡戰：場景鋪滿，全螢幕時整個畫面都是兩個視角與題目框 */
 #game-stage[data-unit="quiz-cannon"] {
   max-width: none;

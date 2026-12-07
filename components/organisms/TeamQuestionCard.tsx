@@ -3,6 +3,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { ReleaseButton } from "@/components/atoms/ReleaseButton";
 import { Button } from "@/components/atoms/shadcn/button";
+import { SpokenOption } from "@/components/organisms/SpokenOption";
 import { ANSWER_CONTENT, ANSWER_GRID, answerTextClass } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { Check, X } from "lucide-react";
@@ -21,6 +22,7 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"];
 export function TeamQuestionCard({
   side,
   name,
+  hideName = false,
   badge,
   aside,
   className,
@@ -29,6 +31,8 @@ export function TeamQuestionCard({
 }: Omit<ComponentProps<"section">, "aria-label"> & {
   side: TeamSide;
   name: string;
+  /** 只有一隊時不用標隊名，名稱只留給報讀 */
+  hideName?: boolean;
   /** 緊接在隊名右邊，例如城堡耐久 */
   badge?: ReactNode;
   /** 上緣最右邊，例如連對進度 */
@@ -46,9 +50,11 @@ export function TeamQuestionCard({
     >
       <header className="pointer-events-none absolute inset-x-[1.2cqw] top-0 flex -translate-y-1/2 items-center justify-between gap-[0.8cqw]">
         <span className="flex items-center gap-[0.8cqw]">
-          <span className={cn("rounded-full px-[1.3cqw] py-[0.25cqw] font-display text-[clamp(1rem,1.7cqw,1.9rem)] font-extrabold text-paper", SIDE_BG[side])}>
-            {name}
-          </span>
+          {!hideName && (
+            <span className={cn("rounded-full px-[1.3cqw] py-[0.25cqw] font-display text-[clamp(1rem,1.7cqw,1.9rem)] font-extrabold text-paper", SIDE_BG[side])}>
+              {name}
+            </span>
+          )}
           {badge}
         </span>
         {aside}
@@ -91,6 +97,7 @@ export function TeamQuestion({
   disabled,
   feedback,
   message,
+  speak = null,
   onAnswer,
 }: {
   side: TeamSide;
@@ -100,6 +107,8 @@ export function TeamQuestion({
   disabled: boolean;
   feedback: { correct: boolean; choice: string } | null;
   message: string;
+  /** 有朗讀的遊戲才給：每個選項右上角多一顆喇叭 */
+  speak?: ((text: string) => void) | null;
   onAnswer: (option: string) => void;
 }) {
   return (
@@ -130,19 +139,25 @@ export function TeamQuestion({
       </div>
       <div className={cn(ANSWER_GRID, "grid-cols-2 gap-[0.8cqw]")}>
         {options.map((option, index) => (
-          <AnswerButton
+          <SpokenOption
             // 帶題目 id：換題就換新按鈕，上一題還按著沒放的手指不會答到下一題
             key={`${question.id}-${index}`}
-            side={side}
-            letter={LETTERS[index]}
-            label={`${name}選 ${option}`}
             option={option}
+            speak={speak}
             disabled={disabled}
-            state={
-              !feedback ? "idle" : option === question.answer ? "answer" : option === feedback.choice ? "wrong" : "rest"
-            }
-            onAnswer={() => onAnswer(option)}
-          />
+          >
+            <AnswerButton
+              side={side}
+              letter={LETTERS[index]}
+              label={`${name}選 ${option}`}
+              option={option}
+              disabled={disabled}
+              state={
+                !feedback ? "idle" : option === question.answer ? "answer" : option === feedback.choice ? "wrong" : "rest"
+              }
+              onAnswer={() => onAnswer(option)}
+            />
+          </SpokenOption>
         ))}
       </div>
     </div>

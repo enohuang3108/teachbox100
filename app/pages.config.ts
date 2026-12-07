@@ -229,6 +229,16 @@ const pagesConfig = {
     intro:
       "紅藍兩隊各守一座浮島城堡，答對一題就朝對方城堡開一砲，連續答對三題還會放出火隕石或閃電。兩座城堡同在一個畫面，砲彈在空中交錯，先把對方城堡打垮的一隊獲勝。",
   },
+  "rail-rush": {
+    path: "/rail-rush",
+    imageSrc: "/images/covers/warm/rail-rush.webp",
+    illustrationSrc: "/images/covers/warm/rail-rush.webp",
+    blurDataURL: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAoUlEQVQImQGWAGn/AGKqiFufdliZamOog3Owinm/l26kjnqqmABrjpdttY1utI96wJiatrSUs62NwamJqqQAl6uOgaeMnaqEeZJ1dKCBfqKGjr6gaLGIAHuqlHmgkXGVe3e7lG62joHFnmy3jlupfwCanq6FpptzqoxYpHhPm21oq4deoHNWmnMAhLehcLKKe8ObcruTg6SelKusoqm5i6eksxhRkgdH8Z4AAAAASUVORK5CYII=",
+    title: "鋪軌大作戰",
+    slogan: "火車開過來了，快鋪鐵軌！",
+    intro:
+      "答對題目才能拆掉擋路的樹和石頭，把鐵軌一格一格接到車站。困難模式還得先砍樹拿木材，路要怎麼繞，大家一起想。",
+  },
   "ultimate-password": {
     path: "/ultimate-password",
     imageSrc: "/images/covers/warm/ultimate-password-unlocked.png",

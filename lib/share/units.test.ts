@@ -10,6 +10,13 @@ const samples: { [K in ShareUnit]: SetupOf<K> } = {
     players: [{ name: "小明", color: "#f43f5e", character: "cat" }],
     questions: null,
   },
+  "rail-rush": {
+    level: "hard",
+    cap: "normal",
+    title: "社會第二課",
+    ordered: true,
+    bank: [{ id: "q0", type: "boolean", text: "台北是台灣的首都", answer: "是", difficulty: "easy" }],
+  },
   wheel: { text: "小明\n小華\n\n阿美", removeOnPick: true },
   timer: {
     mode: "exam",

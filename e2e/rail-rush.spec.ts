@@ -1,0 +1,128 @@
+import { expect, test, type Page } from "@playwright/test";
+import { DEFAULT_QUESTIONS } from "../lib/questions/default-questions";
+
+// 朗讀完才能作答，測試環境沒有聲音可等
+test.beforeEach(({ page }) => page.addInitScript(() => Object.defineProperty(window, "speechSynthesis", { value: undefined })));
+
+/** 推時間直到畫面換過去。3D 畫得慢時計時器可能還沒排上，第一次會推空，沒換就再推一次 */
+const advance = (page: Page, ms: number, changed: (timeout: number) => Promise<void>) =>
+  expect(async () => {
+    await page.clock.fastForward(ms);
+    await changed(3000);
+  }).toPass();
+
+/** 看畫面上的題目，故意答對或答錯，再等回饋播完 */
+async function answer(page: Page, correct: boolean) {
+  const card = page.getByRole("dialog", { name: "全班題目" });
+  const text = await card.locator(".zhuyin-text").first().textContent();
+  const question = DEFAULT_QUESTIONS.find((q) => q.text === text)!;
+  const options = question.type === "boolean" ? ["是", "否"] : question.options!;
+  const pick = options.find((option) => (option === question.answer) === correct)!;
+  await card.getByRole("button", { name: `全班選 ${pick}`, exact: true }).click();
+  await expect(card.getByText(correct ? "答對了！" : "答錯了，再點一次換一題")).toBeVisible();
+  await advance(page, 3000, (timeout) => expect(card).toHaveCount(0, { timeout }));
+}
+
+const setup = async (page: Page) => {
+  await page.goto("/rail-rush");
+  await page.getByRole("button", { name: "開始使用" }).click();
+  await page.getByRole("button", { name: "下一步", exact: true }).click();
+};
+const start = async (page: Page) => {
+  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await page.getByRole("button", { name: "開始遊戲" }).click();
+};
+
+/** 地圖比螢幕大，挑一個中心點真的點得到的格子 */
+async function reachable(page: Page, kind: "tree" | "open") {
+  const label = await page.locator(`[data-cell="${kind}"]`).evaluateAll((cells) =>
+    cells
+      .find((cell) => {
+        const box = cell.getBoundingClientRect();
+        return cell.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      })
+      ?.getAttribute("aria-label"),
+  );
+  return page.getByRole("button", { name: label!, exact: true });
+}
+
+test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花木材，沒鋪到車站就失敗，再玩一次換新局", async ({ page }) => {
+  test.slow(); // 3D 場景在 headless 沒有 GPU，一局跑到底要十幾秒，平行跑會超過 30 秒
+  await page.clock.install();
+  await setup(page);
+  await page.getByRole("radiogroup", { name: "遊戲難度" }).getByRole("radio", { name: /困難/ }).click();
+  await start(page);
+  // 時間停住、只由測試推進；不然 3D 畫得慢時，火車會自己先開走
+  await page.clock.pauseAt(Date.now() + 60_000);
+  await page.getByRole("button", { name: "開始", exact: true }).click();
+
+  // 倒數 3、2、1 之後才能點
+  await expect(page.getByText("3", { exact: true })).toBeVisible();
+  for (const next of ["2", "1", "火車 8 秒後出發"])
+    await advance(page, 1000, (timeout) => expect(page.getByText(next, { exact: true })).toBeVisible({ timeout }));
+  await expect(page.getByText("木材 × 3")).toBeVisible();
+
+  // 題目開著火車不動；答錯樹還在，換一題答對才拆掉
+  const tree = await reachable(page, "tree");
+  await tree.click();
+  await page.clock.fastForward(20_000);
+  // 題目右上角的樹：短題目壓在紅線正中央，長題目往上讓，不蓋到字
+  const card = page.getByRole("dialog", { name: "全班題目" });
+  const [short, long] = await card.evaluate(async (el) => {
+    const text = el.querySelector(".zhuyin-text")!;
+    const art = el.querySelector("img")!;
+    const original = text.textContent;
+    const measure = async (value: string) => {
+      text.textContent = value;
+      // ResizeObserver 在下一次排版後才跑；等它跑完再量
+      for (let i = 0; i < 2; i++)
+        await new Promise<void>((resolve) => new ResizeObserver((_, observer) => (observer.disconnect(), resolve())).observe(el));
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const box = art.getBoundingClientRect();
+      return { lift: el.getBoundingClientRect().top - (box.top + box.height / 2), gap: range.getBoundingClientRect().top - box.bottom };
+    };
+    const results = [await measure("天空"), await measure("長題目".repeat(40))];
+    text.textContent = original;
+    return results;
+  });
+  expect(Math.abs(short.lift)).toBeLessThan(8);
+  expect(long.gap).toBeGreaterThanOrEqual(0);
+  await answer(page, false);
+  await expect(page.getByText("火車 8 秒後出發")).toBeVisible();
+  await expect(page.getByText("木材 × 3")).toBeVisible();
+  await tree.click();
+  await answer(page, true);
+  await expect(tree).toHaveCount(0);
+  await expect(page.getByText("木材 × 4")).toBeVisible();
+  await (await reachable(page, "open")).click();
+  await expect(page.getByText("木材 × 3")).toBeVisible();
+
+  // 每一拍一個 timer，一拍一拍推讓 React 排下一拍
+  const result = page.locator("[data-quest-result]");
+  const map = page.getByRole("group", { name: "地圖" });
+  for (let i = 0; i < 60 && (await map.isVisible()); i++) await page.clock.fastForward(3000);
+  // 先播出事的運鏡，播完才顯示結果
+  await expect(map).toBeHidden();
+  await page.clock.fastForward(3000);
+  await expect(result).toHaveCount(0);
+  await page.clock.fastForward(3000);
+  await expect(result).toHaveText("闖關失敗");
+
+  await page.getByRole("button", { name: "再玩一次" }).click();
+  await expect(result).toHaveCount(0);
+  // 新的一局也先停在準備畫面，按開始才動
+  await page.clock.fastForward(5000);
+  await expect(page.getByText("木材 × 3")).toBeHidden();
+  await page.getByRole("button", { name: "開始", exact: true }).click();
+  await expect(page.getByText("木材 × 3")).toBeVisible();
+});
+
+test("簡單模式不顯示木材", async ({ page }) => {
+  await page.clock.install();
+  await setup(page);
+  await start(page);
+  await page.getByRole("button", { name: "開始", exact: true }).click();
+  await expect(page.getByText(/距離車站 \d+ 格/)).toBeVisible();
+  await expect(page.getByText(/木材/)).toHaveCount(0);
+});
