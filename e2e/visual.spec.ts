@@ -1,9 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
+import { SETUP_PAGES, openSetup } from "./open-setup";
+import { withoutWebGL } from "./without-webgl";
 
 import { hubs, pages } from "../app/pages.config";
 
 /**
- * 靜態頁的視覺回歸：首頁、兩個分類頁，以及每個單元的介紹頁與設定頁。
+ * 靜態頁的視覺回歸：首頁、兩個分類頁，以及每個單元的介紹頁與設定頁（城堡戰、鋪軌大作戰只有設定頁）。
  *
  * 只收純 DOM/CSS 的畫面。遊戲本體（轉盤、扭蛋機、一番賞、大富翁）由 canvas 與
  * requestAnimationFrame 驅動，`animations: "disabled"` 關不掉，截圖不可能穩定，
@@ -36,8 +38,9 @@ const UNITS: Record<string, { start: string; setup: boolean }> = {
   "quiz-territory": { start: "開始使用", setup: true },
   "quiz-morris": { start: "開始使用", setup: true },
   "quiz-quest": { start: "開始使用", setup: true },
-  "quiz-cannon": { start: "開始使用", setup: true },
-  "rail-rush": { start: "開始使用", setup: true },
+  // 設定頁就是單元頁，沒有介紹頁；拿掉 WebGL 拍整頁
+  "quiz-cannon": { start: "開始比賽", setup: true },
+  "rail-rush": { start: "開始遊戲", setup: true },
   "ultimate-password": { start: "開始使用", setup: true },
   ladder: { start: "開始使用", setup: true },
   dice: { start: "開始使用", setup: true },
@@ -77,6 +80,7 @@ test.describe("靜態頁視覺回歸", () => {
 
   for (const path of ["/", ...hubPaths]) {
     test(`卡牆 ${path}`, async ({ page }) => {
+      if (path === "/") await withoutWebGL(page);
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await settle(page);
@@ -87,6 +91,16 @@ test.describe("靜態頁視覺回歸", () => {
   }
 
   for (const [key, unit] of Object.entries(UNITS)) {
+    if (SETUP_PAGES.includes(pages[key].path)) {
+      test(`${key} 設定頁`, async ({ page }) => {
+        await openSetup(page, pages[key].path);
+        await expect(page.getByRole("button", { name: unit.start, exact: true })).toBeVisible();
+        await settle(page);
+        await expect(page).toHaveScreenshot(`setup-${key}.png`);
+      });
+      continue;
+    }
+
     test(`${key} 介紹頁`, async ({ page }) => {
       await page.goto(pages[key].path);
       await expect(page.getByRole("button", { name: unit.start, exact: true })).toBeVisible();

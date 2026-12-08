@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
 const title = "QA共用題庫";
 
 async function openBank(page: import("@playwright/test").Page, path: string) {
-  await page.goto(path, { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: /^開始(使用|遊戲)$/ }).click();
+  await openSetup(page, path, /^開始(使用|遊戲)$/);
   await expect(page.getByRole("radiogroup", { name: "題庫", exact: true })).toBeVisible();
 }
 

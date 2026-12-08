@@ -18,10 +18,11 @@ import {
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { CannonStage } from "@/components/cannon/CannonStage";
 import { SetupPanel } from "@/components/cannon/SetupPanel";
-import { useCannonGame } from "@/components/cannon/useCannonGame";
+import { useCannonGame, type Round } from "@/components/cannon/useCannonGame";
 import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
 import { GAME_STAGE_ID, PageTemplate } from "@/components/templates/PageTemplate";
 import { useSound } from "@/lib/hooks/useSound";
+import type { Shot } from "@/lib/cannon/game";
 import { useCannonStore } from "@/lib/cannon/store";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
@@ -36,15 +37,9 @@ export default function CannonPage() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
-  const [entered, setEntered] = useState(false);
-  const [setupOpen, setSetupOpen] = useState(false);
-  const [confirmSettings, setConfirmSettings] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(true);
   const [confirmEnd, setConfirmEnd] = useState(false);
-
-  // 老師在設定時就先抓 3D 場景（three.js 與城堡），按開始時不用再等下載
-  useEffect(() => {
-    if (setupOpen) void import("@/components/cannon/CannonScene");
-  }, [setupOpen]);
 
   const { bankId, cap, durability, names, sound, setSound } = useCannonStore();
   const saved = useSelectedBank(bankId);
@@ -58,21 +53,46 @@ export default function CannonPage() {
     setSetupOpen(true);
   });
 
-  // 每次 render 都 filter 會變成新陣列，遊戲會當成換了題庫而重開
-  const active = useMemo(() => (saved ? activeQuestions(saved) : DEFAULT_QUESTIONS), [saved]);
-  const game = useCannonGame(active, cap, { durability });
-  useGameSounds(game.state, sound);
+  // 設定卡上現在的題庫與規則；round 是這一局開始時的那一份
+  const draft = useMemo<Round>(
+    () => ({ bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap, durability }),
+    [bankId, saved, cap, durability],
+  );
+  const [round, setRound] = useState(draft);
+  // 比內容：改了又改回來就不用重開。隊名、注音、音效不在裡面，隨時改都能接著玩
+  const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
+  const game = useCannonGame(round, setupOpen);
+  const landSound = useGameSounds(game.state, sound);
 
   const begin = () => {
-    game.restart();
+    setRound({ ...draft });
     setSetupOpen(false);
-    setEntered(true);
+    setStarted(true);
   };
-  const inProgress = game.state.phase === "countdown" || game.state.phase === "quiz";
-  const openSettings = () => {
-    if (inProgress) setConfirmSettings(true);
-    else setSetupOpen(true);
+  /** 回到剛才那一局；題庫與規則改回這一局用的 */
+  const resume = () => {
+    useCannonStore.setState({ bankId: round.bankId, cap: round.cap, durability: round.durability });
+    setSetupOpen(false);
   };
+  const over = game.state.phase === "over";
+  const panel = !started || over ? (
+    <SetupPanel
+      playing={started}
+      startLabel="開始比賽"
+      onStart={begin}
+      cancel={over ? { label: "回到結果", onClick: resume } : undefined}
+    />
+  ) : changed ? (
+    <SetupPanel
+      playing
+      startLabel="重新開始"
+      onStart={begin}
+      cancel={{ label: "不改了，繼續", onClick: resume }}
+      note="改了題庫或規則，要重新開始"
+    />
+  ) : (
+    <SetupPanel playing startLabel="繼續比賽" onStart={resume} note="比賽暫停中" />
+  );
 
   const actions = (
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>
@@ -97,7 +117,7 @@ export default function CannonPage() {
           </button>
         </span>
       </Tip>
-      <SettingsButton onClick={openSettings} />
+      <SettingsButton onClick={() => setSetupOpen(true)} />
       <SoundToggleButton on={sound} onToggle={setSound} />
       <Tip label="全螢幕">
         <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
@@ -110,27 +130,19 @@ export default function CannonPage() {
       <PageTemplate
         page={pageInfo}
         actions={actions}
-        landing={{
-          startLabel: "開始使用",
-          onStart: () => setSetupOpen(true),
-          entered,
-        }}
+        setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
       >
         {hydrated && (
           <CannonStage
             game={game}
+            started={started}
             names={names}
             sound={sound}
+            onLanded={landSound}
             onSettings={() => setSetupOpen(true)}
           />
         )}
       </PageTemplate>
-
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <SetupPanel onStart={begin} />
-        </DialogContent>
-      </Dialog>
 
       <ConfirmDialog
         open={confirmEnd}
@@ -142,19 +154,6 @@ export default function CannonPage() {
         onConfirm={() => {
           setConfirmEnd(false);
           game.end();
-        }}
-      />
-
-      <ConfirmDialog
-        open={confirmSettings}
-        onOpenChange={setConfirmSettings}
-        title="離開這一局？"
-        description="城堡會恢復原狀，回到設定後要重新開始。"
-        cancel="繼續比"
-        confirm="回到設定"
-        onConfirm={() => {
-          setConfirmSettings(false);
-          setSetupOpen(true);
         }}
       />
     </>
@@ -198,7 +197,8 @@ function useGameSounds(
   state: ReturnType<typeof useCannonGame>["state"],
   enabled: boolean,
 ) {
-  const { playCorrectSound, playWrongSound, playBonusSound, playSubtractSound, playCountdownTick, playGoSound } = useSound();
+  const { playCorrectSound, playWrongSound, playCannonSound, playPowerCast, playPowerBoom, stopPowerCast, playCountdownTick, playGoSound } =
+    useSound();
   const previousCountdown = useRef<number | null>(null);
   const redFeedback = state.lanes.red.feedback;
   const blueFeedback = state.lanes.blue.feedback;
@@ -228,12 +228,23 @@ function useGameSounds(
     previousFeedback.current = { red: redFeedback, blue: blueFeedback };
   }, [enabled, redFeedback, blueFeedback, playCorrectSound, playWrongSound]);
 
-  // 開砲：強化彈另外一聲；重開時砲彈數歸零不響
+  // 沒有 3D 時場景每次都把全部砲彈重報一遍，記住打到過的才不會重播
+  const landed = useRef(new WeakSet<Shot>());
+  // 開砲：強化彈另外一聲；重開時砲彈數歸零不響，還沒命中的強化彈也收掉
   useEffect(() => {
     const more = shots > previousShots.current;
+    const fewer = shots < previousShots.current;
     previousShots.current = shots;
-    if (!enabled || !more) return;
-    if (lastShot?.strong) playBonusSound();
-    else playSubtractSound();
-  }, [enabled, shots, lastShot, playBonusSound, playSubtractSound]);
+    if (!enabled || fewer) stopPowerCast();
+    // 減少動態或沒有 3D 時，強化彈在這之前就回報命中了，只播爆炸
+    if (!enabled || !more || !lastShot) return;
+    if (!lastShot.power) playCannonSound();
+    else if (!landed.current.has(lastShot)) playPowerCast(lastShot.power);
+  }, [enabled, shots, lastShot, playCannonSound, playPowerCast, stopPowerCast]);
+
+  return (shot: Shot) => {
+    if (landed.current.has(shot)) return;
+    landed.current.add(shot);
+    if (enabled && shot.power) playPowerBoom();
+  };
 }

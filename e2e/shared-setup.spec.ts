@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
 const units = [
   { path: "/monopoly", start: "開始遊戲" },
@@ -11,17 +12,16 @@ const units = [
   { path: "/quiz/territory", start: "開始使用" },
   { path: "/quiz/morris", start: "開始使用" },
   { path: "/quiz/quest", start: "開始使用" },
-  { path: "/quiz/cannon", start: "開始使用" },
+  { path: "/quiz/cannon" },
   { path: "/ultimate-password", start: "開始使用" },
-  { path: "/rail-rush", start: "開始使用" },
+  { path: "/rail-rush" },
 ] as const;
 
 for (const unit of units) {
   test(`${unit.path} 的完整分享連結在新瀏覽器打開設定`, async ({ page, browser }) => {
     // 短連結由 API 測試保護；這裡只驗證完整連結與新瀏覽器的設定載入。
     await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
-    await page.goto(unit.path, { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: unit.start, exact: true }).click();
+    await openSetup(page, unit.path, "start" in unit ? unit.start : undefined);
     if ("names" in unit) {
       await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華");
     }

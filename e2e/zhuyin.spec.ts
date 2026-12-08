@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { SETUP_PAGES, openSetup } from "./open-setup";
 import { pages } from "../app/pages.config";
 
 // 認識新臺幣與噪音計沒有遊戲設定面板。
@@ -11,15 +12,15 @@ for (const [key, unit] of units) {
   const offered = WITH_QUESTIONS.includes(key);
   test(`${key} 設定${offered ? "提供" : "不提供"}注音選項`, async ({ page }) => {
     test.setTimeout(120_000);
-    await page.goto(unit.path);
-    await page.getByRole("button", { name: /^開始(使用|練習|遊戲)$/ }).click();
+    await openSetup(page, unit.path, /^開始(使用|練習|遊戲)$/);
     const toggle = page.getByRole("dialog").getByRole("switch", { name: "顯示注音", exact: true });
     await expect(page.getByRole("dialog")).toBeVisible();
     // 出題遊戲的注音放在最後一步「輔助」；其他單元每一站都檢查
     const next = page.getByRole("dialog").getByRole("button", { name: "下一步", exact: true });
     if (QUIZ.includes(key)) {
       await expect(toggle).toHaveCount(0);
-      while (await next.isVisible()) await next.click();
+      if (SETUP_PAGES.includes(unit.path)) await page.getByRole("button", { name: "輔助", exact: true }).click();
+      else while (await next.isVisible()) await next.click();
     }
     if (offered) {
       await expect(toggle).not.toBeChecked();

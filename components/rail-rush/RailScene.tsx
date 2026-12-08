@@ -1,27 +1,32 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { Insets } from "@/lib/hooks/useInsets";
 import type { Game } from "@/lib/rail-rush/game";
 import { createRailEngine } from "./engine";
 import type { Scene } from "./view";
 
 export default function RailScene({
   game,
-  round,
   stepMs,
   scene,
   play,
+  insets,
 }: {
   game: Game;
-  round: number;
   stepMs: number;
   scene: Scene;
   /** 地圖按鈕格，3D 的棋盤要跟它重合 */
   play: React.RefObject<HTMLDivElement | null>;
+  /** 設定頁的巡禮要避開的四邊 */
+  insets: Insets;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<ReturnType<typeof createRailEngine> | null>(null);
-  const drawn = useRef<number | null>(null);
+  const drawn = useRef<Game["goal"] | null>(null);
+  const inset = useRef(insets);
+  inset.current = insets;
+  const refit = useRef(() => {});
 
   useEffect(() => {
     const element = canvas.current;
@@ -39,14 +44,16 @@ export default function RailScene({
     drawn.current = null;
     const fit = () => {
       const map = play.current;
-      if (!map) return;
+      const area = map?.offsetParent as HTMLElement | null | undefined;
+      if (!map || !area) return; // 手機的設定頁整塊藏著，按開始露出來時會再量一次
       // offset 系列不受全螢幕縮放影響
       instance.resize(element.clientWidth, element.clientHeight, {
-        left: map.offsetLeft + (map.offsetParent as HTMLElement).offsetLeft,
-        top: map.offsetTop + (map.offsetParent as HTMLElement).offsetTop,
+        left: map.offsetLeft + area.offsetLeft,
+        top: map.offsetTop + area.offsetTop,
         width: map.offsetWidth,
-      });
+      }, inset.current);
     };
+    refit.current = fit;
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(element);
@@ -58,10 +65,13 @@ export default function RailScene({
     };
   }, [play]);
 
-  useEffect(() => {
-    engine.current?.sync(game, { stepMs, fresh: drawn.current !== round, scene });
-    drawn.current = round;
-  }, [game, round, stepMs, scene]);
+  useEffect(() => refit.current(), [insets]);
 
-  return <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />;
+  useEffect(() => {
+    // 同一張地圖的 goal 一直是同一個物件；從設定頁按開始沿用原本的地圖，不重蓋
+    engine.current?.sync(game, { stepMs, fresh: drawn.current !== game.goal, scene });
+    drawn.current = game.goal;
+  }, [game, stepMs, scene]);
+
+  return <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full animate-in fade-in-0 duration-700" />;
 }

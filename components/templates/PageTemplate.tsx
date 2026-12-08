@@ -9,7 +9,10 @@ import {
 } from "@/lib/jsonld";
 import { UnitHero } from "@/components/organisms/UnitHero";
 import { UnitSeoSection } from "@/components/organisms/UnitSeoSection";
+import { UnitHelp } from "@/components/organisms/UnitHelp";
+import { cn } from "@/lib/utils";
 import { useState } from "react";
+import { SetupStage, type SetupStageProps } from "./SetupStage";
 import { PageTitleBar } from "../molecules/PageTitleBar";
 
 /** 全螢幕的目標元素；樣式在 styles/globals.css 的 #game-stage:fullscreen */
@@ -20,6 +23,7 @@ export const PageTemplate = ({
   children,
   actions,
   landing,
+  setup,
 }: {
   page: PageWithKey;
   children: React.ReactNode;
@@ -31,6 +35,8 @@ export const PageTemplate = ({
     /** 要先開設定再進內容時由頁面控制；不給就是按下開始鈕立刻進 */
     entered?: boolean;
   };
+  /** 設定頁就是遊戲本身：場景鋪滿螢幕，左邊標題、右邊設定卡，按開始後卡片退場。說明與 FAQ 收進頂列的「?」 */
+  setup?: SetupStageProps;
 }) => {
   const [enteredState, setEntered] = useState(!landing);
   const entered = landing?.entered ?? enteredState;
@@ -64,8 +70,32 @@ export const PageTemplate = ({
       <PageTitleBar
         trail={trail}
         siblings={siblings}
-        actions={entered ? actions : undefined}
+        card={!!setup}
+        compact={setup?.started}
+        actions={
+          setup ? (
+            <>
+              <UnitHelp pageKey={key} page={page} />
+              {/* 設定開著時遊戲停住，遊戲的操作鈕也先不能按；只收起來不卸載，全螢幕的離開鈕才留得住 */}
+              {setup.started && (
+                <div
+                  inert={setup.open}
+                  className={cn("animate-in fade-in-0 flex items-center gap-0.5 transition-opacity duration-hover", setup.open && "opacity-40")}
+                >
+                  {actions}
+                </div>
+              )}
+            </>
+          ) : entered ? (
+            actions
+          ) : undefined
+        }
       />
+      {setup && (
+        <SetupStage page={page} {...setup}>
+          {children}
+        </SetupStage>
+      )}
       {!entered && landing && (
         <div className="px-4 pb-20 md:px-8">
           <UnitHero
@@ -82,7 +112,7 @@ export const PageTemplate = ({
         </div>
       )}
       {/* 扣掉 PageTitleBar 的 h-16，短頁面才不會多出一截捲動 */}
-      {entered && (
+      {entered && !setup && (
         <main
           className="flex min-h-[calc(100svh-4rem)] flex-col items-center p-4 md:p-8"
           style={{ justifyContent: "safe center" }}

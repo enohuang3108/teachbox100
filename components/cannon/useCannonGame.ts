@@ -10,7 +10,6 @@ import {
   tickCooldown,
   tickCountdown,
   type GameState,
-  type Rules,
   type Side,
 } from "@/lib/cannon/game";
 import { defaultRng } from "@/lib/monopoly/rng";
@@ -24,11 +23,19 @@ export interface CannonGame {
   end: () => void;
 }
 
-export function useCannonGame(bank: Question[], cap: Difficulty, rules: Rules): CannonGame {
-  const { durability } = rules;
+/** 一局開始那一刻的題庫與規則；遊戲中改設定不會動到它，重新開始才換一份 */
+export interface Round {
+  bankId: string | null;
+  bank: Question[];
+  cap: Difficulty;
+  durability: number;
+}
+
+/** round 換一份就開新的一局；paused 時倒數與冷卻都停住 */
+export function useCannonGame(round: Round, paused: boolean): CannonGame {
   const makeGame = useCallback(
-    () => createGame(bank, cap, { durability }, defaultRng),
-    [bank, cap, durability],
+    () => createGame(round.bank, round.cap, { durability: round.durability }, defaultRng),
+    [round],
   );
   const [state, setState] = useState<GameState>(makeGame);
 
@@ -36,20 +43,20 @@ export function useCannonGame(bank: Question[], cap: Difficulty, rules: Rules): 
   useEffect(restart, [restart]);
 
   useEffect(() => {
-    if (state.phase !== "countdown") return;
+    if (paused || state.phase !== "countdown") return;
     const timeout = window.setTimeout(() => setState(tickCountdown), 1000);
     return () => window.clearTimeout(timeout);
-  }, [state.phase, state.countdown]);
+  }, [paused, state.phase, state.countdown]);
 
   const casting = state.casting?.seconds ?? 0;
   useEffect(() => {
-    if (state.phase !== "quiz" || casting <= 0) return;
+    if (paused || state.phase !== "quiz" || casting <= 0) return;
     const timeout = window.setTimeout(() => setState(tickCasting), 1000);
     return () => window.clearTimeout(timeout);
-  }, [state.phase, casting]);
+  }, [paused, state.phase, casting]);
 
-  useCooldown(state, "red", setState);
-  useCooldown(state, "blue", setState);
+  useCooldown(state, "red", paused, setState);
+  useCooldown(state, "blue", paused, setState);
 
   return useMemo(
     () => ({
@@ -67,12 +74,13 @@ export function useCannonGame(bank: Question[], cap: Difficulty, rules: Rules): 
 function useCooldown(
   state: GameState,
   side: Side,
+  paused: boolean,
   setState: (update: (current: GameState) => GameState) => void,
 ) {
   const cooldown = state.lanes[side].cooldown;
   useEffect(() => {
-    if (state.phase !== "quiz" || cooldown <= 0) return;
+    if (paused || state.phase !== "quiz" || cooldown <= 0) return;
     const timeout = window.setTimeout(() => setState((current) => tickCooldown(current, side)), 1000);
     return () => window.clearTimeout(timeout);
-  }, [state.phase, cooldown, side, setState]);
+  }, [paused, state.phase, cooldown, side, setState]);
 }

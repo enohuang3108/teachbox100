@@ -37,14 +37,20 @@ export function blend(a: Pose, b: Pose, k: number): Pose {
   };
 }
 
-export function aim(camera: THREE.PerspectiveCamera, fog: THREE.Fog, p: Pose, aspect: number) {
-  const distance = p.height / 2 / Math.tan((p.fov * RAD) / 2);
+export const distanceOf = (p: Pose) => p.height / 2 / Math.tan((p.fov * RAD) / 2);
+export function eyeOf(p: Pose) {
+  const distance = distanceOf(p);
   const flat = Math.cos(p.elevation) * distance;
-  camera.position.set(
+  return new THREE.Vector3(
     p.look.x + flat * Math.sin(p.azimuth),
     p.look.y + Math.sin(p.elevation) * distance,
     p.look.z + flat * Math.cos(p.azimuth),
   );
+}
+
+export function aim(camera: THREE.PerspectiveCamera, fog: THREE.Fog, p: Pose, aspect: number) {
+  const distance = distanceOf(p);
+  camera.position.copy(eyeOf(p));
   camera.lookAt(p.look);
   camera.fov = p.fov;
   camera.aspect = aspect;

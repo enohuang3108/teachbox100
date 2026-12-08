@@ -1,4 +1,5 @@
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
+import { cn } from "@/lib/utils";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { UnitSwitcher, type Sibling } from "./UnitSwitcher";
@@ -27,15 +28,28 @@ export const PageTitleBar = ({
   siblings,
   actions,
   asHeading = true,
+  card = false,
+  compact = false,
 }: {
   trail: Crumb[];
   siblings: Sibling[];
   actions?: React.ReactNode;
   /** 分類頁的 h1 是內文那個大標，這條列上就不要再出一個，否則一頁兩個 h1 */
   asHeading?: boolean;
+  /** 場景鋪滿螢幕的單元：頂列是浮在場景上的圓角卡片，不佔位 */
+  card?: boolean;
+  /** 遊戲中操作鈕多，手機收起「首頁」與回饋（logo 一樣回首頁） */
+  compact?: boolean;
 }) => (
   // 底色從紙色淡到透明：內容捲到下面時不會被一條硬邊切開
-  <header className="header-scrim sticky top-0 z-(--z-overlay) flex min-h-16 w-full items-center gap-3 px-3 pt-[env(safe-area-inset-top)] sm:px-5">
+  <header
+    className={cn(
+      "z-(--z-overlay) flex items-center gap-3 px-3",
+      card
+        ? "bg-card border-border fixed inset-x-3 top-[calc(env(safe-area-inset-top)+0.75rem)] min-h-14 rounded-2xl border"
+        : "header-scrim sticky top-0 min-h-16 w-full pt-[env(safe-area-inset-top)] sm:px-5",
+    )}
+  >
     <Link
       href="/"
       prefetch={true}
@@ -43,7 +57,7 @@ export const PageTitleBar = ({
       className="shrink-0 transition-transform duration-150 ease-out active:scale-[0.97]"
     >
       <Image
-        src="/icons/logo-transparent.webp"
+        src="/icons/logo-192.webp"
         alt="TeachBox100"
         width={36}
         height={36}
@@ -56,7 +70,7 @@ export const PageTitleBar = ({
         所以連結與文字都從 getBreadcrumbTrail 同一份資料來 */}
     <nav aria-label="麵包屑" className="min-w-0">
       <ol className="flex flex-wrap items-center gap-x-1.5 text-sm">
-        <li>
+        <li className={cn(compact && "max-sm:hidden")}>
           <Link
             href="/"
             className="text-ink-soft hover:text-ink rounded px-1 py-0.5 transition-colors duration-150"
@@ -66,7 +80,7 @@ export const PageTitleBar = ({
         </li>
         {trail.map((crumb, i) => (
           <li key={crumb.path} className="flex min-w-0 items-center gap-x-1.5">
-            <span aria-hidden className="text-stone select-none">
+            <span aria-hidden className={cn("text-stone select-none", compact && "max-sm:hidden")}>
               /
             </span>
             {i === trail.length - 1 ? (
@@ -104,7 +118,7 @@ export const PageTitleBar = ({
       {/* 跟旁邊那排圓鈕同一套 ghost 樣式，不用實心藥丸搶走麵包屑的注意力。
           手機只剩「回饋」：這條列上已經有 logo、麵包屑和最多四顆操作鈕 */}
       {/* display:contents，只是掛個記號讓大富翁全螢幕時收起來，不影響版面 */}
-      <span data-fs-hide className="contents">
+      <span data-fs-hide className={cn("contents", compact && "max-sm:hidden")}>
         <FeedbackButton
           label={FEEDBACK_LABEL}
           className="text-ink-soft hover:text-ink hover:bg-ink/[0.06] h-9 cursor-pointer rounded-full px-3 text-[13px] font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97]"

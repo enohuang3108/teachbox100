@@ -18,7 +18,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function WheelLike({ initial }: { initial: string }) {
+function WheelLike({ initial, tabs }: { initial: string; tabs?: boolean }) {
   const [text, setText] = useState(initial);
   const [remove, setRemove] = useState(false);
   const count = text.split("\n").filter((s) => s.trim()).length;
@@ -27,6 +27,7 @@ function WheelLike({ initial }: { initial: string }) {
       <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
         <StepSetup
           title="轉盤設定"
+          tabs={tabs}
           startLabel="開始"
           onStart={() => {}}
           blocker={count < 2 ? "至少要 2 個項目" : null}
@@ -74,3 +75,6 @@ export const 兩站: Story = { render: () => <WheelLike initial={"小明\n小華
 
 /** 名單不夠時，底列換成紅字原因、開始鈕停用 */
 export const 擋住開始: Story = { render: () => <WheelLike initial="小明" /> };
+
+/** 設定頁（PageTemplate 的 setup）用：步驟是上方分頁，開始鈕一直都在 */
+export const 上方分頁: Story = { render: () => <WheelLike initial={"小明\n小華\n小美"} tabs /> };

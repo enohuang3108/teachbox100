@@ -23,7 +23,20 @@ const LEVELS: { value: Level; label: string; hint: string }[] = [
   { value: "hard", label: "困難", hint: "鋪鐵軌要木材，砍樹才有" },
 ];
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: {
+  startLabel: string;
+  onStart: () => void;
+  cancel?: { label: string; onClick: () => void };
+  note?: string;
+  /** 遊戲中打開的，不給分享 */
+  playing: boolean;
+}) {
   const { level, bankId, cap, ordered, setLevel, selectBank, setCap, setOrdered } = useRailStore();
   const assist = useAssistStep();
   const saved = useSelectedBank(bankId);
@@ -42,9 +55,12 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
             ? "這份題庫沒有勾選可用的題目（只收選擇題與是非題）"
             : "這個難度上限抽不到題目，放寬一點"
       }
-      startLabel="開始遊戲"
+      tabs
+      startLabel={startLabel}
       onStart={onStart}
-      share={{
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : {
         unit: "rail-rush",
         setup: { level, bank: saved ? active : null, title: saved?.title, cap, ordered },
       }}

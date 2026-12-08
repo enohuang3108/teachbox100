@@ -6,6 +6,7 @@ import { Axe } from "lucide-react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { QuestResult } from "@/components/quest/QuestResult";
 import { COLS, MARGIN_X, MARGIN_Y, ROWS, STEP_MS, key, obstacleAt, placeableCells, type Cell } from "@/lib/rail-rush/game";
+import { useInsets } from "@/lib/hooks/useInsets";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { VIEW_ASPECT, cellRect, gridStyle } from "./view";
@@ -24,12 +25,15 @@ const CHIP = "rounded-full border-2 border-ink bg-card px-4 py-1 font-display te
 
 export function RailStage({
   rail,
+  started,
   onTap,
   sound,
   onSettings,
   quiz,
 }: {
   rail: RailGame;
+  /** 還在設定頁時只有場景與運鏡 */
+  started: boolean;
   onTap: (cell: Cell) => void;
   sound: boolean;
   onSettings: () => void;
@@ -40,22 +44,32 @@ export function RailStage({
   /** 運鏡中：收起標籤與格子，上下加電影黑邊 */
   const filming = scene !== "play";
   const map = useRef<HTMLDivElement>(null);
+  const [frame, insets] = useInsets();
   const placeable = new Set(placeableCells(game).map(key));
   const noWood = game.level === "hard" && game.wood === 0;
   const left = game.goal.x - game.path[game.path.length - 1].x + Math.abs(game.goal.y - game.path[game.path.length - 1].y);
 
   return (
-    // 鋪滿頂列以下整個畫面；全螢幕時舞台帶 transform，fixed 會失準，改吃整個視窗高
+    // 場景鋪滿整個螢幕，頂列浮在上面；手機排在頂列下面，設定頁時場景先藏著準備
     <div
       data-rail-board
-      className="fixed inset-x-0 top-16 bottom-0 overflow-clip [#game-stage:fullscreen_&]:relative [#game-stage:fullscreen_&]:top-0 [#game-stage:fullscreen_&]:h-dvh"
+      className={cn(
+        "relative h-[calc(100svh-5rem)] overflow-clip md:h-svh [#game-stage:fullscreen_&]:h-dvh",
+        !started && "max-md:hidden",
+      )}
     >
-      <RailScene game={game} round={round} stepMs={STEP_MS} scene={scene} play={map} />
-      <div aria-hidden className={cn(BAR, "top-0 h-[10%] origin-top", (!filming || ended) && "scale-y-0")} />
-      <div aria-hidden className={cn(BAR, "bottom-0 h-[10%] origin-bottom", (!filming || ended) && "scale-y-0")} />
+      <RailScene game={game} stepMs={STEP_MS} scene={scene} play={map} insets={insets} />
+      {/* 設定頁的鏡頭照這一塊取景：扣掉頂列、設定卡與標題 */}
+      <div
+        ref={frame}
+        aria-hidden
+        className={cn("pointer-events-none absolute inset-0", !started && "md:top-20 md:right-[calc(var(--setup-w)+0.75rem)] md:bottom-44")}
+      />
+      <div aria-hidden className={cn(BAR, "top-0 h-[10%] origin-top", (!filming || ended || !started) && "scale-y-0")} />
+      <div aria-hidden className={cn(BAR, "bottom-0 h-[10%] origin-bottom", (!filming || ended || !started) && "scale-y-0")} />
       <div
         className={cn(
-          "pointer-events-none absolute inset-x-0 top-2 z-10 flex flex-wrap items-center justify-center gap-2 px-2 transition-opacity duration-enter",
+          "pointer-events-none absolute inset-x-0 top-2 z-10 md:top-20 [#game-stage:fullscreen_&]:top-2 flex flex-wrap items-center justify-center gap-2 px-2 transition-opacity duration-enter",
           filming && "invisible opacity-0",
         )}
       >
@@ -73,14 +87,14 @@ export function RailStage({
       </div>
 
       {/* 上方讓給狀態標籤；地圖在剩下的空間裡維持比例置中 */}
-      <div className="@container-size absolute inset-x-0 top-14 bottom-0 grid place-items-center" inert={!!quiz}>
+      <div className="@container-size absolute inset-x-0 top-14 bottom-0 md:top-32 [#game-stage:fullscreen_&]:top-14 grid place-items-center" inert={!!quiz}>
         <div
           ref={map}
           className="@container relative"
           style={{ aspectRatio: VIEW_ASPECT, width: `min(100cqw, 100cqh * ${VIEW_ASPECT})` }}
         >
           {/* 鏡頭還在搖的時候格子對不上，倒數完才出現 */}
-          <div role="group" aria-label="地圖" className={cn("absolute", (filming || (round > 0 && countdown > 0)) && "invisible")} style={gridStyle}>
+          <div role="group" aria-label="地圖" className={cn("absolute", (filming || countdown > 0) && "invisible")} style={gridStyle}>
             {CELLS.map((cell) => {
               const obstacle = obstacleAt(game, cell);
               const open = placeable.has(key(cell));
@@ -117,7 +131,7 @@ export function RailStage({
       {quiz}
 
       <div className="@container pointer-events-none absolute inset-0 z-10">
-        {scene === "ready" && (
+        {started && scene === "ready" && (
           // 放在下面的黑邊裡，像字幕一樣不擋火車與車站
           <div className="pointer-events-auto absolute inset-x-0 bottom-0 flex min-h-[18%] flex-wrap items-center justify-center gap-x-[3cqw] gap-y-2 bg-ink px-4 py-3 text-center">
             <p className="font-display text-[clamp(1.1rem,2.2cqw,2.25rem)] font-extrabold text-paper">

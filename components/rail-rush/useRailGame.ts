@@ -1,35 +1,29 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { HOLD_MS, STEP_MS, arrive, createGame, tap, tick, type Cell, type Level, type TapEvent } from "@/lib/rail-rush/game";
+import { HOLD_MS, START_WOOD, STEP_MS, arrive, createGame, tap, tick, type Cell, type Level, type TapEvent } from "@/lib/rail-rush/game";
 import { ARRIVED_HOLD_MS, CRASH_MS, arriveMs, type Scene } from "./view";
 
 const COUNT = 3;
 
-/** 開始前的佔位地圖用固定亂數，伺服器與瀏覽器畫出來一樣 */
-const placeholder = () => {
-  let seed = 7;
-  return () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-};
-
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * 準備畫面（按開始）→ 倒數 3、2、1 → 火車停站（可以先清路鋪軌）→ 每 STEP_MS 走一格 → 進站或出事的運鏡 → 結果。
+ * 設定頁（round 0）按開始，或換地圖後在準備畫面按開始 → 倒數 3、2、1 → 火車停站（可以先清路鋪軌）→ 每 STEP_MS 走一格 → 進站或出事的運鏡 → 結果。
  * paused 時火車停住；運鏡已經分出勝負，不受影響。
  */
 export function useRailGame(level: Level, paused: boolean) {
   const [round, setRound] = useState(0);
-  const [game, setGame] = useState(() => createGame(level, placeholder()));
+  const [game, setGame] = useState(() => createGame(level));
   const [ready, setReady] = useState(false);
   const [ended, setEnded] = useState(false);
   const [countdown, setCountdown] = useState(COUNT);
   const [hold, setHold] = useState(HOLD_MS / 1000);
 
   const restart = useCallback(
-    (next: Level = level) => {
+    (next: Level = level, wait = true) => {
       setGame(createGame(next));
-      setReady(true);
+      setReady(wait);
       setEnded(false);
       setCountdown(COUNT);
       setHold(HOLD_MS / 1000);
@@ -38,7 +32,14 @@ export function useRailGame(level: Level, paused: boolean) {
     [level],
   );
 
-  // round 0 是開始前的佔位地圖，不跑時間
+  /** 設定卡按開始：第一局就用運鏡裡那張地圖，鏡頭直接接過去；之後是新地圖。都不再停準備畫面 */
+  const start = (next: Level) => {
+    if (round > 0) return restart(next, false);
+    setGame((current) => ({ ...current, level: next, wood: next === "hard" ? START_WOOD : 0 }));
+    setRound(1);
+  };
+
+  // round 0 是設定頁，不跑時間
   const running = round > 0 && !ready && !paused && !game.connected && game.status === "playing";
   useEffect(() => {
     if (!running) return;
@@ -54,7 +55,7 @@ export function useRailGame(level: Level, paused: boolean) {
   }, [running, countdown, hold, game.head, round]);
 
   const scene: Scene =
-    round === 0 ? "play" : ready ? "ready" : game.connected ? "arrive" : game.status === "lost" ? "crash" : "play";
+    round === 0 || ready ? "ready" : game.connected ? "arrive" : game.status === "lost" ? "crash" : "play";
   useEffect(() => {
     if (scene !== "arrive" && scene !== "crash") return;
     const id = window.setTimeout(
@@ -69,7 +70,7 @@ export function useRailGame(level: Level, paused: boolean) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene, round]);
 
-  const tappable = scene === "play" && round > 0 && countdown === 0;
+  const tappable = scene === "play" && countdown === 0;
   const press = (cell: Cell): TapEvent => {
     if (!tappable) return null;
     const result = tap(game, cell);
@@ -78,7 +79,7 @@ export function useRailGame(level: Level, paused: boolean) {
     return result.event;
   };
 
-  return { game, round, scene, ended, countdown, hold, tappable, press, restart, begin: () => setReady(false) };
+  return { game, round, scene, ended, countdown, hold, tappable, press, start, restart, begin: () => setReady(false) };
 }
 
 export type RailGame = ReturnType<typeof useRailGame>;

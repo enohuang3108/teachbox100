@@ -2166,6 +2166,4 @@ main:has(> #game-stage[data-unit="ichiban"]) {
 }
 #game-stage[data-unit="quiz-cannon"]:fullscreen [data-cannon-board] {
   height: 100dvh;
-  border: 0;
-  border-radius: 0;
 }

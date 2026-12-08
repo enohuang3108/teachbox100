@@ -2,36 +2,39 @@
 
 import { useEffect, useRef } from "react";
 import type { Shot, Side } from "@/lib/cannon/game";
+import type { Insets } from "@/lib/hooks/useInsets";
 import { createCannonEngine } from "./engine";
 
 type Engine = ReturnType<typeof createCannonEngine>;
 
 /**
  * 3D 場景只播放邏輯已經決定的砲彈：shots 多了就照順序發射，變少（重開一局）就把城堡恢復。
- * bottomInset 是下方題目框蓋住的高度（px），兩個視角畫在它上面那一塊。
+ * 畫面畫滿整塊，鏡頭照扣掉 insets 後的那塊框兩座島。
  */
 export default function CannonScene({
   shots,
   durability,
-  bottomInset,
+  insets,
   onCollapsed,
   onLanded,
   showcase,
 }: {
   shots: Shot[];
   durability: number;
-  bottomInset: number;
+  insets: Insets;
   onCollapsed: (side: Side) => void;
   /** 砲彈或強化彈真的打到城堡；沒有 3D 時開砲當下就算打到 */
   onLanded: (shot: Shot) => void;
-  /** 等兩隊準備時播展示運鏡，關掉就回到原本視角 */
-  showcase: boolean;
+  /** 設定頁巡禮（tour）、等兩隊準備時繞場（orbit）；null 回到遊戲視角 */
+  showcase: "orbit" | "tour" | null;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Engine | null>(null);
   const played = useRef(0);
-  const inset = useRef(bottomInset);
-  inset.current = bottomInset;
+  /** 場上的城堡是照多少耐久蓋的 */
+  const built = useRef(durability);
+  const inset = useRef(insets);
+  inset.current = insets;
   const collapsed = useRef(onCollapsed);
   collapsed.current = onCollapsed;
   const landed = useRef(onLanded);
@@ -54,6 +57,7 @@ export default function CannonScene({
     }
     engine.current = instance;
     played.current = 0;
+    built.current = durability;
     const fit = () => instance.resize(element.clientWidth, element.clientHeight, inset.current);
     fit();
     const observer = new ResizeObserver(fit);
@@ -69,8 +73,8 @@ export default function CannonScene({
 
   useEffect(() => {
     const element = canvas.current;
-    engine.current?.resize(element?.clientWidth ?? 0, element?.clientHeight ?? 0, bottomInset);
-  }, [bottomInset]);
+    if (element) engine.current?.resize(element.clientWidth, element.clientHeight, insets);
+  }, [insets]);
 
   useEffect(() => {
     const current = engine.current;
@@ -78,8 +82,10 @@ export default function CannonScene({
       shots.forEach((shot) => landed.current(shot));
       return;
     }
-    if (shots.length < played.current || (shots.length === 0 && played.current === 0)) {
+    // 城堡還完好、耐久也沒變就不重蓋：從設定頁按開始時，運鏡接著走不會跳回起點
+    if (shots.length < played.current || durability !== built.current) {
       current.reset(durability);
+      built.current = durability;
       played.current = 0;
     }
     for (const shot of shots.slice(played.current)) {
@@ -94,7 +100,7 @@ export default function CannonScene({
   }, [showcase, shots]);
 
   return (
-    <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
+    <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full animate-in fade-in-0 duration-700" />
   );
 }
 

@@ -28,6 +28,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 | 頁型 | 用什麼 | 實例 |
 |---|---|---|
 | 出題型教材 | `GamePageTemplate`（多站設定傳 `steps`，要分享傳 `share` 並接管 `setupOpen`） | 金錢六頁、時鐘 |
+| 有 3D 場景的遊戲 | `PageTemplate` 的 `setup`（見「設定頁就是單元頁」） | 城堡戰、鋪軌大作戰 |
 | 題庫型遊戲（老師匯入題目） | `PageTemplate` ＋ 自己的 `SetupPanel`（`StepSetup`） | 領地戰、終極密碼 |
 | 自訂操作的教材 | `PageTemplate` ＋ 自拼 `TooltipProvider` | 轉盤、扭蛋機、一番賞、翻牌、九九乘法、計時器、噪音計 |
 
@@ -60,6 +61,17 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 實例：計時器、噪音計。
 
 要先設定才能開始的頁，`landing.entered` 交給頁面控制：`onStart` 打開設定 Dialog，設定裡按開始才 `setEntered(true)`。Dialog 要放在 `PageTemplate` **外面** —— 介紹頁階段 children 不渲染。實例：轉盤（`app/draw/wheel/page.tsx`）。`GamePageTemplate` 內建同一套（設定只有一站「出題」，塞 `settings` 陣列），金錢五頁與時鐘不必自己組。大富翁走 `MonopolyGate`（在 layout 裡）組同一套。
+
+### 設定頁就是單元頁（setup）
+
+2026-12-08 定案，城堡戰與鋪軌大作戰已改，其他單元還是介紹頁。`PageTemplate` 傳 `setup={{ open, started, panel, onClose }}`（不傳 `landing`），照 `app/rail-rush/page.tsx` 組：
+
+- 場景一直都在，設定卡浮在右邊；按開始卡片退場、鏡頭接進遊戲。沒有介紹頁、不能捲；說明與 FAQ 由 `UnitHelp` 收進頂列「?」，文字仍在 SSR 的 HTML 裡。
+- 舞台高度自己給（桌機 `h-svh`、手機扣頂列 5rem），頂列浮在上面。設定頁的鏡頭避開設定卡與標題：用 `useInsets` 量一塊讓位的框，右邊讓 `--setup-w`。手機還沒開始時場景 `max-md:hidden`。
+- 面板用 `StepSetup` 的 `tabs`，開始鈕一直都在。
+- 一局開始時把題庫與規則存成 `round`，設定卡改的是 store。遊戲中打開設定就暫停：內容跟 `round` 一樣給「繼續」，不一樣給「重新開始」與「不改了，繼續」（把 store 改回 `round`）。輔助、隊名、音效不放進 `round`。
+- 運鏡一路等速、只變遠近與位置，不停頓也不切鏡頭；減少動態時停在全景。
+- 加進 `e2e/open-setup.ts` 的 `SETUP_PAGES`。
 
 ### 設定 → 開始
 

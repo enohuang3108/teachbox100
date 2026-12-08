@@ -12,6 +12,7 @@ import {
 } from "@/components/organisms/TeamQuestionCard";
 import { QuestResult } from "@/components/quest/QuestResult";
 import { heartsOf, optionsOf, STRONG_STREAK, type Power, type Shot, type Side } from "@/lib/cannon/game";
+import { useInsets } from "@/lib/hooks/useInsets";
 import { cn } from "@/lib/utils";
 import { Flame, Heart, Zap } from "lucide-react";
 import type { CannonGame } from "./useCannonGame";
@@ -21,39 +22,60 @@ const CannonScene = dynamic(() => import("./CannonScene"), { ssr: false });
 
 export function CannonStage({
   game,
+  started,
   names,
   sound,
+  onLanded,
   onSettings,
 }: {
   game: CannonGame;
+  /** 還在設定頁時只有場景與運鏡；按開始後題目框才升上來 */
+  started: boolean;
   names: [string, string];
   sound: boolean;
+  /** 砲彈或強化彈真的打到城堡 */
+  onLanded: (shot: Shot) => void;
   onSettings: () => void;
 }) {
   const { state } = game;
   const nameOf = (side: Side) => (side === "red" ? names[0] || "紅隊" : names[1] || "藍隊");
-  const [lanes, inset] = useLaneInset();
+  const [lanes, laneInset] = useLaneInset();
+  const [frame, insets] = useInsets();
   const collapse = useCollapse(game);
   const shown = useLandedDurability(game);
 
   return (
     <div
       data-cannon-board
-      // 場景鋪滿：寬度不受模板的 max-w-4xl 限制（globals.css），高度吃滿視窗扣掉頂列
-      className="@container relative flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-paper md:h-[calc(100svh-8rem)] md:min-h-[32rem]"
+      // 場景鋪滿整個螢幕，頂列浮在上面；手機的設定頁只有設定卡，場景先藏著準備
+      className={cn(
+        "@container relative flex w-full flex-col overflow-hidden md:h-svh md:min-h-[32rem]",
+        !started && "max-md:hidden",
+      )}
     >
       <section aria-label="兩隊的城堡" className="relative h-[28rem] shrink-0 md:absolute md:inset-0 md:h-auto">
         <CannonScene
           shots={state.shots}
           durability={state.rules.durability}
-          bottomInset={inset}
+          insets={insets}
           onCollapsed={collapse.done}
-          onLanded={shown.land}
-          showcase={state.phase === "ready"}
+          onLanded={(shot) => {
+            shown.land(shot);
+            onLanded(shot);
+          }}
+          showcase={!started ? "tour" : state.phase === "ready" ? "orbit" : null}
         />
-        {(state.phase === "ready" || (state.phase === "countdown" && state.countdown !== null)) && (
-          <div className="absolute inset-x-0 top-0 z-[2] grid place-items-center" style={{ bottom: inset }}>
-            {state.phase === "countdown" ? (
+        {/* 鏡頭照這一塊框兩座島：扣掉頂列，再扣掉設定卡與標題（設定頁）或題目框（遊戲中） */}
+        <div
+          ref={frame}
+          className={cn(
+            "absolute inset-0 z-[2] grid place-items-center md:top-20 [#game-stage:fullscreen_&]:top-0",
+            !started && "md:right-[calc(var(--setup-w)+0.75rem)] md:bottom-44",
+          )}
+          style={started ? { bottom: laneInset } : undefined}
+        >
+          {started &&
+            (state.phase === "countdown" && state.countdown !== null ? (
               <p
                 key={state.countdown}
                 aria-live="assertive"
@@ -61,18 +83,20 @@ export function CannonStage({
               >
                 {state.countdown}
               </p>
-            ) : (
-              <p className="rounded-3xl bg-paper/80 px-[3cqw] py-[1cqw] font-display text-[clamp(2.5rem,7cqw,7rem)] leading-none font-extrabold text-ink">
+            ) : state.phase === "ready" ? (
+              <p className="animate-in fade-in-0 fill-mode-both rounded-3xl bg-paper/80 px-[3cqw] py-[1cqw] font-display text-[clamp(2.5rem,7cqw,7rem)] leading-none font-extrabold text-ink delay-300 duration-300">
                 READY?
               </p>
-            )}
-          </div>
-        )}
+            ) : null)}
+        </div>
       </section>
 
       <div
         ref={lanes}
-        className="relative grid gap-3 p-3 md:absolute md:inset-x-0 md:bottom-0 md:h-[min(25cqw,44%)] md:grid-cols-2 md:gap-[1.4cqw] md:p-[1.4cqw]"
+        className={cn(
+          "relative grid gap-3 p-3 transition-[translate,opacity,visibility] delay-150 duration-(--duration-slow) ease-out md:absolute md:inset-x-0 md:bottom-0 md:h-[min(25cqw,44%)] md:grid-cols-2 md:gap-[1.4cqw] md:p-[1.4cqw]",
+          !started && "invisible translate-y-1/3 opacity-0 motion-reduce:translate-y-0",
+        )}
       >
         <QuestionLane side="red" name={nameOf("red")} game={game} durability={shown.red} />
         <QuestionLane side="blue" name={nameOf("blue")} game={game} durability={shown.blue} />

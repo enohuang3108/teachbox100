@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openSetup } from "./open-setup";
 import { DEFAULT_QUESTIONS } from "../lib/questions/default-questions";
 
 // 朗讀完才能作答，測試環境沒有聲音可等
@@ -23,22 +24,20 @@ async function answer(page: Page, correct: boolean) {
   await advance(page, 3000, (timeout) => expect(card).toHaveCount(0, { timeout }));
 }
 
+const tab = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
 const setup = async (page: Page) => {
-  await page.goto("/rail-rush");
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await openSetup(page, "/rail-rush");
+  await tab(page, "遊戲設定");
 };
-const start = async (page: Page) => {
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "開始遊戲" }).click();
-};
+const level = (page: Page, name: RegExp) => page.getByRole("radiogroup", { name: "遊戲難度" }).getByRole("radio", { name });
 
-/** 地圖比螢幕大，挑一個中心點真的點得到的格子 */
+/** 地圖比螢幕大，挑一個整格都在畫面內、中心點真的點得到的格子；只露一半的，Playwright 會改點露出來的部分，點到頂列 */
 async function reachable(page: Page, kind: "tree" | "open") {
   const label = await page.locator(`[data-cell="${kind}"]`).evaluateAll((cells) =>
     cells
       .find((cell) => {
         const box = cell.getBoundingClientRect();
+        if (box.x < 0 || box.y < 0 || box.right > innerWidth || box.bottom > innerHeight) return false;
         return cell.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
       })
       ?.getAttribute("aria-label"),
@@ -50,11 +49,11 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   test.slow(); // 3D 場景在 headless 沒有 GPU，一局跑到底要十幾秒，平行跑會超過 30 秒
   await page.clock.install();
   await setup(page);
-  await page.getByRole("radiogroup", { name: "遊戲難度" }).getByRole("radio", { name: /困難/ }).click();
-  await start(page);
+  await level(page, /困難/).click();
   // 時間停住、只由測試推進；不然 3D 畫得慢時，火車會自己先開走
   await page.clock.pauseAt(Date.now() + 60_000);
-  await page.getByRole("button", { name: "開始", exact: true }).click();
+  // 設定頁已經看過場景，按開始直接倒數，不再停準備畫面
+  await tab(page, "開始遊戲");
 
   // 倒數 3、2、1 之後才能點
   await expect(page.getByText("3", { exact: true })).toBeVisible();
@@ -92,7 +91,9 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   await expect(page.getByText("火車 8 秒後出發")).toBeVisible();
   await expect(page.getByText("木材 × 3")).toBeVisible();
   await tree.click();
+  const chop = page.waitForRequest(/\/sounds\/chop\.mp3/);
   await answer(page, true);
+  await chop;
   await expect(tree).toHaveCount(0);
   await expect(page.getByText("木材 × 4")).toBeVisible();
   await (await reachable(page, "open")).click();
@@ -111,18 +112,45 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
 
   await page.getByRole("button", { name: "再玩一次" }).click();
   await expect(result).toHaveCount(0);
-  // 新的一局也先停在準備畫面，按開始才動
+  // 再玩一次換新地圖，先停在準備畫面，按開始才動
   await page.clock.fastForward(5000);
   await expect(page.getByText("木材 × 3")).toBeHidden();
   await page.getByRole("button", { name: "開始", exact: true }).click();
   await expect(page.getByText("木材 × 3")).toBeVisible();
 });
 
-test("簡單模式不顯示木材", async ({ page }) => {
-  await page.clock.install();
+test("遊戲中改設定：只改輔助接著玩，改難度要重新開始，反悔就回到原本那一局；簡單模式不顯示木材", async ({ page }) => {
+  test.slow();
   await setup(page);
-  await start(page);
-  await page.getByRole("button", { name: "開始", exact: true }).click();
+  await level(page, /困難/).click();
+  await tab(page, "開始遊戲");
+  const hold = page.getByText(/火車 \d+ 秒後出發/);
+  await expect(hold).toBeVisible({ timeout: 10_000 });
+  const cells = () => page.locator("[data-cell]").evaluateAll((all) => all.map((cell) => cell.getAttribute("aria-label")).join());
+  const map = await cells();
+
+  // 設定開著火車停住
+  await tab(page, "設定");
+  const left = await hold.textContent();
+  await tab(page, "輔助");
+  await page.getByRole("switch", { name: "顯示注音" }).click();
+  await page.waitForTimeout(2000);
+  await expect(hold).toHaveText(left!);
+  await tab(page, "繼續遊戲");
+  expect(await cells()).toBe(map);
+
+  await tab(page, "設定");
+  await tab(page, "遊戲設定");
+  await level(page, /簡單/).click();
+  await tab(page, "不改了，繼續");
+  await expect(page.getByText("木材 × 3")).toBeVisible();
+  expect(await cells()).toBe(map);
+
+  await tab(page, "設定");
+  await tab(page, "遊戲設定");
+  await level(page, /簡單/).click();
+  await tab(page, "重新開始");
   await expect(page.getByText(/距離車站 \d+ 格/)).toBeVisible();
-  await expect(page.getByText(/木材/)).toHaveCount(0);
+  await expect(page.getByText(/木材 ×/)).toHaveCount(0);
+  expect(await cells()).not.toBe(map);
 });

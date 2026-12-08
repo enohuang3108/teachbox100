@@ -1,6 +1,8 @@
 import * as THREE from "three";
+import type { Insets } from "@/lib/hooks/useInsets";
 import { COLS, ROWS, goalStation, obstacleAt, startStation, key, type Cell, type Game } from "@/lib/rail-rush/game";
-import { aim, blend, clamp01, easeOut, mix, pose, smooth, type Pose } from "./shots";
+import { aim, blend, clamp01, easeOut, eyeOf, mix, pose, smooth, type Pose } from "./shots";
+import { OVERVIEW, createTour } from "./tour";
 import { AZIMUTH, CENTER_Z, ELEVATION, HALF_H, HALF_W, IMPACT_MS, arriveMs, type Scene } from "./view";
 
 const SKY = "#d3ecea";
@@ -46,7 +48,19 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
   camera.lookAt(0, 0, CENTER_Z);
   /** 運鏡用的透視鏡頭；遊戲中一律用上面的平行鏡頭，按鈕格才對得準 */
   const film = new THREE.PerspectiveCamera();
-  let aspect = 1;
+  let size = { width: 1, height: 1 };
+  const NONE: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
+  /** 設定頁裡頂列、設定卡與標題蓋住的四邊：巡禮照剩下那塊取景，按開始後隨著搖鏡慢慢還原 */
+  let inset = NONE;
+  let framed = NONE;
+  const frameIn = (around: Insets, k = 1) => {
+    framed = { top: around.top * k, right: around.right * k, bottom: around.bottom * k, left: around.left * k };
+    const width = Math.max(1, size.width - framed.left - framed.right), height = Math.max(1, size.height - framed.top - framed.bottom);
+    film.setViewOffset(width, height, -framed.left, -framed.top, size.width, size.height);
+    return width / height;
+  };
+  let tour: ReturnType<typeof createTour> | null = null;
+  let toured = 0;
 
   // ---------- 共用的幾何小工具 ----------
   const materials = new Map<string, THREE.MeshLambertMaterial>();
@@ -261,6 +275,7 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
   let last: Pose | null = null;
   /** 上一個場景結束時的鏡頭，從那裡接著搖過來 */
   let before: Pose | null = null;
+  let beforeInset = NONE;
   let cut = "";
   let goalCell: Cell = { x: 0, y: 0 };
   let run = { from: 0, ms: 1 };
@@ -339,6 +354,9 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
     }
     if (next.fresh || next.scene !== current) {
       before = next.fresh ? null : (last ?? playPose());
+      beforeInset = framed;
+      tour = null;
+      toured = 0;
       current = next.scene;
       sceneAt = performance.now();
       cut = "";
@@ -392,36 +410,8 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
     const over = t - (path.length - 0.5);
     return { position: over > 0 ? position.addScaledVector(heading, over) : position, heading };
   };
-  /** open：鏡頭前方多長的範圍不能有東西擋住（1 是一路到主角）；width：要淨空多寬 */
-  type Shot = { name: string; eye: THREE.Vector3; look: THREE.Vector3; fov: number; open?: number; width?: number };
-
-  /** 準備畫面：火車特寫 → 沿路飛到終點 → 車站，一直輪播到按開始 */
-  const READY = [5, 6.5, 5];
-  const readyShot = (seconds: number): Shot => {
-    let t = seconds % (READY[0] + READY[1] + READY[2]);
-    const engine = train[0].position;
-    const goal = at(goalCell);
-    if (t < READY[0]) {
-      const k = t / READY[0];
-      const angle = mix(0.25, 1.0, k);
-      return {
-        name: "train",
-        eye: engine.clone().add(v3(Math.cos(angle) * 3.5, mix(0.45, 1.15, k), Math.sin(angle) * 3.5)),
-        look: engine.clone().add(v3(-0.5, 0.75, 0)),
-        fov: 34,
-      };
-    }
-    t -= READY[0];
-    if (t < READY[1]) {
-      const k = smooth(t / READY[1]);
-      const look = engine.clone().lerp(goal, mix(0.12, 1, k)).setY(0.4);
-      return { name: "journey", eye: look.clone().add(v3(mix(-5.5, -4, k), mix(2.6, 3.2, k), mix(4.6, 5.2, k))), look, fov: 40, open: 0.45 };
-    }
-    const k = (t - READY[1]) / READY[2];
-    const house = goal.clone().add(v3(0.5, 0.75, -0.8));
-    const angle = mix(2.2, 1.25, k);
-    return { name: "station", eye: house.clone().add(v3(Math.cos(angle) * 4.6, mix(0.2, 0.9, k), Math.sin(angle) * 4.6)), look: house, fov: 34 };
-  };
+  /** width：鏡頭到主角之間要淨空多寬 */
+  type Shot = { name: string; eye: THREE.Vector3; look: THREE.Vector3; fov: number; width?: number };
 
   /** 進站：鏡頭在車頭前方的軌道上倒退著拍，最後切到月台盡頭等它開過來停下 */
   const arriveShot = (seconds: number): Shot => {
@@ -547,7 +537,7 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
         const dx = shot.look.x - shot.eye.x, dz = shot.look.z - shot.eye.z;
         const u = clamp01(((g.position.x - shot.eye.x) * dx + (g.position.z - shot.eye.z) * dz) / (dx * dx + dz * dz));
         const gap = Math.hypot(shot.eye.x + dx * u - g.position.x, shot.eye.z + dz * u - g.position.z);
-        if (u < (shot.open ?? 2) && gap < Math.max(1.1, 0.75 * (shot.width ?? 1)) * mix(1, 0.7, u) && mix(shot.eye.y, shot.look.y, u) < 2.4) show = 0;
+        if (gap < Math.max(1.1, 0.75 * (shot.width ?? 1)) * mix(1, 0.7, u) && mix(shot.eye.y, shot.look.y, u) < 2.4) show = 0;
       }
       if (shot && !instant) show = Math.min(show, g.userData.shown ?? 1); // 同一顆鏡頭裡收掉的不會又冒出來
       g.userData.shown = show;
@@ -561,6 +551,25 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
   const shoot = (now: number, dt: number): THREE.Camera => {
     const seconds = (now - sceneAt) / 1000;
     const craning = before && seconds < 2.6;
+    if (current === "ready") {
+      const aspect = frameIn(inset);
+      if (!tour) {
+        const route = (tour = createTour(train[0].position, at(goalCell), aspect));
+        obstacles.forEach((g) => {
+          g.visible = !route.blocks(g.position);
+          g.scale.setScalar(g.visible ? 1 : 0);
+        });
+        lightUp(v3(0, 0, 0), 18);
+      }
+      toured = reducedMotion ? OVERVIEW : tour.advance(toured, dt);
+      last = tour.at(toured);
+      cut = "ready";
+      fill.intensity = FILL;
+      fill.position.copy(eyeOf(last)).setY(eyeOf(last).y + 2);
+      fill.target.position.copy(last.look);
+      aim(film, fog, last, aspect);
+      return film;
+    }
     if (reducedMotion || (current === "play" && !craning)) {
       if (cut !== "play") {
         cut = "play";
@@ -572,21 +581,23 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
       fog.near = 1000;
       fog.far = 2000;
       last = null;
+      framed = NONE;
       return camera;
     }
     if (current === "play") {
-      clearView(null, dt, false);
       const k = smooth(seconds / 2.6);
+      if (k > 0.35) clearView(null, dt, false); // 鏡頭升高了才讓收掉的樹石長回來，不會擋在眼前
       fill.intensity = FILL * (1 - k);
       last = blend(before!, playPose(), k);
-      aim(film, fog, last, aspect);
+      aim(film, fog, last, frameIn(beforeInset, 1 - k));
       return film;
     }
-    const shot = current === "ready" ? readyShot(seconds) : current === "arrive" ? arriveShot(seconds) : crashShot(seconds);
+    const aspect = frameIn(NONE);
+    const shot = current === "arrive" ? arriveShot(seconds) : crashShot(seconds);
     const swoop = current === "arrive" && before && seconds < 2.4;
     clearView(shot, dt, cut !== shot.name && !swoop);
     cut = shot.name;
-    lightUp(shot.look.clone().setY(0), shot.name === "journey" ? 14 : 9);
+    lightUp(shot.look.clone().setY(0), 9);
     last = pose(shot.eye, shot.look, shot.fov, aspect);
     if (swoop) last = blend(before!, last, smooth(seconds / 2.4));
     // 手持感的微晃；撞擊那一刻大力震一下
@@ -643,6 +654,11 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
       dispose(d.o);
       return false;
     });
+    if (view === film) {
+      // 天空的淡色對齊地平線，遠處的霧才接得起來，不會有一條硬邊
+      const far = film.getWorldDirection(v3(0, 0, 0)).setY(0).normalize().multiplyScalar(1e4).add(film.position);
+      sky.offset.y = 0.375 - (far.project(film).y + 1) / 2;
+    }
     renderer.render(scene, view);
   };
   frame = requestAnimationFrame(loop);
@@ -650,7 +666,7 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
   return {
     sync,
     /** 畫布鋪滿整塊；play 是地圖按鈕格在畫布裡的位置，鏡頭讓棋盤剛好對上它 */
-    resize: (width: number, height: number, play: { left: number; top: number; width: number }) => {
+    resize: (width: number, height: number, play: { left: number; top: number; width: number }, covered: Insets) => {
       if (!width || !height || !play.width) return;
       const unit = (2 * HALF_W) / play.width;
       camera.left = -HALF_W - play.left * unit;
@@ -658,7 +674,9 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
       camera.top = HALF_H + play.top * unit;
       camera.bottom = camera.top - height * unit;
       camera.updateProjectionMatrix();
-      aspect = width / height;
+      size = { width, height };
+      inset = covered;
+      tour = null;
       renderer.setSize(width, height, false);
     },
     dispose: () => {

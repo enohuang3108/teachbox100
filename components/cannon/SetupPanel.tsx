@@ -26,7 +26,20 @@ import { Accessibility, Library, SlidersHorizontal } from "lucide-react";
 /** 要當場判對錯：只出選擇與是非 */
 const playableAll = (questions: Question[]) => playableOf(questions, "hard");
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: {
+  startLabel: string;
+  onStart: () => void;
+  cancel?: { label: string; onClick: () => void };
+  note?: string;
+  /** 遊戲中打開的，不給分享 */
+  playing: boolean;
+}) {
   const {
     bankId, cap, durability, names,
     selectBank, setCap, setDurability, setName,
@@ -135,9 +148,12 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
       zhuyinPosition="after"
       steps={steps}
       blocker={blocker}
-      startLabel="開始比賽"
+      tabs
+      startLabel={startLabel}
       onStart={onStart}
-      share={{
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : {
         unit: "quiz-cannon",
         setup: {
           bank: saved ? activeQuestions(saved) : null,

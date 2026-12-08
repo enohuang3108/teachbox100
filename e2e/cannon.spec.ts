@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
 // 扣血、強化彈、冷卻、勝負都在 lib/cannon/game.test.ts；這裡只測畫面有沒有接上
 const bank = (length: number) =>
@@ -15,11 +16,6 @@ const bank = (length: number) =>
 async function seed(page: Page, questions: number) {
   await page.addInitScript(
     ({ questions }) => {
-      // 不給 WebGL：CPU 畫 3D 會拖慢倒數、讓測試不穩；3D 演出歸實機檢查（docs/testing.md）
-      const getContext = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-        return type.startsWith("webgl") ? null : Reflect.apply(getContext, this, [type, ...rest]);
-      } as typeof getContext;
       localStorage.setItem(
         "question-banks",
         JSON.stringify({
@@ -37,26 +33,23 @@ async function seed(page: Page, questions: number) {
     },
     { questions: bank(questions) },
   );
-  await page.goto("/quiz/cannon", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
+  await openSetup(page, "/quiz/cannon");
 }
 
+const tab = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
 const pick = (page: Page, team: "紅隊" | "藍隊", choice: string) =>
   page.getByRole("button", { name: `${team}選 ${choice}`, exact: true }).click();
 
 test("題庫不足六題時不能開始", async ({ page }) => {
   await seed(page, 5);
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await expect(page.getByText("這份題庫只有 5 題選擇或是非題，至少要 6 題")).toBeVisible();
   await expect(page.getByRole("button", { name: "開始比賽", exact: true })).toBeDisabled();
 });
 
 test("選耐久、兩隊準備、作答扣愛心、結束看結果、再玩一次", async ({ page }) => {
   await seed(page, 12);
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await tab(page, "遊戲設定");
   await page.getByRole("radio", { name: "5", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
@@ -82,4 +75,36 @@ test("選耐久、兩隊準備、作答扣愛心、結束看結果、再玩一�
   await expect(page.locator('[data-quest-result="red"]')).toHaveText("紅隊 獲勝！");
   await page.getByRole("button", { name: "再玩一次", exact: true }).click();
   await expect(page.getByRole("img", { name: "藍隊城堡耐久 5 / 5" })).toBeVisible();
+});
+
+test("比賽中改設定：只改輔助接著玩，改規則要重新開始，反悔就回到原本那一局", async ({ page }) => {
+  await seed(page, 12);
+  await tab(page, "開始比賽");
+  await tab(page, "紅隊準備好了");
+  await tab(page, "藍隊準備好了");
+  await expect(page.getByRole("button", { name: "紅隊選 正確", exact: true })).toBeEnabled({ timeout: 10_000 });
+  await pick(page, "紅隊", "正確");
+  const blue = page.getByRole("img", { name: /^藍隊城堡耐久/ });
+  await expect(blue).toHaveAccessibleName("藍隊城堡耐久 7 / 8");
+
+  await tab(page, "設定");
+  await tab(page, "輔助");
+  await page.getByRole("switch", { name: "顯示注音" }).click();
+  await tab(page, "繼續比賽");
+  await expect(page.getByRole("dialog", { name: "城堡戰設定" })).toBeHidden();
+  await expect(blue).toHaveAccessibleName("藍隊城堡耐久 7 / 8");
+
+  await tab(page, "設定");
+  await tab(page, "遊戲設定");
+  await page.getByRole("radio", { name: "5", exact: true }).click();
+  await tab(page, "不改了，繼續");
+  await expect(blue).toHaveAccessibleName("藍隊城堡耐久 7 / 8");
+
+  await tab(page, "設定");
+  await tab(page, "遊戲設定");
+  await expect(page.getByRole("radio", { name: "8", exact: true })).toBeChecked();
+  await page.getByRole("radio", { name: "5", exact: true }).click();
+  await page.getByRole("dialog", { name: "城堡戰設定" }).getByRole("button", { name: "重新開始", exact: true }).click();
+  await expect(blue).toHaveAccessibleName("藍隊城堡耐久 5 / 5");
+  await expect(page.getByRole("button", { name: "紅隊準備好了", exact: true })).toBeVisible();
 });

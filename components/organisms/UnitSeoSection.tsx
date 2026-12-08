@@ -1,6 +1,7 @@
 import { pages, type Page } from "@/app/pages.config";
 import { CURRICULUM, pageSeo } from "@/lib/seo-content";
 import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
+import { cn } from "@/lib/utils";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 
@@ -14,18 +15,20 @@ export function UnitSeoSection({
   pageKey,
   page,
   withIntro = true,
+  className,
 }: {
   pageKey: string;
   page: Page;
   /** 大富翁把介紹搬進頁首 hero，這裡只留 FAQ 與其他教材 */
   withIntro?: boolean;
+  className?: string;
 }) {
   const seo = pageSeo[pageKey];
   if (!seo) return null;
   const others = Object.entries(pages).filter(([k]) => k !== pageKey);
 
   return (
-    <section className="border-ink/10 mx-auto mt-20 w-full max-w-4xl border-t pt-12">
+    <section className={cn("border-ink/10 mx-auto mt-20 w-full max-w-4xl border-t pt-12", className)}>
       {/* 用去背版封面直接站在紙上，不加底板也不加框 —— 有框就變成
           「又一張卡片」，插畫本身的剪影才是這裡想要的重點。
           多數單元用 warm 封面對應的 cutout 圖；已有透明 PNG 的單元直接指定它。 */}

@@ -1,6 +1,7 @@
 import { Howl } from "howler";
 import { useCallback, useEffect } from "react";
 import { createUISFX } from "uisfx";
+import type { Power } from "@/lib/cannon/game";
 import { useAudioStore } from "@/lib/monopoly/audio";
 
 // 答對／答錯改用 uisfx 合成音（minimal pack），不再抓 mp3。
@@ -16,9 +17,16 @@ const BASE_VOLUME = {
   dice: 0.6,
   money: 0.5,
   jail: 0.5,
+  chop: 1,
+  cannon: 0.8,
+  "meteor-fall": 0.8,
+  "lightning-charge": 0.8,
+  "meteor-boom": 0.9,
 } as const;
 
-// 只有大富翁用得到：第一次播才建立。模組層級 new Howl 會讓每個用 useSound 的頁面一載入就抓 mp3
+const CAST = { meteor: "meteor-fall", lightning: "lightning-charge" } as const satisfies Record<Power, string>;
+
+// 只有大富翁、鋪軌大作戰、城堡戰用得到：第一次播才建立。模組層級 new Howl 會讓每個用 useSound 的頁面一載入就抓 mp3
 const howls: Partial<Record<keyof typeof BASE_VOLUME, Howl>> = {};
 const howl = (name: keyof typeof BASE_VOLUME) =>
   (howls[name] ??= new Howl({ src: [url(name)], volume: BASE_VOLUME[name] }));
@@ -68,6 +76,44 @@ export const useSound = () => {
     jail.volume(BASE_VOLUME.jail * sfxVolume);
     jail.play();
   }, [sfxVolume]);
+
+  /** 鋪軌大作戰清掉樹或石頭 */
+  const playChopSound = useCallback(() => {
+    const chop = howl("chop");
+    chop.volume(BASE_VOLUME.chop * sfxVolume);
+    chop.play();
+  }, [sfxVolume]);
+
+  /** 城堡戰開砲；強化彈在後面才出現，順便先抓它的音檔 */
+  const playCannonSound = useCallback(() => {
+    Object.values(CAST).forEach(howl);
+    howl("meteor-boom");
+    const cannon = howl("cannon");
+    cannon.volume(BASE_VOLUME.cannon * sfxVolume);
+    cannon.play();
+  }, [sfxVolume]);
+
+  const stopPowerCast = useCallback(() => {
+    Object.values(CAST).forEach((name) => howls[name]?.stop());
+  }, []);
+
+  /** 強化彈命中前那段，長度對上 3D：火隕石墜落 3.2 秒、閃電魔法陣與蓄力 3 秒 */
+  const playPowerCast = useCallback(
+    (power: Power) => {
+      const cast = howl(CAST[power]);
+      cast.volume(BASE_VOLUME[CAST[power]] * sfxVolume);
+      cast.play();
+    },
+    [sfxVolume],
+  );
+
+  /** 強化彈打到城堡，火隕石和閃電同一聲；畫面快慢不一定，前一段沒播完就收掉 */
+  const playPowerBoom = useCallback(() => {
+    stopPowerCast();
+    const boom = howl("meteor-boom");
+    boom.volume(BASE_VOLUME["meteor-boom"] * sfxVolume);
+    boom.play();
+  }, [sfxVolume, stopPowerCast]);
 
   /** 轉盤轉動中的迴圈音，回傳 handle 讓呼叫端在結果出來時 stop() */
   const playSpinLoop = useCallback(
@@ -123,5 +169,10 @@ export const useSound = () => {
     playDiceSound,
     playMoneySound,
     playJailSound,
+    playChopSound,
+    playCannonSound,
+    playPowerCast,
+    playPowerBoom,
+    stopPowerCast,
   };
 };

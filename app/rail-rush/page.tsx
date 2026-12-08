@@ -6,7 +6,6 @@ import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { SettingsButton } from "@/components/atoms/SettingsButton";
 import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { Dialog, DialogContent } from "@/components/atoms/shadcn/dialog";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { QuizCard } from "@/components/rail-rush/QuizCard";
 import { RailStage } from "@/components/rail-rush/RailStage";
@@ -30,17 +29,11 @@ const pageInfo: PageWithKey = { ...pages["rail-rush"], key: "rail-rush" };
 export default function RailRushPage() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
-  const [entered, setEntered] = useState(false);
-  const [setupOpen, setSetupOpen] = useState(false);
-
-  // 老師在設定時就先抓 3D 場景，按開始時不用再等下載
-  useEffect(() => {
-    if (setupOpen) void import("@/components/rail-rush/RailScene");
-  }, [setupOpen]);
+  const [started, setStarted] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(true);
 
   const { level, bankId, cap, ordered, sound, setSound } = useRailStore();
   const saved = useSelectedBank(bankId);
-  const playable = useMemo(() => playableOf(saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap), [saved, cap]);
   const deck = useRef<QuestionDeck | null>(null);
   const [asked, setAsked] = useState<{ round: number; target: Obstacle; question: Question } | null>(null);
   useSharedSetup("rail-rush", (setup) => {
@@ -53,15 +46,25 @@ export default function RailRushPage() {
     setSetupOpen(true);
   });
 
+  // 設定卡上現在的題庫與規則；round 是這一局開始時的那一份
+  const draft = useMemo(
+    () => ({ level, bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap, ordered }),
+    [level, bankId, saved, cap, ordered],
+  );
+  const [round, setRound] = useState(draft);
+  // 比內容：改了又改回來就不用重開。朗讀、注音、音效不在裡面，隨時改都能接著玩
+  const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
+  const playable = useMemo(() => playableOf(round.bank, round.cap), [round]);
+
   // 打開設定或正在答題時火車停住，關掉接著開
-  const rail = useRailGame(level, setupOpen || asked !== null);
+  const rail = useRailGame(round.level, setupOpen || asked !== null);
   // 換了一局，上一局的題目就不算
   if (asked && asked.round !== rail.round) setAsked(null);
   const sounds = useSound();
   const { countdown, game, scene } = rail;
 
   useEffect(() => {
-    if (!sound || !entered) return;
+    if (!sound) return;
     if (scene === "play" && countdown > 0) sounds.playCountdownTick();
     // 只在倒數數字變的時候響
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -74,14 +77,14 @@ export default function RailRushPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
   useEffect(() => {
-    if (sound && entered && game.connected) sounds.playGoSound();
+    if (sound && game.connected) sounds.playGoSound();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [game.connected]);
 
   const press = (cell: Cell) => {
     const event = rail.press(cell);
     if (!sound || !event) return;
-    if (event === "clear") sounds.playSubtractSound();
+    if (event === "clear") sounds.playChopSound();
     else if (event === "rail") sounds.playAddSound();
     else sounds.playWrongSound();
   };
@@ -89,10 +92,43 @@ export default function RailRushPage() {
   const onTap = (cell: Cell) => {
     const target = rail.tappable ? obstacleAt(game, cell) : undefined;
     if (!target) return press(cell);
-    const drawn = drawFromDeck(playable, deck.current, Math.random, ordered);
+    const drawn = drawFromDeck(playable, deck.current, Math.random, round.ordered);
     deck.current = drawn.deck;
     if (drawn.item) setAsked({ round: rail.round, target, question: drawn.item });
   };
+
+  const begin = () => {
+    if (changed) deck.current = null;
+    setRound(draft);
+    rail.start(draft.level);
+    setSetupOpen(false);
+    setStarted(true);
+  };
+  /** 回到剛才那一局；題庫與規則改回這一局用的 */
+  const resume = () => {
+    useRailStore.setState({ level: round.level, bankId: round.bankId, cap: round.cap, ordered: round.ordered });
+    setSetupOpen(false);
+  };
+  const decided = scene === "arrive" || scene === "crash";
+  const panel =
+    !started || decided ? (
+      <SetupPanel
+        playing={started}
+        startLabel="開始遊戲"
+        onStart={begin}
+        cancel={decided ? { label: "回到結果", onClick: resume } : undefined}
+      />
+    ) : changed ? (
+      <SetupPanel
+        playing
+        startLabel="重新開始"
+        onStart={begin}
+        cancel={{ label: "不改了，繼續", onClick: resume }}
+        note="改了題庫或規則，要重新開始"
+      />
+    ) : (
+      <SetupPanel playing startLabel="繼續遊戲" onStart={resume} note="火車停著等" />
+    );
 
   const actions = (
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>
@@ -108,47 +144,34 @@ export default function RailRushPage() {
   );
 
   return (
-    <>
-      <PageTemplate
-        page={pageInfo}
-        actions={actions}
-        landing={{ startLabel: "開始使用", onStart: () => setSetupOpen(true), entered }}
-      >
-        {hydrated && (
-          <RailStage
-            rail={rail}
-            onTap={onTap}
-            sound={sound}
-            onSettings={() => setSetupOpen(true)}
-            quiz={
-              asked && (
-                <QuizCard
-                  kind={asked.target.kind}
-                  question={asked.question}
-                  sound={sound}
-                  covered={setupOpen}
-                  onDone={(correct) => {
-                    setAsked(null);
-                    if (correct) press(asked.target.cell);
-                  }}
-                />
-              )
-            }
-          />
-        )}
-      </PageTemplate>
-
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <SetupPanel
-            onStart={() => {
-              rail.restart(useRailStore.getState().level);
-              setSetupOpen(false);
-              setEntered(true);
-            }}
-          />
-        </DialogContent>
-      </Dialog>
-    </>
+    <PageTemplate
+      page={pageInfo}
+      actions={actions}
+      setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
+    >
+      {hydrated && (
+        <RailStage
+          rail={rail}
+          started={started}
+          onTap={onTap}
+          sound={sound}
+          onSettings={() => setSetupOpen(true)}
+          quiz={
+            asked && (
+              <QuizCard
+                kind={asked.target.kind}
+                question={asked.question}
+                sound={sound}
+                covered={setupOpen}
+                onDone={(correct) => {
+                  setAsked(null);
+                  if (correct) press(asked.target.cell);
+                }}
+              />
+            )
+          }
+        />
+      )}
+    </PageTemplate>
   );
 }
