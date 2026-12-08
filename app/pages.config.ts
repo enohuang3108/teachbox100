@@ -256,9 +256,9 @@ const pagesConfig = {
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/AfDs5AMD/f/8+gMDCQcHBvr6+gkKCvj39wT38fH75dz9Fhf8AAcMCQiusbQTEhFUU08CAAUC/QgPB+jsCAQC09XXkJOYycvOAgUGBAD///cKCwUHBf3f30VCPy0tK8fIy/Pv8AQCAQIHAgD4Bg4NGPj/+PAsLCwaFxYBAgIB9u/k////AQECAQD7AAAB9vf7AwMCCgoKoWc9uM2rM0wAAAAASUVORK5CYII=",
     title: "爬格子",
-    slogan: "石頭沿著溝槽滾下去，看停在哪",
+    slogan: "石頭沿著河道滾下去，看停在哪",
     intro:
-      "每個人一顆石頭，從石牆上面沿著溝槽滾下去，遇到橫的溝槽就轉彎，最後停在哪個結果就是誰的。可以寫好打掃工作、獎品或題目，也能直接幫全班分組，一次最多 30 人。",
+      "每個人一顆石頭，從山頂放下，沿著彎彎的河道滾到山腳，一起放下時還會互相碰撞，最後停在哪個結果就是誰的。可以寫好打掃工作、獎品或題目，也能直接幫全班分組，一次最多 30 人。",
   },
   dice: {
     path: "/draw/dice",
@@ -302,7 +302,7 @@ export const hubs: Record<string, Hub> = {
     title: "抽籤",
     slogan: "轉盤、扭蛋機、一番賞、爬格子、骰子，五種抽法",
     intro:
-      "點名、分組、抽題，老師幾乎天天都要隨機選人。這裡有五種抽法，差在誰來選、結果怎麼打開。轉盤最快，貼上名單按一下，幾秒就停，一節課要抽好幾次的時候用它。扭蛋機會把名單變成一整台扭蛋，請學生上來轉一下，掉出一顆，打開才知道是誰。一番賞是老師先設好獎項，學生挑一張票親手撕開，適合拿來發獎勵。爬格子讓每個人的石頭沿著溝槽滾下去，一次把全班對到工作或組別，分組最方便。骰子不用名單，擲一到六顆抽座號、決定順序，也能把六個面改成活動。轉盤、扭蛋機、爬格子的名單格式都一樣，一行一個，可以直接複製過去用。投影在電子白板上也看得清楚。",
+      "點名、分組、抽題，老師幾乎天天都要隨機選人。這裡有五種抽法，差在誰來選、結果怎麼打開。轉盤最快，貼上名單按一下，幾秒就停，一節課要抽好幾次的時候用它。扭蛋機會把名單變成一整台扭蛋，請學生上來轉一下，掉出一顆，打開才知道是誰。一番賞是老師先設好獎項，學生挑一張票親手撕開，適合拿來發獎勵。爬格子讓每個人的石頭沿著河道滾下去，一次把全班對到工作或組別，分組最方便。骰子不用名單，擲一到六顆抽座號、決定順序，也能把六個面改成活動。轉盤、扭蛋機、爬格子的名單格式都一樣，一行一個，可以直接複製過去用。投影在電子白板上也看得清楚。",
     imageSrc: "/images/covers/warm/draw.webp",
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/AfTm3fbqywsYOOrx7SAiIf34+LjJ3TosHQT8x5H8spL/YYuQtOwWBvkOKD2Eo9F8XDoC/w4hCigw2un+y8zGz9jcMiUbQzAPLyQLAfPv6AwOAdjZ5qumlfP8A11RWRoG+fsPGQIBpJGIVHm04AjT0+arqr3l6ens+AP97eUB+NPBwtv19RQZIwTo9fr/JiUkBQYFBf/1tjpQBBkOMrgAAAAASUVORK5CYII=",

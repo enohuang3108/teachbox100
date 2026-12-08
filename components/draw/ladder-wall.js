@@ -1,29 +1,30 @@
-// 爬格子的石牆：石塊之間留出直的、橫的溝槽，每個人一顆石頭，從牆頂沿著溝槽滾到底。
-// 誰走哪條路、走到幾成由呼叫端給（LadderBoard），這裡只演出來。
+// 爬格子的山壁：河道從山頂蜿蜒到山腳，每個人一顆石頭，放下去順著自己的河道滾到底。
+// 河道與石頭怎麼動在 lib/ladder/river.ts，這裡只把它畫出來。
 import * as THREE from "three";
 import { PATH_COLORS } from "@/lib/ladder/colors";
-import { buildLadder, trace } from "@/lib/ladder/game";
+import { buildLadder } from "@/lib/ladder/game";
+import { along, carve, createStones } from "@/lib/ladder/river";
 
-const MAX = 30, STONES = ["#c3bcd9", "#b5add0", "#d0cae2"];
-const COLORS = PATH_COLORS.map((c) => new THREE.Color(c));
-/** 溝槽那一塊的高度與離地；寬度跟著版面 */
-export const WALL = { high: 8, foot: 1.2, face: 0.75, wide: 18 };
+const MAX = 30, COLORS = PATH_COLORS.map((c) => new THREE.Color(c));
+/** 河道那一塊的高度與離地；寬度跟著版面 */
+export const WALL = { high: 8, foot: 1.2, face: 0.75, wide: 17 };
 /** 太寬就整面等比縮小，不會撞到旁邊的扭蛋機 */
 export const wallScale = (aspect) => Math.min(1, WALL.wide / (WALL.high * aspect));
 
-/** 前緣削掉一圈的石塊，寫進 out（非索引三角形） */
-function stone(out, x0, x1, y0, y1, z) {
-  const c = Math.min(0.08, (x1 - x0) / 4, (y1 - y0) / 4), f = z - c;
-  const quad = (a, b, d, e, n) => { for (const p of [a, b, d, a, d, e]) { out.p.push(...p); out.n.push(...n); } };
-  const A = [x0, y0], B = [x1, y0], C = [x1, y1], D = [x0, y1], a = [x0 + c, y0 + c], b = [x1 - c, y0 + c], d = [x1 - c, y1 - c], e = [x0 + c, y1 - c], k = Math.SQRT1_2;
-  quad([...a, z], [...b, z], [...d, z], [...e, z], [0, 0, 1]);
-  for (const [p, q, s, t, nx, ny] of [[A, B, b, a, 0, -1], [B, C, d, b, 1, 0], [C, D, e, d, 0, 1], [D, A, a, e, -1, 0]]) {
-    quad([...p, f], [...q, f], [...s, z], [...t, z], [nx * k, ny * k, k]);
-    quad([...p, 0], [...q, 0], [...q, f], [...p, f], [nx, ny, 0]);
-  }
-}
-const geometry = ({ p, n }) => new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(p, 3)).setAttribute("normal", new THREE.Float32BufferAttribute(n, 3));
+const BACK = -3, SIDE = 2.6;
+const ROCK = ["#b7aed0", "#c6bedb", "#a99fc6", "#d3cce4"].map((c) => new THREE.Color(c)), GRASS_RGB = new THREE.Color("#7cc6a3").toArray(), BANK_RGB = new THREE.Color("#857ba6").toArray();
+/** 岩色的交界取旁邊幾點平均，才不會一格一格的 */
+const SOFT = [[-1, -0.35], [-0.35, 1], [1, 0.35], [0.35, -1], [0, 0]];
 const random = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const hash = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+const ease = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+/** 大塊大塊的岩面：三角格子，每一片是平的；回傳凸出多少與第幾種岩色 */
+function facet(x, y) {
+  const u = x / 1.5 + Math.sin(y * 0.9) * 0.22, v = y / 1.15 + Math.sin(x * 0.8) * 0.2, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, up = a + b > 1;
+  const h = up ? hash(i + 1, j + 1) + (hash(i, j + 1) - hash(i + 1, j + 1)) * (1 - a) + (hash(i + 1, j) - hash(i + 1, j + 1)) * (1 - b) : hash(i, j) + (hash(i + 1, j) - hash(i, j)) * a + (hash(i, j + 1) - hash(i, j)) * b;
+  return { h, tone: Math.floor(hash(i * 2 + (up ? 1 : 0), j + 40) * ROCK.length) };
+}
 
 /** 一顆不規則的石頭 */
 function boulder() {
@@ -32,86 +33,147 @@ function boulder() {
   geo.computeVertexNormals(); return geo;
 }
 
+/** 不隨河道變的岩面：凸出多少、岩色、兩側怎麼收。洗格子時版面一樣就沿用，不用每次重算 */
+function terrain(saved, W, x0, tall, cols, rows, dx, dy) {
+  const key = [W, tall, cols, rows].join();
+  if (saved?.key === key) return saved;
+  const across = cols + 1, n = across * (rows + 1), total = n + across, make = (k) => new Float32Array(k);
+  const it = { key, h: make(n), x: make(n), edge: make(n), rock: make(n * 3), out: make(across), fringe: make(across), pos: make(total * 3), col: make(total * 3), normal: make(total * 3), geometry: new THREE.BufferGeometry() };
+  for (let i = 0; i <= cols; i++) { const x = x0 + i * dx; it.out[i] = Math.min(1, Math.max(0, Math.abs(x) - W / 2 - 0.15) / (SIDE - 0.15)); it.fringe[i] = 0.32 + 0.3 * hash(Math.floor(x * 1.7), 3) + 0.1 * Math.sin(x * 3); }
+  for (let j = 0, o = 0; j <= rows; j++) for (let i = 0; i <= cols; i++, o++) {
+    const x = x0 + i * dx, y = j * dy, out = it.out[i], { h } = facet(x, y); it.h[o] = h;
+    // 兩側往後收成山的斜面；山腳寬、山頂窄
+    it.edge[o] = Math.min(1, out * (0.75 + 0.5 * (y / tall)) + out * (h - 0.5) * 0.5);
+    it.x[o] = out > 0 ? Math.sign(x) * (W / 2 + 0.15 + out * (SIDE - 0.15) * (1.1 - 0.75 * (y / tall) + (h - 0.5) * 0.25)) : x;
+    for (const [sx, sy] of SOFT) { const c = ROCK[facet(x + sx * dx, y + sy * dy).tone]; it.rock[o * 3] += c.r / SOFT.length; it.rock[o * 3 + 1] += c.g / SOFT.length; it.rock[o * 3 + 2] += c.b / SOFT.length; }
+  }
+  const index = new Uint32Array(cols * (rows + 1) * 6);
+  for (let j = 0, k = 0; j <= rows; j++) for (let i = 0; i < cols; i++) { const a = j * across + i, c = a + across; index[k++] = a; index[k++] = a + 1; index[k++] = c + 1; index[k++] = a; index[k++] = c + 1; index[k++] = c; }
+  it.geometry.setIndex(new THREE.BufferAttribute(index, 1));
+  for (const [name, list] of [["position", it.pos], ["color", it.col], ["normal", it.normal]]) it.geometry.setAttribute(name, new THREE.BufferAttribute(list, 3));
+  return it;
+}
+
 export function ladderWall(K, g) {
   const { m, mesh, C } = K, root = new THREE.Group(); g.add(root);
-  const back = mesh(new THREE.BoxGeometry(1, 1, 1), m("#756d96", { top: "#9d95ba" }), root), foot = mesh(new THREE.BoxGeometry(1, 1, 1), m("#a79fc8", { top: "#d0cae2" }), root);
-  const faces = STONES.map((c) => mesh(new THREE.BufferGeometry(), m(c), root));
-  const tint = C.mat("#ffffff", { top: "#ffffff", right: "#cfc9dc", tint: 1 }), flat = C.mat("#ffffff", { top: "#ffffff", right: "#ffffff", tint: 1 });
-  const rocks = C.inst(boulder(), tint, MAX, root, true), trail = C.inst(new THREE.BoxGeometry(1, 1, 1), flat, MAX * 64, root, true);
-  rocks.frustumCulled = trail.frustumCulled = trail.castShadow = false;
-  const mm = new THREE.Matrix4(), at = new THREE.Vector3(), q = new THREE.Quaternion(), e = new THREE.Euler(), size = new THREE.Vector3(), color = new THREE.Color(), grey = new THREE.Color("#a59dc0");
-  let runs = [], key = "", groove = 0.4, r = 0.3, Z = WALL.face, demo = { n: 0, ladder: null };
+  const cliff = mesh(new THREE.BufferGeometry(), C.mat("#ece8f4", { top: "#ffffff", right: "#dcd6ea", tint: 1, vertex: 1 }), root);
+  const water = mesh(new THREE.PlaneGeometry(1, 1), m("#a9dcec", { top: "#a9dcec", right: "#a9dcec" }), root); water.castShadow = false;
+  const pool = mesh(new THREE.BufferGeometry(), m("#a79fc8", { top: "#d0cae2" }), root), pond = mesh(new THREE.BufferGeometry(), m("#a9dcec", { top: "#a9dcec" }), root); pond.castShadow = false;
+  const rocks = C.inst(boulder(), C.mat("#ffffff", { top: "#ffffff", right: "#cfc9dc", tint: 1 }), MAX, root, true); rocks.frustumCulled = false;
+  const trails = Array.from({ length: MAX }, () => { const o = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial()); o.frustumCulled = false; root.add(o); return o; });
+  const sides = [-1, 1].map((s) => { const o = new THREE.Group(); root.add(o); K.pine(o, 0, -0.4, 1.15); K.pine(o, s * 1.1, 0.7, 0.8); K.rock(o, -s * 0.9, 1.5, 0.8); return o; });
+  const mm = new THREE.Matrix4(), at = new THREE.Vector3(), q = new THREE.Quaternion(), axis = new THREE.Vector3(), size = new THREE.Vector3(), grey = new THREE.Color("#b9cfdd");
+  let valley = null, run = null, key = "", ground = null, level = 0.2, last = 0, spins = [], demo = { n: 0, ladder: null, at: 0, off: false };
 
   function build(ladder, aspect) {
-    const { high: H, foot: Y } = WALL, W = H * aspect, n = ladder.columns, rows = ladder.rows.length, rnd = random(97 + n * 31 + rows);
-    const X = (c) => -W / 2 + ((c + 0.5) / n) * W, V = (h) => Y + H - (h / (rows + 1)) * H;
-    groove = Math.min(0.55, (W / n) * 0.42, (H / (rows + 1)) * 0.6); r = Math.min(0.6, (W / n) * 0.42, Math.max(0.19, groove * 0.95));
-    // 溝槽窄就挖淺一點，站在正中間才看得到兩側溝槽裡的顏色；牆面往前補，對齊版面的那一面不動
-    Z = Math.min(WALL.face, groove * 1.5); root.scale.setScalar(wallScale(aspect)); root.position.z = (WALL.face - Z) * wallScale(aspect);
-    back.scale.set(W + 1.2, H + 0.2, 0.9); back.position.set(0, Y + H / 2 - 0.1, -0.45);
-    foot.scale.set(W + 2.2, Y, 3); foot.position.set(0, Y / 2, 0.35);
-    const out = STONES.map(() => ({ p: [], n: [] }));
-    for (let gap = -1; gap < n; gap++) {
-      const x0 = gap < 0 ? -W / 2 - 0.6 : X(gap) + groove / 2, x1 = gap === n - 1 ? W / 2 + 0.6 : X(gap + 1) - groove / 2, cuts = ladder.rows.flatMap((row, i) => (row.includes(gap) ? [V(i + 1)] : []));
-      let top = Y + H;
-      for (const cut of [...cuts, Y - groove / 2]) {
-        const low = cut + groove / 2, tall = top - low;
-        // 一層一層砌，寬的地方左右錯開
-        const layers = Math.max(1, Math.round(tall / 0.95));
-        for (let i = 0; i < layers && tall > 0.02; i++) {
-          const y1 = top - (tall * i) / layers, y0 = top - (tall * (i + 1)) / layers, parts = Math.max(1, Math.round((x1 - x0) / 1.5)), shift = parts > 1 ? (rnd() - 0.5) * 0.5 : 0;
-          let x = x0;
-          for (let k = 1; k <= parts; k++) { const end = k === parts ? x1 : x0 + ((x1 - x0) * k) / parts + shift; stone(out[Math.floor(rnd() * 3)], x, end, y0, y1, Z - rnd() * 0.06); x = end; }
+    const { high: H, foot: Y } = WALL, W = H * aspect, old = run?.stones, oldRoutes = valley?.routes;
+    valley = carve(ladder, W, H, Y);
+    const { routes, groove } = valley, half = groove / 2, cell = Math.max(0.045, Math.min(0.085, groove / 6));
+    root.scale.setScalar(wallScale(aspect));
+    const x0 = -W / 2 - SIDE, wide = W + SIDE * 2, cols = Math.ceil(wide / cell), tall = Y + H + 0.45, rows = Math.ceil(tall / cell), dx = wide / cols, dy = tall / rows, across = cols + 1;
+    // 每一格離最近的河道中線多遠；河道頂端往上延伸，從山頂就開口
+    const reach = half * 1.9, far = new Float32Array(across * (rows + 1)).fill(reach);
+    for (const { points } of routes) {
+      const line = [[points[0][0], tall + 1], ...points.filter((_, i) => i % 2 === 0), points[points.length - 1], [points[points.length - 1][0], Y - 0.6]];
+      for (let k = 1; k < line.length; k++) {
+        const [ax, ay] = line[k - 1], [bx, by] = line[k], vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy || 1;
+        const i1 = Math.min(cols, Math.ceil((Math.max(ax, bx) + reach - x0) / dx)), j1 = Math.min(rows, Math.ceil((Math.max(ay, by) + reach) / dy));
+        for (let j = Math.max(0, Math.floor((Math.min(ay, by) - reach) / dy)); j <= j1; j++) for (let i = Math.max(0, Math.floor((Math.min(ax, bx) - reach - x0) / dx)); i <= i1; i++) {
+          const px = x0 + i * dx - ax, py = j * dy - ay, t = Math.max(0, Math.min(1, (px * vx + py * vy) / l2)), qx = px - vx * t, qy = py - vy * t, d = Math.sqrt(qx * qx + qy * qy), o = j * across + i;
+          if (d < far[o]) far[o] = d;
         }
-        top = cut - groove / 2;
       }
     }
-    faces.forEach((o, i) => { o.geometry.dispose(); o.geometry = geometry(out[i]); });
-    // 每條路線算好每一段花多久：直的往下掉越來越快，橫的用滾的
-    runs = Array.from({ length: n }, (_, player) => {
-      const points = trace(ladder, player).points.map(([c, h]) => [X(c), V(h)]); let v = 1.5, total = 0;
-      const legs = points.slice(1).map((b, i) => {
-        const a = points[i], long = Math.hypot(b[0] - a[0], b[1] - a[1]), fall = a[0] === b[0], acc = fall ? 11 : 0, v0 = fall ? v : Math.max(2.6, v * 0.55), v1 = Math.sqrt(v0 * v0 + 2 * acc * long), time = fall ? (v1 - v0) / acc : long / v0;
-        v = fall ? v1 : 1.5; total += time; return { a, b, long, v0, acc, time, start: total - time };
+    // 抹兩次，河道交會的尖角就磨圓
+    for (let pass = 0; pass < 2; pass++) { const src = far.slice(); for (let j = 1; j < rows; j++) for (let i = 1; i < cols; i++) { const o = j * across + i; far[o] = (src[o] * 2 + src[o - 1] + src[o + 1] + src[o - across] + src[o + across]) / 6; } }
+    // 河道窄就挖淺一點，站在正中間才看得到兩側水裡的顏色
+    const depth = Math.min(0.62, groove * 1.25), bumps = Math.min(0.42, (W / ladder.columns) * 0.3), Z = WALL.face; level = Z - depth;
+    const n = across * (rows + 1), land = (ground = terrain(ground, W, x0, tall, cols, rows, dx, dy)), { pos, col, normal } = land;
+    for (let j = 0, o = 0; j <= rows; j++) for (let i = 0; i <= cols; i++, o++) {
+      const x = x0 + i * dx, y = j * dy, h = land.h[o], out = land.out[i], edge = land.edge[o], bank = ease(half * 0.72, half * 1.25 + 0.04, far[o]);
+      const surface = Z + h * bumps * (1 - out) + (h - 0.5) * out, bed = level - 0.12, k = o * 3;
+      // 山頂高高低低，河道口最低
+      const crest = tall - 0.45 + 0.42 * h * bank - out * 1.6, yy = Math.min(y, j === rows ? crest : crest - (rows - j) * 0.002);
+      pos[k] = land.x[o]; pos[k + 1] = yy; pos[k + 2] = out >= 1 ? BACK : (bed + (surface - bed) * bank) * (1 - edge) + BACK * edge;
+      // 靠近山頂鋪一層草，下緣參差；河岸顏色深一點
+      const lawn = ease(0.06, 0, crest - land.fringe[i] - yy), wet = (1 - ease(half * 1.05, half * 1.5 + 0.03, far[o])) * 0.75;
+      for (let c = 0; c < 3; c++) { const rock = land.rock[k + c], dry = rock + (GRASS_RGB[c] - rock) * lawn; col[k + c] = dry + (BANK_RGB[c] - dry) * wet; }
+      if (j === rows) { const e = (n + i) * 3; pos[e] = land.x[o]; pos[e + 1] = yy; pos[e + 2] = BACK; for (let c = 0; c < 3; c++) col[e + c] = GRASS_RGB[c]; }
+    }
+    // 法線直接用左右、上下鄰居算，比 computeVertexNormals 快很多
+    for (let j = 0, o = 0; j <= rows + 1; j++) for (let i = 0; i <= cols; i++, o++) {
+      const l = (i ? o - 1 : o) * 3, r = (i < cols ? o + 1 : o) * 3, d = (j ? o - across : o) * 3, u = (j <= rows ? o + across : o) * 3;
+      const ax = pos[r] - pos[l], ay = pos[r + 1] - pos[l + 1], az = pos[r + 2] - pos[l + 2], bx = pos[u] - pos[d], by = pos[u + 1] - pos[d + 1], bz = pos[u + 2] - pos[d + 2];
+      const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, s = 1 / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1);
+      normal[o * 3] = nx * s; normal[o * 3 + 1] = ny * s; normal[o * 3 + 2] = nz * s;
+    }
+    if (cliff.geometry !== land.geometry) { cliff.geometry.dispose(); cliff.geometry = land.geometry; }
+    for (const name of ["position", "color", "normal"]) land.geometry.attributes[name].needsUpdate = true;
+    land.geometry.computeBoundingSphere();
+    water.scale.set(W, H + Y * 0.6, 1); water.position.set(0, Y * 0.4 + (H + Y * 0.6) / 2 - 0.12, level);
+    // 山腳一池水，結果的牌子疊在前緣
+    for (const [o, w, d, h] of [[pool, W + 4.6, 4.2, Y * 0.72], [pond, W + 3.6, 3.2, Y * 0.74]]) { o.geometry.dispose(); o.geometry = K.slab(w, d, h, 1.3); o.position.z = 1.2; }
+    sides.forEach((o, i) => o.position.set((i ? 1 : -1) * (W / 2 + 4), 0, 0.4));
+    routes.forEach(({ points }, player) => {
+      const w = groove * 0.34, strip = new Float32Array(points.length * 6), index = [];
+      points.forEach(([x, y], i) => {
+        const a = points[Math.max(0, i - 1)], b = points[Math.min(points.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (-(b[1] - a[1]) / l) * w, ny = ((b[0] - a[0]) / l) * w;
+        strip.set([x + nx, y + ny, 0, x - nx, y - ny, 0], i * 6); if (i) index.push(i * 2 - 2, i * 2, i * 2 - 1, i * 2 - 1, i * 2, i * 2 + 1);
       });
-      return { legs, total };
+      const o = trails[player]; o.geometry.dispose(); o.geometry = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(strip, 3)).setIndex(index); o.material.side = THREE.DoubleSide;
     });
-    let slot = 0; for (const run of runs) for (const leg of run.legs) leg.slot = slot++;
-    trail.count = slot; rocks.count = n;
+    trails.forEach((o, i) => { o.visible = i < routes.length; });
+    run = createStones(valley); rocks.count = routes.length;
+    return { old, oldRoutes };
   }
 
-  function place(progress, focus) {
-    runs.forEach(({ legs, total }, player) => {
-      const p = progress[player] ?? 0, t = Math.min(1, p / 0.93) * total, hue = COLORS[player % COLORS.length]; let x = legs[0].a[0], y = WALL.foot + WALL.high + r * 0.8, rolled = 0;
-      legs.forEach((leg) => {
-        const s = p > 0 ? Math.min(leg.long, Math.max(0, leg.v0 * (t - leg.start) + (leg.acc * Math.max(0, t - leg.start) ** 2) / 2)) : 0, k = s / leg.long, px = leg.a[0] + (leg.b[0] - leg.a[0]) * k, py = leg.a[1] + (leg.b[1] - leg.a[1]) * k;
-        const w = groove * (player === focus ? 0.86 : 0.6); rolled += s;
-        if (s > 0) { x = px; y = Math.max(WALL.foot + r, py); }
-        size.set(s > 0 ? Math.abs(px - leg.a[0]) + w : 0, s > 0 ? Math.abs(py - leg.a[1]) + w : 0, 0.06);
-        trail.setMatrixAt(leg.slot, mm.compose(at.set((px + leg.a[0]) / 2, (py + leg.a[1]) / 2, player === focus ? 0.09 : 0.03 + player * 0.001), q.identity(), size));
-        trail.setColorAt(leg.slot, focus === null || player === focus ? hue : color.copy(hue).lerp(grey, 0.45));
-      });
-      // 到底彈一下才停
-      if (p > 0.93 && p < 1) y += Math.sin(((p - 0.93) / 0.07) * Math.PI) * r * 0.9;
-      q.setFromEuler(e.set(rolled / r, player * 1.7, -(x - legs[0].a[0]) / r)); size.setScalar(r * (player === focus ? 1.15 : 1));
-      rocks.setMatrixAt(player, mm.compose(at.set(x, y, Math.max(r + 0.08, Z - r * 0.35)), q, size)); rocks.setColorAt(player, hue);
+  function place(focus) {
+    const { routes, radius: r } = valley;
+    run.stones.forEach((stone, player) => {
+      const here = along(routes[player], stone.s), hue = COLORS[player % COLORS.length], big = player === focus ? 1.15 : 1, spin = (spins[player] ??= { q: new THREE.Quaternion().setFromAxisAngle(axis.set(0.3, 0.9, 0.3).normalize(), player * 1.7), x: here.x, y: here.y });
+      // 還沒放下的停在山頂，到底的半泡在水裡
+      const x = here.x - here.ty * stone.u, y = Math.max(WALL.foot + r * 0.5, here.y + here.tx * stone.u) + r * 0.8 * Math.max(0, 1 - stone.s / r);
+      const mx = x - spin.x, my = y - spin.y, moved = Math.hypot(mx, my); if (moved > 1e-4 && moved < 2) spin.q.premultiply(q.setFromAxisAngle(axis.set(-my / moved, mx / moved, 0), moved / r)); spin.x = x; spin.y = y;
+      rocks.setMatrixAt(player, mm.compose(at.set(x, y, Math.max(level + r * 0.75, WALL.face - r * 0.3) + stone.z), spin.q, size.setScalar(r * big))); rocks.setColorAt(player, hue);
+      const trail = trails[player], k = Math.floor((stone.s / routes[player].length) * (routes[player].points.length - 1));
+      trail.geometry.setDrawRange(0, k * 6); trail.position.z = level + (player === focus ? 0.06 : 0.015 + player * 0.0012);
+      trail.material.color.copy(hue); if (focus !== null && player !== focus) trail.material.color.lerp(grey, 0.5);
     });
-    for (const im of [rocks, trail]) { im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; }
+    rocks.instanceMatrix.needsUpdate = true; rocks.instanceColor.needsUpdate = true;
+  }
+
+  function shape(ladder, aspect) {
+    const course = `${ladder.columns}|${ladder.rows.map((row) => row.join()).join(";")}`, next = `${course}|${aspect.toFixed(3)}`;
+    if (next === key) return;
+    const same = key.startsWith(`${course}|`), { old, oldRoutes } = build(ladder, aspect); key = next; spins = [];
+    // 只是視窗變了：石頭留在原本走到的地方
+    if (same && old) old.forEach((s, i) => Object.assign(run.stones[i], s, { s: s.done ? valley.routes[i].length : (s.s / oldRoutes[i].length) * valley.routes[i].length }));
   }
 
   return {
     moving: [root],
-    /** 遊戲中：格子、每個人走到幾成（0–1）、正在看誰 */
-    show(ladder, aspect, progress, focus) {
-      const next = `${aspect.toFixed(3)}|${ladder.columns}|${ladder.rows.map((row) => row.join()).join(";")}`;
-      if (next !== key) { key = next; build(ladder, aspect); }
-      place(progress, focus);
+    /** 遊戲中：started 放下去的、done 已經揭曉的。回傳還有沒有在動、這次誰到底 */
+    play({ ladder, started, done, focus }, aspect, now, still) {
+      shape(ladder, aspect); demo.off = true;
+      const landed = [];
+      for (const p of done) if (!run.stones[p]?.done) run.finish(p);
+      for (const p of started) if (run.stones[p] && !run.stones[p].done) { if (still) { run.finish(p); landed.push(p); } else run.release(p); }
+      landed.push(...run.advance(Math.min(0.1, Math.max(0, (now - last) / 1000)))); last = now;
+      place(focus);
+      return { busy: run.stones.some((s) => s.moving), landed };
     },
-    /** 還沒開始：幾個人就幾條溝槽；t 給了就一顆一顆示範 */
-    demo(people, t = 0) {
-      const n = Math.max(2, Math.min(MAX, people)); if (n !== demo.n) demo = { n, ladder: buildLadder(n, random(41 + n)) };
-      const gap = Math.min(0.7, 5 / n), loop = t % (gap * n + 5);
-      this.show(demo.ladder, 1.25, Array.from({ length: n }, (_, i) => Math.min(1, Math.max(0, (loop - 0.8 - i * gap) / 2.6))), null);
+    /** 還沒開始：幾個人就幾條河道；now 給了就一顆一顆放下去示範 */
+    demo(people, now) {
+      const n = Math.max(2, Math.min(MAX, people)); if (n !== demo.n) demo = { n, ladder: buildLadder(n, random(41 + n)), at: 0, off: true };
+      if (demo.off) { key = ""; demo.off = false; demo.at = now ?? 0; }
+      shape(demo.ladder, 1.25);
+      if (now !== undefined) {
+        const gap = Math.min(0.5, 4 / n), t = (now - demo.at) / 1000;
+        for (let i = 0; i < n; i++) if (t > 0.8 + i * gap) run.release(i);
+        run.advance(Math.min(0.1, Math.max(0, (now - last) / 1000))); last = now;
+        if (t > 0.8 + n * gap + 2 && run.stones.every((s) => s.done)) { demo.rest ??= now; if (now - demo.rest > 1500) { demo.rest = undefined; demo.off = true; } }
+      }
+      place(null);
     },
   };
 }

@@ -69,11 +69,8 @@ export function LadderBoard({
   /** 已經出發的人；新加進來的開始爬，同一批一起到底，彼此不會打斷 */
   started: number[];
   hideResults: boolean;
-  /** 給了就不畫線：中間那塊留空讓 3D 石牆透出來。board 是留空的那塊，onFrame 每格回報走到哪 */
-  wall?: {
-    board: React.RefObject<HTMLDivElement | null>;
-    onFrame: (progress: Record<number, number>) => void;
-  };
+  /** 給了就不畫線也不計時：中間那塊（board）留空讓 3D 山壁透出來，石頭到底由山壁通知 */
+  wall?: { board: React.RefObject<HTMLDivElement | null> };
   onPick: (player: number) => void;
   onTraced: (players: number[]) => void;
 }) {
@@ -107,6 +104,7 @@ export function LadderBoard({
     setFrame({ now: 0, climbs: new Map() });
   }, [routes]);
   useEffect(() => {
+    if (wall) return;
     const fresh = started.filter(
       (p) =>
         !revealed.includes(p) &&
@@ -120,8 +118,7 @@ export function LadderBoard({
       return;
     }
     const turns = Math.max(...fresh.map((p) => routes[p].points.length)) / 2;
-    // 石頭要看得出在滾，比畫線慢一點
-    const duration = Math.min(3200, 900 + turns * 140) * (wall ? 1.35 : 1);
+    const duration = Math.min(3200, 900 + turns * 140);
     const start = performance.now();
     fresh.forEach((p) => climbs.current.set(p, { start, duration }));
     setFrame({ now: start, climbs: new Map(climbs.current) });
@@ -166,18 +163,6 @@ export function LadderBoard({
     )
     .sort((a, b) => Number(a === focus) - Number(b === focus))
     .map((player) => ({ player, route: routeOf(player) }));
-  const onFrame = wall?.onFrame;
-  useEffect(() => {
-    onFrame?.(
-      Object.fromEntries([
-        ...revealed.map((p) => [p, 1]),
-        ...[...frame.climbs].map(([p, c]) => [
-          p,
-          Math.min(1, Math.max(0.0001, (frame.now - c.start) / c.duration)),
-        ]),
-      ]),
-    );
-  }, [onFrame, frame, revealed]);
   const heads = drawn.filter(
     ({ player }) => player === focus || climbing.includes(player),
   );
@@ -189,7 +174,7 @@ export function LadderBoard({
     n > 4 &&
     "max-sm:min-w-0 max-sm:text-xl max-sm:[text-orientation:upright] max-sm:[writing-mode:vertical-rl]";
 
-  // 直書的結果先留好最長那張的高度，揭曉時石牆與名字才不會跳位
+  // 直書的結果先留好最長那張的高度，揭曉時山壁與名字才不會跳位
   const longest = Math.max(...labels.map((l) => l.replace(/\s/g, "").length));
   const resultHeight = `${Math.min(dense ? 13 : 99, longest * 1.5 + 1)}rem`;
 

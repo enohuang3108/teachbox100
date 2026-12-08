@@ -1,58 +1,70 @@
 "use client";
 
 import { Button } from "@/components/atoms/shadcn/button";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const ROUND = "size-24 rounded-full p-0 font-bold shadow-sm transition-transform duration-press ease-out active:scale-[0.97]";
 
-/** 轉盤與扭蛋機共用：左上抽籤紀錄、右下主要動作、抽完的提示。疊在場景上，設定卡開著時跟場景一起停用 */
+/** 轉盤、扭蛋機與骰子共用：左上紀錄、右下主要動作、抽完的提示。疊在場景上，設定卡開著時跟場景一起停用 */
 export function DrawControls({
+  title,
+  empty = "還沒抽。",
+  wrap = false,
   records,
   left,
   total,
   unit,
   recordOpen,
   action,
-  exhausted,
+  exhausted = false,
   onRestore,
 }: {
+  title?: string;
+  empty?: string;
+  /** 一筆很長時換行，不截掉 */
+  wrap?: boolean;
   records: string[];
   /** 還剩幾個；抽不完的模式不給 */
   left?: number;
-  total: number;
+  total?: number;
   unit: string;
   /** 桌機一開始要不要攤開紀錄 */
   recordOpen: boolean;
   action: { label: string; onClick: () => void; disabled: boolean };
-  exhausted: boolean;
-  onRestore: () => void;
+  exhausted?: boolean;
+  onRestore?: () => void;
 }) {
   const id = useId();
   const [open, setOpen] = useState(() => recordOpen && window.matchMedia("(min-width: 768px)").matches);
+  // 紀錄長到要捲時，最新一筆要看得到
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    list.current?.scrollTo({ top: list.current.scrollHeight });
+  }, [records.length, open]);
   return (
     <>
       {open && (
         <aside
           id={id}
-          aria-label="已抽出的名單"
+          aria-label={title ?? "已抽出的名單"}
           className="bg-card border-border absolute top-2 left-3 z-10 w-60 rounded-2xl border px-5 pt-4 pb-3 md:top-20 [#game-stage:fullscreen_&]:top-3"
         >
-          <h2 className="text-h3 text-ink">抽籤紀錄</h2>
+          <h2 className="text-h3 text-ink">{title ?? "抽籤紀錄"}</h2>
           {left !== undefined && (
             <p className="text-caption text-ink-soft mt-0.5 tabular-nums">
               還剩 {left} / {total} {unit}
             </p>
           )}
           {records.length === 0 ? (
-            <p className="text-caption text-ink-soft mt-3 mb-1">還沒抽。</p>
+            <p className="text-caption text-ink-soft mt-3 mb-1">{empty}</p>
           ) : (
-            <ol className="divide-border mt-2 max-h-[40svh] divide-y overflow-y-auto">
+            <ol ref={list} className="divide-border mt-2 max-h-[40svh] divide-y overflow-y-auto">
               {records.map((label, index) => (
                 <li key={index} className="flex items-center justify-between gap-3 py-2.5">
                   <span className="text-ink-soft shrink-0 text-sm tabular-nums">
                     第 {index + 1} {unit}
                   </span>
-                  <span className="text-ink min-w-0 truncate text-sm font-bold">{label}</span>
+                  <span className={`text-ink min-w-0 text-sm font-bold ${wrap ? "text-right break-words" : "truncate"}`}>{label}</span>
                 </li>
               ))}
             </ol>

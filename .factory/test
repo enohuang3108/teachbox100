@@ -42,7 +42,7 @@ specs_for() {
     app/draw/ichiban/*|components/ichiban/*|lib/ichiban/*) echo ichiban ichiban-sound ;;
     app/draw/ladder/*|components/ladder/*|lib/ladder/*) echo ladder ;;
     app/draw/dice/*|components/dice/*|lib/dice/*) echo dice ;;
-    app/draw/*|components/draw/*) echo wheel-result gacha home ;;
+    app/draw/*|components/draw/*) echo wheel-result gacha ladder dice ichiban home ;;
     app/memory/*|components/memory/*|lib/memory/*) echo memory-completion ;;
     app/multiplication/*|components/multiplication/*|lib/math/*) echo multiplication-finish ;;
     app/clock/*|lib/clock/*) echo clock-drag game-template ;;

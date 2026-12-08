@@ -1,6 +1,8 @@
-// 抽籤島上的骰子（爬格子的石牆在 ladder-wall.js，一番賞的攤子在 ichiban-board.js）。造型跟著各單元的封面；正面朝 +z，腳踩在 y 0。
+// 抽籤島上的骰子（爬格子的山壁在 ladder-wall.js，一番賞的攤子在 ichiban-board.js）。造型跟著各單元的封面；正面朝 +z，腳踩在 y 0。
 import * as THREE from "three";
 import { BRAND } from "@/lib/design-tokens";
+import { ROLL_MS } from "@/lib/dice/game";
+import { DIE_NORMALS, orientDie, sampleDie } from "@/lib/monopoly/dice";
 
 const RED = "#e2583a", CREAM = "#fff3dc";
 const FAMILY = '"Chiron GoRound TC Variable", sans-serif';
@@ -27,41 +29,92 @@ export function textPlane(w, h, ready) {
   return { plane, write };
 }
 
-// ---------- 骰子：托盤裡的大骰子，顆數與骰面跟著設定 ----------
+// ---------- 骰子：托盤裡的大骰子，顆數與骰面跟著設定，擲的時候照烘好的軌跡滾 ----------
 const PIPS = [[], [[0, 0]], [[-1, 1], [1, -1]], [[-1, 1], [0, 0], [1, -1]], [[-1, -1], [-1, 1], [1, -1], [1, 1]], [[-1, -1], [-1, 1], [0, 0], [1, -1], [1, 1]], [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]]];
-/** 每顆朝上、朝前、朝右的點數；左邊是 7 減右邊 */
-const SIDES = [[5, 4, 1], [3, 1, 5], [6, 5, 3], [2, 3, 6], [4, 6, 2], [1, 2, 4]];
-const SPOTS = {
-  1: [3.4, [[0, 0]]], 2: [3, [[-2, 0.3], [2, -0.4]]], 3: [2.6, [[-3, 0.8], [0, -1], [3, 0.7]]],
-  4: [2.3, [[-2, -1.5], [2, -1.6], [-2.2, 1.5], [1.9, 1.6]]], 5: [2.2, [[-3, -1.5], [0, -1.6], [3, -1.4], [-1.6, 1.5], [1.7, 1.6]]],
-  6: [2.1, [[-3, -1.5], [0, -1.6], [3, -1.4], [-3, 1.5], [0, 1.4], [3, 1.6]]],
+/** 還沒擲時每顆朝上的點數 */
+const IDLE = [5, 3, 6, 2, 4, 1];
+/** 軌跡是邊長 1 的骰子：size 是放大幾倍，kx／kz 是落點攤開幾倍，挑到彼此與盤邊都不穿過去的最大值。rest 是落點的 x、z、轉角 */
+const THROWS = {
+  1: { size: 2.4, kx: 2.4, kz: 2.4, rest: [[0, 0, -0.72]] },
+  2: { size: 2.2, kx: 1.98, kz: 2.2, rest: [[-2.29, 0.18, -0.05], [2.29, -0.18, -0.44]] },
+  3: { size: 1.9, kx: 1.33, kz: 1.9, rest: [[-3.69, 0.43, -0.05], [0.21, -0.26, 0.75], [3.49, -0.17, 0.7]] },
+  4: { size: 1.8, kx: 2.16, kz: 1.35, rest: [[-2.22, 1.36, -0.02], [2.35, 1.01, -0.44], [-1.7, -1.71, -0.67], [1.57, -0.67, 0.11]] },
+  5: { size: 1.7, kx: 1.36, kz: 1.7, rest: [[-3.58, 1.32, -0.04], [0.3, 0.64, 0.73], [3.57, 0.65, -0.51], [-1.92, -0.87, -0.56], [1.63, -1.74, 0.5]] },
+  6: { size: 1.7, kx: 1.36, kz: 1.53, rest: [[-3.41, 1.65, -0.04], [0.47, 0.98, 0.73], [3.74, 0.98, -0.51], [-2.68, -0.52, -0.58], [-0.67, -1.07, -0.02], [2.56, -2.01, 0.12]] },
 };
+const FELT = 1.01, UP = new THREE.Vector3(0, 1, 0);
+/** 從軌跡的最高點接手，前面 LIFT 毫秒把骰子從盤上拋到那裡 */
+const APEX = 38, LIFT = 300;
+/** 每一面的字往哪邊是上 */
+const FACE_UP = DIE_NORMALS.map((n) => (n.y ? new THREE.Vector3(0, 0, -n.y) : UP));
+const FACE_TURN = DIE_NORMALS.map((n, i) => new THREE.Matrix4().makeBasis(FACE_UP[i].clone().cross(n), FACE_UP[i], n));
+
+let throws;
+const loadThrows = () => (throws ??= fetch("/3d_model/dice-throws.json").then((r) => { if (!r.ok) throw new Error("Dice throws unavailable"); return r.json(); }).catch(() => { throws = undefined; return null; }));
+
 export function diceTray(K, g, ready) {
   const { m, rbox, mesh, mergeGeos } = K, root = new THREE.Group(); g.add(root);
-  rbox(11, 0.9, 7.6, 0.4, "#b98255", root, 0, 0.45, 0); rbox(10, 0.3, 6.6, 0.14, "#3f9a6c", root, 0, 0.86, 0);
-  for (const s of [-1, 1]) { rbox(11, 0.8, 0.5, 0.2, "#b98255", root, 0, 1.05, s * 3.55); rbox(0.5, 0.8, 7.6, 0.2, "#b98255", root, s * 5.25, 1.05, 0); }
-  const turns = [new THREE.Matrix4().makeRotationX(-Math.PI / 2), new THREE.Matrix4(), new THREE.Matrix4().makeRotationY(Math.PI / 2), new THREE.Matrix4().makeRotationY(-Math.PI / 2)];
-  const dice = SIDES.map(([top, near, right], k) => {
-    const die = new THREE.Group(), pips = new THREE.Group(), words = new THREE.Group(); root.add(die); die.add(pips, words); die.rotation.y = [0.3, -0.35, 0.2, 0.5, -0.2, 0.15][k];
+  rbox(14, 0.9, 9.8, 0.4, "#b98255", root, 0, 0.45, 0); rbox(13, 0.3, 8.8, 0.14, "#3f9a6c", root, 0, 0.86, 0);
+  for (const s of [-1, 1]) { rbox(14, 0.8, 0.5, 0.2, "#b98255", root, 0, 1.05, s * 4.65); rbox(0.5, 0.8, 9.8, 0.2, "#b98255", root, s * 6.75, 1.05, 0); }
+  const dice = IDLE.map(() => {
+    const die = new THREE.Group(), pips = new THREE.Group(), words = new THREE.Group(); root.add(die); die.add(pips, words);
     rbox(1, 1, 1, 0.14, CREAM, die, 0, 0, 0);
-    const values = [top, near, right, 7 - right], text = [];
     for (const one of [true, false]) {
-      const geos = values.flatMap((v, side) => ((v === 1) === one ? PIPS[v].map(([x, y]) => new THREE.CylinderGeometry(v === 1 ? 0.16 : 0.095, v === 1 ? 0.16 : 0.095, 0.02, 20).rotateX(Math.PI / 2).translate(x * 0.25, y * 0.25, 0.5).applyMatrix4(turns[side])) : []));
-      if (geos.length) mesh(mergeGeos(geos), m(one ? RED : "#22203a", { top: one ? RED : "#22203a" }), pips).castShadow = false;
+      const geos = FACE_TURN.flatMap((turn, i) => ((i === 0) === one ? PIPS[i + 1].map(([x, y]) => new THREE.CylinderGeometry(one ? 0.16 : 0.095, one ? 0.16 : 0.095, 0.02, 20).rotateX(Math.PI / 2).translate(x * 0.25, y * 0.25, 0.5).applyMatrix4(turn)) : []));
+      mesh(mergeGeos(geos), m(one ? RED : "#22203a", { top: one ? RED : "#22203a" }), pips).castShadow = false;
     }
-    values.forEach((v, side) => { const p = textPlane(0.8, 0.8, ready); p.plane.position.z = 0.506; p.plane.updateMatrix(); p.plane.applyMatrix4(turns[side]); words.add(p.plane); text.push([v, p.write]); });
+    const text = FACE_TURN.map((turn) => { const p = textPlane(0.8, 0.8, ready); p.plane.position.z = 0.506; p.plane.updateMatrix(); p.plane.applyMatrix4(turn); words.add(p.plane); return p.write; });
     return { die, pips, words, text };
   });
+  let count = 2, wordy = false, values = IDLE, tracks = null, shown = null, toss = null;
+
+  /** 骰子落地是 landing 時，怎麼轉才會 value 朝上；文字再轉正面向鏡頭 */
+  function facing(value, landing) {
+    const q = orientDie(value, landing);
+    if (!wordy) return q;
+    const up = FACE_UP[value - 1].clone().applyQuaternion(q).applyQuaternion(landing);
+    return q.multiply(new THREE.Quaternion().setFromAxisAngle(DIE_NORMALS[value - 1], Math.atan2(up.x, -up.z)));
+  }
+  function place(die, x, y, z, q) {
+    const { size } = THROWS[count], e = new THREE.Matrix4().makeRotationFromQuaternion(q).elements;
+    // 文字轉正後角的位置會變，最低的角不能陷進盤底
+    die.quaternion.copy(q); die.position.set(x, FELT + size * Math.max(y, (Math.abs(e[1]) + Math.abs(e[5]) + Math.abs(e[9])) / 2), z);
+  }
+  function settle() {
+    const { rest, kx, kz } = THROWS[count]; toss = null;
+    rest.forEach(([x, z, yaw], i) => {
+      const track = tracks?.[count - 1][i], landing = track ? new THREE.Quaternion().fromArray(track[track.length - 1], 3) : new THREE.Quaternion().setFromAxisAngle(UP, yaw);
+      place(dice[i].die, x * kx, 0.5, z * kz, landing.clone().multiply(facing(values[i], landing)));
+    });
+  }
   return {
     moving: dice.map((d) => d.die),
-    set(count, mode, faces) {
-      const [size, at] = SPOTS[count] ?? SPOTS[2];
+    load: () => loadThrows().then((data) => { tracks = data?.sets ?? null; }),
+    /** roll 換了新的 id 才滾；still 是直接擺結果 */
+    set({ count: n, mode, faces, roll }, still) {
+      const rolling = roll && roll.id !== shown && tracks && !still && n === count;
+      if (toss && roll?.id === shown) return;
+      count = n; wordy = mode === "text"; values = roll?.values ?? IDLE; if (roll) shown = roll.id;
       dice.forEach(({ die, pips, words, text }, i) => {
-        die.visible = i < at.length; if (!die.visible) return;
-        die.scale.setScalar(size); die.position.set(at[i][0], 1.01 + size / 2, at[i][1]);
-        pips.visible = mode === "number"; words.visible = !pips.visible;
-        if (words.visible) for (const [v, write] of text) write(faces[v - 1] ?? "", BRAND.ink);
+        die.visible = i < count; if (!die.visible) return;
+        die.scale.setScalar(THROWS[count].size); pips.visible = !wordy; words.visible = wordy;
+        if (wordy) text.forEach((write, k) => write(faces[k] ?? "", BRAND.ink));
       });
+      if (!rolling) { settle(); return; }
+      toss = { at: performance.now(), dice: tracks[count - 1].map((track, i) => ({ track, turn: facing(values[i], new THREE.Quaternion().fromArray(track[track.length - 1], 3)), p: dice[i].die.position.clone(), q: dice[i].die.quaternion.clone() })) };
+    },
+    /** 回傳還有沒有在動 */
+    step(now) {
+      if (!toss) return false;
+      const ms = now - toss.at; if (ms >= ROLL_MS) { settle(); return true; }
+      const { size, kx, kz } = THROWS[count], k = Math.max(0, Math.min(1, ms / LIFT)), up = 1 - (1 - k) ** 2;
+      toss.dice.forEach(({ track, turn, p, q }, i) => {
+        const { position: at, rotation } = sampleDie(track, APEX + (Math.max(0, ms - LIFT) / (ROLL_MS - LIFT)) * (track.length - 1 - APEX));
+        rotation.multiply(turn);
+        if (k === 1) place(dice[i].die, at.x * kx, at.y, at.z * kz, rotation);
+        else place(dice[i].die, p.x + (at.x * kx - p.x) * up, ((p.y - FELT) / size) * (1 - up) + at.y * up, p.z + (at.z * kz - p.z) * up, q.clone().slerp(rotation, k));
+      });
+      return true;
     },
   };
 }

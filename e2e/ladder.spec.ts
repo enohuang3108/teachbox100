@@ -4,6 +4,9 @@ import { withoutWebGL } from "./without-webgl";
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
 
+// 石頭會互相撞到，到底的時間不固定，river.ts 的 PATIENCE 保證十秒內結束
+const LANDED = { timeout: 15_000 };
+
 test("自訂結果：爬下一位揭曉一格，全部爬完每人對到不同結果", async ({ page }) => {
   // 開場洗格子 3 秒，加上爬線動畫
   test.slow();
@@ -16,10 +19,10 @@ test("自訂結果：爬下一位揭曉一格，全部爬完每人對到不同�
   await page.getByRole("button", { name: "開始", exact: true }).click();
 
   await page.getByRole("button", { name: "爬下一位" }).click();
-  await expect(page.getByTestId("ladder-result")).toContainText("小明");
+  await expect(page.getByTestId("ladder-result")).toContainText("小明", LANDED);
   await page.getByRole("button", { name: "同時進行" }).click();
 
-  await expect(page.getByRole("list", { name: "結果" })).not.toContainText("？");
+  await expect(page.getByRole("list", { name: "結果" })).not.toContainText("？", LANDED);
   const results = await page.getByRole("list", { name: "結果" }).locator("li").allInnerTexts();
   expect(results.sort()).toEqual(["掃地", "擦黑板", "澆花"].sort());
 
@@ -40,8 +43,8 @@ test("連點兩個名字，先出發的照樣爬完，兩個都揭曉", async ({
   await expect(page.getByRole("button", { name: "爬下一位" })).toBeEnabled();
   await page.getByRole("button", { name: "爬 小明 的路線" }).click();
   await page.getByRole("button", { name: "爬 小華 的路線" }).click();
-  await expect(page.getByRole("button", { name: "看 小明 的路線" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "看 小華 的路線" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "看 小明 的路線" })).toBeVisible(LANDED);
+  await expect(page.getByRole("button", { name: "看 小華 的路線" })).toBeVisible(LANDED);
 });
 
 test("分組：同時進行後結果列出每一組，人數最多差一人", async ({ page }) => {
@@ -57,7 +60,7 @@ test("分組：同時進行後結果列出每一組，人數最多差一人", as
   await page.getByRole("button", { name: "開始", exact: true }).click();
 
   await page.getByRole("button", { name: "同時進行" }).click();
-  await expect(page.getByRole("list", { name: "結果" })).not.toContainText("？");
+  await expect(page.getByRole("list", { name: "結果" })).not.toContainText("？", LANDED);
   const labels = await page.getByRole("list", { name: "結果" }).locator("li").allInnerTexts();
   const sizes = Object.values(Object.groupBy(labels, (l) => l)).map((g) => g!.length);
   expect(sizes.sort()).toEqual([2, 2, 3]);
@@ -69,6 +72,6 @@ test("畫不出 3D 時改用平面格子，爬過的路線留在板子上", asyn
   await page.goto("/draw/ladder");
   await page.getByRole("button", { name: "開始", exact: true }).click();
   await page.getByRole("button", { name: "同時進行" }).click();
-  await expect(page.getByRole("list", { name: "結果" })).not.toContainText("？");
+  await expect(page.getByRole("list", { name: "結果" })).not.toContainText("？", LANDED);
   await expect(page.locator("polyline[data-route]")).toHaveCount(6);
 });
