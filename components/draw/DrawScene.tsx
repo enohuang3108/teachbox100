@@ -5,12 +5,12 @@ import type { Insets } from "@/lib/hooks/useInsets";
 import { createDrawEngine } from "./engine";
 import { loadIchibanModel } from "@/lib/ichiban/model";
 import type { MotionValue } from "motion/react";
-import type { GachaView, IchibanView, LadderView, PropsView, ToolKey, WheelView } from "./types";
+import type { DiceView, GachaView, IchibanView, LadderView, ToolKey, WheelView } from "./types";
 
 type Engine = ReturnType<typeof createDrawEngine>;
 
 // /draw 與底下五頁共用同一張畫布：換頁時把它搬到新頁面，鏡頭才能從島一路飛到機器前
-let shared: { canvas: HTMLCanvasElement; engine: Engine; lost: boolean; onLost: () => void } | null = null;
+let shared: { canvas: HTMLCanvasElement; engine: Engine; lost: boolean; onLost: () => void; onLand: (player: number) => void } | null = null;
 let users = 0;
 let closing: ReturnType<typeof setTimeout> | undefined;
 
@@ -25,13 +25,14 @@ function open() {
   if (shared) return shared;
   const canvas = document.createElement("canvas");
   canvas.className = "block size-full animate-in fade-in-0 duration-700";
-  const next = { canvas, lost: false, onLost: () => {}, engine: null as unknown as Engine };
+  const next = { canvas, lost: false, onLost: () => {}, onLand: (_: number) => {}, engine: null as unknown as Engine };
   next.engine = createDrawEngine(canvas, {
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     onLost: () => {
       next.lost = true;
       next.onLost();
     },
+    onLand: (player) => next.onLand(player),
   });
   return (shared = next);
 }
@@ -41,12 +42,14 @@ export default function DrawScene({
   started,
   wheel,
   gacha,
-  props,
+  dice,
+  players,
   ladder,
   ichiban,
   peel,
   lifted,
   onTicket,
+  onLand,
   insets,
   tags,
   onTap,
@@ -56,12 +59,15 @@ export default function DrawScene({
   started: boolean;
   wheel: WheelView;
   gacha: GachaView;
-  props: PropsView;
+  dice: DiceView;
+  /** 爬格子沒在玩時擺幾個人 */
+  players: number;
   ladder?: LadderView;
   ichiban: IchibanView;
   peel?: MotionValue<number>;
   lifted: number | null;
   onTicket?: (index: number) => void;
+  onLand?: (player: number) => void;
   insets: Insets;
   /** 名牌元素，跟著機器在畫面上的位置走 */
   tags?: Partial<Record<ToolKey, HTMLElement | null>>;
@@ -72,8 +78,8 @@ export default function DrawScene({
 }) {
   const host = useRef<HTMLDivElement>(null);
   const engine = useRef<Engine | null>(null);
-  const latest = useRef({ insets, onTap, onFail, onTicket });
-  latest.current = { insets, onTap, onFail, onTicket };
+  const latest = useRef({ insets, onTap, onFail, onTicket, onLand });
+  latest.current = { insets, onTap, onFail, onTicket, onLand };
   const fit = useRef(() => {});
 
   useLayoutEffect(() => {
@@ -89,6 +95,7 @@ export default function DrawScene({
     users++;
     clearTimeout(closing);
     scene.onLost = () => latest.current.onFail();
+    scene.onLand = (player) => latest.current.onLand?.(player);
     element.append(scene.canvas);
     engine.current = scene.engine;
     fit.current = () => scene.engine.resize(element.clientWidth, element.clientHeight, latest.current.insets);
@@ -123,6 +130,7 @@ export default function DrawScene({
       canvas.style.cursor = "";
       engine.current = null;
       scene.onLost = () => {};
+      scene.onLand = () => {};
       // 下一頁馬上會接手；一秒內沒人要才收掉
       if (--users === 0) closing = setTimeout(drop, 1000);
     };
@@ -130,7 +138,8 @@ export default function DrawScene({
 
   const { labels, rotation, spinMs } = wheel;
   useEffect(() => engine.current?.setWheel(labels, rotation, spinMs), [labels, rotation, spinMs]);
-  useEffect(() => engine.current?.setProps(props), [props]);
+  useEffect(() => engine.current?.setDice(dice), [dice]);
+  useEffect(() => engine.current?.setPlayers(players), [players]);
   useEffect(() => engine.current?.setLadder(ladder ?? null), [ladder]);
   useEffect(() => engine.current?.setIchiban(ichiban), [ichiban]);
   useEffect(() => engine.current?.liftTicket(lifted), [lifted]);

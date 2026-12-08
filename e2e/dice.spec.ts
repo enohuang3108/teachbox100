@@ -33,5 +33,5 @@ test("數字骰擲兩顆會顯示總和", async ({ page }) => {
   const values = (await result.locator("span").allInnerTexts()).map(Number);
   expect(values).toHaveLength(2);
   for (const v of values) expect([1, 2, 3, 4, 5, 6]).toContain(v);
-  await expect(page.getByText(`總和 ${values[0] + values[1]}`)).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "擲骰紀錄" })).toContainText(`${values.join("、")}（${values[0] + values[1]}）`);
 });

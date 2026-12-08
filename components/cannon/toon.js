@@ -24,6 +24,9 @@ export function createToon() {
       #ifdef USE_INSTANCING_COLOR
         vTint = instanceColor;
       #endif
+      #ifdef USE_COLOR
+        vTint = color;
+      #endif
       gl_Position = projectionMatrix * viewMatrix * worldPosition;
       #include <shadowmap_vertex>
     }`;
@@ -105,7 +108,7 @@ export function createToon() {
         uAO:{value:o.ao ? 1 : 0}, uAOBase:{value:o.ao || 0}, uCrack:{value:o.crack || 0}, uShade:{value:o.noShade ? 0 : 1}, uTint:{value:o.tint ? 1 : 0},
         uPane:{value:new THREE.Vector3(...(o.pane || [0, 0, 0]))}, uHole:{value:new THREE.Color("#4a3028")}, uDepth:{value:o.depth || 0},
       }]),
-      vertexShader:VS, fragmentShader:FS,
+      vertexShader:VS, fragmentShader:FS, vertexColors:!!o.vertex,
     });
     m.uniforms.uSideRight = sideRight;
     return m;

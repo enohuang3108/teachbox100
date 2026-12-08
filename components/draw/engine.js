@@ -1,5 +1,5 @@
-// 抽籤島：一座島上放五種抽籤工具，鏡頭在全景、設定、遊戲之間移動。轉盤、扭蛋機、爬格子、一番賞直接在島上玩，骰子只演設定畫面。
-// 抽到誰由呼叫端決定（useWheel、useGacha、LadderBoard），這裡只演出來。模型跟首頁的抽籤島共用。
+// 抽籤島：一座島上放五種抽籤工具，鏡頭在全景、設定、遊戲之間移動。五種都直接在島上玩。
+// 抽到誰由呼叫端決定（useWheel、useGacha、LadderBoard、骰子頁），這裡只演出來。模型跟首頁的抽籤島共用。
 import * as THREE from "three";
 import { createToon } from "@/components/cannon/toon";
 import { benchAt, clamp, gachaMachine, kit, mix, smooth, wheelStand } from "@/components/home/islands/models";
@@ -13,11 +13,11 @@ const V3 = THREE.Vector3, DEG = Math.PI / 180, HALF_FOV = Math.tan(13 * DEG);
 const FAMILY = '"Chiron GoRound TC Variable", sans-serif';
 /** 每一台在島上的位置、朝向、大小；tag 是名牌離中心多遠，hit 是點得到的範圍（半寬、高、半深） */
 const SPOTS = {
-  gacha: { x: 0, z: -5.5, turn: 0, size: 1, tag: 7, hit: [5, 18.5, 5] },
-  wheel: { x: 17.5, z: -4.5, turn: -0.2, size: 0.7, tag: 2.8, hit: [2.4, 6.5, 1.4] },
-  ladder: { x: -18, z: -6, turn: 0.2, size: 1, tag: 4, hit: [5.6, 10.5, 1.8] },
-  ichiban: { x: -9.8, z: 8.6, turn: 0.14, size: 0.58, tag: 3.8, hit: [4, 7.6, 2.4] },
-  dice: { x: 10.5, z: 9, turn: -0.12, size: 0.8, tag: 4.8, hit: [4.6, 4, 3.2] },
+  gacha: { x: 0, z: -9, turn: 0, size: 1, tag: 7, hit: [5, 18.5, 5] },
+  wheel: { x: 23, z: -8, turn: -0.2, size: 1.45, tag: 4.6, hit: [4.6, 13, 2.6] },
+  ladder: { x: -24, z: -9, turn: 0.2, size: 1, tag: 4, hit: [7, 10.5, 3.4] },
+  ichiban: { x: -14, z: 11.5, turn: 0.14, size: 0.58, tag: 3.8, hit: [4, 7.6, 2.4] },
+  dice: { x: 15, z: 9.5, turn: -0.12, size: 0.8, tag: 5.6, hit: [5.8, 3.5, 4.2] },
 };
 const { gacha: GACHA, wheel: WHEEL, ichiban: STALL } = SPOTS, S = WHEEL.size, I = STALL.size;
 const MAX_BALLS = 60;
@@ -156,16 +156,18 @@ const front = (o, x, y, z) => new V3(x, y, z).applyAxisAngle(new V3(0, 1, 0), o.
  * 鍵是 view 或 view:階段
  */
 const SHOTS = {
-  island: { f: new V3(0, 4.4, 1), az: -6, el: 25, w: 58, tall: { w: 47, el: 40 }, h: 33, sway: 0 },
+  island: { f: new V3(0, 3.4, 1), az: -6, el: 28, w: 74, tall: { w: 58, el: 48 }, h: 42, sway: 0 },
   "wheel:setup": { f: front(WHEEL, 0, 4.3 * S, 0), az: 4, el: 7, w: 7.5 * S, h: 9.5 * S, sway: 20, turn: WHEEL.turn },
   "wheel:play": { f: front(WHEEL, 0, 5.35 * S, 0), az: 0, el: 2, w: 6 * S, h: 6.4 * S, sway: 0, turn: WHEEL.turn },
   "ladder:setup": { f: front(SPOTS.ladder, 0, 5, 0), az: 4, el: 7, w: 13, h: 11.5, sway: 18, turn: SPOTS.ladder.turn },
-  // 寬高與看的高度在 goal 裡跟著版面算，溝槽才會對齊上下的名字與結果
+  // 寬高與看的高度在 goal 裡跟著版面算，河道才會對齊上下的名字與結果
   "ladder:play": { f: new V3(), az: 0, el: 2, w: 0, h: 0, sway: 0, turn: SPOTS.ladder.turn },
   "ichiban:setup": { f: front(STALL, 0.5 * I, 6.6 * I, 0), az: 4, el: 8, w: 17 * I, h: 14.5 * I, sway: 24, turn: STALL.turn },
   // 從布簾底下看進去，再高布簾就擋到最上排的籤
   "ichiban:play": { f: front(STALL, 0, 6.75 * I, I), az: 0, el: 12, w: 12.6 * I, h: 10.6 * I, sway: 0, turn: STALL.turn },
-  "dice:setup": { f: front(SPOTS.dice, 0, 1.4, 0), az: 4, el: 34, w: 11, h: 8, sway: 18, turn: SPOTS.dice.turn },
+  "dice:setup": { f: front(SPOTS.dice, 0, 1.4, 0), az: 4, el: 34, w: 13, h: 9.5, sway: 18, turn: SPOTS.dice.turn },
+  // 從高處看朝上那一面，盤子四周還看得到島
+  "dice:play": { f: front(SPOTS.dice, 0, 1, 0), az: 0, el: 50, w: 12, tall: { w: 12, el: 80 }, h: 8.6, sway: 0, turn: SPOTS.dice.turn },
   "gacha:setup": { f: front(GACHA, 0, 8.9, 1), az: 4, el: 9, w: 16, h: 21, sway: 20, turn: GACHA.turn },
   "gacha:ready": { f: front(GACHA, 0, 8.7, 2), az: 0, el: 8, w: 15, h: 20.5, sway: 0, turn: GACHA.turn },
   "gacha:rolling": { f: front(GACHA, 0, 8.2, 3), az: 0, el: 9, w: 15, h: 20, sway: 0, turn: GACHA.turn },
@@ -177,9 +179,9 @@ const EDGES = /** @type {const} */ (["top", "right", "bottom", "left"]);
 
 /**
  * @param {HTMLCanvasElement} canvas
- * @param {{ reducedMotion: boolean, onLost: () => void }} options
+ * @param {{ reducedMotion: boolean, onLost: () => void, onLand: (player: number) => void }} options
  */
-export function createDrawEngine(canvas, { reducedMotion: still, onLost }) {
+export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(STAGE_COLORS[0]);
@@ -187,21 +189,26 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost }) {
   // 方向光只拿來投影子，明暗由三色平塗決定
   const sun = new THREE.DirectionalLight("#ffffff", 1); sun.position.set(-22, 46, 34); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
-  Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 32, bottom: -30, near: 1, far: 130 });
+  Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 36, bottom: -34, near: 1, far: 140 });
 
   let dirty = true, dead = false;
   const toon = createToon(); toon.sideRight.value.set(0.92, 0, -0.39);
   const K = kit(toon), isle = new THREE.Group(); scene.add(isle);
-  K.base(isle, 54, 30, "#b4574e", "#d57f6f", "#7b332f");
-  K.mesh(K.slab(47, 23.5, 0.3, 5), K.m("#ece5d3", { top: "#f8f1e0" }), isle, 0, 0, 1.6);
+  K.base(isle, 72, 42, "#b4574e", "#d57f6f", "#7b332f");
+  K.mesh(K.slab(64, 34.5, 0.3, 6), K.m("#ece5d3", { top: "#f8f1e0" }), isle, 0, 0, 1.6);
   const redraw = () => { dirty = true; };
   const spot = ({ x, z, turn, size }) => { const g = new THREE.Group(); g.position.set(x, 0.3, z); g.rotation.y = turn; g.scale.setScalar(size); isle.add(g); return g; };
   const machine = gachaMachine(K, spot(GACHA), 0, 0), wheel = buildWheel(K, spot(WHEEL));
   const ladder = ladderWall(K, spot(SPOTS.ladder)), dice = diceTray(K, spot(SPOTS.dice), redraw), stall = spot(SPOTS.ichiban);
   const board = ichibanBoard(K, stall, scene, redraw); K.bake(stall, board.moving);
-  for (const [x, z, s] of [[-25, -11.5, 1.4], [-21.4, -13.4, 1], [-25.4, -5.5, 1], [-8.4, -13.2, 1.1], [-5.4, -13.6, 0.8], [8, -13.2, 1.3], [11, -13.6, 0.9], [24.8, -12, 1.3], [21, -13.5, 1], [25.4, 1.5, 0.95], [-25, 12.4, 0.95], [25, 12.2, 1]]) K.round(isle, x, z, s);
-  for (const [x, z, s] of [[-25, 4.6, 0.9], [25, 6.4, 0.8], [-12, -13.2, 0.8], [1.5, 13.6, 0.7]]) K.rock(isle, x, z, s);
-  benchAt(K, isle, 9, -10, 0);
+  for (const [x, z, s] of [[-33.6, -17, 1.4], [-29.4, -19, 1], [-34.2, -1.5, 1], [-12.4, -18.8, 1.2], [-9, -19.2, 0.8], [10, -18.8, 1.3], [13.4, -19.2, 0.9], [33.4, -17.4, 1.4], [28.6, -19, 1], [34.2, 1.5, 1], [-33.8, 17.8, 1], [33.6, 17.6, 1.1], [-34.4, 13, 0.8], [34.2, -7, 0.8]]) K.round(isle, x, z, s);
+  for (const [x, z, s] of [[-34, 8, 0.9], [34, 8.6, 0.8], [-17, -18.8, 0.9], [1.5, 19.5, 0.8]]) K.rock(isle, x, z, s);
+  // 骰盤放在一塊草地上，樹與石頭圍在後面和兩側，擲骰時看得到
+  const lawn = new THREE.Group(); lawn.position.set(SPOTS.dice.x, 0, SPOTS.dice.z); lawn.rotation.y = SPOTS.dice.turn; isle.add(lawn);
+  K.mesh(K.slab(19, 13.4, 0.32, 3), K.m("#5fae8c", { top: "#7cc6a3" }), lawn, 0, 0, -0.4);
+  for (const [x, z, s] of [[-7.8, -5.2, 0.85], [-5.6, -6, 0.6], [7.6, -5.4, 0.95], [8, 3.4, 0.55]]) K.round(lawn, x, z, s, 0.3);
+  for (const [x, z, s] of [[-7.8, 2.6, 0.7], [5.2, -5.8, 0.6]]) K.rock(lawn, x, z, s, 0.3);
+  benchAt(K, isle, 12.5, -14.5, 0);
   K.bake(isle, [...machine.moving, ...wheel.moving, ...ladder.moving, ...dice.moving, stall]);
   const balls = buildBalls(machine);
 
@@ -210,7 +217,7 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost }) {
   let shot = "", from = null, flyAt = 0, flyMs = 0, pose = null;
   let spin = { from: 0, to: 0, at: 0, ms: 0 }, angle = 0;
   let draw = { phase: "ready", at: 0 }, leaving = null, gone = 0, want = { count: 0, total: 0 }, names = null;
-  let players = 2, play = null, hid = 0;
+  let players = 2, play = null, rolling = false, hid = 0;
   const tags = /** @type {Map<string, HTMLElement>} */ (new Map());
 
   function goal(t) {
@@ -264,11 +271,14 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost }) {
     }
     if (!leaving) balls.setCount(want.count);
     if (balls.step(Math.max(dt, 0.004), draw.phase === "rolling" && !still && now - draw.at < 900 ? Math.sin(((now - draw.at) / 900) * Math.PI) : 0)) busy = true;
-    // 石牆：設定時一顆一顆示範，開始後照遊戲走
-    if (shot === "ladder:setup" && !still) { ladder.demo(players, (now - flyAt) / 1000); busy = true; }
-    else if (busy && shot === "ladder:play" && play) ladder.show(play.ladder, Math.max(80, width - free.left - free.right) / Math.max(80, height - free.top - free.bottom), play.progress, play.focus);
+    if (dice.step(now)) busy = true;
+    // 山壁：設定時一顆一顆示範，開始後照遊戲走
+    if (shot === "ladder:setup" && !still) { ladder.demo(players, now); busy = true; }
+    else if (shot === "ladder:play" && play) {
+      if (busy || rolling) { const r = ladder.play(play, Math.max(80, width - free.left - free.right) / Math.max(80, height - free.top - free.bottom), now, still); rolling = r.busy; busy = true; r.landed.forEach(onLand); }
+    }
     else if (busy) ladder.demo(players);
-    // 攤子擋在石牆前面，看石牆時先收掉
+    // 攤子擋在山壁前面，看山壁時先收掉
     const away = shot.startsWith("ladder") ? 1 : 0;
     if (hid !== away) { hid = still ? away : clamp(hid + Math.sign(away - hid) * dt * 2.5); stall.visible = hid < 1; stall.scale.setScalar(SPOTS.ichiban.size * Math.max(0.001, 1 - smooth(hid))); busy = true; }
     // 鏡頭
@@ -313,6 +323,7 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost }) {
     show(view, started) {
       const next = view === "island" ? view : !started ? `${view}:setup` : view === "gacha" ? `gacha:${draw.phase}` : `${view}:play`;
       if (next === shot) return;
+      if (view === "dice") void dice.load();
       const zoom = shot.split(":")[0] !== view, quick = /^gacha:(waiting|opening|ready)/.test(next) && !zoom;
       shot = next; fly(zoom ? 1500 : quick ? 700 : 900);
     },
@@ -322,8 +333,8 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost }) {
       if (rotation === spin.to) return;
       spin = { from: angle, to: rotation, at: performance.now(), ms: still ? 0 : ms };
     },
-    /** 爬格子幾個人、骰子幾顆與骰面 */
-    setProps(p) { players = p.players; dice.set(p.count, p.mode, p.faces); dirty = true; },
+    setPlayers(n) { players = n; dirty = true; },
+    setDice(view) { dice.set(view, still); dirty = true; },
     setIchiban(view) { board.set(view); dirty = true; },
     loadTicket: board.load,
     peel(k) { board.peel(k); dirty = true; },

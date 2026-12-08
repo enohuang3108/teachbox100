@@ -31,14 +31,14 @@ import {
 import { useLadderStore } from "@/lib/ladder/store";
 import { defaultRng } from "@/lib/monopoly/rng";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const pageInfo: PageWithKey = { ...pages.ladder, key: "ladder" };
 
 /** 開場洗格子的長度：橫槓亂換、越換越慢，停下來才能開始爬 */
 const SHUFFLE_MS = 3000;
 
-/** 一條溝槽至少要這麼寬（px）名字才讀得到；再窄就用平面的板子，左右捲 */
+/** 一條河道至少要這麼寬（px）名字才讀得到；再窄就用平面的板子，左右捲 */
 const MIN_GROOVE = 28;
 
 const ROUND_BTN =
@@ -155,11 +155,10 @@ export default function LadderPage() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // 石牆要對齊名字與結果：量出中間留空的那塊在舞台的哪裡，交給鏡頭去框
+  // 山壁要對齊名字與結果：量出中間留空的那塊在舞台的哪裡，交給鏡頭去框
   const board = useRef<HTMLDivElement>(null);
   const [hole, setHole] = useState<Insets | null>(null);
   const [roomy, setRoomy] = useState(true);
-  const [progress, setProgress] = useState<Record<number, number>>({});
   const [failed, setFailed] = useState(false);
   const three = roomy && !failed;
   useEffect(() => {
@@ -188,14 +187,10 @@ export default function LadderPage() {
     return () => observer.disconnect();
   }, [entered, three, players]);
   const view = useMemo<LadderView | undefined>(
-    () => (round ? { ladder: round.ladder, progress, focus } : undefined),
-    [round, progress, focus],
+    () => (round ? { ladder: round.ladder, started, done: revealed, focus } : undefined),
+    [round, started, revealed, focus],
   );
-  const onFrame = useCallback(
-    (next: Record<number, number>) => setProgress(next),
-    [],
-  );
-  const wall = useMemo(() => ({ board, onFrame }), [onFrame]);
+  const wall = useMemo(() => ({ board }), []);
 
   const focused = focus !== null && revealed.includes(focus) ? focus : null;
 
@@ -236,6 +231,7 @@ export default function LadderPage() {
           plain={entered && !roomy}
           hole={entered ? hole : null}
           frame={SETUP_FRAME}
+          onLand={(player) => onTraced([player])}
           onFail={() => setFailed(true)}
         >
           {() =>
