@@ -197,7 +197,7 @@ function useGameSounds(
   state: ReturnType<typeof useCannonGame>["state"],
   enabled: boolean,
 ) {
-  const { playCorrectSound, playWrongSound, playCannonSound, playPowerCast, playPowerBoom, stopPowerCast, playCountdownTick, playGoSound } =
+  const { playCorrectSound, playWrongSound, playCannonSound, playPowerCast, playPowerBoom, stopPowerCast, playCastleHit, playCastleCollapse, playCountdownTick, playGoSound } =
     useSound();
   const previousCountdown = useRef<number | null>(null);
   const redFeedback = state.lanes.red.feedback;
@@ -245,6 +245,9 @@ function useGameSounds(
   return (shot: Shot) => {
     if (landed.current.has(shot)) return;
     landed.current.add(shot);
-    if (enabled && shot.power) playPowerBoom();
+    if (!enabled) return;
+    if (shot.power) playPowerBoom();
+    else playCastleHit();
+    if (shot.final) playCastleCollapse();
   };
 }
