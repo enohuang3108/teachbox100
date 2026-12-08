@@ -1,5 +1,5 @@
 {
-  "base_branch": "main",
+  "base_branch": "dev",
   "branch": "factory/{id}",
   "forge": "github",
   "finish": "pr",
@@ -31,6 +31,11 @@
     ".agents/*",
     ".claude/*",
     "AGENTS.md",
+    "package.json",
+    "pnpm-workspace.yaml",
+    "tsconfig.json",
+    "vitest.config.ts",
+    ".oxlintrc.json",
     "next.config.js",
     "playwright.config.ts",
     "lib/short-link.ts"

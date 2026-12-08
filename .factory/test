@@ -87,6 +87,19 @@ scan() {
   hits=$(git diff -U0 "$@" | .factory/bin/secret-scan) || { printf '✗ 秘密掃描\n%s\n金鑰放 .env.local 或 1Password，不進 git\n' "$hits" >&2; fail=1; }
 }
 
+# Every commit in the range, not its net diff: a key added and removed again is still in the pushed history (public repo).
+# An unreadable range is red.
+scan_commits() {
+  local log hits
+  log=$(mktemp) || { fail=1; return; }
+  if ! git log -p -U0 --format= --diff-merges=first-parent "$1" -- > "$log" 2>&1; then
+    printf '✗ 秘密掃描讀不到 %s（先 git fetch origin）\n' "$1" >&2; fail=1
+  elif ! hits=$(.factory/bin/secret-scan < "$log"); then
+    printf '✗ 秘密掃描（%s 的某個 commit）\n%s\n' "$1" "$(printf '%s\n' "$hits" | sort -u)" >&2; fail=1
+  fi
+  rm -f "$log"
+}
+
 js=(); units=(); types=0; tokens=0
 sort_file() {
   local f=$1 b t
@@ -117,21 +130,23 @@ if [ "$cp" = specs ]; then pick "$@"; exit 0; fi
 if [ "$cp" = release ]; then
   run pnpm exec oxlint --type-aware --quiet
   run pnpm exec tsc --noEmit
-  run pnpm lint:tokens
+  run node scripts/check-design-tokens.mjs
 elif [ "$cp" != weekly ]; then
   for f in "$@"; do sort_file "${f#"$ROOT"/}"; done
   [ "$cp" != push ] || types=1   # a branch that only deletes a file can still break its importers
   [ ${#js[@]} -eq 0 ] || run pnpm exec oxlint --type-aware --quiet "${js[@]}"
   [ $types -eq 0 ] || run pnpm exec tsc --noEmit   # incremental (tsconfig.json): only the first run in a checkout is slow
-  [ $tokens -eq 0 ] || run pnpm lint:tokens
+  [ $tokens -eq 0 ] || run node scripts/check-design-tokens.mjs
 fi
 case $cp in
   stop|commit) [ ${#units[@]} -eq 0 ] || run pnpm exec vitest run "${units[@]}" ;;
-  push|release) run pnpm test ;;
+  push|release) run pnpm exec vitest run ;;   # not `pnpm test`: a branch can edit package.json scripts
 esac
 case $cp in
   commit) GIT_INDEX_FILE=${hook_index:-$(git rev-parse --git-path index)} scan --cached ;;
-  push) b=$(git merge-base origin/main HEAD 2>/dev/null) && scan "$b" HEAD ;;
+  push)
+    # pre-push names what it pushes ("<base>..<sha>"); otherwise the branch against its base.
+    for r in ${PUSH_RANGES:-${FACTORY_BASE:-origin/main}..HEAD}; do scan_commits "$r"; done ;;
 esac
 
 # The browser part is the slow one: skip it when something cheaper is already red.

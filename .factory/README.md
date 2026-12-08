@@ -119,7 +119,8 @@ port 被別人佔用時，`launch` 回 exit 2，不會去搶。使用者 3100 �
 ## Job
 
 `/factory new <想做的事>` 開 job，每個 job 一個 worktree 與分支 `factory/<id>`；新 worktree 的準備在 `.factory/worktree-setup`。
-`config.json` 的 `finish` 是 `pr`：merge 到 main 就會部署正式站（Doors 1），所以 factory 不自動 merge，`job approve` 才推分支、開 PR，merge 由使用者做。
+job 從 `origin/dev` 開工，PR 也開回 `dev`（`config.json` 的 `base_branch`）；`dev` 測過沒問題，使用者再把它 merge 進 `main`，推 `main` 就是部署正式站（Doors 1）。
+`finish` 是 `pr`：factory 不自動 merge，`job approve` 才推分支、開 PR，merge 由使用者做。
 lights-out（無人值守）還沒接。
 
 ## Eval
