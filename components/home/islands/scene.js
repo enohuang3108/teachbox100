@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { createBattlefield } from "@/components/cannon/engine";
+import { createToon } from "@/components/cannon/toon";
 import { ISLANDS, STAGE_COLORS, TALL_LIMIT, WIDE_LIMIT } from "@/components/home/stage";
 import { kit, castleIsland, railIsland, monopolyIsland, gachaIsland, clamp, mix, smooth } from "./models";
 
@@ -19,6 +20,22 @@ const BLOCK_COLORS = ["#f8b003", "#e2583a", "#4a86c9", "#57ad7b", "#f2a6b8", "#f
 const SLOW_MS = 30, TOO_SLOW_MS = 45;
 // 熱身 0.6 秒不算，之後每 1.5 秒結算一次：用時間不用格數，越慢的機器才不會等越久
 const WARM_UP = -600, SAMPLE = 1500;
+
+/**
+ * 還沒有模型就先請顯示卡編最慢的材質：三色平塗與影子，各有一般、多份、多份加顏色三種。
+ * 之後蓋出來的模型用的是同一份程式，不會再編一次；影子那幾個 three 平常要到第一次畫才編，會卡住畫面。
+ */
+function warmUp(renderer, scene, cam) {
+  const shape = new THREE.BufferGeometry(), target = new THREE.WebGLRenderTarget(1, 1);
+  const load = (material) => {
+    const tinted = new THREE.InstancedMesh(shape, material, 1); tinted.setColorAt(0, new THREE.Color());
+    renderer.compile(new THREE.Group().add(new THREE.Mesh(shape, material), new THREE.InstancedMesh(shape, material, 1), tinted), cam, scene);
+  };
+  load(createToon().mat("#fff"));
+  renderer.setRenderTarget(target); // 影子畫在 render target 上，編出來的程式跟直接畫到螢幕的不同
+  load(new THREE.MeshDepthMaterial({ side: THREE.BackSide }));
+  renderer.setRenderTarget(null); target.dispose();
+}
 
 const dirOf = (az, el, o = new V3()) => o.set(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az));
 
@@ -43,13 +60,17 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
   const [mount] = all("canvas"), [opening] = all("open"), [hero] = all("hero");
   const labels = all("label"), stops = all("stop"), texts = all("copy");
   const catalog = /** @type {HTMLElement} */ (root.querySelector("#games"));
-  await document.fonts.load('900 60px "TeachBox Home"', GLYPHS);
+  const glyphs = document.fonts.load('900 60px "TeachBox Home"', GLYPHS);
+  glyphs.catch(() => {}); // 失敗由下面的 await 丟出去
   // 蓋一座島就讓瀏覽器喘口氣，慢的手機啟動 3D 時還是捲得動、按得到
   const rest = async () => { await new Promise((ok) => setTimeout(ok)); signal.throwIfAborted(); };
   await rest();
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   const canvas = renderer.domElement;
+  // 正式站不讀編譯紀錄：一讀就得停下來等顯示卡編完
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
+  renderer.capabilities.getMaxAnisotropy(); // 先問先記住：等到貼圖時才問，要排在前面所有繪製後面
   mount.append(canvas);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, 5, 3000), background = new THREE.Color(STAGE_COLORS[0]);
@@ -77,6 +98,7 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
   }
 
   start.dispose = dispose;
+  warmUp(renderer, scene, cam);
   await rest();
 
   // ---------- 四座島。城堡戰的粒子與碎片用世界座標，所以它固定在原點，其他三座繞著它擺 ----------
@@ -90,7 +112,9 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
   const units = [];
   for (const [i, make] of [castleIsland, railIsland, monopolyIsland, gachaIsland].entries()) {
     await rest();
+    if (i === 2) await glyphs; // 前兩座島沒有字，不用等字型
     units.push(await make(K, groups[i], rest));
+    renderer.compile(groups[i], cam, scene); // 讓顯示卡邊編材質，這裡邊蓋下一座
   }
   await rest();
 

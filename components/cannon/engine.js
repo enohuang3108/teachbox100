@@ -76,18 +76,22 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   const pane = (t, h, w, r) => roundBox(t, h, w, r, "001111");
   // 任何凸的形狀（屋頂、圓塔、基座）磨圓角：每個頂點往內縮 r，換成一顆半徑 r 的小球，再包一層外殼。
   // flat：1 頂面、-1 底面不磨（屋頂跟柱子的交界要貼齊，磨圓會像有縫）
+  // 同一個形狀（左右對稱的塔、四角的小尖塔）只算一次；座標併成一個數字當 key，用字串的話啟動有一半時間花在這裡
+  const softened = new Map(), spot = (p) => ((Math.round(p.x*1000) + 32768)*65536 + Math.round(p.y*1000) + 32768)*65536 + Math.round(p.z*1000) + 32768;
   function soft(geo, r = 0.08, flat = 0){
-    const ball = new THREE.IcosahedronGeometry(r, 1).attributes.position, src = geo.attributes.position;
+    const src = geo.attributes.position, key = [r, flat, ...src.array].join();
+    if (softened.has(key)) return softened.get(key);
+    const ball = new THREE.IcosahedronGeometry(r, 1).attributes.position;
     const mid = (geo.computeBoundingBox(), geo.boundingBox.getCenter(new V3()));
     const corners = new Map(), points = new Map(), v = new V3();
-    for (let i = 0; i < src.count; i++){ v.fromBufferAttribute(src, i); corners.set(v.toArray().map(x => x.toFixed(3)).join(), v.clone()); }
+    for (let i = 0; i < src.count; i++){ v.fromBufferAttribute(src, i); corners.set(spot(v), v.clone()); }
     for (const c of corners.values()){
       const inner = c.clone().sub(v.copy(c).sub(mid).setLength(r));
       const keep = flat && Math.abs(c.y - (flat > 0 ? geo.boundingBox.max.y : geo.boundingBox.min.y)) < 0.001;
-      for (let i = 0; i < ball.count; i++){ const q = new V3().fromBufferAttribute(ball, i).add(inner); if (keep) q.y = c.y; points.set(q.toArray().map(x => x.toFixed(3)).join(), q); }
+      for (let i = 0; i < ball.count; i++){ v.fromBufferAttribute(ball, i).add(inner); if (keep) v.y = c.y; const at = spot(v); if (!points.has(at)) points.set(at, v.clone()); }
     }
-    geo.dispose();
-    return new ConvexGeometry([...points.values()]);
+    const round = new ConvexGeometry([...points.values()]);
+    softened.set(key, round); return round;
   }
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), ONE_Q = new THREE.Quaternion(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0), ONE_S = new V3(1, 1, 1);
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
