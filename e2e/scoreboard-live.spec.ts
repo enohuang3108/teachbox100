@@ -70,3 +70,30 @@ test("live: 學生加入會在五秒內顯示於老師端", async ({ browser }) 
     await studentContext.close();
   }
 });
+
+test("live: 老師開房 100 秒後，學生還是加得進來", async ({ browser }) => {
+  test.setTimeout(240_000);
+  const teacherContext = await browser.newContext();
+  const teacher = await teacherContext.newPage();
+  try {
+    await teacher.goto("/scoreboard");
+    await teacher.getByRole("button", { name: "開始使用" }).click();
+    await teacher.getByRole("switch", { name: /連線搶答/ }).click();
+    const qr = teacher.locator('img[alt^="加入搶答的 QR code，房號 "]');
+    await expect(qr).toBeVisible({ timeout: 20_000 });
+    const code = (await qr.getAttribute("alt"))!.match(/房號 (\w{4})$/)![1];
+    await teacher.waitForTimeout(100_000);
+    // 由誰發起連線看雙方隨機編號，一個學生可能剛好碰不到，連試四個
+    for (let i = 1; i <= 4; i++) {
+      const studentContext = await browser.newContext({ viewport: { width: 393, height: 852 } });
+      const student = await studentContext.newPage();
+      await student.goto(`/scoreboard/join#${code}`);
+      await student.getByRole("textbox", { name: "你的名字" }).fill(`學生${i}`);
+      await student.getByRole("button", { name: "加入" }).click();
+      await expect(student.getByRole("button", { name: "搶答" })).toBeEnabled({ timeout: 20_000 });
+      await studentContext.close();
+    }
+  } finally {
+    await teacherContext.close();
+  }
+});
