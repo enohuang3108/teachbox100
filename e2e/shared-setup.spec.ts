@@ -2,13 +2,12 @@ import { expect, test } from "@playwright/test";
 import { SETUP_PAGES, openSetup } from "./open-setup";
 import { withoutWebGL } from "./without-webgl";
 
+// 大富翁與九九乘法在下面，多驗改過的值
 const units = [
-  { path: "/monopoly" },
   { path: "/draw/wheel", names: true },
   { path: "/draw/gacha", names: true },
   { path: "/draw/ichiban" },
   { path: "/memory", start: "開始使用" },
-  { path: "/multiplication", start: "開始使用" },
   { path: "/scoreboard", start: "開始使用" },
   { path: "/quiz/territory", start: "開始使用" },
   { path: "/quiz/morris", start: "開始使用" },

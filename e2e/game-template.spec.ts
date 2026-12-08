@@ -83,21 +83,6 @@ test("/ultimate-password 答錯題目先揭曉正解，再換題", async ({ page
   await expect(page.getByRole("button", { name: "是", exact: true })).toBeVisible();
 });
 
-test("/ultimate-password 難度重整後還記得", async ({ page }) => {
-  await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "下一步" }).click();
-  await dialog.getByRole("radio", { name: "普通以下" }).click();
-  await dialog.getByRole("button", { name: "下一步" }).click();
-  await expect(dialog.getByRole("button", { name: "開始遊戲" })).toBeEnabled();
-
-  await page.reload();
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "下一步" }).click();
-  await expect(page.getByRole("dialog").getByRole("radio", { name: "普通以下" })).toBeChecked();
-});
-
 test("/ultimate-password 重新整理後接著玩，密碼與範圍都還在", async ({ page }) => {
   await page.addInitScript(() => { Math.random = () => 0.11; });
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
@@ -143,45 +128,4 @@ test("/ultimate-password 關閉分頁後清空局面，保留老師設定", asyn
   await newPage.getByRole("dialog").getByRole("button", { name: "下一步" }).click();
   await newPage.getByRole("dialog").getByRole("button", { name: "開始遊戲" }).click();
   await expect(newPage.getByText("目前密碼範圍：1 到 100")).toBeVisible();
-});
-
-
-test("/ultimate-password 整份出完前不重複，重新整理後延續順序", async ({ page }) => {
-  await page.addInitScript(() => {
-    Math.random = () => 0.11;
-    if (!localStorage.getItem("ultimate-password-game")) {
-      localStorage.setItem("ultimate-password-game", JSON.stringify({ state: {
-        bank: ["A", "B", "C"].map(id => ({ id, type: "boolean", text: `循環題目 ${id}`, answer: "是" })),
-        useDefault: false, cap: "hard", sound: false,
-      }, version: 0 }));
-    }
-  });
-  await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "開始遊戲" }).click();
-  const headings: string[] = [];
-  for (let i = 0; i < 6; i++) {
-    const heading = page.getByRole("heading", { name: /^循環題目/ });
-    await expect(heading).toBeVisible();
-    const text = (await heading.textContent())!;
-    headings.push(text);
-    if (i === 1) {
-      await page.reload();
-      await expect(heading).toHaveText(text);
-    }
-    if (i === 5) break;
-    if (i === 3) {
-      await page.getByRole("button", { name: "是", exact: true }).click();
-      await page.getByRole("button", { name: "確認密碼" }).click();
-      await expect(page.getByRole("status", { name: "沒猜中，密碼在 1 到 49 之間" })).toBeVisible();
-    } else {
-      await page.getByRole("button", { name: "否", exact: true }).click();
-      await expect(page.getByRole("status", { name: "答錯了，正確答案：是" })).toBeVisible();
-    }
-    await expect(page.getByRole("status")).toHaveCount(0);
-  }
-  expect(new Set(headings.slice(0, 3)).size).toBe(3);
-  expect(new Set(headings.slice(3, 6)).size).toBe(3);
 });

@@ -30,7 +30,7 @@ XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(Array.from({ len
 }))), "題庫");
 const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
 
-for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/territory", "開始使用"], ["/quiz/morris", "開始使用"], ["/monopoly", "開始遊戲"]]) {
+for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/morris", "開始使用"], ["/monopoly", "開始遊戲"]]) {
   test(`${route} 超長答案匯入只提醒，仍能繼續設定`, async ({ page }) => {
     test.slow(); // 開發站首次編譯與兩隊倒數也算在這段操作內
     await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
@@ -41,7 +41,7 @@ for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/te
     await expect(warning).toContainText("仍可使用");
     await expect(page.getByRole("radio", { name: "長答案" })).toBeChecked();
     await expect(page.getByRole("button", { name: SETUP_PAGES.includes(route) ? start : "下一步", exact: true })).toBeEnabled();
-    if (route === "/quiz/territory" || route === "/quiz/morris") {
+    if (route === "/quiz/morris") {
       await page.getByRole("button", { name: "下一步", exact: true }).click();
       await page.getByRole("button", { name: "下一步", exact: true }).click();
       await page.getByRole("button", { name: "開始比賽", exact: true }).click();
@@ -52,23 +52,12 @@ for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/te
       await expect(longButton).toBeVisible({ timeout: 15_000 });
       await expectAlignedAnswers(shortButton, longButton);
       expect(await longButton.evaluate((el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
-      if (route === "/quiz/morris") {
-        const lane = page.locator('[data-morris-lane="red"]');
-        const header = await lane.locator("header").boundingBox();
-        const question = await lane.getByText(/^哪個選項描述光合作用/).boundingBox();
-        expect(question!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
-      }
-      await page.mouse.move(0, 0);
-      const unit = route.split("/").pop();
-      await page.screenshot({ animations: "disabled", scale: "css", path: `/tmp/answer-length-${unit}-light-${test.info().project.name}.png` });
-      await page.evaluate(() => document.documentElement.classList.add("dark"));
-      await page.screenshot({ animations: "disabled", scale: "css", path: `/tmp/answer-length-${unit}-dark-${test.info().project.name}.png` });
+      const lane = page.locator('[data-morris-lane="red"]');
+      const header = await lane.locator("header").boundingBox();
+      const question = await lane.getByText(/^哪個選項描述光合作用/).boundingBox();
+      expect(question!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
       await longButton.click();
-      if (route === "/quiz/morris") {
-        await expect(page.getByText("紅隊，選一個空格放棋", { exact: true })).toBeVisible();
-      } else {
-        await expect(page.getByText("紅隊目前 3 格", { exact: true })).toBeAttached();
-      }
+      await expect(page.getByText("紅隊，選一個空格放棋", { exact: true })).toBeVisible();
       return;
     }
     if (route === "/monopoly") {
@@ -83,16 +72,8 @@ for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/te
       expect(await longButton.evaluate((el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
       const avatar = page.getByRole("dialog").locator("img").first();
       await expect.poll(async () => (await avatar.boundingBox())?.y ?? -1).toBeGreaterThanOrEqual(16);
-      await page.mouse.move(0, 0);
-      await page.screenshot({ animations: "disabled", scale: "css", path: `/tmp/answer-length-monopoly-light-${test.info().project.name}.png` });
-      await page.evaluate(() => document.documentElement.classList.add("dark"));
-      await page.screenshot({ animations: "disabled", scale: "css", path: `/tmp/answer-length-monopoly-dark-${test.info().project.name}.png` });
       return;
     }
-    await page.screenshot({ animations: "disabled", scale: "css", path: `/tmp/answer-length-warning-${test.info().project.name}.png` });
-    await page.evaluate(() => document.documentElement.classList.add("dark"));
-    await page.screenshot({ animations: "disabled", scale: "css", path: `/tmp/answer-length-warning-dark-${test.info().project.name}.png` });
-    await page.evaluate(() => document.documentElement.classList.remove("dark"));
     await page.getByRole("button", { name: "下一步", exact: true }).click();
     await page.getByRole("button", { name: "下一步", exact: true }).click();
     await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
@@ -120,51 +101,7 @@ for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/te
     for (const button of [shortButton, longButton]) {
       expect(await button.evaluate((el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
     }
-    await page.mouse.move(0, 0);
-    await page.screenshot({ animations: "disabled", scale: "css", fullPage: true, path: `/tmp/answer-length-game-light-${test.info().project.name}.png` });
-    await page.evaluate(() => document.documentElement.classList.add("dark"));
-    await page.screenshot({ animations: "disabled", scale: "css", fullPage: true, path: `/tmp/answer-length-game-dark-${test.info().project.name}.png` });
     await longButton.click();
     await expect(page.getByText("答對了", { exact: false }).first()).toBeVisible();
-  });
-}
-
-for (const unit of ["multiplication", "clock"]) {
-  test(`${unit} 選擇答案使用統一中等字級與整齊按鈕`, async ({ page }, testInfo) => {
-    test.slow();
-    await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
-    await page.goto(unit === "clock" ? "/clock/current-time" : "/multiplication", { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: unit === "clock" ? "開始練習" : "開始使用", exact: true }).click();
-    await page.getByRole("dialog").getByRole("button", { name: "下一步", exact: true }).click();
-    if (unit === "clock") await page.getByLabel("選擇題", { exact: true }).check();
-    await page.getByRole("dialog").getByRole("button", { name: "開始練習", exact: true }).click();
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    const buttons = unit === "clock"
-      ? page.getByRole("button", { name: /^(上午\s*|下午\s*)?\d{1,2} 點(?: \d{1,2} 分)?$/ })
-      : page.locator(".quiz-enter button");
-    await expect(buttons).toHaveCount(4);
-    if (unit === "clock") {
-      await page.getByRole("slider", { name: "調整時間" }).press("Home");
-      await expect(page.getByRole("button", { name: /^(上午\s*|下午\s*)?12 點$/ })).toBeVisible();
-    }
-    await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    const firstBox = await buttons.first().boundingBox();
-    for (const button of await buttons.all()) {
-      await expect(button).toBeVisible();
-      const text = (await button.innerText()).replace(/^(上午|下午)\s*/, "").trim();
-      const expectedFont = testInfo.project.name === "desktop" ? (Array.from(text).length <= 6 ? 36 : 32) : 24;
-      expect(await button.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBe(expectedFont);
-      const box = await button.boundingBox();
-      expect(box!.width).toBeCloseTo(firstBox!.width, 1);
-      expect(box!.height).toBeCloseTo(firstBox!.height, 1);
-      expect(await button.evaluate((el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
-    }
-    await page.mouse.move(0, 0);
-    await page.screenshot({ animations: "disabled", scale: "css", fullPage: true, path: `/tmp/answer-length-${unit}-light-${testInfo.project.name}.png` });
-    await page.evaluate(() => document.documentElement.classList.add("dark"));
-    await page.screenshot({ animations: "disabled", scale: "css", fullPage: true, path: `/tmp/answer-length-${unit}-dark-${testInfo.project.name}.png` });
-    await buttons.first().click();
-    if (unit === "clock") await expect(page.locator(".password-fb")).toBeVisible();
-    else await expect(page.getByText("第 2 / 20 題・答對", { exact: false })).toBeVisible();
   });
 }

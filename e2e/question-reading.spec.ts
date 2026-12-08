@@ -27,22 +27,6 @@ const cancelled = (page: Page) => page.evaluate(() => (window as SpeechWindow).c
 const finishSpeaking = (page: Page) =>
   page.evaluate(() => (window as SpeechWindow).spoken!.at(-1)!.onend?.({} as SpeechSynthesisEvent));
 
-test("終極密碼先唸題目，唸完才開放作答", async ({ page }) => {
-  await fakeSpeech(page);
-  await page.addInitScript(() => { Math.random = () => 0.11; });
-  await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("button", { name: "開始遊戲" }).click();
-  const heading = page.locator("#game-stage h2");
-  await expect.poll(() => lastSpoken(page)).toBe(await heading.textContent());
-  const answer = page.getByRole("button", { name: "是", exact: true });
-  await expect(answer).toBeDisabled();
-  await finishSpeaking(page);
-  await expect(answer).toBeEnabled();
-});
-
 test("終極密碼打開設定就停止朗讀，關掉設定再唸一次", async ({ page }) => {
   await fakeSpeech(page);
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
@@ -58,27 +42,7 @@ test("終極密碼打開設定就停止朗讀，關掉設定再唸一次", async
   await expect.poll(() => page.evaluate(() => (window as SpeechWindow).spoken!.length)).toBe(times + 1);
 });
 
-test("大富翁跳出題目先唸，唸完才開放作答", async ({ page }) => {
-  await fakeSpeech(page);
-  await openSetup(page, "/monopoly");
-  await page.getByRole("dialog").getByRole("button", { name: "開始遊戲", exact: true }).click();
-  // 固定骰點落在第 2 格買地
-  await page.evaluate(() => { Math.random = () => 0.1; });
-  await page.getByRole("button", { name: "擲骰子", exact: true }).click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.getByText("答對才能購買")).toBeVisible({ timeout: 15_000 });
-  await expect.poll(() => lastSpoken(page)).toBeTruthy();
-  // 題目視窗一掛上就唸：dev 的 StrictMode 重掛也只能唸一次、不取消
-  await page.waitForTimeout(300);
-  expect(await page.evaluate(() => (window as SpeechWindow).spoken!.length)).toBe(1);
-  expect(await cancelled(page)).toBe(0);
-  const answers = dialog.locator("fieldset button");
-  await expect(answers.first()).toBeDisabled();
-  await finishSpeaking(page);
-  await expect(answers.first()).toBeEnabled();
-});
-
-test("大富翁音效調到 0 就不朗讀，題目直接可以作答", async ({ page }) => {
+test("大富翁音效調到 0 就不朗讀，題目直接可以作答，選項旁沒有喇叭", async ({ page }) => {
   await fakeSpeech(page);
   await page.addInitScript(() => {
     localStorage.setItem("monopoly-audio", JSON.stringify({ state: { bgmVolume: 0.3, sfxVolume: 0 }, version: 0 }));
@@ -91,6 +55,7 @@ test("大富翁音效調到 0 就不朗讀，題目直接可以作答", async ({
   await expect(dialog.getByText("答對才能購買")).toBeVisible({ timeout: 15_000 });
   await expect(dialog.locator("fieldset button").first()).toBeEnabled();
   expect(await lastSpoken(page)).toBeUndefined();
+  await expect(dialog.getByRole("button", { name: /唸選項/ })).toHaveCount(0);
 });
 
 test("圈叉搶答兩隊題目不同，不提供朗讀也不唸題", async ({ page }) => {
@@ -109,24 +74,7 @@ test("圈叉搶答兩隊題目不同，不提供朗讀也不唸題", async ({ pa
   expect(await page.evaluate(() => (window as SpeechWindow).spoken!.length)).toBe(0);
 });
 
-test("領地戰匯入的題庫，圈叉搶答也選得到", async ({ page }) => {
-  await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
-  await page.goto("/quiz/territory", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("button", { name: "在瀏覽器出題" }).click();
-  const editor = page.getByRole("dialog", { name: "編輯題庫" });
-  await editor.getByRole("textbox", { name: "題庫名稱" }).fill("共用自然");
-  await editor.getByRole("button", { name: "儲存", exact: true }).click();
-  await expect(page.getByRole("radio", { name: /共用自然/ })).toBeChecked();
-
-  await page.goto("/quiz/morris", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  const shared = page.getByRole("radio", { name: /共用自然/ });
-  await expect(shared).toBeVisible();
-  await expect(page.getByRole("radio", { name: /內建題庫/ })).toBeChecked(); // 各遊戲自己記得選哪份
-});
-
-test("終極密碼唸完題目後，按選項右上角的喇叭唸那個選項", async ({ page }) => {
+test("終極密碼先唸題目，唸完才開放作答，再按選項右上角的喇叭唸那個選項", async ({ page }) => {
   await fakeSpeech(page);
   await page.addInitScript(() => { Math.random = () => 0.11; });
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
@@ -134,10 +82,13 @@ test("終極密碼唸完題目後，按選項右上角的喇叭唸那個選項",
   await page.getByRole("button", { name: "下一步" }).click();
   await page.getByRole("button", { name: "下一步" }).click();
   await page.getByRole("button", { name: "開始遊戲" }).click();
-  await expect.poll(() => lastSpoken(page)).toBeTruthy();
+  await expect.poll(() => lastSpoken(page)).toBe(await page.locator("#game-stage h2").textContent());
+  const answer = page.getByRole("button", { name: "是", exact: true });
+  await expect(answer).toBeDisabled();
   const speaker = page.getByRole("button", { name: /^唸選項「/ }).first();
   await expect(speaker).toBeDisabled();
   await finishSpeaking(page);
+  await expect(answer).toBeEnabled();
   const label = await speaker.getAttribute("aria-label");
   await speaker.click();
   await expect.poll(() => lastSpoken(page)).toBe(label!.slice(4, -1));
@@ -146,7 +97,7 @@ test("終極密碼唸完題目後，按選項右上角的喇叭唸那個選項",
   await expect(page.getByRole("button", { name: /^唸選項「/ })).toHaveCount(0);
 });
 
-test("大富翁唸完題目後，按選項右上角的喇叭唸那個選項", async ({ page }) => {
+test("大富翁先唸題目，唸完才開放作答，再按選項右上角的喇叭唸那個選項", async ({ page }) => {
   await fakeSpeech(page);
   await openSetup(page, "/monopoly");
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲", exact: true }).click();
@@ -155,24 +106,13 @@ test("大富翁唸完題目後，按選項右上角的喇叭唸那個選項", as
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("答對才能購買")).toBeVisible({ timeout: 15_000 });
   await expect.poll(() => lastSpoken(page)).toBeTruthy();
+  const answers = dialog.locator("fieldset button");
+  await expect(answers.first()).toBeDisabled();
   const speaker = dialog.getByRole("button", { name: /^唸選項「/ }).first();
   await expect(speaker).toBeDisabled();
   await finishSpeaking(page);
+  await expect(answers.first()).toBeEnabled();
   const label = await speaker.getAttribute("aria-label");
   await speaker.click();
   await expect.poll(() => lastSpoken(page)).toBe(label!.slice(4, -1));
-});
-
-test("大富翁音效調到 0 時選項旁沒有喇叭", async ({ page }) => {
-  await fakeSpeech(page);
-  await page.addInitScript(() => {
-    localStorage.setItem("monopoly-audio", JSON.stringify({ state: { bgmVolume: 0.3, sfxVolume: 0 }, version: 0 }));
-  });
-  await openSetup(page, "/monopoly");
-  await page.getByRole("dialog").getByRole("button", { name: "開始遊戲", exact: true }).click();
-  await page.evaluate(() => { Math.random = () => 0.1; });
-  await page.getByRole("button", { name: "擲骰子", exact: true }).click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.getByText("答對才能購買")).toBeVisible({ timeout: 15_000 });
-  await expect(dialog.getByRole("button", { name: /唸選項/ })).toHaveCount(0);
 });

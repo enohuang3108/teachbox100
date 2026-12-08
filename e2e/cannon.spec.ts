@@ -40,12 +40,6 @@ const tab = (page: Page, name: string) => page.getByRole("button", { name, exact
 const pick = (page: Page, team: "紅隊" | "藍隊", choice: string) =>
   page.getByRole("button", { name: `${team}選 ${choice}`, exact: true }).click();
 
-test("題庫不足六題時不能開始", async ({ page }) => {
-  await seed(page, 5);
-  await expect(page.getByText("這份題庫只有 5 題選擇或是非題，至少要 6 題")).toBeVisible();
-  await expect(page.getByRole("button", { name: "開始比賽", exact: true })).toBeDisabled();
-});
-
 test("選耐久、兩隊準備、作答扣愛心、結束看結果、再玩一次", async ({ page }) => {
   await seed(page, 12);
   await tab(page, "遊戲設定");

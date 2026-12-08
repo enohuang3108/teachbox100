@@ -4,5 +4,7 @@ import base from "../../playwright.config";
 export default {
   ...base,
   testDir: "../../e2e",
+  // drive 指名要跑哪一支，手機也不設限
+  projects: base.projects!.map(({ testMatch: _, ...project }) => project),
   use: { ...base.use, video: { mode: "on" as const, size: process.env.BRIGADE_PROJECT === "mobile" ? { width: 392, height: 726 } : { width: 1280, height: 720 } } },
 };

@@ -25,7 +25,12 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 5"] } },
+    {
+      name: "mobile",
+      use: { ...devices["Pixel 5"] },
+      // 規則與流程桌機驗過就夠；手機只跑版面、觸控與主要入口會不一樣的。新增手機專屬的 spec 要加進來
+      testMatch: /\/(visual|home|setup-and-start|coin-buy-cart|ichiban|multiplication-finish|question-answer-length|shared-bank-selection)\.spec\.ts$/,
+    },
   ],
   webServer: {
     // 不重用 3000 等預設埠：開發機常同時跑著另一個 Next 專案，

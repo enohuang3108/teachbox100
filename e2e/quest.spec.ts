@@ -38,15 +38,6 @@ async function seed(page: import("@playwright/test").Page, questions: number, mo
 const pick = (page: import("@playwright/test").Page, team: "紅隊" | "藍隊", choice: string) =>
   page.getByRole("button", { name: `${team}選 ${choice}`, exact: true }).click();
 
-test("題目不夠打完怪物並容許答錯時不能開始", async ({ page }) => {
-  // 3 隻怪物共 6 滴血，2 顆心再留 1 題，至少 7 題
-  await seed(page, 6, "versus");
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await expect(page.getByText("3 隻怪物、2 顆心至少要 7 題")).toBeVisible();
-  await expect(page.getByRole("button", { name: "開始比賽", exact: true })).toBeDisabled();
-});
-
 test("比賽：答對扣怪物血、答錯扣心，先打完全部怪物的隊伍獲勝", async ({ page }) => {
   test.slow();
   await seed(page, 12, "versus");

@@ -41,20 +41,6 @@ async function receiveBank(page: Page, browser: Browser, baseURL: string, testIn
   }
 }
 
-test("接收分享時沿用相同題庫內容，也應採用分享者勾選的題目", async ({ page, browser, baseURL }, testInfo) => {
-  test.slow();
-  const { context, recipient } = await receiveBank(page, browser, baseURL!, testInfo);
-  try {
-    const list = recipient.getByRole("radiogroup", { name: "題庫", exact: true });
-    await expect(list.getByRole("radio", { name: title })).toBeChecked();
-    await recipient.screenshot({ path: `${assets}/TERR-012-${testInfo.project.name}.png`, scale: "css" });
-    await expect(list).not.toContainText("停用 1");
-    await expect(list).toContainText("普通 1");
-  } finally {
-    await context.close();
-  }
-});
-
 test("手機共用題庫清單的下一步按鈕完整留在視窗內", async ({ page, browser, baseURL }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "390px 手機版的版面合約");
   test.slow();

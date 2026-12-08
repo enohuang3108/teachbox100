@@ -4,7 +4,7 @@
 #   .factory/test commit <file>...    stop, plus a secret scan of the staged diff
 #   .factory/test push <file>...      stop, plus every unit test, a secret scan of the branch, and (product code only)
 #                                     a production build with the browser specs of the units those files belong to
-#   .factory/test release             everything: every unit test, every spec on desktop and mobile, the weekly scan
+#   .factory/test release             everything: every unit test, every spec on desktop, the mobile list, the weekly scan
 #   .factory/test weekly              production dependency audit and a secret scan of the whole tree
 #   .factory/test specs <file>...     dry run: print the specs push would run
 set -uf   # -f: routes such as app/s/[id] are paths, not globs
