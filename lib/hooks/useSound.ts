@@ -17,11 +17,14 @@ const BASE_VOLUME = {
   dice: 0.6,
   money: 0.5,
   jail: 0.5,
+  // 以下的響度已經調在音檔裡（峰值壓低，不會突然爆一聲），不用再乘
   chop: 1,
-  cannon: 0.8,
-  "meteor-fall": 0.8,
-  "lightning-charge": 0.8,
-  "meteor-boom": 0.9,
+  cannon: 1,
+  "meteor-fall": 1,
+  "lightning-charge": 1,
+  "meteor-boom": 1,
+  "castle-hit": 1,
+  "castle-collapse": 1,
 } as const;
 
 const CAST = { meteor: "meteor-fall", lightning: "lightning-charge" } as const satisfies Record<Power, string>;
@@ -84,10 +87,10 @@ export const useSound = () => {
     chop.play();
   }, [sfxVolume]);
 
-  /** 城堡戰開砲；強化彈在後面才出現，順便先抓它的音檔 */
+  /** 城堡戰開砲；命中、強化彈、倒塌都在後面，順便先抓它們的音檔 */
   const playCannonSound = useCallback(() => {
     Object.values(CAST).forEach(howl);
-    howl("meteor-boom");
+    (["meteor-boom", "castle-hit", "castle-collapse"] as const).forEach(howl);
     const cannon = howl("cannon");
     cannon.volume(BASE_VOLUME.cannon * sfxVolume);
     cannon.play();
@@ -114,6 +117,20 @@ export const useSound = () => {
     boom.volume(BASE_VOLUME["meteor-boom"] * sfxVolume);
     boom.play();
   }, [sfxVolume, stopPowerCast]);
+
+  /** 一般砲彈打到城堡 */
+  const playCastleHit = useCallback(() => {
+    const hit = howl("castle-hit");
+    hit.volume(BASE_VOLUME["castle-hit"] * sfxVolume);
+    hit.play();
+  }, [sfxVolume]);
+
+  /** 城堡倒塌，疊在最後一發的命中聲上 */
+  const playCastleCollapse = useCallback(() => {
+    const collapse = howl("castle-collapse");
+    collapse.volume(BASE_VOLUME["castle-collapse"] * sfxVolume);
+    collapse.play();
+  }, [sfxVolume]);
 
   /** 轉盤轉動中的迴圈音，回傳 handle 讓呼叫端在結果出來時 stop() */
   const playSpinLoop = useCallback(
@@ -174,5 +191,7 @@ export const useSound = () => {
     playPowerCast,
     playPowerBoom,
     stopPowerCast,
+    playCastleHit,
+    playCastleCollapse,
   };
 };

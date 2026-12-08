@@ -3,6 +3,7 @@
 import { Button } from "@/components/atoms/shadcn/button";
 import { DialogDescription } from "@/components/atoms/shadcn/dialog";
 import { OptionPills } from "@/components/molecules/OptionPills";
+import type { SetupPanelProps } from "@/components/draw/useSetupRound";
 import { StepSetup } from "@/components/organisms/StepSetup";
 import {
   MAX_DICE,
@@ -24,7 +25,7 @@ const MODES: { value: DiceMode; label: string; hint: string }[] = [
   { value: "text", label: "文字骰", hint: "六面寫上你要的活動或題目" },
 ];
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({ startLabel, onStart, cancel, note, playing }: SetupPanelProps) {
   const { count, mode, faces, setCount, setMode, setFace, restoreStarter } =
     useDiceStore();
   const error = mode === "text" ? validateFaces(faces) : undefined;
@@ -33,8 +34,11 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
     <StepSetup
       title="骰子設定"
       blocker={error}
-      startLabel="開始"
-      share={{ unit: "dice", setup: { count, mode, faces } }}
+      tabs
+      startLabel={startLabel}
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : { unit: "dice", setup: { count, mode, faces } }}
       onStart={onStart}
       steps={[
         {
@@ -84,7 +88,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
               <section className="space-y-3">
                 <h3 className="text-h3 text-ink">數字骰不用設定骰面</h3>
                 <DialogDescription>
-                  想讓骰面寫上「跳三下」「唱首歌」這類活動，回上一步改成文字骰。
+                  想讓骰面寫上「跳三下」「唱首歌」這類活動，到「骰子」改成文字骰。
                 </DialogDescription>
               </section>
             ) : (
@@ -95,7 +99,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
                     每面最多 {MAX_FACE_LENGTH} 個字，投影時後排才看得清楚。幾顆骰子都用同一組骰面。
                   </DialogDescription>
                 </header>
-                <ol className="grid gap-3 sm:grid-cols-2">
+                <ol className="grid gap-3 lg:grid-cols-2">
                   {faces.map((face, i) => (
                     <li key={i} className="flex items-center gap-3">
                       <span className="w-12 shrink-0 text-caption text-muted-foreground">

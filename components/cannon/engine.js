@@ -3,6 +3,7 @@
 // 只播放 lib/cannon/game.ts 已經決定的結果（誰打誰、扣幾點、是不是強化彈或最後一發）。
 import * as THREE from "three";
 import { ConvexGeometry } from "three/examples/jsm/geometries/ConvexGeometry.js";
+import { createToon } from "./toon";
 
 /**
  * 兩座城堡、地形、特效與運鏡，畫在呼叫端給的 scene 裡；renderer、相機與每幀迴圈由呼叫端負責。
@@ -28,96 +29,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     rock:"#c9bfe4", tuft:"#3f8f6e", path:"#ece5d3", plate:"#cbc1ad", ivy:"#4c9a68", ivyTop:"#6fbf88", gold:"#f2c14e" };
   const cfg = { hp:durability };
 
-  // ---------- 材質：頂面／左面／右面三色（依這台相機看過去判斷）＋ 磚紋、裂痕、牆腳暗部、投影 ----------
-  const VS = `
-    #include <common>
-    #include <shadowmap_pars_vertex>
-    varying vec3 vNw; varying vec3 vNv; varying vec3 vW; varying vec3 vTint;
-    void main(){
-      mat4 m = modelMatrix;
-      #ifdef USE_INSTANCING
-        m = modelMatrix * instanceMatrix;
-      #endif
-      vec4 worldPosition = m * vec4(position, 1.0);
-      vW = worldPosition.xyz;
-      vNw = normalize(mat3(m) * normal);
-      vec3 transformedNormal = normalize(mat3(viewMatrix) * vNw);
-      vNv = transformedNormal;
-      vTint = vec3(1.0);
-      #ifdef USE_INSTANCING_COLOR
-        vTint = instanceColor;
-      #endif
-      gl_Position = projectionMatrix * viewMatrix * worldPosition;
-      #include <shadowmap_vertex>
-    }`;
-  const FS = `
-    #include <common>
-    #include <packing>
-    #include <lights_pars_begin>
-    #include <shadowmap_pars_fragment>
-    #include <shadowmask_pars_fragment>
-    uniform vec3 uTop, uLeft, uRight, uSideRight; uniform float uBrick, uAO, uAOBase, uCrack, uShade, uTint;
-    varying vec3 vNw; varying vec3 vNv; varying vec3 vW; varying vec3 vTint;
-    float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-    void main(){
-      vec3 n = normalize(vNw);
-      // 左右面照原本視角的右方向分（固定在世界座標），正對鏡頭的面歸右面；照畫面座標或跟著運鏡轉，一動鏡頭顏色就會亂跳
-      vec3 col = n.y > 0.55 ? uTop : (dot(n, uSideRight) < -0.05 ? uLeft : uRight);
-      bool side = abs(n.y) < 0.55;
-      vec2 fuv = abs(n.x) > abs(n.z) ? vec2(vW.z, vW.y) : vec2(vW.x, vW.y);
-      if (uBrick > 0.5 && side) {
-        // 磚紋：每排錯開的量、磚的長短、高低都不一樣；一片一片聚在一起，中間留空白的牆面
-        vec2 uv = fuv * vec2(2.1, 4.3);
-        uv.y += 0.16 * sin(uv.y * 1.9 + 0.7);
-        float row = floor(uv.y);
-        uv.x += h21(vec2(row, 3.7)) * 2.0;
-        uv.x += 0.34 * sin(uv.x * 1.7 + row * 2.3);
-        vec2 id = floor(uv), f = fract(uv);
-        float pick = h21(id), patchy = h21(floor(id / vec2(3.0, 2.0)) + 9.1);
-        if (pick + patchy * 0.6 > 0.95) {
-          // 一條「下緣＋右緣」的線，轉角走圓弧、兩端是圓頭（q 換回世界單位，圓角才不會被拉扁）
-          vec2 q = f / vec2(2.1, 4.3);
-          float x0 = 0.045, x1 = 0.44, y0 = 0.024, R = 0.055, yt = (0.5 + 0.4 * pick) / 4.3;
-          float d = q.x < x1 - R ? length(vec2(max(x0 - q.x, 0.0), q.y - y0))
-            : q.y < y0 + R ? abs(length(q - vec2(x1 - R, y0 + R)) - R)
-            : length(vec2(q.x - x1, max(q.y - yt, 0.0)));
-          float l = 1.0 - smoothstep(0.012, 0.022, d);
-          col *= 1.0 - 0.04 * step(0.6, h21(id + 4.2));
-          col = mix(col, col * 0.82, l);
-        }
-      }
-      // 石塊把 instanceColor 當「r＝明暗、b＝裂痕量」；粒子（uTint）則是真正的顏色，不畫裂痕
-      float crack = uTint > 0.5 ? 0.0 : max(uCrack, 1.0 - vTint.b);
-      if (crack > 0.01 && side) {
-        vec2 c = fuv * vec2(1.6, 1.15);
-        float zig = c.x + 0.22 * sin(c.y * 8.0 + floor(c.x) * 3.1) + 0.07 * sin(c.y * 21.0 + floor(c.x));
-        float ln = abs(fract(zig) - 0.5);
-        float id = h21(vec2(floor(zig), floor(c.y)));
-        float w = 0.018 + 0.02 * crack;
-        if (id < crack && ln < w && fract(c.y) > 0.12) col *= 0.55;
-      }
-      if (uAO > 0.5) col *= mix(0.78, 1.0, smoothstep(uAOBase, uAOBase + 1.0, vW.y));
-      if (uShade > 0.5) { float sh = getShadowMask(); col = mix(col * vec3(0.64, 0.66, 0.82), col, sh); }
-      gl_FragColor = vec4(uTint > 0.5 ? col * vTint : col * vTint.r, 1.0);
-      #include <colorspace_fragment>
-    }`;
-  // 所有材質共用：鏡頭的水平右方向，每幀由 updateRig 更新
-  const sideRight = { value:new THREE.Vector3(1, 0, 0) };
-  function mat(hex, o = {}){
-    const base = new THREE.Color(hex);
-    const top = o.top ? new THREE.Color(o.top) : base.clone().offsetHSL(0, -0.03, 0.09);
-    const right = o.right ? new THREE.Color(o.right) : base.clone().offsetHSL(0, 0.02, -0.11);
-    const m = new THREE.ShaderMaterial({
-      lights:true,
-      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.lights, {
-        uTop:{value:top}, uLeft:{value:base}, uRight:{value:right}, uBrick:{value:o.brick ? 1 : 0},
-        uAO:{value:o.ao ? 1 : 0}, uAOBase:{value:o.ao || 0}, uCrack:{value:o.crack || 0}, uShade:{value:o.noShade ? 0 : 1}, uTint:{value:o.tint ? 1 : 0},
-      }]),
-      vertexShader:VS, fragmentShader:FS,
-    });
-    m.uniforms.uSideRight = sideRight;
-    return m;
-  }
+  const { mat, mesh, inst, slab, mergeGeos, sideRight } = createToon();
   const CASTLE_BASE = 1.3 + 0.25*1.5;
   const M = {
     grass: mat(P.grass, { top:P.grassTop }), path: mat(P.path), door: mat(P.door, { right:"#39241e" }), wood: mat(P.wood), iron: mat(P.iron, { right:"#2c3449" }),
@@ -130,28 +42,11 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     const t = TEAM[k];
     t.M = {
       stone: mat(t.stone, { top:t.stoneTop, brick:1, ao:CASTLE_BASE }), stonePlain: mat(t.stone, { top:t.stoneTop, ao:CASTLE_BASE }),
+      window: mat(t.stone, { top:t.stoneTop, pane:[0.09, 0.21, 0.08], depth:0.045 }), hutDoor: mat(t.stone, { top:t.stoneTop, pane:[0.19, 0.3, 0.12], depth:0.07 }),
       roof: mat(t.roof, { top:t.roofTop }), flag: mat(t.flag), soil: mat(t.soil, { right:t.soilRight }), band: mat(t.band, { right:t.bandRight }), deep: mat(t.deep, { right:t.deepRight }),
     };
   }
 
-  function mesh(geo, m, parent, x = 0, y = 0, z = 0){
-    const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); parent.add(o);
-    o.castShadow = o.receiveShadow = true;
-    return o;
-  }
-  function inst(geo, m, n, parent, colored = false){
-    const im = new THREE.InstancedMesh(geo, m, n);
-    im.castShadow = im.receiveShadow = true;
-    if (colored) for (let i = 0; i < n; i++) im.setColorAt(i, new THREE.Color(1, 1, 1));
-    parent.add(im); return im;
-  }
-  function slab(w, d, h, r){
-    const s = new THREE.Shape(), x = -w/2, y = -d/2;
-    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-    s.lineTo(x + w, y + d - r); s.quadraticCurveTo(x + w, y + d, x + w - r, y + d);
-    s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
-    return new THREE.ExtrudeGeometry(s, { depth:h, bevelEnabled:false, curveSegments:8 }).rotateX(-Math.PI/2);
-  }
   // 圓角方塊。open 依序是 +x -x +y -y +z -z 哪幾面外露（1／0）：只有兩面都外露的稜才磨圓，
   // 跟鄰塊貼著的邊維持平整，牆面才不會一格一格出現溝
   const roundBoxes = new Map();
@@ -193,11 +88,6 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     }
     geo.dispose();
     return new ConvexGeometry([...points.values()]);
-  }
-  function mergeGeos(list){
-    const pos = [], nor = [];
-    for (const g0 of list){ const g = g0.index ? g0.toNonIndexed() : g0; pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); }
-    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); return g;
   }
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), ONE_Q = new THREE.Quaternion(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0), ONE_S = new V3(1, 1, 1);
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -255,7 +145,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
       mesh(roundBox(1.6, 1.1, 1.3, 0.1, "110011"), tm.M.stonePlain, h, 0, 0.55, 0);
       // 三角柱屋頂：屋脊沿房子長邊（x），尖端朝上，底邊剛好壓在牆頂、兩側略出簷
       mesh(soft(new THREE.CylinderGeometry(0.92, 0.92, 1.8, 3).rotateZ(Math.PI/2).rotateX(-Math.PI/2).scale(1, 0.6, 1), 0.1, -1), tm.M.roof, h, 0, 1.1 + 0.92*0.5*0.6, 0);
-      mesh(pane(0.06, 0.6, 0.38, 0.12), M.door, h, 0.81, 0.3, 0.1);
+      mesh(new THREE.PlaneGeometry(0.38, 0.6).rotateY(Math.PI/2), tm.M.hutDoor, h, 0.805, 0.3, 0.1).castShadow = false;
     }
     const spike = new THREE.ConeGeometry(1, 1, 7).rotateX(Math.PI);
     const sp = inst(spike, tm.M.deep, 6, g);
@@ -340,7 +230,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     wedge: new THREE.BoxGeometry(0.44, BK, 0.8), core: new THREE.CylinderGeometry(0.62, 0.62, BK, 14),
   };
   const poleGeo = new THREE.CylinderGeometry(0.045, 0.045, 1.2, 6), flagGeo = new THREE.BoxGeometry(0.7, 0.42, 0.06).translate(0.35, 0, 0);
-  const slitGeo = pane(0.06, 0.4, 0.16, 0.07), bannerGeo = new THREE.BoxGeometry(0.05, 1.0, 0.46), rodGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.62, 6).rotateX(Math.PI/2);
+  const slitGeo = new THREE.PlaneGeometry(0.18, 0.42).rotateY(Math.PI/2), bannerGeo = new THREE.BoxGeometry(0.05, 1.0, 0.46), rodGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.62, 6).rotateX(Math.PI/2);
   // 每株藤蔓長得不一樣：h 高度、w 往兩旁散多開、lean 往哪邊歪、fork 從幾成高的地方分枝（0 不分）。
   // 主莖彎著往上爬，葉子沿著莖長，底下密、越上面越疏越小。重蓋城堡時沿用同一份
   const ivies = new Map();
@@ -383,8 +273,8 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
       A.push({ kind:"roof", geo:soft(new THREE.ConeGeometry(0.8, 1.3, 18), 0.08, -1), p:[1.2, Y0 + 5*BK + 0.95, s*2.75], sups:[`rim${s}`], flag:0.4 });
     }
     A.push({ kind:"door", geo:pane(0.12, 2*BK - 0.06, BK - 0.08, 0.14), p:[1.0, Y0 + BK, 0], sups:["w0:2"] });
-    for (const [iy, iz] of [[2,-1],[2,1],[4,0],[4,-1]]) A.push({ kind:"door", geo:slitGeo, p:[-0.55 + 1.5*BK + 0.01, Y0 + BK/2 + iy*BK, iz*BK], sups:[`k1_${iz}:${iy}`] });
-    for (const [iy, ix] of [[3,-1],[3,1],[1,0]]) A.push({ kind:"door", geo:slitGeo, p:[-0.55 + ix*BK, Y0 + BK/2 + iy*BK, 1.5*BK + 0.01], ry:Math.PI/2, sups:[`k${ix}_1:${iy}`] });
+    for (const [iy, iz] of [[2,-1],[2,1],[4,0],[4,-1]]) A.push({ kind:"window", geo:slitGeo, p:[-0.55 + 1.5*BK + 0.01, Y0 + BK/2 + iy*BK, iz*BK], sups:[`k1_${iz}:${iy}`] });
+    for (const [iy, ix] of [[3,-1],[3,1],[1,0]]) A.push({ kind:"window", geo:slitGeo, p:[-0.55 + ix*BK, Y0 + BK/2 + iy*BK, 1.5*BK + 0.01], ry:-Math.PI/2, sups:[`k${ix}_1:${iy}`] });
     A.push({ kind:"flag", geo:bannerGeo, p:[-0.55 + 1.5*BK + 0.04, Y0 + 4.1*BK, 0.0], sups:["k1_0:4"] });
     A.push({ kind:"gold", geo:rodGeo, p:[-0.55 + 1.5*BK + 0.05, Y0 + 4.1*BK + 0.52, 0], sups:["k1_0:4"] });
     A.push({ kind:"ivy", geo:ivyGeo(1, 1.25, 0.32, 0.12), p:[1.2 + BK/2 + 0.01, Y0, -1.45], ry:Math.PI/2, sups:["w-2:0"] });
@@ -392,7 +282,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     A.push({ kind:"ivy", geo:ivyGeo(3, 1.75, 0.2, -0.18, 0.5), p:[1.2 + BK/2 + 0.01, Y0, 2.0], ry:Math.PI/2, sups:["w3:0"] });
     for (let iy = 0; iy < 2; iy++) for (let iz = -2; iz <= 2; iz++) for (const hx of [-2.0, -2.0 + BK]) if (hx < -1.5 || Math.abs(iz) === 2) B.push({ g:"box", p:[hx, Y0 + BK/2 + iy*BK, iz*BK], key:`h${hx}_${iz}:${iy}`, sup: iy ? `h${hx}_${iz}:${iy-1}` : null });
     A.push({ kind:"roof", geo:soft(new THREE.CylinderGeometry(0.62, 0.62, 5*BK + 0.2, 3).rotateX(Math.PI/2).rotateZ(Math.PI).scale(1.15, 1, 1), 0.08, -1), p:[-2.0, Y0 + 2*BK + 0.3, 0], sups:[-2,-1,0,1,2].map(iz => `h-2_${iz}:1`), need:3 });
-    for (const iz of [-1, 1]) A.push({ kind:"door", geo:slitGeo, p:[-2.0 - BK/2 - 0.01, Y0 + BK*1.5, iz*BK], sups:[`h-2_${iz}:1`] });
+    for (const iz of [-1, 1]) A.push({ kind:"window", geo:slitGeo, p:[-2.0 - BK/2 - 0.01, Y0 + BK*1.5, iz*BK], ry:Math.PI, sups:[`h-2_${iz}:1`] });
     for (const [a, b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
       A.push({ kind:"stonePlain", geo:soft(new THREE.CylinderGeometry(0.26, 0.18, 0.9, 12), 0.08, 1), p:[-0.55 + a*1.12, Y0 + 5.6*BK, b*1.12], sups:[`k${a}_${b}:5`], key:`bz${a}${b}` });
       A.push({ kind:"roof", geo:soft(new THREE.ConeGeometry(0.3, 0.55, 12), 0.08, -1), p:[-0.55 + a*1.12, Y0 + 5.6*BK + 0.72, b*1.12], sups:[`bz${a}${b}`] });
@@ -408,7 +298,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
       }
       for (let iy = 0; iy < 3; iy++) B.push({ g:"box", p:[2.35, Y0 + BK/2 + iy*BK, s*0.85], key:`bb${s}:${iy}`, sup: iy ? `bb${s}:${iy-1}` : null });
       A.push({ kind:"roof", geo:soft(new THREE.ConeGeometry(0.58, 0.9, 4).rotateY(Math.PI/4), 0.08, -1), p:[2.35, Y0 + 3*BK + 0.45, s*0.85], sups:[`bb${s}:2`], flag: s < 0 ? 0.35 : undefined });
-      A.push({ kind:"door", geo:slitGeo, p:[2.35 + BK/2 + 0.01, Y0 + BK*1.5, s*0.85], sups:[`bb${s}:1`] });
+      A.push({ kind:"window", geo:slitGeo, p:[2.35 + BK/2 + 0.01, Y0 + BK*1.5, s*0.85], sups:[`bb${s}:1`] });
     }
     A.push({ kind:"ivy", geo:ivyGeo(5, 0.8, 0.5, 0.15), p:[-1.15, Y0, 2.75 + BK/2 + 0.01], sups:["sw1_1:0"] });
     A.push({ kind:"ivy", geo:ivyGeo(6, 1.0, 0.24, -0.05), p:[2.35 + BK/2 + 0.01, Y0, -0.85], ry:Math.PI/2, sups:["bb-1:0"] });
@@ -433,8 +323,8 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     A.push({ kind:"stonePlain", geo:soft(new THREE.CylinderGeometry(0.55, 0.55, 0.26, 16), 0.08, 1), p:[-2.05, Y0 + 7*BK + 0.13, 1.55], sups:["b:6"], key:"rimB" });
     A.push({ kind:"roof", geo:soft(new THREE.ConeGeometry(0.62, 1.4, 16), 0.08, -1), p:[-2.05, Y0 + 7*BK + 0.95, 1.55], sups:["rimB"], flag:0.5 });
     A.push({ kind:"door", geo:pane(0.12, 2*BK - 0.06, BK - 0.08, 0.14), p:[1.3, Y0 + BK, 0], sups:["g0:2"] });
-    for (const iy of [2, 4, 5]) A.push({ kind:"door", geo:slitGeo, p:[DX + 0.98 + 0.23, Y0 + BK/2 + iy*BK, iy === 4 ? 0.32 : -0.32], ry:0, sups:[`d${iy === 4 ? 0 : 7}:${iy}`] });
-    for (const iy of [3, 5]) A.push({ kind:"door", geo:slitGeo, p:[-2.05 + 0.44, Y0 + BK/2 + iy*BK, 1.55], sups:[`b:${iy}`] });
+    for (const iy of [2, 4, 5]){ const a = (iy === 4 ? 1 : -1)*Math.PI/8, c = Math.cos(a), n = Math.sin(a), side = (iy === 4 ? -1 : 1)*0.1; A.push({ kind:"window", geo:slitGeo, p:[DX + c*1.208 - n*side, Y0 + BK/2 + iy*BK, n*1.208 + c*side], ry:-a, sups:[`d${iy === 4 ? 0 : 7}:${iy}`] }); }
+    for (const iy of [3, 5]) A.push({ kind:"window", geo:slitGeo, p:[-2.05 + 0.447, Y0 + BK/2 + iy*BK, 1.55], sups:[`b:${iy}`] });
     A.push({ kind:"flag", geo:bannerGeo, p:[1.5 + BK/2 + 0.04, Y0 + 2.5*BK - 0.15, 0], sups:["g0:2"] });
     A.push({ kind:"gold", geo:rodGeo, p:[1.5 + BK/2 + 0.05, Y0 + 2.5*BK + 0.37, 0], sups:["g0:2"] });
     A.push({ kind:"ivy", geo:ivyGeo(7, 2.3, 0.2, 0.1, 0.4), p:[1.5 + BK/2 + 0.01, Y0, -2*BK], ry:Math.PI/2, sups:["q-1:0"] });
@@ -455,7 +345,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
       }
       for (let iy = 0; iy < 4; iy++) B.push({ g:"segS", p:[1.65, Y0 + BK/2 + iy*BK, s*2.45], key:`ct${s}:${iy}`, sup: iy ? `ct${s}:${iy-1}` : null });
       A.push({ kind:"roof", geo:soft(new THREE.ConeGeometry(0.56, 1.3, 16), 0.08, -1), p:[1.65, Y0 + 4*BK + 0.65, s*2.45], sups:[`ct${s}:3`], flag: s > 0 ? 0.55 : undefined });
-      A.push({ kind:"door", geo:slitGeo, p:[1.65 + 0.44, Y0 + BK*2.5, s*2.45], sups:[`ct${s}:2`] });
+      A.push({ kind:"window", geo:slitGeo, p:[1.65 + 0.447, Y0 + BK*2.5, s*2.45], sups:[`ct${s}:2`] });
     }
     for (let iy = 0; iy < 2; iy++) for (const x of [-1.25, -0.55]) B.push({ g:"box", p:[x, Y0 + BK/2 + iy*BK, -2.3 + 0.7], key:`ch${x}:${iy}`, sup: iy ? `ch${x}:${iy-1}` : null }); // 側邊小禮拜堂
     A.push({ kind:"roof", geo:soft(new THREE.CylinderGeometry(0.55, 0.55, 1.5, 3).rotateZ(Math.PI/2).rotateX(Math.PI/2).rotateY(Math.PI/2).scale(1, 0.9, 1.1), 0.08, -1), p:[-0.9, Y0 + 2*BK + 0.25, -1.6], sups:["ch-1.25:1", "ch-0.55:1"] });
@@ -494,10 +384,10 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
       });
     }
     for (const a of design.attaches){
-      const m = a.kind === "roof" ? tm.M.roof : a.kind === "flag" ? tm.M.flag : a.kind === "stonePlain" ? tm.M.stonePlain : M[a.kind];
+      const m = a.kind === "roof" ? tm.M.roof : a.kind === "flag" ? tm.M.flag : a.kind === "stonePlain" ? tm.M.stonePlain : a.kind === "window" ? tm.M.window : M[a.kind];
       const o = mesh(a.geo, m, root, ...a.p); if (a.ry) o.rotation.y = a.ry;
       if (a.flag !== undefined) addFlag(o, tm, a.flag);
-      if (a.kind === "ivy") o.castShadow = false;
+      if (a.kind === "ivy" || a.kind === "window") o.castShadow = false;
       const pc = { type:"mesh", m:o, p:o.position.clone(), alive:true, supKeys:a.sups, need:a.need || 1 };
       c.pieces.push(pc); if (a.key) byKey.set(a.key, pc);
     }

@@ -65,7 +65,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 
 ### 設定頁就是單元頁（setup）
 
-2026-12-08 定案，城堡戰、鋪軌大作戰、大富翁已改，其他單元還是介紹頁。`PageTemplate` 傳 `setup={{ open, started, panel, onClose }}`（不傳 `landing`），照 `app/rail-rush/page.tsx` 組：
+2026-12-08 定案，城堡戰、鋪軌大作戰、大富翁、抽籤五種已改，其他單元還是介紹頁。`PageTemplate` 傳 `setup={{ open, started, panel, onClose }}`（不傳 `landing`），照 `app/rail-rush/page.tsx` 組：
 
 - 場景一直都在，設定卡浮在右邊；按開始卡片退場、鏡頭接進遊戲。沒有介紹頁、不能捲；說明與 FAQ 由 `UnitHelp` 收進頂列「?」，文字仍在 SSR 的 HTML 裡。
 - 舞台高度自己給（桌機 `h-svh`、手機扣頂列 5rem），頂列浮在上面。設定頁的鏡頭避開設定卡與標題：用 `useInsets` 量一塊讓位的框，右邊讓 `--setup-w`。手機還沒開始時場景 `max-md:hidden`。
@@ -90,7 +90,7 @@ const [mode, setMode] = useState<"setup" | "play">("setup");
 
 `SetupPanel` 介面固定 `({ onStart }: { onStart: () => void })`，自己讀寫該遊戲的 store，底部一顆 `<Button size="lg" disabled={!!error}>`。回設定走 `SettingsButton onClick={() => setMode("setup")}`；會丟掉進行中的局面時先跳確認。
 
-配合介紹頁時，設定放進 Dialog，外殼一律用 `StepSetup`（`components/organisms/StepSetup.tsx`）：給 `steps`（每站 `label`／`icon`／`summary`／`done?`／`content`）、`blocker`、`startLabel`、`onStart`，它負責左側步驟側欄、捲動內容、底部固定列（一句總結＋上一步／下一步，最後一站才是開始、`blocker` 有值就擋住並顯示原因）。`DialogContent` 固定 `max-w-4xl gap-0 overflow-hidden p-0`。每站內容自己帶 `h3` ＋ `DialogDescription`。實例：轉盤（名單／玩法）、翻翻配對（牌組／玩法）、計分板（組別／外觀）。
+配合介紹頁時，設定放進 Dialog，外殼一律用 `StepSetup`（`components/organisms/StepSetup.tsx`）：給 `steps`（每站 `label`／`icon`／`summary`／`done?`／`content`）、`blocker`、`startLabel`、`onStart`，它負責左側步驟側欄、捲動內容、底部固定列（一句總結＋上一步／下一步，最後一站才是開始、`blocker` 有值就擋住並顯示原因）。`DialogContent` 固定 `max-w-4xl gap-0 overflow-hidden p-0`。每站內容自己帶 `h3` ＋ `DialogDescription`。實例：翻翻配對（牌組／玩法）、計分板（組別／外觀）。
 
 互斥選項用 `Tabs`（有各自內容）或長得一樣的 radiogroup（純單選）。radiogroup 一律 `RadioGroup` ＋ `SELECTED_OPTION` 的膠囊，不手寫 `<label>` 配 `border-primary`。側欄的 `summary` 要短到不被截斷（「困難以下・12 題」，不寫「可出」）。載入慢的遊戲在開 Dialog 時背景預載程式碼與素材（`lib/monopoly/preload.ts`），按開始就不用等。
 
@@ -139,15 +139,15 @@ payload 放 `#` 不放 query：不送到伺服器、沒有長度上限。壓縮�
 
 ### 邊角控制
 
-工具頁的主要操作貼螢幕邊，讓中間留給投影要看的東西：計時器是右下角直排圓鈕（最常按的開始鈕最大、放最下面、計時中變紅），噪音計是右邊置中的直立刻度尺。滿版的場景（扭蛋機的箱子）也走同一招：`fixed inset-x-0 top-16 bottom-0 [#game-stage:fullscreen_&]:top-0`，一般時讓出頂列、全螢幕時吃滿整個畫面。
+工具頁的主要操作貼螢幕邊，讓中間留給投影要看的東西：計時器是右下角直排圓鈕（最常按的開始鈕最大、放最下面、計時中變紅），噪音計是右邊置中的直立刻度尺。滿版的 3D 場景（轉盤、扭蛋機、鋪軌大作戰）整個鋪滿，鏡頭用 `useInsets` 的框避開頂列與設定卡。
 
 **右下角操作鈕**是給老師站在大螢幕／觸控白板前按的：手指點得到、教室後排看得出按了什麼。有「一直會按的主動作」的工具頁都用這一組，頂列只留設定類。規格照計時器（`app/timer/page.tsx`）：
 
 - 容器 `fixed right-6 bottom-6 z-(--z-sticky) flex flex-col items-center gap-3`，直排。
 - 次要鈕 `size-16 rounded-full p-0`（`variant="outline"`）；主鈕只有一顆，`mt-2 size-24 rounded-full p-0 text-xl font-bold`，放最下面。按壓一律 `transition-transform duration-press ease-out active:scale-[0.97]`。
-- 主鈕只放字（「開始」「旋轉」「搖一搖」），不加 icon —— 字就是它的可及名稱；次要鈕只放 icon，一定要給 `aria-label`。
+- 主鈕只放字（「開始」「旋轉」「轉扭蛋」），不加 icon —— 字就是它的可及名稱；次要鈕只放 icon，一定要給 `aria-label`。
 - 動作不能做時 `disabled`，不要藏起來讓位置跳動；進入另一個階段（一番賞撕票）才整組收掉。
-- 實例：計時器（時間／重設／開始）、扭蛋機（搖一搖）、一番賞（上一張／下一張／旋轉）、骰子（擲骰）、爬格子（全部揭曉／上一位／下一位／爬下一位）。
+- 實例：計時器（時間／重設／開始）、轉盤（旋轉）、扭蛋機（轉扭蛋／打開／繼續抽，`components/draw/DrawControls.tsx`）、骰子（擲骰）、爬格子（全部揭曉／上一位／下一位／爬下一位）。
 
 一律包 `StageFixed`（`components/templates/StageFixed.tsx`），裡面再寫 `position: fixed`。全螢幕時 `[data-stage-inner]` 帶 transform 做等比縮放，直接寫在 children 裡的 fixed 會改以它為準、縮進舞台框；`StageFixed` portal 到沒有 transform 的 `#game-stage`，一般與全螢幕都貼著螢幕邊。內容區記得留出按鈕的寬度（計時器 `pr-28 sm:px-28`），手機上才不會蓋到。
 

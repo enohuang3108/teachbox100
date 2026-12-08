@@ -15,8 +15,8 @@ import { hubs, pages } from "../app/pages.config";
  * 在 21 個單元之間長得一樣，桌機與手機都讀得完。
  */
 
-/** 介紹頁上那顆 CTA 的文字；`setup` 指按下去會不會開設定 Dialog。 */
-const UNITS: Record<string, { start: string; setup: boolean }> = {
+/** 介紹頁上那顆 CTA 的文字；沒有介紹頁的單元不寫 `start`。`setup` 指有沒有設定 Dialog。 */
+const UNITS: Record<string, { start?: string; setup: boolean }> = {
   // 按下「噓」會叫麥克風、認識新臺幣直接進工具，兩者沒有設定站
   "coin-introduction": { start: "開始認識", setup: false },
   timer: { start: "開始使用", setup: true },
@@ -29,9 +29,9 @@ const UNITS: Record<string, { start: string; setup: boolean }> = {
   "coin-change": { start: "開始練習", setup: true },
   "clock-current-time": { start: "開始練習", setup: true },
   memory: { start: "開始使用", setup: true },
-  wheel: { start: "開始使用", setup: true },
-  gacha: { start: "開始使用", setup: true },
-  ichiban: { start: "開始使用", setup: true },
+  wheel: { setup: true },
+  gacha: { setup: true },
+  ichiban: { setup: true },
   monopoly: { start: "開始遊戲", setup: true },
   scoreboard: { start: "開始使用", setup: true },
   multiplication: { start: "開始使用", setup: true },
@@ -42,8 +42,8 @@ const UNITS: Record<string, { start: string; setup: boolean }> = {
   "quiz-cannon": { start: "開始比賽", setup: true },
   "rail-rush": { start: "開始遊戲", setup: true },
   "ultimate-password": { start: "開始使用", setup: true },
-  ladder: { start: "開始使用", setup: true },
-  dice: { start: "開始使用", setup: true },
+  ladder: { setup: true },
+  dice: { setup: true },
 };
 
 // 新增單元卻沒補上面這張表，就不會有基準線 —— 在這裡擋下來，而不是悄悄少拍一張
@@ -80,7 +80,7 @@ test.describe("靜態頁視覺回歸", () => {
 
   for (const path of ["/", ...hubPaths]) {
     test(`卡牆 ${path}`, async ({ page }) => {
-      if (path === "/") await withoutWebGL(page);
+      if (path === "/" || path === "/draw") await withoutWebGL(page);
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await settle(page);
@@ -94,25 +94,30 @@ test.describe("靜態頁視覺回歸", () => {
     if (SETUP_PAGES.includes(pages[key].path)) {
       test(`${key} 設定頁`, async ({ page }) => {
         await openSetup(page, pages[key].path);
-        await expect(page.getByRole("button", { name: unit.start, exact: true })).toBeVisible();
+        await expect(page.getByRole("button", { name: unit.start!, exact: true })).toBeVisible();
         await settle(page);
         await expect(page).toHaveScreenshot(`setup-${key}.png`);
       });
       continue;
     }
 
-    test(`${key} 介紹頁`, async ({ page }) => {
-      await page.goto(pages[key].path);
-      await expect(page.getByRole("button", { name: unit.start, exact: true })).toBeVisible();
-      await settle(page);
-      await expect(page).toHaveScreenshot(`intro-${key}.png`, { fullPage: true });
-    });
+    const { start } = unit;
+    if (start) {
+      test(`${key} 介紹頁`, async ({ page }) => {
+        await page.goto(pages[key].path);
+        await expect(page.getByRole("button", { name: start, exact: true })).toBeVisible();
+        await settle(page);
+        await expect(page).toHaveScreenshot(`intro-${key}.png`, { fullPage: true });
+      });
+    }
 
     if (!unit.setup) continue;
 
     test(`${key} 設定頁`, async ({ page }) => {
+      // 沒有介紹頁的單元，設定卡旁邊就是 3D 場景，關掉才截得穩
+      if (!start) await withoutWebGL(page);
       await page.goto(pages[key].path);
-      await page.getByRole("button", { name: unit.start, exact: true }).click();
+      if (start) await page.getByRole("button", { name: start, exact: true }).click();
       const dialog = page.getByRole("dialog");
       await expect(dialog).toBeVisible();
       await settle(page);

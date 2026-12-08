@@ -34,7 +34,7 @@ specs_for() {
     app/quiz/territory/*|components/territory/*|lib/territory/*) echo territory territory-bank territory-speech ;;
     app/rail-rush/*|components/rail-rush/*|lib/rail-rush/*) echo rail-rush ;;
     app/ultimate-password/*|components/ultimate-password/*|lib/ultimate-password/*) echo game-template question-reading ;;
-    app/monopoly/*|components/monopoly/*|lib/monopoly/*) echo setup-and-start question-reading ;;
+    app/monopoly/*|components/monopoly/*|lib/monopoly/*) echo monopoly-island setup-and-start question-reading ;;
     lib/questions/*|components/organisms/BankEditor.tsx|components/organisms/QuestionBankStep.tsx) echo question-library question-reading shared-bank-selection ;;
     lib/share/*|lib/short-link.ts|app/api/share/*|app/s/*) echo open-share-link memory-photo-share ;;
     app/draw/wheel/*|components/wheel/*|lib/wheel/*) echo wheel-result ;;
