@@ -20,15 +20,18 @@ function format(remainingMs: number): string {
  */
 export function Countdown({
   endsAt,
+  pausedAt = null,
   onExpire,
   className,
 }: {
   endsAt: number;
+  /** 有值就停在這個時刻 */
+  pausedAt?: number | null;
   onExpire: () => void;
   className?: string;
 }) {
   const [remaining, setRemaining] = useState(() =>
-    Math.max(0, endsAt - Date.now()),
+    Math.max(0, endsAt - (pausedAt ?? Date.now())),
   );
   const expired = useRef(false);
   const onExpireRef = useRef(onExpire);
@@ -36,11 +39,12 @@ export function Countdown({
 
   useEffect(() => {
     expired.current = false;
-    const tick = () => setRemaining(Math.max(0, endsAt - Date.now()));
+    const tick = () => setRemaining(Math.max(0, endsAt - (pausedAt ?? Date.now())));
     tick();
+    if (pausedAt !== null) return;
     const id = window.setInterval(tick, TICK_MS);
     return () => window.clearInterval(id);
-  }, [endsAt]);
+  }, [endsAt, pausedAt]);
 
   useEffect(() => {
     if (remaining <= 0 && !expired.current) {

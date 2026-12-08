@@ -26,17 +26,18 @@ export function FitText({
     if (!el || !box) return;
 
     const fit = () => {
-      const avail = box.clientWidth;
+      // 量自己（block）的寬，不含外框的內距
+      const avail = el.clientWidth;
       if (avail === 0) return;
       // 先量一次 1px 的寬度，再等比推算，省掉逐級試的迴圈
       el.style.fontSize = "100px";
       const widthAt100 = el.scrollWidth;
-      if (widthAt100 === 0) return;
       const next = Math.max(
         min,
         Math.min(max, Math.floor((avail / widthAt100) * 100)),
       );
-      el.style.fontSize = "";
+      // 直接寫回去：字級沒變時 React 不會重畫，清掉就退回繼承的字級
+      el.style.fontSize = `${next}px`;
       setSize(next);
     };
 

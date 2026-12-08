@@ -82,7 +82,7 @@ export function SettlementDemo() {
           從頭播
         </button>
       </div>
-      <div className="flex justify-center p-2">
+      <div className="flex min-h-[calc(100svh-9rem)] justify-center p-2">
         <Settlement key={`${count}-${bonuses}-${run}`} game={game} onRestart={() => setRun((r) => r + 1)} />
       </div>
     </main>

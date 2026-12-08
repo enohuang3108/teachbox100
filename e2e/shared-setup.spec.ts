@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { openSetup } from "./open-setup";
+import { SETUP_PAGES, openSetup } from "./open-setup";
+import { withoutWebGL } from "./without-webgl";
 
 const units = [
-  { path: "/monopoly", start: "開始遊戲" },
+  { path: "/monopoly" },
   { path: "/draw/wheel", start: "開始使用", names: true },
   { path: "/draw/gacha", start: "開始使用", names: true },
   { path: "/draw/ichiban", start: "開始使用" },
@@ -21,6 +22,9 @@ for (const unit of units) {
   test(`${unit.path} 的完整分享連結在新瀏覽器打開設定`, async ({ page, browser }) => {
     // 短連結由 API 測試保護；這裡只驗證完整連結與新瀏覽器的設定載入。
     await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
+    // 一進來就畫 3D 的頁，CPU 畫會卡到提示訊息過期才看得到
+    const flat = SETUP_PAGES.includes(unit.path);
+    if (flat) await withoutWebGL(page);
     await openSetup(page, unit.path, "start" in unit ? unit.start : undefined);
     if ("names" in unit) {
       await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華");
@@ -42,8 +46,10 @@ for (const unit of units) {
     const recipientContext = await browser.newContext();
     try {
       const recipient = await recipientContext.newPage();
+      if (flat) await withoutWebGL(recipient);
       await recipient.goto(url, { waitUntil: "domcontentloaded" });
-      await expect(recipient.getByRole("dialog")).toBeVisible();
+      // 跟 openSetup 一樣：機器忙時設定卡不只 5 秒才出現
+      await recipient.getByRole("dialog").waitFor();
       await expect(recipient.getByText("已載入分享連結", { exact: true })).toBeVisible();
       await expect.poll(() => recipient.url()).toBe(new URL(unit.path, page.url()).toString());
     } finally {
@@ -81,13 +87,12 @@ test("九九乘法的非預設範圍與題數會傳到新瀏覽器", async ({ pa
 
 test("大富翁的非預設玩家與骰子規則會傳到新瀏覽器", async ({ page, browser }) => {
   await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
-  await page.goto("/monopoly", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
+  await withoutWebGL(page);
+  await openSetup(page, "/monopoly");
+  await page.getByRole("button", { name: "玩家", exact: true }).click();
   await page.getByRole("textbox", { name: "第 1 位玩家名字" }).fill("星星隊");
-  await page.getByRole("button", { name: "下一步" }).click();
+  await page.getByRole("button", { name: "規則", exact: true }).click();
   await page.getByRole("radiogroup", { name: "骰子數量" }).getByRole("radio", { name: "1 顆" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
   await page.getByRole("button", { name: "分享設定" }).click();
   const long = page.getByRole("textbox", { name: "完整連結" });
   await expect(long).toHaveValue(/#.+/);
@@ -97,11 +102,12 @@ test("大富翁的非預設玩家與骰子規則會傳到新瀏覽器", async ({
   const context = await browser.newContext();
   try {
     const recipient = await context.newPage();
+    await withoutWebGL(recipient);
     await recipient.goto(url, { waitUntil: "domcontentloaded" });
     await expect(recipient.getByText("已載入分享連結", { exact: true })).toBeVisible();
-    await recipient.getByRole("button", { name: "下一步" }).click();
+    await recipient.getByRole("button", { name: "玩家", exact: true }).click();
     await expect(recipient.getByRole("textbox", { name: "第 1 位玩家名字" })).toHaveValue("星星隊");
-    await recipient.getByRole("button", { name: "下一步" }).click();
+    await recipient.getByRole("button", { name: "規則", exact: true }).click();
     await expect(recipient.getByRole("radiogroup", { name: "骰子數量" }).getByRole("radio", { name: "1 顆" })).toHaveAttribute("aria-checked", "true");
     await expect.poll(() => recipient.url()).toBe(new URL("/monopoly", page.url()).toString());
   } finally {

@@ -1,3 +1,4 @@
+import { openSetup } from "./open-setup";
 import { expect, test, type Page } from "@playwright/test";
 
 type SpeechWindow = Window & { spoken?: SpeechSynthesisUtterance[]; cancelled?: number };
@@ -59,9 +60,7 @@ test("終極密碼打開設定就停止朗讀，關掉設定再唸一次", async
 
 test("大富翁跳出題目先唸，唸完才開放作答", async ({ page }) => {
   await fakeSpeech(page);
-  await page.goto("/monopoly", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
-  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "下一步" }).click();
+  await openSetup(page, "/monopoly");
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲", exact: true }).click();
   // 固定骰點落在第 2 格買地
   await page.evaluate(() => { Math.random = () => 0.1; });
@@ -84,9 +83,7 @@ test("大富翁音效調到 0 就不朗讀，題目直接可以作答", async ({
   await page.addInitScript(() => {
     localStorage.setItem("monopoly-audio", JSON.stringify({ state: { bgmVolume: 0.3, sfxVolume: 0 }, version: 0 }));
   });
-  await page.goto("/monopoly", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
-  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "下一步" }).click();
+  await openSetup(page, "/monopoly");
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲", exact: true }).click();
   await page.evaluate(() => { Math.random = () => 0.1; });
   await page.getByRole("button", { name: "擲骰子", exact: true }).click();
@@ -151,9 +148,7 @@ test("終極密碼唸完題目後，按選項右上角的喇叭唸那個選項",
 
 test("大富翁唸完題目後，按選項右上角的喇叭唸那個選項", async ({ page }) => {
   await fakeSpeech(page);
-  await page.goto("/monopoly", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
-  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "下一步" }).click();
+  await openSetup(page, "/monopoly");
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲", exact: true }).click();
   await page.evaluate(() => { Math.random = () => 0.1; });
   await page.getByRole("button", { name: "擲骰子", exact: true }).click();
@@ -173,9 +168,7 @@ test("大富翁音效調到 0 時選項旁沒有喇叭", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("monopoly-audio", JSON.stringify({ state: { bgmVolume: 0.3, sfxVolume: 0 }, version: 0 }));
   });
-  await page.goto("/monopoly", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
-  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "下一步" }).click();
+  await openSetup(page, "/monopoly");
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲", exact: true }).click();
   await page.evaluate(() => { Math.random = () => 0.1; });
   await page.getByRole("button", { name: "擲骰子", exact: true }).click();

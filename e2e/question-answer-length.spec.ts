@@ -1,5 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test";
 import * as XLSX from "xlsx";
+import { SETUP_PAGES, openSetup } from "./open-setup";
 
 
 async function expectAlignedAnswers(shortButton: Locator, longButton: Locator) {
@@ -33,14 +34,13 @@ for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/te
   test(`${route} 超長答案匯入只提醒，仍能繼續設定`, async ({ page }) => {
     test.slow(); // 開發站首次編譯與兩隊倒數也算在這段操作內
     await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
-    await page.goto(route, { waitUntil: "domcontentloaded" });
-    await page.getByRole("button", { name: start, exact: true }).click();
+    await openSetup(page, route, start);
     await page.locator('input[type="file"]').setInputFiles({ name: "長答案.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer });
     const warning = page.getByRole("status").filter({ hasText: "超過 10 個字" });
     await expect(warning).toContainText(longAnswer);
     await expect(warning).toContainText("仍可使用");
     await expect(page.getByRole("radio", { name: "長答案" })).toBeChecked();
-    await expect(page.getByRole("button", { name: "下一步", exact: true })).toBeEnabled();
+    await expect(page.getByRole("button", { name: SETUP_PAGES.includes(route) ? start : "下一步", exact: true })).toBeEnabled();
     if (route === "/quiz/territory" || route === "/quiz/morris") {
       await page.getByRole("button", { name: "下一步", exact: true }).click();
       await page.getByRole("button", { name: "下一步", exact: true }).click();
@@ -72,9 +72,6 @@ for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/te
       return;
     }
     if (route === "/monopoly") {
-      await page.getByRole("button", { name: "下一步", exact: true }).click();
-      await page.getByRole("button", { name: "下一步", exact: true }).click();
-      await page.getByRole("button", { name: "下一步", exact: true }).click();
       await page.getByRole("dialog").getByRole("button", { name: "開始遊戲", exact: true }).click();
       // 固定骰點落在第 2 格買地，讓題目視窗的檢查可重現。
       await page.evaluate(() => { Math.random = () => 0.1; });

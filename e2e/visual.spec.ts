@@ -5,7 +5,7 @@ import { withoutWebGL } from "./without-webgl";
 import { hubs, pages } from "../app/pages.config";
 
 /**
- * 靜態頁的視覺回歸：首頁、兩個分類頁，以及每個單元的介紹頁與設定頁（城堡戰、鋪軌大作戰只有設定頁）。
+ * 靜態頁的視覺回歸：首頁、兩個分類頁，以及每個單元的介紹頁與設定頁（城堡戰、鋪軌大作戰、大富翁只有設定頁）。
  *
  * 只收純 DOM/CSS 的畫面。遊戲本體（轉盤、扭蛋機、一番賞、大富翁）由 canvas 與
  * requestAnimationFrame 驅動，`animations: "disabled"` 關不掉，截圖不可能穩定，

@@ -112,7 +112,7 @@ export function Settlement({
       : "公佈最終結果";
 
   return (
-    <section className="flex min-h-[calc(100svh-5rem)] w-full max-w-5xl flex-col gap-6 px-2 py-4 sm:px-6">
+    <section className="mx-auto flex min-h-full w-full max-w-5xl flex-col gap-6 px-2 py-4 sm:px-6">
       <Progress awards={awards} scene={scene} />
 
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
