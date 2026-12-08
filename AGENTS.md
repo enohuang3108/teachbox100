@@ -1,8 +1,14 @@
 # Testing
 
-Editing product code in `app/`, `lib/`, `components/`, or `hooks/` — a behavior change, a bug fix, a new teaching unit — starts at [teachbox100-testing](.agents/skills/teachbox100-testing/SKILL.md). It routes the change to its seam and records the proof that `.githooks/pre-commit` requires before a commit is allowed through.
+Read [the testing guide](docs/testing.md) before adding or changing a test: it says which layer a behavior belongs to and what runs at each checkpoint. The checks run by themselves — when an agent stops, on commit, and on a push to `main` — so there is nothing to record by hand. Run only the test you are working on; the full browser suite belongs to `.factory/test release`.
 
-[The testing matrix](docs/testing.md) is the behavior truth: which public behavior each unit protects, and which behaviors only a real device can verify.
+Fixing a bug starts with a test or a `.factory/verify drive` that is red for that bug.
+
+The matrix in the same file is the behavior truth: which public behavior each unit protects, and which behaviors only a real device can verify. A change to a unit's public behavior edits its row in the same change.
+
+# Factory
+
+[.factory/README.md](.factory/README.md) says how to run and verify the site. Actions an agent must leave to the user are in `.factory/one-way-doors`, with the reasons under Doors in that README. New work that should run as a job goes through `/factory new`.
 
 # UI
 

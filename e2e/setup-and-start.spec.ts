@@ -1,17 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-test("翻牌配對以有效預設牌組開始，會顯示盤面與翻牌次數", async ({ page }) => {
+test("翻牌配對以有效預設牌組開始，會顯示盤面並可翻兩張", async ({ page }) => {
   await page.goto("/memory");
   await page.getByRole("button", { name: "開始使用" }).click();
   await page.getByRole("button", { name: "下一步" }).click();
+  await page.getByRole("button", { name: "下一步" }).click();
   await page.getByRole("button", { name: "開始遊戲" }).click();
 
-  await expect(page.getByText("翻牌 0 次")).toBeVisible();
   const cards = page.getByRole("button", { name: "蓋著的牌" });
   await expect(cards).toHaveCount(8);
-  await cards.nth(0).click();
-  await cards.nth(1).click();
-  await expect(page.getByText("翻牌 1 次")).toBeVisible();
+  await cards.first().click();
+  await expect(cards).toHaveCount(7);
+  await cards.first().click();
+  await expect(cards).toHaveCount(6);
 });
 
 test("轉盤與扭蛋機以老師輸入的名單開始", async ({ page }) => {

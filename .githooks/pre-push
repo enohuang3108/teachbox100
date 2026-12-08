@@ -1,0 +1,19 @@
+#!/bin/sh
+# factory push checkpoint: a push to main deploys the site, so it runs .factory/test push on the files it changes.
+# Other branches push freely. Skip on purpose: git push --no-verify.
+zero=0000000000000000000000000000000000000000
+files=
+while read -r _ local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = refs/heads/main ] && [ "$local_sha" != "$zero" ] || continue
+  if [ "$remote_sha" = "$zero" ]; then base=$(git merge-base origin/main "$local_sha" 2>/dev/null) || continue
+  else base=$remote_sha; fi
+  files="$files
+$(git diff --name-only --diff-filter=ACMR "$base" "$local_sha")"
+done
+files=$(printf '%s\n' "$files" | sed '/^$/d' | sort -u)
+[ -n "$files" ] || exit 0
+set -f
+IFS='
+'
+# shellcheck disable=SC2086  # one path per line on purpose
+exec .factory/test push $files

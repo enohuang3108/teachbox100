@@ -6,6 +6,6 @@ disable-model-invocation: true
 
 # QA test
 
-流程在 [`teachbox100-testing`](../teachbox100-testing/qa.md) 的 `qa.md`。讀它，照它跑。
+流程在 [`qa.md`](qa.md)。讀它，照它跑。
 
 呼叫時帶的參數（`weekly`、單元名、`prod`，或不帶）決定範圍，對照表在那份文件的「模式」。

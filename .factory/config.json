@@ -1,0 +1,41 @@
+{
+  "base_branch": "main",
+  "branch": "factory/{id}",
+  "forge": "github",
+  "finish": "pr",
+  "concurrency": 3,
+  "max_rounds": 3,
+  "paused": false,
+  "labels": {
+    "queue": "factory",
+    "needs_huai": "needs-huai"
+  },
+  "routing": {
+    "low": { "code": "sonnet" },
+    "medium": { "code": "sonnet" },
+    "high": { "code": "sonnet" }
+  },
+  "surface_reviewers": {
+    "ui": { "ui": "sonnet" },
+    "security": { "security": "opus" }
+  },
+  "gate_paths": [
+    ".factory/bin/*",
+    ".factory/test",
+    ".factory/verify",
+    ".githooks/*",
+    "scripts/check-design-tokens.mjs"
+  ],
+  "protected_paths": [
+    ".factory/one-way-doors*",
+    ".agents/*",
+    ".claude/*",
+    "AGENTS.md",
+    "next.config.js",
+    "playwright.config.ts",
+    "lib/short-link.ts"
+  ],
+  "ui_paths": ["app/*", "components/*", "styles/*", "public/*"],
+  "huai_logins": ["enohuang3108"],
+  "test_slots": 1
+}

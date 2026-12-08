@@ -15,7 +15,7 @@
 
 Preconditions: baseline。
 
-- `.agent/verify drive coin [value|pay]` → 對到 `e2e/game-template.spec.ts` 的同名案例
+- `.factory/verify drive coin [value|pay]` → 對到 `e2e/game-template.spec.ts` 的同名案例
 - 截圖：`_coin_value.png`、`_coin_pay.png`
 
 ## Gotchas

@@ -19,7 +19,7 @@
 | `/qa-test <單元>` | 指定單元，加上所有 smoke case | 集中驗收一個高風險單元 |
 | `/qa-test prod` | https://teachbox100.com 的 smoke case | 確認上線 bug；只對可重現的 fail 開 issue |
 
-日常改動走 [`proof.md`](proof.md)；這份處理需要完整產品證據的週期性與發版 QA。
+日常改動的檢查由 hook 跑（`docs/testing.md`）；這份處理需要完整產品證據的週期性與發版 QA。
 
 ## 1. 定範圍
 
@@ -51,17 +51,13 @@
 
 ## 4. 自動閘門
 
-依序跑，任一 red 就停下回報，不進第 5 步：
+跑 `.factory/test release`，red 就停下回報，不進第 5 步。它依序跑 lint、型別、design token、單元測試、production build、全部瀏覽器測試（2 個 worker）與套件漏洞掃描，用這個 checkout 自己的 port 與 distDir，跑完自己收掉。
 
-1. `pnpm lint && pnpm lint:tokens && pnpm test`
-2. `NEXT_DIST_DIR=.next-e2e pnpm build`
-3. `E2E_PORT=3199 NEXT_DIST_DIR=.next-e2e E2E_SERVER_MODE=production pnpm test:e2e --workers=2`
-
-**記憶體**：這台同時開著使用者的 dev server、Orca、OrbStack，上次預設 workers 跑 e2e 時背景指令被系統以記憶體不足砍掉。每步開始前 `memory_pressure | tail -1`，低於 25% 就停下回報；build 完成才跑 e2e，不並行。build 前記下 `tsconfig.json` 是否已有改動，跑完只還原 Next 加入的 dist include，不覆蓋原有改動。
+**記憶體**：這台同時開著使用者的 dev server、Orca、OrbStack，上次預設 workers 跑 e2e 時背景指令被系統以記憶體不足砍掉。開始前 `memory_pressure | tail -1`，低於 25% 就停下回報。
 
 **3100 常有使用者的 dev server**：先 `lsof -nP -iTCP:3100 -sTCP:LISTEN` 查；另開的 server 一律用獨立 `NEXT_DIST_DIR`，收尾只 kill 自己記下的 pid。
 
-**完成**：三步 green，貼每步最後一行輸出。
+**完成**：exit 0；有「第二次才綠」的案例就列進報告。
 
 ## 5. 手動測
 

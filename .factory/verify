@@ -1,10 +1,10 @@
 #!/bin/sh
-# brigade verify for TeachBox100. Contract: ~/agent-kit/brigade/README.md; recipes: .agent/features/.
-#   .agent/verify doctor                    read-only health check
-#   .agent/verify launch [dev|prod]         start this worktree's own Next server to ready (default dev)
-#   .agent/verify drive <feature> [sub]     run a mapped feature's Playwright journeys, evidence in $EVIDENCE
-#   .agent/verify cleanup                   stop what this script started, keep evidence
-#   .agent/verify                           smoke: launch dev → doctor → drive home → cleanup
+# brigade verify for TeachBox100. Contract: ~/agent-kit/brigade/README.md; recipes: .factory/features/.
+#   .factory/verify doctor                    read-only health check
+#   .factory/verify launch [dev|prod]         start this worktree's own Next server to ready (default dev)
+#   .factory/verify drive <feature> [sub]     run a mapped feature's Playwright journeys, evidence in $EVIDENCE
+#   .factory/verify cleanup                   stop what this script started, keep evidence
+#   .factory/verify                           smoke: launch dev → doctor → drive home → cleanup
 # Exit: 0 ok, 1 broken, 2 needs a human (port taken by someone else, deps or browsers missing).
 # BRIGADE_PROJECT=mobile drives the Pixel 5 project instead of desktop.
 set -u
@@ -31,13 +31,13 @@ ready() { curl -sf --max-time 120 "$URL/" 2>/dev/null | grep -q 'href="/draw"'; 
 # the worktree, and a recompile mid-journey full-reloads the page so it never hydrates (10/28, quiz library).
 new_evidence() {
   name=$(date +%Y%m%d-%H%M%S)-$1
-  FINAL=$ROOT/.agent/evidence/$name; EVIDENCE=$STATE/run/$name
+  FINAL=$ROOT/.factory/evidence/$name; EVIDENCE=$STATE/run/$name
   mkdir -p "$EVIDENCE"; export EVIDENCE
   { say "feature: $1 ${2:-}"; say "project: $PROJECT"; say "server: $URL ($(cat "$STATE/mode" 2>/dev/null || echo ?))"
     say "rev: $(git -C "$ROOT" rev-parse --short HEAD)$(git -C "$ROOT" diff --quiet || echo ' +dirty')"; say "started: $(date '+%F %T')"; } > "$EVIDENCE/summary.txt"
 }
 
-# Feature map → "sub spec|test-title-regex" per line, then the routes to screenshot. Keep in step with .agent/features/*.md.
+# Feature map → "sub spec|test-title-regex" per line, then the routes to screenshot. Keep in step with .factory/features/*.md.
 pairs() {
   case $1 in
     home) printf '%s\n' "grid home.spec.ts|首頁目錄列出全部單元" "tabs home.spec.ts|目錄依用途分三類" \
@@ -76,13 +76,13 @@ doctor() {
   ls "$HOME/Library/Caches/ms-playwright" "$HOME/.cache/ms-playwright" 2>/dev/null | grep -q '^chromium' \
     || { say "FAIL Playwright Chromium missing: pnpm exec playwright install chromium"; bad=2; }
   [ -f "$ROOT/.env.local" ] && grep -q '^KV_REST_API_URL=' "$ROOT/.env.local" \
-    && say "note: .env.local points at the shared production Redis; share links created here live 30 days (.agent/README.md door 10)" \
+    && say "note: .env.local points at the shared production Redis; share links created here live 30 days (.factory/README.md door 10)" \
     || say "note: no KV_REST_API_* in .env.local; /api/share will fail, journeys that mock it still run"
   p=$(port_pid); w=$(web_pid)
   if [ -n "$w" ] && [ "$p" = "$w" -o -n "$(pgrep -P "$w")" ]; then
     if ready; then say "ok server $URL pid $w ($(cat "$STATE/mode"))"; else say "FAIL server pid $w up but $URL/ not ready"; bad=1; fi
   elif [ -n "$p" ]; then say "FAIL port $PORT held by pid $p, not ours"; bad=2
-  else say "server: not running (.agent/verify launch)"; fi
+  else say "server: not running (.factory/verify launch)"; fi
   load=$(sysctl -n vm.loadavg 2>/dev/null | awk '{print int($2)}'); cpus=$(sysctl -n hw.ncpu 2>/dev/null || nproc)
   [ -n "$load" ] && [ "$load" -gt $((cpus * 2)) ] && say "note: load average $load on $cpus cores — dev compiles slow down; journeys may need BRIGADE_TIMEOUT_MS=120000 or launch prod"
   u=$(lsof -ti tcp:3100 -sTCP:LISTEN 2>/dev/null | head -1)
@@ -121,9 +121,9 @@ launch() {
 
 drive() {
   feature=$1; sub=${2:-}
-  list=$(pairs "$feature") || { say "unknown feature: $feature (see .agent/features/README.md)" >&2; return 1; }
+  list=$(pairs "$feature") || { say "unknown feature: $feature (see .factory/features/README.md)" >&2; return 1; }
   [ -n "$sub" ] && { list=$(say "$list" | grep "^$sub ") || { say "unknown sub-feature: $feature $sub" >&2; return 1; }; }
-  web_pid >/dev/null && ready || { say "server not ready: run .agent/verify launch first" >&2; return 2; }
+  web_pid >/dev/null && ready || { say "server not ready: run .factory/verify launch first" >&2; return 2; }
   new_evidence "$feature" "$sub"
   rc=0
   [ "$(cat "$STATE/mode")" = dev ] && { prewarm "$feature" | tee -a "$EVIDENCE/summary.txt"; }
@@ -163,7 +163,7 @@ cleanup() {
     rm -f "$s"
   fi
   sleep 1; p=$(port_pid); [ -n "$p" ] && say "warning: port $PORT still held by pid $p (not ours, left alone)"
-  say "evidence kept in $ROOT/.agent/evidence/"
+  say "evidence kept in $ROOT/.factory/evidence/"
 }
 
 case ${1:-smoke} in

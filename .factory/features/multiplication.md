@@ -17,9 +17,9 @@
 
 Preconditions: baseline。`finish` 固定 `Math.random` 讓題目可重現。
 
-- `.agent/verify drive multiplication start` → 看得到題目與 4 個選項按鈕
-- `.agent/verify drive multiplication finish` → `.cheer-pop` 含 `9/10`、「再練一輪」出現、`complementary「作答紀錄」` 有 10 筆
-- `.agent/verify drive multiplication perfect` → 滿分貼紙與 confetti canvas 出現
+- `.factory/verify drive multiplication start` → 看得到題目與 4 個選項按鈕
+- `.factory/verify drive multiplication finish` → `.cheer-pop` 含 `9/10`、「再練一輪」出現、`complementary「作答紀錄」` 有 10 筆
+- `.factory/verify drive multiplication perfect` → 滿分貼紙與 confetti canvas 出現
 - 截圖：`_multiplication.png`
 
 ## Gotchas

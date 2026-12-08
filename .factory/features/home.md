@@ -20,10 +20,10 @@
 
 Preconditions: baseline。
 
-- `.agent/verify drive home grid` → 三個頁面的連結清單與預期完全相同
-- `.agent/verify drive home tabs` → 三個 tab 各自的卡片輪流出現
-- `.agent/verify drive home still` → 畫面上是靜態圖，沒有 `<canvas>`
-- `.agent/verify drive home scene` → trace 裡看得到畫布、目錄，最後到 `/noise`
+- `.factory/verify drive home grid` → 三個頁面的連結清單與預期完全相同
+- `.factory/verify drive home tabs` → 三個 tab 各自的卡片輪流出現
+- `.factory/verify drive home still` → 畫面上是靜態圖，沒有 `<canvas>`
+- `.factory/verify drive home scene` → trace 裡看得到畫布、目錄，最後到 `/noise`
 
 ## Gotchas
 

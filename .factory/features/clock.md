@@ -15,7 +15,7 @@
 
 Preconditions: baseline。
 
-- `.agent/verify drive clock drag` → 滑桿 `aria-valuenow` 依序是 715、725；`#clock > div` 第二根（分針）的 style 含 `rotate(30deg)`；`#clock` 含「下午」
+- `.factory/verify drive clock drag` → 滑桿 `aria-valuenow` 依序是 715、725；`#clock > div` 第二根（分針）的 style 含 `rotate(30deg)`；`#clock` 含「下午」
 - 截圖：`_clock_current-time.png`
 
 ## Gotchas

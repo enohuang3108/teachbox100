@@ -1,17 +1,17 @@
 # TeachBox100 verification map
 
-驗證老師或學生看得到的行為時，先讀這份，再照對應的功能檔操作。指令一律是 `.agent/verify drive <feature> [sub]`。
-每個 sub-feature 對到 `e2e/` 裡的一個 Playwright 案例（對照表在 `.agent/verify` 的 `pairs`，兩邊一起改）。
+驗證老師或學生看得到的行為時，先讀這份，再照對應的功能檔操作。指令一律是 `.factory/verify drive <feature> [sub]`。
+每個 sub-feature 對到 `e2e/` 裡的一個 Playwright 案例（對照表在 `.factory/verify` 的 `pairs`，兩邊一起改）。
 行為的真相是 `docs/testing.md`；這份只寫怎麼走到、怎麼操作。
 
 ## Baseline preconditions
 
 - 跑過 `pnpm install`，且 Playwright Chromium 已安裝（`pnpm exec playwright install chromium`）
-- `.agent/verify launch` 已通過：這個 worktree 自己的 `next dev` 起在 port `3200+n`、distDir 是 `.next-brigade-n`（n 由路徑雜湊決定，`doctor` 會印出來）。不碰使用者 3100 那台
+- `.factory/verify launch` 已通過：這個 worktree 自己的 `next dev` 起在 port `3200+n`、distDir 是 `.next-brigade-n`（n 由路徑雜湊決定，`doctor` 會印出來）。不碰使用者 3100 那台
 - 每個案例都用全新的 browser context：localStorage 是空的，等於第一次打開的老師
-- 有 3D 或 canvas 的單元（一番賞）要用 `.agent/verify launch prod`（build 約 2–3 分）
-- 任何異常先跑 `.agent/verify doctor`（它會提示機器負載）
-- 跑 `drive` 期間，不要讓任何東西寫進 worktree：dev 會重新編譯，跑到一半的頁面會整頁重載。`verify` 自己的證據會先寫到 `$TMPDIR/teachbox100-brigade-<key>/run/`，跑完才搬進 `.agent/evidence/`
+- 有 3D 或 canvas 的單元（一番賞）要用 `.factory/verify launch prod`（build 約 2–3 分）
+- 任何異常先跑 `.factory/verify doctor`（它會提示機器負載）
+- 跑 `drive` 期間，不要讓任何東西寫進 worktree：dev 會重新編譯，跑到一半的頁面會整頁重載。`verify` 自己的證據會先寫到 `$TMPDIR/teachbox100-brigade-<key>/run/`，跑完才搬進 `.factory/evidence/`
 
 ## Driving conventions
 

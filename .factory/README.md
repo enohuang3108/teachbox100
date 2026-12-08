@@ -1,7 +1,7 @@
-# TeachBox100 · brigade
+# TeachBox100 · factory
 
-agent 冷啟動時讀這份：哪些能自己驗證、哪些動作要停手。框架契約見 `~/agent-kit/brigade/README.md`；
-改產品程式碼的流程以 `AGENTS.md` 與 `.agents/skills/teachbox100-testing/` 為準，行為真相是 `docs/testing.md`。
+agent 冷啟動時讀這份：哪些能自己驗證、哪些動作要停手。框架契約見 `~/agent-kit/factory/README.md`；
+測試分層、各階段跑什麼與行為矩陣在 `docs/testing.md`。
 
 ## Surfaces
 
@@ -25,12 +25,13 @@ M 系列 Mac 的耗時。
 | 型別 | `pnpm exec tsc --noEmit` | 6 秒，0 個錯；`next.config` 設 `ignoreBuildErrors: true`，build 不擋，要自己跑 |
 | 設計 token | `pnpm lint:tokens` | 1 秒 |
 | 單元測試 | `pnpm test`（Vitest，384 項） | 3 秒 |
-| proof 工具自身 | `pnpm test:workflow` | 1 秒 |
 | E2E | `pnpm test:e2e <檔>`（檔名前不加 `--`，否則跑全套）；版型基準 `e2e/visual.spec.ts` | 未量；單檔含起 server 約 1–2 分 |
 | Storybook | `pnpm test:stories` | 未量 |
-| commit 閘門 | `.githooks/pre-commit`：動到 `app/ lib/ components/ hooks/` 就要 `.agents/verification/<HEAD>.json` 的 proof，且 diff hash 對得上。先 `git add` 再 `pnpm verify:change -- --matrix "<列>" --behavior "<行為>" --seam unit -- pnpm test <檔>` | — |
+| commit 前 | `.githooks/pre-commit` → `.factory/test commit <staged 檔>`：同「停下前」＋staged diff 的秘密掃描（`.factory/bin/secret-scan`） | 同「停下前」 |
+| push 到 main 前、factory 的 Gate | `.githooks/pre-push`、`.factory/checks` → `.factory/test push <改到的檔>`：同上＋全部單元測試＋分支的秘密掃描；動到產品程式碼再加 production build 與對應單元的瀏覽器測試（對照在 `specs_for`，`.factory/test specs <檔>` 只列不跑）。其他分支不跑 | 三個單元 1 分 26 秒（閒置時），負載高時 build 就要近 4 分 |
+| release、weekly | `.factory/test release`（`/qa-test` 叫）、`.factory/test weekly` | 未量 |
 | CI | **沒有**（repo 沒有 `.github/`）。Vercel 只做 build | — |
-| 停下前快速檢查 | `.agent/test stop <檔>`（Stop hook 自動跑）：`.ts/.tsx/.js/.mjs` 跑 `oxlint --type-aware`＋`tsc`（只報這個檔的錯）＋`lint:tokens`（`app/ components/ lib/`）＋同名 `.test.ts(x)`；`*.test.ts(x)` 跑 vitest；`e2e/` 不跑 Playwright；JSON 用 `JSON.parse`（`tsconfig*` 是 JSONC，跳過）；Python 用 `ast.parse`；shell（`.agent/verify`、`.githooks/*`、`*.sh`）用 `brigade-shell-lint`。不帶參數＝`pnpm lint`＋`lint:tokens`＋`test` | TS 4–7 秒（tsc 佔大半），其他 1 秒內。PostToolUse hook 只在 `brigade-trust` 過的 clone 自動跑；`~/agent-kit/brigade/bin/brigade-trust --check .` exit 1 時要手動跑 |
+| 停下前 | `.factory/test stop <檔>`（Stop hook 自動跑）：lint、`tsc`、`lint:tokens`、同名單元測試，每個工具整批只跑一次；`e2e/` 不跑 Playwright。JSON、Python、shell 只檢查語法。只在 `brigade-trust` 過的 clone 自動跑 | 252 個檔 9 秒，單檔 4 秒；新 checkout 第一次 `tsc` 較久 |
 
 ## Doors
 
@@ -62,19 +63,19 @@ agent 推分支一律寫出分支名：`git push -u origin <branch>`。
 
 | 規則 | 執行者 |
 |---|---|
-| 第二台 Next server 不共用使用者 3100 的 `.next` | 架構：`playwright.config.ts` 在 port 不是 3100 時自動設 `NEXT_DIST_DIR=.next-e2e-<port>`；`.agent/verify` 用自己的 `.next-brigade-<n>` |
+| 第二台 Next server 不共用使用者 3100 的 `.next` | 架構：`playwright.config.ts` 在 port 不是 3100 時自動設 `NEXT_DIST_DIR=.next-e2e-<port>`；`.factory/verify` 用自己的 `.next-brigade-<n>` |
 | 不按名稱殺 next、不砍 `.next` | hook `guard-doors.sh`，door 6 |
 | agent 不在 main 上 commit | git hook `.githooks/pre-commit`（`CLAUDECODE=1` 且在 main 時擋） |
 | 不發佈到 claude.ai artifact | 專案 hook `.claude/settings.json` PreToolUse `Artifact`（只擋 publish） |
-| 說「修好了」之前要有這次改動之後的證據 | hook `require-evidence.sh`（Stop，**目前只警告**；跑滿一週沒有誤報、使用者同意後 `touch .agent/enforce-evidence` 改成擋下）＋ `.agent/verify` |
-| 動到產品程式碼要有 proof 才能 commit | git hook `.githooks/pre-commit`（verify:change receipt＋diff hash） |
-| 顏色、z-index、transition 走 design token | `pnpm lint:tokens`；`.agent/test stop` 停下前報 |
-| shell 變數後面不直接接全形字元 | `brigade-shell-lint`（`.agent/test` 改到 shell 時） |
+| 說「修好了」之前要有這次改動之後的證據 | hook `require-evidence.sh`（Stop，**目前只警告**；跑滿一週沒有誤報、使用者同意後 `touch .factory/enforce-evidence` 改成擋下）＋ `.factory/verify` |
+| 壞掉的型別、token、單元測試不進 commit；build 或對應單元壞掉不進 main | git hook `.githooks/pre-commit`、`.githooks/pre-push`（`.factory/test`）|
+| 顏色、z-index、transition 走 design token | `pnpm lint:tokens`；`.factory/test stop` 停下前報 |
+| shell 變數後面不直接接全形字元 | `brigade-shell-lint`（`.factory/test` 改到 shell 時） |
 | 部署（push main）、改寫遠端歷史、丟棄未提交改動、Vercel CLI、刪 Redis 由使用者執行 | hook `guard-doors.sh`，door 1–5 |
 | 回覆一律用繁體中文（臺灣） | 全域 hook `reply-language.sh` |
 
 駁回（使用者決定）：加了沒要求的文字或裝飾（約 12 次）、動畫有破綻（約 7 次）、外觀醜或不像其他單元（約 6 次）、同一件事要講第二次（約 3 次）、入口放錯位置（2 次）。這些屬於判斷，不設規則，auto-memory 照舊留著。
-證據不足（只有 1 次）：proof 要在 `git add` 之後跑、`pnpm test:e2e` 多加 `--`、只在瀏覽器跑的套件會讓 build 壞掉。再發生一次就補進來。
+證據不足（只有 1 次）：`pnpm test:e2e` 多加 `--`、只在瀏覽器跑的套件會讓 build 壞掉。再發生一次就補進來。
 
 ## 平台限制
 
@@ -86,13 +87,13 @@ agent 推分支一律寫出分支名：`git push -u origin <branch>`。
 
 ## 驗證方式
 
-改完要證明行為時用 `.agent/verify`（子指令與 exit code 見檔頭）；功能與 sub-feature 清單在 `.agent/features/README.md`。
+改完要證明行為時用 `.factory/verify`（子指令與 exit code 見檔頭）；功能與 sub-feature 清單在 `.factory/features/README.md`。
 
-- **smoke**：`.agent/verify`（launch dev → doctor → `drive home` → cleanup）。約 1.5 分鐘，第一次冷編譯會再久一點
-- **單一功能**：`.agent/verify launch` 之後跑 `.agent/verify drive <feature> [sub]`，證據路徑印在最後一行；先看裡面的 `<route>.png`，失敗時看 `pw-<sub>/*/trace.zip`
-- **看狀態**：`.agent/verify doctor`；收尾用 `.agent/verify cleanup`（只停自己啟動的 server，證據會留著）
-- **3D 單元**：`.agent/verify launch prod`（先 `next build` 到自己的 distDir）
-- 改了規則、資料、解析的邏輯，仍然走 repo 的 proof：`pnpm verify:change …`（`.agents/skills/teachbox100-testing/proof.md`）。`verify drive` 證明的是使用者路徑
+- **smoke**：`.factory/verify`（launch dev → doctor → `drive home` → cleanup）。約 1.5 分鐘，第一次冷編譯會再久一點
+- **單一功能**：`.factory/verify launch` 之後跑 `.factory/verify drive <feature> [sub]`，證據路徑印在最後一行；先看裡面的 `<route>.png`，失敗時看 `pw-<sub>/*/trace.zip`
+- **看狀態**：`.factory/verify doctor`；收尾用 `.factory/verify cleanup`（只停自己啟動的 server，證據會留著）
+- **3D 單元**：`.factory/verify launch prod`（先 `next build` 到自己的 distDir）
+- 改了規則、資料、解析的邏輯，寫單元測試；`verify drive` 證明的是使用者路徑
 
 | surface | harness | 狀態 |
 |---|---|---|
@@ -113,19 +114,18 @@ agent 推分支一律寫出分支名：`git push -u origin <branch>`。
 port 被別人佔用時，`launch` 回 exit 2，不會去搶。使用者 3100 那台不碰，也不 `pkill`。
 `next dev` 會把自己的 distDir 寫進 `tsconfig.json`；`launch` 先備份一份，`cleanup` 時如果差異只有那一行就還原，其他差異留給人處理。
 
-**證據先寫到 repo 外、跑完才搬進 `.agent/evidence/`**：直接寫進 repo 會讓 `next dev` 重新編譯，跑到一半的頁面整頁重載、不 hydrate，造成假紅。
+**證據先寫到 repo 外、跑完才搬進 `.factory/evidence/`**：直接寫進 repo 會讓 `next dev` 重新編譯，跑到一半的頁面整頁重載、不 hydrate，造成假紅。
 
-## Loop
+## Job
 
-目前在 A 階（本機手動）：任務寫進 `.agent/queue.md`（`- [ ] <id>: (<類型>) <症狀與期望>`），跑 `~/agent-kit/brigade/bin/brigade-run`。
-每筆一個 worktree `../teachbox100-agent-<id>`、分支 `agent/<id>`，從當下 HEAD 開；做完標 `[x]`（待老大 review）或 `[!]`，下一行 `→` 是結果。
-回覆、決策、審查在 worktree 的 `.agent/evidence/loop-<id>/`。merge 與 `git worktree remove` 由老大決定。
-GitHub 迴圈（Issue、runner、叫醒 Grok 主管）是 B 階，還沒接，分工見 `roles.md`。
+`/factory new <想做的事>` 開 job，每個 job 一個 worktree 與分支 `factory/<id>`；新 worktree 的準備在 `.factory/worktree-setup`。
+`config.json` 的 `finish` 是 `pr`：merge 到 main 就會部署正式站（Doors 1），所以 factory 不自動 merge，`job approve` 才推分支、開 PR，merge 由使用者做。
+lights-out（無人值守）還沒接。
 
 ## Eval
 
-題目在 `.agent/evals/cases/`（三題：`shared-bank-same-name` 純邏輯、`share-link-speech-prefs` 與 `zhuyin-toggle-scope` 瀏覽器），每次的候選回覆在 `runs/`，分數在 `results.tsv`。
-成功＝客觀判準 pass 且裁判分數 ≥ 7。還沒解的缺口在 `.agent/patterns.md`。
+題目在 `.factory/evals/cases/`（三題：`shared-bank-same-name` 純邏輯、`share-link-speech-prefs` 與 `zhuyin-toggle-scope` 瀏覽器），每次的候選回覆在 `runs/`，分數在 `results.tsv`。
+成功＝客觀判準 pass 且裁判分數 ≥ 7。還沒解的缺口在 `.factory/patterns.md`。
 
-重跑：`/brigade-4-eval` 的 rerun 模式。候選是 clone 裡獨立的 `claude -p`（不是 subagent），裁判是 `~/agent-kit/brigade/bin/brigade-model JUDGE`。
+重跑：`/factory-4-eval` 的 rerun 模式。候選是 clone 裡獨立的 `claude -p`（不是 subagent），裁判是 `~/agent-kit/brigade/bin/brigade-model JUDGE`。
 `results.tsv` 現有的列是 `codex gpt-6.1-sol` 評的，裁判已經換了，下一次 rerun 是新的基準線，不要拿來跟舊列比。

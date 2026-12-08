@@ -19,10 +19,10 @@
 
 Preconditions: baseline。
 
-- `.agent/verify drive draw wheel` → 「抽到了」區塊含小明或小華，`complementary「已抽出的名單」` 有 1 個 `li`
-- `.agent/verify drive draw wheel-start` → 兩個單元都進到遊戲畫面
-- `.agent/verify drive draw gacha` → trace 依序看得到球在中間、揭曉名字、紀錄多一筆、全部放回
-- `.agent/verify drive draw redirect` → 回應是 308，Location 指向 `/draw/gacha`
+- `.factory/verify drive draw wheel` → 「抽到了」區塊含小明或小華，`complementary「已抽出的名單」` 有 1 個 `li`
+- `.factory/verify drive draw wheel-start` → 兩個單元都進到遊戲畫面
+- `.factory/verify drive draw gacha` → trace 依序看得到球在中間、揭曉名字、紀錄多一筆、全部放回
+- `.factory/verify drive draw redirect` → 回應是 308，Location 指向 `/draw/gacha`
 - 截圖：`_draw.png`、`_draw_wheel.png`、`_draw_gacha.png`
 
 ## Gotchas

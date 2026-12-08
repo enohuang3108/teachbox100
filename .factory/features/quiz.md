@@ -19,9 +19,9 @@
 
 Preconditions: baseline。`territory` 關掉 `speechSynthesis`，不朗讀；`share-open` 攔截 `/api/share/*`，不碰 Redis。
 
-- `.agent/verify drive quiz territory` → 棋盤 12–15 格、2 支灰旗；兩隊準備後出現「5」，倒數完出現「藍隊選…」按鈕
-- `.agent/verify drive quiz library` → 四個遊戲的題庫清單都有「QA共用題庫」，編輯框的第 1 題維持原文
-- `.agent/verify drive quiz share-open` → 預覽顯示「領地戰／三年級自然」，`abcdefgh` 顯示找不到，其他代碼顯示服務錯誤
+- `.factory/verify drive quiz territory` → 棋盤 12–15 格、2 支灰旗；兩隊準備後出現「5」，倒數完出現「藍隊選…」按鈕
+- `.factory/verify drive quiz library` → 四個遊戲的題庫清單都有「QA共用題庫」，編輯框的第 1 題維持原文
+- `.factory/verify drive quiz share-open` → 預覽顯示「領地戰／三年級自然」，`abcdefgh` 顯示找不到，其他代碼顯示服務錯誤
 - 截圖：`_quiz_territory.png`
 
 ## Gotchas
