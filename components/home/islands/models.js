@@ -21,9 +21,12 @@ const ATLAS = `start-v3 jail-v4 chance-v2 fate-v2 landmark-01-v2
 const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 const FONT = '"TeachBox Home","Chiron GoRound TC Variable",sans-serif';
 
+// 這幾個深色自動調暗會變全黑，暗面直接給色
+const DARK = { "#3b4560": "#2c3449", "#22203a": "#17152b", "#7b332f": "#5e2623" };
+
 export function kit(C) {
   const { mesh, mat, slab, mergeGeos } = C;
-  const cache = new Map(), m = (c, o) => { const k = c + JSON.stringify(o || ""); if (!cache.has(k)) cache.set(k, mat(c, o)); return cache.get(k); };
+  const cache = new Map(), m = (c, o) => { const k = c + JSON.stringify(o || ""); if (!cache.has(k)) cache.set(k, mat(c, { right: DARK[c], ...o })); return cache.get(k); };
   const box = (w, h, d, c, p, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), m(c), p, x, y, z);
   const rbox = (w, h, d, r, c, p, x, y, z) => mesh(new RoundedBoxGeometry(w, h, d, 4, r), m(c), p, x, y, z);
   const cyl = (a, b, h, c, p, x, y, z, seg = 20) => mesh(new THREE.CylinderGeometry(a, b, h, seg), m(c), p, x, y, z);

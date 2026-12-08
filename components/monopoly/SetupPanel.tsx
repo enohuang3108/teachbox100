@@ -158,7 +158,20 @@ function endSummary(ec: EndCondition) {
 }
 
 
-export function SetupPanel() {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: {
+  startLabel: string;
+  onStart: () => void;
+  cancel?: { label: string; onClick: () => void };
+  note?: string;
+  /** 遊戲中打開的，不給分享 */
+  playing: boolean;
+}) {
   const {
     draftSettings,
     bankId,
@@ -166,7 +179,7 @@ export function SetupPanel() {
     selectBank,
     updateSettings,
     setPlayers,
-    begin,
+    setRoster,
   } = useMonopolyStore();
   const assist = useAssistStep();
   const saved = useSelectedBank(bankId);
@@ -179,17 +192,17 @@ export function SetupPanel() {
       draftPlayers.length !== playerCount ||
       draftPlayers.some((p) => !p.character)
     ) {
-      setPlayers(
-        Array.from({ length: playerCount }, (_, i) => {
-          const existing = draftPlayers[i];
-          if (existing) {
-            return existing.character
-              ? existing
-              : { ...existing, character: defaultCharacterId(i) };
-          }
-          return newPlayer(i, draftPlayers);
-        }),
-      );
+      // 一位一位補，後面的人才避得開前面用掉的顏色與角色
+      const next: PlayerInput[] = [];
+      for (let i = 0; i < playerCount; i++) {
+        const existing = draftPlayers[i];
+        next.push(
+          existing
+            ? { ...existing, character: existing.character || defaultCharacterId(i) }
+            : newPlayer(i, next),
+        );
+      }
+      setPlayers(next);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playerCount]);
@@ -200,7 +213,10 @@ export function SetupPanel() {
     return {
       name: `玩家${i + 1}`,
       color:
-        PLAYER_COLORS.find((c) => !usedColors.includes(c)) ??
+        // 色盤照色系排，每次跳 7 格（20 色跳完不重複），相鄰的玩家才分得清
+        PLAYER_COLORS.map((_, k) => PLAYER_COLORS[((i + k) * 7) % PLAYER_COLORS.length]).find(
+          (c) => !usedColors.includes(c),
+        ) ??
         PLAYER_COLORS[i % PLAYER_COLORS.length],
       character:
         Array.from({ length: 40 }, (_, k) => defaultCharacterId(i + k)).find(
@@ -208,11 +224,6 @@ export function SetupPanel() {
         ) ?? defaultCharacterId(i),
       difficulty: "normal",
     };
-  }
-
-  function writePlayers(next: PlayerInput[]) {
-    setPlayers(next);
-    updateSettings({ playerCount: next.length });
   }
 
   function updatePlayer(index: number, patch: Partial<PlayerInput>) {
@@ -353,7 +364,7 @@ export function SetupPanel() {
               return (
                 <li
                   key={i}
-                  className="grid grid-cols-[auto_auto_1fr_auto] items-center gap-2 px-3 py-2.5 sm:flex"
+                  className="grid grid-cols-[auto_auto_1fr_auto] items-center gap-2 px-3 py-2.5"
                 >
                   <CharacterPicker
                     value={p.character ?? defaultCharacterId(i)}
@@ -374,7 +385,7 @@ export function SetupPanel() {
                     className="h-9 min-w-0 flex-1 border-transparent bg-transparent shadow-none hover:bg-muted/60 focus-visible:bg-card"
                   />
                   {differentiated && (
-                    <div className="order-last col-span-full sm:order-none">
+                    <div className="order-last col-span-full">
                       <Segmented
                         size="sm"
                         label={`${p.name} 的難度`}
@@ -402,7 +413,7 @@ export function SetupPanel() {
                     aria-label={`移除 ${p.name}`}
                     disabled={draftPlayers.length <= MIN_PLAYERS}
                     onClick={() =>
-                      writePlayers(draftPlayers.filter((_, j) => j !== i))
+                      setRoster(draftPlayers.filter((_, j) => j !== i))
                     }
                     className={cn(
                       "flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent",
@@ -420,7 +431,7 @@ export function SetupPanel() {
             type="button"
             disabled={draftPlayers.length >= MAX_PLAYERS}
             onClick={() =>
-              writePlayers([
+              setRoster([
                 ...draftPlayers,
                 newPlayer(draftPlayers.length, draftPlayers),
               ])
@@ -440,7 +451,8 @@ export function SetupPanel() {
     },
     {
       key: "rules",
-      label: "遊戲設定",
+      // 四個分頁，字多了手機放不下
+      label: "規則",
       icon: SlidersHorizontal,
       summary: endSummary(ec),
       content: (
@@ -696,15 +708,18 @@ export function SetupPanel() {
   ];
 
   return (
-    <>
       <StepSetup
         title="大富翁設定"
         zhuyinStepKey="assist"
         zhuyinPosition="after"
         steps={steps}
         blocker={blocker}
-        startLabel="開始遊戲"
-        share={{
+        tabs
+        startLabel={startLabel}
+        onStart={onStart}
+        cancel={cancel}
+        note={note}
+        share={playing ? undefined : {
           unit: "monopoly",
           setup: {
             settings: draftSettings,
@@ -713,9 +728,7 @@ export function SetupPanel() {
             title: saved?.title,
           },
         }}
-        onStart={() => begin(questions)}
       />
-    </>
   );
 }
 

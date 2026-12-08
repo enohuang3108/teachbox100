@@ -5,7 +5,7 @@ import { UnitHero } from "./UnitHero";
 
 /**
  * 「先看說明再進內容」的介紹頁頭。大標取 `slogan`，說明只放 `intro` 第一句。
- * 頁面上不直接用它 —— 走 `PageTemplate landing`，大富翁走 `MonopolyGate`。
+ * 頁面上不直接用它 —— 走 `PageTemplate landing`。
  */
 const meta = {
   title: "Organisms/UnitHero",

@@ -1,18 +1,17 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Flag, RotateCcw, Target } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { PlayerAvatar } from "@/components/monopoly/Avatar";
-import { AudioSettings } from "@/components/monopoly/AudioSettings";
 import { BgmController } from "@/components/monopoly/BgmController";
 import { Board, HouseMarker, HotelMarker } from "@/components/monopoly/Board";
+import { BoardCamera } from "@/components/monopoly/BoardCamera";
+import { BoardIsland } from "@/components/monopoly/BoardIsland";
 import { CardDialog } from "@/components/monopoly/CardDialog";
 import { CardDiceDialog } from "@/components/monopoly/CardDiceDialog";
-import { Countdown } from "@/components/monopoly/Countdown";
+import { GoalChip } from "@/components/monopoly/GoalChip";
 import { Dice } from "@/components/monopoly/Dice";
 import { Settlement } from "@/components/monopoly/Settlement";
 import { MoneyCutscene } from "@/components/monopoly/MoneyCutscene";
@@ -21,24 +20,17 @@ import { QuestionDialog } from "@/components/monopoly/QuestionDialog";
 import { SpotlightAvatar } from "@/components/monopoly/SpotlightAvatar";
 import { TurnBanner } from "@/components/monopoly/TurnBanner";
 import { BOARD, BOARD_SIZE } from "@/lib/monopoly/board";
-import type { CutsceneEvent, Player, PropertyTile } from "@/lib/monopoly/types";
+import type { CutsceneEvent, GameState, Player, PropertyTile } from "@/lib/monopoly/types";
 import { buildCostFor, isProperty } from "@/lib/monopoly/types";
 import { useSound } from "@/lib/hooks/useSound";
 import { useMonopolyStore } from "@/lib/monopoly/store";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import { PageTitleBar } from "@/components/molecules/PageTitleBar";
-import { getBreadcrumbTrail } from "@/lib/jsonld";
-import { siblingsOf } from "@/app/pages.config";
-import { GAME_STAGE_ID } from "@/components/templates/PageTemplate";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 
 const STEP_MS = 240; // 每走一格的間隔
 const CUTSCENE_MS = 2500; // 金流／監獄／通過起點等過場顯示時間
 const BANNER_MS = 2000; // 「換你了」橫幅顯示時間
 
-export default function MonopolyGame() {
-  const [hydrated, setHydrated] = useState(false);
-  const [confirmOpen, setConfirmOpen] = useState<"reset" | "end" | null>(null);
+/** 只在瀏覽器端掛上。preview 是還沒開局時照設定擺好的棋盤，按開始就是這一盤 */
+export default function MonopolyGame({ preview, onSettings }: { preview: GameState; onSettings: () => void }) {
   const [rolling, setRolling] = useState(false);
   const rollComplete = useRef<(() => void) | null>(null);
   const [rollSeq, setRollSeq] = useState(0);
@@ -68,7 +60,8 @@ export default function MonopolyGame() {
   const synthSeq = useRef<number>(0); // UI 自製過場（過起點 🏁）的遞減 seq
   const resumePendingRef = useRef(false); // 🏁 過場播完後要續走
   const {
-    game,
+    game: current,
+    pausedAt,
     roll,
     answer,
     answerPassStart,
@@ -77,19 +70,23 @@ export default function MonopolyGame() {
     rollCardDice,
     resolveCardDice,
     answerCardQuiz,
-    endIfTimeUp,
-    reset,
-    endNow,
   } = useMonopolyStore();
   const { playDiceSound } = useSound();
 
-  const pa = game?.pendingAction ?? null;
+  const playing = current !== null;
+  const paused = pausedAt !== null;
+  const game = current ?? preview;
+  const [arrived, setArrived] = useState(playing);
+  const still = !playing || !arrived;
+  const [flat, setFlat] = useState(false);
+
+  // 設定開著就先不跳題目（會開始朗讀），關掉再接著
+  const pa = paused ? null : game.pendingAction;
   const animating = rolling || walk !== null;
   // 棋子走動／過場播放中／還有待播過場 都算「忙碌」：暫不彈對話框、回合轉場、擲骰
   const busy = animating || cutscene !== null || queue.length > 0;
 
   useEffect(() => {
-    setHydrated(true);
     // 進場時把已看過的事件 seq 設為當前最大值，避免重整後重播
     const evs = useMonopolyStore.getState().game?.cutsceneEvents ?? [];
     lastEventSeq.current = evs.length ? evs[evs.length - 1].seq : 0;
@@ -97,7 +94,7 @@ export default function MonopolyGame() {
 
   // 收集規則產生的新過場事件，依序排入佇列（落地／結算類，走完棋再播）
   useEffect(() => {
-    if (!game || game.phase !== "playing") return;
+    if (game.phase !== "playing") return;
     const evs = game.cutsceneEvents ?? [];
     const fresh = evs.filter((e) => e.seq > lastEventSeq.current);
     if (fresh.length === 0) return;
@@ -131,7 +128,7 @@ export default function MonopolyGame() {
   // HUD 顯示用金額：只在「走棋＋過場都結束」的閒置時刻才同步到真實金額，
   // 走棋／支付過場期間維持舊值，讓金額在支付過場演完後才滾動到新值
   useEffect(() => {
-    if (!game || busy) return;
+    if (busy) return;
     setDisplayMoney(
       Object.fromEntries(game.players.map((p) => [p.id, p.money])),
     );
@@ -140,11 +137,11 @@ export default function MonopolyGame() {
   // 回合轉場：棋子走完、無待處理事件的閒置時刻才彈橫幅（首次掛載不彈）
   // 並等金額滾動動畫跑完再彈，避免蓋住正在跳動的金額
   useEffect(() => {
-    if (!game || game.phase !== "playing") {
+    if (game.phase !== "playing") {
       banneredIdx.current = null;
       return;
     }
-    if (busy || pa !== null) return;
+    if (busy || game.pendingAction !== null) return;
     const idx = game.currentPlayerIndex;
     if (banneredIdx.current === idx) return;
     // 首位／重整：沒有換場橫幅，HUD 直接同步到目前角色
@@ -168,7 +165,7 @@ export default function MonopolyGame() {
       }
     }, 300);
     return () => window.clearTimeout(t);
-  }, [game, busy, pa]);
+  }, [game, busy]);
 
   // 橫幅自動消失；消失的那一刻才把中央 HUD 切到新角色
   useEffect(() => {
@@ -180,23 +177,11 @@ export default function MonopolyGame() {
     return () => window.clearTimeout(t);
   }, [turnPlayer]);
 
-  if (!hydrated) return null;
-
-  // 介紹頁與設定由 MonopolyGate 負責
-  if (!game || game.phase === "setup") return null;
-
-  const rollDisabled = pa !== null;
-
-  // 時間到結束條件：算出截止時刻，右上角顯示倒數
-  const ec = game.settings.endCondition;
-  const timeEndsAt =
-    ec.type === "time" && game.startedAt !== null
-      ? game.startedAt + ec.minutes * 60_000
-      : null;
+  const rollDisabled = game.pendingAction !== null || paused || !playing;
 
   // 擲骰流程：翻滾動畫 → 結算 → 棋子一格一格走 → 結束後才觸發後續事件
   function handleRoll() {
-    if (!game || rollDisabled || busy) return;
+    if (rollDisabled || busy) return;
     const moverIdx = game.currentPlayerIndex;
     const mover = game.players[moverIdx];
     const fromPos = mover.position;
@@ -291,7 +276,7 @@ export default function MonopolyGame() {
   }
 
   const center = (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-2">
+    <div className="@container flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-2">
       {/* 玩家清單：輪到的放大上色、其餘黑白 */}
       <div className="flex flex-wrap items-end justify-center gap-x-5 gap-y-2">
         {game.players.map((p, i) => {
@@ -299,14 +284,14 @@ export default function MonopolyGame() {
           return (
             <motion.div
               key={p.id}
-              layout
+              layout={!still}
               transition={{ type: "spring", stiffness: 300, damping: 26 }}
               className={`flex flex-col items-center gap-1 ${
                 p.bankrupt ? "opacity-40" : ""
               }`}
             >
               <motion.div
-                layout
+                layout={!still}
                 className={
                   active ? "" : "opacity-70 grayscale transition duration-300"
                 }
@@ -359,116 +344,56 @@ export default function MonopolyGame() {
   );
 
   return (
-    <main id={GAME_STAGE_ID} data-unit="monopoly" className="min-h-screen">
-      <BgmController phase={game.phase} />
+    // 鋪滿螢幕，頂列浮在上面。設定開著時自成一層，過場與對話框才不會蓋到設定卡；手機設定時先藏著準備
+    <div
+      className={cn(
+        "relative h-[calc(100svh-5rem)] overflow-clip md:h-svh [#game-stage:fullscreen_&]:h-dvh",
+        (paused || !playing) && "isolate",
+        !playing && "max-md:hidden",
+      )}
+    >
+      {playing && <BgmController phase={game.phase} />}
 
-      {/* 頂列跟其他教材頁同一份：logo + 麵包屑 + 靠右操作鈕。
-          放在 stage 子樹裡，全螢幕才看得到時間與操作鈕 */}
-      <PageTitleBar
-        trail={getBreadcrumbTrail("monopoly")}
-        siblings={siblingsOf("monopoly")}
-        actions={
-          <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-            {game.phase === "playing" && timeEndsAt !== null && (
-              <Countdown endsAt={timeEndsAt} onExpire={endIfTimeUp} />
-            )}
-            {game.phase === "playing" && ec.type === "moneyGoal" && (
-              <div
-                className="flex h-9 items-center gap-1.5 rounded-full bg-paper-warm px-3 text-sm font-bold tabular-nums text-brand-green ring-1 ring-ink/[0.06]"
-                title="目標金額"
-                aria-label="目標金額"
-              >
-                <Target className="h-4 w-4" />${ec.amount.toLocaleString()}
-              </div>
-            )}
-            {game.phase === "playing" && (
-              <button
-                type="button"
-                data-fs-hide
-                onClick={() => setConfirmOpen("end")}
-                className={cn(
-                  ACTION_BTN,
-                  "flex w-auto items-center justify-center gap-1.5 text-sm font-bold text-ink sm:px-3",
-                )}
-              >
-                <Flag className="h-4 w-4" />
-                {/* 手機頂列放不下，只留旗子 */}
-                <span className="max-sm:sr-only">結束遊戲</span>
-              </button>
-            )}
-            <Tip label="重新開始">
-              <button
-                type="button"
-                data-fs-hide
-                onClick={() => setConfirmOpen("reset")}
-                aria-label="重新開始"
-                className={`${ACTION_BTN} flex items-center justify-center`}
-              >
-                <RotateCcw className="h-5 w-5" />
-              </button>
-            </Tip>
-            {/* 順序照全站約定：重新開始 → 音效 → 全螢幕；設定在重新開始後的設定頁 */}
-            <span data-fs-hide>
-              <AudioSettings />
-            </span>
-            {/* 放最後一顆：跟其他遊戲頁一樣，全螢幕在最右邊 */}
-            <Tip label="全螢幕">
-              <FullscreenButton
-                targetId={GAME_STAGE_ID}
-                className={ACTION_BTN}
-                hideExitButton
-              />
-            </Tip>
-          </TooltipProvider>
-        }
-      />
-
-      {/* 全螢幕時 FullscreenButton 會量這層算縮放比 */}
-      <div
-        data-stage-inner
-        className="flex min-h-[calc(100svh-4rem)] items-center justify-center p-2"
-      >
-        {/* gameover 可能在擲骰當下就成立，等棋子走完、過場播完才換成結算頁 */}
-        {game.phase === "gameover" && !busy ? (
-          <Settlement game={game} onRestart={reset} />
-        ) : (
+      {/* 棋盤放在首頁那座 3D 島上，畫不出 3D 就用平面棋盤。
+          gameover 可能在擲骰當下就成立，等棋子走完、過場播完才換成結算頁 */}
+      {game.phase === "gameover" && !busy ? (
+        <div className="absolute inset-0 overflow-y-auto md:top-20 [#game-stage:fullscreen_&]:top-0">
+          <Settlement game={game} onRestart={onSettings} />
+        </div>
+      ) : flat ? (
+        <BoardCamera touring={!playing} onArrive={setArrived}>
           <Board
             players={game.players}
             currentIndex={game.currentPlayerIndex}
             walking={walk}
             landing={landing}
             center={center}
+            still={still}
           />
-        )}
-      </div>
+        </BoardCamera>
+      ) : (
+        <BoardIsland
+          touring={!playing}
+          players={game.players}
+          currentIndex={game.currentPlayerIndex}
+          walking={walk}
+          landing={landing}
+          center={center}
+          arrived={arrived}
+          onArrive={setArrived}
+          onFail={() => setFlat(true)}
+        />
+      )}
+
+      {/* 頂列不會跟進全螢幕，手機頂列也放不下，所以棋盤上方留一條 */}
+      {playing && (
+        <div className="absolute inset-x-0 top-1 flex justify-center md:hidden [#game-stage:fullscreen_&]:flex">
+          <GoalChip />
+        </div>
+      )}
 
       <MoneyCutscene event={cutscene} players={game.players} />
       <TurnBanner player={turnPlayer} />
-
-      {confirmOpen === "reset" && (
-        <ActionConfirm
-          title="重新開始遊戲？"
-          body="目前的進度會清掉，回到設定畫面。"
-          confirmLabel="重新開始"
-          onConfirm={() => {
-            setConfirmOpen(null);
-            reset();
-          }}
-          onCancel={() => setConfirmOpen(null)}
-        />
-      )}
-      {confirmOpen === "end" && (
-        <ActionConfirm
-          title="結束遊戲、進入結算？"
-          body="不等結束條件，現在就加上加分條件排名次。還沒答完的題目不算。"
-          confirmLabel="結束並結算"
-          onConfirm={() => {
-            setConfirmOpen(null);
-            endNow();
-          }}
-          onCancel={() => setConfirmOpen(null)}
-        />
-      )}
 
       {!busy &&
         (pa?.kind === "buyQuestion" || pa?.kind === "buildQuestion") && (
@@ -538,8 +463,7 @@ export default function MonopolyGame() {
           onResolve={resolveCard}
         />
       )}
-
-    </main>
+    </div>
   );
 }
 
@@ -721,53 +645,5 @@ function TollSchedule({
         })}
       </div>
     </motion.div>
-  );
-}
-
-function ActionConfirm({
-  title,
-  body,
-  confirmLabel,
-  onConfirm,
-  onCancel,
-}: {
-  title: string;
-  body: string;
-  confirmLabel: string;
-  onConfirm: () => void;
-  onCancel: () => void;
-}) {
-  return (
-    <div className="fixed inset-0 z-(--z-modal) flex items-center justify-center bg-ink/45 p-4 backdrop-blur-[2px]">
-      <motion.div
-        initial={{ scale: 0.85, opacity: 0, y: 12 }}
-        animate={{ scale: 1, opacity: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 360, damping: 24 }}
-        className="w-full max-w-sm space-y-5 rounded-[1.25rem] bg-card p-6 shadow-[0_18px_44px_-18px_rgb(2_13_21/0.28)] ring-1 ring-ink/[0.06]"
-      >
-        <div className="space-y-1.5 text-center">
-          <p className="font-display text-lg font-extrabold text-ink">
-            {title}
-          </p>
-          <p className="text-sm leading-[1.75] text-ink-soft">{body}</p>
-        </div>
-        <div className="flex gap-3">
-          <Button
-            variant="destructive"
-            className="h-auto flex-1 rounded-full py-2.5 text-base font-bold transition-transform duration-150 ease-out active:scale-[0.97]"
-            onClick={onConfirm}
-          >
-            {confirmLabel}
-          </Button>
-          <Button
-            variant="outline"
-            className="h-auto flex-1 rounded-full py-2.5 text-base transition-transform duration-150 ease-out active:scale-[0.97]"
-            onClick={onCancel}
-          >
-            取消
-          </Button>
-        </div>
-      </motion.div>
-    </div>
   );
 }

@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 import { withoutWebGL } from "./without-webgl";
 
 /** 設定頁就是單元頁的單元（PageTemplate 的 setup）：一進來設定卡就開著，步驟是上方分頁，沒有介紹頁與「下一步」 */
-export const SETUP_PAGES = ["/quiz/cannon", "/rail-rush"];
+export const SETUP_PAGES = ["/quiz/cannon", "/rail-rush", "/monopoly"];
 
 /** 進單元並打開設定 */
 export async function openSetup(page: Page, path: string, start: string | RegExp = "開始使用") {
