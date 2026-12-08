@@ -22,10 +22,10 @@ fail=0
 run() { local out; out=$("$@" 2>&1) || { printf '✗ %s\n%s\n' "$(printf '%s' "$*" | cut -c1-200)" "$out" >&2; fail=1; }; }
 
 # Product file → the specs that walk its unit. Shared UI and config get a short smoke, not the whole suite; the rest,
-# visual.spec.ts and the mobile project wait for release. scoreboard-live needs public relays, so it runs by hand only.
+# visual.spec.ts and the mobile project wait for release. scoreboard-live and scoreboard-relay-outage need public relays, so they run by hand only.
 specs_for() {
   case $1 in
-    e2e/visual.spec.ts|e2e/scoreboard-live.spec.ts) ;;
+    e2e/visual.spec.ts|e2e/scoreboard-live.spec.ts|e2e/scoreboard-relay-outage.spec.ts) ;;
     e2e/*.spec.ts) basename "$1" .spec.ts ;;
     *.test.ts|*.test.tsx|*.stories.tsx|*.md) ;;
     app/quiz/cannon/*|components/cannon/*|lib/cannon/*) echo cannon ;;
@@ -49,7 +49,7 @@ specs_for() {
     app/coin/*|lib/coin/*) echo coin-buy-cart coin-equivalent-settings coin-introduction game-template ;;
     app/noise/*|components/noise/*|lib/noise/*) echo noise-stream instant-tools ;;
     app/timer/*|components/timer/*|lib/timer/*) echo instant-tools ;;
-    app/scoreboard/*|components/scoreboard/*|lib/scoreboard/*) echo scoreboard-buzz scoreboard-retry-wait instant-tools ;;
+    app/scoreboard/*|components/scoreboard/*|lib/scoreboard/*) echo scoreboard-buzz scoreboard-retry-wait scoreboard-relay-failure instant-tools ;;
     app/page.tsx|app/home.config.ts|components/home/*) echo home ;;
     app/*|components/*|lib/*|hooks/*|styles/*|next.config.js|package.json|pnpm-lock.yaml) echo home setup-and-start game-template ;;
   esac

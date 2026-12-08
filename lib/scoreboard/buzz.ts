@@ -198,12 +198,30 @@ export function relayStatus(
  * 這個狀態只是拿來決定畫面上要顯示哪一句話。
  */
 let relayTimer: ReturnType<typeof setInterval> | null = null;
-function watchRelays(getSockets: () => Record<string, WebSocket>) {
+/**
+ * trystero 每台 relay 只重試 5 次（約一分鐘）就永久放棄，之後只能重整頁面，
+ * 學校 wifi 卡久一點全班就回不來。所以重連一直按著暫停，斷掉的 socket 會排隊等，
+ * 不消耗那 5 次；這裡每隔幾秒放行一次，讓排隊的重連，連上後 trystero 會自己重新訂閱。
+ */
+const RELAY_RETRY_MS = 5000;
+function watchRelays({
+  getRelaySockets,
+  pauseRelayReconnection,
+  resumeRelayReconnection,
+}: Awaited<ReturnType<typeof loadSignaling>>) {
   if (relayTimer) clearInterval(relayTimer);
   const startedAt = Date.now();
+  let retriedAt = startedAt;
   let reportedDown = false;
   const tick = () => {
-    const sockets = getSockets();
+    if (Date.now() - retriedAt >= RELAY_RETRY_MS) {
+      retriedAt = Date.now();
+      resumeRelayReconnection();
+    }
+    // 放行要等 microtask 才生效，下一個 task 再按回暫停。
+    // 每秒都按：瀏覽器的 online 事件也會讓 trystero 解除暫停
+    setTimeout(pauseRelayReconnection);
+    const sockets: Record<string, WebSocket> = getRelaySockets();
     const status = relayStatus(sockets, Date.now() - startedAt);
     set({ relay: status });
     if (status === "up") reportedDown = false;
@@ -255,10 +273,11 @@ async function connect(code: string, host: boolean) {
   let phase: "load-signaling" | "join-room" = "load-signaling";
   let r: ReturnType<Awaited<ReturnType<typeof loadSignaling>>["joinRoom"]>;
   try {
-    const { joinRoom, selfId, getRelaySockets } = await loadSignaling();
+    const signaling = await loadSignaling();
+    const { joinRoom, selfId } = signaling;
     mySelfId = selfId;
     set({ relay: "connecting" });
-    watchRelays(getRelaySockets);
+    watchRelays(signaling);
     phase = "join-room";
     r = joinRoom(
       { appId: APP_ID, relayConfig: { urls: RELAYS, redundancy: RELAYS.length } },
