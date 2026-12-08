@@ -12,15 +12,18 @@ import { useEffect, useRef, useState } from "react";
 export const pressable =
   "font-display rounded-full text-base font-extrabold transition-[transform,background-color,color] duration-150 ease-out active:scale-[0.97]";
 
-/** 撕票的操作層：蓋在輪播 canvas 上，只負責把拖曳換成 progress，3D 由同一個場景畫。 */
+/** 撕票的操作層：蓋在飄到鏡頭前的票上，只負責把拖曳換成 progress，3D 由抽籤島的場景畫。 */
 export function IchibanTearControls({
   prize,
   progress,
+  flat,
   onBack,
   onConfirm,
 }: {
   prize: IchibanPrize;
   progress: MotionValue<number>;
+  /** 畫不出 3D：結果直接寫出來 */
+  flat: boolean;
   onBack: () => void;
   onConfirm: () => void;
 }) {
@@ -78,7 +81,7 @@ export function IchibanTearControls({
         ref={surfaceRef}
         type="button"
         aria-label="按住一番賞票券，從左往右撕開封條"
-        className={`absolute inset-x-0 top-0 z-10 mx-auto h-[450px] w-full touch-none rounded-2xl outline-offset-4 sm:h-[500px] ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
+        className={`absolute inset-0 z-10 m-auto h-3/5 w-[92%] max-w-5xl touch-none rounded-2xl outline-offset-4 md:w-[72%] ${dragging ? "cursor-grabbing" : "cursor-grab"}`}
         onPointerDown={(event) => {
           if (!event.isPrimary || event.button !== 0 || revealed) return;
           animation.current?.stop();
@@ -115,12 +118,18 @@ export function IchibanTearControls({
       </button>
 
       {revealed && (
-        <output className="sr-only">
+        <output
+          className={
+            flat
+              ? "text-h1 text-ink pointer-events-none absolute inset-0 grid place-items-center p-6 text-center"
+              : "sr-only"
+          }
+        >
           抽中{prize.rank}：{prize.name}
         </output>
       )}
 
-      <div className="relative z-10 -mt-5 flex min-h-11 items-center justify-center gap-2">
+      <div className="absolute inset-x-0 bottom-10 z-10 flex min-h-11 items-center justify-center gap-2">
         {revealed ? (
           // 撕開後結果就定了，只能確認，不能返回重撕。
           <Button

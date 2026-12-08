@@ -3,12 +3,19 @@
 import { Button } from "@/components/atoms/shadcn/button";
 import { DialogDescription } from "@/components/atoms/shadcn/dialog";
 import { Switch } from "@/components/atoms/shadcn/switch";
+import type { SetupPanelProps } from "@/components/draw/useSetupRound";
 import { StepSetup } from "@/components/organisms/StepSetup";
 import { MAX_ENTRIES, parseEntries, validateEntries } from "@/lib/gacha/game";
 import { useGachaStore } from "@/lib/gacha/store";
 import { ListOrdered, SlidersHorizontal } from "lucide-react";
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: SetupPanelProps) {
   const { text, setText, restoreStarter, putBack, setPutBack } =
     useGachaStore();
   const entries = parseEntries(text);
@@ -18,8 +25,11 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
     <StepSetup
       title="扭蛋機設定"
       blocker={error}
-      startLabel="開始"
-      share={{ unit: "gacha", setup: { text, putBack } }}
+      tabs
+      startLabel={startLabel}
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : { unit: "gacha", setup: { text, putBack } }}
       onStart={onStart}
       steps={[
         {
@@ -34,7 +44,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
                 <div>
                   <h3 className="text-h3 text-ink">扭蛋裡要放什麼？</h3>
                   <DialogDescription className="mt-1">
-                    一行一顆：學生姓名、座號、題號、獎品都可以。點一顆扭蛋就打開揭曉。
+                    一行一顆：學生姓名、座號、題號、獎品都可以。
                   </DialogDescription>
                 </div>
                 <span className="shrink-0 text-caption text-muted-foreground">
@@ -44,7 +54,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
               <textarea
                 aria-label="名單，一行一個"
                 value={text}
-                rows={12}
+                rows={10}
                 spellCheck={false}
                 placeholder={"小明\n小華\n小美"}
                 onChange={(e) => setText(e.target.value)}
@@ -65,11 +75,11 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
           key: "rules",
           label: "玩法",
           icon: SlidersHorizontal,
-          summary: putBack ? "抽完放回箱子" : "抽完收起來",
+          summary: putBack ? "抽完放回去" : "抽完收起來",
           content: (
             <section className="space-y-5">
               <header>
-                <h3 className="text-h3 text-ink">抽到的扭蛋要放回箱子嗎？</h3>
+                <h3 className="text-h3 text-ink">抽到的扭蛋要放回機器嗎？</h3>
                 <DialogDescription className="mt-1">
                   點名、分組通常收起來；抽獎品、選題目可以放回去讓它再被抽到。
                 </DialogDescription>
@@ -80,10 +90,10 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
               >
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-ink">
-                    抽完放回箱子
+                    抽完放回去
                   </span>
                   <span className="mt-0.5 block text-caption text-muted-foreground">
-                    揭曉後扭蛋回到箱子裡，還會再被抽到；關掉就記進抽籤紀錄、不再出現。
+                    揭曉後扭蛋回到機器裡，還會再被抽到；關掉就記進抽籤紀錄、不再出現。
                   </span>
                 </span>
                 <Switch

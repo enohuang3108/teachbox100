@@ -621,14 +621,8 @@ html[data-zhuyin] .zhuyin-text {
   background-size: 32px 32px;
 }
 
-/* 爬格子 30 條線、骰子 6 顆都要橫向空間，舞台不受 max-w-4xl 限制，右邊留給右下角按鈕 */
-#game-stage[data-unit="ladder"],
+/* 骰子 6 顆要橫向空間，舞台不受 max-w-4xl 限制，右邊留給右下角按鈕 */
 #game-stage[data-unit="dice"] {
-  max-width: none;
-}
-
-/* 爬格子投影時線要攤滿整個寬螢幕，不吃通用的 64rem 上限 */
-#game-stage[data-unit="ladder"]:fullscreen > [data-stage-inner] {
   max-width: none;
 }
 
@@ -1137,11 +1131,6 @@ html[data-zhuyin] .zhuyin-text {
   }
 }
 
-/* 一番賞畫布左右各多撐 30%（留給飛出去的封條），超出視窗的部分裁掉，手機才不會出現橫向捲動 */
-main:has(> #game-stage[data-unit="ichiban"]) {
-  overflow-x: clip;
-}
-
 /* 領地戰：暈開時一格換色的時長。換色是局面本身，降低動態效果時照樣保留 */
 #game-stage[data-unit="quiz-territory"] {
   --territory-fill: 480ms;
@@ -1507,13 +1496,13 @@ main:has(> #game-stage[data-unit="ichiban"]) {
   .quest-defeat { animation-duration: 1ms; }
 }
 
-/* 鋪軌大作戰：地圖越大越好點，不受模板寬度限制 */
-#game-stage[data-unit="rail-rush"],
-#game-stage[data-unit="rail-rush"]:fullscreen > [data-stage-inner] {
+/* 鋪軌大作戰、抽籤轉盤、扭蛋機、爬格子、一番賞：場景鋪滿，不受模板寬度限制 */
+#game-stage:is([data-unit="rail-rush"], [data-unit="wheel"], [data-unit="gacha"], [data-unit="ladder"], [data-unit="ichiban"]),
+#game-stage:is([data-unit="rail-rush"], [data-unit="wheel"], [data-unit="gacha"], [data-unit="ladder"], [data-unit="ichiban"]):fullscreen > [data-stage-inner] {
   --fs-scale: 1;
   max-width: none;
 }
-#game-stage[data-unit="rail-rush"]:fullscreen {
+#game-stage:is([data-unit="rail-rush"], [data-unit="wheel"], [data-unit="gacha"], [data-unit="ladder"], [data-unit="ichiban"]):fullscreen {
   padding: 0;
 }
 

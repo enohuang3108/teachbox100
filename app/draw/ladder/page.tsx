@@ -6,16 +6,19 @@ import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { SettingsButton } from "@/components/atoms/SettingsButton";
 import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { Button } from "@/components/atoms/shadcn/button";
-import { Dialog, DialogContent } from "@/components/atoms/shadcn/dialog";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
-import { colorOf, LadderBoard } from "@/components/ladder/LadderBoard";
+import { DrawStage, SETUP_FRAME } from "@/components/draw/DrawStage";
+import type { LadderView } from "@/components/draw/types";
+import { useSetupRound } from "@/components/draw/useSetupRound";
+import { LadderBoard } from "@/components/ladder/LadderBoard";
+import { colorOf } from "@/lib/ladder/colors";
 import { SetupPanel } from "@/components/ladder/SetupPanel";
 import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
 import {
   GAME_STAGE_ID,
   PageTemplate,
 } from "@/components/templates/PageTemplate";
-import { StageFixed } from "@/components/templates/StageFixed";
+import type { Insets } from "@/lib/hooks/useInsets";
 import { ui } from "@/lib/hooks/useSound";
 import {
   buildLadder,
@@ -28,12 +31,15 @@ import {
 import { useLadderStore } from "@/lib/ladder/store";
 import { defaultRng } from "@/lib/monopoly/rng";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 const pageInfo: PageWithKey = { ...pages.ladder, key: "ladder" };
 
 /** 開場洗格子的長度：橫槓亂換、越換越慢，停下來才能開始爬 */
 const SHUFFLE_MS = 3000;
+
+/** 一條溝槽至少要這麼寬（px）名字才讀得到；再窄就用平面的板子，左右捲 */
+const MIN_GROOVE = 28;
 
 const ROUND_BTN =
   "size-20 rounded-full p-0 text-base font-bold transition-transform duration-press ease-out active:scale-[0.97]";
@@ -48,14 +54,23 @@ export default function LadderPage() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
-  const [entered, setEntered] = useState(false);
-  const [setupOpen, setSetupOpen] = useState(false);
-  useSharedSetup("ladder", (setup) => {
-    useLadderStore.setState(setup);
-    setSetupOpen(true);
-  });
   const { names, mode, results, groupCount, hideResults, sound, setSound } =
     useLadderStore();
+  const {
+    open,
+    show,
+    started: entered,
+    resume,
+    panel,
+  } = useSetupRound(
+    { names, mode, results, groupCount, hideResults },
+    useLadderStore.setState,
+    () => redraw(),
+  );
+  useSharedSetup("ladder", (setup) => {
+    useLadderStore.setState(setup);
+    show();
+  });
 
   const [round, setRound] = useState<Round | null>(null);
   const [revealed, setRevealed] = useState<number[]>([]);
@@ -131,7 +146,7 @@ export default function LadderPage() {
     );
 
   useEffect(() => {
-    if (!round || setupOpen) return;
+    if (!round || open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
@@ -139,6 +154,48 @@ export default function LadderPage() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
+
+  // 石牆要對齊名字與結果：量出中間留空的那塊在舞台的哪裡，交給鏡頭去框
+  const board = useRef<HTMLDivElement>(null);
+  const [hole, setHole] = useState<Insets | null>(null);
+  const [roomy, setRoomy] = useState(true);
+  const [progress, setProgress] = useState<Record<number, number>>({});
+  const [failed, setFailed] = useState(false);
+  const three = roomy && !failed;
+  useEffect(() => {
+    const measure = () => setRoomy(window.innerWidth - 120 >= players * MIN_GROOVE);
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [players]);
+  useEffect(() => {
+    const element = board.current;
+    const stage = element?.closest("[data-draw-stage]");
+    if (!entered || !three || !element || !stage) return;
+    const measure = () => {
+      const a = element.getBoundingClientRect();
+      const b = stage.getBoundingClientRect();
+      setHole({
+        top: a.top - b.top,
+        left: a.left - b.left,
+        right: b.right - a.right,
+        bottom: b.bottom - a.bottom,
+      });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [entered, three, players]);
+  const view = useMemo<LadderView | undefined>(
+    () => (round ? { ladder: round.ladder, progress, focus } : undefined),
+    [round, progress, focus],
+  );
+  const onFrame = useCallback(
+    (next: Record<number, number>) => setProgress(next),
+    [],
+  );
+  const wall = useMemo(() => ({ board, onFrame }), [onFrame]);
 
   const focused = focus !== null && revealed.includes(focus) ? focus : null;
 
@@ -152,7 +209,7 @@ export default function LadderPage() {
           onClick={redraw}
         />
       </Tip>
-      <SettingsButton onClick={() => setSetupOpen(true)} />
+      <SettingsButton onClick={show} />
       <SoundToggleButton on={sound} onToggle={setSound} />
       <Tip label="全螢幕">
         <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
@@ -161,87 +218,89 @@ export default function LadderPage() {
   );
 
   return (
-    <>
-      <PageTemplate
-        page={pageInfo}
-        actions={actions}
-        landing={{
-          startLabel: "開始使用",
-          onStart: () => setSetupOpen(true),
-          entered,
-        }}
-      >
-        {hydrated && round && (
-          <div className="flex flex-col items-center pr-24 sm:pr-28 [#game-stage:fullscreen_&]:h-[calc(100svh-3rem)]">
-            <div
-              className="flex min-h-20 items-end justify-center text-center"
-              aria-live="polite"
-            >
-              {focused !== null ? (
-                <p
-                  data-testid="ladder-result"
-                  className="font-display text-4xl leading-tight font-black text-ink animate-in fade-in-0 zoom-in-95 duration-200 sm:text-5xl"
-                >
-                  <span style={{ color: colorOf(focused) }}>
-                    {round.names[focused]}
-                  </span>
-                  <span className="mx-3 text-ink-soft">→</span>
-                  {resultOf(focused)}
-                </p>
-              ) : null}
-            </div>
-
-            <div className="mt-4 w-full [#game-stage:fullscreen_&]:min-h-0 [#game-stage:fullscreen_&]:flex-1">
-              <LadderBoard
-                ladder={round.ladder}
-                names={round.names}
-                labels={round.labels}
-                revealed={revealed}
-                focus={focus}
-                started={started}
-                hideResults={hideResults}
-                onPick={pick}
-                onTraced={onTraced}
-              />
-            </div>
-
-            <StageFixed>
-              <div className="fixed right-6 bottom-6 z-(--z-sticky) flex flex-col items-center gap-3">
-                <Button
-                  variant="outline"
-                  className={ROUND_BTN}
-                  disabled={next === -1 || shuffling}
-                  onClick={() => {
-                    setFocus(null);
-                    start(round.names.map((_, i) => i));
-                  }}
-                >
-                  同時進行
-                </Button>
-                <Button
-                  onClick={() => pick(next)}
-                  disabled={next === -1 || shuffling}
-                  className="mt-2 size-24 rounded-full p-0 text-lg font-bold transition-transform duration-press ease-out active:scale-[0.97]"
-                >
-                  爬下一位
-                </Button>
-              </div>
-            </StageFixed>
-          </div>
-        )}
-      </PageTemplate>
-
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <SetupPanel
-            onStart={() => {
-              redraw();
-              setSetupOpen(false);
-              setEntered(true);
-            }}
-          />
-        </DialogContent>
-      </Dialog>
-    </>
+    <PageTemplate
+      page={pageInfo}
+      actions={actions}
+      setup={{
+        open: hydrated && open,
+        started: entered,
+        panel: <SetupPanel {...panel} />,
+        onClose: resume,
+      }}
+    >
+      {hydrated && (
+        <DrawStage
+          view="ladder"
+          started={entered}
+          ladder={entered ? view : undefined}
+          plain={entered && !roomy}
+          hole={entered ? hole : null}
+          frame={SETUP_FRAME}
+          onFail={() => setFailed(true)}
+        >
+          {() =>
+            entered &&
+            round && (
+              <>
+                <div className="absolute inset-0 flex flex-col items-center justify-end overflow-x-hidden overflow-y-auto px-4 pr-28 pb-4 md:px-32 md:pt-20 [#game-stage:fullscreen_&]:pt-2">
+                  <div
+                    className="flex min-h-16 items-center justify-center text-center"
+                    aria-live="polite"
+                  >
+                    {focused !== null && (
+                      <p
+                        data-testid="ladder-result"
+                        className="text-h1 text-ink animate-in fade-in-0 zoom-in-95 duration-200"
+                      >
+                        <span
+                          className="underline decoration-[6px] underline-offset-8"
+                          style={{ textDecorationColor: colorOf(focused) }}
+                        >
+                          {round.names[focused]}
+                        </span>
+                        <span className="mx-3 text-ink-soft">→</span>
+                        {resultOf(focused)}
+                      </p>
+                    )}
+                  </div>
+                  <LadderBoard
+                    ladder={round.ladder}
+                    names={round.names}
+                    labels={round.labels}
+                    revealed={revealed}
+                    focus={focus}
+                    started={started}
+                    hideResults={hideResults}
+                    wall={three ? wall : undefined}
+                    onPick={pick}
+                    onTraced={onTraced}
+                  />
+                </div>
+                <div className="absolute right-6 bottom-6 z-10 flex flex-col items-center gap-3">
+                  <Button
+                    variant="outline"
+                    className={ROUND_BTN}
+                    disabled={next === -1 || shuffling}
+                    onClick={() => {
+                      setFocus(null);
+                      start(round.names.map((_, i) => i));
+                    }}
+                  >
+                    同時進行
+                  </Button>
+                  <Button
+                    onClick={() => pick(next)}
+                    disabled={next === -1 || shuffling}
+                    className="mt-2 size-24 rounded-full p-0 text-lg font-bold transition-transform duration-press ease-out active:scale-[0.97]"
+                  >
+                    爬下一位
+                  </Button>
+                </div>
+              </>
+            )
+          }
+        </DrawStage>
+      )}
+    </PageTemplate>
   );
 }

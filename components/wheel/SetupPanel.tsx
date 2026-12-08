@@ -3,12 +3,19 @@
 import { Button } from "@/components/atoms/shadcn/button";
 import { DialogDescription } from "@/components/atoms/shadcn/dialog";
 import { Switch } from "@/components/atoms/shadcn/switch";
+import type { SetupPanelProps } from "@/components/draw/useSetupRound";
 import { StepSetup } from "@/components/organisms/StepSetup";
 import { MAX_ENTRIES, parseEntries, validateEntries } from "@/lib/wheel/game";
 import { useWheelStore } from "@/lib/wheel/store";
 import { ListOrdered, SlidersHorizontal } from "lucide-react";
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: SetupPanelProps) {
   const { text, setText, removeOnPick, setRemoveOnPick, restoreStarter } =
     useWheelStore();
   const entries = parseEntries(text);
@@ -18,8 +25,11 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
     <StepSetup
       title="轉盤設定"
       blocker={error}
-      startLabel="開始"
-      share={{ unit: "wheel", setup: { text, removeOnPick } }}
+      tabs
+      startLabel={startLabel}
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : { unit: "wheel", setup: { text, removeOnPick } }}
       onStart={onStart}
       steps={[
         {
@@ -44,7 +54,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
               <textarea
                 aria-label="名單，一行一個"
                 value={text}
-                rows={12}
+                rows={10}
                 spellCheck={false}
                 placeholder={"小明\n小華\n小美"}
                 onChange={(e) => setText(e.target.value)}

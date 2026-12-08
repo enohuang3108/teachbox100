@@ -87,7 +87,7 @@ pnpm dev            # http://localhost:3000
 | ---- | -------------------------------------------------------------------------- |
 | 框架 | Next.js 15 App Router、React 19、TypeScript 5.9                            |
 | 樣式 | Tailwind CSS 4、shadcn/ui（Radix）、設計 token 集中在 `styles/globals.css` |
-| 動效 | `motion`（Framer Motion）、`canvas-confetti`；大富翁物理用 matter-js       |
+| 動效 | `motion`（Framer Motion）、`canvas-confetti`；3D 用 three.js             |
 | 狀態 | Zustand（僅遊戲單元），規則邏輯抽成純函式                                  |
 | 音效 | Howler.js                                                                  |
 | 離線 | `@serwist/next` service worker                                             |
@@ -115,7 +115,7 @@ scripts/            SEO snapshot、IndexNow、GSC 排名查詢
 - `components/atoms/shadcn/` 的元件被改過，不要用 CLI 直接覆蓋
 - 圖片一律 webp、用 `next/image` 並帶 `blurDataURL`
 - **換圖要換檔名**破 Next 圖片快取，不要砍 `.next`（dev server 跑著的時候砍會白畫面）
-- 只在客戶端能跑的套件（matter-js 等）要用 `next/dynamic` + `ssr: false`，否則 build 會噴不相干的 prerender 錯誤
+- 只在客戶端能跑的套件（three.js 場景等）要用 `next/dynamic` + `ssr: false`，否則 build 會噴不相干的 prerender 錯誤
 - commit message 走 [Conventional Commits](https://www.conventionalcommits.org/)
 
 ## 參與貢獻

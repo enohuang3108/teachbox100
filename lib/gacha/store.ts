@@ -6,7 +6,7 @@ import { STARTER_TEXT } from "./game";
 interface GachaStore {
   text: string;
   sound: boolean;
-  /** 揭曉後把扭蛋放回箱子（可能再被抽到）；關掉就收進抽籤紀錄、不再出現 */
+  /** 揭曉後把扭蛋放回機器（可能再被抽到）；關掉就收進抽籤紀錄、不再出現 */
   putBack: boolean;
   setText: (text: string) => void;
   setSound: (v: boolean) => void;

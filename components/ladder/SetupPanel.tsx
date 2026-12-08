@@ -10,6 +10,7 @@ import {
   TabsTrigger,
 } from "@/components/atoms/shadcn/tabs";
 import { OptionPills } from "@/components/molecules/OptionPills";
+import type { SetupPanelProps } from "@/components/draw/useSetupRound";
 import { StepSetup } from "@/components/organisms/StepSetup";
 import {
   MAX_GROUPS,
@@ -27,7 +28,7 @@ import { Flag, ListOrdered, SlidersHorizontal } from "lucide-react";
 const TEXTAREA =
   "w-full resize-y rounded-2xl border border-border bg-background px-4 py-3 text-base leading-[1.75] text-ink placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({ startLabel, onStart, cancel, note, playing }: SetupPanelProps) {
   const store = useLadderStore();
   const { names, mode, results, groupCount, hideResults } = store;
   const nameList = parseNames(names);
@@ -46,8 +47,11 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
     <StepSetup
       title="爬格子設定"
       blocker={error}
-      startLabel="開始"
-      share={{
+      tabs
+      startLabel={startLabel}
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : {
         unit: "ladder",
         setup: { names, mode, results, groupCount, hideResults },
       }}

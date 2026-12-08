@@ -54,7 +54,7 @@ test("首頁目錄列出全部單元，分類頁列出旗下所有單元", async
   ]);
 
   await page.goto("/draw");
-  expect(await unitHrefs(page, 'main ul a[href^="/draw/"]')).toEqual([
+  expect(await unitHrefs(page, 'main nav a[href^="/draw/"]')).toEqual([
     "/draw/dice",
     "/draw/gacha",
     "/draw/ichiban",

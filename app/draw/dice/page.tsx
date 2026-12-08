@@ -5,8 +5,9 @@ import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { SettingsButton } from "@/components/atoms/SettingsButton";
 import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { Button } from "@/components/atoms/shadcn/button";
-import { Dialog, DialogContent } from "@/components/atoms/shadcn/dialog";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
+import { DrawStage, PLAY_AREA, SETUP_FRAME } from "@/components/draw/DrawStage";
+import { useSetupRound } from "@/components/draw/useSetupRound";
 import { SetupPanel } from "@/components/dice/SetupPanel";
 import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
 import {
@@ -40,19 +41,28 @@ export default function DicePage() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
-  const [entered, setEntered] = useState(false);
-  const [setupOpen, setSetupOpen] = useState(false);
-  useSharedSetup("dice", (setup) => {
-    useDiceStore.setState(setup);
-    setSetupOpen(true);
-  });
-  const { count, mode, faces, sound, setSound } = useDiceStore();
+  const { count: draftCount, mode: draftMode, faces: draftFaces, sound, setSound } = useDiceStore();
 
   const [roll, setRoll] = useState<{ id: number; values: number[] } | null>(
     null,
   );
   const [rolling, setRolling] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
+
+  const { open, show, started, round, resume, panel } = useSetupRound(
+    { count: draftCount, mode: draftMode, faces: draftFaces },
+    useDiceStore.setState,
+    () => {
+      setRoll(null);
+      setRolling(false);
+      setHistory([]);
+    },
+  );
+  const { count, mode, faces } = round;
+  useSharedSetup("dice", (setup) => {
+    useDiceStore.setState(setup);
+    show();
+  });
 
   const label = (values: number[]) =>
     values.map((v) => faceLabel(v, mode, faces));
@@ -76,7 +86,7 @@ export default function DicePage() {
 
   const actions = (
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <SettingsButton onClick={() => setSetupOpen(true)} />
+      <SettingsButton onClick={show} />
       <SoundToggleButton on={sound} onToggle={setSound} />
       <Tip label="全螢幕">
         <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
@@ -88,17 +98,14 @@ export default function DicePage() {
   const shown = roll?.values ?? Array.from({ length: count }, (_, i) => 6 - i);
 
   return (
-    <>
       <PageTemplate
         page={pageInfo}
         actions={actions}
-        landing={{
-          startLabel: "開始使用",
-          onStart: () => setSetupOpen(true),
-          entered,
-        }}
+        setup={{ open: hydrated && open, started, panel: <SetupPanel {...panel} />, onClose: resume }}
       >
-        {hydrated && (
+        {hydrated && !started && <DrawStage view="dice" frame={SETUP_FRAME} />}
+        {started && (
+          <div className={PLAY_AREA}>
           <div className="flex flex-col items-center pr-28 sm:px-28">
             <div
               className="flex min-h-28 flex-col items-center justify-end text-center"
@@ -168,21 +175,8 @@ export default function DicePage() {
               </div>
             </StageFixed>
           </div>
+          </div>
         )}
       </PageTemplate>
-
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <SetupPanel
-            onStart={() => {
-              setRoll(null);
-              setHistory([]);
-              setSetupOpen(false);
-              setEntered(true);
-            }}
-          />
-        </DialogContent>
-      </Dialog>
-    </>
   );
 }

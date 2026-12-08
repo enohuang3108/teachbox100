@@ -4,9 +4,9 @@ import { withoutWebGL } from "./without-webgl";
 
 const units = [
   { path: "/monopoly" },
-  { path: "/draw/wheel", start: "開始使用", names: true },
-  { path: "/draw/gacha", start: "開始使用", names: true },
-  { path: "/draw/ichiban", start: "開始使用" },
+  { path: "/draw/wheel", names: true },
+  { path: "/draw/gacha", names: true },
+  { path: "/draw/ichiban" },
   { path: "/memory", start: "開始使用" },
   { path: "/multiplication", start: "開始使用" },
   { path: "/scoreboard", start: "開始使用" },
@@ -20,12 +20,18 @@ const units = [
 
 for (const unit of units) {
   test(`${unit.path} 的完整分享連結在新瀏覽器打開設定`, async ({ page, browser }) => {
+    test.slow(); // 兩個瀏覽器各自載入一次場景
     // 短連結由 API 測試保護；這裡只驗證完整連結與新瀏覽器的設定載入。
     await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
     // 一進來就畫 3D 的頁，CPU 畫會卡到提示訊息過期才看得到
-    const flat = SETUP_PAGES.includes(unit.path);
+    const flat = SETUP_PAGES.includes(unit.path) || unit.path.startsWith("/draw/");
     if (flat) await withoutWebGL(page);
-    await openSetup(page, unit.path, "start" in unit ? unit.start : undefined);
+    if (SETUP_PAGES.includes(unit.path)) await openSetup(page, unit.path);
+    else {
+      await page.goto(unit.path, { waitUntil: "domcontentloaded" });
+      // 沒有介紹頁的單元，進頁面就是設定卡
+      if ("start" in unit) await page.getByRole("button", { name: unit.start, exact: true }).click();
+    }
     if ("names" in unit) {
       await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華");
     }

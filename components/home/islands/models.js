@@ -219,11 +219,10 @@ export async function monopolyIsland(K, g, rest) {
   };
 }
 
-export function gachaIsland(K, g) {
-  const { m, box, rbox, cyl, base, mesh, slab } = K;
-  base(g, 27, 25, "#b4574e", "#d57f6f", "#7b332f");
-  mesh(slab(17, 15, .3, 3), m("#ece5d3", { top: "#f8f1e0" }), g, 0, 0, 2.4);
-  const Mx = new THREE.Group(); Mx.position.set(0, .3, -1.6); g.add(Mx);
+// 扭蛋機本體、掉出來的那顆與紙籤：首頁與抽籤頁（components/draw/engine.js）共用。r 是扭蛋半徑
+export function gachaMachine(K, g, x, z) {
+  const { m, box, rbox, cyl, mesh } = K;
+  const Mx = new THREE.Group(); Mx.position.set(x, .3, z); g.add(Mx);
   rbox(9.4, 1, 8, .4, "#3b4560", Mx, 0, .5, 0); rbox(8.6, 6.4, 7.2, .7, "#d8432a", Mx, 0, 4, 0); rbox(9.2, .9, 7.8, .4, "#f2b632", Mx, 0, 7.4, 0);
   rbox(6.8, 4.9, .3, .14, "#fff3dc", Mx, 0, 4.1, 3.62);
   const crank = new THREE.Group(); crank.position.set(0, 5.1, 3.9); Mx.add(crank); const cd = cyl(1.12, 1.12, .34, "#f2b632", crank, 0, 0, 0, 32); cd.rotation.x = Math.PI / 2; rbox(1.9, .5, .5, .2, "#02569b", crank, 0, 0, .34);
@@ -234,43 +233,86 @@ export function gachaIsland(K, g) {
   const rim = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.012, 40, 28), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: "varying float f;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);f=1.-abs(dot(n,normalize(-p.xyz)));gl_Position=projectionMatrix*p;}", fragmentShader: "varying float f;void main(){gl_FragColor=vec4(1.,1.,1.,smoothstep(.62,.98,f)*.85);}" })); rim.position.y = CY; rim.renderOrder = 6; Mx.add(rim);
   const shine = new THREE.Mesh(new THREE.TorusGeometry(GR * .8, .2, 8, 24, .8), new THREE.MeshBasicMaterial({ color: "#fff", transparent: true, opacity: .9 })); shine.position.set(0, CY, 0); shine.renderOrder = 7; const shineG = new THREE.Group(); shineG.position.y = CY; shine.position.set(0, 0, GR * .62); shine.rotation.z = 2.1; shineG.add(shine); Mx.add(shineG);
   cyl(3.1, 3.6, .8, "#f2b632", Mx, 0, 7.9, 0, 36); cyl(1.6, 2.3, .8, "#d8432a", Mx, 0, CY + GR - .1, 0, 32); mesh(new THREE.SphereGeometry(.75, 20, 14), m("#f2b632"), Mx, 0, CY + GR + .85, 0);
+  const half = (R0, from) => new THREE.SphereGeometry(R0, 36, 12, 0, 6.2832, from, Math.PI / 2), hemi = half(r, 0), low = half(r, Math.PI / 2);
+  const cols = ["#e2583a", "#f2b632", "#4a86c9", "#57ad7b", "#f09ab4"];
+  // 裝在罩子裡的扭蛋：上下兩半各一組，顏色給 IT
+  const capsules = (N) => { const tint = K.C.mat("#ffffff", { top: "#ffffff", right: "#cfc9dc", tint: 1 }), IT = K.C.inst(hemi, tint, N, Mx, true), IB = K.C.inst(low, tint, N, Mx, true); IT.frustumCulled = IB.frustumCulled = false; for (let i = 0; i < N; i++) IB.setColorAt(i, new THREE.Color("#fffaf0")); return { IT, IB }; };
+  // 掉出來的那一顆
+  const one = new THREE.Group(); Mx.add(one); one.visible = false; const lid = new THREE.Group(); lid.position.z = -r; one.add(lid); const lidMats = cols.map((c) => K.C.mat(c)), lidM = mesh(hemi, lidMats[0], lid, 0, 0, r); mesh(low, K.C.mat("#fffaf0", { right: "#ddd5e6" }), one);
+  // 殼有厚度：往內縮的內壁（只畫背面）加切口那圈
+  const inside = (c) => new THREE.MeshBasicMaterial({ color: c, side: THREE.BackSide }), lipGeo = new THREE.RingGeometry(r * .9, r, 48).rotateX(-Math.PI / 2);
+  const lidIn = cols.map((c) => inside(new THREE.Color(c).multiplyScalar(.62))), lidLip = cols.map((c) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).lerp(new THREE.Color("#fff"), .25), side: THREE.DoubleSide }));
+  const lidInM = mesh(half(r * .9, 0), lidIn[0], lid, 0, 0, r), lidLipM = mesh(lipGeo, lidLip[0], lid, 0, 0, r), parts = [lidInM, lidLipM, mesh(half(r * .9, Math.PI / 2), inside("#cfc5d8"), one), mesh(lipGeo, new THREE.MeshBasicMaterial({ color: "#ffffff" }), one)];
+  parts.forEach((o) => { o.castShadow = o.receiveShadow = false; });
+  const pg = new THREE.PlaneGeometry(1, 1, 1, 40), tex = canvasTex(1024, 640, (c) => c.scale(2, 2)), paper = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })); paper.castShadow = true; Mx.add(paper); paper.visible = false; const PW = 6.4, PH = 4;
+  // 字多就折成兩三行，挑字最大的排法
+  const write = (txt, { max = 180, family = FONT } = {}) => {
+    const c = tex.image.getContext("2d"), ch = [...txt]; c.fillStyle = "#fffdf4"; c.fillRect(0, 0, 512, 320); c.strokeStyle = "#cb2108"; c.lineWidth = 10; c.strokeRect(22, 22, 468, 276); c.fillStyle = "#020d15"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = `900 100px ${family}`;
+    const fits = [1, 2, 3].map((n) => { const per = Math.ceil(ch.length / n), rows = Array.from({ length: Math.ceil(ch.length / per) }, (_, i) => ch.slice(i * per, (i + 1) * per).join("")); return { rows, size: Math.min(max, 240 / rows.length / 1.1, 43000 / Math.max(...rows.map((r) => c.measureText(r).width), 1)) }; });
+    const { rows, size } = fits.reduce((a, b) => (b.size > a.size * 1.05 ? b : a));
+    c.font = `900 ${size}px ${family}`; rows.forEach((r, i) => c.fillText(r, 256, 168 + (i - (rows.length - 1) / 2) * size * 1.1)); tex.needsUpdate = true;
+  };
+  // 紙捲：還沒攤開的部分繞成一卷
+  const unroll = (k) => { const a = pg.attributes.position; for (let i = 0; i < a.count; i++) { const col = i % 2, s = Math.floor(i / 2) / 40 * PH, flat = k * PH; let y = -s, z = 0; if (s > flat) { const R0 = .32, th = (s - flat) / R0; y = -flat - Math.sin(th) * R0; z = R0 - Math.cos(th) * R0 + th * .004; } a.setXYZ(i, (col - .5) * PW, y + PH * k / 2, z); } a.needsUpdate = true; pg.computeBoundingSphere(); };
+  const END = v(0, r - .02, 9.4);
+  // 抽一顆的動作，s 是秒：0 轉旋鈕、0.8 掉出來、1.7 停住、1.9 掀蓋、2.1 紙籤跳出來攤開、3 攤平；gone 是收掉的進度。cam 是世界座標的鏡頭位置
+  const tmp = v(0, 0, 0);
+  const pose = (s, gone, cam) => {
+    crank.rotation.z = -smooth(s / .9) * Math.PI * 2;
+    const out = clamp((s - .8) / .9); one.visible = s > .8; const z = mix(3.3, END.z, 1 - (1 - out) ** 2); one.position.set(0, out < .18 ? 2.5 : mix(2.5, END.y, bounce((out - .18) / .5)), z); const open = smooth((s - 1.9) / .35);
+    one.rotation.x = out < 1 ? -(1 - (1 - out) ** 2) * 0 + (1 - out) ** 2 * -7 : 0; lid.rotation.x = -open * 1.9;
+    const rise = outBack((s - 2.1) / .5), flat = smooth((s - 2.5) / .5); paper.visible = s > 2.1 && gone < 1; unroll(.04 + flat * .96); paper.position.set(0, mix(END.y, 5.2, rise), END.z + .2); paper.scale.setScalar((.5 + .5 * clamp((s - 2.1) / .4)) * (1 - gone)); one.scale.setScalar(1 - gone || .001);
+    Mx.worldToLocal(tmp.copy(cam)); paper.rotation.set(0, Math.atan2(tmp.x, tmp.z - END.z), 0); paper.rotateX(-.3);
+  };
+  const hide = () => { one.visible = paper.visible = false; crank.rotation.z = 0; };
+  // 玻璃反光永遠在鏡頭的左上方
+  const shineAt = (cam) => { g.worldToLocal(tmp.copy(cam)); shineG.rotation.y = Math.atan2(tmp.x - x, tmp.z - z) - .75; shineG.rotation.x = -.15; };
+  return { root: Mx, moving: [crank, one, paper, shineG], crank, CY, GR, r, cols, capsules, write, pose, hide, shineAt, wobble: (a) => { one.rotation.z = a; }, setLid: (i) => { lidM.material = lidMats[i]; lidInM.material = lidIn[i]; lidLipM.material = lidLip[i]; } };
+}
+
+// 轉盤的架子：盤面（半徑 2.7、厚 0.36，面向 +z）由呼叫端放進 wheel
+export function wheelStand(K, g) {
+  const { m, box, rbox, cyl, mesh } = K;
+  const Wz = new THREE.Group(); g.add(Wz); rbox(3.4, .5, 2, .2, "#3b4560", Wz, 0, .25, 0); box(.5, 4.6, .5, "#3b4560", Wz, 0, 2.4, -.3); const wheel = new THREE.Group(); wheel.position.set(0, 4.9, .1); Wz.add(wheel);
+  const hub = cyl(.5, .5, .6, "#3b4560", wheel, 0, 0, .1, 40); hub.rotation.x = Math.PI / 2; const tip = mesh(new THREE.ConeGeometry(.42, .9, 3), m("#22203a"), Wz, 0, 7.8, .35); tip.rotation.x = Math.PI;
+  return { root: Wz, wheel, tip };
+}
+
+export function benchAt(K, g, x, z, turn) {
+  const { box } = K;
+  const bench = new THREE.Group(); bench.position.set(x, .1, z); bench.rotation.y = turn; g.add(bench); for (const z of [-.4, 0, .4]) box(3.2, .16, .32, "#b98255", bench, 0, 1, z); for (const y of [1.5, 1.95]) box(3.2, .32, .14, "#b98255", bench, 0, y, -.7); for (const x of [-1.2, 1.2]) box(.2, 1, 1.1, "#3b4560", bench, x, .5, -.05);
+}
+
+export function gachaIsland(K, g) {
+  const { m, base, mesh, slab } = K;
+  base(g, 27, 25, "#b4574e", "#d57f6f", "#7b332f");
+  mesh(slab(17, 15, .3, 3), m("#ece5d3", { top: "#f8f1e0" }), g, 0, 0, 2.4);
+  const M = gachaMachine(K, g, 0, -1.6), { CY, GR, r, cols } = M;
   const N = 30, pos = Array.from({ length: N }, (_, i) => v(rnd() * 5 - 2.5, CY - 3 + i * .2, rnd() * 5 - 2.5)); const inR = GR - r - .12;
   for (let it = 0; it < 700; it++) { for (const a of pos) a.y -= .02; for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const d = pos[j].clone().sub(pos[i]), l = d.length() || 1; if (l < r * 2) { d.multiplyScalar((r * 2 - l) / l / 2); pos[i].sub(d); pos[j].add(d); } } for (const a of pos) { const d = a.clone().sub(v(0, CY, 0)); if (d.length() > inR) a.copy(d.setLength(inR)).add(v(0, CY, 0)); a.y = Math.max(a.y, CY - 3.2); } }
   pos.sort((a, b) => a.y - b.y);
-  const tint = K.C.mat("#ffffff", { top: "#ffffff", right: "#cfc9dc", tint: 1 }), hemi = new THREE.SphereGeometry(r, 22, 10, 0, 6.2832, 0, Math.PI / 2), low = new THREE.SphereGeometry(r, 22, 10, 0, 6.2832, Math.PI / 2, Math.PI / 2);
-  const cols = ["#e2583a", "#f2b632", "#4a86c9", "#57ad7b", "#f09ab4"], IT = K.C.inst(hemi, tint, N, Mx, true), IB = K.C.inst(low, tint, N, Mx, true); IT.frustumCulled = IB.frustumCulled = false;
-  const caps = pos.map((p, i) => { IT.setColorAt(i, new THREE.Color(cols[i % 5])); IB.setColorAt(i, new THREE.Color("#fffaf0")); return { p, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6)), k: 0 }; });
-  // 掉出來的那一顆
-  const one = new THREE.Group(); Mx.add(one); one.visible = false; const lid = new THREE.Group(); lid.position.z = -r; one.add(lid); const lidMats = cols.map((c) => K.C.mat(c)); const lidM = mesh(hemi, lidMats[0], lid, 0, 0, r); lidMats.forEach((x) => (x.side = THREE.DoubleSide)); const bot = K.C.mat("#fff6e3"); bot.side = THREE.DoubleSide; mesh(low, bot, one);
-  const pg = new THREE.PlaneGeometry(1, 1, 1, 40), tex = canvasTex(512, 320, () => {}), paper = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })); paper.castShadow = true; Mx.add(paper); paper.visible = false; const PW = 6.4, PH = 4;
-  const write = (txt) => { const c = tex.image.getContext("2d"); c.fillStyle = "#fffdf4"; c.fillRect(0, 0, 512, 320); c.strokeStyle = "#cb2108"; c.lineWidth = 10; c.strokeRect(22, 22, 468, 276); c.fillStyle = "#020d15"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `900 ${txt.length > 3 ? 150 : 180}px ${FONT}`; c.fillText(txt, 256, 172); tex.needsUpdate = true; };
-  // 紙捲：還沒攤開的部分繞成一卷
-  const unroll = (k) => { const a = pg.attributes.position; for (let i = 0; i < a.count; i++) { const col = i % 2, s = Math.floor(i / 2) / 40 * PH, flat = k * PH; let y = -s, z = 0; if (s > flat) { const R0 = .32, th = (s - flat) / R0; y = -flat - Math.sin(th) * R0; z = R0 - Math.cos(th) * R0 + th * .004; } a.setXYZ(i, (col - .5) * PW, y + PH * k / 2, z); } a.needsUpdate = true; pg.computeBoundingSphere(); };
+  const { IT, IB } = M.capsules(N);
+  const caps = pos.map((p, i) => { IT.setColorAt(i, new THREE.Color(cols[i % 5])); return { p, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6)), k: 0 }; });
   // 旁邊的小轉盤
-  const Wz = new THREE.Group(); Wz.position.set(9, .1, -1.6); Wz.rotation.y = -.35; g.add(Wz); rbox(3.4, .5, 2, .2, "#3b4560", Wz, 0, .25, 0); box(.5, 4.6, .5, "#3b4560", Wz, 0, 2.4, -.3); const wheel = new THREE.Group(); wheel.position.set(0, 4.9, .1); Wz.add(wheel);
-  for (let i = 0; i < 8; i++) mesh(new THREE.CylinderGeometry(2.7, 2.7, .36, 8, 1, false, i / 8 * Math.PI * 2, Math.PI / 4).rotateX(Math.PI / 2), m(["#f2b632", "#e2583a", "#fff3dc", "#4a86c9"][i % 4], { right: ["#f2b632", "#e2583a", "#fff3dc", "#4a86c9"][i % 4] }), wheel); const hub = cyl(.5, .5, .6, "#3b4560", wheel, 0, 0, .1); hub.rotation.x = Math.PI / 2; const tip = mesh(new THREE.ConeGeometry(.42, .9, 3), m("#22203a"), Wz, 0, 7.8, .35); tip.rotation.x = Math.PI;
+  const { root: Wz, wheel } = wheelStand(K, g); Wz.position.set(9, .1, -1.6); Wz.rotation.y = -.35;
+  for (let i = 0; i < 8; i++) mesh(new THREE.CylinderGeometry(2.7, 2.7, .36, 8, 1, false, i / 8 * Math.PI * 2, Math.PI / 4).rotateX(Math.PI / 2), m(["#f2b632", "#e2583a", "#fff3dc", "#4a86c9"][i % 4], { right: ["#f2b632", "#e2583a", "#fff3dc", "#4a86c9"][i % 4] }), wheel);
   for (const [x, z, s] of [[-10.4, -7.5, 1.3], [-8, -9.3, 1], [-11, -2.5, .95], [10.6, -8.2, 1.2], [7.4, -9.6, .95], [11, 5.5, .9], [-10.8, 8.6, .9]]) K.round(g, x, z, s); for (const [x, z, s] of [[-9.4, 4.6, .9], [10.8, 9, .8], [2, -10.4, .8]]) K.rock(g, x, z, s);
-  // 長椅
-  const bench = new THREE.Group(); bench.position.set(-9.2, .1, .6); bench.rotation.y = .5; g.add(bench); for (const z of [-.4, 0, .4]) box(3.2, .16, .32, "#b98255", bench, 0, 1, z); for (const y of [1.5, 1.95]) box(3.2, .32, .14, "#b98255", bench, 0, y, -.7); for (const x of [-1.2, 1.2]) box(.2, 1, 1.1, "#3b4560", bench, x, .5, -.05);
-  K.bake(g, [crank, one, paper, wheel, shineG]); K.bake(wheel, []);
+  benchAt(K, g, -9.2, .6, .5);
+  K.bake(g, [...M.moving, wheel]); K.bake(wheel, []);
   let draw = null, spin = 0, ci = 0, shake = 0; const mm = new THREE.Matrix4(), one3 = v(1, 1, 1), dq = new THREE.Quaternion(), tmp = v(0, 0, 0);
-  const END = v(0, r - .02, 9.4);
   return {
-    play: () => { if (draw) return; draw = { t: 0 }; const n = 1 + Math.floor(Math.random() * 30); write(`${n} 號`); lidM.material = lidMats[ci++ % 5]; spin = 13; },
+    play: () => { if (draw) return; draw = { t: 0 }; const n = 1 + Math.floor(Math.random() * 30); M.write(`${n} 號`, { max: n > 9 ? 150 : 180 }); M.setLid(ci++ % 5); spin = 13; },
     tick: (t, dt, p, cam) => {
       const down = v(0, 0, 0);
       if (draw) {
-        draw.t += dt; const s = draw.t; crank.rotation.z = -smooth(s / .9) * Math.PI * 2; shake = s < 1 ? Math.sin(s * Math.PI) : 0;
-        const out = clamp((s - .8) / .9); one.visible = s > .8; const z = mix(3.3, END.z, 1 - (1 - out) ** 2); one.position.set(0, out < .18 ? 2.5 : mix(2.5, END.y, bounce((out - .18) / .5)), z); const open = smooth((s - 1.9) / .35);
-        one.rotation.x = out < 1 ? -(1 - (1 - out) ** 2) * 0 + (1 - out) ** 2 * -7 : 0; lid.rotation.x = -open * 1.9;
-        const rise = outBack((s - 2.1) / .5), flat = smooth((s - 2.5) / .5), gone = smooth((s - 6.2) / .4); paper.visible = s > 2.1 && gone < 1; unroll(.04 + flat * .96); paper.position.set(0, mix(END.y, 5.2, rise), END.z + .2); paper.scale.setScalar((.5 + .5 * clamp((s - 2.1) / .4)) * (1 - gone)); one.scale.setScalar(1 - gone || .001);
-        g.worldToLocal(tmp.copy(cam)); paper.rotation.set(0, Math.atan2(tmp.x, tmp.z - END.z), 0); paper.rotateX(-.3);
-        if (s > 6.7) { draw = null; one.visible = paper.visible = false; crank.rotation.z = 0; }
+        draw.t += dt; const s = draw.t; shake = s < 1 ? Math.sin(s * Math.PI) : 0; M.pose(s, smooth((s - 6.2) / .4), cam);
+        if (s > 6.7) { draw = null; M.hide(); }
       }
       caps.forEach((c, i) => { const want = clamp(p * 26 + 9 - i); c.k += (want - c.k) * (1 - Math.exp(-dt * 5)); const k = c.k, drop = (1 - bounce(k)) * 13; tmp.copy(c.p); if (shake > 0) tmp.add(down.set(Math.sin(t * 31 + i * 2) * .14, Math.abs(Math.sin(t * 24 + i)) * .5, Math.cos(t * 27 + i * 3) * .14).multiplyScalar(shake)); tmp.y += drop; dq.setFromEuler(new THREE.Euler((1 - k) * 4, 0, (1 - k) * 3)).multiply(c.q); mm.compose(tmp, dq, k < .03 ? down.set(0, 0, 0) : one3); IT.setMatrixAt(i, mm); IB.setMatrixAt(i, mm); });
       IT.instanceMatrix.needsUpdate = IB.instanceMatrix.needsUpdate = true;
       spin *= Math.exp(-dt * .9); wheel.rotation.z -= (spin + .12) * dt;
-      shineG.rotation.y = Math.atan2(cam.x - g.position.x, cam.z - g.position.z) - .75; shineG.rotation.x = -.15;
+      M.shineAt(cam);
     },
   };
 }
