@@ -12,7 +12,8 @@ description: TeachBox100 單元頁的組裝規則 —— 註冊點順序、頁�
 順序固定，每一步都有東西依賴前一步：
 
 1. **`app/pages.config.ts`** 的 `pagesConfig` 加 key：`path` / `imageSrc` / `blurDataURL` / `title` / `description` / `intro` / `guide?`。屬於某個分類就再加進 `hubs[x].children`。
-   這是所有東西的源頭 —— 首頁卡牆、sitemap、llms.txt、OG 圖全部讀它。
+   這是所有東西的源頭 —— 首頁目錄卡片的文字與圖、sitemap、llms.txt、OG 圖全部讀它。
+   再到 **`app/home.config.ts`** 把 key 放進首頁三個分類之一、挑一個卡片底色；漏了 `lib/home-config.test.ts` 會紅。
 2. **`lib/seo-content.ts`** 的 `pageSeo[key]`：`title` / `teaches` / `description` / `faq`（＋ `curriculum?` / `steps?`）。
    漏了 `buildMetadata` 直接 throw，而且 `app/llms.txt/route.ts` 對每個 key 無條件取 `seo.faq`，整條 route 500。
 3. **`app/<route>/layout.tsx`**：`export const metadata = buildMetadata("<key>")`。
@@ -235,4 +236,4 @@ payload 放 `#` 不放 query：不送到伺服器、沒有長度上限。壓縮�
 
 `pnpm test`、`pnpm lint`、`pnpm lint:tokens` 都乾淨。
 
-動到按鈕文案、可及名稱或首頁卡牆時跑 `pnpm test:e2e` —— e2e 一律用中文可及名稱選取元素，文案改了就會紅。它跑在 port 3100 且 `reuseExistingServer: false`，開發用的 dev server 要先停掉。
+動到按鈕文案、可及名稱或首頁目錄時跑 `pnpm test:e2e` —— e2e 一律用中文可及名稱選取元素，文案改了就會紅。它跑在 port 3100 且 `reuseExistingServer: false`，開發用的 dev server 要先停掉。

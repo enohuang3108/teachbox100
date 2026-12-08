@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { withoutWebGL } from "./without-webgl";
 
 test("分享預覽保留大小寫、處理失效與服務錯誤，修改代碼後不採用舊回應", async ({ page }) => {
+  await withoutWebGL(page); // 首頁的 3D 在 headless 用 CPU 畫，會拖慢對話框
   let releaseOld!: () => void;
   const oldResponse = new Promise<void>((resolve) => { releaseOld = resolve; });
   const requested: string[] = [];

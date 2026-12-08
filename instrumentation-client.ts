@@ -2,6 +2,7 @@
 // The added config here will be used whenever a users loads a page in their browser.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
+import { pageSettled } from "@/lib/page-settled";
 import * as Sentry from "@sentry/nextjs";
 
 Sentry.init({
@@ -24,9 +25,6 @@ Sentry.init({
     "The object can not be found here.",
   ],
 
-  // Add optional integrations for additional features
-  integrations: [Sentry.replayIntegration()],
-
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
   tracesSampleRate: 1,
 
@@ -45,5 +43,12 @@ Sentry.init({
     // httpBodies: [],
   },
 });
+
+// 畫面錄製約 40 KB，等頁面到齊才載；錯誤回報從一開始就有。載不到就只是沒有錄影
+if (process.env.NODE_ENV === "production")
+  pageSettled
+    .then(() => import("@/lib/sentry-replay"))
+    .then(({ replayIntegration }) => Sentry.addIntegration(replayIntegration()))
+    .catch(() => {});
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

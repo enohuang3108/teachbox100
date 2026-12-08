@@ -6,6 +6,7 @@ import { OpenShareLinkButton } from "@/components/molecules/OpenShareLinkButton"
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 // 教材頁與分類頁的 logo 已經在 PageTitleBar 裡，不再放一份。
 // 學生的搶答頁也不要：那支手機只有一顆按鈕的任務，logo 與意見回饋都是干擾。
@@ -24,17 +25,57 @@ const SOFT_PILL =
 const Logo = ({ size }: { size: number }) => (
   <Link href="/" passHref prefetch={true} aria-label="回到首頁">
     <Image
-      src="/icons/logo-transparent.webp"
+      src="/icons/logo-192.webp"
       alt="TeachBox100"
       width={size}
       height={size}
       className="site-logo cursor-pointer"
+      priority
     />
   </Link>
 );
 
+/** 首頁：整列浮在場景上，不佔位。「找教具」跳到最下面的目錄，到了目錄就收起這一顆 */
+const HomeChrome = () => {
+  const [atCatalog, setAtCatalog] = useState(false);
+  useEffect(() => {
+    const catalog = document.getElementById("games");
+    if (!catalog) return;
+    // 目錄頂端碰到這一列就算到了
+    const observer = new IntersectionObserver(
+      ([entry]) =>
+        setAtCatalog(entry.isIntersecting || entry.boundingClientRect.top < 0),
+      { rootMargin: "0px 0px -90% 0px" },
+    );
+    observer.observe(catalog);
+    return () => observer.disconnect();
+  }, []);
+
+  const pill = "px-3 py-2 text-[13px] md:px-4 md:py-2.5 md:text-sm";
+  return (
+    // 到了目錄要有底色，不然 logo 與按鈕會壓到捲過去的分類鈕和卡片
+    <header
+      className={`pointer-events-none fixed inset-x-0 top-0 z-(--z-overlay) flex items-center justify-between px-3 pt-[calc(env(safe-area-inset-top)+0.375rem)] pb-1.5 transition-colors duration-200 md:px-4 md:pt-3 ${atCatalog ? "bg-paper" : ""}`}
+    >
+      <div className="pointer-events-auto [&_img]:size-11 md:[&_img]:size-16">
+        <Logo size={64} />
+      </div>
+      <div className="pointer-events-auto flex items-center gap-1.5 md:gap-2">
+        <OpenShareLinkButton className={`${SOFT_PILL} ${pill}`} label="使用分享連結" />
+        <FeedbackButton className={`${SOFT_PILL} ${pill}`} />
+        {!atCatalog && (
+          <a href="#games" className={`${PILL} ${pill}`}>
+            找教具
+          </a>
+        )}
+      </div>
+    </header>
+  );
+};
+
 export const AppChrome = () => {
   const pathname = usePathname();
+  if (pathname === "/") return <HomeChrome />;
   if (pathname && BARE_PATHS.has(pathname)) return null;
 
   return (

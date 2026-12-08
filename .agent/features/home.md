@@ -1,29 +1,34 @@
 # 首頁
 
-老師從 `/` 出發，兩步之內要能到每一個單元：首頁只露分類（抽籤、認識金錢）與獨立單元，分類頁列出旗下的單元。
-卡片依搜尋流量排序。主視覺的教具箱一開始是關著的，點一下打開、阿黃與教具彈出來，再點一下收回去。
+老師從 `/` 出發：開場四座浮島（城堡戰、鋪軌大作戰、教學大富翁、抽籤），往下捲鏡頭一站一站飛過去，
+最下面是依用途分三個 tab 的教具目錄，24 個單元都在裡面。右上「找教具」直接跳到目錄。
+跑不動 3D 的裝置看靜態圖，頁面結構一樣。
 
 ## Sub-features
 
-- `grid`：首頁 `#games` 的連結剛好是 12 個入口；`/draw` 列 5 個子單元、`/coin` 列 6 個
-- `order`：高流量的單元排在前面（抽籤、噪音計、翻牌配對、認識金錢、讀時鐘、大富翁）
-- `toolbox`：教具箱關著 → 點開 → 再點關上；卡牆最後一格是意見卡
+- `grid`：首頁 `#games` 的連結剛好是 24 個單元加 `/coin`；`/draw` 列 5 個子單元、`/coin` 列 6 個
+- `tabs`：預設課堂工具，點或方向鍵切到全班一起玩、自己練習；進單元再回來停在原本的分類
+- `still`：拿不到 WebGL 時停在靜態圖，四座島點得進單元，沒有特效按鈕
+- `scene`：3D 準備好後換上畫布，特效按鈕、找教具、點卡片進單元，離開首頁會收掉畫布
 
 ## How to get to it (user POV)
 
 - 打開 `https://teachbox100.com/`；每一頁左上角的 logo 都會回到這裡
-- 分類頁：首頁卡片「抽籤」→ `/draw`，「認識金錢」→ `/coin`
+- 分類頁：抽籤島 → `/draw`；目錄「自己練習」最下面的「認識金錢」→ `/coin`
 
 ## Driving it with Playwright
 
 Preconditions: baseline。
 
-- `.agent/verify drive home grid` → 三個頁面的連結清單與預期完全相同；`_home.png` 看得到卡牆
-- `.agent/verify drive home order` → 卡片順序符合流量排序
-- `.agent/verify drive home toolbox` → trace 裡看得到箱子 關→開→關 的三個狀態
+- `.agent/verify drive home grid` → 三個頁面的連結清單與預期完全相同
+- `.agent/verify drive home tabs` → 三個 tab 各自的卡片輪流出現
+- `.agent/verify drive home still` → 畫面上是靜態圖，沒有 `<canvas>`
+- `.agent/verify drive home scene` → trace 裡看得到畫布、目錄，最後到 `/noise`
 
 ## Gotchas
 
 - `grid` 一個案例裡冷編譯三個路由，dev 第一次跑會比較慢（spec 用了 `test.slow()`）
 - 新增單元時，`grid` 的預期清單要跟著改（`e2e/home.spec.ts`），這是故意的合約
-- 教具箱動畫有 `prefers-reduced-motion` 分支，headless 預設不開減少動態效果
+- 狀態看 `.home` 的 `data-scene`：`still` 是靜態圖、`ready` 是 3D；headless 沒有 GPU，跑久了會自己退回 `still`
+- 改了首頁文字、單元標題或標語，要重跑 `uv run scripts/home-assets.py`，否則新字會去抓整片完整字型（`e2e/home.spec.ts` 會紅）
+- 視覺基準線截的是靜態圖（`e2e/without-webgl.ts`）

@@ -97,7 +97,7 @@ pnpm dev            # http://localhost:3000
 ### 目錄結構
 
 ```
-app/                Next.js App Router；pages.config.ts 是首頁的唯一資料來源
+app/                Next.js App Router；pages.config.ts 是單元的唯一資料來源，home.config.ts 排首頁目錄的分類
 components/         atoms / molecules / organisms / templates 分層
 lib/                純邏輯：monopoly 規則、memory、gacha、hooks、helpers
 public/images/      單元封面、硬幣、吉祥物（一律 webp）
@@ -107,8 +107,9 @@ scripts/            SEO snapshot、IndexNow、GSC 排名查詢
 
 ## 開發慣例
 
-- **首頁是 server component。** `app/page.tsx`、`PageDecor`、`ImageCard` 都沒有 `"use client"`。唯一的 client component 是 `ParallaxFallback`（無 markup，只掛 effect）。加東西前先想能不能維持
-- **`app/pages.config.ts` 是首頁的唯一資料來源。** 新增單元 = 加一筆 + 放封面圖，格線與 sitemap 會自己接上
+- **首頁先是一份看得懂的 HTML，3D 後來才加上去。** `HomeStage` 是 server component，四座島先用靜態圖；`HomeScene` 一有程式就抓 `components/home/islands/` 的 three.js 場景，跑不動就維持靜態圖。改了島的模型要重跑 `node scripts/home-stills.mjs`
+- **首頁的速度目標：0.5 秒內首屏完整、1 秒內可以互動。** 首頁用 `scripts/home-assets.py` 產生的小字型與合圖，改了首頁文字、單元標題或標語要重跑（`uv run scripts/home-assets.py`）。統計、畫面錄製、service worker（離線檔案與完整字型約 17 MB）都排在 `lib/page-settled.ts` 後面，等頁面到齊才開始；新增這類背景下載也放那裡。
+- **`app/pages.config.ts` 是單元的唯一資料來源。** 新增單元 = 加一筆 + 放封面圖 + 在 `app/home.config.ts` 選首頁分類，sitemap 會自己接上
 - **大富翁規則是純函式**（`lib/monopoly/rules.ts`），由 Zustand store 呼叫。測邏輯測那裡，不要測 store
 - **設計 token 全在 `styles/globals.css`**，不要在元件裡寫死顏色
 - `components/atoms/shadcn/` 的元件被改過，不要用 CLI 直接覆蓋

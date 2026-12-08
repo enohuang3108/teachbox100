@@ -37,6 +37,11 @@ writeFileSync(
   JSON.stringify({ version: assetsVersion, urls: publicAssets }),
 );
 
+const homeFont = readFileSync(
+  "components/home/generated/open-font.ts",
+  "utf8",
+).match(/"(.+)"/)[1];
+
 const isDev = process.env.NODE_ENV === "development";
 
 // next-pwa（不支援 Next 15）已換成現役維護的 @serwist/next。
@@ -45,14 +50,17 @@ const withSerwist = withSerwistInit({
   swSrc: "app/sw.ts",
   swDest: "public/sw.js",
   disable: isDev,
+  // 裝好就會抓 17 MB 的完整字型，不能跟首頁搶頻寬：什麼時候註冊見 components/atoms/ServiceWorker.tsx
+  register: false,
   // 全站頁面 + 離線 fallback 頁一起 precache。revision 每次 build 換一次，
   // 部署後 service worker 會重抓，不會卡在舊 HTML。
   // 注意：這個參數是「取代」public/ 的預設 glob，不是附加（見 @serwist/next 的 index.mjs）。
   // 這裡只放頁面 HTML —— 素材刻意留在外面，見上面 publicAssets 的說明。
-  additionalPrecacheEntries: pageUrls.map((url) => ({
-    url,
-    revision: randomUUID(),
-  })),
+  additionalPrecacheEntries: [
+    ...pageUrls.map((url) => ({ url, revision: randomUUID() })),
+    // 首頁開場的字型在 public/，網址自己帶版本
+    { url: homeFont, revision: null },
+  ],
 });
 
 const nextConfig = {

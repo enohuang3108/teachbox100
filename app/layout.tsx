@@ -4,9 +4,10 @@ import { Background } from "@/components/atoms/Background";
 import { AppChrome } from "@/components/molecules/AppChrome";
 import { BackScrollRestoration } from "@/components/atoms/BackScrollRestoration";
 import { OfflineReadyToast } from "@/components/atoms/OfflineReadyToast";
+import { ServiceWorker } from "@/components/atoms/ServiceWorker";
 import { ZhuyinFontController } from "@/components/atoms/ZhuyinFontController";
 import { WarningIcon } from "@/components/atoms/icons/warning";
-import { PostHogProvider } from "@/components/PostHogProvider";
+import { PostHogPageView } from "@/components/PostHogPageView";
 import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
 import { ViewTransitions } from "next-view-transitions";
@@ -107,15 +108,15 @@ export default function RootLayout({
             </div>
           </div>
           <div className="block noscript:hidden">
-            <PostHogProvider>
-              <ZhuyinFontController />
-              <BackScrollRestoration />
-              <AppChrome />
-              <OfflineReadyToast />
-              <Toaster position="bottom-right" />
-              <Background />
-              {children}
-            </PostHogProvider>
+            <PostHogPageView />
+            <ZhuyinFontController />
+            <BackScrollRestoration />
+            <AppChrome />
+            <OfflineReadyToast />
+            <ServiceWorker />
+            <Toaster position="bottom-right" />
+            <Background />
+            {children}
           </div>
         </body>
       </html>

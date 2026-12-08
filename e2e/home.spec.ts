@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { withoutWebGL } from "./without-webgl";
 
 /** 蒐集某一頁卡牆上的單元連結，去重後排序 */
 async function unitHrefs(page: Page, selector: string) {
@@ -13,11 +14,11 @@ async function unitHrefs(page: Page, selector: string) {
 }
 
 /**
- * 這不是逐像素快照，而是全站教材入口的合約：老師從首頁出發，兩步之內到得了每一個單元。
- * 首頁只露分類入口（抽籤、認識金錢），子單元收在分類頁裡，所以合約分兩段驗。
+ * 這不是逐像素快照，而是全站教材入口的合約：首頁的目錄直接列出每一個單元，
+ * 沒選到的分類也在 HTML 裡；分類頁列出旗下單元。
  * 若新增單元卻漏掛，或任何連結變成壞路徑，這個測試會失敗。
  */
-test("首頁列出分類與獨立單元，分類頁列出旗下所有單元", async ({ page }) => {
+test("首頁目錄列出全部單元，分類頁列出旗下所有單元", async ({ page }) => {
   // 一個測試裡冷編譯三個路由；全套平行跑時 dev server 同時在編別的頁，30 秒不夠
   test.slow();
   // 路由是否可編譯由 pnpm build 保護；這裡只驗證公開入口。
@@ -27,7 +28,17 @@ test("首頁列出分類與獨立單元，分類頁列出旗下所有單元", as
   expect(await unitHrefs(page, '#games a[href^="/"]')).toEqual([
     "/clock/current-time",
     "/coin",
-    "/draw",
+    "/coin/buy",
+    "/coin/change",
+    "/coin/equivalent",
+    "/coin/introduction",
+    "/coin/pay",
+    "/coin/value",
+    "/draw/dice",
+    "/draw/gacha",
+    "/draw/ichiban",
+    "/draw/ladder",
+    "/draw/wheel",
     "/memory",
     "/monopoly",
     "/multiplication",
@@ -62,42 +73,89 @@ test("首頁列出分類與獨立單元，分類頁列出旗下所有單元", as
   ]);
 });
 
-test("首頁卡片依搜尋流量排序，高流量的單元在前", async ({ page }) => {
+test("目錄依用途分三類，預設課堂工具，用點的或方向鍵切換", async ({ page }) => {
+  await withoutWebGL(page);
   await page.goto("/");
-  const hrefs = await page
-    .locator('#games a[href^="/"]')
-    .evaluateAll((links) => [
-      ...new Set(links.map((l) => l.getAttribute("href"))),
-    ]);
-  expect(hrefs.slice(0, 6)).toEqual([
-    "/draw",
-    "/noise",
-    "/memory",
-    "/coin",
-    "/clock/current-time",
-    "/monopoly",
-  ]);
+  const games = page.locator("#games");
+  await expect(games.getByRole("tab", { name: "課堂工具" })).toHaveAttribute("aria-selected", "true");
+  await expect(games.getByRole("link", { name: /^抽籤轉盤/ })).toBeVisible();
+  await expect(games.getByRole("link", { name: /^教學大富翁/ })).toBeHidden();
+
+  await games.getByRole("tab", { name: "全班一起玩" }).click();
+  await expect(games.getByRole("link", { name: /^教學大富翁/ })).toBeVisible();
+  await expect(games.getByRole("link", { name: /^抽籤轉盤/ })).toBeHidden();
+
+  await page.keyboard.press("ArrowRight");
+  await expect(games.getByRole("tab", { name: "自己練習" })).toHaveAttribute("aria-selected", "true");
+  await expect(games.getByRole("link", { name: /^認識新臺幣/ })).toBeVisible();
+
+  // 進單元再按上一頁，停在剛才的分類
+  await games.getByRole("link", { name: /^九九乘法/ }).click();
+  await expect(page).toHaveURL(/\/multiplication$/);
+  await page.goBack();
+  await expect(games.getByRole("tab", { name: "自己練習" })).toHaveAttribute("aria-selected", "true");
 });
 
-test("首頁教具箱一開始關著，點一下打開、再點一下關上，卡牆最後是意見卡", async ({
-  page,
-}) => {
+test("首頁的字都在首頁專用的小字型裡，不會去抓完整字型", async ({ browser }) => {
+  // 完整字型約 17 MB，由 service worker 在頁面到齊後才抓；這裡擋掉它，只看首頁自己要的
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  const page = await context.newPage();
+  await withoutWebGL(page);
+  const slices: string[] = [];
+  page.on("request", (request) => {
+    if (/chiron-goround-tc/.test(request.url())) slices.push(request.url());
+  });
   await page.goto("/");
-  const box = page.getByRole("button", { name: "打開教具箱" });
-  const hero = page.locator(".toolbox");
-  await expect(hero).toHaveAttribute("data-state", "closed");
-  await expect(page.getByAltText(/阿黃從打開的教具箱探出頭/)).toBeHidden();
+  for (const name of ["全班一起玩", "自己練習"])
+    await page.getByRole("tab", { name }).click();
+  await page.getByRole("button", { name: "使用分享連結" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  // 紅了就重跑 uv run scripts/home-assets.py
+  expect(slices).toEqual([]);
+  await context.close();
+});
 
-  await box.click();
-  await expect(hero).toHaveAttribute("data-state", "open");
-  await expect(page.getByAltText(/阿黃從打開的教具箱探出頭/)).toBeVisible();
+test("跑不動 3D 時看靜態圖：島可以點進單元，沒有特效按鈕", async ({ page }) => {
+  await withoutWebGL(page);
+  await page.goto("/");
+  const opening = page.locator(".home-open");
+  for (const [name, href] of [
+    ["城堡戰", "/quiz/cannon"],
+    ["鋪軌大作戰", "/rail-rush"],
+    ["教學大富翁", "/monopoly"],
+    ["抽籤", "/draw"],
+  ])
+    await expect(opening.getByRole("link", { name })).toHaveAttribute("href", href);
+  await page.waitForTimeout(2500); // 3D 通常一秒內啟動，等久一點，確定它真的沒有啟動
+  await expect(page.locator(".home")).toHaveAttribute("data-scene", "still");
+  await expect(page.locator(".home-canvas canvas")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "放火隕石" })).toBeHidden();
+});
 
-  await page.getByRole("button", { name: "關上教具箱" }).click();
-  await expect(hero).toHaveAttribute("data-state", "closed");
-  await expect(page.getByAltText(/阿黃從打開的教具箱探出頭/)).toBeHidden();
-  await expect(box).toBeVisible();
+test("3D 準備好後換上畫布；捲到一站出現特效按鈕；「找教具」跳到目錄；離開首頁會收掉", async ({ page }) => {
+  test.slow();
+  // headless 用 CPU 畫，會被當成慢機收掉 3D；固定回報每格 16ms，讓它留著
+  await page.addInitScript(() => {
+    const raf = window.requestAnimationFrame.bind(window);
+    let now = performance.now();
+    window.requestAnimationFrame = (callback) => raf(() => callback((now += 16)));
+  });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(`${error.name}: ${error.message} ${error.stack}`));
+  await page.goto("/");
+  await expect(page.locator('.home[data-scene="ready"] .home-canvas canvas')).toBeVisible({ timeout: 60_000 });
 
-  await expect(page.locator("#games li").last()).toContainText(
-    "還缺哪一件教具？",
-  );
+  await page.locator(".home-stop").nth(1).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + 50));
+  await page.getByRole("button", { name: "開動火車" }).click();
+
+  await page.getByRole("link", { name: "找教具" }).click();
+  await expect(page.locator("#games")).toBeInViewport();
+  // 方塊排成卡片後才看得到字
+  const card = page.locator("#games").getByRole("link", { name: /^噪音計/ });
+  await expect(card).toHaveCSS("opacity", "1", { timeout: 30_000 });
+  await card.click();
+  await expect(page).toHaveURL(/\/noise$/);
+  await expect(page.locator(".home-canvas")).toHaveCount(0);
+  expect(errors).toEqual([]);
 });
