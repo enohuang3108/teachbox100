@@ -11,13 +11,13 @@
 
 ## How to get to it (user POV)
 
-- 首頁「九九乘法」卡 →「開始使用」→ 選段數 →「下一步」→「出幾題」→「開始練習」
+- 首頁目錄切到「自己練習」→「九九乘法練習」卡 → 介紹頁「開始使用」→ 選段數 →「下一步」→「出幾題」→「開始練習」
 
 ## Driving it with Playwright
 
 Preconditions: baseline。`finish` 固定 `Math.random` 讓題目可重現。
 
-- `.factory/verify drive multiplication start` → 看得到題目與 4 個選項按鈕
+- `.factory/verify drive multiplication start` → 「第 1 / 20 題・答對 0」（預設 20 題）與 4 個選項按鈕
 - `.factory/verify drive multiplication finish` → `.cheer-pop` 含 `9/10`、「再練一輪」出現、`complementary「作答紀錄」` 有 10 筆
 - `.factory/verify drive multiplication perfect` → 滿分貼紙與 confetti canvas 出現
 - 截圖：`_multiplication.png`

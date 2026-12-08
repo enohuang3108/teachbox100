@@ -9,7 +9,8 @@ test("計時器開始後可暫停，重設後回到可開始狀態", async ({ pa
 
   // 頂列與右下角各有一顆「重設」，做的事一樣
   await page.getByRole("button", { name: "重設", exact: true }).first().click();
-  await expect(page.getByRole("button", { name: "開始", exact: true })).toBeVisible();
+  // 設定對話框關到一半時裡面也有一顆「開始」，只看舞台上那顆
+  await expect(page.locator("#game-stage").getByRole("button", { name: "開始", exact: true })).toBeVisible();
 });
 
 test("計分板點組別加分，切換分數步長後依新步長累加", async ({ page }) => {

@@ -6,7 +6,7 @@ export const SETUP_PAGES = ["/quiz/cannon", "/rail-rush", "/monopoly"];
 
 /** 進單元並打開設定 */
 export async function openSetup(page: Page, path: string, start: string | RegExp = "開始使用") {
-  const setupPage = SETUP_PAGES.includes(path);
+  const setupPage = SETUP_PAGES.includes(path) || path.startsWith("/draw/");
   // 這些頁一進來就畫 3D，CPU 畫會拖慢整批測試；3D 演出歸實機檢查（docs/testing.md）
   if (setupPage) await withoutWebGL(page);
   await page.goto(path, { waitUntil: "domcontentloaded" });
