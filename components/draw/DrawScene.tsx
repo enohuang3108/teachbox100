@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { revealStage } from "@/components/atoms/StageIsland";
 import type { Insets } from "@/lib/hooks/useInsets";
 import { createDrawEngine } from "./engine";
 import { loadIchibanModel } from "@/lib/ichiban/model";
@@ -24,7 +25,7 @@ function open() {
   if (shared?.lost) drop();
   if (shared) return shared;
   const canvas = document.createElement("canvas");
-  canvas.className = "block size-full animate-in fade-in-0 duration-700";
+  canvas.className = "stage-canvas block size-full";
   const next = { canvas, lost: false, onLost: () => {}, onLand: (_: number) => {}, engine: null as unknown as Engine };
   next.engine = createDrawEngine(canvas, {
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -34,6 +35,7 @@ function open() {
     },
     onLand: (player) => next.onLand(player),
   });
+  revealStage(canvas);
   return (shared = next);
 }
 
@@ -45,10 +47,10 @@ export default function DrawScene({
   dice,
   players,
   ladder,
-  ichiban,
-  peel,
   pull,
   lever,
+  ichiban,
+  peel,
   lifted,
   onTicket,
   onLand,
@@ -65,10 +67,10 @@ export default function DrawScene({
   /** 爬格子沒在玩時擺幾個人 */
   players: number;
   ladder?: LadderView;
-  ichiban: IchibanView;
-  peel?: MotionValue<number>;
   pull?: MotionValue<number>;
   lever?: HTMLElement | null;
+  ichiban: IchibanView;
+  peel?: MotionValue<number>;
   lifted: number | null;
   onTicket?: (index: number) => void;
   onLand?: (player: number) => void;
@@ -145,10 +147,10 @@ export default function DrawScene({
   useEffect(() => engine.current?.setDice(dice), [dice]);
   useEffect(() => engine.current?.setPlayers(players), [players]);
   useEffect(() => engine.current?.setLadder(ladder ?? null), [ladder]);
-  useEffect(() => engine.current?.setIchiban(ichiban), [ichiban]);
-  useEffect(() => engine.current?.liftTicket(lifted), [lifted]);
   useEffect(() => engine.current?.setLever(lever ?? null), [lever]);
   useEffect(() => pull?.on("change", (k) => engine.current?.pullLadder(k)), [pull]);
+  useEffect(() => engine.current?.setIchiban(ichiban), [ichiban]);
+  useEffect(() => engine.current?.liftTicket(lifted), [lifted]);
   useEffect(() => {
     const now = engine.current;
     if (!now || !peel) return;

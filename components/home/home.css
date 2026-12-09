@@ -21,7 +21,7 @@
   z-index: -1;
   height: 100lvh;
   opacity: 0;
-  transition: opacity 0.5s;
+  transition: opacity 0.2s;
 }
 .home-canvas canvas {
   display: block;
@@ -84,7 +84,7 @@
 .home-isle img {
   width: 100%;
   height: 100%;
-  transition: opacity 0.5s;
+  transition: opacity 0.2s;
 }
 .home-label {
   position: absolute;
@@ -156,7 +156,7 @@
   width: min(68%, 112svh);
   margin: 0 -4%;
   height: auto;
-  transition: opacity 0.5s;
+  transition: opacity 0.2s;
 }
 .home-copy {
   width: min(400px, 34vw);

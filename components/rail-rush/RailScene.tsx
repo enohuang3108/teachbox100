@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { revealStage } from "@/components/atoms/StageIsland";
 import type { Insets } from "@/lib/hooks/useInsets";
 import type { Game } from "@/lib/rail-rush/game";
 import { createRailEngine } from "./engine";
@@ -38,6 +39,7 @@ export default function RailScene({
       });
     } catch {
       // 沒有 WebGL 時不畫場景；格子按鈕與勝負照常運作
+      revealStage(element);
       return;
     }
     engine.current = instance;
@@ -57,6 +59,7 @@ export default function RailScene({
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(element);
+    revealStage(element);
     if (play.current) observer.observe(play.current);
     return () => {
       observer.disconnect();
@@ -73,5 +76,5 @@ export default function RailScene({
     drawn.current = game.goal;
   }, [game, stepMs, scene]);
 
-  return <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full animate-in fade-in-0 duration-700" />;
+  return <canvas ref={canvas} aria-hidden className="absolute inset-0 stage-canvas size-full" />;
 }

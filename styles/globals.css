@@ -373,6 +373,31 @@ html[data-zhuyin] .zhuyin-text {
     view-transition-name: site-logo;
   }
 
+  /* 單元頁的 3D 舞台：畫布畫好第一格才淡入，先放著的島同時淡掉（StageIsland） */
+  .stage-canvas {
+    opacity: 0;
+    transition: opacity var(--duration-normal) var(--ease-out);
+  }
+  .stage-canvas[data-drawn] {
+    opacity: 1;
+  }
+  .stage-island {
+    transition:
+      opacity var(--duration-normal) var(--ease-out),
+      visibility var(--duration-normal);
+  }
+  /* 首頁點到的那座島也在點下去時取這個名字（HomeScene），換頁時就從那裡飛過來 */
+  .stage-island img {
+    view-transition-name: unit-island;
+  }
+  .stage-island:has(~ [data-drawn], ~ * [data-drawn]) {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .stage-island:has(~ [data-drawn], ~ * [data-drawn]) img {
+    view-transition-name: none;
+  }
+
   /* 3D Utilities */
   .preserve-3d {
     transform-style: preserve-3d;
@@ -784,8 +809,14 @@ html[data-zhuyin] .zhuyin-text {
 }
 
 /* 關掉動態效果時就別讓 logo 飛，直接跟著頁面換掉 */
+::view-transition-group(unit-island) {
+  animation-duration: var(--duration-normal);
+  animation-timing-function: var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .site-logo {
+  .site-logo,
+  .stage-island img {
     view-transition-name: none;
   }
 }

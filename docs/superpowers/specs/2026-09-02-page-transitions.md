@@ -61,6 +61,10 @@ y=0 path=/ h=1587                   ← 內頁（h=1587）被 Chrome 捲到 0
 目前站上只有 `.site-logo`（`AppChrome` 的 fixed logo ↔ `PageTitleBar` 的 sticky logo）符合。
 背景色塊試過，因為這條理由整個移除了。
 
+例外是 `unit-island`：首頁點到的那座島本來就要飛到單元頁的舞台上。名字在點下去那一刻才給
+（`HomeScene.tsx`），單元頁那張在 3D 畫好後就拿掉（`globals.css` 的 `.stage-island`），
+所以上一頁不會再飛一次。3D 沒畫好第一格、或島還在飛，畫布都不露出來（`StageIsland.tsx` 的 `revealStage`）。
+
 同一時間畫面上不能有兩個同名元素，否則整個轉場被跳過。`display: none` 的不算，
 所以 `AppChrome` 手機／桌機那兩顆 logo 用 `md:hidden` 互斥是安全的。
 

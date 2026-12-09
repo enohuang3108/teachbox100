@@ -5,6 +5,9 @@ export const STAGE_COLORS = ["#f7ecd2", "#dcdff2", "#cdebe3", "#ffe1a0", "#f9cfc
 
 type Spot = { x: number; y: number; w: number };
 
+export const islandStill = (key: string) => `/images/home/islands/${key}.webp`;
+export const ISLAND_SIZES = "(max-aspect-ratio: 4/5) 100vw, 40vw";
+
 /** 靜態圖四周留白：圖寬是島寬的幾倍 */
 export const STILL_MARGIN = 1.3;
 

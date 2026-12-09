@@ -42,7 +42,20 @@ export function HomeScene() {
     if (!root) return;
     const abort = new AbortController();
     const { signal } = abort;
-    let scene: { dispose: () => void } | null = null;
+    let scene: { dispose: () => void; leave: (i: number) => void } | null = null;
+
+    // 點島的名牌進單元：把那座島交給 view transition，飛到單元頁的舞台上（StageIsland 接手）。
+    // 3D 裡的島沒辦法單獨截圖，換成疊在同一個位置的靜態圖。這裡比 Link 的 onClick 早跑
+    const handOver = (e: MouseEvent) => {
+      const isle = (e.target as Element).closest(".home-isle");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!isle || reduced || !("startViewTransition" in document)) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // 另開分頁，首頁不動
+      const img = isle.querySelector("img")!;
+      Object.assign(img.style, { transition: "none", opacity: "1", viewTransitionName: "unit-island" });
+      scene?.leave([...root.querySelectorAll(".home-isle")].indexOf(isle));
+    };
+    root.addEventListener("click", handOver, { signal });
 
     const backToStills = () => {
       root.dataset.scene = "still";

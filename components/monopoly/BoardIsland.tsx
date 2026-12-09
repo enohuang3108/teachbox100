@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { revealStage } from "@/components/atoms/StageIsland";
 import { useInsets } from "@/lib/hooks/useInsets";
 import { BOARD } from "@/lib/monopoly/board";
 import type { Player } from "@/lib/monopoly/types";
@@ -45,7 +46,7 @@ export function BoardIsland({
     if (!element) return;
     // 畫布自己建：收掉 WebGL 的畫布不能再用，React 重掛時要一張新的
     const canvas = document.createElement("canvas");
-    canvas.className = "block size-full animate-in fade-in-0 duration-700";
+    canvas.className = "stage-canvas block size-full";
     try {
       engine.current = createMonopolyIsland(canvas, {
         reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -60,6 +61,7 @@ export function BoardIsland({
       return;
     }
     element.append(canvas);
+    revealStage(canvas);
     fit.current = () => engine.current?.resize(element.clientWidth, element.clientHeight, latest.current.insets);
     const observer = new ResizeObserver(() => fit.current());
     observer.observe(element);

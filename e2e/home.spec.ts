@@ -159,3 +159,33 @@ test("3D 準備好後換上畫布；捲到一站出現特效按鈕；「找教�
   await expect(page.locator(".home-canvas")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("從島的名牌進單元，島會飛到單元頁的舞台；沒有 3D 的城堡戰會讓開，抽籤頁留著", async ({ page, isMobile }) => {
+  test.skip(isMobile, "手機的設定頁沒有舞台");
+  test.slow();
+  await withoutWebGL(page);
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = ((update: ViewTransitionUpdateCallback) => {
+      const transition = start(update);
+      transition.ready.then(() => {
+        const parts = document.getAnimations().map((a) => (a.effect as KeyframeEffect).pseudoElement);
+        Object.assign(window, { flown: parts.filter((name) => name?.includes("(unit-island)")) });
+      });
+      return transition;
+    }) as typeof document.startViewTransition;
+  });
+  for (const [name, url, left] of [
+    ["城堡戰", /\/quiz\/cannon$/, false],
+    ["抽籤", /\/draw$/, true],
+  ] as const) {
+    await page.goto("/");
+    await page.locator(".home-open").getByRole("link", { name }).click();
+    await expect(page).toHaveURL(url);
+    // 舊頁、新頁各有一張，才是同一座島飛過去，不是各自淡入淡出
+    await expect
+      .poll(() => page.evaluate(() => (window as Window & { flown?: string[] }).flown))
+      .toEqual(expect.arrayContaining(["::view-transition-old(unit-island)", "::view-transition-new(unit-island)"]));
+    await expect(page.locator(".stage-island")).toBeVisible({ visible: left });
+  }
+});

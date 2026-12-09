@@ -15,9 +15,10 @@ import { createToon } from "./toon";
  *   durability: number, reducedMotion: boolean, onCollapsed?: (side: number) => void,
  *   islandX?: number, plates?: boolean, meteor?: { height?: number, fall?: number },
  *   soil?: { red?: object, blue?: object }, onFlash?: (strength: number) => void,
- * }} options
+ *   low?: boolean,
+ * }} options low：圓角與樹少切幾面，給看得遠的首頁用
  */
-export function createBattlefield(scene, { durability, reducedMotion, onCollapsed, islandX = 15.5, plates = true, meteor, soil, onFlash }) {
+export function createBattlefield(scene, { durability, reducedMotion, onCollapsed, islandX = 15.5, plates = true, meteor, soil, onFlash, low = false }) {
   const V3 = THREE.Vector3;
 
   const TEAM = {
@@ -53,12 +54,12 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   function roundBox(w, h, d, r, open){
     const key = [w, h, d, r, open].join();
     if (roundBoxes.has(key)) return roundBoxes.get(key);
-    const geo = new THREE.BoxGeometry(w, h, d, 5, 5, 5), pos = geo.attributes.position, nor = geo.attributes.normal;
+    const seg = low ? 3 : 5, geo = new THREE.BoxGeometry(w, h, d, seg, seg, seg), pos = geo.attributes.position, nor = geo.attributes.normal;
     const half = [w/2, h/2, d/2], v = new V3(), n = new V3(), c = new V3();
     for (let i = 0; i < pos.count; i++){
       v.fromBufferAttribute(pos, i); n.fromBufferAttribute(nor, i);
       for (let a = 0; a < 3; a++){
-        const e = half[a], k = Math.min(r, e), x = [-e, -e + k/2, -e + k, e - k, e - k/2, e][Math.round((v.getComponent(a)/e/2 + 0.5)*5)];
+        const e = half[a], k = Math.min(r, e), x = (low ? [-e, -e + k, e - k, e] : [-e, -e + k/2, -e + k, e - k, e - k/2, e])[Math.round((v.getComponent(a)/e/2 + 0.5)*seg)];
         v.setComponent(a, x);
         c.setComponent(a, Math.max(-e + (open[a*2 + 1] === "1" ? k : 0), Math.min(e - (open[a*2] === "1" ? k : 0), x)));
       }
@@ -81,7 +82,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   function soft(geo, r = 0.08, flat = 0){
     const src = geo.attributes.position, key = [r, flat, ...src.array].join();
     if (softened.has(key)) return softened.get(key);
-    const ball = new THREE.IcosahedronGeometry(r, 1).attributes.position;
+    const ball = new THREE.IcosahedronGeometry(r, low ? 0 : 1).attributes.position;
     const mid = (geo.computeBoundingBox(), geo.boundingBox.getCenter(new V3()));
     const corners = new Map(), points = new Map(), v = new V3();
     for (let i = 0; i < src.count; i++){ v.fromBufferAttribute(src, i); corners.set(spot(v), v.clone()); }
@@ -184,11 +185,10 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   function decorate(g, tiers, flip){
     const f = flip ? -1 : 1;
     const trees = [[-10.6,-8.2*f,1.25],[-8.6,-6.6*f,1.0],[-11.0,-5.3*f,0.9],[-11.0,0.5*f,1.1],[-10.9,3.2*f,1.0],[-10.0,7.8*f,1.3],[-7.6,8.7*f,0.95],[-4.2,8.6*f,1.05],[-1.0,8.8,0.9],
-      [9.6,-6.8,1.15],[11.0,-5.0,0.9],[7.4,-8.6,1.0],[3.0,-8.8,0.9],[0.4,-8.6,1.1],[11.2,2.4,0.85],[11.0,9.0,0.8],[6.0,8.8,0.95],[-1.8,-8.4*f,0.85],[-6.0,-8.7*f,1.0]];
-    const can = inst(new THREE.SphereGeometry(0.85, 22, 16), M.canopy, trees.length, g);
+      [9.6,-6.8,1.15],[11.0,-5.0,0.9],[7.4,-8.6,1.0],[3.0,-8.8,0.9],[0.4,-8.6,1.1],[11.2,2.4,0.85],[11.0,9.0,0.8],[6.0,8.8,0.95],[-1.8,-8.4*f,0.85],[-6.0,-8.7*f,1.0]].filter((_, i) => KEEP_TREES.has(i));
+    const can = inst(new THREE.SphereGeometry(0.85, low ? 14 : 22, low ? 10 : 16), M.canopy, trees.length, g);
     const tr = inst(new THREE.CylinderGeometry(0.13, 0.19, 1.0, 10).translate(0, 0.5, 0), M.trunk, trees.length, g);
     trees.forEach(([x, z, s], i) => {
-      if (!KEEP_TREES.has(i)){ m4.compose(new V3(), ONE_Q, new V3(0, 0, 0)); tr.setMatrixAt(i, m4); can.setMatrixAt(i, m4); return; }
       const y = heightAt(tiers, x, z) ?? 0;
       m4.compose(new V3(x, y, z), ONE_Q, new V3(s, s, s)); tr.setMatrixAt(i, m4);
       m4.compose(new V3(x, y + 1.5*s, z), ONE_Q, new V3(s, s*0.92, s)); can.setMatrixAt(i, m4);
@@ -433,9 +433,9 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
 
   // ---------- 粒子池：一般（閃光、碎屑煙）、煙（由深變淺、隨風飄）、火星 ----------
   // ponytail: 粒子池加到 1400 在 Chromium 會掉到 2 fps（原因未查），特效要多就先降發射量
-  const PN = 600, pp = new Float32Array(PN*3), pv = new Float32Array(PN*3), pl = new Float32Array(PN), pm = new Float32Array(PN), ps = new Float32Array(PN), pk = new Uint8Array(PN);
+  const PN = 600, pp = new Float32Array(PN*3), pv = new Float32Array(PN*3), pl = new Float32Array(PN), pm = new Float32Array(PN), ps = new Float32Array(PN), pk = new Uint8Array(PN), pt = new Float32Array(PN*3);
   const puffIM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), M.puff, PN); puffIM.frustumCulled = false;
-  for (let i = 0; i < PN; i++){ puffIM.setMatrixAt(i, ZERO); puffIM.setColorAt(i, new THREE.Color(1,1,1)); }
+  puffIM.setColorAt(0, new THREE.Color(1,1,1)); puffIM.count = 0; // 活著的排在最前面，count 就是顆數，沒冒煙時不用畫
   scene.add(puffIM);
   let pIdx = 0; const tmpC = new THREE.Color(), SMOKE0 = new THREE.Color("#55515f"), SMOKE1 = new THREE.Color("#d6d2e0");
   const WIND = new V3(0.45, 0, 0.18);
@@ -443,12 +443,12 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     const i = pIdx = (pIdx + 1) % PN;
     pp[i*3] = x; pp[i*3+1] = y; pp[i*3+2] = z;
     pv[i*3] = vx + (Math.random()-.5)*jitter; pv[i*3+1] = vy + (Math.random()-.5)*jitter; pv[i*3+2] = vz + (Math.random()-.5)*jitter;
-    pl[i] = pm[i] = life; ps[i] = size; pk[i] = kind; puffIM.setColorAt(i, tmpC.set(color));
+    pl[i] = pm[i] = life; ps[i] = size; pk[i] = kind; tmpC.set(color).toArray(pt, i*3);
   }
   function smoke(p, big = 1){ puff(p.x + (Math.random()-.5)*0.35, p.y, p.z + (Math.random()-.5)*0.35, { size:(0.22 + Math.random()*0.12)*big, life:2.6 + Math.random()*0.8, vy:1.1, jitter:0.25, kind:1 }); }
   const CN = 300, cp = new Float32Array(CN*3), cv = new Float32Array(CN*3), cl = new Float32Array(CN), cr = new Float32Array(CN*3);
   const chipIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.3, 0.24, 0.27), TEAM.red.M.stonePlain, CN); chipIM.frustumCulled = false;
-  for (let i = 0; i < CN; i++) chipIM.setMatrixAt(i, ZERO);
+  chipIM.count = 0;
   scene.add(chipIM);
   let cIdx = 0;
   function chip(p, speed = 6){
@@ -949,16 +949,17 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
         if (f.sAcc > 0.2){ f.sAcc = 0; smoke(tmpS.copy(f.g.position).add(new V3(0, 1.3*f.scale, 0)), 1.6); }
       }
     }
+    let live = 0;
     for (let i = 0; i < PN; i++){
       if (pl[i] <= 0) continue;
       pl[i] -= dt;
-      if (pl[i] <= 0){ puffIM.setMatrixAt(i, ZERO); continue; }
+      if (pl[i] <= 0) continue;
       const k = 1 - pl[i]/pm[i];
       let s;
       if (pk[i] === 1){
         pv[i*3+1] *= 0.99; pp[i*3] += (pv[i*3] + WIND.x*k*2)*dt; pp[i*3+1] += pv[i*3+1]*dt; pp[i*3+2] += (pv[i*3+2] + WIND.z*k*2)*dt;
         s = ps[i] * (0.6 + 2.6*k) * (k > 0.75 ? (1 - k)/0.25 : 1);
-        puffIM.setColorAt(i, tmpC.copy(SMOKE0).lerp(SMOKE1, Math.min(1, k*1.6)));
+        tmpC.copy(SMOKE0).lerp(SMOKE1, Math.min(1, k*1.6)).toArray(pt, i*3);
       } else if (pk[i] === 2){
         for (let a = 0; a < 3; a++) pp[i*3+a] += pv[i*3+a]*dt; pv[i*3] += Math.sin(i + pl[i]*9)*dt*2;
         s = ps[i] * (1 - k);
@@ -966,20 +967,22 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
         pv[i*3+1] *= 0.985; for (let a = 0; a < 3; a++){ pv[i*3+a] *= 0.97; pp[i*3+a] += pv[i*3+a]*dt; }
         s = ps[i] * (0.65 + 0.9*k) * (k > 0.7 ? (1 - k)/0.3 : 1);
       }
-      m4.compose(tmpV.set(pp[i*3], pp[i*3+1], pp[i*3+2]), ONE_Q, tmpS.set(s, s, s)); puffIM.setMatrixAt(i, m4);
+      m4.compose(tmpV.set(pp[i*3], pp[i*3+1], pp[i*3+2]), ONE_Q, tmpS.set(s, s, s)); puffIM.setMatrixAt(live, m4); puffIM.setColorAt(live++, tmpC.fromArray(pt, i*3));
     }
+    puffIM.count = live; live = 0;
     puffIM.instanceMatrix.needsUpdate = true; puffIM.instanceColor.needsUpdate = true;
     for (let i = 0; i < CN; i++){
       if (cl[i] <= 0) continue;
       cl[i] -= dt;
-      if (cl[i] <= 0){ chipIM.setMatrixAt(i, ZERO); continue; }
+      if (cl[i] <= 0) continue;
       cv[i*3+1] -= 18*dt; for (let a = 0; a < 3; a++) cp[i*3+a] += cv[i*3+a]*dt;
       tmpV.set(cp[i*3], cp[i*3+1], cp[i*3+2]);
       const gy = groundAt(tmpV);
       if (gy !== null && tmpV.y < gy + 0.08 && tmpV.y > gy - 0.6){ cp[i*3+1] = gy + 0.08; cv[i*3+1] *= -0.3; cv[i*3] *= 0.5; cv[i*3+2] *= 0.5; }
       const s = Math.min(1, cl[i]/0.3);
-      m4.compose(tmpV, q4.setFromEuler(new THREE.Euler(cr[i*3]*cl[i], cr[i*3+1]*cl[i], cr[i*3+2]*cl[i])), tmpS.set(s, s, s)); chipIM.setMatrixAt(i, m4);
+      m4.compose(tmpV, q4.setFromEuler(new THREE.Euler(cr[i*3]*cl[i], cr[i*3+1]*cl[i], cr[i*3+2]*cl[i])), tmpS.set(s, s, s)); chipIM.setMatrixAt(live++, m4);
     }
+    chipIM.count = live;
     chipIM.instanceMatrix.needsUpdate = true;
     flags.forEach((f, i) => f.rotation.y = Math.sin(time*3 + i) * 0.35);
     stepRunners(dt);

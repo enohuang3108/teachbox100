@@ -104,11 +104,11 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
   // ---------- 四座島。城堡戰的粒子與碎片用世界座標，所以它固定在原點，其他三座繞著它擺 ----------
   const groups = ISLANDS.map(() => { const g = new THREE.Group(); scene.add(g); return g; });
   field = createBattlefield(groups[0], {
-    durability: 3, reducedMotion: reduced, onCollapsed() {}, islandX: 13.6, plates: false, meteor: { height: 36, fall: 1.15 },
+    durability: 3, reducedMotion: reduced, low: true, onCollapsed() {}, islandX: 13.6, plates: false, meteor: { height: 36, fall: 1.15 },
     soil: { red: { soil: "#a84a3a", band: "#c96350", deep: "#83382d" }, blue: { soil: "#4866a8", band: "#5f80c4", deep: "#3a5390" } },
   });
   field.sideRight.set(0.82, 0, -0.57);
-  const K = kit(field);
+  const K = kit(field, { low: true });
   const units = [];
   for (const [i, make] of [castleIsland, railIsland, monopolyIsland, gachaIsland].entries()) {
     await rest();
@@ -135,7 +135,7 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
   }
 
   // ---------- 飄在背景的方塊：位置記在畫面座標，離鏡頭越近捲得越快 ----------
-  const blockMesh = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 4, 0.13), new THREE.MeshLambertMaterial({ color: "#fff" }), BLOCKS);
+  const blockMesh = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, 0.13), new THREE.MeshLambertMaterial({ color: "#fff" }), BLOCKS);
   blockMesh.frustumCulled = false; scene.add(blockMesh);
   let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const blocks = Array.from({ length: BLOCKS }, (_, i) => {
@@ -346,9 +346,10 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
     else if (low && average > TOO_SLOW_MS) onGiveUp();
   }
 
-  let y = window.scrollY, last = performance.now();
-  function draw(now, dt) {
-    const t = now / 1000, T = timeline(y), P = T.pose, stage = T.stage;
+  let y = window.scrollY, last = performance.now(), gone = -1;
+  // 鏡頭與光對準目前捲到的地方
+  function aim(dt) {
+    const T = timeline(y), P = T.pose, stage = T.stage;
     const over = Math.max(0, y + H - catalogTop); // 目錄進來後，島跟著頁面一起往上捲走
     dirOf(P.az, P.el, cam.position).multiplyScalar(P.d).add(P.f);
     const shake = field.rig.shake;
@@ -358,14 +359,19 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
     const from = Math.min(4, Math.floor(stage));
     background.copy(SKY[from]).lerp(SKY[from + 1], from === 4 ? smooth((over / H) * 1.3) : stage - from);
     light(P.f, stage < 1 ? mix(Math.min(150, 60 + P.d * 0.25), 42, smooth(stage)) : 42);
+    return { T, stage, over };
+  }
+  function draw(now, dt) {
+    const t = now / 1000, { T, stage, over } = aim(dt);
     stepCastles(t, dt);
     units.forEach((u, i) => {
       const away = Math.abs(stage - 1 - i);
-      groups[i].visible = stage < 2 || away < 1.01;
+      groups[i].visible = over < H - 2 && (stage < 2 || away < 1.01); // 目錄蓋滿後島已經捲出畫面，連影子都不用算
       // 直式螢幕放不下鄰居，飛近一座島時其他的縮起來
       if (phone && i && stage > 0.2) groups[i].scale.setScalar(Math.max(0.001, stage < 1 ? 1 - smooth((stage - 0.2) / 0.6) : smooth(1.25 - away * 1.5)));
       else groups[i].scale.setScalar(1);
-      if (phone && !i) groups[0].visible = stage < 1.75;
+      if (phone && !i) groups[0].visible &&= stage < 1.75;
+      groups[i].visible &&= i !== gone;
       u.tick(t, dt, reduced ? 1 : T.p[i], cam.position);
     });
     stepText(T); syncCards(); stepBlocks(t, dt, y, T, over);
@@ -381,6 +387,7 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
   }
   // 編譯材質、把模型送進顯示卡都很花時間：畫面還是靜態圖的時候，一座一座先畫過
   layout(); await renderer.compileAsync(scene, cam); signal.throwIfAborted();
+  aim(0.001); // 沒對準的話島都在鏡頭外，等於沒畫，全部會擠到第一格
   for (const g of groups) {
     groups.forEach((o) => { o.visible = o === g; });
     renderer.render(scene, cam);
@@ -392,6 +399,8 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
 
   return {
     dispose,
+    /** 正要進第 i 座島的單元：它換成靜態圖飛過去，這裡不畫 */
+    leave(i) { gone = i; },
     /** 開場那一格裡的單座島，去背，給 scripts/home-stills.mjs 產生靜態圖用 */
     still(i, width, height, zoom) {
       cancelAnimationFrame(raf); y = 0; draw(performance.now(), 0.001);

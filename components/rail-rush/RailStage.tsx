@@ -3,7 +3,9 @@
 import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { Axe } from "lucide-react";
+import { StageIsland } from "@/components/atoms/StageIsland";
 import { Button } from "@/components/atoms/shadcn/button";
+import { STAGE_COLORS } from "@/components/home/stage";
 import { QuestResult } from "@/components/quest/QuestResult";
 import { COLS, MARGIN_X, MARGIN_Y, ROWS, STEP_MS, key, obstacleAt, placeableCells, type Cell } from "@/lib/rail-rush/game";
 import { useInsets } from "@/lib/hooks/useInsets";
@@ -58,6 +60,7 @@ export function RailStage({
         !started && "max-md:hidden",
       )}
     >
+      <StageIsland island="rail" background={STAGE_COLORS[2]} />
       <RailScene game={game} stepMs={STEP_MS} scene={scene} play={map} insets={insets} />
       {/* 設定頁的鏡頭照這一塊取景：扣掉頂列、設定卡與標題 */}
       <div

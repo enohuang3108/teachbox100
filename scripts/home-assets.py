@@ -21,6 +21,7 @@ from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables
+from fontTools.varLib import instancer
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +31,6 @@ FONT = ROOT / "node_modules/@fontsource-variable/chiron-goround-tc"
 # 首頁畫面上的字來自這些檔案。漏列也不會壞，只是那個字要多抓一片完整字型（e2e/home.spec.ts 會擋）
 TEXT_SOURCES = [
     "app/page.tsx",
-    "app/pages.config.ts",
     "app/home.config.ts",
     "components/home/stage.ts",
     "components/home/HomeStage.tsx",
@@ -54,6 +54,13 @@ OPEN_TEXT = (
 def chars(text):
     text = re.sub(r"/\*.*?\*/|(?<!:)//[^\n]*", "", text, flags=re.S)  # 註解不會出現在畫面上
     return {ord(c) for c in text if ord(c) > 126} | set(range(32, 127))
+
+
+def unit_names():
+    """單元說明（intro、guide）很長，但首頁只顯示標題與標語"""
+    found = re.findall(r'\b(?:title|slogan):\s*"(.*?)"', (ROOT / "app/pages.config.ts").read_text())
+    assert len(found) > 40, "pages.config.ts 的寫法變了，抓不到標題與標語"
+    return "".join(found)
 
 
 def unicode_range(css):
@@ -134,6 +141,7 @@ def font(need, out):
     add_halt(base, halt)
     for table in base["cmap"].tables:
         table.cmap = {c: g for c, g in cmap.items() if c <= 0xFFFF or table.format == 12}
+    instancer.instantiateVariableFont(base, {"wght": (400, 900)}, inplace=True)  # 首頁沒有用到比 400 細的字
     base.flavor = "woff2"
     base.save(out)
     print(f"{out.name} {len(cmap)} 字、{out.stat().st_size // 1024} KB；字型裡沒有的字元：{''.join(map(chr, sorted(need)))!r}")
@@ -151,7 +159,7 @@ def face(family, url, codes=None):
 def fonts():
     glyphs = re.search(r'GLYPHS = "(.*?)"', (ROOT / "components/home/islands/scene.js").read_text())[1]
     opening = font(chars((ROOT / "components/home/stage.ts").read_text()) | chars(OPEN_TEXT + glyphs), PUBLIC / "open.woff2")
-    everything = chars("".join((ROOT / f).read_text() for f in TEXT_SOURCES))
+    everything = chars(unit_names()) | chars("".join((ROOT / f).read_text() for f in TEXT_SOURCES))
     # 留一個 A，合併才找得到英數那片當底
     rest = font((everything - opening) | {ord("A")}, OUT / "home-text.woff2") - opening
 

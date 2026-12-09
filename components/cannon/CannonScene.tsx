@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Shot, Side } from "@/lib/cannon/game";
+import { revealStage } from "@/components/atoms/StageIsland";
 import type { Insets } from "@/lib/hooks/useInsets";
 import { createCannonEngine } from "./engine";
 
@@ -53,6 +54,7 @@ export default function CannonScene({
       });
     } catch {
       // 沒有 WebGL 時不畫場景；題目、耐久與結果照常運作
+      revealStage(element);
       return;
     }
     engine.current = instance;
@@ -62,6 +64,7 @@ export default function CannonScene({
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(element);
+    revealStage(element);
     return () => {
       observer.disconnect();
       instance.dispose();
@@ -100,7 +103,7 @@ export default function CannonScene({
   }, [showcase, shots]);
 
   return (
-    <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full animate-in fade-in-0 duration-700" />
+    <canvas ref={canvas} aria-hidden className="absolute inset-0 stage-canvas size-full" />
   );
 }
 

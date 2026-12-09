@@ -4,6 +4,8 @@ import { OPEN_FONT } from "@/components/home/generated/open-font";
 import { HomeScene } from "@/components/home/HomeScene";
 import {
   ISLANDS,
+  ISLAND_SIZES,
+  islandStill,
   STAGE_COLORS,
   STILL_MARGIN,
   TALL_LIMIT,
@@ -14,7 +16,6 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { preload } from "react-dom";
 
-const still = (key: string) => `/images/home/islands/${key}.webp`;
 const vars = (values: Record<`--${string}`, string | number>) =>
   values as CSSProperties;
 
@@ -64,11 +65,11 @@ export function HomeStage({ children }: { children: ReactNode }) {
             })}
           >
             <Image
-              src={still(key)}
+              src={islandStill(key)}
               alt=""
               width={1000}
               height={1000}
-              sizes="(max-aspect-ratio: 4/5) 100vw, 40vw"
+              sizes={ISLAND_SIZES}
               loading="eager"
             />
             <span className="home-label" data-home="label">
@@ -91,7 +92,7 @@ export function HomeStage({ children }: { children: ReactNode }) {
           <div className="home-pin">
             <Image
               className="home-still"
-              src={still(key)}
+              src={islandStill(key)}
               alt=""
               width={1000}
               height={1000}

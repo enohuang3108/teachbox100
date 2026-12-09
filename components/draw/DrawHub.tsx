@@ -1,12 +1,15 @@
 "use client";
 
 import { hubs, pages } from "@/app/pages.config";
+import { StageIsland } from "@/components/atoms/StageIsland";
+import { STAGE_COLORS } from "@/components/home/stage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { DrawStage } from "./DrawStage";
 import type { ToolKey } from "./types";
 
+const FRAME = "inset-x-0 top-52 bottom-8 md:top-20";
 const TAG =
   "bg-card border-ink text-ink border-2 hover:bg-brand-yellow focus-visible:ring-ring rounded-full px-3 py-1.5 text-sm md:px-5 md:py-2.5 md:text-lg font-extrabold whitespace-nowrap transition-colors duration-hover outline-none focus-visible:ring-4";
 
@@ -30,17 +33,14 @@ export function DrawHub() {
     const found = [...nav.current!.querySelectorAll<HTMLElement>("[data-tool]")];
     setTags(Object.fromEntries(found.map((el) => [el.dataset.tool, el])));
   }, []);
-  const [flat, setFlat] = useState(false);
   const enter = (key: ToolKey | null) => key && router.push(pages[key].path);
 
   return (
     <main className="relative h-dvh overflow-hidden">
+      {/* 畫不出 3D 就一直留著這張 */}
+      <StageIsland island="draw" background={STAGE_COLORS[0]} frame={FRAME} />
       {hydrated && (
-        <DrawStage view="island" frame="inset-x-0 top-52 bottom-8 md:top-20" tags={tags} onTap={enter} onFail={() => setFlat(true)} />
-      )}
-      {flat && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src="/images/home/islands/draw.webp" alt="" className="absolute inset-0 m-auto max-h-[60%] max-w-[90%] object-contain" />
+        <DrawStage view="island" frame={FRAME} tags={tags} onTap={enter} />
       )}
       {/* 名牌就是入口：3D 還沒好之前先排在中間，好了跟著模型走 */}
       <nav ref={nav} aria-label="選一種" className="pointer-events-none absolute inset-0">

@@ -8,6 +8,8 @@ import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
 import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { SettingsButton } from "@/components/atoms/SettingsButton";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
+import { StageIsland } from "@/components/atoms/StageIsland";
+import { STAGE_COLORS } from "@/components/home/stage";
 import { ActionConfirm } from "@/components/monopoly/ActionConfirm";
 import { AudioSettings } from "@/components/monopoly/AudioSettings";
 import { GoalChip } from "@/components/monopoly/GoalChip";
@@ -21,6 +23,7 @@ import { startGame } from "@/lib/monopoly/rules";
 import { useMonopolyStore } from "@/lib/monopoly/store";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
+import { cn } from "@/lib/utils";
 
 // three.js 與 howler 只在瀏覽器跑；頁面其他部分照常 SSR，說明與 FAQ 才進得了 HTML
 const MonopolyGame = dynamic(() => import("@/components/monopoly/MonopolyGame"), { ssr: false });
@@ -123,7 +126,11 @@ export default function MonopolyPage() {
   return (
     <>
       <PageTemplate page={pageInfo} actions={actions} setup={{ open, started, panel, onClose: resume }}>
-        {hydrated && <MonopolyGame key={round} preview={preview} onSettings={pause} />}
+        {/* 棋盤的程式還沒到之前也要有高度，島才放得下 */}
+        <div className={cn("relative", !started && "max-md:hidden md:h-svh")}>
+          <StageIsland island="monopoly" background={STAGE_COLORS[3]} />
+          {hydrated && <MonopolyGame key={round} preview={preview} onSettings={pause} />}
+        </div>
       </PageTemplate>
 
       {confirm === "restart" && (

@@ -24,11 +24,12 @@ const FONT = '"TeachBox Home","Chiron GoRound TC Variable",sans-serif';
 // 這幾個深色自動調暗會變全黑，暗面直接給色
 const DARK = { "#3b4560": "#2c3449", "#22203a": "#17152b", "#7b332f": "#5e2623" };
 
-export function kit(C) {
+// low：首頁的島看得遠，圓的東西少切幾面；遊戲與抽籤頁維持高面數
+export function kit(C, { low = false } = {}) {
   const { mesh, mat, slab, mergeGeos } = C;
   const cache = new Map(), m = (c, o) => { const k = c + JSON.stringify(o || ""); if (!cache.has(k)) cache.set(k, mat(c, { right: DARK[c], ...o })); return cache.get(k); };
   const box = (w, h, d, c, p, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), m(c), p, x, y, z);
-  const rbox = (w, h, d, r, c, p, x, y, z) => mesh(new RoundedBoxGeometry(w, h, d, 4, r), m(c), p, x, y, z);
+  const rbox = (w, h, d, r, c, p, x, y, z) => mesh(new RoundedBoxGeometry(w, h, d, low ? 2 : 4, r), m(c), p, x, y, z);
   const cyl = (a, b, h, c, p, x, y, z, seg = 20) => mesh(new THREE.CylinderGeometry(a, b, h, seg), m(c), p, x, y, z);
   const base = (g, w, d, soil, band, deep, grass = "#5fae8c", top = "#7cc6a3") => {
     mesh(slab(w, d, .7, 2.6), m(grass, { top }), g, 0, -.7, 0);
@@ -43,7 +44,7 @@ export function kit(C) {
       mesh(slab(a - .2, b - .2, 2, .8), m(soil), g, x * w, y - 2.4, z * d);
     }
   };
-  const round = (g, x, z, s, y = 0) => { cyl(.14 * s, .2 * s, 1.1 * s, "#9b6fc4", g, x, y + .5 * s, z, 8); mesh(new THREE.SphereGeometry(.9 * s, 20, 14), m("#8e9ee0", { top: "#b2bff2" }), g, x, y + 1.6 * s, z); };
+  const round = (g, x, z, s, y = 0) => { cyl(.14 * s, .2 * s, 1.1 * s, "#9b6fc4", g, x, y + .5 * s, z, 8); mesh(new THREE.SphereGeometry(.9 * s, low ? 14 : 20, low ? 10 : 14), m("#8e9ee0", { top: "#b2bff2" }), g, x, y + 1.6 * s, z); };
   const pine = (g, x, z, s, y = 0) => {
     const t = new THREE.Group(); t.position.set(x, y, z); t.scale.setScalar(s); g.add(t);
     cyl(.16, .2, .8, "#9b6f4c", t, 0, .4, 0, 7);
@@ -68,7 +69,7 @@ export function kit(C) {
       for (const o of list) { if (o.children.length) { o.geometry = new THREE.BufferGeometry(); } else o.removeFromParent(); }
     }
   };
-  return { bake, m, box, rbox, cyl, base, round, pine, rock, mesh, slab, mergeGeos, C };
+  return { low, bake, m, box, rbox, cyl, base, round, pine, rock, mesh, slab, mergeGeos, C };
 }
 
 // 紅藍兩座城堡放在同一座島上：中間一條河、一座橋
@@ -161,7 +162,7 @@ export async function monopolyIsland(K, g, rest) {
   const sheet = await img(atlas.src);
   const stamp = (c, key, x, y, size) => { const i = ATLAS.findIndex((f) => f.startsWith(/^\d/.test(key) ? `landmark-${key}-` : key)); c.drawImage(sheet, (i % ATLAS_COLS) * ATLAS_CELL, Math.floor(i / ATLAS_COLS) * ATLAS_CELL, ATLAS_CELL, ATLAS_CELL, x, y, size, size); };
   const backs = ["#cb2108", "#02569b", "#f8b003", "#2c7a4b"];
-  const tileGeo = new RoundedBoxGeometry(3.24, .4, 3.24, 3, .14), face = new THREE.PlaneGeometry(3.06, 3.06).rotateX(-Math.PI / 2);
+  const tileGeo = new RoundedBoxGeometry(3.24, .4, 3.24, 2, .14), face = new THREE.PlaneGeometry(3.06, 3.06).rotateX(-Math.PI / 2);
   const tiles = cells.map(([x, z], i) => {
     const o = new THREE.Group(); o.position.set(x, .75, z); g.add(o); const [name, key] = names[i], hot = key === "chance" ? "#02569b" : key === "fate" ? "#cb2108" : null;
     const turn = [0, -Math.PI / 2, Math.PI, Math.PI / 2][Math.floor(i / (n - 1))]; o.rotation.order = "YXZ"; o.rotation.y = 0;
@@ -233,10 +234,10 @@ export function gachaMachine(K, g, x, z) {
   const rim = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.012, 40, 28), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: "varying float f;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);f=1.-abs(dot(n,normalize(-p.xyz)));gl_Position=projectionMatrix*p;}", fragmentShader: "varying float f;void main(){gl_FragColor=vec4(1.,1.,1.,smoothstep(.62,.98,f)*.85);}" })); rim.position.y = CY; rim.renderOrder = 6; Mx.add(rim);
   const shine = new THREE.Mesh(new THREE.TorusGeometry(GR * .8, .2, 8, 24, .8), new THREE.MeshBasicMaterial({ color: "#fff", transparent: true, opacity: .9 })); shine.position.set(0, CY, 0); shine.renderOrder = 7; const shineG = new THREE.Group(); shineG.position.y = CY; shine.position.set(0, 0, GR * .62); shine.rotation.z = 2.1; shineG.add(shine); Mx.add(shineG);
   cyl(3.1, 3.6, .8, "#f2b632", Mx, 0, 7.9, 0, 36); cyl(1.6, 2.3, .8, "#d8432a", Mx, 0, CY + GR - .1, 0, 32); mesh(new THREE.SphereGeometry(.75, 20, 14), m("#f2b632"), Mx, 0, CY + GR + .85, 0);
-  const half = (R0, from) => new THREE.SphereGeometry(R0, 36, 12, 0, 6.2832, from, Math.PI / 2), hemi = half(r, 0), low = half(r, Math.PI / 2);
+  const half = (R0, from, seg = 12) => new THREE.SphereGeometry(R0, seg * 3, seg, 0, 6.2832, from, Math.PI / 2), hemi = half(r, 0), low = half(r, Math.PI / 2);
   const cols = ["#e2583a", "#f2b632", "#4a86c9", "#57ad7b", "#f09ab4"];
-  // 裝在罩子裡的扭蛋：上下兩半各一組，顏色給 IT
-  const capsules = (N) => { const tint = K.C.mat("#ffffff", { top: "#ffffff", right: "#cfc9dc", tint: 1 }), IT = K.C.inst(hemi, tint, N, Mx, true), IB = K.C.inst(low, tint, N, Mx, true); IT.frustumCulled = IB.frustumCulled = false; for (let i = 0; i < N; i++) IB.setColorAt(i, new THREE.Color("#fffaf0")); return { IT, IB }; };
+  // 裝在罩子裡的扭蛋：上下兩半各一組，顏色給 IT。掉出來的那顆會靠近鏡頭，面數不減
+  const capsules = (N) => { const tint = K.C.mat("#ffffff", { top: "#ffffff", right: "#cfc9dc", tint: 1 }), seg = K.low ? 7 : 12, IT = K.C.inst(half(r, 0, seg), tint, N, Mx, true), IB = K.C.inst(half(r, Math.PI / 2, seg), tint, N, Mx, true); IT.frustumCulled = IB.frustumCulled = false; for (let i = 0; i < N; i++) IB.setColorAt(i, new THREE.Color("#fffaf0")); return { IT, IB }; };
   // 掉出來的那一顆
   const one = new THREE.Group(); Mx.add(one); one.visible = false; const lid = new THREE.Group(); lid.position.z = -r; one.add(lid); const lidMats = cols.map((c) => K.C.mat(c)), lidM = mesh(hemi, lidMats[0], lid, 0, 0, r); mesh(low, K.C.mat("#fffaf0", { right: "#ddd5e6" }), one);
   // 殼有厚度：往內縮的內壁（只畫背面）加切口那圈
