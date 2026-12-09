@@ -5,9 +5,9 @@ import { createToon } from "@/components/cannon/toon";
 import { benchAt, clamp, gachaMachine, kit, mix, smooth, wheelStand } from "@/components/home/islands/models";
 import { STAGE_COLORS } from "@/components/home/stage";
 import { BRAND } from "@/lib/design-tokens";
-import { ladderWall, WALL, wallScale } from "./ladder-wall";
+import { ladderTubes } from "./ladder-tubes";
 import { ichibanBoard } from "./ichiban-board";
-import { diceTray } from "./models";
+import { diceTray, flagAt, lampAt } from "./models";
 
 const V3 = THREE.Vector3, DEG = Math.PI / 180, HALF_FOV = Math.tan(13 * DEG);
 const FAMILY = '"Chiron GoRound TC Variable", sans-serif';
@@ -159,8 +159,8 @@ const SHOTS = {
   island: { f: new V3(0, 3.4, 1), az: -6, el: 28, w: 74, tall: { w: 58, el: 48 }, h: 42, sway: 0 },
   "wheel:setup": { f: front(WHEEL, 0, 4.3 * S, 0), az: 4, el: 7, w: 7.5 * S, h: 9.5 * S, sway: 20, turn: WHEEL.turn },
   "wheel:play": { f: front(WHEEL, 0, 5.35 * S, 0), az: 0, el: 2, w: 6 * S, h: 6.4 * S, sway: 0, turn: WHEEL.turn },
-  "ladder:setup": { f: front(SPOTS.ladder, 0, 5, 0), az: 4, el: 7, w: 13, h: 11.5, sway: 18, turn: SPOTS.ladder.turn },
-  // 寬高與看的高度在 goal 裡跟著版面算，河道才會對齊上下的名字與結果
+  "ladder:setup": { f: front(SPOTS.ladder, -1.2, 6.6, 0), az: 4, el: 7, w: 18.5, h: 14.5, sway: 18, turn: SPOTS.ladder.turn },
+  // 看哪裡、多寬多高由 ladder.frame 給，人多時跟著彈珠走
   "ladder:play": { f: new V3(), az: 0, el: 2, w: 0, h: 0, sway: 0, turn: SPOTS.ladder.turn },
   "ichiban:setup": { f: front(STALL, 0.5 * I, 6.6 * I, 0), az: 4, el: 8, w: 17 * I, h: 14.5 * I, sway: 24, turn: STALL.turn },
   // 從布簾底下看進去，再高布簾就擋到最上排的籤
@@ -199,16 +199,14 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
   const redraw = () => { dirty = true; };
   const spot = ({ x, z, turn, size }) => { const g = new THREE.Group(); g.position.set(x, 0.3, z); g.rotation.y = turn; g.scale.setScalar(size); isle.add(g); return g; };
   const machine = gachaMachine(K, spot(GACHA), 0, 0), wheel = buildWheel(K, spot(WHEEL));
-  const ladder = ladderWall(K, spot(SPOTS.ladder)), dice = diceTray(K, spot(SPOTS.dice), redraw), stall = spot(SPOTS.ichiban);
+  const ladder = ladderTubes(K, spot(SPOTS.ladder), redraw), dice = diceTray(K, spot(SPOTS.dice), redraw), stall = spot(SPOTS.ichiban);
   const board = ichibanBoard(K, stall, scene, redraw); K.bake(stall, board.moving);
   for (const [x, z, s] of [[-33.6, -17, 1.4], [-29.4, -19, 1], [-34.2, -1.5, 1], [-12.4, -18.8, 1.2], [-9, -19.2, 0.8], [10, -18.8, 1.3], [13.4, -19.2, 0.9], [33.4, -17.4, 1.4], [28.6, -19, 1], [34.2, 1.5, 1], [-33.8, 17.8, 1], [33.6, 17.6, 1.1], [-34.4, 13, 0.8], [34.2, -7, 0.8]]) K.round(isle, x, z, s);
   for (const [x, z, s] of [[-34, 8, 0.9], [34, 8.6, 0.8], [-17, -18.8, 0.9], [1.5, 19.5, 0.8]]) K.rock(isle, x, z, s);
-  // 骰盤放在一塊草地上，樹與石頭圍在後面和兩側，擲骰時看得到
-  const lawn = new THREE.Group(); lawn.position.set(SPOTS.dice.x, 0, SPOTS.dice.z); lawn.rotation.y = SPOTS.dice.turn; isle.add(lawn);
-  K.mesh(K.slab(19, 13.4, 0.32, 3), K.m("#5fae8c", { top: "#7cc6a3" }), lawn, 0, 0, -0.4);
-  for (const [x, z, s] of [[-7.8, -5.2, 0.85], [-5.6, -6, 0.6], [7.6, -5.4, 0.95], [8, 3.4, 0.55]]) K.round(lawn, x, z, s, 0.3);
-  for (const [x, z, s] of [[-7.8, 2.6, 0.7], [5.2, -5.8, 0.6]]) K.rock(lawn, x, z, s, 0.3);
-  benchAt(K, isle, 12.5, -14.5, 0);
+  // 椅子、路燈、旗子擺在後排、右緣與骰盤後面，不擋任何一台的鏡頭
+  for (const [x, z, turn] of [[12.5, -14.5, 0], [-11, -14.5, 0], [15, 2.6, 0], [30.6, -1, -Math.PI / 2]]) benchAt(K, isle, x, z, turn);
+  for (const [x, z] of [[8.2, 2.6], [30.6, 5], [30.4, -13], [8.6, -15.2], [-14.6, -15.2]]) lampAt(K, isle, x, z);
+  for (const [x, z, c] of [[-6.6, -18, "#f2b632"], [6.6, -18, "#4a86c9"], [17.4, -18, "#e2583a"], [23, -18, "#f2b632"], [33.6, -11, "#4a86c9"]]) flagAt(K, isle, x, z, c);
   K.bake(isle, [...machine.moving, ...wheel.moving, ...ladder.moving, ...dice.moving, stall]);
   const balls = buildBalls(machine);
 
@@ -217,14 +215,13 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
   let shot = "", from = null, flyAt = 0, flyMs = 0, pose = null;
   let spin = { from: 0, to: 0, at: 0, ms: 0 }, angle = 0;
   let draw = { phase: "ready", at: 0 }, leaving = null, gone = 0, want = { count: 0, total: 0 }, names = null;
-  let players = 2, play = null, rolling = false, hid = 0;
+  let players = 2, play = null, rolling = false, hid = 0, lever = null;
   const tags = /** @type {Map<string, HTMLElement>} */ (new Map());
 
   function goal(t) {
     const s = SHOTS[shot], fw = Math.max(80, width - free.left - free.right), fh = Math.max(80, height - free.top - free.bottom);
-    if (shot === "ladder:play") {
-      const aspect = fw / fh, k = wallScale(aspect); s.h = WALL.high * k; s.w = s.h * aspect;
-      s.f.copy(front(SPOTS.ladder, 0, 0.3 + (WALL.foot + WALL.high / 2) * k, WALL.face * k));
+    if (shot === "ladder:play" && play) {
+      const { x, y, z, w, h } = ladder.frame; s.w = w; s.h = h; s.f.copy(front(SPOTS.ladder, x, 0.3 + y, z));
     }
     // 直立的手機寬度不夠：島的兩側出畫面機器才夠大，從高一點看前後兩排才分得開
     const { w, el } = fh > fw && s.tall ? s.tall : s;
@@ -243,6 +240,15 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
       p.copy(front(SPOTS[key], 0, 0.3, SPOTS[key].tag + (height > width ? 1.5 : 0))).project(cam);
       el.style.translate = "none"; el.style.transform = `translate(-50%,-50%) translate(${((p.x + 1) * width) / 2}px,${((1 - p.y) * height) / 2}px)`;
     }
+  }
+
+  /** 透明的把手疊在拉桿上，鏡頭動了也跟著 */
+  function placeLever() {
+    if (!lever || shot !== "ladder:play" || !play) return;
+    const [a, b] = ladder.lever().map((p) => p.project(cam)), x = ((a.x + 1) * width) / 2, y = ((1 - b.y) * height) / 2;
+    Object.assign(lever.style, { left: `${x}px`, top: `${y}px`, width: `${((b.x - a.x) * width) / 2}px`, height: `${((b.y - a.y) * height) / 2}px` });
+    const [m, edge] = ladder.mouth().map((p) => p.project(cam));
+    lever.style.setProperty("--mouth-x", String(((m.x + 1) * width) / 2)); lever.style.setProperty("--mouth-y", String(((1 - m.y) * height) / 2)); lever.style.setProperty("--ball", String((edge.x - m.x) * width));
   }
 
   /** 抽一顆演到第幾秒（machine.pose 的時間軸） */
@@ -272,13 +278,13 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
     if (!leaving) balls.setCount(want.count);
     if (balls.step(Math.max(dt, 0.004), draw.phase === "rolling" && !still && now - draw.at < 900 ? Math.sin(((now - draw.at) / 900) * Math.PI) : 0)) busy = true;
     if (dice.step(now)) busy = true;
-    // 山壁：設定時一顆一顆示範，開始後照遊戲走
+    // 彈珠台：設定時一顆一顆示範，開始後照遊戲走
     if (shot === "ladder:setup" && !still) { ladder.demo(players, now); busy = true; }
     else if (shot === "ladder:play" && play) {
       if (busy || rolling) { const r = ladder.play(play, Math.max(80, width - free.left - free.right) / Math.max(80, height - free.top - free.bottom), now, still); rolling = r.busy; busy = true; r.landed.forEach(onLand); }
     }
     else if (busy) ladder.demo(players);
-    // 攤子擋在山壁前面，看山壁時先收掉
+    // 攤子擋在彈珠台前面，看彈珠台時先收掉
     const away = shot.startsWith("ladder") ? 1 : 0;
     if (hid !== away) { hid = still ? away : clamp(hid + Math.sign(away - hid) * dt * 2.5); stall.visible = hid < 1; stall.scale.setScalar(SPOTS.ichiban.size * Math.max(0.001, 1 - smooth(hid))); busy = true; }
     // 鏡頭
@@ -291,7 +297,7 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
     if (board.step(now, cam, pose.d, (wide / height) * 2 * HALF_FOV, still)) busy = true;
     if (!busy) return;
     cam.aspect = width / height; cam.setViewOffset(width, height, pose.ox * width, pose.oy * height, width, height); cam.updateMatrixWorld();
-    machine.shineAt(cam.position); placeTags();
+    machine.shineAt(cam.position); placeTags(); placeLever();
     renderer.render(scene, cam);
   }
 
@@ -325,6 +331,9 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
       if (next === shot) return;
       if (view === "dice") void dice.load();
       const zoom = shot.split(":")[0] !== view, quick = /^gacha:(waiting|opening|ready)/.test(next) && !zoom;
+      // 人多時彈珠台縮得很小，影子只算它附近才夠細
+      const close = next === "ladder:play", e = close ? 13 : 1; sun.target.position.set(close ? SPOTS.ladder.x : 0, 0, close ? SPOTS.ladder.z : 0); sun.position.set(-22, 46, 34).add(sun.target.position);
+      Object.assign(sun.shadow.camera, close ? { left: -e, right: e, top: e, bottom: -e } : { left: -44, right: 44, top: 36, bottom: -34 }); sun.shadow.camera.updateProjectionMatrix();
       shot = next; fly(zoom ? 1500 : quick ? 700 : 900);
     },
     setWheel(labels, rotation, ms) {
@@ -342,6 +351,8 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
     /** 點到攤子上第幾張籤；沒點到是 null */
     pickTicket(x, y) { ray.setFromCamera(new THREE.Vector2((x / width) * 2 - 1, 1 - (y / height) * 2), cam); return board.pick(ray); },
     setLadder(view) { play = view; dirty = true; },
+    setLever(el) { lever = el; dirty = true; },
+    pullLadder(k) { ladder.pull(k, performance.now()); dirty = true; },
     setGacha({ count, total, phase, label }) {
       if (total !== want.total) balls.setTotal(Math.min(MAX_BALLS, total));
       const first = want.total === 0; want = { count: Math.min(MAX_BALLS, count), total };

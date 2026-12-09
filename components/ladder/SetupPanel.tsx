@@ -68,7 +68,7 @@ export function SetupPanel({ startLabel, onStart, cancel, note, playing }: Setup
                 <div>
                   <h3 className="text-h3 text-ink">誰要爬格子？</h3>
                   <DialogDescription className="mt-1">
-                    一行一個，名字會排在格子最上面。
+                    一行一個，每個人一顆彈珠。
                   </DialogDescription>
                 </div>
                 <span className="shrink-0 text-caption text-muted-foreground">
@@ -173,7 +173,7 @@ export function SetupPanel({ startLabel, onStart, cancel, note, playing }: Setup
                     結果先蓋起來
                   </span>
                   <span className="mt-0.5 block text-caption text-muted-foreground">
-                    爬到底才打開那一格。
+                    全部到底才一起揭曉。
                   </span>
                 </span>
                 <Switch

@@ -5,11 +5,11 @@ import { trace, type Ladder } from "@/lib/ladder/game";
 import { cn } from "@/lib/utils";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-/** 線多的時候名字改直書、線條變細，30 條線才塞得進一個投影畫面 */
+/** 線多的時候名字改直書、線條變細，20 條線才塞得進一個投影畫面 */
 const DENSE = 10;
 /** 超過 20 條線，直書字再小一級，一欄才放得下 */
-const CROWDED = 20;
-/** 一條線最少要的寬度；手機塞不下 30 條時改成左右捲動，不硬擠 */
+const CROWDED = 14;
+/** 一條線最少要的寬度；手機塞不下 20 條時改成左右捲動，不硬擠 */
 const MIN_COLUMN_REM = 2.25;
 
 type Point = [number, number];
@@ -55,7 +55,6 @@ export function LadderBoard({
   focus,
   started,
   hideResults,
-  wall,
   onPick,
   onTraced,
 }: {
@@ -69,15 +68,12 @@ export function LadderBoard({
   /** 已經出發的人；新加進來的開始爬，同一批一起到底，彼此不會打斷 */
   started: number[];
   hideResults: boolean;
-  /** 給了就不畫線也不計時：中間那塊（board）留空讓 3D 山壁透出來，石頭到底由山壁通知 */
-  wall?: { board: React.RefObject<HTMLDivElement | null> };
   onPick: (player: number) => void;
   onTraced: (players: number[]) => void;
 }) {
   const n = ladder.columns;
   const dense = n > DENSE;
-  const ownBoard = useRef<HTMLDivElement>(null);
-  const board = wall?.board ?? ownBoard;
+  const board = useRef<HTMLDivElement>(null);
   const traced = useRef(onTraced);
   useEffect(() => {
     traced.current = onTraced;
@@ -104,7 +100,6 @@ export function LadderBoard({
     setFrame({ now: 0, climbs: new Map() });
   }, [routes]);
   useEffect(() => {
-    if (wall) return;
     const fresh = started.filter(
       (p) =>
         !revealed.includes(p) &&
@@ -138,7 +133,7 @@ export function LadderBoard({
       else looping.current = false;
     };
     requestAnimationFrame(tick);
-  }, [started, revealed, routes, wall]);
+  }, [started, revealed, routes]);
 
   const size = board.current?.getBoundingClientRect();
   const progressOf = (player: number) => {
@@ -174,39 +169,16 @@ export function LadderBoard({
     n > 4 &&
     "max-sm:min-w-0 max-sm:text-xl max-sm:[text-orientation:upright] max-sm:[writing-mode:vertical-rl]";
 
-  // 直書的結果先留好最長那張的高度，揭曉時山壁與名字才不會跳位
-  const longest = Math.max(...labels.map((l) => l.replace(/\s/g, "").length));
-  const resultHeight = `${Math.min(dense ? 13 : 99, longest * 1.5 + 1)}rem`;
-
   const grid = { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` };
 
   return (
     // 全螢幕時整塊吃滿舞台高度，格子本體拿剩下的；一般模式格子隨視窗高度伸縮
     <div
-      className={cn(
-        "w-full",
-        wall
-          ? cn(
-              "mx-auto [#game-stage:fullscreen_&]:[--wall-chrome:19rem]",
-              !dense && n > 4 && "max-sm:[--wall-more:var(--wall-long)]",
-            )
-          : "overflow-x-auto [#game-stage:fullscreen_&]:h-full",
-      )}
-      style={
-        wall &&
-        ({
-          "--wall-h": `clamp(14rem, calc(100svh - var(--wall-chrome, 23rem) - var(--wall-more, ${dense ? 7 : 0}rem)), 60rem)`,
-          "--wall-long": `${Math.max(0, longest - 4) * 1.5}rem`,
-          maxWidth: `min(calc(var(--wall-h) * 3.2), ${Math.max(28, n * 11)}rem)`,
-        } as React.CSSProperties)
-      }
+      className="w-full overflow-x-auto [#game-stage:fullscreen_&]:h-full"
     >
       <div
-        className={cn(
-          "flex flex-col",
-          !wall && "[#game-stage:fullscreen_&]:h-full",
-        )}
-        style={wall ? undefined : { minWidth: `${n * MIN_COLUMN_REM}rem` }}
+        className="flex flex-col [#game-stage:fullscreen_&]:h-full"
+        style={{ minWidth: `${n * MIN_COLUMN_REM}rem` }}
       >
         <ol className="grid items-end gap-0.5" style={grid} aria-label="名單">
           {names.map((name, i) => (
@@ -223,7 +195,7 @@ export function LadderBoard({
                     : cn("text-2xl sm:text-3xl lg:text-4xl", narrowVertical),
                   focus === i && "bg-secondary",
                 )}
-                // 石頭有黃色，直接染字會看不清楚；字維持墨色，顏色畫在底邊
+                // 彈珠有黃色，直接染字會看不清楚；字維持墨色，顏色畫在底邊
                 style={
                   focus === i
                     ? { boxShadow: `inset 0 -5px 0 ${colorOf(i)}` }
@@ -241,17 +213,12 @@ export function LadderBoard({
           className={cn(
             "relative w-full text-ink",
             // 扣掉頂列、名字、結果與上方揭曉字；直書時兩排比較高
-            wall
-              ? "pointer-events-none mt-12 mb-4 h-(--wall-h)"
-              : cn(
                   "my-3 [#game-stage:fullscreen_&]:h-auto [#game-stage:fullscreen_&]:min-h-0 [#game-stage:fullscreen_&]:flex-1",
                   dense
                     ? "h-[clamp(16rem,calc(100svh-30rem),40rem)]"
                     : "h-[clamp(18rem,calc(100svh-24rem),44rem)]",
-                ),
           )}
         >
-          {!wall && (
           <svg
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
@@ -307,8 +274,7 @@ export function LadderBoard({
               />
             ))}
           </svg>
-          )}
-          {!wall && heads.map(({ player, route }) => {
+          {heads.map(({ player, route }) => {
             const [x, y] = route.at(-1)!;
             return (
               <span
@@ -326,11 +292,8 @@ export function LadderBoard({
         </div>
 
         <ol
-          className={cn(
-            "grid items-start gap-0.5",
-            wall && (dense ? "min-h-(--result-h)" : n > 4 && "max-sm:min-h-(--result-h)"),
-          )}
-          style={{ ...grid, "--result-h": resultHeight } as React.CSSProperties}
+          className="grid items-start gap-0.5"
+          style={grid}
           aria-label="結果"
         >
           {labels.map((label, c) => {
@@ -357,7 +320,7 @@ export function LadderBoard({
                     dense
                       ? cn("max-h-52 min-h-16 w-full", denseText, vertical)
                       : cn(
-                          "min-w-16 px-2 text-2xl sm:text-3xl lg:text-4xl",
+                          "min-w-16 px-2 text-2xl sm:text-3xl",
                           narrowVertical,
                         ),
                     owner !== undefined

@@ -1,4 +1,4 @@
-// 抽籤島上的骰子（爬格子的山壁在 ladder-wall.js，一番賞的攤子在 ichiban-board.js）。造型跟著各單元的封面；正面朝 +z，腳踩在 y 0。
+// 抽籤島上的骰子、路燈、旗子（爬格子的彈珠台在 ladder-tubes.js，一番賞的攤子在 ichiban-board.js）。造型跟著各單元的封面；正面朝 +z，腳踩在 y 0。
 import * as THREE from "three";
 import { BRAND } from "@/lib/design-tokens";
 import { ROLL_MS } from "@/lib/dice/game";
@@ -13,13 +13,13 @@ export function textPlane(w, h, ready) {
   const c = canvas.getContext("2d"), map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
   let now = null;
-  const write = (text, color) => {
+  const write = (text, color, max = Infinity) => {
     if (text === now) return; now = text;
     const ch = [...text], per = ch.length > 3 && w / h < 2 ? Math.ceil(ch.length / 2) : Math.max(1, ch.length), rows = [];
     for (let i = 0; i < ch.length; i += per) rows.push(ch.slice(i, i + per).join(""));
     const draw = () => {
       if (now !== text) return;
-      const size = Math.min((canvas.width * 0.86) / per, (canvas.height * 0.86) / Math.max(1, rows.length) / 1.1);
+      const size = Math.min(max, (canvas.width * 0.86) / per, (canvas.height * 0.86) / Math.max(1, rows.length) / 1.1);
       c.clearRect(0, 0, canvas.width, canvas.height); c.fillStyle = color; c.font = `900 ${size}px ${FAMILY}`; c.textAlign = "center"; c.textBaseline = "middle";
       rows.forEach((row, i) => c.fillText(row, canvas.width / 2, canvas.height / 2 + (i - (rows.length - 1) / 2) * size * 1.1));
       map.needsUpdate = true; ready();
@@ -117,4 +117,18 @@ export function diceTray(K, g, ready) {
       return true;
     },
   };
+}
+
+export function lampAt(K, g, x, z) {
+  const o = new THREE.Group(); o.position.set(x, 0.3, z); g.add(o); const { cyl, mesh, m } = K, NAVY = "#3b4560";
+  cyl(0.42, 0.55, 0.4, NAVY, o, 0, 0.2, 0, 16); cyl(0.11, 0.15, 5.2, NAVY, o, 0, 2.9, 0, 12); cyl(0.36, 0.24, 0.22, NAVY, o, 0, 5.55, 0, 16);
+  mesh(new THREE.SphereGeometry(0.62, 24, 16), m("#ffe1a0", { top: "#fff3cf", right: "#ffd27a" }), o, 0, 6.15, 0); cyl(0.12, 0.46, 0.28, NAVY, o, 0, 6.8, 0, 16);
+}
+
+export function flagAt(K, g, x, z, color) {
+  const o = new THREE.Group(); o.position.set(x, 0, z); g.add(o); const { cyl, mesh, m } = K;
+  cyl(0.36, 0.46, 0.35, "#3b4560", o, 0, 0.17, 0, 16); cyl(0.09, 0.11, 8, CREAM, o, 0, 4.2, 0, 10); mesh(new THREE.SphereGeometry(0.2, 16, 12), m("#f2b632"), o, 0, 8.3, 0);
+  // 旗面有一點波浪，不是一片平板
+  const geo = new THREE.BoxGeometry(3, 1.8, 0.08, 16, 1, 1).translate(1.5, 0, 0), p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + Math.sin(p.getX(i) * 2.1) * 0.16); geo.computeVertexNormals();
+  mesh(geo, m(color), o, 0.08, 7.1, 0);
 }

@@ -11,14 +11,15 @@ import { DrawStage, SETUP_FRAME } from "@/components/draw/DrawStage";
 import type { LadderView } from "@/components/draw/types";
 import { useSetupRound } from "@/components/draw/useSetupRound";
 import { LadderBoard } from "@/components/ladder/LadderBoard";
-import { colorOf } from "@/lib/ladder/colors";
+import { Lever } from "@/components/ladder/Lever";
+import { ResultList } from "@/components/ladder/ResultList";
+import { Roster } from "@/components/ladder/Roster";
 import { SetupPanel } from "@/components/ladder/SetupPanel";
 import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
 import {
   GAME_STAGE_ID,
   PageTemplate,
 } from "@/components/templates/PageTemplate";
-import type { Insets } from "@/lib/hooks/useInsets";
 import { ui } from "@/lib/hooks/useSound";
 import {
   buildLadder,
@@ -29,17 +30,19 @@ import {
   type Ladder,
 } from "@/lib/ladder/game";
 import { useLadderStore } from "@/lib/ladder/store";
+import { cn } from "@/lib/utils";
 import { defaultRng } from "@/lib/monopoly/rng";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMotionValue } from "motion/react";
+import { useEffect, useMemo, useState } from "react";
 
 const pageInfo: PageWithKey = { ...pages.ladder, key: "ladder" };
 
-/** 開場洗格子的長度：橫槓亂換、越換越慢，停下來才能開始爬 */
-const SHUFFLE_MS = 3000;
-
-/** 一條河道至少要這麼寬（px）名字才讀得到；再窄就用平面的板子，左右捲 */
-const MIN_GROOVE = 28;
+/** 鏡頭框的範圍：扣掉頂列與右下的按鈕 */
+const PLAY_FRAME =
+  "inset-x-2 top-16 bottom-56 md:top-24 md:right-32 md:bottom-4 md:left-4 [#game-stage:fullscreen_&]:top-4";
+/** 最後一顆到底後，停多久才把結果搬到畫面前 */
+const PAUSE_MS = 900;
 
 const ROUND_BTN =
   "size-20 rounded-full p-0 text-base font-bold transition-transform duration-press ease-out active:scale-[0.97]";
@@ -77,9 +80,12 @@ export default function LadderPage() {
   const [focus, setFocus] = useState<number | null>(null);
   /** 已經出發的人（點名字、爬下一位、同時進行），出發了就會爬到底 */
   const [started, setStarted] = useState<number[]>([]);
-  const [shuffling, setShuffling] = useState(false);
-  const shuffleTimer = useRef<number>(undefined);
-  useEffect(() => () => window.clearTimeout(shuffleTimer.current), []);
+  /** 結果清單蓋在畫面前 */
+  const [listed, setListed] = useState(false);
+  /** 幾顆彈珠已經進到排隊的管子，全部進去才能發射 */
+  const [loaded, setLoaded] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const three = !failed;
 
   // 每次開始或重畫都亂畫一張新的格子；名單與結果照設定
   const redraw = () => {
@@ -93,25 +99,8 @@ export default function LadderPage() {
     setRevealed([]);
     setFocus(null);
     setStarted([]);
-
-    window.clearTimeout(shuffleTimer.current);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShuffling(false);
-      return;
-    }
-    setShuffling(true);
-    const start = performance.now();
-    const tick = () => {
-      const t = (performance.now() - start) / SHUFFLE_MS;
-      if (t >= 1) return setShuffling(false);
-      setRound(
-        (r) => r && { ...r, ladder: buildLadder(list.length, defaultRng) },
-      );
-      // 跟著換格子喀一聲，越換越慢像輪盤停下來
-      if (sound) ui.play("press", { volume: 0.5 });
-      shuffleTimer.current = window.setTimeout(tick, 50 + 450 * t * t);
-    };
-    tick();
+    setListed(false);
+    setLoaded(0);
   };
 
   const ends = useMemo(
@@ -126,13 +115,20 @@ export default function LadderPage() {
     const fresh = finished.filter((p) => !revealed.includes(p));
     if (!fresh.length) return;
     setRevealed((r) => [...r, ...fresh]);
-    if (sound) ui.play("reward");
+    if (sound) ui.play(three ? "select" : "reward");
   };
-  // 格子還在洗時不能出發；出發後換看別人，原本在爬的照樣爬完
+  const finished = players > 0 && revealed.length === players;
+  useEffect(() => {
+    if (!finished) return;
+    const timer = window.setTimeout(() => setListed(true), PAUSE_MS);
+    return () => window.clearTimeout(timer);
+  }, [finished]);
+  const ready = !three || (players > 0 && loaded === players);
+  // 彈珠還沒全部進管子時不能出發；出發後換看別人，原本在爬的照樣爬完
   const start = (players: number[]) =>
     setStarted((s) => [...s, ...players.filter((p) => !s.includes(p))]);
   const pick = (player: number) => {
-    if (shuffling) return;
+    if (!ready) return;
     setFocus(player);
     start([player]);
   };
@@ -146,7 +142,7 @@ export default function LadderPage() {
     );
 
   useEffect(() => {
-    if (!round || open) return;
+    if (!round || open || listed) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
@@ -155,44 +151,17 @@ export default function LadderPage() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // 山壁要對齊名字與結果：量出中間留空的那塊在舞台的哪裡，交給鏡頭去框
-  const board = useRef<HTMLDivElement>(null);
-  const [hole, setHole] = useState<Insets | null>(null);
-  const [roomy, setRoomy] = useState(true);
-  const [failed, setFailed] = useState(false);
-  const three = roomy && !failed;
-  useEffect(() => {
-    const measure = () => setRoomy(window.innerWidth - 120 >= players * MIN_GROOVE);
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [players]);
-  useEffect(() => {
-    const element = board.current;
-    const stage = element?.closest("[data-draw-stage]");
-    if (!entered || !three || !element || !stage) return;
-    const measure = () => {
-      const a = element.getBoundingClientRect();
-      const b = stage.getBoundingClientRect();
-      setHole({
-        top: a.top - b.top,
-        left: a.left - b.left,
-        right: b.right - a.right,
-        bottom: b.bottom - a.bottom,
-      });
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    observer.observe(stage);
-    return () => observer.disconnect();
-  }, [entered, three, players]);
   const view = useMemo<LadderView | undefined>(
-    () => (round ? { ladder: round.ladder, started, done: revealed, focus } : undefined),
-    [round, started, revealed, focus],
+    () => (round ? { ladder: round.ladder, labels: hideResults && !finished ? null : round.labels, loaded, started, done: revealed, focus } : undefined),
+    [round, hideResults, finished, loaded, started, revealed, focus],
   );
-  const wall = useMemo(() => ({ board }), []);
+  const pull = useMotionValue(0);
+  const [lever, setLever] = useState<HTMLButtonElement | null>(null);
 
-  const focused = focus !== null && revealed.includes(focus) ? focus : null;
+  // 3D 要等全部到底才揭曉；平面的板子結果本來就在底下，到一個開一個
+  const focused = focus !== null && revealed.includes(focus) && (finished || !three) ? focus : null;
+  const running = started.some((p) => !revealed.includes(p));
+  const turn = !three || finished ? null : running ? (focus !== null && !revealed.includes(focus) ? focus : null) : next;
 
   const actions = (
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>
@@ -228,9 +197,9 @@ export default function LadderPage() {
           view="ladder"
           started={entered}
           ladder={entered ? view : undefined}
-          plain={entered && !roomy}
-          hole={entered ? hole : null}
-          frame={SETUP_FRAME}
+          pull={pull}
+          lever={lever}
+          frame={entered ? PLAY_FRAME : SETUP_FRAME}
           onLand={(player) => onTraced([player])}
           onFail={() => setFailed(true)}
         >
@@ -238,27 +207,25 @@ export default function LadderPage() {
             entered &&
             round && (
               <>
-                <div className="absolute inset-0 flex flex-col items-center justify-end overflow-x-hidden overflow-y-auto px-4 pr-28 pb-4 md:px-32 md:pt-20 [#game-stage:fullscreen_&]:pt-2">
-                  <div
-                    className="flex min-h-16 items-center justify-center text-center"
-                    aria-live="polite"
-                  >
+                {three && <Lever ref={setLever} pull={pull} onLaunch={next === -1 || !ready ? undefined : () => pick(next)} />}
+                <div
+                  className={cn(
+                    "absolute inset-0 flex flex-col items-center",
+                    three
+                      ? "pointer-events-none px-4 md:pt-20 md:pr-32 [#game-stage:fullscreen_&]:pt-2"
+                      : "justify-end overflow-x-hidden overflow-y-auto pr-28 pb-4 pl-4 md:px-32 md:pt-20 [#game-stage:fullscreen_&]:pt-2",
+                  )}
+                >
+                  {/* 輪到誰、看誰的路線只唸給螢幕閱讀器，畫面上不放字 */}
+                  <div className="sr-only" aria-live="polite">
                     {focused !== null && (
-                      <p
-                        data-testid="ladder-result"
-                        className="text-h1 text-ink animate-in fade-in-0 zoom-in-95 duration-200"
-                      >
-                        <span
-                          className="underline decoration-[6px] underline-offset-8"
-                          style={{ textDecorationColor: colorOf(focused) }}
-                        >
-                          {round.names[focused]}
-                        </span>
-                        <span className="mx-3 text-ink-soft">→</span>
-                        {resultOf(focused)}
+                      <p data-testid="ladder-result">
+                        {round.names[focused]} → {resultOf(focused)}
                       </p>
                     )}
+                    {turn !== null && turn !== -1 && <p data-testid="ladder-turn">{round.names[turn]}</p>}
                   </div>
+                  {!three && (
                   <LadderBoard
                     ladder={round.ladder}
                     names={round.names}
@@ -267,16 +234,16 @@ export default function LadderPage() {
                     focus={focus}
                     started={started}
                     hideResults={hideResults}
-                    wall={three ? wall : undefined}
                     onPick={pick}
                     onTraced={onTraced}
                   />
+                  )}
                 </div>
                 <div className="absolute right-6 bottom-6 z-10 flex flex-col items-center gap-3">
                   <Button
                     variant="outline"
                     className={ROUND_BTN}
-                    disabled={next === -1 || shuffling}
+                    disabled={next === -1 || !ready}
                     onClick={() => {
                       setFocus(null);
                       start(round.names.map((_, i) => i));
@@ -285,13 +252,36 @@ export default function LadderPage() {
                     同時進行
                   </Button>
                   <Button
-                    onClick={() => pick(next)}
-                    disabled={next === -1 || shuffling}
+                    onClick={() => (finished ? setListed(true) : pick(next))}
+                    disabled={!finished && (next === -1 || !ready)}
                     className="mt-2 size-24 rounded-full p-0 text-lg font-bold transition-transform duration-press ease-out active:scale-[0.97]"
                   >
-                    爬下一位
+                    {finished ? "看結果" : "爬下一位"}
                   </Button>
                 </div>
+                {three && !ready && !open && (
+                  <Roster
+                    key={round.names.join("\n") + round.ladder.rows.join("|")}
+                    names={round.names}
+                    loaded={loaded}
+                    lever={lever}
+                    onLoad={(count) => {
+                      setLoaded((l) => Math.min(players, l + count));
+                      if (sound) ui.play("press", { volume: 0.5 });
+                    }}
+                  />
+                )}
+                {listed && !open && (
+                  <ResultList
+                    rows={round.names.map((name, i) => ({ name, result: resultOf(i) }))}
+                    onRow={(last) => sound && ui.play(last ? "reward" : "progress-step")}
+                    onPick={(player) => {
+                      setFocus(player);
+                      setListed(false);
+                    }}
+                    onClose={() => setListed(false)}
+                  />
+                )}
               </>
             )
           }

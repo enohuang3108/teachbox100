@@ -1520,3 +1520,29 @@ html[data-zhuyin] .zhuyin-text {
 #game-stage[data-unit="quiz-cannon"]:fullscreen [data-cannon-board] {
   height: 100dvh;
 }
+
+/* 爬格子結束：一行結果從畫面前落到清單裡 */
+@keyframes ladder-row {
+  from {
+    opacity: 0;
+    transform: scale(var(--from, 0.85));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.97);
+  }
+}
+.ladder-row {
+  animation: ladder-row 420ms var(--ease-out);
+}
+/* 放得下才從畫面前落下來；清單要捲動時放大會被裁掉 */
+@media (min-width: 48rem) and (min-height: 44rem) {
+  .ladder-row {
+    --from: 1.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ladder-row {
+    animation: none;
+  }
+}

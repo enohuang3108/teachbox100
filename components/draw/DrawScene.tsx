@@ -47,6 +47,8 @@ export default function DrawScene({
   ladder,
   ichiban,
   peel,
+  pull,
+  lever,
   lifted,
   onTicket,
   onLand,
@@ -65,6 +67,8 @@ export default function DrawScene({
   ladder?: LadderView;
   ichiban: IchibanView;
   peel?: MotionValue<number>;
+  pull?: MotionValue<number>;
+  lever?: HTMLElement | null;
   lifted: number | null;
   onTicket?: (index: number) => void;
   onLand?: (player: number) => void;
@@ -143,6 +147,8 @@ export default function DrawScene({
   useEffect(() => engine.current?.setLadder(ladder ?? null), [ladder]);
   useEffect(() => engine.current?.setIchiban(ichiban), [ichiban]);
   useEffect(() => engine.current?.liftTicket(lifted), [lifted]);
+  useEffect(() => engine.current?.setLever(lever ?? null), [lever]);
+  useEffect(() => pull?.on("change", (k) => engine.current?.pullLadder(k)), [pull]);
   useEffect(() => {
     const now = engine.current;
     if (!now || !peel) return;

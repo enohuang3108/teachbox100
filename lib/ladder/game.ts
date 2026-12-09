@@ -3,8 +3,8 @@ import type { Rng } from "@/lib/monopoly/rng";
 import { parseEntries } from "@/lib/wheel/game";
 
 export const MIN_PLAYERS = 2;
-/** 整班都能爬；線多的時候畫面改細線、名字直書，靠清單與左右切換看結果 */
-export const MAX_PLAYERS = 30;
+/** 再多管子就細到看不清楚；人多時名字直書，靠清單與左右切換看結果 */
+export const MAX_PLAYERS = 20;
 export const MAX_NAME_LENGTH = 20;
 /** 結果寫在最底下，直書時一格放不下太多字 */
 export const MAX_RESULT_LENGTH = 10;
@@ -26,10 +26,11 @@ export const parseNames = parseEntries;
 export const parseResults = parseEntries;
 
 export function buildLadder(columns: number, rng: Rng): Ladder {
-  const count = Math.min(30, Math.max(8, Math.round(columns * 0.8) + 6));
+  const count = Math.max(6, Math.round(columns * 0.5) + 4);
   // 每一列打亂間隔的順序再放，由左往右放會讓左邊的橫槓特別多；
-  // 上一列同一個間隔有橫槓就跳過，不然兩條線之間會來回折成一串鋸齒
+  // 兩條線剛互換過、還沒跟別人換就跳過，不然換過去又換回來，兩條線之間會排成一串梯子（只有兩條線時沒得選，隔一列就好）
   const rows: number[][] = [];
+  const last = Array.from({ length: columns }, () => -1);
   for (let r = 0; r < count; r++) {
     const row: number[] = [];
     const gaps = Array.from({ length: columns - 1 }, (_, i) => i);
@@ -38,8 +39,10 @@ export function buildLadder(columns: number, rng: Rng): Ladder {
       [gaps[i], gaps[j]] = [gaps[j], gaps[i]];
     }
     for (const gap of gaps) {
-      const blocked = row.includes(gap - 1) || row.includes(gap + 1) || rows[r - 1]?.includes(gap);
-      if (!blocked && rng() < 0.4) row.push(gap);
+      const blocked = row.includes(gap - 1) || row.includes(gap + 1) || (columns > 2 ? last[gap] === gap && last[gap + 1] === gap : rows[r - 1]?.includes(gap));
+      if (blocked || rng() >= 0.4) continue;
+      row.push(gap);
+      last[gap] = last[gap + 1] = gap;
     }
     rows.push(row.sort((a, b) => a - b));
   }

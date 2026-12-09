@@ -44,7 +44,7 @@ pairs() {
     home) printf '%s\n' "grid home.spec.ts|首頁目錄列出全部單元" "tabs home.spec.ts|目錄依用途分三類" \
       "still home.spec.ts|跑不動 3D 時看靜態圖" "scene home.spec.ts|3D 準備好後換上畫布" ;;
     draw) printf '%s\n' "wheel wheel-result.spec.ts|抽籤轉盤轉完" "wheel-start setup-and-start.spec.ts|轉盤與扭蛋機以老師輸入的名單開始" \
-      "gacha gacha.spec.ts|轉出扭蛋、打開揭曉" "ladder ladder.spec.ts|自訂結果：爬下一位揭曉一格" \
+      "gacha gacha.spec.ts|轉出扭蛋、打開揭曉" "ladder ladder.spec.ts|自訂結果：全部到底才一行一行揭曉" \
       "dice dice.spec.ts|設定三顆文字骰" "ichiban ichiban.spec.ts|設定獎項內容後，撕開票券" \
       "redirect gacha.spec.ts|舊的抽籤機網址永久轉到扭蛋機" ;;
     tools) printf '%s\n' "timer instant-tools.spec.ts|計時器開始後可暫停" "noise noise-stream.spec.ts|合成音訊讓噪音刻度升降" \

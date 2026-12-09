@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
-import { useInsets, type Insets } from "@/lib/hooks/useInsets";
+import { useInsets } from "@/lib/hooks/useInsets";
 import { useDiceStore } from "@/lib/dice/store";
 import { useLadderStore } from "@/lib/ladder/store";
 import { parseEntries } from "@/lib/wheel/game";
@@ -28,13 +28,13 @@ export function DrawStage({
   gacha,
   dice,
   ladder,
+  pull,
+  lever,
   ichiban,
   peel,
   lifted = null,
   onTicket,
   onLand,
-  plain = false,
-  hole,
   frame = "inset-0",
   tags,
   onTap,
@@ -47,6 +47,10 @@ export function DrawStage({
   gacha?: GachaView;
   dice?: DiceView;
   ladder?: LadderView;
+  /** 爬格子的彈簧被手拉了幾成，放開是 0 */
+  pull?: MotionValue<number>;
+  /** 疊在彈簧上的把手，場景會把它擺到拉桿的位置 */
+  lever?: HTMLElement | null;
   ichiban?: IchibanView;
   /** 拿下來的那張籤撕開幾成 */
   peel?: MotionValue<number>;
@@ -54,12 +58,8 @@ export function DrawStage({
   lifted?: number | null;
   /** 點了攤子上第幾張籤 */
   onTicket?: (index: number) => void;
-  /** 爬格子第幾個人的石頭到底了 */
+  /** 爬格子第幾個人的彈珠到底了 */
   onLand?: (player: number) => void;
-  /** 這次不用 3D（例如手機擠不下那麼多條河道） */
-  plain?: boolean;
-  /** 直接給鏡頭要框的範圍，取代 frame */
-  hole?: Insets | null;
   /** 鏡頭要框進去的範圍 */
   frame?: string;
   tags?: Partial<Record<ToolKey, HTMLElement | null>>;
@@ -68,8 +68,7 @@ export function DrawStage({
   /** flat：畫不出 3D，要自己給替代畫面 */
   children?: (flat: boolean) => React.ReactNode;
 }) {
-  const [failed, setFlat] = useState(false);
-  const flat = failed || plain;
+  const [flat, setFlat] = useState(false);
   const [box, insets] = useInsets();
   const wheelText = useWheelStore((s) => s.text);
   const gachaText = useGachaStore((s) => s.text);
@@ -101,12 +100,14 @@ export function DrawStage({
           dice={dice ?? idleDice}
           players={players}
           ladder={ladder}
+          pull={pull}
+          lever={lever}
           ichiban={ichiban ?? idleBoard}
           peel={peel}
           lifted={lifted}
           onTicket={onTicket}
           onLand={onLand}
-          insets={hole ?? insets}
+          insets={insets}
           tags={tags}
           onTap={onTap}
           onFail={() => {
