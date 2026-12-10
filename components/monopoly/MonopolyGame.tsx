@@ -354,7 +354,7 @@ export default function MonopolyGame({ preview, onSettings }: { preview: GameSta
     >
       {playing && <BgmController phase={game.phase} />}
 
-      {/* 沒有 3D 畫布的畫面：叫 StageIsland 讓開 */}
+      {/* 沒有 3D 畫布的畫面：叫筆刷掃走 */}
       {(flat || game.phase === "gameover") && <span hidden data-drawn="" />}
       {/* 棋盤放在首頁那座 3D 島上，畫不出 3D 就用平面棋盤。
           gameover 可能在擲骰當下就成立，等棋子走完、過場播完才換成結算頁 */}

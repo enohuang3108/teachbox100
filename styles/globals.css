@@ -373,29 +373,61 @@ html[data-zhuyin] .zhuyin-text {
     view-transition-name: site-logo;
   }
 
-  /* 單元頁的 3D 舞台：畫布畫好第一格才淡入，先放著的島同時淡掉（StageIsland） */
-  .stage-canvas {
-    opacity: 0;
-    transition: opacity var(--duration-normal) var(--ease-out);
+  /*
+   * 進單元的筆刷（Wipe）。蓋滿是預設；首頁還沒點時還沒畫，單元頁 3D 畫好時倒著一格格收回去。
+   * 設計框 4:3、裁切鋪滿畫面（Wipe.tsx 的 viewBox）。像手繪動畫一張張換：一次只看得到一格。
+   * 進場：--t（ms）時出現（visibility），下一格 --n 出現時透明；最後一格（整片）不會透明。
+   * 收掉倒著播：--back-n 時這格回來、--back 時藏起來，最後畫的最先藏。--wipe-time 要蓋過最後一格
+   */
+  .wipe {
+    --wipe-time: 1.25s;
+    position: fixed;
+    z-index: var(--z-modal); /* 設定卡是 overlay 層，筆刷要在它上面 */
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+    transition: visibility var(--wipe-time);
   }
-  .stage-canvas[data-drawn] {
+  .wipe svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .wipe path {
+    transition:
+      visibility 0s calc(var(--t) * 1ms),
+      opacity 0s calc(var(--n) * 1ms);
+  }
+  .wipe path:not(:last-child) {
+    opacity: 0;
+  }
+  .home:not([data-leaving]) > .wipe,
+  .home:not([data-leaving]) > .wipe path,
+  :has([data-drawn]) > .wipe,
+  :has([data-drawn]) > .wipe path {
+    visibility: hidden;
+  }
+  .home:not([data-leaving]) > .wipe path,
+  :has([data-drawn]) > .wipe path {
     opacity: 1;
   }
-  .stage-island {
-    transition:
-      opacity var(--duration-normal) var(--ease-out),
-      visibility var(--duration-normal);
+  :has([data-drawn]) > .wipe path {
+    transition-delay: calc(var(--back) * 1ms), calc(var(--back-n) * 1ms);
   }
-  /* 首頁點到的那座島也在點下去時取這個名字（HomeScene），換頁時就從那裡飛過來 */
-  .stage-island img {
-    view-transition-name: unit-island;
+  @media (prefers-reduced-motion: reduce) {
+    .wipe,
+    .wipe path {
+      transition: none;
+    }
   }
-  .stage-island:has(~ [data-drawn], ~ * [data-drawn]) {
-    visibility: hidden;
+
+  /* 直接開抽籤底下的工具沒有筆刷，畫好第一格才淡入 */
+  .draw-canvas {
+    transition: opacity var(--duration-normal) var(--ease-out);
+  }
+  [data-draw-stage]:not(:has(+ .wipe)) .draw-canvas:not([data-drawn]) {
     opacity: 0;
-  }
-  .stage-island:has(~ [data-drawn], ~ * [data-drawn]) img {
-    view-transition-name: none;
   }
 
   /* 3D Utilities */
@@ -809,14 +841,8 @@ html[data-zhuyin] .zhuyin-text {
 }
 
 /* 關掉動態效果時就別讓 logo 飛，直接跟著頁面換掉 */
-::view-transition-group(unit-island) {
-  animation-duration: var(--duration-normal);
-  animation-timing-function: var(--ease-out);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .site-logo,
-  .stage-island img {
+  .site-logo {
     view-transition-name: none;
   }
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Shot, Side } from "@/lib/cannon/game";
-import { revealStage } from "@/components/atoms/StageIsland";
+import { revealStage } from "@/components/atoms/Wipe";
 import type { Insets } from "@/lib/hooks/useInsets";
 import { createCannonEngine } from "./engine";
 
@@ -103,7 +103,7 @@ export default function CannonScene({
   }, [showcase, shots]);
 
   return (
-    <canvas ref={canvas} aria-hidden className="absolute inset-0 stage-canvas size-full" />
+    <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
   );
 }
 

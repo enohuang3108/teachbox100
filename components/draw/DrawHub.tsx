@@ -1,11 +1,12 @@
 "use client";
 
 import { hubs, pages } from "@/app/pages.config";
-import { StageIsland } from "@/components/atoms/StageIsland";
-import { STAGE_COLORS } from "@/components/home/stage";
+import { Wipe } from "@/components/atoms/Wipe";
+import { ISLAND_SIZES, islandStill, STAGE_COLORS } from "@/components/home/stage";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DrawStage } from "./DrawStage";
 import type { ToolKey } from "./types";
 
@@ -25,8 +26,9 @@ const TOOLS: [ToolKey, string][] = [
 /** 抽籤分類頁：一座島放五種工具，點哪一個鏡頭就飛過去、進它的設定 */
 export function DrawHub() {
   const router = useRouter();
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  // 從旗下工具退回來時第一次畫就要有場景：畫布是同一張，鏡頭接著飛，不能閃一下筆刷
+  const hydrated = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const [flat, setFlat] = useState(false);
   const [tags, setTags] = useState<Partial<Record<ToolKey, HTMLElement>>>({});
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -37,11 +39,26 @@ export function DrawHub() {
 
   return (
     <main className="relative h-dvh overflow-hidden">
-      {/* 畫不出 3D 就一直留著這張 */}
-      <StageIsland island="draw" background={STAGE_COLORS[0]} frame={FRAME} />
-      {hydrated && (
-        <DrawStage view="island" frame={FRAME} tags={tags} onTap={enter} />
+      {/* 畫不出 3D 就放首頁那座島的圖 */}
+      {flat && (
+        <div data-drawn="" aria-hidden className="pointer-events-none absolute inset-0" style={{ background: STAGE_COLORS[0] }}>
+          <div className={`absolute grid place-items-center [container-type:size] ${FRAME}`}>
+            <Image
+              src={islandStill("draw")}
+              alt=""
+              width={1000}
+              height={1000}
+              sizes={ISLAND_SIZES}
+              loading="eager"
+              className="size-[min(100cqw,100cqh)] max-w-none"
+            />
+          </div>
+        </div>
       )}
+      {hydrated && (
+        <DrawStage view="island" frame={FRAME} tags={tags} onTap={enter} onFail={() => setFlat(true)} />
+      )}
+      <Wipe />
       {/* 名牌就是入口：3D 還沒好之前先排在中間，好了跟著模型走 */}
       <nav ref={nav} aria-label="選一種" className="pointer-events-none absolute inset-0">
         {TOOLS.map(([key, at]) => (

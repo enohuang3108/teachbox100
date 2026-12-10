@@ -10,7 +10,6 @@ import {
   TeamQuestionCard,
   TeamReady,
 } from "@/components/organisms/TeamQuestionCard";
-import { StageIsland } from "@/components/atoms/StageIsland";
 import { QuestResult } from "@/components/quest/QuestResult";
 import { heartsOf, optionsOf, STRONG_STREAK, type Power, type Shot, type Side } from "@/lib/cannon/game";
 import { useInsets } from "@/lib/hooks/useInsets";
@@ -55,7 +54,6 @@ export function CannonStage({
       )}
     >
       <section aria-label="兩隊的城堡" className="relative h-[28rem] shrink-0 md:absolute md:inset-0 md:h-auto">
-        <StageIsland island="castle" />
         <CannonScene
           shots={state.shots}
           durability={state.rules.durability}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { revealStage } from "@/components/atoms/StageIsland";
+import { revealStage } from "@/components/atoms/Wipe";
 import type { Insets } from "@/lib/hooks/useInsets";
 import type { Game } from "@/lib/rail-rush/game";
 import { createRailEngine } from "./engine";
@@ -76,5 +76,5 @@ export default function RailScene({
     drawn.current = game.goal;
   }, [game, stepMs, scene]);
 
-  return <canvas ref={canvas} aria-hidden className="absolute inset-0 stage-canvas size-full" />;
+  return <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />;
 }

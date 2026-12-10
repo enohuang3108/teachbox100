@@ -16,6 +16,7 @@ import {
   DialogTitle,
 } from "@/components/atoms/shadcn/dialog";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
+import { Wipe } from "@/components/atoms/Wipe";
 import { CannonStage } from "@/components/cannon/CannonStage";
 import { SetupPanel } from "@/components/cannon/SetupPanel";
 import { useCannonGame, type Round } from "@/components/cannon/useCannonGame";
@@ -142,6 +143,8 @@ export default function CannonPage() {
             onSettings={() => setSetupOpen(true)}
           />
         )}
+        {/* 舞台要等 hydrate 才畫，筆刷不能等：伺服器 HTML 就要蓋著，從首頁換過來才接得上；手機設定頁沒有舞台就不蓋 */}
+        <Wipe className={started ? undefined : "max-md:hidden"} />
       </PageTemplate>
 
       <ConfirmDialog

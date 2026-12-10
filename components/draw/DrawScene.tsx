@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { revealStage } from "@/components/atoms/StageIsland";
+import { revealStage } from "@/components/atoms/Wipe";
 import type { Insets } from "@/lib/hooks/useInsets";
 import { createDrawEngine } from "./engine";
 import { loadIchibanModel } from "@/lib/ichiban/model";
@@ -25,7 +25,7 @@ function open() {
   if (shared?.lost) drop();
   if (shared) return shared;
   const canvas = document.createElement("canvas");
-  canvas.className = "stage-canvas block size-full";
+  canvas.className = "draw-canvas block size-full";
   const next = { canvas, lost: false, onLost: () => {}, onLand: (_: number) => {}, engine: null as unknown as Engine };
   next.engine = createDrawEngine(canvas, {
     reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,

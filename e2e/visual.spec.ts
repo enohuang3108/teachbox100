@@ -96,7 +96,7 @@ test.describe("靜態頁視覺回歸", () => {
         await openSetup(page, pages[key].path);
         await expect(page.getByRole("button", { name: unit.start!, exact: true })).toBeVisible();
         await settle(page);
-        await expect(page.locator(".stage-island")).toBeHidden(); // 先放著的島要等場景的程式到了才讓開
+        await expect(page.locator(".wipe")).toBeHidden(); // 筆刷要等場景的程式到了才掃走
         await expect(page).toHaveScreenshot(`setup-${key}.png`);
       });
       continue;

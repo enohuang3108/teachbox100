@@ -160,32 +160,31 @@ test("3D 準備好後換上畫布；捲到一站出現特效按鈕；「找教�
   expect(errors).toEqual([]);
 });
 
-test("從島的名牌進單元，島會飛到單元頁的舞台；沒有 3D 的城堡戰會讓開，抽籤頁留著", async ({ page, isMobile }) => {
-  test.skip(isMobile, "手機的設定頁沒有舞台");
+test("點島進單元：首頁的筆刷蓋滿才換頁，單元頁的筆刷會掃走，畫不出 3D 也一樣", async ({ page }) => {
   test.slow();
   await withoutWebGL(page);
+  // 換頁那一刻舊頁的筆刷每一格都要已經畫出來蓋滿，不然看得到換模型
   await page.addInitScript(() => {
     const start = document.startViewTransition.bind(document);
     document.startViewTransition = ((update: ViewTransitionUpdateCallback) => {
-      const transition = start(update);
-      transition.ready.then(() => {
-        const parts = document.getAnimations().map((a) => (a.effect as KeyframeEffect).pseudoElement);
-        Object.assign(window, { flown: parts.filter((name) => name?.includes("(unit-island)")) });
-      });
-      return transition;
+      const brushes = [...document.querySelectorAll(".home-wipe path")];
+      Object.assign(window, { covered: brushes.map((brush) => getComputedStyle(brush).visibility) });
+      return start(update);
     }) as typeof document.startViewTransition;
   });
-  for (const [name, url, left] of [
-    ["城堡戰", /\/quiz\/cannon$/, false],
-    ["抽籤", /\/draw$/, true],
+  for (const [name, url] of [
+    ["城堡戰", /\/quiz\/cannon$/],
+    ["抽籤", /\/draw$/],
   ] as const) {
     await page.goto("/");
+    await expect(page.locator('.home[data-scene="still"]')).toBeVisible();
+    await expect(page.locator(".home-wipe")).toBeHidden();
+    await page.waitForLoadState("networkidle"); // 還沒 hydrate 就點是一般連結，沒有筆刷
     await page.locator(".home-open").getByRole("link", { name }).click();
     await expect(page).toHaveURL(url);
-    // 舊頁、新頁各有一張，才是同一座島飛過去，不是各自淡入淡出
-    await expect
-      .poll(() => page.evaluate(() => (window as Window & { flown?: string[] }).flown))
-      .toEqual(expect.arrayContaining(["::view-transition-old(unit-island)", "::view-transition-new(unit-island)"]));
-    await expect(page.locator(".stage-island")).toBeVisible({ visible: left });
+    expect((await page.evaluate(() => (window as Window & { covered?: string[] }).covered))?.filter((x) => x !== "visible")).toEqual([]);
+    await expect(page.locator(".home")).toHaveCount(0);
+    await expect(page.locator(".wipe")).toBeHidden();
   }
+  await expect(page.locator('main img[src*="draw"]')).toBeVisible();
 });

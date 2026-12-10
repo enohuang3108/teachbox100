@@ -8,8 +8,7 @@ import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
 import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { SettingsButton } from "@/components/atoms/SettingsButton";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
-import { StageIsland } from "@/components/atoms/StageIsland";
-import { STAGE_COLORS } from "@/components/home/stage";
+import { Wipe } from "@/components/atoms/Wipe";
 import { ActionConfirm } from "@/components/monopoly/ActionConfirm";
 import { AudioSettings } from "@/components/monopoly/AudioSettings";
 import { GoalChip } from "@/components/monopoly/GoalChip";
@@ -126,10 +125,10 @@ export default function MonopolyPage() {
   return (
     <>
       <PageTemplate page={pageInfo} actions={actions} setup={{ open, started, panel, onClose: resume }}>
-        {/* 棋盤的程式還沒到之前也要有高度，島才放得下 */}
+        {/* 棋盤的程式還沒到之前也要有高度，筆刷才蓋得滿 */}
         <div className={cn("relative", !started && "max-md:hidden md:h-svh")}>
-          <StageIsland island="monopoly" background={STAGE_COLORS[3]} />
           {hydrated && <MonopolyGame key={round} preview={preview} onSettings={pause} />}
+          <Wipe />
         </div>
       </PageTemplate>
 

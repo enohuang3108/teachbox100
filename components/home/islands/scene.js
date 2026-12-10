@@ -346,7 +346,7 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
     else if (low && average > TOO_SLOW_MS) onGiveUp();
   }
 
-  let y = window.scrollY, last = performance.now(), gone = -1;
+  let y = window.scrollY, last = performance.now();
   // 鏡頭與光對準目前捲到的地方
   function aim(dt) {
     const T = timeline(y), P = T.pose, stage = T.stage;
@@ -371,7 +371,6 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
       if (phone && i && stage > 0.2) groups[i].scale.setScalar(Math.max(0.001, stage < 1 ? 1 - smooth((stage - 0.2) / 0.6) : smooth(1.25 - away * 1.5)));
       else groups[i].scale.setScalar(1);
       if (phone && !i) groups[0].visible &&= stage < 1.75;
-      groups[i].visible &&= i !== gone;
       u.tick(t, dt, reduced ? 1 : T.p[i], cam.position);
     });
     stepText(T); syncCards(); stepBlocks(t, dt, y, T, over);
@@ -399,8 +398,6 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
 
   return {
     dispose,
-    /** 正要進第 i 座島的單元：它換成靜態圖飛過去，這裡不畫 */
-    leave(i) { gone = i; },
     /** 開場那一格裡的單座島，去背，給 scripts/home-stills.mjs 產生靜態圖用 */
     still(i, width, height, zoom) {
       cancelAnimationFrame(raf); y = 0; draw(performance.now(), 0.001);

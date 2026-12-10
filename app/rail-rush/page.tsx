@@ -7,6 +7,7 @@ import { SettingsButton } from "@/components/atoms/SettingsButton";
 import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
+import { Wipe } from "@/components/atoms/Wipe";
 import { QuizCard } from "@/components/rail-rush/QuizCard";
 import { RailStage } from "@/components/rail-rush/RailStage";
 import { SetupPanel } from "@/components/rail-rush/SetupPanel";
@@ -172,6 +173,8 @@ export default function RailRushPage() {
           }
         />
       )}
+      {/* 舞台要等 hydrate 才畫，筆刷不能等：伺服器 HTML 就要蓋著，從首頁換過來才接得上；手機設定頁沒有舞台就不蓋 */}
+      <Wipe className={started ? undefined : "max-md:hidden"} />
     </PageTemplate>
   );
 }
