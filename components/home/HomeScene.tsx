@@ -1,6 +1,7 @@
 "use client";
 
 import atlas from "@/components/home/generated/monopoly-atlas.webp";
+import { WIPE_COLORS, type WipeIsland } from "@/components/atoms/Wipe";
 import { closeIntro, fadeIntro, introOn } from "@/components/home/intro";
 import { ISLANDS } from "@/components/home/stage";
 import { settle } from "@/lib/page-settled";
@@ -90,6 +91,8 @@ export function HomeScene() {
       root.dataset.leaving = "";
       const path = link.getAttribute("href")!;
       router.prefetch(path);
+      const island = ISLANDS.find((isle) => isle.path === path)?.key;
+      if (island && island in WIPE_COLORS) root.style.setProperty("--wipe", WIPE_COLORS[island as WipeIsland]);
 
       const still = (link.closest(".home-pin") ?? link).querySelector("img")!;
       const box = still.getBoundingClientRect();

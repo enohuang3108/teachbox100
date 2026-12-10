@@ -128,7 +128,7 @@ export default function MonopolyPage() {
         {/* 棋盤的程式還沒到之前也要有高度，筆刷才蓋得滿 */}
         <div className={cn("relative", !started && "max-md:hidden md:h-svh")}>
           {hydrated && <MonopolyGame key={round} preview={preview} onSettings={pause} />}
-          <Wipe />
+          <Wipe island="monopoly" />
         </div>
       </PageTemplate>
 

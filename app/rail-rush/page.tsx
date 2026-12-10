@@ -174,7 +174,7 @@ export default function RailRushPage() {
         />
       )}
       {/* 舞台要等 hydrate 才畫，筆刷不能等：伺服器 HTML 就要蓋著，從首頁換過來才接得上；手機設定頁沒有舞台就不蓋 */}
-      <Wipe className={started ? undefined : "max-md:hidden"} />
+      <Wipe island="rail" className={started ? undefined : "max-md:hidden"} />
     </PageTemplate>
   );
 }

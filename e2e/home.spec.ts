@@ -168,10 +168,12 @@ test("點島進單元：首頁的筆刷蓋滿才換頁，單元頁的筆刷會�
     const start = document.startViewTransition.bind(document);
     document.startViewTransition = ((update: ViewTransitionUpdateCallback) => {
       const brushes = [...document.querySelectorAll(".home-wipe path")];
-      Object.assign(window, { covered: brushes.map((brush) => getComputedStyle(brush).visibility) });
+      const fill = getComputedStyle(document.querySelector(".home-wipe svg")!).fill;
+      Object.assign(window, { covered: brushes.map((brush) => getComputedStyle(brush).visibility), fill });
       return start(update);
     }) as typeof document.startViewTransition;
   });
+  const fills: (string | undefined)[] = [];
   for (const [name, url] of [
     ["城堡戰", /\/quiz\/cannon$/],
     ["抽籤", /\/draw$/],
@@ -184,7 +186,12 @@ test("點島進單元：首頁的筆刷蓋滿才換頁，單元頁的筆刷會�
     await expect(page).toHaveURL(url);
     expect((await page.evaluate(() => (window as Window & { covered?: string[] }).covered))?.filter((x) => x !== "visible")).toEqual([]);
     await expect(page.locator(".home")).toHaveCount(0);
+    // 每座島一個筆刷色：單元頁收回去的筆刷跟首頁刷進來的同色
+    const fill = await page.evaluate(() => (window as Window & { fill?: string }).fill);
+    expect(await page.locator(".wipe svg").evaluate((svg) => getComputedStyle(svg).fill)).toBe(fill);
+    fills.push(fill);
     await expect(page.locator(".wipe")).toBeHidden();
   }
+  expect(new Set(fills).size).toBe(2);
   await expect(page.locator('main img[src*="draw"]')).toBeVisible();
 });

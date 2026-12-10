@@ -38,10 +38,25 @@ const LAST = FRAMES[FRAMES.length - 1].t;
  * 兩頁各放一份，蓋滿時長得一樣。開關在 globals.css 的 .wipe（每格的 --t 是出現時間、--back 是收掉時藏起來的時間）；
  * 單元頁放在場景後面、同一個父層，父層裡出現 data-drawn 就收掉。
  */
-export function Wipe({ className }: { className?: string }) {
+/** 每座島一個筆刷色，跟島的底色同一色系：城堡戰淡紫配藍、鋪軌薄荷配綠、大富翁黃配黃、抽籤粉紅配紅 */
+export const WIPE_COLORS = {
+  castle: "var(--brand-blue)",
+  rail: "var(--brand-green)",
+  monopoly: "var(--brand-yellow)",
+  draw: "var(--brand-red)",
+} as const;
+
+export type WipeIsland = keyof typeof WIPE_COLORS;
+
+/** island 給單元頁用；首頁的筆刷不帶，點島時 HomeScene 在 .home 上設 --wipe */
+export function Wipe({ className, island }: { className?: string; island?: WipeIsland }) {
   return (
-    <div aria-hidden className={cn("wipe", className)}>
-      <svg viewBox="0 0 3200 2400" preserveAspectRatio="xMidYMid slice" fill="var(--brand-blue)">
+    <div
+      aria-hidden
+      className={cn("wipe", className)}
+      style={island ? ({ "--wipe": WIPE_COLORS[island] } as React.CSSProperties) : undefined}
+    >
+      <svg viewBox="0 0 3200 2400" preserveAspectRatio="xMidYMid slice" fill="var(--wipe, var(--brand-blue))">
         {/* potrace 的座標 y 朝上 */}
         <g transform="matrix(1 0 0 -1 0 2400)">
           {FRAMES.map(({ t, d }, i) => {

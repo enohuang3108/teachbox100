@@ -58,7 +58,7 @@ export function DrawHub() {
       {hydrated && (
         <DrawStage view="island" frame={FRAME} tags={tags} onTap={enter} onFail={() => setFlat(true)} />
       )}
-      <Wipe />
+      <Wipe island="draw" />
       {/* 名牌就是入口：3D 還沒好之前先排在中間，好了跟著模型走 */}
       <nav ref={nav} aria-label="選一種" className="pointer-events-none absolute inset-0">
         {TOOLS.map(([key, at]) => (
