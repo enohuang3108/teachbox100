@@ -1,0 +1,45 @@
+// 跟 three 分開：畫面上的按鈕格也要用，不能把 3D 拉進 SSR
+import { COLS, ROWS, type Cell } from "@/lib/rail-rush/game";
+
+/** 鏡頭往下看（ELEVATION）再偏一個角度（AZIMUTH），棋盤斜斜的、右邊比較高 */
+export const ELEVATION = 0.93;
+export const AZIMUTH = -0.17;
+export const HALF_W = 9.9;
+export const HALF_H = 5.35;
+/** 鏡頭看的點往後挪一點，上排的樹和屋頂才不會被切到 */
+export const CENTER_Z = -0.35;
+export const VIEW_ASPECT = HALF_W / HALF_H;
+
+const cos = Math.cos(AZIMUTH);
+const sin = Math.sin(AZIMUTH);
+const tilt = Math.sin(ELEVATION);
+/** 一格是地圖框寬度的幾 cqw */
+const UNIT = 100 / (2 * HALF_W);
+
+/**
+ * 正交鏡頭下地面是仿射投影：按鈕排成方正的格子，再整片用同一個矩陣斜過去，就跟 3D 的棋盤重合。
+ */
+export const gridStyle = {
+  width: `${COLS * UNIT}cqw`,
+  height: `${ROWS * UNIT}cqw`,
+  left: `calc(50% - ${(COLS * UNIT) / 2}cqw)`,
+  top: `calc(50% - ${(ROWS * UNIT) / 2}cqw)`,
+  transform: `translate(${CENTER_Z * sin * UNIT}cqw, ${-CENTER_Z * tilt * cos * UNIT}cqw) matrix(${cos}, ${tilt * sin}, ${-sin}, ${tilt * cos}, 0, 0)`,
+};
+
+/** 格子在（還沒斜過去的）方格裡的位置 */
+export const cellRect = ({ x, y }: Cell) => ({
+  left: `${(x * 100) / COLS}%`,
+  top: `${(y * 100) / ROWS}%`,
+  width: `${100 / COLS}%`,
+  height: `${100 / ROWS}%`,
+});
+
+/** 運鏡：準備畫面 → 遊戲 → 進站或出事 */
+export type Scene = "ready" | "play" | "arrive" | "crash";
+/** 出事運鏡多長、第幾毫秒出軌或撞上 */
+export const CRASH_MS = 5800;
+export const IMPACT_MS = 1500;
+/** 接上終點後火車一口氣開進站要多久；停妥後再停留一下才顯示結果 */
+export const arriveMs = (cells: number) => Math.min(8500, 4500 + cells * 280);
+export const ARRIVED_HOLD_MS = 1600;

@@ -1,19 +1,13 @@
-import type { Metadata, Viewport } from "next";
+import { buildMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "學習付款 | 認識金錢 | TeachBox100 台灣互動學習平台",
-  description: "台灣互動式付款模擬遊戲，幫助孩子學習如何使用硬幣正確付款，培養實際生活中的金錢使用能力，透過互動練習提升計算與決策能力。",
-};
+export const metadata: Metadata = buildMetadata("coin-pay");
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-};
-
+// 不在 layout 預載 3D 模型：介紹頁就會把 26 個 .glb（約 11MB）全抓下來，出題時只用得到幾個
 export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  return children;
 }

@@ -12,6 +12,7 @@ interface GameAnswerSectionProps {
   correctFeedback: string;
   incorrectFeedback: string;
   showFeedback: boolean;
+  submitMessage?: string;
   children: React.ReactNode;
   className?: string;
   checkAnswer: () => void;
@@ -25,6 +26,7 @@ export default function GameAnswerSection({
   correctFeedback,
   incorrectFeedback,
   showFeedback,
+  submitMessage= "確定",
   children,
   className,
   checkAnswer,
@@ -42,26 +44,26 @@ export default function GameAnswerSection({
     } else {
       playWrongSound();
     }
-  }, [isCorrect]);
+  }, [isCorrect, playCorrectSound, playWrongSound]);
 
   return (
     <div className={cn("relative mt-16", className)}>
-      <h2 className="mb-6 text-3xl font-bold md:text-4xl">{question}</h2>
+      <h2 className="zhuyin-text mb-6 text-3xl font-bold md:text-4xl">{question}</h2>
       {children}
       {/* 提交按鈕 */}
       <div className="mt-6 md:mt-8">
         <Button
           onClick={checkAnswer}
-          className="w-full rounded-full bg-black py-5 text-xl text-white hover:bg-gray-800 md:py-6 md:text-2xl"
+          className="w-full rounded-full bg-ink py-5 text-xl text-paper hover:bg-ink-soft md:py-6 md:text-2xl"
           disabled={!hasAnswer || showFeedback}
         >
-          確定
+          {submitMessage}
         </Button>
       </div>
 
       {/* 回饋訊息 */}
       <div
-        className={`absolute inset-0 flex flex-col items-center justify-center bg-white/95 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`absolute inset-0 flex flex-col items-center justify-center bg-paper/95 transition-opacity duration-300 ${
           showFeedback ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -70,8 +72,8 @@ export default function GameAnswerSection({
             isCorrect === null
               ? ""
               : isCorrect
-                ? "text-green-700"
-                : "text-red-700"
+                ? "text-success-ink"
+                : "text-danger-ink"
           }`}
         >
           <p className="mb-4 text-2xl font-bold md:text-3xl">
@@ -83,7 +85,7 @@ export default function GameAnswerSection({
           </p>
           <Button
             onClick={handleNextQuestion}
-            className="mt-4 rounded-full bg-black px-8 py-4 text-lg text-white hover:bg-gray-800"
+            className="mt-4 rounded-full bg-ink px-8 py-4 text-lg text-paper hover:bg-ink-soft"
           >
             下一題
           </Button>

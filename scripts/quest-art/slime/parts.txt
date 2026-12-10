@@ -1,0 +1,7 @@
+Use the attached slime character: same aqua color, same thick dark plum-brown outline weight, same dome shape with drips, same pot, same size and same three-quarter view.
+Make a cutout-animation puppet parts sheet for 2D rigging, four parts laid out left to right in one row with generous empty space between them, nothing overlapping:
+1. BODY: the slime jelly with its drips, WITHOUT the pot helmet and WITHOUT any face. Clean solid aqua with one darker shading band along the bottom and only ONE big glossy highlight on the upper left plus one tiny highlight dot next to it. No bubbles, no other light spots. The top of the dome is complete, smoothly rounded and outlined where the pot used to sit.
+2. POT: only the dented iron pot helmet, same size and same tilt as in the original.
+3. FACE (eyes open): only two eyes, nothing else (no eyebrows, no mouth, no blush): each eye is a solid dark plum vertical capsule (a short upright pill shape with straight sides and rounded top and bottom), no white highlight, the two eyes the same size and set fairly close together, sized to fit the face area of the original.
+4. FACE (eyes closed): identical to part 3 in size and position, but each eye is a short downward-curved line (closed, relaxed).
+Flat vector style, transparent background, no text, no labels.

@@ -1,0 +1,109 @@
+"use client";
+
+import { Product3D } from "@/components/atoms/Product3D";
+import type { Product } from "@/lib/constants/products";
+import { ShoppingCartIcon } from "./icons/shoppingCart";
+
+interface SelectedProduct extends Product {
+  id: string;
+  price: number;
+}
+
+interface ShelfProduct extends Product {
+  currentPrice: number;
+}
+
+interface ShoppingCartProps {
+  selectedProducts: SelectedProduct[];
+  onProductRemove: (productId: string) => void;
+  onProductDrop: (product: ShelfProduct) => void;
+}
+
+export const ShoppingCart = ({
+  selectedProducts,
+  onProductRemove,
+  onProductDrop,
+}: ShoppingCartProps) => {
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "copy";
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    try {
+      const productData = e.dataTransfer.getData("application/json");
+      const product = JSON.parse(productData) as ShelfProduct;
+      onProductDrop(product);
+    } catch (error) {
+      console.error("Failed to parse dropped product data:", error);
+    }
+  };
+
+  const _totalAmount = selectedProducts.reduce(
+    (sum, product) => sum + product.price,
+    0
+  );
+
+  return (
+    <div className="w-full mb-6">
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-xl font-bold">購物車</h2>
+      </div>
+
+      <div
+        className={`min-h-[200px] p-4 border-2 border-dashed rounded-lg transition-colors ${
+          selectedProducts.length === 0
+            ? "border-border bg-muted"
+            : "border-primary bg-secondary"
+        } hover:border-primary hover:bg-accent`}
+        onDragOver={handleDragOver}
+        onDrop={handleDrop}
+        role="region"
+        aria-label="購物車放置區域"
+      >
+        {selectedProducts.length === 0 ? (
+          <div className="flex flex-col items-center justify-center h-full min-h-[180px] text-muted-foreground">
+            <ShoppingCartIcon className="w-18 h-18 mb-4" />
+            <p className="text-center text-sm leading-relaxed max-w-xs">
+              把商品拖到這裡，或點一下商品放進購物車
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {selectedProducts.map((product) => (
+              <button
+                onClick={() => onProductRemove(product.id)}
+                key={product.id}
+                className="bg-card cursor-pointer rounded-lg p-3 shadow-md border border-border relative group"
+              >
+                <div
+                  className="absolute top-1 right-1 w-6 h-6 bg-danger hover:bg-danger-ink text-paper rounded-full text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                  aria-label={`移除 ${product.name}`}
+                >
+                  ×
+                </div>
+
+                <Product3D
+                  modelPath={product.modelPath}
+                  productName={product.name}
+                  className="mb-2"
+                  autoRotate={false}
+                  cameraControls={false}
+                  size="medium"
+                />
+
+                <div className="text-center">
+                  <h3 className="text-sm font-semibold mb-1">{product.name}</h3>
+                  <p className="text-sm font-bold text-success">
+                    ${product.price}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

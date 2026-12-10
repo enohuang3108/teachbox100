@@ -1,21 +1,77 @@
-import { pages } from "@/app/pages.config";
-import { ImageCard } from "@/components/molecules/ImageCard";
+import {
+  FACT_BADGE,
+  OfflineGuideDialog,
+} from "@/components/atoms/OfflineGuideDialog";
+import { HomeCatalog } from "@/components/home/HomeCatalog";
+import { HomeStage } from "@/components/home/HomeStage";
+import { getOrganizationSchema, getWebsiteSchema } from "@/lib/jsonld";
+import { Link } from "next-view-transitions";
+import Image from "next/image";
 
 export default function Home() {
+  const websiteSchema = getWebsiteSchema();
+  const organizationSchema = getOrganizationSchema();
+
   return (
-    <main className="flex min-h-screen flex-wrap items-center justify-center gap-4 px-16 py-32 lg:p-16">
-      {Object.entries(pages)
-        .map(([key, page]) => (
-          <ImageCard
-            key={key}
-            pageKey={key}
-            link={page.path}
-            imageSrc={page.imageSrc}
-            blurDataURL={page.blurDataURL}
-            cardTitle={page.title}
-            cardDescription={page.description}
-          />
-        ))}
-    </main>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteSchema),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationSchema),
+        }}
+      />
+      <HomeStage>
+        <section id="games" className="home-catalog">
+          <div className="home-wrap">
+            <h2>找教具</h2>
+            <HomeCatalog />
+          </div>
+        </section>
+
+        <footer className="home-foot">
+          <div className="home-wrap">
+            <div className="flex items-center gap-4">
+              {/* 頁尾用趴姿：橫向剪影跟這條橫帶版型合，也讀得出「到底了」 */}
+              <Image
+                src="/images/mascot/barkley-lying.webp"
+                alt=""
+                aria-hidden
+                width={160}
+                height={160}
+                className="size-20 shrink-0 object-contain"
+              />
+              <div className="max-w-xl text-base leading-[1.75] text-muted-foreground">
+                <p>
+                  認識新臺幣、看懂時鐘、算出找零。把生活裡真的用得到的能力，變成孩子玩得下去、能夠學習的小遊戲。
+                </p>
+                <p>如果有人想知道的話，這隻狗狗叫做阿黃。</p>
+              </div>
+            </div>
+
+            <ul className="flex flex-wrap gap-2.5">
+              <li className={FACT_BADGE}>完全免費</li>
+              {/* 這顆點得下去，會開安裝說明 */}
+              <li>
+                <OfflineGuideDialog />
+              </li>
+              <li className={FACT_BADGE}>
+                <Link
+                  href="/about"
+                  className="underline decoration-2 underline-offset-4"
+                >
+                  關於我們
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </footer>
+      </HomeStage>
+    </>
   );
 }

@@ -1,50 +1,67 @@
 import { Link } from "next-view-transitions";
 import Image from "next/image";
+import { getCoverPresentation } from "@/lib/cover-presentation";
 
 type CardProps = {
-  pageKey: string;
   imageSrc: string;
   blurDataURL: string;
   cardTitle: string;
   cardDescription: string;
-  cardWidth?: number;
   link: string;
+  /** 在格線中的序位，用來做進場 stagger */
+  index?: number;
   button?: React.ReactNode;
 };
 
+const FALLBACK_BLUR =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkAAIAAAoAAv/lxKUAAAAASUVORK5CYII=";
+
 export const ImageCard = ({
-  pageKey,
   imageSrc,
   blurDataURL,
   cardTitle,
   cardDescription,
-  cardWidth = 300,
   link,
+  index = 0,
   button,
 }: CardProps) => {
+  const presentation = getCoverPresentation(imageSrc);
+
   return (
     <Link
       href={link}
       prefetch={true}
-      className={`rounded-xl transition-all duration-300 hover:scale-105 w-[${cardWidth}px] overflow-hidden border border-zinc-200 bg-zinc-50 pb-3`}
+      style={{ animationDelay: `${index * 45}ms` }}
+      className="card-enter group flex w-full flex-col rounded-[1.25rem] bg-card p-2 ring-1 ring-black/[0.06] transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-[3px] hover:shadow-[0_8px_24px_-6px_rgb(2_13_21/0.14)] active:scale-[0.985] active:duration-150"
     >
-      <div className="relative aspect-video overflow-hidden">
+      <div
+        className={`relative aspect-[4/3] overflow-hidden rounded-[0.875rem] ${presentation.imageContainerClassName}`}
+      >
         <Image
           fill
           src={imageSrc}
-          placeholder="blur"
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 22vw"
+          placeholder={presentation.placeholder}
           blurDataURL={
-            blurDataURL ??
-            "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkAAIAAAoAAv/lxKUAAAAASUVORK5CYII="
+            presentation.placeholder === "blur"
+              ? blurDataURL || FALLBACK_BLUR
+              : undefined
           }
-          alt="image"
+          alt=""
+          className={presentation.imageClassName}
         />
       </div>
-      <div className="px-2 py-0 text-start text-zinc-900 sm:px-4 sm:pb-3">
-        <h3 className={"mt-3 mb-1 text-lg font-bold"}>{cardTitle}</h3>
-        <p className="text-sm leading-5">{cardDescription}</p>
+
+      <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
+        <h3 className="font-display text-xl leading-snug font-bold text-card-foreground">
+          {cardTitle}
+        </h3>
+        <p className="mt-1.5 text-sm leading-[1.75] text-muted-foreground">
+          {cardDescription}
+        </p>
       </div>
-      {button && <div className="px-2">{button}</div>}
+
+      {button && <div className="px-2 pb-2">{button}</div>}
     </Link>
   );
 };

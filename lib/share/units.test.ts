@@ -1,0 +1,165 @@
+import { describe, expect, it } from "vitest";
+import { STARTER_DECK } from "@/lib/memory/game";
+import { defaultIchibanPrizes } from "@/lib/ichiban/prizes";
+import { DEFAULT_SETTINGS } from "@/lib/monopoly/types";
+import { decodeFor, encodeFor, type SetupOf, type ShareUnit } from "./units";
+
+const samples: { [K in ShareUnit]: SetupOf<K> } = {
+  monopoly: {
+    settings: DEFAULT_SETTINGS,
+    players: [{ name: "小明", color: "#f43f5e", character: "cat" }],
+    questions: null,
+  },
+  "rail-rush": {
+    level: "hard",
+    cap: "normal",
+    title: "社會第二課",
+    ordered: true,
+    bank: [{ id: "q0", type: "boolean", text: "台北是台灣的首都", answer: "是", difficulty: "easy" }],
+  },
+  wheel: { text: "小明\n小華\n\n阿美", removeOnPick: true },
+  timer: {
+    mode: "exam",
+    seconds: 600,
+    warnMin: 5,
+    date: "2026-10-02",
+    slots: [
+      { id: "s0", subject: "國文", start: "08:10", end: "09:00" },
+      { id: "s1", subject: "午休", start: "12:00", end: "13:00", rest: true },
+    ],
+  },
+  gacha: { text: "蘋果\n香蕉", putBack: false },
+  ladder: {
+    names: "小明\n小華\n小美",
+    mode: "groups",
+    results: "掃地\n擦黑板",
+    groupCount: 3,
+    hideResults: false,
+  },
+  dice: { count: 3, mode: "text", faces: ["跳三下", "拍手", "唱歌", "", "轉圈", "再擲"] },
+  ichiban: { prizes: defaultIchibanPrizes() },
+  memory: {
+    preview: true,
+    deck: STARTER_DECK.map((g, i) => ({ ...g, id: `shared-${i}` })).concat({
+      id: `shared-${STARTER_DECK.length}`,
+      faces: ["data:image/webp;base64,AAAA", ""],
+      sameFace: true,
+    }),
+  },
+  multiplication: { tables: [2, 7, 9], count: 30 },
+  "clock-current-time": { period: "pm", showMinuteHint: false, answerMethod: "keypad" },
+  scoreboard: {
+    names: ["第 1 組", "小明"],
+    step: 5,
+    tone: "pastel",
+    hueSeed: 123.4,
+  },
+  "quiz-territory": {
+    cap: "normal",
+    names: ["藍隊", "紅隊"],
+    countdown: 5,
+    size: "large",
+    bank: [
+      {
+        id: "q0",
+        type: "choice",
+        text: "台灣最高的山是哪一座？",
+        options: ["玉山", "雪山"],
+        answer: "玉山",
+        difficulty: "easy",
+      },
+      { id: "q1", type: "boolean", text: "蝙蝠是鳥類。", answer: "否" },
+    ],
+  },
+  "quiz-morris": {
+    cap: "normal",
+    names: ["紅隊", "藍隊"],
+    bank: [
+      {
+        id: "q0",
+        type: "choice",
+        text: "哪一個是水果？",
+        options: ["蘋果", "鉛筆"],
+        answer: "蘋果",
+        difficulty: "easy",
+      },
+      { id: "q1", type: "boolean", text: "鯨魚是魚類。", answer: "否" },
+    ],
+  },
+  "quiz-quest": {
+    cap: "hard",
+    mode: "coop",
+    monsters: 8,
+    hearts: 2,
+    names: ["勇者隊", "騎士隊"],
+    title: "自然科",
+    bank: [
+      {
+        id: "q0",
+        type: "choice",
+        text: "哪一種動物會冬眠？",
+        options: ["熊", "老鷹"],
+        answer: "熊",
+        difficulty: "normal",
+        explanation: "熊在冬天會進入冬眠。",
+      },
+      { id: "q1", type: "boolean", text: "水在零度會結冰。", answer: "是" },
+    ],
+  },
+  "quiz-cannon": {
+    cap: "normal",
+    durability: 5,
+    names: ["獅子隊", "老鷹隊"],
+    title: "自然科",
+    bank: [{ id: "q0", type: "boolean", text: "水在零度會結冰。", answer: "是" }],
+  },
+  "ultimate-password": {
+    cap: "easy",
+    low: 0,
+    high: 500,
+    minutes: 5,
+    bank: [
+      {
+        id: "q0",
+        type: "choice",
+        text: "一打雞蛋有幾顆？",
+        options: ["6", "12"],
+        answer: "12",
+        difficulty: "easy",
+      },
+    ],
+  },
+};
+
+describe.each(Object.keys(samples) as ShareUnit[])("%s 分享連結", (unit) => {
+  it("來回編碼不變", async () => {
+    const hash = await encodeFor(unit, samples[unit] as never);
+    expect(await decodeFor(unit, "#" + hash)).toEqual(samples[unit]);
+  });
+
+  it("壞掉或別的格式回 null", async () => {
+    expect(await decodeFor(unit, "#setup=%%%")).toBeNull();
+    expect(await decodeFor(unit, "#other")).toBeNull();
+  });
+});
+
+it("各單元不會解別的單元的連結當成自己的", async () => {
+  const hash = await encodeFor("scoreboard", samples.scoreboard);
+  expect(await decodeFor("multiplication", hash)).toBeNull();
+  expect(await decodeFor("wheel", hash)).toBeNull();
+});
+
+describe("出題順序跟著分享連結走", () => {
+  it.each(["ultimate-password"] as const)("%s", async (unit) => {
+    const hash = await encodeFor(unit, { ...samples[unit], ordered: true } as never);
+    expect(await decodeFor(unit, "#" + hash)).toMatchObject({ ...samples[unit], ordered: true });
+    // 沒選依序的連結解出來不帶這欄 = 隨機
+    const plain = await decodeFor(unit, "#" + (await encodeFor(unit, samples[unit] as never)));
+    expect(plain).not.toHaveProperty("ordered");
+  });
+
+  it("monopoly", async () => {
+    const setup = { ...samples.monopoly, settings: { ...DEFAULT_SETTINGS, ordered: true } };
+    expect(await decodeFor("monopoly", "#" + (await encodeFor("monopoly", setup)))).toEqual(setup);
+  });
+});

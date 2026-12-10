@@ -1,0 +1,6 @@
+Use the attached orc character exactly: same colors, same thick outline weight, same shapes, same size and same three-quarter view.
+Make a cutout-animation puppet parts sheet for 2D rigging, three parts laid out side by side with generous empty space between them, nothing overlapping:
+1. BODY: everything except the head: the hunched round back, shoulders, both arms, fists gripping the axe handle, the whole axe, belt, trousers and legs. Where the head used to be, the green shoulder and chest continue as a complete rounded shape, fully colored and outlined, no hole.
+2. HEAD (eyes open): the head with the red bandana and its knot tails, the ear with the gold earring, brow, eyes, tusks and jaw, exactly as in the original, plus a little extra green skin at the back and bottom so it can tuck under the body.
+3. HEAD (eyes closed): identical to part 2 in every pixel, same position and size, only the eyes are closed (a short curved line under the brow).
+Every part fully outlined with the same thick dark plum-brown outline. Flat vector style, transparent background, no text, no labels.

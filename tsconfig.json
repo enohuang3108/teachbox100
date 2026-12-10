@@ -1,6 +1,14 @@
 {
   "compilerOptions": {
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext",
+      "webworker"
+    ],
+    "types": [
+      "@serwist/next/typings"
+    ],
     "allowJs": true,
     "target": "ES6",
     "skipLibCheck": true,
@@ -19,9 +27,32 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": [
+        "./*"
+      ]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".next-cannon/types/**/*.ts",
+    ".next-e2e-2/types/**/*.ts",
+    ".next-e2e-3/types/**/*.ts",
+    ".next-e2e-cannon/types/**/*.ts",
+    ".next-e2e-castle/types/**/*.ts",
+    ".next-e2e-claude/types/**/*.ts",
+    ".next-e2e-p/types/**/*.ts",
+    ".next-e2e/types/**/*.ts",
+    ".next-speech-settings/types/**/*.ts",
+    ".next-speech-turbo/types/**/*.ts",
+    ".next-speech/types/**/*.ts",
+    ".next-zhuyin/types/**/*.ts",
+    ".next/types/**/*.ts",
+    "next-env.d.ts",
+    "types/**/*.d.ts",
+  ],
+  "exclude": [
+    "node_modules",
+    "public/sw.js"
+  ]
 }

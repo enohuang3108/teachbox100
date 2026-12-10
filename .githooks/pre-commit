@@ -1,0 +1,17 @@
+#!/bin/sh
+# factory commit checkpoint: the staged files go to .factory/test commit (seconds; no browser, no receipt to record).
+# Skip on purpose: git commit --no-verify. Enabled by core.hooksPath=.githooks (package.json prepare).
+# ponytail: reads the working tree, not the staged blob; a partial `git add -p` is checked as the whole file.
+
+# agent 一律在自己的分支上做（09-30「你有新開獨立的 branch 嗎？」四次）；人自己在 main commit 不受影響
+if [ -n "${CLAUDECODE:-}" ] && [ "$(git branch --show-current)" = main ]; then
+  echo "擋下 commit：agent 不在 main 上 commit。先開分支：git switch -c <type>/<主題>" >&2
+  exit 1
+fi
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -n "$files" ] || exit 0
+set -f   # routes such as app/s/[id] are paths, not globs
+IFS='
+'
+# shellcheck disable=SC2086  # one path per line on purpose
+exec .factory/test commit $files

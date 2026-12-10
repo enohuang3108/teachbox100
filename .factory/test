@@ -1,0 +1,166 @@
+#!/bin/bash
+# factory checkpoints (~/agent-kit/brigade/testing.md). Each tool runs once per call, however many files changed.
+#   .factory/test stop <file>...      lint, types, design tokens and the unit tests named after those files
+#   .factory/test commit <file>...    stop, plus a secret scan of the staged diff
+#   .factory/test push <file>...      stop, plus every unit test, a secret scan of the branch, and (product code only)
+#                                     a production build with the browser specs of the units those files belong to
+#   .factory/test release             everything: every unit test, every spec on desktop, the mobile list, the weekly scan
+#   .factory/test weekly              production dependency audit and a secret scan of the whole tree
+#   .factory/test specs <file>...     dry run: print the specs push would run
+set -uf   # -f: routes such as app/s/[id] are paths, not globs
+# A git hook exports these; a tool that opens another repo would act on this one (weather, 11/25). Only the staged scan needs the index.
+hook_index=${GIT_INDEX_FILE-}
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+cp=${1:-}
+case $cp in
+  stop|commit|push|release|weekly|specs) shift ;;
+  *) echo "usage: .factory/test <stop|commit|push|release|weekly|specs> [file...]" >&2; exit 2 ;;
+esac
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+cd "$ROOT" || exit 1
+fail=0
+run() { local out; out=$("$@" 2>&1) || { printf '✗ %s\n%s\n' "$(printf '%s' "$*" | cut -c1-200)" "$out" >&2; fail=1; }; }
+
+# Product file → the specs that walk its unit. Shared UI and config get a short smoke, not the whole suite; the rest,
+# visual.spec.ts and the mobile project wait for release. scoreboard-live and scoreboard-relay-outage need public relays, so they run by hand only.
+specs_for() {
+  case $1 in
+    e2e/visual.spec.ts|e2e/scoreboard-live.spec.ts|e2e/scoreboard-relay-outage.spec.ts) ;;
+    e2e/*.spec.ts) basename "$1" .spec.ts ;;
+    *.test.ts|*.test.tsx|*.stories.tsx|*.md) ;;
+    app/quiz/cannon/*|components/cannon/*|lib/cannon/*) echo cannon ;;
+    app/quiz/morris/*|components/morris/*|lib/morris/*) echo morris ;;
+    app/quiz/quest/*|components/quest/*|lib/quest/*) echo quest ;;
+    app/quiz/territory/*|components/territory/*|lib/territory/*) echo territory territory-bank territory-speech ;;
+    app/rail-rush/*|components/rail-rush/*|lib/rail-rush/*) echo rail-rush ;;
+    app/ultimate-password/*|components/ultimate-password/*|lib/ultimate-password/*) echo game-template question-reading ;;
+    app/monopoly/*|components/monopoly/*|lib/monopoly/*) echo monopoly-island setup-and-start question-reading ;;
+    lib/questions/*|components/organisms/BankEditor.tsx|components/organisms/QuestionBankStep.tsx) echo question-library question-reading shared-bank-selection ;;
+    lib/share/*|lib/short-link.ts|app/api/share/*|app/s/*) echo open-share-link memory-photo-share ;;
+    app/draw/wheel/*|components/wheel/*|lib/wheel/*) echo wheel-result ;;
+    app/draw/gacha/*|components/gacha/*|lib/gacha/*) echo gacha ;;
+    app/draw/ichiban/*|components/ichiban/*|lib/ichiban/*) echo ichiban ichiban-sound ;;
+    app/draw/ladder/*|components/ladder/*|lib/ladder/*) echo ladder ;;
+    app/draw/dice/*|components/dice/*|lib/dice/*) echo dice ;;
+    app/draw/*|components/draw/*) echo wheel-result gacha ladder dice ichiban home ;;
+    app/memory/*|components/memory/*|lib/memory/*) echo memory-completion ;;
+    app/multiplication/*|components/multiplication/*|lib/math/*) echo multiplication-finish ;;
+    app/clock/*|lib/clock/*) echo clock-drag game-template ;;
+    app/coin/*|lib/coin/*) echo coin-buy-cart coin-equivalent-settings coin-introduction game-template ;;
+    app/noise/*|components/noise/*|lib/noise/*) echo noise-stream instant-tools ;;
+    app/timer/*|components/timer/*|lib/timer/*) echo instant-tools ;;
+    app/scoreboard/*|components/scoreboard/*|lib/scoreboard/*) echo scoreboard-buzz scoreboard-retry-wait scoreboard-relay-failure instant-tools ;;
+    app/page.tsx|app/home.config.ts|components/home/*) echo home ;;
+    app/*|components/*|lib/*|hooks/*|styles/*|next.config.js|package.json|pnpm-lock.yaml) echo home setup-and-start game-template ;;
+  esac
+}
+pick() { for f in "$@"; do specs_for "$f"; done | tr ' ' '\n' | sed '/^$/d' | sort -u; }
+
+# Build and serve this worktree's own production site (.factory/verify: own port and dist dir, never the user's 3100), then
+# run Playwright against it. Production, because dev compiles a route on its first hit and turns specs falsely red.
+# A spec that is green on the second try is a warning, not a failure.
+browser() { # browser <playwright args>...
+  local log port r
+  log=$(mktemp -d "${TMPDIR:-/tmp}/teachbox100-e2e.XXXXXX") || { fail=1; return; }
+  trap '.factory/verify cleanup > /dev/null 2>&1' EXIT
+  trap 'exit 130' INT TERM
+  .factory/verify cleanup > /dev/null 2>&1   # a running production server would serve the build before this change
+  .factory/verify launch prod > "$log/launch.log" 2>&1
+  r=$?
+  if [ $r -ne 0 ]; then
+    printf '✗ production build／啟動失敗\n%s\n' "$(tail -40 "$log/launch.log")" >&2
+    fail=1; return
+  fi
+  port=$(sed -nE 's|^ready: http://127\.0\.0\.1:([0-9]+).*|\1|p' "$log/launch.log")
+  E2E_PORT=$port E2E_REUSE_SERVER=1 pnpm exec playwright test "$@" --workers=2 --retries=1 --reporter=list \
+    --output "$log/results" < /dev/null > "$log/e2e.log" 2>&1
+  r=$?
+  grep -E '^ +[0-9]+ flaky' -A 20 "$log/e2e.log" | sed 's/^/⚠ 第二次才綠：/' >&2
+  # A filter that matches nothing must not count as green.
+  if [ $r -ne 0 ] || ! grep -qE '[0-9]+ (passed|flaky)' "$log/e2e.log"; then
+    printf '✗ 瀏覽器測試紅了（完整輸出 %s/e2e.log，trace 在 %s/results）\n%s\n' "$log" "$log" "$(tail -60 "$log/e2e.log")" >&2
+    fail=1
+  fi
+}
+scan() {
+  local hits
+  hits=$(git diff -U0 "$@" | .factory/bin/secret-scan) || { printf '✗ 秘密掃描\n%s\n金鑰放 .env.local 或 1Password，不進 git\n' "$hits" >&2; fail=1; }
+}
+
+# Every commit in the range, not its net diff: a key added and removed again is still in the pushed history (public repo).
+# An unreadable range is red.
+scan_commits() {
+  local log hits
+  log=$(mktemp) || { fail=1; return; }
+  if ! git log -p -U0 --format= --diff-merges=first-parent "$1" -- > "$log" 2>&1; then
+    printf '✗ 秘密掃描讀不到 %s（先 git fetch origin）\n' "$1" >&2; fail=1
+  elif ! hits=$(.factory/bin/secret-scan < "$log"); then
+    printf '✗ 秘密掃描（%s 的某個 commit）\n%s\n' "$1" "$(printf '%s\n' "$hits" | sort -u)" >&2; fail=1
+  fi
+  rm -f "$log"
+}
+
+js=(); units=(); types=0; tokens=0
+sort_file() {
+  local f=$1 b t
+  [ -f "$f" ] || return 0
+  case $f in
+    node_modules/*|.next*/*|.factory/evidence/*|public/*) return 0 ;;
+    *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs)
+      js+=("$f")
+      case $f in *.ts|*.tsx) types=1 ;; esac
+      case $f in app/*|components/*|lib/*) tokens=1 ;; esac
+      case $f in
+        e2e/*) ;;
+        *.test.ts|*.test.tsx) units+=("$f") ;;
+        *) b=${f%.*}; for t in "$b.test.ts" "$b.test.tsx"; do [ -f "$t" ] && units+=("$t"); done ;;
+      esac ;;
+    tsconfig*.json|.vscode/*) ;;   # JSONC
+    *.json) run node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f" ;;
+    *.py) run python3 -c 'import ast,sys; ast.parse(open(sys.argv[1]).read(), sys.argv[1])' "$f" ;;
+    .factory/bin/secret-scan*) run ~/agent-kit/brigade/bin/brigade-shell-lint "$f"; run .factory/bin/secret-scan-test ;;
+    .factory/verify|.factory/test|.factory/checks|.factory/worktree-setup|.factory/bin/*|.githooks/*|*.sh)
+      run ~/agent-kit/brigade/bin/brigade-shell-lint "$f" ;;
+  esac
+  return 0
+}
+
+if [ "$cp" = specs ]; then pick "$@"; exit 0; fi
+
+if [ "$cp" = release ]; then
+  run pnpm exec oxlint --type-aware --quiet
+  run pnpm exec tsc --noEmit
+  run node scripts/check-design-tokens.mjs
+elif [ "$cp" != weekly ]; then
+  for f in "$@"; do sort_file "${f#"$ROOT"/}"; done
+  [ "$cp" != push ] || types=1   # a branch that only deletes a file can still break its importers
+  [ ${#js[@]} -eq 0 ] || run pnpm exec oxlint --type-aware --quiet "${js[@]}"
+  [ $types -eq 0 ] || run pnpm exec tsc --noEmit   # incremental (tsconfig.json): only the first run in a checkout is slow
+  [ $tokens -eq 0 ] || run node scripts/check-design-tokens.mjs
+fi
+case $cp in
+  stop|commit) [ ${#units[@]} -eq 0 ] || run pnpm exec vitest run "${units[@]}" ;;
+  push|release) run pnpm exec vitest run ;;   # not `pnpm test`: a branch can edit package.json scripts
+esac
+case $cp in
+  commit) GIT_INDEX_FILE=${hook_index:-$(git rev-parse --git-path index)} scan --cached ;;
+  push)
+    # pre-push names what it pushes ("<base>..<sha>"); otherwise the branch against its base.
+    for r in ${PUSH_RANGES:-${FACTORY_BASE:-origin/main}..HEAD}; do scan_commits "$r"; done ;;
+esac
+
+# The browser part is the slow one: skip it when something cheaper is already red.
+if [ "$cp" = push ] && [ $fail -eq 0 ]; then
+  paths=()
+  for s in $(pick "$@"); do
+    if [ -f "e2e/$s.spec.ts" ]; then paths+=("e2e/$s.spec.ts"); else echo "✗ specs_for 指到不存在的 e2e/$s.spec.ts" >&2; fail=1; fi
+  done
+  [ $fail -ne 0 ] || [ ${#paths[@]} -eq 0 ] || browser "${paths[@]}" --project=desktop
+fi
+if [ "$cp" = release ] && [ $fail -eq 0 ]; then browser; fi
+
+if [ "$cp" = weekly ] || [ "$cp" = release ]; then
+  run pnpm audit --prod --audit-level=high
+  scan 4b825dc642cb6eb9a060e54bf8d69288fbee4904 HEAD   # git's empty tree: every tracked file as added
+fi
+exit $fail

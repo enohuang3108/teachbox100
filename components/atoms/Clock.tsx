@@ -59,6 +59,8 @@ interface ClockProps {
   className?: string;
   draggable?: boolean;
   showAmPm?: boolean; // Controls AM/PM display on clock face
+  /** 錶框外的 0、5、10…分鐘提示 */
+  showMinuteNumbers?: boolean;
 }
 
 const Clock: FC<ClockProps> = ({
@@ -68,6 +70,7 @@ const Clock: FC<ClockProps> = ({
   className,
   draggable = true,
   showAmPm = false,
+  showMinuteNumbers = true,
 }) => {
   const clockRef = useRef<HTMLDivElement>(null);
   const currentClockWidth = clockRef.current?.clientWidth ?? undefined;
@@ -156,7 +159,7 @@ const Clock: FC<ClockProps> = ({
       document.addEventListener("touchmove", handleMove);
       document.addEventListener("touchend", handleEnd);
     },
-    [calculateAngle, currentStrategy, draggable, onChange, precision],
+    [calculateAngle, currentStrategy, draggable, onChange, precision, time],
   );
 
   const displayHour12 = time.hour === 0 || time.hour === 12 ? 12 : time.hour % 12;
@@ -197,7 +200,7 @@ const Clock: FC<ClockProps> = ({
         <div
           key={i}
           className={cn(
-            "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none text-neutral-400 text-base font-medium",
+            "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none text-muted-foreground text-base font-medium",
           )}
           style={{
             transform: `rotate(${deg}deg) translateY(-180px) rotate(-${deg}deg)`,
@@ -219,7 +222,7 @@ const Clock: FC<ClockProps> = ({
         <div
           key={i}
           className={cn(
-            "absolute left-1/2 top-1/2 h-4 w-[1px] -translate-x-1/2 -translate-y-1/2 bg-gray-500",
+            "absolute left-1/2 top-1/2 h-4 w-[1px] -translate-x-1/2 -translate-y-1/2 bg-stone",
           )}
           style={{
             transform: `rotate(${deg}deg) translateY(149px)`,
@@ -235,7 +238,7 @@ const Clock: FC<ClockProps> = ({
         {/* 時針 */}
         <div
           className={cn(
-            "absolute top-1/2 left-1/2 origin-bottom rounded-full bg-black shadow-md w-[4px] h-[28%] -translate-x-1/2 -translate-y-full",
+            "absolute top-1/2 left-1/2 origin-bottom rounded-full bg-ink shadow-md w-[4px] h-[28%] -translate-x-1/2 -translate-y-full",
             !isDraggingRef.current && "transition-transform duration-300 ease-in-out",
           )}
           style={{
@@ -246,7 +249,7 @@ const Clock: FC<ClockProps> = ({
         {/* 分針 */}
         <div
           className={cn(
-            "absolute top-1/2 left-1/2 origin-bottom rounded-full bg-black shadow-sm w-[6px] h-[43%] -translate-x-1/2 -translate-y-full",
+            "absolute top-1/2 left-1/2 origin-bottom rounded-full bg-ink shadow-sm w-[6px] h-[43%] -translate-x-1/2 -translate-y-full",
             !isDraggingRef.current && "transition-transform duration-300 ease-in-out",
             { "cursor-move": precision === "minute" && draggable && !!onChange }
           )}
@@ -257,10 +260,11 @@ const Clock: FC<ClockProps> = ({
           onTouchStart={precision === "minute" ? handleDragStart : undefined}
         />
 
-        {/* drag ball */}
+        {/* drag ball：不能拖的鐘面不畫 */}
+        {draggable && onChange && (
         <div
           className={cn(
-            "absolute top-1/2 left-1/2 rounded-full bg-blue-500 size-3 -translate-x-1/2 -translate-y-full",
+            "absolute top-1/2 left-1/2 rounded-full bg-primary size-3 -translate-x-1/2 -translate-y-full",
             !isDraggingRef.current && "transition-transform duration-300 ease-in-out",
             { "cursor-move": precision === "minute" && draggable && !!onChange }
           )}
@@ -270,12 +274,13 @@ const Clock: FC<ClockProps> = ({
           onMouseDown={precision === "minute" ? handleDragStart : undefined}
           onTouchStart={precision === "minute" ? handleDragStart : undefined}
         />
+        )}
 
         {/* 秒針 */}
         {precision === "second" && (
           <div
             className={cn(
-              "absolute top-1/2 left-1/2 origin-bottom rounded-full bg-red-500 shadow-sm w-[1px] h-[43%] -translate-x-1/2 -translate-y-full transition-transform duration-300 ease-in-out",
+              "absolute top-1/2 left-1/2 origin-bottom rounded-full bg-danger shadow-sm w-[1px] h-[43%] -translate-x-1/2 -translate-y-full transition-transform duration-300 ease-in-out",
               {
                 "cursor-move": precision === "second" && draggable && !!onChange,
               },
@@ -296,13 +301,15 @@ const Clock: FC<ClockProps> = ({
       id="clock"
       ref={clockRef}
       className={cn(
-        "relative w-[320px] h-[320px] m-16 rounded-full border-4 border-gray-800 bg-white touch-none",
+        "relative w-[320px] h-[320px] m-16 rounded-full border-4 border-ink bg-paper",
+        // 只有能拖的鐘面要攔觸控；唯讀的要讓手機能捲過去
+        draggable && onChange && "touch-none",
         className,
       )}
     >
       {renderClockHands()}
       {renderHourNumbers()}
-      {renderMinuteNumbers()}
+      {showMinuteNumbers && renderMinuteNumbers()}
       {renderClockTicks()}
 
       {/* 顯示上下午指示 */}
@@ -313,7 +320,7 @@ const Clock: FC<ClockProps> = ({
       )}
 
       {/* 中心點 */}
-      <div className="absolute top-1/2 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 transform rounded-full bg-black shadow" />
+      <div className="absolute top-1/2 left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 transform rounded-full bg-ink shadow" />
     </div>
   );
 };

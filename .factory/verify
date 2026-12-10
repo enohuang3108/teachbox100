@@ -1,0 +1,226 @@
+#!/bin/sh
+# brigade verify for TeachBox100. Contract: ~/agent-kit/brigade/README.md; recipes: .factory/features/.
+#   .factory/verify doctor                    read-only health check
+#   .factory/verify launch [dev|prod]         start this worktree's own Next server to ready (default dev)
+#   .factory/verify drive <feature> [sub]     run a mapped feature's Playwright journeys, evidence in $EVIDENCE
+#   .factory/verify cleanup                   stop what this script started, keep evidence
+#   .factory/verify                           smoke: launch dev → doctor → drive home → cleanup
+# Exit: 0 ok, 1 broken, 2 needs a human (port taken by someone else, deps or browsers missing).
+# BRIGADE_PROJECT=mobile drives the Pixel 5 project instead of desktop.
+set -u
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+KEY=$(printf %s "$ROOT" | cksum | cut -d' ' -f1)
+# One server per worktree, never the user's 3100: port 3200–3299 and dist dir keyed by the worktree path.
+PORT=$((3200 + KEY % 100))
+DIST=.next-brigade-$((KEY % 100))
+# $TMPDIR is per-user on macOS; a shared /tmp path could be pre-created by another user to swap the pidfile.
+STATE=${TMPDIR:-/tmp}/teachbox100-brigade-$KEY
+PROJECT=${BRIGADE_PROJECT:-desktop}
+URL=http://127.0.0.1:$PORT
+(umask 077; mkdir -p "$STATE")
+[ -O "$STATE" ] && [ ! -L "$STATE" ] || { echo "needs human: $STATE is not a directory owned by $(id -un)" >&2; exit 2; }
+
+say() { printf '%s\n' "$*"; }
+need_human() { say "needs human: $*" >&2; exit 2; }
+web_pid() { p=$(cat "$STATE/web.pid" 2>/dev/null) && kill -0 "$p" 2>/dev/null && say "$p"; }
+port_pid() { lsof -ti "tcp:$PORT" -sTCP:LISTEN 2>/dev/null | head -1; }
+only_our_line() { [ "$(grep -vF "$DIST/" "$1" | tr -d ' ,' | sort)" = "$(tr -d ' ,' < "$2" | sort)" ]; }
+kill_tree() { for c in $(pgrep -P "$1"); do kill_tree "$c"; done; kill "$1" 2>/dev/null; }
+# Ready = the home page renders the unit grid, not just a socket answering (dev compiles on first hit).
+ready() { curl -sf --max-time 120 "$URL/" 2>/dev/null | grep -q 'href="/draw"'; }
+# Evidence is staged outside the repo and moved in when the drive ends: next dev recompiles on any file written under
+# the worktree, and a recompile mid-journey full-reloads the page so it never hydrates (10/28, quiz library).
+new_evidence() {
+  name=$(date +%Y%m%d-%H%M%S)-$1
+  FINAL=$ROOT/.factory/evidence/$name; EVIDENCE=$STATE/run/$name
+  mkdir -p "$EVIDENCE"; export EVIDENCE
+  { say "feature: $1 ${2:-}"; say "project: $PROJECT"; say "server: $URL ($(cat "$STATE/mode" 2>/dev/null || echo ?))"
+    say "rev: $(git -C "$ROOT" rev-parse --short HEAD)$(git -C "$ROOT" diff --quiet || echo ' +dirty')"; say "started: $(date '+%F %T')"; } > "$EVIDENCE/summary.txt"
+}
+
+# Feature map → "sub spec|test-title-regex" per line, then the routes to screenshot. Keep in step with .factory/features/*.md.
+pairs() {
+  case $1 in
+    home) printf '%s\n' "grid home.spec.ts|首頁目錄列出全部單元" "tabs home.spec.ts|目錄依用途分三類" \
+      "still home.spec.ts|跑不動 3D 時看靜態圖" "scene home.spec.ts|3D 準備好後換上畫布" ;;
+    draw) printf '%s\n' "wheel wheel-result.spec.ts|抽籤轉盤轉完" "wheel-start setup-and-start.spec.ts|轉盤與扭蛋機以老師輸入的名單開始" \
+      "gacha gacha.spec.ts|轉出扭蛋、打開揭曉" "ladder ladder.spec.ts|自訂結果：全部到底才一行一行揭曉" \
+      "dice dice.spec.ts|設定三顆文字骰" "ichiban ichiban.spec.ts|設定獎項內容後，撕開票券" \
+      "redirect gacha.spec.ts|舊的抽籤機網址永久轉到扭蛋機" ;;
+    tools) printf '%s\n' "timer instant-tools.spec.ts|計時器開始後可暫停" "noise noise-stream.spec.ts|合成音訊讓噪音刻度升降" \
+      "noise-blocked instant-tools.spec.ts|噪音計被拒絕麥克風時" "score instant-tools.spec.ts|計分板點組別加分" ;;
+    memory) printf '%s\n' "start setup-and-start.spec.ts|翻牌配對以有效預設牌組開始" "finish memory-completion.spec.ts|翻牌配對完成後顯示結算" ;;
+    clock) printf '%s\n' "drag clock-drag.spec.ts|右下角時間滑桿跨越 12 點" ;;
+    multiplication) printf '%s\n' "start setup-and-start.spec.ts|九九乘法選好範圍後開始" "finish multiplication-finish.spec.ts|九九乘法完成後保留作答紀錄" \
+      "perfect multiplication-finish.spec.ts|九九乘法全對時" ;;
+    quiz) printf '%s\n' "territory territory.spec.ts|領地戰可選小場地" "library question-library.spec.ts|瀏覽器建立題庫後七個遊戲共用" \
+      "share-open open-share-link.spec.ts|分享預覽保留大小寫" ;;
+    cannon) printf '%s\n' "play cannon.spec.ts|選耐久、兩隊準備" "settings cannon.spec.ts|比賽中改設定" ;;
+    quest) printf '%s\n' "versus quest.spec.ts|比賽：答對扣怪物血" "coop quest.spec.ts|合作：兩隊共用心" ;;
+    rail-rush) printf '%s\n' "play rail-rush.spec.ts|困難模式：答對才拆樹拿木材" "settings rail-rush.spec.ts|遊戲中改設定" ;;
+    monopoly) printf '%s\n' "island monopoly-island.spec.ts|大富翁在 3D 島上開局" "settings setup-and-start.spec.ts|大富翁設定頁直接開局" ;;
+    morris) printf '%s\n' "play morris.spec.ts|圈叉搶答會鎖場下棋" "win morris.spec.ts|圈叉搶答連線獲勝時" ;;
+    ultimate-password) printf '%s\n' "play game-template.spec.ts|/ultimate-password 先選題庫與難度" "resume game-template.spec.ts|/ultimate-password 重新整理後接著玩" ;;
+    coin) printf '%s\n' "value game-template.spec.ts|/coin/value 介紹頁按開始練習" "pay game-template.spec.ts|/coin/pay 介紹頁按開始練習" \
+      "change game-template.spec.ts|/coin/change 介紹頁按開始練習" "introduction coin-introduction.spec.ts|認識新臺幣列出九種面額" \
+      "equivalent coin-equivalent-settings.spec.ts|金錢等值換算記住關閉的硬幣面額" "buy coin-buy-cart.spec.ts|桌機拖放、手機點選商品" ;;
+    *) return 1 ;;
+  esac
+}
+routes() {
+  case $1 in
+    home) say / ;; draw) say /draw /draw/wheel /draw/gacha /draw/ladder /draw/dice /draw/ichiban ;; clock) say /clock/current-time ;;
+    tools) say /timer /noise /scoreboard ;; memory|multiplication|rail-rush|monopoly|ultimate-password) say "/$1" ;;
+    quiz) say /quiz/territory /quiz/morris /quiz/quest /quiz/cannon /ultimate-password /monopoly /rail-rush / ;;
+    cannon|quest|morris) say "/quiz/$1" ;;
+    coin) say /coin/value /coin/pay /coin/change /coin/introduction /coin/equivalent /coin/buy ;;
+  esac
+}
+# The map must still point at real tests and each feature file at real subs; a renamed test breaks it silently otherwise.
+map_check() {
+  t=$(cd "$ROOT" && pnpm exec playwright test --list --project=desktop 2>&1) || { say "FAIL playwright --list: $t"; return 1; }
+  m=0
+  for f in "$ROOT"/.factory/features/*.md; do
+    f=$(basename "$f" .md); [ "$f" = README ] && continue
+    list=$(pairs "$f") || { say "FAIL map: features/$f.md has no entry in pairs"; m=1; continue; }
+    grep -qF "(./$f.md)" "$ROOT/.factory/features/README.md" || { say "FAIL map: $f.md not indexed in features/README.md"; m=1; }
+    while IFS='|' read -r head title; do
+      say "$t" | grep -F "${head#* }:" | grep -qF "$title" || { say "FAIL map: $f ${head%% *} matches no test: ${head#* } / $title"; m=1; }
+      grep -qF "\`${head%% *}\`" "$ROOT/.factory/features/$f.md" || { say "FAIL map: $f ${head%% *} missing from $f.md"; m=1; }
+    done <<EOF
+$list
+EOF
+  done
+  [ $m -eq 0 ] && say "ok map: every sub-feature points at a test"
+  return $m
+}
+# dev compiles a route on its first hit; on a loaded machine that alone eats the 30s test budget (10/28: 43s compiles).
+prewarm() {
+  for r in $(routes "$1"); do
+    t0=$(date +%s); curl -sf -o /dev/null --max-time 300 "$URL$r" || { say "FAIL prewarm $r"; return 1; }
+    say "warm $r ($(( $(date +%s) - t0 ))s)"
+  done
+}
+
+doctor() {
+  bad=0
+  say "worktree: $ROOT"; say "port: $PORT  dist: $DIST  state: $STATE"
+  say "node $(node -v 2>/dev/null || echo missing)  pnpm $(pnpm -v 2>/dev/null || echo missing)"
+  [ -d "$ROOT/node_modules/@playwright/test" ] || { say "FAIL node_modules missing: pnpm install"; bad=2; }
+  ls "$HOME/Library/Caches/ms-playwright" "$HOME/.cache/ms-playwright" 2>/dev/null | grep -q '^chromium' \
+    || { say "FAIL Playwright Chromium missing: pnpm exec playwright install chromium"; bad=2; }
+  [ -f "$ROOT/.env.local" ] && grep -q '^KV_REST_API_URL=' "$ROOT/.env.local" \
+    && say "note: .env.local points at the shared production Redis; share links created here live 30 days (.factory/README.md door 10)" \
+    || say "note: no KV_REST_API_* in .env.local; /api/share will fail, journeys that mock it still run"
+  [ $bad -eq 0 ] && { map_check || bad=1; }
+  p=$(port_pid); w=$(web_pid)
+  if [ -n "$w" ] && [ "$p" = "$w" -o -n "$(pgrep -P "$w")" ]; then
+    if ready; then say "ok server $URL pid $w ($(cat "$STATE/mode"))"; else say "FAIL server pid $w up but $URL/ not ready"; bad=1; fi
+  elif [ -n "$p" ]; then say "FAIL port $PORT held by pid $p, not ours"; bad=2
+  else say "server: not running (.factory/verify launch)"; fi
+  load=$(sysctl -n vm.loadavg 2>/dev/null | awk '{print int($2)}'); cpus=$(sysctl -n hw.ncpu 2>/dev/null || nproc)
+  [ -n "$load" ] && [ "$load" -gt $((cpus * 2)) ] && say "note: load average $load on $cpus cores — dev compiles slow down; journeys may need BRIGADE_TIMEOUT_MS=120000 or launch prod"
+  u=$(lsof -ti tcp:3100 -sTCP:LISTEN 2>/dev/null | head -1)
+  [ -n "$u" ] && say "note: user's dev server on 3100 (pid $u) — never touch it or its .next"
+  return $bad
+}
+
+launch() {
+  mode=${1:-dev}
+  case $mode in dev|prod) ;; all|web) mode=dev ;; *) say "unknown surface: $mode (dev|prod)" >&2; return 1 ;; esac
+  if w=$(web_pid); then
+    if [ "$(cat "$STATE/mode")" = "$mode" ] && ready; then say "ready: $URL already up (pid $w, $mode)"; return 0; fi
+    kill_tree "$w"; rm -f "$STATE/web.pid"; sleep 1
+  fi
+  p=$(port_pid); [ -n "$p" ] && need_human "port $PORT held by pid $p, not started by this worktree's verify"
+  [ -d "$ROOT/node_modules/@playwright/test" ] || need_human "node_modules missing: pnpm install"
+  cd "$ROOT" || return 1
+  # next adds "$DIST/types/**/*.ts" to tsconfig.json (and re-sorts it); cleanup puts the user's copy back.
+  # Left over from a run that was killed: back up the committed copy instead, or the line would stay for good.
+  if [ ! -f "$STATE/tsconfig.json" ]; then
+    git show HEAD:tsconfig.json > "$STATE/tsconfig.json"
+    only_our_line tsconfig.json "$STATE/tsconfig.json" || cp tsconfig.json "$STATE/tsconfig.json"
+  fi
+  if [ "$mode" = prod ]; then
+    # Production build for 3D units (ichiban): dev cold-compile times out the journeys.
+    say "building into $DIST (log: $STATE/build.log)"
+    NEXT_DIST_DIR=$DIST SENTRY_ENVIRONMENT=e2e pnpm exec next build > "$STATE/build.log" 2>&1 || { tail -30 "$STATE/build.log" >&2; return 1; }
+    cmd=start
+  else cmd=dev; fi
+  NEXT_DIST_DIR=$DIST SENTRY_ENVIRONMENT=e2e nohup pnpm exec next $cmd . --hostname 127.0.0.1 --port "$PORT" > "$STATE/web.log" 2>&1 &
+  say $! > "$STATE/web.pid"; say "$mode" > "$STATE/mode"
+  i=0
+  until ready; do
+    i=$((i + 1)); [ $i -gt 60 ] && { say "not ready after 180s (log: $STATE/web.log)" >&2; tail -20 "$STATE/web.log" >&2; return 1; }
+    kill -0 "$(cat "$STATE/web.pid")" 2>/dev/null || { say "server exited (log: $STATE/web.log)" >&2; tail -20 "$STATE/web.log" >&2; return 1; }
+    sleep 3
+  done
+  say "ready: $URL/ renders the unit grid (pid $(cat "$STATE/web.pid"), $mode, log $STATE/web.log)"
+}
+
+drive() {
+  feature=$1; sub=${2:-}
+  list=$(pairs "$feature") || { say "unknown feature: $feature (see .factory/features/README.md)" >&2; return 1; }
+  [ -n "$sub" ] && { list=$(say "$list" | grep "^$sub ") || { say "unknown sub-feature: $feature $sub" >&2; return 1; }; }
+  web_pid >/dev/null && ready || { say "server not ready: run .factory/verify launch first" >&2; return 2; }
+  new_evidence "$feature" "$sub"
+  rc=0
+  [ "$(cat "$STATE/mode")" = dev ] && { prewarm "$feature" | tee -a "$EVIDENCE/summary.txt"; }
+  # Playwright reuses our server (E2E_REUSE_SERVER) instead of starting one on 3100; trace keeps every action's before/after DOM.
+  say "$list" | while IFS='|' read -r head title; do
+    s=${head%% *}; spec=${head#* }
+    say "== $feature $s: $spec / $title"
+    E2E_PORT=$PORT E2E_REUSE_SERVER=1 pnpm exec playwright test -c .factory/bin/playwright.record.config.ts "e2e/$spec" -g "$title" --project="$PROJECT" \
+      --timeout "${BRIGADE_TIMEOUT_MS:-60000}" --trace on --reporter=list --output "$EVIDENCE/pw-$s" > "$EVIDENCE/$s.log" 2>&1
+    r=$?; tail -5 "$EVIDENCE/$s.log"
+    # A grep that matches nothing passes with 0 tests; that is a broken map, not a green journey.
+    grep -qE '[0-9]+ passed' "$EVIDENCE/$s.log" && [ $r -eq 0 ] || { say "FAIL $feature $s (log $EVIDENCE/$s.log)"; echo "$s" >> "$EVIDENCE/failed"; }
+  done
+  [ -f "$EVIDENCE/failed" ] && rc=1
+  # One recording of the whole drive, sub by sub (redirect only sends a request, so it has none).
+  find "$EVIDENCE" -name '*.webm' -exec ls -tr {} + 2>/dev/null | sed "s/.*/file '&'/" > "$EVIDENCE/videos.txt"
+  if [ ! -s "$EVIDENCE/videos.txt" ]; then say "note: no recording"
+  elif ! command -v ffmpeg >/dev/null; then say "note: ffmpeg missing, recordings stay as pw-<sub>/*/*.webm"
+  else ffmpeg -nostdin -loglevel error -y -f concat -safe 0 -i "$EVIDENCE/videos.txt" -c:v libx264 -pix_fmt yuv420p "$EVIDENCE/run.mp4" || { say "FAIL run.mp4"; rc=1; }
+  fi
+  rm -f "$EVIDENCE/videos.txt"
+  # After-state for a human or agent to look at: each route as the user lands on it.
+  vp=1280,800; [ "$PROJECT" = mobile ] && vp=393,851
+  for r in $(routes "$feature"); do
+    f=$EVIDENCE/$(say "$r" | tr / _ | sed 's/^_$/_home/').png
+    pnpm exec playwright screenshot --viewport-size="$vp" --wait-for-timeout=1500 "$URL$r" "$f" >/dev/null 2>&1 || { say "FAIL screenshot $r"; rc=1; }
+  done
+  { say "result: $([ $rc -eq 0 ] && echo pass || echo fail)"; say "status: $rc"; say "finished: $(date '+%F %T')"; } >> "$EVIDENCE/summary.txt"
+  mkdir -p "$(dirname "$FINAL")" && mv "$EVIDENCE" "$FINAL" && EVIDENCE=$FINAL || { say "FAIL moving evidence to $FINAL"; rc=1; }
+  say "traces: pnpm exec playwright show-trace $EVIDENCE/pw-<sub>/*/trace.zip"
+  say "$EVIDENCE"
+  return $rc
+}
+
+cleanup() {
+  if w=$(web_pid); then kill_tree "$w"; say "stopped server pid $w"; fi
+  rm -f "$STATE/web.pid" "$STATE/mode"
+  # Restore only when next's own line is the whole difference; anything else is a human edit and stays.
+  t=$ROOT/tsconfig.json; s=$STATE/tsconfig.json
+  if [ -f "$s" ]; then
+    if cmp -s "$t" "$s"; then :
+    elif only_our_line "$t" "$s"; then cp "$s" "$t"; say "restored tsconfig.json (next had added $DIST)"
+    else say "warning: tsconfig.json changed beyond next's $DIST line; left as is"; fi
+    rm -f "$s"
+  fi
+  sleep 1; p=$(port_pid); [ -n "$p" ] && say "warning: port $PORT still held by pid $p (not ours, left alone)"
+  say "evidence kept in $ROOT/.factory/evidence/"
+}
+
+case ${1:-smoke} in
+  doctor) doctor ;;
+  launch) shift; launch "${1:-dev}" ;;
+  drive) shift; [ $# -ge 1 ] || { say "usage: verify drive <feature> [sub]" >&2; exit 1; }; drive "$@" ;;
+  cleanup) cleanup ;;
+  smoke)
+    launch dev || { rc=$?; cleanup; exit $rc; }
+    doctor || { rc=$?; cleanup; exit $rc; }
+    drive home; rc=$?; ev=$EVIDENCE
+    cleanup; say "$ev"; exit $rc ;;
+  *) say "usage: verify [doctor|launch [dev|prod]|drive <feature> [sub]|cleanup]" >&2; exit 1 ;;
+esac

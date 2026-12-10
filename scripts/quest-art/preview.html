@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>打怪闖關：皮影偶預覽</title>
+<!--
+  兩隻怪物並排看待命與擊飛。把 rig.js、這個檔案放在一個資料夾，
+  旁邊放 orc/、slime/ 兩個 build.py 的輸出資料夾（各有 layout.js 與零件圖）。
+  點角色或按按鈕擊飛；按空白鍵兩隻一起飛。
+-->
+<style>
+  body { margin: 0; background: #f3ead8; font: 16px system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px; }
+  .row { display: flex; gap: 24px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .puppet { width: 470px; height: 500px; overflow: visible; cursor: pointer; }
+  .stage { position: relative; width: 1024px; height: 1080px; zoom: 0.45; }
+  .stage img { position: absolute; will-change: transform; }
+  .shadow { position: absolute; height: 60px; border-radius: 50%; background: rgb(60 30 40 / 0.15); }
+  button { font: inherit; padding: 8px 20px; border-radius: 999px; border: 2px solid #3a1f2b; background: #fff8ec; cursor: pointer; }
+  p { margin: 0; color: #6b5a4f; }
+</style>
+<div class="row">
+  <div class="cell"><div class="puppet" id="orc"><div class="stage"></div></div><button data-knock="orc">擊飛獸人</button></div>
+  <div class="cell"><div class="puppet" id="slime"><div class="stage"></div></div><button data-knock="slime">擊飛史萊姆</button></div>
+</div>
+<p>點角色也可以擊飛；空白鍵兩隻一起飛</p>
+<script src="rig.js"></script>
+<script src="orc/layout.js"></script>
+<script>const ORC = window.LAYOUT;</script>
+<script src="slime/layout.js"></script>
+<script>
+  const puppets = {
+    orc: createPuppet(document.getElementById("orc"), ORC, "orc", "orc"),
+    slime: createPuppet(document.getElementById("slime"), window.LAYOUT, "slime", "slime"),
+  };
+  let now = 0;
+  const knock = (name) => puppets[name].knock(now);
+  document.querySelectorAll("[data-knock]").forEach((b) => b.addEventListener("click", () => knock(b.dataset.knock)));
+  document.querySelectorAll(".puppet").forEach((p) => p.addEventListener("click", () => knock(p.id)));
+  addEventListener("keydown", (e) => { if (e.code === "Space") { e.preventDefault(); knock("orc"); knock("slime"); } });
+  window.puppets = puppets;
+  window.pose = (t) => { now = t; for (const p of Object.values(puppets)) p.pose(t); };
+  if (!location.hash) (function loop(t) { window.pose(t); requestAnimationFrame(loop); })(0);
+</script>

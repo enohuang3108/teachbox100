@@ -1,13 +1,49 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* 全站字型：Chiron GoRound TC（OFL），中英文都用它；打包進來才會被 service worker 預先快取、離線可用 */
+@import "@fontsource-variable/chiron-goround-tc";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant reduced-motion (@media (prefers-reduced-motion: reduce));
+
+/* 使用者提供的字嗨注音黑體 1.400，完整授權與來源放在同目錄；只在開啟時下載。 */
+@font-face {
+  font-family: "Bpmf Zihi Sans";
+  src: url("/fonts/bpmf-zihi-sans/BpmfZihiSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bpmf Zihi Sans";
+  src: url("/fonts/bpmf-zihi-sans/BpmfZihiSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bpmf Zihi Sans";
+  src: url("/fonts/bpmf-zihi-sans/BpmfZihiSans-Heavy.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 只標記題目與作答選項，設定、操作按鈕及其他介面維持原字體。 */
+html[data-zhuyin] .zhuyin-text {
+  font-family: "Bpmf Zihi Sans", "Chiron GoRound TC Variable", sans-serif;
+}
 
 @theme inline {
+  /* Radius Tokens */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* Color Tokens - mapped to CSS variables */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -23,91 +59,286 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand & Paper Tokens */
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-sand: var(--sand);
+  --color-stone: var(--stone);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-red: var(--brand-red);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-green: var(--brand-green);
+  --color-panel: var(--panel);
+
+  /* 狀態色 —— 答對、提醒、錯誤、資訊。soft 是底色，ink 是壓在 soft 上的字色 */
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-ink: var(--success-ink);
+  --color-rest: var(--rest);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-ink: var(--warning-ink);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-ink: var(--danger-ink);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+
+  /* Typography Tokens */
+  --font-sans:
+    "Chiron GoRound TC Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Chiron GoRound TC Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* 字級階層。中文沒有斷詞也沒有小寫字母，行高一律 >= 1.7，標題才壓到 1.3 以下 */
+  --text-display: clamp(2.75rem, 6vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--font-weight: 900;
+  --text-display--letter-spacing: -0.03em;
+  --text-hero: clamp(2.25rem, 5vw, 3.5rem);
+  --text-hero--line-height: 1.1;
+  --text-hero--font-weight: 900;
+  --text-hero--letter-spacing: -0.02em;
+  --text-h1: clamp(1.5rem, 3.2vw, 2.25rem);
+  --text-h1--line-height: 1.3;
+  --text-h1--font-weight: 700;
+  --text-h2: clamp(1.5rem, 3vw, 2rem);
+  --text-h2--line-height: 1.25;
+  --text-h2--font-weight: 800;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.4;
+  --text-h3--font-weight: 700;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75;
+  --text-body: 1rem;
+  --text-body--line-height: 1.75;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 600;
+
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+
+  /* Shadow Tokens */
+  --color-shadow-color: var(--shadow-color);
+
+  /* Animation Durations */
+  --duration-fast: 0.15s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.5s;
+  --duration-flip: 0.6s;
+  --duration-press: 0.14s;
+  --duration-hover: 0.2s;
+  --duration-enter: 0.26s;
+  /* 退場永遠比進場快：進場是使用者在等系統，退場是系統在回應使用者 */
+  --duration-exit: 0.16s;
+
+  /* Animation Easings */
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  /* 內建 ease-out/ease-in-out 太軟，換成有力道的曲線 */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --radius: 0.75rem;
+  --tracking-normal: var(--tracking-normal);
+  --spacing: var(--spacing);
+  --shadow-2xl: var(--shadow-2xl);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-md: var(--shadow-md);
+  --shadow: var(--shadow);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-2xs: var(--shadow-2xs);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Layout Tokens */
+  --radius: 0.75rem;
+  --radius-card: 1.25rem;
+  --spacing: 0.25rem;
+  --letter-spacing: 0em;
+  --tracking-normal: 0em;
+
+  /* Brand Palette - 取自 public/images/decor 的球球實色，保證 CSS 與圖一致 */
+  --paper: #fdfcf8;
+  --paper-warm: #f8f0e3;
+  --paper-warm: #f7f4ef;
+  --sand: #ede6d8;
+  /* --sand: #ece3da; */
+  --stone: #beb9b1;
+  --ink: #020d15;
+  --ink-soft: #4a5560;
+  --brand-yellow: #f8b003;
+  --brand-red: #cb2108;
+  --brand-blue: #02569b;
+  --brand-green: #2c5427;
+  --grid-line: rgb(2 13 21 / 0.045);
+  --ghost: rgb(2 13 21 / 0.04);
+
+  /*
+   * 實體面板的深色。刻意不在 .dark 覆寫 —— LED 價格牌與貨架層板畫的是「物件」，
+   * 不是介面表面；物件不會因為介面切到暗色就變成米色。
+   */
+  --panel: #1c1a17;
+
+  /* 狀態色。soft 當底、ink 當字 —— warning 的字不能用 brand-yellow，對比不足 */
+  --success: var(--brand-green);
+  --success-soft: #e8f0e4;
+  --success-ink: #24471f;
+  /* 計時器考試模式不在考試的時候（等下一節、午休）：環與清單上的午休用這個綠 */
+  --rest: #2f5023;
+  --warning: var(--brand-yellow);
+  --warning-soft: #fdf1d6;
+  --warning-ink: #7a5300;
+  --danger: var(--brand-red);
+  --danger-soft: #fbe6e1;
+  --danger-ink: #a51b06;
+  --info: var(--brand-blue);
+  --info-soft: #dde9f3;
+  --info-ink: #02569b;
+
+  /*
+   * 層級。四層就夠，寫死的 z-50 沒人知道自己壓在誰上面。
+   * 用法：z-(--z-modal)
+   */
+  --z-base: 10;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Typography Tokens */
+  --font-sans:
+    "Chiron GoRound TC Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Shadow System */
+  --shadow-color: hsl(0 0% 0%);
+  --shadow-opacity: 0.1;
+  --shadow-blur: 8px;
+  --shadow-spread: -1px;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 4px;
+  --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-sm:
+    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+  --shadow:
+    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+  --shadow-md:
+    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -2px hsl(0 0% 0% / 0.1);
+  --shadow-lg:
+    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.1);
+  --shadow-xl:
+    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 8px 10px -2px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
+
+  /* Light Theme Colors - 全部接到上面的紙感色票 */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-warm);
+  --card-foreground: var(--ink);
+  --popover: #fffdf9;
+  --popover-foreground: var(--ink);
+  --primary: var(--brand-yellow);
+  --primary-foreground: var(--ink);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-warm);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--sand);
+  --accent-foreground: var(--ink);
+  --destructive: var(--brand-red);
+  --destructive-foreground: var(--paper);
+  --border: rgb(2 13 21 / 0.1);
+  --input: rgb(2 13 21 / 0.1);
+  --ring: var(--brand-yellow);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Dark Theme - 暖色調的暗紙，不要中性灰，才跟亮色是同一個品牌 */
+  --paper: #14120e;
+  --paper-warm: #1e1b16;
+  --sand: #2a251e;
+  --stone: #6b655c;
+  --ink: #f2ede4;
+  --ink-soft: #a8a196;
+  --brand-yellow: #f8b003;
+  --brand-red: #e4522f;
+  --brand-blue: #3e92d6;
+  --brand-green: #6fa24e;
+  --grid-line: rgb(255 255 255 / 0.04);
+  --ghost: rgb(255 255 255 / 0.035);
+
+  /* 暗色的 soft 是暖調深色，不是把亮色的淡底調暗 —— 調暗會偏灰，跟紙感脫節 */
+  --success-soft: #1e2a1a;
+  --success-ink: #8fc46a;
+  /* 亮色的深綠壓在暗底上看不見，暗色改用暗色版的品牌綠 */
+  --rest: var(--brand-green);
+  --warning-soft: #2c2312;
+  --warning-ink: #f2bb3f;
+  --danger-soft: #2e1712;
+  --danger-ink: #f08163;
+  --info-soft: #14212c;
+  --info-ink: #6fb3e6;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-warm);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-warm);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand-yellow);
+  --primary-foreground: #14120e;
+  --secondary: var(--sand);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-warm);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--sand);
+  --accent-foreground: var(--ink);
+  --destructive: var(--brand-red);
+  --destructive-foreground: #14120e;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: var(--brand-yellow);
+
+  --radius: 0.75rem;
+  --radius-card: 1.25rem;
+  --shadow-color: hsl(0 0% 0%);
+  --shadow-opacity: 0.1;
+  --shadow-blur: 8px;
+  --shadow-spread: -1px;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 4px;
+  --letter-spacing: 0em;
+  --spacing: 0.25rem;
+  --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+  --shadow-sm:
+    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+  --shadow:
+    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+  --shadow-md:
+    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -2px hsl(0 0% 0% / 0.1);
+  --shadow-lg:
+    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.1);
+  --shadow-xl:
+    0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 8px 10px -2px hsl(0 0% 0% / 0.1);
+  --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
 }
 
 @layer base {
@@ -116,132 +347,1259 @@
   }
   body {
     @apply bg-background text-foreground;
+    letter-spacing: var(--tracking-normal);
   }
-}
 
-/* 3D Flip Utilities */
-/* @layer utilities { */
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-.perspective {
-  perspective: 1000px;
-}
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden; /* Safari */
-}
-/* } */
-
-/* 卡片翻轉效果 */
-.coin-card {
-  background-color: transparent;
-  perspective: 1000px;
-}
-
-.coin-inner-card {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  transition: transform 0.8s;
-  transform-style: preserve-3d;
-  cursor: pointer;
-}
-
-.coin-card:hover .coin-inner-card {
-  transform: rotateY(180deg);
-}
-
-.coin-front-side,
-.coin-back-side {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-.coin-back-side {
-  transform: rotateY(180deg);
-}
-
-@keyframes coin-glow {
-  0% {
-    opacity: 0.3;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.3;
+  /*
+   * Tailwind v4 的 preflight 把 button 的 cursor 設成 default，
+   * 所以站上每顆原生 <button> 都要自己補 cursor-pointer —— 補了 46 次還是會漏。
+   * 在這裡設一次，Button 元件與手寫的 button 一起吃到。
+   * 停用中的按鈕不給手指游標：可不可按要看得出來。
+   */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 }
 
 @layer utilities {
-  /* Animation for number transitions */
+  /*
+   * 首頁／分類頁的 logo（44 或 64px）與教材頁頂列的 logo（36px）是同一顆，
+   * 給同一個 view-transition-name，換頁時就會自己從舊的位置與大小長到新的，
+   * 不會兩邊各自淡入淡出。同一時間只會有一顆被畫出來（AppChrome 在教材頁回傳
+   * null，手機／桌機那兩顆用 display:none 互斥），名字才不會撞。
+   */
+  .site-logo {
+    view-transition-name: site-logo;
+  }
+
+  /*
+   * 進單元的筆刷（Wipe）。蓋滿是預設；首頁還沒點時還沒畫，單元頁 3D 畫好時倒著一格格收回去。
+   * 設計框 4:3、裁切鋪滿畫面（Wipe.tsx 的 viewBox）。像手繪動畫一張張換：一次只看得到一格。
+   * 進場：--t（ms）時出現（visibility），下一格 --n 出現時透明；最後一格（整片）不會透明。
+   * 收掉倒著播：--back-n 時這格回來、--back 時藏起來，最後畫的最先藏。--wipe-time 要蓋過最後一格
+   */
+  .wipe {
+    --wipe-time: 1.25s;
+    position: fixed;
+    z-index: var(--z-modal); /* 設定卡是 overlay 層，筆刷要在它上面 */
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+    transition: visibility var(--wipe-time);
+  }
+  .wipe svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .wipe path {
+    transition:
+      visibility 0s calc(var(--t) * 1ms),
+      opacity 0s calc(var(--n) * 1ms);
+  }
+  .wipe path:not(:last-child) {
+    opacity: 0;
+  }
+  .home:not([data-leaving]) > .wipe,
+  .home:not([data-leaving]) > .wipe path,
+  :has([data-drawn]) > .wipe,
+  :has([data-drawn]) > .wipe path {
+    visibility: hidden;
+  }
+  .home:not([data-leaving]) > .wipe path,
+  :has([data-drawn]) > .wipe path {
+    opacity: 1;
+  }
+  :has([data-drawn]) > .wipe path {
+    transition-delay: calc(var(--back) * 1ms), calc(var(--back-n) * 1ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wipe,
+    .wipe path {
+      transition: none;
+    }
+  }
+
+  /* 直接開抽籤底下的工具沒有筆刷，畫好第一格才淡入 */
+  .draw-canvas {
+    transition: opacity var(--duration-normal) var(--ease-out);
+  }
+  [data-draw-stage]:not(:has(+ .wipe)) .draw-canvas:not([data-drawn]) {
+    opacity: 0;
+  }
+
+  /* 3D Utilities */
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .perspective {
+    perspective: 1000px;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* Number Transition Animations */
   @keyframes slideOutUp {
     from {
       transform: translateY(0);
+      opacity: 1;
     }
     to {
       transform: translateY(-100%);
+      opacity: 0;
     }
   }
 
   @keyframes slideInUp {
     from {
       transform: translateY(100%);
+      opacity: 0;
     }
     to {
       transform: translateY(0);
+      opacity: 1;
     }
   }
 
   @keyframes slideOutDown {
     from {
       transform: translateY(0);
+      opacity: 1;
     }
     to {
       transform: translateY(100%);
+      opacity: 0;
     }
   }
 
   @keyframes slideInDown {
     from {
       transform: translateY(-100%);
+      opacity: 0;
     }
     to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Slide Animation Classes */
+  .slide-out-up {
+    animation: slideOutUp var(--duration-fast) var(--ease-in-out-cubic) forwards;
+  }
+
+  .slide-in-up {
+    animation: slideInUp var(--duration-fast) var(--ease-spring) forwards;
+  }
+
+  .slide-out-down {
+    animation: slideOutDown var(--duration-fast) var(--ease-in-out-cubic)
+      forwards;
+  }
+
+  .slide-in-down {
+    animation: slideInDown var(--duration-fast) var(--ease-spring) forwards;
+  }
+
+  /*
+   * 背景色塊的環境浮動。純裝飾、使用者會一直看到，所以要慢到幾乎察覺不到：
+   * 只動 transform（不上主執行緒）、每顆給不同 duration 與負的 delay，
+   * 一載入就處在週期的不同位置，才不會整片一起呼吸。
+   *
+   * 刻意不做旋轉：旋轉是前庭不適最典型的觸發因子，捲動時背景又在轉會加乘。
+   * 位移也壓到 8px —— 環境動畫的目標是「感覺得到但注意不到」。
+   */
+  @keyframes blob-float {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(0, -8px, 0);
+    }
+  }
+
+  .blob-float {
+    animation: blob-float 20s var(--ease-in-out) infinite alternate;
+  }
+
+  /* 睡覺的 z：往右上飄、邊放大邊淡出，三顆錯開 1.1 秒 */
+  @keyframes barkley-z {
+    from {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.6);
+    }
+    20% {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 0;
+      transform: translate(70px, -150px) scale(1.2);
+    }
+  }
+
+  .barkley-zs {
+    display: none;
+  }
+
+  svg[data-action="sleep"] .barkley-zs {
+    display: block;
+  }
+
+  .barkley-zs text {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: barkley-z 3.3s var(--ease-out) infinite;
+  }
+
+  /*
+   * 捲動視差。用 CSS scroll-driven animation 而不是 scroll 事件監聽：
+   * 完全不上主執行緒，圖片載入或切頁時也不會掉幀。
+   *
+   * 時間軸用 view() 不是 scroll()：scroll() 把整份文件的捲動長度當時間軸，
+   * 靠頂端的元素在離開畫面前只跑完三成位移，肉眼看不出來。view() 讓每個元素
+   * 在自己通過畫面的那段期間跑完整段，位移才有感。
+   *
+   * 位移從 -shift/2 走到 +shift/2，元素在畫面正中時剛好回到原位，
+   * 不會整體偏移構圖。正值往下漂（看起來遠）、負值往上跑（看起來近）。
+   *
+   * @supports 不能拿掉：不支援 animation-timeline 的瀏覽器會把它當成一般動畫，
+   * 元素會直接跳到終點位置卡在那裡。
+   */
+  @keyframes decor-parallax {
+    from {
+      transform: translate3d(0, calc(var(--parallax-shift, 0px) * -0.5), 0);
+    }
+    to {
+      transform: translate3d(0, calc(var(--parallax-shift, 0px) * 0.5), 0);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .decor-parallax {
+      animation: decor-parallax linear both;
+      animation-timeline: view(block);
+      animation-range: cover 0% cover 100%;
+    }
+  }
+
+  /* 首頁卡片 stagger 進場，延遲由 inline 的 animation-delay 控制 */
+  @keyframes card-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
       transform: translateY(0);
     }
   }
 
-  .slide-out-up {
-    animation: slideOutUp 0.2s forwards;
+  .card-enter {
+    opacity: 0;
+    animation: card-enter var(--duration-enter) var(--ease-out) forwards;
   }
 
-  .slide-in-up {
-    animation: slideInUp 0.2s forwards;
+  /*
+   * 上一頁／下一頁回到已經捲到卡片區的首頁時，卡片會整排重新一張張淡入，
+   * 疊在換頁的交叉淡出上看起來像壞掉。回上一頁本來就該看到原本的畫面。
+   * 旗標由 lib/back-navigation.ts 掛在 <html> 上。
+   */
+  [data-restored] .card-enter {
+    opacity: 1;
+    animation: none;
   }
 
-  .slide-out-down {
-    animation: slideOutDown 0.2s forwards;
-  }
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    .slide-out-up,
+    .slide-in-up,
+    .slide-out-down,
+    .slide-in-down {
+      animation-duration: 0.01s;
+    }
 
-  .slide-in-down {
-    animation: slideInDown 0.2s forwards;
+    .card-enter {
+      animation: none;
+      opacity: 1;
+    }
+
+    .blob-float,
+    .barkley-zs text,
+    .decor-parallax {
+      animation: none;
+    }
+  }
+}
+/*
+ * 上課用全螢幕。刻意不放進 @layer：unlayered 規則優先權高於 Tailwind 的
+ * utilities layer，才蓋得掉元素上的 max-w-4xl。
+ *
+ * y 軸鎖死（overflow: hidden）—— 投影時老師不會不小心把遊戲捲走。
+ * 塞不下的部分靠 --fs-scale 等比縮，比例由 FullscreenButton 量出來寫進來。
+ */
+/*
+ * 全螢幕是投影用的，錶盤吃滿高度。stage-inner 預設 64rem，扣掉科目清單
+ * 之後只剩 560px 給錶盤 —— 放寬 max-width 才是真正的瓶頸，svh 上限再高也沒用。
+ */
+#game-stage[data-unit="timer"]:fullscreen > [data-stage-inner] {
+  max-width: 92rem;
+}
+
+#game-stage:fullscreen [role="timer"] {
+  max-width: min(52vw, 74svh);
+  flex: none;
+  width: min(52vw, 74svh);
+}
+
+/* 錶盤與科目清單拉開，投影時兩塊才不會黏在一起 */
+#game-stage:fullscreen [data-exam-layout] {
+  gap: 5rem;
+}
+
+#game-stage:fullscreen {
+  max-width: none;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(0.5rem, 2vh, 1.5rem) clamp(1rem, 5vw, 4rem);
+  /* 全螢幕只剩這棵子樹，站底的 Background 格線看不到了，在這裡補一份一樣的 */
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* 骰子 6 顆要橫向空間，舞台不受 max-w-4xl 限制，右邊留給右下角按鈕 */
+#game-stage[data-unit="dice"] {
+  max-width: none;
+}
+
+/*
+ * 計分板全螢幕是投影用的，卡片要鋪滿整個畫面。
+ * 40 張卡撐出來的高度會讓 --fs-scale 把整塊等比縮小，於是左右多出一大片留白——
+ * 所以這一頁把 scale 固定成 1，改成讓格線自己吃滿寬高、卡片跟著格子縮。
+ */
+/* 計分板一般模式也跟全螢幕同一套：舞台吃滿頂列以下的視窗，卡片平分高度、字級跟著卡片縮放 */
+#game-stage[data-unit="scoreboard"] {
+  max-width: none;
+  /* 扣掉頂列 4rem 與 main 上下的 padding（p-4 / md:p-8） */
+  height: calc(100svh - 6rem);
+}
+
+@media (min-width: 768px) {
+  #game-stage[data-unit="scoreboard"] {
+    height: calc(100svh - 8rem);
   }
 }
 
-@theme {
-  --animate-spin-slow-infinite: custom-spin 10s linear infinite;
+#game-stage[data-unit="scoreboard"]:fullscreen {
+  height: 100%;
+  padding: 0.75rem;
+}
 
-  @keyframes custom-spin {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
+#game-stage[data-unit="scoreboard"]:fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  /* 蓋掉下面 #game-stage:fullscreen 通用的 64rem 上限，寬螢幕才鋪得滿 */
+  max-width: none;
+}
+
+#game-stage[data-unit="scoreboard"] > [data-stage-inner] {
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* PageTemplate 在 stage-inner 與遊戲之間還包了一層 div，不一起拉伸就撐不到底 */
+#game-stage[data-unit="scoreboard"] > [data-stage-inner] > div,
+#game-stage[data-unit="scoreboard"] [data-score-root] {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+#game-stage[data-unit="scoreboard"] [data-score-grid] {
+  flex: 1;
+  min-height: 0;
+  /* 欄數隨寬度長，列高平均分掉剩下的高度 —— 組數越多每張卡越矮，不會溢出 */
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+#game-stage[data-unit="scoreboard"] [data-score-card] {
+  min-height: 0;
+  justify-content: center;
+  gap: 0;
+  padding: 0.4rem;
+  /* 卡片高度由格線決定，所以卡內字級可以反過來吃卡片自己的高度（cqh） */
+  container-type: size;
+  /* 不能 hidden：皇冠刻意壓在卡片右上角外緣，裁掉就少一半 */
+  overflow: visible;
+}
+
+/* 字級吃格子高度：組數越多卡片越矮，字跟著小，40 組也塞得下 */
+#game-stage[data-unit="scoreboard"] [data-score-value] {
+  /* 不設固定上限：卡片多大字就多大，寬度那邊也要顧到三位數分數 */
+  font-size: min(46cqh, 28cqw);
+}
+
+#game-stage[data-unit="scoreboard"] [data-score-name] {
+  font-size: min(18cqh, 9cqw);
+  line-height: 1.3;
+  padding-block: 0;
+}
+
+#game-stage[data-unit="scoreboard"] [data-score-foot] button {
+  height: min(4rem, 26cqh);
+  width: min(4rem, 26cqh);
+}
+
+#game-stage[data-unit="scoreboard"] [data-score-foot] span {
+  font-size: min(1.25rem, 10cqh);
+}
+
+/* 皇冠掛上來時輕輕落下，不是憑空出現（沒有東西是從 scale(0) 冒出來的） */
+[data-score-crown] {
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+@starting-style {
+  [data-score-crown] {
+    opacity: 0;
+    transform: translateY(-3px) rotate(8deg) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-score-crown] {
+    transition: opacity 200ms var(--ease-out);
+  }
+}
+
+/* 大富翁：棋盤自己照容器縮放，鋪滿整個畫面 */
+#game-stage[data-unit="monopoly"]:fullscreen {
+  padding: 0;
+}
+#game-stage[data-unit="monopoly"]:fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+}
+
+#game-stage:fullscreen > [data-stage-inner] {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  transform: scale(var(--fs-scale, 1));
+  /* 內容變高變矮（選商品、加硬幣）時縮放比例會跟著變，補一段轉場才不會跳 */
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #game-stage:fullscreen > [data-stage-inner] {
+    transition: none;
+  }
+}
+
+/*
+ * 購物頁比其他遊戲高一截（商品架 + 購物車 + 付款區），單欄在 1366x768
+ * 只能縮到 0.49，硬幣小到看不清楚。全螢幕的橫向空間本來就用不完，
+ * 橫向螢幕就改成左右兩欄：左邊挑商品、右邊付錢，剛好照操作順序。
+ */
+@media (min-aspect-ratio: 1 / 1) {
+  #game-stage[data-unit="coin-buy"]:fullscreen > [data-stage-inner] {
+    max-width: 88rem;
+  }
+
+  #game-stage[data-unit="coin-buy"]:fullscreen
+    [data-stage-inner]
+    > div:last-child {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  #game-stage[data-unit="coin-buy"]:fullscreen
+    [data-stage-inner]
+    > div:last-child
+    > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* 關掉動態效果時就別讓 logo 飛，直接跟著頁面換掉 */
+@media (prefers-reduced-motion: reduce) {
+  .site-logo {
+    view-transition-name: none;
+  }
+}
+
+/* 翻牌配對的牌：3D 水平翻面；減少動態時改成淡入淡出 */
+.memory-card {
+  perspective: 900px;
+}
+.memory-card-inner {
+  position: relative;
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 360ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.memory-card[data-face-up="true"] .memory-card-inner {
+  transform: rotateY(180deg);
+}
+.memory-card[data-matched="true"] .memory-card-inner {
+  animation: memory-matched 420ms ease-out;
+}
+.memory-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  backface-visibility: hidden;
+}
+.memory-face-front {
+  transform: rotateY(180deg);
+}
+@keyframes memory-matched {
+  40% {
+    transform: rotateY(180deg) scale(1.06);
+  }
+  100% {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-card-inner,
+  .memory-card[data-face-up="true"] .memory-card-inner {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .memory-face {
+    transition: opacity 150ms ease-out;
+  }
+  .memory-face-front {
+    transform: none;
+    opacity: 0;
+  }
+  .memory-card[data-face-up="true"] .memory-face-front {
+    opacity: 1;
+  }
+}
+
+/* 抽籤轉盤：起步快、尾段拖很長的減速，讓最後幾格慢慢滑過去才有懸念。
+   時間由 inline transition-duration 決定（減少動態時給 0，直接跳到結果） */
+.wheel-disc {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.17, 0.02, 0.06, 1);
+  will-change: transform;
+}
+
+/*
+ * 翻牌配對全螢幕：牌鋪滿投影畫面。邊距縮到 1rem、不吃 64rem 上限也不縮放，
+ * 高度一路傳到盤面；牌寬由頁面依可用寬高算，維持 3:4。
+ */
+#game-stage[data-unit="memory"]:fullscreen {
+  padding: 1rem;
+}
+#game-stage[data-unit="memory"]:fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+  height: 100%;
+}
+#game-stage[data-unit="memory"]:fullscreen > [data-stage-inner] > div {
+  height: 100%;
+}
+
+/* 頁首底色：紙色淡到透明。直線漸層在中段會看到一條折痕，
+   這裡用 ease-out 的多段停靠點模擬平滑曲線（scrim gradient）。 */
+.header-scrim {
+  background: linear-gradient(
+    to bottom,
+    var(--paper) 0%,
+    color-mix(in srgb, var(--paper) 73.8%, transparent) 19%,
+    color-mix(in srgb, var(--paper) 54.1%, transparent) 34%,
+    color-mix(in srgb, var(--paper) 38.2%, transparent) 47%,
+    color-mix(in srgb, var(--paper) 27.8%, transparent) 56.5%,
+    color-mix(in srgb, var(--paper) 19.4%, transparent) 65%,
+    color-mix(in srgb, var(--paper) 12.6%, transparent) 73%,
+    color-mix(in srgb, var(--paper) 7.5%, transparent) 80.2%,
+    color-mix(in srgb, var(--paper) 4.2%, transparent) 86.8%,
+    color-mix(in srgb, var(--paper) 2.1%, transparent) 93%,
+    transparent 100%
+  );
+}
+
+/* 九九乘法練習：換題的淡入，與答錯的搖頭。
+   兩者都是「一題只會看到一次」的一次性動畫，用 keyframes 沒有被打斷的問題。 */
+@keyframes quiz-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.quiz-enter {
+  animation: quiz-enter var(--duration-enter) var(--ease-out) both;
+}
+
+@keyframes quiz-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+.quiz-shake {
+  animation: quiz-shake 320ms var(--ease-out);
+}
+
+@keyframes password-answer-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.password-answer-enter {
+  animation: password-answer-in var(--duration-enter) var(--ease-out) both;
+}
+
+@keyframes password-win-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.password-win-enter {
+  animation: password-win-in var(--duration-enter) var(--ease-out) both;
+}
+/* 「破解成功！」跟答題回饋同一條紙膠帶，黃色、拉得慢一點 */
+.password-win-tape {
+  transform: rotate(-2deg);
+  animation: password-tape-in 420ms var(--ease-out) both;
+}
+
+/* 共用慶祝 SlamCelebration：數字砸下來、整塊震一下、再貼一條紙膠帶 */
+@keyframes stage-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-10px, 6px); }
+  40% { transform: translate(9px, -5px); }
+  60% { transform: translate(-6px, 3px); }
+  80% { transform: translate(3px, -2px); }
+}
+@keyframes slam-number {
+  0% { opacity: 0; transform: scale(3.2); }
+  80% { opacity: 1; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes tape-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+/* 砸下去要越來越快才有撞擊感，這裡刻意不用 ease-out */
+.slam-number { animation: slam-number 280ms cubic-bezier(0.55, 0, 0.8, 0.2) both; }
+.slam-celebration { animation: stage-shake 360ms var(--ease-out) 270ms; }
+.slam-tape {
+  transform: rotate(-2deg);
+  animation: tape-in 420ms var(--ease-out) 760ms both;
+}
+
+/* 破解成功：鎖越搖越兇、在 --open 炸開（鎖扣飛走、鎖身裂兩半），密碼從中間彈出來。
+   --open 要跟 WinCelebration.tsx 的 OPEN_MS 一致。基底都是最後的樣子，降低動態效果時拿掉動畫就是結果 */
+.password-win {
+  --open: 820ms;
+  animation: stage-shake 380ms var(--ease-out) var(--open);
+}
+@keyframes unlock-tension {
+  0% { transform: none; }
+  20% { transform: rotate(-2deg); }
+  30% { transform: rotate(2deg); }
+  45% { transform: rotate(-4deg) scale(1.02); }
+  55% { transform: rotate(4deg) scale(1.03); }
+  70% { transform: rotate(-6deg) scale(1.05); }
+  80% { transform: rotate(6deg) scale(1.06); }
+  90% { transform: rotate(-7deg) scale(1.08); }
+  100% { transform: scale(1.1); }
+}
+@keyframes unlock-fly {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate(40px, -200px) rotate(200deg); }
+}
+@keyframes unlock-half-l {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate(-160px, 80px) rotate(-35deg); }
+}
+@keyframes unlock-half-r {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate(160px, 80px) rotate(35deg); }
+}
+@keyframes unlock-reveal {
+  0% { opacity: 0; transform: scale(0.4); }
+  60% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.unlock-tension { animation: unlock-tension var(--open) linear both; }
+.unlock-fly,
+.unlock-half-l,
+.unlock-half-r {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.unlock-fly { animation: unlock-fly 520ms var(--ease-out) var(--open) both; }
+.unlock-half-l { animation: unlock-half-l 600ms var(--ease-out) var(--open) both; }
+.unlock-half-r { animation: unlock-half-r 600ms var(--ease-out) var(--open) both; }
+.unlock-reveal { animation: unlock-reveal 420ms var(--ease-out) var(--open) both; }
+.password-win .unlock-late { animation-delay: calc(var(--open) + 260ms); }
+
+/* 時間到：同一把鎖，引信燒到 --open 爆炸 —— 剪紙爆炸雲撐開後散掉、煙往上飄、畫面震得比破解兇。
+   --open 要跟 TimeUpExplosion.tsx 的 BOOM_MS 一致。爆炸雲與煙的基底是看不見，降低動態效果時只剩結果 */
+.password-boom {
+  --open: 700ms;
+  animation: boom-shake 560ms var(--ease-out) var(--open);
+}
+.password-boom .unlock-late { animation-delay: calc(var(--open) + 420ms); }
+@keyframes boom-shake {
+  0%, 100% { transform: translate(0, 0); }
+  12% { transform: translate(-18px, 10px); }
+  26% { transform: translate(16px, -12px); }
+  42% { transform: translate(-12px, 8px); }
+  60% { transform: translate(8px, -5px); }
+  80% { transform: translate(-3px, 2px); }
+}
+.boom-blast,
+.boom-smoke {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: center;
+}
+@keyframes boom-blast {
+  0% { opacity: 0; transform: scale(0.95); }
+  12% { opacity: 1; transform: scale(1.2); }
+  55% { opacity: 1; transform: scale(1.3); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes boom-smoke {
+  0% { opacity: 0; transform: scale(0.95); }
+  25% { opacity: 0.35; transform: scale(1.1); }
+  100% { opacity: 0; transform: translateY(-24px) scale(1.4); }
+}
+.boom-blast { animation: boom-blast 620ms var(--ease-out) var(--open) both; }
+.boom-smoke { animation: boom-smoke 1600ms var(--ease-out) calc(var(--open) + 120ms) both; }
+
+/* 答題回饋：斜貼的紙膠帶從左拉開、同時畫圈或打叉。答錯不搖，停得比答對久就夠了 */
+.password-fb[data-kind="correct"] {
+  --fb: var(--success);
+}
+.password-fb[data-kind="wrong"] {
+  --fb: var(--danger);
+}
+@keyframes password-fb-screen {
+  0% { opacity: 0; }
+  10%, 86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes password-tape-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes password-fb-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.password-tape {
+  transform: rotate(-2deg);
+}
+.password-fb-stroke {
+  stroke-dasharray: 1;
+}
+.password-fb[data-animated] {
+  animation: password-fb-screen 1s linear both;
+}
+.password-fb[data-animated] .password-tape {
+  animation: password-tape-in 340ms var(--ease-out) both;
+}
+.password-fb[data-animated] .password-fb-stroke {
+  stroke-dashoffset: 1;
+  animation: password-fb-draw 260ms var(--ease-out) 200ms forwards;
+}
+.password-fb[data-animated] .password-fb-stroke + .password-fb-stroke {
+  animation-delay: 380ms;
+}
+
+@keyframes password-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 位移拿掉，淡入留著 —— 顏色與透明度是在傳達「這是新的一題」，不是裝飾 */
+  .quiz-enter {
+    animation: none;
+    opacity: 1;
+  }
+  .quiz-shake {
+    animation: none;
+  }
+  .password-answer-enter,
+  .password-win-enter,
+  .password-win-tape {
+    animation: password-fade-in var(--duration-exit) var(--ease-out) both;
+  }
+  .slam-number, .slam-celebration, .unlock-tension, .unlock-fly,
+  .unlock-half-l, .unlock-half-r, .unlock-reveal, .password-win,
+  .password-boom, .boom-blast, .boom-smoke {
+    animation: none !important;
+  }
+  .slam-tape {
+    animation: password-fade-in var(--duration-exit) var(--ease-out) both;
+  }
+  /* 回饋照樣淡入淡出，拉膠帶與畫線收掉 */
+  .password-fb[data-animated] .password-tape,
+  .password-fb[data-animated] .password-fb-stroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 領地戰：暈開時一格換色的時長。換色是局面本身，降低動態效果時照樣保留 */
+#game-stage[data-unit="quiz-territory"] {
+  --territory-fill: 480ms;
+}
+
+/* 領地戰格子上的旗子：換手時（.flag-swap）舊旗降到底、換色、新旗升上來。
+   --from / --to 是新舊隊色，--delay 對齊那格換色的先後 */
+@keyframes flag-drop {
+  0%, 100% { transform: none; }
+  45%, 55% { transform: translateY(24px); }
+}
+@keyframes flag-fill {
+  0%, 49% { fill: var(--from); }
+  51%, 100% { fill: var(--to); }
+}
+.flag-cloth { fill: var(--to); }
+.flag-swap {
+  animation: flag-drop 1400ms var(--ease-in-out) var(--delay) both;
+}
+.flag-swap .flag-cloth {
+  animation: flag-fill 1400ms var(--delay) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flag-swap, .flag-swap .flag-cloth { animation: none; }
+}
+
+/* 領地戰獲勝：隊旗掉下來插進棋盤。--hit 是旗子落地、紙屑炸開、音效響起的那一刻；
+   基底都是最後的樣子，降低動態效果時拿掉動畫就是結果 */
+@keyframes victory-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes victory-flag {
+  0% {
+    transform: translateY(-130cqh) rotate(-14deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.55);
+  }
+  70% {
+    transform: translateY(0) rotate(0) scale(1.06, 0.9);
+    animation-timing-function: var(--ease-out);
+  }
+  84% {
+    transform: translateY(-2.5cqh) scale(0.97, 1.04);
+    animation-timing-function: var(--ease-in-out);
+  }
+  93% { transform: translateY(0) scale(1.02, 0.98); }
+  100% { transform: none; }
+}
+.victory[data-kind="flag"] {
+  animation: stage-shake 360ms var(--ease-out) var(--hit);
+}
+/* 旗子斜斜掉下來、途中轉正，落地壓扁再彈一下站穩；--hit 對齊落地那一格（620ms 的 70%） */
+.victory-flag {
+  transform-origin: 20% 100%;
+  animation: victory-flag 620ms both;
+}
+.victory-tape {
+  transform: rotate(-2deg);
+  animation: tape-in 380ms var(--ease-out) calc(var(--hit) + 80ms) both;
+}
+.victory-late { animation: victory-rise 260ms var(--ease-out) calc(var(--hit) + 380ms) both; }
+@media (prefers-reduced-motion: reduce) {
+  .victory, .victory-flag, .victory-tape, .victory-late {
+    animation: none !important;
+  }
+}
+
+/* 九九乘法結算（FinishCelebration）：分數跳完停住時彈一下。--hit 由元件依分數算出 */
+@keyframes cheer-pop {
+  0%, 100% { transform: none; }
+  40% { transform: scale(1.15); }
+}
+.cheer-pop { animation: cheer-pop 320ms var(--ease-out) var(--hit); }
+@media (prefers-reduced-motion: reduce) {
+  .cheer-pop { animation: none; }
+}
+
+/* 圈叉搶答獲勝（MorrisVictory）：遮罩淡入、大圈叉畫出來，畫完是 --hit（元件的 HIT_MS）；基底都是最後的樣子 */
+@keyframes morris-win-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.morris-win-fade { animation: morris-win-fade var(--duration-enter) var(--ease-out) both; }
+@keyframes morris-win-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+/* 大圈叉一筆一筆畫出來，畫完（--hit）才炸紙屑 */
+.morris-win-mark :is(circle, line) {
+  stroke-dasharray: 1;
+  animation: morris-win-draw 380ms var(--ease-out) 120ms both;
+}
+.morris-win-mark line + line { animation-delay: 300ms; }
+@media (prefers-reduced-motion: reduce) {
+  .morris-win-fade, .morris-win-mark :is(circle, line) {
+    animation: none;
+  }
+}
+
+/* 出題前的 3、2、1：每個數字從大一點縮回來落定，像被敲下去 */
+@keyframes territory-count {
+  from {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.territory-count {
+  animation: territory-count 320ms var(--ease-out) both;
+}
+/* 降低動態效果：只淡入，不縮放 */
+@keyframes territory-count-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .territory-count {
+    animation-name: territory-count-fade;
+  }
+}
+
+/* 棋盤比例在開局時取自螢幕，全螢幕就讓它吃滿整個畫面，不縮放、不留邊 */
+#game-stage[data-unit="quiz-territory"]:fullscreen {
+  padding: 0;
+}
+#game-stage[data-unit="quiz-territory"]:fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+}
+/* 模板在 stage-inner 與棋盤之間還包一層，百分比高度傳不下來，直接吃視窗高 */
+#game-stage[data-unit="quiz-territory"]:fullscreen [data-territory-board] {
+  aspect-ratio: auto !important;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+
+/* 圈叉搶答同樣以投影為主；全螢幕時左右題目與中央棋盤吃滿視窗。 */
+.morris-action-lane[data-morris-lane="red"] {
+  --morris-lane-color: var(--brand-red);
+}
+.morris-action-lane[data-morris-lane="blue"] {
+  --morris-lane-color: var(--brand-blue);
+}
+/* 下棋那一隊的題目區外面多一圈隊色，靜態的 */
+.morris-action-lane::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  border: 6px solid var(--morris-lane-color);
+  border-radius: inherit;
+}
+/* 下棋的那一隊：棋盤外框、可下的空格浮出的淡記號、可搬的棋的外框都用那一隊的顏色 */
+[data-morris-grid][data-mover="red"] {
+  --morris-lane-color: var(--brand-red);
+}
+[data-morris-grid][data-mover="blue"] {
+  --morris-lane-color: var(--brand-blue);
+}
+.morris-grid-active {
+  box-shadow: 0 0 0 4px var(--morris-lane-color);
+}
+/* 淡記號一起慢慢浮上來又退下，全部同一拍；只動透明度，不縮放、不發光 */
+@keyframes morris-ghost-tide {
+  0%, 100% { opacity: 0.12; }
+  35% { opacity: 0.38; }
+}
+.morris-ghost-mark {
+  opacity: 0.2;
+  animation: morris-ghost-tide 2400ms var(--ease-in-out) infinite;
+}
+/* hover 只染格子，不碰淡記號的動畫 —— 停掉再重播會跟其他格對不上拍 */
+@media (hover: hover) and (pointer: fine) {
+  [data-morris-grid][data-mover] button:has(> .morris-ghost-mark):hover {
+    background-color: color-mix(in srgb, var(--morris-lane-color) 14%, var(--secondary));
+  }
+}
+/* 可以搬的棋：輕輕跳一下、落地壓扁再站穩，全部同一拍。
+   用跳不用轉 —— 圓圈轉起來看不出來，紅隊的棋會像沒在動 */
+@keyframes morris-pick-hop {
+  0%, 55%, 100% { transform: none; }
+  68% { transform: translateY(-12%); }
+  80% { transform: translateY(0) scale(1.08, 0.9); }
+  90% { transform: scale(0.97, 1.03); }
+}
+.morris-pick-mark {
+  transform-origin: 50% 100%;
+  animation: morris-pick-hop 1600ms var(--ease-in-out) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .morris-ghost-mark, .morris-pick-mark {
+    animation: none;
+  }
+}
+.morris-pick-cell {
+  box-shadow: inset 0 0 0 3px var(--morris-lane-color);
+}
+/* 選起來要搬的棋：抬起來一點 */
+.morris-selected-cell {
+  transform: translateY(-4%) scale(1.04);
+  box-shadow: inset 0 0 0 3px var(--morris-lane-color), 0 10px 20px -8px color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+#game-stage[data-unit="quiz-morris"]:fullscreen {
+  padding: 0;
+}
+#game-stage[data-unit="quiz-morris"]:fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+}
+#game-stage[data-unit="quiz-morris"]:fullscreen [data-morris-board] {
+  aspect-ratio: auto !important;
+  height: 100dvh;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* 打怪闖關（QuestStage）：照真的被打的樣子動 —— 挨打往後縮一下、倒下往後翻、撲向答錯的那隊。基底都是靜止的樣子 */
+@keyframes quest-hit {
+  0%, 100% { transform: none; }
+  30% { transform: translateX(6%) scale(0.92, 1.06); }
+  60% { transform: translateX(-3%) scale(1.03, 0.97); }
+}
+.quest-hit { transform-origin: 50% 100%; animation: quest-hit 360ms var(--ease-out); }
+/* 打怪闖關：走廊要鋪滿整個畫面，舞台不受 max-w-4xl 限制；全螢幕時吃滿視窗、不留邊不縮放 */
+#game-stage[data-unit="quiz-quest"] {
+  max-width: none;
+}
+#game-stage[data-unit="quiz-quest"]:fullscreen {
+  padding: 0;
+}
+#game-stage[data-unit="quiz-quest"]:fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+}
+#game-stage[data-unit="quiz-quest"]:fullscreen [data-quest-board] {
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+/* 打倒：先被打得往上一彈，再轉著飛進走廊深處（--fly-y 是到消失點的距離，元件算好給） */
+@keyframes quest-defeat {
+  0% { transform: none; }
+  12% { transform: translateY(-5%) scale(1.08) rotate(-8deg); }
+  100% { transform: translateY(var(--fly-y, -40%)) scale(0.03) rotate(-560deg); }
+}
+.quest-defeat { transform-origin: 50% 50%; animation: quest-defeat 650ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+/* 下一隻等鏡頭走完，從霧裡往前走出來 */
+@keyframes quest-enter {
+  from { transform: scale(0.55); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.quest-enter { transform-origin: 50% 92%; animation: quest-enter 380ms var(--ease-out) var(--enter-delay, 420ms) both; }
+@keyframes quest-lunge {
+  0%, 100% { transform: none; }
+  35% { transform: translateX(calc(var(--toward) * 18%)) scale(1.1); }
+}
+.quest-lunge { --toward: 1; transform-origin: 50% 100%; animation: quest-lunge 420ms var(--ease-out); }
+.quest-lunge[data-toward="red"] { --toward: -1; }
+@keyframes quest-heart-lost {
+  0% { transform: scale(1.3); }
+  100% { transform: none; }
+}
+.quest-heart-lost { animation: quest-heart-lost 320ms var(--ease-out); }
+/* 怪物配色（components/quest/Monster.tsx）：品牌色只拉亮度、保留彩度，整組亮而不灰；外框與眼睛用暖深咖啡，比純黑柔和。
+   不支援相對色的舊瀏覽器退回跟紙色混，顏色灰一點但不會變黑 */
+:root {
+  --quest-line: color-mix(in srgb, color-mix(in srgb, var(--brand-red), var(--brand-yellow)) 30%, var(--ink));
+  --quest-blush: color-mix(in oklch, var(--brand-red) 45%, var(--paper));
+  --quest-slime: color-mix(in oklch, var(--brand-blue) 60%, var(--paper));
+  --quest-goblin: color-mix(in oklch, var(--brand-green) 65%, var(--paper));
+  --quest-tunic: color-mix(in srgb, var(--brand-red) 65%, var(--ink));
+  --quest-horn: color-mix(in oklch, var(--brand-yellow) 30%, var(--paper));
+  --quest-horned: var(--brand-yellow);
+  --quest-puff: color-mix(in oklch, var(--brand-red) 70%, var(--paper));
+  --quest-cyclops: color-mix(in oklch, color-mix(in oklch, var(--brand-blue) 65%, var(--brand-red)) 70%, var(--paper));
+  --quest-crown: var(--brand-yellow);
+  --quest-boss: color-mix(in oklch, var(--brand-blue) 35%, var(--ink));
+  /* 第 6 隻以後的怪物：固定色，不跟品牌色連動 */
+  --quest-ghost: oklch(0.94 0.035 295);
+  --quest-cap: oklch(0.66 0.19 30);
+  --quest-bat: oklch(0.62 0.13 305);
+  --quest-flame: oklch(0.76 0.16 55);
+  --quest-rock: oklch(0.7 0.02 75);
+  --quest-coral: oklch(0.76 0.13 18);
+  --quest-wood: oklch(0.62 0.09 55);
+  --quest-pudding: oklch(0.9 0.12 92);
+  --quest-goo: oklch(0.86 0.18 128);
+  --quest-dino: oklch(0.76 0.11 178);
+  --quest-snow: oklch(0.96 0.015 235);
+  --quest-wax: oklch(0.95 0.035 90);
+  --quest-cloud: oklch(0.82 0.035 255);
+  --quest-spider: oklch(0.52 0.1 320);
+  --quest-blot: oklch(0.22 0.02 260);
+  --quest-orc: oklch(0.82 0.16 128);
+  /* 地下城（Dungeon.tsx）：牆是亮的暖米色，教室投影才看得清牆上的心與血條；只有門洞是深的 */
+  --quest-wall: color-mix(in oklch, var(--brand-yellow) 16%, var(--paper));
+  --quest-brick: color-mix(in srgb, var(--quest-wall) 93%, var(--quest-line));
+  /* 地板跟中間的石牆一樣用深褐色，怪物與題目框才浮得出來 */
+  --quest-floor: color-mix(in oklab, var(--quest-line) 70%, var(--quest-wall));
+  --quest-floor-tile: color-mix(in oklab, var(--quest-line) 52%, var(--quest-wall));
+  --quest-floor-tile-dark: color-mix(in oklab, var(--quest-line) 60%, var(--quest-wall));
+  --quest-stone: color-mix(in srgb, var(--quest-wall) 82%, var(--quest-line));
+  --quest-doorway: color-mix(in srgb, var(--quest-line) 78%, var(--quest-wall));
+  --quest-doorway-floor: color-mix(in srgb, var(--quest-line) 58%, var(--quest-wall));
+  --quest-iron: color-mix(in srgb, var(--quest-line) 45%, var(--paper));
+  --quest-ceiling: color-mix(in srgb, var(--quest-wall) 60%, var(--paper));
+  --quest-fog: color-mix(in srgb, var(--quest-wall) 25%, var(--paper));
+}
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --quest-blush: oklch(from var(--brand-red) calc(l + 0.22) calc(c * 0.8) h);
+    --quest-slime: oklch(from var(--brand-blue) calc(l + 0.26) c h);
+    --quest-goblin: oklch(from var(--brand-green) calc(l + 0.3) calc(c * 1.5) calc(h - 10));
+    --quest-tunic: oklch(from var(--brand-red) calc(l - 0.06) calc(c * 0.55) calc(h + 10));
+    --quest-horn: oklch(from var(--brand-yellow) calc(l + 0.1) calc(c * 0.35) h);
+    --quest-horned: oklch(from var(--brand-yellow) calc(l + 0.03) c calc(h - 4));
+    --quest-puff: oklch(from var(--brand-red) calc(l + 0.16) calc(c * 0.85) calc(h + 8));
+    --quest-cyclops: oklch(from var(--brand-blue) calc(l + 0.22) c calc(h + 55));
+    --quest-crown: var(--brand-yellow);
+    --quest-boss: oklch(from var(--brand-blue) calc(l - 0.12) calc(c * 0.6) h);
+  }
+}
+/* 待機浮動：站著時也像活的；SVG 座標，4 單位約是身高的 3% */
+@keyframes quest-idle {
+  50% { transform: translateY(-4px); }
+}
+.quest-idle { animation: quest-idle 2s var(--ease-in-out) infinite; }
+/* 火把的火：底部固定，尖端左右晃、忽高忽低 */
+@keyframes quest-flame {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  50% { transform: scale(0.94, 1.07) skewX(4deg); }
+  100% { transform: scale(1.05, 0.95) skewX(-3deg); }
+}
+.quest-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: quest-flame 0.9s var(--ease-in-out) infinite alternate; }
+/* 獸人的待命：身體慢慢吸氣變高、頭跟著輕輕點；轉軸寫在元件的 transform-origin */
+@keyframes quest-breathe {
+  50% { transform: scale(1.015, 1.03); }
+}
+.quest-breathe { animation: quest-breathe 2.6s var(--ease-in-out) infinite; }
+@keyframes quest-nod {
+  50% { transform: rotate(-2.5deg) translateY(1px); }
+}
+.quest-nod { animation: quest-nod 2.6s var(--ease-in-out) infinite; }
+/* 獨眼黑球的待命：兩手輪流輕擺、眼睛四秒眨一次；轉軸在肩膀，寫在元件的 transform-origin */
+@keyframes quest-sway {
+  50% { transform: rotate(7deg); }
+}
+.quest-sway { animation: quest-sway 1.6s var(--ease-in-out) infinite; }
+@keyframes quest-blink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.1); }
+}
+.quest-blink { transform-box: fill-box; transform-origin: center; animation: quest-blink 4s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .quest-hit, .quest-lunge, .quest-heart-lost, .quest-enter, .quest-idle, .quest-flame, .quest-sway, .quest-blink, .quest-breathe, .quest-nod { animation: none; }
+  .quest-defeat { animation-duration: 1ms; }
+}
+
+/* 鋪軌大作戰、抽籤轉盤、扭蛋機、爬格子、一番賞：場景鋪滿，不受模板寬度限制 */
+#game-stage:is([data-unit="rail-rush"], [data-unit="wheel"], [data-unit="gacha"], [data-unit="ladder"], [data-unit="ichiban"]),
+#game-stage:is([data-unit="rail-rush"], [data-unit="wheel"], [data-unit="gacha"], [data-unit="ladder"], [data-unit="ichiban"]):fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+}
+#game-stage:is([data-unit="rail-rush"], [data-unit="wheel"], [data-unit="gacha"], [data-unit="ladder"], [data-unit="ichiban"]):fullscreen {
+  padding: 0;
+}
+
+/* 城堡戰：場景鋪滿，全螢幕時整個畫面都是兩個視角與題目框 */
+#game-stage[data-unit="quiz-cannon"] {
+  max-width: none;
+}
+#game-stage[data-unit="quiz-cannon"]:fullscreen {
+  padding: 0;
+}
+#game-stage[data-unit="quiz-cannon"]:fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+}
+#game-stage[data-unit="quiz-cannon"]:fullscreen [data-cannon-board] {
+  height: 100dvh;
+}
+
+/* 爬格子結束：一行結果從畫面前落到清單裡 */
+@keyframes ladder-row {
+  from {
+    opacity: 0;
+    transform: scale(var(--from, 0.85));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.97);
+  }
+}
+.ladder-row {
+  animation: ladder-row 420ms var(--ease-out);
+}
+/* 放得下才從畫面前落下來；清單要捲動時放大會被裁掉 */
+@media (min-width: 48rem) and (min-height: 44rem) {
+  .ladder-row {
+    --from: 1.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ladder-row {
+    animation: none;
   }
 }

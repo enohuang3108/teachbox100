@@ -3,26 +3,18 @@
 import AmountDisplay from "@/components/atoms/AmountDisplay";
 import Coin from "@/components/atoms/Coin";
 import GameAnswerSection from "@/components/molecules/GameAnswerSection";
+import SelectedCoinsList, { type SelectedCoin } from "@/components/molecules/SelectedCoinsList";
+import { useMaxAmount } from "@/components/molecules/setting/MaxAmount";
 import { GamePageTemplate } from "@/components/templates/GamePageTemplate";
 import { AVAILABLE_COINS } from "@/lib/constants/game";
+import { createChangeQuestion } from "@/lib/coin/game";
 import type { Coin as CoinType } from "@/lib/types/types";
 import { getRandomFeedback } from "@/lib/utils/gameFeedback";
 import { useCallback, useEffect, useState } from "react";
-interface SelectedCoin extends CoinType {
-  id: number;
-}
 
 const GAME_COINS = AVAILABLE_COINS.filter((coin) =>
   [1, 5, 10, 50, 100].includes(coin.value),
 );
-
-// 找出最接近且大於等於目標金額的 50 或 100 的倍數
-const findClosestPaidAmount = (amount: number): number => {
-  if (amount <= 50) return 50;
-  if (amount <= 100) return 100;
-  // 這裡可以根據需要添加更多級距
-  return Math.ceil(amount / 100) * 100; // 暫定超過 100 就用 100 的倍數
-};
 
 export default function CoinChangePage() {
   const [targetPrice, setTargetPrice] = useState<number | null>(null);
@@ -33,7 +25,7 @@ export default function CoinChangePage() {
   const [hasAnswer, setHasAnswer] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
-  const [maxAmount, setMaxAmount] = useState<number>(50);
+  const { maxAmount, MaxAmountComponent } = useMaxAmount();
 
   const checkAnswer = useCallback(() => {
     if (currentSelectedChange === changeAmount) {
@@ -45,13 +37,11 @@ export default function CoinChangePage() {
   }, [currentSelectedChange, changeAmount]);
 
   const setupNewQuestion = () => {
-    const newTargetPrice = Math.floor(Math.random() * maxAmount - 1) + 1;
-    const newPaidAmount = findClosestPaidAmount(newTargetPrice);
-    const newChangeAmount = newPaidAmount - newTargetPrice;
+    const { price, paid, change } = createChangeQuestion(maxAmount);
 
-    setTargetPrice(newTargetPrice);
-    setPaidAmount(newPaidAmount);
-    setChangeAmount(newChangeAmount);
+    setTargetPrice(price);
+    setPaidAmount(paid);
+    setChangeAmount(change);
     setCurrentSelectedChange(0);
     setSelectedCoins([]);
     setIsCorrect(null);
@@ -65,12 +55,13 @@ export default function CoinChangePage() {
 
   useEffect(() => {
     resetGame();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleCoinClick = useCallback(
     (coin: CoinType) => {
       const newAmount = currentSelectedChange + coin.value;
-      const newSelectedCoin: SelectedCoin = { ...coin, id: Date.now() };
+      const newSelectedCoin: SelectedCoin = { ...coin, id: Date.now() + Math.random() };
 
       setSelectedCoins((prev) => [...prev, newSelectedCoin]);
       setCurrentSelectedChange(newAmount);
@@ -89,55 +80,31 @@ export default function CoinChangePage() {
     setHasAnswer(selectedCoins.length > 0);
   }, [selectedCoins]);
 
-  const settingSection = (
-    <div className="space-y-4">
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-medium text-gray-700">最大金錢上限</h3>
-          <span className="rounded-full bg-blue-100 px-2 py-1 text-sm font-medium text-blue-600">
-            {maxAmount} 元
-          </span>
-        </div>
-        <div className="relative pt-1">
-          <input
-            type="range"
-            min="10"
-            max={500}
-            step="10"
-            value={maxAmount}
-            onChange={e => setMaxAmount(Number(e.target.value))}
-            className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200 accent-blue-500"
-          />
-          <div className="mt-1 flex justify-between text-xs text-gray-500">
-            <span>10 元</span>
-            <span>500 元</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  const settings = [
+    <MaxAmountComponent key="maxAmount" />
+  ];
 
   return (
     <GamePageTemplate
       page="coin-change"
       resetGame={resetGame}
-      settings={settingSection}
+      settings={settings}
     >
       <div className="mb-4 grid grid-cols-2 gap-4">
         <AmountDisplay
-          label="售價"
-          amount={targetPrice}
-          amountColor="text-green-400"
-        />
-        <AmountDisplay
           label="已付金額"
           amount={paidAmount}
-          amountColor="text-yellow-400"
+          amountColor="text-warning"
+        />
+        <AmountDisplay
+          label="售價"
+          amount={targetPrice}
+          amountColor="text-success"
         />
       </div>
 
       <GameAnswerSection
-        question={"請挑選應找零的金額"}
+        question={"請挑出要找給客人的錢"}
         hasAnswer={hasAnswer}
         isCorrect={isCorrect}
         correctFeedback={getRandomFeedback("correctchange")}
@@ -159,32 +126,20 @@ export default function CoinChangePage() {
         handleNextQuestion={resetGame}
       >
         <div>
-          <div className="mb-6 flex min-h-[80px] w-full flex-col items-center rounded-md border bg-gray-100 p-4">
+          <div className="mb-6 flex min-h-[80px] w-full flex-col items-center rounded-md border bg-muted p-4">
             <h2 className="mb-2 self-start text-lg font-semibold">
-              已選找零硬幣:
+              已選找零硬幣：
             </h2>
-            <div className="flex min-h-[40px] flex-wrap justify-center gap-2">
-              {selectedCoins.length > 0 ? (
-                selectedCoins.map((coin) => (
-                  <button
-                    key={coin.id}
-                    onClick={() => handleRemoveCoin(coin)}
-                    className="transition-transform hover:scale-110 active:scale-95"
-                    aria-label={`移除 ${coin.name}`}
-                  >
-                    <Coin coinValue={coin.value} />
-                  </button>
-                ))
-              ) : (
-                <p className="self-center text-gray-500">尚未選擇任何硬幣</p>
-              )}
-            </div>
+            <SelectedCoinsList
+              selectedCoins={selectedCoins}
+              onRemoveCoin={handleRemoveCoin}
+            />
           </div>
 
           {/* 選擇硬幣區 */}
           <div className="mb-4">
             <h2 className="mb-2 text-center text-lg font-semibold">
-              選擇找零硬幣:
+              選擇找零硬幣：
             </h2>
             <div className="flex flex-wrap justify-center gap-4">
               {GAME_COINS.map((coin) => {
@@ -192,7 +147,7 @@ export default function CoinChangePage() {
                   <button
                     key={coin.value}
                     onClick={() => handleCoinClick(coin)}
-                    className={"relative cursor-pointer transition-transform hover:scale-105 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"}
+                    className={"relative cursor-pointer transition-transform duration-hover hover:-translate-y-[3px] active:scale-[0.97] disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"}
                     aria-label={`選擇 ${coin.name}`}
                   >
                     <Coin coinValue={coin.value} />

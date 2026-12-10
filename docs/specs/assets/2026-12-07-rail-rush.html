@@ -1,0 +1,120 @@
+<!doctype html><meta charset="utf-8"><style>
+body{margin:0;width:1440px;height:810px;overflow:hidden;background:#7cc6a3;font-family:"PingFang TC",sans-serif;color:#22203a}
+.chip{position:absolute;top:22px;background:#fffaf0;border:3px solid #22203a;border-radius:16px;padding:10px 20px;font-size:28px;font-weight:700;box-shadow:0 5px 0 #22203a}
+</style><canvas id="c"></canvas>
+<div class="chip" style="left:24px">鐵軌 × 3</div>
+<div class="chip" style="left:600px">距離車站 7 格</div>
+<div class="chip" style="right:24px">掃碼加入　房號 K7M2</div>
+<script type="module">
+import * as T from "./three.module.js";
+const W=1440,H=810;
+const r=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.setClearColor("#6fb896");
+const s=new T.Scene();
+s.add(new T.HemisphereLight("#ffffff","#9a96c8",1.9));
+const sun=new T.DirectionalLight("#fff4df",1.5);sun.position.set(-9,18,7);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-18,right:18,top:14,bottom:-14});sun.shadow.normalBias=.03;s.add(sun);
+const M={},m=h=>M[h]??=new T.MeshLambertMaterial({color:h});
+const box=(w,h,d,col,x,y,z,ry=0,p=s)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m(col));o.position.set(x,y,z);o.rotation.y=ry;o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const cyl=(rt,rb,h,col,x,y,z,seg=14)=>{const o=new T.Mesh(new T.CylinderGeometry(rt,rb,h,seg),m(col));o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;s.add(o);return o};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+// 平地棋盤格，鋪到畫面外
+for(let x=-14;x<=14;x++)for(let z=-9;z<=9;z++)box(1,.5,1,(x+z)&1?"#76c29e":"#80cba7",x,-.25,z);
+// 軌道：左車站出發，轉兩次彎
+const path=[[-9,1],[-8,1],[-7,1],[-6,1],[-5,1],[-4,1],[-3,1],[-3,0],[-3,-1],[-2,-1],[-1,-1],[0,-1],[1,-1]];
+const used=new Set(path.map(String));
+path.forEach(([x,z],i)=>{
+  const a=path[i-1]??[x-1,z],b=path[i+1]??[x+1,z];
+  
+  if(a[0]!==b[0]&&a[1]!==b[1]){
+    const ax=a[0]-x,az=a[1]-z,bx=b[0]-x,bz=b[1]-z,cx=x+(ax+bx)*.5,cz=z+(az+bz)*.5;
+    const a0=Math.atan2(-az*.5-bz*.5+az*.5,-ax*.5-bx*.5+ax*.5),a1=Math.atan2(-bz*.5-az*.5+bz*.5,-bx*.5-ax*.5+bx*.5);
+    let d=a1-a0;d=Math.atan2(Math.sin(d),Math.cos(d));
+    for(const t of [.17,.5,.83]){const g=a0+d*t;box(.74,.06,.13,"#a8744c",cx+Math.cos(g)*.5,.07,cz+Math.sin(g)*.5,-g)}
+    for(const R of [.28,.72])for(let k=0;k<8;k++){const g=a0+d*(k+.5)/8;box(.08,.07,Math.abs(d)*R/8+.02,"#3b4560",cx+Math.cos(g)*R,.13,cz+Math.sin(g)*R,-g)}
+    return;
+  }
+  for(const n of [a,b]){const dx=n[0]-x,dz=n[1]-z;
+    for(const t of [.1,.36]) box(dx?.13:.74,.06,dx?.74:.13,"#a8744c",x+dx*t,.07,z+dz*t);
+    for(const o of [-.22,.22]) box(dx?.5+Math.abs(o)*0:.08,.07,dz?.5:.08,"#3b4560",x+dx*.25+(dz?o:0),.13,z+dz*.25+(dx?o:0));}
+});
+// 可放鐵軌的空格
+for(const [x,z] of [[2,-1],[1,-2],[1,0]]){used.add(String([x,z]));
+  for(const [dx,dz,w,d] of [[0,-.42,.9,.08],[0,.42,.9,.08],[-.42,0,.08,.9],[.42,0,.08,.9]]) box(w,.04,d,"#ffffff",x+dx,.03,z+dz);
+  box(.34,.05,.09,"#ffffff",x,.035,z);box(.09,.05,.34,"#ffffff",x,.035,z);}
+// 火車
+const wheels=(x,z)=>{for(const dx of [-.25,.25])for(const dz of [-.34,.34]){const w=cyl(.14,.14,.09,"#22203a",x+dx,.28,z+dz);w.rotation.x=Math.PI/2}};
+const loco=(x,z)=>{wheels(x,z);box(.94,.16,.62,"#3b4560",x,.42,z);box(.42,.62,.64,"#e2583a",x-.24,.8,z);box(.52,.1,.74,"#f2c14e",x-.24,1.16,z);
+  const b=cyl(.24,.24,.52,"#e2583a",x+.2,.72,z);b.rotation.z=Math.PI/2;cyl(.12,.09,.3,"#3b4560",x+.3,1.08,z);box(.1,.14,.5,"#f2c14e",x+.5,.45,z);
+  box(.02,.22,.28,"#cfeaf7",x-.02,.9,z+.18)};
+const wagon=(x,z,col,logs)=>{wheels(x,z);box(.86,.14,.62,"#3b4560",x,.42,z);box(.8,.3,.6,col,x,.64,z);
+  if(logs)for(const [dz,y] of [[-.16,.86],[.12,.86],[-.02,1.04]]){const l=cyl(.11,.11,.68,"#a8744c",x,y,z+dz,8);l.rotation.z=Math.PI/2}
+  else for(let i=0;i<5;i++)box(.24,.2,.24,"#c9bfe4",x-.22+rnd()*.44,.86+rnd()*.06,z-.14+rnd()*.28,rnd())};
+loco(-4,1);wagon(-5.15,1,"#4a86c9",true);wagon(-6.25,1,"#f2c14e",false);
+const puff=new T.MeshLambertMaterial({color:"#ffffff",emissive:"#777790"});
+for(const [x,y,z,k] of [[-3.8,1.55,1,.17],[-4.1,1.95,.95,.25],[-4.6,2.35,.85,.33]]){const o=new T.Mesh(new T.IcosahedronGeometry(k,0),puff);o.position.set(x,y,z);s.add(o)}
+// 車站
+const station=(x,z,roof,flag)=>{box(2.6,.22,1.7,"#cdc6dd",x,.11,z);box(1.8,.9,1.1,"#f5dcb0",x,.67,z);
+  for(const [dz,rx] of [[-.34,-.5],[.34,.5]]){const o=box(2.1,.14,.86,roof,x,1.34,z+dz);o.rotation.x=rx}
+  box(.34,.52,.04,"#4a3028",x-.4,.48,z+.56);box(.36,.28,.04,"#7fc4e8",x+.4,.75,z+.56);
+  box(.07,1.7,.07,"#3b4560",x+1.12,1.07,z+.6);box(.55,.34,.04,flag,x+1.43,1.72,z+.6)};
+station(-8,-1,"#3f6fc4","#f2c14e");station(8,-1,"#e2583a","#e2583a");
+// 車站前的終點軌
+for(const x of [8,9]){for(const t of [-.3,0,.3])box(.13,.06,.74,"#a8744c",x+t,.07,1);for(const o of [-.22,.22])box(1,.07,.08,"#3b4560",x,.13,1+o)}
+for(let x=-10;x<=10;x++)for(let z=-2;z<=0;z++)if(Math.abs(Math.abs(x)-8)<2)used.add(String([x,z]));
+used.add("8,1");used.add("9,1");used.add("7,1");
+const poly=(geo,col,y,p,x=0,z=0)=>{const o=new T.Mesh(geo,new T.MeshLambertMaterial({color:col,flatShading:true}));o.position.set(x,y,z);o.rotation.y=rnd()*6;o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const pine=(g,k,x=0,z=0)=>{poly(new T.CylinderGeometry(.09*k,.11*k,.4*k,6),"#9b6f4c",.2*k,g,x,z);poly(new T.ConeGeometry(.5*k,.7*k,6),"#3f9a6c",.68*k,g,x,z);poly(new T.ConeGeometry(.36*k,.6*k,6),"#4fb07c",1.08*k,g,x,z)};
+const ball=(g,k)=>{poly(new T.CylinderGeometry(.1*k,.13*k,.5*k,6),"#9b6f4c",.25*k,g);poly(new T.IcosahedronGeometry(.46*k,0),"#62b56c",.8*k,g);poly(new T.IcosahedronGeometry(.28*k,0),"#7cc67a",1.1*k,g,.18*k,.06)};
+const tall=(g,k)=>{poly(new T.CylinderGeometry(.08*k,.1*k,.36*k,6),"#9b6f4c",.18*k,g);const o=poly(new T.IcosahedronGeometry(.34*k,0),"#4aa874",.92*k,g);o.scale.y=1.9};
+const tree=(x,z,forced)=>{const g=new T.Group();g.position.set(x+rnd()*.32-.16,0,z+rnd()*.32-.16);g.rotation.y=rnd()*6;s.add(g);
+  const t=forced??rnd(),k=.68+rnd()*.5;
+  if(t<.34)pine(g,k*1.08);else if(t<.62)ball(g,k);else if(t<.8)tall(g,k);else{pine(g,.75,-.2,-.14);pine(g,.55,.24,.18)}
+  return g};
+// 大石頭：2–3 格連成一塊；低矮底座把格子連起來，上面四種造型
+const TONE=[["#b9b1d4","#d3cde9"],["#a6b0cb","#c6cee3"],["#c0b0c2","#dbcfdc"]];
+const rock3=(geo,col,x,y,z)=>poly(geo,col,y,s,x,z);
+const slab=(pts,y,h,col)=>{const o=new T.Mesh(new T.ExtrudeGeometry(new T.Shape(pts.map(([x,z])=>new T.Vector2(x,-z))),{depth:h,bevelEnabled:true,bevelThickness:.08,bevelSize:.06,bevelSegments:1}).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:col,flatShading:true}));o.position.y=y;o.castShadow=o.receiveShadow=true;s.add(o)};
+const ngon=(x,z,n,R)=>Array.from({length:n},(_,k)=>{const g=k/n*6.28+rnd()*.6,q=R*(.8+rnd()*.4);return[x+Math.cos(g)*q,z+Math.sin(g)*q]});
+// 一塊石頭＝一整片底座＋最多兩個大造型，不放碎石
+const outline=cells=>{const E=new Map();
+  for(const [x,z] of cells)for(const [p,q] of [[[0,0],[1,0]],[[1,0],[1,1]],[[1,1],[0,1]],[[0,1],[0,0]]]){
+    const a=[x-.5+p[0],z-.5+p[1]],b=[x-.5+q[0],z-.5+q[1]],rev=b+"|"+a;E.has(rev)?E.delete(rev):E.set(a+"|"+b,[a,b])}
+  const next=new Map([...E.values()].map(([a,b])=>[String(a),b])),loop=[];let p=[...E.values()][0][0];
+  do{loop.push(p);p=next.get(String(p))}while(String(p)!==String(loop[0]));
+  const out=[];loop.forEach((a,i)=>{const b=loop[(i+1)%loop.length];for(const t of [.2,.8]){
+    const d=.13+rnd()*.07;out.push([a[0]+(b[0]-a[0])*t-(b[1]-a[1])*d,a[1]+(b[1]-a[1])*t+(b[0]-a[0])*d])}});
+  return out};
+// 每格一顆乾淨的大岩，彼此交疊成一塊；其中一顆特別高，不放底座和碎石
+const chunk=(x,z,rx,ry,rz,col,turn)=>{const geo=new T.DodecahedronGeometry(1,0),p=geo.attributes.position,k=new Map();
+  for(let i=0;i<p.count;i++){const key=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(2)).join();if(!k.has(key))k.set(key,.9+rnd()*.2);const f=k.get(key);p.setXYZ(i,p.getX(i)*f,p.getY(i)*f,p.getZ(i)*f)}
+  geo.scale(rx,ry,rz);rock3(geo,col,x,ry*.55,z).rotation.y=turn};
+let stoneNo=0;
+// 兩種造型輪流：稜角大岩、疊層岩
+const boulder=cells=>{const [base]=TONE[0],round=stoneNo++%2,tall=Math.floor(rnd()*cells.length),turn=rnd()*3;
+  const cx=cells.reduce((t,c)=>t+c[0],0)/cells.length,cz=cells.reduce((t,c)=>t+c[1],0)/cells.length;
+  cells.forEach(([x,z],i)=>{const px=x+(cx-x)*.22,pz=z+(cz-z)*.22;
+    if(round){ // 疊層岩：每格一層寬底，往上越疊越小
+      const h=.22+(i%2)*.03;slab(ngon(px,pz,7,.5),.07,h,base);
+      slab(ngon(px,pz,6,.34),.15+h,.18,"#d3cde9");
+      if(i===tall)slab(ngon(px,pz,5,.21),.41+h,.18,base)}
+    else{const r=i===tall?.62:.54;chunk(px,pz,r,i===tall?.7+rnd()*.25:.36+rnd()*.14,r*.95,base,turn+i)}})};
+const SHAPES=[[[0,0],[1,0]],[[0,0],[0,1]],[[0,0],[1,0],[2,0]],[[0,0],[1,0],[1,1]],[[0,0],[0,1],[1,1]],[[0,0],[1,0],[0,1]]];
+const quarry=(cx,cz,rx,rz)=>{for(let x=Math.floor(cx-rx);x<=cx+rx;x++)for(let z=Math.floor(cz-rz);z<=cz+rz;z++){
+  if(((x-cx)/rx)**2+((z-cz)/rz)**2>1||rnd()<.45)continue;
+  const sh=SHAPES[Math.floor(rnd()*SHAPES.length)].map(([a,b])=>[x+a,z+b]);
+  if(sh.some(c=>used.has(String(c))))continue;sh.forEach(c=>used.add(String(c)));boulder(sh)}};
+// 障礙：邊緣稀疏的樹林、連塊礦石、零星單棵
+used.add("3,-1");used.add("3,0");used.add("2,0");for(let x=-8;x<=-3;x++)used.add(x+",2");for(let x=-3;x<=1;x++)used.add(x+",0");
+const wood=(cx,cz,rx,rz)=>{for(let x=-11;x<=11;x++)for(let z=-7;z<=7;z++){if(used.has(String([x,z])))continue;
+  const d=((x-cx)/rx)**2+((z-cz)/rz)**2;if(d<1.5&&rnd()<1.05-d*.7){used.add(String([x,z]));tree(x,z)}}};
+quarry(3.6,-2.8,2.2,1.9);quarry(5.8,2.4,1.8,2);quarry(-7,4,2.6,1.6);quarry(1.6,4.4,2,1.3);quarry(-1.5,-3,1.2,1);
+wood(3.4,1.6,1.8,2.2);wood(5.6,-.4,1.1,1.2);wood(-5,-3.8,3,1.8);wood(.6,-4.8,2.2,1.4);wood(-1.4,3.4,2.4,1.8);
+wood(8.6,-4.4,2.4,1.6);wood(9,4,2.4,2);wood(-10.4,-4,1.6,2.8);
+for(let i=0;i<22;i++){const x=Math.round(rnd()*22-11),z=Math.round(rnd()*13-6);if(!used.has(String([x,z]))){used.add(String([x,z]));tree(x,z)}}
+tree(3,-1);
+// 草叢
+for(let i=0;i<90;i++){const x=Math.round(rnd()*24-12),z=Math.round(rnd()*16-8);if(!used.has(String([x,z])))box(.1,.12,.1,rnd()<.8?"#4f9f7c":"#ffd25e",x+rnd()*.6-.3,.06,z+rnd()*.6-.3)}
+const hw=10.2,cam=new T.OrthographicCamera(-hw,hw,hw*H/W,-hw*H/W,.1,100);
+const az=.14,el=.93;cam.position.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(30);cam.lookAt(0,0,0);
+r.render(s,cam);
+window.done=1;
+</script>
