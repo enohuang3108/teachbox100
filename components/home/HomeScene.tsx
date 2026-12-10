@@ -1,6 +1,7 @@
 "use client";
 
 import atlas from "@/components/home/generated/monopoly-atlas.webp";
+import { closeIntro, fadeIntro, introOn } from "@/components/home/intro";
 import { ISLANDS } from "@/components/home/stage";
 import { settle } from "@/lib/page-settled";
 import { useTransitionRouter } from "next-view-transitions";
@@ -46,7 +47,36 @@ export function HomeScene() {
     if (!root) return;
     const abort = new AbortController();
     const { signal } = abort;
-    let scene: { dispose: () => void } | null = null;
+    let scene: { dispose: () => void; reveal: (now?: boolean) => void } | null = null;
+
+    // 開場方塊：3D 好了（或確定不會好、等太久）它跳完這一下就停進 0；停好那一刻 3D 鏡頭開始拉遠
+    const intro = introOn() ? root.querySelector<HTMLElement>('[data-home="intro"]') : null;
+    let sceneDone = () => {};
+    const loaded = new Promise<void>((ok) => (sceneDone = ok));
+    let revealed = false;
+    const reveal = () => {
+      revealed = true;
+      scene?.reveal();
+    };
+    if (intro) {
+      intro.dataset.state = "play";
+      import("./islands/cube-intro")
+        .then(({ playCube }) => playCube(intro, loaded, signal))
+        .then(async (dispose) => {
+          reveal();
+          await fadeIntro(intro);
+          dispose();
+        })
+        // 開場自己跑不起來（載不到、顯示卡不給）：直接讓開
+        .catch(() => signal.aborted || reveal())
+        .finally(() => signal.aborted || closeIntro(intro));
+    }
+    const tooLong = setTimeout(sceneDone, 3000);
+    signal.addEventListener("abort", () => {
+      clearTimeout(tooLong);
+      // dev 的 StrictMode 會拆了馬上重掛，畫面還在就留著給下一次
+      setTimeout(() => intro?.isConnected || closeIntro(intro));
+    });
 
     // 進單元：鏡頭往那座島推、筆刷掃進來，蓋滿了才換頁；單元頁的 3D 好了筆刷再掃走（Wipe）。
     // 這裡比 Link 的 onClick 早跑，擋下來自己換頁
@@ -91,6 +121,7 @@ export function HomeScene() {
         if (signal.aborted) return;
         scene = await createIslandScene({
           root,
+          intro: Boolean(intro),
           reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
           signal,
           onGiveUp() {
@@ -100,6 +131,7 @@ export function HomeScene() {
         });
         if (!scene) return;
         if (gaveUp) return backToStills(); // 啟動到一半顯示卡就被收走
+        if (revealed) scene.reveal(true); // 方塊早就停好了，鏡頭直接在原位
         root.dataset.scene = "ready";
         if (process.env.NODE_ENV !== "production")
           Object.assign(window, { __homeScene: scene });
@@ -108,6 +140,7 @@ export function HomeScene() {
         console.warn("首頁 3D 沒有啟動，改用靜態圖", error);
       } finally {
         if (!signal.aborted) {
+          sceneDone();
           // 首頁自己的東西都到齊了，才預載單元頁、統計、完整字型與離線檔案
           for (const { path } of ISLANDS) router.prefetch(path);
           settle();

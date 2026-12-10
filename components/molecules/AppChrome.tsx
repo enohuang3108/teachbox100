@@ -55,6 +55,7 @@ const HomeChrome = () => {
   return (
     // 到了目錄要有底色，不然 logo 與按鈕會壓到捲過去的分類鈕和卡片
     <header
+      data-home="chrome"
       className={`pointer-events-none fixed inset-x-0 top-0 z-(--z-overlay) flex items-center justify-between px-3 pt-[calc(env(safe-area-inset-top)+0.375rem)] pb-1.5 transition-colors duration-200 md:px-4 md:pt-3 ${atCatalog ? "bg-paper" : ""}`}
     >
       <div className="pointer-events-auto [&_img]:size-11 md:[&_img]:size-16">

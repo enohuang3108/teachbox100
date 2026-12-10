@@ -1,0 +1,56 @@
+/*
+ * 開場方塊：等首頁 3D 時方塊彈跳，3D 好了就滑進字的最後一個 0，再整片淡出看到 3D（intro.ts、islands/cube-intro.js）。
+ * 預設不顯示；CubeIntro 的行內程式判斷要播，才插入一段 style 打開它、先藏起標題與右上角的按鈕。
+ */
+.cube-intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1; /* 在靜態圖上面、標題下面（.home-open 比它晚出現，同一層會壓在上面） */
+  background: var(--open);
+  pointer-events: none;
+  /* 程式一直沒來接手（腳本壞了）：六秒後自己讓開，底下的靜態圖本來就能用 */
+  animation: intro-give-up 0.3s 6s both;
+}
+.cube-intro[data-state] {
+  animation: none;
+}
+@keyframes intro-give-up {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.cube-intro canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* 字跟首頁標題同字型同大小；最後一格空著，留給方塊 */
+.cube-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: "TeachBox Wordmark", var(--font-display);
+  font-size: clamp(34px, min(5.9vw, 10.6svh), 102px);
+  line-height: 1;
+  color: var(--ink);
+  text-transform: uppercase;
+  white-space: pre;
+}
+.cube-word span {
+  display: inline-block;
+  opacity: 0;
+}
+.cube-word [data-slot] {
+  visibility: hidden;
+}
+@media (max-aspect-ratio: 4/5) {
+  .cube-word {
+    font-size: 11.3vw;
+  }
+}

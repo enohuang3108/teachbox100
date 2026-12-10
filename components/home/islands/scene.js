@@ -40,7 +40,8 @@ function warmUp(renderer, scene, cam) {
 const dirOf = (az, el, o = new V3()) => o.set(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az));
 
 /**
- * @param {{ root: HTMLElement, reducedMotion: boolean, signal: AbortSignal, onGiveUp: () => void }} options
+ * @param {{ root: HTMLElement, intro?: boolean, reducedMotion: boolean, signal: AbortSignal, onGiveUp: () => void }} options
+ *   intro：開場方塊在播，鏡頭先貼近、往下看，等 reveal() 才拉遠到開場位置
  *   onGiveUp：太慢或 WebGL context 掉了，呼叫端要 dispose 並換回靜態圖
  */
 export async function createIslandScene(options) {
@@ -55,7 +56,7 @@ export async function createIslandScene(options) {
 }
 
 /** @param {{ dispose: () => void }} start 還沒蓋完就出錯或離開時，要清掉已經建立的東西 */
-async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) {
+async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, start) {
   const all = (name) => /** @type {HTMLElement[]} */ ([...root.querySelectorAll(`[data-home="${name}"]`)]);
   const [mount] = all("canvas"), [opening] = all("open"), [hero] = all("hero");
   const labels = all("label"), stops = all("stop"), texts = all("copy");
@@ -348,8 +349,12 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
 
   let y = window.scrollY, last = performance.now();
   // 鏡頭與光對準目前捲到的地方
+  // 開場方塊停好後拉遠到開場鏡頭：0 是貼近往下看，1 是平常的位置
+  let revealAt = intro ? Infinity : -Infinity;
+  const REVEAL_MS = 1300;
   function aim(dt) {
-    const T = timeline(y), P = T.pose, stage = T.stage;
+    const T = timeline(y), stage = T.stage, k = smooth((performance.now() - revealAt) / REVEAL_MS), out = 1 - (1 - k) ** 2;
+    const P = k >= 1 ? T.pose : { ...T.pose, d: T.pose.d * mix(0.42, 1, out), el: mix(64 * DEG, T.pose.el, out), az: T.pose.az + (1 - out) * 0.35 };
     const over = Math.max(0, y + H - catalogTop); // 目錄進來後，島跟著頁面一起往上捲走
     dirOf(P.az, P.el, cam.position).multiplyScalar(P.d).add(P.f);
     const shake = field.rig.shake;
@@ -386,18 +391,23 @@ async function build({ root, reducedMotion: reduced, signal, onGiveUp }, start) 
   }
   // 編譯材質、把模型送進顯示卡都很花時間：畫面還是靜態圖的時候，一座一座先畫過
   layout(); await renderer.compileAsync(scene, cam); signal.throwIfAborted();
-  aim(0.001); // 沒對準的話島都在鏡頭外，等於沒畫，全部會擠到第一格
+  // 沒對準的話島都在鏡頭外，等於沒畫，全部會擠到第一格。開場方塊在播時鏡頭貼近，先用開場的位置畫
+  const waiting = revealAt;
+  revealAt = -Infinity; aim(0.001);
   for (const g of groups) {
     groups.forEach((o) => { o.visible = o === g; });
     renderer.render(scene, cam);
     await rest();
   }
+  revealAt = waiting;
   y = window.scrollY; last = performance.now();
   layout(); draw(last, 0.001);
   raf = requestAnimationFrame(frame);
 
   return {
     dispose,
+    /** 開場方塊停好了：鏡頭拉遠。now 就直接到位（早就停好了） */
+    reveal(now = false) { revealAt = now ? -Infinity : performance.now(); },
     /** 開場那一格裡的單座島，去背，給 scripts/home-stills.mjs 產生靜態圖用 */
     still(i, width, height, zoom) {
       cancelAnimationFrame(raf); y = 0; draw(performance.now(), 0.001);

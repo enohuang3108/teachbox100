@@ -2,6 +2,7 @@ import "./generated/home-text.css";
 import "./home.css";
 import { OPEN_FONT } from "@/components/home/generated/open-font";
 import { Wipe } from "@/components/atoms/Wipe";
+import { CubeIntro, CubeIntroSwitch } from "@/components/home/CubeIntro";
 import { HomeScene } from "@/components/home/HomeScene";
 import {
   ISLANDS,
@@ -42,6 +43,7 @@ export function HomeStage({ children }: { children: ReactNode }) {
       })}
     >
       <HomeScene />
+      <CubeIntro />
 
       <section className="home-open" data-home="open">
         <div className="home-hero" data-home="hero">
@@ -79,6 +81,7 @@ export function HomeStage({ children }: { children: ReactNode }) {
           </Link>
         ))}
       </section>
+      <CubeIntroSwitch />
 
       {ISLANDS.map(({ key, path, title, slogan, enter, play }, i) => (
         <section
