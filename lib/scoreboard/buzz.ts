@@ -173,9 +173,20 @@ function hushCloseNoise() {
  * 首次掃 QR 後才下載 signaling 模組，會把下載時間疊到 WebRTC 配對上。
  * 進學生頁時預載，真正加入時共用同一個 promise，不會多抓一次。
  */
-let signalingModule: Promise<typeof import("trystero/nostr")> | null = null;
-const loadSignaling = () =>
-  (signalingModule ??= import("trystero/nostr"));
+let signalingModule: Promise<typeof import("trystero")> | null = null;
+const loadSignaling = () => {
+  // trystero 0.27 會用到，iOS 17.3 與 Chrome 118 以前沒有，學校舊手機會整個連不上
+  Promise.withResolvers ??= function withResolvers<T>() {
+    let resolve!: (value: T | PromiseLike<T>) => void;
+    let reject!: (reason?: unknown) => void;
+    const promise = new Promise<T>((res, rej) => {
+      resolve = res;
+      reject = rej;
+    });
+    return { promise, resolve, reject };
+  };
+  return (signalingModule ??= import("trystero"));
+};
 export const warmSignaling = () => void loadSignaling();
 
 /**
@@ -198,12 +209,22 @@ export function relayStatus(
  * 這個狀態只是拿來決定畫面上要顯示哪一句話。
  */
 let relayTimer: ReturnType<typeof setInterval> | null = null;
-function watchRelays(getSockets: () => Record<string, WebSocket>) {
+/** trystero 斷線越久重試間隔越長（最長一分鐘），學生不想等，固定每 5 秒叫它試一次 */
+const RELAY_RETRY_MS = 5000;
+function watchRelays({
+  getRelaySockets,
+  setRelayConnectivity,
+}: Awaited<ReturnType<typeof loadSignaling>>) {
   if (relayTimer) clearInterval(relayTimer);
   const startedAt = Date.now();
+  let retriedAt = startedAt;
   let reportedDown = false;
   const tick = () => {
-    const sockets = getSockets();
+    if (Date.now() - retriedAt >= RELAY_RETRY_MS) {
+      retriedAt = Date.now();
+      setRelayConnectivity("online");
+    }
+    const sockets: Record<string, WebSocket> = getRelaySockets();
     const status = relayStatus(sockets, Date.now() - startedAt);
     set({ relay: status });
     if (status === "up") reportedDown = false;
@@ -255,15 +276,15 @@ async function connect(code: string, host: boolean) {
   let phase: "load-signaling" | "join-room" = "load-signaling";
   let r: ReturnType<Awaited<ReturnType<typeof loadSignaling>>["joinRoom"]>;
   try {
-    const { joinRoom, selfId, getRelaySockets } = await loadSignaling();
-    mySelfId = selfId;
+    const signaling = await loadSignaling();
     set({ relay: "connecting" });
-    watchRelays(getRelaySockets);
+    watchRelays(signaling);
     phase = "join-room";
-    r = joinRoom(
+    r = signaling.joinRoom(
       { appId: APP_ID, relayConfig: { urls: RELAYS, redundancy: RELAYS.length } },
       roomId(code),
     );
+    quiet(r.getSelf().then((self) => (mySelfId = self.peerId)));
   } catch (error) {
     Sentry.withScope((scope) => {
       scope.setTag("feature", "scoreboard-buzz");
@@ -277,21 +298,19 @@ async function connect(code: string, host: boolean) {
   // 學生端認定的老師：第一個推狀態來的 peer。其他同房的人推的一律不理，
   // 免得同學自己送假的「開放搶答／名次」給全班；老師斷線才重新認。
   let hostPeer: string | null = null;
-  const state = r.makeAction<{ open: boolean; order: Buzzer[] }>("state", {
-    onMessage: host
-      ? undefined
-      : (s, { peerId }) => {
-          hostPeer ??= peerId;
-          if (peerId !== hostPeer) return;
-          set({
-            connected: isConnectedToHost(hostPeer, r.getPeers()),
-            open: s.open,
-            order: s.order,
-          });
-          // 暫停期間才打開舊 QR 的學生尚未被老師收進名單；恢復廣播時補報到。
-          if (myName) quiet(join.send({ uid: myUid(), name: myName }));
-        },
-  });
+  const state = r.makeAction<{ open: boolean; order: Buzzer[] }>("state");
+  if (!host)
+    state.onMessage((s, { peerId }) => {
+      hostPeer ??= peerId;
+      if (peerId !== hostPeer) return;
+      set({
+        connected: isConnectedToHost(hostPeer, r.getPeers()),
+        open: s.open,
+        order: s.order,
+      });
+      // 暫停期間才打開舊 QR 的學生尚未被老師收進名單；恢復廣播時補報到。
+      if (myName) quiet(join.send({ uid: myUid(), name: myName }));
+    });
 
   // 被擋下的報到（格子主人的舊連線還沒斷）先記著，舊連線一離開就補收。
   // 手機息屏重連時，新連線常常比舊連線的斷線通知先到。
@@ -310,25 +329,19 @@ async function connect(code: string, host: boolean) {
     set({ players: after, order: rebindOrder(get().order, after) });
   };
 
-  const join = r.makeAction<JoinPayload>("join", {
-    onMessage: host
-      ? (payload, { peerId }) =>
-          admit(peerId, payload)
-      : undefined,
-  });
+  const join = r.makeAction<JoinPayload>("join");
+  if (host) join.onMessage((payload, { peerId }) => admit(peerId, payload));
 
-  const buzz = r.makeAction<null>("buzz", {
-    onMessage: host
-      ? (_, { peerId }) => {
-          const hand = handRaiser(get(), peerId);
-          if (hand) return raiseHand(hand);
-          const next = nextOrder(get(), peerId);
-          if (!next) return;
-          set({ order: next });
-          onBuzzHandlers.forEach((fn) => fn(next.length));
-        }
-      : undefined,
-  });
+  const buzz = r.makeAction<null>("buzz");
+  if (host)
+    buzz.onMessage((_, { peerId }) => {
+      const hand = handRaiser(get(), peerId);
+      if (hand) return raiseHand(hand);
+      const next = nextOrder(get(), peerId);
+      if (!next) return;
+      set({ order: next });
+      onBuzzHandlers.forEach((fn) => fn(next.length));
+    });
 
   if (host) {
     const broadcast = () => {
@@ -341,9 +354,10 @@ async function connect(code: string, host: boolean) {
     unbroadcast = useBuzzStore.subscribe((s, prev) => {
       if (s.raised === prev.raised) broadcast();
     });
-    r.onPeerJoin = () => synchronizeNewPeer(broadcast);
-    r.onPeerLeave = () =>
-      pending.forEach(({ peerId, payload }) => admit(peerId, payload));
+    r.onPeerJoin(() => synchronizeNewPeer(broadcast));
+    r.onPeerLeave(() =>
+      pending.forEach(({ peerId, payload }) => admit(peerId, payload)),
+    );
     // 刻意不處理 onPeerLeave：手機息屏、切 App 都會斷線，格子不能因此消失。
     // 學生重連時用名字認回同一格（見 addPlayer），分數才留得住。
   } else {
@@ -353,15 +367,15 @@ async function connect(code: string, host: boolean) {
     // 這裡只負責在重新連上時補送一次報到，並把狀態反映到畫面上。
     const sync = () =>
       set({ connected: isConnectedToHost(hostPeer, r.getPeers()) });
-    r.onPeerJoin = () => {
+    r.onPeerJoin(() => {
       sync();
       if (myName) quiet(join.send({ uid: myUid(), name: myName }));
-    };
-    r.onPeerLeave = (peerId) => {
+    });
+    r.onPeerLeave(({ peerId }) => {
       if (peerId === hostPeer) hostPeer = null;
       sync();
       if (!hostPeer) set({ open: false });
-    };
+    });
   }
 
   room = {

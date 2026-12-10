@@ -26,3 +26,37 @@ test("計分板 relay 全斷時提示原因並送出無房號的診斷事件", a
   expect(event).not.toContain(room);
   expect(event).not.toContain("敏感測試組");
 });
+
+test("計分板 relay 斷線 5 分鐘後恢復，不重整也會自己連回來", async ({ page }) => {
+  test.setTimeout(60_000);
+  let blocked = true;
+  const revived = new Set<string>();
+  // 沒有 connectToServer 的 route 會直接開成假連線，不碰真的 relay
+  await page.routeWebSocket(/^wss:\/\//, (socket) => {
+    if (blocked) return void socket.close();
+    revived.add(socket.url());
+  });
+  await page.route(/ingest\.us\.sentry\.io|\/monitoring/, (route) => route.fulfill({ status: 200, body: "{}" }));
+
+  await page.clock.install();
+  await page.goto("/scoreboard", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "開始使用" }).click();
+  await page.getByRole("switch", { name: /連線搶答/ }).click();
+  await expect(page.locator('img[alt^="加入搶答的 QR code，房號 "]')).toBeVisible();
+  const down = page.getByText(/連不上配對伺服器，學生現在加不進來/).first();
+  await expect(down).toBeVisible({ timeout: 15_000 });
+
+  // 一次快轉一小段：socket 的 close 事件走真實時間，要留空檔給它觸發下一輪重連
+  for (let i = 0; i < 100; i++) {
+    await page.clock.runFor(3_000);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  blocked = false;
+  await expect
+    .poll(async () => {
+      await page.clock.runFor(1_000);
+      return revived.size;
+    })
+    .toBe(6);
+  await expect(down).toBeHidden();
+});
