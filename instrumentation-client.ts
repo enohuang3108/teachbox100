@@ -5,12 +5,17 @@
 import { pageSettled } from "@/lib/page-settled";
 import * as Sentry from "@sentry/nextjs";
 
-Sentry.init({
-  dsn: "https://ff5cb4815d7638aa7ff62121d6e7c704@o4512135809073152.ingest.us.sentry.io/4512135829913600",
+// E2E 的 server 一律綁 127.0.0.1（playwright.config.ts），開發用 localhost；
+// 用執行期判斷，因為 production 模式的 E2E 是拿預先 build 好的包，build 期環境變數帶不進來
+const isE2E = window.location.hostname === "127.0.0.1";
 
-  // E2E 的 server 一律綁 127.0.0.1（playwright.config.ts），開發用 localhost；
-  // 用執行期判斷，因為 production 模式的 E2E 是拿預先 build 好的包，build 期環境變數帶不進來
-  ...(window.location.hostname === "127.0.0.1" && { environment: "e2e" }),
+Sentry.init({
+  // E2E 送到不存在的主機，不會灌進正式專案；非 SaaS 網域也不走 /monitoring tunnel，
+  // 要驗事件內容的測試攔 sentry.invalid 即可
+  dsn: isE2E
+    ? "https://e2e@sentry.invalid/1"
+    : "https://ff5cb4815d7638aa7ff62121d6e7c704@o4512135809073152.ingest.us.sentry.io/4512135829913600",
+  ...(isE2E && { environment: "e2e" }),
 
   // 本機 next dev 的錯誤在終端機就看得到，送上來只會跟正式站的混在一起
   enabled: process.env.NODE_ENV === "production",

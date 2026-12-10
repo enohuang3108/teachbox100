@@ -4,11 +4,8 @@ test("計分板 relay 全斷時提示原因並送出無房號的診斷事件", a
   test.setTimeout(35_000);
   const envelopes: string[] = [];
   await page.routeWebSocket(/wss?:\/\//, (socket) => socket.close());
-  await page.route(/ingest\.us\.sentry\.io\/api\/.*\/envelope\//, (route) => {
-    envelopes.push(route.request().postData() ?? "");
-    return route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
-  });
-  await page.route("**/monitoring*", (route) => {
+  // instrumentation-client.ts 在 E2E 把事件送到 sentry.invalid
+  await page.route(/sentry\.invalid\//, (route) => {
     envelopes.push(route.request().postData() ?? "");
     return route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
   });
@@ -36,7 +33,7 @@ test("計分板 relay 斷線 5 分鐘後恢復，不重整也會自己連回來"
     if (blocked) return void socket.close();
     revived.add(socket.url());
   });
-  await page.route(/ingest\.us\.sentry\.io|\/monitoring/, (route) => route.fulfill({ status: 200, body: "{}" }));
+  await page.route(/sentry\.invalid\//, (route) => route.fulfill({ status: 200, body: "{}" }));
 
   await page.clock.install();
   await page.goto("/scoreboard", { waitUntil: "domcontentloaded" });
