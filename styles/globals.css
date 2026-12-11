@@ -375,9 +375,10 @@ html[data-zhuyin] .zhuyin-text {
 
   /*
    * 進單元的筆刷（Wipe）。蓋滿是預設；首頁還沒點時還沒畫，單元頁 3D 畫好時倒著一格格收回去。
-   * 設計框 4:3、裁切鋪滿畫面（Wipe.tsx 的 viewBox）。像手繪動畫一張張換：一次只看得到一格。
-   * 進場：--t（ms）時出現（visibility），下一格 --n 出現時透明；最後一格（整片）不會透明。
-   * 收掉倒著播：--back-n 時這格回來、--back 時藏起來，最後畫的最先藏。--wipe-time 要蓋過最後一格
+   * 設計框 4:3、裁切鋪滿畫面（Wipe.tsx 的 viewBox）。
+   * 進場：--t（ms）時出現（visibility），之後一直留著，新的格疊在上面。不能一次只顯示一格：
+   * 相鄰兩格的縫和細毛位置不同，上一格蓋到、下一格沒蓋的地方會每 80ms 露出底下頁面，看起來一直閃。
+   * 收掉倒著播：--back 時藏起來，最後畫的最先藏。--wipe-time 要蓋過最後一格
    */
   .wipe {
     --wipe-time: 1.25s;
@@ -395,12 +396,7 @@ html[data-zhuyin] .zhuyin-text {
     height: 100%;
   }
   .wipe path {
-    transition:
-      visibility 0s calc(var(--t) * 1ms),
-      opacity 0s calc(var(--n) * 1ms);
-  }
-  .wipe path:not(:last-child) {
-    opacity: 0;
+    transition: visibility 0s calc(var(--t) * 1ms);
   }
   .home:not([data-leaving]) > .wipe,
   .home:not([data-leaving]) > .wipe path,
@@ -408,12 +404,8 @@ html[data-zhuyin] .zhuyin-text {
   :has([data-drawn]) > .wipe path {
     visibility: hidden;
   }
-  .home:not([data-leaving]) > .wipe path,
   :has([data-drawn]) > .wipe path {
-    opacity: 1;
-  }
-  :has([data-drawn]) > .wipe path {
-    transition-delay: calc(var(--back) * 1ms), calc(var(--back-n) * 1ms);
+    transition-delay: calc(var(--back) * 1ms);
   }
   @media (prefers-reduced-motion: reduce) {
     .wipe,
