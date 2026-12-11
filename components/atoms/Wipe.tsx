@@ -1,3 +1,4 @@
+import { WipeExit } from "@/components/atoms/WipeExit";
 import { cn } from "@/lib/utils";
 
 /**
@@ -65,17 +66,22 @@ export function Wipe({ className, island }: { className?: string; island?: WipeI
           })}
         </g>
       </svg>
+      <WipeExit />
     </div>
   );
 }
 
 /** 引擎建好後呼叫：等真的畫出第一格，筆刷才掃走。畫不出 3D 也要呼叫，不然一直蓋著 */
 export async function revealStage(canvas: HTMLCanvasElement) {
+  await painted();
+  canvas.dataset.drawn = "";
+}
+
+/** 等這一格真的畫出來、換頁的淡入也結束（淡入還沒完就掃走，會疊到上一頁的筆刷） */
+export async function painted() {
   await new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn)));
-  // 換頁的淡入還沒完就掃走，會疊到上一頁的筆刷
   const fading = document
     .getAnimations()
     .filter((a) => (a.effect as KeyframeEffect | null)?.pseudoElement?.startsWith("::view-transition"));
   await Promise.allSettled(fading.map((a) => a.finished));
-  canvas.dataset.drawn = "";
 }

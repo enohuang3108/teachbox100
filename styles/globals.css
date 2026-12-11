@@ -398,13 +398,15 @@ html[data-zhuyin] .zhuyin-text {
   .wipe path {
     transition: visibility 0s calc(var(--t) * 1ms);
   }
-  .home:not([data-leaving]) > .wipe,
-  .home:not([data-leaving]) > .wipe path,
-  :has([data-drawn]) > .wipe,
-  :has([data-drawn]) > .wipe path {
+  /* <html data-wipe-back>：單元頁點回首頁，兩頁的筆刷都蓋滿（WipeExit），首頁好了才拿掉、倒著收 */
+  :root:not([data-wipe-back]) .home:not([data-leaving]) > .wipe,
+  :root:not([data-wipe-back]) .home:not([data-leaving]) > .wipe path,
+  :root:not([data-wipe-back]) :has([data-drawn]) > .wipe,
+  :root:not([data-wipe-back]) :has([data-drawn]) > .wipe path {
     visibility: hidden;
   }
-  :has([data-drawn]) > .wipe path {
+  :root:not([data-wipe-back]) .home:not([data-leaving]) > .wipe path,
+  :root:not([data-wipe-back]) :has([data-drawn]) > .wipe path {
     transition-delay: calc(var(--back) * 1ms);
   }
   @media (prefers-reduced-motion: reduce) {

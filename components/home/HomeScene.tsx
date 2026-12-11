@@ -1,7 +1,7 @@
 "use client";
 
 import atlas from "@/components/home/generated/monopoly-atlas.webp";
-import { WIPE_COLORS, type WipeIsland } from "@/components/atoms/Wipe";
+import { painted, WIPE_COLORS, type WipeIsland } from "@/components/atoms/Wipe";
 import { closeIntro, fadeIntro, introOn } from "@/components/home/intro";
 import { ISLANDS } from "@/components/home/stage";
 import { settle } from "@/lib/page-settled";
@@ -73,6 +73,11 @@ export function HomeScene() {
         .finally(() => signal.aborted || closeIntro(intro));
     }
     const tooLong = setTimeout(sceneDone, 3000);
+    // 從單元頁點回來（WipeExit）：筆刷蓋著進來，3D 好了（或等太久）才倒著收
+    if ("wipeBack" in document.documentElement.dataset)
+      loaded
+        .then(painted)
+        .then(() => signal.aborted || delete document.documentElement.dataset.wipeBack);
     signal.addEventListener("abort", () => {
       clearTimeout(tooLong);
       // dev 的 StrictMode 會拆了馬上重掛，畫面還在就留著給下一次
