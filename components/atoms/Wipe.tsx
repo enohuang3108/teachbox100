@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * - 細縫也是同一條公式畫的筆，只是塗回白、頭尾都收尖；之後的筆會蓋過之前的縫。
  * - 照時間順序疊完，整格模糊再取一半當邊（筆和筆接起來像水一樣圓順，縫兩頭變圓），最後描成貝茲曲線。
  * 每筆的數字是拿參考的 14 個關鍵格逐幀比對擬合的：一筆對一塊這一格新塗的地方。1 秒時整片補滿，保證蓋滿。
- * 一次只顯示一格（手繪動畫每張都重畫）：進場照 --t 出現、--n 換下一格時淡出；收掉照 --back、--back-n 倒著播。
+ * 格子疊上去不拿掉（一次只顯示一格會讓上一格蓋到、這格沒蓋的縫每 80ms 露出底下頁面而閃爍）：進場照 --t 出現，收掉照 --back 倒著藏。
  */
 
 const FRAMES: { t: number; d: string }[] = [
@@ -59,9 +59,8 @@ export function Wipe({ className, island }: { className?: string; island?: WipeI
       <svg viewBox="0 0 3200 2400" preserveAspectRatio="xMidYMid slice" fill="var(--wipe, var(--brand-blue))">
         {/* potrace 的座標 y 朝上 */}
         <g transform="matrix(1 0 0 -1 0 2400)">
-          {FRAMES.map(({ t, d }, i) => {
-            const next = FRAMES[i + 1]?.t ?? t;
-            const vars = { "--t": t, "--n": next, "--back": LAST - t, "--back-n": LAST - next };
+          {FRAMES.map(({ t, d }) => {
+            const vars = { "--t": t, "--back": LAST - t };
             return <path key={t} d={d} style={vars as React.CSSProperties} />;
           })}
         </g>
