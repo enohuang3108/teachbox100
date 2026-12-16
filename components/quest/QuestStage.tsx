@@ -10,7 +10,7 @@ import {
   TeamQuestionCard,
   TeamReady,
 } from "@/components/organisms/TeamQuestionCard";
-import { useInsets } from "@/lib/hooks/useInsets";
+import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
 import { MAX_HP, monsterHp, optionsOf, type Foe, type Mode, type Side } from "@/lib/quest/game";
 import { puppetFor, puppetFrame } from "@/lib/quest/puppet";
 import { cn } from "@/lib/utils";
@@ -187,22 +187,6 @@ function useStrike(game: QuestGame) {
     if (side) setStrike({ side, correct: (side === "red" ? red : blue)!.correct, n: (strike?.n ?? 0) + 1 });
   }
   return strike;
-}
-
-/** 桌機題目框浮在場景下緣；量它的高度交給 3D，鏡頭照題目框上方那塊框。手機題目框排在場景下面，不用讓 */
-function useLaneInset() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [inset, setInset] = useState(0);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const measure = () => setInset(getComputedStyle(element).position === "absolute" ? element.offsetHeight : 0);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  return [ref, inset] as const;
 }
 
 /**

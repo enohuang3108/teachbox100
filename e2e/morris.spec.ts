@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
 const bank = Array.from({ length: 6 }, (_, index) => ({
   id: `e2e-${index}`,
@@ -27,10 +28,7 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
     );
   }, bank);
 
-  await page.goto("/quiz/morris", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
+  await openSetup(page, "/quiz/morris");
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
 
   await expect(page.getByText("站到自己的題目旁，準備好再按。", { exact: true })).toHaveCount(0);
@@ -59,7 +57,8 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
   await expect(page.getByText(/^測試題目 /)).toHaveCount(0);
-  await expect(page.getByText("準備出題", { exact: true })).toHaveCount(2);
+  // 倒數時框裡維持「準備好了 ✓」，數字在棋盤中間
+  await expect(page.getByRole("button", { name: "紅隊準備好了 ✓", exact: true })).toBeDisabled();
   await expect(page.getByText("1", { exact: true })).toBeVisible({ timeout: 4_000 });
   await expect(page.getByText(/^測試題目 /).first()).toBeVisible({ timeout: 2_000 });
   const initialGrid = await page.locator("[data-morris-grid]").boundingBox();
@@ -135,10 +134,7 @@ test("圈叉搶答連線獲勝時畫出大圈叉並貼上獲勝紙膠帶", async
     );
   }, bank);
 
-  await page.goto("/quiz/morris", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
+  await openSetup(page, "/quiz/morris");
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();

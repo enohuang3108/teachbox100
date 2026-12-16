@@ -36,9 +36,8 @@ export default function MorrisPage() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
-  const [entered, setEntered] = useState(false);
-  const [setupOpen, setSetupOpen] = useState(false);
-  const [confirmSettings, setConfirmSettings] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(true);
   const [confirmEnd, setConfirmEnd] = useState(false);
 
   const { bankId, cap, names, sound, setSound } = useMorrisStore();
@@ -52,21 +51,49 @@ export default function MorrisPage() {
     setSetupOpen(true);
   });
 
-  // 每次 render 都 filter 會變成新陣列，遊戲會當成換了題庫而重開
-  const active = useMemo(() => (saved ? activeQuestions(saved) : DEFAULT_QUESTIONS), [saved]);
-  const game = useMorrisGame(active, cap);
+  // 設定卡上現在的題庫；round 是這一局開始時的那一份。
+  // 每次 render 都 filter 會變成新陣列，遊戲會當成換了題庫而重開，所以 bank 包在 useMemo 裡
+  const draft = useMemo(
+    () => ({ bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap }),
+    [bankId, saved, cap],
+  );
+  const [round, setRound] = useState(draft);
+  // 比內容：改了又改回來就不用重開。隊名、注音、音效不在裡面，隨時改都能接著玩
+  const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
+
+  const game = useMorrisGame(round.bank, round.cap, setupOpen);
   useGameSounds(game.state, sound);
+  const over = game.state.phase === "over";
 
   const begin = () => {
+    setRound(draft);
     game.restart();
     setSetupOpen(false);
-    setEntered(true);
+    setStarted(true);
   };
-  const openSettings = () => {
-    const inProgress = game.state.board.some(Boolean) && game.state.phase !== "over";
-    if (inProgress) setConfirmSettings(true);
-    else setSetupOpen(true);
+  /** 回到剛才那一局；題庫與難度改回這一局用的 */
+  const resume = () => {
+    useMorrisStore.setState({ bankId: round.bankId, cap: round.cap });
+    setSetupOpen(false);
   };
+  const panel = !started || over ? (
+    <SetupPanel
+      playing={started}
+      startLabel="開始比賽"
+      onStart={begin}
+      cancel={over ? { label: "回到結果", onClick: resume } : undefined}
+    />
+  ) : changed ? (
+    <SetupPanel
+      playing
+      startLabel="重新開始"
+      onStart={begin}
+      cancel={{ label: "不改了，繼續", onClick: resume }}
+      note="改了題庫或難度，要重新開始"
+    />
+  ) : (
+    <SetupPanel playing startLabel="繼續比賽" onStart={resume} note="比賽暫停中" />
+  );
 
   const actions = (
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>
@@ -78,13 +105,13 @@ export default function MorrisPage() {
           onClick={game.restart}
         />
       </Tip>
-      <SettingsButton onClick={openSettings} />
+      <SettingsButton onClick={() => setSetupOpen(true)} />
       <Tip label="結束本局">
         <button
           type="button"
           aria-label="結束本局"
           className={`${ACTION_BTN} flex items-center justify-center`}
-          disabled={game.state.phase === "over"}
+          disabled={!started || over}
           onClick={() => setConfirmEnd(true)}
         >
           <FlagOff size={20} />
@@ -102,15 +129,12 @@ export default function MorrisPage() {
       <PageTemplate
         page={pageInfo}
         actions={actions}
-        landing={{
-          startLabel: "開始使用",
-          onStart: () => setSetupOpen(true),
-          entered,
-        }}
+        setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
       >
         {hydrated && (
           <MorrisStage
             game={game}
+            started={started}
             names={names}
             sound={sound}
             onSettings={() => setSetupOpen(true)}
@@ -118,24 +142,6 @@ export default function MorrisPage() {
         )}
       </PageTemplate>
 
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <SetupPanel onStart={begin} />
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmDialog
-        open={confirmSettings}
-        onOpenChange={setConfirmSettings}
-        title="離開這一局？"
-        description="棋盤會清空，回到設定後要重新開始。"
-        cancel="繼續比"
-        confirm="回到設定"
-        onConfirm={() => {
-          setConfirmSettings(false);
-          setSetupOpen(true);
-        }}
-      />
       <ConfirmDialog
         open={confirmEnd}
         onOpenChange={setConfirmEnd}

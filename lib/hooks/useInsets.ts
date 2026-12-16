@@ -26,3 +26,19 @@ export function useInsets() {
   }, []);
   return [ref, insets] as const;
 }
+
+/** 桌機題目框浮在場景下緣時量它的高度，交給鏡頭讓開；手機題目框排在場景下面，不用讓（回 0） */
+export function useLaneInset() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inset, setInset] = useState(0);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const measure = () => setInset(getComputedStyle(element).position === "absolute" ? element.offsetHeight : 0);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, inset] as const;
+}

@@ -12,7 +12,7 @@ import {
 } from "@/components/organisms/TeamQuestionCard";
 import { QuestResult } from "@/components/quest/QuestResult";
 import { heartsOf, optionsOf, STRONG_STREAK, type Power, type Shot, type Side } from "@/lib/cannon/game";
-import { useInsets } from "@/lib/hooks/useInsets";
+import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
 import { cn } from "@/lib/utils";
 import { Flame, Heart, Zap } from "lucide-react";
 import type { CannonGame } from "./useCannonGame";
@@ -115,25 +115,6 @@ export function CannonStage({
       )}
     </div>
   );
-}
-
-/** 桌機題目框浮在場景下緣；量它的高度交給 3D，鏡頭照題目框上方那塊框城堡，畫面仍畫滿到底。手機題目框排在場景下面，不用讓 */
-function useLaneInset() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [inset, setInset] = useState(0);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const measure = () => {
-      const overlaid = getComputedStyle(element).position === "absolute";
-      setInset(overlaid ? element.offsetHeight : 0);
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  return [ref, inset] as const;
 }
 
 /**

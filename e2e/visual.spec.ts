@@ -35,8 +35,8 @@ const UNITS: Record<string, { start?: string; setup: boolean }> = {
   monopoly: { start: "開始遊戲", setup: true },
   scoreboard: { start: "開始使用", setup: true },
   multiplication: { start: "開始使用", setup: true },
-  "quiz-morris": { start: "開始使用", setup: true },
   // 設定頁就是單元頁，沒有介紹頁；拿掉 WebGL 拍整頁
+  "quiz-morris": { start: "開始比賽", setup: true },
   "quiz-quest": { start: "開始比賽", setup: true },
   "quiz-territory": { start: "開始比賽", setup: true },
   "quiz-cannon": { start: "開始比賽", setup: true },

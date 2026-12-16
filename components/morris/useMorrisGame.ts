@@ -24,7 +24,8 @@ export interface MorrisGame {
   restart: () => void;
 }
 
-export function useMorrisGame(bank: Question[], cap: Difficulty): MorrisGame {
+/** paused：遊戲中打開設定時，倒數與冷卻停住，關掉接著數 */
+export function useMorrisGame(bank: Question[], cap: Difficulty, paused = false): MorrisGame {
   const makeGame = useCallback(() => createGame(bank, cap, defaultRng), [bank, cap]);
   const [state, setState] = useState<GameState>(makeGame);
 
@@ -32,29 +33,29 @@ export function useMorrisGame(bank: Question[], cap: Difficulty): MorrisGame {
   useEffect(restart, [restart]);
 
   useEffect(() => {
-    if (state.phase !== "countdown") return;
+    if (paused || state.phase !== "countdown") return;
     const timeout = window.setTimeout(() => setState(tickCountdown), 1000);
     return () => window.clearTimeout(timeout);
-  }, [state.phase, state.countdown]);
+  }, [paused, state.phase, state.countdown]);
 
   const redCooldown = state.lanes.red.cooldown;
   const blueCooldown = state.lanes.blue.cooldown;
   useEffect(() => {
-    if (state.phase !== "quiz" || redCooldown <= 0) return;
+    if (paused || state.phase !== "quiz" || redCooldown <= 0) return;
     const timeout = window.setTimeout(
       () => setState((current) => tickCooldown(current, "red")),
       1000,
     );
     return () => window.clearTimeout(timeout);
-  }, [state.phase, redCooldown]);
+  }, [paused, state.phase, redCooldown]);
   useEffect(() => {
-    if (state.phase !== "quiz" || blueCooldown <= 0) return;
+    if (paused || state.phase !== "quiz" || blueCooldown <= 0) return;
     const timeout = window.setTimeout(
       () => setState((current) => tickCooldown(current, "blue")),
       1000,
     );
     return () => window.clearTimeout(timeout);
-  }, [state.phase, blueCooldown]);
+  }, [paused, state.phase, blueCooldown]);
 
   return useMemo(
     () => ({

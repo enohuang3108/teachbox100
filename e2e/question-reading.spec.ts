@@ -60,10 +60,8 @@ test("大富翁音效調到 0 就不朗讀，題目直接可以作答，選項�
 
 test("圈叉搶答兩隊題目不同，不提供朗讀也不唸題", async ({ page }) => {
   await fakeSpeech(page);
-  await page.goto("/quiz/morris", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await openSetup(page, "/quiz/morris");
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
   await expect(page.getByRole("switch", { name: "顯示注音" })).toBeVisible();
   await expect(page.getByRole("region", { name: "題目朗讀設定" })).toHaveCount(0);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();

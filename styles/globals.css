@@ -1330,14 +1330,9 @@ html[data-zhuyin] .zhuyin-text {
 .morris-action-lane[data-morris-lane="blue"] {
   --morris-lane-color: var(--brand-blue);
 }
-/* 下棋那一隊的題目區外面多一圈隊色，靜態的 */
-.morris-action-lane::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  pointer-events: none;
-  border: 6px solid var(--morris-lane-color);
-  border-radius: inherit;
+/* 下棋那一隊的題目區外面多一圈隊色，靜態的；用陰影畫，隊名標籤才蓋得過去 */
+.morris-action-lane {
+  box-shadow: 0 0 0 clamp(3px, 0.45cqw, 7px) var(--morris-lane-color), 0 0.6cqw 1.6cqw rgb(0 0 0 / 0.22);
 }
 /* 下棋的那一隊：棋盤外框、可下的空格浮出的淡記號、可搬的棋的外框都用那一隊的顏色 */
 [data-morris-grid][data-mover="red"] {

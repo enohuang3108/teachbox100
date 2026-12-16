@@ -10,7 +10,7 @@ const units = [
   { path: "/memory", start: "開始使用" },
   { path: "/scoreboard", start: "開始使用" },
   { path: "/quiz/territory" },
-  { path: "/quiz/morris", start: "開始使用" },
+  { path: "/quiz/morris" },
   { path: "/quiz/quest" },
   { path: "/quiz/cannon" },
   { path: "/ultimate-password", start: "開始使用" },

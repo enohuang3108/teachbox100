@@ -30,7 +30,7 @@ XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(Array.from({ len
 }))), "題庫");
 const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
 
-for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/morris", "開始使用"], ["/monopoly", "開始遊戲"]]) {
+for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/morris", "開始比賽"], ["/monopoly", "開始遊戲"]]) {
   test(`${route} 超長答案匯入只提醒，仍能繼續設定`, async ({ page }) => {
     test.slow(); // 開發站首次編譯與兩隊倒數也算在這段操作內
     await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
@@ -42,8 +42,6 @@ for (const [route, start] of [["/ultimate-password", "開始使用"], ["/quiz/mo
     await expect(page.getByRole("radio", { name: "長答案" })).toBeChecked();
     await expect(page.getByRole("button", { name: SETUP_PAGES.includes(route) ? start : "下一步", exact: true })).toBeEnabled();
     if (route === "/quiz/morris") {
-      await page.getByRole("button", { name: "下一步", exact: true }).click();
-      await page.getByRole("button", { name: "下一步", exact: true }).click();
       await page.getByRole("button", { name: "開始比賽", exact: true }).click();
       await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
       await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
