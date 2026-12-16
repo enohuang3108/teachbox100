@@ -7,19 +7,13 @@ import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { TickSlider } from "@/components/atoms/TickSlider";
 import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
 import { Button } from "@/components/atoms/shadcn/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/atoms/shadcn/dialog";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { Countdown } from "@/components/monopoly/Countdown";
 import {
   FeedbackOverlay,
   type AnswerFeedback,
 } from "@/components/ultimate-password/FeedbackOverlay";
+import { PasswordScene, RangeRuler } from "@/components/ultimate-password/PasswordScene";
 import { SetupPanel } from "@/components/ultimate-password/SetupPanel";
 import { TimeUpExplosion } from "@/components/ultimate-password/TimeUpExplosion";
 import { WinCelebration } from "@/components/ultimate-password/WinCelebration";
@@ -59,16 +53,22 @@ const pageInfo: PageWithKey = { ...pages["ultimate-password"], key: "ultimate-pa
 export function UltimatePasswordGame() {
   // persist 要等 client 才有資料；SEO 區塊在 PageTemplate 裡照常 SSR，只擋遊戲本體
   const [hydrated, setHydrated] = useState(false);
-  const [entered, setEntered] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(true);
   useEffect(() => {
     setHydrated(true);
-    // 重新整理時這一局還在，直接回到遊戲，不經過介紹頁
-    if (useUltimatePasswordProgress.getState().round) setEntered(true);
+    // 重新整理時這一局還在，直接回到遊戲，不經過設定頁
+    if (useUltimatePasswordProgress.getState().round) {
+      setStarted(true);
+      setSetupOpen(false);
+    }
   }, []);
-  const [setupOpen, setSetupOpen] = useState(false);
-  const [confirmLeave, setConfirmLeave] = useState(false);
 
   const { bankId, cap, ordered, sound, setSound, low, high, minutes } = useUltimatePasswordStore();
+  // 設定卡改的是 store；roundSetup 是這一局開始時的設定，不一樣就要重新開始。音效不放進來
+  const draft = { bankId, cap, ordered, low, high, minutes };
+  const [roundSetup, setRoundSetup] = useState(draft);
+  const changed = JSON.stringify(draft) !== JSON.stringify(roundSetup);
   const saved = useSelectedBank(bankId);
   useSharedSetup("ultimate-password", (setup) => {
     useUltimatePasswordStore.setState({
@@ -94,14 +94,14 @@ export function UltimatePasswordGame() {
   const reading = useQuestionReading(
     answerAccepted ? null : question,
     question?.text ?? "",
-    sound && !setupOpen && !confirmLeave,
+    sound && !setupOpen,
   );
   const [message, setMessage] = useState("");
   const [feedback, setFeedback] = useState<AnswerFeedback | null>(null);
   // 回饋特效出現就收掉喇叭：凸出鈕角的部分在特效範圍外，會露出來
   const speakOption = useOptionReading(
     answerAccepted || feedback ? null : question,
-    sound && !setupOpen && !confirmLeave,
+    sound && !setupOpen,
   );
   const answerTransitionTimer = useRef<ReturnType<typeof setTimeout> | null>(
     null,
@@ -235,15 +235,43 @@ export function UltimatePasswordGame() {
 
   const begin = () => {
     resetGame();
+    setRoundSetup(draft);
     setSetupOpen(false);
-    setEntered(true);
+    setStarted(true);
   };
+  // 遊戲中開設定就停錶：倒數先不畫（不會在後面爆炸），回來時把結束時間往後推
+  const pausedAt = useRef<number | null>(null);
   const openSettings = () => {
-    // 範圍縮過又還沒猜中時，回設定會丟掉這一局
-    const narrowed = range.low !== bounds.low || range.high !== bounds.high;
-    if (narrowed && answerNumber === null && !timeUp) setConfirmLeave(true);
-    else setSetupOpen(true);
+    pausedAt.current = Date.now();
+    setSetupOpen(true);
   };
+  /** 回到剛才那一局；設定改回這一局用的 */
+  const resume = () => {
+    useUltimatePasswordStore.setState(roundSetup);
+    const paused = pausedAt.current;
+    pausedAt.current = null;
+    if (paused && round?.endsAt) patch({ round: { ...round, endsAt: round.endsAt + Date.now() - paused } });
+    setSetupOpen(false);
+  };
+  const over = answerNumber !== null || timeUp;
+  const panel = !started || over ? (
+    <SetupPanel
+      playing={started}
+      startLabel="開始遊戲"
+      onStart={begin}
+      cancel={started ? { label: "回到結果", onClick: resume } : undefined}
+    />
+  ) : changed ? (
+    <SetupPanel
+      playing
+      startLabel="重新開始"
+      onStart={begin}
+      cancel={{ label: "不改了，繼續", onClick: resume }}
+      note="改了題庫或規則，要重新開始"
+    />
+  ) : (
+    <SetupPanel playing startLabel="繼續遊戲" onStart={resume} note="遊戲暫停中" />
+  );
 
   const actions = (
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>
@@ -264,18 +292,25 @@ export function UltimatePasswordGame() {
   );
 
   return (
-    <>
       <PageTemplate
         page={pageInfo}
         actions={actions}
-        landing={{
-          startLabel: "開始使用",
-          onStart: () => setSetupOpen(true),
-          entered,
-        }}
+        setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
       >
         {hydrated && (
-          <section className="relative isolate mx-auto flex min-h-[min(72svh,680px)] w-full max-w-5xl flex-col items-center gap-8 text-center">
+          // 舞台鋪滿螢幕、頂列浮在上面；手機的設定頁只有設定卡
+          <div
+            className={cn(
+              "bg-paper relative h-[calc(100svh-5rem)] w-full overflow-y-auto md:h-svh md:min-h-[32rem] [#game-stage:fullscreen_&]:h-dvh",
+              !started && "max-md:hidden",
+            )}
+          >
+          {!started ? (
+            <div className="absolute inset-0 grid place-items-center p-6 md:top-20 md:right-[calc(var(--setup-w)+2rem)] md:bottom-44">
+              <PasswordScene low={low} high={high} minutes={minutes} />
+            </div>
+          ) : (
+          <section className="relative isolate mx-auto flex min-h-full w-full max-w-5xl flex-col items-center gap-8 px-4 pt-6 pb-6 text-center md:px-8 md:pt-24 [#game-stage:fullscreen_&]:pt-6">
             {feedback && <FeedbackOverlay feedback={feedback} />}
             {timeUp && round ? (
               <div className="password-win-enter relative my-auto flex w-full flex-col items-center py-8">
@@ -335,7 +370,7 @@ export function UltimatePasswordGame() {
                     <p className="text-h2 font-semibold tabular-nums text-foreground">
                       目前密碼範圍：{range.low} 到 {range.high}
                     </p>
-                    {round?.endsAt && (
+                    {round?.endsAt && !setupOpen && (
                       <Countdown
                         endsAt={round.endsAt}
                         onExpire={explode}
@@ -346,6 +381,9 @@ export function UltimatePasswordGame() {
                 </div>
 
                 <div className="flex w-full flex-1 flex-col items-center justify-end gap-6 pb-2">
+                  <div className="my-auto w-full max-w-3xl px-2">
+                    <RangeRuler bounds={bounds} range={range} />
+                  </div>
                   {message && (
                     <p
                       aria-live="polite"
@@ -444,40 +482,9 @@ export function UltimatePasswordGame() {
               </div>
             )}
           </section>
+          )}
+          </div>
         )}
       </PageTemplate>
-
-      {/* 放在 PageTemplate 外面：介紹頁階段 children 不渲染，設定要在那時就能開 */}
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <SetupPanel onStart={begin} />
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={confirmLeave} onOpenChange={setConfirmLeave}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>離開這一局？</DialogTitle>
-            <DialogDescription>
-              密碼範圍會清掉，回到設定後要重新開始。
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setConfirmLeave(false)}>
-              繼續玩
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={() => {
-                setConfirmLeave(false);
-                setSetupOpen(true);
-              }}
-            >
-              回到設定
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-    </>
   );
 }

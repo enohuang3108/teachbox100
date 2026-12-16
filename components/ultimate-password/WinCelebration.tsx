@@ -8,6 +8,7 @@ import {
   paperCannons,
 } from "@/lib/helpers/confetti-effects";
 import { useSound } from "@/lib/hooks/useSound";
+import { cn } from "@/lib/utils";
 
 /** 鎖撐到這一刻炸開；搖晃、音效、紙屑都對著它排。改了要一起改 globals.css 的 --open */
 const OPEN_MS = 820;
@@ -70,11 +71,15 @@ export function WinCelebration({
   );
 }
 
-/** 密碼鎖：越搖越兇（unlock-tension），在外層的 --open 炸開成鎖扣與左右兩半。破解與時間到共用 */
-export function PasswordLock({ ref }: { ref?: Ref<HTMLDivElement> }) {
+/**
+ * 密碼鎖：越搖越兇（unlock-tension），在外層的 --open 炸開成鎖扣與左右兩半。破解與時間到共用。
+ * still：設定頁擺著的那顆，不搖不炸
+ */
+export function PasswordLock({ ref, still = false }: { ref?: Ref<HTMLDivElement>; still?: boolean }) {
   const clip = useId();
+  const part = (name: string) => (still ? undefined : name);
   return (
-    <div ref={ref} className="unlock-tension absolute inset-0">
+    <div ref={ref} className={cn("absolute inset-0", !still && "unlock-tension")}>
       <svg
         viewBox="0 0 120 140"
         className="size-full overflow-visible"
@@ -89,7 +94,7 @@ export function PasswordLock({ ref }: { ref?: Ref<HTMLDivElement> }) {
           </clipPath>
         </defs>
         <path
-          className="unlock-fly"
+          className={part("unlock-fly")}
           d="M32 64 V42 a28 28 0 0 1 56 0 V64"
           fill="none"
           stroke="var(--ink)"
@@ -99,7 +104,7 @@ export function PasswordLock({ ref }: { ref?: Ref<HTMLDivElement> }) {
         {(["l", "r"] as const).map((side) => (
           <g
             key={side}
-            className={`unlock-half-${side}`}
+            className={part(`unlock-half-${side}`)}
             clipPath={`url(#${clip}${side})`}
           >
             <rect x="10" y="60" width="100" height="78" rx="16" fill="var(--brand-yellow)" />

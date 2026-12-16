@@ -32,7 +32,20 @@ import { useState } from "react";
 /** 答對題目才能猜密碼：只出選擇與是非 */
 const playableAll = (questions: Question[]) => playableOf(questions, "hard");
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: {
+  startLabel: string;
+  onStart: () => void;
+  cancel?: { label: string; onClick: () => void };
+  note?: string;
+  /** 遊戲中打開的，不給分享 */
+  playing: boolean;
+}) {
   const {
     bankId,
     cap,
@@ -206,9 +219,12 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
       zhuyinPosition="after"
       steps={steps}
       blocker={blocker}
-      startLabel="開始遊戲"
+      tabs
+      startLabel={startLabel}
       onStart={onStart}
-      share={{
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : {
         unit: "ultimate-password",
         setup: {
           bank: saved ? activeQuestions(saved) : null,

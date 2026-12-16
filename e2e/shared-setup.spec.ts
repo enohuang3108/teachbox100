@@ -13,7 +13,7 @@ const units = [
   { path: "/quiz/morris" },
   { path: "/quiz/quest" },
   { path: "/quiz/cannon" },
-  { path: "/ultimate-password", start: "開始使用" },
+  { path: "/ultimate-password" },
   { path: "/rail-rush" },
 ] as const;
 

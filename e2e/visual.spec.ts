@@ -37,11 +37,11 @@ const UNITS: Record<string, { start?: string; setup: boolean }> = {
   // 設定頁就是單元頁，沒有介紹頁；拿掉 WebGL 拍整頁
   "quiz-morris": { start: "開始比賽", setup: true },
   memory: { start: "開始遊戲", setup: true },
+  "ultimate-password": { start: "開始遊戲", setup: true },
   "quiz-quest": { start: "開始比賽", setup: true },
   "quiz-territory": { start: "開始比賽", setup: true },
   "quiz-cannon": { start: "開始比賽", setup: true },
   "rail-rush": { start: "開始遊戲", setup: true },
-  "ultimate-password": { start: "開始使用", setup: true },
   ladder: { setup: true },
   dice: { setup: true },
 };
@@ -94,8 +94,8 @@ test.describe("靜態頁視覺回歸", () => {
     if (SETUP_PAGES.includes(pages[key].path)) {
       test(`${key} 設定頁`, async ({ page }) => {
         // 打怪闖關沒有 WebGL 時換成平面走廊，巡禮會一直往前走；減少動態時停在起點才截得穩
-        // 翻翻配對的桌面會一對一對翻給老師看，減少動態時整盤翻開不動
-        if (key === "quiz-quest" || key === "memory") await page.emulateMedia({ reducedMotion: "reduce" });
+        // 翻翻配對、終極密碼的設定頁有示範動畫，減少動態時停住不動
+        if (key === "quiz-quest" || key === "memory" || key === "ultimate-password") await page.emulateMedia({ reducedMotion: "reduce" });
         await openSetup(page, pages[key].path);
         await expect(page.getByRole("button", { name: unit.start!, exact: true })).toBeVisible();
         await settle(page);

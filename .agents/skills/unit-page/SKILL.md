@@ -29,8 +29,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 | 頁型 | 用什麼 | 實例 |
 |---|---|---|
 | 出題型教材 | `GamePageTemplate`（多站設定傳 `steps`，要分享傳 `share` 並接管 `setupOpen`） | 金錢六頁、時鐘 |
-| 有 3D 場景的遊戲 | `PageTemplate` 的 `setup`（見「設定頁就是單元頁」） | 城堡戰、鋪軌大作戰、打怪闖關、領地戰、圈叉搶答；翻翻配對同一套但桌面是 DOM（`components/memory/MemoryStage.tsx`） |
-| 題庫型遊戲（老師匯入題目） | `PageTemplate` ＋ 自己的 `SetupPanel`（`StepSetup`） | 終極密碼 |
+| 有 3D 場景的遊戲 | `PageTemplate` 的 `setup`（見「設定頁就是單元頁」） | 城堡戰、鋪軌大作戰、打怪闖關、領地戰、圈叉搶答；翻翻配對、終極密碼同一套但場景是 DOM（`components/memory/MemoryStage.tsx`、`components/ultimate-password/PasswordScene.tsx`） |
 | 自訂操作的教材 | `PageTemplate` ＋ 自拼 `TooltipProvider` | 轉盤、扭蛋機、一番賞、九九乘法、計時器、噪音計 |
 
 `GamePageTemplate` 預設把 `settings` 全塞進一站「出題」，開始鈕寫死「開始練習」，沒有 blocker 與 store。時鐘示範了 `steps`／`share`／`setupOpen` 三個延伸口；需要 blocker 或自己的開始流程，就照領地戰自己組。
@@ -65,7 +64,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 
 ### 設定頁就是單元頁（setup）
 
-2026-12-08 定案，城堡戰、鋪軌大作戰、大富翁、抽籤五種、打怪闖關、領地戰、圈叉搶答、翻翻配對已改，其他單元還是介紹頁。`PageTemplate` 傳 `setup={{ open, started, panel, onClose }}`（不傳 `landing`），照 `app/rail-rush/page.tsx` 組：
+2026-12-08 定案，城堡戰、鋪軌大作戰、大富翁、抽籤五種、打怪闖關、領地戰、圈叉搶答、翻翻配對、終極密碼已改，其他單元還是介紹頁。`PageTemplate` 傳 `setup={{ open, started, panel, onClose }}`（不傳 `landing`），照 `app/rail-rush/page.tsx` 組：
 
 - 場景一直都在，設定卡浮在右邊；按開始卡片退場、鏡頭接進遊戲。沒有介紹頁、不能捲；說明與 FAQ 由 `UnitHelp` 收進頂列「?」，文字仍在 SSR 的 HTML 裡。
 - 舞台高度自己給（桌機 `h-svh`、手機扣頂列 5rem），頂列浮在上面。設定頁的鏡頭避開設定卡與標題：用 `useInsets` 量一塊讓位的框，右邊讓 `--setup-w`。手機還沒開始時場景 `max-md:hidden`。

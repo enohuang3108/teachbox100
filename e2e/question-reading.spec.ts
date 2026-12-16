@@ -30,9 +30,6 @@ const finishSpeaking = (page: Page) =>
 test("終極密碼打開設定就停止朗讀，關掉設定再唸一次", async ({ page }) => {
   await fakeSpeech(page);
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
   await page.getByRole("button", { name: "開始遊戲" }).click();
   await expect.poll(() => lastSpoken(page)).toBeTruthy();
   const times = await page.evaluate(() => (window as SpeechWindow).spoken!.length);
@@ -76,11 +73,8 @@ test("終極密碼先唸題目，唸完才開放作答，再按選項右上角�
   await fakeSpeech(page);
   await page.addInitScript(() => { Math.random = () => 0.11; });
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
   await page.getByRole("button", { name: "開始遊戲" }).click();
-  await expect.poll(() => lastSpoken(page)).toBe(await page.locator("#game-stage h2").textContent());
+  await expect.poll(() => lastSpoken(page)).toBe(await page.locator("#game-stage section h2").textContent());
   const answer = page.getByRole("button", { name: "是", exact: true });
   await expect(answer).toBeDisabled();
   const speaker = page.getByRole("button", { name: /^唸選項「/ }).first();

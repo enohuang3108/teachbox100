@@ -35,12 +35,10 @@ test("/ultimate-password 先選題庫與難度，再答題縮小範圍並顯示�
     "href",
     /\/ultimate-password$/,
   );
-  await page.getByRole("button", { name: "開始使用" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("要用哪份題庫？")).toBeVisible();
-  await dialog.getByRole("button", { name: "下一步" }).click();
+  await dialog.getByRole("button", { name: "遊戲設定", exact: true }).click();
   await expect(dialog.getByText("題目要多難？")).toBeVisible();
-  await dialog.getByRole("button", { name: "下一步" }).click();
   await dialog.getByRole("button", { name: "開始遊戲" }).click();
   await expect(page.getByRole("heading", { name: "質數 13 大於 10 且小於 20。" })).toBeVisible();
   await expect(page.getByText("目前密碼範圍：1 到 100")).toBeVisible();
@@ -74,9 +72,6 @@ test("/ultimate-password 先選題庫與難度，再答題縮小範圍並顯示�
 test("/ultimate-password 答錯題目先揭曉正解，再換題", async ({ page }) => {
   await page.addInitScript(() => { Math.random = () => 0.11; });
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "下一步" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲" }).click();
   await page.getByRole("button", { name: "否", exact: true }).click();
   await expect(page.getByRole("status", { name: "答錯了，正確答案：是" })).toBeVisible();
@@ -86,16 +81,13 @@ test("/ultimate-password 答錯題目先揭曉正解，再換題", async ({ page
 test("/ultimate-password 重新整理後接著玩，密碼與範圍都還在", async ({ page }) => {
   await page.addInitScript(() => { Math.random = () => 0.11; });
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "下一步" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲" }).click();
   await page.getByRole("button", { name: "是", exact: true }).click();
   await page.getByRole("button", { name: "確認密碼" }).click();
   await expect(page.getByText("目前密碼範圍：1 到 49")).toBeVisible();
 
   await page.reload();
-  await expect(page.getByRole("button", { name: "開始使用" })).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByText("目前密碼範圍：1 到 49")).toBeVisible();
   await page.getByRole("button", { name: "是", exact: true }).click();
   await expect(page.getByText("答對了，來猜密碼！")).toBeVisible();
@@ -109,11 +101,9 @@ test("/ultimate-password 重新整理後接著玩，密碼與範圍都還在", a
 test("/ultimate-password 關閉分頁後清空局面，保留老師設定", async ({ page, context }) => {
   await context.addInitScript(() => { Math.random = () => 0.11; });
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
   const setup = page.getByRole("dialog");
-  await setup.getByRole("button", { name: "下一步" }).click();
+  await setup.getByRole("button", { name: "遊戲設定", exact: true }).click();
   await setup.getByRole("radio", { name: "普通以下" }).click();
-  await setup.getByRole("button", { name: "下一步" }).click();
   await setup.getByRole("button", { name: "開始遊戲" }).click();
   await page.getByRole("button", { name: "12", exact: true }).click();
   await page.getByRole("button", { name: "確認密碼" }).click();
@@ -122,10 +112,8 @@ test("/ultimate-password 關閉分頁後清空局面，保留老師設定", asyn
 
   const newPage = await context.newPage();
   await newPage.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await newPage.getByRole("button", { name: "開始使用" }).click();
-  await newPage.getByRole("dialog").getByRole("button", { name: "下一步" }).click();
+  await newPage.getByRole("dialog").getByRole("button", { name: "遊戲設定", exact: true }).click();
   await expect(newPage.getByRole("dialog").getByRole("radio", { name: "普通以下" })).toBeChecked();
-  await newPage.getByRole("dialog").getByRole("button", { name: "下一步" }).click();
   await newPage.getByRole("dialog").getByRole("button", { name: "開始遊戲" }).click();
   await expect(newPage.getByText("目前密碼範圍：1 到 100")).toBeVisible();
 });
