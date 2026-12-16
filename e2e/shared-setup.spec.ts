@@ -7,7 +7,7 @@ const units = [
   { path: "/draw/wheel", names: true },
   { path: "/draw/gacha", names: true },
   { path: "/draw/ichiban" },
-  { path: "/memory", start: "開始使用" },
+  { path: "/memory" },
   { path: "/scoreboard", start: "開始使用" },
   { path: "/quiz/territory" },
   { path: "/quiz/morris" },

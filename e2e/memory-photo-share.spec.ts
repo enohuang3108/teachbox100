@@ -10,7 +10,6 @@ test("大量真實圖片分享時壓縮並提示短連結容量不足", async ({
     return route.fulfill({ status: 503 });
   });
   await page.goto("/memory", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
   for (let group = 4; group < 15; group += 1) {
     await page.getByRole("button", { name: "新增配對" }).click();
   }
@@ -43,10 +42,10 @@ test("大量真實圖片分享時壓縮並提示短連結容量不足", async ({
     await expect(page.getByRole("button", { name: `配對 ${group} 卡面 ${face} 清除圖片` })).toBeVisible();
   }
 
-  for (let i = 0; i < 2; i++) await page.getByRole("button", { name: "下一步" }).click();
   await page.getByRole("button", { name: "分享設定" }).click();
   const long = page.getByRole("textbox", { name: "完整連結" });
-  await expect(long).toHaveValue(/\/memory#.+/);
+  // 30 張照片要一級一級重壓到放得進短連結，本機約 5.4 秒（拿掉桌面量過也一樣），預設 5 秒不夠
+  await expect(long).toHaveValue(/\/memory#.+/, { timeout: 20_000 });
   const prepared = await decodeFor("memory", new URL(await long.inputValue()).hash.slice(1));
   expect(prepared).not.toBeNull();
   const originalLength = await page.evaluate(() => {

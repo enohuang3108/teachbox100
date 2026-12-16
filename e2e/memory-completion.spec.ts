@@ -19,10 +19,6 @@ test("翻牌配對完成後顯示結算，能再玩一次", async ({ page }) => 
   });
 
   await page.goto("/memory");
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  for (let i = 0; i < 2; i++) {
-    await page.getByRole("button", { name: "下一步", exact: true }).click();
-  }
   await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
   for (const face of ["甲一", "甲二", "乙一", "乙二"]) {
     await page.locator("button.memory-card").filter({ hasText: face }).click();

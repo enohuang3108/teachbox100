@@ -29,9 +29,9 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 | 頁型 | 用什麼 | 實例 |
 |---|---|---|
 | 出題型教材 | `GamePageTemplate`（多站設定傳 `steps`，要分享傳 `share` 並接管 `setupOpen`） | 金錢六頁、時鐘 |
-| 有 3D 場景的遊戲 | `PageTemplate` 的 `setup`（見「設定頁就是單元頁」） | 城堡戰、鋪軌大作戰、打怪闖關、領地戰、圈叉搶答 |
+| 有 3D 場景的遊戲 | `PageTemplate` 的 `setup`（見「設定頁就是單元頁」） | 城堡戰、鋪軌大作戰、打怪闖關、領地戰、圈叉搶答；翻翻配對同一套但桌面是 DOM（`components/memory/MemoryStage.tsx`） |
 | 題庫型遊戲（老師匯入題目） | `PageTemplate` ＋ 自己的 `SetupPanel`（`StepSetup`） | 終極密碼 |
-| 自訂操作的教材 | `PageTemplate` ＋ 自拼 `TooltipProvider` | 轉盤、扭蛋機、一番賞、翻牌、九九乘法、計時器、噪音計 |
+| 自訂操作的教材 | `PageTemplate` ＋ 自拼 `TooltipProvider` | 轉盤、扭蛋機、一番賞、九九乘法、計時器、噪音計 |
 
 `GamePageTemplate` 預設把 `settings` 全塞進一站「出題」，開始鈕寫死「開始練習」，沒有 blocker 與 store。時鐘示範了 `steps`／`share`／`setupOpen` 三個延伸口；需要 blocker 或自己的開始流程，就照領地戰自己組。
 | 分類頁 hub | 兩者都不用，手寫版型 | `app/draw/page.tsx`、`app/coin/page.tsx` |
@@ -61,11 +61,11 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 
 實例：計時器、噪音計。
 
-要先設定才能開始的頁，`landing.entered` 交給頁面控制：`onStart` 打開設定 Dialog，設定裡按開始才 `setEntered(true)`。Dialog 要放在 `PageTemplate` **外面** —— 介紹頁階段 children 不渲染。實例：翻翻配對（`app/memory/page.tsx`）。`GamePageTemplate` 內建同一套（設定只有一站「出題」，塞 `settings` 陣列），金錢五頁與時鐘不必自己組。
+要先設定才能開始的頁，`landing.entered` 交給頁面控制：`onStart` 打開設定 Dialog，設定裡按開始才 `setEntered(true)`。Dialog 要放在 `PageTemplate` **外面** —— 介紹頁階段 children 不渲染。實例：計分板（`app/scoreboard/page.tsx`）。`GamePageTemplate` 內建同一套（設定只有一站「出題」，塞 `settings` 陣列），金錢五頁與時鐘不必自己組。
 
 ### 設定頁就是單元頁（setup）
 
-2026-12-08 定案，城堡戰、鋪軌大作戰、大富翁、抽籤五種、打怪闖關、領地戰、圈叉搶答已改，其他單元還是介紹頁。`PageTemplate` 傳 `setup={{ open, started, panel, onClose }}`（不傳 `landing`），照 `app/rail-rush/page.tsx` 組：
+2026-12-08 定案，城堡戰、鋪軌大作戰、大富翁、抽籤五種、打怪闖關、領地戰、圈叉搶答、翻翻配對已改，其他單元還是介紹頁。`PageTemplate` 傳 `setup={{ open, started, panel, onClose }}`（不傳 `landing`），照 `app/rail-rush/page.tsx` 組：
 
 - 場景一直都在，設定卡浮在右邊；按開始卡片退場、鏡頭接進遊戲。沒有介紹頁、不能捲；說明與 FAQ 由 `UnitHelp` 收進頂列「?」，文字仍在 SSR 的 HTML 裡。
 - 舞台高度自己給（桌機 `h-svh`、手機扣頂列 5rem），頂列浮在上面。設定頁的鏡頭避開設定卡與標題：用 `useInsets` 量一塊讓位的框，右邊讓 `--setup-w`。手機還沒開始時場景 `max-md:hidden`。
@@ -90,7 +90,7 @@ const [mode, setMode] = useState<"setup" | "play">("setup");
 
 `SetupPanel` 介面固定 `({ onStart }: { onStart: () => void })`，自己讀寫該遊戲的 store，底部一顆 `<Button size="lg" disabled={!!error}>`。回設定走 `SettingsButton onClick={() => setMode("setup")}`；會丟掉進行中的局面時先跳確認。
 
-配合介紹頁時，設定放進 Dialog，外殼一律用 `StepSetup`（`components/organisms/StepSetup.tsx`）：給 `steps`（每站 `label`／`icon`／`summary`／`done?`／`content`）、`blocker`、`startLabel`、`onStart`，它負責左側步驟側欄、捲動內容、底部固定列（一句總結＋上一步／下一步，最後一站才是開始、`blocker` 有值就擋住並顯示原因）。`DialogContent` 固定 `max-w-4xl gap-0 overflow-hidden p-0`。每站內容自己帶 `h3` ＋ `DialogDescription`。實例：翻翻配對（牌組／玩法）、計分板（組別／外觀）。
+配合介紹頁時，設定放進 Dialog，外殼一律用 `StepSetup`（`components/organisms/StepSetup.tsx`）：給 `steps`（每站 `label`／`icon`／`summary`／`done?`／`content`）、`blocker`、`startLabel`、`onStart`，它負責左側步驟側欄、捲動內容、底部固定列（一句總結＋上一步／下一步，最後一站才是開始、`blocker` 有值就擋住並顯示原因）。`DialogContent` 固定 `max-w-4xl gap-0 overflow-hidden p-0`。每站內容自己帶 `h3` ＋ `DialogDescription`。實例：計分板（組別／外觀）。
 
 互斥選項用 `Tabs`（有各自內容）或長得一樣的 radiogroup（純單選）。radiogroup 一律 `RadioGroup` ＋ `SELECTED_OPTION` 的膠囊，不手寫 `<label>` 配 `border-primary`。側欄的 `summary` 要短到不被截斷（「困難以下・12 題」，不寫「可出」）。載入慢的遊戲在開 Dialog 時背景預載程式碼與素材（`lib/monopoly/preload.ts`），按開始就不用等。
 

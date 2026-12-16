@@ -3,9 +3,6 @@ import { expect, test } from "@playwright/test";
 
 test("翻牌配對以有效預設牌組開始，會顯示盤面並可翻兩張", async ({ page }) => {
   await page.goto("/memory");
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
   await page.getByRole("button", { name: "開始遊戲" }).click();
 
   const cards = page.getByRole("button", { name: "蓋著的牌" });
