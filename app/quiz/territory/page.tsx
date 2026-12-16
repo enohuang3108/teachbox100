@@ -6,14 +6,6 @@ import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { SettingsButton } from "@/components/atoms/SettingsButton";
 import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { Button } from "@/components/atoms/shadcn/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/atoms/shadcn/dialog";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
 import {
@@ -39,14 +31,11 @@ export default function TerritoryPage() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
-  const [entered, setEntered] = useState(false);
-  const [setupOpen, setSetupOpen] = useState(false);
-  const [confirmLeave, setConfirmLeave] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(true);
 
   const { bankId, cap, names, countdown, size, sound, setSound } = useTerritoryStore();
   const saved = useSelectedBank(bankId);
-  // 每次 render 都 filter 會變成新陣列，遊戲會當成換了題庫而重開
-  const questions = useMemo(() => (saved ? activeQuestions(saved) : DEFAULT_QUESTIONS), [saved]);
   useSharedSetup("quiz-territory", (setup) => {
     // 收到的題庫存進清單並選它，老師一眼看得到用的是哪份
     useTerritoryStore.setState({
@@ -60,20 +49,30 @@ export default function TerritoryPage() {
     setSetupOpen(true);
   });
 
+  // 設定卡上現在的題庫與規則；round 是這一局開始時的那一份。
+  // 每次 render 都 filter 會變成新陣列，遊戲會當成換了題庫而重開，所以 bank 包在 useMemo 裡
+  const draft = useMemo(
+    () => ({ bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap, countdown, size }),
+    [bankId, saved, cap, countdown, size],
+  );
+  const [round, setRound] = useState(draft);
+  // 比內容：改了又改回來就不用重開。隊名、注音、朗讀、音效不在裡面，隨時改都能接著玩
+  const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
+
   const { playCorrectSound, playWrongSound, playCountdownTick, playGoSound } =
     useSound();
   const game = useTerritoryGame(
-    questions,
-    cap,
-    countdown,
-    size,
+    round.bank,
+    round.cap,
+    round.countdown,
+    round.size,
     (correct) => {
       if (!sound) return;
       if (correct) playCorrectSound();
       else playWrongSound();
     },
     sound,
-    entered && !setupOpen && !confirmLeave,
+    started && !setupOpen,
   );
 
   // 唸完後每換一個數字響一拍，選項出現時再響一聲「開始」
@@ -87,15 +86,35 @@ export default function TerritoryPage() {
   }, [game.countdown, game.question, sound, playCountdownTick, playGoSound]);
 
   const begin = () => {
+    setRound(draft);
     game.restart();
     setSetupOpen(false);
-    setEntered(true);
+    setStarted(true);
   };
-  const openSettings = () => {
-    // 局面動過又還沒分出勝負時，回設定會丟掉進行中的這一局
-    if (game.changed.length > 0 && !game.over) setConfirmLeave(true);
-    else setSetupOpen(true);
+  /** 回到剛才那一局；題庫與規則改回這一局用的 */
+  const resume = () => {
+    const { bankId, cap, countdown, size } = round;
+    useTerritoryStore.setState({ bankId, cap, countdown, size });
+    setSetupOpen(false);
   };
+  const panel = !started || game.over ? (
+    <SetupPanel
+      playing={started}
+      startLabel="開始比賽"
+      onStart={begin}
+      cancel={game.over ? { label: "回到結果", onClick: resume } : undefined}
+    />
+  ) : changed ? (
+    <SetupPanel
+      playing
+      startLabel="重新開始"
+      onStart={begin}
+      cancel={{ label: "不改了，繼續", onClick: resume }}
+      note="改了題庫或規則，要重新開始"
+    />
+  ) : (
+    <SetupPanel playing startLabel="繼續比賽" onStart={resume} note="比賽暫停中" />
+  );
 
   const actions = (
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>
@@ -107,7 +126,7 @@ export default function TerritoryPage() {
           onClick={game.restart}
         />
       </Tip>
-      <SettingsButton onClick={openSettings} />
+      <SettingsButton onClick={() => setSetupOpen(true)} />
       <SoundToggleButton on={sound} onToggle={setSound} />
       <Tip label="全螢幕">
         <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
@@ -116,50 +135,12 @@ export default function TerritoryPage() {
   );
 
   return (
-    <>
-      <PageTemplate
-        page={pageInfo}
-        actions={actions}
-        landing={{
-          startLabel: "開始使用",
-          onStart: () => setSetupOpen(true),
-          entered,
-        }}
-      >
-        {hydrated && <TerritoryStage game={game} names={names} sound={sound} />}
-      </PageTemplate>
-
-      {/* 放在 PageTemplate 外面：介紹頁階段 children 不渲染，設定要在那時就能開 */}
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <SetupPanel onStart={begin} />
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={confirmLeave} onOpenChange={setConfirmLeave}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>離開這一局？</DialogTitle>
-            <DialogDescription>
-              棋盤會清空，回到設定後要重新開始。
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setConfirmLeave(false)}>
-              繼續比
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={() => {
-                setConfirmLeave(false);
-                setSetupOpen(true);
-              }}
-            >
-              回到設定
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-    </>
+    <PageTemplate
+      page={pageInfo}
+      actions={actions}
+      setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
+    >
+      {hydrated && <TerritoryStage game={game} started={started} preview={draft} names={names} sound={sound} />}
+    </PageTemplate>
   );
 }

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
 const bank = (length: number) =>
   Array.from({ length }, (_, index) => ({
@@ -31,8 +32,8 @@ async function seed(page: import("@playwright/test").Page, questions: number, mo
     },
     { questions: bank(questions), mode },
   );
-  await page.goto("/quiz/quest", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
+  // 設定頁就是單元頁：一進來設定卡就開著。3D 島歸實機檢查，這裡走沒有 WebGL 的平面走廊
+  await openSetup(page, "/quiz/quest");
 }
 
 const pick = (page: import("@playwright/test").Page, team: "紅隊" | "藍隊", choice: string) =>
@@ -41,8 +42,6 @@ const pick = (page: import("@playwright/test").Page, team: "紅隊" | "藍隊", 
 test("比賽：答對扣怪物血、答錯扣心，先打完全部怪物的隊伍獲勝", async ({ page }) => {
   test.slow();
   await seed(page, 12, "versus");
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
@@ -69,8 +68,6 @@ test("比賽：答對扣怪物血、答錯扣心，先打完全部怪物的隊�
 test("合作：兩隊共用心，扣光就闖關失敗", async ({ page }) => {
   test.slow();
   await seed(page, 12, "coop");
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await page.getByRole("button", { name: "開始闖關", exact: true }).click();
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();

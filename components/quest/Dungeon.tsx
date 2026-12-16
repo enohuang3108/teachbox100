@@ -191,6 +191,27 @@ export function useCamera(index: number) {
   return camera;
 }
 
+/** 設定頁巡禮每秒往前走幾格：慢慢走、不停也不加減速 */
+const TOUR_SPEED = 0.45;
+
+/**
+ * 設定頁巡禮的鏡頭：從 start 一路等速往前走；start 變成 undefined 就停在最後的位置，
+ * 遊戲接著從那裡走。減少動態時停在起點。
+ */
+export function useTourCamera(start: number | undefined) {
+  const [camera, setCamera] = useState(start ?? 0);
+  useEffect(() => {
+    if (start === undefined || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const begin = performance.now();
+    let frame = requestAnimationFrame(function tick(now) {
+      setCamera(start + ((now - begin) / 1000) * TOUR_SPEED);
+      frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [start]);
+  return camera;
+}
+
 /** 量容器的實際大小，走廊與怪物都用像素座標算 */
 export function useSize<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -212,7 +233,7 @@ export function useSize<T extends HTMLElement>() {
  * 比賽模式兩條走廊中間的石牆：一根寬石柱，石塊跟近處的牆磚差不多大、圓角、上下錯開，
  * 兩側壓暗面才有厚度；疊在兩邊走廊上面、邊緣清楚。石塊大小照柱子實際寬度算。
  */
-export function StoneWall({ className }: { className?: string }) {
+export function StoneWall({ className, style }: { className?: string; style?: React.CSSProperties }) {
   const id = useId().replace(/:/g, "");
   const [ref, size] = useSize<HTMLDivElement>();
   const w = size?.width ?? 60;
@@ -223,7 +244,7 @@ export function StoneWall({ className }: { className?: string }) {
   const stone = "color-mix(in oklab, var(--quest-line) 72%, var(--quest-wall))";
   const stoneDark = "color-mix(in oklab, var(--quest-line) 84%, var(--quest-wall))";
   return (
-    <div ref={ref} aria-hidden className={className}>
+    <div ref={ref} aria-hidden className={className} style={style}>
       <svg className="size-full">
         <defs>
           <pattern id={`${id}s`} width={w} height={row * 2} patternUnits="userSpaceOnUse">

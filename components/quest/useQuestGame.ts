@@ -21,7 +21,8 @@ export interface QuestGame {
   restart: () => void;
 }
 
-export function useQuestGame(bank: Question[], cap: Difficulty, rules: Rules): QuestGame {
+/** paused：遊戲中打開設定時，倒數與冷卻停住，關掉接著數 */
+export function useQuestGame(bank: Question[], cap: Difficulty, rules: Rules, paused = false): QuestGame {
   const { mode, monsters, hearts } = rules;
   const makeGame = useCallback(
     () => createGame(bank, cap, { mode, monsters, hearts }, defaultRng),
@@ -33,13 +34,13 @@ export function useQuestGame(bank: Question[], cap: Difficulty, rules: Rules): Q
   useEffect(restart, [restart]);
 
   useEffect(() => {
-    if (state.phase !== "countdown") return;
+    if (paused || state.phase !== "countdown") return;
     const timeout = window.setTimeout(() => setState(tickCountdown), 1000);
     return () => window.clearTimeout(timeout);
-  }, [state.phase, state.countdown]);
+  }, [paused, state.phase, state.countdown]);
 
-  useCooldown(state, "red", setState);
-  useCooldown(state, "blue", setState);
+  useCooldown(state, "red", setState, paused);
+  useCooldown(state, "blue", setState, paused);
 
   return useMemo(
     () => ({
@@ -57,11 +58,12 @@ function useCooldown(
   state: GameState,
   side: Side,
   setState: (update: (current: GameState) => GameState) => void,
+  paused: boolean,
 ) {
   const cooldown = state.lanes[side].cooldown;
   useEffect(() => {
-    if (state.phase !== "quiz" || cooldown <= 0) return;
+    if (paused || state.phase !== "quiz" || cooldown <= 0) return;
     const timeout = window.setTimeout(() => setState((current) => tickCooldown(current, side)), 1000);
     return () => window.clearTimeout(timeout);
-  }, [state.phase, cooldown, side, setState]);
+  }, [paused, state.phase, cooldown, side, setState]);
 }

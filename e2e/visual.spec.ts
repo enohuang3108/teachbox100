@@ -35,10 +35,10 @@ const UNITS: Record<string, { start?: string; setup: boolean }> = {
   monopoly: { start: "開始遊戲", setup: true },
   scoreboard: { start: "開始使用", setup: true },
   multiplication: { start: "開始使用", setup: true },
-  "quiz-territory": { start: "開始使用", setup: true },
   "quiz-morris": { start: "開始使用", setup: true },
-  "quiz-quest": { start: "開始使用", setup: true },
   // 設定頁就是單元頁，沒有介紹頁；拿掉 WebGL 拍整頁
+  "quiz-quest": { start: "開始比賽", setup: true },
+  "quiz-territory": { start: "開始比賽", setup: true },
   "quiz-cannon": { start: "開始比賽", setup: true },
   "rail-rush": { start: "開始遊戲", setup: true },
   "ultimate-password": { start: "開始使用", setup: true },
@@ -93,11 +93,14 @@ test.describe("靜態頁視覺回歸", () => {
   for (const [key, unit] of Object.entries(UNITS)) {
     if (SETUP_PAGES.includes(pages[key].path)) {
       test(`${key} 設定頁`, async ({ page }) => {
+        // 打怪闖關沒有 WebGL 時換成平面走廊，巡禮會一直往前走；減少動態時停在起點才截得穩
+        if (key === "quiz-quest") await page.emulateMedia({ reducedMotion: "reduce" });
         await openSetup(page, pages[key].path);
         await expect(page.getByRole("button", { name: unit.start!, exact: true })).toBeVisible();
         await settle(page);
         await expect(page.locator(".wipe")).toBeHidden(); // 筆刷要等場景的程式到了才掃走
-        await expect(page).toHaveScreenshot(`setup-${key}.png`);
+        // 平面走廊的怪物是 rAF 驅動的皮影偶，會眨眼呼吸，遮掉不比
+        await expect(page).toHaveScreenshot(`setup-${key}.png`, { mask: [page.locator("[data-quest-foe] > div")] });
       });
       continue;
     }

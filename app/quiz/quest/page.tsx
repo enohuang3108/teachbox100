@@ -6,14 +6,6 @@ import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { SettingsButton } from "@/components/atoms/SettingsButton";
 import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { Button } from "@/components/atoms/shadcn/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/atoms/shadcn/dialog";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { QuestStage } from "@/components/quest/QuestStage";
 import { SetupPanel } from "@/components/quest/SetupPanel";
@@ -35,9 +27,8 @@ export default function QuestPage() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
-  const [entered, setEntered] = useState(false);
-  const [setupOpen, setSetupOpen] = useState(false);
-  const [confirmSettings, setConfirmSettings] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(true);
 
   const { bankId, cap, mode, monsters, hearts, names, sound, setSound } = useQuestStore();
   const saved = useSelectedBank(bankId);
@@ -53,21 +44,50 @@ export default function QuestPage() {
     setSetupOpen(true);
   });
 
-  // 每次 render 都 filter 會變成新陣列，遊戲會當成換了題庫而重開
-  const active = useMemo(() => (saved ? activeQuestions(saved) : DEFAULT_QUESTIONS), [saved]);
-  const game = useQuestGame(active, cap, { mode, monsters, hearts });
+  // 設定卡上現在的題庫與規則；round 是這一局開始時的那一份。
+  // 每次 render 都 filter 會變成新陣列，遊戲會當成換了題庫而重開，所以 bank 包在 useMemo 裡
+  const draft = useMemo(
+    () => ({ bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap, mode, monsters, hearts }),
+    [bankId, saved, cap, mode, monsters, hearts],
+  );
+  const [round, setRound] = useState(draft);
+  // 比內容：改了又改回來就不用重開。隊名、注音、音效不在裡面，隨時改都能接著玩
+  const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
+  const game = useQuestGame(round.bank, round.cap, round, setupOpen);
   useGameSounds(game.state, sound);
 
   const begin = () => {
+    setRound(draft);
     game.restart();
     setSetupOpen(false);
-    setEntered(true);
+    setStarted(true);
   };
-  const openSettings = () => {
-    const inProgress = game.state.phase === "countdown" || game.state.phase === "quiz";
-    if (inProgress) setConfirmSettings(true);
-    else setSetupOpen(true);
+  /** 回到剛才那一局；題庫與規則改回這一局用的 */
+  const resume = () => {
+    const { bankId, cap, mode, monsters, hearts } = round;
+    useQuestStore.setState({ bankId, cap, mode, monsters, hearts });
+    setSetupOpen(false);
   };
+  const over = game.state.phase === "over";
+  const startLabel = mode === "coop" ? "開始闖關" : "開始比賽";
+  const panel = !started || over ? (
+    <SetupPanel
+      playing={started}
+      startLabel={startLabel}
+      onStart={begin}
+      cancel={over ? { label: "回到結果", onClick: resume } : undefined}
+    />
+  ) : changed ? (
+    <SetupPanel
+      playing
+      startLabel="重新開始"
+      onStart={begin}
+      cancel={{ label: "不改了，繼續", onClick: resume }}
+      note="改了題庫或規則，要重新開始"
+    />
+  ) : (
+    <SetupPanel playing startLabel={mode === "coop" ? "繼續闖關" : "繼續比賽"} onStart={resume} note="怪物停著等" />
+  );
 
   const actions = (
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>
@@ -79,7 +99,7 @@ export default function QuestPage() {
           onClick={game.restart}
         />
       </Tip>
-      <SettingsButton onClick={openSettings} />
+      <SettingsButton onClick={() => setSetupOpen(true)} />
       <SoundToggleButton on={sound} onToggle={setSound} />
       <Tip label="全螢幕">
         <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
@@ -88,78 +108,23 @@ export default function QuestPage() {
   );
 
   return (
-    <>
-      <PageTemplate
-        page={pageInfo}
-        actions={actions}
-        landing={{
-          startLabel: "開始使用",
-          onStart: () => setSetupOpen(true),
-          entered,
-        }}
-      >
-        {hydrated && (
-          <QuestStage
-            game={game}
-            names={names}
-            sound={sound}
-            onSettings={() => setSetupOpen(true)}
-          />
-        )}
-      </PageTemplate>
-
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <SetupPanel onStart={begin} />
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmDialog
-        open={confirmSettings}
-        onOpenChange={setConfirmSettings}
-        title="離開這一局？"
-        description="怪物和心都會重來，回到設定後要重新開始。"
-        cancel="繼續比"
-        confirm="回到設定"
-        onConfirm={() => {
-          setConfirmSettings(false);
-          setSetupOpen(true);
-        }}
-      />
-    </>
-  );
-}
-
-function ConfirmDialog({
-  open,
-  onOpenChange,
-  title,
-  description,
-  cancel,
-  confirm,
-  onConfirm,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  title: string;
-  description: string;
-  cancel: string;
-  confirm: string;
-  onConfirm: () => void;
-}) {
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-        </DialogHeader>
-        <div className="flex justify-end gap-2">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>{cancel}</Button>
-          <Button variant="destructive" onClick={onConfirm}>{confirm}</Button>
-        </div>
-      </DialogContent>
-    </Dialog>
+    <PageTemplate
+      page={pageInfo}
+      actions={actions}
+      setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
+    >
+      {hydrated && (
+        <QuestStage
+          game={game}
+          started={started}
+          // 還沒開始時，場景跟著設定卡上的模式與怪物數變
+          preview={{ mode, monsters }}
+          names={names}
+          sound={sound}
+          onSettings={() => setSetupOpen(true)}
+        />
+      )}
+    </PageTemplate>
   );
 }
 

@@ -1,3 +1,4 @@
+import { openSetup } from "./open-setup";
 import { expect, test, type Page } from "@playwright/test";
 import { territoryShare } from "../lib/territory/share";
 
@@ -32,10 +33,8 @@ async function begin(page: Page, configure?: (page: Page) => Promise<void>) {
     } });
   });
   await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
-  await page.goto("/quiz/territory");
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await openSetup(page, "/quiz/territory");
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
   await configure?.(page);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   await page.clock.install({ time: new Date("2026-10-17T12:00:00Z") });
@@ -113,9 +112,8 @@ test("可設定語速與聲音，仍等唸完才倒數，重整後還記得", as
   expect(prefs.voiceURI).toBe(voice);
   await page.clock.resume();
   await page.reload();
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await page.getByRole("dialog").waitFor();
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
   await expect(page.getByLabel("朗讀語速", { exact: true })).toHaveValue("1.2");
   await expect(page.getByLabel("朗讀聲音", { exact: true })).toHaveValue(voice);
   await expect(page.getByRole("switch", { name: "題目朗讀", exact: true })).toBeChecked();

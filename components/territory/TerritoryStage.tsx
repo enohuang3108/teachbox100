@@ -1,12 +1,20 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import dynamic from "next/dynamic";
+import { useMemo, useState, type CSSProperties } from "react";
+import { useInsets } from "@/lib/hooks/useInsets";
 import { DIFFICULTY_LABEL, difficultyOf, type Question } from "@/lib/questions/types";
+import type { Difficulty } from "@/lib/questions/types";
 import {
+  boardCells,
   cellValue,
   countOf,
   flagsOf,
+  gridFor,
+  newBoard,
   optionsOf,
+  playableOf,
+  type BoardSize,
   type Owner,
   type Side,
 } from "@/lib/territory/rules";
@@ -17,6 +25,11 @@ import { ReleaseButton } from "@/components/atoms/ReleaseButton";
 import { SpokenOption } from "@/components/organisms/SpokenOption";
 import type { TerritoryGame } from "./useTerritoryGame";
 import { VictoryOverlay } from "./VictoryOverlay";
+
+// three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
+const TerritoryScene = dynamic(() => import("./TerritoryScene"), { ssr: false });
+
+const NONE: number[] = [];
 
 const OWNER_BG: Record<"left" | "right" | "none", string> = {
   left: "bg-brand-blue",
@@ -43,14 +56,29 @@ const HALO: CSSProperties = {
 
 export function TerritoryStage({
   game,
+  started,
+  preview,
   names,
   sound,
 }: {
   game: TerritoryGame;
+  /** 按過開始；之前是設定頁：島在左邊轉，題目與按鈕還沒出來 */
+  started: boolean;
+  /** 設定卡上現在選的題庫與場地，巡禮時的棋盤照這個排 */
+  preview: { bank: Question[]; cap: Difficulty; size: BoardSize };
   names: [string, string];
   sound: boolean;
 }) {
-  const { board, question, over, winner, aspect } = game;
+  const { question, over, winner, aspect } = game;
+  // 還沒開始時照設定卡排一個空棋盤，跟開局用同一個螢幕比例，看到的就是開打後的格數
+  const planned = useMemo(() => {
+    const { cols, rows } = gridFor(boardCells(preview.size, playableOf(preview.bank, preview.cap).length), window.screen.width / window.screen.height);
+    return newBoard(cols, rows);
+  }, [preview.bank, preview.cap, preview.size]);
+  const board = started ? game.board : planned;
+  // 沒有 WebGL 或顯示卡中途收走：換回平面棋盤，題目與結果照常
+  const [flat, setFlat] = useState(false);
+  const [frame, insets] = useInsets();
   const nameOf = (side: Side) =>
     side === "left" ? names[0] || "藍隊" : names[1] || "紅隊";
   // 直立螢幕的左右太窄，兩隊的鈕改成並排放在題目下方
@@ -62,35 +90,61 @@ export function TerritoryStage({
   return (
     <div
       data-territory-board
-      className="@container relative w-full overflow-hidden rounded-2xl border border-border bg-paper"
-      style={{ aspectRatio: aspect }}
+      // 場景鋪滿整個視窗，頂列浮在上面；手機的設定頁只有設定卡，場景先藏著準備
+      className={cn(
+        "@container relative min-h-[calc(100svh-5rem)] w-full overflow-hidden md:h-svh md:min-h-[32rem]",
+        flat && "bg-paper",
+        !started && "max-md:hidden",
+      )}
     >
-      {/* 棋盤就是背景，只給眼睛看；讀螢幕器從兩隊標籤讀格數 */}
+      {flat ? (
+        // 棋盤就是背景，只給眼睛看；讀螢幕器從兩隊標籤讀格數
+        <div
+          aria-hidden
+          data-territory-cells
+          className="absolute inset-0 grid gap-[0.4cqw] p-[0.4cqw] md:top-20 [#game-stage:fullscreen_&]:top-0"
+          style={{
+            gridTemplateColumns: `repeat(${board.cols}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${board.rows}, minmax(0, 1fr))`,
+          }}
+        >
+          {board.cells.map((owner, i) => (
+            <Cell
+              key={i}
+              owner={owner}
+              order={game.changed.indexOf(i)}
+              flag={flags.includes(i)}
+            />
+          ))}
+        </div>
+      ) : (
+        <TerritoryScene
+          board={board}
+          changed={started ? game.changed : NONE}
+          view={started ? "game" : "tour"}
+          insets={insets}
+          onFail={() => setFlat(true)}
+        />
+      )}
+      {/* 鏡頭照這一塊框：扣掉頂列，設定頁再扣掉設定卡與標題 */}
       <div
+        ref={frame}
         aria-hidden
-        className="absolute inset-0 grid gap-[0.4cqw] p-[0.4cqw]"
-        style={{
-          gridTemplateColumns: `repeat(${board.cols}, minmax(0, 1fr))`,
-          gridTemplateRows: `repeat(${board.rows}, minmax(0, 1fr))`,
-        }}
-      >
-        {board.cells.map((owner, i) => (
-          <Cell
-            key={i}
-            owner={owner}
-            order={game.changed.indexOf(i)}
-            flag={flags.includes(i)}
-          />
-        ))}
-      </div>
+        className={cn(
+          "pointer-events-none absolute inset-0 md:top-20 [#game-stage:fullscreen_&]:top-0",
+          !started && "md:right-[calc(var(--setup-w)+0.75rem)] md:bottom-44",
+        )}
+      />
 
       {/* 旗子排在答案鈕底下那層：位置跟鈕重疊時，鈕要按得到 */}
-      <WallFlag side="left" />
-      <WallFlag side="right" />
+      {started && <WallFlag side="left" />}
+      {started && <WallFlag side="right" />}
 
       <div
+        inert={!started}
         className={cn(
-          "absolute inset-0 grid gap-[2cqw] p-[2.5cqw]",
+          "absolute inset-0 grid gap-[2cqw] p-[2.5cqw] transition-[opacity,visibility] delay-300 duration-(--duration-slow) md:top-20 [#game-stage:fullscreen_&]:top-0",
+          !started && "invisible opacity-0",
           // 題目在中上方，答案鈕貼著左右兩邊、靠近下方 —— 站在螢幕邊的學生手伸得到
           portrait
             ? "grid-cols-2 grid-rows-[minmax(0,1fr)_auto]"
