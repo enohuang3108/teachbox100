@@ -116,17 +116,18 @@ test("首頁的字都在首頁專用的小字型裡，不會去抓完整字型",
   await context.close();
 });
 
-test("跑不動 3D 時看靜態圖：島可以點進單元，沒有特效按鈕", async ({ page }) => {
+test("跑不動 3D 時看靜態圖：開場有標題、各站的島都進得去，沒有特效按鈕", async ({ page }) => {
   await withoutWebGL(page);
   await page.goto("/");
   const opening = page.locator(".home-open");
+  await expect(opening.getByRole("heading", { level: 1 })).toContainText("遊戲開始");
   for (const [name, href] of [
-    ["城堡戰", "/quiz/cannon"],
-    ["鋪軌大作戰", "/rail-rush"],
-    ["教學大富翁", "/monopoly"],
-    ["抽籤", "/draw"],
+    ["玩城堡戰", "/quiz/cannon"],
+    ["玩鋪軌大作戰", "/rail-rush"],
+    ["玩教學大富翁", "/monopoly"],
+    ["開始抽籤", "/draw"],
   ])
-    await expect(opening.getByRole("link", { name })).toHaveAttribute("href", href);
+    await expect(page.locator(".home-stop").getByRole("link", { name })).toHaveAttribute("href", href);
   await page.waitForTimeout(2500); // 3D 通常一秒內啟動，等久一點，確定它真的沒有啟動
   await expect(page.locator(".home")).toHaveAttribute("data-scene", "still");
   await expect(page.locator(".home-canvas canvas")).toHaveCount(0);
@@ -149,7 +150,7 @@ test("3D 準備好後換上畫布；捲到一站出現特效按鈕；「找教�
   await page.locator(".home-stop").nth(1).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + 50));
   await page.getByRole("button", { name: "開動火車" }).click();
 
-  await page.getByRole("link", { name: "找教具" }).click();
+  await page.locator('[data-home="chrome"]').getByRole("link", { name: "找教具" }).click();
   await expect(page.locator("#games")).toBeInViewport();
   // 方塊排成卡片後才看得到字
   const card = page.locator("#games").getByRole("link", { name: /^噪音計/ });
@@ -160,7 +161,7 @@ test("3D 準備好後換上畫布；捲到一站出現特效按鈕；「找教�
   expect(errors).toEqual([]);
 });
 
-test("點島進單元：首頁的筆刷蓋滿才換頁，單元頁的筆刷會掃走，畫不出 3D 也一樣", async ({ page }) => {
+test("從各站進單元：首頁的筆刷蓋滿才換頁，單元頁的筆刷會掃走，畫不出 3D 也一樣", async ({ page }) => {
   test.slow();
   await withoutWebGL(page);
   // 換頁那一刻舊頁的筆刷每一格都要已經畫出來蓋滿，不然看得到換模型
@@ -175,14 +176,14 @@ test("點島進單元：首頁的筆刷蓋滿才換頁，單元頁的筆刷會�
   });
   const fills: (string | undefined)[] = [];
   for (const [name, url] of [
-    ["城堡戰", /\/quiz\/cannon$/],
-    ["抽籤", /\/draw$/],
+    ["玩城堡戰", /\/quiz\/cannon$/],
+    ["開始抽籤", /\/draw$/],
   ] as const) {
     await page.goto("/");
     await expect(page.locator('.home[data-scene="still"]')).toBeVisible();
     await expect(page.locator(".home-wipe")).toBeHidden();
     await page.waitForLoadState("networkidle"); // 還沒 hydrate 就點是一般連結，沒有筆刷
-    await page.locator(".home-open").getByRole("link", { name }).click();
+    await page.locator(".home-stop").getByRole("link", { name }).click();
     await expect(page).toHaveURL(url);
     expect((await page.evaluate(() => (window as Window & { covered?: string[] }).covered))?.filter((x) => x !== "visible")).toEqual([]);
     await expect(page.locator(".home")).toHaveCount(0);

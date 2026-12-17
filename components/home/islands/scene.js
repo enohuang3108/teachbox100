@@ -1,18 +1,20 @@
 // 首頁的 3D 場景：一張固定滿版的畫布，捲動決定鏡頭飛到哪座島。
 // 版面與文字是 server 給的 HTML（components/home/HomeStage.tsx），這裡只讀位置、改 inline style，dispose 會還原。
 import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { createBattlefield } from "@/components/cannon/engine";
 import { createToon } from "@/components/cannon/toon";
 import { ISLANDS, STAGE_COLORS, TALL_LIMIT, WIDE_LIMIT } from "@/components/home/stage";
-import { kit, castleIsland, railIsland, monopolyIsland, gachaIsland, clamp, mix, smooth } from "./models";
+import { kit, plinth, castleIsland, railIsland, monopolyIsland, gachaIsland, clamp, mix, smooth } from "./models";
 
 const V3 = THREE.Vector3, DEG = Math.PI / 180;
 // 島的模型寬度（世界單位），順序同 ISLANDS
 const ISLAND_WIDTH = [56, 40, 38, 33];
-const LABEL_Z = [10, 12, 15, 12];
-// 開場的鏡頭角度
+// 四座島彼此的擺法沿用當年開場的鏡頭角度
 const AZ = 78 * DEG, EL = 30 * DEG, HALF_FOV = Math.tan(13 * DEG);
+// 開場的檯面（codex 用 Blender 做的，scripts/home-art/plinth.py）擺在城堡島正下方，往下捲鏡頭就往上飛到城堡
+const PLINTH = "/3d_model/home-plinth.glb", PLINTH_AT = new THREE.Vector3(0, -90, 0);
 // 棋盤格與紙籤上的字要等字型，先把會用到的字載好
 const GLYPHS = "馬祖野柳機會基隆桃園新竹台中命運彰化日月潭雲林阿里山安平高雄屏東太魯閣台東龜山島台北三峽號0123456789";
 const BLOCK_COLORS = ["#f8b003", "#e2583a", "#4a86c9", "#57ad7b", "#f2a6b8", "#fffaf0"], BLOCKS = 32;
@@ -59,7 +61,9 @@ export async function createIslandScene(options) {
 async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, start) {
   const all = (name) => /** @type {HTMLElement[]} */ ([...root.querySelectorAll(`[data-home="${name}"]`)]);
   const [mount] = all("canvas"), [opening] = all("open"), [hero] = all("hero");
-  const labels = all("label"), stops = all("stop"), texts = all("copy");
+  const stops = all("stop"), texts = all("copy");
+  const plinthFile = new GLTFLoader().loadAsync(PLINTH);
+  plinthFile.catch(() => {}); // 失敗由下面的 await 丟出去
   const catalog = /** @type {HTMLElement} */ (root.querySelector("#games"));
   const glyphs = document.fonts.load('900 60px "TeachBox Home"', GLYPHS);
   glyphs.catch(() => {}); // 失敗由下面的 await 丟出去
@@ -93,7 +97,7 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
     });
     renderer.dispose(); renderer.forceContextLoss(); canvas.remove();
     root.style.cursor = "";
-    for (const el of [hero, ...labels, ...labels.map((l) => l.parentElement), ...texts, ...root.querySelectorAll('[data-home="card"]')]) {
+    for (const el of [hero, ...texts, ...root.querySelectorAll('[data-home="card"]')]) {
       for (const name of ["opacity", "visibility", "transform", "pointer-events"]) /** @type {HTMLElement} */ (el).style.removeProperty(name);
     }
   }
@@ -117,6 +121,11 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
     units.push(await make(K, groups[i], rest));
     renderer.compile(groups[i], cam, scene); // 讓顯示卡邊編材質，這裡邊蓋下一座
   }
+  await rest();
+  const desk = plinth((await plinthFile).scene, K, field.teams[0].castle.root, reduced);
+  scene.add(desk.root);
+  desk.root.position.copy(PLINTH_AT);
+  renderer.compile(desk.root, cam, scene);
   await rest();
 
   // 隕石打在點到的那座城堡（按鈕就兩邊輪流）；第三下垮掉，過幾秒重新長出來
@@ -153,7 +162,7 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
   // ---------- 版面 ----------
   // H 是網址列展開時的高度（100svh），CH 是收起時的（100lvh）：畫面照 H 排、畫布畫到 CH，
   // 手機捲動時網址列伸縮才不會讓整個場景跳一下
-  let W = 0, H = 0, CH = 0, phone = false, low = false, open, stopTops = [], stopSpan = 0, catalogTop = 0;
+  let W = 0, H = 0, CH = 0, phone = false, low = false, open, overview, stopTops = [], stopSpan = 0, catalogTop = 0;
   const pageTop = (el) => el.getBoundingClientRect().top + window.scrollY;
   // 開場時每座島落在畫面上的 spot，反推它的世界位置
   function placeIslands() {
@@ -165,7 +174,14 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
     });
     const eye = rays[0].at.clone().negate();
     groups.forEach((g, i) => { if (i) g.position.copy(eye).add(rays[i].at); g.updateMatrixWorld(true); });
-    open = { f: eye.clone().addScaledVector(dirOf(AZ, EL), -rays[0].depth), az: AZ, el: EL, d: rays[0].depth, ox: 0, oy: 0 };
+    overview = eye;
+    // 鏡頭對著 HeroCamera 看的那一點（看到檯面頂面為止），方向不變；畫面比 16:10 窄就退遠一點
+    const { at, dir } = desk.view, back = at.y / -dir.y, f = at.clone().addScaledVector(dir, back).add(PLINTH_AT);
+    const el = Math.asin(-dir.y), az = Math.atan2(-dir.z, -dir.x);
+    // 比 13:10 窄就放不下左字右島（跟 home.css 同一條線）：字在上、島在下，跟手機一樣
+    open = cam.aspect < 1.3
+      ? { f: desk.focus.clone().add(PLINTH_AT), az, el, d: 240, ox: cam.aspect < 0.8 ? 0.04 : -0.14, oy: -0.27 }
+      : { f, az, el, d: back * Math.max(1, 1.6 / cam.aspect), ox: 0, oy: 0 };
   }
   function layout() {
     const w = mount.clientWidth, h = opening.offsetHeight, ch = mount.clientHeight;
@@ -232,6 +248,10 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
     const front = blocks.find((b) => b.near && hit(b));
     if (front) return { block: front };
     ray.setFromCamera(new THREE.Vector2((x / W) * 2 - 1, 1 - (y / CH) * 2), cam);
+    if (desk.root.visible) {
+      const [hit] = ray.intersectObjects([desk.meshes.die, ...desk.meshes.train].filter(Boolean), true);
+      if (hit) return { desk: desk.meshes.die?.getObjectById(hit.object.id) ? "die" : "train" };
+    }
     let best = null;
     for (const h of HITS) {
       if (!groups[h.i].visible) continue;
@@ -251,7 +271,8 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
     if (h?.block) {
       const b = h.block, dx = b.sx - e.clientX || 1, dy = b.sy - e.clientY || 1, l = Math.hypot(dx, dy);
       b.vx += (dx / l) * 1500; b.vy += (dy / l) * 1500 - 500; b.kick = 1;
-    } else if (h) units[h.i].play(h.side);
+    } else if (h?.desk) desk.play(h.desk);
+    else if (h) units[h.i].play(h.side);
   }, on);
   const mouse = { x: 0, y: 0, on: false };
   root.addEventListener("pointermove", (e) => {
@@ -315,7 +336,8 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
       }
       blockMesh.setColorAt(i, tint);
       if (r) cards[i].el.style.opacity = String(clamp((k - 0.82) / 0.18));
-      const shown = (r && k >= 1) || (!b.near && !r && over > H * 0.9 && i % 2) ? 0 : 1, u = (d / focal) * shown;
+      // 開場留白：方塊跟著鏡頭飛向城堡島才長出來
+      const shown = (r && k >= 1) || (!b.near && !r && over > H * 0.9 && i % 2) ? 0 : Math.max(k > 0 ? 1 : 0, smooth(T.stage * 1.4 - 0.4)), u = (d / focal) * shown;
       b.r = shown ? size * 0.72 : 0;
       X.set(((px - W / 2 + P.ox * W) * d) / focal, ((H / 2 - py - P.oy * H - over) * d) / focal, -d).applyMatrix4(cam.matrixWorld);
       blockMesh.setMatrixAt(i, matrix.compose(X, q.premultiply(cam.quaternion), size3.set(sx * u, sy * u, sz * u)));
@@ -324,11 +346,7 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
   }
   function stepText(T) {
     hero.style.opacity = String(T.hero); hero.style.transform = `translateY(${(1 - T.hero) * -60}px)`;
-    labels.forEach((l, i) => {
-      X.set(0, -9.5, LABEL_Z[i]).add(groups[i].position).project(cam);
-      l.style.opacity = String(T.hero); l.parentElement.style.visibility = T.hero > 0.4 ? "" : "hidden";
-      l.style.transform = `translate(-50%,-50%) translate(${((X.x + 1) * W) / 2}px,${((1 - X.y) * CH) / 2}px)`;
-    });
+    hero.style.visibility = T.hero > 0.02 ? "" : "hidden";
     texts.forEach((c, i) => {
       const r = stops[i].getBoundingClientRect(), o = Math.min(clamp((H * 0.42 - r.top) / (H * 0.3)), clamp((r.bottom - H * 0.62) / (H * 0.28)));
       // 淡掉時只擋滑鼠、不設 visibility：鍵盤還是要走得到，focus 到會自己捲過來
@@ -369,9 +387,11 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
   function draw(now, dt) {
     const t = now / 1000, { T, stage, over } = aim(dt);
     stepCastles(t, dt);
+    desk.root.visible = stage < 0.95 && over < H - 2;
+    if (desk.root.visible) desk.tick(t, dt);
     units.forEach((u, i) => {
       const away = Math.abs(stage - 1 - i);
-      groups[i].visible = over < H - 2 && (stage < 2 || away < 1.01); // 目錄蓋滿後島已經捲出畫面，連影子都不用算
+      groups[i].visible = over < H - 2 && stage > 0.05 && (stage < 2 || away < 1.01); // 目錄蓋滿後島已經捲出畫面，連影子都不用算
       // 直式螢幕放不下鄰居，飛近一座島時其他的縮起來
       if (phone && i && stage > 0.2) groups[i].scale.setScalar(Math.max(0.001, stage < 1 ? 1 - smooth((stage - 0.2) / 0.6) : smooth(1.25 - away * 1.5)));
       else groups[i].scale.setScalar(1);
@@ -391,12 +411,12 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
   }
   // 編譯材質、把模型送進顯示卡都很花時間：畫面還是靜態圖的時候，一座一座先畫過
   layout(); await renderer.compileAsync(scene, cam); signal.throwIfAborted();
-  // 沒對準的話島都在鏡頭外，等於沒畫，全部會擠到第一格。開場方塊在播時鏡頭貼近，先用開場的位置畫
+  // 沒對準的話島都在鏡頭外，等於沒畫，全部會擠到第一格：一座一座對準了先畫一次
   const waiting = revealAt;
-  revealAt = -Infinity; aim(0.001);
-  for (const g of groups) {
+  revealAt = -Infinity;
+  for (const [i, g] of groups.entries()) {
     groups.forEach((o) => { o.visible = o === g; });
-    renderer.render(scene, cam);
+    y = stopTops[i] - H * 0.4; aim(0.001); renderer.render(scene, cam);
     await rest();
   }
   revealAt = waiting;
@@ -408,10 +428,18 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
     dispose,
     /** 開場方塊停好了：鏡頭拉遠。now 就直接到位（早就停好了） */
     reveal(now = false) { revealAt = now ? -Infinity : performance.now(); },
-    /** 開場那一格裡的單座島，去背，給 scripts/home-stills.mjs 產生靜態圖用 */
+    /** 開場整個畫面（只有檯面），去背，給 scripts/home-stills.mjs 產生 .home-corner 用 */
+    corner(width, height) {
+      cancelAnimationFrame(raf); y = 0; draw(performance.now(), 0.001);
+      blockMesh.visible = false; scene.background = null; renderer.setClearColor(0, 0);
+      renderer.setPixelRatio(1); renderer.setSize(width, height, false); renderer.render(scene, cam);
+      return canvas.toDataURL("image/png");
+    },
+    /** 單座島，去背，給 scripts/home-stills.mjs 產生各站的靜態圖用 */
     still(i, width, height, zoom) {
       cancelAnimationFrame(raf); y = 0; draw(performance.now(), 0.001);
-      groups.forEach((g, k) => { g.visible = k === i; }); blockMesh.visible = false; scene.background = null; renderer.setClearColor(0, 0);
+      groups.forEach((g, k) => { g.visible = k === i; }); desk.root.visible = false; blockMesh.visible = false; scene.background = null; renderer.setClearColor(0, 0);
+      cam.position.copy(overview); cam.lookAt(dirOf(AZ, EL).negate().add(overview));
       const s = ISLANDS[i].wide, vw = W * zoom, vh = H * zoom;
       renderer.setPixelRatio(1); renderer.setSize(width, height, false);
       cam.setViewOffset(vw, vh, s.x * vw - width / 2, s.y * vh - height / 2, width, height); cam.updateMatrixWorld();

@@ -71,3 +71,4 @@ storybook-static/
 .factory/evals/runs/*.prompt.md
 .factory/jobs/*/job.json
 .factory/jobs/**/*.log
+scripts/home-art/preview/

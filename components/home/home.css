@@ -47,82 +47,57 @@
   z-index: -2;
   background: var(--open);
 }
+/* 左邊一欄字，右下角留給 3D 檯面（畫布或 .home-corner 靜態圖），其餘留白 */
 .home-hero {
+  --side: max(56px, (100vw - 1320px) / 2);
   position: absolute;
   inset: 0;
   z-index: 1;
   height: 100svh;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  text-align: center;
+  padding: 12svh var(--side) 0;
   pointer-events: none;
 }
 .home-hero h1 {
+  font-size: clamp(42px, min(5vw, 8.6svh), 80px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+}
+.home-brand {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--brand-red);
   font-family: "TeachBox Wordmark", var(--font-display);
-  font-size: clamp(34px, min(5.9vw, 10.6svh), 102px);
+  font-size: 15px;
   font-weight: 400;
+  letter-spacing: 0.06em;
   line-height: 1;
   text-transform: uppercase;
 }
 .home-hero p {
-  margin-top: 0.7em;
-  font-size: clamp(19px, 2vw, 32px);
-  font-weight: 700;
-  line-height: 1.4;
+  margin-top: 22px;
+  color: var(--ink-soft);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 500;
+  line-height: 1.8;
 }
-.home-isle {
-  --x: var(--wx);
-  --y: var(--wy);
-  --size: calc(var(--ww) * var(--margin) * min(100vw, var(--wide-limit)));
+.home-corner {
   position: absolute;
-  left: calc(var(--x) * 100% - var(--size) / 2);
-  top: calc(var(--y) * 100% - var(--size) / 2);
-  width: var(--size);
-  aspect-ratio: 1;
-}
-.home-isle img {
+  inset: 0;
+  z-index: -1;
   width: 100%;
-  height: 100%;
+  height: 100svh;
+  /* 跟鏡頭同一套縮放：太寬照高度、太窄照寬度，置中 */
+  object-fit: contain;
   transition: opacity 0.2s;
 }
-.home-label {
-  position: absolute;
-  left: 50%;
-  top: var(--label);
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  padding: 9px 18px;
-  border-radius: 99px;
-  background: var(--paper);
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-.home-isle:hover .home-label {
-  background: var(--brand-yellow);
-}
-.home-isle:focus-visible {
-  outline: none;
-}
-.home-isle:focus-visible .home-label {
-  outline: 4px solid var(--brand-blue);
-  outline-offset: 4px;
-}
-.home[data-scene="ready"] :is(.home-hero, .home-label) {
+.home[data-scene="ready"] .home-hero {
   position: fixed;
 }
-.home[data-scene="ready"] .home-label {
-  left: 0;
-  top: 0;
-  pointer-events: auto;
-}
-.home[data-scene="ready"] .home-isle {
-  pointer-events: none;
-}
-.home[data-scene="ready"] :is(.home-isle img, .home-still) {
+.home[data-scene="ready"] :is(.home-corner, .home-still) {
   opacity: 0;
 }
 .home[data-scene="ready"] :is(.home-open, .home-stop)::before {
@@ -363,25 +338,28 @@
   }
 }
 
-@media (max-aspect-ratio: 4/5) {
-  .home-isle {
-    --x: var(--tx);
-    --y: var(--ty);
-    --size: calc(var(--tw) * var(--margin) * min(100vw, var(--tall-limit)));
-  }
-  .home-label {
-    padding: 6px 12px;
-    font-size: 14px;
-  }
+/* 比 13:10 窄：字在上、島在下（跟 scene.js 開場鏡頭同一條線） */
+@media (max-aspect-ratio: 13/10) {
   .home-hero {
     justify-content: flex-start;
-    padding-top: min(45svh, calc(30svh + 32vw));
+    padding-top: 15svh;
+  }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .home-hero {
+    --side: 24px;
   }
   .home-hero h1 {
-    font-size: 11.3vw;
+    font-size: min(10.5vw, 6svh);
+  }
+  .home-brand {
+    margin-bottom: 16px;
+    font-size: 13px;
   }
   .home-hero p {
-    font-size: max(19px, 3.2vw);
+    margin-top: 14px;
+    font-size: 15px;
   }
   .home-pin,
   .home-stop:nth-of-type(even) .home-pin {
@@ -419,9 +397,8 @@
 
 /* 橫放的手機 */
 @media (max-height: 500px) {
-  .home-label {
-    padding: 3px 10px;
-    font-size: 13px;
+  .home-hero {
+    padding-top: 40px;
   }
   .home-hero p {
     margin-top: 0.3em;

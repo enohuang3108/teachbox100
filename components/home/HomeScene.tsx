@@ -87,7 +87,7 @@ export function HomeScene() {
     // 進單元：鏡頭往那座島推、筆刷掃進來，蓋滿了才換頁；單元頁的 3D 好了筆刷再掃走（Wipe）。
     // 這裡比 Link 的 onClick 早跑，擋下來自己換頁
     const enter = async (e: MouseEvent) => {
-      const link = (e.target as Element).closest<HTMLAnchorElement>(".home-isle, .home-go");
+      const link = (e.target as Element).closest<HTMLAnchorElement>(".home-go");
       if (!link || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // 另開分頁，首頁不動
       e.preventDefault();
@@ -105,7 +105,7 @@ export function HomeScene() {
       const push = { transform: "scale(1.6)" };
       still.animate(push, move);
       mount.current!.style.transformOrigin = `${box.x + box.width / 2}px ${box.y + box.height / 2}px`;
-      for (const text of root.querySelectorAll(".home-hero, .home-label, .home-copy"))
+      for (const text of root.querySelectorAll(".home-hero, .home-copy"))
         text.animate({ opacity: 0 }, { ...move, duration: 150 });
       // 筆刷是 CSS transition，data-leaving 一設就開跑；兩邊都好了才換頁
       const brush = root.querySelector(".home-wipe")?.getAnimations({ subtree: true }) ?? [];

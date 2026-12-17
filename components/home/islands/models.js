@@ -86,6 +86,31 @@ export function castleIsland(K, g) {
   return { tick: (t) => falls.forEach(([o, k], i) => { const u = (t * .55 + k + i * .13) % 1; o.position.y = -1.2 - u * 7.4; o.scale.y = Math.sin(u * Math.PI) + .05; }) };
 }
 
+/** 鋪軌島的山洞：三層紫色小山、雪頂、兩端拱門。軌道沿 x 穿過原點，單位是鋪軌島的一格 */
+export function tunnel(K, parent) {
+  const { m, box, mesh } = K, G = new THREE.Group(); parent.add(G);
+  // 橫斷面挖一個拱，沿軌道方向長出去
+  const hill = (w, h, len, c, x, bump) => { const s = new THREE.Shape(); s.moveTo(-w, 0); s.lineTo(-w * .86, h * .5); s.lineTo(-w * .5, h * .86 + bump); s.lineTo(-w * .08, h); s.lineTo(w * .45, h * .82 - bump); s.lineTo(w * .88, h * .42); s.lineTo(w, 0); s.lineTo(.5, 0); s.lineTo(.5, .95); s.absarc(0, .95, .5, 0, Math.PI, false); s.lineTo(-.5, 0); s.closePath();
+    mesh(new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: true, bevelSize: .06, bevelThickness: .08, bevelSegments: 1 }).rotateY(Math.PI / 2), m(c), G, x - len / 2, 0, 0); };
+  hill(1.28, 2.1, 3, "#a79fc8", 0, .08); hill(1.12, 2.75, 2, "#b9b1d4", .15, -.08); hill(.92, 3.25, 1, "#cdc6e4", .05, .05);
+  mesh(new THREE.ConeGeometry(.5, .6, 5), m("#ffffff", { top: "#ffffff", right: "#e6e2f2" }), G, .05, 3.4, -.05);
+  for (const s of [-1, 1]) { const o = mesh(new THREE.TorusGeometry(.56, .1, 6, 16, Math.PI), m("#6f678f"), G, s * 1.6, .95, 0); o.rotation.y = Math.PI / 2; for (const z of [-.56, .56]) box(.22, .95, .2, "#6f678f", G, s * 1.6, .47, z); }
+  return G;
+}
+
+/** 鋪軌島的小火車：車頭、木材車、貨車，車頭朝 +x，單位是鋪軌島的一格 */
+export function toyTrain(K, parent) {
+  const { box, cyl } = K;
+  const car = (build) => { const o = new THREE.Group(); parent.add(o); for (const x of [-.25, .25]) for (const z of [-.3, .3]) cyl(.14, .14, .09, "#22203a", o, x, .28, z, 14).rotation.x = Math.PI / 2; build(o); return o; };
+  return [car((o) => {
+    box(.9, .16, .56, "#3b4560", o, 0, .42, 0); box(.4, .58, .58, "#e2583a", o, -.23, .78, 0); box(.52, .1, .68, "#f2c14e", o, -.23, 1.12, 0);
+    for (const s of [-1, 1]) box(.2, .22, .02, "#bfe6f5", o, -.23, .88, s * .3);
+    cyl(.22, .22, .5, "#e2583a", o, .19, .7, 0).rotation.z = Math.PI / 2; cyl(.24, .24, .07, "#3b4560", o, .42, .7, 0).rotation.z = Math.PI / 2; cyl(.1, .1, .06, "#ffe9a8", o, .47, .72, 0).rotation.z = Math.PI / 2;
+    cyl(.12, .08, .3, "#3b4560", o, .29, 1.05, 0); box(.1, .13, .45, "#f2c14e", o, .47, .44, 0);
+  }), car((o) => { box(.82, .14, .56, "#3b4560", o, 0, .42, 0); box(.76, .28, .54, "#4a86c9", o, 0, .63, 0); for (const [z, y] of [[-.14, .84], [.11, .84], [-.02, 1.01]]) cyl(.1, .1, .64, "#a8744c", o, 0, y, z, 10).rotation.z = Math.PI / 2; }),
+  car((o) => { box(.82, .14, .56, "#3b4560", o, 0, .42, 0); box(.76, .28, .54, "#f2c14e", o, 0, .63, 0); for (let i = 0; i < 5; i++) box(.22, .2, .22, "#c9bfe4", o, -.2 + rnd() * .4, .84, -.12 + rnd() * .24).rotation.y = rnd() * 3; })];
+}
+
 export function railIsland(K, g) {
   const { m, box, cyl, base, mesh, mergeGeos, C } = K, S = 2.5, W = 13, H = 9;
   base(g, 35, 25, "#a66a4a", "#c58a5f", "#74452f", "#5fb088", "#80cba7");
@@ -106,12 +131,7 @@ export function railIsland(K, g) {
     mesh(mergeGeos([-.22, .22].flatMap((s) => Array.from({ length: 7 }, (_, k) => piece((k + .5) / 7, .18, .08, .08, s, .12)))), m("#3b4560"), r);
     return r;
   });
-  // 山洞：橫斷面挖一個拱，沿軌道方向長出去
-  const hill = (w, h, len, c, x, bump) => { const s = new THREE.Shape(); s.moveTo(-w, 0); s.lineTo(-w * .86, h * .5); s.lineTo(-w * .5, h * .86 + bump); s.lineTo(-w * .08, h); s.lineTo(w * .45, h * .82 - bump); s.lineTo(w * .88, h * .42); s.lineTo(w, 0); s.lineTo(.5, 0); s.lineTo(.5, .95); s.absarc(0, .95, .5, 0, Math.PI, false); s.lineTo(-.5, 0); s.closePath();
-    mesh(new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: true, bevelSize: .06, bevelThickness: .08, bevelSegments: 1 }).rotateY(Math.PI / 2), m(c), G, x - len / 2, 0, at([0, 1]).z); };
-  const mx = at([4, 0]).x; hill(1.28, 2.1, 3, "#a79fc8", mx, .08); hill(1.12, 2.75, 2, "#b9b1d4", mx + .15, -.08); hill(.92, 3.25, 1, "#cdc6e4", mx + .05, .05);
-  mesh(new THREE.ConeGeometry(.5, .6, 5), m("#ffffff", { top: "#ffffff", right: "#e6e2f2" }), G, mx + .05, 3.4, at([0, 1]).z - .05);
-  for (const s of [-1, 1]) { const o = mesh(new THREE.TorusGeometry(.56, .1, 6, 16, Math.PI), m("#6f678f"), G, mx + s * 1.6, .95, at([0, 1]).z); o.rotation.y = Math.PI / 2; for (const z of [-.56, .56]) box(.22, .95, .2, "#6f678f", G, mx + s * 1.6, .47, at([0, 1]).z + z); }
+  const tun = tunnel(K, G); tun.position.set(at([4, 0]).x, 0, at([0, 1]).z);
   // 車站
   const st = new THREE.Group(); st.position.copy(at([4, 6])); st.position.z -= .02; G.add(st);
   box(2.6, .2, .8, "#cdc6dd", st, 0, .1, 0); box(1.7, .8, .6, "#f5dcb0", st, 0, .6, -.06);
@@ -124,15 +144,7 @@ export function railIsland(K, g) {
   mesh(new THREE.CylinderGeometry(1, 1, .03, 28).scale(1.5, 1, .9), m("#ece5d3"), G, at([6.2, 0]).x - .6, .02, at([0, 4.6]).z); mesh(new THREE.CylinderGeometry(.86, .86, .04, 28).scale(1.5, 1, .88), m("#7fc4e8", { top: "#9fd6f2" }), G, at([6.2, 0]).x - .6, .03, at([0, 4.6]).z);
   // 擋在路線上的樹石，鋪到就清掉
   const blocks = [10, 13, 16, 18, 28].map((i, k) => { const c = cell(i), o = k % 2 ? K.rock(G, c.x, c.z, .42) : K.pine(G, c.x, c.z, .42); return { i, o, s: o.scale.clone(), gone: false, k: 1 }; });
-  // 火車
-  const car = (build) => { const o = new THREE.Group(); G.add(o); for (const x of [-.25, .25]) for (const z of [-.3, .3]) cyl(.14, .14, .09, "#22203a", o, x, .28, z, 14).rotation.x = Math.PI / 2; build(o); return o; };
-  const train = [car((o) => {
-    box(.9, .16, .56, "#3b4560", o, 0, .42, 0); box(.4, .58, .58, "#e2583a", o, -.23, .78, 0); box(.52, .1, .68, "#f2c14e", o, -.23, 1.12, 0);
-    for (const s of [-1, 1]) box(.2, .22, .02, "#bfe6f5", o, -.23, .88, s * .3);
-    cyl(.22, .22, .5, "#e2583a", o, .19, .7, 0).rotation.z = Math.PI / 2; cyl(.24, .24, .07, "#3b4560", o, .42, .7, 0).rotation.z = Math.PI / 2; cyl(.1, .1, .06, "#ffe9a8", o, .47, .72, 0).rotation.z = Math.PI / 2;
-    cyl(.12, .08, .3, "#3b4560", o, .29, 1.05, 0); box(.1, .13, .45, "#f2c14e", o, .47, .44, 0);
-  }), car((o) => { box(.82, .14, .56, "#3b4560", o, 0, .42, 0); box(.76, .28, .54, "#4a86c9", o, 0, .63, 0); for (const [z, y] of [[-.14, .84], [.11, .84], [-.02, 1.01]]) cyl(.1, .1, .64, "#a8744c", o, 0, y, z, 10).rotation.z = Math.PI / 2; }),
-  car((o) => { box(.82, .14, .56, "#3b4560", o, 0, .42, 0); box(.76, .28, .54, "#f2c14e", o, 0, .63, 0); for (let i = 0; i < 5; i++) box(.22, .2, .22, "#c9bfe4", o, -.2 + rnd() * .4, .84, -.12 + rnd() * .24).rotation.y = rnd() * 3; })];
+  const train = toyTrain(K, G);
   K.bake(g, [...rails, ...blocks.map((b) => b.o), ...train, flag]);
   const HOME = 4.2; let run = null, extra = 0, acc = 0, shown = 7;
   const cruise = (u) => { const a = .18, b = .3, pk = 1 / (1 - a / 2 - b / 2); return u < a ? pk * u * u / (2 * a) : u < 1 - b ? pk * (u - a / 2) : 1 - pk * (1 - Math.min(1, u)) ** 2 / (2 * b); };
@@ -314,6 +326,89 @@ export function gachaIsland(K, g) {
       IT.instanceMatrix.needsUpdate = IB.instanceMatrix.needsUpdate = true;
       spin *= Math.exp(-dt * .9); wheel.rotation.z -= (spin + .12) * dt;
       M.shineAt(cam);
+    },
+  };
+}
+
+/**
+ * 開場右下角那塊地：構圖、軌道、骰子用 codex 在 Blender 排的 glb（scripts/home-art/plinth.py），
+ * 地面、城堡、火車、山洞換成浮島原本的積木：浮島草地與土層、城堡戰的城堡、鋪軌島的火車與山洞。
+ * 火車沿 TrackPath 慢慢從山洞開出來；play(name) 是點到的效果：骰子擲一次、火車加速。
+ */
+export function plinth(gltf, K, castle, reduced) {
+  const { m, base } = K, root = new THREE.Group();
+  const pick = (name) => gltf.getObjectByName(name);
+  // codex 構圖用的鏡頭：開場就從這裡看（three 的相機朝自己的 -z 看）
+  const eye = pick("HeroCamera");
+  eye?.updateMatrixWorld(true);
+  const view = eye && { at: eye.getWorldPosition(new V3()), dir: eye.getWorldDirection(new V3()) };
+  const path = pick("TrackPath"), spot = pick("Castle").position.clone();
+  for (const name of ["HeroCamera", "TrackPath", "Plinth", "Inlay", "Castle", "Flag", "Train0", "Train1", "Train2"]) pick(name)?.removeFromParent();
+  gltf.traverse((o) => { if (o.isMesh) { o.material = m("#" + o.material.color.getHexString()); o.castShadow = o.receiveShadow = true; } });
+  root.add(gltf);
+
+  // 軌道中線，起點在山洞裡
+  path.updateMatrixWorld(true);
+  const pos = path.geometry.attributes.position, pts = [];
+  for (let i = 0; i < pos.count; i++) pts.push(new V3().fromBufferAttribute(pos, i).applyMatrix4(path.matrix));
+  const curve = new THREE.CatmullRomCurve3(pts), length = curve.getLength(), S = 5.6;
+  // 樹石離軌道太近就不放，換軌道形狀時才不會長在鐵軌上
+  const clear = (x, z, r) => pts.every((p) => Math.hypot(p.x - x, p.z - z) > r);
+  base(root, 64, 44, "#a66a4a", "#c58a5f", "#74452f", "#5fb088", "#80cba7");
+  // 草地跟鋪軌島一樣淡淡的棋盤格，再點綴池塘、樹叢、石頭
+  const tiles = [];
+  for (let x = -30; x < 30; x += 4) for (let z = -20; z < 20; z += 4) if (((x + z) / 4) % 2) tiles.push(new THREE.BoxGeometry(4, .04, 4).translate(x + 2, .02, z + 2));
+  K.mesh(K.mergeGeos(tiles), m("#76c29e", { top: "#74c29d" }), root).castShadow = false;
+  K.mesh(new THREE.CylinderGeometry(1, 1, .06, 32).scale(4.4, 1, 3), m("#ece5d3"), root, -23.5, .04, 16);
+  K.mesh(new THREE.CylinderGeometry(1, 1, .08, 32).scale(3.7, 1, 2.4), m("#7fc4e8", { top: "#9fd6f2" }), root, -23.5, .06, 16);
+  for (const [x, z, k] of [[20, -17, 2.4], [24.5, -12, 1.9], [27.5, -18.5, 2.1], [-12, -18.5, 2.2], [-8.5, -19.5, 1.6], [6, -18.5, 1.8], [28, 7, 2]]) if (clear(x, z, 3 + k)) K.pine(root, x, z, k);
+  for (const [x, z, k] of [[-17, -12, 2], [-4, -18, 1.5], [12, -16, 1.8], [-14.5, 18, 1.5], [17, 13, 1.7]]) if (clear(x, z, 3 + k)) K.round(root, x, z, k);
+  for (const [x, z, k] of [[14, 6, 1.6], [-17, 19, 1.2], [9, 19, 1.1], [-3, -10, 1]]) if (clear(x, z, 3 + k)) K.rock(root, x, z, k);
+  const keep = castle.clone(); keep.position.copy(spot).add(new V3(1.5, 0, -3)); keep.rotation.set(0, -.5, 0); keep.scale.multiplyScalar(1.2); root.add(keep);
+
+  const P = new V3(), T = new V3(), FWD = new V3(1, 0, 0);
+  curve.getPointAt(0.035, P); curve.getTangentAt(0.035, T);
+  const hole = tunnel(K, root); hole.scale.setScalar(S); hole.position.set(P.x, 0, P.z); hole.rotation.y = -Math.atan2(T.z, T.x);
+  const cars = toyTrain(K, root), gap = 1.02 * S, wheel = 0.14 * S; // 輪子底在車身原點上方 0.14 格
+  cars.forEach((car) => { car.scale.setScalar(S); car.traverse((o) => { if (o.isMesh) o.castShadow = true; }); });
+  const die = pick("Die"), dieRest = die.quaternion.clone(), dieY = die.position.y;
+  let head = 0.42, boost = 0, roll = null;
+  const placeCars = () => cars.forEach((car, i) => {
+    const u = head - (i * gap) / length, inside = u > 0.002 && u < 0.998;
+    car.visible = inside;
+    if (!inside) return;
+    curve.getPointAt(u, P); curve.getTangentAt(u, T); T.y = 0;
+    car.position.copy(P).setY(P.y - wheel); car.quaternion.setFromUnitVectors(FWD, T.normalize());
+  });
+  placeCars();
+  // 不會動的零件依材質合併，跟浮島一樣
+  K.bake(root, [...cars, die]);
+  return {
+    root,
+    view,
+    // 玩具群的中心：直式螢幕放不下整個構圖，鏡頭改對準這裡
+    focus: spot.clone().lerp(cars[0].position, 0.5),
+    meshes: { die, train: cars },
+    play(name) {
+      if (name === "train") boost = 1;
+      if (name === "die" && !roll) {
+        const spin = new THREE.Quaternion().setFromEuler(new THREE.Euler(...[0, 1, 2].map(() => (Math.floor(rnd() * 4) + 2) * Math.PI / 2)));
+        roll = { t: 0, from: die.quaternion.clone(), to: dieRest.clone().premultiply(spin) };
+      }
+    },
+    tick(t, dt) {
+      if (reduced) return;
+      boost = Math.max(0, boost - dt * 0.35);
+      head += (dt * (2.2 + 9 * boost)) / length;
+      if (head - (cars.length * gap) / length > 1) head = 0; // 整列開出地圖右緣，再從山洞出來
+      placeCars();
+      if (roll) {
+        roll.t = Math.min(1, roll.t + dt / 0.9);
+        const k = roll.t, e = 1 - (1 - k) ** 3;
+        die.quaternion.slerpQuaternions(roll.from, roll.to, e);
+        die.position.y = dieY + Math.sin(Math.PI * Math.min(1, k * 1.25)) * 3.2;
+        if (k >= 1) { die.position.y = dieY; roll = null; }
+      }
     },
   };
 }
