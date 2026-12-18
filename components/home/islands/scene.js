@@ -6,6 +6,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { createBattlefield } from "@/components/cannon/engine";
 import { createToon } from "@/components/cannon/toon";
 import { ISLANDS, STAGE_COLORS, TALL_LIMIT, WIDE_LIMIT } from "@/components/home/stage";
+import { homeCastle } from "./castle";
 import { kit, plinth, castleIsland, railIsland, monopolyIsland, gachaIsland, clamp, mix, smooth } from "./models";
 
 const V3 = THREE.Vector3, DEG = Math.PI / 180;
@@ -122,7 +123,7 @@ async function build({ root, intro, reducedMotion: reduced, signal, onGiveUp }, 
     renderer.compile(groups[i], cam, scene); // 讓顯示卡邊編材質，這裡邊蓋下一座
   }
   await rest();
-  const desk = plinth((await plinthFile).scene, K, field.teams[0].castle.root, reduced);
+  const desk = plinth((await plinthFile).scene, K, homeCastle(K, field.teams[0].tm), reduced);
   scene.add(desk.root);
   desk.root.position.copy(PLINTH_AT);
   renderer.compile(desk.root, cam, scene);

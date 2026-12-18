@@ -2,6 +2,7 @@
 // 每座島回傳 { play, tick(t, dt, p, cam) }：p 是捲動進度（0–1），往回捲就自然倒退；play 是點擊效果，用時間驅動、疊在捲動狀態上。
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { valley } from "./valley";
 import atlas from "@/components/home/generated/monopoly-atlas.webp";
 const V3 = THREE.Vector3, v = (x, y, z) => new V3(x, y, z);
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -87,14 +88,35 @@ export function castleIsland(K, g) {
 }
 
 /** 鋪軌島的山洞：三層紫色小山、雪頂、兩端拱門。軌道沿 x 穿過原點，單位是鋪軌島的一格 */
-export function tunnel(K, parent) {
+export function tunnel(K, parent, home = false) {
   const { m, box, mesh } = K, G = new THREE.Group(); parent.add(G);
   // 橫斷面挖一個拱，沿軌道方向長出去
   const hill = (w, h, len, c, x, bump) => { const s = new THREE.Shape(); s.moveTo(-w, 0); s.lineTo(-w * .86, h * .5); s.lineTo(-w * .5, h * .86 + bump); s.lineTo(-w * .08, h); s.lineTo(w * .45, h * .82 - bump); s.lineTo(w * .88, h * .42); s.lineTo(w, 0); s.lineTo(.5, 0); s.lineTo(.5, .95); s.absarc(0, .95, .5, 0, Math.PI, false); s.lineTo(-.5, 0); s.closePath();
     mesh(new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: true, bevelSize: .06, bevelThickness: .08, bevelSegments: 1 }).rotateY(Math.PI / 2), m(c), G, x - len / 2, 0, 0); };
-  hill(1.28, 2.1, 3, "#a79fc8", 0, .08); hill(1.12, 2.75, 2, "#b9b1d4", .15, -.08); hill(.92, 3.25, 1, "#cdc6e4", .05, .05);
-  mesh(new THREE.ConeGeometry(.5, .6, 5), m("#ffffff", { top: "#ffffff", right: "#e6e2f2" }), G, .05, 3.4, -.05);
-  for (const s of [-1, 1]) { const o = mesh(new THREE.TorusGeometry(.56, .1, 6, 16, Math.PI), m("#6f678f"), G, s * 1.6, .95, 0); o.rotation.y = Math.PI / 2; for (const z of [-.56, .56]) box(.22, .95, .2, "#6f678f", G, s * 1.6, .47, z); }
+  // 開場只看到一側洞口。縮短後坡、壓低雪頂，保留原拱門的淨高。
+  if (home) {
+    hill(1.24, 1.94, 2.45, "#a79fc8", .275, .08);
+    // 逐層往後收，讓前方的拱門與軌道保持完整。
+    const ledge = (w, h, d, x, y, color) => {
+      const geo = new RoundedBoxGeometry(w, h, d, 1, .07);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const k = 1 - .23 * (pos.getY(i) / h + .5);
+        pos.setXYZ(i, pos.getX(i) * k, pos.getY(i), pos.getZ(i) * k);
+      }
+      geo.computeVertexNormals();
+      mesh(geo, m(color), G, x, y, 0);
+    };
+    ledge(2.22, .59, 1.89, .15, 1.79, "#b9b1d4");
+    ledge(1.25, .50, 1.21, -.25, 2.25, "#c4bddc");
+  } else {
+    hill(1.28, 2.1, 3, "#a79fc8", 0, .08);
+    hill(1.12, 2.75, 2, "#b9b1d4", .15, -.08);
+    hill(.92, 3.25, 1, "#cdc6e4", .05, .05);
+  }
+  if (home) box(.1, 1.55, 1.1, "#484660", G, -.72, .775, 0);
+  mesh(new THREE.ConeGeometry(home ? .66 : .5, home ? .73 : .6, 5), m("#ffffff", { top: "#ffffff", right: "#e6e2f2" }), G, home ? -.34 : .05, home ? 2.59 : 3.4, -.05);
+  for (const s of home ? [1] : [-1, 1]) { const o = mesh(new THREE.TorusGeometry(.56, .1, 6, 16, Math.PI), m("#6f678f"), G, s * 1.6, .95, 0); o.rotation.y = Math.PI / 2; for (const z of [-.56, .56]) box(.22, .95, .2, "#6f678f", G, s * 1.6, .47, z); }
   return G;
 }
 
@@ -232,8 +254,8 @@ export async function monopolyIsland(K, g, rest) {
   };
 }
 
-// 扭蛋機本體、掉出來的那顆與紙籤：首頁與抽籤頁（components/draw/engine.js）共用。r 是扭蛋半徑
-export function gachaMachine(K, g, x, z) {
+// 首頁山頂只需要機身和玻璃罩，不建立抽籤用的紙捲、貼圖和動畫。
+function gachaBody(K, g, x, z) {
   const { m, box, rbox, cyl, mesh } = K;
   const Mx = new THREE.Group(); Mx.position.set(x, .3, z); g.add(Mx);
   rbox(9.4, 1, 8, .4, "#3b4560", Mx, 0, .5, 0); rbox(8.6, 6.4, 7.2, .7, "#d8432a", Mx, 0, 4, 0); rbox(9.2, .9, 7.8, .4, "#f2b632", Mx, 0, 7.4, 0);
@@ -242,10 +264,18 @@ export function gachaMachine(K, g, x, z) {
   box(.5, .07, .05, "#3b4560", Mx, 2.3, 5.6, 3.8); rbox(.9, 1.2, .2, .08, "#f2b632", Mx, 2.3, 5.1, 3.78);
   rbox(3, 2.2, .3, .14, "#22203a", Mx, 0, 2.6, 3.68); rbox(3.6, .45, 1.6, .2, "#02569b", Mx, 0, 1.35, 4.3);
   // 玻璃圓罩與裡面的扭蛋
-  const CY = 12.1, GR = 4.9, r = 1.06; const glass = new THREE.Mesh(new THREE.SphereGeometry(GR, 40, 28), new THREE.MeshBasicMaterial({ color: "#e8f7ff", transparent: true, opacity: .26, depthWrite: false })); glass.position.y = CY; glass.renderOrder = 5; Mx.add(glass);
+  const CY = 12.1, GR = 4.9; const glass = new THREE.Mesh(new THREE.SphereGeometry(GR, 40, 28), new THREE.MeshBasicMaterial({ color: "#e8f7ff", transparent: true, opacity: .26, depthWrite: false })); glass.position.y = CY; glass.renderOrder = 5; Mx.add(glass);
   const rim = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.012, 40, 28), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: "varying float f;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);f=1.-abs(dot(n,normalize(-p.xyz)));gl_Position=projectionMatrix*p;}", fragmentShader: "varying float f;void main(){gl_FragColor=vec4(1.,1.,1.,smoothstep(.62,.98,f)*.85);}" })); rim.position.y = CY; rim.renderOrder = 6; Mx.add(rim);
   const shine = new THREE.Mesh(new THREE.TorusGeometry(GR * .8, .2, 8, 24, .8), new THREE.MeshBasicMaterial({ color: "#fff", transparent: true, opacity: .9 })); shine.position.set(0, CY, 0); shine.renderOrder = 7; const shineG = new THREE.Group(); shineG.position.y = CY; shine.position.set(0, 0, GR * .62); shine.rotation.z = 2.1; shineG.add(shine); Mx.add(shineG);
   cyl(3.1, 3.6, .8, "#f2b632", Mx, 0, 7.9, 0, 36); cyl(1.6, 2.3, .8, "#d8432a", Mx, 0, CY + GR - .1, 0, 32); mesh(new THREE.SphereGeometry(.75, 20, 14), m("#f2b632"), Mx, 0, CY + GR + .85, 0);
+  return { root: Mx, crank, shineG, CY, GR };
+}
+
+// 扭蛋機本體、掉出來的那顆與紙籤：首頁與抽籤頁（components/draw/engine.js）共用。r 是扭蛋半徑
+export function gachaMachine(K, g, x, z) {
+  const { mesh } = K;
+  const { root: Mx, crank, shineG, CY, GR } = gachaBody(K, g, x, z);
+  const r = 1.06;
   const half = (R0, from, seg = 12) => new THREE.SphereGeometry(R0, seg * 3, seg, 0, 6.2832, from, Math.PI / 2), hemi = half(r, 0), low = half(r, Math.PI / 2);
   const cols = ["#e2583a", "#f2b632", "#4a86c9", "#57ad7b", "#f09ab4"];
   // 裝在罩子裡的扭蛋：上下兩半各一組，顏色給 IT。掉出來的那顆會靠近鏡頭，面數不減
@@ -330,64 +360,43 @@ export function gachaIsland(K, g) {
   };
 }
 
-/**
- * 開場右下角那塊地：構圖、軌道、骰子用 codex 在 Blender 排的 glb（scripts/home-art/plinth.py），
- * 地面、城堡、火車、山洞換成浮島原本的積木：浮島草地與土層、城堡戰的城堡、鋪軌島的火車與山洞。
- * 火車沿 TrackPath 慢慢從山洞開出來；play(name) 是點到的效果：骰子擲一次、火車加速。
- */
-export function plinth(gltf, K, castle, reduced) {
-  const { m, base } = K, root = new THREE.Group();
+/** 開場保留 Blender 的鏡頭與骰子，山谷和鐵軌依草地格線建構。 */
+export function plinth(gltf, K, keep, reduced) {
+  const { m } = K, root = new THREE.Group();
   const pick = (name) => gltf.getObjectByName(name);
   // codex 構圖用的鏡頭：開場就從這裡看（three 的相機朝自己的 -z 看）
   const eye = pick("HeroCamera");
   eye?.updateMatrixWorld(true);
   const view = eye && { at: eye.getWorldPosition(new V3()), dir: eye.getWorldDirection(new V3()) };
-  const path = pick("TrackPath"), spot = pick("Castle").position.clone();
-  for (const name of ["HeroCamera", "TrackPath", "Plinth", "Inlay", "Castle", "Flag", "Train0", "Train1", "Train2"]) pick(name)?.removeFromParent();
-  gltf.traverse((o) => { if (o.isMesh) { o.material = m("#" + o.material.color.getHexString()); o.castShadow = o.receiveShadow = true; } });
-  root.add(gltf);
-
-  // 軌道中線，起點在山洞裡
-  path.updateMatrixWorld(true);
-  const pos = path.geometry.attributes.position, pts = [];
-  for (let i = 0; i < pos.count; i++) pts.push(new V3().fromBufferAttribute(pos, i).applyMatrix4(path.matrix));
-  const curve = new THREE.CatmullRomCurve3(pts), length = curve.getLength(), S = 5.6;
-  // 樹石離軌道太近就不放，換軌道形狀時才不會長在鐵軌上
-  const clear = (x, z, r) => pts.every((p) => Math.hypot(p.x - x, p.z - z) > r);
-  base(root, 64, 44, "#a66a4a", "#c58a5f", "#74452f", "#5fb088", "#80cba7");
-  // 草地跟鋪軌島一樣淡淡的棋盤格，再點綴池塘、樹叢、石頭
-  const tiles = [];
-  for (let x = -30; x < 30; x += 4) for (let z = -20; z < 20; z += 4) if (((x + z) / 4) % 2) tiles.push(new THREE.BoxGeometry(4, .04, 4).translate(x + 2, .02, z + 2));
-  K.mesh(K.mergeGeos(tiles), m("#76c29e", { top: "#74c29d" }), root).castShadow = false;
-  K.mesh(new THREE.CylinderGeometry(1, 1, .06, 32).scale(4.4, 1, 3), m("#ece5d3"), root, -23.5, .04, 16);
-  K.mesh(new THREE.CylinderGeometry(1, 1, .08, 32).scale(3.7, 1, 2.4), m("#7fc4e8", { top: "#9fd6f2" }), root, -23.5, .06, 16);
-  for (const [x, z, k] of [[20, -17, 2.4], [24.5, -12, 1.9], [27.5, -18.5, 2.1], [-12, -18.5, 2.2], [-8.5, -19.5, 1.6], [6, -18.5, 1.8], [28, 7, 2]]) if (clear(x, z, 3 + k)) K.pine(root, x, z, k);
-  for (const [x, z, k] of [[-17, -12, 2], [-4, -18, 1.5], [12, -16, 1.8], [-14.5, 18, 1.5], [17, 13, 1.7]]) if (clear(x, z, 3 + k)) K.round(root, x, z, k);
-  for (const [x, z, k] of [[14, 6, 1.6], [-17, 19, 1.2], [9, 19, 1.1], [-3, -10, 1]]) if (clear(x, z, 3 + k)) K.rock(root, x, z, k);
-  const keep = castle.clone(); keep.position.copy(spot).add(new V3(1.5, 0, -3)); keep.rotation.set(0, -.5, 0); keep.scale.multiplyScalar(1.2); root.add(keep);
-
-  const P = new V3(), T = new V3(), FWD = new V3(1, 0, 0);
-  curve.getPointAt(0.035, P); curve.getTangentAt(0.035, T);
-  const hole = tunnel(K, root); hole.scale.setScalar(S); hole.position.set(P.x, 0, P.z); hole.rotation.y = -Math.atan2(T.z, T.x);
-  const cars = toyTrain(K, root), gap = 1.02 * S, wheel = 0.14 * S; // 輪子底在車身原點上方 0.14 格
+  // 多留一些前景給溪流前的小丘與加厚的島底。
+  view.at.addScaledVector(view.dir, -14);
+  view.at.x += 2.5;
+  view.at.y -= 4.5;
+  const die = pick("Die");
+  die.traverse((o) => { if (o.isMesh) { o.material = m("#" + o.material.color.getHexString()); o.castShadow = o.receiveShadow = true; } });
+  const S = 5.6;
+  root.add(keep, die);
+  const hole = tunnel(K, root, true);
+  hole.scale.setScalar(S);
+  const machine = gachaBody(K, root, 0, 0);
+  const { track, waterfall } = valley(K, root, keep, hole, die, machine, S);
+  const cars = toyTrain(K, root), gap = 1.02 * S;
   cars.forEach((car) => { car.scale.setScalar(S); car.traverse((o) => { if (o.isMesh) o.castShadow = true; }); });
-  const die = pick("Die"), dieRest = die.quaternion.clone(), dieY = die.position.y;
-  let head = 0.42, boost = 0, roll = null;
+  const dieRest = die.quaternion.clone(), dieY = die.position.y;
+  let head = track.start, boost = 0, roll = null;
   const placeCars = () => cars.forEach((car, i) => {
-    const u = head - (i * gap) / length, inside = u > 0.002 && u < 0.998;
-    car.visible = inside;
-    if (!inside) return;
-    curve.getPointAt(u, P); curve.getTangentAt(u, T); T.y = 0;
-    car.position.copy(P).setY(P.y - wheel); car.quaternion.setFromUnitVectors(FWD, T.normalize());
+    const distance = head - i * gap;
+    car.visible = distance >= 0 && distance <= track.length;
+    if (car.visible) track.place(car, distance);
   });
   placeCars();
   // 不會動的零件依材質合併，跟浮島一樣
-  K.bake(root, [...cars, die]);
+  K.bake(root, [...cars, die, waterfall.glints, keep]); // 城堡自己合併過了
   return {
     root,
     view,
     // 玩具群的中心：直式螢幕放不下整個構圖，鏡頭改對準這裡
-    focus: spot.clone().lerp(cars[0].position, 0.5),
+    focus: keep.position.clone().lerp(cars[0].position, 0.5),
     meshes: { die, train: cars },
     play(name) {
       if (name === "train") boost = 1;
@@ -398,9 +407,10 @@ export function plinth(gltf, K, castle, reduced) {
     },
     tick(t, dt) {
       if (reduced) return;
+      waterfall.flow(t);
       boost = Math.max(0, boost - dt * 0.35);
-      head += (dt * (2.2 + 9 * boost)) / length;
-      if (head - (cars.length * gap) / length > 1) head = 0; // 整列開出地圖右緣，再從山洞出來
+      head += dt * (2.2 + 9 * boost);
+      if (head > track.length + cars.length * gap) head = 0; // 整列開出地圖右緣，再從山洞出來
       placeCars();
       if (roll) {
         roll.t = Math.min(1, roll.t + dt / 0.9);
