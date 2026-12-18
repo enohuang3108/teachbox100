@@ -360,6 +360,7 @@ export function gachaIsland(K, g) {
   };
 }
 
+const DIE_Q = new THREE.Quaternion(), DIE_E = new THREE.Euler(), DIE_ROCK = new THREE.Quaternion(), DIE_AX = v(1, 0, 0);
 /** 開場保留 Blender 的鏡頭與骰子，山谷和鐵軌依草地格線建構。 */
 export function plinth(gltf, K, keep, reduced) {
   const { m } = K, root = new THREE.Group();
@@ -382,7 +383,7 @@ export function plinth(gltf, K, keep, reduced) {
   const { track, waterfall } = valley(K, root, keep, hole, die, machine, S);
   const cars = toyTrain(K, root), gap = 1.02 * S;
   cars.forEach((car) => { car.scale.setScalar(S); car.traverse((o) => { if (o.isMesh) o.castShadow = true; }); });
-  const dieRest = die.quaternion.clone(), dieY = die.position.y;
+  const dieY = die.position.y;
   let head = track.start, boost = 0, roll = null;
   const placeCars = () => cars.forEach((car, i) => {
     const distance = head - i * gap;
@@ -401,8 +402,9 @@ export function plinth(gltf, K, keep, reduced) {
     play(name) {
       if (name === "train") boost = 1;
       if (name === "die" && !roll) {
-        const spin = new THREE.Quaternion().setFromEuler(new THREE.Euler(...[0, 1, 2].map(() => (Math.floor(rnd() * 4) + 2) * Math.PI / 2)));
-        roll = { t: 0, from: die.quaternion.clone(), to: dieRest.clone().premultiply(spin) };
+        // 往前翻 2–4 個四分之一圈，再隨機側翻、轉向；都是整數圈，落地一定正面朝上
+        const quarter = (lo, n) => (lo + Math.floor(rnd() * n)) * Math.PI / 2;
+        roll = { t: 0, from: die.quaternion.clone(), turns: [quarter(2, 3), quarter(0, 4), quarter(0, 2)], rock: rnd() < .5 ? -1 : 1 };
       }
     },
     tick(t, dt) {
@@ -413,11 +415,20 @@ export function plinth(gltf, K, keep, reduced) {
       if (head > track.length + cars.length * gap) head = 0; // 整列開出地圖右緣，再從山洞出來
       placeCars();
       if (roll) {
-        roll.t = Math.min(1, roll.t + dt / 0.9);
-        const k = roll.t, e = 1 - (1 - k) ** 3;
-        die.quaternion.slerpQuaternions(roll.from, roll.to, e);
-        die.position.y = dieY + Math.sin(Math.PI * Math.min(1, k * 1.25)) * 3.2;
-        if (k >= 1) { die.position.y = dieY; roll = null; }
+        // 拋起翻滾 0.4 秒（拋物線、轉速越來越慢），落地再小彈一下、晃回正
+        const AIR = .4, HOP = .18, t = (roll.t += dt), [x, y, z] = roll.turns;
+        const spin = (e) => DIE_Q.setFromEuler(DIE_E.set(x * e, y * e, z * e)).multiply(roll.from);
+        if (t < AIR) {
+          const u = t / AIR;
+          die.position.y = dieY + 12 * u * (1 - u); // 頂點高 3
+          die.quaternion.copy(spin(1 - (1 - u) ** 2));
+        } else if (t < AIR + HOP) {
+          const u = (t - AIR) / HOP;
+          die.position.y = dieY + 2 * u * (1 - u);
+          die.quaternion.copy(spin(1)).premultiply(DIE_ROCK.setFromAxisAngle(DIE_AX, roll.rock * .2 * Math.sin(Math.PI * u) * (1 - u)));
+        } else {
+          die.position.y = dieY; die.quaternion.copy(spin(1)); roll = null;
+        }
       }
     },
   };
