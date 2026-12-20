@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 // GamePageTemplate 的共用合約：介紹頁 → 設定 Dialog → 出題，頂列才出現設定類按鈕
 const pages = [
@@ -28,8 +28,19 @@ for (const path of pages) {
   });
 }
 
+/** 終極密碼：用鍵盤選洞（不經滑鼠點擊的拉近），石頭浮上去後按「放進」 */
+async function placeStone(page: Page, n: number) {
+  await page.getByRole("group", { name: "石台上的洞" }).getByRole("button", { name: `${n} 號洞`, exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: `放進 ${n} 號洞`, exact: true }).click();
+}
+
 test("/ultimate-password 先選題庫與難度，再答題縮小範圍並顯示答案", async ({ page }) => {
-  await page.addInitScript(() => { Math.random = () => 0.11; });
+  await page.addInitScript(() => {
+    Math.random = () => 0.11;
+    // 語音播放由 question-reading.spec.ts 驗證，這裡只走先答題再解鎖的流程。
+    localStorage.setItem("question-speech", JSON.stringify({ state: { reading: false }, version: 0 }));
+  });
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
@@ -40,29 +51,30 @@ test("/ultimate-password 先選題庫與難度，再答題縮小範圍並顯示�
   await dialog.getByRole("button", { name: "遊戲設定", exact: true }).click();
   await expect(dialog.getByText("題目要多難？")).toBeVisible();
   await dialog.getByRole("button", { name: "開始遊戲" }).click();
-  await expect(page.getByRole("heading", { name: "質數 13 大於 10 且小於 20。" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "全班題目" }).getByRole("heading", { name: "質數 13 大於 10 且小於 20。" })).toBeVisible();
   await expect(page.getByText("目前密碼範圍：1 到 100")).toBeVisible();
   await page.getByRole("button", { name: "是", exact: true }).click();
   await expect(page.getByRole("status", { name: "答對了！正確答案：是" })).toBeVisible();
   await expect(page.getByText("正確答案：是")).toBeVisible();
   await expect(page.getByText("答對了，來猜密碼！")).toBeVisible();
-  await page.getByRole("button", { name: "確認密碼" }).click();
+  // 不替學生預選洞：答對後還沒有「放進」鈕
+  await expect(page.getByRole("button", { name: /^放進/ })).toHaveCount(0);
+  await placeStone(page, 50);
   await expect(page.getByRole("status", { name: "沒猜中，密碼在 1 到 49 之間" })).toBeVisible();
   await expect(page.getByText("目前密碼範圍：1 到 49")).toBeVisible();
   await expect(page.getByText("正確答案：是")).toHaveCount(0);
   await page.getByRole("button", { name: "是", exact: true }).click();
-  const slider = page.getByRole("slider", { name: "選擇數字" });
-  await expect(slider).toHaveAttribute("aria-valuemin", "1");
-  await expect(slider).toHaveAttribute("aria-valuemax", "100");
-  await expect(slider).toHaveAttribute("aria-valuenow", "50");
-  await page.getByRole("button", { name: "確認密碼" }).click();
-  await expect(page.getByText("目前密碼範圍：1 到 49")).toBeVisible();
-  await page.getByRole("button", { name: "3", exact: true }).click();
-  await slider.press("Home");
-  for (let i = 0; i < 11; i++) await slider.press("ArrowRight");
-  await expect(slider).toHaveAttribute("aria-valuenow", "12");
-  await page.getByRole("button", { name: "確認密碼" }).click();
-  await expect(page.getByLabel("數字答案 12")).toBeVisible();
+  // 範圍外的洞照樣能放；猜錯的石頭留在 50 號洞，那洞不能再放
+  const holes = page.getByRole("group", { name: "石台上的洞" });
+  await expect(holes.getByRole("button", { name: "51 號洞" })).toBeEnabled();
+  await expect(holes.getByRole("button", { name: "50 號洞，已經放了石頭" })).toBeDisabled();
+  // 鍵盤只停在選到的洞，方向鍵換洞，Home 跳到最小的洞
+  await holes.getByRole("button", { name: "25 號洞" }).focus();
+  await page.keyboard.press("Home");
+  for (let i = 0; i < 11; i++) await page.keyboard.press("ArrowRight");
+  await expect(holes.getByRole("button", { name: "12 號洞" })).toHaveAttribute("aria-pressed", "true");
+  await expect(holes.getByRole("button", { name: "12 號洞" })).toBeFocused();
+  await page.getByRole("button", { name: "放進 12 號洞", exact: true }).click();
   await expect(page.getByText("破解成功！", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "質數 13 大於 10 且小於 20。" })).toHaveCount(0);
   await page.getByRole("button", { name: "再玩一局" }).click();
@@ -83,7 +95,7 @@ test("/ultimate-password 重新整理後接著玩，密碼與範圍都還在", a
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲" }).click();
   await page.getByRole("button", { name: "是", exact: true }).click();
-  await page.getByRole("button", { name: "確認密碼" }).click();
+  await placeStone(page, 50);
   await expect(page.getByText("目前密碼範圍：1 到 49")).toBeVisible();
 
   await page.reload();
@@ -92,9 +104,10 @@ test("/ultimate-password 重新整理後接著玩，密碼與範圍都還在", a
   await page.getByRole("button", { name: "是", exact: true }).click();
   await expect(page.getByText("答對了，來猜密碼！")).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("button", { name: "確認密碼" })).toBeVisible();
+  await expect(page.getByText("點一個洞，石頭會浮在上面")).toBeVisible();
 
-  await page.getByRole("button", { name: "重新出題" }).click();
+  await page.getByRole("button", { name: "重新開始", exact: true }).click();
+  await page.getByRole("dialog", { name: "要重新開始嗎？" }).getByRole("button", { name: "重新開始", exact: true }).click();
   await expect(page.getByText("目前密碼範圍：1 到 100")).toBeVisible();
 });
 
@@ -106,7 +119,7 @@ test("/ultimate-password 關閉分頁後清空局面，保留老師設定", asyn
   await setup.getByRole("radio", { name: "普通以下" }).click();
   await setup.getByRole("button", { name: "開始遊戲" }).click();
   await page.getByRole("button", { name: "12", exact: true }).click();
-  await page.getByRole("button", { name: "確認密碼" }).click();
+  await placeStone(page, 50);
   await expect(page.getByText("目前密碼範圍：1 到 49")).toBeVisible();
   await page.close();
 

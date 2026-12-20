@@ -2,7 +2,7 @@ import { questionFrom, questionRow } from "@/lib/questions/share";
 import type { Difficulty, Question } from "@/lib/questions/types";
 import { DIFFICULTIES } from "@/lib/questions/types";
 import { clean, defineCodec, fail, RS, US } from "@/lib/share/codec";
-import { DEFAULT_BOUNDS, rangeError, TIME_LIMITS, type TimeLimit } from "./game";
+import { DEFAULT_BOUNDS, gridBounds, TIME_LIMITS, type TimeLimit } from "./game";
 
 /** bank 為 null 代表用內建題庫，連結就不用塞整份題目 */
 export interface UltimatePasswordSetup {
@@ -31,9 +31,11 @@ export const ultimatePasswordShare = defineCodec<UltimatePasswordSetup>(
     const h = head.split(US);
     if (h[0] !== VERSION) fail();
     const cap = DIFFICULTIES.find((d) => d[0] === h[1]) ?? fail();
-    const low = h[4] === undefined ? DEFAULT_BOUNDS.low : Number(h[4]);
-    const high = h[5] === undefined ? DEFAULT_BOUNDS.high : Number(h[5]);
-    if (rangeError({ low, high })) fail();
+    // 以前範圍可以自填：收到就換成最接近的正方形大小
+    const { low, high } = gridBounds({
+      low: h[4] === undefined ? DEFAULT_BOUNDS.low : Number(h[4]),
+      high: h[5] === undefined ? DEFAULT_BOUNDS.high : Number(h[5]),
+    }) ?? fail();
     const minutes = h[6] === undefined ? 0 : (TIME_LIMITS.find((m) => String(m) === h[6]) ?? fail());
     if (h[7] !== undefined && h[7] !== "1") fail();
     return {
