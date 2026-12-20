@@ -8,7 +8,7 @@ const V3 = THREE.Vector3, v = (x, y, z) => new V3(x, y, z);
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const mix = (a, b, k) => a + (b - a) * k;
 export const smooth = (k) => ((k = clamp(k)), k * k * (3 - 2 * k));
-const outBack = (k) => { k = clamp(k); return 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; };
+export const outBack = (k) => { k = clamp(k); return 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; };
 const bounce = (k) => { k = clamp(k); const a = 7.5625, d = 2.75; return k < 1/d ? a*k*k : k < 2/d ? a*(k -= 1.5/d)*k + .75 : k < 2.5/d ? a*(k -= 2.25/d)*k + .9375 : a*(k -= 2.625/d)*k + .984375; };
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("圖片載入失敗：" + src)); i.src = src; });
@@ -26,9 +26,11 @@ const FONT = '"TeachBox Home","Chiron GoRound TC Variable",sans-serif';
 const DARK = { "#3b4560": "#2c3449", "#22203a": "#17152b", "#7b332f": "#5e2623" };
 
 // low：首頁的島看得遠，圓的東西少切幾面；遊戲與抽籤頁維持高面數
-export function kit(C, { low = false } = {}) {
+// palette：把模型寫的顏色換成另一個（首頁的 look.js）
+export function kit(C, { low = false, palette = {} } = {}) {
   const { mesh, mat, slab, mergeGeos } = C;
-  const cache = new Map(), m = (c, o) => { const k = c + JSON.stringify(o || ""); if (!cache.has(k)) cache.set(k, mat(c, { right: DARK[c], ...o })); return cache.get(k); };
+  const tone = (c) => palette[c] ?? c;
+  const cache = new Map(), m = (c, o) => { const k = c + JSON.stringify(o || ""); if (!cache.has(k)) { const { top, right = palette[`${c} right`] ?? DARK[c], checker, ...rest } = o ?? {}; cache.set(k, mat(tone(c), { ...rest, top: tone(top), right: tone(right), checker: checker && { ...checker, color: tone(checker.color) } })); } return cache.get(k); };
   const box = (w, h, d, c, p, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), m(c), p, x, y, z);
   const rbox = (w, h, d, r, c, p, x, y, z) => mesh(new RoundedBoxGeometry(w, h, d, low ? 2 : 4, r), m(c), p, x, y, z);
   const cyl = (a, b, h, c, p, x, y, z, seg = 20) => mesh(new THREE.CylinderGeometry(a, b, h, seg), m(c), p, x, y, z);
@@ -44,6 +46,12 @@ export function kit(C, { low = false } = {}) {
       mesh(slab(a, b, .4, .9), m(grass, { top }), g, x * w, y - .4, z * d);
       mesh(slab(a - .2, b - .2, 2, .8), m(soil), g, x * w, y - 2.4, z * d);
     }
+  };
+  // 站區的矮台：一層草皮、一圈該站的顏色，坐在整塊地景上（底在 -1.4）
+  const plateau = (g, w, d, soil, band, grass = "#5fae8c", top = "#7cc6a3") => {
+    mesh(slab(w, d, .7, 2.6), m(grass, { top }), g, 0, -.7, 0);
+    mesh(slab(w - .4, d - .4, .4, 2.4), m(band), g, 0, -1.1, 0);
+    mesh(slab(w - .4, d - .4, .3, 2.4), m(soil), g, 0, -1.4, 0);
   };
   const round = (g, x, z, s, y = 0) => { cyl(.14 * s, .2 * s, 1.1 * s, "#9b6fc4", g, x, y + .5 * s, z, 8); mesh(new THREE.SphereGeometry(.9 * s, low ? 14 : 20, low ? 10 : 14), m("#8e9ee0", { top: "#b2bff2" }), g, x, y + 1.6 * s, z); };
   const pine = (g, x, z, s, y = 0) => {
@@ -70,21 +78,13 @@ export function kit(C, { low = false } = {}) {
       for (const o of list) { if (o.children.length) { o.geometry = new THREE.BufferGeometry(); } else o.removeFromParent(); }
     }
   };
-  return { low, bake, m, box, rbox, cyl, base, round, pine, rock, mesh, slab, mergeGeos, C };
+  return { low, bake, tone, m, box, rbox, cyl, base, plateau, round, pine, rock, mesh, slab, mergeGeos, C };
 }
 
-// 紅藍兩座城堡放在同一座島上：中間一條河、一座橋
-export function castleIsland(K, g) {
-  const { mesh, slab, m, box } = K;
-  mesh(slab(8.4, 18.6, 3.2, .8), m("#8f86a8"), g, 0, -4.4, 0);
-  mesh(slab(7, 15.6, 2.6, .8), m("#6d6488"), g, 0, -7, 0);
-  const water = m("#7fc4e8", { top: "#9fd6f2", right: "#66b4de", noShade: true });
-  mesh(slab(4.4, 18.9, .5, .3), water, g, 0, -1.2, 0);
-  const falls = [];
-  for (const s of [1, -1]) { mesh(new RoundedBoxGeometry(3.4, 9, .5, 3, .24), water, g, 0, -5.1, s * 9.5); for (let i = 0; i < 5; i++) { const o = mesh(new RoundedBoxGeometry(.22, 1.5, .12, 2, .05), m("#e6f6ff", { noShade: true }), g, -1.2 + i * .6, 0, s * 9.8); o.castShadow = false; falls.push([o, rnd()]); } }
-  for (let i = 0; i < 9; i++) { const u = i / 8 * 2 - 1; const o = box(.78, .18, 2.6, "#b98255", g, u * 3.1, .12 + (1 - u * u) * .8, 1.2); o.rotation.z = -u * .42; for (const z of [-.05, 2.45]) box(.16, .9, .16, "#8d5d3b", g, u * 3.1, .6 + (1 - u * u) * .8, z); }
-  K.bake(g, [...falls.map(([o]) => o), ...K.C.teams.flatMap((t) => [t.castle.root, t.cannon.g])]);
-  return { tick: (t) => falls.forEach(([o, k], i) => { const u = (t * .55 + k + i * .13) % 1; o.position.y = -1.2 - u * 7.4; o.scale.y = Math.sin(u * Math.PI) + .05; }) };
+// 城堡站：城堡與砲台是城堡戰的，這裡只把砲彈堆等零件併起來。高台與佈景在 world.js
+export function castleYard(K, g) {
+  K.bake(g, K.C.teams.flatMap((t) => [t.castle.root, t.cannon.g]));
+  return { tick() {} };
 }
 
 /** 鋪軌島的山洞：三層紫色小山、雪頂、兩端拱門。軌道沿 x 穿過原點，單位是鋪軌島的一格 */
@@ -133,62 +133,9 @@ export function toyTrain(K, parent) {
   car((o) => { box(.82, .14, .56, "#3b4560", o, 0, .42, 0); box(.76, .28, .54, "#f2c14e", o, 0, .63, 0); for (let i = 0; i < 5; i++) box(.22, .2, .22, "#c9bfe4", o, -.2 + rnd() * .4, .84, -.12 + rnd() * .24).rotation.y = rnd() * 3; })];
 }
 
-export function railIsland(K, g) {
-  const { m, box, cyl, base, mesh, mergeGeos, C } = K, S = 2.5, W = 13, H = 9;
-  base(g, 35, 25, "#a66a4a", "#c58a5f", "#74452f", "#5fb088", "#80cba7");
-  const G = new THREE.Group(); G.scale.setScalar(S); g.add(G);
-  const at = ([x, y]) => v(x - (W - 1) / 2, 0, y - (H - 1) / 2);
-  const dark = []; for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if ((x + y) % 2) dark.push(new THREE.BoxGeometry(1, .02, 1).translate(...at([x, y]).toArray()));
-  mesh(mergeGeos(dark), m("#76c29e", { top: "#74c29d" }), G).castShadow = false;
-  // 一圈軌道：站前出發，繞過石頭、鑽過山洞再回來
-  const way = [[2, 7], [11, 7], [11, 4], [8, 4], [8, 1], [1, 1], [1, 7], [2, 7]], path = [];
-  for (let i = 0; i < way.length - 1; i++) { let [x, y] = way[i]; const [a, b] = way[i + 1]; while (x !== a || y !== b) { path.push([x, y]); x += Math.sign(a - x); y += Math.sign(b - y); } }
-  const N = path.length, cell = (i) => at(path[((i % N) + N) % N]);
-  const along = (t) => { const i = Math.round(t), u = t - i + .5, c = cell(i), a = c.clone().add(cell(i - 1)).multiplyScalar(.5), b = c.clone().add(cell(i + 1)).multiplyScalar(.5);
-    return { p: a.clone().multiplyScalar((1 - u) ** 2).addScaledVector(c, 2 * u * (1 - u)).addScaledVector(b, u * u), h: c.clone().sub(a).multiplyScalar(1 - u).add(b.clone().sub(c).multiplyScalar(u)).normalize() }; };
-  const rails = path.map((_, i) => {
-    const r = new THREE.Group(); G.add(r); const c = cell(i); r.position.copy(c);
-    const piece = (u, w, h, d, side, y) => { const { p, h: q } = along(i + u - .5); return new THREE.BoxGeometry(w, h, d).rotateY(-Math.atan2(q.z, q.x)).translate(p.x - q.z * side - c.x, y, p.z + q.x * side - c.z); };
-    mesh(mergeGeos([.17, .5, .83].map((u) => piece(u, .15, .07, .74, 0, .05))), m("#a8744c"), r);
-    mesh(mergeGeos([-.22, .22].flatMap((s) => Array.from({ length: 7 }, (_, k) => piece((k + .5) / 7, .18, .08, .08, s, .12)))), m("#3b4560"), r);
-    return r;
-  });
-  const tun = tunnel(K, G); tun.position.set(at([4, 0]).x, 0, at([0, 1]).z);
-  // 車站
-  const st = new THREE.Group(); st.position.copy(at([4, 6])); st.position.z -= .02; G.add(st);
-  box(2.6, .2, .8, "#cdc6dd", st, 0, .1, 0); box(1.7, .8, .6, "#f5dcb0", st, 0, .6, -.06);
-  for (const s of [-1, 1]) box(2, .1, .52, "#3f6fc4", st, 0, 1.16, s * .2 - .06).rotation.x = s * .5;
-  box(.28, .46, .04, "#4a3028", st, -.4, .43, .26); for (const x of [.1, .52]) box(.28, .24, .04, "#7fc4e8", st, x, .66, .26);
-  box(.06, 1.4, .06, "#3b4560", st, 1.1, .9, .2); const flag = box(.46, .28, .04, "#f2c14e", st, 1.34, 1.44, .2);
-  // 佈景
-  for (const [x, y, s] of [[0, 0, .42], [7, 0, .5], [9, 0, .42], [10, 1, .55], [12, 0, .5], [11, 2, .42], [12, 3, .4], [3, 3, .42], [5, 3, .5], [0, 8, .42], [12, 8, .5], [10, 8, .38], [9, 5, .42], [6, 5, .36], [0, 4, .4], [12, 6, .42]]) K.pine(G, at([x, y]).x + rnd() * .2 - .1, at([x, y]).z + rnd() * .2 - .1, s);
-  for (const [x, y, s] of [[4, 4, .42], [10, 3, .5], [9.5, 2.3, .4], [7, 3, .36], [2.6, 5, .4], [9, 6, .34], [6, 8, .36]]) K.rock(G, at([x, y]).x, at([x, y]).z, s);
-  mesh(new THREE.CylinderGeometry(1, 1, .03, 28).scale(1.5, 1, .9), m("#ece5d3"), G, at([6.2, 0]).x - .6, .02, at([0, 4.6]).z); mesh(new THREE.CylinderGeometry(.86, .86, .04, 28).scale(1.5, 1, .88), m("#7fc4e8", { top: "#9fd6f2" }), G, at([6.2, 0]).x - .6, .03, at([0, 4.6]).z);
-  // 擋在路線上的樹石，鋪到就清掉
-  const blocks = [10, 13, 16, 18, 28].map((i, k) => { const c = cell(i), o = k % 2 ? K.rock(G, c.x, c.z, .42) : K.pine(G, c.x, c.z, .42); return { i, o, s: o.scale.clone(), gone: false, k: 1 }; });
-  const train = toyTrain(K, G);
-  K.bake(g, [...rails, ...blocks.map((b) => b.o), ...train, flag]);
-  const HOME = 4.2; let run = null, extra = 0, acc = 0, shown = 7;
-  const cruise = (u) => { const a = .18, b = .3, pk = 1 / (1 - a / 2 - b / 2); return u < a ? pk * u * u / (2 * a) : u < 1 - b ? pk * (u - a / 2) : 1 - pk * (1 - Math.min(1, u)) ** 2 / (2 * b); };
-  return {
-    play: () => { if (!run) run = { t: 0 }; },
-    tick: (t, dt, p) => {
-      let head = HOME;
-      if (run) { run.t += dt; const u = run.t / 8; head = HOME + N * cruise(Math.min(1, u)); extra = Math.max(extra, head + 3.5); if (u > 1.12) run = null; }
-      else extra = Math.max(0, extra - dt * 26);
-      const want = Math.max(7 + p * (N - 7), Math.min(N, extra)); shown += (want - shown) * (1 - Math.exp(-dt * 14));
-      rails.forEach((r, i) => { const k = clamp(shown - i + .02); r.visible = k > .02; r.position.y = (1 - outBack(k)) * 1.6; r.scale.setScalar(.4 + .6 * k); });
-      for (const b of blocks) { const gone = shown > b.i - .4; if (gone && !b.gone) { const w = b.o.getWorldPosition(v(0, 0, 0)); for (let i = 0; i < 7; i++) C.puff(w.x, w.y + 1, w.z, { size: .3 + rnd() * .3, life: .6, vy: 2, jitter: 7, color: i % 2 ? "#fff6e0" : "#dcd5ee" }); } b.gone = gone; b.k += ((gone ? 0 : 1) - b.k) * (1 - Math.exp(-dt * 12)); b.o.visible = b.k > .02; b.o.scale.copy(b.s).multiplyScalar(b.k); }
-      train.forEach((o, i) => { const { p: q, h } = along(head - i * 1.02); o.position.copy(q); o.position.y = .05 + (run ? Math.abs(Math.sin(t * 18 + i * 2)) * .02 : 0); o.rotation.y = -Math.atan2(h.z, h.x); });
-      acc += dt; if (acc > (run ? .09 : .5)) { acc = 0; const w = train[0].localToWorld(v(.29, 1.3, 0)); C.puff(w.x, w.y, w.z, { size: run ? .6 : .34, life: run ? 1.3 : 1.6, vy: 2.2, jitter: .5, color: "#ffffff" }); }
-      flag.rotation.y = Math.sin(t * 3) * .3;
-    },
-  };
-}
-
 export async function monopolyIsland(K, g, rest) {
   const { m, box, cyl, base, mesh, slab } = K, n = 7, T = 3.5, half = (n - 1) / 2 * T;
-  base(g, 31, 31, "#c98a2e", "#e5ac4c", "#8f5c1c");
+  K.plateau(g, 28.5, 28.5, "#c98a2e", "#e5ac4c");
   mesh(slab(27, 27, .5, 1.6), m("#e9dfc8", { top: "#f6efdf" }), g, 0, 0, 0);
   mesh(slab(16.6, 16.6, .5, 1.2), m("#5fae8c", { top: "#86cfaa" }), g, 0, .3, 0);
   const cells = []; for (let i = 0; i < n - 1; i++) cells.push([half - i * T, half]); for (let i = 0; i < n - 1; i++) cells.push([-half, half - i * T]); for (let i = 0; i < n - 1; i++) cells.push([-half + i * T, -half]); for (let i = 0; i < n - 1; i++) cells.push([half, -half + i * T]);
@@ -277,7 +224,7 @@ export function gachaMachine(K, g, x, z) {
   const { root: Mx, crank, shineG, CY, GR } = gachaBody(K, g, x, z);
   const r = 1.06;
   const half = (R0, from, seg = 12) => new THREE.SphereGeometry(R0, seg * 3, seg, 0, 6.2832, from, Math.PI / 2), hemi = half(r, 0), low = half(r, Math.PI / 2);
-  const cols = ["#e2583a", "#f2b632", "#4a86c9", "#57ad7b", "#f09ab4"];
+  const cols = ["#e2583a", "#f2b632", "#4a86c9", "#57ad7b", "#f09ab4"].map(K.tone);
   // 裝在罩子裡的扭蛋：上下兩半各一組，顏色給 IT。掉出來的那顆會靠近鏡頭，面數不減
   const capsules = (N) => { const tint = K.C.mat("#ffffff", { top: "#ffffff", right: "#cfc9dc", tint: 1 }), seg = K.low ? 7 : 12, IT = K.C.inst(half(r, 0, seg), tint, N, Mx, true), IB = K.C.inst(half(r, Math.PI / 2, seg), tint, N, Mx, true); IT.frustumCulled = IB.frustumCulled = false; for (let i = 0; i < N; i++) IB.setColorAt(i, new THREE.Color("#fffaf0")); return { IT, IB }; };
   // 掉出來的那一顆
@@ -329,7 +276,7 @@ export function benchAt(K, g, x, z, turn) {
 
 export function gachaIsland(K, g) {
   const { m, base, mesh, slab } = K;
-  base(g, 27, 25, "#b4574e", "#d57f6f", "#7b332f");
+  K.plateau(g, 27, 25, "#b4574e", "#d57f6f");
   mesh(slab(17, 15, .3, 3), m("#ece5d3", { top: "#f8f1e0" }), g, 0, 0, 2.4);
   const M = gachaMachine(K, g, 0, -1.6), { CY, GR, r, cols } = M;
   const N = 30, pos = Array.from({ length: N }, (_, i) => v(rnd() * 5 - 2.5, CY - 3 + i * .2, rnd() * 5 - 2.5)); const inR = GR - r - .12;
@@ -362,7 +309,7 @@ export function gachaIsland(K, g) {
 
 const DIE_Q = new THREE.Quaternion(), DIE_E = new THREE.Euler(), DIE_ROCK = new THREE.Quaternion(), DIE_AX = v(1, 0, 0);
 /** 開場保留 Blender 的鏡頭與骰子，山谷和鐵軌依草地格線建構。 */
-export function plinth(gltf, K, keep, reduced) {
+export function plinth(gltf, K, keep, reduced, land) {
   const { m } = K, root = new THREE.Group();
   const pick = (name) => gltf.getObjectByName(name);
   // codex 構圖用的鏡頭：開場就從這裡看（three 的相機朝自己的 -z 看）
@@ -380,28 +327,19 @@ export function plinth(gltf, K, keep, reduced) {
   const hole = tunnel(K, root, true);
   hole.scale.setScalar(S);
   const machine = gachaBody(K, root, 0, 0);
-  const { track, waterfall } = valley(K, root, keep, hole, die, machine, S);
-  const cars = toyTrain(K, root), gap = 1.02 * S;
-  cars.forEach((car) => { car.scale.setScalar(S); car.traverse((o) => { if (o.isMesh) o.castShadow = true; }); });
+  const { waterfall } = valley(K, root, keep, hole, die, machine, land);
   const dieY = die.position.y;
-  let head = track.start, boost = 0, roll = null;
-  const placeCars = () => cars.forEach((car, i) => {
-    const distance = head - i * gap;
-    car.visible = distance >= 0 && distance <= track.length;
-    if (car.visible) track.place(car, distance);
-  });
-  placeCars();
+  let roll = null;
   // 不會動的零件依材質合併，跟浮島一樣
-  K.bake(root, [...cars, die, waterfall.glints, keep]); // 城堡自己合併過了
+  K.bake(root, [die, waterfall.glints, keep]); // 城堡自己合併過了
   return {
     root,
     view,
     // 玩具群的中心：直式螢幕放不下整個構圖，鏡頭改對準這裡
-    focus: keep.position.clone().lerp(cars[0].position, 0.5),
-    meshes: { die, train: cars },
-    play(name) {
-      if (name === "train") boost = 1;
-      if (name === "die" && !roll) {
+    focus: keep.position.clone().lerp(die.position, 0.5),
+    die,
+    play() {
+      if (!roll) {
         // 往前翻 2–4 個四分之一圈，再隨機側翻、轉向；都是整數圈，落地一定正面朝上
         const quarter = (lo, n) => (lo + Math.floor(rnd() * n)) * Math.PI / 2;
         roll = { t: 0, from: die.quaternion.clone(), turns: [quarter(2, 3), quarter(0, 4), quarter(0, 2)], rock: rnd() < .5 ? -1 : 1 };
@@ -410,10 +348,6 @@ export function plinth(gltf, K, keep, reduced) {
     tick(t, dt) {
       if (reduced) return;
       waterfall.flow(t);
-      boost = Math.max(0, boost - dt * 0.35);
-      head += dt * (2.2 + 9 * boost);
-      if (head > track.length + cars.length * gap) head = 0; // 整列開出地圖右緣，再從山洞出來
-      placeCars();
       if (roll) {
         // 拋起翻滾 0.4 秒（拋物線、轉速越來越慢），落地再小彈一下、晃回正
         const AIR = .4, HOP = .18, t = (roll.t += dt), [x, y, z] = roll.turns;

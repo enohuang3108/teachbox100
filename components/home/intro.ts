@@ -1,5 +1,8 @@
 // 開場方塊的開關與收尾。方塊本身在 islands/cube-intro.js（要 three，等用到才載）
 
+/** 第一次造訪要不要播開場方塊。2026-12-19 先關掉（至少要等 1.44 秒才能操作），程式都留著，改回 true 就會播 */
+export const CUBE_INTRO: boolean = false;
+
 export const INTRO_STYLE_ID = "cube-intro-on";
 /** 開場在播時藏起來、播完才淡入的字：標題、標語、右上角那排按鈕 */
 export const HIDDEN = '.home-hero > *, [data-home="chrome"]';

@@ -1,69 +1,21 @@
 import * as THREE from "three";
 
 // 地塊邊界落在整格，單格物件與直軌中線落在半格。
-const CELL = 5;
+export const CELL = 5;
 const RIVER = -2.5, BRIDGE = 2.5, TUNNEL = -5.5;
-const RAIL_TOP = .5;
 
-// 直軌與四分之一圓都從格邊中點進出。軌條、枕木和車輪共用同一條中線。
-function railway({ box }, root, scale) {
-  const straight = (x, z, endX, endZ) => new THREE.LineCurve(new THREE.Vector2(x, z), new THREE.Vector2(endX, endZ));
-  const bend = (x, z, from, to) => new THREE.ArcCurve(x, z, 1.5, from * Math.PI / 2, to * Math.PI / 2, to < from);
-  const pieces = [
-    straight(TUNNEL, -3, TUNNEL, 1),
-    bend(-4, 1, 2, 1),
-    straight(-4, BRIDGE, 0, BRIDGE),
-    bend(0, 1, 1, 0),
-    bend(3, 1, 2, 3),
-    straight(3, -.5, 7, -.5),
-  ];
-  const route = new THREE.CurvePath();
-  for (const piece of pieces) {
-    route.add(piece);
-    const ties = Math.round(piece.getLength() * 3);
-    for (let i = 0; i < ties; i++) {
-      const t = (i + .5) / ties, p = piece.getPoint(t), d = piece.getTangent(t);
-      box(.56, .22, 4.35, "#a8744c", root, p.x * CELL, .11, p.y * CELL).rotation.y = -Math.atan2(d.y, d.x);
-    }
-    const steps = piece.isLineCurve ? 1 : 18;
-    for (const side of [-1, 1]) {
-      const rail = (t) => {
-        const p = piece.getPoint(t).multiplyScalar(CELL), d = piece.getTangent(t);
-        return p.addScaledVector(new THREE.Vector2(-d.y, d.x), side * .3 * scale);
-      };
-      let a = rail(0);
-      for (let i = 1; i <= steps; i++) {
-        const b = rail(i / steps);
-        box(a.distanceTo(b) + .02, .28, .34, "#3b4560", root, (a.x + b.x) / 2, RAIL_TOP - .14, (a.y + b.y) / 2)
-          .rotation.y = -Math.atan2(b.y - a.y, b.x - a.x);
-        a = b;
-      }
-    }
-  }
-  const length = route.getLength() * CELL;
-  return {
-    length,
-    start: (route.getCurveLengths()[1] + 3) * CELL,
-    place(car, distance) {
-      const t = distance / length, p = route.getPoint(t), d = route.getTangent(t);
-      car.position.set(p.x * CELL, RAIL_TOP - .14 * scale, p.y * CELL);
-      car.rotation.y = -Math.atan2(d.y, d.x);
-    },
-  };
-}
-
-// 溪面和瀑布共用一個側剖面，沿島緣圓滑轉向，水幕貼著地基落下。
-function stream({ mesh, m, rbox }, root) {
-  const x = RIVER * CELL, edge = 5 * CELL, lip = edge + 1;
+// 溪面和瀑布共用一個側剖面，沿島緣圓滑轉向，水幕貼著地基落下。fall 是瀑布落到多深
+export function stream({ mesh, m, rbox }, root, { x = RIVER * CELL, north = -5 * CELL, south = 5 * CELL, fall = 10 } = {}) {
+  const lip = south + 1;
   const water = m("#7fc4e8", { top: "#9fd6f2", right: "#66b4de" });
   const section = new THREE.Shape();
-  section.moveTo(-edge, -1.25);
-  section.lineTo(edge - .2, -1.25);
+  section.moveTo(north, -1.25);
+  section.lineTo(south - .2, -1.25);
   section.quadraticCurveTo(lip, -1.25, lip, -2.45);
-  section.lineTo(lip, -10);
-  section.lineTo(edge, -10);
-  section.lineTo(edge, -1.8);
-  section.lineTo(-edge, -1.8);
+  section.lineTo(lip, -fall);
+  section.lineTo(south, -fall);
+  section.lineTo(south, -1.8);
+  section.lineTo(north, -1.8);
   section.closePath();
   const geo = new THREE.ExtrudeGeometry(section, { depth: CELL, bevelEnabled: false, curveSegments: 8 });
   mesh(geo.rotateY(-Math.PI / 2), water, root, x + CELL / 2, 0, 0);
@@ -79,7 +31,7 @@ function stream({ mesh, m, rbox }, root) {
   function flow(t) {
     for (const { line, offset } of lines) {
       const u = (t * .75 + offset) % 1;
-      line.position.y = -2.45 - u * 7.55;
+      line.position.y = -2.45 - u * (fall - 2.45);
       line.scale.y = Math.max(.001, Math.sin(u * Math.PI));
     }
   }
@@ -87,20 +39,32 @@ function stream({ mesh, m, rbox }, root) {
   return { glints, flow };
 }
 
-export function valley(K, root, keep, hole, die, machine, scale) {
-  const { mesh, slab, m, box, rbox, cyl, pine, rock } = K;
-  const grass = m("#5fb088", { top: "#80cba7", checker: { size: CELL, color: "#76c49f" } });
+/** 草地台地：x、z、w、d 是格數，bottom、top 是高度 */
+export function terraces({ mesh, slab, m }, root, scale = 1) {
+  // 格線照世界座標畫：整塊地景縮放時，格子大小要跟著算
+  const grass = m("#5fb088", { top: "#80cba7", checker: { size: CELL * scale, color: "#76c49f" } });
   const earth = m("#a66a4a");
-
-  // 同一片厚地基托住兩岸，溪水只佔一列，從橋下直通島的前緣。
-  mesh(slab(70, 50, 8.2, 3.5), earth, root, 0, -10, 0);
-  const waterfall = stream(K, root);
-  function terrace(x, z, w, d, bottom, top, radius) {
+  return (x, z, w, d, bottom, top, radius) => {
     const cx = (x + w / 2) * CELL, cz = (z + d / 2) * CELL;
     const layer = (y, h, material) => mesh(slab(w * CELL, d * CELL, h, radius), material, root, cx, y, cz);
     layer(bottom, top - bottom - .7, earth);
     layer(top - .7, .7, grass);
-  }
+  };
+}
+
+/** 軌道過溪的木橋，x、z 是橋心 */
+export function bridge({ box, rbox, cyl }, root, x, z) {
+  box(CELL, .56, 4.7, "#935d40", root, x, -.56, z);
+  for (let i = -2; i <= 2; i++) rbox(.96, .28, CELL, .07, "#c58a5f", root, x + i, -.14, z);
+  for (const dx of [-2, 2]) for (const dz of [-2.2, 2.2])
+    cyl(.26, .32, 1.8, "#935d40", root, x + dx, -.9, z + dz, 8);
+}
+
+/** 開場那一角：整塊梯田的最上層。scale 是整塊地景的縮放，fall 是瀑布落到下一層的深度 */
+export function valley(K, root, keep, hole, die, machine, { scale, fall }) {
+  const { mesh, m, pine, rock } = K;
+  const waterfall = stream(K, root, { fall });
+  const terrace = terraces(K, root, scale);
   terrace(-7, -5, 4, 10, -1.8, 0, 3.5);
   terrace(-2, -5, 9, 10, -1.8, 0, 3.5);
   terrace(-2, -4, 3, 3, 0, 3.2, 3);
@@ -136,11 +100,6 @@ export function valley(K, root, keep, hole, die, machine, scale) {
     [0, .35, 1.4, "#e2583a"], [-1.5, .4, -1, "#f2b632"], [1.5, .4, -1, "#4a86c9"],
   ]) mesh(capsule, m(color), machine.root, dx, machine.CY + dy, dz);
 
-  const x = RIVER * CELL, z = BRIDGE * CELL;
-  box(CELL, .56, 4.7, "#935d40", root, x, -.56, z);
-  for (let i = -2; i <= 2; i++) rbox(.96, .28, CELL, .07, "#c58a5f", root, x + i, -.14, z);
-  for (const dx of [-2, 2]) for (const dz of [-2.2, 2.2])
-    cyl(.26, .32, 1.8, "#935d40", root, x + dx, -.9, z + dz, 8);
-
-  return { track: railway(K, root, scale), waterfall };
+  bridge(K, root, RIVER * CELL, BRIDGE * CELL);
+  return { waterfall };
 }

@@ -1,8 +1,8 @@
 // 三色平塗的材質與幾何零件：城堡戰、首頁浮島、抽籤島共用。
 import * as THREE from "three";
 
-/** 同一組材質共用一個 sideRight（左右面的分界方向），所以一個場景建一組 */
-export function createToon() {
+/** 同一組材質共用一個 sideRight（左右面的分界方向），所以一個場景建一組。shade 是影子乘上去的顏色 */
+export function createToon({ shade = [0.64, 0.66, 0.82] } = {}) {
   // ---------- 材質：頂面／左面／右面三色（依這台相機看過去判斷）＋ 磚紋、裂痕、牆腳暗部、投影 ----------
   const VS = `
     #include <common>
@@ -25,7 +25,7 @@ export function createToon() {
         vTint = instanceColor;
       #endif
       #ifdef USE_COLOR
-        vTint = color;
+        vTint *= color;
       #endif
       gl_Position = projectionMatrix * viewMatrix * worldPosition;
       #include <shadowmap_vertex>
@@ -36,7 +36,7 @@ export function createToon() {
     #include <lights_pars_begin>
     #include <shadowmap_pars_fragment>
     #include <shadowmask_pars_fragment>
-    uniform vec3 uTop, uLeft, uRight, uSideRight; uniform float uBrick, uAO, uAOBase, uCrack, uShade, uTint;
+    uniform vec3 uTop, uLeft, uRight, uSideRight, uShadow; uniform float uBrick, uAO, uAOBase, uCrack, uShade, uTint;
     varying vec3 vNw; varying vec3 vNv; varying vec3 vW; varying vec3 vTint; varying vec3 vP; varying vec3 vRay;
     uniform vec3 uPane, uHole; uniform float uDepth;
     #ifdef CHECKER_TOP
@@ -100,12 +100,12 @@ export function createToon() {
         if (id < crack && ln < w && fract(c.y) > 0.12) col *= 0.55;
       }
       if (uAO > 0.5) col *= mix(0.78, 1.0, smoothstep(uAOBase, uAOBase + 1.0, vW.y));
-      if (uShade > 0.5) { float sh = getShadowMask(); col = mix(col * vec3(0.64, 0.66, 0.82), col, sh); }
+      if (uShade > 0.5) { float sh = getShadowMask(); col = mix(col * uShadow, col, sh); }
       gl_FragColor = vec4(uTint > 0.5 ? col * vTint : col * vTint.r, 1.0);
       #include <colorspace_fragment>
     }`;
   // 所有材質共用：鏡頭的水平右方向，每幀由 updateRig 更新
-  const sideRight = { value:new THREE.Vector3(1, 0, 0) };
+  const sideRight = { value:new THREE.Vector3(1, 0, 0) }, shadow = { value:new THREE.Vector3(...shade) };
   function mat(hex, o = {}){
     const base = new THREE.Color(hex);
     const top = o.top ? new THREE.Color(o.top) : base.clone().offsetHSL(0, -0.03, 0.09);
@@ -124,7 +124,7 @@ export function createToon() {
       m.uniforms.uCheckerColor = { value: new THREE.Color(o.checker.color) };
       m.uniforms.uCheckerSize = { value: o.checker.size };
     }
-    m.uniforms.uSideRight = sideRight;
+    m.uniforms.uSideRight = sideRight; m.uniforms.uShadow = shadow;
     return m;
   }
   function mesh(geo, m, parent, x = 0, y = 0, z = 0){

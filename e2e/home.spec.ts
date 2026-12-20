@@ -96,6 +96,39 @@ test("目錄依用途分三類，預設課堂工具，用點的或方向鍵切�
   await expect(games.getByRole("tab", { name: "自己練習" })).toHaveAttribute("aria-selected", "true");
 });
 
+test("「找教具」選單蓋在目前畫面上：不捲動不換頁，24 個單元分三欄，桌機一屏看完、手機可以滑", async ({ page }) => {
+  await withoutWebGL(page);
+  await page.goto("/");
+  await page.evaluate(() => window.scrollTo(0, innerHeight * 1.3));
+  const before = await page.evaluate(() => scrollY);
+  const open = page.getByRole("button", { name: "找教具" });
+  await open.click();
+  const menu = page.getByRole("dialog", { name: "找教具" });
+  await expect(menu).toBeVisible();
+  expect(await page.evaluate(() => scrollY)).toBe(before);
+  await expect(page).toHaveURL(/\/$/);
+  for (const name of ["課堂工具", "全班一起玩", "自己練習"])
+    await expect(menu.getByRole("region", { name }).getByRole("link")).toHaveCount(8);
+
+  const overflow = () => menu.evaluate((el) => el.scrollHeight - el.clientHeight);
+  for (const [width, height] of [[1440, 900], [1366, 620], [1024, 768]]) {
+    await page.setViewportSize({ width, height });
+    expect(await overflow(), `${width}x${height} 要一屏看完`).toBeLessThanOrEqual(0);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await overflow()).toBeGreaterThan(0);
+  await menu.getByRole("link", { name: "九九乘法練習" }).scrollIntoViewIfNeeded();
+  await expect(menu.getByRole("link", { name: "九九乘法練習" })).toBeInViewport();
+
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(open).toBeFocused();
+  await open.click();
+  await menu.getByRole("link", { name: "噪音計" }).click();
+  await expect(page).toHaveURL(/\/noise$/);
+  await expect(menu).toBeHidden();
+});
+
 test("首頁的字都在首頁專用的小字型裡，不會去抓完整字型", async ({ browser }) => {
   // 完整字型約 17 MB，由 service worker 在頁面到齊後才抓；這裡擋掉它，只看首頁自己要的
   const context = await browser.newContext({ serviceWorkers: "block" });
@@ -108,6 +141,9 @@ test("首頁的字都在首頁專用的小字型裡，不會去抓完整字型",
   await page.goto("/");
   for (const name of ["全班一起玩", "自己練習"])
     await page.getByRole("tab", { name }).click();
+  await page.getByRole("button", { name: "找教具" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "使用分享連結" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
@@ -132,9 +168,10 @@ test("跑不動 3D 時看靜態圖：開場有標題、各站的島都進得去�
   await expect(page.locator(".home")).toHaveAttribute("data-scene", "still");
   await expect(page.locator(".home-canvas canvas")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "放火隕石" })).toBeHidden();
+  await expect(page.getByRole("button", { name: /場景配色/ })).toBeHidden();
 });
 
-test("3D 準備好後換上畫布；捲到一站出現特效按鈕；「找教具」跳到目錄；離開首頁會收掉", async ({ page }) => {
+test("3D 準備好後換上畫布；捲到一站出現特效按鈕；捲到目錄卡片排好；離開首頁會收掉", async ({ page }) => {
   test.slow();
   // headless 用 CPU 畫，會被當成慢機收掉 3D；固定回報每格 16ms，讓它留著
   await page.addInitScript(() => {
@@ -142,6 +179,8 @@ test("3D 準備好後換上畫布；捲到一站出現特效按鈕；「找教�
     let now = performance.now();
     window.requestAnimationFrame = (callback) => raf(() => callback((now += 16)));
   });
+  // 沒選過就依月份：七月是夏天。不用 page.clock，它會蓋掉上面那個 requestAnimationFrame
+  await page.addInitScript(() => (Date.prototype.getMonth = () => 6));
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(`${error.name}: ${error.message} ${error.stack}`));
   await page.goto("/");
@@ -150,7 +189,35 @@ test("3D 準備好後換上畫布；捲到一站出現特效按鈕；「找教�
   await page.locator(".home-stop").nth(1).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + 50));
   await page.getByRole("button", { name: "開動火車" }).click();
 
-  await page.locator('[data-home="chrome"]').getByRole("link", { name: "找教具" }).click();
+  // 換配色：場景重蓋、停在原位，重新整理還記得
+  const at = await page.evaluate(() => scrollY);
+  await page.getByRole("button", { name: "場景配色：夏天" }).click();
+  await expect(page.getByRole("menuitemradio")).toHaveCount(6);
+  // 不閃：舊畫布要留到新的蓋上來才拆，中間不能有沒畫布、或退回靜態圖的一刻
+  await page.evaluate(() => {
+    const w = window as Window & { __swap?: { blank: boolean; first: Element | null } };
+    const home = document.querySelector<HTMLElement>(".home")!;
+    const swap = { blank: false, first: home.querySelector(".home-canvas canvas") };
+    w.__swap = swap;
+    new MutationObserver(() => {
+      if (home.dataset.scene !== "ready" || !home.querySelector(".home-canvas canvas")) swap.blank = true;
+    }).observe(home, { subtree: true, childList: true, attributeFilter: ["data-scene"] });
+  });
+  await page.getByRole("menuitemradio", { name: "午夜" }).click();
+  await page.waitForFunction(
+    () => !(window as Window & { __swap?: { first: Element | null } }).__swap!.first!.isConnected,
+    null,
+    { timeout: 60_000 },
+  );
+  expect(await page.evaluate(() => (window as Window & { __swap?: { blank: boolean } }).__swap!.blank)).toBe(false);
+  await expect(page.locator('.home[data-scene="ready"] .home-canvas canvas')).toHaveCount(1);
+  expect(await page.evaluate(() => scrollY)).toBe(at);
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "場景配色：午夜" })).toBeVisible();
+  await expect(page.locator('.home[data-scene="ready"] .home-canvas canvas')).toBeVisible({ timeout: 60_000 });
+
+  await page.locator("#games").evaluate((el) => el.scrollIntoView());
   await expect(page.locator("#games")).toBeInViewport();
   // 方塊排成卡片後才看得到字
   const card = page.locator("#games").getByRole("link", { name: /^噪音計/ });
@@ -168,8 +235,9 @@ test("從各站進單元：首頁的筆刷蓋滿才換頁，單元頁的筆刷�
   await page.addInitScript(() => {
     const start = document.startViewTransition.bind(document);
     document.startViewTransition = ((update: ViewTransitionUpdateCallback) => {
-      const brushes = [...document.querySelectorAll(".home-wipe path")];
-      const fill = getComputedStyle(document.querySelector(".home-wipe svg")!).fill;
+      const brushes = [...document.querySelectorAll(".wipe path")];
+      const svg = document.querySelector(".wipe svg");
+      const fill = svg && getComputedStyle(svg).fill;
       Object.assign(window, { covered: brushes.map((brush) => getComputedStyle(brush).visibility), fill });
       return start(update);
     }) as typeof document.startViewTransition;
@@ -195,4 +263,29 @@ test("從各站進單元：首頁的筆刷蓋滿才換頁，單元頁的筆刷�
   }
   expect(new Set(fills).size).toBe(2);
   await expect(page.locator('main img[src*="draw"]')).toBeVisible();
+
+  // 從選單進去、從 logo 回來也一樣：蓋滿才換頁，選單自己讓開
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "找教具" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "教學大富翁" }).click();
+  await expect(page.getByRole("dialog", { name: "找教具" })).toBeHidden();
+  await expect(page).toHaveURL(/\/monopoly$/);
+  expect((await page.evaluate(() => (window as Window & { covered?: string[] }).covered))?.filter((x) => x !== "visible")).toEqual([]);
+  await expect(page.locator(".wipe")).toBeHidden();
+  await page.getByRole("link", { name: "回首頁" }).click();
+  await expect(page.locator("html[data-wipe-back]")).toHaveCount(1);
+  await expect(page.locator(".home")).toBeVisible();
+  expect((await page.evaluate(() => (window as Window & { covered?: string[] }).covered))?.filter((x) => x !== "visible")).toEqual([]);
+  await expect(page.locator(".home-wipe")).toBeHidden();
+
+  // 沒有 3D 要等的單元不用筆刷，直接淡入淡出
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "找教具" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "翻牌配對" }).click();
+  await expect(page).toHaveURL(/\/memory$/);
+  await expect(page.locator(".wipe")).toHaveCount(0);
+  await page.getByRole("link", { name: "回首頁" }).click();
+  await expect(page.locator(".home")).toBeVisible();
+  await expect(page.locator("html[data-wipe-back]")).toHaveCount(0);
 });

@@ -1,9 +1,12 @@
 import { hubs, pages } from "@/app/pages.config";
 
-/** 首頁每一站的素色背景：開場、四座島、目錄。3D 與靜態圖共用，換上 3D 時底色才不會跳 */
 /** 抽籤島的底色：首頁開場以前的米色，首頁改成近白之後抽籤頁維持原樣 */
 export const DRAW_SKY = "#f7ecd2";
-export const STAGE_COLORS = ["#f7f4ef", "#dcdff2", "#cdebe3", "#ffe1a0", "#f9cfc4", "#fdfcf8"] as const;
+/** 大富翁島的底色：以前跟首頁第三站共用，首頁改成整頁一色之後留在這裡 */
+export const MONOPOLY_SKY = "#ffe1a0";
+/** 首頁的背景：開場、四站、目錄，目前整頁同一色。3D 與靜態圖共用，換上 3D 時底色才不會跳 */
+const SKY = "#f8f3e8";
+export const STAGE_COLORS = [SKY, SKY, SKY, SKY, SKY, SKY] as const;
 
 type Spot = { x: number; y: number; w: number };
 
@@ -26,6 +29,8 @@ type Island = {
   enter: string;
   /** 觸發點擊效果的按鈕，只有 3D 畫面才出現 */
   play: string;
+  /** 這一站佔幾 svh：火車在這一站要開多遠，捲動就給多長 */
+  span: number;
   wide: Spot;
   tall: Spot;
 };
@@ -35,6 +40,7 @@ const unit = ({ path, title, slogan }: { path: string; title: string; slogan: st
 export const ISLANDS: Island[] = [
   {
     key: "castle",
+    span: 215,
     ...unit(pages["quiz-cannon"]),
     enter: "玩城堡戰",
     play: "放火隕石",
@@ -43,6 +49,7 @@ export const ISLANDS: Island[] = [
   },
   {
     key: "rail",
+    span: 190,
     ...unit(pages["rail-rush"]),
     enter: "玩鋪軌大作戰",
     play: "開動火車",
@@ -51,6 +58,7 @@ export const ISLANDS: Island[] = [
   },
   {
     key: "monopoly",
+    span: 150,
     ...unit(pages.monopoly),
     enter: "玩教學大富翁",
     play: "擲骰子",
@@ -59,6 +67,7 @@ export const ISLANDS: Island[] = [
   },
   {
     key: "draw",
+    span: 115,
     ...unit(hubs.draw),
     enter: "開始抽籤",
     play: "抽一位",

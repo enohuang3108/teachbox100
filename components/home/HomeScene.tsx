@@ -1,9 +1,11 @@
 "use client";
 
 import atlas from "@/components/home/generated/monopoly-atlas.webp";
-import { painted, WIPE_COLORS, type WipeIsland } from "@/components/atoms/Wipe";
+import { painted, WIPE_COLORS, WIPE_PAGES } from "@/components/atoms/Wipe";
 import { closeIntro, fadeIntro, introOn } from "@/components/home/intro";
+import { createIslandScene } from "@/components/home/islands/scene";
 import { ISLANDS } from "@/components/home/stage";
+import { getTheme, onThemeChange } from "@/components/home/theme";
 import { settle } from "@/lib/page-settled";
 import { useTransitionRouter } from "next-view-transitions";
 import { useRouter } from "next/navigation";
@@ -29,12 +31,8 @@ function canRender() {
   return Boolean(gl);
 }
 
-const loadScene = () => import("./islands/scene");
-// 首頁的程式一到就先抓 3D 與它的圖，不等 React 接手；抓不到由下面的 try 處理
-if (typeof window !== "undefined" && worthTrying()) {
-  loadScene().catch(() => {});
-  new Image().src = atlas.src;
-}
+// 3D 的程式跟首頁打包在一起：HTML 一到就平行抓，不用等 React 接手後才開始下載
+if (typeof window !== "undefined" && worthTrying()) new Image().src = atlas.src;
 
 export function HomeScene() {
   const mount = useRef<HTMLDivElement>(null);
@@ -46,9 +44,12 @@ export function HomeScene() {
   useEffect(() => {
     const root = mount.current?.closest<HTMLElement>(".home");
     if (!root) return;
+    root.dataset.boot = ""; // 先不放靜態圖，免得閃一下又換成 3D
     const abort = new AbortController();
     const { signal } = abort;
-    let scene: { dispose: () => void; reveal: (now?: boolean) => void } | null = null;
+    let scene: Awaited<ReturnType<typeof createIslandScene>> = null;
+    let building: AbortController | undefined;
+    let busy = 0; // 正在背後蓋新配色、或新舊還疊著
 
     // 開場方塊：3D 好了（或確定不會好、等太久）它跳完這一下就停進 0；停好那一刻 3D 鏡頭開始拉遠
     const intro = introOn() ? root.querySelector<HTMLElement>('[data-home="intro"]') : null;
@@ -84,77 +85,97 @@ export function HomeScene() {
       setTimeout(() => intro?.isConnected || closeIntro(intro));
     });
 
-    // 進單元：鏡頭往那座島推、筆刷掃進來，蓋滿了才換頁；單元頁的 3D 好了筆刷再掃走（Wipe）。
-    // 這裡比 Link 的 onClick 早跑，擋下來自己換頁
+    // 進單元：筆刷掃進來，蓋滿了才換頁；單元頁好了筆刷再掃走（Wipe）。從各站的按鈕進去，鏡頭還會往那座島推。
+    // 站上按鈕、目錄卡片、「找教具」選單（portal 在 body）都算，所以聽 document；比 Link 的 onClick 早跑，擋下來自己換頁
     const enter = async (e: MouseEvent) => {
-      const link = (e.target as Element).closest<HTMLAnchorElement>(".home-go");
-      if (!link || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const link = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
+      const path = link?.getAttribute("href") ?? "", wipe = WIPE_PAGES[path];
+      if (!link || !wipe || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // 另開分頁，首頁不動
       e.preventDefault();
       e.stopPropagation();
       if ("leaving" in root.dataset) return;
       root.dataset.leaving = "";
-      const path = link.getAttribute("href")!;
       router.prefetch(path);
-      const island = ISLANDS.find((isle) => isle.path === path)?.key;
-      if (island && island in WIPE_COLORS) root.style.setProperty("--wipe", WIPE_COLORS[island as WipeIsland]);
+      root.dispatchEvent(new Event("home-leave", { bubbles: true })); // 選單疊在筆刷上面，要自己關
+      root.style.setProperty("--wipe", WIPE_COLORS[wipe]);
 
-      const still = (link.closest(".home-pin") ?? link).querySelector("img")!;
-      const box = still.getBoundingClientRect();
-      const move = { duration: 300, easing: "ease-in-out", fill: "forwards" } as const;
-      const push = { transform: "scale(1.6)" };
-      still.animate(push, move);
-      mount.current!.style.transformOrigin = `${box.x + box.width / 2}px ${box.y + box.height / 2}px`;
-      for (const text of root.querySelectorAll(".home-hero, .home-copy"))
-        text.animate({ opacity: 0 }, { ...move, duration: 150 });
+      const still = link.closest(".home-pin")?.querySelector("img");
+      const moves: Animation[] = [];
+      if (still) {
+        const box = still.getBoundingClientRect();
+        const move = { duration: 300, easing: "ease-in-out", fill: "forwards" } as const;
+        const push = { transform: "scale(1.6)" };
+        mount.current!.style.transformOrigin = `${box.x + box.width / 2}px ${box.y + box.height / 2}px`;
+        moves.push(still.animate(push, move), mount.current!.animate(push, move));
+        for (const text of root.querySelectorAll(".home-hero, .home-copy"))
+          text.animate({ opacity: 0 }, { ...move, duration: 150 });
+      }
       // 筆刷是 CSS transition，data-leaving 一設就開跑；兩邊都好了才換頁
       const brush = root.querySelector(".home-wipe")?.getAnimations({ subtree: true }) ?? [];
-      await Promise.all([mount.current!.animate(push, move).finished, ...brush.map((a) => a.finished)]);
+      await Promise.all([...moves, ...brush].map((a) => a.finished));
       if (!signal.aborted) go.current.push(path);
     };
-    root.addEventListener("click", enter, { signal });
+    document.addEventListener("click", enter, { capture: true, signal });
     // 換頁變成整頁重載時，按上一頁會拿回離開那一刻的畫面，筆刷要收掉
     window.addEventListener("pageshow", (e) => e.persisted && "leaving" in root.dataset && location.reload(), { signal });
 
     const backToStills = () => {
+      building?.abort();
       root.dataset.scene = "still";
       scene?.dispose();
       scene = null;
     };
 
-    (async () => {
+    // 第一次載入與換配色都走這裡。換配色時舊場景照常動，新的在背後蓋好、淡入蓋過去，才拆舊的
+    const load = async () => {
+      building?.abort(); // 連點好幾套：只蓋最後選的
+      const own = (building = new AbortController());
+      const old = scene;
+      let mine: typeof scene = null;
+      busy++;
       try {
-        if (!canRender()) return;
-        const { createIslandScene } = await loadScene();
-        if (signal.aborted) return;
-        scene = await createIslandScene({
+        if (!old && !canRender()) return;
+        const next = await createIslandScene({
           root,
-          intro: Boolean(intro),
+          theme: getTheme(),
+          intro: Boolean(intro) && !revealed,
+          hold: Boolean(old),
+          busy: () => busy > 0,
           reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
-          signal,
+          signal: own.signal,
           onGiveUp() {
+            if (scene && scene !== mine) return own.abort(); // 還沒上場、或已經被換下來的：不影響畫面上那座
             gaveUp = true;
             backToStills();
           },
         });
-        if (!scene) return;
+        if (!next) return;
+        scene = mine = next;
         if (gaveUp) return backToStills(); // 啟動到一半顯示卡就被收走
-        if (revealed) scene.reveal(true); // 方塊早就停好了，鏡頭直接在原位
+        if (revealed) next.reveal(true); // 方塊早就停好了，鏡頭直接在原位
         root.dataset.scene = "ready";
-        if (process.env.NODE_ENV !== "production")
-          Object.assign(window, { __homeScene: scene });
+        if (process.env.NODE_ENV !== "production") Object.assign(window, { __homeScene: next });
+        if (old) {
+          await next.show();
+          old.dispose(scene === next);
+        }
       } catch (error) {
-        // 抓不到貼圖或顯示卡不給用：靜態圖本來就在畫面上，不用打擾使用者
-        console.warn("首頁 3D 沒有啟動，改用靜態圖", error);
+        // 抓不到貼圖或顯示卡不給用：畫面上還有靜態圖（或原本的配色），不用打擾使用者
+        console.warn(old ? "首頁換配色失敗，維持原本的" : "首頁 3D 沒有啟動，改用靜態圖", error);
       } finally {
-        if (!signal.aborted) {
+        busy--;
+        if (!signal.aborted && building === own && !old) {
+          delete root.dataset.boot; // 3D 沒起來的話，靜態圖現在就顯示，不用等
           sceneDone();
           // 首頁自己的東西都到齊了，才預載單元頁、統計、完整字型與離線檔案
           for (const { path } of ISLANDS) router.prefetch(path);
           settle();
         }
       }
-    })();
+    };
+    load();
+    signal.addEventListener("abort", onThemeChange(load));
 
     return () => {
       abort.abort();
