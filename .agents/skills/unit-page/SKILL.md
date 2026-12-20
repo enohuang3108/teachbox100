@@ -70,8 +70,11 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 - 舞台高度自己給（桌機 `h-svh`、手機扣頂列 5rem），頂列浮在上面。設定頁的鏡頭避開設定卡與標題：用 `useInsets` 量一塊讓位的框，右邊讓 `--setup-w`。手機還沒開始時場景 `max-md:hidden`。
 - 面板用 `StepSetup` 的 `tabs`，開始鈕一直都在。
 - 一局開始時把題庫與規則存成 `round`，設定卡改的是 store。遊戲中打開設定就暫停：內容跟 `round` 一樣給「繼續」，不一樣給「重新開始」與「不改了，繼續」（把 store 改回 `round`）。輔助、隊名、音效不放進 `round`。
-- 大富翁的棋盤在首頁那座 3D 島上（`components/monopoly/island.js`），玩家資訊與骰子是疊在棋盤中央的 DOM；畫不出 3D 就用平面棋盤 `Board`＋`BoardCamera`。改格子、房子、棋子的呈現兩邊都要改；局面存在 store，重整接著玩，`started` 看 store 有沒有局。
+- 大富翁的棋盤在首頁那座 3D 島上（`components/monopoly/island.js`），玩家資訊與骰子是疊在棋盤中央的 DOM；開始後鏡頭在正上方往下看、不傾斜（使用者 2026-12-19 定案），棋子躺平成圓牌；設定頁的繞島運鏡維持傾斜；畫不出 3D 就用平面棋盤 `Board`＋`BoardCamera`。改格子、房子、棋子的呈現兩邊都要改；局面存在 store，重整接著玩，`started` 看 store 有沒有局。
 - 運鏡一路等速、只變遠近與位置，不停頓也不切鏡頭；減少動態時停在全景。
+- 遊玩頁沒有頂列：`setup` 傳 `play`（`components/molecules/PlayBar.tsx`），開始後換成浮在場景上的圓鈕。順序每個單元都一樣，左上：離開；右邊直排：全螢幕、說明、聲音、設定、重新、暫停。離開與重新的確認、暫停畫面都在 `PlayBar` 裡，頁面只給 `usePause()` 與要做的事；有計時的遊戲在 `setupOpen || pause.frozen` 時停住。場景上下鋪滿，左右各避開一顆鈕（手機 3.25rem、桌機 4rem）。有結算的遊戲傳 `onFinish`，離開的確認視窗會多「直接結算」；有自己音量面板的傳 `audio`；整局的倒數或目標傳 `status`，固定在左上離開的右邊；內容吃寬的單元傳 `phoneRow`，手機改成上面一排。翻牌配對、大富翁、領地戰已改，其他單元輪到時再改，改完就不用再傳 `actions`。
+- 答題一律用 `components/organisms/TeamQuestionCard.tsx`（`TeamQuestionCard`＋`TeamQuestion`），不另做答題框。全班或輪流答的單元只有一個框，放在畫面中下、桌機寬 60cqw（`components/monopoly/QuestionDialog.tsx`、`components/rail-rush/QuizCard.tsx`）；兩隊搶答的單元左右各一個框貼在畫面下緣（`components/cannon/CannonStage.tsx`、`components/territory/TerritoryStage.tsx`）；不分紅藍隊的傳 `color`，先看題再給選項的傳 `hideOptions`，要老師按了才繼續的傳 `next`。
+- 換頁轉場：有 3D 要等的單元放 `Wipe` 並列進 `WIPE_PAGES`，進出都是筆刷；沒有 3D 的不放，走全站 0.2 秒淡入淡出。
 - 加進 `e2e/open-setup.ts` 的 `SETUP_PAGES`。
 
 ### 設定 → 開始

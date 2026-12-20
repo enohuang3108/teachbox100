@@ -2,16 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { QuestStage } from "@/components/quest/QuestStage";
 import { SetupPanel } from "@/components/quest/SetupPanel";
 import { useQuestGame } from "@/components/quest/useQuestGame";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import { GAME_STAGE_ID, PageTemplate } from "@/components/templates/PageTemplate";
+import { usePause } from "@/components/molecules/PlayBar";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { useSound } from "@/lib/hooks/useSound";
 import { useQuestStore } from "@/lib/quest/store";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
@@ -29,6 +24,7 @@ export default function QuestPage() {
 
   const [started, setStarted] = useState(false);
   const [setupOpen, setSetupOpen] = useState(true);
+  const pause = usePause();
 
   const { bankId, cap, mode, monsters, hearts, names, sound, setSound } = useQuestStore();
   const saved = useSelectedBank(bankId);
@@ -53,7 +49,7 @@ export default function QuestPage() {
   const [round, setRound] = useState(draft);
   // 比內容：改了又改回來就不用重開。隊名、注音、音效不在裡面，隨時改都能接著玩
   const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
-  const game = useQuestGame(round.bank, round.cap, round, setupOpen);
+  const game = useQuestGame(round.bank, round.cap, round, setupOpen || pause.frozen);
   useGameSounds(game.state, sound);
 
   const begin = () => {
@@ -89,29 +85,30 @@ export default function QuestPage() {
     <SetupPanel playing startLabel={mode === "coop" ? "繼續闖關" : "繼續比賽"} onStart={resume} note="怪物停著等" />
   );
 
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <Tip label="重新開始">
-        <RefreshCWIcon
-          className={ACTION_BTN}
-          size={20}
-          aria-label="重新開始"
-          onClick={game.restart}
-        />
-      </Tip>
-      <SettingsButton onClick={() => setSetupOpen(true)} />
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
-  );
+  const exit = () => {
+    game.restart();
+    setStarted(false);
+    setSetupOpen(true);
+  };
 
   return (
     <PageTemplate
       page={pageInfo}
-      actions={actions}
-      setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
+      setup={{
+        open: hydrated && setupOpen,
+        started,
+        panel,
+        onClose: resume,
+        play: {
+          pause,
+          onSettings: () => setSetupOpen(true),
+          sound,
+          onSound: setSound,
+          onRestart: game.restart,
+          onExit: exit,
+          phoneRow: true,
+        },
+      }}
     >
       {hydrated && (
         <QuestStage

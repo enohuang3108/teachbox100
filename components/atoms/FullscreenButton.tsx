@@ -18,9 +18,12 @@ import { createPortal } from "react-dom";
 export const FullscreenButton = ({
   targetId,
   className,
+  floatingExit = true,
 }: {
   targetId: string;
   className?: string;
+  /** 這顆鈕本來就在全螢幕那塊裡面時關掉，不用再浮一顆離開鈕 */
+  floatingExit?: boolean;
 }) => {
   const [supported, setSupported] = useState(false);
   const [active, setActive] = useState(false);
@@ -97,7 +100,8 @@ export const FullscreenButton = ({
 
   return (
     <>
-      {active &&
+      {floatingExit &&
+        active &&
         stageEl &&
         createPortal(
           <button

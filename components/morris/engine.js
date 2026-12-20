@@ -11,6 +11,8 @@ const V3 = THREE.Vector3, DEG = Math.PI / 180, FOV = 24, HALF_FOV = Math.tan((FO
 const CELL = 2.6, GAP = 0.28, RIM = 0.7, MARGIN = 5.2;
 const BOARD = CELL * 3 + RIM * 2;
 const TILE_Y = 0.62;
+// 跟領地戰一樣從正上方看；差 0.1 度讓鏡頭分得出哪邊是上
+const STRAIGHT = 89.9 * DEG;
 const TOUR_DEG = 5;
 const TEAM = {
   red: { main: "#e2583a", light: "#f07a52", dark: "#b8432b" },
@@ -197,13 +199,15 @@ export function createMorrisEngine(canvas, { reducedMotion: still, onLost }) {
       const near = still ? 1 : 0.78 + 0.22 * (0.5 + 0.5 * Math.sin(t * 0.13));
       return { f: new V3(0, 0.6, 0), az, el, d: fit((sx * W + sz * D) * near, ((sz * W + sx * D) * Math.sin(el) + 6) * near), ox, oy };
     }
-    // 遊戲中：從正前方高處看棋盤，格子越大越好按；旗子在左右，窄螢幕切掉也沒關係
-    const el = 60 * DEG;
-    return { f: new V3(0, 0.4, 0.2), az: (still ? 0 : Math.sin(t * 0.2) * 1.2) * DEG, el, d: fit(BOARD + 1.6, BOARD * Math.sin(el) + 1.4), ox, oy };
+    // 以棋面為中心，九格都留在圓鈕與題目框之間
+    const span = BOARD + 0.25;
+    return { f: new V3(0, TILE_Y, 0), az: 0, el: STRAIGHT, d: fit(span, span), ox, oy };
   }
 
   function aim(t, dt) {
     const to = goal(t, dt);
+    // 巡禮可能繞了很多圈，開局只走到最近的正向角度
+    if (pose) to.az += Math.round((pose.az - to.az) / (2 * Math.PI)) * 2 * Math.PI;
     const k = 1 - Math.exp(-dt * (view === "tour" ? 6 : 2.4));
     pose = !pose || still ? to : { f: pose.f.lerp(to.f, k), az: mix(pose.az, to.az, k), el: mix(pose.el, to.el, k), d: Math.exp(mix(Math.log(pose.d), Math.log(to.d), k)), ox: mix(pose.ox, to.ox, k), oy: mix(pose.oy, to.oy, k) };
     dirOf(pose.az, pose.el, cam.position).multiplyScalar(pose.d).add(pose.f); cam.lookAt(pose.f);

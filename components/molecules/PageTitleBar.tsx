@@ -30,6 +30,7 @@ export const PageTitleBar = ({
   asHeading = true,
   card = false,
   compact = false,
+  floatingActions = false,
 }: {
   trail: Crumb[];
   siblings: Sibling[];
@@ -40,6 +41,8 @@ export const PageTitleBar = ({
   card?: boolean;
   /** 遊戲中操作鈕多，手機收起「首頁」與回饋（logo 一樣回首頁） */
   compact?: boolean;
+  /** 使用單元時，桌機的操作鈕排在畫面右側，手機維持右上橫排 */
+  floatingActions?: boolean;
 }) => (
   // 底色從紙色淡到透明：內容捲到下面時不會被一條硬邊切開
   <header
@@ -48,6 +51,7 @@ export const PageTitleBar = ({
       card
         ? "bg-card border-border fixed inset-x-3 top-[calc(env(safe-area-inset-top)+0.75rem)] min-h-14 rounded-2xl border"
         : "header-scrim sticky top-0 min-h-16 w-full pt-[env(safe-area-inset-top)] sm:px-5",
+      floatingActions && "max-[360px]:gap-1.5 max-[360px]:px-1.5 md:pr-20",
     )}
   >
     <Link
@@ -68,7 +72,13 @@ export const PageTitleBar = ({
 
     {/* 麵包屑：對應 BreadcrumbList 結構化資料，Google 要求兩者一致，
         所以連結與文字都從 getBreadcrumbTrail 同一份資料來 */}
-    <nav aria-label="麵包屑" className="min-w-0">
+    <nav
+      aria-label="麵包屑"
+      className={cn(
+        "min-w-0",
+        floatingActions && "max-sm:[&_button]:max-w-full max-sm:[&_h1]:truncate max-[360px]:[&_button]:gap-0 max-[360px]:[&_button]:px-0.5",
+      )}
+    >
       <ol className="flex flex-wrap items-center gap-x-1.5 text-sm">
         <li className={cn(compact && "max-sm:hidden")}>
           <Link
@@ -79,7 +89,13 @@ export const PageTitleBar = ({
           </Link>
         </li>
         {trail.map((crumb, i) => (
-          <li key={crumb.path} className="flex min-w-0 items-center gap-x-1.5">
+          <li
+            key={crumb.path}
+            className={cn(
+              "flex min-w-0 items-center gap-x-1.5",
+              floatingActions && i < trail.length - 1 && "max-sm:sr-only",
+            )}
+          >
             <span aria-hidden className={cn("text-stone select-none", compact && "max-sm:hidden")}>
               /
             </span>
@@ -115,15 +131,23 @@ export const PageTitleBar = ({
     </nav>
 
     <div className="ml-auto flex shrink-0 items-center gap-0.5">
-      {/* 跟旁邊那排圓鈕同一套 ghost 樣式，不用實心藥丸搶走麵包屑的注意力。
-          手機只剩「回饋」：這條列上已經有 logo、麵包屑和最多四顆操作鈕 */}
+      {/* 手機遊玩時將空間留給單元操作；回饋在進入單元前也能打開。 */}
       <span className={cn("contents", compact && "max-sm:hidden")}>
         <FeedbackButton
           label={FEEDBACK_LABEL}
           className="text-ink-soft hover:text-ink hover:bg-ink/[0.06] h-9 cursor-pointer rounded-full px-3 text-[13px] font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97]"
         />
       </span>
-      {actions}
+      {actions && (
+        <div
+          className={cn(
+            "flex items-center gap-1 min-[360px]:gap-1.5",
+            floatingActions && "md:fixed md:right-3 md:top-[calc(env(safe-area-inset-top)+0.75rem)] md:flex-col md:gap-2",
+          )}
+        >
+          {actions}
+        </div>
+      )}
     </div>
   </header>
 );

@@ -53,7 +53,7 @@ test("先顯示並唸題，唸完才倒數並開放兩隊作答", async ({ page 
   await expect(board.getByRole("button", { name: "略過朗讀" })).toHaveCount(0);
   const text = await page.evaluate(() => (window as SpeechWindow).testUtterance?.text);
   expect(text).toBeTruthy();
-  await expect(board.getByText(text!, { exact: false })).toBeVisible();
+  await expect(board.getByText(text!, { exact: false })).toHaveCount(2); // 兩隊的題目框各一份
   await page.evaluate(() => {
     const u = (window as SpeechWindow).testUtterance!;
     u.onstart?.({} as SpeechSynthesisEvent);
@@ -69,7 +69,7 @@ test("先顯示並唸題，唸完才倒數並開放兩隊作答", async ({ page 
   await expect(board.getByText("3", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => (window as SpeechWindow).speechCancels)).toBe(cancelsBeforeEnd);
   await expect(board.getByText("倒數後顯示選項", { exact: true })).toHaveCount(0);
-  await expect(board.getByText(text!, { exact: false })).toBeVisible();
+  await expect(board.getByText(text!, { exact: false })).toHaveCount(2); // 兩隊的題目框各一份
   await page.clock.runFor(1000);
   await expect(board.getByText("2", { exact: true })).toBeVisible();
   await page.clock.runFor(1000);
@@ -83,6 +83,7 @@ test("先顯示並唸題，唸完才倒數並開放兩隊作答", async ({ page 
   await expect(answers).toHaveCount(0);
   await expect(board.getByText(text!, { exact: false })).toHaveCount(0);
   await page.getByRole("button", { name: "重新開始", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "重新開始", exact: true }).click();
   await expect(board.getByText("READY?", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => (window as SpeechWindow).speechCancels)).toBeGreaterThan(0);
   await page.clock.runFor(5000);

@@ -2,8 +2,6 @@ import { pages, type PageKey, type PageWithKey } from "@/app/pages.config";
 import { SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import { CircleHelpIcon } from "../atoms/ani-icons/CircleHelpIcon";
-import { RefreshCWIcon } from "../atoms/ani-icons/refresh-cw";
-import { SettingsGearIcon } from "../atoms/ani-icons/settings-gear";
 import {
   Dialog,
   DialogContent,
@@ -15,13 +13,12 @@ import {
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from "../atoms/shadcn/tooltip";
-import { FullscreenButton } from "../atoms/FullscreenButton";
 import { StepSetup, type SetupStep } from "../organisms/StepSetup";
 import type { ShareConfig } from "../organisms/ShareDialog";
-import { GAME_STAGE_ID, PageTemplate } from "./PageTemplate";
+import { PLAY_BTN } from "@/lib/ui-classes";
+import { PageTemplate } from "./PageTemplate";
 
 /**
  * 頂列圓鈕的說明泡泡。
@@ -30,22 +27,23 @@ import { GAME_STAGE_ID, PageTemplate } from "./PageTemplate";
  */
 export const Tip = ({
   label,
+  side,
   children,
 }: {
   label: string;
+  /** 泡泡往哪邊開；直排的鈕要往旁邊，才不會蓋到上下那顆 */
+  side?: "left" | "right";
   children: React.ReactNode;
 }) => (
   <Tooltip>
     <TooltipTrigger asChild>
       <span className="inline-flex">{children}</span>
     </TooltipTrigger>
-    <TooltipContent>{label}</TooltipContent>
+    <TooltipContent side={side}>{label}</TooltipContent>
   </Tooltip>
 );
 
-// 透明列上的 ghost 圓鈕：hover 只有一層極淡的 ink，按下縮 0.97 給即時回饋
-export const ACTION_BTN =
-  "h-9 w-9 rounded-full p-0 hover:bg-ink/[0.06] transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]";
+export const ACTION_BTN = PLAY_BTN;
 
 export const GamePageTemplate = ({
   page,
@@ -73,60 +71,37 @@ export const GamePageTemplate = ({
 }) => {
   const pageInfo: PageWithKey = { ...pages[page], key: page };
 
-  const btn = ACTION_BTN;
   // 介紹頁 →（開始練習）設定 →（開始練習）出題；頂列的設定鈕再打開同一個對話框
   const [entered, setEntered] = useState(false);
   const [innerOpen, setInnerOpen] = useState(false);
   const setupOpen = controlledOpen ?? innerOpen;
   const setSetupOpen = onSetupOpenChange ?? setInnerOpen;
 
-  const actions = (
-    // delayDuration：第一顆要等一下才跳，避免滑過去就一堆泡泡。
-    // skipDelayDuration：關掉之後這段時間內移到隔壁鈕會立刻顯示，整排感覺更快。
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <Tip label="重新出題">
-        <RefreshCWIcon
-          className={btn}
-          size={20}
-          aria-label="重新出題"
-          onClick={resetGame}
-        />
+  const hint = tips && (
+    <Dialog>
+      <Tip label="提示" side="left">
+        <DialogTrigger aria-label="提示" className={PLAY_BTN}>
+          <CircleHelpIcon className="p-0" size={20} />
+        </DialogTrigger>
       </Tip>
-      <Tip label="設定">
-        <SettingsGearIcon
-          className={btn}
-          size={20}
-          aria-label="設定"
-          onClick={() => setSetupOpen(true)}
-        />
-      </Tip>
-      {tips && (
-        <Dialog>
-          <Tip label="提示">
-            <DialogTrigger aria-label="提示" className="rounded-full">
-              <CircleHelpIcon className={btn} size={20} />
-            </DialogTrigger>
-          </Tip>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>提示</DialogTitle>
-              {tips}
-            </DialogHeader>
-          </DialogContent>
-        </Dialog>
-      )}
-      {/* 放最後一顆：視訊播放器、編輯器都把全螢幕放在最右邊 */}
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={btn} />
-      </Tip>
-    </TooltipProvider>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>提示</DialogTitle>
+          {tips}
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
   );
 
   return (
     <>
       <PageTemplate
         page={pageInfo}
-        actions={actions}
+        actions={{
+          onSettings: () => setSetupOpen(true),
+          reset: { label: "重新出題", onClick: resetGame },
+          hint,
+        }}
         landing={{
           startLabel: "開始練習",
           onStart: () => setSetupOpen(true),

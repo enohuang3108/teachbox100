@@ -13,14 +13,22 @@ export type TeamSide = "red" | "blue";
 export const SIDE_COLOR: Record<TeamSide, string> = { red: "text-brand-red", blue: "text-brand-blue" };
 export const SIDE_BORDER: Record<TeamSide, string> = { red: "border-brand-red", blue: "border-brand-blue" };
 export const SIDE_BG: Record<TeamSide, string> = { red: "bg-brand-red", blue: "bg-brand-blue" };
+
+/** 玩家自訂顏色上的字：淺色底用墨色，深色底用紙色 */
+const inkOn = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2);
+  return 0.21 * r + 0.72 * g + 0.07 * b > 0.3 ? "var(--ink)" : "var(--paper)";
+};
+const fillOf = (color?: string) => (color ? { backgroundColor: color, color: inkOn(color) } : undefined);
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
 /**
- * 兩隊搶答的題目框：粗隊色外框，隊名與狀態標籤卡在上緣。內容放 TeamReady、TeamMessage 或 TeamQuestion。
+ * 所有出題遊戲共用的題目框：粗隊色外框，隊名與狀態標籤卡在上緣。內容放 TeamReady、TeamMessage 或 TeamQuestion。
  * 尺寸用 cqw，外層舞台要有 `@container`。
  */
 export function TeamQuestionCard({
   side,
+  color,
   name,
   hideName = false,
   badge,
@@ -30,6 +38,8 @@ export function TeamQuestionCard({
   ...props
 }: Omit<ComponentProps<"section">, "aria-label"> & {
   side: TeamSide;
+  /** 不分紅藍隊的遊戲（大富翁玩家）給 #rrggbb，蓋掉隊色 */
+  color?: string;
   name: string;
   /** 只有一隊時不用標隊名，名稱只留給報讀 */
   hideName?: boolean;
@@ -46,12 +56,13 @@ export function TeamQuestionCard({
         SIDE_BORDER[side],
         className,
       )}
+      style={color ? { borderColor: color } : undefined}
       {...props}
     >
       <header className="pointer-events-none absolute inset-x-[1.2cqw] top-0 flex -translate-y-1/2 items-center justify-between gap-[0.8cqw]">
         <span className="flex items-center gap-[0.8cqw]">
           {!hideName && (
-            <span className={cn("rounded-full px-[1.3cqw] py-[0.25cqw] font-display text-[clamp(1rem,1.7cqw,1.9rem)] font-extrabold text-paper", SIDE_BG[side])}>
+            <span className={cn("rounded-full px-[1.3cqw] py-[0.25cqw] font-display text-[clamp(1rem,1.7cqw,1.9rem)] font-extrabold text-paper", SIDE_BG[side])} style={fillOf(color)}>
               {name}
             </span>
           )}
@@ -91,53 +102,65 @@ export function TeamMessage({ title, body }: { title: string; body: string }) {
 /** 題目、作答回饋、選項。答完後正解轉綠、選錯轉紅，回饋那行只講遊戲裡發生什麼事 */
 export function TeamQuestion({
   side,
+  color,
   name,
   question,
   options,
+  hideOptions = false,
+  heading: Heading = "p",
   disabled,
   feedback,
   message,
   speak = null,
+  next,
   onAnswer,
 }: {
   side: TeamSide;
+  color?: string;
   name: string;
   question: { id: string; text: string; answer?: string; explanation?: string };
   options: string[];
+  /** 先看題、倒數完才給選項的遊戲：位置先留著，出現時題目不會跳 */
+  hideOptions?: boolean;
+  heading?: "p" | "h2";
   disabled: boolean;
-  feedback: { correct: boolean; choice: string } | null;
+  /** choice 是 null：這隊沒作答，對方先答對了 */
+  feedback: { correct: boolean; choice: string | null } | null;
   message: string;
   /** 有朗讀的遊戲才給：每個選項右上角多一顆喇叭 */
   speak?: ((text: string) => void) | null;
-  onAnswer: (option: string) => void;
+  /** 老師看完解析自己按下一步的遊戲才給：排在回饋右邊，答對也顯示解析 */
+  next?: ReactNode;
+  onAnswer: (option: string, pointerActivated: boolean) => void;
 }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex flex-1 items-center border-b-2 border-dashed border-border pb-2">
-        <p className="zhuyin-text text-[clamp(1.1rem,1.9cqw,2.2rem)] leading-[1.5] font-bold text-balance text-ink">
+        <Heading className="zhuyin-text text-[clamp(1.1rem,1.9cqw,2.2rem)] leading-[1.5] font-bold text-balance text-ink">
           {question.text}
-        </p>
+        </Heading>
       </div>
       <div className="min-h-12 md:min-h-[3cqw]">
         {feedback && (
           <div aria-live="assertive" className="quiz-enter pb-[1cqw]">
             <div className="flex items-center gap-2">
-              {feedback.correct ? (
+              {feedback.choice === null ? null : feedback.correct ? (
                 <Check aria-hidden className="size-5 shrink-0 text-success md:size-[1.8cqw]" strokeWidth={3} />
               ) : (
                 <X aria-hidden className="size-5 shrink-0 text-danger md:size-[1.8cqw]" strokeWidth={3} />
               )}
-              <p className={cn("text-[clamp(1rem,1.5cqw,1.6rem)] font-bold", feedback.correct ? "text-success-ink" : "text-danger-ink")}>
+              <p className={cn("text-[clamp(1rem,1.5cqw,1.6rem)] font-bold", feedback.choice === null ? "text-ink" : feedback.correct ? "text-success-ink" : "text-danger-ink")}>
                 {message}
               </p>
+              {next && <span className="ml-auto">{next}</span>}
             </div>
-            {!feedback.correct && question.explanation && (
+            {(next || !feedback.correct) && question.explanation && (
               <p className="mt-2 text-[clamp(0.85rem,1.2cqw,1.3rem)] text-muted-foreground">{question.explanation}</p>
             )}
           </div>
         )}
       </div>
-      <div className={cn(ANSWER_GRID, "grid-cols-2 gap-[0.8cqw]")}>
+      <div className={cn(ANSWER_GRID, "grid-cols-2 gap-[0.8cqw]", hideOptions && "invisible")}>
         {options.map((option, index) => (
           <SpokenOption
             // 帶題目 id：換題就換新按鈕，上一題還按著沒放的手指不會答到下一題
@@ -148,14 +171,15 @@ export function TeamQuestion({
           >
             <AnswerButton
               side={side}
+              color={color}
               letter={LETTERS[index]}
-              label={`${name}選 ${option}`}
+              label={name ? `${name}選 ${option}` : option}
               option={option}
               disabled={disabled}
               state={
                 !feedback ? "idle" : option === question.answer ? "answer" : option === feedback.choice ? "wrong" : "rest"
               }
-              onAnswer={() => onAnswer(option)}
+              onAnswer={(pointerActivated) => onAnswer(option, pointerActivated)}
             />
           </SpokenOption>
         ))}
@@ -166,6 +190,7 @@ export function TeamQuestion({
 
 function AnswerButton({
   side,
+  color,
   letter,
   label,
   option,
@@ -174,12 +199,13 @@ function AnswerButton({
   onAnswer,
 }: {
   side: TeamSide;
+  color?: string;
   letter: string;
   label: string;
   option: string;
   disabled: boolean;
   state: "idle" | "answer" | "wrong" | "rest";
-  onAnswer: () => void;
+  onAnswer: (pointerActivated: boolean) => void;
 }) {
   return (
     <ReleaseButton
@@ -203,6 +229,7 @@ function AnswerButton({
           "grid size-[clamp(1.75rem,2.6cqw,2.75rem)] shrink-0 place-items-center rounded-[var(--r)] font-display text-[clamp(1rem,1.6cqw,1.7rem)] font-extrabold",
           state === "idle" ? cn(SIDE_BG[side], "text-paper") : "bg-paper/25 text-current",
         )}
+        style={state === "idle" ? fillOf(color) : undefined}
       >
         {letter}
       </span>

@@ -2,10 +2,6 @@
 
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent } from "@/components/atoms/shadcn/dialog";
 import {
@@ -13,14 +9,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/atoms/shadcn/popover";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { BuzzToggle, Scoreboard } from "@/components/scoreboard/Scoreboard";
 import { SetupPanel } from "@/components/scoreboard/SetupPanel";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import {
-  GAME_STAGE_ID,
-  PageTemplate,
-} from "@/components/templates/PageTemplate";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { clearOrder } from "@/lib/scoreboard/buzz";
 import { MAX_TEAMS, STEPS, useScoreboardStore } from "@/lib/scoreboard/store";
 import { StageFixed } from "@/components/templates/StageFixed";
@@ -48,32 +39,15 @@ export default function ScoreboardPage() {
   const { resetScores, sound, setSound, step, setStep } = useScoreboardStore();
   const [stepOpen, setStepOpen] = useState(false);
 
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <Tip label="重新開始">
-        <RefreshCWIcon
-          className={ACTION_BTN}
-          size={20}
-          aria-label="重新開始"
-          onClick={() => {
-            resetScores();
-            clearOrder();
-          }}
-        />
-      </Tip>
-      <SettingsButton onClick={() => setSetupOpen(true)} />
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
-  );
-
   return (
     <>
       <PageTemplate
         page={pageInfo}
-        actions={actions}
+        actions={{
+          onSettings: () => setSetupOpen(true),
+          sound: { on: sound, onToggle: setSound },
+          reset: { label: "重新開始", onClick: () => { resetScores(); clearOrder(); } },
+        }}
         landing={{
           startLabel: "開始使用",
           onStart: () => setSetupOpen(true),

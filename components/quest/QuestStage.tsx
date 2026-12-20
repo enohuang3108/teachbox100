@@ -61,9 +61,9 @@ export function QuestStage({
   return (
     <div
       data-quest-board
-      // 場景鋪滿整個視窗，頂列浮在上面；手機場景在上、題目框往下排，內容多就往下長
+      // 場景鋪滿整個視窗，圓鈕浮在上面；手機場景在上、題目框往下排，內容多就往下長
       className={cn(
-        "@container relative min-h-[calc(100svh-5rem)] w-full overflow-hidden md:h-svh md:min-h-[32rem]",
+        "@container relative min-h-svh w-full overflow-hidden md:h-svh md:min-h-[32rem]",
         flat && "bg-paper",
         !started && "max-md:hidden",
       )}
@@ -109,12 +109,14 @@ export function QuestStage({
                   </div>
                 );
               })}
-            {/* 鏡頭照這一塊框：扣掉頂列，再扣掉設定卡與標題（設定頁）或題目框（遊戲中） */}
+            {/* 鏡頭照這一塊框：設定頁讓出頂列與設定卡，遊玩時讓出圓鈕和題目框 */}
             <div
               ref={frame}
               className={cn(
-                "pointer-events-none absolute inset-0 z-[2] grid place-items-center md:top-20 [#game-stage:fullscreen_&]:top-0",
-                !started && "md:right-[calc(var(--setup-w)+0.75rem)] md:bottom-44",
+                "pointer-events-none absolute inset-0 z-[2] grid place-items-center",
+                started
+                  ? "top-[calc(env(safe-area-inset-top)+4rem)] md:inset-x-16 md:top-3"
+                  : "md:top-20 md:right-[calc(var(--setup-w)+0.75rem)] md:bottom-44",
               )}
               style={started ? { bottom: laneInset } : undefined}
             >
@@ -338,8 +340,8 @@ function Arena({
         </div>
       )}
       {!tour && mode === "coop" && state.phase === "quiz" && (
-        // 頂列浮在場景上，心數排在它下面；全螢幕沒有頂列才貼頂
-        <div className="absolute inset-x-0 top-0 z-[2] grid place-items-center pt-3 md:top-20 md:pt-[1.4cqw] [#game-stage:fullscreen_&]:top-0">
+        // 手機的心數放在操作鈕下面，桌機放在兩側鈕之間
+        <div className="absolute inset-x-0 top-[calc(env(safe-area-inset-top)+4rem)] z-[2] grid place-items-center md:inset-x-16 md:top-3">
           <div className="flex items-center gap-[1cqw] rounded-full bg-card/90 px-[1.4cqw] py-[0.5cqw] shadow-sm">
             <Hearts left={state.hearts.red} total={hearts} label="兩隊剩下的心" large />
             <span aria-hidden className="h-[2cqw] w-0.5 rounded-full bg-border" />

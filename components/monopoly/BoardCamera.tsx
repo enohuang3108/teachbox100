@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 type Shot = { x: number; y: number; zoom: number; tilt: number; turn: number };
@@ -101,7 +102,10 @@ export function BoardCamera({
 
   return (
     <div
-      className="@container-size absolute inset-x-2 top-12 bottom-2 grid place-items-center md:top-20 [#game-stage:fullscreen_&]:top-14"
+      className={cn(
+        "@container-size absolute grid place-items-center",
+        touring ? "inset-x-2 top-20 bottom-2" : "inset-x-1 top-26 bottom-1 md:inset-x-16 md:top-8 md:bottom-2 md:portrait:top-12",
+      )}
       style={{ perspective: "97vw", perspectiveOrigin: "calc(50% - var(--setup-w) / 2) 45%" }}
     >
       <div ref={board}>{children}</div>

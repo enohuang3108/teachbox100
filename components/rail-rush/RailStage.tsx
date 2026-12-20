@@ -50,11 +50,11 @@ export function RailStage({
   const left = game.goal.x - game.path[game.path.length - 1].x + Math.abs(game.goal.y - game.path[game.path.length - 1].y);
 
   return (
-    // 場景鋪滿整個螢幕，頂列浮在上面；手機排在頂列下面，設定頁時場景先藏著準備
+    // 場景鋪滿整個螢幕，遊玩鈕浮在場景上；手機的設定頁先藏起場景
     <div
       data-rail-board
       className={cn(
-        "relative h-[calc(100svh-5rem)] overflow-clip md:h-svh [#game-stage:fullscreen_&]:h-dvh",
+        "relative h-svh overflow-clip [#game-stage:fullscreen_&]:h-dvh",
         !started && "max-md:hidden",
       )}
     >
@@ -69,7 +69,7 @@ export function RailStage({
       <div aria-hidden className={cn(BAR, "bottom-0 h-[10%] origin-bottom", (!filming || ended || !started) && "scale-y-0")} />
       <div
         className={cn(
-          "pointer-events-none absolute inset-x-0 top-2 z-10 md:top-20 [#game-stage:fullscreen_&]:top-2 flex flex-wrap items-center justify-center gap-2 px-2 transition-opacity duration-enter",
+          "pointer-events-none absolute inset-x-0 top-[calc(env(safe-area-inset-top)+4rem)] z-10 flex flex-wrap items-center justify-center gap-2 px-2 transition-opacity duration-enter md:inset-x-16 md:top-[calc(env(safe-area-inset-top)+0.75rem)]",
           filming && "invisible opacity-0",
         )}
       >
@@ -87,7 +87,7 @@ export function RailStage({
       </div>
 
       {/* 上方讓給狀態標籤；地圖在剩下的空間裡維持比例置中 */}
-      <div className="@container-size absolute inset-x-0 top-14 bottom-0 md:top-32 [#game-stage:fullscreen_&]:top-14 grid place-items-center" inert={!!quiz}>
+      <div className="@container-size absolute inset-x-0 top-[calc(env(safe-area-inset-top)+8.5rem)] bottom-0 grid place-items-center md:inset-x-16 md:top-[calc(env(safe-area-inset-top)+4rem)]" inert={!!quiz}>
         <div
           ref={map}
           className="@container relative"

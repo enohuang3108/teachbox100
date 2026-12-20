@@ -15,7 +15,7 @@ export function GoalChip() {
   if (end.type !== "moneyGoal") return null;
   return (
     <div
-      className="flex h-9 items-center gap-1.5 rounded-full bg-paper-warm px-3 text-sm font-bold tabular-nums text-brand-green ring-1 ring-ink/[0.06]"
+      className="flex h-10 items-center gap-1.5 rounded-full bg-paper-warm px-4 text-sm md:h-11 md:text-base font-bold tabular-nums text-brand-green ring-1 ring-ink/[0.06]"
       title="目標金額"
       aria-label="目標金額"
     >

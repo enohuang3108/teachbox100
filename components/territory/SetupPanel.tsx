@@ -19,6 +19,7 @@ import {
 } from "@/lib/questions/types";
 import {
   BOARD_SIZES,
+  boardAspect,
   boardCells,
   gridFor,
   playableOf,
@@ -69,8 +70,8 @@ export function SetupPanel({
   const active = saved ? activeQuestions(saved) : DEFAULT_QUESTIONS;
   // 只有能自動判對錯的題目才進得了這個單元，難度上限也在這裡先套用
   const playable = playableOf(active, cap);
-  // 跟開局用同一個螢幕比例算，這裡寫的就是全螢幕時會看到的棋盤
-  const aspect = window.screen.width / window.screen.height;
+  // 跟開局同一個算法，這裡寫的就是開打後的棋盤
+  const aspect = boardAspect();
   const grid = gridFor(boardCells(size, playable.length), aspect);
   // 選項直接寫這台螢幕會排成幾乘幾，老師不用猜「小」有多小
   const gridLabel = (s: BoardSize) => {

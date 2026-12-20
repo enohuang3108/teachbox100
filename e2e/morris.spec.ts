@@ -32,6 +32,8 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
 
   await expect(page.getByText("站到自己的題目旁，準備好再按。", { exact: true })).toHaveCount(0);
+  const progress = page.locator("[data-morris-lane]").getByText("1 / 6", { exact: true });
+  await expect(progress).toHaveCount(0);
   const readyLabel = page.locator("[data-morris-ready-label]");
   const readyGrid = page.locator("[data-morris-grid]");
   await expect(readyLabel).toHaveText("READY?");
@@ -61,6 +63,7 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
   await expect(page.getByRole("button", { name: "紅隊準備好了 ✓", exact: true })).toBeDisabled();
   await expect(page.getByText("1", { exact: true })).toBeVisible({ timeout: 4_000 });
   await expect(page.getByText(/^測試題目 /).first()).toBeVisible({ timeout: 2_000 });
+  await expect(progress).toHaveCount(0);
   const initialGrid = await page.locator("[data-morris-grid]").boundingBox();
   expect(initialGrid).not.toBeNull();
   expect(initialGrid!.width).toBeCloseTo(initialGrid!.height, 1);
@@ -101,8 +104,8 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
   await expect(page.locator('[data-morris-cell][data-action-hint="true"]')).toHaveCount(6);
   await page.locator('[data-morris-cell="2"]').click();
 
-  await page.getByRole("button", { name: "結束本局", exact: true }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "結束本局" }).click();
+  await page.getByRole("button", { name: "離開", exact: true }).click();
+  await page.getByRole("dialog", { name: "要離開這一局嗎？" }).getByRole("button", { name: "直接結算", exact: true }).click();
   await expect(page.getByText("和局", { exact: true })).toBeVisible();
   const resultDialog = page.getByRole("dialog", { name: "和局", exact: true });
   const resultTitle = resultDialog.locator("[data-morris-result-title]");
@@ -120,7 +123,7 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
   );
   await expect(resultTitle).toHaveCSS("font-size", /(?:4[0-9]|[5-9][0-9]|[1-9][0-9]{2,})px/);
   await expect(page.getByRole("button", { name: "再玩一次", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "設定", exact: true })).toBeVisible();
+  await expect(resultDialog.getByRole("button", { name: "設定", exact: true })).toBeVisible();
 });
 
 test("圈叉搶答連線獲勝時畫出大圈叉並貼上獲勝紙膠帶", async ({ page }) => {

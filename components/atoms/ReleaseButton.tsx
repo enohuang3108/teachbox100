@@ -13,7 +13,7 @@ export function ReleaseButton({
   disabled,
   className,
   ...props
-}: Omit<ComponentProps<"button">, "onClick" | "type"> & { onRelease: () => void }) {
+}: Omit<ComponentProps<"button">, "onClick" | "type"> & { onRelease: (pointerActivated: boolean) => void }) {
   /** 正按著這顆的手指，以及它現在還在不在按鈕上 */
   const [press, setPress] = useState<{ id: number; inside: boolean } | null>(null);
   // 按著時被停用（對手先答了）就作廢：停用的按鈕不一定收得到放開，留著會讓這顆之後按不動
@@ -45,12 +45,12 @@ export function ReleaseButton({
       onPointerUp={(event) => {
         if (event.pointerId !== press?.id) return;
         setPress(null);
-        if (!disabled && isInside(event)) onRelease();
+        if (!disabled && isInside(event)) onRelease(true);
       }}
       onPointerCancel={cancel}
       onLostPointerCapture={cancel}
       // 鍵盤與輔助工具觸發的 click 沒有 pointer 事件，detail 是 0
-      onClick={(event) => event.detail === 0 && onRelease()}
+      onClick={(event) => event.detail === 0 && onRelease(false)}
       // 觸控長按不跳選單，按久一點再放開也算
       onContextMenu={(event) => event.preventDefault()}
       className={cn("touch-manipulation select-none data-pressed:scale-[0.97] disabled:pointer-events-none", className)}

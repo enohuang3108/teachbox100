@@ -2,19 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { Wipe } from "@/components/atoms/Wipe";
+import { usePause } from "@/components/molecules/PlayBar";
 import { QuizCard } from "@/components/rail-rush/QuizCard";
 import { RailStage } from "@/components/rail-rush/RailStage";
 import { SetupPanel } from "@/components/rail-rush/SetupPanel";
 import { useRailGame } from "@/components/rail-rush/useRailGame";
 import { IMPACT_MS } from "@/components/rail-rush/view";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import { GAME_STAGE_ID, PageTemplate } from "@/components/templates/PageTemplate";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { useSound } from "@/lib/hooks/useSound";
 import { drawFromDeck, type QuestionDeck } from "@/lib/questions/deck";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
@@ -32,6 +27,7 @@ export default function RailRushPage() {
   useEffect(() => setHydrated(true), []);
   const [started, setStarted] = useState(false);
   const [setupOpen, setSetupOpen] = useState(true);
+  const pause = usePause();
 
   const { level, bankId, cap, ordered, sound, setSound } = useRailStore();
   const saved = useSelectedBank(bankId);
@@ -57,8 +53,9 @@ export default function RailRushPage() {
   const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
   const playable = useMemo(() => playableOf(round.bank, round.cap), [round]);
 
-  // 打開設定或正在答題時火車停住，關掉接著開
-  const rail = useRailGame(round.level, setupOpen || asked !== null);
+  // 答題、暫停或開視窗時火車停住，關掉接著開
+  const covered = setupOpen || pause.frozen;
+  const rail = useRailGame(round.level, covered || asked !== null);
   // 換了一局，上一局的題目就不算
   if (asked && asked.round !== rail.round) setAsked(null);
   const sounds = useSound();
@@ -91,6 +88,7 @@ export default function RailRushPage() {
   };
   /** 放鐵軌直接放；樹和石頭先答一題 */
   const onTap = (cell: Cell) => {
+    if (covered || !rail.tappable) return;
     const target = rail.tappable ? obstacleAt(game, cell) : undefined;
     if (!target) return press(cell);
     const drawn = drawFromDeck(playable, deck.current, Math.random, round.ordered);
@@ -131,24 +129,33 @@ export default function RailRushPage() {
       <SetupPanel playing startLabel="繼續遊戲" onStart={resume} note="火車停著等" />
     );
 
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <Tip label="換一張地圖">
-        <RefreshCWIcon className={ACTION_BTN} size={20} aria-label="換一張地圖" onClick={() => rail.restart()} />
-      </Tip>
-      <SettingsButton onClick={() => setSetupOpen(true)} />
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
-  );
+  const exit = () => {
+    deck.current = null;
+    setAsked(null);
+    setRound(draft);
+    rail.reset(draft.level);
+    setStarted(false);
+    setSetupOpen(true);
+  };
 
   return (
     <PageTemplate
       page={pageInfo}
-      actions={actions}
-      setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
+      setup={{
+        open: hydrated && setupOpen,
+        started,
+        panel,
+        onClose: resume,
+        play: {
+          pause,
+          onSettings: () => setSetupOpen(true),
+          sound,
+          onSound: setSound,
+          onRestart: rail.restart,
+          onExit: exit,
+          phoneRow: true,
+        },
+      }}
     >
       {hydrated && (
         <RailStage
@@ -163,7 +170,7 @@ export default function RailRushPage() {
                 kind={asked.target.kind}
                 question={asked.question}
                 sound={sound}
-                covered={setupOpen}
+                covered={covered}
                 onDone={(correct) => {
                   setAsked(null);
                   if (correct) press(asked.target.cell);

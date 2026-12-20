@@ -2,13 +2,20 @@
 // 只播放邏輯已經決定的事：setBoard 給每格是誰的、這一題哪些格換手（照先後），格子一格接一格彈起來換色。
 import * as THREE from "three";
 import { createToon } from "@/components/cannon/toon";
-import { clamp, kit, mix } from "@/components/home/islands/models";
+import { clamp, kit, mix, smooth } from "@/components/home/islands/models";
+import { createFinale } from "./finale";
 
 const V3 = THREE.Vector3, DEG = Math.PI / 180, FOV = 24, HALF_FOV = Math.tan((FOV / 2) * DEG);
 /** 一格多寬、格子之間的縫、棋盤外留多少草地 */
 const CELL = 2.4, GAP = 0.22, MARGIN = 4.2;
-/** 暈開時一格接一格的間隔，跟平面棋盤一樣 */
-const STAGGER_MS = 90, POP_MS = 460;
+/** 島底在四周各多留一格草地，給外圍的樹石 */
+const ISLAND_MARGIN = MARGIN + CELL;
+/** 土地一塊接一塊翻面的間隔、翻一塊多久；TILE_Y 是土地中心的高度，繞著中心翻 */
+const STAGGER_MS = 150, FLIP_MS = 640, TILE_H = 0.34, TILE_Y = 0.12 + TILE_H / 2;
+/** 遊戲中最下面一列可以被題目框蓋住多少（一格的幾成），棋盤才放得大 */
+const CROP = 0.35;
+/** 遊戲中從正上方看，棋盤不傾斜。差 0.1 度是為了讓鏡頭還分得出哪邊是上 */
+const STRAIGHT = 89.9 * DEG;
 const TOUR_DEG = 5;
 const TEAM = {
   left: { main: "#3f78c9", light: "#5d93dd", dark: "#2d5a9e", roof: "#2d5a9e" },
@@ -35,10 +42,11 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
     left: K.m(TEAM.left.main, { top: TEAM.left.light, right: TEAM.left.dark }),
     right: K.m(TEAM.right.main, { top: TEAM.right.light, right: TEAM.right.dark }),
   };
-  const clothMat = { none: K.m("#b9b4c8", { top: "#d6d2e2", right: "#9893ab" }), left: tileMat.left, right: tileMat.right };
 
   let world = null, layoutKey = "", view = "tour", width = 0, height = 0;
-  let free = { top: 0, right: 0, bottom: 0, left: 0 }, pose = null, tourAz = -24;
+  let free = { top: 0, right: 0, bottom: 0, left: 0 }, pose = null, tourAz = -24, swung = 0, cut = 0;
+  /** 決勝的演出。排好還沒開始時是 cue：等這一手的 setBoard 進來才知道是哪塊土地 */
+  let finale = null, cue = null;
   /** 正在播的動作：{ at, ms, run(k) } */
   let acts = [];
 
@@ -46,6 +54,7 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
 
   function clear() {
     if (!world) return;
+    finale?.dispose(); finale = null; cue = null;
     scene.remove(world.root);
     world.root.traverse((o) => o.geometry?.dispose());
     world = null;
@@ -64,19 +73,8 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
     K.mesh(new THREE.BoxGeometry(0.6, 0.9, 0.1), K.m("#4a3028"), t, 0, 0.85, 0.96);
     K.mesh(new THREE.BoxGeometry(0.3, 0.42, 0.1), K.m("#4a3028"), t, 0, 2.4, 0.9);
     K.cyl(0.04, 0.04, 1.2, "#3b4560", t, 0, 6, 0, 6);
-    const flag = K.mesh(new THREE.BoxGeometry(0.7, 0.42, 0.04), K.m(team.main, { top: team.light, right: team.dark }), t, 0.36, 6.35, 0);
-    return flag;
-  }
-
-  /** 插在格子上的旗：旗面另外回傳，換手時降下、換色、再升起 */
-  function flagpole(g, p) {
-    const pole = new THREE.Group(); pole.position.copy(p); g.add(pole);
-    K.cyl(0.18, 0.24, 0.18, "#3b4560", pole, 0, 0.45, 0, 12);
-    K.cyl(0.05, 0.05, 2.6, "#3b4560", pole, 0, 1.75, 0, 8);
-    K.mesh(new THREE.SphereGeometry(0.1, 10, 8), K.m("#f2c14e"), pole, 0, 3.08, 0);
-    const shape = new THREE.Shape(); shape.moveTo(0, 0); shape.lineTo(1.1, -0.36); shape.lineTo(0, -0.72); shape.closePath();
-    const cloth = K.mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.06, bevelEnabled: false }), clothMat.none, pole, 0.04, 3, 0);
-    return { pole, cloth };
+    K.mesh(new THREE.BoxGeometry(0.7, 0.42, 0.04), K.m(team.main, { top: team.light, right: team.dark }), t, 0.36, 6.35, 0);
+    return t;
   }
 
   /** 照行列重蓋整座島；行列一樣就不重蓋 */
@@ -86,51 +84,79 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
     clear(); layoutKey = key; acts = [];
     const root = new THREE.Group(); scene.add(root);
     const W = cols * CELL, D = rows * CELL;
-    K.base(root, W + MARGIN * 2, D + MARGIN * 2, "#a66a4a", "#c58a5f", "#74452f", "#5fae8c", "#80cba7");
+    K.base(root, W + ISLAND_MARGIN * 2, D + ISLAND_MARGIN * 2, "#a66a4a", "#c58a5f", "#74452f", "#5fae8c", "#80cba7");
     // 棋盤底下一整片深一點的土，格子之間的縫看起來是溝
     K.mesh(K.slab(W + 0.5, D + 0.5, 0.12, 0.6), K.m("#b48a62", { top: "#c49a70" }), root, 0, 0, 0).castShadow = false;
     const tiles = [];
     for (let i = 0; i < cols * rows; i++) {
       const p = cellAt(i, cols, rows);
-      const tile = K.mesh(K.slab(CELL - GAP, CELL - GAP, 0.34, 0.42), tileMat.none, root, p.x, 0.12, p.z);
+      const tile = K.mesh(K.slab(CELL - GAP, CELL - GAP, TILE_H, 0.42).translate(0, -TILE_H / 2, 0), tileMat.none, root, p.x, TILE_Y, p.z);
       tile.owner = null; tile.home = p;
       tiles.push(tile);
     }
-    // 兩隊的城塔站在出發角外側的草地上
-    const towers = [
-      tower(root, TEAM.left, -W / 2 - MARGIN * 0.5, -D / 2 - MARGIN * 0.45, 0.6),
-      tower(root, TEAM.right, W / 2 + MARGIN * 0.5, D / 2 + MARGIN * 0.45, -0.5),
-    ];
-    // 草地邊緣撒樹石，不擋格子
+    // 兩隊的城塔站在出發那格的外側；從正上方看時上下都被切掉，所以放在左右
+    const tx = W / 2 + MARGIN * 0.55, tz = D / 2 - CELL / 2;
+    const towers = [tower(root, TEAM.left, -tx, -tz, 0.6), tower(root, TEAM.right, tx, tz, -0.5)];
+    // 沿棋盤四邊交錯放在草地內側、中段與外緣，角落也有景物
     let seed = cols * 31 + rows * 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const ring = [];
-    for (let x = -W / 2 - 1; x <= W / 2 + 1; x += 2.6) ring.push([x, -D / 2 - MARGIN * 0.62], [x, D / 2 + MARGIN * 0.62]);
-    for (let z = -D / 2 + 1; z <= D / 2 - 1; z += 2.6) ring.push([-W / 2 - MARGIN * 0.62, z], [W / 2 + MARGIN * 0.62, z]);
+    const spacing = 2.6, corner = MARGIN / 2;
+    const depths = [MARGIN * 0.55, MARGIN * 0.87, ISLAND_MARGIN - 1.55];
+    const depth = (index) => depths[index % depths.length];
+    for (let x = -W / 2 - corner, i = 0; x <= W / 2 + corner; x += spacing, i++) {
+      ring.push([x, -D / 2 - depth(i)], [x, D / 2 + depth(i + 1)]);
+    }
+    for (let z = -D / 2 + 1, i = 0; z <= D / 2 - 1; z += spacing, i++) {
+      ring.push([-W / 2 - depth(i + 2), z], [W / 2 + depth(i), z]);
+    }
     for (const [x, z] of ring) {
-      if (Math.hypot(x + W / 2 + MARGIN * 0.5, z + D / 2 + MARGIN * 0.45) < 3 || Math.hypot(x - W / 2 - MARGIN * 0.5, z - D / 2 - MARGIN * 0.45) < 3) continue;
+      if (Math.hypot(x + tx, z + tz) < 2.6 || Math.hypot(x - tx, z - tz) < 2.6) continue;
       const pick = rnd(), jx = (rnd() - 0.5) * 0.8, jz = (rnd() - 0.5) * 0.8;
       if (pick < 0.42) K.round(root, x + jx, z + jz, 0.55 + rnd() * 0.25);
       else if (pick < 0.7) K.pine(root, x + jx, z + jz, 0.55 + rnd() * 0.2);
       else if (pick < 0.85) K.rock(root, x + jx, z + jz, 0.35 + rnd() * 0.25);
     }
-    const flags = [];
     const moving = [...tiles, ...towers];
     K.bake(root, moving);
-    world = { root, cols, rows, W, D, tiles, towers, flags };
-    const half = Math.max(W, D) / 2 + MARGIN + 3;
+    world = { root, cols, rows, W, D, tiles, towers };
+    const half = Math.max(W, D) / 2 + ISLAND_MARGIN + 3;
     sun.target.position.set(0, 0, 0); sun.position.set(-18, 40, 26);
     Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 160 }); sun.shadow.camera.updateProjectionMatrix();
-  }
-
-  /** 旗子的位置跟著棋盤（flagsOf），重蓋棋盤時一起換 */
-  function plantFlags(at) {
-    for (const f of world.flags) { world.root.remove(f.pole); f.pole.traverse((o) => o.geometry?.dispose()); }
-    world.flags = at.map((i) => ({ i, owner: null, ...flagpole(world.root, world.tiles[i].home) }));
   }
 
   function play(ms, run, delay = 0) {
     if (still) { run(1); return; }
     acts.push({ at: performance.now() + delay, ms, run });
+  }
+
+  /** 翻面：跳起來、朝推進的方向轉半圈，側面朝上那一刻換成新主人的顏色 */
+  function flip(tile, owner, delay) {
+    const turn = owner === "right" ? 1 : -1;
+    play(FLIP_MS, (k) => {
+      const e = smooth(k);
+      tile.position.y = TILE_Y + Math.sin(k * Math.PI) * 1.9;
+      tile.rotation.z = turn * Math.PI * (e < 0.5 ? e : e - 1);
+      if (e >= 0.5) tile.material = tileMat[owner ?? "none"];
+      if (k === 1) { tile.position.y = TILE_Y; tile.rotation.z = 0; }
+    }, delay);
+  }
+
+  /** 土地全部平放、換成現在主人的顏色 */
+  const dye = (tile) => { tile.material = tileMat[tile.owner ?? "none"]; };
+  function settle() {
+    acts = [];
+    for (const tile of world.tiles) { dye(tile); tile.position.y = TILE_Y; tile.rotation.set(0, 0, 0); }
+  }
+  function stopFinale() {
+    cue = null;
+    if (finale) { finale.dispose(); finale = null; settle(); }
+  }
+  /** 這一手最後換手的那塊；題目出完才分勝負就用贏家離棋盤中央最近的一塊 */
+  function startFinale() {
+    const { winner, changed, ...calls } = cue, { tiles, towers, root, W, D } = world;
+    cue = null;
+    const mine = tiles.flatMap((o, i) => (o.owner === winner ? [i] : [])).sort((a, b) => tiles[a].home.length() - tiles[b].home.length());
+    finale = createFinale({ root, tiles, towers, target: changed.at(-1) ?? mine[0], rest: TILE_Y, span: Math.max(W, D * 1.5) + 7, dye, color: TEAM[winner], ...calls });
   }
 
   // ---------- 鏡頭 ----------
@@ -139,8 +165,8 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
     const fw = Math.max(80, width - free.left - free.right), fh = Math.max(80, height - free.top - free.bottom);
     const ox = (free.right - free.left) / 2 / width, oy = (free.bottom - free.top) / 2 / height;
     const fit = (w, h) => Math.max((h * height) / fh, (w * height) / fw) / 2 / HALF_FOV;
-    const W = world.W + MARGIN * 2, D = world.D + MARGIN * 2;
     if (view === "tour") {
+      const W = world.W + ISLAND_MARGIN * 2, D = world.D + ISLAND_MARGIN * 2;
       // 繞著島等速轉，遠近與高度慢慢變；減少動態時停在斜前方的全景
       if (!still) tourAz += dt * TOUR_DEG;
       const az = tourAz * DEG, el = (still ? 40 : 36 + 8 * Math.sin(t * 0.11)) * DEG;
@@ -148,23 +174,32 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
       const near = still ? 1 : 0.74 + 0.26 * (0.5 + 0.5 * Math.sin(t * 0.13));
       return { f: new V3(0, 0.6, 0), az, el, d: fit((sx * W + sz * D) * near, ((sz * W + sx * D) * Math.sin(el) + 6) * near), ox, oy };
     }
-    // 遊戲中：從正前方斜上看整個棋盤，格子要鋪滿題目框以外的地方
-    const el = 54 * DEG;
-    return { f: new V3(0, 0, 0.4), az: (still ? 0 : Math.sin(t * 0.2) * 1.5) * DEG, el, d: fit(world.W + 1.2, world.D * Math.sin(el) + 2.4), ox, oy };
+    // 遊戲中：正上方往下看。高度不夠時靠近一點，最下面一列讓題目框蓋掉一小段，上緣貼齊
+    const tall = world.D + 0.8, d = fit(world.W + 0.8, tall - CROP * CELL - 0.4), seen = (2 * HALF_FOV * d * fh) / height;
+    return { f: new V3(0, 0, Math.min(0, (seen - tall) / 2)), az: 0, el: STRAIGHT, d, ox, oy };
   }
 
   function aim(t, dt) {
-    const to = goal(t, dt);
-    const k = 1 - Math.exp(-dt * (view === "tour" ? 6 : 2.4));
+    // 決勝時整個畫面都給演出，鏡頭不讓圓鈕；直拿的螢幕退遠一點才框得進來
+    const shot = finale?.pose(Math.max(1, (1.5 * height) / width)), to = shot ? { ox: 0, oy: 0, ...shot } : goal(t, dt);
+    // 角度取最近的那一圈，鏡頭才不會多繞
+    if (pose) to.az += Math.round((pose.az - to.az) / (Math.PI * 2)) * Math.PI * 2;
+    const jump = shot?.cut && shot.cut !== cut; cut = shot?.cut ?? 0;
+    const k = jump ? 1 : 1 - Math.exp(-dt * (shot ? shot.rate : view === "tour" ? 6 : 2.4));
+    swung = mix(swung, shot?.roll ?? 0, k);
     pose = !pose || still ? to : { f: pose.f.lerp(to.f, k), az: mix(pose.az, to.az, k), el: mix(pose.el, to.el, k), d: Math.exp(mix(Math.log(pose.d), Math.log(to.d), k)), ox: mix(pose.ox, to.ox, k), oy: mix(pose.oy, to.oy, k) };
-    dirOf(pose.az, pose.el, cam.position).multiplyScalar(pose.d).add(pose.f); cam.lookAt(pose.f);
+    dirOf(pose.az, pose.el, cam.position).multiplyScalar(pose.d).add(pose.f);
+    if (finale?.shake > 0.002) { const s = finale.shake * pose.d * 0.014; cam.position.add(new V3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(s)); }
+    cam.lookAt(pose.f); if (Math.abs(swung) > 1e-4) cam.rotateZ(swung);
     cam.aspect = width / height; cam.setViewOffset(width, height, pose.ox * width, pose.oy * height, width, height); cam.updateMatrixWorld();
   }
 
   function render(now, dt) {
     if (!world) return;
     const t = now / 1000;
-    if (!still) world.flags.forEach((f, i) => { f.cloth.rotation.y = 0.12 * Math.sin(t * 3 + i * 2); });
+    if (cue) startFinale();
+    finale?.tick(dt, cam);
+    if (!world) return;
     acts = acts.filter((a) => {
       if (now < a.at) return true;
       const k = clamp((now - a.at) / a.ms); a.run(k); return k < 1;
@@ -196,37 +231,29 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
      * cells 是每格是誰的；changed 是這一題換手的格子（照暈開的先後）。
      * 不在 changed 裡又跟畫面不同的（重開、換棋盤）直接換，不播。
      */
-    setBoard({ cols, rows, cells, changed, flags }) {
+    setBoard({ cols, rows, cells, changed }) {
       const fresh = `${cols}x${rows}` !== layoutKey || !world;
       build(cols, rows);
-      if (fresh || world.flags.map((f) => f.i).join() !== flags.join()) plantFlags(flags);
       cells.forEach((owner, i) => {
         const tile = world.tiles[i];
         if (tile.owner === owner) return;
         const order = changed.indexOf(i);
-        const swap = () => { tile.material = tileMat[owner ?? "none"]; tile.owner = owner; };
-        if (order < 0 || fresh) { swap(); tile.position.y = 0.12; tile.scale.setScalar(1); return; }
         tile.owner = owner;
-        // 彈起來、在最高點換色、落回去比原本高一點點，占下來的地看得出一塊一塊
-        play(POP_MS, (k) => {
-          tile.position.y = 0.12 + Math.sin(k * Math.PI) * 0.9;
-          const s = 1 + Math.sin(k * Math.PI) * 0.08; tile.scale.set(s, 1, s);
-          if (k >= 0.4 && tile.material !== tileMat[owner ?? "none"]) tile.material = tileMat[owner ?? "none"];
-          if (k === 1) { tile.position.y = 0.12; tile.scale.setScalar(1); }
-        }, order * STAGGER_MS);
+        if (order < 0 || fresh) { tile.material = tileMat[owner ?? "none"]; tile.position.y = TILE_Y; tile.rotation.z = 0; return; }
+        // 決勝的這一手由演出換色
+        if (cue) cue.changed = changed;
+        else flip(tile, owner, order * STAGGER_MS);
       });
-      for (const f of world.flags) {
-        const owner = cells[f.i];
-        if (f.owner === owner) continue;
-        const order = Math.max(0, changed.indexOf(f.i)), was = f.owner; f.owner = owner;
-        if (fresh || was === undefined) { f.cloth.material = clothMat[owner ?? "none"]; continue; }
-        // 舊旗沿著旗桿降下、換色再升上去
-        play(900, (k) => {
-          f.cloth.position.y = 3 - Math.sin(Math.min(1, k * 2) * Math.PI / 2) * 2.1 * (k < 0.5 ? 1 : 2 - k * 2);
-          if (k >= 0.5) f.cloth.material = clothMat[owner ?? "none"];
-          if (k === 1) f.cloth.position.y = 3;
-        }, order * STAGGER_MS);
-      }
+    },
+    /**
+     * 決勝：一塊土地從天上砸在最後那一格，其他土地彈起來翻一圈。在 setBoard 之前叫，這一手換手的土地留給演出換色。
+     * 給 null 就收掉，回到正上方的鏡頭。
+     */
+    finale(winner, calls) {
+      stopFinale();
+      if (!winner || !world || still) return;
+      settle();
+      cue = { winner, changed: [], ...calls };
     },
     dispose() {
       dead = true; cancelAnimationFrame(raf); canvas.removeEventListener("webglcontextlost", lost);

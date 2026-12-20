@@ -381,7 +381,8 @@ html[data-zhuyin] .zhuyin-text {
    * 收掉倒著播：--back 時藏起來，最後畫的最先藏。--wipe-time 要蓋過最後一格
    */
   .wipe {
-    --wipe-time: 1.25s;
+    --wipe-ms: 0.5ms; /* 參考動畫的 1ms 播成多久：1ms 是原速（約 1 秒），越小越快 */
+    --wipe-time: 0.6s;
     position: fixed;
     z-index: var(--z-modal); /* 設定卡是 overlay 層，筆刷要在它上面 */
     inset: 0;
@@ -396,7 +397,7 @@ html[data-zhuyin] .zhuyin-text {
     height: 100%;
   }
   .wipe path {
-    transition: visibility 0s calc(var(--t) * 1ms);
+    transition: visibility 0s calc(var(--t) * var(--wipe-ms));
   }
   /* <html data-wipe-back>：單元頁點回首頁，兩頁的筆刷都蓋滿（WipeExit），首頁好了才拿掉、倒著收 */
   :root:not([data-wipe-back]) .home:not([data-leaving]) > .wipe,
@@ -407,7 +408,7 @@ html[data-zhuyin] .zhuyin-text {
   }
   :root:not([data-wipe-back]) .home:not([data-leaving]) > .wipe path,
   :root:not([data-wipe-back]) :has([data-drawn]) > .wipe path {
-    transition-delay: calc(var(--back) * 1ms);
+    transition-delay: calc(var(--back) * var(--wipe-ms));
   }
   @media (prefers-reduced-motion: reduce) {
     .wipe,
@@ -834,6 +835,13 @@ html[data-zhuyin] .zhuyin-text {
   }
 }
 
+/* 換頁的淡入淡出，瀏覽器預設 0.25 秒。沒有 3D 要等的單元就只有這個；有 3D 的用筆刷（Wipe） */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.2s;
+}
+
 /* 關掉動態效果時就別讓 logo 飛，直接跟著頁面換掉 */
 @media (prefers-reduced-motion: reduce) {
   .site-logo {
@@ -906,11 +914,11 @@ html[data-zhuyin] .zhuyin-text {
 }
 
 /*
- * 翻牌配對全螢幕：牌鋪滿投影畫面。邊距縮到 1rem、不吃 64rem 上限也不縮放，
+ * 翻牌配對全螢幕：桌面鋪滿投影畫面，邊距由盤面自己留；不吃 64rem 上限也不縮放，
  * 高度一路傳到盤面；牌寬由頁面依可用寬高算，維持 3:4。
  */
 #game-stage[data-unit="memory"]:fullscreen {
-  padding: 1rem;
+  padding: 0;
 }
 #game-stage[data-unit="memory"]:fullscreen > [data-stage-inner] {
   --fs-scale: 1;
@@ -1024,55 +1032,20 @@ html[data-zhuyin] .zhuyin-text {
   animation: tape-in 420ms var(--ease-out) 760ms both;
 }
 
-/* 破解成功：鎖越搖越兇、在 --open 炸開（鎖扣飛走、鎖身裂兩半），密碼從中間彈出來。
-   --open 要跟 WinCelebration.tsx 的 OPEN_MS 一致。基底都是最後的樣子，降低動態效果時拿掉動畫就是結果 */
+/* 破解成功：立石光圈在 --open 連完，紙膠帶跟在後面。
+   --open 要跟 WinCelebration.tsx 的 OPEN_MS 一致 */
 .password-win {
-  --open: 820ms;
-  animation: stage-shake 380ms var(--ease-out) var(--open);
-}
-@keyframes unlock-tension {
-  0% { transform: none; }
-  20% { transform: rotate(-2deg); }
-  30% { transform: rotate(2deg); }
-  45% { transform: rotate(-4deg) scale(1.02); }
-  55% { transform: rotate(4deg) scale(1.03); }
-  70% { transform: rotate(-6deg) scale(1.05); }
-  80% { transform: rotate(6deg) scale(1.06); }
-  90% { transform: rotate(-7deg) scale(1.08); }
-  100% { transform: scale(1.1); }
-}
-@keyframes unlock-fly {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translate(40px, -200px) rotate(200deg); }
-}
-@keyframes unlock-half-l {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translate(-160px, 80px) rotate(-35deg); }
-}
-@keyframes unlock-half-r {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translate(160px, 80px) rotate(35deg); }
+  --open: 4690ms;
 }
 @keyframes unlock-reveal {
   0% { opacity: 0; transform: scale(0.4); }
   60% { opacity: 1; transform: scale(1.12); }
   100% { opacity: 1; transform: scale(1); }
 }
-.unlock-tension { animation: unlock-tension var(--open) linear both; }
-.unlock-fly,
-.unlock-half-l,
-.unlock-half-r {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.unlock-fly { animation: unlock-fly 520ms var(--ease-out) var(--open) both; }
-.unlock-half-l { animation: unlock-half-l 600ms var(--ease-out) var(--open) both; }
-.unlock-half-r { animation: unlock-half-r 600ms var(--ease-out) var(--open) both; }
 .unlock-reveal { animation: unlock-reveal 420ms var(--ease-out) var(--open) both; }
 .password-win .unlock-late { animation-delay: calc(var(--open) + 260ms); }
 
-/* 時間到：同一把鎖，引信燒到 --open 爆炸 —— 剪紙爆炸雲撐開後散掉、煙往上飄、畫面震得比破解兇。
+/* 時間到：引信在 --open 炸開 —— 剪紙爆炸雲撐開後散掉、煙往上飄、畫面震得比破解兇。
    --open 要跟 TimeUpExplosion.tsx 的 BOOM_MS 一致。爆炸雲與煙的基底是看不見，降低動態效果時只剩結果 */
 .password-boom {
   --open: 700ms;
@@ -1185,27 +1158,6 @@ html[data-zhuyin] .zhuyin-text {
 /* 領地戰：暈開時一格換色的時長。換色是局面本身，降低動態效果時照樣保留 */
 #game-stage[data-unit="quiz-territory"] {
   --territory-fill: 480ms;
-}
-
-/* 領地戰格子上的旗子：換手時（.flag-swap）舊旗降到底、換色、新旗升上來。
-   --from / --to 是新舊隊色，--delay 對齊那格換色的先後 */
-@keyframes flag-drop {
-  0%, 100% { transform: none; }
-  45%, 55% { transform: translateY(24px); }
-}
-@keyframes flag-fill {
-  0%, 49% { fill: var(--from); }
-  51%, 100% { fill: var(--to); }
-}
-.flag-cloth { fill: var(--to); }
-.flag-swap {
-  animation: flag-drop 1400ms var(--ease-in-out) var(--delay) both;
-}
-.flag-swap .flag-cloth {
-  animation: flag-fill 1400ms var(--delay) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .flag-swap, .flag-swap .flag-cloth { animation: none; }
 }
 
 /* 領地戰獲勝：隊旗掉下來插進棋盤。--hit 是旗子落地、紙屑炸開、音效響起的那一刻；

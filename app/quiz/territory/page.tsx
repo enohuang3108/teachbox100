@@ -2,16 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import {
-  GAME_STAGE_ID,
-  PageTemplate,
-} from "@/components/templates/PageTemplate";
+import { Wipe } from "@/components/atoms/Wipe";
+import { usePause } from "@/components/molecules/PlayBar";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { SetupPanel } from "@/components/territory/SetupPanel";
 import { TerritoryStage } from "@/components/territory/TerritoryStage";
 import { useTerritoryGame } from "@/components/territory/useTerritoryGame";
@@ -61,6 +54,7 @@ export default function TerritoryPage() {
 
   const { playCorrectSound, playWrongSound, playCountdownTick, playGoSound } =
     useSound();
+  const pause = usePause();
   const game = useTerritoryGame(
     round.bank,
     round.cap,
@@ -72,7 +66,7 @@ export default function TerritoryPage() {
       else playWrongSound();
     },
     sound,
-    started && !setupOpen,
+    started && !setupOpen && !pause.frozen,
   );
 
   // 唸完後每換一個數字響一拍，選項出現時再響一聲「開始」
@@ -116,31 +110,36 @@ export default function TerritoryPage() {
     <SetupPanel playing startLabel="繼續比賽" onStart={resume} note="比賽暫停中" />
   );
 
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <Tip label="重新開始">
-        <RefreshCWIcon
-          className={ACTION_BTN}
-          size={20}
-          aria-label="重新開始"
-          onClick={game.restart}
-        />
-      </Tip>
-      <SettingsButton onClick={() => setSetupOpen(true)} />
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
-  );
+  /** 離開這一局回設定頁；沒套用的改動留著 */
+  const exit = () => {
+    game.restart();
+    setStarted(false);
+    setSetupOpen(true);
+  };
 
   return (
     <PageTemplate
       page={pageInfo}
-      actions={actions}
-      setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
+      setup={{
+        open: hydrated && setupOpen,
+        started,
+        panel,
+        onClose: resume,
+        play: {
+          pause,
+          onSettings: () => setSetupOpen(true),
+          sound,
+          onSound: setSound,
+          onRestart: game.restart,
+          onExit: exit,
+          onFinish: game.over || game.deciding ? undefined : game.finish,
+          phoneRow: true,
+        },
+      }}
     >
       {hydrated && <TerritoryStage game={game} started={started} preview={draft} names={names} sound={sound} />}
+      {/* 舞台要等 hydrate 才畫，筆刷不能等：伺服器 HTML 就要蓋著；手機設定頁沒有舞台就不蓋 */}
+      <Wipe island="castle" className={started ? undefined : "max-md:hidden"} />
     </PageTemplate>
   );
 }

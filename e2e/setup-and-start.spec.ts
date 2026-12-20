@@ -73,4 +73,24 @@ test("大富翁設定頁直接開局，遊戲中開設定會停錶，改規則�
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(dice).toBeEnabled();
   await expect(card).toBeHidden();
+
+  // 暫停跟開設定一樣停錶，繼續時補回去
+  const bar = page.locator("#game-stage > header");
+  const started = (await saved()).game.startedAt;
+  await bar.getByRole("button", { name: "暫停" }).click();
+  await expect.poll(async () => (await saved()).pausedAt).not.toBeNull();
+  await page.waitForTimeout(1200);
+  await page.getByRole("button", { name: "繼續遊戲" }).click();
+  await expect.poll(async () => (await saved()).game.startedAt).toBeGreaterThanOrEqual(started + 1000);
+
+  // 離開先確認：可以直接結算，也可以回設定頁
+  await bar.getByRole("button", { name: "離開" }).click();
+  const leave = page.getByRole("dialog", { name: "要離開這一局嗎？" });
+  await leave.getByRole("button", { name: "直接結算" }).click();
+  await expect(page.getByText("遊戲結束")).toBeVisible();
+  await bar.getByRole("button", { name: "離開" }).click();
+  await expect(leave.getByRole("button", { name: "直接結算" })).toHaveCount(0);
+  await leave.getByRole("button", { name: "離開" }).click();
+  await expect(card.getByRole("button", { name: "開始遊戲", exact: true })).toBeVisible();
+  expect((await saved()).game).toBeNull();
 });

@@ -64,14 +64,14 @@ export function MorrisStage({
   return (
     <div
       data-morris-board
-      // 場景鋪滿整個螢幕，頂列浮在上面；手機的設定頁只有設定卡，場景先藏著準備
+      // 場景鋪滿整個螢幕，圓鈕浮在上面；手機的設定頁只有設定卡，場景先藏著準備
       className={cn(
         "@container relative flex w-full flex-col overflow-hidden md:h-svh md:min-h-[32rem]",
         flat && "bg-paper",
         !started && "max-md:hidden",
       )}
     >
-      <section aria-label="棋盤" className="relative h-[26rem] shrink-0 md:absolute md:inset-0 md:h-auto">
+      <section aria-label="棋盤" className="relative h-[27rem] shrink-0 md:absolute md:inset-0 md:h-auto">
         {!flat && (
           <MorrisScene
             view={started ? "game" : "tour"}
@@ -99,23 +99,23 @@ export function MorrisStage({
             ))}
           </div>
         )}
-        {/* 鏡頭照這一塊框棋盤：扣掉頂列，再扣掉設定卡與標題（設定頁），或狀態列與題目框（遊戲中） */}
+        {/* 鏡頭照這一塊框棋盤：設定頁讓出頂列與設定卡，遊玩時把題目框上方的留白給棋盤 */}
         <div
           ref={frame}
           className={cn(
             "pointer-events-none absolute inset-0 grid place-items-center",
             started
-              ? "top-14 md:top-34 [#game-stage:fullscreen_&]:top-14"
+              ? "top-[calc(env(safe-area-inset-top)+6rem)] md:inset-x-16 md:top-6"
               : "md:top-20 md:right-[calc(var(--setup-w)+0.75rem)] md:bottom-44 [#game-stage:fullscreen_&]:top-0",
           )}
-          style={started ? { bottom: laneInset } : undefined}
+          style={started && laneInset ? { bottom: `calc(${laneInset}px - 2.7cqw)` } : undefined}
         >
           {!started && flat && <DemoBoard />}
           {started && flat && <FlatBoard game={game} moving={moving} relocating={relocating} nameOf={nameOf} />}
           {started && !flat && <Callout game={game} />}
         </div>
         {started && (
-          <div className="pointer-events-none absolute inset-x-0 top-2 flex justify-center md:top-[5.75rem] [#game-stage:fullscreen_&]:top-2">
+          <div className="pointer-events-none absolute inset-x-0 top-[calc(env(safe-area-inset-top)+4rem)] flex justify-center md:inset-x-16 md:top-2">
             <Status game={game} moving={moving} relocating={relocating} nameOf={nameOf} />
           </div>
         )}
@@ -124,7 +124,7 @@ export function MorrisStage({
       <div
         ref={lanes}
         className={cn(
-          "relative grid gap-3 p-3 transition-[translate,opacity,visibility] delay-150 duration-(--duration-slow) ease-out md:absolute md:inset-x-0 md:bottom-0 md:h-[min(26cqw,44%)] md:grid-cols-2 md:gap-[1.4cqw] md:p-[1.4cqw]",
+          "relative grid gap-3 p-3 transition-[translate,opacity,visibility] delay-150 duration-(--duration-slow) ease-out md:absolute md:inset-x-0 md:bottom-0 md:h-[min(26cqw,37%)] md:grid-cols-2 md:gap-[1.4cqw] md:p-[1.4cqw]",
           !started && "invisible translate-y-1/3 opacity-0 motion-reduce:translate-y-0",
         )}
       >
@@ -223,7 +223,7 @@ function Status({
       key={moving}
       aria-live="polite"
       className={cn(
-        "quiz-enter flex items-center gap-[0.8cqw] rounded-full px-[1.8cqw] py-[0.7cqw] text-[clamp(1rem,1.7cqw,1.9rem)] font-bold text-paper shadow-md",
+        "quiz-enter flex items-center gap-[0.8cqw] rounded-full px-[1.8cqw] py-[0.4cqw] text-[clamp(1rem,1.7cqw,1.9rem)] font-bold text-paper shadow-md",
         SIDE_BG[moving],
       )}
     >
@@ -281,7 +281,6 @@ function QuestionLane({
   const answered = lane.feedback;
   const acting = state.phase === "move" && state.movingSide === side;
   const lockedOut = state.phase === "move" && state.movingSide !== side;
-  const done = Math.min(lane.index + (question ? 1 : 0), lane.queue.length);
   const options = question ? optionsOf(question) : [];
 
   return (
@@ -290,11 +289,6 @@ function QuestionLane({
       name={name}
       data-morris-lane={side}
       className={cn(acting ? "morris-action-lane" : "shadow-[0_0.6cqw_1.6cqw_rgb(0_0_0/0.22)]")}
-      aside={
-        <span className="rounded-full border-[clamp(2px,0.3cqw,5px)] border-border bg-card px-[0.9cqw] py-[0.2cqw] text-[clamp(0.8rem,1.1cqw,1.2rem)] font-bold text-muted-foreground tabular-nums">
-          {done} / {lane.queue.length}
-        </span>
-      }
     >
       {/* 倒數時框裡維持「準備好了 ✓」，大家看棋盤中央的倒數數字就好 */}
       {state.phase === "ready" || state.phase === "countdown" ? (
@@ -304,14 +298,14 @@ function QuestionLane({
       ) : lane.waiting || !question ? (
         <TeamMessage title="等對方換題" body="下一題和對方相同，稍等一下。" />
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col">
+        <div className="flex min-h-0 flex-1 flex-col md:overflow-y-auto">
           <div className="flex flex-1 items-center border-b-2 border-dashed border-border pb-2">
             <p className="zhuyin-text text-[clamp(1.1rem,1.9cqw,2.2rem)] leading-[1.5] font-bold text-balance text-ink">
               {question.text}
             </p>
           </div>
           {/* 回饋夾在題目與選項之間、位置先留好：選項永遠貼在底部，學生站在電子白板前伸手就按得到 */}
-          <div className="min-h-12 md:min-h-[3cqw]">
+          <div className="min-h-12 md:min-h-[2cqw]">
             {answered && (
               <AnswerFeedback
                 correct={answered.correct}
@@ -462,7 +456,7 @@ function FlatBoard({
 }) {
   const { state } = game;
   return (
-    <div className="pointer-events-auto relative aspect-square h-[min(72%,90cqw)] max-h-[38rem]">
+    <div className="pointer-events-auto relative aspect-square h-[min(80%,90cqw)] max-h-[38rem]">
       <div
         data-morris-grid
         data-mover={moving ?? undefined}

@@ -40,6 +40,7 @@ export function MemoryStage({
   const [frame, size] = useSize();
   const cols = size ? fullscreenColumnsFor(cards.length, size.w + GAP, size.h + GAP) : 1;
   const rows = Math.ceil(cards.length / cols);
+  const lastRow = (rows - 1) * cols;
   const renderCard = (card: Card) => {
     if (!started) {
       return (
@@ -65,36 +66,48 @@ export function MemoryStage({
       />
     );
   };
-  // 牌寬：寬、高各算一個上限取小的，牌維持 3:4
-  const cardW = `min((100cqw - ${(cols - 1) * GAP}px) / ${cols}, (100cqh - ${(rows - 1) * GAP}px) / ${rows} * 0.75)`;
+  // 牌寬：寬、高各算一個上限取小的，牌維持 3:4。取整數，有小數時最右欄的圓角會被切掉一點
+  const cardW = size
+    ? Math.floor(Math.min((size.w - (cols - 1) * GAP) / cols, ((size.h - (rows - 1) * GAP) / rows) * 0.75))
+    : 0;
 
   return (
     <div
       data-memory-table
       // 手機的設定頁只有設定卡，桌面先藏著
       className={cn(
-        "bg-secondary relative h-[calc(100svh-5rem)] w-full overflow-clip md:h-svh md:min-h-[32rem] [#game-stage:fullscreen_&]:h-dvh",
+        "bg-secondary relative h-svh w-full overflow-clip md:min-h-[32rem] [#game-stage:fullscreen_&]:h-dvh",
         !started && "max-md:hidden",
       )}
     >
-      {/* 牌排在這一塊：扣掉頂列；設定頁再扣掉設定卡與左下標題 */}
+      {/* 牌排在這一塊：遊玩時讓出圓鈕（桌機在兩側、手機在上方）；設定頁扣掉頂列、設定卡與左下標題 */}
       <div
         ref={frame}
         className={cn(
-          "absolute inset-3 transition-[inset] duration-(--duration-slow) ease-out md:inset-6 [#game-stage:fullscreen_&]:inset-4",
+          "absolute inset-3 transition-[inset] duration-(--duration-slow) ease-out md:inset-6",
           started
-            ? "md:top-24"
+            ? "top-[calc(env(safe-area-inset-top)+4rem)] md:inset-x-16 md:top-6"
             : "md:top-28 md:right-[calc(var(--setup-w)+4rem)] md:bottom-52 md:left-16",
         )}
-        style={{ containerType: "size" }}
       >
-        {/* 外層寬度剛好放 cols 張，flex 換行讓最後一排置中 */}
+        {/* 明訂每排幾張：靠 flex 換行的話，寬度差不到 1px 就會把一張擠到下一排、整盤超出畫面。
+            一張佔兩格，沒滿的最後一排才能往右移半張置中 */}
         <div
-          className="mx-auto flex h-full flex-wrap content-center justify-center"
-          style={{ gap: GAP, width: `calc(${cardW} * ${cols} + ${(cols - 1) * GAP}px)` }}
+          className="grid h-full content-center justify-center"
+          style={{
+            rowGap: GAP,
+            gridTemplateColumns: `repeat(${cols * 2}, ${(cardW + GAP) / 2}px)`,
+          }}
         >
-          {cards.map((card) => (
-            <div key={card.id} className="shrink-0" style={{ width: cardW }}>
+          {cards.map((card, i) => (
+            <div
+              key={card.id}
+              className="flex"
+              style={{
+                paddingInline: GAP / 2,
+                gridColumn: `${i === lastRow ? cols * rows - cards.length + 1 : "auto"} / span 2`,
+              }}
+            >
               {renderCard(card)}
             </div>
           ))}
