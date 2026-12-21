@@ -244,7 +244,7 @@ test("從各站進單元：首頁的筆刷蓋滿才換頁，單元頁的筆刷�
   });
   const fills: (string | undefined)[] = [];
   for (const [name, url] of [
-    ["玩城堡戰", /\/quiz\/cannon$/],
+    ["玩全線通車", /\/rail-rush$/],
     ["開始抽籤", /\/draw$/],
   ] as const) {
     await page.goto("/");

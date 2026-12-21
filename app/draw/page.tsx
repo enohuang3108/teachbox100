@@ -1,6 +1,7 @@
 import { hubs, pages } from "@/app/pages.config";
 import { DrawHub } from "@/components/draw/DrawHub";
 import { PageTitleBar } from "@/components/molecules/PageTitleBar";
+import { UnitFont } from "@/components/templates/UnitFont";
 import { UnitHelp } from "@/components/organisms/UnitHelp";
 import { getBreadcrumbSchema, getBreadcrumbTrail, getFaqSchema, getHubSchema } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
@@ -16,6 +17,7 @@ const units = hub.children.map((key) => ({ path: pages[key].path, title: pages[k
 export default function DrawHubPage() {
   return (
     <>
+      <UnitFont />
       {[getHubSchema(HUB_KEY), getBreadcrumbSchema(HUB_KEY), getFaqSchema(HUB_KEY)].map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}

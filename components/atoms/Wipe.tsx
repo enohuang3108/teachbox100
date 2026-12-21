@@ -1,5 +1,6 @@
 import { hubs, pages } from "@/app/pages.config";
 import { WipeExit } from "@/components/atoms/WipeExit";
+import { settle } from "@/lib/page-settled";
 import { cn } from "@/lib/utils";
 
 /**
@@ -52,7 +53,6 @@ export type WipeIsland = keyof typeof WIPE_COLORS;
 
 /** 頁面裡放了 Wipe 的單元：只有要等 3D 的才用，沒有 3D 的走一般換頁的淡入淡出。首頁任何連結點進去都先刷滿再換頁；沒放的不能列，會刷滿了卻沒人收 */
 export const WIPE_PAGES: Partial<Record<string, WipeIsland>> = {
-  [pages["quiz-cannon"].path]: "castle",
   [pages["quiz-territory"].path]: "castle",
   [pages["rail-rush"].path]: "rail",
   [pages.monopoly.path]: "monopoly",
@@ -85,6 +85,7 @@ export function Wipe({ className, island }: { className?: string; island?: WipeI
 export async function revealStage(canvas: HTMLElement) {
   await painted();
   canvas.dataset.drawn = "";
+  settle();
 }
 
 /** 等這一格真的畫出來、換頁的淡入也結束（淡入還沒完就掃走，會疊到上一頁的筆刷） */

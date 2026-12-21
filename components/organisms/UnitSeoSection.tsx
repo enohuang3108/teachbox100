@@ -2,7 +2,7 @@ import { pages, type Page } from "@/app/pages.config";
 import { CURRICULUM, pageSeo } from "@/lib/seo-content";
 import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
 import { cn } from "@/lib/utils";
-import { Link } from "next-view-transitions";
+import { HoverPrefetchLink } from "@/components/atoms/HoverPrefetchLink";
 import Image from "next/image";
 
 /**
@@ -108,12 +108,13 @@ export function UnitSeoSection({
       <ul className="mt-4 flex flex-wrap gap-2.5">
         {others.map(([key, other]) => (
           <li key={key}>
-            <Link
+            {/* 二十幾個單元一進頁就全部預抓，白板的頻寬與記憶體吃不消；滑過去才抓 */}
+            <HoverPrefetchLink
               href={other.path}
               className="bg-sand text-ink-soft hover:text-ink inline-flex rounded-full px-4 py-2 text-sm font-semibold"
             >
               {other.title}
-            </Link>
+            </HoverPrefetchLink>
           </li>
         ))}
       </ul>

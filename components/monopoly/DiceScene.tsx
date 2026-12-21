@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { orientDie, sampleDie } from "@/lib/monopoly/dice";
 
@@ -47,7 +48,6 @@ export default function DiceScene({ values, onComplete, still = false }: { value
     loadAssets().then(([model, motion]) => {
       if (disposed) return;
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.setClearColor(0, 0);
@@ -60,6 +60,9 @@ export default function DiceScene({ values, onComplete, still = false }: { value
       const light = new THREE.DirectionalLight(0xfff2dc, 4);
       light.position.set(-3, 10, 5); light.castShadow = true;
       light.shadow.mapSize.set(1024, 1024);
+      // 只播一秒，不看掉格；記憶體小的裝置一開始就限畫布像素（lib/three-quality.ts）
+      const quality = createQuality(renderer, { cap: 2, lights: [light] });
+      quality.dispose();
       Object.assign(light.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 });
       light.shadow.normalBias = .025; scene.add(light);
       ground = new THREE.Mesh(new THREE.PlaneGeometry(100, 100), new THREE.ShadowMaterial({ opacity: .22 }));
@@ -76,7 +79,8 @@ export default function DiceScene({ values, onComplete, still = false }: { value
       const resize = () => {
         if (!renderer) return;
         const width = container.clientWidth, height = container.clientHeight;
-        renderer.setSize(width, height);
+        quality.size(width, height);
+        Object.assign(renderer.domElement.style, { width: `${width}px`, height: `${height}px` });
         const aspect = width / Math.max(height, 1);
         const span = Math.max(4.8, (key.includes(",") ? 9.4 : 5.8) / aspect);
         camera.left = -span * aspect / 2; camera.right = span * aspect / 2;

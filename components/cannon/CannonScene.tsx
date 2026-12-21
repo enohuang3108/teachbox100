@@ -58,6 +58,7 @@ export default function CannonScene({
       return;
     }
     engine.current = instance;
+    if (process.env.NODE_ENV !== "production") Object.assign(window, { __cannon: instance });
     played.current = 0;
     built.current = durability;
     const fit = () => instance.resize(element.clientWidth, element.clientHeight, inset.current);

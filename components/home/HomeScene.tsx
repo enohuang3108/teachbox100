@@ -3,7 +3,6 @@
 import atlas from "@/components/home/generated/monopoly-atlas.webp";
 import { painted, WIPE_COLORS, WIPE_PAGES } from "@/components/atoms/Wipe";
 import { closeIntro, fadeIntro, introOn } from "@/components/home/intro";
-import { createIslandScene } from "@/components/home/islands/scene";
 import { ISLANDS } from "@/components/home/stage";
 import { getTheme, onThemeChange } from "@/components/home/theme";
 import { settle } from "@/lib/page-settled";
@@ -31,8 +30,15 @@ function canRender() {
   return Boolean(gl);
 }
 
-// 3D 的程式跟首頁打包在一起：HTML 一到就平行抓，不用等 React 接手後才開始下載
-if (typeof window !== "undefined" && worthTrying()) new Image().src = atlas.src;
+// 島的 3D（含 three.js）不能直接 import：這個模組會跟著共用的換頁元件（next-view-transitions）出現在每一頁，
+// 直接 import 的話連計時器這種沒有 3D 的頁也要下載、解析整套 three.js。改成動態載入，首頁在 HTML 一到就平行抓
+const loadIslands = () => import("@/components/home/islands/scene");
+type IslandScene = Awaited<ReturnType<Awaited<ReturnType<typeof loadIslands>>["createIslandScene"]>>;
+// 只在首頁：不擋的話每一頁都多抓 3D 的程式與這張 154 KB 的圖
+if (typeof window !== "undefined" && location.pathname === "/" && worthTrying()) {
+  new Image().src = atlas.src;
+  void loadIslands();
+}
 
 export function HomeScene() {
   const mount = useRef<HTMLDivElement>(null);
@@ -47,7 +53,7 @@ export function HomeScene() {
     root.dataset.boot = ""; // 先不放靜態圖，免得閃一下又換成 3D
     const abort = new AbortController();
     const { signal } = abort;
-    let scene: Awaited<ReturnType<typeof createIslandScene>> = null;
+    let scene: IslandScene = null;
     let building: AbortController | undefined;
     let busy = 0; // 正在背後蓋新配色、或新舊還疊著
 
@@ -136,6 +142,7 @@ export function HomeScene() {
       busy++;
       try {
         if (!old && !canRender()) return;
+        const { createIslandScene } = await loadIslands();
         const next = await createIslandScene({
           root,
           theme: getTheme(),

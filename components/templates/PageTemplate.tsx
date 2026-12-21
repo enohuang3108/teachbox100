@@ -19,6 +19,7 @@ import { UnitSeoSection } from "@/components/organisms/UnitSeoSection";
 import { UnitHelp } from "@/components/organisms/UnitHelp";
 import { useState } from "react";
 import { SetupStage, type SetupStageProps } from "./SetupStage";
+import { UnitFont } from "./UnitFont";
 import { PageTitleBar } from "../molecules/PageTitleBar";
 
 /** 全螢幕的目標元素；樣式在 styles/globals.css 的 #game-stage:fullscreen */
@@ -85,6 +86,7 @@ export const PageTemplate = ({
 
   return (
     <>
+      <UnitFont />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

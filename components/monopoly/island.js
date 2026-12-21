@@ -1,6 +1,7 @@
 // 大富翁島：遊戲的 34 格棋盤放在首頁那座島上。設定時鏡頭繞島慢慢飛，開始後拉到正上方往下看，棋子、房子、地主顏色都照遊戲狀態擺。
 // 規則與走幾格由呼叫端決定（MonopolyGame），這裡只演出來。
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { createToon } from "@/components/cannon/toon";
 import { clamp, kit, mix, smooth } from "@/components/home/islands/models";
@@ -9,9 +10,10 @@ import { BRAND } from "@/lib/design-tokens";
 import { BOARD } from "@/lib/monopoly/board";
 import { characterById } from "@/lib/monopoly/characters";
 import { tilePos } from "./tile-pos";
+import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
 
 const V3 = THREE.Vector3, DEG = Math.PI / 180, UP = new V3(0, 1, 0);
-const FAMILY = '"Chiron GoRound TC Variable", sans-serif';
+const FAMILY = CANVAS_FAMILY;
 /** 一格多寬；棋盤 12×7 格，中心在原點 */
 const T = 3.5, TOP = 0.96;
 const CELLS = BOARD.map((_, i) => { const { row, col } = tilePos(i); return { x: (col - 6.5) * T, z: (row - 4) * T }; });
@@ -139,6 +141,8 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
   scene.add(new THREE.HemisphereLight("#ffffff", "#d8d2e6", 2.1));
   const sun = new THREE.DirectionalLight("#ffffff", 1.5); sun.position.set(-20, 46, 26); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 2, lights: [sun], scene });
   Object.assign(sun.shadow.camera, { left: -36, right: 36, top: 28, bottom: -28, near: 1, far: 120 });
 
   let dirty = true, dead = false;
@@ -176,7 +180,7 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
   });
   // 字型分很多小檔，用到的字到了再畫一次
   const glyphs = BOARD.map((t) => t.name).join("") + "售過路費$,0123456789";
-  Promise.all([900, 700].map((w) => document.fonts.load(`${w} 60px ${FAMILY}`, glyphs))).then(() => { if (!dead) tiles.forEach(paint); }, () => {});
+  Promise.all([900, 700].map((w) => loadCanvasFont(`${w} 60px`, glyphs))).then(() => { if (!dead) tiles.forEach(paint); }, () => {});
 
   // ---------- 房子與旅館：地主的顏色 ----------
   const roofGeo = new THREE.CylinderGeometry(1, 1, 1, 3).rotateZ(Math.PI / 2).rotateX(-Math.PI / 2);
@@ -311,6 +315,7 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
+    if (quality.frame(now)) dirty = true;
     if (width > 1 && height > 1 && touring !== null) render(now, dt);
   }
   raf = requestAnimationFrame(frame);
@@ -338,7 +343,7 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
       if (w < 2 || h < 2) return;
       const stand = w / h < 0.8;
       if (stand !== upright) { upright = stand; face(true); }
-      if (sized) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); dirty = true; }
+      if (sized) { quality.size(w, h); dirty = true; }
       if (moved && touring !== null && !(flyMs && performance.now() - flyAt < flyMs)) fly(arrived ? 0 : 900);
       dirty = true;
       // 改大小會清空畫布，當場補畫才不會閃一格
@@ -370,6 +375,7 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
       const { x, z } = CELLS[pos]; ring.position.set(x, TOP + 0.03, z); ring.material.color.set(color); ring.visible = true; ringAt = performance.now(); dirty = true;
     },
     dispose() {
+      quality.dispose();
       dead = true; cancelAnimationFrame(raf); canvas.removeEventListener("webglcontextlost", lost);
       scene.traverse((o) => { o.geometry?.dispose(); for (const x of [o.material ?? []].flat()) { x.map?.dispose(); x.dispose(); } });
       renderer.dispose(); renderer.forceContextLoss();

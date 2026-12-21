@@ -3,9 +3,10 @@ import * as THREE from "three";
 import { BRAND } from "@/lib/design-tokens";
 import { ROLL_MS } from "@/lib/dice/game";
 import { DIE_NORMALS, orientDie, sampleDie } from "@/lib/monopoly/dice";
+import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
 
 const RED = "#e2583a", CREAM = "#fff3dc";
-const FAMILY = '"Chiron GoRound TC Variable", sans-serif';
+const FAMILY = CANVAS_FAMILY;
 
 /** 透明底的字；字型分很多小檔，字到了會再畫一次並叫 ready */
 export function textPlane(w, h, ready) {
@@ -24,7 +25,7 @@ export function textPlane(w, h, ready) {
       rows.forEach((row, i) => c.fillText(row, canvas.width / 2, canvas.height / 2 + (i - (rows.length - 1) / 2) * size * 1.1));
       map.needsUpdate = true; ready();
     };
-    draw(); document.fonts.load(`900 60px ${FAMILY}`, text || " ").then(draw, () => {});
+    draw(); loadCanvasFont("900 60px", text || " ").then(draw, () => {});
   };
   return { plane, write };
 }

@@ -2,8 +2,10 @@
 // 原型在 docs/specs/2026-12-06-quiz-cannon.md 提到的暫存區，這份是它搬進來的版本；
 // 只播放 lib/cannon/game.ts 已經決定的結果（誰打誰、扣幾點、是不是強化彈或最後一發）。
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { ConvexGeometry } from "three/examples/jsm/geometries/ConvexGeometry.js";
 import { createToon } from "./toon";
+import { FIT, TOUR, TOUR_SPEED, VIEW as view } from "./rig";
 
 /**
  * 兩座城堡、地形、特效與運鏡，畫在呼叫端給的 scene 裡；renderer、相機與每幀迴圈由呼叫端負責。
@@ -266,7 +268,9 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     }
     grow(0, 0, h, 0, Math.round(7 + h*w*26));
     if (fork) grow(stem(fork), h*fork, h*0.3, lean > 0 ? -1 : 1, 5);
-    const geo = mergeGeos(parts); ivies.set(seed, geo); return geo;
+    const geo = mergeGeos(parts); ivies.set(seed, geo);
+    geo.userData.ivy = [seed, h, w, lean, fork]; // 匯出給自己的引擎：只存參數，worker 照同一個 seed 長出來（components/cannon-lite/ivy.ts）
+    return geo;
   }
   const flags = [];
   function addFlag(parent, tm, y){
@@ -409,6 +413,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     const n = hp - 1, T = design.targets, picks = [];
     for (let i = 0; i < n; i++) picks.push(T[n <= 1 ? 0 : Math.round(i * (T.length - 1) / (n - 1))]);
     c.plan = [...picks, { final:true }];
+    c.targets = T; // 匯出給自己的引擎（scripts/launcher/），遊戲不讀
     return c;
   }
 
@@ -522,10 +527,8 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   const rig = { cam:new THREE.PerspectiveCamera(20, 1, 1, 900), baseAz:0, baseEl:0.6, baseDist:110, focus0:new V3(),
     cur:{ focus:new V3(), dist:110, az:0, el:0.6, roll:0 }, seq:[], shake:0, fit:[] };
   const rigs = [rig, rig];
-  for (const x of [-25, 25]) for (const z of [-8, 8]) for (const y of [-1.5, 11]) rig.fit.push(new V3(x, y, z));
+  for (const [x, y, z] of FIT) rig.fit.push(new V3(x, y, z));
   function camPos(out, focus, dist, az, el){ return out.set(Math.cos(el)*Math.cos(az), Math.sin(el), Math.cos(el)*Math.sin(az)).multiplyScalar(dist).add(focus); }
-  // 鏡頭：az、el 是度數，加在基準角度（正前方、俯角 40°）上；zoom 乘在自動距離上；fx/fy/fz 移動焦點（2026-12-07 使用者用拉桿調定）
-  const view = { az:0, el:-5, zoom:0.88, fov:32, fx:0, fy:4, fz:-1 };
   const DEG = Math.PI / 180;
   // 畫面畫滿 w × h，鏡頭只照扣掉四邊 inset（頂列、設定卡、題目框）後的那塊框
   function fitRig(r, w, h, inset){
@@ -559,22 +562,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     return pose(rig, { k:0.85 + along*0.3, az:a, el:-0.2 + along*0.22, rate:2.5 });
   }
 
-  // 設定頁的巡禮：往同一個方向繞戰場，一路不停；兩座島看法不同——
-  // 藍島：城堡正面、大砲、小屋；退到背面全景；紅島：池塘、貼近城門、升到屋頂、大砲側面，再直直拉遠。
-  // 每個點是鏡頭的位置，中間用平滑曲線連起來。az 是繞到幾度（90 是正面）；at 是看島上哪裡（島自己的座標），沒有 at 就看全景
-  const TOUR = [
-    { az:90, el:0.46 },
-    { az:158, el:0.2, team:1, at:[-4.4, 6.4, -0.5], dist:33 },
-    { az:192, el:0.26, team:1, at:[6.6, 2.0, 3.0], dist:14 },
-    { az:214, el:0.42, team:1, at:[7.8, 0.8, -3.0], dist:17 },
-    { az:270, el:0.46 },
-    { az:304, el:0.36, team:0, at:[6.4, 1.0, -4.0], dist:19 },
-    { az:346, el:0.14, team:0, at:[-1.6, 3.6, -0.5], dist:20 },
-    { az:396, el:0.44, team:0, at:[-4.4, 8.0, -0.5], dist:21 },
-    { az:438, el:0.2, team:0, at:[7.0, 2.0, 3.2], dist:14 },
-  ];
-  // 每秒走「鏡頭距離的幾成」：照距離算，拉近時畫面才不會突然變快
-  const TOUR_SPEED = 0.2;
+  // 巡禮路線與鏡頭參數在 rig.js（自己的引擎也讀同一份）
   function tourPoint(i){
     const n = TOUR.length, p = TOUR[((i % n) + n) % n];
     return {
@@ -772,6 +760,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   // 背景是淺色紙，加亮混色會被洗白看不見，一律用一般混色
   const glow = (color, opacity = 1) => new THREE.MeshBasicMaterial({ color, transparent:true, opacity, depthWrite:false });
   const unitCyl = new THREE.CylinderGeometry(1, 1, 1, 6, 1, true), waveGeo = new THREE.RingGeometry(0.82, 1, 48), coreGeo = new THREE.IcosahedronGeometry(1, 1);
+  const tailGeo = new THREE.ConeGeometry(2, 12, 16, 1, true);
   const UP = new V3(0, 1, 0);
   function flash(strength = 1){
     if (!reducedMotion) onFlash?.(strength);
@@ -812,7 +801,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
       const sky = to.clone().add(new V3(-dir*16, powerCam.meteor.height, 12)), fall = powerCam.meteor.fall;
       const g = new THREE.Group(), core = new THREE.Mesh(coreGeo, glow("#ffe26b")), shell = new THREE.Mesh(coreGeo, glow("#ff7a1f", 0.75)), aura = new THREE.Mesh(coreGeo, glow("#e8341c", 0.45));
       core.scale.setScalar(1.6); shell.scale.setScalar(2.3); aura.scale.setScalar(3.3); g.add(core, shell, aura);
-      const tail = new THREE.Mesh(new THREE.ConeGeometry(2, 12, 16, 1, true), glow("#ff8a2a", 0.45)); tail.position.y = 6; g.add(tail);
+      const tail = new THREE.Mesh(tailGeo, glow("#ff8a2a", 0.45)); tail.position.y = 6; g.add(tail);
       g.position.copy(sky); g.quaternion.setFromUnitVectors(UP, sky.clone().sub(to).normalize()); scene.add(g);
       sh.m = g; sh.pos = g.position;
       let tt = 0, acc = 0;
@@ -1005,6 +994,12 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
 
   return {
     step, fire, teams, rig, fitRig, updateRig, showcase, resetCastle,
+    /** 匯出給自己的引擎（scripts/launcher/export-cannon.mjs）：特效用的形狀與材質、旗子、地形高度，遊戲不讀 */
+    exportable: {
+      geos: { ball:ballGeo, bigBall:bigBallGeo, puff:puffIM.geometry, chip:chipIM.geometry, flame:flameGeo, runBody, runHead, unitCyl, wave:waveGeo, core:coreGeo, tail:tailGeo },
+      mats: { ball:M.ball, puff:M.puff, fireR:M.fireR, fireO:M.fireO, fireY:M.fireY, runRed:RUN.red, runBlue:RUN.blue, skin:RUN.skin, chip:TEAM.red.M.stonePlain },
+      flags, isl:ISL, powerCam,
+    },
     /** 這一隊的城堡已經垮了，或還有砲彈在飛 */
     busy: (side) => teams[side].castle.done || shells.length > 0,
     reset(next){
@@ -1032,7 +1027,6 @@ export function createCannonEngine(canvas, { durability, reducedMotion, onCollap
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene();
 
   // 方向光只拿來投影子；明暗由下面的三色平塗決定
@@ -1041,6 +1035,8 @@ export function createCannonEngine(canvas, { durability, reducedMotion, onCollap
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left:-36, right:36, top:26, bottom:-26, near:1, far:110 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 1.5, lights: [sun], scene });
 
   const field = createBattlefield(scene, { durability, reducedMotion, onCollapsed, soil:{
     // 設定頁的運鏡壓得低、看得到島的側面；深色自動調暗會變成全黑，暗面直接給色
@@ -1062,11 +1058,9 @@ export function createCannonEngine(canvas, { durability, reducedMotion, onCollap
     if (!inset || reducedMotion) inset = { ...next };
     field.fitRig(rig, w, h, inset);
     if (!resized) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(w, h, false);
+    quality.size(w, h);
     // 改大小會清空畫布，當場補畫才不會閃一格
     field.updateRig(rig, 0);
-    renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, rig.cam);
   }
   /** 設定卡收走、題目框升上來時，鏡頭慢慢移到新的位置 */
@@ -1079,7 +1073,6 @@ export function createCannonEngine(canvas, { durability, reducedMotion, onCollap
   function frame(t, dt){
     if (width >= 2 && height >= 2) easeInset(dt);
     field.step(t, dt); field.updateRig(rig, dt);
-    renderer.shadowMap.needsUpdate = true;
     if (width >= 2 && height >= 2) renderer.render(scene, rig.cam);
   }
   let last = performance.now(), running = true, raf = 0;
@@ -1087,6 +1080,7 @@ export function createCannonEngine(canvas, { durability, reducedMotion, onCollap
     if (!running) return;
     // 第一幀的 rAF 時間可能比 last 還早，時間差不能是負的
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    quality.frame(now);
     frame(now / 1000, dt);
     raf = requestAnimationFrame(loop);
   }
@@ -1099,8 +1093,10 @@ export function createCannonEngine(canvas, { durability, reducedMotion, onCollap
     /** 展示運鏡：orbit、tour，或 null 回到遊戲視角 */
     showcase: field.showcase,
     reset: field.reset,
+    /** 開發與 build 時匯出啟動器場景用（scripts/launcher/），遊戲本身不讀 */
+    debug: { scene, rig, renderer, field, sun },
     dispose(){
-      running = false; cancelAnimationFrame(raf); field.dispose();
+      running = false; cancelAnimationFrame(raf); field.dispose(); quality.dispose();
       scene.traverse(o => { if (o.geometry) o.geometry.dispose(); });
       renderer.dispose();
     },

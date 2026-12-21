@@ -15,6 +15,7 @@ import type { MotionValue } from "motion/react";
 import type { DiceView, GachaView, IchibanView, LadderView, ToolKey, WheelView } from "./types";
 
 // three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
+// 不像其他單元提早抓 3D：抽籤島的程式大，提早到會在 hydrate 時執行，白板上量起來反而慢（2026-12-21 A/B）
 const DrawScene = dynamic(() => import("./DrawScene"), { ssr: false });
 
 /**

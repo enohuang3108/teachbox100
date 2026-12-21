@@ -1,6 +1,7 @@
 // 領地戰的 3D 場景：一座浮島，島頂是一格格的土地，藍隊城塔在左上角外、紅隊在右下角外。
 // 只播放邏輯已經決定的事：setBoard 給每格是誰的、這一題哪些格換手（照先後），格子一格接一格彈起來換色。
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { createToon } from "@/components/cannon/toon";
 import { clamp, kit, mix, smooth } from "@/components/home/islands/models";
 import { createFinale } from "./finale";
@@ -35,6 +36,8 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
   // 方向光只拿來投影子，明暗由三色平塗決定
   const sun = new THREE.DirectionalLight("#ffffff", 1); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 1.75, lights: [sun], scene });
   const toon = createToon(); toon.sideRight.value.set(0.92, 0, -0.39);
   const K = kit(toon);
   const tileMat = {
@@ -212,6 +215,7 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
+    quality.frame(now);
     if (width > 1 && height > 1) render(now, dt);
   }
   raf = requestAnimationFrame(frame);
@@ -224,7 +228,7 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
       const sized = w !== width || h !== height;
       width = w; height = h; if (EDGES.some((e) => insets[e] !== free[e])) free = { ...insets };
       if (w < 2 || h < 2) return;
-      if (sized) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); render(performance.now(), 0); }
+      if (sized) { quality.size(w, h); render(performance.now(), 0); }
     },
     show(next) { view = next; },
     /**
@@ -256,6 +260,7 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
       cue = { winner, changed: [], ...calls };
     },
     dispose() {
+      quality.dispose();
       dead = true; cancelAnimationFrame(raf); canvas.removeEventListener("webglcontextlost", lost);
       clear();
       // 不強制收掉 context：開發模式掛兩次會拿同一張畫布再建一次

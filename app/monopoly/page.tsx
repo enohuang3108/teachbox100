@@ -19,7 +19,11 @@ import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { cn } from "@/lib/utils";
 
 // three.js 與 howler 只在瀏覽器跑；頁面其他部分照常 SSR，說明與 FAQ 才進得了 HTML
-const MonopolyGame = dynamic(() => import("@/components/monopoly/MonopolyGame"), { ssr: false });
+const loadGame = () => import("@/components/monopoly/MonopolyGame");
+// 頁面的 JS 一跑就開始抓 3D，不等 hydrate 完才排隊；白板網路上差約半秒。
+// 只在自己這頁：別頁預抓這一頁時，這個模組也會被執行
+if (typeof window !== "undefined" && location.pathname.startsWith("/monopoly")) void loadGame();
+const MonopolyGame = dynamic(loadGame, { ssr: false });
 
 const pageInfo: PageWithKey = { ...pages.monopoly, key: "monopoly" };
 

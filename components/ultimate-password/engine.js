@@ -2,6 +2,7 @@
 // 只播放邏輯已經決定的事：setBoard 給範圍、選到哪個洞、放過石頭的洞、破解或爆炸。每個洞都能放，
 // 密碼還可能在的洞淡淡發光，鏡頭跟著範圍拉近。點洞由畫面上的透明按鈕負責，這裡每幀把按鈕擺到洞上。
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { createToon } from "@/components/cannon/toon";
 import { clamp, kit, mix } from "@/components/home/islands/models";
@@ -47,6 +48,8 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
   // 方向光只拿來投影子，明暗由三色平塗決定
   const sun = new THREE.DirectionalLight("#ffffff", 1); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 1.75, lights: [sun], scene });
   const toon = createToon(); toon.sideRight.value.set(0.92, 0, -0.39);
   const K = kit(toon);
   const sand = K.m("#d8c8a6", { top: "#f4ead0", right: "#c2b08c" });
@@ -532,6 +535,7 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
+    quality.frame(now);
     if (width > 1 && height > 1) render(now, dt);
   }
   raf = requestAnimationFrame(frame);
@@ -544,13 +548,14 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
       const sized = w !== width || h !== height;
       width = w; height = h; if (EDGES.some((e) => insets[e] !== free[e])) free = { ...insets };
       if (w < 2 || h < 2) return;
-      if (sized) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); render(performance.now(), 0); }
+      if (sized) { quality.size(w, h); render(performance.now(), 0); }
     },
     show(next) { view = next; },
     /** 照數字順序的洞按鈕；傳 ref，數量跟著範圍變 */
     setButtons(ref) { buttonsRef = ref; },
     setBoard,
     dispose() {
+      quality.dispose();
       dead = true; cancelAnimationFrame(raf); canvas.removeEventListener("webglcontextlost", lost);
       scene.traverse((o) => o.geometry?.dispose());
       [carve, haloMat, glowMat, ringMat, linkCore, linkHalo, ...shrine.flatMap((st) => [st.rune, st.orb.material])].forEach((m) => m.dispose());

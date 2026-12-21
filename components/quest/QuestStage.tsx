@@ -9,6 +9,10 @@ import { cn } from "@/lib/utils";
 import { foeName } from "./foes";
 
 type Engine = ReturnType<typeof import("./engine").createQuestEngine>;
+const loadEngine = () => import("./engine");
+// 頁面的 JS 一跑就開始抓 3D，不等 hydrate 完才排隊；白板網路上差約半秒。
+// 只在自己這頁：別頁預抓這一頁時，這個模組也會被執行
+if (typeof window !== "undefined" && location.pathname.startsWith("/quiz/quest")) void loadEngine();
 
 /** 浮島上看得到的一切：走到第幾隻、眼前這隻剩幾滴、這一題的回饋、輸贏 */
 export interface QuestView {
@@ -52,7 +56,7 @@ export function QuestStage({
     if (!element) return;
     let alive = true, observer: ResizeObserver | undefined;
     const fail = () => { if (alive) { setFlat(true); onApproach(false); } revealStage(element); };
-    import("./engine").then(({ createQuestEngine }) => {
+    loadEngine().then(({ createQuestEngine }) => {
       if (!alive) return;
       const instance = createQuestEngine(element, {
         reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,

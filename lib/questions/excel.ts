@@ -1,4 +1,5 @@
-import * as XLSX from "xlsx";
+// SheetJS 壓縮後 155 KB：只有匯入檔案、下載範本時才載，出題遊戲一開頁不用等它
+const loadXlsx = () => import("xlsx");
 import { ANSWER_LENGTH_LIMIT } from "./answer-length";
 import type { Difficulty, Question, QuestionType } from "./types";
 
@@ -166,7 +167,7 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
 
 // === 瀏覽器端：檔案 → rows ===
 export async function rowsFromFile(file: File): Promise<RawRow[]> {
-  const buf = await file.arrayBuffer();
+  const [buf, XLSX] = await Promise.all([file.arrayBuffer(), loadXlsx()]);
   const wb = XLSX.read(buf, { type: "array" });
   const sheet = wb.Sheets[wb.SheetNames[0]];
   return XLSX.utils.sheet_to_json<RawRow>(sheet, { defval: "" });
@@ -208,7 +209,8 @@ ${allowShort ? "簡答｜台灣最長的河川是？｜｜｜｜｜濁水溪｜�
 export const AI_QUESTION_PROMPT = aiQuestionPrompt();
 
 // === 下載範本 ===
-export function buildTemplateBlob({ allowShort = true } = {}): Blob {
+export async function buildTemplateBlob({ allowShort = true } = {}): Promise<Blob> {
+  const XLSX = await loadXlsx();
   const data = [
     {
       題型: "選擇",

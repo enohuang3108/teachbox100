@@ -1,4 +1,5 @@
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
+import { HoverPrefetchLink } from "@/components/atoms/HoverPrefetchLink";
 import { cn } from "@/lib/utils";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
@@ -56,7 +57,7 @@ export const PageTitleBar = ({
   >
     <Link
       href="/"
-      prefetch={true}
+      prefetch={false}
       aria-label="回首頁"
       className="shrink-0 transition-transform duration-150 ease-out active:scale-[0.97]"
     >
@@ -81,12 +82,12 @@ export const PageTitleBar = ({
     >
       <ol className="flex flex-wrap items-center gap-x-1.5 text-sm">
         <li className={cn(compact && "max-sm:hidden")}>
-          <Link
+          <HoverPrefetchLink
             href="/"
             className="text-ink-soft hover:text-ink rounded px-1 py-0.5 transition-colors duration-150"
           >
             首頁
-          </Link>
+          </HoverPrefetchLink>
         </li>
         {trail.map((crumb, i) => (
           <li
@@ -118,12 +119,12 @@ export const PageTitleBar = ({
                 </span>
               )
             ) : (
-              <Link
+              <HoverPrefetchLink
                 href={crumb.path}
                 className="text-ink-soft hover:text-ink truncate rounded px-1 py-0.5 transition-colors duration-150"
               >
                 {crumb.title}
-              </Link>
+              </HoverPrefetchLink>
             )}
           </li>
         ))}

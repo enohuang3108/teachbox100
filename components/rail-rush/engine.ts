@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import type { Insets } from "@/lib/hooks/useInsets";
 import { COLS, ROWS, goalStation, obstacleAt, startStation, key, type Cell, type Game } from "@/lib/rail-rush/game";
 import { aim, blend, clamp01, easeOut, eyeOf, mix, pose, smooth, type Pose } from "./shots";
@@ -15,7 +16,6 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(SKY);
   const scene = new THREE.Scene();
   // 天空：下緣跟霧同色，往上漸深
@@ -29,6 +29,8 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
   const sun = new THREE.DirectionalLight("#fff4df", 1.5);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 2, lights: [sun], scene });
   sun.shadow.normalBias = 0.03;
   scene.add(sun, sun.target);
   /** 運鏡時從鏡頭旁邊補光，逆光的車頭才看得清楚 */
@@ -626,6 +628,7 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
     const seconds = (now - sceneAt) / 1000;
     let dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
+    quality.frame(now);
     if (path.length > 1) {
       if (current === "crash") crash(reducedMotion ? 99 : seconds);
       else {
@@ -677,10 +680,11 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
       size = { width, height };
       inset = covered;
       tour = null;
-      renderer.setSize(width, height, false);
+      quality.size(width, height);
     },
     dispose: () => {
       cancelAnimationFrame(frame);
+      quality.dispose();
       dispose(scene);
       materials.forEach((m) => m.dispose());
       checker.dispose();

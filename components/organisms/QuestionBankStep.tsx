@@ -78,14 +78,9 @@ export function QuestionBankStep({
     }
   }
 
-  function downloadTemplate() {
+  async function downloadTemplate() {
     const opts = { allowShort };
-    const url = URL.createObjectURL(buildTemplateBlob(opts));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = templateName;
-    a.click();
-    URL.revokeObjectURL(url);
+    // 先複製：剪貼簿要在點擊的當下寫，等 SheetJS 下載完才寫可能被瀏覽器擋
     navigator.clipboard
       .writeText(aiQuestionPrompt(opts))
       .then(() => {
@@ -93,6 +88,12 @@ export function QuestionBankStep({
         setTimeout(() => setCopied(false), 2000);
       })
       .catch(() => {});
+    const url = URL.createObjectURL(await buildTemplateBlob(opts));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = templateName;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   const rows = [

@@ -27,7 +27,11 @@ import { MorrisVictory } from "./MorrisVictory";
 import type { MorrisGame } from "./useMorrisGame";
 
 // three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
-const MorrisScene = dynamic(() => import("./MorrisScene"), { ssr: false });
+const loadScene = () => import("./MorrisScene");
+// 頁面的 JS 一跑就開始抓 3D，不等 hydrate 完才排隊；白板網路上差約半秒。
+// 只在自己這頁：別頁預抓這一頁時，這個模組也會被執行
+if (typeof window !== "undefined" && location.pathname.startsWith("/quiz/morris")) void loadScene();
+const MorrisScene = dynamic(loadScene, { ssr: false });
 
 export function MorrisStage({
   game,

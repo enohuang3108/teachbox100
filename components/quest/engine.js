@@ -1,5 +1,6 @@
 // 同一座方島從設定巡禮接進第一人稱。遊戲規則在 lib/quest/game，這裡處理表演與鏡頭。
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { createToon } from "@/components/cannon/toon";
 import { clamp, kit, mix, outBack, smooth } from "@/components/home/islands/models";
 import { THEMES } from "@/components/home/islands/themes";
@@ -53,6 +54,8 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
   // 方向光只拿來投影子，明暗由三色平塗決定
   const sun = new THREE.DirectionalLight("#ffffff", 1); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 1.75, lights: [sun], scene });
   const toon = createToon({ shade: THEMES.autumn.shade });
   toon.sideRight.value.set(0.83, 0, -0.56);
   // 近看保留首頁的三色分面，遠景稍微染成紙色，避免後排的樹冠和怪物黏在一起。
@@ -547,6 +550,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
+    quality.frame(now);
     if (width > 1 && height > 1 && (!still || dirty)) {
       render(now, dt);
       dirty = false;
@@ -563,11 +567,12 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
       const sized = w !== width || h !== height;
       width = w; height = h; if (EDGES.some((e) => insets[e] !== free[e])) free = { ...insets };
       if (w < 2 || h < 2) return;
-      if (sized) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); render(performance.now(), 0); }
+      if (sized) { quality.size(w, h); render(performance.now(), 0); }
     },
     show,
     setState,
     dispose() {
+      quality.dispose();
       dead = true; cancelAnimationFrame(raf); canvas.removeEventListener("webglcontextlost", lost);
       const materials = new Set();
       scene.traverse((o) => {

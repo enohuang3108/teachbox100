@@ -1,6 +1,7 @@
 // 抽籤島：一座島上放五種抽籤工具，鏡頭在全景、設定、遊戲之間移動。五種都直接在島上玩。
 // 抽到誰由呼叫端決定（useWheel、useGacha、LadderBoard、骰子頁），這裡只演出來。模型跟首頁的抽籤島共用。
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { createToon } from "@/components/cannon/toon";
 import { benchAt, clamp, gachaMachine, kit, mix, smooth, wheelStand } from "@/components/home/islands/models";
 import { DRAW_SKY } from "@/components/home/stage";
@@ -8,9 +9,10 @@ import { BRAND } from "@/lib/design-tokens";
 import { ladderTubes } from "./ladder-tubes";
 import { ichibanBoard } from "./ichiban-board";
 import { diceTray, flagAt, lampAt } from "./models";
+import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
 
 const V3 = THREE.Vector3, DEG = Math.PI / 180, HALF_FOV = Math.tan(13 * DEG);
-const FAMILY = '"Chiron GoRound TC Variable", sans-serif';
+const FAMILY = CANVAS_FAMILY;
 /** 每一台在島上的位置、朝向、大小；tag 是名牌離中心多遠，hit 是點得到的範圍（半寬、高、半深） */
 const SPOTS = {
   gacha: { x: 0, z: -9, turn: 0, size: 1, tag: 7, hit: [5, 18.5, 5] },
@@ -77,7 +79,7 @@ function buildWheel(K, g) {
       pegs.count = list.length > 1 ? count : 0; pegs.instanceMatrix.needsUpdate = true;
       draw();
       // 字型分很多小檔，名單裡的字到了再畫一次
-      return document.fonts.load(`900 60px ${FAMILY}`, list.join("") + "…").then(draw, () => false);
+      return loadCanvasFont("900 60px", list.join("") + "…").then(draw, () => false);
     },
     /** deg 是順時針轉了幾度；指針被最近的小柱往右推，過了就彈回來 */
     turn(deg, dt) {
@@ -189,6 +191,8 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
   // 方向光只拿來投影子，明暗由三色平塗決定
   const sun = new THREE.DirectionalLight("#ffffff", 1); sun.position.set(-22, 46, 34); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 1.75, lights: [sun], scene });
   Object.assign(sun.shadow.camera, { left: -44, right: 44, top: 36, bottom: -34, near: 1, far: 140 });
 
   let dirty = true, dead = false;
@@ -305,6 +309,7 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = clamp((now - last) / 1000, 0, 0.033); last = now;
+    if (quality.frame(now)) dirty = true;
     if (width > 1 && height > 1 && shot) render(now, dt);
   }
   raf = requestAnimationFrame(frame);
@@ -320,7 +325,7 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
       const sized = w !== width || h !== height, moved = EDGES.some((e) => insets[e] !== free[e]);
       width = w; height = h; free = { ...insets };
       if (w < 2 || h < 2) return;
-      if (sized) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); dirty = true; }
+      if (sized) { quality.size(w, h); dirty = true; }
       if (moved) fly(900);
       // 改大小會清空畫布，當場補畫才不會閃一格
       if (sized && shot) render(performance.now(), 0);
@@ -362,7 +367,7 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
       if (phase === "rolling") {
         gone = 0; leaving = balls.lowest(); machine.setLid(leaving?.color ?? 0);
         const write = () => { machine.write(label, { family: FAMILY }); dirty = true; };
-        write(); document.fonts.load(`900 60px ${FAMILY}`, label).then(write, () => {});
+        write(); loadCanvasFont("900 60px", label).then(write, () => {});
       }
       draw = { phase, at: performance.now() }; dirty = true;
     },
@@ -379,6 +384,7 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
       return best.d < Infinity ? best.key : null;
     },
     dispose() {
+      quality.dispose();
       dead = true; cancelAnimationFrame(raf); canvas.removeEventListener("webglcontextlost", lost);
       scene.traverse((o) => { o.geometry?.dispose(); for (const m of [o.material ?? []].flat()) { m.map?.dispose(); m.dispose(); } });
       renderer.dispose(); renderer.forceContextLoss();

@@ -1,6 +1,7 @@
 import { hubs, pages } from "@/app/pages.config";
 import { PageDecor } from "@/components/atoms/PageDecor";
 import { PageTitleBar } from "@/components/molecules/PageTitleBar";
+import { UnitFont } from "@/components/templates/UnitFont";
 import {
   getBreadcrumbSchema,
   getBreadcrumbTrail,
@@ -26,6 +27,7 @@ export default function CoinHubPage() {
 
   return (
     <>
+      <UnitFont />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getHubSchema(HUB_KEY)) }}
