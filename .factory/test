@@ -18,6 +18,8 @@ case $cp in
 esac
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT" || exit 1
+# push and release run Playwright: the whole run waits for a test slot, so the production server is not up while it waits.
+case $cp in push|release) [ -n "${FACTORY_SLOT_HELD:-}" ] || exec .factory/bin/slot "$ROOT/.factory/test" "$cp" "$@" ;; esac
 fail=0
 run() { local out; out=$("$@" 2>&1) || { printf '✗ %s\n%s\n' "$(printf '%s' "$*" | cut -c1-200)" "$out" >&2; fail=1; }; }
 

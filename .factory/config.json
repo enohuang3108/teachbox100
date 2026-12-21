@@ -5,6 +5,8 @@
   "finish": "pr",
   "concurrency": 3,
   "max_rounds": 3,
+  "review_delta_after": 1,
+  "review_choice_after": 1,
   "paused": false,
   "labels": {
     "queue": "factory",

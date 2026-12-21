@@ -25,7 +25,7 @@ M 系列 Mac 的耗時。
 | 型別 | `pnpm exec tsc --noEmit` | 6 秒，0 個錯；`next.config` 設 `ignoreBuildErrors: true`，build 不擋，要自己跑 |
 | 設計 token | `pnpm lint:tokens` | 1 秒 |
 | 單元測試 | `pnpm test`（Vitest，384 項） | 3 秒 |
-| E2E | `pnpm test:e2e <檔>`（檔名前不加 `--`，否則跑全套）；版型基準 `e2e/visual.spec.ts` | 未量；單檔含起 server 約 1–2 分 |
+| E2E | `pnpm test:e2e <檔>`（檔名前不加 `--`，否則跑全套）；版型基準 `e2e/visual.spec.ts`。**會排隊**：`test:e2e`、`.factory/test push／release`、`.factory/verify drive` 都經過 `.factory/bin/slot`，主 checkout 與所有 worktree 共用 `config.json` 的 `test_slots` 個名額（目前 1），滿了印「排隊中」等著；`test-slot -C <主 checkout> --status` 看誰佔著。直接 `pnpm exec playwright test` 不排隊，別這樣跑。每次最多 2 個 worker（`playwright.config.ts`） | 未量；單檔含起 server 約 1–2 分，前面有人跑時再加等待 |
 | Storybook | `pnpm test:stories` | 未量 |
 | commit 前 | `.githooks/pre-commit` → `.factory/test commit <staged 檔>`：同「停下前」＋staged diff 的秘密掃描（`.factory/bin/secret-scan`） | 同「停下前」 |
 | push 到 main 前、factory 的 Gate | `.githooks/pre-push`、`.factory/checks` → `.factory/test push <改到的檔>`：同上＋全部單元測試＋分支的秘密掃描；動到產品程式碼再加 production build 與對應單元的瀏覽器測試（對照在 `specs_for`，`.factory/test specs <檔>` 只列不跑）。其他分支不跑 | 三個單元 1 分 26 秒（閒置時），負載高時 build 就要近 4 分 |

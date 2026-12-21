@@ -10,6 +10,8 @@ export default defineConfig({
   testDir: "./e2e",
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
+  // 預設是核心數一半（這台 5 個），16 GB 機器同時開好幾個 session 時會被 Chromium 吃滿
+  workers: 2,
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     trace: "on-first-retry",

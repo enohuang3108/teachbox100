@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run a browser-test command in one of the main checkout's test_slots (.factory/config.json), shared by every worktree,
+# session and agent of this clone; wait in line while they are all taken (~/agent-kit/factory/bin/test-slot).
+#   .factory/bin/slot <command> [args...]
+# A call inside one that already holds the slot runs straight through, so nesting never waits on itself.
+# Without agent-kit (cloud Linux) there is no queue: the command just runs.
+[ -n "${FACTORY_SLOT_HELD:-}" ] && exec "$@"
+export FACTORY_SLOT_HELD=1
+ts=$HOME/agent-kit/factory/bin/test-slot
+[ -x "$ts" ] || exec "$@"
+# The main checkout, not this worktree: worktrees each carry .factory/config.json, and one queue per worktree is no queue.
+home=$(cd "$(git rev-parse --path-format=absolute --git-common-dir)/.." && pwd) || exec "$@"
+exec "$ts" -C "$home" "$@"
