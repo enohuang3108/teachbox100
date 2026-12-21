@@ -40,7 +40,7 @@
 }
 /* 自己的引擎起不來（沒有 WebGL2／OffscreenCanvas、顯示卡不給、引擎出錯）：啟動程式在 <html> 標 data-home-still，
    才放開場的靜態圖。寫成背景圖：規則沒套用到就不會下載，一般瀏覽器不花這份流量 */
-html[data-home-still] .home[data-scene="lite"] .home-open::after {
+html[data-home-still] .home .home-open::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -48,10 +48,10 @@ html[data-home-still] .home[data-scene="lite"] .home-open::after {
   height: 100svh;
   background: url("/images/home/corner.webp") center / contain no-repeat;
 }
-html[data-home-still] .home[data-scene="lite"] .home-canvas {
+html[data-home-still] .home .home-canvas {
   display: none;
 }
-html[data-home-still] .home[data-scene="lite"] .home-pin::before {
+html[data-home-still] .home .home-pin::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -59,11 +59,11 @@ html[data-home-still] .home[data-scene="lite"] .home-pin::before {
   /* 跟 .home-still 同一個位置：寬 68%，單數站在左、雙數站在右 */
   background: var(--still) left center / min(68%, 112svh) auto no-repeat;
 }
-html[data-home-still] .home[data-scene="lite"] .home-stop:nth-of-type(even) .home-pin::before {
+html[data-home-still] .home .home-stop:nth-of-type(even) .home-pin::before {
   background-position: right center;
 }
 @media (max-aspect-ratio: 13/10) {
-  html[data-home-still] .home[data-scene="lite"] .home-open::after {
+  html[data-home-still] .home .home-open::after {
     background-image: url("/images/home/corner-tall.webp");
   }
 }

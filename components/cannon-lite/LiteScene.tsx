@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import type { Shot, Side } from "@/lib/cannon/game";
 import type { Insets } from "@/lib/hooks/useInsets";
 import { settle } from "@/lib/page-settled";
-import { startEngine, type LiteState } from "./boot";
+import { stopEngine } from "@/lib/gl/shell";
+import { LITE_KEY, startEngine, type LiteState } from "./boot";
 import { CANNON_SCENE } from "./generated/scene";
 import { WORKER_SRC } from "./generated/worker-src";
 
@@ -70,10 +71,7 @@ export default function LiteScene({
     lite.worker.addEventListener("message", onMessage);
     return () => {
       lite.worker.removeEventListener("message", onMessage);
-      leaving = setTimeout(() => {
-        lite.worker.postMessage({ type: "dispose" });
-        delete (window as unknown as { __cannonLite?: LiteState }).__cannonLite;
-      }, 0);
+      leaving = setTimeout(() => stopEngine(LITE_KEY, lite), 0);
     };
   }, []);
 

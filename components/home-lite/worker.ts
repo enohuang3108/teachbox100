@@ -1,42 +1,24 @@
-// 首頁自己的引擎：worker＋OffscreenCanvas。兩個場景檔一邊收一邊畫（開場看得到的先到），
+// 首頁自己的引擎：worker＋OffscreenCanvas（lib/gl/worker-shell.ts 的共用骨架）。兩個場景檔一邊收一邊畫（開場看得到的先到），
 // 捲動時間軸、火車、鋪軌照 three.js 版（components/home/islands/scene.js、world.js）搬過來，會動的物件用 lib/gl/node.ts 的場景樹。
 // 打包：node scripts/launcher/build-worker.mjs home（輸出 public/launcher/home-worker.*.js）
-import { createRenderer, type Draw, type Renderer } from "@/lib/gl/renderer";
+import type { Draw, Renderer } from "@/lib/gl/renderer";
 import { identity, lookAt, perspective, type V3 } from "@/lib/gl/math";
 import type { Node } from "@/lib/gl/node";
+import { runWorker, type BaseInit } from "@/lib/gl/worker-shell";
 import { pixelRatio } from "@/lib/three-quality";
 import { streamScene, type Built, type HomeFile, type Pose } from "./scene";
 
-type Init = {
-  type: "init";
-  /** 啟動程式已經開始下載的場景檔（轉交過來的串流）；沒有就自己抓 url */
-  body?: ReadableStream<Uint8Array>;
-  url: string;
+type Init = BaseInit & {
   size: number;
   /** 其餘的世界：開場畫完才抓 */
   rest: { url: string; size: number };
-  reducedMotion?: boolean;
-  /** 測試用：Chrome 不能對 worker 做 CPU 節流，這裡每段工作後再空轉 (slow-1) 倍的時間 */
-  slow?: number;
 };
 /** width × height 是排版用的畫面（100svh），canvasHeight 是畫布實際的高（100lvh）：手機網址列伸縮時場景不跳 */
 type View = { width: number; height: number; canvasHeight: number; dpr: number };
 /** 捲動舞台的版面（頁面座標）：四站各從哪裡開始、多高，目錄從哪裡開始 */
 type Layout = { stopTops: number[]; stopSpans: number[]; catalogTop: number };
-type Message =
-  | Init
-  | ({ type: "canvas"; canvas: OffscreenCanvas } & View)
-  | ({ type: "resize" } & View)
-  | ({ type: "layout" } & Layout)
-  | { type: "scroll"; y: number }
-  | { type: "dispose" };
 
-const ctx = self as unknown as DedicatedWorkerGlobalScope;
-const marks: Record<string, number> = {};
-const mark = (name: string) => (marks[name] = performance.timeOrigin + performance.now());
-let slow = 1, reduced = false;
-const spin = (start: number) => { if (slow <= 1) return; const until = performance.now() + (performance.now() - start) * (slow - 1); while (performance.now() < until); };
-
+let reduced = false;
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 const smooth = (k: number) => ((k = clamp(k)), k * k * (3 - 2 * k));
@@ -49,7 +31,7 @@ const draws: Draw[] = [];
 const roots: { node: Node; parent: Float32Array }[] = [];
 const cars: Node[] = [], laid: { node: Node; rest: number }[] = [], blocks: { node: Node; i: number; s: V3; k: number }[] = [];
 let flag: Node | null = null;
-let firstTotal = 0, firstSeen = 0, dead = false, drawnOnce = false, complete = false, restStarted = false;
+let firstTotal = 0, firstSeen = 0, restStarted = false;
 let rest: Init["rest"] | null = null;
 
 // ---------- 鏡頭：scene.js 的 placeOpen、follow、timeline、aim ----------
@@ -174,14 +156,11 @@ function take(item: Built) {
 }
 
 async function init(m: Init) {
-  mark("start");
-  slow = m.slow ?? 1;
-  reduced = !!m.reducedMotion;
+  reduced = m.reducedMotion;
   rest = m.rest;
-  const body = m.body ?? (await fetch(m.url, { priority: "high" } as RequestInit)).body!;
-  await streamScene(body, m.size, {
+  await streamScene(await shell.body(m), m.size, {
     onHeader(f) {
-      mark("header");
+      shell.mark("header");
       file = f;
       firstTotal = f.items.length;
       if (renderer) setup();
@@ -190,12 +169,12 @@ async function init(m: Init) {
       const t0 = performance.now();
       take(item);
       firstSeen++;
-      if (firstSeen === 1) mark("first-draw");
-      spin(t0);
+      if (firstSeen === 1) shell.mark("first-draw");
+      shell.spin(t0);
     },
     onLine(l) { line = l; },
   });
-  mark("arrived");
+  shell.mark("arrived");
 }
 
 /** 其餘的世界：開場畫完才抓，不跟開場搶頻寬 */
@@ -204,8 +183,8 @@ async function loadRest() {
   restStarted = true;
   const res = await fetch(rest.url);
   await streamScene(res.body!, rest.size, { onHeader() {}, onItem: take });
-  mark("rest");
-  ctx.postMessage({ type: "rest", marks });
+  shell.mark("rest");
+  shell.ctx.postMessage({ type: "rest", marks: shell.marks });
 }
 
 function setup() {
@@ -213,43 +192,10 @@ function setup() {
   place();
 }
 
-function attach(m: { canvas: OffscreenCanvas } & View) {
-  const t0 = performance.now();
-  mark("canvas");
-  canvas = m.canvas;
-  view = m;
-  const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
-  if (!gl) return ctx.postMessage({ type: "fail" });
-  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); dead = true; ctx.postMessage({ type: "fail", error: "webglcontextlost" }); });
-  // 先清一格：畫布在頁面第一次上畫面時就掛好，之後的每一格不用等主執行緒
-  gl.clearColor(0, 0, 0, 0);
-  gl.clear(gl.COLOR_BUFFER_BIT);
-  renderer = createRenderer(gl); // 趁場景檔還在路上，GPU 在背景編 shader
-  if (file) setup();
-  spin(t0);
-  requestAnimationFrame(frame);
-}
-
-// 量測用：每秒回報這一秒最長的一格、畫了幾格、每格幾次繪製（scripts/perf-play.mjs 一類的腳本讀）
-let statAt = 0, statMax = 0, statFrames = 0, statDraws = 0, prevNow = 0;
-function stats(now: number) {
-  if (prevNow) statMax = Math.max(statMax, now - prevNow);
-  prevNow = now;
-  statFrames++;
-  statDraws += renderer?.drawCalls.last ?? 0; // 上一格的繪製次數（含陰影圖）
-  if (now - statAt < 1000) return;
-  ctx.postMessage({ type: "stats", maxGap: Math.round(statMax), frames: statFrames, draws: renderer?.drawCalls.last ?? 0, drawsAvg: Math.round(statDraws / statFrames) });
-  statAt = now; statMax = 0; statFrames = 0; statDraws = 0;
-}
-
 // ---------- 每一格 ----------
 let scrollTarget = 0, y = 0, last = 0;
-function frame(now: number) {
-  if (dead) return;
-  requestAnimationFrame(frame);
-  if (!renderer || !file || !view || !draws.length) return;
-  stats(now);
-  const t0 = performance.now();
+function frame(now: number, r: Renderer) {
+  if (!file || !view || !draws.length) return false;
   const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 0.001;
   last = now;
   y += (scrollTarget - y) * (reduced ? 1 : 1 - Math.exp(-dt * 11));
@@ -257,34 +203,33 @@ function frame(now: number) {
   const { width: W, height: H, canvasHeight: CH } = view, aspect = W / H;
   const { head, pose: P } = timeline(y, H, aspect);
   animate(now / 1000, dt, head);
-  for (const r of roots) r.node.updateWorld(r.parent);
+  for (const root of roots) root.node.updateWorld(root.parent);
   // 目錄進來後，島跟著頁面一起往上捲走；目錄蓋滿就不用畫
   const over = layout ? Math.max(0, y + H - layout.catalogTop) : 0;
   const dir = dirOf(P.az, P.el), eye: V3 = [P.f[0] + dir[0] * P.d, P.f[1] + dir[1] * P.d, P.f[2] + dir[2] * P.d];
   const { fov, near, far } = file.camera!;
-  renderer.setCamera(lookAt(identity(), eye, P.f), perspective(identity(), { fov, aspect, near, far, view: { fullWidth: W, fullHeight: H, offsetX: P.ox * W, offsetY: P.oy * H + over, width: W, height: CH } }));
+  r.setCamera(lookAt(identity(), eye, P.f), perspective(identity(), { fov, aspect, near, far, view: { fullWidth: W, fullHeight: H, offsetX: P.ox * W, offsetY: P.oy * H + over, width: W, height: CH } }));
   sunAt(P.f, 64);
-  if (shadowMoved) { renderer.invalidateShadow(); shadowMoved = false; }
-  renderer.render(over < H - 2 ? draws : []);
-  spin(t0);
-  if (!drawnOnce) {
-    drawnOnce = true;
-    mark("drawn");
-    ctx.postMessage({ type: "drawn", marks, count: firstSeen, total: firstTotal });
-  }
-  if (!complete && firstSeen === firstTotal) {
-    complete = true;
-    mark("complete");
-    ctx.postMessage({ type: "complete", marks, drawCalls: renderer.drawCalls.last });
-    void loadRest().catch((error) => ctx.postMessage({ type: "fail", error: String((error as Error)?.stack ?? error) }));
+  if (shadowMoved) { r.invalidateShadow(); shadowMoved = false; }
+  r.render(over < H - 2 ? draws : []);
+  if (firstSeen === firstTotal) {
+    shell.complete({ drawCalls: r.drawCalls.last });
+    void loadRest().catch((error) => shell.fail(error));
   }
 }
 
-ctx.onmessage = ({ data }: MessageEvent<Message>) => {
-  if (data.type === "init") init(data).catch((error) => ctx.postMessage({ type: "fail", error: String((error as Error)?.stack ?? error) }));
-  else if (data.type === "canvas") attach(data);
-  else if (data.type === "resize") { view = data; place(); }
-  else if (data.type === "layout") layout = data;
-  else if (data.type === "scroll") scrollTarget = data.y;
-  else if (data.type === "dispose") { dead = true; renderer?.dispose(); ctx.close(); }
-};
+const shell = runWorker<Init>({
+  init,
+  canvas(r, c, m) {
+    renderer = r;
+    canvas = c;
+    view = m as unknown as View;
+    if (file) setup();
+  },
+  frame,
+  message(data) {
+    if (data.type === "resize") { view = data as unknown as View; place(); }
+    else if (data.type === "layout") layout = data as unknown as Layout;
+    else if (data.type === "scroll") scrollTarget = data.y as number;
+  },
+});

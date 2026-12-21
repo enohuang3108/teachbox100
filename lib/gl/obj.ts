@@ -1,3 +1,5 @@
+// 跟 node.ts 的分工：Obj 是城堡戰模擬（components/cannon-lite/game.ts）內部用的，旋轉存四元數、每格整棵重算，碎塊與大招要的運算都在這裡；
+// 照抄 three.js 動畫程式的物件（首頁的火車、鋪軌，之後各單元）用 node.ts 的 Node，只重算改過的。
 // 最少量的場景物件：位置、旋轉（XYZ 歐拉角或四元數）、縮放、父子關係，照 three.js 的 Object3D 算法。
 // 只寫城堡戰的遊戲邏輯用得到的（碎塊、砲彈、火、小人、大招）。
 import { identity, invert, multiply, type M4, type V3 } from "./math";

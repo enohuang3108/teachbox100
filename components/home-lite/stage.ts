@@ -1,10 +1,10 @@
 // 首頁自己引擎的主執行緒那一半：3D 畫好之後把首頁切成捲動舞台（data-scene="ready"，跟 three.js 版同一套 CSS），
 // 量版面、轉告捲動給 worker；標題與四站文字的淡入淡出照 scene.js 的 stepText（DOM 只能在主執行緒動）。
-import type { HomeLiteState } from "./boot";
+import type { EngineState } from "@/lib/gl/shell";
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
-export function connectStage(root: HTMLElement, state: HomeLiteState) {
+export function connectStage(root: HTMLElement, state: EngineState) {
   const abort = new AbortController(), on = { signal: abort.signal, passive: true };
   const all = (name: string) => [...root.querySelectorAll<HTMLElement>(`[data-home="${name}"]`)];
   const [mount] = all("canvas"), [opening] = all("open"), [hero] = all("hero");

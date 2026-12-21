@@ -1,6 +1,7 @@
 // 自己引擎的場景樹：照 three.js 的 Object3D 寫法（position.set、rotation.y = …、scale.setScalar、visible、children），
 // 搬 three.js 版的動畫程式時幾乎照抄。只做會動的物件：不會動的照舊在匯出時烘成一大批，不進這棵樹。
 // 只重算改過的：position／rotation／scale 一改就標記，updateWorld 只乘有標記的那一支。
+// 城堡戰模擬內部另有 obj.ts 的 Obj（四元數、整棵重算），不要混用：Node 給照抄 three.js 動畫的物件。
 import type { Draw } from "./renderer";
 import type { M4, V3 } from "./math";
 

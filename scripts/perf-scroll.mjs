@@ -18,7 +18,7 @@ for (const path of paths.split(",")) {
   });
   await page.goto(`http://localhost:${port}${path}`, { waitUntil: "load" });
   await page.waitForTimeout(5000); // 整座世界（或 three.js 版的三站玩具）都蓋好
-  await page.evaluate(() => window.__homeLite?.worker.addEventListener("message", (e) => { if (e.data.type === "stats" && window.__perf.on) { window.__perf.workerGaps.push(e.data.maxGap); window.__perf.draws = Math.max(window.__perf.draws, e.data.draws); (window.__perf.avg ??= []).push(e.data.drawsAvg); } }));
+  await page.evaluate(() => window.__engines?.home?.worker.addEventListener("message", (e) => { if (e.data.type === "stats" && window.__perf.on) { window.__perf.workerGaps.push(e.data.maxGap); window.__perf.draws = Math.max(window.__perf.draws, e.data.draws); (window.__perf.avg ??= []).push(e.data.drawsAvg); } }));
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await page.mouse.move(960, 540);

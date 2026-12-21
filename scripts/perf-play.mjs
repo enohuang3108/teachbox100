@@ -25,7 +25,7 @@ for (const path of paths.split(",")) {
   await page.getByRole("dialog").waitFor({ timeout: 60000 });
   await page.waitForTimeout(2500);
   // worker 的統計（自己的引擎）
-  await page.evaluate(() => window.__cannonLite?.worker.addEventListener("message", (e) => { if (e.data.type === "stats") { if (window.__perf.on) window.__perf.workerGaps.push(e.data.maxGap); window.__perf.draws = Math.max(window.__perf.draws, e.data.draws); } }));
+  await page.evaluate(() => window.__engines?.cannon?.worker.addEventListener("message", (e) => { if (e.data.type === "stats") { if (window.__perf.on) window.__perf.workerGaps.push(e.data.maxGap); window.__perf.draws = Math.max(window.__perf.draws, e.data.draws); } }));
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();

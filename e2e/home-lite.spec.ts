@@ -7,7 +7,7 @@ test("一般瀏覽器：開場 3D 畫出來，不下載開場靜態圖", async (
   const stills: string[] = [];
   page.on("request", (request) => CORNER.test(request.url()) && stills.push(request.url()));
   await page.goto("/home-lite");
-  await page.waitForFunction(() => (window as Window & { __homeLite?: { drawn: boolean } }).__homeLite?.drawn, null, { timeout: 30_000 });
+  await page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
   await expect(page.locator("html[data-home-still]")).toHaveCount(0);
   await page.waitForLoadState("networkidle");
   expect(stills).toEqual([]);
