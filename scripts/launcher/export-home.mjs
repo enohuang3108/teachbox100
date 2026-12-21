@@ -134,6 +134,8 @@ const raw = await page.evaluate((seen) => {
     { o: gacha.IT, role: "capsTop", i: 0 }, { o: gacha.IB, role: "capsBottom", i: 0 },
     { o: gacha.M.crank, role: "crank", i: 0 }, { o: gacha.M.one, role: "capsule", i: 0 }, { o: gacha.M.paper, role: "paper", i: 0 },
     { o: gacha.M.shineG, role: "shine", i: 0 }, { o: gacha.wheel, role: "wheel", i: 0 },
+    // 開場檯面上的骰子：點了會翻滾（models.js 的 plinth）
+    { o: h.desk.die, role: "deskDie", i: 0 },
   ];
   // 掉出來那顆的零件要在 worker 裡找得到：取名字
   Object.assign(gacha.M.lid, { name: "lid" }); Object.assign(gacha.M.lidM, { name: "lidM" }); Object.assign(gacha.M.lidInM, { name: "lidIn" }); Object.assign(gacha.M.lidLipM, { name: "lidLip" });
@@ -223,8 +225,17 @@ const raw = await page.evaluate((seen) => {
       paper: matId(gm.paper.material),
     },
   };
+  // ---------- 目錄方塊、背景飄的方塊（scene.js 的 stepBlocks、stepDrift）、點擊的範圍 ----------
+  const F = h.flock;
+  const flock = {
+    g: geoId(F.blockMesh.geometry), m: matId(F.blockMesh.material),
+    blocks: F.blocks.map((b) => ({ axis: b.axis.toArray(), color: lin(b.color) })),
+    drifts: F.drifts.map((d, i) => ({ x: d.x, y: d.y, d: d.d, size: d.size, axis: d.axis.toArray(), a: d.a, w: d.w, phase: d.phase, color: Array.from(F.driftMesh.instanceColor.array.slice(i * 3, i * 3 + 3)) })),
+    hits: F.HITS.map((x) => ({ i: x.i, side: x.side ?? null, min: x.box.min.toArray(), max: x.box.max.toArray() })),
+    groups: h.groups.map((g) => g.position.toArray()),
+  };
   return {
-    toys, textures,
+    toys, textures, flock,
     lights: { sky: lin(hemiLight.color), ground: lin(hemiLight.groundColor), hemi: hemiLight.intensity, sun: sun.intensity },
     geos: [...geos.values()], mats: [...mats.values()], statics, staticInst, nodes, folk, skipped, warn,
     sideRight: toonMat.uniforms.uSideRight.value.toArray(), shadowColor: toonMat.uniforms.uShadow.value.toArray(),
@@ -316,7 +327,8 @@ function pack(file) {
   }
   // 貼圖（webp）放第二個檔：開場用不到；用到貼圖的格子、棋子都在第二個檔
   const textures = file === "rest" ? raw.textures.map((t) => { const bytes = Buffer.from(t.url.split(",")[1], "base64"); return { at: push(new Uint8Array(bytes)), length: bytes.length, flipY: t.flipY }; }) : [];
-  const common = { version: 3, mats: raw.mats, items: out, ...(folk ? { folk } : {}), ...(file === "rest" ? { textures, toys: raw.toys } : {}) };
+  const flock = file === "rest" ? { ...raw.flock, geo: encodeGeo(raw.geos[raw.flock.g]) } : null;
+  const common = { version: 3, mats: raw.mats, items: out, ...(folk ? { folk } : {}), ...(file === "rest" ? { textures, toys: raw.toys, flock } : {}) };
   // 鐵軌曲線表放在第一個檔的最後：火車要它，但開場的畫面不用等它
   const header = file === "first"
     ? { ...common, sideRight: raw.sideRight, shadowColor: raw.shadowColor, light: raw.light, lights: raw.lights, camera: raw.camera, open: { wide, narrow }, track: raw.track, consts: raw.consts, line: { step: raw.line.step, n: raw.line.n, at: push(Float32Array.from(raw.line.data)), end: packer.offset } }

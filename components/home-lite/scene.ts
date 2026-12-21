@@ -6,6 +6,7 @@ import type { Draw, Geo, Mat, Renderer } from "@/lib/gl/renderer";
 import { Node } from "@/lib/gl/node";
 import { createFolk, type FolkFile } from "./folk";
 import type { ToysFile } from "./toys";
+import type { FlockFile } from "./flock";
 
 /** 場景檔裡的形狀：meshopt 壓過的索引、位置（u16 x4）、法線（i8 x4，平面著色的沒有） */
 interface FileGeo extends Geo {
@@ -75,6 +76,8 @@ export interface HomeFile {
   toys?: ToysFile;
   /** Lambert 用的光 */
   lights?: { sky: V3; ground: V3; hemi: number; sun: number };
+  /** 目錄方塊、背景飄的方塊、點擊範圍（flock.ts） */
+  flock?: FlockFile;
   /** 鐵軌曲線取樣（land 的座標）：每 step 一筆 x、y、z、turn、pitch */
   line?: { step: number; n: number; at: number; end: number };
 }
@@ -94,7 +97,8 @@ export async function streamScene(
     onItem,
     onLine,
     onFolk,
-  }: { onHeader: (file: HomeFile) => void; onItem: (item: Built) => void; onLine?: (line: Float32Array) => void; onFolk?: (folk: ReturnType<typeof createFolk>) => void },
+    onDone,
+  }: { onHeader: (file: HomeFile) => void; onItem: (item: Built) => void; onLine?: (line: Float32Array) => void; onFolk?: (folk: ReturnType<typeof createFolk>) => void; onDone?: (geo: (g: Geo) => Geo) => void },
 ) {
   const bytes = new Uint8Array(size);
   const reader = body.pipeThrough(new DecompressionStream("gzip") as unknown as ReadableWritablePair<Uint8Array, Uint8Array>).getReader();
@@ -142,6 +146,7 @@ export async function streamScene(
     if (done) break;
   }
   if (!file || next < file.items.length) throw new Error("場景檔不完整");
+  onDone?.((g) => decodeGeo(g as FileGeo, bytes, bodyAt));
   await Promise.all(decodes);
 }
 

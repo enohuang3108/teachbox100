@@ -12,6 +12,9 @@ import { parseScene } from "@/components/cannon-lite/scene";
 import type { Geo, Mat } from "@/lib/gl/renderer";
 import type { createFolk } from "./folk";
 import { createToys } from "./toys";
+import { createFlock, type Dom } from "./flock";
+import { invert, multiply } from "@/lib/gl/math";
+import { quatFromEuler, quatAxisAngle, quatMul, type Quat } from "@/lib/gl/quat";
 import { streamScene, type Built, type HomeFile, type Pose } from "./scene";
 
 type Init = BaseInit & {
@@ -43,6 +46,9 @@ const glints: { node: Node; offset: number; fall: number }[] = [], sways: { node
 /** 大富翁站與扭蛋站的玩具（toys.ts）：第二個檔收齊才建 */
 const toyNodes: Parameters<typeof createToys>[2] = [];
 let toys: ReturnType<typeof createToys> | null = null;
+let flock: ReturnType<typeof createFlock> | null = null, flockFile: HomeFile["flock"] | null = null, dom: Dom = { cards: [], texts: [] };
+// 鏡頭這一格的矩陣（點擊、方塊用）
+let camWorld = identity(), camProj = identity(), camEye: V3 = [0, 0, 0];
 let firstTotal = 0, firstSeen = 0, restStarted = false;
 let rest: Init["rest"] | null = null;
 
@@ -78,17 +84,19 @@ function follow(head: number, open: Pose, aspect: number): Pose {
 /** 捲到 y 時：開場→四站的進度、火車車頭的里程、鏡頭 */
 function timeline(y: number, H: number, aspect: number) {
   const T = file!.track!, open = openPose(aspect);
-  if (!layout) return { head: T.MILES.open, pose: open, p: [0, 0, 0, 0] };
+  if (!layout) return { head: T.MILES.open, pose: open, p: [0, 0, 0, 0], stage: 0 };
   const s = y / H, start = layout.stopTops.map((t) => t / H - 0.5), end = start.map((a, i) => a + layout!.stopSpans[i] / H - 0.5);
   // 每一站捲進來的進度（玩具一格格翻開、扭蛋一顆顆掉進罩子）；減少動態時直接是 1
   const p = reduced ? start.map(() => 1) : start.map((a, i) => clamp((s - a) / (end[i] - a)));
+  // stage：0 是開場、1–4 是四站，小數代表走到一半（背景方塊何時浮出來、避開哪一站的字）
+  const si = start.findLastIndex((a) => s >= a), stage = si < 0 ? clamp(s / start[0]) : si + 1 + (start[si + 1] === undefined ? 0 : clamp((s - end[si]) / (start[si + 1] - end[si])));
   if (reduced) {
     // 減少動態：不跟拍，直接換到那一站停好的畫面
     const at = s < start[0] * 0.5 ? -1 : Math.max(0, start.findLastIndex((a) => s >= a - 0.25)), head = at < 0 ? T.MILES.open : T.MILES.stops[at][1];
-    return { head, pose: at < 0 ? open : follow(head, open, aspect), p };
+    return { head, pose: at < 0 ? open : follow(head, open, aspect), p, stage };
   }
   const head = along([0, ...start.flatMap((a, k) => [a, end[k]])], [T.MILES.open, ...T.MILES.stops.flat()], s);
-  return { head, pose: blend(open, follow(head, open, aspect), clamp((head - T.MILES.open) / (T.slopes[0][1] - T.MILES.open))), p };
+  return { head, pose: blend(open, follow(head, open, aspect), clamp((head - T.MILES.open) / (T.slopes[0][1] - T.MILES.open))), p, stage };
 }
 // 影子範圍跟著鏡頭的焦點，位置對齊陰影圖的格子（scene.js 的 light）
 const SUN: V3 = (() => { const l = Math.hypot(-22, 40, 20); return [-22 / l, 40 / l, 20 / l]; })();
@@ -209,6 +217,78 @@ function meteor(side = (nextSide = 1 - nextSide)) {
   if (game && !game.busyAt(side)) game.fire(1 - side, 1, true, "meteor");
 }
 
+// ---------- 開場檯面的骰子：點了翻滾（models.js 的 plinth.play、tick） ----------
+let die: Node | null = null, dieY = 0, dieRoll: { t: number; from: Quat; turns: V3; rock: number } | null = null;
+function rollDeskDie() {
+  if (dieRoll || !die) return;
+  // 往前翻 2–4 個四分之一圈，再隨機側翻、轉向；都是整數圈，落地一定正面朝上
+  const quarter = (lo: number, n: number) => ((lo + Math.floor(Math.random() * n)) * Math.PI) / 2;
+  dieRoll = { t: 0, from: die.quaternion ?? quatFromEuler(die.rotation.toArray()), turns: [quarter(2, 3), quarter(0, 4), quarter(0, 2)], rock: Math.random() < 0.5 ? -1 : 1 };
+}
+function stepDeskDie(dt: number) {
+  if (!die || !dieRoll || reduced) return;
+  // 拋起翻滾 0.4 秒（拋物線、轉速越來越慢），落地再小彈一下、晃回正
+  const AIR = 0.4, HOP = 0.18, t = (dieRoll.t += dt), [x, y, z] = dieRoll.turns, from = dieRoll.from;
+  const spin = (e: number) => quatMul(quatFromEuler([x * e, y * e, z * e]), from);
+  if (t < AIR) { const u = t / AIR; die.position.y = dieY + 12 * u * (1 - u); die.setQuaternion(spin(1 - (1 - u) ** 2)); }
+  else if (t < AIR + HOP) { const u = (t - AIR) / HOP; die.position.y = dieY + 2 * u * (1 - u); die.setQuaternion(quatMul(quatAxisAngle([1, 0, 0], dieRoll.rock * 0.2 * Math.sin(Math.PI * u) * (1 - u)), spin(1))); }
+  else { die.position.y = dieY; die.setQuaternion(spin(1)); dieRoll = null; }
+  shadowMoved = true;
+}
+
+// ---------- 點擊：從鏡頭射出一條線，看打中哪個玩具或哪一站（scene.js 的 pick） ----------
+/** 射線打中球（包住這個繪製）：回傳距離或 null */
+function hitSphere(o: V3, d: V3, draw: Draw) {
+  if (!draw.bounds || draw.visible === false) return null;
+  const m = draw.model, [cx, cy, cz] = draw.bounds.c;
+  const c: V3 = [m[0] * cx + m[4] * cy + m[8] * cz + m[12], m[1] * cx + m[5] * cy + m[9] * cz + m[13], m[2] * cx + m[6] * cy + m[10] * cz + m[14]];
+  const r = draw.bounds.r * Math.sqrt(Math.max(m[0] ** 2 + m[1] ** 2 + m[2] ** 2, m[4] ** 2 + m[5] ** 2 + m[6] ** 2, m[8] ** 2 + m[9] ** 2 + m[10] ** 2));
+  const oc: V3 = [c[0] - o[0], c[1] - o[1], c[2] - o[2]], t = oc[0] * d[0] + oc[1] * d[1] + oc[2] * d[2];
+  const far = oc[0] ** 2 + oc[1] ** 2 + oc[2] ** 2 - t * t;
+  return t > 0 && far <= r * r ? t : null;
+}
+function hitBox(o: V3, d: V3, min: V3, max: V3) {
+  let lo = 0, hi = Infinity;
+  for (let a = 0; a < 3; a++) {
+    if (Math.abs(d[a]) < 1e-9) { if (o[a] < min[a] || o[a] > max[a]) return null; continue; }
+    let t1 = (min[a] - o[a]) / d[a], t2 = (max[a] - o[a]) / d[a];
+    if (t1 > t2) [t1, t2] = [t2, t1];
+    lo = Math.max(lo, t1); hi = Math.min(hi, t2);
+    if (lo > hi) return null;
+  }
+  return lo;
+}
+function pick(x: number, y: number): { toy?: "die" | "train"; i?: number; side?: number | null } | null {
+  if (!view || !file) return null;
+  const nx = (x / view.width) * 2 - 1, ny = 1 - (y / view.canvasHeight) * 2;
+  const inv = invert(identity(), multiply(identity(), camProj, invert(identity(), camWorld)));
+  const un = (z: number): V3 => { const w = inv[3] * nx + inv[7] * ny + inv[11] * z + inv[15]; return [(inv[0] * nx + inv[4] * ny + inv[8] * z + inv[12]) / w, (inv[1] * nx + inv[5] * ny + inv[9] * z + inv[13]) / w, (inv[2] * nx + inv[6] * ny + inv[10] * z + inv[14]) / w]; };
+  const a = un(-1), b = un(1), l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), dir: V3 = [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l];
+  // 先看骰子、火車（玩具本身），再看各站的範圍
+  const nearest = (nodes: (Node | null | undefined)[]) => {
+    let best: number | null = null;
+    for (const n of nodes) n?.traverse((c) => { for (const d of c.draws) { const t = hitSphere(a, dir, d); if (t !== null && (best === null || t < best)) best = t; } });
+    return best;
+  };
+  const tDie = nearest([die]), tTrain = nearest(cars);
+  if (tDie !== null || tTrain !== null) return { toy: tTrain === null || (tDie !== null && tDie < tTrain) ? "die" : "train" };
+  if (!flockFile) return null;
+  let best: { i: number; side: number | null; t: number } | null = null;
+  for (const h of flockFile.hits) {
+    const g = flockFile.groups[h.i], t = hitBox(a, dir, [h.min[0] + g[0], h.min[1] + g[1], h.min[2] + g[2]], [h.max[0] + g[0], h.max[1] + g[1], h.max[2] + g[2]]);
+    if (t !== null && (!best || t < best.t)) best = { i: h.i, side: h.side, t };
+  }
+  return best;
+}
+function act(hit: ReturnType<typeof pick>) {
+  if (!hit) return;
+  if (hit.toy === "die") rollDeskDie();
+  else if (hit.toy === "train") { toot = 1; folk?.cheer(); }
+  else if (hit.i === 0) meteor(hit.side ?? undefined);
+  else if (hit.i === 2) toys?.rollDice();
+  else if (hit.i === 3) toys?.drawCapsule();
+}
+
 // ---------- 畫面大小 ----------
 function place() {
   if (!renderer || !view || !file || !canvas) return;
@@ -231,6 +311,7 @@ function take(item: Built) {
     else if (item.role === "flag") { flag = item.node; for (const d of item.draws) d.cast = false; } // 一直在擺：不投影子，陰影圖才不用每格重畫
     else if (item.role === "glint") glints.push({ node: item.node, offset: item.extra!.offset as number, fall: item.extra!.fall as number });
     else if (item.role === "sway") sways.push({ node: item.node, i: item.i, top: !!item.extra?.top });
+    else if (item.role === "deskDie") { die = item.node; dieY = item.node.position.y; }
     else toyNodes.push({ role: item.role, i: item.i, extra: item.extra, node: item.node, draws: item.draws });
     item.node.updateWorld(item.parent);
   }
@@ -267,8 +348,10 @@ async function loadRest() {
   restStarted = true;
   const res = await fetch(rest.url);
   let restFile: HomeFile | null = null;
-  await streamScene(res.body!, rest.size, { onHeader(f) { restFile = f; }, onItem: take });
+  let decode: ((g: Geo) => Geo) | null = null;
+  await streamScene(res.body!, rest.size, { onHeader(f) { restFile = f; }, onItem: take, onDone(g) { decode = g; } });
   const R = restFile as HomeFile | null;
+  if (R?.flock && decode) { flockFile = R.flock; flock = createFlock(R.flock, R.mats, (decode as (g: Geo) => Geo)(R.flock.geo), reduced); draws.push(...flock.draws); }
   if (R?.toys) toys = createToys(R.toys, R.mats, toyNodes, (text, max) => shell.ctx.postMessage({ type: "write", text, max }));
   shell.mark("rest");
   shell.ctx.postMessage({ type: "rest", marks: shell.marks });
@@ -286,11 +369,12 @@ function frame(now: number, r: Renderer) {
   if (!file || !view || !draws.length) return false;
   const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 0.001;
   last = now;
-  y += (scrollTarget - y) * (reduced ? 1 : 1 - Math.exp(-dt * 11));
-  if (Math.abs(scrollTarget - y) < 0.05) y = scrollTarget;
+  // 捲動位置由主執行緒平滑好傳來（跟卡片、文字用同一個數字，方塊才落得準）
+  y = scrollTarget;
   const { width: W, height: H, canvasHeight: CH } = view, aspect = W / H;
-  const { head, pose: P, p } = timeline(y, H, aspect);
+  const { head, pose: P, p, stage } = timeline(y, H, aspect);
   animate(now / 1000, dt, head);
+  stepDeskDie(dt);
   castles(dt, head);
   // 人與羊一直在動：照 folk.js 每格寫回，陰影跟著重畫（three.js 版的陰影本來就每格重畫）
   // 人很小：只有人羊在動時陰影圖每 3 格重畫一次（慢 1/20 秒看不出來），捲動、開砲時照樣每格重畫
@@ -310,7 +394,16 @@ function frame(now: number, r: Renderer) {
   // 大富翁站、扭蛋站：捲進來的進度與鏡頭位置（棋子、紙籤轉向鏡頭）
   if (toys) { toys.tick(now / 1000, dt, p[2], p[3], eye); if (toys.busy()) shadowMoved = true; }
   const { fov, near, far } = file.camera!;
-  r.setCamera(lookAt(identity(), eye, P.f), perspective(identity(), { fov, aspect, near, far, view: { fullWidth: W, fullHeight: H, offsetX: P.ox * W, offsetY: P.oy * H + over, width: W, height: CH } }));
+  camWorld = lookAt(identity(), eye, P.f);
+  camProj = perspective(identity(), { fov, aspect, near, far, view: { fullWidth: W, fullHeight: H, offsetX: P.ox * W, offsetY: P.oy * H + over, width: W, height: CH } });
+  camEye = eye;
+  r.setCamera(camWorld, camProj);
+  // 目錄方塊從兩節貨車上跳下來；背景方塊照捲動飄
+  if (flock) {
+    const v = { W, H, pose: P, stage, y, over, camera: camWorld };
+    flock.blocks(v, dom, (i) => { const m = cars[1 + (i % 2)]?.matrixWorld; return m ? [m[12], m[13] + 1.2, m[14]] : [0, 0, 0]; });
+    flock.drift(now / 1000, dt, v, dom);
+  }
   sunAt(P.f, 64);
   if (shadowMoved) { r.invalidateShadow(); shadowMoved = false; }
   r.render(over < H - 2 ? (game ? game.draws(draws.slice()) : draws) : []);
@@ -333,7 +426,9 @@ const shell = runWorker<Init>({
   message(data) {
     if (data.type === "resize") { view = data as unknown as View; place(); }
     else if (data.type === "layout") layout = data as unknown as Layout;
-    else if (data.type === "scroll") scrollTarget = data.y as number;
+    else if (data.type === "frame") { scrollTarget = data.y as number; dom = { cards: data.cards as Dom["cards"], texts: data.texts as Dom["texts"] }; }
+    // 點擊或滑過去：打中什麼（滑過去只回報有沒有，讓主執行緒換游標）
+    else if (data.type === "pick") { const hit = pick(data.x as number, data.y as number); if (data.hover) shell.ctx.postMessage({ type: "hover", hit: !!hit }); else act(hit); }
     // 四站的動作按鈕（data-play）：城堡戰放隕石、全線通車鳴笛（大富翁、抽籤之後補）
     else if (data.type === "play") { if (data.i === 0) meteor(); else if (data.i === 1) { toot = 1; folk?.cheer(); } else if (data.i === 2) toys?.rollDice(); else if (data.i === 3) toys?.drawCapsule(); }
     // 紙籤：主執行緒寫好字的圖
