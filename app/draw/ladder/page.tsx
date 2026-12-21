@@ -13,7 +13,7 @@ import { useSetupRound } from "@/components/draw/useSetupRound";
 import { LadderBoard } from "@/components/ladder/LadderBoard";
 import { Lever } from "@/components/ladder/Lever";
 import { ResultList } from "@/components/ladder/ResultList";
-import { Roster } from "@/components/ladder/Roster";
+import { Contestant } from "@/components/ladder/Contestant";
 import { SetupPanel } from "@/components/ladder/SetupPanel";
 import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
 import {
@@ -34,7 +34,7 @@ import { cn } from "@/lib/utils";
 import { defaultRng } from "@/lib/monopoly/rng";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { useMotionValue } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const pageInfo: PageWithKey = { ...pages.ladder, key: "ladder" };
 
@@ -43,6 +43,8 @@ const PLAY_FRAME =
   "inset-x-2 top-16 bottom-56 md:top-24 md:right-32 md:bottom-4 md:left-4 [#game-stage:fullscreen_&]:top-4";
 /** 最後一顆到底後，停多久才把結果搬到畫面前 */
 const PAUSE_MS = 900;
+/** 出場卡停多久才能發射 */
+const HERALD_MS = 1600;
 
 const ROUND_BTN =
   "size-20 rounded-full p-0 text-base font-bold transition-transform duration-press ease-out active:scale-[0.97]";
@@ -86,6 +88,9 @@ export default function LadderPage() {
   const [loaded, setLoaded] = useState(0);
   const [failed, setFailed] = useState(false);
   const three = !failed;
+  /** 正在出場的人；出場過的記在 heralded，不再出場第二次 */
+  const [herald, setHerald] = useState<number | null>(null);
+  const heralded = useRef(new Set<number>());
 
   // 每次開始或重畫都亂畫一張新的格子；名單與結果照設定
   const redraw = () => {
@@ -101,6 +106,8 @@ export default function LadderPage() {
     setStarted([]);
     setListed(false);
     setLoaded(0);
+    setHerald(null);
+    heralded.current.clear();
   };
 
   const ends = useMemo(
@@ -123,7 +130,7 @@ export default function LadderPage() {
     const timer = window.setTimeout(() => setListed(true), PAUSE_MS);
     return () => window.clearTimeout(timer);
   }, [finished]);
-  const ready = !three || (players > 0 && loaded === players);
+  const ready = !three || (players > 0 && loaded === players && herald === null);
   // 彈珠還沒全部進管子時不能出發；出發後換看別人，原本在爬的照樣爬完
   const start = (players: number[]) =>
     setStarted((s) => [...s, ...players.filter((p) => !s.includes(p))]);
@@ -151,17 +158,43 @@ export default function LadderPage() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // 開始後彈珠自己一顆一顆滾進排隊的管子
+  useEffect(() => {
+    if (!three || !entered || open || !round || loaded >= players) return;
+    const timer = window.setTimeout(
+      () => {
+        setLoaded((l) => Math.min(players, l + 1));
+        if (sound) ui.play("press", { volume: 0.5 });
+      },
+      loaded === 0 ? 400 : Math.min(320, 4500 / players),
+    );
+    return () => window.clearTimeout(timer);
+  }, [three, entered, open, round, loaded, players, sound]);
+
   const view = useMemo<LadderView | undefined>(
-    () => (round ? { ladder: round.ladder, labels: hideResults && !finished ? null : round.labels, loaded, started, done: revealed, focus } : undefined),
-    [round, hideResults, finished, loaded, started, revealed, focus],
+    () => (round ? { ladder: round.ladder, labels: round.labels.map((label, end) => (!hideResults || revealed.some((p) => ends[p] === end) ? label : null)), loaded, started, done: revealed, focus } : undefined),
+    [round, ends, hideResults, loaded, started, revealed, focus],
   );
   const pull = useMotionValue(0);
   const [lever, setLever] = useState<HTMLButtonElement | null>(null);
 
-  // 3D 要等全部到底才揭曉；平面的板子結果本來就在底下，到一個開一個
-  const focused = focus !== null && revealed.includes(focus) && (finished || !three) ? focus : null;
+  const focused = focus !== null && revealed.includes(focus) ? focus : null;
   const running = started.some((p) => !revealed.includes(p));
   const turn = !three || finished ? null : running ? (focus !== null && !revealed.includes(focus) ? focus : null) : next;
+
+  // 輪到新的人：先出場亮名字，收掉後才能發射；連按搶先出發的就不出場了
+  const loadedAll = players > 0 && loaded === players;
+  useEffect(() => {
+    if (!loadedAll || open || listed || running || turn === null || turn === -1 || heralded.current.has(turn)) return;
+    heralded.current.add(turn);
+    setHerald(turn);
+    if (sound) ui.play("progress-step");
+  }, [loadedAll, open, listed, running, turn, sound]);
+  useEffect(() => {
+    if (herald === null) return;
+    const timer = window.setTimeout(() => setHerald(null), HERALD_MS);
+    return () => window.clearTimeout(timer);
+  }, [herald]);
 
   const actions = (
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>
@@ -246,6 +279,7 @@ export default function LadderPage() {
                     disabled={next === -1 || !ready}
                     onClick={() => {
                       setFocus(null);
+                      round.names.forEach((_, i) => heralded.current.add(i));
                       start(round.names.map((_, i) => i));
                     }}
                   >
@@ -259,17 +293,8 @@ export default function LadderPage() {
                     {finished ? "看結果" : "爬下一位"}
                   </Button>
                 </div>
-                {three && !ready && !open && (
-                  <Roster
-                    key={round.names.join("\n") + round.ladder.rows.join("|")}
-                    names={round.names}
-                    loaded={loaded}
-                    lever={lever}
-                    onLoad={(count) => {
-                      setLoaded((l) => Math.min(players, l + count));
-                      if (sound) ui.play("press", { volume: 0.5 });
-                    }}
-                  />
+                {three && !open && (
+                  <Contestant player={herald} order={(herald ?? 0) + 1} name={herald === null ? "" : round.names[herald]} />
                 )}
                 {listed && !open && (
                   <ResultList

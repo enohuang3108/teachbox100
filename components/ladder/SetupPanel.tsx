@@ -173,7 +173,7 @@ export function SetupPanel({ startLabel, onStart, cancel, note, playing }: Setup
                     結果先蓋起來
                   </span>
                   <span className="mt-0.5 block text-caption text-muted-foreground">
-                    全部到底才一起揭曉。
+                    彈珠到底才翻開那塊木牌。
                   </span>
                 </span>
                 <Switch

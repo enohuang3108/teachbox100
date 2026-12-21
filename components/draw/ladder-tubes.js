@@ -18,7 +18,7 @@ const SIDES = 18, RED = "#e2583a", YELLOW = "#f2b632", CREAM = "#fff3dc", NAVY =
 /** 管子底部離地多高、木牌中心在管子底下多遠 */
 const FOOT = 2.5, SIGN = 1.02;
 /** 彈簧最多壓多少；自動發射時拉多久、一起發射時每顆隔多久（毫秒） */
-const STROKE = 0.65, DRAW_MS = 420, VOLLEY_MS = 110, DEMO_MS = 260;
+const STROKE = 0.65, DRAW_MS = 420, VOLLEY_MS = 110, DEMO_MS = 260, FLIP_MS = 420;
 const random = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
 /** 管子的玻璃，跟扭蛋機的罩子同一種：中間透、邊緣白，左上一道反光 */
@@ -87,9 +87,11 @@ export function ladderTubes(K, g, ready) {
   let hand = 0, shot = { at: -1e9, power: 0, spare: false }, queue = [], auto = null, loaded = -1e9;
   // 排隊的彈珠（照編號），null 是還沒進管子；fresh 是這張格子剛擺好
   let waiting = [], fresh = true;
+  // 每塊木牌現在寫什麼、什麼時候開始翻
+  let faces = [];
 
-  function build(ladder, labels) {
-    const Y = FOOT, old = run?.marbles;
+  function build(ladder) {
+    const Y = FOOT;
     course = layTubes(ladder, Y);
     const { routes, width: W, height: H } = course, swap = (o, geo) => { o.geometry.dispose(); o.geometry = geo; }, plate = (w, h, d, r) => C.slab(w, h, d, r).rotateX(Math.PI / 2);
     const left = LAUNCHER.x + MAGAZINE + 1.05, right = 0.4, under = 1.75, wide = W + left + right, high = H + under + 0.7, mid = (right - left) / 2, level = Y + (H + 0.7 - under) / 2, k = Math.min(1, WIDE / (wide + 0.9));
@@ -103,8 +105,7 @@ export function ladderTubes(K, g, ready) {
       if (words[i]) words[i].plane.visible = i < routes.length;
       if (i >= routes.length) continue;
       const x = -W / 2 + (i + 0.5) * (W / routes.length); words[i] ??= (() => { const t = textPlane(1.6, 0.88, ready); root.add(t.plane); return t; })();
-      words[i].plane.position.set(x, Y - SIGN, FACE + 0.3); words[i].write(labels?.[i].replace(/\s/g, "") ?? "？", INK, 150);
-      [[0, -SIGN, 0], [0, -SIGN, 0.14], [-0.5, -0.3, 0], [0.5, -0.3, 0]].forEach(([dx, dy, dz], n) => signs[n].setMatrixAt(i, mm.makeTranslation(x + dx, Y + dy, FACE + dz)));
+      [-0.5, 0.5].forEach((dx, n) => signs[2 + n].setMatrixAt(i, mm.makeTranslation(x + dx, Y - 0.3, FACE)));
     }
     for (const o of signs) { o.count = routes.length; o.instanceMatrix.needsUpdate = true; }
     // 發射管與橫管大家共用，只畫最右邊那條完整的，其他從自己的彎頭開始
@@ -121,8 +122,24 @@ export function ladderTubes(K, g, ready) {
       swap(trails[player], new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(strip, 3)).setIndex(index));
     });
     trails.forEach((o, i) => { o.visible = i < routes.length; });
-    run = createMarbles(course); balls.count = bands.count = routes.length;
-    return { old };
+    run = createMarbles(course); balls.count = bands.count = routes.length; faces = [];
+  }
+
+  /** 木牌寫上結果，還沒打開的是「？」；換字時翻一圈，側面朝前那一刻才換。回傳還有沒有在翻 */
+  function hang(labels, now, still) {
+    let flipping = false;
+    course.routes.forEach((_, i) => {
+      const text = labels?.[i]?.replace(/\s/g, "") ?? "？", face = (faces[i] ??= { text, at: -1e9, set: false });
+      if (face.text !== text) Object.assign(face, { text, at: still ? -1e9 : now, set: false });
+      const k = Math.min(1, (now - face.at) / FLIP_MS); if (face.set && k === 1 && face.flat) return;
+      if (k >= 0.5 && !face.set) { words[i].write(text, INK, 150); face.set = true; }
+      face.flat = k === 1; if (k < 1) flipping = true;
+      const e = k * k * (3 - 2 * k), x = -course.width / 2 + (i + 0.5) * (course.width / course.routes.length); q.setFromAxisAngle(axis.set(1, 0, 0), (e < 0.5 ? e : e - 1) * Math.PI);
+      const put = (dz) => at.set(0, 0, dz).applyQuaternion(q).add(size.set(x, FOOT - SIGN, FACE));
+      put(0.3); words[i].plane.position.copy(at); words[i].plane.quaternion.copy(q);
+      [0, 0.14].forEach((dz, n) => { put(dz); signs[n].setMatrixAt(i, mm.compose(at, q, size.setScalar(1))); signs[n].instanceMatrix.needsUpdate = true; });
+    });
+    return flipping;
   }
 
   /** count 顆已經進管子：新來的從入口掉下去，前面走了後面就往前滾。snap 直接排好。回傳還有沒有在動 */
@@ -174,13 +191,10 @@ export function ladderTubes(K, g, ready) {
     balls.instanceMatrix.needsUpdate = bands.instanceMatrix.needsUpdate = balls.instanceColor.needsUpdate = bands.instanceColor.needsUpdate = true;
   }
 
-  function shape(ladder, labels) {
-    const rungs = `${ladder.columns}|${ladder.rows.map((row) => row.join()).join(";")}`, next = `${rungs}|${labels?.join("\n") ?? ""}`;
+  function shape(ladder) {
+    const next = `${ladder.columns}|${ladder.rows.map((row) => row.join()).join(";")}`;
     if (next === key) return;
-    const same = key.startsWith(`${rungs}|`), { old } = build(ladder, labels); key = next;
-    // 只是結果換了：彈珠留在原本走到的地方
-    if (same && old) old.forEach((s, i) => Object.assign(run.marbles[i], s));
-    else { spins = []; waiting = []; fresh = true; queue = []; auto = null; }
+    build(ladder); key = next; spins = []; waiting = []; fresh = true; queue = []; auto = null;
   }
 
   /**
@@ -218,13 +232,13 @@ export function ladderTubes(K, g, ready) {
     /** 遊戲中：started 要發射的、done 已經揭曉的。回傳還有沒有在動、這次誰到底 */
     play({ ladder, labels, loaded: count, started, done, focus }, aspect, now, still) {
       if (!demo.off) { cam = null; seen.at = -1e9; }
-      shape(ladder, labels); demo.off = true;
+      shape(ladder); demo.off = true;
       const landed = [], dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
       for (const p of done) if (!run.marbles[p]?.done) run.finish(p);
       if (still) for (const p of started) if (run.marbles[p] && !run.marbles[p].done) { run.finish(p); landed.push(p); }
       const rolling = line(count, dt, still), ringing = launch(started, now); landed.push(...advance(now)); place(focus, now);
-      const panning = film(count >= run.marbles.length, aspect, dt, now, still);
-      return { busy: ringing || rolling || panning || run.marbles.some((s) => s.moving), landed };
+      const flipping = hang(labels, now, still), panning = film(count >= run.marbles.length, aspect, dt, now, still);
+      return { busy: ringing || rolling || flipping || panning || run.marbles.some((s) => s.moving), landed };
     },
     /** 鏡頭要框的範圍（台座的座標） */
     get frame() { const { k } = box; return { x: cam.x * k, y: cam.y * k, z: FACE * k, w: cam.w * k, h: cam.h * k }; },
@@ -236,7 +250,7 @@ export function ladderTubes(K, g, ready) {
     demo(people, now) {
       const n = Math.max(2, Math.min(SAMPLE, people)); if (n !== demo.n) demo = { n, ladder: buildLadder(n, random(41 + n)), at: 0, off: true, all: Array.from({ length: n }, (_, i) => i) };
       if (demo.off) { key = ""; demo.off = false; demo.at = now ?? 0; hand = 0; }
-      shape(demo.ladder, null);
+      shape(demo.ladder); hang(null, now ?? 0, true);
       if (now !== undefined) {
         const t = now - demo.at - 500, dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
         line(Math.max(0, Math.min(n, Math.ceil(t / DEMO_MS))), dt, false); launch(t > n * DEMO_MS + 900 ? demo.all : [], now); advance(now);

@@ -1,4 +1,4 @@
-// 爬格子（鬼腳圖）的規則：橫槓怎麼長、從某一條線爬下去停在哪、分組結果怎麼排。UI 只負責畫與播放。
+// 爬格子的規則：橫槓怎麼長、從某一條線爬下去停在哪、分組結果怎麼排。UI 只負責畫與播放。
 import type { Rng } from "@/lib/monopoly/rng";
 import { parseEntries } from "@/lib/wheel/game";
 
