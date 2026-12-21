@@ -7,8 +7,9 @@ export const SETUP_PAGES = ["/quiz/cannon", "/quiz/cannon-lite", "/rail-rush", "
 /** 進單元並打開設定 */
 export async function openSetup(page: Page, path: string, start: string | RegExp = "開始使用") {
   const setupPage = SETUP_PAGES.includes(path) || path.startsWith("/draw/");
-  // 這些頁一進來就畫 3D，CPU 畫會拖慢整批測試；3D 演出歸實機檢查（docs/testing.md）
-  if (setupPage) await withoutWebGL(page);
+  // 這些頁一進來就畫 3D，CPU 畫會拖慢整批測試；3D 演出歸實機檢查（docs/testing.md）。
+  // 自己引擎的 -lite 頁例外：它就是要測 3D 那條路（關掉 WebGL 會退成平面版，測了等於沒測）
+  if (setupPage && !path.endsWith("-lite")) await withoutWebGL(page);
   await page.goto(path, { waitUntil: "domcontentloaded" });
   // 設定卡等瀏覽器端準備好才出現，機器忙時不只 5 秒
   if (setupPage) await page.getByRole("dialog").waitFor();

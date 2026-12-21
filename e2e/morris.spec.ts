@@ -1,8 +1,20 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { openSetup } from "./open-setup";
 
 // MORRIS_PATH=/quiz/morris-lite：同一套測試跑自己引擎的版本（實驗）
 const MORRIS_PATH = process.env.MORRIS_PATH ?? "/quiz/morris";
+
+/** 棋盤在畫面上的框：九格按鈕的外接框（平面棋盤是格子本身，3D 是 worker 投影過來的位置）；3D 開局時鏡頭還在轉，等兩次量到一樣 */
+async function boardBox(page: Page) {
+  const measure = () => page.locator("[data-morris-cell]").evaluateAll((cells) => {
+    const r = cells.map((c) => c.getBoundingClientRect());
+    const x = Math.min(...r.map((b) => b.left)), y = Math.min(...r.map((b) => b.top));
+    return { x, y, width: Math.max(...r.map((b) => b.right)) - x, height: Math.max(...r.map((b) => b.bottom)) - y };
+  });
+  let last = await measure();
+  await expect.poll(async () => { const now = await measure(); const moved = now.width > 0 ? Math.abs(now.x - last.x) + Math.abs(now.width - last.width) : Infinity; last = now; return moved; }, { intervals: [1000], timeout: 15_000 }).toBeLessThan(0.5);
+  return last;
+}
 
 const bank = Array.from({ length: 6 }, (_, index) => ({
   id: `e2e-${index}`,
@@ -32,16 +44,17 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
   }, bank);
 
   await openSetup(page, MORRIS_PATH);
+  // 自己引擎的版本：確定畫的是 3D（不是退成平面棋盤），點格子才是在測 worker 傳回來的格子位置
+  if (MORRIS_PATH.endsWith("-lite")) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.morris?.drawn ?? false)).toBe(true);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
 
   await expect(page.getByText("站到自己的題目旁，準備好再按。", { exact: true })).toHaveCount(0);
   const progress = page.locator("[data-morris-lane]").getByText("1 / 6", { exact: true });
   await expect(progress).toHaveCount(0);
   const readyLabel = page.locator("[data-morris-ready-label]");
-  const readyGrid = page.locator("[data-morris-grid]");
   await expect(readyLabel).toHaveText("READY?");
   const readyLabelBox = await readyLabel.boundingBox();
-  const readyGridBox = await readyGrid.boundingBox();
+  const readyGridBox = await boardBox(page);
   expect(readyLabelBox).not.toBeNull();
   expect(readyGridBox).not.toBeNull();
   expect(readyLabelBox!.x + readyLabelBox!.width / 2).toBeCloseTo(
@@ -67,9 +80,9 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
   await expect(page.getByText("1", { exact: true })).toBeVisible({ timeout: 4_000 });
   await expect(page.getByText(/^測試題目 /).first()).toBeVisible({ timeout: 2_000 });
   await expect(progress).toHaveCount(0);
-  const initialGrid = await page.locator("[data-morris-grid]").boundingBox();
+  const initialGrid = await boardBox(page);
   expect(initialGrid).not.toBeNull();
-  expect(initialGrid!.width).toBeCloseTo(initialGrid!.height, 1);
+  expect(Math.abs(initialGrid.width - initialGrid.height)).toBeLessThan(initialGrid.width * 0.03);
   await expect(page.getByText("先連成三枚的一隊獲勝", { exact: true })).toHaveCount(0);
   await expect(page.getByText("紅隊 ○　藍隊 ×", { exact: true })).toHaveCount(0);
 
@@ -88,7 +101,7 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
   await expect(page.locator('[data-morris-answers="red"]')).toHaveClass(/opacity-40/);
   await expect(page.locator('[data-morris-cell][data-action-hint="true"]')).toHaveCount(9);
   await page.getByRole("button", { name: "空格 1", exact: true }).click();
-  const gridAfterPiece = await page.locator("[data-morris-grid]").boundingBox();
+  const gridAfterPiece = await boardBox(page);
   expect(gridAfterPiece).not.toBeNull();
   expect(gridAfterPiece!.width).toBeCloseTo(initialGrid!.width, 1);
   expect(gridAfterPiece!.height).toBeCloseTo(initialGrid!.height, 1);
@@ -171,4 +184,20 @@ test("圈叉搶答連線獲勝時畫出大圈叉並貼上獲勝紙膠帶", async
   await expect(page.locator(".morris-win-mark line")).toHaveCount(2);
   await page.getByRole("button", { name: "再玩一次", exact: true }).click();
   await expect(page.getByText("藍隊 獲勝！", { exact: true })).toHaveCount(0);
+});
+
+test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：改用平面棋盤，照樣能下", async ({ page }) => {
+  test.skip(!MORRIS_PATH.endsWith("-lite"), "只有 MORRIS_PATH=/quiz/morris-lite 時跑");
+  await page.addInitScript((questions) => {
+    delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>).transferControlToOffscreen;
+    localStorage.setItem("morris-game", JSON.stringify({ state: { bank: questions, useDefault: false, cap: "hard", names: ["紅隊", "藍隊"], sound: false }, version: 0 }));
+  }, bank);
+  await openSetup(page, MORRIS_PATH);
+  await page.getByRole("button", { name: "開始比賽", exact: true }).click();
+  await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
+  await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
+  await expect(page.locator("[data-morris-flat]")).toBeVisible();
+  await page.getByRole("button", { name: "藍隊選 正確", exact: true }).click();
+  await page.getByRole("button", { name: "空格 1", exact: true }).click();
+  await expect(page.locator('[data-morris-cell="0"]')).toHaveAccessibleName("藍隊的棋");
 });

@@ -476,6 +476,7 @@ function FlatBoard({
     <div className="pointer-events-auto relative aspect-square h-[min(80%,90cqw)] max-h-[38rem]">
       <div
         data-morris-grid
+        data-morris-flat
         data-mover={moving ?? undefined}
         className={cn(
           "grid size-full grid-cols-3 grid-rows-3 gap-[3%] rounded-[6%] bg-paper p-[3%] shadow-md transition-[box-shadow] duration-hover",

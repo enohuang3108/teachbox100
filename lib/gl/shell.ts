@@ -121,22 +121,32 @@ export function warmCanvas(key: string) {
 /**
  * 預熱：滑到（或聚焦、觸碰）這個單元的連結就先開 worker 下載場景檔，並先做一個還沒放進頁面的畫布交出去，
  * worker 先編 shader、畫好第一格。站內換頁時主執行緒忙著渲染新頁面，那時才開要多等約 0.3 秒。15 秒內沒點進來就收掉。
+ * 所有單元共用同一組監聽器（照連結的路徑查表），單元再多也只有三個。回傳的函式把這個單元拿掉。
  */
-export function warmOnIntent(path: string, key: string, start: (canvas: HTMLCanvasElement, search: string) => EngineState | null, canvasClass = "") {
-  const warm = (e: Event) => {
-    const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>(`a[href^="${path}"]`);
-    if (!link || location.pathname === path || engineOf(key)) return;
-    const href = new URL(link.href);
-    if (href.pathname !== path) return; // /quiz/cannon 不能預熱到 /quiz/cannon-lite
-    const canvas = document.createElement("canvas");
-    canvas.className = canvasClass;
-    const state = start(canvas, href.search);
-    if (!state) return;
-    clearTimeout(idle);
-    idle = setTimeout(() => location.pathname === path || stopEngine(key, state), 15000);
+type Warm = { key: string; start: (canvas: HTMLCanvasElement, search: string) => EngineState | null; canvasClass: string };
+const warmTable = new Map<string, Warm>();
+const idle = new Map<string, ReturnType<typeof setTimeout>>();
+const WARM_EVENTS = ["pointerover", "focusin", "touchstart"] as const;
+const warmOptions = { capture: true, passive: true };
+function warm(e: Event) {
+  const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
+  if (!link) return;
+  const href = new URL(link.href, location.href);
+  const entry = warmTable.get(href.pathname); // 路徑要完全一樣：/quiz/cannon 不能預熱到 /quiz/cannon-lite
+  if (!entry || location.pathname === href.pathname || engineOf(entry.key)) return;
+  const canvas = document.createElement("canvas");
+  canvas.className = entry.canvasClass;
+  const state = entry.start(canvas, href.search);
+  if (!state) return;
+  const path = href.pathname;
+  clearTimeout(idle.get(path));
+  idle.set(path, setTimeout(() => location.pathname === path || stopEngine(entry.key, state), 15000));
+}
+export function warmOnIntent(path: string, key: string, start: Warm["start"], canvasClass = "") {
+  if (!warmTable.size) for (const type of WARM_EVENTS) document.addEventListener(type, warm, warmOptions);
+  warmTable.set(path, { key, start, canvasClass });
+  return () => {
+    warmTable.delete(path);
+    if (!warmTable.size) for (const type of WARM_EVENTS) document.removeEventListener(type, warm, warmOptions);
   };
-  let idle: ReturnType<typeof setTimeout> | undefined;
-  const options = { capture: true, passive: true };
-  for (const type of ["pointerover", "focusin", "touchstart"]) document.addEventListener(type, warm, options);
-  return () => { for (const type of ["pointerover", "focusin", "touchstart"]) document.removeEventListener(type, warm, options); };
 }

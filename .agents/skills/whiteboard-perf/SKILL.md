@@ -58,7 +58,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 3. 建 `components/<unit>-lite/`：`boot.ts`、`boot-entry.ts`、`warm.ts`、`worker.ts`、元件，照 `morris-lite`。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`。
 4. 頁面主體搬成 `components/<unit>/<Unit>Page.tsx`，收 `liteCanvas` render prop；`app/<path>-lite/page.tsx` 傳畫布進去（`layout.tsx` 設 noindex），自己引擎的程式才不會打包進原本的頁面。預熱接到 `components/atoms/ServiceWorker.tsx`。→ `pnpm build` 的路由表裡原頁面大小沒變。
 5. 兩版截圖逐狀態比對：設定頁、遊戲中每種動畫、提示、勝利畫面、點擊位置（按鈕加 outline 截圖）。→ 一樣。
-6. 同一份 e2e 用環境變數換路徑跑 lite（`MORRIS_PATH=/quiz/morris-lite`），新路由加進 `e2e/open-setup.ts` 的 `SETUP_PAGES`。→ 全綠。
+6. 同一份 e2e 用環境變數換路徑跑 lite（`MORRIS_PATH=/quiz/morris-lite`），新路由加進 `e2e/open-setup.ts` 的 `SETUP_PAGES`（`-lite` 不關 WebGL）；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
 7. `perf-first3d` 跟 three.js 版輪流量；不到 0.5 秒就用 `performance` 的 paint、longtask 與引擎的 marks 拆時間。→ 3D 出現 < 0.5 秒，或寫清楚卡在哪一段。
 8. `docs/testing.md` 加這個單元的列，數字寫進 `docs/seo/history.md`，commit 到 dev（不 push）。
 9. lite 版都達標後才換掉正式路由，那是另一個 commit。
@@ -74,7 +74,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - `ImageBitmap` 的上下翻轉不吃 `UNPACK_FLIP_Y`，建 bitmap 時用 `imageOrientation: "flipY"`。
 - 匯出要帶齊材質功能：頂點色、格紋草地、貼圖、renderOrder 漏了，只有截圖比對看得出來。
 - 每格都在動的光源會讓陰影每格重畫，陰影 pass 的繪製次數跟主 pass 差不多；不動的東西用 `lazyShadow`。
-- 單元頁第一次上畫面要等首屏字型（`first.woff2`，240 KB、`font-display: block`）收齊；worker 早就畫好也看不到。直接開網址的時間先看 FP，FP 晚就是這個字型或 React 的長任務。
+- worker 早就畫好也可能看不到：直接開網址先看 FP。單元頁的首屏字型（`first.woff2`，`font-display: block`）還在載時，第一格會等到 React 框架程式的長任務跑完（實驗與數字在 `docs/seo/history.md`，機制未確認）。
 - 匯出時 three.js 版場景裡剛好擺著的東西（設定頁的示範棋）會被當成不會動的烘進去：列進 `skip`。
 - worker 收盤面訊息要照順序：場景檔最後一份到的當下就補做排隊中的訊息，不要等 init 的 await 回來（中間會先收到新的）。
 - 記憶體省得不多（城堡戰整組行程 465 → 450 MB），主要賺在載入時間與主執行緒；不要拿記憶體當搬引擎的理由。

@@ -34,7 +34,10 @@ async function seed(page: Page, questions: number) {
     { questions: bank(questions) },
   );
   // CANNON_PATH=/quiz/cannon-lite：同一套測試跑自己引擎的版本（實驗）
-  await openSetup(page, process.env.CANNON_PATH ?? "/quiz/cannon");
+  const path = process.env.CANNON_PATH ?? "/quiz/cannon";
+  await openSetup(page, path);
+  // 自己引擎的版本：確定 worker 真的畫了，不是退回沒有場景
+  if (path.endsWith("-lite")) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.cannon?.drawn ?? false)).toBe(true);
 }
 
 const tab = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
