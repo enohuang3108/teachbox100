@@ -85,3 +85,14 @@ export function transform(m: ArrayLike<number>, [x, y, z]: V3, w = 1): V3 {
   const iw = w ? 1 / (m[3] * x + m[7] * y + m[11] * z + m[15]) : 1;
   return [(m[0] * x + m[4] * y + m[8] * z + m[12] * w) * iw, (m[1] * x + m[5] * y + m[9] * z + m[13] * w) * iw, (m[2] * x + m[6] * y + m[10] * z + m[14] * w) * iw];
 }
+
+/** 幾個世界座標的點投影到畫面（CSS 像素，左上角原點），回傳外接框 [x0, y0, x1, y1]：畫面上的透明按鈕蓋到 3D 物件上用 */
+export function screenRect(viewProj: ArrayLike<number>, points: V3[], width: number, height: number): [number, number, number, number] {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const p of points) {
+    const [nx, ny] = transform(viewProj, p);
+    const x = ((nx + 1) * width) / 2, y = ((1 - ny) * height) / 2;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  return [x0, y0, x1, y1];
+}

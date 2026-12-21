@@ -51,16 +51,17 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 
 ### 把一個單元搬過去
 
-每一步的完成條件寫在後面。順序照小到大：morris → territory → monopoly → ultimate-password → draw（wheel、gacha、ichiban、ladder、dice）→ quest → rail-rush。
+通用的部分都寫好了，單元只寫自己的動畫：`scripts/launcher/scene-export.mjs`（匯出）、`lib/gl/scene-file.ts`（邊收邊畫）、`lib/gl/viewport.ts`（畫布大小與降畫質）、`lib/gl/math.ts` 的 `screenRect`（3D 物件投影成按鈕的框）。`components/morris-lite/` 是最小的完整範例。順序照小到大：territory → monopoly → ultimate-password → draw（wheel、gacha、ichiban、ladder、dice）→ quest → rail-rush（morris 已搬）。
 
-1. 讓 three.js 版在 dev 下掛 `window.__<unit>` 露出場景與動畫狀態（只露資料，不改行為）。→ 匯出腳本拿得到所有要動的物件。
-2. 寫 `scripts/launcher/export-<unit>.mjs`（照 `export-cannon.mjs`，共用 `pack.mjs`／`field.mjs`）。→ 產出 `public/launcher/<unit>-*.bin` 與 `components/<unit>-lite/generated/scene.ts`。
-3. 建 `components/<unit>-lite/`：`boot.ts`、`boot-entry.ts`、`warm.ts`、`worker.ts`（`runWorker`）、Canvas 元件，照 `cannon-lite`。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`（腳本要先加這個單元）。
-4. 開 `-lite` 路由並排比較（`layout.tsx` 設 noindex，不進目錄）。→ 兩版截圖逐站比對：材質、頂點色、貼圖、陰影、每個動畫、點擊都一樣。
-5. 同一份 e2e 用環境變數換路徑跑 lite（城堡戰是 `CANNON_PATH=/quiz/cannon-lite`），加「拿不到 OffscreenCanvas 時退回」的測試。→ 全綠。
-6. `perf-first3d` 與 `perf-play` 跟 three.js 版輪流量。→ 3D 出現 < 0.5 秒、遊戲中主執行緒沒有長任務；繪製次數不多於 three.js 版（多了就找沒合批或沒剔除的）。
-7. `docs/testing.md` 加或改這個單元的列，數字寫進 `docs/seo/history.md`，commit 到 dev（不 push）。
-8. lite 版都達標後才換掉正式路由，那是另一個 commit。
+1. three.js 引擎在開發模式掛 `window.__<unit>.exportable`（格式寫在 `scene-export.mjs` 開頭）：`dyn` 列出會動的物件與 role，`skip` 列出執行時才有的（示範棋、特效；用 getter，匯出當下才取），`mats` 列出之後會換上的材質，`extra` 放 worker 要的常數。→ 只露資料，不改行為。
+2. 在 `scripts/launcher/export-unit.mjs` 的 `UNITS` 加一列，dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
+3. 建 `components/<unit>-lite/`：`boot.ts`、`boot-entry.ts`、`warm.ts`、`worker.ts`、元件，照 `morris-lite`。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`。
+4. 頁面主體搬成 `components/<unit>/<Unit>Page.tsx`，收 `liteCanvas` render prop；`app/<path>-lite/page.tsx` 傳畫布進去（`layout.tsx` 設 noindex），自己引擎的程式才不會打包進原本的頁面。預熱接到 `components/atoms/ServiceWorker.tsx`。→ `pnpm build` 的路由表裡原頁面大小沒變。
+5. 兩版截圖逐狀態比對：設定頁、遊戲中每種動畫、提示、勝利畫面、點擊位置（按鈕加 outline 截圖）。→ 一樣。
+6. 同一份 e2e 用環境變數換路徑跑 lite（`MORRIS_PATH=/quiz/morris-lite`），新路由加進 `e2e/open-setup.ts` 的 `SETUP_PAGES`。→ 全綠。
+7. `perf-first3d` 跟 three.js 版輪流量；不到 0.5 秒就用 `performance` 的 paint、longtask 與引擎的 marks 拆時間。→ 3D 出現 < 0.5 秒，或寫清楚卡在哪一段。
+8. `docs/testing.md` 加這個單元的列，數字寫進 `docs/seo/history.md`，commit 到 dev（不 push）。
+9. lite 版都達標後才換掉正式路由，那是另一個 commit。
 
 ### 坑
 
@@ -73,4 +74,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - `ImageBitmap` 的上下翻轉不吃 `UNPACK_FLIP_Y`，建 bitmap 時用 `imageOrientation: "flipY"`。
 - 匯出要帶齊材質功能：頂點色、格紋草地、貼圖、renderOrder 漏了，只有截圖比對看得出來。
 - 每格都在動的光源會讓陰影每格重畫，陰影 pass 的繪製次數跟主 pass 差不多；不動的東西用 `lazyShadow`。
+- 單元頁第一次上畫面要等首屏字型（`first.woff2`，240 KB、`font-display: block`）收齊；worker 早就畫好也看不到。直接開網址的時間先看 FP，FP 晚就是這個字型或 React 的長任務。
+- 匯出時 three.js 版場景裡剛好擺著的東西（設定頁的示範棋）會被當成不會動的烘進去：列進 `skip`。
+- worker 收盤面訊息要照順序：場景檔最後一份到的當下就補做排隊中的訊息，不要等 init 的 await 回來（中間會先收到新的）。
 - 記憶體省得不多（城堡戰整組行程 465 → 450 MB），主要賺在載入時間與主執行緒；不要拿記憶體當搬引擎的理由。

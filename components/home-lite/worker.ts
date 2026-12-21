@@ -312,7 +312,7 @@ function take(item: Built) {
     else if (item.role === "glint") glints.push({ node: item.node, offset: item.extra!.offset as number, fall: item.extra!.fall as number });
     else if (item.role === "sway") sways.push({ node: item.node, i: item.i, top: !!item.extra?.top });
     else if (item.role === "deskDie") { die = item.node; dieY = item.node.position.y; }
-    else toyNodes.push({ role: item.role, i: item.i, extra: item.extra, node: item.node, draws: item.draws });
+    else toyNodes.push({ role: item.role, i: item.i, extra: item.extra as Record<string, number | boolean> | undefined, node: item.node, draws: item.draws });
     item.node.updateWorld(item.parent);
   }
   shadowMoved = true;

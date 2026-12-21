@@ -4,6 +4,7 @@ import { hasScene, pageSettled, SCENE_SETTLE_MAX_MS, settle } from "@/lib/page-s
 import { usePathname, useRouter } from "next/navigation";
 import { warmOnIntent } from "@/components/cannon-lite/warm";
 import { warmHomeOnIntent } from "@/components/home-lite/warm";
+import { warmMorrisOnIntent } from "@/components/morris-lite/warm";
 import { useEffect } from "react";
 
 /**
@@ -54,6 +55,7 @@ export function ServiceWorker() {
   // 實驗中的自己引擎（/quiz/cannon-lite）：滑到連結就先開 worker 下載場景
   useEffect(() => warmOnIntent(), []);
   useEffect(() => warmHomeOnIntent(), []);
+  useEffect(() => warmMorrisOnIntent(), []);
 
   return null;
 }

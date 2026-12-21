@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { openSetup } from "./open-setup";
 
+// MORRIS_PATH=/quiz/morris-lite：同一套測試跑自己引擎的版本（實驗）
+const MORRIS_PATH = process.env.MORRIS_PATH ?? "/quiz/morris";
+
 const bank = Array.from({ length: 6 }, (_, index) => ({
   id: `e2e-${index}`,
   type: "choice",
@@ -28,7 +31,7 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
     );
   }, bank);
 
-  await openSetup(page, "/quiz/morris");
+  await openSetup(page, MORRIS_PATH);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
 
   await expect(page.getByText("站到自己的題目旁，準備好再按。", { exact: true })).toHaveCount(0);
@@ -137,7 +140,7 @@ test("圈叉搶答連線獲勝時畫出大圈叉並貼上獲勝紙膠帶", async
     );
   }, bank);
 
-  await openSetup(page, "/quiz/morris");
+  await openSetup(page, MORRIS_PATH);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();

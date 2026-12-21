@@ -256,6 +256,29 @@ export function createMorrisEngine(canvas, { reducedMotion: still, onLost }) {
   raf = requestAnimationFrame(frame);
   const lost = (e) => { e.preventDefault(); if (!dead) onLost(); };
   canvas.addEventListener("webglcontextlost", lost);
+  // 開發模式：給自己的引擎匯出場景（scripts/launcher/export-unit.mjs morris）。棋子是下棋時才做的，這裡各做一枚藏著當範本
+  if (process.env.NODE_ENV !== "production") {
+    const templates = /** @type {const} */ (["red", "blue"]).map((side) => { const g = piece(side); g.visible = false; root.add(g); return { o: g, role: "piece", i: side === "red" ? 0 : 1 }; });
+    Object.assign(banners.red.cloth, { name: "cloth" }); Object.assign(banners.blue.cloth, { name: "cloth" });
+    Object.assign(window, {
+      __morris: {
+        exportable: {
+          scene, sun, cam,
+          draw: () => { width ||= canvas.clientWidth; height ||= canvas.clientHeight; render(performance.now(), 0); },
+          dyn: [
+            ...tiles.map((o, i) => ({ o, role: "tile", i })),
+            { o: banners.red.g, role: "banner", i: 0 }, { o: banners.blue.g, role: "banner", i: 1 },
+            ...ghosts.flatMap((pair, i) => [{ o: pair.red, role: "ghostRed", i }, { o: pair.blue, role: "ghostBlue", i }]),
+            ...templates,
+          ],
+          // 設定頁擺著的示範棋是執行時下的，不是場景
+          get skip() { return pieces.filter(Boolean).map((p) => p.g); },
+          mats: { plain: tileMat.plain, win: tileMat.win },
+          extra: () => ({ FOV, CELL, GAP, RIM, MARGIN, BOARD, TILE_Y, W, D, TOUR_DEG }),
+        },
+      },
+    });
+  }
 
   return {
     /** insets 是畫布四邊被頂列、設定卡、題目框蓋住多少 */

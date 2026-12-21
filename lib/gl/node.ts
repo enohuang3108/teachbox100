@@ -69,6 +69,19 @@ export class Node {
     if (i >= 0) { this.children.splice(i, 1); n.parent = null; }
     return this;
   }
+  /** three.js 的 clone()：整支複製，形狀與材質共用（GPU 上只有一份），繪製項目各自一份；新的繪製要自己交給渲染器 */
+  clone(): Node {
+    const n = new Node();
+    n.name = this.name;
+    n.position.copy(this.position); n.rotation.copy(this.rotation); n.scale.copy(this.scale);
+    n.visible = this._visible; n.setQuaternion(this._quaternion);
+    n.userData = { ...this.userData };
+    for (const d of this.draws) n.draws.push({ ...d, model: n.matrixWorld, dirty: true });
+    for (const c of this.children) n.add(c.clone());
+    return n;
+  }
+  /** 這一支底下所有的繪製（交給渲染器用） */
+  drawsDeep(out: Draw[] = []) { out.push(...this.draws); for (const c of this.children) c.drawsDeep(out); return out; }
   traverse(fn: (n: Node) => void) { fn(this); for (const c of this.children) c.traverse(fn); }
   getObjectByName(name: string): Node | undefined {
     if (this.name === name) return this;

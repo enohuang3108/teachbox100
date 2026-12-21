@@ -3,10 +3,10 @@
 // - public/launcher/cannon-boot.<hash>.js：啟動程式（1–2 KB），以 <script async fetchpriority="high"> 放進 <head>，
 //   直接開網址時最早啟動 worker；站內換頁時 LiteScene 用同一個 worker 網址
 // 改了 lib/gl/、components/cannon-lite/ 或重新匯出場景檔就重跑：
-//   node scripts/launcher/build-worker.mjs        城堡戰
-//   node scripts/launcher/build-worker.mjs home   首頁（components/home-lite/，檔名 home-*）
+//   node scripts/launcher/build-worker.mjs <單元>   單元：cannon（預設）、home、或 components/<單元>-lite/ 存在的任何單元
+// 產物檔名是 <單元>-worker.*.js、<單元>-boot.*.js
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname } from "node:path";
 
@@ -15,8 +15,9 @@ const require = createRequire(import.meta.url);
 const vite = dirname(require.resolve("vite/package.json", { paths: [dirname(require.resolve("vitest/package.json"))] }));
 const esbuild = createRequire(`${vite}/`)("esbuild");
 
-const name = process.argv[2] === "home" ? "home" : "cannon";
-const dir = name === "home" ? "components/home-lite" : "components/cannon-lite";
+const name = process.argv[2] ?? "cannon";
+const dir = `components/${name}-lite`;
+if (!existsSync(`${dir}/worker.ts`)) { console.error(`找不到 ${dir}/worker.ts`); process.exit(1); }
 const result = await esbuild.build({
   entryPoints: [`${dir}/worker.ts`],
   bundle: true,

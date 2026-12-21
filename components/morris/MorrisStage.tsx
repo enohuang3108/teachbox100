@@ -30,8 +30,10 @@ import type { MorrisGame } from "./useMorrisGame";
 const loadScene = () => import("./MorrisScene");
 // 頁面的 JS 一跑就開始抓 3D，不等 hydrate 完才排隊；白板網路上差約半秒。
 // 只在自己這頁：別頁預抓這一頁時，這個模組也會被執行
-if (typeof window !== "undefined" && location.pathname.startsWith("/quiz/morris")) void loadScene();
+if (typeof window !== "undefined" && location.pathname === "/quiz/morris") void loadScene();
 const MorrisScene = dynamic(loadScene, { ssr: false });
+// 實驗：自己的引擎（/quiz/morris-lite）。畫布由頁面先畫（MorrisLiteCanvas），這裡只接上盤面與按鈕
+const MorrisLite = dynamic(() => import("@/components/morris-lite/MorrisLite"), { ssr: false });
 
 export function MorrisStage({
   game,
@@ -39,8 +41,11 @@ export function MorrisStage({
   names,
   sound,
   onSettings,
+  lite = false,
 }: {
   game: MorrisGame;
+  /** 實驗：3D 改用自己的引擎（components/morris-lite/） */
+  lite?: boolean;
   /** 按過開始；之前是設定頁：島在左邊轉，題目框還沒升上來 */
   started: boolean;
   names: [string, string];
@@ -76,7 +81,15 @@ export function MorrisStage({
       )}
     >
       <section aria-label="棋盤" className="relative h-[27rem] shrink-0 md:absolute md:inset-0 md:h-auto">
-        {!flat && (
+        {!flat && (lite ? (
+          <MorrisLite
+            view={started ? "game" : "tour"}
+            board={view}
+            insets={insets}
+            buttons={buttons}
+            onFail={() => setFlat(true)}
+          />
+        ) : (
           <MorrisScene
             view={started ? "game" : "tour"}
             board={view}
@@ -84,7 +97,7 @@ export function MorrisStage({
             buttons={buttons}
             onFail={() => setFlat(true)}
           />
-        )}
+        ))}
         {/* 3D 時九顆透明按鈕由引擎每幀擺到格子上，座標跟畫布一樣 */}
         {!flat && started && (
           <div data-morris-grid data-mover={moving ?? undefined} className="pointer-events-none absolute inset-0">
