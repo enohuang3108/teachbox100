@@ -1,19 +1,11 @@
 "use client";
 
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { DrawControls } from "@/components/draw/DrawControls";
 import { DrawStage, SETUP_FRAME } from "@/components/draw/DrawStage";
 import { useSetupRound } from "@/components/draw/useSetupRound";
 import { SetupPanel } from "@/components/dice/SetupPanel";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import {
-  GAME_STAGE_ID,
-  PageTemplate,
-} from "@/components/templates/PageTemplate";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { faceLabel, ROLL_MS, rollDice } from "@/lib/dice/game";
 import { useDiceStore } from "@/lib/dice/store";
 import { defaultRng } from "@/lib/monopoly/rng";
@@ -85,15 +77,10 @@ export default function DicePage() {
     <PageTemplate
       page={pageInfo}
       setup={{ open: hydrated && open, started, panel: <SetupPanel {...panel} />, onClose: resume }}
-      actions={
-        <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-          <SettingsButton onClick={() => !rolling && show()} />
-          <SoundToggleButton on={sound} onToggle={setSound} />
-          <Tip label="全螢幕">
-            <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-          </Tip>
-        </TooltipProvider>
-      }
+      actions={{
+        onSettings: () => !rolling && show(),
+        sound: { on: sound, onToggle: setSound },
+      }}
     >
       {hydrated && (
         <DrawStage

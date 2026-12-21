@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { createToon } from "@/components/cannon/toon";
 import { benchAt, clamp, gachaMachine, kit, mix, smooth, wheelStand } from "@/components/home/islands/models";
-import { STAGE_COLORS } from "@/components/home/stage";
+import { DRAW_SKY } from "@/components/home/stage";
 import { BRAND } from "@/lib/design-tokens";
 import { ladderTubes } from "./ladder-tubes";
 import { ichibanBoard } from "./ichiban-board";
@@ -184,7 +184,7 @@ const EDGES = /** @type {const} */ (["top", "right", "bottom", "left"]);
 export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(STAGE_COLORS[0]);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(DRAW_SKY);
   const cam = new THREE.PerspectiveCamera(26, 1, 2, 600);
   // 方向光只拿來投影子，明暗由三色平塗決定
   const sun = new THREE.DirectionalLight("#ffffff", 1); sun.position.set(-22, 46, 34); scene.add(sun, sun.target);

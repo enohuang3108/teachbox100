@@ -56,7 +56,7 @@ pairs() {
     quiz) printf '%s\n' "territory territory.spec.ts|領地戰可選小場地" "library question-library.spec.ts|瀏覽器建立題庫後七個遊戲共用" \
       "share-open open-share-link.spec.ts|分享預覽保留大小寫" ;;
     cannon) printf '%s\n' "play cannon.spec.ts|選耐久、兩隊準備" "settings cannon.spec.ts|比賽中改設定" ;;
-    quest) printf '%s\n' "versus quest.spec.ts|比賽：答對扣怪物血" "coop quest.spec.ts|合作：兩隊共用心" ;;
+    quest) printf '%s\n' "play quest.spec.ts|闖關：答對扣怪物血" "boss quest.spec.ts|山岳巨人：先破護盾" ;;
     rail-rush) printf '%s\n' "play rail-rush.spec.ts|困難模式：答對才拆樹拿木材" "settings rail-rush.spec.ts|遊戲中改設定" ;;
     monopoly) printf '%s\n' "island monopoly-island.spec.ts|大富翁在 3D 島上開局" "settings setup-and-start.spec.ts|大富翁設定頁直接開局" ;;
     morris) printf '%s\n' "play morris.spec.ts|圈叉搶答會鎖場下棋" "win morris.spec.ts|圈叉搶答連線獲勝時" ;;

@@ -2,7 +2,7 @@
 
 import { hubs, pages } from "@/app/pages.config";
 import { Wipe } from "@/components/atoms/Wipe";
-import { ISLAND_SIZES, islandStill, STAGE_COLORS } from "@/components/home/stage";
+import { DRAW_SKY, ISLAND_SIZES, islandStill } from "@/components/home/stage";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -41,7 +41,7 @@ export function DrawHub() {
     <main className="relative h-dvh overflow-hidden">
       {/* 畫不出 3D 就放首頁那座島的圖 */}
       {flat && (
-        <div data-drawn="" aria-hidden className="pointer-events-none absolute inset-0" style={{ background: STAGE_COLORS[0] }}>
+        <div data-drawn="" aria-hidden className="pointer-events-none absolute inset-0" style={{ background: DRAW_SKY }}>
           <div className={`absolute grid place-items-center [container-type:size] ${FRAME}`}>
             <Image
               src={islandStill("draw")}

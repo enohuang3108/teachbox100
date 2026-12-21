@@ -7,16 +7,29 @@ import {
   getFaqSchema,
   getLearningResourceSchema,
 } from "@/lib/jsonld";
+import { FullscreenButton } from "@/components/atoms/FullscreenButton";
+import { SettingsButton } from "@/components/atoms/SettingsButton";
+import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
+import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
+import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
+import { PLAY_BTN } from "@/lib/ui-classes";
+import { Tip } from "./GamePageTemplate";
 import { UnitHero } from "@/components/organisms/UnitHero";
 import { UnitSeoSection } from "@/components/organisms/UnitSeoSection";
 import { UnitHelp } from "@/components/organisms/UnitHelp";
-import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { SetupStage, type SetupStageProps } from "./SetupStage";
 import { PageTitleBar } from "../molecules/PageTitleBar";
 
 /** 全螢幕的目標元素；樣式在 styles/globals.css 的 #game-stage:fullscreen */
 export const GAME_STAGE_ID = "game-stage";
+
+interface UnitActions {
+  onSettings?: () => void;
+  sound?: { on: boolean; onToggle: (on: boolean) => void };
+  reset?: { label: string; onClick: () => void };
+  hint?: React.ReactNode;
+}
 
 export const PageTemplate = ({
   page,
@@ -27,7 +40,7 @@ export const PageTemplate = ({
 }: {
   page: PageWithKey;
   children: React.ReactNode;
-  actions?: React.ReactNode;
+  actions?: UnitActions;
   /** 給了就先只顯示介紹頁（說明＋FAQ），按開始鈕才換成內容；內容頁不再掛 SEO 區塊 */
   landing?: {
     startLabel: string;
@@ -46,6 +59,29 @@ export const PageTemplate = ({
   const faqSchema = getFaqSchema(key);
   const trail = getBreadcrumbTrail(key);
   const siblings = siblingsOf(key);
+  const showTools = Boolean(actions && (setup ? setup.started : entered));
+
+  const help = <UnitHelp pageKey={key} page={page} className={PLAY_BTN} />;
+  const toolbar = showTools && actions ? (
+    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
+      <div className="contents" inert={setup?.open}>
+        <Tip label="全螢幕" side="left">
+          <FullscreenButton targetId={GAME_STAGE_ID} className={PLAY_BTN} />
+        </Tip>
+      </div>
+      {help}
+      <div className="contents" inert={setup?.open}>
+        {actions.hint}
+        {actions.sound && <SoundToggleButton {...actions.sound} className={PLAY_BTN} tipSide="left" />}
+        {actions.onSettings && <SettingsButton onClick={actions.onSettings} className={PLAY_BTN} tipSide="left" />}
+        {actions.reset && (
+          <Tip label={actions.reset.label} side="left">
+            <RefreshCWIcon className={PLAY_BTN} size={20} aria-label={actions.reset.label} onClick={actions.reset.onClick} />
+          </Tip>
+        )}
+      </div>
+    </TooltipProvider>
+  ) : setup ? help : undefined;
 
   return (
     <>
@@ -67,30 +103,14 @@ export const PageTemplate = ({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
-      <PageTitleBar
+      {!(setup?.started && setup.play) && <PageTitleBar
         trail={trail}
         siblings={siblings}
         card={!!setup}
-        compact={setup?.started}
-        actions={
-          setup ? (
-            <>
-              <UnitHelp pageKey={key} page={page} />
-              {/* 設定開著時遊戲停住，遊戲的操作鈕也先不能按；只收起來不卸載，全螢幕的離開鈕才留得住 */}
-              {setup.started && (
-                <div
-                  inert={setup.open}
-                  className={cn("animate-in fade-in-0 flex items-center gap-0.5 transition-opacity duration-hover", setup.open && "opacity-40")}
-                >
-                  {actions}
-                </div>
-              )}
-            </>
-          ) : entered ? (
-            actions
-          ) : undefined
-        }
-      />
+        compact={showTools || setup?.started}
+        floatingActions={showTools}
+        actions={toolbar}
+      />}
       {setup && (
         <SetupStage page={page} {...setup}>
           {children}

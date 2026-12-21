@@ -47,6 +47,14 @@ test("選耐久、兩隊準備、作答扣愛心、結束看結果、再玩一�
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
+
+  const controls = page.locator("#game-stage > header");
+  await controls.getByRole("button", { name: "暫停", exact: true }).click();
+  const countdown = page.locator('section[aria-label="兩隊的城堡"]').getByText(/^[1-3]$/);
+  const remaining = await countdown.textContent();
+  await page.waitForTimeout(1200);
+  await expect(countdown).toHaveText(remaining!);
+  await tab(page, "繼續遊戲");
   await expect(page.getByRole("button", { name: "紅隊選 正確", exact: true })).toBeEnabled({ timeout: 10_000 });
 
   // 按下還不算，滑出去放開就取消，在按鈕上放開才作答
@@ -64,11 +72,17 @@ test("選耐久、兩隊準備、作答扣愛心、結束看結果、再玩一�
   await expect(page.locator('[data-cannon-lane="blue"]')).toContainText("砲台卡住了");
   await expect(page.getByRole("img", { name: "紅隊城堡耐久 5 / 5" })).toBeVisible();
 
-  await page.getByRole("button", { name: "結束本局", exact: true }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "結束本局", exact: true }).click();
+  const exit = controls.getByRole("button", { name: "離開", exact: true });
+  await exit.click();
+  const confirmation = page.getByRole("dialog", { name: "要離開這一局嗎？" });
+  await confirmation.getByRole("button", { name: "直接結算", exact: true }).click();
   await expect(page.locator('[data-quest-result="red"]')).toHaveText("紅隊 獲勝！");
   await page.getByRole("button", { name: "再玩一次", exact: true }).click();
   await expect(page.getByRole("img", { name: "藍隊城堡耐久 5 / 5" })).toBeVisible();
+
+  await exit.click();
+  await confirmation.getByRole("button", { name: "離開", exact: true }).click();
+  await expect(page.getByRole("button", { name: "開始比賽", exact: true })).toBeVisible();
 });
 
 test("比賽中改設定：只改輔助接著玩，改規則要重新開始，反悔就回到原本那一局", async ({ page }) => {
@@ -101,4 +115,9 @@ test("比賽中改設定：只改輔助接著玩，改規則要重新開始，�
   await page.getByRole("dialog", { name: "城堡戰設定" }).getByRole("button", { name: "重新開始", exact: true }).click();
   await expect(blue).toHaveAccessibleName("藍隊城堡耐久 5 / 5");
   await expect(page.getByRole("button", { name: "紅隊準備好了", exact: true })).toBeVisible();
+
+  await tab(page, "紅隊準備好了");
+  await page.locator("#game-stage > header").getByRole("button", { name: "重新開始", exact: true }).click();
+  await page.getByRole("dialog", { name: "要重新開始嗎？" }).getByRole("button", { name: "重新開始", exact: true }).click();
+  await expect(page.getByRole("button", { name: "紅隊準備好了", exact: true })).toBeEnabled();
 });

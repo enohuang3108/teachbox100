@@ -10,7 +10,7 @@ import {
   TeamQuestionCard,
   TeamReady,
 } from "@/components/organisms/TeamQuestionCard";
-import { QuestResult } from "@/components/quest/QuestResult";
+import { QuestResult } from "@/components/organisms/QuestResult";
 import { heartsOf, optionsOf, STRONG_STREAK, type Power, type Shot, type Side } from "@/lib/cannon/game";
 import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
 import { cn } from "@/lib/utils";
@@ -47,7 +47,7 @@ export function CannonStage({
   return (
     <div
       data-cannon-board
-      // 場景鋪滿整個螢幕，頂列浮在上面；手機的設定頁只有設定卡，場景先藏著準備
+      // 場景鋪滿整個螢幕，圓鈕浮在上面；手機的設定頁只有設定卡，場景先藏著準備
       className={cn(
         "@container relative flex w-full flex-col overflow-hidden md:h-svh md:min-h-[32rem]",
         !started && "max-md:hidden",
@@ -65,12 +65,14 @@ export function CannonStage({
           }}
           showcase={!started ? "tour" : state.phase === "ready" ? "orbit" : null}
         />
-        {/* 鏡頭照這一塊框兩座島：扣掉頂列，再扣掉設定卡與標題（設定頁）或題目框（遊戲中） */}
+        {/* 鏡頭照這一塊框兩座島：設定頁讓出頂列與設定卡，遊玩時讓出圓鈕與題目框 */}
         <div
           ref={frame}
           className={cn(
-            "absolute inset-0 z-[2] grid place-items-center md:top-20 [#game-stage:fullscreen_&]:top-0",
-            !started && "md:right-[calc(var(--setup-w)+0.75rem)] md:bottom-44",
+            "absolute inset-0 z-[2] grid place-items-center",
+            started
+              ? "top-[calc(env(safe-area-inset-top)+4rem)] md:inset-x-16 md:top-3"
+              : "md:top-20 md:right-[calc(var(--setup-w)+0.75rem)] md:bottom-44",
           )}
           style={started ? { bottom: laneInset } : undefined}
         >

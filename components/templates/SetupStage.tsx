@@ -1,6 +1,7 @@
 "use client";
 
 import type { PageWithKey } from "@/app/pages.config";
+import { PlayBar, type PlayControls } from "@/components/molecules/PlayBar";
 import { cn } from "@/lib/utils";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useRef, type CSSProperties, type ReactNode } from "react";
@@ -15,6 +16,8 @@ export interface SetupStageProps {
   panel: ReactNode;
   /** 遊戲中按 Esc */
   onClose: () => void;
+  /** 給了就在開始之後把頂列換成遊玩頁的圓鈕（PlayBar） */
+  play?: PlayControls;
 }
 
 /**
@@ -27,6 +30,7 @@ export function SetupStage({
   started,
   panel,
   onClose,
+  play,
   children,
 }: SetupStageProps & { page: PageWithKey; children: ReactNode }) {
   // 退場動畫中留住關閉前的內容，按鈕字才不會在滑出去時變掉
@@ -38,12 +42,14 @@ export function SetupStage({
       <div
         id={GAME_STAGE_ID}
         data-unit={String(page.key)}
-        className="relative w-full max-md:pt-20"
+        // 圓鈕直接浮在場景上，場景鋪滿；有頂列的才讓位
+        className={cn("relative w-full", !(started && play) && "max-md:pt-20")}
         style={{ "--setup-w": "clamp(22rem, 42vw, 35rem)" } as CSSProperties}
       >
-        <div data-stage-inner inert={open}>
+        <div data-stage-inner inert={open || play?.pause.paused}>
           {children}
         </div>
+        {started && play && <PlayBar page={page} setupOpen={open} play={play} />}
 
         {/* 底下墊一層紙色漸層：運鏡拉近時標題後面會是城堡、草地，沒墊會看不清楚 */}
         <div
@@ -72,7 +78,11 @@ export function SetupStage({
             // 一進頁面不搶焦點；遊戲中打開才把焦點移進來
             onOpenAutoFocus={(event) => !started && event.preventDefault()}
             onInteractOutside={(event) => event.preventDefault()}
-            className="bg-card border-border data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-right-16 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-right-full motion-reduce:data-[state=open]:slide-in-from-right-0 motion-reduce:data-[state=closed]:slide-out-to-right-0 fixed inset-x-3 top-[calc(env(safe-area-inset-top)+5rem)] bottom-3 z-(--z-overlay) overflow-hidden rounded-2xl border shadow-lg outline-none data-[state=closed]:duration-500 data-[state=open]:duration-300 ease-out md:left-auto md:w-(--setup-w)"
+            className={cn(
+              "bg-card border-border data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-right-16 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-right-full motion-reduce:data-[state=open]:slide-in-from-right-0 motion-reduce:data-[state=closed]:slide-out-to-right-0 fixed inset-x-3 bottom-3 z-(--z-overlay) overflow-hidden rounded-2xl border shadow-lg outline-none data-[state=closed]:duration-500 data-[state=open]:duration-300 ease-out md:left-auto md:w-(--setup-w)",
+              // 遊玩頁沒有頂列要讓，設定卡從上到下，連右邊那排鈕一起蓋住
+              started && play ? "top-[calc(env(safe-area-inset-top)+0.75rem)]" : "top-[calc(env(safe-area-inset-top)+5rem)]",
+            )}
           >
             {shown.current}
           </DialogPrimitive.Content>

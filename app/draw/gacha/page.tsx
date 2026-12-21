@@ -1,19 +1,13 @@
 "use client";
 
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { DrawControls } from "@/components/draw/DrawControls";
 import { DrawStage, SETUP_FRAME } from "@/components/draw/DrawStage";
 import { useSetupRound } from "@/components/draw/useSetupRound";
 import type { GachaPhase } from "@/components/draw/types";
 import { SetupPanel } from "@/components/gacha/SetupPanel";
 import { useGacha } from "@/components/gacha/useGacha";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import { GAME_STAGE_ID, PageTemplate } from "@/components/templates/PageTemplate";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { parseEntries } from "@/lib/gacha/game";
 import { useGachaStore } from "@/lib/gacha/store";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
@@ -60,18 +54,11 @@ export default function GachaPage() {
     <PageTemplate
       page={pageInfo}
       setup={{ open: hydrated && open, started, panel: <SetupPanel {...panel} />, onClose: resume }}
-      actions={
-        <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-          <Tip label="全部放回">
-            <RefreshCWIcon className={ACTION_BTN} size={20} aria-label="全部放回" onClick={gacha.restoreAll} />
-          </Tip>
-          <SettingsButton onClick={() => show()} />
-          <SoundToggleButton on={sound} onToggle={setSound} />
-          <Tip label="全螢幕">
-            <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-          </Tip>
-        </TooltipProvider>
-      }
+      actions={{
+        onSettings: () => show(),
+        sound: { on: sound, onToggle: setSound },
+        reset: { label: "全部放回", onClick: gacha.restoreAll },
+      }}
     >
       {hydrated && (
         <DrawStage

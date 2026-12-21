@@ -88,10 +88,8 @@ const samples: { [K in ShareUnit]: SetupOf<K> } = {
   },
   "quiz-quest": {
     cap: "hard",
-    mode: "coop",
-    monsters: 8,
-    hearts: 2,
-    names: ["勇者隊", "騎士隊"],
+    monsters: 6,
+    hearts: 3,
     title: "自然科",
     bank: [
       {
@@ -115,8 +113,8 @@ const samples: { [K in ShareUnit]: SetupOf<K> } = {
   },
   "ultimate-password": {
     cap: "easy",
-    low: 0,
-    high: 500,
+    low: 1,
+    high: 144,
     minutes: 5,
     bank: [
       {

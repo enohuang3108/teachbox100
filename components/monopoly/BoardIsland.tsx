@@ -28,7 +28,7 @@ export function BoardIsland({
   landing: { pos: number; color: string } | null;
   center: ReactNode;
   arrived: boolean;
-  /** 鏡頭停在正面了沒 */
+  /** 鏡頭停在正上方了沒 */
   onArrive: (arrived: boolean) => void;
   /** 沒有 WebGL，或顯示卡中途收走 */
   onFail: () => void;
@@ -83,7 +83,7 @@ export function BoardIsland({
   return (
     <>
       <div ref={host} aria-hidden className="absolute inset-0" />
-      {/* 鏡頭要框的範圍：設定時扣掉頂列、設定卡與左下標題，開始後扣掉頂列 */}
+      {/* 鏡頭要框的範圍：設定時扣掉頂列、設定卡與左下標題，開始後扣掉圓鈕（手機在上面，桌機在兩側，上面多讓一點給左上的倒數，才不壓到起點那格） */}
       <div
         ref={frame}
         aria-hidden
@@ -91,7 +91,7 @@ export function BoardIsland({
           "pointer-events-none absolute",
           touring
             ? "inset-0 top-20 right-[calc(var(--setup-w)+0.75rem)] bottom-44"
-            : "inset-x-1 top-12 bottom-1 md:top-20 [#game-stage:fullscreen_&]:top-14",
+            : "inset-x-1 top-26 bottom-1 md:inset-x-16 md:top-8 md:bottom-2 md:portrait:top-12",
         )}
       />
       <div ref={middle} inert={!arrived} className={cn("absolute transition-opacity duration-300", !arrived && "opacity-0")}>

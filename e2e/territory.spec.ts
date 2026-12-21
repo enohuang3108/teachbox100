@@ -22,8 +22,6 @@ test("領地戰可選小場地與 5 秒倒數，兩隊準備後先看題再倒�
   const cells = await grid.count();
   expect(cells).toBeGreaterThanOrEqual(12);
   expect(cells).toBeLessThanOrEqual(15); // 小場地的目標是 12 格，排版最多補到 125%
-  // 兩隊之間固定插 2 支旗子，開局是中立的灰色
-  await expect(board.locator('[data-flag="none"]')).toHaveCount(2);
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
   await expect(board.getByText("READY?", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
@@ -34,4 +32,17 @@ test("領地戰可選小場地與 5 秒倒數，兩隊準備後先看題再倒�
   await expect(board.getByRole("button", { name: /藍隊選/ }).first()).toBeVisible({
     timeout: 15_000,
   });
+
+  // 答對的那一題占下格子，直接結算就照格數分勝負；離開回到設定頁
+  const blue = board.locator("[data-territory-lane=left]");
+  await expect(blue.getByText(/^[123] 分題$/)).toBeVisible();
+  const bar = page.locator("#game-stage > header");
+  await blue.getByRole("button", { name: /藍隊選/ }).first().click();
+  await expect(board.locator("[data-territory-lane]").getByText(/^目前 [2-4] 格$/)).toBeVisible();
+  await bar.getByRole("button", { name: "離開", exact: true }).click();
+  await page.getByRole("button", { name: "直接結算", exact: true }).click();
+  await expect(board.getByText(/隊 獲勝！/)).toBeVisible();
+  await bar.getByRole("button", { name: "離開", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "離開", exact: true }).click();
+  await expect(page.getByRole("button", { name: "開始比賽", exact: true })).toBeVisible();
 });

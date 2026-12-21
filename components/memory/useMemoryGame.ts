@@ -13,7 +13,7 @@ import { defaultRng } from "@/lib/monopoly/rng";
 import { useCallback, useEffect, useState } from "react";
 
 /** 一局的進行狀態：翻開哪些、配到哪些、翻了幾次。規則在 lib/memory/game，這裡只管時序。 */
-export function useMemoryGame(deck: PairGroup[], previewOn: boolean, soundOn: boolean) {
+export function useMemoryGame(deck: PairGroup[], previewOn: boolean, soundOn: boolean, frozen: boolean) {
   const [cards, setCards] = useState<Card[]>([]);
   const [faceUp, setFaceUp] = useState<string[]>([]);
   const [matched, setMatched] = useState<ReadonlySet<string>>(new Set());
@@ -30,10 +30,11 @@ export function useMemoryGame(deck: PairGroup[], previewOn: boolean, soundOn: bo
   }, [deck, previewOn]);
 
   useEffect(() => {
-    if (!previewing) return;
+    // 暫停中不倒數；接著玩時偷看重新數滿，不會一回來牌就蓋掉
+    if (!previewing || frozen) return;
     const t = window.setTimeout(() => setPreviewing(false), PREVIEW_MS);
     return () => window.clearTimeout(t);
-  }, [previewing]);
+  }, [previewing, frozen]);
 
   // 第二張翻開就判定：對了立刻收進 matched（牌留著），錯了留 900ms 再蓋回去
   useEffect(() => {

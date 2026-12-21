@@ -1,8 +1,8 @@
 // 三色平塗的材質與幾何零件：城堡戰、首頁浮島、抽籤島共用。
 import * as THREE from "three";
 
-/** 同一組材質共用一個 sideRight（左右面的分界方向），所以一個場景建一組 */
-export function createToon() {
+/** 同一組材質共用一個 sideRight（左右面的分界方向），所以一個場景建一組。shade 是影子乘上去的顏色 */
+export function createToon({ shade = [0.64, 0.66, 0.82] } = {}) {
   // ---------- 材質：頂面／左面／右面三色（依這台相機看過去判斷）＋ 磚紋、裂痕、牆腳暗部、投影 ----------
   const VS = `
     #include <common>
@@ -25,7 +25,7 @@ export function createToon() {
         vTint = instanceColor;
       #endif
       #ifdef USE_COLOR
-        vTint = color;
+        vTint *= color;
       #endif
       gl_Position = projectionMatrix * viewMatrix * worldPosition;
       #include <shadowmap_vertex>
@@ -36,9 +36,13 @@ export function createToon() {
     #include <lights_pars_begin>
     #include <shadowmap_pars_fragment>
     #include <shadowmask_pars_fragment>
-    uniform vec3 uTop, uLeft, uRight, uSideRight; uniform float uBrick, uAO, uAOBase, uCrack, uShade, uTint;
+    uniform vec3 uTop, uLeft, uRight, uSideRight, uShadow; uniform float uBrick, uAO, uAOBase, uCrack, uShade, uTint;
     varying vec3 vNw; varying vec3 vNv; varying vec3 vW; varying vec3 vTint; varying vec3 vP; varying vec3 vRay;
     uniform vec3 uPane, uHole; uniform float uDepth;
+    #ifdef CHECKER_TOP
+      uniform vec3 uCheckerColor;
+      uniform float uCheckerSize;
+    #endif
     // 圓角矩形：>0 在洞外
     float paneSd(vec2 q){ vec2 d = abs(q) - uPane.xy + uPane.z; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - uPane.z; }
     float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -46,6 +50,11 @@ export function createToon() {
       vec3 n = normalize(vNw);
       // 左右面照原本視角的右方向分（固定在世界座標），正對鏡頭的面歸右面；照畫面座標或跟著運鏡轉，一動鏡頭顏色就會亂跳
       vec3 col = n.y > 0.55 ? uTop : (dot(n, uSideRight) < -0.05 ? uLeft : uRight);
+      #ifdef CHECKER_TOP
+        // 同一張格網覆蓋不同高度的草面，垂直岸壁維持原色。
+        vec2 cell = floor(vW.xz / uCheckerSize);
+        if (n.y > 0.55 && mod(cell.x + cell.y, 2.0) > 0.5) col = uCheckerColor;
+      #endif
       bool side = abs(n.y) < 0.55;
       vec2 fuv = abs(n.x) > abs(n.z) ? vec2(vW.z, vW.y) : vec2(vW.x, vW.y);
       if (uBrick > 0.5 && side) {
@@ -91,12 +100,12 @@ export function createToon() {
         if (id < crack && ln < w && fract(c.y) > 0.12) col *= 0.55;
       }
       if (uAO > 0.5) col *= mix(0.78, 1.0, smoothstep(uAOBase, uAOBase + 1.0, vW.y));
-      if (uShade > 0.5) { float sh = getShadowMask(); col = mix(col * vec3(0.64, 0.66, 0.82), col, sh); }
+      if (uShade > 0.5) { float sh = getShadowMask(); col = mix(col * uShadow, col, sh); }
       gl_FragColor = vec4(uTint > 0.5 ? col * vTint : col * vTint.r, 1.0);
       #include <colorspace_fragment>
     }`;
   // 所有材質共用：鏡頭的水平右方向，每幀由 updateRig 更新
-  const sideRight = { value:new THREE.Vector3(1, 0, 0) };
+  const sideRight = { value:new THREE.Vector3(1, 0, 0) }, shadow = { value:new THREE.Vector3(...shade) };
   function mat(hex, o = {}){
     const base = new THREE.Color(hex);
     const top = o.top ? new THREE.Color(o.top) : base.clone().offsetHSL(0, -0.03, 0.09);
@@ -110,7 +119,12 @@ export function createToon() {
       }]),
       vertexShader:VS, fragmentShader:FS, vertexColors:!!o.vertex,
     });
-    m.uniforms.uSideRight = sideRight;
+    if (o.checker) {
+      m.defines.CHECKER_TOP = 1;
+      m.uniforms.uCheckerColor = { value: new THREE.Color(o.checker.color) };
+      m.uniforms.uCheckerSize = { value: o.checker.size };
+    }
+    m.uniforms.uSideRight = sideRight; m.uniforms.uShadow = shadow;
     return m;
   }
   function mesh(geo, m, parent, x = 0, y = 0, z = 0){

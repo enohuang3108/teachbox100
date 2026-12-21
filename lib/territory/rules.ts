@@ -63,7 +63,16 @@ export function boardCells(size: BoardSize, questions: number): number {
 }
 
 /**
- * 棋盤鋪滿畫面（寬 / 高 = aspect），所以能選的只有行列數：
+ * 棋盤能用的那塊大概多寬（寬 / 高）：下緣是兩隊的題目框，橫的螢幕剩下寬寬一條，直的螢幕接近正方形。
+ * 用螢幕比例算，中途切全螢幕不會重排
+ */
+export function boardAspect(): number {
+  const screen = typeof window === "undefined" ? 16 / 9 : window.screen.width / window.screen.height;
+  return screen < 1 ? 1 : screen * 1.5;
+}
+
+/**
+ * 棋盤鋪滿空著的那塊（寬 / 高 = aspect），所以能選的只有行列數：
  * 格數不少於 n、最多多 25%，行列都至少 3（5×2 那種長條像走廊，兩隊一下就撞上），
  * 在這個範圍裡挑格子最接近正方形的；一樣方就挑格數少的
  */
@@ -93,20 +102,6 @@ export function newBoard(cols: number, rows: number): Board {
 
 export const originOf = (side: Side, cols: number, rows: number) =>
   side === "left" ? 0 : cols * rows - 1;
-
-/**
- * 兩支旗子：插在藍隊起點到紅隊起點那條對角線的 1/3 與 2/3 處，對棋盤中心點對稱，
- * 兩隊離自己那支一樣遠。欄數 ≥ 3 時兩支都不會落在被答案鈕蓋住的最左、最右欄。
- * 九宮格兩支會疊在正中間，就上下拆開
- */
-export function flagsOf(cols: number, rows: number): [number, number] {
-  const x = Math.round((cols - 1) / 3);
-  const y = Math.round((rows - 1) / 3);
-  let a = y * cols + x;
-  const last = cols * rows - 1;
-  if (a === last - a) a -= cols;
-  return [a, last - a];
-}
 
 function dist2(a: number, b: number, cols: number) {
   const dx = (a % cols) - (b % cols);

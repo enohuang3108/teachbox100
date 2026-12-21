@@ -38,6 +38,7 @@
     ".next-cannon/types/**/*.ts",
     ".next-e2e-2/types/**/*.ts",
     ".next-e2e-3/types/**/*.ts",
+    ".next-e2e-3481/types/**/*.ts",
     ".next-e2e-cannon/types/**/*.ts",
     ".next-e2e-castle/types/**/*.ts",
     ".next-e2e-claude/types/**/*.ts",
@@ -46,10 +47,11 @@
     ".next-speech-settings/types/**/*.ts",
     ".next-speech-turbo/types/**/*.ts",
     ".next-speech/types/**/*.ts",
+    ".next-train/types/**/*.ts",
     ".next-zhuyin/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    "types/**/*.d.ts",
+    "types/**/*.d.ts"
   ],
   "exclude": [
     "node_modules",

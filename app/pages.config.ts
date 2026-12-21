@@ -214,10 +214,10 @@ const pagesConfig = {
     imageSrc: "/images/covers/warm/quiz-quest.webp",
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/Affw5QQEBPz7+wUGBvv7/AgHBgACAfj3+AQDAwPb3N3t7+8TEA8lJB/FycsMCgkpKCYC6+zs+fDtPCYi9vLx6NrAenl5rLC0BgkLAvz39OQBEXzeE+P6BxAaNhgYHLS3ufDv7wQLCQnzBP//AAH+BwwICgpaXFrY2NgEAgEB9/HmBwIAAQIA//8B+Pv9BwYGAgcH+fX1czZDVEjxQQkAAAAASUVORK5CYII=",
-    title: "打怪闖關",
-    slogan: "答對就打怪，兩隊比賽或一起過關",
+    title: "勇者大冒險",
+    slogan: "答對出招，闖過山谷挑戰山岳巨人",
     intro:
-      "一排怪物擋在前面，答對扣牠一滴血，答錯怪物會反擊、扣掉一顆心。可以讓兩隊比賽，看誰先打倒全部怪物；也可以兩隊合作，一起打同一排怪物闖關。",
+      "沿著巨人山谷的小路往山頂走，找出偽裝成木柴、綿羊和水車的小怪。每題先選一招，答對就能攻擊，答錯扣一顆心。一般招式冷卻 1 回合，困難招式冷卻 2 回合。打完小怪，最後要先打破山岳巨人的護盾，再打胸口的核心。",
   },
   "quiz-cannon": {
     path: "/quiz/cannon",
@@ -234,7 +234,7 @@ const pagesConfig = {
     imageSrc: "/images/covers/warm/rail-rush.webp",
     illustrationSrc: "/images/covers/warm/rail-rush.webp",
     blurDataURL: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAoUlEQVQImQGWAGn/AGKqiFufdliZamOog3Owinm/l26kjnqqmABrjpdttY1utI96wJiatrSUs62NwamJqqQAl6uOgaeMnaqEeZJ1dKCBfqKGjr6gaLGIAHuqlHmgkXGVe3e7lG62joHFnmy3jlupfwCanq6FpptzqoxYpHhPm21oq4deoHNWmnMAhLehcLKKe8ObcruTg6SelKusoqm5i6eksxhRkgdH8Z4AAAAASUVORK5CYII=",
-    title: "鋪軌大作戰",
+    title: "全線通車",
     slogan: "火車開過來了，快鋪鐵軌！",
     intro:
       "答對題目才能拆掉擋路的樹和石頭，把鐵軌一格一格接到車站。困難模式還得先砍樹拿木材，路要怎麼繞，大家一起想。",
@@ -248,7 +248,7 @@ const pagesConfig = {
     title: "終極密碼",
     slogan: "回答題目，輪流猜 1 到 100",
     intro:
-      "畫面會顯示課堂的題目。學生一人一次輪流猜，畫面依猜測提示可能的範圍，直到全班一起找到答案。密碼範圍預設 1 到 100，可以改成 0 到 1000 之間；也能限時，時間到還沒猜中，密碼就爆炸。",
+      "畫面會顯示課堂的題目。學生一人一次輪流猜，畫面依猜測提示可能的範圍，直到全班一起找到答案。密碼範圍預設 1 到 100，也可以選 1 到 36、1 到 144 或 1 到 324；也能限時，時間到還沒猜中，密碼就爆炸。",
   },
   ladder: {
     path: "/draw/ladder",

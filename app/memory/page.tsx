@@ -2,19 +2,11 @@
 
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { MemoryStage } from "@/components/memory/MemoryStage";
 import { SetupPanel } from "@/components/memory/SetupPanel";
 import { useMemoryGame } from "@/components/memory/useMemoryGame";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import {
-  GAME_STAGE_ID,
-  PageTemplate,
-} from "@/components/templates/PageTemplate";
+import { usePause } from "@/components/molecules/PlayBar";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { useMemoryStore } from "@/lib/memory/store";
 import { useEffect, useMemo, useState } from "react";
 
@@ -35,7 +27,8 @@ export default function MemoryPage() {
   // 設定卡改的是 store；round 是這一局開始時的牌組。開局先看要不要偷看，只在開局用，不放進來
   const [round, setRound] = useState(deck);
   const changed = useMemo(() => JSON.stringify(deck) !== JSON.stringify(round), [deck, round]);
-  const game = useMemoryGame(round, preview, sound);
+  const pause = usePause();
+  const game = useMemoryGame(round, preview, sound, setupOpen || pause.frozen);
 
   // 牌組換了要等 round 更新後的那次 render 才洗牌，start 才拿得到新牌組
   const [dealt, setDealt] = useState(0);
@@ -74,29 +67,30 @@ export default function MemoryPage() {
     <SetupPanel playing startLabel="繼續遊戲" onStart={resume} note="遊戲暫停中" />
   );
 
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <Tip label="再玩一次">
-        <RefreshCWIcon
-          className={ACTION_BTN}
-          size={20}
-          aria-label="再玩一次"
-          onClick={game.start}
-        />
-      </Tip>
-      <SettingsButton onClick={() => setSetupOpen(true)} />
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
-  );
+  /** 離開這一局回設定頁；沒套用的牌組改動留著 */
+  const exit = () => {
+    setStarted(false);
+    setSetupOpen(true);
+  };
 
   return (
     <PageTemplate
       page={pageInfo}
-      actions={actions}
-      setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
+      setup={{
+        open: hydrated && setupOpen,
+        started,
+        panel,
+        onClose: resume,
+        play: {
+          pause,
+          onSettings: () => setSetupOpen(true),
+          sound,
+          onSound: setSound,
+          onRestart: game.start,
+          onExit: exit,
+          phoneRow: true,
+        },
+      }}
     >
       {hydrated && (
         <MemoryStage

@@ -1,9 +1,6 @@
 "use client";
 
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import {
   Popover,
@@ -11,13 +8,7 @@ import {
   PopoverTrigger,
 } from "@/components/atoms/shadcn/popover";
 import { Dialog, DialogContent } from "@/components/atoms/shadcn/dialog";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import {
-  GAME_STAGE_ID,
-  PageTemplate,
-} from "@/components/templates/PageTemplate";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { StageFixed } from "@/components/templates/StageFixed";
 import { ExamMode } from "@/components/timer/ExamMode";
 import { SetupPanel } from "@/components/timer/SetupPanel";
@@ -54,31 +45,15 @@ export default function TimerPage() {
     useTimerStore.getState().setSeconds(sec);
   };
 
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      {!exam && (
-        <Tip label="重設">
-          <RefreshCWIcon
-            className={ACTION_BTN}
-            size={20}
-            aria-label="重設"
-            onClick={timer.reset}
-          />
-        </Tip>
-      )}
-      <SettingsButton onClick={() => setSetupOpen(true)} />
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
-  );
-
   return (
     <>
       <PageTemplate
         page={pageInfo}
-        actions={actions}
+        actions={{
+          onSettings: () => setSetupOpen(true),
+          sound: { on: sound, onToggle: setSound },
+          reset: exam ? undefined : { label: "重設", onClick: timer.reset },
+        }}
         landing={{
           startLabel: "開始使用",
           onStart: () => setSetupOpen(true),

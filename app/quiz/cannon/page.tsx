@@ -2,26 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { Flag } from "lucide-react";
-import { Button } from "@/components/atoms/shadcn/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/atoms/shadcn/dialog";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { Wipe } from "@/components/atoms/Wipe";
 import { CannonStage } from "@/components/cannon/CannonStage";
 import { SetupPanel } from "@/components/cannon/SetupPanel";
 import { useCannonGame, type Round } from "@/components/cannon/useCannonGame";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import { GAME_STAGE_ID, PageTemplate } from "@/components/templates/PageTemplate";
+import { usePause } from "@/components/molecules/PlayBar";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { useSound } from "@/lib/hooks/useSound";
 import type { Shot } from "@/lib/cannon/game";
 import { useCannonStore } from "@/lib/cannon/store";
@@ -40,7 +26,7 @@ export default function CannonPage() {
 
   const [started, setStarted] = useState(false);
   const [setupOpen, setSetupOpen] = useState(true);
-  const [confirmEnd, setConfirmEnd] = useState(false);
+  const pause = usePause();
 
   const { bankId, cap, durability, names, sound, setSound } = useCannonStore();
   const saved = useSelectedBank(bankId);
@@ -62,7 +48,7 @@ export default function CannonPage() {
   const [round, setRound] = useState(draft);
   // 比內容：改了又改回來就不用重開。隊名、注音、音效不在裡面，隨時改都能接著玩
   const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
-  const game = useCannonGame(round, setupOpen);
+  const game = useCannonGame(round, setupOpen || pause.frozen);
   const landSound = useGameSounds(game.state, sound);
 
   const begin = () => {
@@ -95,104 +81,45 @@ export default function CannonPage() {
     <SetupPanel playing startLabel="繼續比賽" onStart={resume} note="比賽暫停中" />
   );
 
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <Tip label="重新開始">
-        <RefreshCWIcon
-          className={ACTION_BTN}
-          size={20}
-          aria-label="重新開始"
-          onClick={game.restart}
+  const exit = () => {
+    game.restart();
+    setStarted(false);
+    setSetupOpen(true);
+  };
+
+  return (
+    <PageTemplate
+      page={pageInfo}
+      setup={{
+        open: hydrated && setupOpen,
+        started,
+        panel,
+        onClose: resume,
+        play: {
+          pause,
+          onSettings: () => setSetupOpen(true),
+          sound,
+          onSound: setSound,
+          onRestart: game.restart,
+          onExit: exit,
+          onFinish: game.state.phase === "quiz" ? game.end : undefined,
+          phoneRow: true,
+        },
+      }}
+    >
+      {hydrated && (
+        <CannonStage
+          game={game}
+          started={started}
+          names={names}
+          sound={sound}
+          onLanded={landSound}
+          onSettings={() => setSetupOpen(true)}
         />
-      </Tip>
-      <Tip label="結束本局">
-        <span>
-          <button
-            type="button"
-            className={`${ACTION_BTN} inline-grid place-items-center disabled:opacity-40`}
-            aria-label="結束本局"
-            disabled={game.state.phase !== "quiz"}
-            onClick={() => setConfirmEnd(true)}
-          >
-            <Flag size={20} aria-hidden />
-          </button>
-        </span>
-      </Tip>
-      <SettingsButton onClick={() => setSetupOpen(true)} />
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
-  );
-
-  return (
-    <>
-      <PageTemplate
-        page={pageInfo}
-        actions={actions}
-        setup={{ open: hydrated && setupOpen, started, panel, onClose: resume }}
-      >
-        {hydrated && (
-          <CannonStage
-            game={game}
-            started={started}
-            names={names}
-            sound={sound}
-            onLanded={landSound}
-            onSettings={() => setSetupOpen(true)}
-          />
-        )}
-        {/* 舞台要等 hydrate 才畫，筆刷不能等：伺服器 HTML 就要蓋著，從首頁換過來才接得上；手機設定頁沒有舞台就不蓋 */}
-        <Wipe island="castle" className={started ? undefined : "max-md:hidden"} />
-      </PageTemplate>
-
-      <ConfirmDialog
-        open={confirmEnd}
-        onOpenChange={setConfirmEnd}
-        title="現在結束這一局？"
-        description="比兩隊城堡剩下的耐久，多的一隊獲勝，一樣多是和局。"
-        cancel="繼續比"
-        confirm="結束本局"
-        onConfirm={() => {
-          setConfirmEnd(false);
-          game.end();
-        }}
-      />
-    </>
-  );
-}
-
-function ConfirmDialog({
-  open,
-  onOpenChange,
-  title,
-  description,
-  cancel,
-  confirm,
-  onConfirm,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  title: string;
-  description: string;
-  cancel: string;
-  confirm: string;
-  onConfirm: () => void;
-}) {
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-        </DialogHeader>
-        <div className="flex justify-end gap-2">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>{cancel}</Button>
-          <Button variant="destructive" onClick={onConfirm}>{confirm}</Button>
-        </div>
-      </DialogContent>
-    </Dialog>
+      )}
+      {/* 舞台要等 hydrate 才畫，筆刷不能等：伺服器 HTML 就要蓋著，從首頁換過來才接得上；手機設定頁沒有舞台就不蓋 */}
+      <Wipe island="castle" className={started ? undefined : "max-md:hidden"} />
+    </PageTemplate>
   );
 }
 

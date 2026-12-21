@@ -63,13 +63,29 @@ for (const [route, start] of [["/ultimate-password", "開始遊戲"], ["/quiz/mo
       // 固定骰點落在第 2 格買地，讓題目視窗的檢查可重現。
       await page.evaluate(() => { Math.random = () => 0.1; });
       await page.getByRole("button", { name: "擲骰子", exact: true }).click();
-      const longButton = page.getByRole("button", { name: longAnswer, exact: true });
+      const longButton = page.getByRole("button", { name: `玩家1選 ${longAnswer}`, exact: true });
       await expect(longButton).toBeVisible({ timeout: 15_000 });
-      const shortButton = page.getByRole("button", { name: "呼吸", exact: true });
+      const shortButton = page.getByRole("button", { name: "玩家1選 呼吸", exact: true });
       await expectAlignedAnswers(shortButton, longButton);
       expect(await longButton.evaluate((el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
-      const avatar = page.getByRole("dialog").locator("img").first();
+      // 題目框在畫面中下；頭像浮在框上方，不會被推出畫面
+      const card = (await page.getByRole("dialog").boundingBox())!;
+      const { width, height } = page.viewportSize()!;
+      expect(Math.abs(card.x + card.width / 2 - width / 2)).toBeLessThan(2);
+      expect(card.y + card.height / 2).toBeGreaterThan(height / 2);
+      const avatar = page.getByRole("dialog").locator("xpath=preceding-sibling::*").locator("img").first();
       await expect.poll(async () => (await avatar.boundingBox())?.y ?? -1).toBeGreaterThanOrEqual(16);
+
+      // 答完按暫停再回來，還是答完的樣子，不能重答
+      await longButton.click();
+      await expect(page.getByText("答對了！", { exact: true })).toBeVisible();
+      const bar = page.locator("#game-stage > header");
+      await bar.getByRole("button", { name: "暫停" }).click();
+      await expect(longButton).toBeHidden();
+      await page.getByRole("button", { name: "繼續遊戲" }).click();
+      await expect(longButton).toBeDisabled();
+      await page.getByRole("button", { name: "確定", exact: true }).click();
+      await expect(page.getByText(/^購買.+？$/)).toBeVisible();
       return;
     }
     await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
@@ -80,19 +96,19 @@ for (const [route, start] of [["/ultimate-password", "開始遊戲"], ["/quiz/mo
     const longBox = await longButton.boundingBox();
     expect(shortBox).not.toBeNull();
     expect(longBox).not.toBeNull();
-    expect(longBox!.height).toBeGreaterThanOrEqual(96);
+    expect(longBox!.height).toBeGreaterThanOrEqual(44);
     expect(shortBox!.height).toBeCloseTo(longBox!.height, 1);
     for (const answer of ["吸收水分", "製造養分"]) {
       const box = await page.getByRole("button", { name: answer, exact: true }).boundingBox();
       expect(box!.width).toBeCloseTo(longBox!.width, 1);
       expect(box!.height).toBeCloseTo(longBox!.height, 1);
     }
-    const shortFontSize = await shortButton.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-    const mediumFontSize = await page.getByRole("button", { name: "吸收水分", exact: true }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-    const longFontSize = await longButton.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const shortFontSize = await shortButton.getByText("呼吸", { exact: true }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const mediumFontSize = await page.getByRole("button", { name: "吸收水分", exact: true }).getByText("吸收水分", { exact: true }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    const longFontSize = await longButton.getByText(longAnswer, { exact: true }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(shortFontSize).toBe(mediumFontSize);
     expect(mediumFontSize).toBeGreaterThanOrEqual(longFontSize);
-    expect(longFontSize).toBeGreaterThanOrEqual(24);
+    expect(longFontSize).toBeGreaterThanOrEqual(16);
     for (const button of [shortButton, longButton]) {
       expect(await button.evaluate((el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
     }

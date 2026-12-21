@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { revealStage } from "@/components/atoms/Wipe";
 import type { Insets } from "@/lib/hooks/useInsets";
-import { flagsOf, type Board } from "@/lib/territory/rules";
+import type { Board, Side } from "@/lib/territory/rules";
 import { createTerritoryEngine } from "./engine";
 
 type Engine = ReturnType<typeof createTerritoryEngine>;
@@ -17,19 +17,31 @@ export default function TerritoryScene({
   changed,
   view,
   insets,
+  finale,
+  onCast,
+  onImpact,
+  onFinale,
   onFail,
 }: {
   board: Board;
   changed: number[];
   view: "tour" | "game";
   insets: Insets;
+  /** 贏家，有值就演決勝：最後那塊土地從天上砸下來。演完停在最後的鏡頭，結果蓋在上面，重開才收掉 */
+  finale: Side | null;
+  /** 板子開始往下衝，之後 3.2 秒落地 */
+  onCast: () => void;
+  onImpact: () => void;
+  /** 演完了 */
+  onFinale: () => void;
   /** 沒有 WebGL，或顯示卡中途收走 */
   onFail: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Engine | null>(null);
-  const latest = useRef({ insets, onFail });
-  latest.current = { insets, onFail };
+  const flash = useRef<HTMLDivElement>(null);
+  const latest = useRef({ insets, onCast, onImpact, onFinale, onFail });
+  latest.current = { insets, onCast, onImpact, onFinale, onFail };
 
   useEffect(() => {
     const element = canvas.current;
@@ -61,12 +73,34 @@ export default function TerritoryScene({
     const element = canvas.current;
     if (element) engine.current?.resize(element.clientWidth, element.clientHeight, insets);
   }, [insets]);
+  /** 整個畫面閃一下 */
+  const light = (color: string, strength: number, duration: number) =>
+    flash.current?.animate([{ backgroundColor: color, opacity: strength }, { backgroundColor: color, opacity: 0 }], { duration, easing: "ease-out" });
+  // 排在 setBoard 前面：這一手換手的土地留給演出換色
+  useEffect(
+    () =>
+      engine.current?.finale(finale, {
+        onCast: () => latest.current.onCast(),
+        onGlint: () => light(finale === "left" ? "var(--brand-blue)" : "var(--brand-red)", 0.45, 600),
+        onImpact: () => {
+          light("var(--paper)", 0.5, 450);
+          latest.current.onImpact();
+        },
+        onDone: () => latest.current.onFinale(),
+      }),
+    [finale],
+  );
   const { cols, rows, cells } = board;
   useEffect(
-    () => engine.current?.setBoard({ cols, rows, cells, changed, flags: flagsOf(cols, rows) }),
+    () => engine.current?.setBoard({ cols, rows, cells, changed }),
     [cols, rows, cells, changed],
   );
   useEffect(() => engine.current?.show(view), [view]);
 
-  return <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />;
+  return (
+    <>
+      <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
+      <div ref={flash} aria-hidden className="pointer-events-none absolute inset-0 opacity-0" />
+    </>
+  );
 }

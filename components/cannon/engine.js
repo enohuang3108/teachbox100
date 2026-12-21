@@ -14,11 +14,13 @@ import { createToon } from "./toon";
  * @param {{
  *   durability: number, reducedMotion: boolean, onCollapsed?: (side: number) => void,
  *   islandX?: number, plates?: boolean, meteor?: { height?: number, fall?: number },
- *   soil?: { red?: object, blue?: object }, onFlash?: (strength: number) => void,
- *   low?: boolean,
- * }} options low：圓角與樹少切幾面，給看得遠的首頁用
+ *   soil?: { red?: object, blue?: object, common?: object }, onFlash?: (strength: number) => void,
+ *   low?: boolean, shade?: number[], bare?: { cannon: [number, number, number], ammo: [number, number], ground: (p: THREE.Vector3) => number | null, runner?: (parts: object, side: number) => THREE.Group },
+ * }} options low：圓角與樹少切幾面，給看得遠的首頁用；
+ *   bare：只要兩座城堡與砲台，地形由呼叫端自己鋪（首頁）。城堡在 ±islandX、地面高 0；
+ *   cannon 是砲台離自家城堡多遠（往對面、往鏡頭、高度），ammo 是砲彈堆離砲台多遠，ground 回傳那一點的地面高度，runner 換掉逃跑的小人
  */
-export function createBattlefield(scene, { durability, reducedMotion, onCollapsed, islandX = 15.5, plates = true, meteor, soil, onFlash, low = false }) {
+export function createBattlefield(scene, { durability, reducedMotion, onCollapsed, islandX = 15.5, plates = true, meteor, soil, onFlash, low = false, bare, shade }) {
   const V3 = THREE.Vector3;
 
   const TEAM = {
@@ -28,12 +30,13 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   Object.assign(TEAM.red, soil?.red); Object.assign(TEAM.blue, soil?.blue);
   const P = { grass:"#5fae8c", grassTop:"#7cc6a3", door:"#4a3028", wood:"#a8744c", iron:"#3b4560", canopy:"#8e9ee0", canopyTop:"#b2bff2", trunk:"#9b6fc4",
     rock:"#c9bfe4", tuft:"#3f8f6e", path:"#ece5d3", plate:"#cbc1ad", ivy:"#4c9a68", ivyTop:"#6fbf88", gold:"#f2c14e" };
+  Object.assign(P, soil?.common);
   const cfg = { hp:durability };
 
-  const { mat, mesh, inst, slab, mergeGeos, sideRight } = createToon();
+  const { mat, mesh, inst, slab, mergeGeos, sideRight } = createToon({ shade });
   const CASTLE_BASE = 1.3 + 0.25*1.5;
   const M = {
-    grass: mat(P.grass, { top:P.grassTop }), path: mat(P.path), door: mat(P.door, { right:"#39241e" }), wood: mat(P.wood), iron: mat(P.iron, { right:"#2c3449" }),
+    grass: mat(P.grass, { top:P.grassTop }), path: mat(P.path), door: mat(P.door, { right:"#39241e" }), wood: mat(P.wood), iron: mat(P.iron, { right: soil?.common ? undefined : "#2c3449" }),
     canopy: mat(P.canopy, { top:P.canopyTop }), trunk: mat(P.trunk), rock: mat(P.rock), tuft: mat(P.tuft, { top:"#58a882" }),
     pink: mat("#f39ac2"), water: mat("#7fc4e8", { top:"#9fd6f2", noShade:true }), yellow: mat("#ffd25e"), ball: mat("#2c2f3a", { right:"#1f222b" }), ivy: mat(P.ivy, { top:P.ivyTop }), gold: mat(P.gold),
     fireR: mat("#ff6b2c", { top:"#ff9a4a", right:"#e44d1f", noShade:true }), fireO: mat("#ff9f2e", { top:"#ffc35c", right:"#f07f1c", noShade:true }),
@@ -100,7 +103,10 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   // ---------- 地形：兩層高台、雙層山丘、懸崖邊的突岩、池塘、小屋、砲台石台 ----------
   const ISL = { cx:islandX, w:24, d:20 };
   const LAYOUT = { castle:[-4.6, -0.5], cannon:[7.2, 3.2], ammo:[5.4, 5.2], pond:[5.6, -5.4], huts:[[10.2, -1.6, 0.3], [3.2, 7.8, -0.5], [10.6, 7.0, 0.9]] };
-  const PLAT = 1.3;
+  if (bare) Object.assign(LAYOUT, { castle:[0, 0], cannon:bare.cannon });
+  const PLAT = bare ? 0 : 1.3;
+  // 藍隊那一邊是轉了半圈的；bare 的兩座砲台都要擺在靠鏡頭這側，藍隊的 z 就反過來
+  const cannonZ = (side) => LAYOUT.cannon[1] * (bare && side > 0 ? -1 : 1);
   function terrainFor(flip){
     const f = flip ? -1 : 1;
     return [
@@ -124,6 +130,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   }
   function makeIsland(side, tm){
     const g = new THREE.Group(); g.position.set(side*ISL.cx, 0, 0); g.rotation.y = side < 0 ? 0 : Math.PI; scene.add(g);
+    if (bare){ pile(g, LAYOUT.cannon[0] + bare.ammo[0], LAYOUT.cannon[2], cannonZ(side) + bare.ammo[1] * -side); return { g, tiers: [] }; }
     const f = side > 0 ? -1 : 1;
     mesh(slab(24, 20, 0.6, 2.2), M.grass, g, 0, -0.6, 0);
     mesh(slab(23.6, 19.6, 0.35, 2.0), tm.M.band, g, 0, -0.95, 0);
@@ -207,8 +214,11 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     const place = (im, n, dy, sc) => { for (let i = 0, k = 0; i < n && k < 3000; k++){ const x = (rnd()*2-1)*11.3, z = (rnd()*2-1)*9.3; if (!free(x, z)) continue; const y = heightAt(tiers, x, z) ?? 0; m4.compose(new V3(x, y + dy, z), q4.setFromEuler(new THREE.Euler(0, rnd()*3, 0)), new V3(1, sc ? 0.7 + rnd()*0.6 : 1, 1)); im.setMatrixAt(i++, m4); } };
     place(tu, 40, 0, true); place(pk, 12, 0.1); place(ye, 12, 0.1);
     for (let i = 0; i < 10; i++){ const a = i/10*6.28; m4.compose(new V3(LAYOUT.pond[0] + Math.cos(a)*2.55, 0, LAYOUT.pond[1] + Math.sin(a)*2.0), ONE_Q, new V3(1.3, 1.6 + (i % 3)*0.3, 1.3)); reed.setMatrixAt(i, m4); }
+    pile(g, LAYOUT.ammo[0], 0, LAYOUT.ammo[1]);
+  }
+  function pile(g, ax, ay, az){
     const ammo = inst(new THREE.SphereGeometry(0.4, 14, 10), M.ball, 6, g);
-    [[0,0.4,0],[0.8,0.4,0],[1.6,0.4,0],[0.4,0.4,0.7],[1.2,0.4,0.7],[0.8,1.05,0.3]].forEach(([x,y,z], i) => { m4.compose(new V3(LAYOUT.ammo[0] + x, y, LAYOUT.ammo[1] + z), ONE_Q, ONE_S); ammo.setMatrixAt(i, m4); });
+    [[0,0.4,0],[0.8,0.4,0],[1.6,0.4,0],[0.4,0.4,0.7],[1.2,0.4,0.7],[0.8,1.05,0.3]].forEach(([x,y,z], i) => { m4.compose(new V3(ax + x, ay + y, az + z), ONE_Q, ONE_S); ammo.setMatrixAt(i, m4); });
   }
 
   // ---------- 砲台 ----------
@@ -216,8 +226,8 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   const wheelGeo = new THREE.CylinderGeometry(0.62, 0.62, 0.22, 20).rotateX(Math.PI/2);
   const hubGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.3, 10).rotateX(Math.PI/2);
   const ringGeo = new THREE.TorusGeometry(0.34, 0.09, 8, 20).rotateX(Math.PI/2);
-  function makeCannon(island, tm){
-    const g = new THREE.Group(); g.position.set(LAYOUT.cannon[0], 0.28, LAYOUT.cannon[1]); g.scale.setScalar(1.45); island.add(g);
+  function makeCannon(island, tm, side){
+    const g = new THREE.Group(); g.position.set(LAYOUT.cannon[0], 0.28 + (bare ? LAYOUT.cannon[2] : 0), cannonZ(side)); g.scale.setScalar(1.45); island.add(g);
     mesh(new THREE.BoxGeometry(1.9, 0.45, 1.05), M.wood, g, -0.2, 0.65, 0);
     const pivot = new THREE.Group(); pivot.position.set(0.1, 1.05, 0); g.add(pivot);
     const barrel = mesh(barrelGeo, M.iron, pivot); barrel.rotation.z = -Math.PI/2 + 0.5;
@@ -405,6 +415,7 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   // ---------- 碎塊 ----------
   const debris = [];
   function groundAt(p){
+    if (bare) return bare.ground(p);
     const side = p.x < 0 ? -1 : 1, t = teams[side < 0 ? 0 : 1];
     const lx = side < 0 ? p.x + ISL.cx : ISL.cx - p.x, lz = side < 0 ? p.z : -p.z;
     return heightAt(t.island.tiers, lx, lz);
@@ -486,14 +497,14 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   const teams = [-1, 1].map((side, i) => {
     const tm = side < 0 ? TEAM.red : TEAM.blue;
     const island = makeIsland(side, tm);
-    return { i, side, tm, island, cannon: makeCannon(island.g, tm), castle:null, timer: 1.2 + i*1.5 };
+    return { i, side, tm, island, cannon: makeCannon(island.g, tm, side), castle:null, timer: 1.2 + i*1.5 };
   });
   teams.forEach(t => t.castle = makeCastle(t, cfg.hp));
   scene.updateMatrixWorld(true);
   for (const t of teams){
     const e = teams[1 - t.i].castle.root.getWorldPosition(new V3());
     const loc = t.island.g.worldToLocal(e.clone());
-    t.cannon.g.rotation.y = -Math.atan2(loc.z - LAYOUT.cannon[1], loc.x - LAYOUT.cannon[0]);
+    t.cannon.g.rotation.y = -Math.atan2(loc.z - cannonZ(t.side), loc.x - LAYOUT.cannon[0]);
   }
   function resetCastle(t){
     const c = t.castle;
@@ -717,8 +728,11 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   function spawnRunners(e, pW, n){
     const center = e.castle.root.getWorldPosition(new V3());
     for (let i = 0; i < n; i++){
-      const g = new THREE.Group(), body = mesh(runBody, e.side < 0 ? RUN.red : RUN.blue, g), head = mesh(runHead, RUN.skin, g);
-      body.position.y = 0.37; head.position.y = 0.86; g.scale.setScalar(2);
+      const g = bare?.runner?.({ mat, mesh }, e.side) ?? new THREE.Group();
+      if (!g.children.length){
+        const body = mesh(runBody, e.side < 0 ? RUN.red : RUN.blue, g), head = mesh(runHead, RUN.skin, g);
+        body.position.y = 0.37; head.position.y = 0.86; g.scale.setScalar(2);
+      }
       const a = Math.random()*Math.PI*2, start = center.clone().add(new V3(Math.cos(a)*3.6, 0, Math.sin(a)*3.6));
       g.position.copy(start); g.position.y = groundAt(start) ?? 0;
       const away = start.clone().sub(center).setY(0).normalize().add(new V3((Math.random()-.5)*0.6, 0, (Math.random()-.5)*0.6)).normalize();

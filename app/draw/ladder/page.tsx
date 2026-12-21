@@ -1,12 +1,7 @@
 "use client";
 
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { Button } from "@/components/atoms/shadcn/button";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { DrawStage, SETUP_FRAME } from "@/components/draw/DrawStage";
 import type { LadderView } from "@/components/draw/types";
 import { useSetupRound } from "@/components/draw/useSetupRound";
@@ -15,11 +10,7 @@ import { Lever } from "@/components/ladder/Lever";
 import { ResultList } from "@/components/ladder/ResultList";
 import { Contestant } from "@/components/ladder/Contestant";
 import { SetupPanel } from "@/components/ladder/SetupPanel";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import {
-  GAME_STAGE_ID,
-  PageTemplate,
-} from "@/components/templates/PageTemplate";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { ui } from "@/lib/hooks/useSound";
 import {
   buildLadder,
@@ -196,28 +187,14 @@ export default function LadderPage() {
     return () => window.clearTimeout(timer);
   }, [herald]);
 
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <Tip label="重畫格子">
-        <RefreshCWIcon
-          className={ACTION_BTN}
-          size={20}
-          aria-label="重畫格子"
-          onClick={redraw}
-        />
-      </Tip>
-      <SettingsButton onClick={show} />
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
-  );
-
   return (
     <PageTemplate
       page={pageInfo}
-      actions={actions}
+      actions={{
+        onSettings: show,
+        sound: { on: sound, onToggle: setSound },
+        reset: { label: "重畫格子", onClick: redraw },
+      }}
       setup={{
         open: hydrated && open,
         started: entered,

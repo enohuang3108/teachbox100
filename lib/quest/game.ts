@@ -1,263 +1,168 @@
-import { shuffleQuestions } from "@/lib/questions/deck";
-import type { Rng } from "@/lib/monopoly/rng";
-import { withinCap, type Difficulty, type Question } from "@/lib/questions/types";
+import { drawFromDeck, type QuestionDeck } from "@/lib/questions/deck";
+import { difficultyOf, withinCap, type Difficulty, type Question } from "@/lib/questions/types";
 
-export type Side = "red" | "blue";
-export type Mode = "versus" | "coop";
-export type Phase = "ready" | "countdown" | "quiz" | "over";
-/** 比賽是獲勝隊或平手；合作是過關或失敗 */
-export type Result = Side | "draw" | "win" | "lose";
+/**
+ * 打怪闖關（單人）：沿著浮島的小路打幾隻小怪，最後打山頂的石像 Boss。
+ * 每一題先選招式（＝題目難度），答對照招式扣血，答錯被反擊扣一顆心。
+ */
 
-export const SIDES: Side[] = ["red", "blue"];
+export const MONSTER_OPTIONS = [3, 6] as const;
+export const HEART_OPTIONS = [3, 5] as const;
+/** 小怪的血 */
+export const MONSTER_HP = 2;
+/** Boss 第一階段：護盾水晶幾顆 */
+export const SHIELD = 3;
+/** Boss 第二階段：胸口核心幾滴血 */
+export const CORE = 3;
+
+// 同難度共用題堆，切換招式也不會提前重複出題。沿用原來的存檔鍵。
+type Tier = "light" | "heavy";
+export const WEAPONS = ["light", "ice", "heavy", "thunder"] as const;
+export type Weapon = (typeof WEAPONS)[number];
+export const TIER: Record<Weapon, Tier> = { light: "light", ice: "light", heavy: "heavy", thunder: "heavy" };
+export const RULES = {
+  light: { damage: 1, cooldown: 1 },
+  heavy: { damage: 2, cooldown: 2 },
+} as const;
+
 export const BOOLEAN_OPTIONS = ["是", "否"];
-export const MONSTER_OPTIONS = [3, 5, 8] as const;
-export const HEART_OPTIONS = [1, 2, 3, 4, 5] as const;
-export const MAX_HP = 3;
-/** 答對停一下讓學生看到怪物被打，答錯停久一點看正解 */
-const CORRECT_PAUSE = 1;
-const WRONG_PAUSE = 3;
+export const optionsOf = (question: Question) =>
+  question.type === "boolean" ? BOOLEAN_OPTIONS : (question.options ?? []);
 
 export interface Rules {
-  mode: Mode;
   monsters: number;
   hearts: number;
 }
 
-export interface Foe {
-  /** 第幾隻，也就是已經打倒幾隻 */
-  index: number;
-  hp: number;
-}
+export type Pools = Record<Tier, Question[]>;
 
 export interface Feedback {
   correct: boolean;
   choice: string;
+  /** 這一下實際扣了幾滴；答錯是 0 */
+  damage: number;
 }
 
-export interface Lane {
-  queue: Question[];
-  index: number;
-  current: Question | null;
-  /** 下一題與對方目前題目相同時先不顯示，等對方換題 */
-  waiting: boolean;
-  exhausted: boolean;
-  cooldown: number;
+export interface Run extends Rules {
+  /** 第幾隻：0 到 monsters - 1 是小怪，等於 monsters 是 Boss */
+  stage: number;
+  /** 眼前這隻（Boss 是這一階段）剩幾滴；0 = 剛被打倒，等按下一步 */
+  hp: number;
+  /** Boss 還在護盾階段 */
+  shield: boolean;
+  /** 剩幾顆心 */
+  life: number;
+  weapon: Weapon | null;
+  question: Question | null;
   feedback: Feedback | null;
+  result: "win" | "lose" | null;
+  decks: Record<Tier, QuestionDeck | null>;
+  /** 尚需等幾回合。舊存檔沒有這一欄，視為全部就緒。 */
+  cooldowns?: Partial<Record<Weapon, number>>;
 }
 
-export interface GameState {
-  rules: Rules;
-  phase: Phase;
-  countdown: number | null;
-  ready: Record<Side, boolean>;
-  lanes: Record<Side, Lane>;
-  /** 合作模式兩隊共用一隻怪物與一條心，兩個欄位永遠一樣（見 shared） */
-  foes: Record<Side, Foe>;
-  hearts: Record<Side, number>;
-  result: Result | null;
-}
-
-export const other = (side: Side): Side => (side === "red" ? "blue" : "red");
-
-export const optionsOf = (question: Question) =>
-  question.type === "boolean" ? BOOLEAN_OPTIONS : (question.options ?? []);
-
-export function playableOf(bank: Question[], cap: Difficulty = "hard") {
-  return bank.filter((question) => question.type !== "short" && withinCap(question, cap));
-}
-
-/** 前面的怪物 1 滴血，越後面越硬，最後一隊最多 3 滴；兩隊遇到同一排怪物才公平 */
-export const monsterHp = (index: number, total: number) =>
-  Math.min(MAX_HP, 1 + Math.floor((MAX_HP * index) / total));
-
-/** 全部答對時打完所有怪物要幾題 */
-export const questionsNeeded = (monsters: number) =>
-  Array.from({ length: monsters }, (_, index) => monsterHp(index, monsters)).reduce(
-    (sum, hp) => sum + hp,
-    0,
-  );
-
-/** 開局至少要的題數：打完全部怪物，再留答錯到只剩一顆心的題目，心才有意義 */
-export const minQuestions = (rules: Pick<Rules, "monsters" | "hearts">) =>
-  questionsNeeded(rules.monsters) + rules.hearts - 1;
-
-function queuesFor(bank: Question[], cap: Difficulty, mode: Mode, rng: Rng) {
-  const pool = playableOf(bank, cap);
-  if (mode === "coop") {
-    // 兩隊一起闖關，各答一半、不重複
-    const dealt = shuffleQuestions(pool, rng);
-    return {
-      red: dealt.filter((_, index) => index % 2 === 0),
-      blue: dealt.filter((_, index) => index % 2 === 1),
-    };
+/** 要當場判對錯：只出選擇與是非，再照難度上限分成兩疊 */
+export function poolsOf(bank: Question[], cap: Difficulty): Pools {
+  const pools: Pools = { light: [], heavy: [] };
+  for (const question of bank) {
+    if (question.type !== "short" && withinCap(question, cap)) pools[difficultyOf(question) === "hard" ? "heavy" : "light"].push(question);
   }
-  const red = shuffleQuestions(pool, rng);
-  const blue = shuffleQuestions(pool, rng);
-  if (red.length > 1 && red[0]?.id === blue[0]?.id) {
-    const different = blue.findIndex((question) => question.id !== red[0]?.id);
-    if (different > 0) [blue[0], blue[different]] = [blue[different], blue[0]];
-  }
-  return { red, blue };
+  return pools;
 }
 
-function lane(queue: Question[]): Lane {
+/** 保留冷卻中的招式，讓玩家看到還要等幾回合 */
+export const weaponsOf = (pools: Pools) => WEAPONS.filter((weapon) => pools[TIER[weapon]].length > 0);
+
+export const isBoss = (run: Pick<Run, "stage" | "monsters">) => run.stage >= run.monsters;
+
+/** 這一隻（或 Boss 這一階段）滿血是幾滴 */
+export const fullHp = (run: Pick<Run, "stage" | "monsters" | "shield">) =>
+  !isBoss(run) ? MONSTER_HP : run.shield ? SHIELD : CORE;
+
+export function startRun(rules: Rules): Run {
   return {
-    queue,
-    index: 0,
-    current: queue[0] ?? null,
-    waiting: false,
-    exhausted: queue.length === 0,
-    cooldown: 0,
+    ...rules,
+    stage: 0,
+    hp: MONSTER_HP,
+    shield: true,
+    life: rules.hearts,
+    weapon: null,
+    question: null,
     feedback: null,
+    result: null,
+    decks: { light: null, heavy: null },
+    cooldowns: {},
   };
 }
 
-export function createGame(
-  bank: Question[],
-  cap: Difficulty,
-  rules: Rules,
-  rng: Rng,
-): GameState {
-  const queues = queuesFor(bank, cap, rules.mode, rng);
-  const foe = { index: 0, hp: monsterHp(0, rules.monsters) };
+/** 選招式就從那一疊抽一題；整疊出完才重洗，所以題庫小也打得完 */
+export function chooseWeapon(run: Run, weapon: Weapon, pools: Pools, random = Math.random): Run {
+  if (run.result || run.question || run.hp === 0 || run.cooldowns?.[weapon]) return run;
+  const tier = TIER[weapon];
+  const { item, deck } = drawFromDeck(pools[tier], run.decks[tier], random);
+  if (!item) return run;
+  return { ...run, weapon, question: item, decks: { ...run.decks, [tier]: deck } };
+}
+
+function tickCooldowns(run: Run, used?: Weapon) {
+  const cooldowns: Partial<Record<Weapon, number>> = {};
+  for (const weapon of WEAPONS) {
+    const left = (run.cooldowns?.[weapon] ?? 0) - 1;
+    if (left > 0) cooldowns[weapon] = left;
+  }
+  if (used) cooldowns[used] = RULES[TIER[used]].cooldown;
+  return cooldowns;
+}
+
+// 只有困難題的題庫可能兩招都在冷卻。
+export function canRest(run: Run, pools: Pools) {
+  const weapons = weaponsOf(pools);
+  return !run.result && !run.question && run.hp > 0 && weapons.length > 0 && weapons.every((w) => run.cooldowns?.[w]);
+}
+
+export function rest(run: Run, pools: Pools): Run {
+  return canRest(run, pools) ? { ...run, cooldowns: tickCooldowns(run) } : run;
+}
+
+export function answer(run: Run, choice: string): Run {
+  if (run.result || !run.question || !run.weapon || run.feedback) return run;
+  const cooldowns = tickCooldowns(run, run.weapon);
+  if (choice !== run.question.answer) {
+    const life = run.life - 1;
+    return { ...run, cooldowns, life, feedback: { correct: false, choice, damage: 0 }, result: life > 0 ? null : "lose" };
+  }
+  const damage = Math.min(run.hp, RULES[TIER[run.weapon]].damage);
+  const hp = run.hp - damage;
+  const won = hp === 0 && isBoss(run) && !run.shield;
+  return { ...run, cooldowns, hp, feedback: { correct: true, choice, damage }, result: won ? "win" : null };
+}
+
+/**
+ * 看完回饋按下一步：收掉這題；眼前這隻倒了就往下走。
+ * 走到 Boss 前有一個寶箱補一顆心；護盾打破換打核心。
+ */
+export function next(run: Run): Run {
+  if (run.result || !run.feedback) return run;
+  const cleared = { ...run, weapon: null, question: null, feedback: null };
+  if (run.hp > 0) return cleared;
+  if (isBoss(run)) return { ...cleared, shield: false, hp: CORE };
+  const stage = run.stage + 1;
+  if (stage < run.monsters) return { ...cleared, stage, hp: MONSTER_HP };
+  return { ...cleared, stage, hp: SHIELD, shield: true, life: Math.min(run.hearts, run.life + 1) };
+}
+
+/** 輸了從眼前這隻重新挑戰：心補滿、這隻回滿血；Boss 從護盾重來 */
+export function retry(run: Run): Run {
+  if (run.result !== "lose") return run;
   return {
-    rules,
-    phase: "ready",
-    countdown: null,
-    ready: { red: false, blue: false },
-    lanes: { red: lane(queues.red), blue: lane(queues.blue) },
-    foes: { red: foe, blue: foe },
-    hearts: { red: rules.hearts, blue: rules.hearts },
+    ...run,
+    cooldowns: {},
+    life: run.hearts,
+    shield: true,
+    hp: isBoss(run) ? SHIELD : MONSTER_HP,
+    weapon: null,
+    question: null,
+    feedback: null,
     result: null,
   };
-}
-
-export function markReady(state: GameState, side: Side): GameState {
-  if (state.phase !== "ready" || state.ready[side]) return state;
-  const ready = { ...state.ready, [side]: true };
-  if (ready.red && ready.blue) return { ...state, ready, phase: "countdown", countdown: 3 };
-  return { ...state, ready };
-}
-
-export function tickCountdown(state: GameState): GameState {
-  if (state.phase !== "countdown" || state.countdown === null) return state;
-  if (state.countdown > 1) return { ...state, countdown: state.countdown - 1 };
-  return { ...state, phase: "quiz", countdown: null };
-}
-
-/** 比賽各算各的；合作時一隊改了，另一隊也跟著改 */
-function shared<T>(state: GameState, record: Record<Side, T>, side: Side, value: T) {
-  return state.rules.mode === "coop" ? { red: value, blue: value } : { ...record, [side]: value };
-}
-
-function over(state: GameState, result: Result): GameState {
-  return { ...state, phase: "over", countdown: null, result };
-}
-
-function judgeExhausted(state: GameState): GameState {
-  if (state.phase === "over" || !state.lanes.red.exhausted || !state.lanes.blue.exhausted) {
-    return state;
-  }
-  if (state.rules.mode === "coop") return over(state, "lose");
-  const { foes, hearts } = state;
-  const result =
-    foes.red.index !== foes.blue.index
-      ? foes.red.index > foes.blue.index ? "red" : "blue"
-      : hearts.red !== hearts.blue
-        ? hearts.red > hearts.blue ? "red" : "blue"
-        : "draw";
-  return over(state, result);
-}
-
-function revealWaiting(lanes: Record<Side, Lane>, side: Side) {
-  const current = lanes[side];
-  if (!current.waiting || current.exhausted) return lanes;
-  const candidate = current.queue[current.index] ?? null;
-  if (candidate && candidate.id === lanes[other(side)].current?.id) return lanes;
-  return {
-    ...lanes,
-    [side]: { ...current, current: candidate, waiting: false, exhausted: candidate === null },
-  };
-}
-
-function advanceLane(state: GameState, side: Side): GameState {
-  const current = state.lanes[side];
-  const index = current.index + 1;
-  const queue = [...current.queue];
-  const opposingId = state.lanes[other(side)].current?.id;
-  let candidate = queue[index] ?? null;
-  if (candidate?.id === opposingId) {
-    const alternate = queue.findIndex(
-      (question, position) => position > index && question.id !== opposingId,
-    );
-    if (alternate > index) {
-      [queue[index], queue[alternate]] = [queue[alternate], queue[index]];
-      candidate = queue[index];
-    }
-  }
-  const collision = candidate !== null && candidate.id === opposingId;
-  let lanes: Record<Side, Lane> = {
-    ...state.lanes,
-    [side]: {
-      ...current,
-      queue,
-      index,
-      current: collision ? null : candidate,
-      waiting: collision,
-      exhausted: candidate === null,
-      cooldown: 0,
-      feedback: null,
-    },
-  };
-  lanes = revealWaiting(lanes, other(side));
-  lanes = revealWaiting(lanes, side);
-  return judgeExhausted({ ...state, lanes });
-}
-
-export function answerQuestion(state: GameState, side: Side, choice: string): GameState {
-  const laneState = state.lanes[side];
-  if (state.phase !== "quiz" || !laneState.current || laneState.cooldown > 0 || laneState.feedback) {
-    return state;
-  }
-
-  const correct = choice === laneState.current.answer;
-  const lanes = {
-    ...state.lanes,
-    [side]: {
-      ...laneState,
-      feedback: { correct, choice },
-      cooldown: correct ? CORRECT_PAUSE : WRONG_PAUSE,
-    },
-  };
-
-  if (!correct) {
-    const left = state.hearts[side] - 1;
-    const next = { ...state, lanes, hearts: shared(state, state.hearts, side, left) };
-    if (left > 0) return next;
-    return over(next, state.rules.mode === "coop" ? "lose" : other(side));
-  }
-
-  const foe = state.foes[side];
-  const defeated = foe.hp <= 1;
-  const index = defeated ? foe.index + 1 : foe.index;
-  const hit: Foe = {
-    index,
-    hp: defeated ? monsterHp(index, state.rules.monsters) : foe.hp - 1,
-  };
-  const next = { ...state, lanes, foes: shared(state, state.foes, side, hit) };
-  if (index < state.rules.monsters) return next;
-  return over(next, state.rules.mode === "coop" ? "win" : side);
-}
-
-export function tickCooldown(state: GameState, side: Side): GameState {
-  if (state.phase !== "quiz") return state;
-  const laneState = state.lanes[side];
-  if (laneState.cooldown <= 0) return judgeExhausted(state);
-  if (laneState.cooldown > 1) {
-    return {
-      ...state,
-      lanes: { ...state.lanes, [side]: { ...laneState, cooldown: laneState.cooldown - 1 } },
-    };
-  }
-  return advanceLane(state, side);
 }
