@@ -51,7 +51,7 @@ export const ISLANDS: Island[] = [
     key: "rail",
     span: 190,
     ...unit(pages["rail-rush"]),
-    enter: "玩鋪軌大作戰",
+    enter: "玩全線通車",
     play: "開動火車",
     wide: { x: 0.8, y: 0.25, w: 0.26 },
     tall: { x: 0.745, y: 0.64, w: 0.45 },

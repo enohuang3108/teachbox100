@@ -38,7 +38,7 @@ const UNITS: Record<string, { start?: string; setup: boolean }> = {
   "quiz-morris": { start: "開始比賽", setup: true },
   memory: { start: "開始遊戲", setup: true },
   "ultimate-password": { start: "開始遊戲", setup: true },
-  "quiz-quest": { start: "開始比賽", setup: true },
+  "quiz-quest": { start: "開始闖關", setup: true },
   "quiz-territory": { start: "開始比賽", setup: true },
   "quiz-cannon": { start: "開始比賽", setup: true },
   "rail-rush": { start: "開始遊戲", setup: true },
@@ -93,15 +93,20 @@ test.describe("靜態頁視覺回歸", () => {
   for (const [key, unit] of Object.entries(UNITS)) {
     if (SETUP_PAGES.includes(pages[key].path)) {
       test(`${key} 設定頁`, async ({ page }) => {
-        // 打怪闖關沒有 WebGL 時換成平面走廊，巡禮會一直往前走；減少動態時停在起點才截得穩
+        // 打怪闖關的 3D 巡禮在實機驗收，這裡檢查無 WebGL 的設定頁
         // 翻翻配對、終極密碼的設定頁有示範動畫，減少動態時停住不動
         if (key === "quiz-quest" || key === "memory" || key === "ultimate-password") await page.emulateMedia({ reducedMotion: "reduce" });
         await openSetup(page, pages[key].path);
+        // 3D 模組延遲載入，確認桌機的替代圖已經掛上，再讓 settle 等圖片下載。
+        if (key === "quiz-quest" && await page.evaluate(() => matchMedia("(min-width: 48rem)").matches)) {
+          const valley = page.getByRole("region", { name: "闖關浮島" }).locator("img");
+          await expect(valley).toBeVisible({ timeout: 30_000 });
+          await valley.evaluate((image: HTMLImageElement) => image.decode());
+        }
         await expect(page.getByRole("button", { name: unit.start!, exact: true })).toBeVisible();
         await settle(page);
         await expect(page.locator(".wipe")).toBeHidden(); // 筆刷要等場景的程式到了才掃走
-        // 平面走廊的怪物是 rAF 驅動的皮影偶，會眨眼呼吸，遮掉不比
-        await expect(page).toHaveScreenshot(`setup-${key}.png`, { mask: [page.locator("[data-quest-foe] > div")] });
+        await expect(page).toHaveScreenshot(`setup-${key}.png`);
       });
       continue;
     }

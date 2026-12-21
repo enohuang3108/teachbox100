@@ -1,78 +1,175 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Diamond, Flame, Heart, Hourglass, Snowflake, Sword, Zap } from "lucide-react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { QuestStage } from "@/components/quest/QuestStage";
-import { SetupPanel } from "@/components/quest/SetupPanel";
-import { useQuestGame } from "@/components/quest/useQuestGame";
+import { ReleaseButton } from "@/components/atoms/ReleaseButton";
+import { Button } from "@/components/atoms/shadcn/button";
 import { usePause } from "@/components/molecules/PlayBar";
+import { QuestResult } from "@/components/organisms/QuestResult";
+import { SIDE_BORDER, SIDE_COLOR, TeamMessage, TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuestionCard";
+import { foeName } from "@/components/quest/foes";
+import { QuestStage, type QuestView } from "@/components/quest/QuestStage";
+import { SetupPanel } from "@/components/quest/SetupPanel";
 import { PageTemplate } from "@/components/templates/PageTemplate";
+import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
 import { useSound } from "@/lib/hooks/useSound";
-import { useQuestStore } from "@/lib/quest/store";
-import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import {
+  answer,
+  chooseWeapon,
+  canRest,
+  rest,
+  RULES,
+  TIER,
+  fullHp,
+  isBoss,
+  next,
+  optionsOf,
+  poolsOf,
+  retry,
+  startRun,
+  weaponsOf,
+  type Run,
+  type Weapon,
+} from "@/lib/quest/game";
+import { useQuestProgress, useQuestStore } from "@/lib/quest/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
+import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
+import { cn } from "@/lib/utils";
 
-const pageInfo: PageWithKey = {
-  ...pages["quiz-quest"],
-  key: "quiz-quest",
+const pageInfo: PageWithKey = { ...pages["quiz-quest"], key: "quiz-quest" };
+
+/** 石像崩塌、核心炸開之後才貼「闖關成功」 */
+const WIN_REVEAL_MS = 3600;
+
+const ATTACKS = {
+  light: { name: "疾風斬", icon: Sword, color: "bg-brand-green text-paper" },
+  ice: { name: "冰晶槍", icon: Snowflake, color: "bg-brand-blue text-paper" },
+  heavy: { name: "火隕石", icon: Flame, color: "bg-brand-red text-paper" },
+  thunder: { name: "落雷擊", icon: Zap, color: "bg-brand-yellow text-primary-foreground" },
 };
 
 export default function QuestPage() {
+  // persist 要等 client 才有資料；SEO 區塊在 PageTemplate 裡照常 SSR，只擋遊戲本體
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
-
   const [started, setStarted] = useState(false);
+  const [approaching, setApproaching] = useState(false);
   const [setupOpen, setSetupOpen] = useState(true);
   const pause = usePause();
+  const frozen = setupOpen || pause.frozen;
+  useEffect(() => {
+    setHydrated(true);
+    // 重新整理時這一局還在，直接回到遊戲
+    const { run, setup } = useQuestProgress.getState();
+    if (run || setup) {
+      setStarted(true);
+      setSetupOpen(false);
+    }
+  }, []);
 
-  const { bankId, cap, mode, monsters, hearts, names, sound, setSound } = useQuestStore();
-  const saved = useSelectedBank(bankId);
+  const { bankId, cap, monsters, hearts, sound, setSound } = useQuestStore();
   useSharedSetup("quiz-quest", (setup) => {
     useQuestStore.setState({
       bankId: receiveSharedBank(setup.bank, setup.title),
       cap: setup.cap,
-      mode: setup.mode,
       monsters: setup.monsters,
       hearts: setup.hearts,
-      names: setup.names,
     });
     setSetupOpen(true);
   });
 
-  // 設定卡上現在的題庫與規則；round 是這一局開始時的那一份。
-  // 每次 render 都 filter 會變成新陣列，遊戲會當成換了題庫而重開，所以 bank 包在 useMemo 裡
-  const draft = useMemo(
-    () => ({ bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap, mode, monsters, hearts }),
-    [bankId, saved, cap, mode, monsters, hearts],
+  // 設定卡改的是 store；roundSetup 是這一局開始時的設定，不一樣就要重新開始。音效不放進來
+  const draft = { bankId, cap, monsters, hearts };
+  // 重新整理時用這一局開始時存下的設定，不然半路改過設定卡就會換題庫
+  const [roundSetup, setRoundSetup] = useState(() => useQuestProgress.getState().setup ?? draft);
+  const changed = JSON.stringify(draft) !== JSON.stringify(roundSetup);
+  const roundBank = useSelectedBank(roundSetup.bankId);
+  const pools = useMemo(
+    () => poolsOf(roundBank ? activeQuestions(roundBank) : DEFAULT_QUESTIONS, roundSetup.cap),
+    [roundBank, roundSetup.cap],
   );
-  const [round, setRound] = useState(draft);
-  // 比內容：改了又改回來就不用重開。隊名、注音、音效不在裡面，隨時改都能接著玩
-  const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
-  const game = useQuestGame(round.bank, round.cap, round, setupOpen || pause.frozen);
-  useGameSounds(game.state, sound);
+  const weapons = weaponsOf(pools);
 
-  const begin = () => {
-    setRound(draft);
-    game.restart();
+  // 作答先存檔，畫面等到打中再結算，避免招式飛到一半怪物就消失。
+  const saved = useQuestProgress((state) => state.run);
+  const [pending, setPending] = useState<Run | null>(null);
+  const run = pending ?? saved;
+  const waiting = started && !saved;
+  const setRun = (next: Run | null) => useQuestProgress.setState(next ? { run: next } : { run: null, setup: null });
+  const sfx = useSound();
+
+  // 過關先看石像崩塌，再貼結果
+  const [revealed, setRevealed] = useState(false);
+  const won = run?.result === "win";
+  useEffect(() => {
+    if (!won) { setRevealed(false); return; }
+    const timer = setTimeout(() => setRevealed(true), WIN_REVEAL_MS);
+    return () => clearTimeout(timer);
+  }, [won]);
+
+  // 巡覽山谷時只保存設定。此時重新整理仍要等「開始挑戰」，不跳到第一隻怪。
+  const prepare = (setup: typeof draft) => {
+    setApproaching(false);
+    setPending(null);
+    setRoundSetup(setup);
+    useQuestProgress.setState({ run: null, setup });
     setSetupOpen(false);
     setStarted(true);
   };
-  /** 回到剛才那一局；題庫與規則改回這一局用的 */
+  const begin = () => prepare(draft);
+  const restart = () => prepare(roundSetup);
+  const challenge = () => {
+    setApproaching(true);
+    setRun(startRun({ monsters: roundSetup.monsters, hearts: roundSetup.hearts }));
+  };
+  const advance = (current: Run) => {
+    const after = next(current);
+    setApproaching(after.stage !== current.stage);
+    setRun(after);
+  };
+  /** 回到剛才那一局；設定改回這一局用的 */
   const resume = () => {
-    const { bankId, cap, mode, monsters, hearts } = round;
-    useQuestStore.setState({ bankId, cap, mode, monsters, hearts });
+    useQuestStore.setState(roundSetup);
     setSetupOpen(false);
   };
-  const over = game.state.phase === "over";
-  const startLabel = mode === "coop" ? "開始闖關" : "開始比賽";
-  const panel = !started || over ? (
-    <SetupPanel
-      playing={started}
-      startLabel={startLabel}
-      onStart={begin}
-      cancel={over ? { label: "回到結果", onClick: resume } : undefined}
-    />
+  const exit = () => {
+    setApproaching(false);
+    setPending(null);
+    setRun(null);
+    setStarted(false);
+    setSetupOpen(true);
+  };
+
+  const pick = (weapon: Weapon) => run && setRun(chooseWeapon(run, weapon, pools));
+  const reply = (choice: string) => {
+    if (!run || pending) return;
+    const after = answer(run, choice);
+    if (after === run) return;
+    if (sound) (after.feedback?.correct ? sfx.playCorrectSound : sfx.playWrongSound)();
+    setPending(run);
+    setRun(after);
+  };
+  const contact = (animated: boolean) => {
+    if (!pending) return;
+    if (animated && sound) {
+      if (saved?.feedback?.correct && pending.weapon === "light") sfx.playChopSound();
+      else sfx.playCastleHit();
+    }
+    setPending(null);
+  };
+
+  const [frame, insets] = useInsets();
+  const [lane, laneInset] = useLaneInset();
+  const demo = useMemo<QuestView>(
+    () => ({ monsters, stage: 0, hp: 2, shield: true, weapon: null, feedback: null, result: null }),
+    [monsters],
+  );
+  const over = !!run?.result;
+  const panel = !started ? (
+    <SetupPanel playing={false} startLabel="開始闖關" onStart={begin} />
+  ) : over ? (
+    <SetupPanel playing startLabel="重新開始" onStart={begin} cancel={{ label: "回到結果", onClick: resume }} />
   ) : changed ? (
     <SetupPanel
       playing
@@ -82,14 +179,11 @@ export default function QuestPage() {
       note="改了題庫或規則，要重新開始"
     />
   ) : (
-    <SetupPanel playing startLabel={mode === "coop" ? "繼續闖關" : "繼續比賽"} onStart={resume} note="怪物停著等" />
+    <SetupPanel playing startLabel="繼續闖關" onStart={resume} note="怪物停著等" />
   );
 
-  const exit = () => {
-    game.restart();
-    setStarted(false);
-    setSetupOpen(true);
-  };
+  const name = run ? foeName(run.stage, run.monsters) : "";
+  const boss = run ? isBoss(run) : false;
 
   return (
     <PageTemplate
@@ -101,67 +195,203 @@ export default function QuestPage() {
         onClose: resume,
         play: {
           pause,
-          onSettings: () => setSetupOpen(true),
+          phoneRow: true,
           sound,
           onSound: setSound,
-          onRestart: game.restart,
+          onSettings: () => setSetupOpen(true),
+          onRestart: restart,
           onExit: exit,
-          phoneRow: true,
         },
       }}
     >
       {hydrated && (
-        <QuestStage
-          game={game}
-          started={started}
-          // 還沒開始時，場景跟著設定卡上的模式與怪物數變
-          preview={{ mode, monsters }}
-          names={names}
-          sound={sound}
-          onSettings={() => setSetupOpen(true)}
-        />
+        <div className={cn("@container relative flex w-full flex-col overflow-hidden md:h-svh md:min-h-[32rem]", !started && "max-md:hidden")}>
+          <section aria-label="闖關浮島" className="relative h-[min(34rem,62svh)] shrink-0 md:absolute md:inset-0 md:h-auto">
+            <QuestStage
+              view={!started ? "tour" : waiting ? "ready" : "game"}
+              state={started && saved ? saved : demo}
+              insets={insets}
+              approaching={approaching}
+              onApproach={setApproaching}
+              onContact={contact}
+            />
+            {/* 鏡頭照這一塊框怪物：設定頁讓出頂列與設定卡，遊玩時讓出圓鈕與題目框 */}
+            <div
+              ref={frame}
+              className={cn(
+                "pointer-events-none absolute inset-0",
+                started
+                  ? "top-[calc(env(safe-area-inset-top)+5rem)] md:inset-x-16 md:top-6"
+                  : "md:top-20 md:right-[calc(var(--setup-w)+0.75rem)] md:bottom-10 [#game-stage:fullscreen_&]:top-0",
+              )}
+              style={started && laneInset && !over ? { bottom: laneInset } : undefined}
+            />
+          </section>
+
+          {waiting ? (
+            <div inert={frozen} className="relative flex justify-center p-6 md:absolute md:inset-x-0 md:bottom-[10%]">
+              <Button
+                size="lg"
+                className="min-h-14 rounded-full px-8 text-xl font-bold shadow-md"
+                onClick={challenge}
+              >
+                開始挑戰
+              </Button>
+            </div>
+          ) : started && run?.result === "lose" ? (
+            <QuestResult
+              result="lose"
+              nameOf={() => ""}
+              sound={sound}
+              restartLabel={boss ? "再挑戰 Boss" : "從這一隻再挑戰"}
+              onRestart={() => setRun(retry(run))}
+              onSettings={() => setSetupOpen(true)}
+            />
+          ) : started && won ? (
+            revealed && (
+              <QuestResult result="win" nameOf={() => ""} sound={sound} onRestart={restart} onSettings={() => setSetupOpen(true)} />
+            )
+          ) : started && run && (
+            <div
+              ref={lane}
+              inert={frozen || approaching}
+              className={cn(
+                "relative flex flex-col items-center gap-2 p-3 md:absolute md:inset-x-0 md:bottom-0 md:p-[1.4cqw]",
+                approaching && "invisible",
+              )}
+            >
+              <TeamQuestionCard
+                side="blue"
+                name="勇者"
+                hideName
+                badge={<Health left={run.life} max={run.hearts} />}
+                aside={<Health name={name} left={run.hp} max={fullHp(run)} shield={boss && run.shield} />}
+                className="w-full max-w-4xl text-left shadow-md md:w-[60cqw]"
+              >
+                {weapons.length === 0 ? (
+                  <TeamMessage title="目前題庫沒有符合難度的題目" body="請調整設定。" />
+                ) : !run.question ? (
+                  <WeaponChoice
+                    weapons={weapons}
+                    target={name}
+                    cooldowns={run.cooldowns}
+                    onPick={pick}
+                    onRest={canRest(run, pools) ? () => setRun(rest(run, pools)) : undefined}
+                  />
+                ) : (
+                  <TeamQuestion
+                    side="blue"
+                    name=""
+                    heading="h2"
+                    question={run.question}
+                    options={optionsOf(run.question)}
+                    disabled={!!run.feedback || !!pending}
+                    feedback={run.feedback}
+                    message={messageOf(run, name)}
+                    next={run.feedback && (
+                      <Button size="lg" className="min-h-12 rounded-full px-6 text-lg font-bold" onClick={() => advance(run)}>
+                        {nextLabel(run)}
+                      </Button>
+                    )}
+                    onAnswer={reply}
+                  />
+                )}
+              </TeamQuestionCard>
+            </div>
+          )}
+        </div>
       )}
     </PageTemplate>
   );
 }
 
-function useGameSounds(
-  state: ReturnType<typeof useQuestGame>["state"],
-  enabled: boolean,
-) {
-  const { playCorrectSound, playWrongSound, playAddSound, playCountdownTick, playGoSound } = useSound();
-  const previousCountdown = useRef<number | null>(null);
-  const redFeedback = state.lanes.red.feedback;
-  const blueFeedback = state.lanes.blue.feedback;
-  const previousFeedback = useRef({ red: redFeedback, blue: blueFeedback });
-  const kills = state.foes.red.index + state.foes.blue.index;
-  const previousKills = useRef(kills);
+function WeaponChoice({ weapons, target, cooldowns, onPick, onRest }: {
+  weapons: Weapon[];
+  target: string;
+  cooldowns: Run["cooldowns"];
+  onPick: (weapon: Weapon) => void;
+  onRest?: () => void;
+}) {
+  return (
+    <div className="flex flex-col gap-[clamp(0.5rem,1cqw,1rem)]">
+      <h2 className="text-[clamp(1.1rem,1.9cqw,2.2rem)] font-bold text-ink">
+        {onRest ? "招式都在冷卻中" : `用哪一招攻擊${target}？`}
+      </h2>
+      <div className={cn("grid grid-cols-2 gap-[clamp(0.5rem,0.8cqw,1rem)]", weapons.length === 4 && "@min-[68rem]:grid-cols-4")}>
+        {weapons.map((weapon) => {
+          const { name, icon: Icon, color } = ATTACKS[weapon];
+          const tier = TIER[weapon];
+          const { damage, cooldown } = RULES[tier];
+          const left = cooldowns?.[weapon];
+          const level = tier === "heavy" ? "困難" : "簡單／普通";
+          return (
+            <ReleaseButton
+              key={weapon}
+              disabled={!!left}
+              onRelease={() => onPick(weapon)}
+              aria-label={left ? `${name}，冷卻剩 ${left} 回合` : `${name}，${level}題，攻擊力 ${damage}，冷卻 ${cooldown} 回合`}
+              className="flex flex-col items-center justify-center gap-1 rounded-[clamp(0.9rem,1.3cqw,1.55rem)] bg-ink/[0.06] px-1 py-2 text-ink transition-[transform,background-color] duration-press ease-out hover:bg-brand-yellow/25 active:scale-[0.97] disabled:bg-muted disabled:text-muted-foreground data-pressed:bg-brand-yellow/40"
+            >
+              <span className="flex items-center gap-2 text-[clamp(1.1rem,1.65cqw,1.8rem)] font-extrabold">
+                <span className={cn("grid size-[clamp(1.8rem,2.6cqw,2.75rem)] place-items-center rounded-full", left ? "bg-ink/10" : color)}>
+                  <Icon aria-hidden className="size-3/5" strokeWidth={2.5} />
+                </span>
+                {name}
+              </span>
+              <span className="flex items-center gap-1 text-[clamp(0.8rem,1.05cqw,1.05rem)] text-muted-foreground max-[350px]:text-xs">
+                {left ? <><Hourglass aria-hidden className="size-4" />冷卻剩 {left} 回合</> : `${level}・攻擊力 ${damage}`}
+              </span>
+            </ReleaseButton>
+          );
+        })}
+      </div>
+      {onRest && <Button size="lg" className="self-center rounded-full" onClick={onRest}>休息 1 回合</Button>}
+    </div>
+  );
+}
 
-  useEffect(() => {
-    const previous = previousCountdown.current;
-    previousCountdown.current = state.countdown;
-    if (!enabled || previous === state.countdown) return;
-    if (state.countdown !== null) playCountdownTick();
-    else if (previous === 1 && state.phase === "quiz") playGoSound();
-  }, [enabled, state.countdown, state.phase, playCountdownTick, playGoSound]);
+/** 左側是玩家的心，右側是對手的心。巨人破盾以前用菱形水晶。 */
+function Health({ name, left, max, shield = false }: { name?: string; left: number; max: number; shield?: boolean }) {
+  const Mark = shield ? Diamond : Heart;
+  const label = shield ? `護盾 ${left} 顆` : `剩 ${left} 顆心`;
+  return (
+    <span
+      role="img"
+      aria-label={name ? `${name}・${label}` : label}
+      className={cn(
+        "inline-flex min-h-[clamp(1.9rem,2.9cqw,2.9rem)] items-center gap-0.5 whitespace-nowrap rounded-full border-[clamp(2px,0.3cqw,5px)] bg-card px-[0.9cqw] text-[clamp(0.85rem,1.3cqw,1.5rem)] font-bold max-md:px-2",
+        SIDE_BORDER.blue,
+        SIDE_COLOR.blue,
+      )}
+    >
+      {name && <span className="mr-1">{name}</span>}
+      {Array.from({ length: max }, (_, i) => (
+        <Mark
+          key={i}
+          aria-hidden
+          strokeWidth={2.5}
+          className={cn(
+            "size-4 md:size-[clamp(1.1rem,1.7cqw,1.65rem)]",
+            i >= left ? "text-muted-foreground" : shield ? "fill-brand-blue text-brand-blue" : "fill-brand-red text-brand-red",
+          )}
+        />
+      ))}
+    </span>
+  );
+}
 
-  useEffect(() => {
-    for (const [feedback, previous] of [
-      [redFeedback, previousFeedback.current.red],
-      [blueFeedback, previousFeedback.current.blue],
-    ] as const) {
-      if (enabled && feedback && feedback !== previous) {
-        if (feedback.correct) playCorrectSound();
-        else playWrongSound();
-      }
-    }
-    previousFeedback.current = { red: redFeedback, blue: blueFeedback };
-  }, [enabled, redFeedback, blueFeedback, playCorrectSound, playWrongSound]);
+function messageOf(run: Run, name: string) {
+  const feedback = run.feedback;
+  if (!feedback) return "";
+  if (!feedback.correct) return `答錯了，${name}反擊！扣一顆心`;
+  if (isBoss(run) && run.shield && run.hp > 0) return `擊碎 ${feedback.damage} 塊石甲！`;
+  if (run.hp > 0) return `命中！${name}扣 ${feedback.damage} 滴血`;
+  if (!isBoss(run)) return `打倒${name}！`;
+  return run.shield ? "護盾全碎了！胸口的核心露出來了" : `打倒${name}！`;
+}
 
-  // 打倒一隻怪物多一聲；重開時打倒數歸零不響
-  useEffect(() => {
-    const more = kills > previousKills.current;
-    previousKills.current = kills;
-    if (enabled && more) playAddSound();
-  }, [enabled, kills, playAddSound]);
+function nextLabel(run: Run) {
+  if (run.hp > 0) return "下一題";
+  if (isBoss(run)) return "打核心";
+  return run.stage + 1 < run.monsters ? "往前走" : "挑戰 Boss";
 }

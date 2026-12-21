@@ -56,7 +56,7 @@ export function HomeStage({ children }: { children: ReactNode }) {
             知識留下。
           </h1>
           <p>
-            城堡戰、鋪軌大作戰、教學大富翁⋯⋯
+            城堡戰、全線通車、教學大富翁⋯⋯
             <br />
             投影到教室前面，全班一起玩。完全免費。
           </p>

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { Axe } from "lucide-react";
 import { Button } from "@/components/atoms/shadcn/button";
-import { QuestResult } from "@/components/quest/QuestResult";
+import { QuestResult } from "@/components/organisms/QuestResult";
 import { COLS, MARGIN_X, MARGIN_Y, ROWS, STEP_MS, key, obstacleAt, placeableCells, type Cell } from "@/lib/rail-rush/game";
 import { useInsets } from "@/lib/hooks/useInsets";
 import { REPLAY_BTN } from "@/lib/ui-classes";

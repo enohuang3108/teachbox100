@@ -159,7 +159,7 @@ test("跑不動 3D 時看靜態圖：開場有標題、各站的島都進得去�
   await expect(opening.getByRole("heading", { level: 1 })).toContainText("遊戲開始");
   for (const [name, href] of [
     ["玩城堡戰", "/quiz/cannon"],
-    ["玩鋪軌大作戰", "/rail-rush"],
+    ["玩全線通車", "/rail-rush"],
     ["玩教學大富翁", "/monopoly"],
     ["開始抽籤", "/draw"],
   ])

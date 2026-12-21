@@ -1,15 +1,13 @@
 "use client";
 
-import { DialogDescription } from "@/components/atoms/shadcn/dialog";
-import { Input } from "@/components/atoms/shadcn/input";
 import {
   RadioGroup,
   RadioGroupItem,
 } from "@/components/atoms/shadcn/radio-group";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
-import { HEART_OPTIONS, MONSTER_OPTIONS, minQuestions, playableOf, type Mode } from "@/lib/quest/game";
-import { DEFAULT_NAMES, useQuestStore } from "@/lib/quest/store";
+import { HEART_OPTIONS, MONSTER_OPTIONS, poolsOf } from "@/lib/quest/game";
+import { useQuestStore } from "@/lib/quest/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import {
@@ -24,7 +22,7 @@ import { useZhuyinPreferences } from "@/lib/zhuyin";
 import { Accessibility, Library, SlidersHorizontal } from "lucide-react";
 
 /** 要當場判對錯：只出選擇與是非 */
-const playableAll = (questions: Question[]) => playableOf(questions, "hard");
+const playableAll = (questions: Question[]) => questions.filter((question) => question.type !== "short");
 
 export function SetupPanel({
   startLabel,
@@ -40,25 +38,19 @@ export function SetupPanel({
   /** 遊戲中打開的，不給分享 */
   playing: boolean;
 }) {
-  const {
-    bankId, cap, mode, monsters, hearts, names,
-    selectBank, setCap, setMode, setMonsters, setHearts, setName,
-  } = useQuestStore();
+  const { bankId, cap, monsters, hearts, selectBank, setCap, setMonsters, setHearts } = useQuestStore();
   const zhuyin = useZhuyinPreferences((state) => state.units["/quiz/quest"] ?? false);
   const saved = useSelectedBank(bankId);
   const active = saved ? activeQuestions(saved) : DEFAULT_QUESTIONS;
-  const playable = playableOf(active, cap);
-  // 比賽每隊各拿一整份、合作兩隊分一份，所以都看整份夠不夠
-  const needed = minQuestions({ monsters, hearts });
-
+  const pools = poolsOf(active, cap);
+  const playable = pools.light.length + pools.heavy.length;
+  // 題目出完會重洗，所以只要有題就打得完
   const blocker =
-    playable.length < needed
-      ? playableAll(active).length < needed
-        ? `這份題庫只有 ${playableAll(active).length} 題選擇或是非題，${monsters} 隻怪物、${hearts} 顆心至少要 ${needed} 題`
-        : `這個難度上限只有 ${playable.length} 題，${monsters} 隻怪物、${hearts} 顆心至少要 ${needed} 題`
-      : !names[0].trim() || !names[1].trim()
-        ? "兩隊都要有名字"
-        : null;
+    playable === 0
+      ? playableAll(active).length === 0
+        ? "這份題庫沒有選擇或是非題"
+        : "這個難度上限沒有題目，請調高難度上限"
+      : null;
 
   const steps: SetupStep[] = [
     {
@@ -66,7 +58,7 @@ export function SetupPanel({
       label: "題庫",
       icon: Library,
       summary: `${saved ? saved.title : "內建題庫"} ${playableAll(active).length} 題`,
-      done: playable.length >= needed,
+      done: playable > 0,
       content: (
         <QuestionBankStep
           builtIn={DEFAULT_QUESTIONS}
@@ -74,7 +66,7 @@ export function SetupPanel({
           bankId={bankId}
           onSelect={selectBank}
           allowShort={false}
-          templateName="打怪闖關題庫範本.xlsx"
+          templateName="勇者大冒險題庫範本.xlsx"
         />
       ),
     },
@@ -82,52 +74,21 @@ export function SetupPanel({
       key: "rules",
       label: "遊戲設定",
       icon: SlidersHorizontal,
-      summary: `${mode === "coop" ? "合作" : "比賽"}・${monsters} 隻・${hearts} 顆心`,
+      summary: `${monsters} 關＋Boss・${hearts} 顆心`,
       content: (
         <section className="space-y-6">
-          <header>
-            <h3 className="text-h3 text-ink">怎麼打怪？</h3>
-            <DialogDescription className="mt-1">
-              答對扣怪物一滴血，答錯怪物反擊、扣一顆心並等三秒。怪物越後面越硬，最多三滴血。
-            </DialogDescription>
-          </header>
-
           <Field
-            label="模式"
-            value={mode}
-            onChange={(value) => setMode(value as Mode)}
-            options={[
-              { value: "versus", label: "比賽：各打各的，先打完的贏" },
-              { value: "coop", label: "合作：兩隊一起打同一排" },
-            ]}
-          />
-          <Field
-            label="怪物數"
+            label="關卡數"
             value={String(monsters)}
             onChange={(value) => setMonsters(Number(value))}
-            options={MONSTER_OPTIONS.map((n) => ({ value: String(n), label: `${n} 隻` }))}
+            options={MONSTER_OPTIONS.map((n) => ({ value: String(n), label: `${n} 關` }))}
           />
           <Field
-            label={mode === "coop" ? "心數（兩隊共用）" : "心數（每隊）"}
+            label="心數"
             value={String(hearts)}
             onChange={(value) => setHearts(Number(value))}
             options={HEART_OPTIONS.map((n) => ({ value: String(n), label: `${n} 顆` }))}
           />
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            {([0, 1] as const).map((index) => (
-              <label key={index} className="space-y-1.5">
-                <span className="text-sm font-semibold text-ink">{index === 0 ? "左邊（紅）" : "右邊（藍）"}</span>
-                <Input
-                  value={names[index]}
-                  maxLength={12}
-                  onChange={(event) => setName(index, event.target.value)}
-                  placeholder={DEFAULT_NAMES[index]}
-                />
-              </label>
-            ))}
-          </div>
-
           <Field
             label="難度上限"
             value={cap}
@@ -141,7 +102,6 @@ export function SetupPanel({
       ),
     },
     {
-      // 兩隊題目不同，不朗讀；輔助只剩 StepSetup 接在後面的注音開關
       key: "assist",
       label: "輔助",
       icon: Accessibility,
@@ -156,7 +116,7 @@ export function SetupPanel({
 
   return (
     <StepSetup
-      title="打怪闖關設定"
+      title="勇者大冒險設定"
       zhuyinStepKey="assist"
       zhuyinPosition="after"
       steps={steps}
@@ -172,10 +132,8 @@ export function SetupPanel({
           bank: saved ? activeQuestions(saved) : null,
           title: saved?.title,
           cap,
-          mode,
           monsters,
           hearts,
-          names,
         },
       }}
     />

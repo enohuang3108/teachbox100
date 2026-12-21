@@ -6,12 +6,15 @@ import { StageConfetti } from "@/components/organisms/StageConfetti";
 import { BRAND } from "@/lib/design-tokens";
 import { originOf, paperBurst, paperCannons } from "@/lib/helpers/confetti-effects";
 import { useSound } from "@/lib/hooks/useSound";
-import type { Result, Side } from "@/lib/quest/game";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 
 /** 紙膠帶貼上的那一刻；紙屑、音效都對著它 */
 const HIT_MS = 300;
+
+type Side = "red" | "blue";
+/** 分隊對戰是獲勝隊或平手；全班一起或一個人闖關是過關或失敗 */
+export type Result = Side | "draw" | "win" | "lose";
 
 const TEAM_BG: Record<Side, string> = { red: "bg-brand-red", blue: "bg-brand-blue" };
 const TEAM_EDGE: Record<Side, "left" | "right"> = { red: "left", blue: "right" };
@@ -27,12 +30,15 @@ export function QuestResult({
   nameOf,
   sound,
   onRestart,
+  restartLabel = "再玩一次",
   onSettings,
 }: {
   result: Result;
   nameOf: (side: Side) => string;
   sound: boolean;
   onRestart: () => void;
+  /** 打怪闖關輸了是從這一關再挑戰，不是整局重來 */
+  restartLabel?: string;
   onSettings: () => void;
 }) {
   const tape = useRef<HTMLParagraphElement>(null);
@@ -99,7 +105,7 @@ export function QuestResult({
           )}
           <div className="victory-late mt-[2cqw] flex gap-[1cqw]">
             <Button size="lg" className={REPLAY_BTN} onClick={onRestart}>
-              再玩一次
+              {restartLabel}
             </Button>
             <Button size="lg" variant="outline" className={REPLAY_BTN} onClick={onSettings}>
               設定

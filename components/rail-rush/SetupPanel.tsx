@@ -45,7 +45,7 @@ export function SetupPanel({
 
   return (
     <StepSetup
-      title="鋪軌大作戰設定"
+      title="全線通車設定"
       zhuyinStepKey="assist"
       zhuyinPosition="after"
       blocker={
@@ -78,7 +78,7 @@ export function SetupPanel({
               bankId={bankId}
               onSelect={selectBank}
               allowShort={false}
-              templateName="鋪軌大作戰題庫範本.xlsx"
+              templateName="全線通車題庫範本.xlsx"
               ordered={ordered}
               onOrderedChange={setOrdered}
             />

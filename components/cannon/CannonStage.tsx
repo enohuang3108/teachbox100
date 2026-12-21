@@ -10,7 +10,7 @@ import {
   TeamQuestionCard,
   TeamReady,
 } from "@/components/organisms/TeamQuestionCard";
-import { QuestResult } from "@/components/quest/QuestResult";
+import { QuestResult } from "@/components/organisms/QuestResult";
 import { heartsOf, optionsOf, STRONG_STREAK, type Power, type Shot, type Side } from "@/lib/cannon/game";
 import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
 import { cn } from "@/lib/utils";

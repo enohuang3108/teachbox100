@@ -16,7 +16,7 @@
 ## Driving conventions
 
 - 把手的順序：role＋accessible name（`getByRole("button", { name: "開始使用" })`）→ `aria-*` 值 → `data-*` → `id`。不用座標，也不用 nth 順序
-- 單元有兩種走法：介紹頁「開始使用」或「開始練習」→ 設定對話框逐站「下一步」→「開始」；城堡戰、鋪軌大作戰、大富翁與抽籤五種，進頁面就是設定卡，步驟是上方分頁
+- 單元有兩種走法：介紹頁「開始使用」或「開始練習」→ 設定對話框逐站「下一步」→「開始」；城堡戰、全線通車、大富翁與抽籤五種，進頁面就是設定卡，步驟是上方分頁
 - 新增 journey 時寫成 `e2e/<flow>.spec.ts`，在 `pairs` 加一行 `<sub> <spec>|<標題 regex>`，再在功能檔補一行；`.factory/verify doctor` 會檢查三邊對得上，改了測試標題也會在這裡紅
 - 指令照抄，引號與參數都不改；`BRIGADE_PROJECT=mobile` 改跑 Pixel 5；`BRIGADE_TIMEOUT_MS`（預設 60000）調整單一案例的時間上限，`test.slow()` 的案例是 3 倍
 
@@ -42,8 +42,8 @@
 - [九九乘法](./multiplication.md)：開始、作答紀錄、全對結算
 - [出題遊戲與題庫](./quiz.md)：領地戰出題、七個遊戲共用題庫、分享連結預覽
 - [城堡戰](./cannon.md)：答對扣對方耐久、比賽中改設定
-- [打怪闖關](./quest.md)：比賽、合作
-- [鋪軌大作戰](./rail-rush.md)：困難模式一局、遊戲中改設定
+- [勇者大冒險](./quest.md)：闖關、山岳巨人
+- [全線通車](./rail-rush.md)：困難模式一局、遊戲中改設定
 - [教學大富翁](./monopoly.md)：3D 島與平面棋盤、遊戲中改設定
 - [圈叉搶答](./morris.md)：鎖場下棋、連線獲勝
 - [終極密碼](./ultimate-password.md)：縮小範圍、重新整理接著玩
