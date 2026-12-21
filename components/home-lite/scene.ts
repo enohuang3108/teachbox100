@@ -5,12 +5,14 @@ import { identity, type V3 } from "@/lib/gl/math";
 import type { Draw, Geo, Mat, Renderer } from "@/lib/gl/renderer";
 import { Node } from "@/lib/gl/node";
 import { createFolk, type FolkFile } from "./folk";
+import type { ToysFile } from "./toys";
 
 /** 場景檔裡的形狀：meshopt 壓過的索引、位置（u16 x4）、法線（i8 x4，平面著色的沒有） */
 interface FileGeo extends Geo {
-  /** 四段壓過的長度：索引、位置、法線、頂點色 */
-  mo: [number, number, number, number];
+  /** 五段壓過的長度：索引、位置、法線、頂點色、貼圖座標 */
+  mo: [number, number, number, number, number?];
   col?: number;
+  uv?: number;
 }
 interface FileDraw {
   t: "d";
@@ -21,6 +23,7 @@ interface FileDraw {
   count?: number;
   inst?: number;
   colors?: number | null;
+  order?: number;
   /** 這一份在本體裡的結尾：收到這裡就能畫 */
   end: number;
 }
@@ -31,7 +34,7 @@ export interface FileTree {
   r: V3;
   s: V3;
   v: boolean;
-  mesh?: { geo: FileGeo; m: number; cast: boolean; receive: boolean; count?: number; inst?: number; colors?: number | null };
+  mesh?: { geo: FileGeo; m: number; cast: boolean; receive: boolean; count?: number; inst?: number; colors?: number | null; order?: number };
   children: FileTree[];
 }
 interface FileNode {
@@ -66,6 +69,12 @@ export interface HomeFile {
   consts?: { RAIL_TOP: number; TRAIN: number; GAP: number; CELL: number; from: number };
   /** 人、羊、鴨子（folk.ts） */
   folk?: FolkFile;
+  /** 貼圖（webp，本體裡的位置）：材質的 map 是第幾張 */
+  textures?: { at: number; length: number; flipY: boolean }[];
+  /** 大富翁站與扭蛋站（toys.ts） */
+  toys?: ToysFile;
+  /** Lambert 用的光 */
+  lights?: { sky: V3; ground: V3; hemi: number; sun: number };
   /** 鐵軌曲線取樣（land 的座標）：每 step 一筆 x、y、z、turn、pitch */
   line?: { step: number; n: number; at: number; end: number };
 }
@@ -90,6 +99,7 @@ export async function streamScene(
   const bytes = new Uint8Array(size);
   const reader = body.pipeThrough(new DecompressionStream("gzip") as unknown as ReadableWritablePair<Uint8Array, Uint8Array>).getReader();
   let filled = 0, file: HomeFile | null = null, bodyAt = 0, next = 0, lineDone = false, folkDone = false;
+  const waiting: Record<number, { map?: TexImageSource }[]> = {}, started = new Set<number>(), decodes: Promise<void>[] = [];
   for (;;) {
     const { done, value } = await reader.read();
     if (value) {
@@ -104,6 +114,8 @@ export async function streamScene(
       if (filled >= 8 + length) {
         file = JSON.parse(new TextDecoder().decode(bytes.subarray(8, 8 + length))) as HomeFile;
         bodyAt = 8 + length + ((4 - (length % 4)) % 4);
+        // 材質的貼圖先拿掉（畫成純色），那張圖收到、解好了再掛上；紙籤（-1）由主執行緒寫好字再給
+        for (const m of file.mats) if ("map" in m && typeof m.map === "number") { const i = m.map as number; delete m.map; if (i >= 0) (waiting[i] ??= []).push(m); }
         onHeader(file);
       }
     }
@@ -116,6 +128,12 @@ export async function streamScene(
       lineDone = true;
       onLine?.(new Float32Array(bytes.buffer.slice(bodyAt + file.line.at, bodyAt + file.line.at + file.line.n * 5 * 4)));
     }
+    file?.textures?.forEach((t, i) => {
+      if (started.has(i) || bodyAt + t.at + t.length > filled) return;
+      started.add(i);
+      const blob = new Blob([bytes.slice(bodyAt + t.at, bodyAt + t.at + t.length)], { type: "image/webp" });
+      decodes.push(createImageBitmap(blob, { imageOrientation: t.flipY ? "flipY" : "none" }).then((image) => { for (const m of waiting[i] ?? []) m.map = image; }));
+    });
     if (file?.folk && !folkDone && next === file.items.length && bodyAt + file.folk.end <= filled) {
       folkDone = true;
       const f32 = (at: number, n: number) => new Float32Array(bytes.buffer.slice(bodyAt + at, bodyAt + at + n * 4));
@@ -124,6 +142,7 @@ export async function streamScene(
     if (done) break;
   }
   if (!file || next < file.items.length) throw new Error("場景檔不完整");
+  await Promise.all(decodes);
 }
 
 /** 形狀的包圍球（形狀自己的座標）：由量化用的外框算 */
@@ -153,7 +172,7 @@ function build(file: HomeFile, item: FileDraw | FileNode, bytes: Uint8Array, bod
       kind: "draw",
       draw: {
         geo: decodeGeo(item.geo, bytes, bodyAt), mat: file.mats[item.m], model: identity(), cast: item.cast, receive: item.receive,
-        bounds: matrices ? sphereOfInstances(item.geo, matrices, item.count!) : sphereOf(item.geo),
+        bounds: matrices ? sphereOfInstances(item.geo, matrices, item.count!) : sphereOf(item.geo), order: item.order,
         ...(matrices ? { instances: { count: item.count!, matrices, colors: item.colors != null ? f32(item.colors, item.count! * 3) : null } } : {}),
       },
     };
@@ -166,7 +185,7 @@ function build(file: HomeFile, item: FileDraw | FileNode, bytes: Uint8Array, bod
     if (t.mesh) {
       const m = t.mesh, matrices = m.count ? f32(m.inst!, m.count * 16) : null, d: Draw = {
         geo: decodeGeo(m.geo, bytes, bodyAt), mat: file.mats[m.m], model: n.matrixWorld, cast: m.cast, receive: m.receive,
-        bounds: matrices ? sphereOfInstances(m.geo, matrices, m.count!) : sphereOf(m.geo),
+        bounds: matrices ? sphereOfInstances(m.geo, matrices, m.count!) : sphereOf(m.geo), order: m.order,
         ...(matrices ? { instances: { count: m.count!, matrices, colors: m.colors != null ? f32(m.colors, m.count! * 3) : null } } : {}),
       };
       n.draws.push(d); draws.push(d);
@@ -197,6 +216,11 @@ function decodeGeo(g: FileGeo, bytes: Uint8Array, bodyAt: number): Geo {
     col = new Uint8Array(g.v * 4);
     MeshoptDecoder.decodeVertexBuffer(col, g.v, 4, part(g.col!, g.mo[3]));
   }
-  return { v: g.v, i: g.i, min: g.min, max: g.max, big: g.big, flat: g.flat, colored: g.colored, pos: 0, nor: 0, idx: 0, arrays: { pos, nor, idx, col } };
+  let uv: Float32Array | null = null;
+  if (g.uv !== undefined && g.mo[4]) {
+    uv = new Float32Array(g.v * 2);
+    MeshoptDecoder.decodeVertexBuffer(new Uint8Array(uv.buffer), g.v, 8, part(g.uv, g.mo[4]));
+  }
+  return { v: g.v, i: g.i, min: g.min, max: g.max, big: g.big, flat: g.flat, colored: g.colored, pos: 0, nor: 0, idx: 0, arrays: { pos, nor, idx, col, uv } };
 }
 

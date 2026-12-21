@@ -4,6 +4,7 @@
 // 城堡戰模擬內部另有 obj.ts 的 Obj（四元數、整棵重算），不要混用：Node 給照抄 three.js 動畫的物件。
 import type { Draw } from "./renderer";
 import type { M4, V3 } from "./math";
+import type { Quat } from "./quat";
 
 type Listener = () => void;
 
@@ -34,6 +35,8 @@ export class Node {
   readonly rotation = new Euler();
   readonly scale = new Vec3(1, 1, 1);
   private _visible = true;
+  /** 有設就用四元數轉（骰子翻滾），不看 rotation */
+  private _quaternion: Quat | null = null;
   parent: Node | null = null;
   readonly children: Node[] = [];
   /** 掛在這個節點上的繪製（形狀在節點自己的座標裡） */
@@ -51,6 +54,9 @@ export class Node {
     const mark = () => { this.local = true; this.world = true; };
     this.position.onChange = mark; this.rotation.onChange = mark; this.scale.onChange = mark;
   }
+  get quaternion() { return this._quaternion; }
+  /** three.js 的 quaternion.copy(q)：之後這個節點照四元數轉；null 換回 rotation */
+  setQuaternion(q: Quat | null) { this._quaternion = q ? [...q] : null; this.local = true; this.world = true; }
   get visible() { return this._visible; }
   set visible(v: boolean) { if (v !== this._visible) { this._visible = v; this.world = true; } }
 
@@ -72,7 +78,18 @@ export class Node {
 
   /** 照 TRS 組區域矩陣（three.js 的 Matrix4.compose，旋轉是 XYZ 順序的 Euler） */
   private compose() {
-    const [x, y, z] = this.rotation.toArray(), [sx, sy, sz] = this.scale.toArray();
+    const [sx, sy, sz] = this.scale.toArray();
+    if (this._quaternion) {
+      // three.js 的 Matrix4.compose
+      const [x, y, z, w] = this._quaternion, m = this.matrix, x2 = x + x, y2 = y + y, z2 = z + z;
+      const xx = x * x2, xy = x * y2, xz = x * z2, yy = y * y2, yz = y * z2, zz = z * z2, wx = w * x2, wy = w * y2, wz = w * z2;
+      m[0] = (1 - (yy + zz)) * sx; m[1] = (xy + wz) * sx; m[2] = (xz - wy) * sx; m[3] = 0;
+      m[4] = (xy - wz) * sy; m[5] = (1 - (xx + zz)) * sy; m[6] = (yz + wx) * sy; m[7] = 0;
+      m[8] = (xz + wy) * sz; m[9] = (yz - wx) * sz; m[10] = (1 - (xx + yy)) * sz; m[11] = 0;
+      m[12] = this.position.x; m[13] = this.position.y; m[14] = this.position.z; m[15] = 1;
+      return;
+    }
+    const [x, y, z] = this.rotation.toArray();
     const a = Math.cos(x), b = Math.sin(x), c = Math.cos(y), d = Math.sin(y), e = Math.cos(z), f = Math.sin(z);
     const ae = a * e, af = a * f, be = b * e, bf = b * f, m = this.matrix;
     m[0] = c * e * sx; m[4] = -c * f * sy; m[8] = d * sz;

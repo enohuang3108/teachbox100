@@ -11,6 +11,7 @@ import { createRig } from "@/components/cannon-lite/rig";
 import { parseScene } from "@/components/cannon-lite/scene";
 import type { Geo, Mat } from "@/lib/gl/renderer";
 import type { createFolk } from "./folk";
+import { createToys } from "./toys";
 import { streamScene, type Built, type HomeFile, type Pose } from "./scene";
 
 type Init = BaseInit & {
@@ -39,6 +40,9 @@ const roots: { node: Node; parent: Float32Array }[] = [];
 const cars: Node[] = [], laid: { node: Node; rest: number }[] = [], blocks: { node: Node; i: number; s: V3; k: number; gone: boolean }[] = [];
 let flag: Node | null = null;
 const glints: { node: Node; offset: number; fall: number }[] = [], sways: { node: Node; i: number; top: boolean }[] = [];
+/** 大富翁站與扭蛋站的玩具（toys.ts）：第二個檔收齊才建 */
+const toyNodes: Parameters<typeof createToys>[2] = [];
+let toys: ReturnType<typeof createToys> | null = null;
 let firstTotal = 0, firstSeen = 0, restStarted = false;
 let rest: Init["rest"] | null = null;
 
@@ -74,15 +78,17 @@ function follow(head: number, open: Pose, aspect: number): Pose {
 /** 捲到 y 時：開場→四站的進度、火車車頭的里程、鏡頭 */
 function timeline(y: number, H: number, aspect: number) {
   const T = file!.track!, open = openPose(aspect);
-  if (!layout) return { head: T.MILES.open, pose: open };
+  if (!layout) return { head: T.MILES.open, pose: open, p: [0, 0, 0, 0] };
   const s = y / H, start = layout.stopTops.map((t) => t / H - 0.5), end = start.map((a, i) => a + layout!.stopSpans[i] / H - 0.5);
+  // 每一站捲進來的進度（玩具一格格翻開、扭蛋一顆顆掉進罩子）；減少動態時直接是 1
+  const p = reduced ? start.map(() => 1) : start.map((a, i) => clamp((s - a) / (end[i] - a)));
   if (reduced) {
     // 減少動態：不跟拍，直接換到那一站停好的畫面
     const at = s < start[0] * 0.5 ? -1 : Math.max(0, start.findLastIndex((a) => s >= a - 0.25)), head = at < 0 ? T.MILES.open : T.MILES.stops[at][1];
-    return { head, pose: at < 0 ? open : follow(head, open, aspect) };
+    return { head, pose: at < 0 ? open : follow(head, open, aspect), p };
   }
   const head = along([0, ...start.flatMap((a, k) => [a, end[k]])], [T.MILES.open, ...T.MILES.stops.flat()], s);
-  return { head, pose: blend(open, follow(head, open, aspect), clamp((head - T.MILES.open) / (T.slopes[0][1] - T.MILES.open))) };
+  return { head, pose: blend(open, follow(head, open, aspect), clamp((head - T.MILES.open) / (T.slopes[0][1] - T.MILES.open))), p };
 }
 // 影子範圍跟著鏡頭的焦點，位置對齊陰影圖的格子（scene.js 的 light）
 const SUN: V3 = (() => { const l = Math.hypot(-22, 40, 20); return [-22 / l, 40 / l, 20 / l]; })();
@@ -225,6 +231,7 @@ function take(item: Built) {
     else if (item.role === "flag") { flag = item.node; for (const d of item.draws) d.cast = false; } // 一直在擺：不投影子，陰影圖才不用每格重畫
     else if (item.role === "glint") glints.push({ node: item.node, offset: item.extra!.offset as number, fall: item.extra!.fall as number });
     else if (item.role === "sway") sways.push({ node: item.node, i: item.i, top: !!item.extra?.top });
+    else toyNodes.push({ role: item.role, i: item.i, extra: item.extra, node: item.node, draws: item.draws });
     item.node.updateWorld(item.parent);
   }
   shadowMoved = true;
@@ -259,13 +266,17 @@ async function loadRest() {
   if (restStarted || !rest) return;
   restStarted = true;
   const res = await fetch(rest.url);
-  await streamScene(res.body!, rest.size, { onHeader() {}, onItem: take });
+  let restFile: HomeFile | null = null;
+  await streamScene(res.body!, rest.size, { onHeader(f) { restFile = f; }, onItem: take });
+  const R = restFile as HomeFile | null;
+  if (R?.toys) toys = createToys(R.toys, R.mats, toyNodes, (text, max) => shell.ctx.postMessage({ type: "write", text, max }));
   shell.mark("rest");
   shell.ctx.postMessage({ type: "rest", marks: shell.marks });
 }
 
 function setup() {
   renderer!.setLook({ sideRight: file!.sideRight!, shadowColor: file!.shadowColor! });
+  if (file!.lights) renderer!.setLights(file!.lights);
   place();
 }
 
@@ -278,7 +289,7 @@ function frame(now: number, r: Renderer) {
   y += (scrollTarget - y) * (reduced ? 1 : 1 - Math.exp(-dt * 11));
   if (Math.abs(scrollTarget - y) < 0.05) y = scrollTarget;
   const { width: W, height: H, canvasHeight: CH } = view, aspect = W / H;
-  const { head, pose: P } = timeline(y, H, aspect);
+  const { head, pose: P, p } = timeline(y, H, aspect);
   animate(now / 1000, dt, head);
   castles(dt, head);
   // 人與羊一直在動：照 folk.js 每格寫回，陰影跟著重畫（three.js 版的陰影本來就每格重畫）
@@ -296,6 +307,8 @@ function frame(now: number, r: Renderer) {
     if (R.shake > 0.003) for (let a = 0; a < 3; a++) eye[a] += (Math.random() - 0.5) * R.shake * 0.9;
     R.shake *= Math.exp(-dt * 6);
   }
+  // 大富翁站、扭蛋站：捲進來的進度與鏡頭位置（棋子、紙籤轉向鏡頭）
+  if (toys) { toys.tick(now / 1000, dt, p[2], p[3], eye); if (toys.busy()) shadowMoved = true; }
   const { fov, near, far } = file.camera!;
   r.setCamera(lookAt(identity(), eye, P.f), perspective(identity(), { fov, aspect, near, far, view: { fullWidth: W, fullHeight: H, offsetX: P.ox * W, offsetY: P.oy * H + over, width: W, height: CH } }));
   sunAt(P.f, 64);
@@ -322,6 +335,8 @@ const shell = runWorker<Init>({
     else if (data.type === "layout") layout = data as unknown as Layout;
     else if (data.type === "scroll") scrollTarget = data.y as number;
     // 四站的動作按鈕（data-play）：城堡戰放隕石、全線通車鳴笛（大富翁、抽籤之後補）
-    else if (data.type === "play") { if (data.i === 0) meteor(); else if (data.i === 1) { toot = 1; folk?.cheer(); } }
+    else if (data.type === "play") { if (data.i === 0) meteor(); else if (data.i === 1) { toot = 1; folk?.cheer(); } else if (data.i === 2) toys?.rollDice(); else if (data.i === 3) toys?.drawCapsule(); }
+    // 紙籤：主執行緒寫好字的圖
+    else if (data.type === "paper") toys?.setPaper(data.image as ImageBitmap);
   },
 });

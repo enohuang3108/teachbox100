@@ -182,6 +182,8 @@ export async function monopolyIsland(K, g, rest) {
   K.bake(g, [B, D, ...tiles.map((x) => x.o), ...tokens.map((x) => x.o)]); for (const o of [B, D, ...tokens.map((x) => x.o)]) K.bake(o, []);
   let roll = null, walk = null, turnIdx = 0;
   return {
+    // 匯出給自己的引擎用（scripts/launcher/export-home.mjs）
+    parts: { tiles, tokens, B, D, cells, REST, faces, y0 },
     play: () => { if (roll || walk) return; const num = 1 + Math.floor(Math.random() * 6); roll = { t: 0, num, q0: D.quaternion.clone(), q1: new THREE.Quaternion().setFromAxisAngle(v(0, 1, 0), Math.random() * 6).multiply(up(num)), ax: v(1, .3, -.8).normalize() }; },
     tick: (t, dt, p, cam) => {
       if (roll) {
@@ -258,7 +260,9 @@ export function gachaMachine(K, g, x, z) {
   const hide = () => { one.visible = paper.visible = false; crank.rotation.z = 0; };
   // 玻璃反光永遠在鏡頭的左上方
   const shineAt = (cam) => { g.worldToLocal(tmp.copy(cam)); shineG.rotation.y = Math.atan2(tmp.x - x, tmp.z - z) - .75; shineG.rotation.x = -.15; };
-  return { root: Mx, moving: [crank, one, paper, shineG], crank, CY, GR, r, cols, capsules, write, pose, hide, shineAt, wobble: (a) => { one.rotation.z = a; }, setLid: (i) => { lidM.material = lidMats[i]; lidInM.material = lidIn[i]; lidLipM.material = lidLip[i]; } };
+  return { root: Mx, moving: [crank, one, paper, shineG], crank, CY, GR, r, cols, capsules, write, pose, hide, shineAt, wobble: (a) => { one.rotation.z = a; }, setLid: (i) => { lidM.material = lidMats[i]; lidInM.material = lidIn[i]; lidLipM.material = lidLip[i]; },
+    // 匯出給自己的引擎用：掉出來那顆的零件與五種蓋子顏色、紙籤、反光
+    one, lid, paper, shineG, lidM, lidInM, lidLipM, lidMats, lidIn, lidLip, END, PW: 6.4, PH: 4, x, z };
 }
 
 // 轉盤的架子：盤面（半徑 2.7、厚 0.36，面向 +z）由呼叫端放進 wheel
@@ -292,6 +296,8 @@ export function gachaIsland(K, g) {
   K.bake(g, [...M.moving, wheel]); K.bake(wheel, []);
   let draw = null, spin = 0, ci = 0, shake = 0; const mm = new THREE.Matrix4(), one3 = v(1, 1, 1), dq = new THREE.Quaternion(), tmp = v(0, 0, 0);
   return {
+    // 匯出給自己的引擎用（scripts/launcher/export-home.mjs）
+    parts: { M, IT, IB, caps, wheel },
     play: () => { if (draw) return; draw = { t: 0 }; const n = 1 + Math.floor(Math.random() * 30); M.write(`${n} 號`, { max: n > 9 ? 150 : 180 }); M.setLid(ci++ % 5); spin = 13; },
     tick: (t, dt, p, cam) => {
       const down = v(0, 0, 0);

@@ -417,7 +417,7 @@ async function build({ root, theme: themeKey, intro, hold = false, busy = () => 
     if (busy()) { spent = WARM_UP; counted = 0; } else watchSpeed(ms);
   }
   // 開發模式掛出來給 scripts/launcher/export-home.mjs 匯出成自己的引擎讀的檔
-  if (process.env.NODE_ENV !== "production") window.__home = { scene, cam, renderer, sun, world, desk, field, K, groups, runner, people, props: () => props, layout: () => ({ W, H, CH, open, stopTops, stopSpans, catalogTop }), aim, draw, timeline: (yy) => timeline(yy), track: { MILES, holdAt, HX, HY, HZ, HW, VIEW, VOLLEY, slopes: SL, length: world.line.length } };
+  if (process.env.NODE_ENV !== "production") window.__home = { scene, cam, renderer, sun, world, desk, field, K, groups, runner, people, props: () => props, units, layout: () => ({ W, H, CH, open, stopTops, stopSpans, catalogTop }), aim, draw, timeline: (yy) => timeline(yy), track: { MILES, holdAt, HX, HY, HZ, HW, VIEW, VOLLEY, slopes: SL, length: world.line.length } };
   layout(); renderer.compile(scene, cam); // 材質在 warmUp 編過了，這裡只是把它們掛上
   mark("compiled");
   y = window.scrollY; last = performance.now();

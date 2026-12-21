@@ -25,23 +25,25 @@ const push = (typed) => {
 
 // 頂點合併：同一個位置、同一個法線只存一次，改成用索引
 // flat：每個三角形的三個法線都等於面的法線（平面著色）。這種不存法線、只照位置合併，toon 在 fragment 自己算
-function weld(pos, nor, idx, flat = false, col = null) {
-  const map = new Map(), P = [], N = [], I = [], C = col ? [] : null;
+function weld(pos, nor, idx, flat = false, col = null, uv = null) {
+  const map = new Map(), P = [], N = [], I = [], C = col ? [] : null, U = uv ? [] : null;
   const count = idx ? idx.length : pos.length / 3;
   for (let k = 0; k < count; k++) {
     const v = idx ? idx[k] : k;
     const at = [0, 1, 2].map((a) => Math.round(pos[v * 3 + a] * 1e4));
     let key = (flat ? at : at.concat([0, 1, 2].map((a) => Math.round(nor[v * 3 + a] * 1e3)))).join();
     if (col) key += "|" + [0, 1, 2].map((a) => Math.round(col[v * 3 + a] * 255)).join();
+    if (uv) key += "|" + [0, 1].map((a) => Math.round(uv[v * 2 + a] * 4096)).join();
     let n = map.get(key);
     if (n === undefined) {
       n = P.length / 3; map.set(key, n);
       P.push(pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]); N.push(nor[v * 3], nor[v * 3 + 1], nor[v * 3 + 2]);
       if (C) C.push(col[v * 3], col[v * 3 + 1], col[v * 3 + 2]);
+      if (U) U.push(uv[v * 2], uv[v * 2 + 1]);
     }
     I.push(n);
   }
-  return { pos: P, nor: N, idx: I, col: C };
+  return { pos: P, nor: N, idx: I, col: C, uv: U };
 }
 // 位置照這個形狀的外框量化成 16 位元（xyz，不留空位）；法線用八面體編碼成兩個 8 位元。
 // 頂點照第一次被三角形用到的順序重排，索引存「跟前一個差多少」：gzip 從 57 KB 壓到 13 KB，worker 累加就還原
@@ -60,7 +62,7 @@ function isFlat(pos, nor, idx) {
   return true;
 }
 
-function encode({ pos, nor, idx, col = null }, flat = false) {
+function encode({ pos, nor, idx, col = null, uv = null }, flat = false) {
   const remap = new Int32Array(pos.length / 3).fill(-1), tri = new Int32Array(idx.length);
   let v = 0;
   for (let k = 0; k < idx.length; k++) { if (remap[idx[k]] < 0) remap[idx[k]] = v++; tri[k] = remap[idx[k]]; }
@@ -97,7 +99,14 @@ function encode({ pos, nor, idx, col = null }, flat = false) {
       for (let j = 0; j < v; j++) { const t = remap2[j]; if (t === 0xffffffff) continue; for (let a = 0; a < 3; a++) c4[t * 4 + a] = Math.round(Math.pow(Math.max(0, Math.min(1, col[order[j] * 3 + a])), 1 / 2.2) * 255); }
       cb = MeshoptEncoder.encodeVertexBuffer(c4, unique, 4);
     }
-    return { v: unique, i: tri.length, min, max, big: unique > 65535, mo: [ib.length, vb.length, nb?.length ?? 0, cb?.length ?? 0], pos: push(vb), nor: nb ? push(nb) : -1, idx: push(ib), ...(cb ? { colored: true, col: push(cb) } : {}), ...(flat ? { flat: true } : {}) };
+    // 貼圖座標：float32 x2
+    let ub = null;
+    if (uv) {
+      const u2 = new Float32Array(unique * 2);
+      for (let j = 0; j < v; j++) { const t = remap2[j]; if (t === 0xffffffff) continue; u2[t * 2] = uv[order[j] * 2]; u2[t * 2 + 1] = uv[order[j] * 2 + 1]; }
+      ub = MeshoptEncoder.encodeVertexBuffer(new Uint8Array(u2.buffer), unique, 8);
+    }
+    return { v: unique, i: tri.length, min, max, big: unique > 65535, mo: [ib.length, vb.length, nb?.length ?? 0, cb?.length ?? 0, ub?.length ?? 0], pos: push(vb), nor: nb ? push(nb) : -1, idx: push(ib), ...(cb ? { colored: true, col: push(cb) } : {}), ...(ub ? { uv: push(ub) } : {}), ...(flat ? { flat: true } : {}) };
   }
   const delta = new Int32Array(tri.length);
   for (let k = 0, prev = 0; k < tri.length; k++) { delta[k] = tri[k] - prev; prev = tri[k]; }
@@ -118,7 +127,7 @@ const flatOf = new WeakMap();
 /** 這個形狀要不要用平面著色存（createPacker 開了 flat 才會是） */
 const flatGeo = (geo) => { if (!detectFlat) return false; if (!flatOf.has(geo)) flatOf.set(geo, isFlat(geo.pos, geo.nor, geo.idx)); return flatOf.get(geo); };
 /** 一個形狀照原樣編碼（重複擺放、單獨的節點用） */
-const encodeGeo = (geo) => { const flat = flatGeo(geo); return encode(weld(geo.pos, geo.nor, geo.idx, flat, geo.col ?? null), flat); };
+const encodeGeo = (geo) => { const flat = flatGeo(geo); return encode(weld(geo.pos, geo.nor, geo.idx, flat, geo.col ?? null, geo.uv ?? null), flat); };
 /** 合併好的一批編碼（有一份帶頂點色，整批就都帶，沒有的補白） */
 const encodeBatch = (b) => encode(weld(b.pos, b.nor, b.idx, b.flat, b.colored ? b.col : null), b.flat);
 /** group：同一種材質再照位置分區合併（鏡頭看不到的那一區整批不畫） */

@@ -49,6 +49,12 @@ export function connectStage(root: HTMLElement, state: EngineState) {
     });
     addEventListener("scroll", () => state.worker.postMessage({ type: "scroll", y: scrollY }), on);
     addEventListener("resize", measure, on);
+    // 扭蛋的紙籤：worker 抽好號碼，字在這裡寫（主執行緒才有首頁的字型），寫好傳回去
+    state.worker.addEventListener("message", (e) => {
+      if (e.data.type !== "write") return;
+      const image = paperImage(e.data.text, e.data.max);
+      void createImageBitmap(image, { imageOrientation: "flipY" }).then((bitmap) => state.worker.postMessage({ type: "paper", image: bitmap }, [bitmap]));
+    }, { signal: abort.signal });
     // 四站的動作按鈕（放隕石、鳴笛…）：3D 在 worker 裡，轉告過去
     root.addEventListener("click", (e) => {
       const act = (e.target as Element).closest<HTMLElement>("[data-play]");
@@ -69,4 +75,25 @@ export function connectStage(root: HTMLElement, state: EngineState) {
     cancelAnimationFrame(raf);
     for (const el of [hero, ...texts]) for (const name of ["opacity", "visibility", "transform", "pointer-events"]) el.style.removeProperty(name);
   };
+}
+
+const FONT = '"TeachBox Home","Chiron GoRound TC Variable",sans-serif';
+/** 扭蛋紙籤（components/home/islands/models.js 的 write）：字多就折成兩三行，挑字最大的排法 */
+function paperImage(txt: string, max = 180) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024; canvas.height = 640;
+  const c = canvas.getContext("2d")!, ch = [...txt];
+  c.scale(2, 2);
+  c.fillStyle = "#fffdf4"; c.fillRect(0, 0, 512, 320);
+  c.strokeStyle = "#cb2108"; c.lineWidth = 10; c.strokeRect(22, 22, 468, 276);
+  c.fillStyle = "#020d15"; c.textAlign = "center"; c.textBaseline = "middle";
+  c.font = `900 100px ${FONT}`;
+  const fits = [1, 2, 3].map((n) => {
+    const per = Math.ceil(ch.length / n), rows = Array.from({ length: Math.ceil(ch.length / per) }, (_, i) => ch.slice(i * per, (i + 1) * per).join(""));
+    return { rows, size: Math.min(max, 240 / rows.length / 1.1, 43000 / Math.max(...rows.map((r) => c.measureText(r).width), 1)) };
+  });
+  const { rows, size } = fits.reduce((a, b) => (b.size > a.size * 1.05 ? b : a));
+  c.font = `900 ${size}px ${FONT}`;
+  rows.forEach((r, i) => c.fillText(r, 256, 168 + (i - (rows.length - 1) / 2) * size * 1.1));
+  return canvas;
 }

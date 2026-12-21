@@ -1,7 +1,7 @@
 // 自己的 WebGL2 渲染器：只做城堡戰用得到的——三色平塗、單一方向光陰影、重複擺放、純色材質。
 // 跑在 worker 的 OffscreenCanvas 上。場景檔的格式見 scripts/launcher/export-cannon.mjs。
 import { identity, invert, lookAt, multiply, ortho, type M4, type V3 } from "./math";
-import { BASIC_FS, BASIC_VS, BASIC_VS_UV, DEPTH_FS, DEPTH_VS, TOON_FS, TOON_VS } from "./shaders";
+import { BASIC_FS, BASIC_VS, BASIC_VS_UV, DEPTH_FS, DEPTH_VS, LAMBERT_FS, LAMBERT_VS, RIM_FS, RIM_VS, TOON_FS, TOON_VS } from "./shaders";
 
 /** 位置 u16 xyz（照外框還原）、法線八面體 i8 x2、索引存差值（wide 時是 i32，不然 i16） */
 export interface Geo {
@@ -12,11 +12,17 @@ export interface Geo {
   colored?: boolean;
   col?: number;
   /** 執行時才做的形狀（魔法陣的平面）：直接帶陣列，不從場景檔讀 */
-  arrays?: { pos: Uint16Array; nor: Int8Array | null; idx: Uint16Array | Uint32Array; col?: Uint8Array | null };
+  arrays?: { pos: Uint16Array; nor: Int8Array | null; idx: Uint16Array | Uint32Array; col?: Uint8Array | null; uv?: Float32Array | null };
+  /** 執行時會變形的（紙籤攤開）：改了陣列就加一，下一格重新上傳 */
+  version?: number;
 }
 export interface ToonMat { k: "toon"; top: V3; left: V3; right: V3; brick: number; ao: number; aoBase: number; crack: number; shade: number; tint: number; pane: V3; hole: V3; depth: number; checker?: [number, number, number, number] }
 export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource }
-export type Mat = ToonMat | BasicMat;
+/** three.js 的 MeshLambertMaterial：半球光＋太陽＋陰影，可以有貼圖（形狀要帶 uv） */
+export interface LambertMat { k: "lambert"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource }
+/** 玻璃罩的邊緣光（自訂 shader，見 shaders.ts 的 RIM） */
+export interface RimMat { k: "rim"; transparent: true }
+export type Mat = ToonMat | BasicMat | LambertMat | RimMat;
 
 export interface Draw {
   geo: Geo;
@@ -31,6 +37,8 @@ export interface Draw {
   dirty?: boolean;
   /** 重複擺放改了也不自動重畫陰影圖，由呼叫的人用 invalidateShadow 決定（首頁一直走動的人羊，陰影隔幾格才更新） */
   lazyShadow?: boolean;
+  /** 半透明的畫的順序（three.js 的 renderOrder）：小的先畫，一樣的才由遠到近 */
+  order?: number;
   /** 包住整個形狀的球（model 的座標）：有的話，鏡頭或陰影看不到就不畫 */
   bounds?: { c: V3; r: number };
 }
@@ -58,7 +66,7 @@ function inside(p: Planes, d: Draw) {
   return true;
 }
 
-const ATTR = { aPos: 0, aNor: 1, aInst: 2, aInstColor: 6, aColor: 7 } as const;
+const ATTR = { aPos: 0, aNor: 1, aInst: 2, aInstColor: 6, aColor: 7, aUv: 8 } as const;
 
 export function createRenderer(gl: WebGL2RenderingContext) {
   const parallel = gl.getExtension("KHR_parallel_shader_compile");
@@ -100,7 +108,16 @@ export function createRenderer(gl: WebGL2RenderingContext) {
     depth: compile(DEPTH_VS, DEPTH_FS, []),
     depthInst: compile(DEPTH_VS, DEPTH_FS, ["INSTANCED"]),
   };
+  // 少數場景才用到的（Lambert、玻璃邊緣光、帶 uv 的貼圖）：第一次用到才編，或 warm() 在背景先編
+  const extra = new Map<string, Program>();
+  const SOURCES: Record<string, [string, string]> = { lambert: [LAMBERT_VS, LAMBERT_FS], rim: [RIM_VS, RIM_FS], basicUv: [BASIC_VS_UV, BASIC_FS] };
+  function programFor(kind: "lambert" | "rim" | "basicUv", defines: string[]) {
+    const key = `${kind}|${defines.join(",")}`;
+    if (!extra.has(key)) extra.set(key, compile(...SOURCES[kind], defines));
+    return extra.get(key)!;
+  }
   const shadersReady = () => Object.values(programs).every((p) => p.ready());
+  let hemi = { sky: [1, 1, 1] as V3, ground: [1, 1, 1] as V3, intensity: 0 }, sunIntensity = 0;
 
   // ---------- 陰影圖：深度貼圖＋硬體比較（three.js 的 PCF 也是這樣，LinearFilter 一次取 4 點） ----------
   let shadowSize = 0, shadowTex: WebGLTexture | null = null, shadowFbo: WebGLFramebuffer | null = null, shadowDirty = true;
@@ -127,16 +144,24 @@ export function createRenderer(gl: WebGL2RenderingContext) {
   }
 
   // ---------- 形狀上傳：同一個形狀（同一段二進位）只上傳一次 ----------
-  const buffers = new Map<number | Geo, { pos: WebGLBuffer; nor: WebGLBuffer | null; idx: WebGLBuffer; col?: WebGLBuffer | null }>();
+  const buffers = new Map<number | Geo, { pos: WebGLBuffer; nor: WebGLBuffer | null; idx: WebGLBuffer; col?: WebGLBuffer | null; uv?: WebGLBuffer | null; version?: number }>();
   let body: ArrayBuffer, bodyAt = 0;
   function upload(geo: Geo) {
     const key = geo.arrays ? geo : geo.pos;
-    if (buffers.has(key)) return buffers.get(key)!;
+    const had = buffers.get(key);
+    if (had && had.version !== geo.version && geo.arrays) {
+      // 變形過的形狀：同一組緩衝重新填
+      gl.bindVertexArray(null);
+      gl.bindBuffer(gl.ARRAY_BUFFER, had.pos); gl.bufferData(gl.ARRAY_BUFFER, geo.arrays.pos, gl.DYNAMIC_DRAW);
+      if (had.nor && geo.arrays.nor) { gl.bindBuffer(gl.ARRAY_BUFFER, had.nor); gl.bufferData(gl.ARRAY_BUFFER, geo.arrays.nor, gl.DYNAMIC_DRAW); }
+      had.version = geo.version;
+    }
+    if (had) return had;
     // 索引緩衝綁在「目前的 VAO」上：先解開，免得把上一個物件的索引換掉
     gl.bindVertexArray(null);
     const make = (target: number, view: ArrayBufferView) => { const b = gl.createBuffer()!; gl.bindBuffer(target, b); gl.bufferData(target, view, gl.STATIC_DRAW); return b; };
     if (geo.arrays) {
-      const own = { pos: make(gl.ARRAY_BUFFER, geo.arrays.pos), nor: geo.arrays.nor && !geo.flat ? make(gl.ARRAY_BUFFER, geo.arrays.nor) : null, idx: make(gl.ELEMENT_ARRAY_BUFFER, geo.arrays.idx), col: geo.arrays.col ? make(gl.ARRAY_BUFFER, geo.arrays.col) : null };
+      const own = { pos: make(gl.ARRAY_BUFFER, geo.arrays.pos), nor: geo.arrays.nor && !geo.flat ? make(gl.ARRAY_BUFFER, geo.arrays.nor) : null, idx: make(gl.ELEMENT_ARRAY_BUFFER, geo.arrays.idx), col: geo.arrays.col ? make(gl.ARRAY_BUFFER, geo.arrays.col) : null, uv: geo.arrays.uv ? make(gl.ARRAY_BUFFER, geo.arrays.uv) : null, version: geo.version };
       buffers.set(key, own);
       return own;
     }
@@ -149,12 +174,14 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       nor: geo.flat ? null : make(gl.ARRAY_BUFFER, new Int8Array(body, bodyAt + geo.nor, geo.v * 2)),
       idx: make(gl.ELEMENT_ARRAY_BUFFER, index),
       col: geo.colored && geo.col !== undefined ? make(gl.ARRAY_BUFFER, new Uint8Array(body, bodyAt + geo.col, geo.v * 4)) : null,
+      uv: null,
     };
     buffers.set(key, out);
     return out;
   }
   const vaos = new WeakMap<Draw, { vao: WebGLVertexArrayObject; inst: WebGLBuffer | null; color: WebGLBuffer | null }>();
   function vaoOf(d: Draw) {
+    if (d.geo.arrays && d.geo.version !== undefined) upload(d.geo); // 變形過的形狀先重新上傳
     let entry = vaos.get(d);
     if (entry && !d.dirty) return entry.vao;
     if (!entry) {
@@ -172,6 +199,11 @@ export function createRenderer(gl: WebGL2RenderingContext) {
         gl.bindBuffer(gl.ARRAY_BUFFER, b.col);
         gl.enableVertexAttribArray(ATTR.aColor);
         gl.vertexAttribPointer(ATTR.aColor, 3, gl.UNSIGNED_BYTE, true, 4, 0);
+      }
+      if (b.uv) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, b.uv);
+        gl.enableVertexAttribArray(ATTR.aUv);
+        gl.vertexAttribPointer(ATTR.aUv, 2, gl.FLOAT, false, 8, 0);
       }
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b.idx);
       let inst: WebGLBuffer | null = null, color: WebGLBuffer | null = null;
@@ -209,7 +241,7 @@ export function createRenderer(gl: WebGL2RenderingContext) {
   const view = identity(), proj = identity(), cameraWorld = identity(), lightViewProj = identity(), shadowMatrix = identity();
   const viewProj = identity(), camPlanes: Planes = new Float32Array(24), lightPlanes: Planes = new Float32Array(24);
   let cameraPos: V3 = [0, 0, 0];
-  let light = { bias: 0, normalBias: 0, radius: 1 }, sideRight: V3 = [1, 0, 0], shadowColor: V3 = [0.64, 0.66, 0.82];
+  let light = { bias: 0, normalBias: 0, radius: 1 }, sideRight: V3 = [1, 0, 0], shadowColor: V3 = [0.64, 0.66, 0.82], sunDir: V3 = [0, 1, 0];
 
   function setLight(l: { position: V3; target: V3; camera: { left: number; right: number; top: number; bottom: number; near: number; far: number }; size: number; bias: number; normalBias: number; radius: number }) {
     light = l;
@@ -217,6 +249,8 @@ export function createRenderer(gl: WebGL2RenderingContext) {
     const lp = ortho(identity(), l.camera.left, l.camera.right, l.camera.top, l.camera.bottom, l.camera.near, l.camera.far);
     multiply(lightViewProj, lp, lv);
     planesOf(lightViewProj, lightPlanes);
+    const dx = l.position[0] - l.target[0], dy = l.position[1] - l.target[1], dz = l.position[2] - l.target[2], dl = Math.hypot(dx, dy, dz) || 1;
+    sunDir = [dx / dl, dy / dl, dz / dl];
     // three.js 的 shadow.matrix：把 -1..1 換到貼圖的 0..1
     multiply(shadowMatrix, new Float32Array([0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.5, 0, 0.5, 0.5, 0.5, 1]), lightViewProj);
     shadowMap(l.size);
@@ -327,28 +361,50 @@ export function createRenderer(gl: WebGL2RenderingContext) {
         submit(d, p);
       }
     }
-    const basic = (d: Draw, mat: BasicMat) => {
-      const p = mat.map ? programs.basicMap : d.instances ? programs.basicInst : programs.basic;
+    // 其他材質：純色、Lambert、玻璃邊緣光
+    const other = (d: Draw) => {
+      const mat = d.mat as BasicMat | LambertMat | RimMat;
+      const defines = [...(d.instances ? ["INSTANCED"] : [])];
+      let p: Program;
+      if (mat.k === "rim") p = programFor("rim", defines);
+      else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : [])]);
+      else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", ["MAP", "UV"]);
+      else p = mat.map ? programs.basicMap : d.instances ? programs.basicInst : programs.basic;
       gl.useProgram(p.program);
       gl.uniformMatrix4fv(p.u("uView"), false, view);
       gl.uniformMatrix4fv(p.u("uProj"), false, proj);
-      gl.uniform3f(p.u("uColor"), ...mat.color);
-      gl.uniform1f(p.u("uOpacity"), mat.opacity ?? 1);
-      if (mat.map) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textureOf(mat.map)); gl.uniform1i(p.u("uMap"), 1); }
-      if (mat.double) gl.disable(gl.CULL_FACE); else gl.enable(gl.CULL_FACE);
+      if (mat.k !== "rim") {
+        gl.uniform3f(p.u("uColor"), ...mat.color);
+        gl.uniform1f(p.u("uOpacity"), mat.opacity ?? 1);
+        if (mat.map) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textureOf(mat.map)); gl.uniform1i(p.u("uMap"), 1); }
+      }
+      if (mat.k === "lambert") {
+        gl.uniform3f(p.u("uSky"), ...hemi.sky); gl.uniform3f(p.u("uGround"), ...hemi.ground); gl.uniform1f(p.u("uHemi"), hemi.intensity);
+        gl.uniform3f(p.u("uSunDir"), ...sunDir); gl.uniform1f(p.u("uSun"), sunIntensity);
+        gl.uniformMatrix4fv(p.u("uShadowMatrix"), false, shadowMatrix);
+        gl.uniform1f(p.u("uNormalBias"), light.normalBias);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+        gl.uniform1i(p.u("uShadowMap"), 0);
+        gl.uniform2f(p.u("uShadowMapSize"), shadowSize, shadowSize);
+        gl.uniform1f(p.u("uShadowBias"), light.bias);
+        gl.uniform1f(p.u("uShadowRadius"), light.radius);
+        gl.uniform1f(p.u("uReceive"), d.receive ? 1 : 0);
+        if (d.instances) gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1);
+      }
+      if (mat.k !== "rim" && mat.double) gl.disable(gl.CULL_FACE); else gl.enable(gl.CULL_FACE);
       submit(d, p);
     };
-    const opaque = seen.filter((d) => d.mat.k === "basic" && !(d.mat as BasicMat).transparent);
-    for (const d of opaque) basic(d, d.mat as BasicMat);
-    // 半透明：由遠到近、不寫深度（three.js 的透明物件也是這樣排）
-    const clear = seen.filter((d) => d.mat.k === "basic" && (d.mat as BasicMat).transparent && ((d.mat as BasicMat).opacity ?? 1) > 0.001);
+    const isClear = (m: Mat) => m.k !== "toon" && !!m.transparent && (m.k === "rim" || (m.opacity ?? 1) > 0.001);
+    for (const d of seen) if (d.mat.k !== "toon" && !d.mat.transparent) other(d);
+    // 半透明：先照 order，再由遠到近、不寫深度（three.js 的透明物件也是這樣排）
+    const clear = seen.filter((d) => isClear(d.mat));
     if (clear.length) {
       const far = (d: Draw) => (d.model[12] - cameraPos[0]) ** 2 + (d.model[13] - cameraPos[1]) ** 2 + (d.model[14] - cameraPos[2]) ** 2;
-      clear.sort((a, b) => far(b) - far(a));
+      clear.sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || far(b) - far(a));
       gl.enable(gl.BLEND);
       gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
-      for (const d of clear) basic(d, d.mat as BasicMat);
+      for (const d of clear) other(d);
       gl.depthMask(true);
       gl.disable(gl.BLEND);
     }
@@ -366,6 +422,10 @@ export function createRenderer(gl: WebGL2RenderingContext) {
     setBody(buffer: ArrayBuffer, at: number) { body = buffer; bodyAt = at; },
     setLight,
     setLook(next: { sideRight: V3; shadowColor: V3 }) { sideRight = next.sideRight; shadowColor = next.shadowColor; },
+    /** Lambert 用的光（three.js 的 HemisphereLight＋DirectionalLight 的強度，顏色是線性的） */
+    setLights(next: { sky: V3; ground: V3; hemi: number; sun: number }) { hemi = { sky: next.sky, ground: next.ground, intensity: next.hemi }; sunIntensity = next.sun; },
+    /** 先在背景編好之後才會用到的 shader（第一次畫到時才不會卡一下） */
+    warm(kinds: { kind: "lambert" | "rim" | "basicUv"; defines: string[] }[]) { for (const k of kinds) programFor(k.kind, k.defines); },
     setCamera(world: M4, projection: M4) {
       cameraWorld.set(world);
       invert(view, world);

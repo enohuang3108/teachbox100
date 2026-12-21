@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import type { Draw } from "./renderer";
 import { Node } from "./node";
+import { quatAxisAngle, quatMul, quatSlerp } from "./quat";
 
 // 場景樹的世界矩陣要跟 three.js 的 Object3D 一模一樣：首頁、城堡戰的動畫程式是從 three.js 版照抄的
 const rnd = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647) * 2 - 1; })();
@@ -56,5 +57,17 @@ describe("Node", () => {
     root.updateWorld();
     expect(da.visible).toBe(true);
     expect(db.visible).toBe(false);
+  });
+
+  it("四元數：設了就照四元數轉，乘法與 slerp 跟 three.js 一樣", () => {
+    const a = quatAxisAngle([0, 1, 0], 0.7), b = quatAxisAngle([0.6, 0, 0.8], 2.1);
+    const ta = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0.7), tb = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0.6, 0, 0.8), 2.1);
+    quatMul(a, b).forEach((v, k) => expect(v).toBeCloseTo(ta.clone().multiply(tb).toArray()[k], 6));
+    quatSlerp(a, b, 0.3).forEach((v, k) => expect(v).toBeCloseTo(ta.clone().slerp(tb, 0.3).toArray()[k], 6));
+    const n = new Node(), o = new THREE.Object3D();
+    n.position.set(1, 2, 3); n.scale.set(2, 1, 0.5); n.setQuaternion(quatMul(a, b));
+    o.position.set(1, 2, 3); o.scale.set(2, 1, 0.5); o.quaternion.copy(ta.clone().multiply(tb));
+    n.updateWorld(); o.updateMatrixWorld(true);
+    n.matrixWorld.forEach((v, k) => expect(v).toBeCloseTo(o.matrixWorld.elements[k], 5));
   });
 });

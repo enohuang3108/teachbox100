@@ -7,6 +7,8 @@ in vec4 aPos;
 in vec2 aNor;
 /** 頂點色（three.js 的 vertexColors，首頁的小人、羊）：存成 sRGB 的 u8，沒有的形狀是常數白 */
 in vec3 aColor;
+/** 貼圖座標（有貼圖的形狀才有） */
+in vec2 aUv;
 #ifdef INSTANCED
 in mat4 aInst;
 in vec3 aInstColor;
@@ -24,6 +26,32 @@ mat4 modelOf() {
   #else
     return uModel;
   #endif
+}
+`;
+
+/** 陰影取樣（three.js r183 的 PCF：5 點 Vogel disk＋IGN 旋轉），toon 與 Lambert 共用 */
+const SHADOW = /* glsl */ `
+uniform sampler2DShadow uShadowMap; uniform vec2 uShadowMapSize; uniform float uShadowBias, uShadowRadius, uReceive;
+uniform mat4 uShadowMatrix; uniform float uNormalBias;
+const float PI2 = 6.283185307179586;
+float interleavedGradientNoise(vec2 position) { return fract(52.9829189 * fract(dot(position, vec2(0.06711056, 0.00583715)))); }
+vec2 vogelDiskSample(int sampleIndex, int samplesCount, float phi) {
+  float r = sqrt((float(sampleIndex) + 0.5) / float(samplesCount));
+  float theta = float(sampleIndex) * 2.399963229728653 + phi;
+  return vec2(cos(theta), sin(theta)) * r;
+}
+float getShadowMask(vec4 shadowCoord) {
+  if (uReceive < 0.5) return 1.0;
+  shadowCoord.xyz /= shadowCoord.w;
+  shadowCoord.z += uShadowBias;
+  bool inFrustum = shadowCoord.x >= 0.0 && shadowCoord.x <= 1.0 && shadowCoord.y >= 0.0 && shadowCoord.y <= 1.0;
+  if (!(inFrustum && shadowCoord.z <= 1.0)) return 1.0;
+  vec2 texelSize = vec2(1.0) / uShadowMapSize;
+  float radius = uShadowRadius * texelSize.x;
+  float phi = interleavedGradientNoise(gl_FragCoord.xy) * PI2;
+  float shadow = 0.0;
+  for (int i = 0; i < 5; i++) shadow += texture(uShadowMap, vec3(shadowCoord.xy + vogelDiskSample(i, 5, phi) * radius, shadowCoord.z));
+  return shadow * 0.2;
 }
 `;
 
@@ -63,32 +91,11 @@ uniform vec3 uTop, uLeft, uRight, uSideRight, uShadow; uniform float uBrick, uAO
 uniform vec3 uPane, uHole; uniform float uDepth;
 /** 草地的格網（three.js 版的 CHECKER_TOP）：顏色＋格子大小，大小 0 是沒有 */
 uniform vec4 uChecker;
-uniform sampler2DShadow uShadowMap; uniform vec2 uShadowMapSize; uniform float uShadowBias, uShadowRadius, uReceive;
-uniform mat4 uShadowMatrix; uniform float uNormalBias;
 in vec3 vNw; in vec3 vW; in vec3 vTint; in vec3 vP; in vec3 vRay; in vec4 vShadowCoord;
 out vec4 fragColor;
-const float PI2 = 6.283185307179586;
 float paneSd(vec2 q){ vec2 d = abs(q) - uPane.xy + uPane.z; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - uPane.z; }
 float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float interleavedGradientNoise(vec2 position) { return fract(52.9829189 * fract(dot(position, vec2(0.06711056, 0.00583715)))); }
-vec2 vogelDiskSample(int sampleIndex, int samplesCount, float phi) {
-  float r = sqrt((float(sampleIndex) + 0.5) / float(samplesCount));
-  float theta = float(sampleIndex) * 2.399963229728653 + phi;
-  return vec2(cos(theta), sin(theta)) * r;
-}
-float getShadowMask(vec4 shadowCoord) {
-  if (uReceive < 0.5) return 1.0;
-  shadowCoord.xyz /= shadowCoord.w;
-  shadowCoord.z += uShadowBias;
-  bool inFrustum = shadowCoord.x >= 0.0 && shadowCoord.x <= 1.0 && shadowCoord.y >= 0.0 && shadowCoord.y <= 1.0;
-  if (!(inFrustum && shadowCoord.z <= 1.0)) return 1.0;
-  vec2 texelSize = vec2(1.0) / uShadowMapSize;
-  float radius = uShadowRadius * texelSize.x;
-  float phi = interleavedGradientNoise(gl_FragCoord.xy) * PI2;
-  float shadow = 0.0;
-  for (int i = 0; i < 5; i++) shadow += texture(uShadowMap, vec3(shadowCoord.xy + vogelDiskSample(i, 5, phi) * radius, shadowCoord.z));
-  return shadow * 0.2;
-}
+${SHADOW}
 vec3 sRGB(vec3 c) { return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
 void main(){
   #ifdef FLAT
@@ -162,7 +169,11 @@ uniform mat4 uView, uProj;
 out vec2 vUv;
 void main() {
   vec3 position = uQMin + aPos.xyz * uQScale;
-  vUv = position.xy + 0.5; // 平面是 xy 上的 -0.5..0.5
+  #ifdef UV
+    vUv = aUv; // 形狀自己帶的貼圖座標（首頁的棋子、紙籤）
+  #else
+    vUv = position.xy + 0.5; // 平面是 xy 上的 -0.5..0.5（城堡戰的魔法陣）
+  #endif
   gl_Position = uProj * uView * modelOf() * vec4(position, 1.0);
 }`;
 
@@ -196,3 +207,80 @@ void main() { gl_Position = uLightViewProj * modelOf() * vec4(uQMin + aPos.xyz *
 export const DEPTH_FS = /* glsl */ `#version 300 es
 precision mediump float;
 void main() {}`;
+
+/** three.js 的 MeshLambertMaterial：半球光＋太陽（會被陰影擋），可以有貼圖（sRGB）、重複擺放的顏色、半透明 */
+export const LAMBERT_VS = /* glsl */ `#version 300 es
+precision highp float;
+${DECODE}
+uniform mat4 uView, uProj, uShadowMatrix;
+uniform float uNormalBias;
+out vec3 vNw; out vec3 vW; out vec3 vTint; out vec2 vUv; out vec4 vShadowCoord;
+void main() {
+  vec3 position = uQMin + aPos.xyz * uQScale;
+  mat4 m = modelOf();
+  vec4 worldPosition = m * vec4(position, 1.0);
+  vW = worldPosition.xyz;
+  #ifdef FLAT
+    vNw = vec3(0.0);
+  #else
+    vNw = normalize(mat3(m) * octDecode(aNor));
+  #endif
+  vTint = vec3(1.0);
+  #ifdef INSTANCED
+    vTint = aInstColor;
+  #endif
+  vTint *= pow(aColor, vec3(2.2));
+  vUv = aUv;
+  gl_Position = uProj * uView * worldPosition;
+  vShadowCoord = uShadowMatrix * (worldPosition + vec4(vNw * uNormalBias, 0.0));
+}`;
+
+export const LAMBERT_FS = /* glsl */ `#version 300 es
+precision highp float;
+precision highp sampler2DShadow;
+uniform vec3 uColor; uniform float uOpacity;
+uniform vec3 uSky, uGround, uSunDir; uniform float uHemi, uSun;
+#ifdef MAP
+uniform sampler2D uMap;
+#endif
+${SHADOW}
+in vec3 vNw; in vec3 vW; in vec3 vTint; in vec2 vUv; in vec4 vShadowCoord;
+out vec4 fragColor;
+vec3 sRGB(vec3 c) { return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
+vec3 linear(vec3 c) { return mix(pow((c + 0.055) / 1.055, vec3(2.4)), c / 12.92, vec3(lessThanEqual(c, vec3(0.04045)))); }
+void main() {
+  #ifdef FLAT
+    vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
+    vec4 shadowCoord = uShadowMatrix * vec4(vW + n * uNormalBias, 1.0);
+  #else
+    vec3 n = normalize(vNw);
+    if (!gl_FrontFacing) n = -n;
+    vec4 shadowCoord = vShadowCoord;
+  #endif
+  vec4 base = vec4(uColor * vTint, uOpacity);
+  #ifdef MAP
+    vec4 t = texture(uMap, vUv);
+    base *= vec4(linear(t.rgb), t.a);
+  #endif
+  // three.js（r155 之後）：反射 = 顏色 / π ×（半球光 + 太陽 × cosθ × 陰影）
+  vec3 irradiance = mix(uGround, uSky, 0.5 * n.y + 0.5) * uHemi + vec3(max(dot(n, uSunDir), 0.0) * uSun * getShadowMask(shadowCoord));
+  fragColor = vec4(sRGB(base.rgb * irradiance * 0.3183098861837907), base.a);
+}`;
+
+/** 扭蛋機玻璃罩的邊緣光（components/home/islands/models.js 的 rim）：越斜越亮的白 */
+export const RIM_VS = /* glsl */ `#version 300 es
+precision highp float;
+${DECODE}
+uniform mat4 uView, uProj;
+out float f;
+void main() {
+  vec4 p = uView * modelOf() * vec4(uQMin + aPos.xyz * uQScale, 1.0);
+  vec3 n = normalize(mat3(uView * modelOf()) * octDecode(aNor));
+  f = 1.0 - abs(dot(n, normalize(-p.xyz)));
+  gl_Position = uProj * p;
+}`;
+export const RIM_FS = /* glsl */ `#version 300 es
+precision highp float;
+in float f;
+out vec4 fragColor;
+void main() { fragColor = vec4(1.0, 1.0, 1.0, smoothstep(0.62, 0.98, f) * 0.85); }`;
