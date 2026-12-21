@@ -215,6 +215,7 @@ export function buildWorld(K, hero, reduced) {
     land, line, cars, rail,
     /** 匯出給自己的引擎用：軌面高、火車縮放、車廂間距 */
     consts: { RAIL_TOP, TRAIN, GAP, CELL, from: line.from },
+    rivers,
     /** 五層的中心（世界座標），0 是開場 */
     centers: pivots.map((p) => toWorld(p.clone())),
     /** 里程 d 的軌道位置（世界座標） */

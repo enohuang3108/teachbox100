@@ -17,13 +17,13 @@ export function viewOf() {
 
 export function startHome(
   worker: { url: string } | { source: string },
-  scene: { url: string; size: number; rest: { url: string; size: number } },
+  scene: { url: string; size: number; rest: { url: string; size: number }; field: string },
   own?: HTMLCanvasElement,
   slowFrom?: string,
 ): EngineState | null {
   return startEngine({
     key: HOME_KEY, canvasId: HOME_CANVAS_ID, worker, scene: scene.url, view: viewOf, own, slowFrom,
-    init: { size: scene.size, rest: { url: new URL(scene.rest.url, location.href).href, size: scene.rest.size } },
+    init: { size: scene.size, rest: { url: new URL(scene.rest.url, location.href).href, size: scene.rest.size }, field: new URL(scene.field, location.href).href },
     onFail: showStill,
   });
 }

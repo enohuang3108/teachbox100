@@ -120,8 +120,9 @@ async function build({ root, theme: themeKey, intro, hold = false, busy = () => 
   // ---------- 四個站區。城堡戰的粒子與碎片用世界座標，所以它固定在原點，整塊地景繞著它鋪 ----------
   const groups = ISLANDS.map((_, i) => { const g = new THREE.Group(); g.position.copy(ZONES[i]); scene.add(g); return g; });
   for (const g of groups.slice(2)) g.position.y += 1.4; // 矮台坐在草地上
+  const runner = runaway([theme.people.red, theme.people.blue]);
   field = createBattlefield(groups[0], {
-    durability: 3, reducedMotion: reduced, low: true, onCollapsed() {}, islandX: FIELD_PLAN.islandX, bare: { ...FIELD_PLAN.bare, runner: runaway([theme.people.red, theme.people.blue]) }, plates: false, soil: theme.teams, shade: theme.shade, meteor: { height: 36, fall: 1.15 },
+    durability: 3, reducedMotion: reduced, low: true, onCollapsed() {}, islandX: FIELD_PLAN.islandX, bare: { ...FIELD_PLAN.bare, runner }, plates: false, soil: theme.teams, shade: theme.shade, meteor: { height: 36, fall: 1.15 },
   });
   field.sideRight.set(0.82, 0, -0.57);
   mark("field");
@@ -416,7 +417,7 @@ async function build({ root, theme: themeKey, intro, hold = false, busy = () => 
     if (busy()) { spent = WARM_UP; counted = 0; } else watchSpeed(ms);
   }
   // 開發模式掛出來給 scripts/launcher/export-home.mjs 匯出成自己的引擎讀的檔
-  if (process.env.NODE_ENV !== "production") window.__home = { scene, cam, renderer, sun, world, desk, field, K, groups, layout: () => ({ W, H, CH, open, stopTops, stopSpans, catalogTop }), aim, draw, timeline: (yy) => timeline(yy), track: { MILES, holdAt, HX, HY, HZ, HW, VIEW, VOLLEY, slopes: SL, length: world.line.length } };
+  if (process.env.NODE_ENV !== "production") window.__home = { scene, cam, renderer, sun, world, desk, field, K, groups, runner, people, props: () => props, layout: () => ({ W, H, CH, open, stopTops, stopSpans, catalogTop }), aim, draw, timeline: (yy) => timeline(yy), track: { MILES, holdAt, HX, HY, HZ, HW, VIEW, VOLLEY, slopes: SL, length: world.line.length } };
   layout(); renderer.compile(scene, cam); // 材質在 warmUp 編過了，這裡只是把它們掛上
   mark("compiled");
   y = window.scrollY; last = performance.now();

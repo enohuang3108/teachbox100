@@ -6,4 +6,5 @@ declare const __SCENE__: string;
 declare const __SCENE_SIZE__: number;
 declare const __REST__: string;
 declare const __REST_SIZE__: number;
-startHome({ url: __WORKER_URL__ }, { url: __SCENE__, size: __SCENE_SIZE__, rest: { url: __REST__, size: __REST_SIZE__ } });
+declare const __FIELD__: string;
+startHome({ url: __WORKER_URL__ }, { url: __SCENE__, size: __SCENE_SIZE__, rest: { url: __REST__, size: __REST_SIZE__ }, field: __FIELD__ });

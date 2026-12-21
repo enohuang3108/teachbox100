@@ -4,6 +4,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { identity, type V3 } from "@/lib/gl/math";
 import type { Draw, Geo, Mat, Renderer } from "@/lib/gl/renderer";
 import { Node } from "@/lib/gl/node";
+import { createFolk, type FolkFile } from "./folk";
 
 /** 場景檔裡的形狀：meshopt 壓過的索引、位置（u16 x4）、法線（i8 x4，平面著色的沒有） */
 interface FileGeo extends Geo {
@@ -35,9 +36,11 @@ export interface FileTree {
 }
 interface FileNode {
   t: "n";
-  /** car：火車；laid：鋪軌的一節；block：擋路的樹石；flag：車站旗子 */
-  role: "car" | "laid" | "block" | "flag";
+  /** car：火車；laid：鋪軌的一節；block：擋路的樹石；flag：車站旗子；glint：瀑布的反光；sway：佈景裡左右擺的 */
+  role: "car" | "laid" | "block" | "flag" | "glint" | "sway";
   i: number;
+  /** glint：{ offset, fall }；sway：{ top } */
+  extra?: Record<string, number | boolean>;
   /** 樹根上面那層固定的世界矩陣 */
   parent: number[];
   tree: FileTree;
@@ -61,10 +64,12 @@ export interface HomeFile {
   open?: { wide: Pose; narrow: Pose };
   track?: Track;
   consts?: { RAIL_TOP: number; TRAIN: number; GAP: number; CELL: number; from: number };
+  /** 人、羊、鴨子（folk.ts） */
+  folk?: FolkFile;
   /** 鐵軌曲線取樣（land 的座標）：每 step 一筆 x、y、z、turn、pitch */
   line?: { step: number; n: number; at: number; end: number };
 }
-export type Built = { kind: "draw"; draw: Draw } | { kind: "node"; role: FileNode["role"]; i: number; node: Node; parent: Float32Array; draws: Draw[] };
+export type Built = { kind: "draw"; draw: Draw } | { kind: "node"; role: FileNode["role"]; i: number; extra?: FileNode["extra"]; node: Node; parent: Float32Array; draws: Draw[] };
 
 export const decoderReady = MeshoptDecoder.ready;
 
@@ -79,11 +84,12 @@ export async function streamScene(
     onHeader,
     onItem,
     onLine,
-  }: { onHeader: (file: HomeFile) => void; onItem: (item: Built) => void; onLine?: (line: Float32Array) => void },
+    onFolk,
+  }: { onHeader: (file: HomeFile) => void; onItem: (item: Built) => void; onLine?: (line: Float32Array) => void; onFolk?: (folk: ReturnType<typeof createFolk>) => void },
 ) {
   const bytes = new Uint8Array(size);
   const reader = body.pipeThrough(new DecompressionStream("gzip") as unknown as ReadableWritablePair<Uint8Array, Uint8Array>).getReader();
-  let filled = 0, file: HomeFile | null = null, bodyAt = 0, next = 0, lineDone = false;
+  let filled = 0, file: HomeFile | null = null, bodyAt = 0, next = 0, lineDone = false, folkDone = false;
   for (;;) {
     const { done, value } = await reader.read();
     if (value) {
@@ -109,6 +115,11 @@ export async function streamScene(
     if (file?.line && !lineDone && bodyAt + file.line.end <= filled) {
       lineDone = true;
       onLine?.(new Float32Array(bytes.buffer.slice(bodyAt + file.line.at, bodyAt + file.line.at + file.line.n * 5 * 4)));
+    }
+    if (file?.folk && !folkDone && next === file.items.length && bodyAt + file.folk.end <= filled) {
+      folkDone = true;
+      const f32 = (at: number, n: number) => new Float32Array(bytes.buffer.slice(bodyAt + at, bodyAt + at + n * 4));
+      onFolk?.(createFolk(file.folk, file.mats, (g) => decodeGeo(g as FileGeo, bytes, bodyAt), f32));
     }
     if (done) break;
   }
@@ -163,7 +174,7 @@ function build(file: HomeFile, item: FileDraw | FileNode, bytes: Uint8Array, bod
     for (const c of t.children) n.add(grow(c));
     return n;
   };
-  return { kind: "node", role: item.role, i: item.i, node: grow(item.tree), parent: Float32Array.from(item.parent), draws };
+  return { kind: "node", role: item.role, i: item.i, extra: item.extra, node: grow(item.tree), parent: Float32Array.from(item.parent), draws };
 }
 
 function decodeGeo(g: FileGeo, bytes: Uint8Array, bodyAt: number): Geo {

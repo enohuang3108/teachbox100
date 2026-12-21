@@ -49,6 +49,11 @@ export function connectStage(root: HTMLElement, state: EngineState) {
     });
     addEventListener("scroll", () => state.worker.postMessage({ type: "scroll", y: scrollY }), on);
     addEventListener("resize", measure, on);
+    // 四站的動作按鈕（放隕石、鳴笛…）：3D 在 worker 裡，轉告過去
+    root.addEventListener("click", (e) => {
+      const act = (e.target as Element).closest<HTMLElement>("[data-play]");
+      if (act) state.worker.postMessage({ type: "play", i: Number(act.dataset.play) });
+    }, { signal: abort.signal });
     // 目錄切換分頁、字型載好都會改變高度
     const watch = new ResizeObserver(() => measure());
     watch.observe(root);

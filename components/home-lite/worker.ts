@@ -6,12 +6,19 @@ import { identity, lookAt, perspective, type V3 } from "@/lib/gl/math";
 import type { Node } from "@/lib/gl/node";
 import { runWorker, type BaseInit } from "@/lib/gl/worker-shell";
 import { pixelRatio } from "@/lib/three-quality";
+import { createGame } from "@/components/cannon-lite/game";
+import { createRig } from "@/components/cannon-lite/rig";
+import { parseScene } from "@/components/cannon-lite/scene";
+import type { Geo, Mat } from "@/lib/gl/renderer";
+import type { createFolk } from "./folk";
 import { streamScene, type Built, type HomeFile, type Pose } from "./scene";
 
 type Init = BaseInit & {
   size: number;
   /** 其餘的世界：開場畫完才抓 */
   rest: { url: string; size: number };
+  /** 兩座城堡與砲台（城堡戰的場景檔格式）：開場畫完才抓 */
+  field: string;
 };
 /** width × height 是排版用的畫面（100svh），canvasHeight 是畫布實際的高（100lvh）：手機網址列伸縮時場景不跳 */
 type View = { width: number; height: number; canvasHeight: number; dpr: number };
@@ -29,8 +36,9 @@ let renderer: Renderer | null = null, canvas: OffscreenCanvas | null = null, vie
 let layout: Layout | null = null, line: Float32Array | null = null;
 const draws: Draw[] = [];
 const roots: { node: Node; parent: Float32Array }[] = [];
-const cars: Node[] = [], laid: { node: Node; rest: number }[] = [], blocks: { node: Node; i: number; s: V3; k: number }[] = [];
+const cars: Node[] = [], laid: { node: Node; rest: number }[] = [], blocks: { node: Node; i: number; s: V3; k: number; gone: boolean }[] = [];
 let flag: Node | null = null;
+const glints: { node: Node; offset: number; fall: number }[] = [], sways: { node: Node; i: number; top: boolean }[] = [];
 let firstTotal = 0, firstSeen = 0, restStarted = false;
 let rest: Init["rest"] | null = null;
 
@@ -101,9 +109,12 @@ function lineAt(d: number) {
   turn -= Math.round(turn / (2 * Math.PI)) * 2 * Math.PI; // 走短的那一邊
   return { x: mix(v[a], v[b], u), y: mix(v[a + 1], v[b + 1], u), z: mix(v[a + 2], v[b + 2], u), turn: v[a + 3] + turn * u, pitch: mix(v[a + 4], v[b + 4], u) };
 }
-let lastHead: number | null = null, shown = 0, shadowMoved = false;
+let lastHead: number | null = null, shown = 0, shadowMoved = false, toot = 0, steam = 0;
+/** 車頭煙囪口：車頭座標 (0.29, 1.3, 0) 換到世界座標（world.js 的 localToWorld） */
+const chimney = (car: Node): V3 => { const m = car.matrixWorld, x = 0.29, y = 1.3; return [m[0] * x + m[4] * y + m[12], m[1] * x + m[5] * y + m[13], m[2] * x + m[6] * y + m[14]]; };
 function animate(t: number, dt: number, head: number) {
   const C = file!.consts!;
+  if (toot > 0) { toot = Math.max(0, toot - dt * 1.4); shadowMoved = true; }
   if (line) {
     const speed = lastHead === null ? 0 : Math.abs(head - lastHead) / Math.max(dt, 1e-3);
     if (head !== lastHead) shadowMoved = true;
@@ -111,9 +122,21 @@ function animate(t: number, dt: number, head: number) {
     cars.forEach((car, i) => {
       const d = head - i * C.GAP, p = lineAt(d);
       car.visible = d >= 0;
-      car.position.set(p.x, p.y + C.RAIL_TOP - 0.14 * C.TRAIN + (speed > 2 && !reduced ? Math.abs(Math.sin(t * 18 + i * 2)) * 0.1 : 0), p.z);
+      // 鳴笛：三節車廂依序跳一下
+      const hop = Math.max(0, Math.sin((toot * 1.6 - i * 0.2) * Math.PI)) * (toot > 0 ? 1.1 : 0);
+      car.position.set(p.x, p.y + C.RAIL_TOP - 0.14 * C.TRAIN + hop + (speed > 2 && !reduced ? Math.abs(Math.sin(t * 18 + i * 2)) * 0.1 : 0), p.z);
       car.rotation.set(0, p.turn, p.pitch);
     });
+  }
+  // 煙：停著慢慢冒，跑起來、鳴笛時冒得又多又大（粒子借城堡戰的）
+  if (game && cars[0] && !reduced) {
+    const speed = lastHead === null ? 0 : Math.abs(head - lastHead) / Math.max(dt, 1e-3);
+    steam += dt * (1 + Math.min(8, speed * 0.12) + toot * 14);
+    if (steam > 0.5 && cars[0].visible) {
+      steam = 0;
+      const [x, y, z] = chimney(cars[0]), big = speed > 6 || toot > 0;
+      game.puff(x, y, z, { size: big ? 1 : 0.6, life: big ? 1.3 : 1.6, vy: 3.2, jitter: 0.8, color: "#ffffff" });
+    }
   }
   // 車頭前面先鋪好兩節多
   if (laid.length) {
@@ -123,11 +146,61 @@ function animate(t: number, dt: number, head: number) {
     laid.forEach((r, i) => { const k = clamp(shown - i + 0.02); r.node.visible = k > 0.02; r.node.position.y = r.rest + (1 - outBack(k)) * 5; r.node.scale.setScalar(0.4 + 0.6 * k); });
     for (const b of blocks) {
       const gone = shown > b.i - 0.4, k = b.k + ((gone ? 0 : 1) - b.k) * (1 - Math.exp(-dt * 12));
+      // 鋪到這裡、樹石被清掉：冒一陣煙
+      if (gone && !b.gone && game) {
+        const m = b.node.matrixWorld;
+        for (let i = 0; i < 7; i++) game.puff(m[12], m[13] + 1.5, m[14], { size: 0.5 + Math.random() * 0.5, life: 0.6, vy: 2.4, jitter: 9, color: i % 2 ? "#fff6e0" : "#dcd5ee" });
+      }
+      b.gone = gone;
       if (Math.abs(k - b.k) > 1e-4) shadowMoved = true;
       b.k = k; b.node.visible = k > 0.02; b.node.scale.set(b.s[0] * k, b.s[1] * k, b.s[2] * k);
     }
   }
-  if (flag && !reduced) flag.rotation.y = Math.sin(t * 3) * 0.3;
+  if (reduced) return;
+  if (flag) flag.rotation.y = Math.sin(t * 3) * 0.3;
+  // 瀑布的反光往下流（valley.js 的 flow）
+  for (const g of glints) {
+    const u = (t * 0.75 + g.offset) % 1;
+    g.node.position.y = -2.45 - u * (g.fall - 2.45);
+    g.node.scale.y = Math.max(0.001, Math.sin(u * Math.PI));
+  }
+  // 佈景左右擺（scenery.js 的 tick）
+  for (const o of sways) o.node.rotation.y = o.top ? Math.sin(t * 0.35) * 0.4 : Math.sin(t * 2.6 + o.i) * 0.3;
+}
+
+// ---------- 兩座城堡：城堡戰的 game.ts（scene.js 的 stepCastles、VOLLEY、meteor） ----------
+let folk: ReturnType<typeof createFolk> | null = null, folkFrames = 0;
+let game: ReturnType<typeof createGame> | null = null, rigC: ReturnType<typeof createRig> | null = null;
+let fieldUrl = "", fieldStarted = false, headWas = Infinity, nextSide = 1;
+const down = [0, 0];
+/** 碎塊、小人落地的高度（world.js 的 FIELD_PLAN.bare.ground）：城堡的高台是 0，其餘是梯田的地面 */
+const KEEP_X = 14, LAND_Y = -1.5;
+const ground = ([x, , z]: V3) => (Math.abs(x) > 28 || z < -16 || z > 20 ? null : Math.abs(Math.abs(x) - KEEP_X) < 7 && Math.abs(z) < 7 ? 0 : LAND_Y);
+async function loadField() {
+  if (fieldStarted || !fieldUrl || !renderer) return;
+  fieldStarted = true;
+  const res = await fetch(fieldUrl);
+  const buffer = await new Response(res.body!.pipeThrough(new DecompressionStream("gzip") as unknown as ReadableWritablePair<Uint8Array, Uint8Array>)).arrayBuffer();
+  const { file: F, bodyAt, f32 } = parseScene(buffer);
+  renderer.setBody(buffer, bodyAt);
+  rigC = createRig(F.teams.map((t) => Float32Array.from(t.castleParent)), reduced);
+  const runner = (F as unknown as { runner: { geos: [Geo, Geo]; mat: Mat } }).runner;
+  game = createGame(F, f32, rigC, { reducedMotion: reduced, events: { land() {}, collapsed() {}, flash() {} }, ground, runner });
+  game.setHp(3);
+  shadowMoved = true;
+  shell.mark("field");
+}
+function castles(dt: number, head: number) {
+  if (!game) return;
+  // 火車穿過兩座城堡中間時，兩邊各開一砲：只算往前開過去的那一下，來回捲不會連發
+  for (const [side, at] of file!.track!.VOLLEY.entries()) if (headWas < at && head >= at && !reduced && !game.busyAt(side)) game.fire(side, 1);
+  headWas = head;
+  // 第三下垮掉，過幾秒重新長出來
+  for (let i = 0; i < 2; i++) { if (!game.collapsed(i) || (down[i] += dt) <= 4.2) continue; down[i] = 0; game.regrow(i); }
+}
+/** 隕石打在點到的那座城堡（按鈕就兩邊輪流） */
+function meteor(side = (nextSide = 1 - nextSide)) {
+  if (game && !game.busyAt(side)) game.fire(1 - side, 1, true, "meteor");
 }
 
 // ---------- 畫面大小 ----------
@@ -148,8 +221,10 @@ function take(item: Built) {
     roots.push({ node: item.node, parent: item.parent });
     if (item.role === "car") cars[item.i] = item.node;
     else if (item.role === "laid") laid[item.i] = { node: item.node, rest: item.node.position.y };
-    else if (item.role === "block") blocks.push({ node: item.node, i: item.i, s: item.node.scale.toArray(), k: 1 });
+    else if (item.role === "block") blocks.push({ node: item.node, i: item.i, s: item.node.scale.toArray(), k: 1, gone: false });
     else if (item.role === "flag") { flag = item.node; for (const d of item.draws) d.cast = false; } // 一直在擺：不投影子，陰影圖才不用每格重畫
+    else if (item.role === "glint") glints.push({ node: item.node, offset: item.extra!.offset as number, fall: item.extra!.fall as number });
+    else if (item.role === "sway") sways.push({ node: item.node, i: item.i, top: !!item.extra?.top });
     item.node.updateWorld(item.parent);
   }
   shadowMoved = true;
@@ -158,6 +233,7 @@ function take(item: Built) {
 async function init(m: Init) {
   reduced = m.reducedMotion;
   rest = m.rest;
+  fieldUrl = m.field;
   await streamScene(await shell.body(m), m.size, {
     onHeader(f) {
       shell.mark("header");
@@ -173,6 +249,7 @@ async function init(m: Init) {
       shell.spin(t0);
     },
     onLine(l) { line = l; },
+    onFolk(f) { folk = f; draws.push(...f.draws); },
   });
   shell.mark("arrived");
 }
@@ -203,18 +280,31 @@ function frame(now: number, r: Renderer) {
   const { width: W, height: H, canvasHeight: CH } = view, aspect = W / H;
   const { head, pose: P } = timeline(y, H, aspect);
   animate(now / 1000, dt, head);
+  castles(dt, head);
+  // 人與羊一直在動：照 folk.js 每格寫回，陰影跟著重畫（three.js 版的陰影本來就每格重畫）
+  // 人很小：只有人羊在動時陰影圖每 3 格重畫一次（慢 1/20 秒看不出來），捲動、開砲時照樣每格重畫
+  if (folk && !reduced) { const c = cars[0]?.position; folk.tick(now / 1000, dt, c ? [c.x, c.y, c.z] : [1e4, 0, 0]); if (++folkFrames % 3 === 0) shadowMoved = true; }
+  game?.step(now / 1000, dt);
+  if (game?.busy()) shadowMoved = true;
   for (const root of roots) root.node.updateWorld(root.parent);
   // 目錄進來後，島跟著頁面一起往上捲走；目錄蓋滿就不用畫
   const over = layout ? Math.max(0, y + H - layout.catalogTop) : 0;
   const dir = dirOf(P.az, P.el), eye: V3 = [P.f[0] + dir[0] * P.d, P.f[1] + dir[1] * P.d, P.f[2] + dir[2] * P.d];
+  // 開砲、隕石的震動（城堡戰的 game.ts 寫在 rig 上）
+  const R = rigC?.rig;
+  if (R) {
+    if (R.shake > 0.003) for (let a = 0; a < 3; a++) eye[a] += (Math.random() - 0.5) * R.shake * 0.9;
+    R.shake *= Math.exp(-dt * 6);
+  }
   const { fov, near, far } = file.camera!;
   r.setCamera(lookAt(identity(), eye, P.f), perspective(identity(), { fov, aspect, near, far, view: { fullWidth: W, fullHeight: H, offsetX: P.ox * W, offsetY: P.oy * H + over, width: W, height: CH } }));
   sunAt(P.f, 64);
   if (shadowMoved) { r.invalidateShadow(); shadowMoved = false; }
-  r.render(over < H - 2 ? draws : []);
+  r.render(over < H - 2 ? (game ? game.draws(draws.slice()) : draws) : []);
   if (firstSeen === firstTotal) {
     shell.complete({ drawCalls: r.drawCalls.last });
     void loadRest().catch((error) => shell.fail(error));
+    void loadField().catch((error) => shell.fail(error));
   }
 }
 
@@ -231,5 +321,7 @@ const shell = runWorker<Init>({
     if (data.type === "resize") { view = data as unknown as View; place(); }
     else if (data.type === "layout") layout = data as unknown as Layout;
     else if (data.type === "scroll") scrollTarget = data.y as number;
+    // 四站的動作按鈕（data-play）：城堡戰放隕石、全線通車鳴笛（大富翁、抽籤之後補）
+    else if (data.type === "play") { if (data.i === 0) meteor(); else if (data.i === 1) { toot = 1; folk?.cheer(); } }
   },
 });

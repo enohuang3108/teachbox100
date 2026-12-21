@@ -18,7 +18,7 @@ for (const path of paths.split(",")) {
   });
   await page.goto(`http://localhost:${port}${path}`, { waitUntil: "load" });
   await page.waitForTimeout(5000); // 整座世界（或 three.js 版的三站玩具）都蓋好
-  await page.evaluate(() => window.__engines?.home?.worker.addEventListener("message", (e) => { if (e.data.type === "stats" && window.__perf.on) { window.__perf.workerGaps.push(e.data.maxGap); window.__perf.draws = Math.max(window.__perf.draws, e.data.draws); (window.__perf.avg ??= []).push(e.data.drawsAvg); } }));
+  await page.evaluate(() => window.__engines?.home?.worker.addEventListener("message", (e) => { if (e.data.type === "stats" && window.__perf.on) { window.__perf.workerGaps.push(e.data.maxGap); window.__perf.draws = Math.max(window.__perf.draws, e.data.draws); (window.__perf.avg ??= []).push(e.data.drawsAvg); (window.__perf.shadow ??= []).push(e.data.shadowAvg); (window.__perf.seen ??= []).push(e.data.seen + "/" + e.data.live); } }));
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await page.mouse.move(960, 540);
@@ -30,7 +30,7 @@ for (const path of paths.split(",")) {
   await page.waitForTimeout(2000);
   const r = await page.evaluate(() => {
     const p = window.__perf, gaps = p.gaps.sort((a, b) => b - a);
-    return { long: p.long.length, longMax: Math.max(0, ...p.long), mainMaxGap: Math.round(gaps[0] ?? 0), mainP95: Math.round(gaps[Math.floor(gaps.length * 0.05)] ?? 0), mainDrawsPerFrame: Math.round((p.glDraws ?? 0) / Math.max(1, p.gaps.length)), workerMax: Math.max(0, ...p.workerGaps), workerDraws: p.draws, workerDrawsAvg: p.avg ? Math.round(p.avg.reduce((a, b) => a + b, 0) / p.avg.length) : 0, heapMB: Math.round(performance.memory.usedJSHeapSize / 1048576) };
+    return { long: p.long.length, longMax: Math.max(0, ...p.long), mainMaxGap: Math.round(gaps[0] ?? 0), mainP95: Math.round(gaps[Math.floor(gaps.length * 0.05)] ?? 0), mainDrawsPerFrame: Math.round((p.glDraws ?? 0) / Math.max(1, p.gaps.length)), workerMax: Math.max(0, ...p.workerGaps), workerDraws: p.draws, workerDrawsAvg: p.avg ? Math.round(p.avg.reduce((a, b) => a + b, 0) / p.avg.length) : 0, workerShadowAvg: p.shadow ? Math.round(p.shadow.reduce((a, b) => a + b, 0) / p.shadow.length) : 0, seenOfLive: p.seen?.join(" "), heapMB: Math.round(performance.memory.usedJSHeapSize / 1048576) };
   });
   console.log(path.padEnd(22), `${Math.round((Date.now() - t0) / 1000)}s`, JSON.stringify(r));
   await page.close();

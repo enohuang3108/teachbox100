@@ -39,10 +39,11 @@ console.log(`worker ${Math.round(code.length / 1024)} KB（${inputs.length} 個�
 const sceneTs = readFileSync(`${dir}/generated/scene.ts`, "utf8");
 const scene = sceneTs.match(/"(.*?)"/)[1], sceneSize = Number(sceneTs.match(/SCENE_SIZE = (\d+)/)?.[1] ?? 0);
 const restUrl = sceneTs.match(/HOME_REST = "(.*?)"/)?.[1] ?? "", restSize = Number(sceneTs.match(/REST_SIZE = (\d+)/)?.[1] ?? 0);
+const fieldUrl = sceneTs.match(/HOME_FIELD = "(.*?)"/)?.[1] ?? "";
 const boot = await esbuild.build({
   entryPoints: [`${dir}/boot-entry.ts`],
   bundle: true, minify: true, format: "iife", target: "es2022", write: false, tsconfig: "tsconfig.json", legalComments: "none",
-  define: { __WORKER_URL__: JSON.stringify(`/launcher/${name}-worker.${hash}.js`), __SCENE__: JSON.stringify(scene), __SCENE_SIZE__: String(sceneSize), __REST__: JSON.stringify(restUrl), __REST_SIZE__: String(restSize) },
+  define: { __WORKER_URL__: JSON.stringify(`/launcher/${name}-worker.${hash}.js`), __SCENE__: JSON.stringify(scene), __SCENE_SIZE__: String(sceneSize), __REST__: JSON.stringify(restUrl), __REST_SIZE__: String(restSize), __FIELD__: JSON.stringify(fieldUrl) },
 });
 const bootCode = boot.outputFiles[0].text;
 const bootHash = createHash("md5").update(bootCode).digest("hex").slice(0, 10);

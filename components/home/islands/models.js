@@ -338,6 +338,7 @@ export function plinth(gltf, K, keep, reduced, land) {
     // 玩具群的中心：直式螢幕放不下整個構圖，鏡頭改對準這裡
     focus: keep.position.clone().lerp(die.position, 0.5),
     die,
+    waterfall,
     play() {
       if (!roll) {
         // 往前翻 2–4 個四分之一圈，再隨機側翻、轉向；都是整數圈，落地一定正面朝上

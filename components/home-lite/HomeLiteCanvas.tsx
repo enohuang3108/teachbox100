@@ -4,7 +4,7 @@ import { engineOf, stopEngine, warmCanvas } from "@/lib/gl/shell";
 import { useEffect, useRef, useState } from "react";
 import { HOME_CANVAS_ID, HOME_KEY, startHome } from "./boot";
 import { BOOT_URL } from "./generated/boot";
-import { HOME_REST, HOME_REST_SIZE, HOME_SCENE, HOME_SCENE_SIZE } from "./generated/scene";
+import { HOME_FIELD, HOME_REST, HOME_REST_SIZE, HOME_SCENE, HOME_SCENE_SIZE } from "./generated/scene";
 import { WORKER_SRC } from "./generated/worker-src";
 import { connectStage } from "./stage";
 
@@ -15,7 +15,7 @@ import { connectStage } from "./stage";
 export function HomeLiteCanvas() {
   // 預熱過（滑到連結時）的畫布已經畫好開場，直接放進來；hydrate 時一定沒有（直接開網址的畫布在 HTML 裡），兩邊一致
   const [warm] = useState(() => warmCanvas(HOME_KEY));
-  if (typeof window !== "undefined" && !warm) startHome({ source: WORKER_SRC }, { url: HOME_SCENE, size: HOME_SCENE_SIZE, rest: { url: HOME_REST, size: HOME_REST_SIZE } });
+  if (typeof window !== "undefined" && !warm) startHome({ source: WORKER_SRC }, { url: HOME_SCENE, size: HOME_SCENE_SIZE, rest: { url: HOME_REST, size: HOME_REST_SIZE }, field: HOME_FIELD });
   const mount = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = mount.current?.closest<HTMLElement>(".home"), state = engineOf(HOME_KEY);

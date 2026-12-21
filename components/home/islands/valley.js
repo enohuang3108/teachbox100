@@ -36,7 +36,8 @@ export function stream({ mesh, m, rbox }, root, { x = RIVER * CELL, north = -5 *
     }
   }
   flow(0);
-  return { glints, flow };
+  // lines、fall：匯出給自己的引擎用（scripts/launcher/export-home.mjs）
+  return { glints, flow, lines, fall };
 }
 
 /** 草地台地：x、z、w、d 是格數，bottom、top 是高度 */

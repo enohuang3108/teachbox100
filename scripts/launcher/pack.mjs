@@ -102,7 +102,13 @@ function encode({ pos, nor, idx, col = null }, flat = false) {
   const delta = new Int32Array(tri.length);
   for (let k = 0, prev = 0; k < tri.length; k++) { delta[k] = tri[k] - prev; prev = tri[k]; }
   const wide = delta.some((d) => d > 32767 || d < -32768);
-  return { v, i: tri.length, min, max, big: v > 65535, wide, pos: push(q), nor: flat ? -1 : push(n), idx: push(wide ? delta : Int16Array.from(delta)), ...(flat ? { flat: true } : {}) };
+  // 頂點色（不壓的格式）：sRGB 的 u8 x4，照重排後的順序
+  let cb = null;
+  if (col) {
+    cb = new Uint8Array(v * 4);
+    for (let j = 0; j < v; j++) for (let a = 0; a < 3; a++) cb[j * 4 + a] = Math.round(Math.pow(Math.max(0, Math.min(1, col[order[j] * 3 + a])), 1 / 2.2) * 255);
+  }
+  return { v, i: tri.length, min, max, big: v > 65535, wide, pos: push(q), nor: flat ? -1 : push(n), idx: push(wide ? delta : Int16Array.from(delta)), ...(cb ? { colored: true, col: push(cb) } : {}), ...(flat ? { flat: true } : {}) };
 }
 
 const mul = (m, x, y, z, w) => [m[0] * x + m[4] * y + m[8] * z + m[12] * w, m[1] * x + m[5] * y + m[9] * z + m[13] * w, m[2] * x + m[6] * y + m[10] * z + m[14] * w];

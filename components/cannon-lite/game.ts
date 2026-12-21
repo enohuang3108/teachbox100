@@ -31,7 +31,15 @@ export interface GameEvents {
   flash: (strength: number) => void;
 }
 
-export function createGame(file: File, f32: (at: number, n: number) => Float32Array, rig: Rig, { reducedMotion, events }: { reducedMotion: boolean; events: GameEvents }) {
+/** 首頁用（scene.js 傳給 createBattlefield 的 bare）：地面高度由外面給、逃跑的小人換成首頁的人偶。城堡戰都不用給 */
+export interface FieldOptions {
+  /** 這一點（世界座標）的地面高；null 是掉出地形外 */
+  ground?: (p: V3) => number | null;
+  /** 逃跑的小人：紅隊、藍隊各一個形狀，共用一個材質（城堡戰預設是膠囊身體＋球頭） */
+  runner?: { geos: [Geo, Geo]; mat: Mat };
+}
+
+export function createGame(file: File, f32: (at: number, n: number) => Float32Array, rig: Rig, { reducedMotion, events, ground, runner }: { reducedMotion: boolean; events: GameEvents } & FieldOptions) {
   const shape = (g: number) => file.shapes[g];
   const mat = (m: number) => file.mats[m];
   const P = file.prefabs;
@@ -107,6 +115,7 @@ export function createGame(file: File, f32: (at: number, n: number) => Float32Ar
     return h;
   };
   const groundAt = (p: V3) => {
+    if (ground) return ground(p);
     const side = p[0] < 0 ? -1 : 1, t = teams[side < 0 ? 0 : 1];
     const lx = side < 0 ? p[0] + ISL.cx : ISL.cx - p[0], lz = side < 0 ? p[2] : -p[2];
     return heightAt(t.data.tiers, lx, lz);
@@ -317,10 +326,14 @@ export function createGame(file: File, f32: (at: number, n: number) => Float32Ar
   function spawnRunners(e: (typeof teams)[number], pW: V3, n: number) {
     const center = e.castle.root.toWorld([0, 0, 0]);
     for (let i = 0; i < n; i++) {
-      const g = new Obj(), body = meshObj(G.runBody, e.side < 0 ? M.runRed : M.runBlue), head = meshObj(G.runHead, M.skin);
-      body.position = [0, 0.37, 0]; head.position = [0, 0.86, 0];
-      g.add(body, head);
-      g.scale = [2, 2, 2];
+      const g = new Obj();
+      if (runner) g.add(meshObj(runner.geos[e.side < 0 ? 0 : 1], runner.mat));
+      else {
+        const body = meshObj(G.runBody, e.side < 0 ? M.runRed : M.runBlue), head = meshObj(G.runHead, M.skin);
+        body.position = [0, 0.37, 0]; head.position = [0, 0.86, 0];
+        g.add(body, head);
+        g.scale = [2, 2, 2];
+      }
       const a = rnd() * Math.PI * 2, start = add(center, [Math.cos(a) * 3.6, 0, Math.sin(a) * 3.6]);
       g.position = [start[0], groundAt(start) ?? 0, start[2]];
       const away = norm(add(norm([start[0] - center[0], 0, start[2] - center[2]]), [(rnd() - 0.5) * 0.6, 0, (rnd() - 0.5) * 0.6]));
@@ -524,7 +537,18 @@ export function createGame(file: File, f32: (at: number, n: number) => Float32Ar
   }
 
   // ---------- 每格更新 ----------
+  // 首頁：垮掉的城堡過幾秒從地上長回來（scene.js 的 stepCastles）
+  let grow: { root: Obj; base: V3; t: number } | null = null;
+  function stepGrow(dt: number) {
+    if (!grow) return;
+    grow.t += dt / 0.7;
+    const k = Math.min(1, grow.t), e = 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2, w = Math.min(1, 0.6 + 0.4 * e), b = grow.base;
+    grow.root.scale = [b[0] * w, b[1] * e + 0.001, b[2] * w];
+    if (k >= 1) { grow.root.scale = [...b]; grow = null; }
+  }
+
   function step(time: number, dtReal: number) {
+    stepGrow(dtReal);
     const dt = dtReal * (slow > 0 ? 0.32 : 1);
     slow = Math.max(0, slow - dtReal);
     for (let i = shells.length - 1; i >= 0; i--) {
@@ -660,8 +684,21 @@ export function createGame(file: File, f32: (at: number, n: number) => Float32Ar
       R.seq = []; R.shake = 0;
       teams.forEach(resetCastle);
     },
-    /** 遊戲中有東西在動（陰影要重畫）：砲彈、碎塊、火、小人 */
-    busy: () => shells.length > 0 || debris.some((d) => !d.rest) || runners.length > 0 || fx.length > 0,
+    /** 遊戲中有東西在動（陰影要重畫）：砲彈、碎塊、火、小人、長回來的城堡 */
+    busy: () => shells.length > 0 || debris.some((d) => !d.rest) || runners.length > 0 || fx.length > 0 || grow !== null,
+    /** 冒一團煙（首頁的火車煙、鋪軌清掉樹石用同一套粒子） */
+    puff,
+    /** 這一隊的城堡垮了（首頁用：過幾秒 regrow） */
+    collapsed: (i: number) => teams[i].castle.done,
+    /** 首頁：這一隊的城堡重蓋，從地上長回來 */
+    regrow(i: number) {
+      resetCastle(teams[i]);
+      const root = teams[i].castle.root;
+      grow = { root, base: [...root.scale] as V3, t: 0 };
+      root.scale = [root.scale[0] * 0.6, 0.001, root.scale[2] * 0.6];
+    },
+    /** three.js 版的 field.busy(side)：這一隊城堡垮了、或還有砲彈在飛（首頁的隕石、火車經過的齊射照這個決定開不開） */
+    busyAt: (i: number) => teams[i].castle.done || shells.length > 0,
     islands: teams.map((t) => t.island.world),
     /** 一開始照老師存的耐久排打擊順序（還沒開砲前換耐久不用重蓋：城堡長得一樣，只差打哪裡） */
     setHp(hp: number) {

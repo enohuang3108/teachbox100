@@ -8,8 +8,9 @@ export interface Geo {
   v: number; i: number; min: V3; max: V3; big: boolean; wide?: boolean; pos: number; nor: number; idx: number;
   /** 平面著色的形狀：不存法線（nor 是 -1），頂點照位置共用，toon 在 fragment 用三角形自己算法線 */
   flat?: boolean;
-  /** 有頂點色（sRGB u8 x4） */
+  /** 有頂點色（sRGB u8 x4）；col 是它在場景檔本體裡的位移（不壓的格式） */
   colored?: boolean;
+  col?: number;
   /** 執行時才做的形狀（魔法陣的平面）：直接帶陣列，不從場景檔讀 */
   arrays?: { pos: Uint16Array; nor: Int8Array | null; idx: Uint16Array | Uint32Array; col?: Uint8Array | null };
 }
@@ -28,6 +29,8 @@ export interface Draw {
   visible?: boolean;
   /** 給遊戲改：重複擺放的矩陣或顏色改了，下一格重新上傳 */
   dirty?: boolean;
+  /** 重複擺放改了也不自動重畫陰影圖，由呼叫的人用 invalidateShadow 決定（首頁一直走動的人羊，陰影隔幾格才更新） */
+  lazyShadow?: boolean;
   /** 包住整個形狀的球（model 的座標）：有的話，鏡頭或陰影看不到就不畫 */
   bounds?: { c: V3; r: number };
 }
@@ -145,7 +148,7 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       pos: make(gl.ARRAY_BUFFER, new Uint16Array(body, bodyAt + geo.pos, geo.v * 3)),
       nor: geo.flat ? null : make(gl.ARRAY_BUFFER, new Int8Array(body, bodyAt + geo.nor, geo.v * 2)),
       idx: make(gl.ELEMENT_ARRAY_BUFFER, index),
-      col: null,
+      col: geo.colored && geo.col !== undefined ? make(gl.ARRAY_BUFFER, new Uint8Array(body, bodyAt + geo.col, geo.v * 4)) : null,
     };
     buffers.set(key, out);
     return out;
@@ -196,7 +199,7 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       gl.bindBuffer(gl.ARRAY_BUFFER, entry.inst);
       gl.bufferData(gl.ARRAY_BUFFER, d.instances.matrices, gl.DYNAMIC_DRAW);
       if (entry.color && d.instances.colors) { gl.bindBuffer(gl.ARRAY_BUFFER, entry.color); gl.bufferData(gl.ARRAY_BUFFER, d.instances.colors, gl.DYNAMIC_DRAW); }
-      if (d.cast) shadowDirty = true; // 粒子、碎石不投影子，改了不用重畫陰影
+      if (d.cast && !d.lazyShadow) shadowDirty = true; // 粒子、碎石不投影子，改了不用重畫陰影
     }
     d.dirty = false;
     return entry.vao;
@@ -239,7 +242,8 @@ export function createRenderer(gl: WebGL2RenderingContext) {
 
   // ---------- 畫 ----------
   let width = 1, height = 1;
-  const drawCalls = { last: 0 };
+  /** last：上一格的繪製次數（含陰影圖）；shadow：其中畫陰影圖的；seen／live：鏡頭看得到的繪製、全部可見的繪製 */
+  const drawCalls = { last: 0, shadow: 0, seen: 0, live: 0 };
   function setGeo(p: Program, g: Geo) {
     gl.uniform3f(p.u("uQMin"), g.min[0], g.min[1], g.min[2]);
     gl.uniform3f(p.u("uQScale"), g.max[0] - g.min[0], g.max[1] - g.min[1], g.max[2] - g.min[2]);
@@ -255,11 +259,12 @@ export function createRenderer(gl: WebGL2RenderingContext) {
   }
 
   function render(draws: Draw[]) {
-    drawCalls.last = 0;
+    drawCalls.last = 0; drawCalls.shadow = 0;
     const live = draws.filter((d) => d.visible !== false && (!d.instances || d.instances.count > 0));
     // 鏡頭看不到的不畫（陰影圖另外照光的範圍挑）
     planesOf(multiply(viewProj, proj, view), camPlanes);
     const seen = live.filter((d) => inside(camPlanes, d));
+    drawCalls.seen = seen.length; drawCalls.live = live.length;
     live.forEach(vaoOf); // 改過的重複擺放先上傳，陰影才知道要不要重畫
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
@@ -277,6 +282,7 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       shadowDirty = false;
+      drawCalls.shadow = drawCalls.last;
     }
     gl.viewport(0, 0, width, height);
     gl.clearColor(0, 0, 0, 0);

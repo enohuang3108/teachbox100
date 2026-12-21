@@ -141,7 +141,8 @@ export function folk(K, land) {
         write();
       };
       tick(0, 1, new THREE.Vector3(1e4, 0, 0));
-      return { root, tick, cheer() { cheer = 1; } };
+      // actors、sets、stage：匯出給自己的引擎用（scripts/launcher/export-home.mjs）
+      return { root, tick, cheer() { cheer = 1; }, actors, sets, stage };
     },
   };
 }

@@ -72,15 +72,17 @@ export function runWorker<I extends BaseInit>(hooks: WorkerHooks<I>): WorkerShel
   }
 
   // 量測用：每秒回報這一秒最長的一格、畫了幾格、每格幾次繪製（平均與最後一格）
-  let statAt = 0, statMax = 0, statFrames = 0, statDraws = 0, prevNow = 0;
+  let statAt = 0, statMax = 0, statFrames = 0, statDraws = 0, statShadow = 0, prevNow = 0;
   function stats(now: number) {
     if (prevNow) statMax = Math.max(statMax, now - prevNow);
     prevNow = now;
     statFrames++;
     statDraws += renderer?.drawCalls.last ?? 0;
+    statShadow += renderer?.drawCalls.shadow ?? 0;
     if (now - statAt < 1000) return;
-    ctx.postMessage({ type: "stats", maxGap: Math.round(statMax), frames: statFrames, draws: renderer?.drawCalls.last ?? 0, drawsAvg: Math.round(statDraws / statFrames) });
-    statAt = now; statMax = 0; statFrames = 0; statDraws = 0;
+    const c = renderer?.drawCalls;
+    ctx.postMessage({ type: "stats", maxGap: Math.round(statMax), frames: statFrames, draws: c?.last ?? 0, drawsAvg: Math.round(statDraws / statFrames), shadowAvg: Math.round(statShadow / statFrames), seen: c?.seen ?? 0, live: c?.live ?? 0 });
+    statAt = now; statMax = 0; statFrames = 0; statDraws = 0; statShadow = 0;
   }
 
   function frame(now: number) {

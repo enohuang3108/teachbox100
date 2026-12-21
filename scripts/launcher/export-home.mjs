@@ -9,6 +9,7 @@ import { chromium } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createPacker } from "./pack.mjs";
+import { extractField, packField } from "./field.mjs";
 
 const port = process.argv[2] ?? "3100";
 // 白板與筆電常見的長寬比；比 13:10 窄的版面（字在上、島在下）之後再收
@@ -98,8 +99,15 @@ const raw = await page.evaluate((seen) => {
     // 樹石的 i 是它擋在第幾節鐵軌（鋪到那一節就縮掉）
     ...w.rail.blocks.map((b) => ({ o: b.o, role: "block", i: b.i, s: b.s.toArray() })),
     { o: w.rail.flag, role: "flag", i: 0 },
+    // 瀑布上往下流的反光（valley.js 的 stream）：開場那一道＋下游四層
+    ...[h.desk.waterfall, ...w.rivers].flatMap((r) => r.lines.map(({ line, offset }) => ({ o: line, role: "glint", i: 0, extra: { offset, fall: r.fall } }))),
+    // 佈景裡左右擺動的（scenery.js 的 moving）
+    ...h.props().moving.map((o, i) => ({ o, role: "sway", i, extra: { top: o === h.props().top } })),
   ];
-  const dynamic = new Set(dyn.map((d) => d.o));
+  // 兩座城堡與砲台由 field.mjs 另外匯出（home-field.bin，worker 用城堡戰的 game.ts 開砲、打垮、長回來）
+  // 人與羊（folk.js）：關節一棵樹、每種部位一批重複擺放，worker 照抄 tick 每格寫回；不算不會動的
+  const people = h.people;
+  const dynamic = new Set([...dyn.map((d) => d.o), ...h.field.teams.flatMap((t) => [t.castle.root, t.cannon.g]), ...people.sets.map((x) => x.im)]);
   const underDynamic = (o) => { for (let p = o; p; p = p.parent) if (dynamic.has(p)) return true; return false; };
   // 城堡戰的特效（砲彈、煙、碎石）：執行時才出現，不是場景的一部分。目錄方塊是 Lambert，usable 會擋掉
   const effects = new Set(Object.values(h.field.exportable.geos).map((g) => g.uuid));
@@ -119,7 +127,7 @@ const raw = await page.evaluate((seen) => {
     };
   };
   // 擋路的樹石：鋪到就縮掉，先照原本的大小記下來
-  const nodes = dyn.filter((d) => d.role !== "laid" && d.role !== "car").map((d) => ({ role: d.role, i: d.i, parent: arr(d.o.parent.matrixWorld), tree: { ...ser(d.o), ...(d.s ? { s: d.s } : {}) } }));
+  const nodes = dyn.filter((d) => d.role !== "laid" && d.role !== "car").map((d) => ({ role: d.role, i: d.i, ...(d.extra ? { extra: d.extra } : {}), parent: arr(d.o.parent.matrixWorld), tree: { ...ser(d.o), ...(d.s ? { s: d.s } : {}) } }));
 
   // ---------- 不會動的（在讓鋪軌整條鋪好之前記，免得鋪軌的煙也被當成場景） ----------
   const statics = [], staticInst = [];
@@ -146,13 +154,29 @@ const raw = await page.evaluate((seen) => {
   scene.updateMatrixWorld(true);
   for (const d of dyn.filter((d) => d.role === "laid" || d.role === "car")) nodes.push({ role: d.role, i: d.i, parent: arr(d.o.parent.matrixWorld), tree: ser(d.o) });
 
+  // ---------- 人與羊：關節（父子關係＋TRS）、每種部位的形狀與顏色、每個人的參數 ----------
+  people.stage.updateMatrixWorld(true);
+  const joints = [], jointIndex = new Map();
+  people.stage.traverse((o) => { jointIndex.set(o, joints.length); joints.push({ parent: o === people.stage ? -1 : jointIndex.get(o.parent), p: o.position.toArray(), r: [o.rotation.x, o.rotation.y, o.rotation.z], s: o.scale.toArray() }); });
+  const J = (o) => (o ? jointIndex.get(o) : -1);
+  const folk = {
+    // stage 本身不在場景裡：關節的矩陣是相對 root（掛在 land 上，重複擺放就畫在 root 底下）
+    parent: arr(people.root.matrixWorld),
+    joints,
+    sets: people.sets.map(({ im, list }) => ({ g: geoId(im.geometry), m: matId(im.material), cast: im.castShadow, colors: Array.from(im.instanceColor.array.slice(0, list.length * 3)), joints: list.map((n) => J(n.o)) })),
+    actors: people.actors.map((a) => ({
+      root: J(a.root), body: J(a.body), top: J(a.top), neck: J(a.neck), legs: a.legs.map(J), arms: a.arms.map(J),
+      home: a.home.toArray(), turn: a.turn, phase: a.phase, to: a.to ? a.to.toArray() : null, pose: a.pose ?? null, sheep: !!a.sheep, duck: !!a.duck,
+    })),
+  };
+
   // ---------- 鐵軌曲線（land 的座標）、捲動時間軸 ----------
   const STEP = 0.5, N = Math.ceil(w.line.length / STEP) + 1, line = [];
   for (let k = 0; k < N; k++) { const p = w.line.at(Math.min(w.line.length, k * STEP)); line.push(p.x, p.y, p.z, p.turn, p.pitch); }
   const toonMat = (() => { let found; scene.traverse((o) => { if (!found && o.material?.uniforms?.uSideRight) found = o.material; }); return found; })();
   const c = sun.shadow.camera;
   return {
-    geos: [...geos.values()], mats: [...mats.values()], statics, staticInst, nodes, skipped, warn,
+    geos: [...geos.values()], mats: [...mats.values()], statics, staticInst, nodes, folk, skipped, warn,
     sideRight: toonMat.uniforms.uSideRight.value.toArray(), shadowColor: toonMat.uniforms.uShadow.value.toArray(),
     camera: { fov: cam.fov, near: cam.near, far: cam.far },
     vp: arr(cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse)),
@@ -166,6 +190,13 @@ const raw = await page.evaluate((seen) => {
     line: { step: STEP, n: N, data: line },
   };
 }, seen);
+const fieldRaw = await page.evaluate(extractField, "home");
+// 城堡被打中時逃跑的人偶（folk.js 的 runaway）：紅隊、藍隊各一個形狀，頂點色上色
+const runner = await page.evaluate(() => {
+  const shapes = [];
+  for (const side of [-1, 1]) window.__home.runner({ mat: () => null, mesh: (geo) => { shapes.push(geo); return {}; } }, side);
+  return shapes.map((g) => ({ pos: Array.from(g.attributes.position.array), nor: Array.from(g.attributes.normal.array), idx: g.index ? Array.from(g.index.array) : null, col: Array.from(g.attributes.color.array) }));
+});
 await browser.close();
 if (raw.warn.length) console.warn("注意：", [...new Set(raw.warn)].join("；"));
 
@@ -200,9 +231,11 @@ function pack(file) {
     const geo = raw.geos[s.g], I = indexOf(geo);
     items.push({ kind: "inst", s, score: file === "first" ? s.matrices.reduce((a, m) => a + area(placed(geo, m), I), 0) : 0 });
   }
-  // 火車在開場看得到，放第一個檔；其餘會動的放第二個
-  for (const n of raw.nodes) if ((n.role === "car") === (file === "first"))
-    items.push({ kind: "node", n, score: file === "first" ? meshesOf(n.tree).reduce((a, m) => a + area(placed(raw.geos[m.g], m.wm), indexOf(raw.geos[m.g])), 0) : 0 });
+  // 會動的：開場看得到（火車、開場那道瀑布的反光）放第一個檔，其餘放第二個
+  for (const n of raw.nodes) {
+    const score = meshesOf(n.tree).reduce((a, m) => a + area(placed(raw.geos[m.g], m.wm), indexOf(raw.geos[m.g])), 0);
+    if ((score > 0) === (file === "first")) items.push({ kind: "node", n, score: file === "first" ? score : 0 });
+  }
   items.sort((a, b) => b.score - a.score);
 
   const out = [];
@@ -222,9 +255,16 @@ function pack(file) {
       const s = it.s, geo = encodeGeo(raw.geos[s.g]);
       const inst = push(Float32Array.from(s.matrices.flat())), colors = s.colors ? push(Float32Array.from(s.colors)) : null;
       out.push({ t: "d", m: s.m, cast: s.cast, receive: s.receive, geo, count: s.matrices.length, inst, colors, end: packer.offset });
-    } else out.push({ t: "n", role: it.n.role, i: it.n.i, parent: it.n.parent, tree: encodeTree(it.n.tree), end: packer.offset });
+    } else out.push({ t: "n", role: it.n.role, i: it.n.i, ...(it.n.extra ? { extra: it.n.extra } : {}), parent: it.n.parent, tree: encodeTree(it.n.tree), end: packer.offset });
   }
-  const common = { version: 3, mats: raw.mats, items: out };
+  // 人與羊放在第一個檔的最後：開場看得到幾個人，但開場的地形、城堡先畫
+  let folk;
+  if (file === "first") {
+    const F = raw.folk;
+    folk = { parent: F.parent, joints: F.joints, actors: F.actors, sets: F.sets.map((x) => ({ geo: encodeGeo(raw.geos[x.g]), m: x.m, cast: x.cast, colors: push(Float32Array.from(x.colors)), joints: x.joints })) };
+    folk.end = packer.offset;
+  }
+  const common = { version: 3, mats: raw.mats, items: out, ...(folk ? { folk } : {}) };
   // 鐵軌曲線表放在第一個檔的最後：火車要它，但開場的畫面不用等它
   const header = file === "first"
     ? { ...common, sideRight: raw.sideRight, shadowColor: raw.shadowColor, light: raw.light, camera: raw.camera, open: { wide, narrow }, track: raw.track, consts: raw.consts, line: { step: raw.line.step, n: raw.line.n, at: push(Float32Array.from(raw.line.data)), end: packer.offset } }
@@ -236,6 +276,19 @@ function pack(file) {
 }
 
 const first = pack("first"), rest = pack("rest");
+
+// ---------- 城堡與砲台：城堡戰的場景檔格式（components/cannon-lite/scene.ts 讀），外加首頁的人偶 ----------
+const fieldPacker = createPacker();
+const fieldHeader = packField(fieldRaw, fieldPacker);
+const white = [1, 1, 1];
+fieldHeader.runner = {
+  geos: runner.map((g) => fieldPacker.encode(fieldPacker.weld(g.pos, g.nor, g.idx, false, g.col))),
+  // folk.js 的 flatMat：全白、乘頂點色、不吃影子
+  mat: { k: "toon", top: white, left: white, right: white, brick: 0, ao: 0, aoBase: 0, crack: 0, shade: 0, tint: 1, pane: [0, 0, 0], hole: [0.07, 0.03, 0.02], depth: 0 },
+};
+const field = fieldPacker.finish(fieldHeader);
+writeFileSync("public/launcher/home-field.bin", field.packed);
+console.log(`home-field.bin 傳輸 ${Math.round(field.packed.length / 1024)} KB（解開 ${Math.round(field.raw / 1024)} KB）：城堡 ${fieldHeader.teams.length} 座、形狀 ${Object.keys(fieldHeader.shapes).length} 種`);
 mkdirSync("public/launcher", { recursive: true });
 writeFileSync("public/launcher/home-first.bin", first.packed);
 writeFileSync("public/launcher/home-rest.bin", rest.packed);
@@ -243,6 +296,6 @@ const hash = (b) => createHash("md5").update(b).digest("hex").slice(0, 8);
 mkdirSync("components/home-lite/generated", { recursive: true });
 writeFileSync(
   "components/home-lite/generated/scene.ts",
-  `// scripts/launcher/export-home.mjs 產生，不要手改\nexport const HOME_SCENE = "/launcher/home-first.bin?v=${hash(first.packed)}";\n/** 解開後的大小：worker 先開好這麼大的空間，邊收邊填 */\nexport const HOME_SCENE_SIZE = ${first.raw};\nexport const HOME_REST = "/launcher/home-rest.bin?v=${hash(rest.packed)}";\nexport const HOME_REST_SIZE = ${rest.raw};\n`,
+  `// scripts/launcher/export-home.mjs 產生，不要手改\nexport const HOME_SCENE = "/launcher/home-first.bin?v=${hash(first.packed)}";\n/** 解開後的大小：worker 先開好這麼大的空間，邊收邊填 */\nexport const HOME_SCENE_SIZE = ${first.raw};\nexport const HOME_REST = "/launcher/home-rest.bin?v=${hash(rest.packed)}";\nexport const HOME_REST_SIZE = ${rest.raw};\nexport const HOME_FIELD = "/launcher/home-field.bin?v=${hash(field.packed)}";\n`,
 );
 console.log(`略過（自己的引擎還不會畫）：${JSON.stringify(raw.skipped)}`);
