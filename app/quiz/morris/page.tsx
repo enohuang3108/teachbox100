@@ -2,30 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
-import { Button } from "@/components/atoms/shadcn/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/atoms/shadcn/dialog";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { MorrisStage } from "@/components/morris/MorrisStage";
 import { SetupPanel } from "@/components/morris/SetupPanel";
 import { useMorrisGame } from "@/components/morris/useMorrisGame";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import { GAME_STAGE_ID, PageTemplate } from "@/components/templates/PageTemplate";
+import { usePause } from "@/components/molecules/PlayBar";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { useSound } from "@/lib/hooks/useSound";
 import { useMorrisStore } from "@/lib/morris/store";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
-import { FlagOff } from "lucide-react";
 
 const pageInfo: PageWithKey = {
   ...pages["quiz-morris"],
@@ -36,10 +22,9 @@ export default function MorrisPage() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
-  const [entered, setEntered] = useState(false);
-  const [setupOpen, setSetupOpen] = useState(false);
-  const [confirmSettings, setConfirmSettings] = useState(false);
-  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(true);
+  const pause = usePause();
 
   const { bankId, cap, names, sound, setSound } = useMorrisStore();
   const saved = useSelectedBank(bankId);
@@ -52,136 +37,86 @@ export default function MorrisPage() {
     setSetupOpen(true);
   });
 
-  // 每次 render 都 filter 會變成新陣列，遊戲會當成換了題庫而重開
-  const active = useMemo(() => (saved ? activeQuestions(saved) : DEFAULT_QUESTIONS), [saved]);
-  const game = useMorrisGame(active, cap);
+  // 設定卡上現在的題庫；round 是這一局開始時的那一份。
+  // 每次 render 都 filter 會變成新陣列，遊戲會當成換了題庫而重開，所以 bank 包在 useMemo 裡
+  const draft = useMemo(
+    () => ({ bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap }),
+    [bankId, saved, cap],
+  );
+  const [round, setRound] = useState(draft);
+  // 比內容：改了又改回來就不用重開。隊名、注音、音效不在裡面，隨時改都能接著玩
+  const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
+
+  const game = useMorrisGame(round.bank, round.cap, setupOpen || pause.frozen);
   useGameSounds(game.state, sound);
+  const over = game.state.phase === "over";
 
   const begin = () => {
+    setRound(draft);
     game.restart();
     setSetupOpen(false);
-    setEntered(true);
+    setStarted(true);
   };
-  const openSettings = () => {
-    const inProgress = game.state.board.some(Boolean) && game.state.phase !== "over";
-    if (inProgress) setConfirmSettings(true);
-    else setSetupOpen(true);
+  /** 回到剛才那一局；題庫與難度改回這一局用的 */
+  const resume = () => {
+    useMorrisStore.setState({ bankId: round.bankId, cap: round.cap });
+    setSetupOpen(false);
+  };
+  const panel = !started || over ? (
+    <SetupPanel
+      playing={started}
+      startLabel="開始比賽"
+      onStart={begin}
+      cancel={over ? { label: "回到結果", onClick: resume } : undefined}
+    />
+  ) : changed ? (
+    <SetupPanel
+      playing
+      startLabel="重新開始"
+      onStart={begin}
+      cancel={{ label: "不改了，繼續", onClick: resume }}
+      note="改了題庫或難度，要重新開始"
+    />
+  ) : (
+    <SetupPanel playing startLabel="繼續比賽" onStart={resume} note="比賽暫停中" />
+  );
+
+  const exit = () => {
+    game.restart();
+    setStarted(false);
+    setSetupOpen(true);
   };
 
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <Tip label="重新開始">
-        <RefreshCWIcon
-          className={ACTION_BTN}
-          size={20}
-          aria-label="重新開始"
-          onClick={game.restart}
+  return (
+    <PageTemplate
+      page={pageInfo}
+      setup={{
+        open: hydrated && setupOpen,
+        started,
+        panel,
+        onClose: resume,
+        play: {
+          pause,
+          onSettings: () => setSetupOpen(true),
+          sound,
+          onSound: setSound,
+          onRestart: game.restart,
+          onExit: exit,
+          onFinish: over ? undefined : game.endAsDraw,
+          phoneRow: true,
+        },
+      }}
+    >
+      {hydrated && (
+        <MorrisStage
+          game={game}
+          started={started}
+          names={names}
+          sound={sound}
+          onSettings={() => setSetupOpen(true)}
         />
-      </Tip>
-      <SettingsButton onClick={openSettings} />
-      <Tip label="結束本局">
-        <button
-          type="button"
-          aria-label="結束本局"
-          className={`${ACTION_BTN} flex items-center justify-center`}
-          disabled={game.state.phase === "over"}
-          onClick={() => setConfirmEnd(true)}
-        >
-          <FlagOff size={20} />
-        </button>
-      </Tip>
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
-  );
-
-  return (
-    <>
-      <PageTemplate
-        page={pageInfo}
-        actions={actions}
-        landing={{
-          startLabel: "開始使用",
-          onStart: () => setSetupOpen(true),
-          entered,
-        }}
-      >
-        {hydrated && (
-          <MorrisStage
-            game={game}
-            names={names}
-            sound={sound}
-            onSettings={() => setSetupOpen(true)}
-          />
-        )}
-      </PageTemplate>
-
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <SetupPanel onStart={begin} />
-        </DialogContent>
-      </Dialog>
-
-      <ConfirmDialog
-        open={confirmSettings}
-        onOpenChange={setConfirmSettings}
-        title="離開這一局？"
-        description="棋盤會清空，回到設定後要重新開始。"
-        cancel="繼續比"
-        confirm="回到設定"
-        onConfirm={() => {
-          setConfirmSettings(false);
-          setSetupOpen(true);
-        }}
-      />
-      <ConfirmDialog
-        open={confirmEnd}
-        onOpenChange={setConfirmEnd}
-        title="要以和局結束嗎？"
-        description="最後的棋盤會保留在結果畫面。"
-        cancel="繼續比"
-        confirm="結束本局"
-        onConfirm={() => {
-          setConfirmEnd(false);
-          game.endAsDraw();
-        }}
-      />
-    </>
-  );
-}
-
-function ConfirmDialog({
-  open,
-  onOpenChange,
-  title,
-  description,
-  cancel,
-  confirm,
-  onConfirm,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  title: string;
-  description: string;
-  cancel: string;
-  confirm: string;
-  onConfirm: () => void;
-}) {
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
-        </DialogHeader>
-        <div className="flex justify-end gap-2">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>{cancel}</Button>
-          <Button variant="destructive" onClick={onConfirm}>{confirm}</Button>
-        </div>
-      </DialogContent>
-    </Dialog>
+      )}
+    </PageTemplate>
   );
 }
 

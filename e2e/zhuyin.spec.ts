@@ -30,13 +30,11 @@ test("注音實際載入、遊戲套用、重整保留並按單元獨立記憶",
 test("問答遊戲只有題目與作答選項顯示注音", async ({ page }) => {
   test.setTimeout(120_000);
   await page.goto("/ultimate-password");
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
   await page.getByRole("switch", { name: "顯示注音", exact: true }).click();
   await expect(page.getByRole("switch", { name: "顯示注音", exact: true })).toBeChecked();
   await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
-  await expect.poll(() => page.locator("#game-stage h2").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Bpmf Zihi Sans");
+  await expect.poll(() => page.locator("#game-stage section h2").evaluate((el) => getComputedStyle(el).fontFamily)).toContain("Bpmf Zihi Sans");
   const answers = page.locator("#game-stage button.zhuyin-text");
   await expect(answers.first()).toBeVisible();
   for (const answer of await answers.all()) {

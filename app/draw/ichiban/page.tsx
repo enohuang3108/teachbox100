@@ -1,17 +1,12 @@
 "use client";
 
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { DrawStage, SETUP_FRAME } from "@/components/draw/DrawStage";
 import type { IchibanView } from "@/components/draw/types";
 import { IchibanPrizeList } from "@/components/ichiban/IchibanPrizeList";
 import { IchibanSettings } from "@/components/ichiban/IchibanSettings";
 import { IchibanTearControls } from "@/components/ichiban/IchibanTearCard";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import { GAME_STAGE_ID, PageTemplate } from "@/components/templates/PageTemplate";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { BOARD_MAX } from "@/lib/ichiban/board";
 import { prizeTotal, type IchibanPrize } from "@/lib/ichiban/prizes";
 import { useIchibanStore } from "@/lib/ichiban/store";
@@ -83,15 +78,10 @@ export default function IchibanPage() {
   return (
     <PageTemplate
       page={pageInfo}
-      actions={
-        <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-          <SettingsButton onClick={() => setOpen(true)} />
-          <SoundToggleButton on={sound} onToggle={setSound} />
-          <Tip label="全螢幕">
-            <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-          </Tip>
-        </TooltipProvider>
-      }
+      actions={{
+        onSettings: () => setOpen(true),
+        sound: { on: sound, onToggle: setSound },
+      }}
       setup={{
         open: hydrated && open,
         started,

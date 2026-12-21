@@ -57,7 +57,20 @@ const TEXTAREA =
 
 const hasImage = (g: PairGroup) => effectiveFaces(g).some(isImageFace);
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: {
+  startLabel: string;
+  onStart: () => void;
+  cancel?: { label: string; onClick: () => void };
+  note?: string;
+  /** 遊戲中打開的，不給分享 */
+  playing: boolean;
+}) {
   const { deck, setDeck, preview, setPreview, back, setBack, restoreStarter } =
     useMemoryStore();
   const [confirmRestore, setConfirmRestore] = useState(false);
@@ -108,9 +121,12 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
       <StepSetup
         title="翻翻配對設定"
         blocker={blocker}
-        startLabel="開始遊戲"
-        share={{ unit: "memory", setup: { deck, preview } }}
+        tabs
+        startLabel={startLabel}
         onStart={onStart}
+        cancel={cancel}
+        note={note}
+        share={playing ? undefined : { unit: "memory", setup: { deck, preview } }}
         steps={[
           {
             key: "deck",

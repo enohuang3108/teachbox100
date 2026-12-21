@@ -2,18 +2,10 @@
 
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { Dialog, DialogContent } from "@/components/atoms/shadcn/dialog";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { Quiz } from "@/components/multiplication/Quiz";
 import { SetupPanel } from "@/components/multiplication/SetupPanel";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import {
-  GAME_STAGE_ID,
-  PageTemplate,
-} from "@/components/templates/PageTemplate";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { useMultiplicationStore } from "@/lib/math/store";
 import { useEffect, useState } from "react";
 
@@ -41,21 +33,14 @@ export default function MultiplicationPage() {
   const [round, setRound] = useState(0);
   const { tables, count, sound, setSound } = useMultiplicationStore();
 
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <SettingsButton onClick={() => setSetupOpen(true)} />
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
-  );
-
   return (
     <>
       <PageTemplate
         page={pageInfo}
-        actions={actions}
+        actions={{
+          onSettings: () => setSetupOpen(true),
+          sound: { on: sound, onToggle: setSound },
+        }}
         landing={{
           startLabel: "開始使用",
           onStart: () => setSetupOpen(true),

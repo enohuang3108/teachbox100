@@ -20,17 +20,26 @@ export function useRailGame(level: Level, paused: boolean) {
   const [countdown, setCountdown] = useState(COUNT);
   const [hold, setHold] = useState(HOLD_MS / 1000);
 
+  const loadMap = useCallback((next: Level, wait: boolean) => {
+    setGame(createGame(next));
+    setReady(wait);
+    setEnded(false);
+    setCountdown(COUNT);
+    setHold(HOLD_MS / 1000);
+  }, []);
+
   const restart = useCallback(
     (next: Level = level, wait = true) => {
-      setGame(createGame(next));
-      setReady(wait);
-      setEnded(false);
-      setCountdown(COUNT);
-      setHold(HOLD_MS / 1000);
+      loadMap(next, wait);
       setRound((r) => r + 1);
     },
-    [level],
+    [level, loadMap],
   );
+
+  const reset = (next: Level) => {
+    loadMap(next, false);
+    setRound(0);
+  };
 
   /** 設定卡按開始：第一局就用運鏡裡那張地圖，鏡頭直接接過去；之後是新地圖。都不再停準備畫面 */
   const start = (next: Level) => {
@@ -79,7 +88,7 @@ export function useRailGame(level: Level, paused: boolean) {
     return result.event;
   };
 
-  return { game, round, scene, ended, countdown, hold, tappable, press, start, restart, begin: () => setReady(false) };
+  return { game, round, scene, ended, countdown, hold, tappable, press, start, restart, reset, begin: () => setReady(false) };
 }
 
 export type RailGame = ReturnType<typeof useRailGame>;

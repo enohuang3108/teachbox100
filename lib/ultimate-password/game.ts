@@ -6,18 +6,18 @@ export type NumberRange = { low: number; high: number };
 export type Round = { secret: number; range: NumberRange; bounds: NumberRange; endsAt: number | null };
 
 export const DEFAULT_BOUNDS: NumberRange = { low: 1, high: 100 };
-export const RANGE_LIMIT = { min: 0, max: 1000, span: 10 };
+/** 密碼範圍只能選平方數，石台才排得成正方形：1 到 N，N 個洞排成 √N × √N */
+export const GRID_SIZES = [36, 100, 144, 324] as const;
 /** 總限時（分鐘），0 = 不限時 */
 export const TIME_LIMITS = [0, 1, 2, 3, 5, 10] as const;
 export type TimeLimit = (typeof TIME_LIMITS)[number];
 
-/** 設定的範圍哪裡不對；null = 可以玩 */
-export function rangeError({ low, high }: NumberRange): string | null {
-  if (!Number.isInteger(low) || !Number.isInteger(high)) return "最小值與最大值都要填整數";
-  if (low < RANGE_LIMIT.min || high > RANGE_LIMIT.max)
-    return `範圍要在 ${RANGE_LIMIT.min} 到 ${RANGE_LIMIT.max} 之間`;
-  if (high - low + 1 < RANGE_LIMIT.span) return `最大值要比最小值大，且至少 ${RANGE_LIMIT.span} 個數字`;
-  return null;
+/** 舊設定或舊連結的範圍（以前可以自填）換成數字個數最接近的那一種；不是範圍就回 null */
+export function gridBounds({ low, high }: NumberRange): NumberRange | null {
+  if (!Number.isInteger(low) || !Number.isInteger(high) || high < low) return null;
+  const count = high - low + 1;
+  const size = GRID_SIZES.reduce((best, n) => (Math.abs(n - count) < Math.abs(best - count) ? n : best));
+  return { low: 1, high: size };
 }
 
 export function playableQuestions(questions: Question[]): Question[] {

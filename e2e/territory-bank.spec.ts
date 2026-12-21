@@ -1,3 +1,4 @@
+import { openSetup } from "./open-setup";
 import { expect, test } from "@playwright/test";
 import * as XLSX from "xlsx";
 
@@ -12,8 +13,7 @@ const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
 test("題庫清單：匯入用檔名、鉛筆編輯與勾選、分享後對方看得到題庫名稱", async ({ page, browser }) => {
   await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
   await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
-  await page.goto("/quiz/territory", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
+  await openSetup(page, "/quiz/territory");
   const list = page.getByRole("radiogroup", { name: "題庫" });
   await expect(list.getByRole("radio", { name: "內建題庫" })).toBeChecked();
 
@@ -39,8 +39,6 @@ test("題庫清單：匯入用檔名、鉛筆編輯與勾選、分享後對方�
   await expect(list).toContainText("普通 2");
   await expect(list).toContainText("停用 1");
 
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await page.getByRole("button", { name: "分享設定", exact: true }).click();
   const long = page.getByRole("textbox", { name: "完整連結" });
   await expect(long).toHaveValue(/#.+/);

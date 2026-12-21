@@ -1,7 +1,7 @@
 # 出題遊戲與題庫
 
-七個出題遊戲共用瀏覽器裡的題庫清單：領地戰（`/quiz/territory`）、[圈叉搶答](./morris.md)、[打怪闖關](./quest.md)、[城堡戰](./cannon.md)、
-[鋪軌大作戰](./rail-rush.md)、[教學大富翁](./monopoly.md)、[終極密碼](./ultimate-password.md)。這份管領地戰、題庫與分享代碼，其他遊戲的玩法看各自的檔。老師也可以用首頁「使用分享連結」輸入代碼，帶入別人分享的題庫與設定。
+七個出題遊戲共用瀏覽器裡的題庫清單：領地戰（`/quiz/territory`）、[圈叉搶答](./morris.md)、[勇者大冒險](./quest.md)、[城堡戰](./cannon.md)、
+[全線通車](./rail-rush.md)、[教學大富翁](./monopoly.md)、[終極密碼](./ultimate-password.md)。這份管領地戰、題庫與分享代碼，其他遊戲的玩法看各自的檔。老師也可以用首頁「使用分享連結」輸入代碼，帶入別人分享的題庫與設定。
 
 ## Sub-features
 
@@ -11,16 +11,16 @@
 
 ## How to get to it (user POV)
 
-- 首頁目錄切到「全班一起玩」→「領地戰」卡 →「開始使用」→ 題庫 →「下一步」→ 遊戲設定 →「下一步」→ 輔助 →「開始比賽」
+- 首頁目錄切到「全班一起玩」→「領地戰」卡 → 進頁面就是設定卡，上方分頁「題庫／遊戲設定／輔助」→「開始比賽」
 - 題庫：任一出題遊戲的題庫步驟 →「在瀏覽器出題」或鉛筆鈕
-- 題庫步驟有兩種走法：領地戰、圈叉搶答、打怪闖關、終極密碼是介紹頁 →「開始使用」→「下一步」；城堡戰、鋪軌大作戰、大富翁一進頁面就是設定卡，步驟是上方分頁，沒有「下一步」
+- 題庫步驟：終極密碼、領地戰、圈叉搶答、勇者大冒險、城堡戰、全線通車、大富翁一進頁面就是設定卡，步驟是上方分頁，沒有「下一步」
 - 分享：首頁或一般頁頁首「使用分享連結」→ 輸入代碼 →「開啟」
 
 ## Driving it with Playwright
 
 Preconditions: baseline。`territory` 關掉 `speechSynthesis`，不朗讀；`share-open` 攔截 `/api/share/*`，不碰 Redis。
 
-- `.factory/verify drive quiz territory` → 棋盤 12–15 格、2 支灰旗；兩隊準備後出現「5」，倒數完出現「藍隊選…」按鈕
+- `.factory/verify drive quiz territory`（關掉 WebGL，走平面棋盤）→ 棋盤 12–15 格、2 支灰旗；兩隊準備後出現「5」，倒數完出現「藍隊選…」按鈕
 - `.factory/verify drive quiz library` → 七個遊戲的題庫清單都有「QA共用題庫」，編輯框的第 1 題維持原文
 - `.factory/verify drive quiz share-open` → 預覽顯示「領地戰／三年級自然」，`abcdefgh` 顯示找不到，其他代碼顯示服務錯誤
 - 截圖：`_quiz_territory.png`

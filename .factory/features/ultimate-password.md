@@ -9,7 +9,7 @@
 
 ## How to get to it (user POV)
 
-- 首頁目錄「全班一起玩」→「終極密碼」卡 →「開始使用」→「下一步」→「開始遊戲」
+- 首頁目錄「全班一起玩」→「終極密碼」卡 → 進頁面就是設定卡（上方分頁「題庫／遊戲設定／輔助」）→「開始遊戲」
 
 ## Driving it with Playwright
 
@@ -17,7 +17,7 @@ Preconditions: baseline。
 
 - `.factory/verify drive ultimate-password play` → `status` 顯示「答對了！正確答案：…」；`slider「選擇數字」` →「確認密碼」後顯示新的「目前密碼範圍」
 - `.factory/verify drive ultimate-password resume` → 重新整理後範圍相同
-- 截圖：`_ultimate-password.png`（介紹頁）
+- 截圖：`_ultimate-password.png`（設定頁）
 
 ## Gotchas
 

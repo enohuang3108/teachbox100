@@ -30,9 +30,6 @@ const finishSpeaking = (page: Page) =>
 test("終極密碼打開設定就停止朗讀，關掉設定再唸一次", async ({ page }) => {
   await fakeSpeech(page);
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
   await page.getByRole("button", { name: "開始遊戲" }).click();
   await expect.poll(() => lastSpoken(page)).toBeTruthy();
   const times = await page.evaluate(() => (window as SpeechWindow).spoken!.length);
@@ -53,17 +50,15 @@ test("大富翁音效調到 0 就不朗讀，題目直接可以作答，選項�
   await page.getByRole("button", { name: "擲骰子", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("答對才能購買")).toBeVisible({ timeout: 15_000 });
-  await expect(dialog.locator("fieldset button").first()).toBeEnabled();
+  await expect(dialog.getByRole("button", { name: /選 / }).first()).toBeEnabled();
   expect(await lastSpoken(page)).toBeUndefined();
   await expect(dialog.getByRole("button", { name: /唸選項/ })).toHaveCount(0);
 });
 
 test("圈叉搶答兩隊題目不同，不提供朗讀也不唸題", async ({ page }) => {
   await fakeSpeech(page);
-  await page.goto("/quiz/morris", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await openSetup(page, "/quiz/morris");
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
   await expect(page.getByRole("switch", { name: "顯示注音" })).toBeVisible();
   await expect(page.getByRole("region", { name: "題目朗讀設定" })).toHaveCount(0);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
@@ -78,11 +73,9 @@ test("終極密碼先唸題目，唸完才開放作答，再按選項右上角�
   await fakeSpeech(page);
   await page.addInitScript(() => { Math.random = () => 0.11; });
   await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
   await page.getByRole("button", { name: "開始遊戲" }).click();
-  await expect.poll(() => lastSpoken(page)).toBe(await page.locator("#game-stage h2").textContent());
+  const question = page.getByRole("region", { name: "全班題目" }).getByRole("heading");
+  await expect.poll(() => lastSpoken(page)).toBe(await question.textContent());
   const answer = page.getByRole("button", { name: "是", exact: true });
   await expect(answer).toBeDisabled();
   const speaker = page.getByRole("button", { name: /^唸選項「/ }).first();
@@ -106,7 +99,7 @@ test("大富翁先唸題目，唸完才開放作答，再按選項右上角的�
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByText("答對才能購買")).toBeVisible({ timeout: 15_000 });
   await expect.poll(() => lastSpoken(page)).toBeTruthy();
-  const answers = dialog.locator("fieldset button");
+  const answers = dialog.getByRole("button", { name: /選 / });
   await expect(answers.first()).toBeDisabled();
   const speaker = dialog.getByRole("button", { name: /^唸選項「/ }).first();
   await expect(speaker).toBeDisabled();

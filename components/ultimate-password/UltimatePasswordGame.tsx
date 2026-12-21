@@ -1,38 +1,25 @@
 "use client";
 
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
-import { TickSlider } from "@/components/atoms/TickSlider";
-import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
 import { Button } from "@/components/atoms/shadcn/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/atoms/shadcn/dialog";
-import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { Countdown } from "@/components/monopoly/Countdown";
 import {
   FeedbackOverlay,
   type AnswerFeedback,
 } from "@/components/ultimate-password/FeedbackOverlay";
+import { PasswordStage, type StoneBoard } from "@/components/ultimate-password/PasswordStage";
+import { useDemoBoard } from "@/components/ultimate-password/demo";
 import { SetupPanel } from "@/components/ultimate-password/SetupPanel";
 import { TimeUpExplosion } from "@/components/ultimate-password/TimeUpExplosion";
 import { WinCelebration } from "@/components/ultimate-password/WinCelebration";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import {
-  GAME_STAGE_ID,
-  PageTemplate,
-} from "@/components/templates/PageTemplate";
+import { usePause } from "@/components/molecules/PlayBar";
+import { SIDE_BORDER, SIDE_COLOR, TeamMessage, TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuestionCard";
+import { PageTemplate } from "@/components/templates/PageTemplate";
+import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
 import { useSound } from "@/lib/hooks/useSound";
 import {
   drawQuestion,
   resolveRoundGuess,
-  rulerStep,
   startRound,
 } from "@/lib/ultimate-password/game";
 import { ULTIMATE_PASSWORD_QUESTIONS } from "@/lib/ultimate-password/questions";
@@ -40,8 +27,7 @@ import { useUltimatePasswordProgress, useUltimatePasswordStore } from "@/lib/ult
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
 import { useOptionReading, useQuestionReading } from "@/lib/questions/speech";
-import { SpokenOption } from "@/components/organisms/SpokenOption";
-import { ANSWER_CONTENT, ANSWER_GRID, answerTextClass, REPLAY_BTN } from "@/lib/ui-classes";
+import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { playableOf } from "@/lib/territory/rules";
 import {
@@ -53,22 +39,32 @@ import {
 
 const CORRECT_FEEDBACK_MS = 1000;
 const WRONG_FEEDBACK_MS = 1200;
+/** 舊存檔沒有 stones；固定同一個空陣列，石台才不會每次重畫都重擺 */
+const NO_STONES: number[] = [];
 
 const pageInfo: PageWithKey = { ...pages["ultimate-password"], key: "ultimate-password" };
 
 export function UltimatePasswordGame() {
   // persist 要等 client 才有資料；SEO 區塊在 PageTemplate 裡照常 SSR，只擋遊戲本體
   const [hydrated, setHydrated] = useState(false);
-  const [entered, setEntered] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(true);
+  const pause = usePause();
+  const frozen = setupOpen || pause.frozen;
   useEffect(() => {
     setHydrated(true);
-    // 重新整理時這一局還在，直接回到遊戲，不經過介紹頁
-    if (useUltimatePasswordProgress.getState().round) setEntered(true);
+    // 重新整理時這一局還在，直接回到遊戲，不經過設定頁
+    if (useUltimatePasswordProgress.getState().round) {
+      setStarted(true);
+      setSetupOpen(false);
+    }
   }, []);
-  const [setupOpen, setSetupOpen] = useState(false);
-  const [confirmLeave, setConfirmLeave] = useState(false);
 
   const { bankId, cap, ordered, sound, setSound, low, high, minutes } = useUltimatePasswordStore();
+  // 設定卡改的是 store；roundSetup 是這一局開始時的設定，不一樣就要重新開始。音效不放進來
+  const draft = { bankId, cap, ordered, low, high, minutes };
+  const [roundSetup, setRoundSetup] = useState(draft);
+  const changed = JSON.stringify(draft) !== JSON.stringify(roundSetup);
   const saved = useSelectedBank(bankId);
   useSharedSetup("ultimate-password", (setup) => {
     useUltimatePasswordStore.setState({
@@ -85,7 +81,7 @@ export function UltimatePasswordGame() {
   const sfx = useSound();
   const playCorrectSound = () => sound && sfx.playCorrectSound();
   const playWrongSound = () => sound && sfx.playWrongSound();
-  const { question, round, answerAccepted, numberGuess, answerNumber, timeUp } =
+  const { question, round, answerAccepted, numberGuess, stones = NO_STONES, answerNumber, timeUp } =
     useUltimatePasswordProgress();
   const patch = useUltimatePasswordProgress.setState;
   const setNumberGuess = (numberGuess: number) => patch({ numberGuess });
@@ -94,49 +90,61 @@ export function UltimatePasswordGame() {
   const reading = useQuestionReading(
     answerAccepted ? null : question,
     question?.text ?? "",
-    sound && !setupOpen && !confirmLeave,
+    sound && !frozen,
   );
   const [message, setMessage] = useState("");
   const [feedback, setFeedback] = useState<AnswerFeedback | null>(null);
   // 回饋特效出現就收掉喇叭：凸出鈕角的部分在特效範圍外，會露出來
   const speakOption = useOptionReading(
     answerAccepted || feedback ? null : question,
-    sound && !setupOpen && !confirmLeave,
+    sound && !frozen,
   );
-  const answerTransitionTimer = useRef<ReturnType<typeof setTimeout> | null>(
-    null,
-  );
+  const finishFeedback = useRef<(() => void) | null>(null);
+  const [pausedAt, setPausedAt] = useState<number | null>(null);
 
-  useEffect(
-    () => () => {
-      if (answerTransitionTimer.current)
-        clearTimeout(answerTransitionTimer.current);
-    },
-    [],
-  );
+  useEffect(() => {
+    if (!feedback || frozen) return;
+    const timer = setTimeout(() => {
+      finishFeedback.current?.();
+      finishFeedback.current = null;
+      setFeedback(null);
+    }, feedback.duration);
+    return () => clearTimeout(timer);
+  }, [feedback, frozen]);
+
+  useEffect(() => {
+    if (frozen) {
+      setPausedAt((previous) => previous ?? Date.now());
+    } else if (pausedAt !== null) {
+      const elapsed = Date.now() - pausedAt;
+      patch(({ round }) => round?.endsAt ? { round: { ...round, endsAt: round.endsAt + elapsed } } : {});
+      setPausedAt(null);
+    }
+  }, [frozen, pausedAt, patch]);
 
   const bounds = round?.bounds ?? { low, high };
   const range = round?.range ?? bounds;
-  const tick = rulerStep(bounds);
+  const [frame, insets] = useInsets();
+  const [lane, laneInset] = useLaneInset();
   const playable = useMemo(
     () => playableOf(saved ? activeQuestions(saved) : ULTIMATE_PASSWORD_QUESTIONS, cap),
     [saved, cap],
   );
 
   const clearFeedback = () => {
-    if (answerTransitionTimer.current)
-      clearTimeout(answerTransitionTimer.current);
-    answerTransitionTimer.current = null;
+    finishFeedback.current = null;
     setFeedback(null);
   };
 
   const resetGame = () => {
     clearFeedback();
+    setPausedAt(null);
     patch({
       ...drawQuestion(playable, null, Math.random, ordered),
       round: startRound({ bounds: { low, high }, minutes }),
       answerAccepted: false,
-      numberGuess: Math.floor((low + high) / 2),
+      numberGuess: null,
+      stones: [],
       answerNumber: null,
       timeUp: false,
     });
@@ -151,12 +159,8 @@ export function UltimatePasswordGame() {
   };
 
   function showFeedback(nextFeedback: AnswerFeedback, onFinish: () => void) {
+    finishFeedback.current = onFinish;
     setFeedback(nextFeedback);
-    answerTransitionTimer.current = setTimeout(() => {
-      onFinish();
-      setFeedback(null);
-      answerTransitionTimer.current = null;
-    }, nextFeedback.duration);
   }
 
   function submit(value: number, pointerActivated: boolean) {
@@ -189,6 +193,8 @@ export function UltimatePasswordGame() {
       () => {
         patch({
           round: result.round,
+          numberGuess: null,
+          stones: [...(useUltimatePasswordProgress.getState().stones ?? []), value],
           answerAccepted: false,
           ...drawQuestion(playable, useUltimatePasswordProgress.getState().questionDeck, Math.random, ordered),
         });
@@ -235,249 +241,175 @@ export function UltimatePasswordGame() {
 
   const begin = () => {
     resetGame();
+    setRoundSetup(draft);
     setSetupOpen(false);
-    setEntered(true);
+    setStarted(true);
   };
-  const openSettings = () => {
-    // 範圍縮過又還沒猜中時，回設定會丟掉這一局
-    const narrowed = range.low !== bounds.low || range.high !== bounds.high;
-    if (narrowed && answerNumber === null && !timeUp) setConfirmLeave(true);
-    else setSetupOpen(true);
+  /** 回到剛才那一局；設定改回這一局用的 */
+  const resume = () => {
+    useUltimatePasswordStore.setState(roundSetup);
+    setSetupOpen(false);
   };
-
-  const actions = (
-    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-      <Tip label="重新出題">
-        <RefreshCWIcon
-          className={ACTION_BTN}
-          size={20}
-          aria-label="重新出題"
-          onClick={resetGame}
-        />
-      </Tip>
-      <SettingsButton onClick={openSettings} />
-      <SoundToggleButton on={sound} onToggle={setSound} />
-      <Tip label="全螢幕">
-        <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-      </Tip>
-    </TooltipProvider>
+  const exit = () => {
+    clearFeedback();
+    patch(useUltimatePasswordProgress.getInitialState());
+    setSelectedAnswer("");
+    setMessage("");
+    setStarted(false);
+    setSetupOpen(true);
+  };
+  const over = answerNumber !== null || timeUp;
+  const demo = useDemoBoard(low, high, hydrated && !started);
+  // 範圍外的洞也能放，只限設定的範圍；還沒選就是 null，石台上不浮石頭
+  const guess = numberGuess === null ? null : Math.min(bounds.high, Math.max(bounds.low, numberGuess));
+  const picking = answerAccepted && question !== null && !feedback && !over;
+  const board = useMemo<StoneBoard>(() => ({
+    low: bounds.low,
+    high: bounds.high,
+    rangeLow: range.low,
+    rangeHigh: range.high,
+    guess,
+    picking,
+    stones,
+    solved: answerNumber,
+    lost: timeUp && round ? round.secret : null,
+  }), [bounds.low, bounds.high, range.low, range.high, guess, picking, stones, answerNumber, timeUp, round]);
+  const panel = !started || over ? (
+    <SetupPanel
+      playing={started}
+      startLabel="開始遊戲"
+      onStart={begin}
+      cancel={started ? { label: "回到結果", onClick: resume } : undefined}
+    />
+  ) : changed ? (
+    <SetupPanel
+      playing
+      startLabel="重新開始"
+      onStart={begin}
+      cancel={{ label: "不改了，繼續", onClick: resume }}
+      note="改了題庫或規則，要重新開始"
+    />
+  ) : (
+    <SetupPanel playing startLabel="繼續遊戲" onStart={resume} note="遊戲暫停中" />
   );
 
   return (
-    <>
       <PageTemplate
         page={pageInfo}
-        actions={actions}
-        landing={{
-          startLabel: "開始使用",
-          onStart: () => setSetupOpen(true),
-          entered,
+        setup={{
+          open: hydrated && setupOpen,
+          started,
+          panel,
+          onClose: resume,
+          play: {
+            pause,
+            phoneRow: true,
+            sound,
+            onSound: setSound,
+            onSettings: () => setSetupOpen(true),
+            onRestart: resetGame,
+            onExit: exit,
+            // 整局倒數放在離開鈕右邊；暫停時先收掉，恢復後照順延的截止時間重掛
+            status: round?.endsAt && !over && !frozen && pausedAt === null
+              ? <Countdown endsAt={round.endsAt} onExpire={explode} />
+              : undefined,
+          },
         }}
       >
         {hydrated && (
-          <section className="relative isolate mx-auto flex min-h-[min(72svh,680px)] w-full max-w-5xl flex-col items-center gap-8 text-center">
-            {feedback && <FeedbackOverlay feedback={feedback} />}
-            {timeUp && round ? (
-              <div className="password-win-enter relative my-auto flex w-full flex-col items-center py-8">
-                <output className="sr-only">
-                  時間到，爆炸了！正確密碼是 {round.secret}
-                </output>
+          // 石台鋪滿螢幕、圓鈕浮在上面；手機的設定頁只有設定卡
+          <div className={cn("@container relative flex w-full flex-col overflow-hidden md:h-svh md:min-h-[32rem]", !started && "max-md:hidden")}>
+            <section aria-label="石台" className="relative h-[min(34rem,62svh)] shrink-0 md:absolute md:inset-0 md:h-auto">
+              <PasswordStage
+                view={started ? "game" : "tour"}
+                board={started ? board : demo}
+                insets={insets}
+                onPick={setNumberGuess}
+                onConfirm={() => guess !== null && submit(guess, true)}
+              />
+              {/* 鏡頭照這一塊框洞：設定頁讓出頂列與設定卡，遊玩時讓出狀態列與題目框 */}
+              <div
+                ref={frame}
+                className={cn(
+                  "pointer-events-none absolute inset-0",
+                  started
+                    ? cn("top-[calc(env(safe-area-inset-top)+5rem)] md:inset-x-16 md:top-6", answerNumber !== null && "bottom-[13rem] md:bottom-[30%]")
+                    : "md:top-20 md:right-[calc(var(--setup-w)+0.75rem)] md:bottom-44 [#game-stage:fullscreen_&]:top-0",
+                )}
+                style={started && laneInset && !over ? { bottom: laneInset } : undefined}
+              />
+              {feedback && <FeedbackOverlay feedback={feedback} />}
+            </section>
+
+            {started && timeUp && round ? (
+              <div className="password-win-enter pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 p-4">
+                <output className="sr-only">時間到，爆炸了！正確密碼是 {round.secret}</output>
                 <TimeUpExplosion secret={round.secret} sound={sound} />
-                <Button
-                  size="lg"
-                  className={cn("relative mt-10", REPLAY_BTN)}
-                  onClick={resetGame}
-                >
+                <Button size="lg" className={cn("pointer-events-auto", REPLAY_BTN)} onClick={resetGame}>
                   再玩一局
                 </Button>
               </div>
-            ) : answerNumber !== null ? (
-              <div className="password-win-enter relative my-auto flex w-full flex-col items-center py-8">
-                <output className="sr-only">
-                  破解成功！正確密碼是 {answerNumber}
-                </output>
-                <div aria-label={`數字答案 ${answerNumber}`} className="w-full">
-                  <WinCelebration secret={answerNumber} sound={sound} />
-                </div>
-                <Button
-                  size="lg"
-                  className={cn("relative mt-10", REPLAY_BTN)}
-                  onClick={resetGame}
-                >
-                  再玩一局
-                </Button>
+            ) : started && answerNumber !== null ? (
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center p-4 pb-[max(2rem,6svh)]">
+                <output className="sr-only">破解成功！正確密碼是 {answerNumber}</output>
+                <WinCelebration sound={sound}>
+                  <Button size="lg" className={cn("pointer-events-auto", REPLAY_BTN)} onClick={resetGame}>
+                    再玩一局
+                  </Button>
+                </WinCelebration>
               </div>
-            ) : (
-              <div className="contents" inert={feedback !== null}>
-                <div className="w-full space-y-4">
-                  {question ? (
-                    <div className="rounded-3xl border-2 border-ink/10 bg-card px-8 py-7 shadow-sm">
-                      <h2 className="zhuyin-text text-hero text-foreground">
-                        {question.text}
-                      </h2>
-                      {answerAccepted && (
-                        <output className="password-answer-enter mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-2xl bg-success-soft px-5 py-3 text-success-ink">
-                          <span className="text-body-lg font-bold">
-                            ✓ 答對了，來猜密碼！
-                          </span>
-                          <span className="text-body-lg font-bold">
-                            正確答案：{question.answer}
-                          </span>
-                        </output>
+            ) : started && (
+              <div
+                ref={lane}
+                inert={feedback !== null || frozen}
+                className="relative flex flex-col items-center gap-2 p-3 md:absolute md:inset-x-0 md:bottom-0 md:p-[1.4cqw]"
+              >
+                {message && <p aria-live="polite" className="text-body rounded-full bg-card px-4 font-bold text-foreground">{message}</p>}
+                <TeamQuestionCard
+                  side="blue"
+                  name="全班"
+                  hideName
+                  // 跟領地戰的「3 分題」同一個位置與樣式：題目框上緣最右邊
+                  aside={
+                    <span className={cn("bg-card rounded-full border-[clamp(2px,0.3cqw,5px)] px-[0.9cqw] py-[0.25cqw] text-[clamp(0.85rem,1.3cqw,1.5rem)] font-bold tabular-nums max-md:px-2.5", SIDE_BORDER.blue, SIDE_COLOR.blue)}>
+                      目前密碼範圍：{range.low} 到 {range.high}
+                    </span>
+                  }
+                  className={cn("w-full max-w-4xl text-left shadow-md", reading && "[&_button]:opacity-50")}
+                >
+                  {!question ? (
+                    <TeamMessage title="目前題庫沒有符合難度的題目" body="請調整設定。" />
+                  ) : answerAccepted ? (
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                      <output className="text-body-lg flex flex-wrap items-center gap-x-4 gap-y-1 font-bold text-success-ink">
+                        <span>✓ 答對了，來猜密碼！</span>
+                        <span className="text-ink-soft">{guess === null ? "點一個洞，石頭會浮在上面" : "再點一次，或按右邊放進去"}</span>
+                      </output>
+                      {guess !== null && (
+                        <Button size="lg" className="min-h-12 rounded-full px-6 text-lg font-bold" onClick={(event) => submit(guess, event.detail !== 0)}>
+                          放進 {guess} 號洞
+                        </Button>
                       )}
                     </div>
                   ) : (
-                    <p className="rounded-2xl bg-warning-soft px-5 py-4 text-warning-ink">
-                      目前題庫沒有符合難度的題目，請調整設定。
-                    </p>
+                    <TeamQuestion
+                      side="blue"
+                      name=""
+                      heading="h2"
+                      question={question}
+                      options={question.type === "choice" ? (question.options ?? []) : ["是", "否"]}
+                      disabled={!!selectedAnswer || reading}
+                      feedback={null}
+                      message=""
+                      speak={speakOption}
+                      onAnswer={checkQuestionAnswer}
+                    />
                   )}
-                  <div className="flex flex-wrap items-center justify-center gap-4">
-                    <p className="text-h2 font-semibold tabular-nums text-foreground">
-                      目前密碼範圍：{range.low} 到 {range.high}
-                    </p>
-                    {round?.endsAt && (
-                      <Countdown
-                        endsAt={round.endsAt}
-                        onExpire={explode}
-                        className="h-14 px-6 text-[clamp(1.5rem,3vw,2rem)]"
-                      />
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex w-full flex-1 flex-col items-center justify-end gap-6 pb-2">
-                  {message && (
-                    <p
-                      aria-live="polite"
-                      className="text-body-lg font-bold text-foreground"
-                    >
-                      {message}
-                    </p>
-                  )}
-                  {!answerAccepted && question && (
-                    <div
-                      className={cn(ANSWER_GRID, "w-full grid-cols-2 gap-4", question.type === "choice" && "max-sm:grid-cols-1")}
-                    >
-                      {(question.type === "choice"
-                        ? (question.options ?? [])
-                        : ["是", "否"]
-                      ).map((option) => (
-                        // 按下後不改色不改字：結果交給中央的回饋卡講，按鈕只擋住重按
-                        <SpokenOption key={option} option={option} speak={speakOption} disabled={reading} className="-top-3 -right-3 size-14">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          disabled={!!selectedAnswer || reading}
-                          className={cn(
-                            ANSWER_CONTENT,
-                            "min-h-24 transition-[transform,opacity] duration-press ease-out active:scale-[0.97] disabled:opacity-100",
-                            reading && "disabled:opacity-50",
-                            answerTextClass(option),
-                          )}
-                          onClick={(event) =>
-                            checkQuestionAnswer(option, event.detail !== 0)
-                          }
-                        >
-                          {option}
-                        </Button>
-                        </SpokenOption>
-                      ))}
-                    </div>
-                  )}
-                  {answerAccepted && question && (
-                    <div className="password-answer-enter w-full space-y-4">
-                      <div className="flex items-center gap-3">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon"
-                          className="size-16 text-3xl transition-transform duration-press ease-out active:scale-[0.97]"
-                          aria-label="減少 1"
-                          disabled={numberGuess <= bounds.low}
-                          onClick={() =>
-                            patch((s) => ({ numberGuess: Math.max(bounds.low, s.numberGuess - 1) }))
-                          }
-                        >
-                          −
-                        </Button>
-                        <TickSlider
-                          value={numberGuess}
-                          onChange={setNumberGuess}
-                          min={bounds.low}
-                          max={bounds.high}
-                          step={1}
-                          tickEvery={tick}
-                          majorEvery={tick * 4}
-                          tickStart={bounds.low - (bounds.low % tick)}
-                          label="選擇數字"
-                          className="flex-1"
-                        />
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon"
-                          className="size-16 text-3xl transition-transform duration-press ease-out active:scale-[0.97]"
-                          aria-label="增加 1"
-                          disabled={numberGuess >= bounds.high}
-                          onClick={() =>
-                            patch((s) => ({ numberGuess: Math.min(bounds.high, s.numberGuess + 1) }))
-                          }
-                        >
-                          +
-                        </Button>
-                      </div>
-                      <div className="pt-4">
-                        <Button
-                          type="button"
-                          size="lg"
-                          className="mx-auto h-16 w-1/2 rounded-xl !text-h2"
-                          onClick={(event) =>
-                            submit(numberGuess, event.detail !== 0)
-                          }
-                        >
-                          確認密碼
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                </TeamQuestionCard>
               </div>
             )}
-          </section>
+          </div>
         )}
       </PageTemplate>
-
-      {/* 放在 PageTemplate 外面：介紹頁階段 children 不渲染，設定要在那時就能開 */}
-      <Dialog open={setupOpen} onOpenChange={setSetupOpen}>
-        <DialogContent className="max-w-4xl gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <SetupPanel onStart={begin} />
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={confirmLeave} onOpenChange={setConfirmLeave}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>離開這一局？</DialogTitle>
-            <DialogDescription>
-              密碼範圍會清掉，回到設定後要重新開始。
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setConfirmLeave(false)}>
-              繼續玩
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={() => {
-                setConfirmLeave(false);
-                setSetupOpen(true);
-              }}
-            >
-              回到設定
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-    </>
   );
 }

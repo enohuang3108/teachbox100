@@ -7,13 +7,13 @@ const units = [
   { path: "/draw/wheel", names: true },
   { path: "/draw/gacha", names: true },
   { path: "/draw/ichiban" },
-  { path: "/memory", start: "開始使用" },
+  { path: "/memory" },
   { path: "/scoreboard", start: "開始使用" },
-  { path: "/quiz/territory", start: "開始使用" },
-  { path: "/quiz/morris", start: "開始使用" },
-  { path: "/quiz/quest", start: "開始使用" },
+  { path: "/quiz/territory" },
+  { path: "/quiz/morris" },
+  { path: "/quiz/quest" },
   { path: "/quiz/cannon" },
-  { path: "/ultimate-password", start: "開始使用" },
+  { path: "/ultimate-password" },
   { path: "/rail-rush" },
 ] as const;
 

@@ -35,6 +35,8 @@ TEXT_SOURCES = [
     "components/home/stage.ts",
     "components/home/HomeStage.tsx",
     "components/home/HomeCatalog.tsx",
+    "components/home/HomeMenu.tsx",
+    "components/home/theme.ts",
     "components/home/islands/scene.js",
     "components/home/islands/models.js",
     "components/molecules/AppChrome.tsx",
@@ -46,7 +48,7 @@ TEXT_SOURCES = [
 
 # 寫在 HomeStage 與 AppChrome 裡、一打開就看得到的字。漏了也只是改由 home-text.woff2 補上，晚一點出現
 OPEN_TEXT = (
-    "遊戲開始，知識留下使用分享連結使用回饋找教具城堡戰鋪軌大作戰教學大富翁抽籤"
+    "遊戲開始，知識留下使用分享連結使用回饋春天夏天秋天冬天峽谷午夜找教具城堡戰全線通車教學大富翁抽籤"
     "答對就開砲，打垮對方的城堡火車開過來了，快鋪鐵軌！最多 20 人同樂的教學大富翁轉盤、扭蛋機、一番賞、爬格子、骰子，五種抽法"
 )
 

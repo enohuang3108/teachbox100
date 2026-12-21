@@ -12,15 +12,31 @@ const ICON_BTN =
  * 頂列的「?」：說明、課綱、FAQ 與其他教材。
  * 用原生 dialog：關著時文字仍在 server 回傳的 HTML 裡，搜尋引擎讀得到。
  */
-export function UnitHelp({ pageKey, page }: { pageKey: string; page: Page }) {
+export function UnitHelp({
+  pageKey,
+  page,
+  className = ICON_BTN,
+  onOpenChange,
+}: {
+  pageKey: string;
+  page: Page;
+  className?: string;
+  onOpenChange?: (open: boolean) => void;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <button type="button" aria-label="說明" className={ICON_BTN} onClick={() => dialog.current?.showModal()}>
+      <button type="button" aria-label="說明" className={className}
+        onClick={() => {
+          dialog.current?.showModal();
+          onOpenChange?.(true);
+        }}
+      >
         <CircleHelp size={20} aria-hidden />
       </button>
       <dialog
         ref={dialog}
+        onClose={() => onOpenChange?.(false)}
         aria-label={`${page.title}說明`}
         // 內容墊滿整個 dialog，點到 dialog 本身就是點在外面的遮罩
         onClick={(event) => event.target === event.currentTarget && dialog.current?.close()}

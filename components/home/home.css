@@ -24,7 +24,9 @@
   transition: opacity 0.2s;
 }
 .home-canvas canvas {
-  display: block;
+  /* 換配色時新舊兩張疊著淡入 */
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
@@ -32,6 +34,11 @@
   opacity: 1;
 }
 
+
+/* 只剩靜態圖時換不了配色。第一次載入（data-boot）還不知道跑不跑得動，先留著 */
+body:has(.home[data-scene="still"]:not([data-boot])) .home-theme {
+  display: none;
+}
 
 /* ---------- 開場 ---------- */
 .home-open {
@@ -47,82 +54,66 @@
   z-index: -2;
   background: var(--open);
 }
+/* 左邊一欄字，右下角留給 3D 檯面（畫布或 .home-corner 靜態圖），其餘留白 */
 .home-hero {
+  --side: max(56px, (100vw - 1320px) / 2);
   position: absolute;
   inset: 0;
   z-index: 1;
   height: 100svh;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  text-align: center;
+  padding: 12svh var(--side) 0;
   pointer-events: none;
 }
 .home-hero h1 {
+  font-size: clamp(42px, min(5vw, 8.6svh), 80px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+}
+.home-brand {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--brand-red);
   font-family: "TeachBox Wordmark", var(--font-display);
-  font-size: clamp(34px, min(5.9vw, 10.6svh), 102px);
+  font-size: 15px;
   font-weight: 400;
+  letter-spacing: 0.06em;
   line-height: 1;
   text-transform: uppercase;
 }
 .home-hero p {
-  margin-top: 0.7em;
-  font-size: clamp(19px, 2vw, 32px);
-  font-weight: 700;
-  line-height: 1.4;
+  margin-top: 22px;
+  color: var(--ink-soft);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 500;
+  line-height: 1.8;
 }
-.home-isle {
-  --x: var(--wx);
-  --y: var(--wy);
-  --size: calc(var(--ww) * var(--margin) * min(100vw, var(--wide-limit)));
+.home-corner {
   position: absolute;
-  left: calc(var(--x) * 100% - var(--size) / 2);
-  top: calc(var(--y) * 100% - var(--size) / 2);
-  width: var(--size);
-  aspect-ratio: 1;
-}
-.home-isle img {
+  inset: 0;
+  z-index: -1;
   width: 100%;
-  height: 100%;
+  height: 100svh;
+  /* 跟鏡頭同一套縮放：太寬照高度、太窄照寬度，置中 */
+  object-fit: contain;
   transition: opacity 0.2s;
 }
-.home-label {
-  position: absolute;
-  left: 50%;
-  top: var(--label);
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  padding: 9px 18px;
-  border-radius: 99px;
-  background: var(--paper);
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.5;
-  white-space: nowrap;
+/* 3D 正在啟動：先不放靜態圖，免得閃一下又換成 3D。超過 1.2 秒還沒好（或沒有 JS）才讓圖出來 */
+.home[data-boot] :is(.home-corner, .home-still) {
+  animation: home-late 0.2s 1.2s backwards;
 }
-.home-isle:hover .home-label {
-  background: var(--brand-yellow);
+@keyframes home-late {
+  from {
+    opacity: 0;
+  }
 }
-.home-isle:focus-visible {
-  outline: none;
-}
-.home-isle:focus-visible .home-label {
-  outline: 4px solid var(--brand-blue);
-  outline-offset: 4px;
-}
-.home[data-scene="ready"] :is(.home-hero, .home-label) {
+.home[data-scene="ready"] .home-hero {
   position: fixed;
 }
-.home[data-scene="ready"] .home-label {
-  left: 0;
-  top: 0;
-  pointer-events: auto;
-}
-.home[data-scene="ready"] .home-isle {
-  pointer-events: none;
-}
-.home[data-scene="ready"] :is(.home-isle img, .home-still) {
+.home[data-scene="ready"] :is(.home-corner, .home-still) {
   opacity: 0;
 }
 .home[data-scene="ready"] :is(.home-open, .home-stop)::before {
@@ -132,7 +123,7 @@
 /* ---------- 四站 ---------- */
 .home-stop {
   position: relative;
-  height: 125svh;
+  height: var(--tall);
 }
 .home-stop::before {
   background: linear-gradient(var(--from), var(--to) 45svh);
@@ -176,6 +167,15 @@
   font-weight: 600;
   line-height: 1.6;
   text-wrap: balance;
+}
+/* 3D 好了：梯田在右邊、四周留白，每一站的字都在左邊（跟開場標題同一欄） */
+@media not all and (max-aspect-ratio: 4/5) {
+  .home[data-scene="ready"] .home-pin {
+    flex-direction: row-reverse;
+  }
+}
+.home[data-scene="ready"] .home-try {
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 .home-acts {
   display: flex;
@@ -336,7 +336,7 @@
   position: relative;
   padding: 34px 0 46px;
   border-top: 1px solid rgb(2 13 21 / 0.1);
-  background: var(--paper-warm);
+  background: var(--last);
 }
 .home-foot .home-wrap {
   display: flex;
@@ -363,25 +363,28 @@
   }
 }
 
-@media (max-aspect-ratio: 4/5) {
-  .home-isle {
-    --x: var(--tx);
-    --y: var(--ty);
-    --size: calc(var(--tw) * var(--margin) * min(100vw, var(--tall-limit)));
-  }
-  .home-label {
-    padding: 6px 12px;
-    font-size: 14px;
-  }
+/* 比 13:10 窄：字在上、島在下（跟 scene.js 開場鏡頭同一條線） */
+@media (max-aspect-ratio: 13/10) {
   .home-hero {
     justify-content: flex-start;
-    padding-top: min(45svh, calc(30svh + 32vw));
+    padding-top: 15svh;
+  }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .home-hero {
+    --side: 24px;
   }
   .home-hero h1 {
-    font-size: 11.3vw;
+    font-size: min(10.5vw, 6svh);
+  }
+  .home-brand {
+    margin-bottom: 16px;
+    font-size: 13px;
   }
   .home-hero p {
-    font-size: max(19px, 3.2vw);
+    margin-top: 14px;
+    font-size: 15px;
   }
   .home-pin,
   .home-stop:nth-of-type(even) .home-pin {
@@ -397,7 +400,16 @@
     margin: auto -14%;
   }
   .home-copy {
+    position: relative;
     width: 100%;
+  }
+  /* 直式的梯田一路鋪到底，字的後面墊一塊該站的底色，往上淡掉 */
+  .home[data-scene="ready"] .home-copy::before {
+    content: "";
+    position: absolute;
+    inset: -110px -20px -20svh;
+    z-index: -1;
+    background: linear-gradient(transparent, var(--to) 110px);
   }
   .home-copy h2 {
     font-size: 44px;
@@ -419,9 +431,8 @@
 
 /* 橫放的手機 */
 @media (max-height: 500px) {
-  .home-label {
-    padding: 3px 10px;
-    font-size: 13px;
+  .home-hero {
+    padding-top: 40px;
   }
   .home-hero p {
     margin-top: 0.3em;
@@ -488,4 +499,13 @@
   .home * {
     transition: none !important;
   }
+}
+
+/* 筆刷轉場時頂列跟著淡掉，不浮在刷滿的顏色上 */
+[data-home="chrome"] {
+  transition-property: background-color, opacity;
+}
+:root[data-wipe-back] [data-home="chrome"],
+body:has(.home[data-leaving]) [data-home="chrome"] {
+  opacity: 0;
 }

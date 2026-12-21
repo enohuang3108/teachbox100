@@ -1,7 +1,6 @@
 "use client";
 
 import { DialogDescription } from "@/components/atoms/shadcn/dialog";
-import { Input } from "@/components/atoms/shadcn/input";
 import {
   RadioGroup,
   RadioGroupItem,
@@ -11,7 +10,7 @@ import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
 import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import {
-  rangeError,
+  GRID_SIZES,
   TIME_LIMITS,
   type TimeLimit,
 } from "@/lib/ultimate-password/game";
@@ -27,12 +26,24 @@ import { playableOf } from "@/lib/territory/rules";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { Library, SlidersHorizontal } from "lucide-react";
-import { useState } from "react";
 
 /** 答對題目才能猜密碼：只出選擇與是非 */
 const playableAll = (questions: Question[]) => playableOf(questions, "hard");
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: {
+  startLabel: string;
+  onStart: () => void;
+  cancel?: { label: string; onClick: () => void };
+  note?: string;
+  /** 遊戲中打開的，不給分享 */
+  playing: boolean;
+}) {
   const {
     bankId,
     cap,
@@ -46,21 +57,6 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
     minutes,
     setMinutes,
   } = useUltimatePasswordStore();
-  // 輸入框留原字：清空重打的途中不該被改成 0；合法才寫回 store
-  const [lowText, setLowText] = useState(String(low));
-  const [highText, setHighText] = useState(String(high));
-  const typed = {
-    low: lowText === "" ? NaN : Number(lowText),
-    high: highText === "" ? NaN : Number(highText),
-  };
-  const rangeProblem = rangeError(typed);
-  const editRange = (nextLow: string, nextHigh: string) => {
-    setLowText(nextLow);
-    setHighText(nextHigh);
-    const next = { low: Number(nextLow), high: Number(nextHigh) };
-    if (nextLow !== "" && nextHigh !== "" && !rangeError(next))
-      setRange(next.low, next.high);
-  };
   const assist = useAssistStep();
   const saved = useSelectedBank(bankId);
   const active = saved ? activeQuestions(saved) : ULTIMATE_PASSWORD_QUESTIONS;
@@ -71,7 +67,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
       ? playableAll(active).length === 0
         ? "這份題庫沒有勾選可用的題目（只收選擇題與是非題）"
         : "這個難度上限抽不到題目，放寬一點"
-      : rangeProblem && `密碼範圍：${rangeProblem}`;
+      : null;
 
   const steps: SetupStep[] = [
     {
@@ -98,7 +94,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
       label: "遊戲設定",
       icon: SlidersHorizontal,
       summary: `${DIFFICULTY_CAP_LABEL[cap]}・${low}–${high}・${minutes ? `限時 ${minutes} 分鐘` : "不限時"}`,
-      done: !rangeProblem,
+      done: true,
       content: (
         <section className="space-y-8">
           <div className="space-y-5">
@@ -132,33 +128,36 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-h3 text-ink">密碼藏在哪個範圍？</h3>
-            <div className="flex items-center gap-3">
-              <Input
-                type="number"
-                inputMode="numeric"
-                aria-label="最小值"
-                className="w-28 text-center text-body-lg tabular-nums"
-                value={lowText}
-                aria-invalid={!!rangeProblem}
-                onChange={(e) => editRange(e.target.value, highText)}
-              />
-              <span className="text-body-lg text-ink">到</span>
-              <Input
-                type="number"
-                inputMode="numeric"
-                aria-label="最大值"
-                className="w-28 text-center text-body-lg tabular-nums"
-                value={highText}
-                aria-invalid={!!rangeProblem}
-                onChange={(e) => editRange(lowText, e.target.value)}
-              />
-            </div>
-            {rangeProblem && (
-              <p role="alert" className="text-caption text-danger-ink">
-                {rangeProblem}
-              </p>
-            )}
+            <header>
+              <h3 className="text-h3 text-ink">密碼藏在哪個範圍？</h3>
+              <DialogDescription className="mt-1">
+                石台上每個數字一個洞，排成正方形。
+              </DialogDescription>
+            </header>
+            <RadioGroup
+              value={String(high)}
+              onValueChange={(v) => setRange(1, Number(v))}
+              className="flex flex-wrap gap-2"
+            >
+              {GRID_SIZES.map((n) => (
+                <label key={n} className="group" htmlFor={`password-size-${n}`}>
+                  <span
+                    className={cn(
+                      "flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 transition-colors duration-hover",
+                      SELECTED_OPTION,
+                    )}
+                  >
+                    <RadioGroupItem value={String(n)} id={`password-size-${n}`} />
+                    <span className="text-sm font-medium tabular-nums">
+                      1 到 {n}
+                      <span className="text-ink-soft ml-1.5">
+                        {Math.sqrt(n)}×{Math.sqrt(n)}
+                      </span>
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </RadioGroup>
           </div>
 
           <div className="space-y-3">
@@ -206,9 +205,12 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
       zhuyinPosition="after"
       steps={steps}
       blocker={blocker}
-      startLabel="開始遊戲"
+      tabs
+      startLabel={startLabel}
       onStart={onStart}
-      share={{
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : {
         unit: "ultimate-password",
         setup: {
           bank: saved ? activeQuestions(saved) : null,

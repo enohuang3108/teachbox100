@@ -24,12 +24,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/atoms/shadcn/tooltip";
-import { FullscreenButton } from "@/components/atoms/FullscreenButton";
-import { ACTION_BTN, Tip } from "@/components/templates/GamePageTemplate";
-import {
-  GAME_STAGE_ID,
-  PageTemplate,
-} from "@/components/templates/PageTemplate";
+import { PageTemplate } from "@/components/templates/PageTemplate";
 import { useState } from "react";
 
 // 定義要介紹的面額
@@ -140,13 +135,7 @@ export default function CoinIntroductionPage() {
     <PageTemplate
       page={page}
       landing={{ startLabel: "開始認識" }}
-      actions={
-        <TooltipProvider delayDuration={350} skipDelayDuration={600}>
-          <Tip label="全螢幕">
-            <FullscreenButton targetId={GAME_STAGE_ID} className={ACTION_BTN} />
-          </Tip>
-        </TooltipProvider>
-      }
+      actions={{}}
     >
       <div className="container mx-auto flex flex-col items-center gap-8 p-4">
         <TooltipProvider>

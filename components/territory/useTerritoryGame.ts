@@ -5,6 +5,7 @@ import { speakQuestion, useSpeechStore } from "@/lib/questions/speech";
 import { defaultRng } from "@/lib/monopoly/rng";
 import type { Difficulty, Question } from "@/lib/questions/types";
 import {
+  boardAspect,
   boardCells,
   drawQuestions,
   gridFor,
@@ -21,6 +22,8 @@ import {
 /** 結算後停留多久再出下一題。答錯留久一點，好讓兩隊看清楚正解 */
 const PAUSE_CORRECT = 1400;
 const PAUSE_WRONG = 2200;
+/** 決勝那一題答完，先讓全班看到結果再開始演出 */
+const PAUSE_FINAL = 900;
 /** 朗讀後的倒數，每拍一秒 */
 const COUNTDOWN_BEAT = 1000;
 const NOT_READY: Record<Side, boolean> = { left: false, right: false };
@@ -36,8 +39,6 @@ export interface Flash {
 
 export interface TerritoryGame {
   board: Board;
-  /** 棋盤的寬高比，開局時取螢幕比例，全螢幕剛好鋪滿 */
-  aspect: number;
   /** 最近一次暈開依序變色的格子，畫面拿來排先後 */
   changed: number[];
   question: Question | null;
@@ -47,21 +48,23 @@ export interface TerritoryGame {
   /** 開局前兩隊各按一次「準備好了」，都按了才開始倒數 */
   ready: Record<Side, boolean>;
   markReady: (side: Side) => void;
-  /** 這題已經答錯出局的那一隊 */
-  lockedOut: Side | null;
+  /** 這題答錯出局的隊伍，各自選了什麼 */
+  missed: Partial<Record<Side, string>>;
   flash: Flash | null;
   /** 結算停留中，按鈕先鎖住 */
   settling: boolean;
   winner: Side | null;
   over: boolean;
+  /** 勝負已定、決勝的演出還在播；播完叫 conclude 才出結果 */
+  deciding: boolean;
+  conclude: () => void;
   asked: number;
   total: number;
   answer: (side: Side, choice: string) => void;
   restart: () => void;
+  /** 提早結束，照目前的格數分勝負 */
+  finish: () => void;
 }
-
-const screenAspect = () =>
-  typeof window === "undefined" ? 16 / 9 : window.screen.width / window.screen.height;
 
 export function useTerritoryGame(
   bank: Question[],
@@ -76,13 +79,14 @@ export function useTerritoryGame(
   const { reading, speechRate, voiceURI } = useSpeechStore();
   const [queue, setQueue] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
-  const [aspect, setAspect] = useState(16 / 9);
   const [board, setBoard] = useState<Board>(() => newBoard(3, 3));
   const [changed, setChanged] = useState<number[]>([]);
   const [lockedOut, setLockedOut] = useState<Side | null>(null);
+  const [missed, setMissed] = useState<TerritoryGame["missed"]>({});
   const [flash, setFlash] = useState<Flash | null>(null);
   const [settling, setSettling] = useState(false);
   const [over, setOver] = useState(false);
+  const [deciding, setDeciding] = useState(false);
   const [winner, setWinner] = useState<Side | null>(null);
   const [countdown, setCountdown] = useState<number | null>(null);
   const [phase, setPhase] = useState<"reading" | "countdown" | "answer">("reading");
@@ -93,21 +97,21 @@ export function useTerritoryGame(
     if (timer.current) window.clearTimeout(timer.current);
     const q = drawQuestions(bank, cap, defaultRng);
     // 棋盤比例開局就定下來，中途切全螢幕只縮放、不重排，局面才不會亂
-    const a = screenAspect();
-    const { cols, rows } = gridFor(boardCells(size, q.length), a);
+    const { cols, rows } = gridFor(boardCells(size, q.length), boardAspect());
     setQueue(q);
     setIndex(0);
     // 新的一局先等兩隊都按「準備好了」，再朗讀題目
     setCountdown(null);
     setPhase("reading");
     setReady(NOT_READY);
-    setAspect(a);
     setBoard(newBoard(cols, rows));
     setChanged([]);
     setLockedOut(null);
+    setMissed({});
     setFlash(null);
     setSettling(false);
     setOver(false);
+    setDeciding(false);
     setWinner(null);
   }, [bank, cap, size]);
 
@@ -153,18 +157,31 @@ export function useTerritoryGame(
     setReady((r) => r[side] ? r : { ...r, [side]: true });
   }, []);
 
+  /** 有人贏就先演決勝，平手直接出結果 */
+  const decide = useCallback((won: Side | null) => {
+    setWinner(won);
+    setDeciding(won !== null);
+    setSettling(won !== null);
+    if (!won) setOver(true);
+  }, []);
+  const conclude = useCallback(() => {
+    setDeciding(false);
+    setSettling(false);
+    setOver(true);
+  }, []);
+
   // 題目出完就用格數收尾
   useEffect(() => {
     if (!over && queue.length > 0 && index >= queue.length && !settling) {
-      setOver(true);
-      setWinner(leaderOf(board));
+      decide(leaderOf(board));
     }
-  }, [index, queue.length, over, settling, board]);
+  }, [index, queue.length, over, settling, board, decide]);
 
   const nextRound = useCallback(() => {
     setFlash(null);
     setSettling(false);
     setLockedOut(null);
+    setMissed({});
     setIndex((i) => i + 1);
     setCountdown(null);
     setPhase("reading");
@@ -176,9 +193,15 @@ export function useTerritoryGame(
       const r = resolveAnswer(question, side, choice, lockedOut);
       const next = spread(board, r.side, r.cells);
 
-      setBoard(next.board);
-      setChanged(next.changed);
+      const won = winnerOf(next.board);
+      const spreadOut = () => {
+        setBoard(next.board);
+        setChanged(next.changed);
+      };
+      // 決勝的那一手留給演出，答完先停一下
+      if (!won) spreadOut();
       setLockedOut(r.lockedOut);
+      if (!r.correct) setMissed((m) => ({ ...m, [side]: choice }));
       setFlash({
         side,
         correct: r.correct,
@@ -187,14 +210,12 @@ export function useTerritoryGame(
       });
       onResult?.(r.correct);
 
-      const won = winnerOf(next.board);
       if (won) {
         setSettling(true);
         timer.current = window.setTimeout(() => {
-          setOver(true);
-          setWinner(won);
-          setSettling(false);
-        }, PAUSE_CORRECT);
+          spreadOut();
+          decide(won);
+        }, PAUSE_FINAL);
         return;
       }
 
@@ -207,13 +228,17 @@ export function useTerritoryGame(
       }
       // 對方接手同一題：棋盤已經動了，但題目還在
     },
-    [enabled, phase, question, settling, over, lockedOut, board, onResult, nextRound],
+    [enabled, phase, question, settling, over, lockedOut, board, onResult, nextRound, decide],
   );
+
+  const finish = useCallback(() => {
+    if (timer.current) window.clearTimeout(timer.current);
+    decide(leaderOf(board));
+  }, [board, decide]);
 
   return useMemo(
     () => ({
       board,
-      aspect,
       changed,
       question,
       // 最後一題結算完、還沒宣布結束的那一拍，不要冒出一個「3」
@@ -221,19 +246,21 @@ export function useTerritoryGame(
       canAnswer: enabled && phase === "answer",
       ready,
       markReady,
-      lockedOut,
+      missed,
       flash,
       settling,
       winner,
       over,
+      deciding,
+      conclude,
       asked: Math.min(index + (over ? 0 : 1), queue.length),
       total: queue.length,
       answer,
       restart,
+      finish,
     }),
     [
       board,
-      aspect,
       changed,
       question,
       countdown,
@@ -241,15 +268,18 @@ export function useTerritoryGame(
       enabled,
       ready,
       markReady,
-      lockedOut,
+      missed,
       flash,
       settling,
       winner,
       over,
+      deciding,
+      conclude,
       index,
       queue.length,
       answer,
       restart,
+      finish,
     ],
   );
 }

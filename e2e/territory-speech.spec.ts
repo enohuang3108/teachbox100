@@ -1,3 +1,4 @@
+import { openSetup } from "./open-setup";
 import { expect, test, type Page } from "@playwright/test";
 import { territoryShare } from "../lib/territory/share";
 
@@ -32,10 +33,8 @@ async function begin(page: Page, configure?: (page: Page) => Promise<void>) {
     } });
   });
   await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
-  await page.goto("/quiz/territory");
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await openSetup(page, "/quiz/territory");
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
   await configure?.(page);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   await page.clock.install({ time: new Date("2026-10-17T12:00:00Z") });
@@ -54,7 +53,7 @@ test("先顯示並唸題，唸完才倒數並開放兩隊作答", async ({ page 
   await expect(board.getByRole("button", { name: "略過朗讀" })).toHaveCount(0);
   const text = await page.evaluate(() => (window as SpeechWindow).testUtterance?.text);
   expect(text).toBeTruthy();
-  await expect(board.getByText(text!, { exact: false })).toBeVisible();
+  await expect(board.getByText(text!, { exact: false })).toHaveCount(2); // 兩隊的題目框各一份
   await page.evaluate(() => {
     const u = (window as SpeechWindow).testUtterance!;
     u.onstart?.({} as SpeechSynthesisEvent);
@@ -70,7 +69,7 @@ test("先顯示並唸題，唸完才倒數並開放兩隊作答", async ({ page 
   await expect(board.getByText("3", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => (window as SpeechWindow).speechCancels)).toBe(cancelsBeforeEnd);
   await expect(board.getByText("倒數後顯示選項", { exact: true })).toHaveCount(0);
-  await expect(board.getByText(text!, { exact: false })).toBeVisible();
+  await expect(board.getByText(text!, { exact: false })).toHaveCount(2); // 兩隊的題目框各一份
   await page.clock.runFor(1000);
   await expect(board.getByText("2", { exact: true })).toBeVisible();
   await page.clock.runFor(1000);
@@ -84,6 +83,7 @@ test("先顯示並唸題，唸完才倒數並開放兩隊作答", async ({ page 
   await expect(answers).toHaveCount(0);
   await expect(board.getByText(text!, { exact: false })).toHaveCount(0);
   await page.getByRole("button", { name: "重新開始", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "重新開始", exact: true }).click();
   await expect(board.getByText("READY?", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => (window as SpeechWindow).speechCancels)).toBeGreaterThan(0);
   await page.clock.runFor(5000);
@@ -113,9 +113,8 @@ test("可設定語速與聲音，仍等唸完才倒數，重整後還記得", as
   expect(prefs.voiceURI).toBe(voice);
   await page.clock.resume();
   await page.reload();
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
+  await page.getByRole("dialog").waitFor();
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
   await expect(page.getByLabel("朗讀語速", { exact: true })).toHaveValue("1.2");
   await expect(page.getByLabel("朗讀聲音", { exact: true })).toHaveValue(voice);
   await expect(page.getByRole("switch", { name: "題目朗讀", exact: true })).toBeChecked();

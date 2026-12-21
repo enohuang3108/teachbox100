@@ -56,9 +56,10 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   await tab(page, "開始遊戲");
 
   // 倒數 3、2、1 之後才能點
-  await expect(page.getByText("3", { exact: true })).toBeVisible();
+  const board = page.locator("[data-rail-board]");
+  await expect(board.getByText("3", { exact: true })).toBeVisible();
   for (const next of ["2", "1", "火車 8 秒後出發"])
-    await advance(page, 1000, (timeout) => expect(page.getByText(next, { exact: true })).toBeVisible({ timeout }));
+    await advance(page, 1000, (timeout) => expect(board.getByText(next, { exact: true })).toBeVisible({ timeout }));
   await expect(page.getByText("木材 × 3")).toBeVisible();
 
   // 題目開著火車不動；答錯樹還在，換一題答對才拆掉
@@ -149,8 +150,48 @@ test("遊戲中改設定：只改輔助接著玩，改難度要重新開始，�
   await tab(page, "設定");
   await tab(page, "遊戲設定");
   await level(page, /簡單/).click();
-  await tab(page, "重新開始");
+  await page.getByRole("dialog").getByRole("button", { name: "重新開始", exact: true }).click();
   await expect(page.getByText(/距離車站 \d+ 格/)).toBeVisible();
   await expect(page.getByText(/木材 ×/)).toHaveCount(0);
   expect(await cells()).not.toBe(map);
+});
+
+test("遊玩時右側圓鈕依序排列，暫停倒數、確認後才換地圖或離開", async ({ page }) => {
+  await setup(page);
+  await tab(page, "開始遊戲");
+
+  const names = ["全螢幕", "說明", "關閉音效", "設定", "重新開始", "暫停"];
+  const controls = names.map((name) => page.getByRole("button", { name, exact: true }));
+  await expect(controls.at(-1)!).toBeVisible();
+  const right = await Promise.all(controls.map((control) => control.boundingBox()));
+  const exit = page.getByRole("button", { name: "離開", exact: true });
+  const left = (await exit.boundingBox())!;
+  for (const [index, box] of right.entries()) {
+    expect(box!.x).toBeGreaterThan(left.x + left.width);
+    expect(box!.width).toBe(box!.height);
+    expect(box!.x).toBe(right[0]!.x);
+    if (index > 0) expect(box!.y).toBeGreaterThan(right[index - 1]!.y);
+  }
+
+  const hold = page.getByText(/火車 \d+ 秒後出發/);
+  await expect(hold).toBeVisible({ timeout: 10_000 });
+  await tab(page, "暫停");
+  const remaining = await hold.textContent();
+  await page.waitForTimeout(1200);
+  await expect(hold).toHaveText(remaining!);
+  await tab(page, "繼續遊戲");
+
+  await tab(page, "重新開始");
+  const restart = page.getByRole("dialog", { name: "要重新開始嗎？" });
+  await restart.getByRole("button", { name: "繼續玩" }).click();
+  await expect(hold).toBeVisible();
+  await tab(page, "重新開始");
+  await restart.getByRole("button", { name: "重新開始" }).click();
+  await expect(page.getByRole("button", { name: "開始", exact: true })).toBeVisible();
+
+  await exit.click();
+  const leave = page.getByRole("dialog", { name: "要離開這一局嗎？" });
+  await leave.getByRole("button", { name: "離開" }).click();
+  await expect(page.getByRole("button", { name: "開始遊戲", exact: true })).toBeVisible();
+  await expect(exit).toBeHidden();
 });

@@ -7,19 +7,23 @@ import { Volume2, VolumeX } from "lucide-react";
 export function SoundToggleButton({
   on,
   onToggle,
+  className = `${ACTION_BTN} flex items-center justify-center`,
+  tipSide,
 }: {
   on: boolean;
   onToggle: (v: boolean) => void;
+  className?: string;
+  tipSide?: "left" | "right";
 }) {
   const label = on ? "關閉音效" : "開啟音效";
   return (
-    <Tip label={label}>
+    <Tip label={label} side={tipSide}>
       <button
         type="button"
         aria-label={label}
         aria-pressed={on}
         onClick={() => onToggle(!on)}
-        className={`${ACTION_BTN} flex items-center justify-center`}
+        className={className}
       >
         {on ? <Volume2 size={20} /> : <VolumeX size={20} />}
       </button>

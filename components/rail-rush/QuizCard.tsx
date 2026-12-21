@@ -24,7 +24,7 @@ export function QuizCard({
   kind: Obstacle["kind"];
   question: Question;
   sound: boolean;
-  /** 設定蓋在上面：先停止朗讀，關掉再唸 */
+  /** 暫停或有視窗蓋在上面時，先停止朗讀與答題回饋 */
   covered: boolean;
   onDone: (correct: boolean) => void;
 }) {
@@ -38,10 +38,10 @@ export function QuizCard({
   const done = useRef(onDone);
   done.current = onDone;
   useEffect(() => {
-    if (!feedback) return;
+    if (!feedback || covered) return;
     const id = window.setTimeout(() => done.current(feedback.correct), FEEDBACK_MS[feedback.correct ? "correct" : "wrong"]);
     return () => window.clearTimeout(id);
-  }, [feedback]);
+  }, [covered, feedback]);
 
   // 樹石壓在題目右上角：只在正下方那行字會被蓋到時，往上移剛好不碰到的距離
   useEffect(() => {
@@ -68,7 +68,7 @@ export function QuizCard({
   };
 
   return (
-    <div className="@container absolute inset-x-0 bottom-0 z-10 max-h-full overflow-y-auto">
+    <div inert={covered} className="@container absolute inset-x-0 bottom-0 z-10 max-h-full overflow-y-auto max-md:max-h-[calc(100%-env(safe-area-inset-top)-4rem)]">
       <div className="p-3 pt-12 md:p-[1.4cqw] md:pt-[max(3.25rem,5.5cqw)]">
         <TeamQuestionCard
           ref={card}

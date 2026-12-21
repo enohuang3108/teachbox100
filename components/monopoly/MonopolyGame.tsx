@@ -11,7 +11,6 @@ import { BoardCamera } from "@/components/monopoly/BoardCamera";
 import { BoardIsland } from "@/components/monopoly/BoardIsland";
 import { CardDialog } from "@/components/monopoly/CardDialog";
 import { CardDiceDialog } from "@/components/monopoly/CardDiceDialog";
-import { GoalChip } from "@/components/monopoly/GoalChip";
 import { Dice } from "@/components/monopoly/Dice";
 import { Settlement } from "@/components/monopoly/Settlement";
 import { MoneyCutscene } from "@/components/monopoly/MoneyCutscene";
@@ -80,8 +79,9 @@ export default function MonopolyGame({ preview, onSettings }: { preview: GameSta
   const still = !playing || !arrived;
   const [flat, setFlat] = useState(false);
 
-  // 設定開著就先不跳題目（會開始朗讀），關掉再接著
-  const pa = paused ? null : game.pendingAction;
+  // 暫停時對話框先收起來；題目自己藏（QuestionDialog 的 paused），不拆掉，答過的不能重答
+  const asking = game.pendingAction;
+  const pa = paused ? null : asking;
   const animating = rolling || walk !== null;
   // 棋子走動／過場播放中／還有待播過場 都算「忙碌」：暫不彈對話框、回合轉場、擲骰
   const busy = animating || cutscene !== null || queue.length > 0;
@@ -344,10 +344,10 @@ export default function MonopolyGame({ preview, onSettings }: { preview: GameSta
   );
 
   return (
-    // 鋪滿螢幕，頂列浮在上面。設定開著時自成一層，過場與對話框才不會蓋到設定卡；手機設定時先藏著準備
+    // 鋪滿螢幕，圓鈕浮在兩側（手機在上面）。設定開著時自成一層，過場與對話框才不會蓋到設定卡；手機設定時先藏著準備
     <div
       className={cn(
-        "relative h-[calc(100svh-5rem)] overflow-clip md:h-svh [#game-stage:fullscreen_&]:h-dvh",
+        "relative h-svh overflow-clip [#game-stage:fullscreen_&]:h-dvh",
         (paused || !playing) && "isolate",
         !playing && "max-md:hidden",
       )}
@@ -359,7 +359,7 @@ export default function MonopolyGame({ preview, onSettings }: { preview: GameSta
       {/* 棋盤放在首頁那座 3D 島上，畫不出 3D 就用平面棋盤。
           gameover 可能在擲骰當下就成立，等棋子走完、過場播完才換成結算頁 */}
       {game.phase === "gameover" && !busy ? (
-        <div className="absolute inset-0 overflow-y-auto md:top-20 [#game-stage:fullscreen_&]:top-0">
+        <div className="absolute inset-0 top-15 overflow-y-auto md:top-0 md:px-16">
           <Settlement game={game} onRestart={onSettings} />
         </div>
       ) : flat ? (
@@ -387,41 +387,34 @@ export default function MonopolyGame({ preview, onSettings }: { preview: GameSta
         />
       )}
 
-      {/* 頂列不會跟進全螢幕，手機頂列也放不下，所以棋盤上方留一條 */}
-      {playing && (
-        <div className="absolute inset-x-0 top-1 flex justify-center md:hidden [#game-stage:fullscreen_&]:flex">
-          <GoalChip />
-        </div>
-      )}
-
       <MoneyCutscene event={cutscene} players={game.players} />
       <TurnBanner player={turnPlayer} />
 
       {!busy &&
-        (pa?.kind === "buyQuestion" || pa?.kind === "buildQuestion") && (
+        (asking?.kind === "buyQuestion" || asking?.kind === "buildQuestion") && (
           <QuestionDialog
-            pending={pa}
-            question={pa.question}
+            pending={asking}
+            paused={paused}
             player={game.players[game.currentPlayerIndex]}
             onAnswered={answer}
           />
         )}
-      {!busy && pa?.kind === "cardQuiz" && (
+      {!busy && asking?.kind === "cardQuiz" && (
         <QuestionDialog
-          pending={pa}
-          question={pa.question}
+          pending={asking}
+          paused={paused}
           player={game.players[game.currentPlayerIndex]}
           onAnswered={answerCardQuiz}
         />
       )}
-      {(crossPaused || !busy) && pa?.kind === "passStartQuestion" && (
+      {(crossPaused || !busy) && asking?.kind === "passStartQuestion" && (
         <QuestionDialog
-          pending={pa}
-          question={pa.question}
+          pending={asking}
+          paused={paused}
           player={game.players[game.currentPlayerIndex]}
           onAnswered={(correct) => {
             const player = game.players[game.currentPlayerIndex];
-            const reward = correct ? pa.rewardRight : pa.rewardWrong;
+            const reward = correct ? asking.rewardRight : asking.rewardWrong;
             answerPassStart(correct);
             // 棋子仍停在起點，當場播 🏁 加錢過場；演完才由 effect 觸發續走
             synthSeq.current -= 1;

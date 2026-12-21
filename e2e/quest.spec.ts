@@ -1,5 +1,7 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
+// 基本流程用簡單題，兩招輪替。
 const bank = (length: number) =>
   Array.from({ length }, (_, index) => ({
     id: `quest-${index}`,
@@ -11,73 +13,142 @@ const bank = (length: number) =>
     difficulty: "easy",
   }));
 
-async function seed(page: import("@playwright/test").Page, questions: number, mode: "versus" | "coop") {
-  await page.addInitScript(
-    ({ questions, mode }) => {
-      localStorage.setItem(
-        "question-banks",
-        JSON.stringify({
-          state: { banks: [{ id: "quest-bank", title: "打怪測試", questions, off: [], updatedAt: 1 }] },
-          version: 0,
-        }),
-      );
-      localStorage.setItem(
-        "quest-game",
-        JSON.stringify({
-          state: { bankId: "quest-bank", cap: "hard", mode, monsters: 3, hearts: 2, names: ["紅隊", "藍隊"], sound: false },
-          version: 0,
-        }),
-      );
-    },
-    { questions: bank(questions), mode },
-  );
-  await page.goto("/quiz/quest", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
+async function seed(page: Page, monsters = 3, questions = bank(6)) {
+  await page.addInitScript((questions) => {
+    localStorage.setItem(
+      "question-banks",
+      JSON.stringify({
+        state: { banks: [{ id: "quest-bank", title: "打怪測試", questions, off: [], updatedAt: 1 }] },
+        version: 0,
+      }),
+    );
+    localStorage.setItem(
+      "quest-game",
+      JSON.stringify({ state: { bankId: "quest-bank", cap: "hard", monsters: 3, hearts: 3, sound: false }, version: 2 }),
+    );
+  }, questions);
+  // 設定頁就是單元頁：一進來設定卡就開著。3D 島歸實機檢查，這裡沒有 WebGL，只留怪物名字與血量
+  await openSetup(page, "/quiz/quest");
+  if (monsters === 6) {
+    await page.getByRole("button", { name: "遊戲設定" }).click();
+    await expect(page.getByText("怎麼打怪？")).toHaveCount(0);
+    await expect(page.getByRole("radio", { name: "3 關" })).toBeChecked();
+    await page.getByRole("radio", { name: "6 關" }).click();
+  }
+  await page.getByRole("button", { name: "開始闖關", exact: true }).click();
+  return page.getByRole("button", { name: "開始挑戰", exact: true });
 }
 
-const pick = (page: import("@playwright/test").Page, team: "紅隊" | "藍隊", choice: string) =>
-  page.getByRole("button", { name: `${team}選 ${choice}`, exact: true }).click();
+async function depart(page: Page, monsters = 3, questions = bank(6)) {
+  const challenge = await seed(page, monsters, questions);
+  await expect(challenge).toBeVisible();
+  await expect(card(page)).toHaveCount(0);
+  await expect(page.getByText("木柴蟹", { exact: true })).toHaveCount(0);
+  await challenge.click();
+}
 
-test("比賽：答對扣怪物血、答錯扣心，先打完全部怪物的隊伍獲勝", async ({ page }) => {
-  test.slow();
-  await seed(page, 12, "versus");
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "開始比賽", exact: true }).click();
-  await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
-  await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
+const attack = (page: Page, name: string) => card(page).getByRole("button", { name });
+const answer = async (page: Page, choice: "正確" | "錯誤", weapon?: string) => {
+  if (weapon) await attack(page, weapon).click();
+  else await card(page).getByRole("button", { name: /疾風斬|冰晶槍/, disabled: false }).first().click();
+  await page.getByRole("button", { name: choice, exact: true }).click();
+};
+const proceed = (page: Page) => page.getByRole("button", { name: /^(下一題|往前走|挑戰 Boss|打核心)$/ }).click();
+const card = (page: Page) => page.getByRole("region", { name: "勇者題目" });
 
-  await expect(page.getByRole("button", { name: "紅隊選 正確", exact: true })).toBeEnabled({ timeout: 10_000 });
-  await pick(page, "紅隊", "正確");
-  // 第幾關寫在題目框的心旁邊
-  await expect(page.locator('[data-quest-lane="red"]')).toContainText("第 2 / 3 關");
-
-  await pick(page, "藍隊", "錯誤");
-  await expect(page.getByRole("img", { name: "藍隊剩下的心 1 顆" })).toBeVisible();
-  await expect(page.locator('[data-quest-lane="blue"]')).toContainText("怪物反擊！");
-
-  // 紅隊再答對 5 題打完 2 滴與 3 滴的怪物
-  for (let hit = 0; hit < 5; hit++) {
-    const button = page.getByRole("button", { name: "紅隊選 正確", exact: true });
-    await expect(button).toBeEnabled();
-    await pick(page, "紅隊", "正確");
-  }
-  await expect(page.locator('[data-quest-result="red"]')).toHaveText("紅隊 獲勝！");
-  await expect(page.getByRole("button", { name: "再玩一次", exact: true })).toBeVisible();
+test("等待挑戰時重新整理，按開始挑戰才會遇到第一隻怪", async ({ page }) => {
+  const challenge = await seed(page);
+  await expect(challenge).toBeVisible();
+  await page.reload();
+  await expect(challenge).toBeVisible();
+  await expect(card(page)).toHaveCount(0);
+  await challenge.click();
+  await expect(card(page).getByRole("img", { name: "木柴蟹・剩 2 顆心" })).toBeVisible();
 });
 
-test("合作：兩隊共用心，扣光就闖關失敗", async ({ page }) => {
-  test.slow();
-  await seed(page, 12, "coop");
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "開始闖關", exact: true }).click();
-  await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
-  await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
+test("四招依難度出題，冷卻按鈕停用，換怪和重新整理都保留倒數", async ({ page }) => {
+  await depart(page, 3, bank(2).map((q, i) => ({ ...q, difficulty: i ? "hard" : "normal" })));
+  await expect(attack(page, "疾風斬")).toContainText("攻擊力 1");
+  await expect(attack(page, "火隕石")).toContainText("攻擊力 2");
+  await attack(page, "火隕石").click();
+  await expect(card(page)).toContainText("測試題目 2");
+  await page.getByRole("button", { name: "正確", exact: true }).click();
+  await expect(card(page).getByRole("img", { name: "木柴蟹・剩 0 顆心" })).toBeVisible();
+  await proceed(page);
+  await page.reload();
+  await expect(attack(page, "火隕石，冷卻剩 2 回合")).toBeDisabled();
+  await attack(page, "冰晶槍").click();
+  await expect(card(page)).toContainText("測試題目 1");
+  await page.getByRole("button", { name: "正確", exact: true }).click();
+  await expect(card(page).getByRole("img", { name: "黃葉樹精・剩 1 顆心" })).toBeVisible();
+  await proceed(page);
+  await expect(attack(page, "冰晶槍，冷卻剩 1 回合")).toBeDisabled();
+  await expect(attack(page, "火隕石，冷卻剩 1 回合")).toBeDisabled();
+  await answer(page, "錯誤", "落雷擊");
+  await proceed(page);
+  await expect(attack(page, "落雷擊，冷卻剩 2 回合")).toBeDisabled();
+  await expect(attack(page, "冰晶槍")).toBeEnabled();
+  await expect(attack(page, "火隕石")).toBeEnabled();
+});
 
-  await expect(page.getByRole("button", { name: "紅隊選 錯誤", exact: true })).toBeEnabled({ timeout: 10_000 });
-  await pick(page, "紅隊", "錯誤");
-  await expect(page.getByRole("img", { name: "兩隊剩下的心 1 顆" })).toBeVisible();
-  await pick(page, "藍隊", "錯誤");
+test("全是困難題時，兩招都在冷卻可休息一回合", async ({ page }) => {
+  await depart(page, 3, bank(1).map((q) => ({ ...q, difficulty: "hard" })));
+  await answer(page, "正確", "落雷擊");
+  await proceed(page);
+  await answer(page, "正確", "火隕石");
+  await proceed(page);
+  await attack(page, "休息 1 回合").click();
+  await expect(attack(page, "落雷擊")).toBeEnabled();
+  await expect(attack(page, "火隕石，冷卻剩 1 回合")).toBeDisabled();
+});
+
+test("闖關：答對扣怪物血、答錯扣心，心扣光從這一隻再挑戰", async ({ page }) => {
+  await depart(page);
+  await expect(page.getByText("第 1 / 3 隻")).toHaveCount(0);
+  await answer(page, "正確");
+  await expect(card(page)).toContainText("命中！木柴蟹扣 1 滴血");
+  await expect(card(page).getByRole("img", { name: "木柴蟹・剩 1 顆心", exact: true })).toBeVisible();
+  await proceed(page);
+
+  await answer(page, "錯誤");
+  await expect(card(page)).toContainText("答錯了，木柴蟹反擊！扣一顆心");
+  await expect(card(page).getByRole("img", { name: "剩 2 顆心", exact: true })).toBeVisible();
+  await proceed(page);
+  await answer(page, "錯誤");
+  await proceed(page);
+  await answer(page, "錯誤");
   await expect(page.locator('[data-quest-result="lose"]')).toHaveText("闖關失敗");
+
+  await page.getByRole("button", { name: "從這一隻再挑戰", exact: true }).click();
+  await expect(card(page).getByRole("img", { name: "剩 3 顆心", exact: true })).toBeVisible();
+  await expect(card(page).getByRole("img", { name: "木柴蟹・剩 2 顆心", exact: true })).toBeVisible();
+
+  // 重新整理接著打
+  await page.reload();
+  await expect(card(page).getByRole("img", { name: "木柴蟹・剩 2 顆心", exact: true })).toBeVisible();
+});
+
+test("山岳巨人：先破護盾、再打核心，打光闖關成功", async ({ page }) => {
+  test.slow();
+  await depart(page, 6);
+  for (const name of ["木柴蟹", "綿羊怪", "黃葉樹精", "水車怪", "小石精", "石門衛兵"]) {
+    await expect(card(page).getByRole("img", { name: `${name}・剩 2 顆心`, exact: true })).toBeVisible();
+    for (let hit = 0; hit < 2; hit++) {
+      await answer(page, "正確");
+      await proceed(page);
+    }
+  }
+  await expect(card(page).getByRole("img", { name: "山岳巨人・護盾 3 顆", exact: true })).toBeVisible();
+  for (let hit = 0; hit < 3; hit++) {
+    await answer(page, "正確");
+    await proceed(page);
+  }
+  await expect(card(page).getByRole("img", { name: "山岳巨人・剩 3 顆心", exact: true })).toBeVisible();
+  for (let hit = 0; hit < 2; hit++) {
+    await answer(page, "正確");
+    await proceed(page);
+  }
+  await answer(page, "正確");
+  // 先看石像崩塌，約 3.6 秒後才貼結果
+  await expect(page.locator('[data-quest-result="win"]')).toHaveText("闖關成功！", { timeout: 10_000 });
 });

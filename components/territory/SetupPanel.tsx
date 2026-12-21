@@ -19,6 +19,7 @@ import {
 } from "@/lib/questions/types";
 import {
   BOARD_SIZES,
+  boardAspect,
   boardCells,
   gridFor,
   playableOf,
@@ -37,7 +38,20 @@ import { Library, SlidersHorizontal } from "lucide-react";
 /** 搶答要當場判對錯：只出選擇與是非 */
 const playableAll = (questions: Question[]) => playableOf(questions, "hard");
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: {
+  startLabel: string;
+  onStart: () => void;
+  cancel?: { label: string; onClick: () => void };
+  note?: string;
+  /** 遊戲中打開的，不給分享 */
+  playing: boolean;
+}) {
   const {
     bankId,
     cap,
@@ -56,8 +70,8 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
   const active = saved ? activeQuestions(saved) : DEFAULT_QUESTIONS;
   // 只有能自動判對錯的題目才進得了這個單元，難度上限也在這裡先套用
   const playable = playableOf(active, cap);
-  // 跟開局用同一個螢幕比例算，這裡寫的就是全螢幕時會看到的棋盤
-  const aspect = window.screen.width / window.screen.height;
+  // 跟開局同一個算法，這裡寫的就是開打後的棋盤
+  const aspect = boardAspect();
   const grid = gridFor(boardCells(size, playable.length), aspect);
   // 選項直接寫這台螢幕會排成幾乘幾，老師不用猜「小」有多小
   const gridLabel = (s: BoardSize) => {
@@ -166,9 +180,12 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
       zhuyinPosition="after"
       steps={steps}
       blocker={blocker}
-      startLabel="開始比賽"
+      tabs
+      startLabel={startLabel}
       onStart={onStart}
-      share={{
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : {
         unit: "quiz-territory",
         setup: {
           bank: saved ? activeQuestions(saved) : null,

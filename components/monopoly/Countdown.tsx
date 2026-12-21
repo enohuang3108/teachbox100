@@ -59,7 +59,7 @@ export function Countdown({
   return (
     <div
       className={cn(
-        "flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-bold tabular-nums ring-1 transition-colors duration-200",
+        "flex h-10 items-center gap-1.5 rounded-full px-4 text-sm md:h-11 md:text-base font-bold tabular-nums ring-1 transition-colors duration-200",
         urgent
           ? "bg-brand-red text-paper ring-ink/10"
           : "bg-paper-warm text-ink ring-ink/[0.06]",

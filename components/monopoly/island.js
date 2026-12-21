@@ -1,10 +1,10 @@
-// 大富翁島：遊戲的 34 格棋盤放在首頁那座島上。設定時鏡頭繞島慢慢飛，開始後拉到正前方，棋子、房子、地主顏色都照遊戲狀態擺。
+// 大富翁島：遊戲的 34 格棋盤放在首頁那座島上。設定時鏡頭繞島慢慢飛，開始後拉到正上方往下看，棋子、房子、地主顏色都照遊戲狀態擺。
 // 規則與走幾格由呼叫端決定（MonopolyGame），這裡只演出來。
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { createToon } from "@/components/cannon/toon";
 import { clamp, kit, mix, smooth } from "@/components/home/islands/models";
-import { STAGE_COLORS } from "@/components/home/stage";
+import { MONOPOLY_SKY } from "@/components/home/stage";
 import { BRAND } from "@/lib/design-tokens";
 import { BOARD } from "@/lib/monopoly/board";
 import { characterById } from "@/lib/monopoly/characters";
@@ -20,6 +20,8 @@ const INWARD = BOARD.map((_, i) => (i <= 11 ? [0, 1] : i <= 17 ? [-1, 0] : i <= 
 /** 開始後要整個放進畫面的範圍，與中央給玩家資訊和骰子的範圍（半寬、半深） */
 const RING = [6 * T + 0.45, 3.5 * T + 0.45], CENTER = [5 * T - 2.5, 2.5 * T - 2.3];
 const HOP = 0.2, FLY = 1600;
+/** 開始後從正上方看，棋盤不傾斜。差 0.1 度是為了讓鏡頭還分得出哪邊是上 */
+const STRAIGHT = 89.9 * DEG;
 /** 視角一半的正切：繞島時廣一點，遊戲時用長鏡頭，遠近的格子才差不多大 */
 const WIDE = Math.tan(13 * DEG), LONG = Math.tan(6.5 * DEG);
 
@@ -117,10 +119,10 @@ function advance(u, dt) {
   return (u + (dt * SPEED * 0.01 * here.d) / (eyeOf(here).distanceTo(eyeOf(next)) + here.f.distanceTo(next.f))) % STOPS.length;
 }
 
-/** 同一格有 n 顆棋子時，第 i 顆站哪裡、多大 */
-function slot(i, n) {
+/** 同一格有 n 顆棋子時，第 i 顆站哪裡、多大。flat：從正上方看、棋子躺平，放在格子正中間，上下的地名與價錢才看得到 */
+function slot(i, n, flat) {
   const cols = Math.ceil(Math.sqrt(n * 1.2)), rows = Math.ceil(n / cols), row = Math.floor(i / cols), inRow = row === rows - 1 ? n - row * cols : cols;
-  return { x: ((i % cols) - (inRow - 1) / 2) * (2.9 / cols), z: 0.9 + (n === 1 ? 0 : (row - (rows - 1) / 2) * (2.1 / rows) - 0.4), s: n === 1 ? 0.84 : Math.min(0.68, 1.6 / cols) };
+  return { x: ((i % cols) - (inRow - 1) / 2) * (2.9 / cols), z: (flat ? 0.05 : n === 1 ? 0.9 : 0.5) + (row - (rows - 1) / 2) * ((flat ? 1.8 : 2.1) / rows), s: n === 1 ? 0.84 : Math.min(0.68, 1.6 / cols) };
 }
 
 /**
@@ -131,7 +133,7 @@ function slot(i, n) {
 export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onArrive, onCenter }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(STAGE_COLORS[3]);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(MONOPOLY_SKY);
   const cam = new THREE.PerspectiveCamera(26, 1, 2, 600);
   // 三色平塗只拿方向光投影子；格子的面用一般材質，跟首頁同一組光
   scene.add(new THREE.HemisphereLight("#ffffff", "#d8d2e6", 2.1));
@@ -200,8 +202,7 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
   /** 房子靠棋盤中央那側排開、正面朝鏡頭 */
   function settle(t) {
     const [ix, iz] = t.inward, hotel = t.level > t.tile.maxHouses, n = t.houses.children.length;
-    // 朝著鏡頭的那側多讓一點，房子才不會擋到自己那格的字
-    const near = ix * Math.sin(turn) + iz * Math.cos(turn) > 0.5, gap = (hotel ? 3.3 : 2.7) + (near ? (hotel ? 0.5 : 0.3) : 0);
+    const gap = hotel ? 3.3 : 2.7;
     t.houses.children.forEach((o, i) => { const side = (i - (n - 1) / 2) * 1.35; o.position.set(ix * gap + (ix ? 0 : side), 0, iz * gap + (ix ? side : 0)); o.rotation.y = turn; });
   }
 
@@ -229,9 +230,8 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
 
   /** 整個棋盤剛好放進空著的範圍。直拿的手機把棋盤轉 90 度，格子才夠大 */
   function playPose() {
-    const fw = Math.max(80, width - free.left - free.right), fh = Math.max(80, height - free.top - free.bottom), aspect = fw / fh;
-    const [a, b] = upright ? [RING[1], RING[0]] : RING, az = turn;
-    const el = Math.asin(clamp((a / b) / aspect, Math.sin(50 * DEG), Math.sin((upright ? 76 : 66) * DEG)));
+    const fw = Math.max(80, width - free.left - free.right), fh = Math.max(80, height - free.top - free.bottom), az = turn, el = STRAIGHT;
+    const [a, b] = upright ? [RING[1], RING[0]] : RING;
     const right = new V3(Math.cos(az), 0, -Math.sin(az)), near = new V3(Math.sin(az), 0, Math.cos(az)), p = new V3();
     let d = 160, shift = 0; const dir = dirOf(az, el), up = new V3().crossVectors(dir, right);
     for (let i = 0; i < 12; i++) {
@@ -282,11 +282,12 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
     town.position.y = 0.6 - 17 * sunk ** 1.6;
     const t = still ? 0 : now / 1000;
     balloon.position.set(4.5 + Math.sin(t * 0.3) * 0.8, 12.5 + Math.sin(t * 0.7) * 0.5 + sunk * sunk * 40, -5 + Math.cos(t * 0.25) * 0.8); balloon.rotation.y = t * 0.12;
-    // 棋子：一格一跳；立牌面向鏡頭，鏡頭越高越往後仰
+    // 棋子：一格一跳；立牌面向鏡頭，鏡頭越高越往後仰，到正上方就整片躺平朝上
+    const high = pose.el / DEG, lay = clamp((high - 64) / 26), lean = (clamp(high - 22, 0, 42) + lay * 48) * DEG;
     for (const p of pawns.values()) {
       if (p.t < 1) { p.t = Math.min(1, p.t + dt / HOP); busy = true; }
       const e = smooth(p.t); p.g.position.lerpVectors(p.from, p.to, e); p.g.position.y += Math.sin(p.t * Math.PI) * p.hop; p.g.scale.setScalar(mix(p.s0, p.s, e));
-      p.g.rotation.y = pose.az; p.card.rotation.x = -clamp(pose.el - 22 * DEG, 0, 42 * DEG);
+      p.g.rotation.y = pose.az; p.card.rotation.x = -lean; p.card.position.set(0, 0.2 + lay * 0.16, lay * 1.06);
       if (p.t === 1 && p.hop) { p.hop = 0; if (!still) tiles[p.pos].dip = 1; }
     }
     if (spin < 1) { spin = Math.min(1, spin + dt / 1.2); busy = true; }
@@ -320,7 +321,7 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
   function place(instant) {
     const c = Math.cos(turn), s = Math.sin(turn);
     for (const { p, pos } of crowd) {
-      const mates = crowd.filter((q) => q.pos === pos), at = slot(mates.findIndex((q) => q.p === p), mates.length), { x, z } = CELLS[pos];
+      const mates = crowd.filter((q) => q.pos === pos), at = slot(mates.findIndex((q) => q.p === p), mates.length, !touring), { x, z } = CELLS[pos];
       const to = new V3(x + at.x * c + at.z * s, TOP, z - at.x * s + at.z * c), moved = p.pos !== pos, fresh = p.pos < 0;
       if (!moved && to.distanceTo(p.to) < 0.01 && p.s === at.s) continue;
       p.from.copy(p.g.position); p.s0 = p.g.scale.x; p.to.copy(to); p.s = at.s; p.pos = pos; p.hop = moved ? 1.5 : 0;
@@ -343,7 +344,7 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
       // 改大小會清空畫布，當場補畫才不會閃一格
       if (sized && touring !== null) render(performance.now(), 0);
     },
-    tour(on) { if (on === touring) return; touring = on; fly(FLY); face(!flyMs); },
+    tour(on) { if (on === touring) return; touring = on; fly(FLY); face(!flyMs); place(!flyMs); },
     /** 誰在哪一格、地是誰的、蓋了幾棟。walking 是正在走的棋子目前踩到哪 */
     setPlayers(players, walking) {
       const alive = players.filter((p) => !p.bankrupt), seen = new Set();

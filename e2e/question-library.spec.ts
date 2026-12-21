@@ -57,8 +57,6 @@ test("題庫編輯器擋空名稱、全不選及空題目；不執行輸入的 H
   await page.getByRole("button", { name: `編輯${title}`, exact: true }).click();
   await expect(editor.getByRole("textbox", { name: "第 1 題題目", exact: true })).toHaveValue(payload);
   await editor.getByRole("button", { name: "取消", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
-  await page.getByRole("button", { name: "下一步", exact: true }).click();
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();

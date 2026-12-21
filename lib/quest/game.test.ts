@@ -1,152 +1,103 @@
 import { describe, expect, it } from "vitest";
 import type { Question } from "@/lib/questions/types";
-import {
-  answerQuestion,
-  createGame,
-  markReady,
-  minQuestions,
-  monsterHp,
-  questionsNeeded,
-  tickCooldown,
-  tickCountdown,
-  type GameState,
-  type Rules,
-  type Side,
-} from "./game";
+import { answer, chooseWeapon, CORE, next, poolsOf, rest, retry, SHIELD, startRun, weaponsOf, type Run, type Weapon } from "./game";
 
-const bank: Question[] = Array.from({ length: 20 }, (_, index) => ({
-  id: `q${index + 1}`,
-  type: "choice",
-  text: `第 ${index + 1} 題`,
-  options: ["甲", "乙"],
-  answer: "甲",
-  difficulty: "easy",
-}));
+const q = (id: string, difficulty: Question["difficulty"], type: Question["type"] = "choice"): Question => ({
+  id,
+  type,
+  text: id,
+  options: type === "choice" ? ["對", "錯"] : undefined,
+  answer: type === "boolean" ? "是" : "對",
+  difficulty,
+});
+const bank = [q("e", "easy"), q("n", undefined), q("h", "hard"), q("s", "hard", "short")];
+const pools = poolsOf(bank, "hard");
 
-const start = (rules: Rules, questions = bank) => {
-  let state = createGame(questions, "hard", rules, () => 0.37);
-  state = markReady(markReady(state, "red"), "blue");
-  return tickCountdown(tickCountdown(tickCountdown(state)));
-};
+/** 選招式、作答、按下一步 */
+function hit(run: Run, weapon: Weapon, right = true) {
+  const asked = chooseWeapon(run, weapon, pools, () => 0);
+  return answer(asked, right ? asked.question!.answer : "錯");
+}
 
-/** 作答後把冷卻跑完，換到下一題 */
-const answer = (state: GameState, side: Side, correct: boolean) => {
-  let next = answerQuestion(state, side, correct ? "甲" : "乙");
-  while (next.phase === "quiz" && next.lanes[side].cooldown > 0) {
-    next = tickCooldown(next, side);
-  }
-  return next;
-};
-
-const versus: Rules = { mode: "versus", monsters: 3, hearts: 3 };
-const coop: Rules = { mode: "coop", monsters: 3, hearts: 3 };
-
-describe("打怪闖關規則", () => {
-  it("怪物血量照出場順序從 1 滴升到 3 滴", () => {
-    expect([0, 1, 2].map((i) => monsterHp(i, 3))).toEqual([1, 2, 3]);
-    expect([0, 1, 2, 3, 4].map((i) => monsterHp(i, 5))).toEqual([1, 1, 2, 2, 3]);
-    expect(questionsNeeded(3)).toBe(6);
-    expect(minQuestions({ monsters: 5, hearts: 3 })).toBe(11);
+describe("打怪闖關（單人）", () => {
+  it("一般與困難各兩招，同難度共用題堆，簡答題不出", () => {
+    expect(pools.light.map((x) => x.id).sort()).toEqual(["e", "n"]);
+    expect(pools.heavy.map((x) => x.id)).toEqual(["h"]);
+    expect(weaponsOf(pools)).toEqual(["light", "ice", "heavy", "thunder"]);
+    expect(weaponsOf(poolsOf(bank, "normal"))).toEqual(["light", "ice"]);
+    const first = hit(startRun({ monsters: 3, hearts: 3 }), "ice");
+    const second = hit(next(first), "light");
+    expect(second.question?.id).not.toBe(first.question?.id);
+    expect(second.hp).toBe(0);
   });
 
-  it("比賽：兩隊各有完整題庫，開局題目不同", () => {
-    const state = start(versus);
-    expect(state.lanes.red.queue).toHaveLength(20);
-    expect(state.lanes.blue.queue).toHaveLength(20);
-    expect(state.lanes.red.current?.id).not.toBe(state.lanes.blue.current?.id);
+  it("困難招式要再答兩題，一般要一題，換怪與答錯都照算，不能多按或休息跳過", () => {
+    let run = next(hit(startRun({ monsters: 3, hearts: 3 }), "thunder"));
+    expect(run.stage).toBe(1);
+    expect(chooseWeapon(run, "thunder", pools)).toBe(run);
+    expect(rest(run, pools)).toBe(run);
+    run = next(hit(run, "ice", false));
+    expect(chooseWeapon(run, "ice", pools)).toBe(run);
+    expect(chooseWeapon(run, "thunder", pools)).toBe(run);
+    run = next(hit(run, "light"));
+    expect(chooseWeapon(run, "ice", pools).question).toBeTruthy();
+    expect(chooseWeapon(run, "thunder", pools).question).toBeTruthy();
   });
 
-  it("合作：題目拆成兩份不重複", () => {
-    const state = start(coop);
-    const red = state.lanes.red.queue.map((q) => q.id);
-    const blue = state.lanes.blue.queue.map((q) => q.id);
-    expect(red.length + blue.length).toBe(20);
-    expect(red.filter((id) => blue.includes(id))).toEqual([]);
+  it("純困難題庫兩招都冷卻時才能休息一回合，不消耗題目或心", () => {
+    const hard = poolsOf([q("only", "hard")], "hard");
+    let run = next(hit(startRun({ monsters: 3, hearts: 3 }), "heavy"));
+    expect(rest(run, hard)).toBe(run);
+    run = next(hit(run, "thunder"));
+    const ready = rest(run, hard);
+    expect(ready).toMatchObject({ hp: run.hp, life: run.life, decks: run.decks });
+    expect(chooseWeapon(ready, "heavy", hard).question?.id).toBe("only");
+    expect(chooseWeapon(ready, "thunder", hard)).toBe(ready);
   });
 
-  it("答對扣怪物一滴血，血扣光換下一隻", () => {
-    let state = start(versus);
-    state = answer(state, "red", true);
-    expect(state.foes.red).toEqual({ index: 1, hp: 2 });
-    state = answer(state, "red", true);
-    expect(state.foes.red).toEqual({ index: 1, hp: 1 });
-    expect(state.foes.blue).toEqual({ index: 0, hp: 1 });
+  it("答對照招式扣血，火隕石兩滴；打倒小怪按下一步才走到下一隻", () => {
+    let run = hit(startRun({ monsters: 3, hearts: 3 }), "light");
+    expect(run.hp).toBe(1);
+    run = next(run);
+    run = hit(run, "heavy");
+    expect(run.feedback).toMatchObject({ correct: true, damage: 1 });
+    expect(run.hp).toBe(0);
+    expect(run.stage).toBe(0);
+    expect(chooseWeapon(run, "light", pools).question).toBe(run.question);
+    run = next(run);
+    expect(run).toMatchObject({ stage: 1, hp: 2, question: null, feedback: null });
   });
 
-  it("答錯扣一顆心並冷卻 3 秒才換題", () => {
-    let state = start(versus);
-    const first = state.lanes.red.current?.id;
-    state = answerQuestion(state, "red", "乙");
-    expect(state.hearts.red).toBe(2);
-    expect(state.lanes.red.cooldown).toBe(3);
-    state = tickCooldown(tickCooldown(state, "red"), "red");
-    expect(state.lanes.red.current?.id).toBe(first);
-    state = tickCooldown(state, "red");
-    expect(state.lanes.red.current?.id).not.toBe(first);
+  it("答錯扣一顆心，心扣光就輸；從這一隻重新挑戰時心補滿、這隻回滿血", () => {
+    let run = next(hit(startRun({ monsters: 3, hearts: 3 }), "light"));
+    run = next(hit(run, "ice", false));
+    expect(run.life).toBe(2);
+    run = next(hit(run, "light", false));
+    run = hit(run, "ice", false);
+    expect(run.result).toBe("lose");
+    expect(next(run)).toBe(run);
+    run = retry(run);
+    expect(chooseWeapon(run, "ice", pools).question).toBeTruthy();
+    expect(run).toMatchObject({ result: null, life: 3, hp: 2, stage: 0, question: null });
   });
 
-  it("比賽：先打倒全部怪物的隊伍獲勝", () => {
-    let state = start(versus);
-    for (let i = 0; i < 6; i++) state = answer(state, "blue", true);
-    expect(state.phase).toBe("over");
-    expect(state.result).toBe("blue");
+  it("走到 Boss 前的寶箱補一顆心；Boss 先破護盾再打核心，核心打光才過關", () => {
+    let run = startRun({ monsters: 1, hearts: 3 });
+    run = next(hit(run, "light", false));
+    run = next(hit(run, "heavy"));
+    expect(run).toMatchObject({ stage: 1, shield: true, hp: SHIELD, life: 3 });
+    run = next(hit(run, "thunder"));
+    run = next(hit(run, "light"));
+    expect(run).toMatchObject({ shield: false, hp: CORE, result: null });
+    run = next(hit(run, "heavy"));
+    run = hit(run, "ice");
+    expect(run.result).toBe("win");
   });
 
-  it("比賽：一隊心扣光，另一隊獲勝", () => {
-    let state = start(versus);
-    state = answer(state, "red", true);
-    for (let i = 0; i < 3; i++) state = answer(state, "red", false);
-    expect(state.phase).toBe("over");
-    expect(state.result).toBe("blue");
-  });
-
-  it("比賽：題目都用完時比打倒數，再比剩下的心，都一樣算平手", () => {
-    // 只有兩題時，下一題正是對方手上那題，要輪流答才會換到
-    const play = (red2: boolean, blue2: boolean) => {
-      let state = start({ mode: "versus", monsters: 3, hearts: 5 }, bank.slice(0, 2));
-      state = answer(state, "red", true);
-      state = answer(state, "blue", true);
-      state = answer(state, "red", red2);
-      return answer(state, "blue", blue2).result;
-    };
-    expect(play(true, false)).toBe("red");
-    expect(play(false, true)).toBe("blue");
-    expect(play(false, false)).toBe("draw");
-  });
-
-  it("合作：兩隊打同一隻怪物，打倒全部就過關", () => {
-    let state = start(coop);
-    state = answer(state, "red", true);
-    expect(state.foes.red).toEqual({ index: 1, hp: 2 });
-    expect(state.foes.blue).toEqual(state.foes.red);
-    state = answer(state, "blue", true);
-    state = answer(state, "red", true);
-    state = answer(state, "blue", true);
-    state = answer(state, "red", true);
-    expect(state.phase).toBe("quiz");
-    state = answer(state, "blue", true);
-    expect(state.result).toBe("win");
-  });
-
-  it("合作：兩隊共用心，扣光就闖關失敗", () => {
-    let state = start({ mode: "coop", monsters: 3, hearts: 2 });
-    state = answer(state, "red", false);
-    expect(state.hearts.blue).toBe(1);
-    state = answer(state, "blue", false);
-    expect(state.result).toBe("lose");
-  });
-
-  it("合作：題目用完還沒打完就闖關失敗", () => {
-    let state = start(coop, bank.slice(0, 2));
-    state = answer(state, "red", true);
-    expect(state.phase).toBe("quiz");
-    state = answer(state, "blue", true);
-    expect(state.result).toBe("lose");
-  });
-
-  it("結束後不能再作答", () => {
-    let state = start(versus);
-    for (let i = 0; i < 6; i++) state = answer(state, "blue", true);
-    expect(answerQuestion(state, "red", "甲")).toBe(state);
+  it("題目整疊出完才重洗，題庫只有一題也打得完", () => {
+    const one = poolsOf([q("only", "easy")], "hard");
+    let run = startRun({ monsters: 3, hearts: 3 });
+    for (let i = 0; i < 4; i++) run = next(answer(chooseWeapon(run, i % 2 ? "light" : "ice", one), "對"));
+    expect(run.stage).toBe(2);
   });
 });

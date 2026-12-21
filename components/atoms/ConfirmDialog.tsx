@@ -1,0 +1,60 @@
+"use client";
+
+import { Button } from "@/components/atoms/shadcn/button";
+import { useEffect, useRef, type ReactNode } from "react";
+
+/**
+ * 會弄丟進度的動作先問一次。用原生 dialog：放在 #game-stage 裡，全螢幕時也看得到，Esc 等於取消。
+ */
+export function ConfirmDialog({
+  open,
+  title,
+  description,
+  cancel,
+  confirm,
+  onCancel,
+  onConfirm,
+  children,
+}: {
+  open: boolean;
+  title: string;
+  description: string;
+  cancel: string;
+  confirm: string;
+  onCancel: () => void;
+  onConfirm: () => void;
+  /** 第三個選項的按鈕，排在取消與確認中間 */
+  children?: ReactNode;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (open) dialog.current?.showModal();
+    else dialog.current?.close();
+  }, [open]);
+  return (
+    <dialog
+      ref={dialog}
+      aria-label={title}
+      onCancel={(event) => {
+        event.preventDefault();
+        onCancel();
+      }}
+      onClick={(event) => event.target === event.currentTarget && onCancel()}
+      className="bg-card text-foreground backdrop:bg-ink/40 m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-2xl"
+    >
+      <div className="p-6">
+        <p className="text-h3 text-ink">{title}</p>
+        <p className="text-body text-ink-soft mt-2">{description}</p>
+        <div className="mt-6 flex justify-end gap-2 max-sm:[&>button]:flex-1 max-sm:[&>button]:px-3">
+          <Button variant="outline" size="lg" onClick={onCancel}>
+            {cancel}
+          </Button>
+          {children}
+          <Button size="lg" onClick={onConfirm}>
+            {confirm}
+          </Button>
+        </div>
+      </div>
+    </dialog>
+  );
+}

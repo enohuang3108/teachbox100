@@ -1,8 +1,9 @@
+import { hubs, pages } from "@/app/pages.config";
 import { WipeExit } from "@/components/atoms/WipeExit";
 import { cn } from "@/lib/utils";
 
 /**
- * 筆刷轉場：照參考的手繪筆刷動畫，一格一格（時間點照參考：大多一張停兩幀，約 80ms）刷到蓋滿，約 1 秒。
+ * 筆刷轉場：照參考的手繪筆刷動畫，一格一格（時間點照參考：大多一張停兩幀，約 80ms）刷到蓋滿。參考約 1 秒，實際快一倍（globals.css 的 --wipe-ms）。
  *
  * 每一格的形狀由同一條筆刷公式畫出來（產生器是本機的 Python 腳本，不在 repo；設計框 800×600，存成 4 倍座標，畫面用裁切鋪滿）：
  * - 一筆 = 過幾個控制點的平滑中線（Catmull-Rom），寬度沿著筆走：W ×（1 + g·(u − ½)）× 起筆細尾巴 min(1, u/ta)^½，
@@ -49,6 +50,15 @@ export const WIPE_COLORS = {
 
 export type WipeIsland = keyof typeof WIPE_COLORS;
 
+/** 頁面裡放了 Wipe 的單元：只有要等 3D 的才用，沒有 3D 的走一般換頁的淡入淡出。首頁任何連結點進去都先刷滿再換頁；沒放的不能列，會刷滿了卻沒人收 */
+export const WIPE_PAGES: Partial<Record<string, WipeIsland>> = {
+  [pages["quiz-cannon"].path]: "castle",
+  [pages["quiz-territory"].path]: "castle",
+  [pages["rail-rush"].path]: "rail",
+  [pages.monopoly.path]: "monopoly",
+  [hubs.draw.path]: "draw",
+};
+
 /** island 給單元頁用；首頁的筆刷不帶，點島時 HomeScene 在 .home 上設 --wipe */
 export function Wipe({ className, island }: { className?: string; island?: WipeIsland }) {
   return (
@@ -71,8 +81,8 @@ export function Wipe({ className, island }: { className?: string; island?: WipeI
   );
 }
 
-/** 引擎建好後呼叫：等真的畫出第一格，筆刷才掃走。畫不出 3D 也要呼叫，不然一直蓋著 */
-export async function revealStage(canvas: HTMLCanvasElement) {
+/** 引擎（沒有 3D 的單元是盤面）好了後呼叫：等真的畫出第一格，筆刷才掃走。畫不出 3D 也要呼叫，不然一直蓋著 */
+export async function revealStage(canvas: HTMLElement) {
   await painted();
   canvas.dataset.drawn = "";
 }
