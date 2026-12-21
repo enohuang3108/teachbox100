@@ -92,7 +92,39 @@ DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，那條路徑才跟�
 
 鍵盤觸發的動作不做動畫 —— 一天按上百次的東西，動畫只會讓它變慢。
 
+換頁有兩種，看單元有沒有 3D 要等：
+
+| 換頁 | 用 | 時長 |
+|---|---|---|
+| 進出有 3D 的單元（`WIPE_PAGES`） | 筆刷 `components/atoms/Wipe.tsx` | `--wipe-time` 0.6s；整段播放速度用 `--wipe-ms` 調 |
+| 其他單元（翻牌配對、終極密碼、金錢、時鐘…） | view transition 淡入淡出 | 0.2s（`::view-transition-*`） |
+
+兩個值都在 `styles/globals.css`，別在元件裡另寫時長。
+
 Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
+
+## 遊玩頁的共用元件
+
+開始之後就沒有頂列，按鈕直接浮在場景上。場景顏色有深有淺，所以這些元件都自帶底色。
+擺放順序與要傳的 props 在 unit-page skill，這裡只講長相。
+
+| 要做的 | 用 | 長相 |
+|---|---|---|
+| 遊玩頁的圓鈕 | `PLAY_BTN`（`lib/ui-classes.ts`），由 `PlayBar` 排好 | `bg-card` 加 `border-border` 加 `shadow-xs`，手機 `size-10`、桌機 `size-11`，icon 20px。桌機左右各一直排，手機上面一排 |
+| 圓鈕的說明泡泡 | `Tip`（`GamePageTemplate.tsx`） | 直排的鈕傳 `side="left"`／`"right"`，泡泡才不會蓋到上下那顆 |
+| 離開、重新開始的確認 | `ConfirmDialog`（`components/atoms/ConfirmDialog.tsx`） | 原生 `<dialog>`，背後 `bg-ink/40`，標題 `text-h3`，取消用 outline、確認用主色。第三個選項（例如「直接結算」）放 children，會排在兩顆中間 |
+| 暫停 | `PlayBar` 內建 | 全畫面 `bg-ink/45` 加上一顆 `bg-card` 的「繼續遊戲」藥丸，層級 `--z-sticky` |
+| 答題框 | `TeamQuestionCard` 加 `TeamQuestion` | 粗隊色外框，隊名卡在上緣。尺寸用 `cqw`，外層要有 `@container`。不分紅藍隊的傳 `color`（#rrggbb），字色會自己挑墨色或紙色 |
+
+圓鈕屬於工具，維持扁平，不用遊戲動作那種厚按鈕。厚按鈕只給遊戲動作與確認。
+
+`PlayBar` 的圓鈕在 `--z-overlay`，設定卡也在這一層，開著時會從上到下把圓鈕蓋住。
+
+## 首頁場景配色
+
+首頁浮島有六套配色：春、夏、秋、冬、峽谷、午夜。清單在 `components/home/theme.ts`，色票在 `components/home/islands/themes.js`。
+沒選過的話跟著月份走，選了就記在這台裝置上。這是場景的配色，**不是全站的暗色**，別把它接到 `.dark` 或 token 上。
+切換鈕是 `ThemeSwitch`，跑不動 3D 時由 `home.css` 收掉。
 
 ## 已廢止（看到就改掉）
 
@@ -107,6 +139,8 @@ Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
 | 常駐 `animate-pulse` 狀態點 | 刪掉 |
 | 每個選項一個色相的 RadioGroup | `SELECTED_OPTION`（`lib/ui-classes.ts`） |
 | 手寫 `text-[clamp(...)]` 的標題 | 字級 token |
+| 頂列的 ghost 圓鈕 `ACTION_BTN`、自己組一排 `actions` | `ACTION_BTN` 現在只是 `PLAY_BTN` 的別名。遊玩頁用 `setup.play`（`PlayBar`），`PageTemplate` 的 `actions` 改傳物件（`onSettings`、`sound`、`reset`、`hint`），不再傳 JSX |
+| 各單元自己做的答題框、確認視窗 | `TeamQuestionCard`、`ConfirmDialog` |
 
 ## Storybook
 
@@ -127,7 +161,9 @@ Foundations（token）、Primitives（vendored 的 shadcn）、Atoms、Molecules
 
 - `styles/globals.css` —— 所有 token、keyframes、全螢幕版型
 - `lib/design-tokens.ts` —— 給 canvas 的色票副本，由 `lib/design-tokens.test.ts` 守著
-- `lib/ui-classes.ts` —— 跨元件共用的 class 組合
+- `lib/ui-classes.ts` —— 跨元件共用的 class 組合（`PLAY_BTN`、`SELECTED_OPTION`、`ANSWER_GRID`…）
+- `components/molecules/PlayBar.tsx` —— 遊玩頁的圓鈕、確認與暫停
+- `components/organisms/TeamQuestionCard.tsx` —— 所有出題遊戲共用的答題框
 - `scripts/check-design-tokens.mjs` —— `pnpm lint:tokens` 跑的規則
 - `scripts/check-stories.mjs` —— `pnpm test:stories` 跑的 story 渲染檢查
 - `.storybook/` —— Storybook 設定與 Foundations 三頁
