@@ -17,6 +17,8 @@ const BARE_PATHS = new Set([
   ...Object.values(pages).map((p) => p.path),
   ...Object.values(hubs).map((h) => h.path),
   "/scoreboard/join",
+  // 實驗：城堡戰自己的引擎（不在單元目錄裡，但一樣是單元頁）
+  "/quiz/cannon-lite",
 ]);
 
 // 回饋是實心主鈕；分享連結是次要入口，用跟首頁「玩玩大富翁」同一套淡框藥丸，不搶回饋的份量
@@ -26,7 +28,7 @@ const SOFT_PILL =
   "bg-paper text-ink ring-1 ring-ink/15 hover:bg-sand cursor-pointer rounded-full font-bold transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]";
 
 const Logo = ({ size }: { size: number }) => (
-  <Link href="/" passHref prefetch={true} aria-label="回到首頁">
+  <Link href="/" passHref prefetch={false} aria-label="回到首頁">
     <Image
       src="/icons/logo-192.webp"
       alt="TeachBox100"

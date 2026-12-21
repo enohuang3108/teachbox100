@@ -30,7 +30,9 @@ specs_for() {
     e2e/visual.spec.ts|e2e/scoreboard-live.spec.ts|e2e/scoreboard-relay-outage.spec.ts) ;;
     e2e/*.spec.ts) basename "$1" .spec.ts ;;
     *.test.ts|*.test.tsx|*.stories.tsx|*.md) ;;
-    app/quiz/cannon/*|components/cannon/*|lib/cannon/*) echo cannon ;;
+    lib/gl/*|scripts/launcher/*|public/launcher/*) echo cannon home-lite ;;
+    app/home-lite/*|components/home-lite/*) echo home-lite home ;;
+    app/quiz/cannon/*|app/quiz/cannon-lite/*|components/cannon/*|components/cannon-lite/*|lib/cannon/*) echo cannon ;;
     app/quiz/morris/*|components/morris/*|lib/morris/*) echo morris ;;
     app/quiz/quest/*|components/quest/*|lib/quest/*) echo quest ;;
     app/quiz/territory/*|components/territory/*|lib/territory/*) echo territory territory-bank territory-speech ;;
@@ -52,8 +54,9 @@ specs_for() {
     app/noise/*|components/noise/*|lib/noise/*) echo noise-stream instant-tools ;;
     app/timer/*|components/timer/*|lib/timer/*) echo instant-tools ;;
     app/scoreboard/*|components/scoreboard/*|lib/scoreboard/*) echo scoreboard-buzz scoreboard-retry-wait scoreboard-relay-failure instant-tools ;;
-    app/page.tsx|app/home.config.ts|components/home/*) echo home ;;
-    app/*|components/*|lib/*|hooks/*|styles/*|next.config.js|package.json|pnpm-lock.yaml) echo home setup-and-start game-template ;;
+    app/page.tsx|app/home.config.ts|components/home/*) echo home home-lite ;;
+    components/templates/UnitFont.tsx|components/templates/generated/*|public/fonts/unit/*|scripts/unit-fonts.py|scripts/fonts/*|lib/canvas-font.ts) echo unit-fonts ;;
+    app/*|components/*|lib/*|hooks/*|styles/*|next.config.js|package.json|pnpm-lock.yaml) echo home setup-and-start game-template unit-fonts ;;
   esac
 }
 pick() { for f in "$@"; do specs_for "$f"; done | tr ' ' '\n' | sed '/^$/d' | sort -u; }

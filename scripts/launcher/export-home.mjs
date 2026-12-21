@@ -1,0 +1,248 @@
+// 把 three.js 版首頁匯出成自己的引擎讀的兩個檔（scripts/launcher/pack.mjs 的格式）：
+// - public/launcher/home-first.bin：開場看得到的（照畫面上看起來多大排序，worker 收到一份畫一份）＋火車
+// - public/launcher/home-rest.bin：整座世界其餘的部分，開場畫完才抓
+// 不會動的烘成一大批；會動的（火車、鋪軌的每一節、擋路的樹石、車站旗子）照 three.js 的父子關係匯出成場景樹（lib/gl/node.ts），
+// 動畫程式照抄 three.js 版。鐵軌曲線取樣成表，捲動的時間軸資料一起帶。
+// 先開 dev server（scene.js 在開發模式把場景掛在 window.__home），再：
+//   node scripts/launcher/export-home.mjs <port>
+import { chromium } from "@playwright/test";
+import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { createPacker } from "./pack.mjs";
+
+const port = process.argv[2] ?? "3100";
+// 白板與筆電常見的長寬比；比 13:10 窄的版面（字在上、島在下）之後再收
+const VIEWPORTS = [[1920, 1080], [1440, 900], [1366, 768], [1600, 1200]];
+const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu"] });
+const page = await browser.newPage({ viewport: { width: VIEWPORTS[0][0], height: VIEWPORTS[0][1] } });
+await page.goto(`http://localhost:${port}/`, { waitUntil: "load", timeout: 180000 });
+// 三站的玩具在畫面出來後才在背景蓋：等蓋完
+await page.waitForFunction(() => window.__home && performance.getEntriesByName("home:furnished").length, null, { timeout: 180000 });
+await page.waitForTimeout(1000);
+
+// 每種長寬比：開場那一格看得到哪些物件（重複擺放的記到每一份）
+const seen = {};
+for (const [width, height] of VIEWPORTS) {
+  await page.setViewportSize({ width, height });
+  await page.waitForTimeout(800);
+  const ids = await page.evaluate(() => {
+    const { scene, cam, draw } = window.__home;
+    window.scrollTo(0, 0);
+    draw(performance.now(), 0.001);
+    scene.updateMatrixWorld(true);
+    const e = cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse).elements;
+    const planes = [[3, 0, 1], [3, 0, -1], [3, 1, 1], [3, 1, -1], [3, 2, 1], [3, 2, -1]].map(([w, a, s]) => {
+      const p = [0, 1, 2, 3].map((c) => e[c * 4 + w] + s * e[c * 4 + a]);
+      const l = Math.hypot(p[0], p[1], p[2]);
+      return p.map((v) => v / l);
+    });
+    const inside = (c, r) => planes.every((p) => p[0] * c.x + p[1] * c.y + p[2] * c.z + p[3] > -r);
+    const hit = {};
+    scene.traverseVisible((o) => {
+      if (!o.isMesh) return;
+      const g = o.geometry;
+      if (!g.boundingSphere) g.computeBoundingSphere();
+      const n = o.isInstancedMesh ? o.count : 1, im = o.matrixWorld.clone(), wm = o.matrixWorld.clone();
+      for (let i = 0; i < n; i++) {
+        if (o.isInstancedMesh) { o.getMatrixAt(i, im); wm.copy(o.matrixWorld).multiply(im); } else wm.copy(o.matrixWorld);
+        const c = g.boundingSphere.center.clone().applyMatrix4(wm), r = g.boundingSphere.radius * wm.getMaxScaleOnAxis();
+        if (r > 0 && inside(c, r)) (hit[o.uuid] ??= []).push(i);
+      }
+    });
+    return hit;
+  });
+  for (const [k, list] of Object.entries(ids)) seen[k] = [...new Set([...(seen[k] ?? []), ...list])];
+}
+// 開場鏡頭：寬版（≥ 13:10，字左島右）與窄版（字上島下）各記一組，worker 照畫面長寬比自己算（scene.js 的 placeOpen）
+const poseAt = async (width, height) => {
+  await page.setViewportSize({ width, height });
+  await page.waitForTimeout(800);
+  return page.evaluate(() => { const o = window.__home.layout().open; return { f: o.f.toArray(), az: o.az, el: o.el, d: o.d, ox: o.ox, oy: o.oy }; });
+};
+const narrow = await poseAt(1000, 1000);
+const wide = await poseAt(VIEWPORTS[0][0], VIEWPORTS[0][1]);
+
+const raw = await page.evaluate((seen) => {
+  const h = window.__home, { scene, cam, draw, sun, world: w } = h;
+  window.scrollTo(0, 0);
+  draw(performance.now(), 0.001);
+  scene.updateMatrixWorld(true);
+  const geos = new Map(), mats = new Map(), skipped = {}, warn = [];
+  const geoId = (g) => {
+    if (!geos.has(g.uuid))
+      geos.set(g.uuid, { id: geos.size, pos: Array.from(g.attributes.position.array), nor: Array.from(g.attributes.normal.array), idx: g.index ? Array.from(g.index.array) : null, col: g.attributes.color?.itemSize === 3 ? Array.from(g.attributes.color.array) : null });
+    return geos.get(g.uuid).id;
+  };
+  const lin = (c) => [c.r, c.g, c.b];
+  const matId = (m) => {
+    if (!mats.has(m.uuid)) {
+      const u = m.uniforms;
+      mats.set(m.uuid, u?.uTop
+        ? { id: mats.size, k: "toon", top: lin(u.uTop.value), left: lin(u.uLeft.value), right: lin(u.uRight.value), brick: u.uBrick.value, ao: u.uAO.value, aoBase: u.uAOBase.value, crack: u.uCrack.value, shade: u.uShade.value, tint: u.uTint.value, pane: u.uPane.value.toArray(), hole: lin(u.uHole.value), depth: u.uDepth.value, ...(m.defines?.CHECKER_TOP ? { checker: [...lin(u.uCheckerColor.value), u.uCheckerSize.value] } : {}) }
+        : { id: mats.size, k: "basic", color: lin(m.color ?? { r: 1, g: 1, b: 1 }), ...(m.transparent ? { transparent: true, opacity: m.opacity } : {}), ...(m.side === 2 ? { double: true } : {}) });
+    }
+    return mats.get(m.uuid).id;
+  };
+  /** 自己的引擎還不會畫的材質（貼圖、自訂 shader）：先略過，記下來 */
+  const usable = (m) => {
+    if (!m.uniforms?.uTop && m.type !== "MeshBasicMaterial") { skipped[m.type] = (skipped[m.type] ?? 0) + 1; return false; }
+    if (m.map) { skipped.map = (skipped.map ?? 0) + 1; return false; }
+    return true;
+  };
+  const arr = (m) => Array.from(m.elements);
+
+  // ---------- 會動的：照父子關係匯出 ----------
+  const dyn = [
+    ...w.cars.map((o, i) => ({ o, role: "car", i })),
+    ...w.line.laid.map((o, i) => ({ o, role: "laid", i })),
+    // 樹石的 i 是它擋在第幾節鐵軌（鋪到那一節就縮掉）
+    ...w.rail.blocks.map((b) => ({ o: b.o, role: "block", i: b.i, s: b.s.toArray() })),
+    { o: w.rail.flag, role: "flag", i: 0 },
+  ];
+  const dynamic = new Set(dyn.map((d) => d.o));
+  const underDynamic = (o) => { for (let p = o; p; p = p.parent) if (dynamic.has(p)) return true; return false; };
+  // 城堡戰的特效（砲彈、煙、碎石）：執行時才出現，不是場景的一部分。目錄方塊是 Lambert，usable 會擋掉
+  const effects = new Set(Object.values(h.field.exportable.geos).map((g) => g.uuid));
+  const transient = (o) => effects.has(o.geometry.uuid);
+  const ser = (o) => {
+    if (o.rotation.order !== "XYZ") warn.push(`${o.name || o.type} 的旋轉順序是 ${o.rotation.order}`);
+    const m = o.isMesh ? [o.material].flat()[0] : null;
+    return {
+      name: o.name, p: o.position.toArray(), r: [o.rotation.x, o.rotation.y, o.rotation.z], s: o.scale.toArray(), v: o.visible,
+      ...(m && usable(m) ? {
+        mesh: {
+          g: geoId(o.geometry), m: matId(m), cast: o.castShadow, receive: o.receiveShadow, wm: arr(o.matrixWorld),
+          ...(o.isInstancedMesh ? { count: o.count, inst: Array.from(o.instanceMatrix.array.slice(0, o.count * 16)), colors: o.instanceColor ? Array.from(o.instanceColor.array.slice(0, o.count * 3)) : null } : {}),
+        },
+      } : {}),
+      children: o.children.map(ser),
+    };
+  };
+  // 擋路的樹石：鋪到就縮掉，先照原本的大小記下來
+  const nodes = dyn.filter((d) => d.role !== "laid" && d.role !== "car").map((d) => ({ role: d.role, i: d.i, parent: arr(d.o.parent.matrixWorld), tree: { ...ser(d.o), ...(d.s ? { s: d.s } : {}) } }));
+
+  // ---------- 不會動的（在讓鋪軌整條鋪好之前記，免得鋪軌的煙也被當成場景） ----------
+  const statics = [], staticInst = [];
+  scene.traverseVisible((o) => {
+    if (!o.isMesh || underDynamic(o) || transient(o)) return;
+    const m = [o.material].flat()[0];
+    if (!usable(m)) return;
+    const base = { g: geoId(o.geometry), m: matId(m), cast: o.castShadow, receive: o.receiveShadow };
+    if (o.isInstancedMesh) {
+      // 開場看得到的那幾份放第一個檔，其餘放第二個
+      const im = o.matrixWorld.clone(), tmp = o.matrixWorld.clone(), parts = { first: { matrices: [], colors: [] }, rest: { matrices: [], colors: [] } };
+      const inFirst = new Set(seen[o.uuid] ?? []);
+      for (let i = 0; i < o.count; i++) {
+        const part = parts[inFirst.has(i) ? "first" : "rest"];
+        o.getMatrixAt(i, im); part.matrices.push(arr(tmp.copy(o.matrixWorld).multiply(im)));
+        if (o.instanceColor) part.colors.push(...Array.from(o.instanceColor.array.slice(i * 3, i * 3 + 3)));
+      }
+      for (const [file, part] of Object.entries(parts)) if (part.matrices.length) staticInst.push({ ...base, file, matrices: part.matrices, colors: o.instanceColor ? part.colors : null });
+    } else statics.push({ ...base, file: seen[o.uuid] ? "first" : "rest", matrix: arr(o.matrixWorld) });
+  });
+
+  // 鋪軌：讓整條都鋪好，記下每一節停好的位置（worker 照車頭位置再收起來）
+  for (let k = 0; k < 4; k++) w.rail.tick(0, 5, 1e9);
+  scene.updateMatrixWorld(true);
+  for (const d of dyn.filter((d) => d.role === "laid" || d.role === "car")) nodes.push({ role: d.role, i: d.i, parent: arr(d.o.parent.matrixWorld), tree: ser(d.o) });
+
+  // ---------- 鐵軌曲線（land 的座標）、捲動時間軸 ----------
+  const STEP = 0.5, N = Math.ceil(w.line.length / STEP) + 1, line = [];
+  for (let k = 0; k < N; k++) { const p = w.line.at(Math.min(w.line.length, k * STEP)); line.push(p.x, p.y, p.z, p.turn, p.pitch); }
+  const toonMat = (() => { let found; scene.traverse((o) => { if (!found && o.material?.uniforms?.uSideRight) found = o.material; }); return found; })();
+  const c = sun.shadow.camera;
+  return {
+    geos: [...geos.values()], mats: [...mats.values()], statics, staticInst, nodes, skipped, warn,
+    sideRight: toonMat.uniforms.uSideRight.value.toArray(), shadowColor: toonMat.uniforms.uShadow.value.toArray(),
+    camera: { fov: cam.fov, near: cam.near, far: cam.far },
+    vp: arr(cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse)),
+    light: {
+      position: sun.getWorldPosition(sun.position.clone()).toArray(), target: sun.target.getWorldPosition(sun.position.clone()).toArray(),
+      camera: { left: c.left, right: c.right, top: c.top, bottom: c.bottom, near: c.near, far: c.far },
+      size: sun.shadow.mapSize.x, bias: sun.shadow.bias, normalBias: sun.shadow.normalBias, radius: sun.shadow.radius,
+    },
+    track: h.track,
+    consts: w.consts,
+    line: { step: STEP, n: N, data: line },
+  };
+}, seen);
+await browser.close();
+if (raw.warn.length) console.warn("注意：", [...new Set(raw.warn)].join("；"));
+
+// ---------- 開場畫面上的面積：決定第一個檔裡的順序 ----------
+const vp = raw.vp;
+const project = (x, y, z) => { const w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15]; return [(vp[0] * x + vp[4] * y + vp[8] * z + vp[12]) / w, (vp[1] * x + vp[5] * y + vp[9] * z + vp[13]) / w, w]; };
+const clampN = (v) => Math.max(-1.05, Math.min(1.05, v));
+function area(P, I) {
+  let sum = 0;
+  for (let k = 0; k < I.length; k += 3) {
+    const [a, b, c] = [I[k], I[k + 1], I[k + 2]].map((i) => project(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]));
+    if (a[2] <= 0 || b[2] <= 0 || c[2] <= 0) continue;
+    const cross = (clampN(b[0]) - clampN(a[0])) * (clampN(c[1]) - clampN(a[1])) - (clampN(b[1]) - clampN(a[1])) * (clampN(c[0]) - clampN(a[0]));
+    if (cross > 0) sum += cross / 2; // 只算朝鏡頭的面
+  }
+  return sum;
+}
+const mul4 = (m, x, y, z) => [m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]];
+const indexOf = (geo) => geo.idx ?? Array.from({ length: geo.pos.length / 3 }, (_, i) => i);
+const placed = (geo, m) => { const P = []; for (let i = 0; i < geo.pos.length; i += 3) P.push(...mul4(m, geo.pos[i], geo.pos[i + 1], geo.pos[i + 2])); return P; };
+const meshesOf = (t, out = []) => { if (t.mesh) out.push(t.mesh); for (const c of t.children) meshesOf(c, out); return out; };
+
+// ---------- 打包兩個檔 ----------
+function pack(file) {
+  const packer = createPacker({ flat: true, compress: true });
+  const { push, encodeGeo, encodeBatch, batches, addBaked, finish } = packer;
+  // 第二個檔是整座世界：照南北（z）每 30 單位分一區合併，捲到哪一站就只畫那附近
+  for (const s of raw.statics) if (s.file === file) addBaked(raw.geos[s.g], s.m, s.cast, s.receive, s.matrix, file === "rest" ? String(Math.floor(s.matrix[14] / 30)) : "");
+  const items = [];
+  for (const b of batches.values()) items.push({ kind: "batch", b, score: file === "first" ? area(b.pos, b.idx) : 0 });
+  for (const s of raw.staticInst) if (s.file === file) {
+    const geo = raw.geos[s.g], I = indexOf(geo);
+    items.push({ kind: "inst", s, score: file === "first" ? s.matrices.reduce((a, m) => a + area(placed(geo, m), I), 0) : 0 });
+  }
+  // 火車在開場看得到，放第一個檔；其餘會動的放第二個
+  for (const n of raw.nodes) if ((n.role === "car") === (file === "first"))
+    items.push({ kind: "node", n, score: file === "first" ? meshesOf(n.tree).reduce((a, m) => a + area(placed(raw.geos[m.g], m.wm), indexOf(raw.geos[m.g])), 0) : 0 });
+  items.sort((a, b) => b.score - a.score);
+
+  const out = [];
+  const encodeTree = (t) => ({
+    name: t.name, p: t.p, r: t.r, s: t.s, v: t.v,
+    ...(t.mesh ? {
+      mesh: {
+        geo: encodeGeo(raw.geos[t.mesh.g]), m: t.mesh.m, cast: t.mesh.cast, receive: t.mesh.receive,
+        ...(t.mesh.count ? { count: t.mesh.count, inst: push(Float32Array.from(t.mesh.inst)), colors: t.mesh.colors ? push(Float32Array.from(t.mesh.colors)) : null } : {}),
+      },
+    } : {}),
+    children: t.children.map(encodeTree),
+  });
+  for (const it of items) {
+    if (it.kind === "batch") out.push({ t: "d", m: it.b.m, cast: it.b.cast, receive: it.b.receive, geo: encodeBatch(it.b), end: packer.offset });
+    else if (it.kind === "inst") {
+      const s = it.s, geo = encodeGeo(raw.geos[s.g]);
+      const inst = push(Float32Array.from(s.matrices.flat())), colors = s.colors ? push(Float32Array.from(s.colors)) : null;
+      out.push({ t: "d", m: s.m, cast: s.cast, receive: s.receive, geo, count: s.matrices.length, inst, colors, end: packer.offset });
+    } else out.push({ t: "n", role: it.n.role, i: it.n.i, parent: it.n.parent, tree: encodeTree(it.n.tree), end: packer.offset });
+  }
+  const common = { version: 3, mats: raw.mats, items: out };
+  // 鐵軌曲線表放在第一個檔的最後：火車要它，但開場的畫面不用等它
+  const header = file === "first"
+    ? { ...common, sideRight: raw.sideRight, shadowColor: raw.shadowColor, light: raw.light, camera: raw.camera, open: { wide, narrow }, track: raw.track, consts: raw.consts, line: { step: raw.line.step, n: raw.line.n, at: push(Float32Array.from(raw.line.data)), end: packer.offset } }
+    : common;
+  const result = finish(header);
+  const tris = out.reduce((a, d) => a + (d.geo ? (d.geo.i / 3) * (d.count ?? 1) : 0), 0);
+  console.log(`home-${file}.bin 傳輸 ${Math.round(result.packed.length / 1024)} KB（解開 ${Math.round(result.raw / 1024)} KB；JSON ${Math.round(result.json / 1024)} KB）：${out.filter((d) => d.t === "d").length} 批 ${tris} 三角形、${out.filter((d) => d.t === "n").length} 個會動的`);
+  return result;
+}
+
+const first = pack("first"), rest = pack("rest");
+mkdirSync("public/launcher", { recursive: true });
+writeFileSync("public/launcher/home-first.bin", first.packed);
+writeFileSync("public/launcher/home-rest.bin", rest.packed);
+const hash = (b) => createHash("md5").update(b).digest("hex").slice(0, 8);
+mkdirSync("components/home-lite/generated", { recursive: true });
+writeFileSync(
+  "components/home-lite/generated/scene.ts",
+  `// scripts/launcher/export-home.mjs 產生，不要手改\nexport const HOME_SCENE = "/launcher/home-first.bin?v=${hash(first.packed)}";\n/** 解開後的大小：worker 先開好這麼大的空間，邊收邊填 */\nexport const HOME_SCENE_SIZE = ${first.raw};\nexport const HOME_REST = "/launcher/home-rest.bin?v=${hash(rest.packed)}";\nexport const HOME_REST_SIZE = ${rest.raw};\n`,
+);
+console.log(`略過（自己的引擎還不會畫）：${JSON.stringify(raw.skipped)}`);

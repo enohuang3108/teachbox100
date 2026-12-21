@@ -1,0 +1,198 @@
+// 自己引擎的 shader。三色平塗（toon）照 components/cannon/toon.js 一字一字搬過來，陰影照 three.js r183 的 PCF：
+// 顏色都在線性空間算，最後才轉 sRGB；陰影圖畫背面（three.js 對單面材質的做法），取樣 5 點 Vogel disk＋IGN 旋轉。
+// 頂點是壓過的：位置 16 位元（照形狀外框還原）、法線八面體 8 位元 x2。
+
+const DECODE = /* glsl */ `
+in vec4 aPos;
+in vec2 aNor;
+/** 頂點色（three.js 的 vertexColors，首頁的小人、羊）：存成 sRGB 的 u8，沒有的形狀是常數白 */
+in vec3 aColor;
+#ifdef INSTANCED
+in mat4 aInst;
+in vec3 aInstColor;
+#endif
+uniform vec3 uQMin, uQScale;
+uniform mat4 uModel;
+vec3 octDecode(vec2 e) {
+  vec3 n = vec3(e, 1.0 - abs(e.x) - abs(e.y));
+  if (n.z < 0.0) n.xy = (1.0 - abs(n.yx)) * vec2(n.x >= 0.0 ? 1.0 : -1.0, n.y >= 0.0 ? 1.0 : -1.0);
+  return normalize(n);
+}
+mat4 modelOf() {
+  #ifdef INSTANCED
+    return uModel * aInst;
+  #else
+    return uModel;
+  #endif
+}
+`;
+
+export const TOON_VS = /* glsl */ `#version 300 es
+precision highp float;
+${DECODE}
+uniform mat4 uView, uProj, uShadowMatrix;
+uniform vec3 uCameraPos;
+uniform float uNormalBias;
+out vec3 vNw; out vec3 vW; out vec3 vTint; out vec3 vP; out vec3 vRay; out vec4 vShadowCoord;
+void main() {
+  vec3 position = uQMin + aPos.xyz * uQScale;
+  mat4 m = modelOf();
+  vec4 worldPosition = m * vec4(position, 1.0);
+  vW = worldPosition.xyz;
+  vP = position;
+  vRay = position - (inverse(m) * vec4(uCameraPos, 1.0)).xyz;
+  #ifdef FLAT
+    vNw = vec3(0.0); // 平面形狀：法線在 fragment 用三角形自己算
+  #else
+    vNw = normalize(mat3(m) * octDecode(aNor));
+  #endif
+  vTint = vec3(1.0);
+  #ifdef INSTANCED
+    vTint = aInstColor;
+  #endif
+  vTint *= pow(aColor, vec3(2.2));
+  gl_Position = uProj * uView * worldPosition;
+  // three.js：沿世界法線往外推 normalBias 再算陰影座標，避免表面自己遮自己
+  vShadowCoord = uShadowMatrix * (worldPosition + vec4(vNw * uNormalBias, 0.0));
+}`;
+
+export const TOON_FS = /* glsl */ `#version 300 es
+precision highp float;
+precision highp sampler2DShadow;
+uniform vec3 uTop, uLeft, uRight, uSideRight, uShadow; uniform float uBrick, uAO, uAOBase, uCrack, uShade, uTint;
+uniform vec3 uPane, uHole; uniform float uDepth;
+/** 草地的格網（three.js 版的 CHECKER_TOP）：顏色＋格子大小，大小 0 是沒有 */
+uniform vec4 uChecker;
+uniform sampler2DShadow uShadowMap; uniform vec2 uShadowMapSize; uniform float uShadowBias, uShadowRadius, uReceive;
+uniform mat4 uShadowMatrix; uniform float uNormalBias;
+in vec3 vNw; in vec3 vW; in vec3 vTint; in vec3 vP; in vec3 vRay; in vec4 vShadowCoord;
+out vec4 fragColor;
+const float PI2 = 6.283185307179586;
+float paneSd(vec2 q){ vec2 d = abs(q) - uPane.xy + uPane.z; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - uPane.z; }
+float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float interleavedGradientNoise(vec2 position) { return fract(52.9829189 * fract(dot(position, vec2(0.06711056, 0.00583715)))); }
+vec2 vogelDiskSample(int sampleIndex, int samplesCount, float phi) {
+  float r = sqrt((float(sampleIndex) + 0.5) / float(samplesCount));
+  float theta = float(sampleIndex) * 2.399963229728653 + phi;
+  return vec2(cos(theta), sin(theta)) * r;
+}
+float getShadowMask(vec4 shadowCoord) {
+  if (uReceive < 0.5) return 1.0;
+  shadowCoord.xyz /= shadowCoord.w;
+  shadowCoord.z += uShadowBias;
+  bool inFrustum = shadowCoord.x >= 0.0 && shadowCoord.x <= 1.0 && shadowCoord.y >= 0.0 && shadowCoord.y <= 1.0;
+  if (!(inFrustum && shadowCoord.z <= 1.0)) return 1.0;
+  vec2 texelSize = vec2(1.0) / uShadowMapSize;
+  float radius = uShadowRadius * texelSize.x;
+  float phi = interleavedGradientNoise(gl_FragCoord.xy) * PI2;
+  float shadow = 0.0;
+  for (int i = 0; i < 5; i++) shadow += texture(uShadowMap, vec3(shadowCoord.xy + vogelDiskSample(i, 5, phi) * radius, shadowCoord.z));
+  return shadow * 0.2;
+}
+vec3 sRGB(vec3 c) { return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
+void main(){
+  #ifdef FLAT
+    // 每個面一個法線：場景檔不存法線、頂點照位置共用，檔案小三分之二。螢幕上相鄰兩點的位置差做外積就是面的法線（朝鏡頭）
+    vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));
+    vec4 shadowCoord = uShadowMatrix * vec4(vW + n * uNormalBias, 1.0);
+  #else
+    vec3 n = normalize(vNw);
+    vec4 shadowCoord = vShadowCoord;
+  #endif
+  vec3 col = n.y > 0.55 ? uTop : (dot(n, uSideRight) < -0.05 ? uLeft : uRight);
+  if (uChecker.w > 0.0) {
+    vec2 cell = floor(vW.xz / uChecker.w);
+    if (n.y > 0.55 && mod(cell.x + cell.y, 2.0) > 0.5) col = uChecker.rgb;
+  }
+  bool side = abs(n.y) < 0.55;
+  vec2 fuv = abs(n.x) > abs(n.z) ? vec2(vW.z, vW.y) : vec2(vW.x, vW.y);
+  if (uBrick > 0.5 && side) {
+    vec2 uv = fuv * vec2(2.1, 4.3);
+    uv.y += 0.16 * sin(uv.y * 1.9 + 0.7);
+    float row = floor(uv.y);
+    uv.x += h21(vec2(row, 3.7)) * 2.0;
+    uv.x += 0.34 * sin(uv.x * 1.7 + row * 2.3);
+    vec2 id = floor(uv), f = fract(uv);
+    float pick = h21(id), patchy = h21(floor(id / vec2(3.0, 2.0)) + 9.1);
+    if (pick + patchy * 0.6 > 0.95) {
+      vec2 q = f / vec2(2.1, 4.3);
+      float x0 = 0.045, x1 = 0.44, y0 = 0.024, R = 0.055, yt = (0.5 + 0.4 * pick) / 4.3;
+      float d = q.x < x1 - R ? length(vec2(max(x0 - q.x, 0.0), q.y - y0))
+        : q.y < y0 + R ? abs(length(q - vec2(x1 - R, y0 + R)) - R)
+        : length(vec2(q.x - x1, max(q.y - yt, 0.0)));
+      float l = 1.0 - smoothstep(0.012, 0.022, d);
+      col *= 1.0 - 0.04 * step(0.6, h21(id + 4.2));
+      col = mix(col, col * 0.82, l);
+    }
+  }
+  if (uPane.x > 0.0) {
+    if (paneSd(vP.zy) > 0.0) discard;
+    vec3 rd = normalize(vRay);
+    vec2 q = vP.zy + rd.zy * (uDepth / max(-rd.x, 0.25));
+    col = uHole;
+    if (paneSd(q) > 0.0) {
+      vec2 out2 = normalize(max(abs(q) - uPane.xy + uPane.z, 0.0) * sign(q));
+      col = out2.y < -0.6 ? uLeft : uRight * (out2.y > 0.6 ? 0.55 : 0.72);
+    }
+  }
+  float crack = uTint > 0.5 ? 0.0 : max(uCrack, 1.0 - vTint.b);
+  if (crack > 0.01 && side) {
+    vec2 c = fuv * vec2(1.6, 1.15);
+    float zig = c.x + 0.22 * sin(c.y * 8.0 + floor(c.x) * 3.1) + 0.07 * sin(c.y * 21.0 + floor(c.x));
+    float ln = abs(fract(zig) - 0.5);
+    float id = h21(vec2(floor(zig), floor(c.y)));
+    float w = 0.018 + 0.02 * crack;
+    if (id < crack && ln < w && fract(c.y) > 0.12) col *= 0.55;
+  }
+  if (uAO > 0.5) col *= mix(0.78, 1.0, smoothstep(uAOBase, uAOBase + 1.0, vW.y));
+  if (uShade > 0.5) { float sh = getShadowMask(shadowCoord); col = mix(col * uShadow, col, sh); }
+  fragColor = vec4(sRGB(uTint > 0.5 ? col * vTint : col * vTint.r), 1.0);
+}`;
+
+export const BASIC_VS = /* glsl */ `#version 300 es
+precision highp float;
+${DECODE}
+uniform mat4 uView, uProj;
+void main() { gl_Position = uProj * uView * modelOf() * vec4(uQMin + aPos.xyz * uQScale, 1.0); }`;
+
+export const BASIC_VS_UV = /* glsl */ `#version 300 es
+precision highp float;
+${DECODE}
+uniform mat4 uView, uProj;
+out vec2 vUv;
+void main() {
+  vec3 position = uQMin + aPos.xyz * uQScale;
+  vUv = position.xy + 0.5; // 平面是 xy 上的 -0.5..0.5
+  gl_Position = uProj * uView * modelOf() * vec4(position, 1.0);
+}`;
+
+/** 純色（three.js 的 MeshBasicMaterial）：可以半透明；MAP 時乘上貼圖（貼圖本來就是 sRGB，解碼再編碼等於原樣） */
+export const BASIC_FS = /* glsl */ `#version 300 es
+precision highp float;
+uniform vec3 uColor;
+uniform float uOpacity;
+#ifdef MAP
+uniform sampler2D uMap;
+in vec2 vUv;
+#endif
+out vec4 fragColor;
+vec3 sRGB(vec3 c) { return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
+void main() {
+  #ifdef MAP
+    vec4 t = texture(uMap, vUv);
+    fragColor = vec4(t.rgb * sRGB(uColor), t.a * uOpacity);
+  #else
+    fragColor = vec4(sRGB(uColor), uOpacity);
+  #endif
+}`;
+
+/** 陰影圖：只要深度 */
+export const DEPTH_VS = /* glsl */ `#version 300 es
+precision highp float;
+${DECODE}
+uniform mat4 uLightViewProj;
+void main() { gl_Position = uLightViewProj * modelOf() * vec4(uQMin + aPos.xyz * uQScale, 1.0); }`;
+
+export const DEPTH_FS = /* glsl */ `#version 300 es
+precision mediump float;
+void main() {}`;

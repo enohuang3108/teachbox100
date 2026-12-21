@@ -159,6 +159,8 @@ function railZone(K, tier, line) {
   const w = new V3();
   return {
     g,
+    /** 匯出給自己的引擎用（scripts/launcher/export-home.mjs）：擋路的樹石、車站旗子 */
+    blocks, flag,
     tick(t, dt, head) {
       // 車頭前面先鋪好兩節多
       const want = (head + 2.4 * CELL - line.from) / CELL;
@@ -211,6 +213,8 @@ export function buildWorld(K, hero, reduced) {
   const w = new V3();
   return {
     land, line, cars, rail,
+    /** 匯出給自己的引擎用：軌面高、火車縮放、車廂間距 */
+    consts: { RAIL_TOP, TRAIN, GAP, CELL, from: line.from },
     /** 五層的中心（世界座標），0 是開場 */
     centers: pivots.map((p) => toWorld(p.clone())),
     /** 里程 d 的軌道位置（世界座標） */

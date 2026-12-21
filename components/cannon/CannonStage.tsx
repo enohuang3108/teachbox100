@@ -18,7 +18,13 @@ import { Flame, Heart, Zap } from "lucide-react";
 import type { CannonGame } from "./useCannonGame";
 
 // three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
-const CannonScene = dynamic(() => import("./CannonScene"), { ssr: false });
+const loadScene = () => import("./CannonScene");
+// 頁面的 JS 一跑就開始抓 3D，不等 hydrate 完才排隊；白板網路上差約半秒。
+// 只在自己這頁：別頁預抓這一頁時，這個模組也會被執行
+if (typeof window !== "undefined" && location.pathname === "/quiz/cannon") void loadScene();
+const CannonScene = dynamic(loadScene, { ssr: false });
+// 實驗：自己的引擎（/quiz/cannon-lite）
+const LiteScene = dynamic(() => import("@/components/cannon-lite/LiteScene"), { ssr: false });
 
 export function CannonStage({
   game,
@@ -27,8 +33,11 @@ export function CannonStage({
   sound,
   onLanded,
   onSettings,
+  lite = false,
 }: {
   game: CannonGame;
+  /** 實驗：3D 改用自己的引擎（components/cannon-lite/） */
+  lite?: boolean;
   /** 還在設定頁時只有場景與運鏡；按開始後題目框才升上來 */
   started: boolean;
   names: [string, string];
@@ -54,6 +63,19 @@ export function CannonStage({
       )}
     >
       <section aria-label="兩隊的城堡" className="relative h-[28rem] shrink-0 md:absolute md:inset-0 md:h-auto">
+        {lite ? (
+          <LiteScene
+            shots={state.shots}
+            durability={state.rules.durability}
+            insets={insets}
+            onCollapsed={collapse.done}
+            onLanded={(shot) => {
+              shown.land(shot);
+              onLanded(shot);
+            }}
+            showcase={!started ? "tour" : state.phase === "ready" ? "orbit" : null}
+          />
+        ) : (
         <CannonScene
           shots={state.shots}
           durability={state.rules.durability}
@@ -65,6 +87,7 @@ export function CannonStage({
           }}
           showcase={!started ? "tour" : state.phase === "ready" ? "orbit" : null}
         />
+        )}
         {/* 鏡頭照這一塊框兩座島：設定頁讓出頂列與設定卡，遊玩時讓出圓鈕與題目框 */}
         <div
           ref={frame}

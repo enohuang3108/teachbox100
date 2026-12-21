@@ -84,6 +84,10 @@ const nextConfig = {
     // 關掉最佳化換來「圖片能離線」，對教室情境划算。
     unoptimized: true,
   },
+  async headers() {
+    // 自己引擎的檔案（scripts/launcher/）網址都帶內容的 hash（場景檔是 ?v=），內容變了網址就變：可以永久快取
+    return [{ source: "/launcher/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+  },
   async redirects() {
     // 抽籤機改版成扭蛋機後換了網址，舊網址在 Google 還有曝光，轉過去承接排名
     return [

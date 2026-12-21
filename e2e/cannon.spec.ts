@@ -33,7 +33,8 @@ async function seed(page: Page, questions: number) {
     },
     { questions: bank(questions) },
   );
-  await openSetup(page, "/quiz/cannon");
+  // CANNON_PATH=/quiz/cannon-lite：同一套測試跑自己引擎的版本（實驗）
+  await openSetup(page, process.env.CANNON_PATH ?? "/quiz/cannon");
 }
 
 const tab = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
