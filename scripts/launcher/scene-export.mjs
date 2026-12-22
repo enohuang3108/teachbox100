@@ -2,7 +2,7 @@
 // 單元的 three.js 引擎在開發模式掛 window.__<名字>.exportable：
 //   { scene, sun, cam,
 //     dyn: [{ o, role, i?, extra? }],   會動的物件（照父子關係匯出成 lib/gl/node.ts 的樹，worker 照 role 找）
-//     skip?: Object3D[],                執行時才有的（匯出當下剛好擺著的棋、特效）：不匯出
+//     skip?: Object3D[],                執行時才有的（匯出當下剛好擺著的棋、特效）：不匯出，掛在會動的物件底下也一樣
 //     mats?: { 名字: Material },        場景裡現在沒用到、但之後會換上的材質（例如連線時的格子）
 //     extra?: () => object,             單元自己的資料（常數、表），原樣放進檔頭的 extra
 //     exact?: true }                    toon 的形狀有壓扁過（三軸縮放不一樣）時照 three.js 的法線上色：這種與會動的都存法線，不用三角形現算
@@ -60,6 +60,7 @@ export function extractScene(global) {
   };
   const arr = (m) => Array.from(m.elements);
   const dynamic = new Set([...X.dyn.map((d) => d.o), ...(X.skip ?? [])]);
+  const omit = new Set(X.skip ?? []);
   const underDynamic = (o) => { for (let p = o; p; p = p.parent) if (dynamic.has(p)) return true; return false; };
 
   const exact = (m) => !!X.exact && !!m.uniforms?.uTop;
@@ -97,13 +98,14 @@ export function extractScene(global) {
           ...(o.isInstancedMesh ? { count: o.count, inst: Array.from(o.instanceMatrix.array.slice(0, o.count * 16)), colors: o.instanceColor ? Array.from(o.instanceColor.array.slice(0, o.count * 3)) : null } : {}),
         },
       } : {}),
-      children: o.children.map(ser),
+      children: o.children.filter((c) => !omit.has(c)).map(ser),
     };
   };
   const named = (o) => !!o.name || o.children.some(named);
   const merged = (o) => {
     const own = ser({ ...pick(o), children: [] }), parts = new Map(), kids = [];
     const visit = (c) => {
+      if (omit.has(c)) return;
       if (named(c)) { kids.push(merged(c)); return; }
       const m = c.isMesh ? [c.material].flat()[0] : null;
       if (m && usable(m)) { const key = [matId(m), c.castShadow, c.receiveShadow, c.renderOrder].join(); parts.set(key, [...(parts.get(key) ?? []), c]); }
