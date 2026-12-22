@@ -3,18 +3,16 @@
 import * as THREE from "three";
 import { clamp, mix, smooth } from "@/components/home/islands/models";
 import { BRAND } from "@/lib/design-tokens";
-import { BOARD_MAX, boardLayout, boardPlaces, TICKET } from "@/lib/ichiban/board";
+import { BOARD_MAX, BOARD_MS, boardLayout, boardPlaces, FACE, TICKET } from "@/lib/ichiban/board";
 import { STALL_SIGNS } from "./faces";
 import { textPlane } from "./models";
-import { buildTicket, COLORWAYS, parseTicket, ticketLights } from "./ticket";
+import { buildTicket, COLORWAYS, parseTicket, ticketLights, ticketTints } from "./ticket";
 
 const V3 = THREE.Vector3, RED = "#e2583a", CREAM = "#fff3dc", WOOD = "#b98255", BLUE = "#4a6fb0";
-/** 斜台往後靠的角度、寬、斜面長；籤排在 area 這一塊。檯面高 TOP，斜面下緣在 z = FOOT */
-const LEAN = 0.68, W = 10.6, LONG = 6.5, AREA = [10.2, 6], MID = LONG / 2, TOP = 2.7, FOOT = 2.3;
+/** 斜台往後靠的角度、寬、斜面長；籤排在 FACE.area 這一塊。檯面高 TOP，斜面下緣在 z = FOOT */
+const LEAN = 0.68, W = 10.6, LONG = 6.5, { area: AREA, mid: MID } = FACE, TOP = 2.7, FOOT = 2.3;
 /** 攤子的寬、前後柱的 z、布簾下緣的高度；鏡頭要從布簾底下看得到斜台最上排 */
 const WIDE = 12.4, FRONT = 3.4, BACK = -3, EAVE = 9.5;
-/** 拿下來、放回去、收走各花多久（毫秒）；頁面照 pick 的時間等票到了才讓人撕 */
-export const BOARD_MS = { pick: 900, back: 600, gone: 450 };
 
 /** 祭典的抽籤攤：紅白棚頂、寫字的布簾、燈籠、背後的紅白幕、旁邊的旗子 */
 function stallFrame(K, root, ready) {
@@ -92,7 +90,11 @@ export function ichibanBoard(K, g, scene, ready) {
     exports: () => {
       Object.assign(face, { name: "board" }); Object.assign(holes, { name: "holes" }).count = 1;
       signs.forEach(({ plane }, i) => { plane.name = `sign${i}`; plane.material.map = new THREE.CanvasTexture(Object.assign(document.createElement("canvas"), { width: 1, height: 1 })); });
-      return { skip: sheets };
+      const rgb = ({ r, g, b }, k = 1) => [r * k, g * k, b * k], [sky, key] = lights.children;
+      return { skip: sheets, extra: { ichiban: {
+        tints: COLORWAYS.map((_, i) => Object.fromEntries(Object.entries(ticketTints(i)).map(([name, c]) => [name, rgb(c)]))),
+        lights: { sky: rgb(sky.color, sky.intensity), ground: rgb(sky.groundColor, sky.intensity), key: rgb(key.color, key.intensity), keyDir: key.position.toArray() },
+      } } };
     },
     /** 先抓會撕開的模型；抓不到回傳 false */
     load: (fetchModel) => (loading ??= fetchModel().then(parseTicket).then((s) => { source = s; if (held) { dress(); ready(); } return true; }, () => { loading = null; return false; })),
