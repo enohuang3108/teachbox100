@@ -20,6 +20,8 @@ export interface StageUnit<F extends SceneFile> {
   init?(m: StageInit & Record<string, unknown>): void;
   /** 每一格的動畫（場景到齊前也會跑；要等到齊就自己看 stage.loaded）。動到影子就呼叫 stage.moved() */
   step?(t: number, dt: number, now: number): void;
+  /** 靜止時不重畫的單元：這一格有沒有東西要畫（在 step 之後問）。場景檔又到了一份、影子要重畫、畫布換大小時不管回什麼都會畫。沒有這個就每格都畫 */
+  busy?(): boolean;
   /** 擺鏡頭（renderer.setCamera） */
   camera(t: number, dt: number, r: Renderer): void;
   /** 畫完這一格之後（例如把 3D 位置投影給主執行緒的按鈕） */
@@ -37,6 +39,8 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
   let live: Draw[] = [];
   let file: F | null = null, renderer: Renderer | null = null, insets: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
   let arrived = 0, total = Infinity, shadowMoved = true, last = 0, settleUntil = 0;
+  /** 上次畫的時候到了幾份、畫布換過幾次大小 */
+  let drawnItems = -1, drawnSize = -1;
   const queued: { key?: string; run: () => void }[] = [];
 
   function setup() {
@@ -87,6 +91,8 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
     const t = now / 1000;
     if (tweens.step(now)) shadowMoved = true;
     unit.step?.(t, dt, now);
+    if (unit.busy && !unit.busy() && !shadowMoved && drawnItems === arrived && drawnSize === viewport.version) return false;
+    drawnItems = arrived; drawnSize = viewport.version;
     for (const root of roots) root.node.updateWorld(root.parent);
     unit.camera(t, dt, r);
     if (shadowMoved) { r.invalidateShadow(); shadowMoved = false; }

@@ -10,9 +10,11 @@ export interface Size { width: number; height: number; dpr: number }
 export function createViewport() {
   let cap = 1, level = 0, fullShadow = 0, canvas: OffscreenCanvas | null = null, renderer: Renderer | null = null;
   let current: Size | null = null;
+  let version = 0;
   let warm = 0, spent = 0, counted = 0, lastFrame = 0;
   const apply = () => {
     if (!canvas || !current) return;
+    version++;
     const [width, height] = canvasPixels(current, cap, level);
     if (renderer && fullShadow) renderer.setShadowSize(level >= 1 ? Math.min(fullShadow, SHADOW_LOW) : fullShadow);
     // 大小沒變就不要設：設了會清空畫布，第一格要重新等主執行緒掛上
@@ -28,6 +30,8 @@ export function createViewport() {
     shadow(size: number) { fullShadow = size; apply(); },
     size(next: Size) { current = { width: next.width, height: next.height, dpr: next.dpr }; apply(); },
     get current() { return current; },
+    /** 畫布大小或陰影貼圖換過幾次：畫布換大小會清空，靜止不重畫的單元（stage.ts 的 busy）看它補畫 */
+    get version() { return version; },
     /** 每一格呼叫 */
     watch(now: number) {
       if (level >= LOWEST || !current) return;

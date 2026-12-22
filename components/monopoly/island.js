@@ -9,47 +9,13 @@ import { MONOPOLY_SKY } from "@/components/home/stage";
 import { BRAND } from "@/lib/design-tokens";
 import { BOARD } from "@/lib/monopoly/board";
 import { characterById } from "@/lib/monopoly/characters";
-import { tilePos } from "./tile-pos";
 import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
+import { advance, balloonAt, blend, CELLS, CENTER, CENTER_CORNERS, centerBox, eyeOf, FLY, goalPose, growAt, HOP, houseAt, leanOf, OVERVIEW, slot, standing, T, TOP } from "./layout";
+import { blockColor, FACE, GLYPHS, paintPortrait, paintTile, PORTRAIT } from "./tile-face";
 
 const V3 = THREE.Vector3, DEG = Math.PI / 180, UP = new V3(0, 1, 0);
-const FAMILY = CANVAS_FAMILY;
-/** 一格多寬；棋盤 12×7 格，中心在原點 */
-const T = 3.5, TOP = 0.96;
-const CELLS = BOARD.map((_, i) => { const { row, col } = tilePos(i); return { x: (col - 6.5) * T, z: (row - 4) * T }; });
-/** 從格子往棋盤中央的方向，房子蓋在那一側 */
-const INWARD = BOARD.map((_, i) => (i <= 11 ? [0, 1] : i <= 17 ? [-1, 0] : i <= 28 ? [0, -1] : [1, 0]));
-/** 開始後要整個放進畫面的範圍，與中央給玩家資訊和骰子的範圍（半寬、半深） */
-const RING = [6 * T + 0.45, 3.5 * T + 0.45], CENTER = [5 * T - 2.5, 2.5 * T - 2.3];
-const HOP = 0.2, FLY = 1600;
-/** 開始後從正上方看，棋盤不傾斜。差 0.1 度是為了讓鏡頭還分得出哪邊是上 */
-const STRAIGHT = 89.9 * DEG;
-/** 視角一半的正切：繞島時廣一點，遊戲時用長鏡頭，遠近的格子才差不多大 */
-const WIDE = Math.tan(13 * DEG), LONG = Math.tan(6.5 * DEG);
 
 const loadImage = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-
-// ---------- 格子的面 ----------
-const FACE = 320;
-function fitText(c, text, y, max, weight, color) {
-  c.font = `${weight} ${max}px ${FAMILY}`;
-  const size = Math.min(max, (max * (FACE - 22)) / c.measureText(text).width);
-  c.font = `${weight} ${size}px ${FAMILY}`; c.fillStyle = color; c.fillText(text, FACE / 2, y);
-}
-function paintTile(c, tile, image, owner, level) {
-  const card = tile.type === "chance" ? BRAND.blue : tile.type === "fate" ? BRAND.red : null, land = tile.type === "property";
-  c.fillStyle = card ?? "#fffdf6"; c.fillRect(0, 0, FACE, FACE);
-  c.textAlign = "center"; c.textBaseline = "middle";
-  const named = tile.type !== "start", top = named ? 72 : 12, bottom = land ? 62 : 10, size = Math.min(FACE - 20, FACE - top - bottom);
-  if (image) c.drawImage(image, (FACE - size) / 2, top, size, size);
-  if (named) fitText(c, tile.name, 44, 56, 900, card ? "#fffdf6" : BRAND.ink);
-  if (!land) return;
-  if (owner) {
-    c.fillStyle = owner; c.fillRect(0, FACE - 60, FACE, 60); c.strokeStyle = owner; c.lineWidth = 20; c.strokeRect(0, 0, FACE, FACE);
-    const { r, g, b } = new THREE.Color(owner), light = 0.21 * r + 0.72 * g + 0.07 * b > 0.3;
-    fitText(c, `過路費 $${tile.toll[Math.min(level, tile.toll.length - 1)].toLocaleString()}`, FACE - 31, 46, 900, light ? BRAND.ink : "#fffdf6");
-  } else fitText(c, `售 $${tile.price.toLocaleString()}`, FACE - 32, 48, 700, "#5a6068");
-}
 
 // ---------- 中央的佈景：首頁那座島上的 101、燈塔、小屋、骰子。開始後收進地裡，讓出中央給玩家資訊 ----------
 function buildTown(K, g) {
@@ -85,46 +51,6 @@ function buildBalloon(K, g) {
   for (let i = 0; i < 12; i++) mesh(new THREE.SphereGeometry(2, 4, 18, (i / 12) * Math.PI * 2, Math.PI / 6, 0, Math.PI * 0.82), m(["#e2583a", "#fff3dc", "#f2a52e", "#fff3dc"][i % 4]), g);
   box(0.9, 0.7, 0.9, "#a8744c", g, 0, -3.2, 0);
   for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) cyl(0.03, 0.03, 1.4, "#5b4030", g, x * 0.55, -2.2, z * 0.55, 5).rotation.set(z * 0.16, 0, -x * 0.16);
-}
-
-// ---------- 鏡頭 ----------
-const dirOf = (az, el, o = new V3()) => o.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
-/**
- * 設定頁繞島一圈，一路不停：[看哪裡 x, y, z, 從哪邊看（0 正面）, 仰角, 多遠]
- * 起點的棋子 → 沿著上排 → 101 → 熱氣球與燈塔 → 右下角 → 中央的骰子 → 沿著下排 → 全景 → 回起點
- */
-const STOPS = [
-  [-18, 1.6, -9, 20, 26, 26],
-  [-9, 1, -9.5, 10, 34, 30],
-  [-5.5, 7, -4, -12, 17, 52],
-  [3, 6.6, -4, -26, 19, 50],
-  [13, 3, -4, -14, 26, 34],
-  [17, 1, 5, 10, 34, 32],
-  [4, 1.2, 4, 22, 30, 32],
-  [-9, 1, 8, 14, 36, 30],
-  [-5, 1, 2, -8, 34, 70],
-  [-2, 1, 0, -14, 36, 88],
-  [-12, 1.4, -4, 2, 32, 48],
-];
-const OVERVIEW = 9;
-/** 每秒走「鏡頭距離的幾成」：照距離算，拉近時畫面才不會突然變快 */
-const SPEED = 0.085;
-const stopAt = (i) => { const [x, y, z, az, el, d] = STOPS[((i % STOPS.length) + STOPS.length) % STOPS.length]; return [x, y, z, az * DEG, el * DEG, Math.log(d)]; };
-function tourAt(u) {
-  const i = Math.floor(u), k = u - i, [a, b, c, d] = [i - 1, i, i + 1, i + 2].map(stopAt);
-  const [x, y, z, az, el, far] = b.map((p, n) => p + 0.5 * k * (c[n] - a[n] + k * (2 * a[n] - 5 * p + 4 * c[n] - d[n] + k * (3 * (p - c[n]) + d[n] - a[n]))));
-  return { f: new V3(x, y, z), az, el, d: Math.exp(far), lens: WIDE };
-}
-const eyeOf = (p) => dirOf(p.az, p.el).multiplyScalar(p.d).add(p.f);
-function advance(u, dt) {
-  const here = tourAt(u), next = tourAt(u + 0.01);
-  return (u + (dt * SPEED * 0.01 * here.d) / (eyeOf(here).distanceTo(eyeOf(next)) + here.f.distanceTo(next.f))) % STOPS.length;
-}
-
-/** 同一格有 n 顆棋子時，第 i 顆站哪裡、多大。flat：從正上方看、棋子躺平，放在格子正中間，上下的地名與價錢才看得到 */
-function slot(i, n, flat) {
-  const cols = Math.ceil(Math.sqrt(n * 1.2)), rows = Math.ceil(n / cols), row = Math.floor(i / cols), inRow = row === rows - 1 ? n - row * cols : cols;
-  return { x: ((i % cols) - (inRow - 1) / 2) * (2.9 / cols), z: (flat ? 0.05 : n === 1 ? 0.9 : 0.5) + (row - (rows - 1) / 2) * ((flat ? 1.8 : 2.1) / rows), s: n === 1 ? 0.84 : Math.min(0.68, 1.6 / cols) };
 }
 
 /**
@@ -167,20 +93,19 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
     const c = document.createElement("canvas"); c.width = c.height = FACE;
     const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
     const face = new THREE.Mesh(faceGeo, new THREE.MeshLambertMaterial({ map })); face.position.y = 0.236; face.receiveShadow = true; o.add(face);
-    return { tile, o, block, face, map, ctx: c.getContext("2d"), image: null, owner: null, level: 0, dip: 0, houses: new THREE.Group(), shown: "", grow: [] };
+    return { i, tile, o, block, face, map, ctx: c.getContext("2d"), image: null, owner: null, level: 0, dip: 0, houses: new THREE.Group(), shown: "", grow: [] };
   });
   const paint = (t) => {
-    paintTile(t.ctx, t.tile, t.image, t.owner, t.level); t.map.needsUpdate = true; dirty = true;
-    t.block.material = m(t.owner ?? (t.tile.type === "chance" ? BRAND.blue : t.tile.type === "fate" ? BRAND.red : "#e6d3a8"));
+    paintTile(t.ctx, t.tile, t.image, t.owner, t.level, CANVAS_FAMILY); t.map.needsUpdate = true; dirty = true;
+    t.block.material = m(blockColor(t.tile, t.owner));
   };
   tiles.forEach((t, i) => {
     paint(t);
-    const { x, z } = CELLS[i], [ix, iz] = INWARD[i]; t.houses.position.set(x, 0.6, z); t.inward = [ix, iz]; scene.add(t.houses);
+    const { x, z } = CELLS[i]; t.houses.position.set(x, 0.6, z); scene.add(t.houses);
     if (t.tile.image) loadImage(t.tile.image).then((image) => { if (!dead && image) { t.image = image; paint(t); } });
   });
   // 字型分很多小檔，用到的字到了再畫一次
-  const glyphs = BOARD.map((t) => t.name).join("") + "售過路費$,0123456789";
-  Promise.all([900, 700].map((w) => loadCanvasFont(`${w} 60px`, glyphs))).then(() => { if (!dead) tiles.forEach(paint); }, () => {});
+  Promise.all([900, 700].map((w) => loadCanvasFont(`${w} 60px`, GLYPHS))).then(() => { if (!dead) tiles.forEach(paint); }, () => {});
 
   // ---------- 房子與旅館：地主的顏色 ----------
   const roofGeo = new THREE.CylinderGeometry(1, 1, 1, 3).rotateZ(Math.PI / 2).rotateX(-Math.PI / 2);
@@ -205,22 +130,26 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
   }
   /** 房子靠棋盤中央那側排開、正面朝鏡頭 */
   function settle(t) {
-    const [ix, iz] = t.inward, hotel = t.level > t.tile.maxHouses, n = t.houses.children.length;
-    const gap = hotel ? 3.3 : 2.7;
-    t.houses.children.forEach((o, i) => { const side = (i - (n - 1) / 2) * 1.35; o.position.set(ix * gap + (ix ? 0 : side), 0, iz * gap + (ix ? side : 0)); o.rotation.y = turn; });
+    const hotel = t.level > t.tile.maxHouses, n = t.houses.children.length;
+    t.houses.children.forEach((o, i) => { const { x, z } = houseAt(t.i, i, n, hotel); o.position.set(x, 0, z); o.rotation.y = turn; });
   }
 
   // ---------- 棋子：動物頭像的立牌 ----------
   const pawns = new Map();
-  function pawn(color, character) {
-    const g = new THREE.Group(), card = new THREE.Group(), src = characterById(character).src; scene.add(g);
+  /** 底座與立牌（還沒貼頭像） */
+  function pawnBody(color, parent) {
+    const g = new THREE.Group(), card = new THREE.Group(); parent.add(g);
     cyl(0.78, 0.86, 0.24, color, g, 0, 0.12, 0, 28); g.add(card); card.position.y = 0.2;
     const disc = cyl(1.02, 1.02, 0.2, color, card, 0, 1.06, 0, 40); disc.rotation.x = Math.PI / 2;
-    const c = document.createElement("canvas"); c.width = c.height = 256; const ctx = c.getContext("2d"), map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-    ctx.fillStyle = "#fffdf6"; ctx.fillRect(0, 0, 256, 256);
+    return { g, card };
+  }
+  function pawn(color, character) {
+    const { g, card } = pawnBody(color, scene), src = characterById(character).src;
+    const c = document.createElement("canvas"); c.width = c.height = PORTRAIT; const ctx = c.getContext("2d"), map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+    paintPortrait(ctx, null);
     const face = new THREE.MeshBasicMaterial({ map });
     for (const s of [1, -1]) { const f = new THREE.Mesh(new THREE.CircleGeometry(0.87, 36), face); f.position.set(0, 1.06, s * 0.105); if (s < 0) f.rotation.y = Math.PI; card.add(f); }
-    loadImage(src).then((image) => { if (dead || !image) return; ctx.drawImage(image, 22, 22, 212, 212); map.needsUpdate = dirty = true; });
+    loadImage(src).then((image) => { if (dead || !image) return; paintPortrait(ctx, image); map.needsUpdate = dirty = true; });
     return { g, card, map, face, look: color + character, pos: -1, from: new V3(), to: new V3(), s0: 1, s: 1, t: 1, hop: 0 };
   }
   function removePawn(p) { p.g.traverse((o) => o.geometry?.dispose()); p.map.dispose(); p.face.dispose(); p.g.removeFromParent(); }
@@ -232,31 +161,7 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
   let width = 0, height = 0, free = { top: 0, right: 0, bottom: 0, left: 0 };
   let touring = /** @type {boolean | null} */ (null), u = still ? OVERVIEW : 0, pose = null, from = null, flyAt = 0, flyMs = 0, arrived = false, sunk = 0, upright = false, turn = 0, spin = 1;
 
-  /** 整個棋盤剛好放進空著的範圍。直拿的手機把棋盤轉 90 度，格子才夠大 */
-  function playPose() {
-    const fw = Math.max(80, width - free.left - free.right), fh = Math.max(80, height - free.top - free.bottom), az = turn, el = STRAIGHT;
-    const [a, b] = upright ? [RING[1], RING[0]] : RING;
-    const right = new V3(Math.cos(az), 0, -Math.sin(az)), near = new V3(Math.sin(az), 0, Math.cos(az)), p = new V3();
-    let d = 160, shift = 0; const dir = dirOf(az, el), up = new V3().crossVectors(dir, right);
-    for (let i = 0; i < 12; i++) {
-      // 四角投影到焦距 1 的畫面，置中再照比例拉遠拉近
-      const ys = [], xs = [];
-      for (const z of [-b, b]) { p.copy(near).multiplyScalar(z - shift).addScaledVector(right, a).setY(TOP); const depth = d - p.dot(dir); xs.push(p.dot(right) / depth); ys.push(p.dot(up) / depth); }
-      const [far, close] = ys, scale = Math.max(((far - close) * height) / fh, (Math.max(...xs) * 2 * height) / fw) / 2 / LONG;
-      shift -= (((far + close) / 2) * d) / Math.sin(el) * 0.9; d *= scale;
-    }
-    return { f: near.multiplyScalar(shift), az, el, d, lens: LONG };
-  }
-  function offsets(p) { return { ...p, ox: (free.right - free.left) / 2 / width, oy: (free.bottom - free.top) / 2 / height }; }
-  function goal() {
-    if (!touring) return offsets(playPose());
-    const p = tourAt(u), fw = Math.max(80, width - free.left - free.right);
-    return offsets({ ...p, d: p.d * Math.max(1, (1.25 * height) / fw) });
-  }
-  const blend = (a, b, k) => {
-    const spin = Math.atan2(Math.sin(b.az - a.az), Math.cos(b.az - a.az)), lens = mix(a.lens, b.lens, k);
-    return { f: a.f.clone().lerp(b.f, k), az: a.az + spin * k, el: mix(a.el, b.el, k), d: (a.d * a.lens * ((b.d * b.lens) / (a.d * a.lens)) ** k) / lens, lens, ox: mix(a.ox, b.ox, k), oy: mix(a.oy, b.oy, k) };
-  };
+  const goal = () => goalPose({ width, height, free }, !!touring, u, upright, turn);
   /** 直拿時開始後從側面看棋盤，格子、棋子、房子跟著轉正 */
   function face(instant) {
     const next = upright && !touring ? -Math.PI / 2 : 0;
@@ -266,9 +171,8 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
   function fly(ms) { from = pose; flyAt = performance.now(); flyMs = still || !pose ? 0 : ms; dirty = true; }
 
   function reportCenter() {
-    const p = new V3(), [a, b] = CENTER, at = (x, z) => { p.set(x, 0.6, z).project(cam); return [((p.x + 1) * width) / 2, ((1 - p.y) * height) / 2]; };
-    const c = [at(-a, -b), at(a, -b), at(-a, b), at(a, b)], xs = c.map((q) => q[0]).sort((m, n) => m - n), ys = c.map((q) => q[1]).sort((m, n) => m - n);
-    onCenter({ left: xs[1], top: ys[1], width: xs[2] - xs[1], height: ys[2] - ys[1] });
+    const p = new V3();
+    onCenter(centerBox(CENTER_CORNERS.map(([x, z]) => { p.set(x, 0.6, z).project(cam); return [((p.x + 1) * width) / 2, ((1 - p.y) * height) / 2]; })));
   }
 
   function render(now, dt) {
@@ -285,9 +189,9 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
     town.visible = balloon.visible = sunk < 1;
     town.position.y = 0.6 - 17 * sunk ** 1.6;
     const t = still ? 0 : now / 1000;
-    balloon.position.set(4.5 + Math.sin(t * 0.3) * 0.8, 12.5 + Math.sin(t * 0.7) * 0.5 + sunk * sunk * 40, -5 + Math.cos(t * 0.25) * 0.8); balloon.rotation.y = t * 0.12;
+    balloon.position.set(...balloonAt(t, sunk)); balloon.rotation.y = t * 0.12;
     // 棋子：一格一跳；立牌面向鏡頭，鏡頭越高越往後仰，到正上方就整片躺平朝上
-    const high = pose.el / DEG, lay = clamp((high - 64) / 26), lean = (clamp(high - 22, 0, 42) + lay * 48) * DEG;
+    const { lay, lean } = leanOf(pose.el);
     for (const p of pawns.values()) {
       if (p.t < 1) { p.t = Math.min(1, p.t + dt / HOP); busy = true; }
       const e = smooth(p.t); p.g.position.lerpVectors(p.from, p.to, e); p.g.position.y += Math.sin(p.t * Math.PI) * p.hop; p.g.scale.setScalar(mix(p.s0, p.s, e));
@@ -300,11 +204,11 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
       b.o.rotation.y = (-Math.PI / 2) * spun; b.o.scale.setScalar(shrink);
       if (b.dip > 0) { b.dip = Math.max(0, b.dip - dt / 0.28); busy = true; }
       b.o.position.y = 0.72 - Math.sin(b.dip * Math.PI) * 0.14;
-      if (b.grow.length) { for (const h of b.grow) { h.t = Math.min(1, h.t + dt / 0.45); const q = h.t - 1; h.o.scale.setScalar(Math.max(0.001, 1 + 2.7 * q ** 3 + 1.7 * q ** 2)); } b.grow = b.grow.filter((h) => h.t < 1); busy = true; }
+      if (b.grow.length) { for (const h of b.grow) { h.t = Math.min(1, h.t + dt / 0.45); h.o.scale.setScalar(growAt(h.t)); } b.grow = b.grow.filter((h) => h.t < 1); busy = true; }
     }
     if (ring.visible) { const q = clamp((now - ringAt) / 550); ring.scale.setScalar(mix(0.4, 1.7, 1 - (1 - q) ** 3)); ring.material.opacity = 1 - q; if (q === 1) ring.visible = false; busy = true; }
     if (!busy && arrived === was) return;
-    cam.position.copy(eyeOf(pose)); cam.lookAt(pose.f); cam.aspect = width / height; cam.fov = (2 * Math.atan(pose.lens)) / DEG;
+    cam.position.set(...eyeOf(pose)); cam.lookAt(...pose.f); cam.aspect = width / height; cam.fov = (2 * Math.atan(pose.lens)) / DEG;
     cam.setViewOffset(width, height, pose.ox * width, pose.oy * height, width, height); cam.updateMatrixWorld();
     if (arrived) reportCenter();
     renderer.render(scene, cam);
@@ -335,13 +239,19 @@ export function createMonopolyIsland(canvas, { reducedMotion: still, onLost, onA
     dirty = true;
   }
 
+  // 給 scripts/launcher/export-unit.mjs 匯出場景（components/monopoly-lite/），正式版沒有
+  if (process.env.NODE_ENV === "development") {
+    import("./parts").then(({ monopolyParts }) => monopolyParts({ K, scene, sun, cam, blockGeo, house, pawnBody, town, balloon, plaza, live: () => [...tiles.flatMap((t) => [t.o, t.houses]), ...[...pawns.values()].map((p) => p.g), ring] }))
+      .then((exportable) => { if (!dead) Object.assign(window, { __monopoly: { exportable } }); }, () => {});
+  }
+
   return {
     /** insets 是畫布四邊被頂列、設定卡蓋住多少 */
     resize(w, h, insets) {
       const sized = w !== width || h !== height, moved = ["top", "right", "bottom", "left"].some((e) => insets[e] !== free[e]);
       width = w; height = h; free = { ...insets };
       if (w < 2 || h < 2) return;
-      const stand = w / h < 0.8;
+      const stand = standing(w, h);
       if (stand !== upright) { upright = stand; face(true); }
       if (sized) { quality.size(w, h); dirty = true; }
       if (moved && touring !== null && !(flyMs && performance.now() - flyAt < flyMs)) fly(arrived ? 0 : 900);

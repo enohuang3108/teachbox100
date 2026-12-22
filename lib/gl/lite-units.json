@@ -2,6 +2,7 @@
   "cannon": { "path": "/quiz/cannon-lite", "three": "/quiz/cannon", "setup": true },
   "home": { "path": "/home-lite", "three": "/" },
   "rail-rush": { "path": "/rail-rush-lite", "three": "/rail-rush", "setup": true, "scene": false },
+  "monopoly": { "path": "/monopoly-lite", "three": "/monopoly", "setup": true, "export": { "global": "__monopoly" } },
   "morris": { "path": "/quiz/morris-lite", "three": "/quiz/morris", "setup": true, "export": { "global": "__morris" } },
   "territory": { "path": "/quiz/territory-lite", "three": "/quiz/territory", "setup": true, "export": { "global": "__territory" } },
   "ultimate-password": { "path": "/ultimate-password-lite", "three": "/ultimate-password", "setup": true, "export": { "global": "__password" } }
