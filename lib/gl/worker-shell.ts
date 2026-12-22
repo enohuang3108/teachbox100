@@ -7,6 +7,8 @@ import { createRenderer, type Renderer } from "./renderer";
 export interface BaseInit {
   type: "init";
   url: string;
+  /** 滑到連結時的預熱：頁面還沒換過來，大檔案（圖片）等元件接手再抓，才不會跟換頁的 JS 搶頻寬 */
+  warm?: boolean;
   reducedMotion: boolean;
   deviceMemory?: number;
   /** 畫布像素密度的上限 */

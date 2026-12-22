@@ -88,7 +88,7 @@ export function startEngine(o: EngineOptions): EngineState | null {
   });
   const slow = Number(new URLSearchParams(o.slowFrom ?? location.search).get("slow")) || 1;
   const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
-  const init = { type: "init", url, slow, cap: o.cap, reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, deviceMemory, ...o.init };
+  const init = { type: "init", url, slow, cap: o.cap, warm: !!o.own, reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, deviceMemory, ...o.init };
   engine.postMessage(init);
 
   const give = (canvas: HTMLCanvasElement) => {

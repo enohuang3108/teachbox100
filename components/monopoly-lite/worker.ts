@@ -135,11 +135,15 @@ const pawns = new Map<string, Pawn>();
 /** 同一個角色共用一張頭像貼圖；image 是載好、還沒上傳的 */
 const portraits = new Map<string, { mat: BasicMat; map: TextureSlot; image: ImageBitmap | null; loading: boolean }>();
 let origin = "";
+/** 圖片（約 900 KB）什麼時候開始抓：滑到連結預熱時等頁面接手（mount），不然會跟換頁要的 JS 搶頻寬，換頁慢 0.2 秒；沒點進來就不抓 */
+let openImages = () => {};
+let images = Promise.resolve();
+const picture = (src: string) => images.then(() => loadBitmap(origin + src));
 function portraitOf(character: string) {
   let p = portraits.get(character);
   if (!p) {
     portraits.set(character, (p = { mat: { k: "basic", color: linear("#fffdf6") }, map: { slot: true }, image: null, loading: true }));
-    void loadBitmap(origin + characterById(character).src).then((image) => { const now = portraits.get(character); if (now) { now.image = image; now.loading = false; } });
+    void picture(characterById(character).src).then((image) => { const now = portraits.get(character); if (now) { now.image = image; now.loading = false; } });
   }
   return p.mat;
 }
@@ -332,11 +336,12 @@ const stage = runStage<MonopolyFile>({
   init(m) {
     const first = m.first as FirstBoard;
     origin = m.origin as string;
+    if (m.warm) images = new Promise<void>((done) => { openImages = done; });
     over = first.phase === "over"; touring = first.phase === "setup"; sunk = touring ? 0 : 1;
     dice.start(origin, m);
     stage.whenLoaded(() => { setPlayers(first.players, null, true); fresh = true; }, "players");
     stage.whenLoaded(() => {
-      for (const t of tiles) if (t.tile.image) void loadBitmap(origin + t.tile.image).then((image) => { imagesLeft--; t.image = image; repaint(t); });
+      for (const t of tiles) if (t.tile.image) void picture(t.tile.image).then((image) => { imagesLeft--; t.image = image; repaint(t); });
     });
   },
   step,
@@ -346,6 +351,7 @@ const stage = runStage<MonopolyFile>({
   message(raw) {
     const data = raw as unknown as Message;
     if (data.type === "mount") {
+      openImages();
       fresh = true;
       if (reported) post({ type: "tiles" });
       const again = data.fresh || over;

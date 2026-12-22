@@ -3,9 +3,11 @@
 // 白板條件：主執行緒 CPU 4 倍、20 Mbps。Chrome 不能對 worker 做 CPU 節流；worker 引擎要自己在網址上帶 ?slow=4 放慢。
 //   CPU=1 看本機原速（預設 4）。BASE=https://localhost:3443 經過 scripts/perf-h2.mjs 用 HTTP/2 量（跟正式站一樣；比載入順序一定要用）。
 //   WAIT=2500 縮短每次錄影（毫秒，預設 6000；要比預期的出現時間長得多，沒錄到會是 -1）。
+//   DEBUG=<目錄> 把錄到的每一格存成圖、印時間與顏色數（確認判斷門檻用）。
 //   RUNS=5 node scripts/perf-first3d.mjs <port> </quiz/cannon,/quiz/cannon-lite?slow=4> [hard,nav]
 import { chromium } from "@playwright/test";
 import { execSync } from "node:child_process";
+import { writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 
@@ -39,6 +41,18 @@ function homeVisible(png) {
   }
   return hits / n >= 0.3;
 }
+
+// 打怪闖關的草偏黃、不夠綠；改算取樣點有幾種顏色：只清成天空色的第一格、紙色頁面、筆刷都只有一兩種
+const shades = (png) => {
+  const seen = new Map();
+  for (let gx = 1; gx <= 12; gx++) for (let gy = 3; gy <= 9; gy++) {
+    const i = (Math.round((gy / 10) * png.height) * png.width + Math.round((gx / 13) * png.width * 0.66)) * 4;
+    const key = [0, 1, 2].map((k) => png.data[i + k] >> 5).join(); seen.set(key, (seen.get(key) ?? 0) + 1);
+  }
+  return [...seen.values()].filter((n) => n >= 3).length;
+};
+const isQuest = (path) => path.startsWith("/quiz/quest");
+const visible = (path) => (isHome(path) ? homeVisible : isQuest(path) ? (png) => shades(png) >= 4 : has3D);
 const isHome = (path) => /^\/(home-lite)?(\?|$)/.test(path);
 
 async function measure(browser, path, entry) {
@@ -82,8 +96,9 @@ async function measure(browser, path, entry) {
   await page.waitForTimeout(Number(process.env.WAIT ?? 6000));
   await cdp.send("Page.stopScreencast");
   let first = -1;
+  if (process.env.DEBUG) frames.forEach((f, i) => { const b = Buffer.from(f.data, "base64"); console.log(Math.round(f.metadata.timestamp * 1000 - start), shades(PNG.sync.read(b))); writeFileSync(`${process.env.DEBUG}/${entry}-${String(i).padStart(3, "0")}.png`, b); });
   for (const f of frames) {
-    if ((isHome(path) ? homeVisible : has3D)(PNG.sync.read(Buffer.from(f.data, "base64")))) {
+    if (visible(path)(PNG.sync.read(Buffer.from(f.data, "base64")))) {
       first = Math.round(f.metadata.timestamp * 1000 - start);
       break;
     }
