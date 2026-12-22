@@ -15,7 +15,7 @@ export const MONEY = {
 };
 const isNote = (value) => value >= 100;
 /** 硬幣與鈔票的厚度（字級） */
-export const COIN_THICK = 0.34, NOTE_THICK = 0.06;
+export const COIN_THICK = 0.275, NOTE_THICK = 0.06;
 
 /**
  * 把錢排進 w × h 的平面：從 max 開始往下縮到放得進，再把每一行排得差不多長，不會剩一枚落單。
