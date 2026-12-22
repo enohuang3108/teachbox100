@@ -1,5 +1,5 @@
-// 認識新臺幣在首頁世界裡的地方：城堡石階上的錢幣展。前排四枚大硬幣插在木座上，後面兩層是撐在畫架上的五張鈔票。
-// 座標是 ctx.g 的：地面 y=0、正面朝 +z；人 3.2 高。
+// 認識新臺幣在首頁世界裡的地方：美術館的一面牆。五張鈔票裱框掛著、每張一盞聚光燈，前面四座展台立著硬幣。
+// 牆與地板鋪到畫面外；光圈、光束與畫框的影子都畫在牆和地板的材質裡，不另外打燈。地面 y=0、正面朝 +z，人 3.2 高。
 import * as THREE from "three";
 import { COIN_THICK, MONEY as SIZE, NOTE_THICK, moneyMint } from "@/components/coin/money3d";
 import { smooth } from "@/components/home/islands/models";
@@ -8,15 +8,18 @@ import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
 import { MONEY, isBill } from "@/lib/coin/introduction";
 
 const PI = Math.PI, UP = PI / 2;
-/** 三層石階：地面的高度、那一層前緣的 z、寬 */
-const FLOOR = [1, 6.3, 10.9], FRONT = [8.7, 1.5, -3.1], WIDE = [27.4, 26.8, 19];
 /** 硬幣照真的直徑、鈔票照真的長度（mm）；兩邊各用各的比例，硬幣才看得清楚 */
-const MM = { 1: 20, 5: 22, 10: 26, 50: 28, 100: 145, 200: 150, 500: 155, 1000: 160, 2000: 165 }, COIN = 4.1 / 28, BILL = 3.55 / 70;
-/** [x, 第幾層] */
-const SPOT = { 1: [-9.3, 0], 5: [-3.2, 0], 10: [3.1, 0], 50: [9.4, 0], 100: [-8.7, 1], 200: [0, 1], 500: [8.7, 1], 1000: [-4.45, 2], 2000: [4.55, 2] };
-/** 硬幣座的 z、鈔票離那一層前緣多遠、錢的下緣離地多高 */
-const COIN_Z = 4.4, COIN_Y = 1.7, BILL_BACK = 1.9, BILL_Y = 1.55, LEAN = 0.16;
-const FLIP = 0.8;
+const MM = { 1: 20, 5: 22, 10: 26, 50: 28, 100: 145, 200: 150, 500: 155, 1000: 160, 2000: 165 }, COIN = 4.1 / 28, BILL = 4.4 / 70;
+/** 裱在框裡的鈔票要平，兩端不翹 */
+const NOTE_FLAT = 0.2;
+/** 牆面的 z、展台的 z 與高度；畫框外緣到鈔票多寬（金框＋襯紙）、兩張畫隔多遠 */
+const WALL = -5, STAND_Z = 4.4, STAND = 1.8, GILT = 0.5, EDGE = GILT + 0.26;
+const FIRST = 8.75, PITCH = 6.85, FLIP = 0.8;
+/** 每一排掛哪幾張（從下往上）、燈在軌道上的 x（跟 rows 同一個順序）；直的螢幕一排兩張，鈔票才夠大 */
+const HANG = {
+  wide: { rows: [[100, 200, 500], [1000, 2000]], lamps: [-11.8, 0, 11.8, -6, 6], gap: 1.9, coins: 9.5, view: 39.5 },
+  tall: { rows: [[100, 200], [500, 1000], [2000]], lamps: [-9.4, 9.4, -4.4, 4.4, 0], gap: 1.1, coins: 5.9, view: 25.2 },
+};
 
 /** 面額牌：奶油色的牌子、深色的大字 */
 function plate(text, w, h, picture, redraw) {
@@ -35,124 +38,193 @@ function plate(text, w, h, picture, redraw) {
   return o;
 }
 
-export function introPlace(ctx) {
-  const { K, g, F, theme, still, redraw, picture } = ctx;
-  const { m, mesh, slab, box, rbox, cyl } = K, { stone, stoneTop } = theme.teams.red, people = theme.people;
-  const wall = m(stone, { top: stoneTop, brick: true }), trim = m(stoneTop), roof = m("#e2583a"), dark = m("#4a3028"), gold = m("#f2c14e"), blue = m("#3f6fc4");
-  const add = (geo, mat, x = 0, y = 0, z = 0, to = g) => mesh(geo, mat, to, x, y, z);
-  const drum = (r0, r1, h, mat, x, y, z, seg = 24) => add(new THREE.CylinderGeometry(r0, r1, h, seg), mat, x, y + h / 2, z);
-  const arch = (w, h) => { const s = new THREE.Shape(), r = w / 2; s.moveTo(-r, 0); s.lineTo(r, 0); s.lineTo(r, h - r); s.absarc(0, h - r, r, 0, PI, false); return s; };
-  const relief = (s, d, mat, x, y, z) => add(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 14 }), mat, x, y, z);
+/** 把顏色壓到指定的亮度：牆在哪一季都一樣深，鈔票才都跳得出來 */
+function level(hex, y) {
+  const c = new THREE.Color(hex);
+  return c.multiplyScalar(y / (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b));
+}
 
-  // ---------- 三層石階與兩側的樓梯 ----------
-  add(slab(28, 17.4, 0.5, 1.8), trim, 0, 0, 1.6); add(slab(WIDE[0], 15.6, 0.5, 1.4), trim, 0, 0.5, FRONT[0] - 7.8);
-  for (const i of [1, 2]) {
-    const y0 = FLOOR[i - 1], h = FLOOR[i] - y0, d = FRONT[i] + 8.6, z = FRONT[i] - d / 2;
-    add(slab(WIDE[i], d, h - 0.5, 0.5), wall, 0, y0, z); add(slab(WIDE[i] + 0.6, d + 0.6, 0.5, 0.6), trim, 0, FLOOR[i] - 0.5, z);
-  }
-  for (const s of [-1, 1]) for (let i = 0; i < 8; i++) {
-    const h = ((i + 1) / 9) * (FLOOR[1] - FLOOR[0]);
-    box(2.1, h, 0.72, i % 2 ? stone : stoneTop, g, s * 12.45, FLOOR[0] + h / 2, 7 - i * 0.7);
-  }
-  // 硬幣背後的藍色壁龕，中間掛旗
-  for (const v of [1, 5, 10, 50]) { relief(arch(5, 4.5), 0.22, trim, SPOT[v][0], FLOOR[0], FRONT[1] - 0.04); relief(arch(4.3, 4.15), 0.1, blue, SPOT[v][0], FLOOR[0], FRONT[1] + 0.16); }
-  const standard = (x, y, z, w) => {
-    const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, -1.7 * w); s.lineTo(0, -2.1 * w); s.lineTo(-w / 2, -1.7 * w); s.closePath();
-    relief(s, 0.1, roof, x, y, z); box(w + 0.35, 0.16, 0.2, "#f2c14e", g, x, y, z + 0.08);
-    add(new THREE.BoxGeometry(w * 0.36, w * 0.36, 0.1).rotateZ(PI / 4), gold, x, y - 0.9 * w, z + 0.1);
-  };
-  for (const x of [-6.25, 0, 6.25]) standard(x, 5, FRONT[1] + 0.06, 0.95);
+/** 牆與地板共用：依世界座標算這一點被照得多亮。lights 是 [中心 x, 中心, 半寬, 半高]，shades 是擋住光的東西（同樣四個數） */
+function litMaterial({ dark, bright, lights, lamps, shades, on, floor }) {
+  const n = lights.length, k = shades.length;
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uDark: { value: dark }, uBright: { value: bright }, uOn: { value: on },
+      uLight: { value: lights.map((v) => new THREE.Vector4(...v)) }, uLamp: { value: lamps.map((v) => new THREE.Vector2(...v)) }, uShade: { value: shades.map((v) => new THREE.Vector4(...v)) },
+    },
+    vertexShader: "varying vec3 vP; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
+    fragmentShader: `
+      uniform vec3 uDark, uBright; uniform float uOn[${n}]; uniform vec4 uLight[${n}]; uniform vec2 uLamp[${n}]; uniform vec4 uShade[${k}];
+      varying vec3 vP;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      void main(){
+        vec2 p = ${floor ? "vP.xz" : "vP.xy"};
+        float lit = 0.0;
+        for (int i = 0; i < ${n}; i++) {
+          vec4 l = uLight[i];
+          float r = length((p - l.xy) / l.zw), pool = smoothstep(1.0, 0.55, r) * (0.7 + 0.3 * exp(-r * r * 2.2));
+          ${floor ? "" : `
+          // 光束：從燈口往光圈張開，越遠越淡
+          vec2 to = l.xy - uLamp[i]; float len = length(to), along = dot(p - uLamp[i], to / len) / len, off = abs(dot(p - uLamp[i], vec2(-to.y, to.x) / len));
+          float w = mix(0.3, l.z * 0.86, along);
+          float beam = smoothstep(w, w * 0.62, off) * smoothstep(0.0, 0.02, along) * smoothstep(1.0, 0.1, along) * mix(0.62, 0.3, smoothstep(0.0, 0.4, along));
+          pool = 1.0 - (1.0 - pool) * (1.0 - beam);`}
+          lit = 1.0 - (1.0 - lit) * (1.0 - pool * uOn[i]);
+        }
+        vec3 col = mix(uDark, uBright, lit);
+        ${floor ? `
+        // 木地板：一條一條，深淺差一點點，接縫細細一條
+        float plank = floor(vP.x / 1.9), seam = abs(fract(vP.x / 1.9) - 0.5);
+        col *= (0.94 + 0.1 * hash(vec2(plank, 3.0))) * (1.0 - 0.28 * smoothstep(0.486, 0.494, seam));` : ""}
+        for (int i = 0; i < ${k}; i++) {
+          vec4 s = uShade[i]; vec2 d = abs(p - s.xy) - s.zw;
+          float gap = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+          col *= 1.0 - 0.6 * smoothstep(1.1, -0.35, gap);
+        }
+        gl_FragColor = vec4(col, 1.0);
+        #include <colorspace_fragment>
+        gl_FragColor.rgb += (hash(gl_FragCoord.xy) - 0.5) / 160.0; // 暗部的漸層才不會一圈一圈
+      }`,
+  });
+}
 
-  // ---------- 城堡：後牆、兩座圓塔、後面的尖塔 ----------
-  const TOP = 17.1, BACK = -6.7;
-  add(slab(17.4, 1.6, TOP - FLOOR[2], 0.2), wall, 0, FLOOR[2], BACK - 0.8); add(slab(17.8, 2.1, 0.4, 0.2), trim, 0, TOP, BACK - 0.8);
-  for (let i = -4; i <= 4; i++) add(slab(1.1, 0.8, 0.9, 0.12), wall, i * 1.95, TOP + 0.4, BACK - 0.5);
-  const tower = (x, z, y, top, r, spire) => {
-    drum(r, r, top - y, wall, x, y, z); drum(r + 0.3, r, 0.5, trim, x, top - 0.5, z); drum(r + 0.3, r + 0.3, 0.5, trim, x, top, z);
-    drum(r + 0.22, r + 0.62, 0.5, roof, x, top + 0.5, z); drum(0.07, r + 0.22, spire, roof, x, top + 1, z); add(new THREE.IcosahedronGeometry(0.24, 1), gold, x, top + 1 + spire, z);
-  };
-  for (const s of [-1, 1]) {
-    tower(s * 11.5, -5.8, FLOOR[1], 17.4, 2.1, 5.2);
-    for (const y of [13.2, 9.4]) relief(arch(0.7, 1.8), 0.14, dark, s * 11.5, y, -3.78);
-    tower(s * 5.2, -8.2, 12, 20.4, 1.5, 4.2);
+/** 把每個頂點的顏色寫進幾何 */
+function tinted(geo, colorAt) {
+  const p = geo.attributes.position, nor = geo.attributes.normal, out = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) colorAt({ x: p.getX(i), y: p.getY(i), z: p.getZ(i) }, new THREE.Vector3().fromBufferAttribute(nor, i)).toArray(out, i * 3);
+  geo.setAttribute("color", new THREE.BufferAttribute(out, 3));
+  return geo;
+}
+const GOLD = ["#6d4516", "#c98f34", "#ffe3a1"].map((c) => new THREE.Color(c)), ABOVE = new THREE.Vector3(-0.22, 0.8, 0.56).normalize();
+const gild = (n) => { const k = THREE.MathUtils.clamp(n.dot(ABOVE), 0, 1); return k < 0.5 ? GOLD[0].clone().lerp(GOLD[1], k * 2) : GOLD[1].clone().lerp(GOLD[2], k * 2 - 1); };
+/** 斜接的金框：外緣、斜面、平面、往內收的斜面，四邊各自吃到上方的光 */
+const PROFILE = [[0, 0], [0, 0.22], [0.13, 0.46], [0.31, 0.46], [0.42, 0.28], [GILT, 0.28], [GILT, 0.08]];
+function frameGeometry(w, h) {
+  const pos = [], nor = [];
+  for (const [ox, oy] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) for (let i = 1; i < PROFILE.length; i++) {
+    const [d0, z0] = PROFILE[i - 1], [d1, z1] = PROFILE[i], n = new THREE.Vector3(ox * (z1 - z0), oy * (z1 - z0), d1 - d0).normalize();
+    const at = (d, z, s) => (ox ? [ox * (w / 2 - d), -ox * s * (h / 2 - d), z] : [oy * s * (w / 2 - d), oy * (h / 2 - d), z]);
+    for (const v of [at(d0, z0, -1), at(d1, z1, -1), at(d1, z1, 1), at(d0, z0, -1), at(d1, z1, 1), at(d0, z0, 1)]) { pos.push(...v); nor.push(n.x, n.y, n.z); }
   }
-  tower(0, -8.6, 12, 22.6, 2.3, 5.6);
-  relief(arch(0.8, 2), 0.14, dark, 0, 19.2, -6.38);
-  const pennant = (x, y, z, c) => {
-    drum(0.07, 0.07, 2.2, m("#3b4560"), x, y, z, 8);
-    const s = new THREE.Shape(); s.moveTo(0, 0); s.bezierCurveTo(0.7, 0.26, 1.4, -0.2, 2.2, 0.04); s.lineTo(2.1, -1); s.bezierCurveTo(1.2, -1.2, 0.8, -0.8, 0, -1); relief(s, 0.1, c, x + 0.05, y + 2.1, z);
-  };
-  pennant(0, 29.2, -8.6, m("#4a86c9")); for (const s of [-1, 1]) pennant(s * 11.5, 23.6, -5.8, roof);
-  // 兩座圓塔中間拉一串小旗
-  const line = new THREE.CatmullRomCurve3([[-9.6, 18.3], [-5, 17.5], [0, 17.2], [5, 17.5], [9.6, 18.3]].map(([x, y]) => new THREE.Vector3(x, y, -3.9)));
-  add(new THREE.TubeGeometry(line, 40, 0.05, 5, false), m("#3b4560"));
-  for (let i = 0; i < 13; i++) {
-    const p = line.getPointAt((i + 0.6) / 13.2), s = new THREE.Shape(); s.moveTo(-0.46, 0); s.lineTo(0.46, 0); s.lineTo(0, -1); s.closePath();
-    relief(s, 0.06, [roof, gold, m("#4a86c9"), m("#fff3dc")][i % 4], p.x, p.y, p.z);
-  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  return tinted(geo, (_, n) => gild(n));
+}
+
+/** @param {boolean} tall 直的螢幕 */
+export const introPlace = (tall) => (ctx) => {
+  const { K, P, g, F, theme, still, redraw, picture } = ctx, { rows, lamps, gap, coins, view } = HANG[tall ? "tall" : "wide"], people = theme.people;
+  const moving = [], add = (geo, mat, x = 0, y = 0, z = 0, to = g) => K.mesh(geo, mat, to, x, y, z);
+  const flat = K.C.mat("#ffffff", { top: "#ffffff", right: "#ffffff", tint: 1, vertex: true, noShade: true });
+  const paper = P.m("#fbf5e8", { top: "#fbf5e8", right: "#fbf5e8" }), iron = P.m("#2a2f3f", { top: "#4b5268", right: "#1d212e" }), glow = P.m("#fff1c9", { top: "#fff1c9", right: "#fff1c9", noShade: true });
+
+  // ---------- 展品掛在哪 ----------
+  const spot = new Map(MONEY.filter((v) => !isBill(v.value)).map(({ value }, i) => [value, [(i - 1.5) * coins, STAND]]));
+  rows.forEach((row, i) => {
+    const wides = row.map((v) => MM[v] * BILL + EDGE * 2), all = wides.reduce((a, b) => a + b, 0) + gap * (row.length - 1);
+    let x = -all / 2; row.forEach((v, k) => { spot.set(v, [x + wides[k] / 2, FIRST + i * PITCH]); x += wides[k] + gap; });
+  });
+  const bills = rows.flat(), stands = [1, 5, 10, 50], half = (v) => (MM[v] * BILL) / 2 + EDGE, HALF = 2.2 + EDGE;
+  const peak = FIRST + (rows.length - 1) * PITCH + HALF, LAMP_Y = peak + 1.45, LAMP_Z = WALL + 3.4;
+
+  // ---------- 牆、地板、踢腳板 ----------
+  const billOn = bills.map(() => (still ? 1 : 0)), coinOn = stands.map(() => (still ? 1 : 0)), navy = theme.palette["#3f6fc4"] ?? "#3f6fc4";
+  const wall = add(new THREE.PlaneGeometry(160, 90), litMaterial({
+    dark: level(navy, 0.013), bright: level(navy, 0.1).lerp(new THREE.Color("#ffdf9e"), 0.1), on: billOn,
+    lights: bills.map((v) => [spot.get(v)[0], spot.get(v)[1] - 0.2, half(v) + 2.5, HALF + 2.1]), lamps: bills.map((_, i) => [lamps[i] * 1.03, LAMP_Y + 0.1]),
+    shades: bills.map((v) => [spot.get(v)[0], spot.get(v)[1] - 0.75, half(v) - 0.25, HALF - 0.1]),
+  }), 0, 45, WALL);
+  const mates = tall ? [[-5.9, 16.6, 1, 0.6], [5.9, 16.6, 1, 0.6]] : [[-9.5, 11.4, 1, 0.6], [7.5, 11.4, 1, 0.6], [9.5, 11.2, 0.8, 0.5]];
+  const ground = add(new THREE.PlaneGeometry(160, 60).rotateX(-UP), litMaterial({
+    floor: true, dark: level("#8a5a3c", 0.02), bright: level("#d8a272", 0.36), on: coinOn,
+    lights: stands.map((v) => [spot.get(v)[0], STAND_Z + 0.2, tall ? 3.7 : 5, 3.9]), lamps: stands.map(() => [0, 0]),
+    shades: [...stands.map((v) => [spot.get(v)[0], STAND_Z - 0.5, 1.9, 1.5]), ...mates],
+  }), 0, 0, WALL + 30);
+  for (const o of [wall, ground]) { o.castShadow = o.receiveShadow = false; moving.push(o); }
+  add(new THREE.BoxGeometry(160, 0.55, 0.22), P.m(`#${level(navy, 0.03).getHexString()}`), 0, 0.27, WALL + 0.11).castShadow = false;
+
+  // ---------- 軌道燈 ----------
+  add(new THREE.BoxGeometry(160, 0.26, 0.42), iron, 0, LAMP_Y + 1.35, LAMP_Z).castShadow = false;
+  bills.forEach((v, i) => {
+    const [x, y] = spot.get(v), head = new THREE.Group(); head.position.set(lamps[i], LAMP_Y + 0.35, LAMP_Z); g.add(head);
+    head.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), new THREE.Vector3((x - lamps[i]) * 0.5, y - LAMP_Y - 1.5, WALL - LAMP_Z).normalize());
+    for (const [r0, r1, h, mat, at] of [[0.44, 0.58, 1.3, iron, 0], [0.62, 0.62, 0.16, iron, -0.68]]) add(new THREE.CylinderGeometry(r0, r1, h, 24), mat, 0, at, 0, head).castShadow = false;
+    add(new THREE.SphereGeometry(0.46, 20, 12).scale(1, 0.62, 1), glow, 0, -0.74, 0, head).castShadow = false;
+    add(new THREE.CylinderGeometry(0.09, 0.09, 0.9, 10), iron, lamps[i], LAMP_Y + 0.9, LAMP_Z).castShadow = false;
+  });
 
   // ---------- 展品 ----------
-  const mint = moneyMint(ctx, { both: true }), pieces = new Map(), moving = [];
+  const mint = moneyMint(ctx, { both: true }), pieces = new Map(), white = ["#fffdf6", "#efe4d0", "#cfc0a6", "#a8977c"].map((c) => new THREE.Color(c));
+  /** 展台：頂面最亮，往下漸暗 */
+  const plinth = (w, h, d) => tinted(new THREE.BoxGeometry(w, h, d), (p, n) => (n.y > 0.5 ? white[0].clone() : (Math.abs(n.x) > 0.5 ? white[2] : white[p.y > 0 ? 0 : 1]).clone().lerp(white[3], p.y > 0 ? 0 : 0.35)));
   for (const { value } of MONEY) {
-    const [x, i] = SPOT[value], bill = isBill(value), y = FLOOR[i], z = bill ? FRONT[i] - BILL_BACK : COIN_Z;
+    const [x, y] = spot.get(value), bill = isBill(value), z = bill ? WALL : STAND_Z, thin = bill ? NOTE_FLAT : 1;
     const scale = (MM[value] * (bill ? BILL : COIN)) / SIZE[value].w, w = SIZE[value].w * scale, h = SIZE[value].h * scale;
-    // lean 往後仰、pivot 繞直軸翻面；模型的面額那面朝前，先轉過來讓人像那面（正面）朝前
-    const lean = new THREE.Group(), pivot = new THREE.Group(), money = mint.take(value); g.add(lean); lean.add(pivot); pivot.add(money); moving.push(lean);
-    money.scale.setScalar(scale); money.rotation.y = PI; money.position.z = ((bill ? NOTE_THICK : COIN_THICK) * scale) / 2;
-    lean.position.set(x, y + (bill ? BILL_Y : COIN_Y), z); if (bill) lean.rotation.x = -LEAN;
-    const tag = plate(`${value} 元`, 3.5, 1.24, picture, redraw); g.add(tag); moving.push(tag);
+    // piece 是整件展品、pivot 繞直軸翻面；模型的面額那面朝前，先轉過來讓人像那面（正面）朝前
+    const piece = new THREE.Group(), pivot = new THREE.Group(), money = mint.take(value); g.add(piece); piece.add(pivot); pivot.add(money); moving.push(piece);
+    money.scale.set(scale, scale, scale * thin); money.rotation.y = PI; money.position.z = ((bill ? NOTE_THICK : COIN_THICK) * scale * thin) / 2;
+    piece.position.set(x, bill ? y : STAND + 0.16 + h / 2, z);
+    const tag = plate(`${value} 元`, bill ? 3.3 : 3, 1.06, picture, redraw), brass = tinted(new THREE.BoxGeometry(bill ? 3.6 : 3.3, 1.34, 0.14), (_, n) => gild(n));
     if (bill) {
-      // 畫架：兩支前腳往上收、一支後腳、一條橫木托著鈔票
-      const easel = new THREE.Group(); easel.position.set(x, y, z - 0.14); easel.rotation.x = -LEAN; g.add(easel);
-      for (const s of [-1, 1]) { const leg = box(0.3, 6.3, 0.26, "#a8744c", easel, s * 1.62, 3.05, -0.05); leg.rotation.z = s * 0.3; }
-      box(3, 0.26, 0.2, "#a8744c", easel, 0, 3.4, -0.18); rbox(w * 0.72, 0.3, 0.72, 0.08, "#c58a5f", easel, 0, BILL_Y - 0.14, 0.3); rbox(1.1, 0.5, 0.42, 0.12, "#b98255", easel, 0, 5.95, 0);
-      const back = box(0.26, 5.7, 0.26, "#a8744c", g, x, y + 2.75, z - 1.5); back.rotation.x = 0.13;
-      rbox(3.9, 1.6, 0.34, 0.12, "#a8744c", g, x, y + 0.8, FRONT[i] - 0.42); tag.position.set(x, y + 0.8, FRONT[i] - 0.23);
+      const W = w + EDGE * 2, H = h + EDGE * 2;
+      add(new THREE.BoxGeometry(W - 0.3, H - 0.3, 0.1), paper, 0, 0, 0.05, piece); add(frameGeometry(W, H), flat, 0, 0, 0, piece);
+      add(brass, flat, 0, -H / 2, 0.5, piece); tag.position.set(0, -H / 2, 0.58); piece.add(tag);
     } else {
-      rbox(4.4, 0.34, 2.5, 0.12, "#a8744c", g, x, y + 0.17, z); rbox(4, 1.5, 1.7, 0.16, "#b98255", g, x, y + 1.05, z);
-      for (const s of [-1, 1]) rbox(0.5, 0.62, 1.2, 0.12, "#c58a5f", g, x + s * w * 0.31, y + 1.98, z);
-      tag.position.set(x, y + 1.05, z + 0.87);
+      for (const [a, b, d, at] of [[3.9, STAND - 0.3, 2.9, STAND / 2 - 0.15], [4.3, 0.3, 3.3, STAND - 0.15]]) moving.push(add(plinth(a, b, d), flat, x, at, z));
+      for (const s of [-1, 1]) moving.push(add(tinted(new THREE.BoxGeometry(0.4, 0.5, 0.8), (_, n) => gild(n)), flat, x + s * w * 0.3, STAND + 0.25, z));
+      moving.push(add(brass, flat, x, STAND / 2 - 0.12, z + 1.5)); tag.position.set(x, STAND / 2 - 0.12, z + 1.58); g.add(tag); moving.push(tag);
     }
-    pieces.set(value, { pivot, w, h, bill, x, y, z, at: 0, from: 0, to: 0, k: 1, lift: 0 });
+    pieces.set(value, { piece, pivot, w, h, bill, x, y: piece.position.y, z, at: 0, from: 0, to: 0, k: 1, lift: 0 });
   }
 
-  // ---------- 廣場：展場的紅繩、路燈、看展的人與羊 ----------
-  for (let i = 0; i < 6; i++) {
-    const x = -11 + i * 4.4, z = 9.4; drum(0.34, 0.42, 0.16, gold, x, 0.5, z, 16); drum(0.09, 0.09, 1.2, gold, x, 0.6, z, 10); add(new THREE.SphereGeometry(0.2, 14, 10), gold, x, 1.9, z);
-    if (i === 5 || i === 2) continue;
-    add(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(x, 1.65, z), new THREE.Vector3(x + 2.2, 0.75, z + 0.1), new THREE.Vector3(x + 4.4, 1.65, z)), 14, 0.1, 7, false), roof);
+  // ---------- 看展的人：站在暗處，衣服壓暗一階 ----------
+  const dim = (hex) => `#${new THREE.Color(hex).multiplyScalar(0.42).lerp(new THREE.Color(navy), 0.06).getHexString()}`;
+  const guest = (at, turn, { coat, scarf, skin, cap, ...o }) => F.person(at, turn, { coat: dim(coat), scarf: dim(scarf), skin: dim(skin), cap: dim(cap), ...o });
+  if (tall) {
+    guest([-5.9, 0, 17], UP - 0.3, { coat: people.blue, scarf: people.red, skin: "#e2aa84", cap: people.yellow });
+    guest([5.9, 0, 17], UP + 0.3, { coat: people.red, scarf: people.cream, skin: "#a66f4c", cap: people.forest });
+  } else {
+    guest([-9.5, 0, 11.6], UP - 0.3, { coat: people.blue, scarf: people.red, skin: "#e2aa84", cap: people.yellow });
+    guest([7.5, 0, 11.6], UP + 0.3, { coat: people.red, scarf: people.cream, skin: "#a66f4c", cap: people.forest });
+    guest([9.5, 0, 11.4], UP + 0.4, { coat: people.orange, scarf: people.forest, skin: "#a66f4c", cap: people.night, size: 0.74, pose: "up" });
   }
-  const lamp = (x, z) => { cyl(0.4, 0.52, 0.4, "#3b4560", g, x, 0.2, z, 14); cyl(0.1, 0.14, 4.8, "#3b4560", g, x, 2.7, z, 10); add(new THREE.SphereGeometry(0.58, 18, 12), m("#ffe1a0", { top: "#fff3cf", right: "#ffd27a" }), x, 5.6, z); cyl(0.12, 0.44, 0.26, "#3b4560", g, x, 6.2, z, 14); };
-  lamp(-13.2, 11.4); lamp(13.2, 11.4);
-  F.person([-6.6, 0, 11.8], UP + 0.25, { coat: people.blue, scarf: people.red, skin: "#e2aa84", cap: people.yellow });
-  F.sheep([-9.6, 0, 11.8], UP - 0.5);
-  F.person([7.2, 0, 11.8], UP + 0.1, { coat: people.red, scarf: people.cream, skin: "#a66f4c", cap: people.forest });
-  F.person([9.1, 0, 11.6], UP + 0.4, { coat: people.orange, scarf: people.forest, skin: "#a66f4c", cap: people.night, size: 0.74, pose: "up" });
-  F.person([12.45, 4.55, 3.9], -UP - 0.5, { coat: people.green, scarf: people.yellow, skin: "#6a5138", cap: people.red, pose: "up", size: 0.9 });
-  F.sheep([11.6, 0, 11.4], UP + 0.8, { size: 0.9 }); F.sheep([17.4, 0, 6], -UP - 0.3); F.duck([-15.8, -0.85, 9], -UP + 0.4); F.duck([-15.2, -0.85, 12], -UP - 0.2, 0.72);
 
   // ---------- 鏡頭與按鈕 ----------
-  // 全景的鏡頭不晃，疊在錢上的按鈕才按得準；sway 給一個趨近 0 的數，人和羊照樣會動
-  const shots = { all: { f: [0, 7.9, 0], w: 31, h: 21.8, el: 12, az: 0, sway: Number.MIN_VALUE, tall: { w: 28.6, h: 30, el: 15 } } }, spots = [];
-  // 硬幣從外側往城堡看，看得到厚度；鈔票翻面時會往前伸，鏡頭正一點才不會伸出畫面
+  // 全景的鏡頭不晃，疊在錢上的按鈕才按得準；sway 給一個趨近 0 的數，人照樣會動
+  const shots = { all: { f: [0, (LAMP_Y - 0.9) / 2, 0], w: view, h: LAMP_Y + 2.9, el: tall ? 8 : 5, az: 0, sway: Number.MIN_VALUE } }, spots = [];
   for (const [value, p] of pieces) {
-    const low = p.bill ? BILL_Y : COIN_Y, top = p.y + low + p.h;
-    shots[value] = { f: [p.x, (p.y + top) / 2 + 0.1, p.z], w: Math.max(p.w, 4.4) + (p.bill ? 1.2 : 2), h: top - p.y + 1, el: p.bill ? 9 : 6, az: Math.sign(Math.round(p.x)) * (p.bill ? 4 : 9) };
-    const half = Math.max(p.w, 3.9) / 2;
-    spots.push({ key: String(value), box: new THREE.Box3(new THREE.Vector3(p.x - half, p.y + 0.1, p.z), new THREE.Vector3(p.x + half, top, p.z + 0.2)) });
+    const edge = p.bill ? EDGE : 0, low = p.bill ? p.y - p.h / 2 - edge - 0.7 : 0, high = p.y + p.h / 2 + edge, near = p.bill ? WALL + 0.5 : p.z;
+    // 畫正對著看，框才是正的；硬幣從外側往下看，看得到厚度，後面也不會疊到畫框
+    shots[value] = { f: [p.x, (low + high) / 2, near], w: p.w + (p.bill ? EDGE * 2 + 1.2 : 2), h: high - low + 0.9, el: p.bill ? 0 : 18, az: p.bill ? 0 : Math.sign(p.x) * 9 };
+    const reach = Math.max(p.w / 2 + edge, 2);
+    spots.push({ key: String(value), box: new THREE.Box3(new THREE.Vector3(p.x - reach, low, near), new THREE.Vector3(p.x + reach, high, near + 0.2)) });
   }
 
   const pose = (p) => {
-    // 轉半圈要掃過半個寬：鈔票往前離開畫架、硬幣往上離開木座，轉完再放回去
+    // 轉半圈要掃過半個寬：鈔票往前離開畫框、硬幣往上離開展台，轉完再放回去
     const out = Math.abs(Math.sin(p.at));
     p.pivot.rotation.y = p.at;
-    p.pivot.position.set(0, p.h / 2 + p.lift * 0.42 + out * (p.bill ? 0.3 : 0.9), (p.bill ? out * (p.w / 2 + 0.3) + p.lift * 0.5 : 0) + 0.06);
+    if (p.bill) { p.piece.position.z = p.z + p.lift * 0.7; p.pivot.position.z = 0.14 + out * (p.w / 2 + 0.5); }
+    else p.pivot.position.y = p.lift * 0.42 + out * 0.9;
   };
   for (const p of pieces.values()) pose(p);
 
-  let state = { value: null, back: false, hover: null };
+  // 一進來燈一盞一盞亮；看某一件時別的燈轉暗，指到的那盞再亮一點
+  const switches = [...bills.map((v, i) => [billOn, i, v]), ...stands.map((v, i) => [coinOn, i, v])];
+  let state = { value: null, back: false, hover: null }, since = 0;
+  const wanted = (v, i) => (since < 0.25 + i * 0.09 ? 0 : state.value === null ? (state.hover === v ? 1 : 0.88) : state.value === v ? 1 : 0.3);
+  const dimmer = (dt) => {
+    let busy = since < 0.25 + switches.length * 0.09;
+    since += dt;
+    switches.forEach(([on, i, v], order) => {
+      const to = wanted(v, order);
+      if (Math.abs(to - on[i]) < 0.004) return;
+      on[i] = still ? to : on[i] + (to - on[i]) * (1 - Math.exp(-dt * 9)); busy = true;
+    });
+    return busy;
+  };
+  if (still) since = 9;
   return {
-    moving, shots,
+    moving, shots, land: false,
     /** 打開說明卡時收掉全部的按鈕，才不會有看不見的按鈕留在卡片底下 */
     spots: () => (state.value === null ? spots : []),
     /** state：value 正在看的面額（null 是全景）、back 翻到背面、hover 指到或按 Tab 停在哪一枚 */
@@ -163,9 +235,10 @@ export function introPlace(ctx) {
         if (to !== p.to) { p.from = p.at; p.to = to; p.k = 0; }
         if (still) { p.at = p.to; p.k = 1; pose(p); }
       }
+      if (still) dimmer(0);
     },
     tick(_, dt) {
-      let busy = false;
+      let busy = still ? false : dimmer(dt);
       for (const [value, p] of pieces) {
         const up = !still && state.value === null && state.hover === value ? 1 : 0;
         if (p.k >= 1 && Math.abs(up - p.lift) < 0.002) continue;
@@ -177,4 +250,4 @@ export function introPlace(ctx) {
     },
     dispose: () => mint.dispose(),
   };
-}
+};

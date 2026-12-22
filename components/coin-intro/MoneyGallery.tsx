@@ -22,7 +22,7 @@ const nameOf = (value: MoneyValue) => `${value} 元`;
 /** 滑鼠指到或按 Tab 停在哪一枚錢上 */
 const valueAt = ({ target }: SyntheticEvent) => VALUES.find((value) => nameOf(value) === (target as Element).closest("button")?.getAttribute("aria-label")) ?? null;
 
-/** 認識新臺幣的舞台：城堡石階上的錢幣展鋪滿螢幕，點一枚鏡頭就飛過去，旁邊開說明卡 */
+/** 認識新臺幣的舞台：美術館的一面牆鋪滿螢幕，點一枚鏡頭就飛過去，旁邊開說明卡 */
 export function MoneyGallery({ guide }: { guide?: string }) {
   const stage = useRef<HTMLDivElement>(null);
   const [zone, insets] = useInsets();
@@ -64,7 +64,11 @@ export function MoneyGallery({ guide }: { guide?: string }) {
       data-flat={flat || undefined}
       style={{ "--card-w": "clamp(21rem, 33vw, 40rem)" } as CSSProperties}
       // 手機的頂列也浮在場景上：把模板讓給頂列的 5rem 收回來
-      className="@container relative isolate flex h-svh min-h-[32rem] w-full flex-col overflow-clip bg-[#f8f3e8] max-md:-mt-20 [#game-stage:fullscreen_&]:mt-0 [#game-stage:fullscreen_&]:h-dvh"
+      // 展間是暗的：3D 還沒畫好就先給深色底，才不會從一片白跳成一片暗
+      className={cn(
+        "@container relative isolate flex h-svh min-h-[32rem] w-full flex-col overflow-clip max-md:-mt-20 [#game-stage:fullscreen_&]:mt-0 [#game-stage:fullscreen_&]:h-dvh",
+        flat ? "bg-[#f8f3e8]" : "bg-[#0c1a2b]",
+      )}
     >
       {!flat && (
         // 點場景的空地就飛回全景；鍵盤用 Esc
@@ -99,8 +103,8 @@ export function MoneyGallery({ guide }: { guide?: string }) {
       <div
         ref={zone}
         className={cn(
-          "pointer-events-none min-h-0 flex-1 [container-type:size]",
-          open ? "mx-3 mt-21 mb-2 md:mt-22 md:mr-[calc(var(--card-w)+6rem)] md:mb-4 md:ml-6" : "mx-2 mt-52 mb-16 md:mx-[4.75rem] landscape:mt-22",
+          "pointer-events-none min-h-0 flex-1 [container-type:size] [#game-stage:fullscreen_&]:mt-4!",
+          open ? "mx-3 mt-21 mb-2 md:mt-22 md:mr-[calc(var(--card-w)+6rem)] md:mb-4 md:ml-6" : "mx-2 mt-28 mb-16 md:mx-[4.75rem] landscape:mt-22",
         )}
       >
         {flat && (
