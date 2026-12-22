@@ -93,6 +93,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 小 worker 一定要「收到畫布、清完一格」才交接給引擎：引擎程式在 HTML 裡一瞬間就到，先交接的話領地戰、全線通車從 0.36 秒退到 0.7 秒。看 `first-frame.ts` 的 `seen`、`busy`。
 - 3D 出現時間分成兩堆（0.3 與 0.7 秒）就是第一格沒趕上 React 的長任務。中位數會騙人：每一次的數字都要看，再把 worker 的時間點、長任務、錄影的每一格排在一起。
 - 載入中讀 `innerWidth`、`innerHeight` 會逼瀏覽器先排版（白板 45 毫秒），`unit.ts` 算版面用 `lib/gl/early.ts` 的 `screenSize()`。
+- CSS 也寫在 HTML 裡（`next.config.js` 的 `inlineCss`，只在 production 生效）：首頁 3D 0.33 → 0.24 秒、圈叉搶答 0.32 → 0.19 秒，而且每次都穩。升級 Next.js 後先確認它還有效。
 - 擋第一次上畫面的 CSS 與 preload 字型越小越好：完整字型的 118 段 `@font-face`（38 KB）等頁面穩定才載（`lib/full-font.ts`，用 `FontFace` 加：中途多一份樣式檔會把載好的字型全部重設，字會閃、注音重抓），首頁 preload 的字型只放捲動前看得到的字（`hero.woff2`）。
 - 會裝進每一頁的元件不能 import worker 原始碼字串（`generated/worker-src.ts`），只在 lite 頁面那層傳進去。
 - 上傳新形狀前 `bindVertexArray(null)`，不然索引緩衝會綁到上一個物件。
