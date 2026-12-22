@@ -13,8 +13,9 @@ export const glassMat = (): CustomMat => ({
   vs: `${HEAD}
 ${DECODE}
 uniform mat4 uView, uProj; out vec3 vN, vV;
+invariant gl_Position;
 void main() { mat4 m = uView * modelOf(); vec4 at = vec4(uQMin + aPos.xyz * uQScale, 1.0); vN = mat3(m) * octDecode(aNor); vV = -(m * at).xyz;
-  // 跟 shaders.ts 的 BASIC_VS 一字不差：先寫深度的那一次算出來的深度才會一模一樣
+  // 跟 shaders.ts 的 BASIC_VS 一字不差、兩邊都宣告 invariant：先寫深度的那一次算出來的深度才會一模一樣
   gl_Position = uProj * uView * modelOf() * vec4(uQMin + aPos.xyz * uQScale, 1.0); }`,
   fs: `${HEAD}
 in vec3 vN, vV; out vec4 fragColor;

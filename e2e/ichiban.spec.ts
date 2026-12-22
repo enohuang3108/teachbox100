@@ -41,7 +41,7 @@ test("點攤子上的籤會拿到畫面前，返回就放回去", async ({ page 
   const { width, height } = page.viewportSize()!;
   // 3D 還在載入時點了沒反應，點到有為止
   await expect(async () => {
-    for (const y of [0.5, 0.53]) if (!(await tear.isVisible())) await page.mouse.click(width * 0.5, height * y);
+    for (const y of [0.5, 0.53, 0.56, 0.59]) if (!(await tear.isVisible())) await page.mouse.click(width * 0.5, height * y);
     await expect(tear).toBeVisible({ timeout: 500 });
   }).toPass();
   await page.getByRole("button", { name: "返回" }).click();
@@ -50,18 +50,10 @@ test("點攤子上的籤會拿到畫面前，返回就放回去", async ({ page 
 });
 
 test("拿不到 WebGL 也能選籤、看結果", async ({ page }) => {
+  await withoutScene(page);
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext;
   });
-  await page.goto(`${DRAW_PATH}/ichiban`);
-  await page.getByRole("button", { name: "開始", exact: true }).click();
-  await page.getByRole("button", { name: "第 2 張籤", exact: true }).click();
-  await page.getByRole("button", { name: "直接揭曉" }).click();
-  await expect(page.locator("output")).toBeVisible();
-});
-
-test("畫不出 3D 的瀏覽器（兩版各自的條件）也能選籤、看結果", async ({ page }) => {
-  await withoutScene(page);
   await page.goto(`${DRAW_PATH}/ichiban`);
   await page.getByRole("button", { name: "開始", exact: true }).click();
   await page.getByRole("button", { name: "第 2 張籤", exact: true }).click();

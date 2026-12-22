@@ -155,6 +155,7 @@ void main(){
 precision highp float;
 ${ee}
 uniform mat4 uView, uProj;
+invariant gl_Position; // \u5148\u5BEB\u6DF1\u5EA6\u3001\u518D\u7528 glassMat \u756B\u540C\u4E00\u500B\u5F62\u72C0\uFF1A\u4E0D\u52A0\u7684\u8A71\u7DE8\u8B6F\u5668\u5404\u81EA\u91CD\u6392\u7B97\u5F0F\uFF0C\u6DF1\u5EA6\u5DEE\u4E00\u9EDE\uFF0C\u73BB\u7483\u5C31\u7834\u6D1E
 #ifdef TINT
 out vec3 vTint;
 #endif

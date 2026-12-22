@@ -7,7 +7,7 @@ import { IchibanPrizeList } from "@/components/ichiban/IchibanPrizeList";
 import { IchibanSettings } from "@/components/ichiban/IchibanSettings";
 import { IchibanTearControls } from "@/components/ichiban/IchibanTearCard";
 import { PageTemplate } from "@/components/templates/PageTemplate";
-import { BOARD_MAX } from "@/lib/ichiban/board";
+import { BOARD_MAX, BOARD_MS } from "@/lib/ichiban/board";
 import { prizeTotal, type IchibanPrize } from "@/lib/ichiban/prizes";
 import { useIchibanStore } from "@/lib/ichiban/store";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
@@ -16,9 +16,6 @@ import { useMotionValue, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 
 const pageInfo: PageWithKey = { ...pages.ichiban, key: "ichiban" };
-
-/** 籤從攤子飄到畫面前要多久（毫秒），跟 components/draw/ichiban-board.js 的 BOARD_MS.pick 一樣 */
-const PICK_MS = 900;
 
 /** 左右鍵在籤之間移動，Enter 拿下來 */
 function moveFocus(event: KeyboardEvent<HTMLUListElement>) {
@@ -59,7 +56,7 @@ export function IchibanPage({ Scene, before, linkOf }: DrawVersion) {
   // 票飄到畫面前才寫上獎項、可以撕
   useEffect(() => {
     if (chosen === null) return;
-    const id = setTimeout(() => setPrize(prizes[pool[chosen]]), reduceMotion ? 0 : PICK_MS);
+    const id = setTimeout(() => setPrize(prizes[pool[chosen]]), reduceMotion ? 0 : BOARD_MS.pick);
     return () => clearTimeout(id);
   }, [chosen, prizes, pool, reduceMotion]);
 

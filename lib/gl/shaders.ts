@@ -168,6 +168,7 @@ export const BASIC_VS = /* glsl */ `#version 300 es
 precision highp float;
 ${DECODE}
 uniform mat4 uView, uProj;
+invariant gl_Position; // 先寫深度、再用 glassMat 畫同一個形狀：不加的話編譯器各自重排算式，深度差一點，玻璃就破洞
 #ifdef TINT
 out vec3 vTint;
 #endif

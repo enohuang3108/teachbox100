@@ -1,3 +1,3 @@
 // scripts/launcher/build-worker.mjs 產生，不要手改。來源：components/monopoly-lite/dice.ts、components/monopoly-lite/worker.ts、components/monopoly/layout.ts、components/monopoly/tile-face.ts、components/monopoly/tile-pos.ts、lib/design-tokens.ts、lib/gl/canvas-text.ts、lib/gl/first-frame.ts、lib/gl/math.ts、lib/gl/node.ts、lib/gl/obj.ts、lib/gl/orbit.ts、lib/gl/quat.ts、lib/gl/renderer.ts、lib/gl/scene-file.ts、lib/gl/shaders.ts、lib/gl/shapes.ts、lib/gl/stage.ts、lib/gl/toon-color.ts、lib/gl/tween.ts、lib/gl/viewport.ts、lib/gl/worker-shell.ts、lib/monopoly/board.ts、lib/monopoly/characters.ts、lib/monopoly/dice-math.ts、lib/monopoly/types.ts、lib/questions/types.ts、lib/three-quality.ts、node_modules/.pnpm/three@0.183.2/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js
-export const BOOT_URL = "/launcher/monopoly-boot.fcdb808118.js";
-export const WORKER_URL = "/launcher/monopoly-worker.f779d7878d.js";
+export const BOOT_URL = "/launcher/monopoly-boot.c3057ab5e1.js";
+export const WORKER_URL = "/launcher/monopoly-worker.2d4534004f.js";
