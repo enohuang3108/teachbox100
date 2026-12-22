@@ -73,8 +73,9 @@ const pose = (p: Prop, b: Body) => p.place(b.position.toArray(), b.quaternion, b
 let director: Director, train: Prop[], puffs: Prop[];
 const viewport = createViewport();
 /** 按鈕格在畫布裡的位置：React 起來才量得到，先當成鋪滿寬（只有遊戲中的平行鏡頭用得到） */
-let play: Layout["play"] | null = null, insets: Layout["insets"] = { top: 0, right: 0, bottom: 0, left: 0 }, laid = "";
+let play: Layout["play"] | null = null, insets: Layout["insets"] = { top: 0, right: 0, bottom: 0, left: 0 }, laid = "", hidden = false;
 function layout() {
+  if (hidden && !play) return; // 舞台還沒露出來：跟 three.js 版一樣還沒量過大小，按開始後搖鏡的起點才一樣
   const { width, height } = viewport.current!, next = { width, height, play: play ?? { left: 0, top: 0, width }, insets };
   // 沒變就不要再送：每次都會重算巡禮要收掉哪些樹石
   if (laid !== (laid = JSON.stringify(next))) director.resize(next);
@@ -139,8 +140,9 @@ const shell = runWorker<BaseInit & { game: Game }>({
     shell.mark("built");
   },
   size(c, m) {
-    const v = m as unknown as { width: number; height: number; dpr: number; insets?: Layout["insets"] };
+    const v = m as unknown as { width: number; height: number; dpr: number; insets?: Layout["insets"]; hidden?: boolean };
     if (v.insets) insets = v.insets;
+    hidden = !!v.hidden;
     viewport.size(v);
     viewport.attach(c, null);
   },

@@ -1,6 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openSetup } from "./open-setup";
+import { isLitePath, openSetup } from "./open-setup";
 import { DEFAULT_QUESTIONS } from "../lib/questions/default-questions";
+
+// RAIL_PATH=/rail-rush-lite 對自己引擎的版本跑同一份
+const RAIL_PATH = process.env.RAIL_PATH ?? "/rail-rush";
+const LITE = isLitePath(RAIL_PATH);
 
 // 朗讀完才能作答，測試環境沒有聲音可等
 test.beforeEach(({ page }) => page.addInitScript(() => Object.defineProperty(window, "speechSynthesis", { value: undefined })));
@@ -26,7 +30,9 @@ async function answer(page: Page, correct: boolean) {
 
 const tab = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
 const setup = async (page: Page) => {
-  await openSetup(page, "/rail-rush");
+  await openSetup(page, RAIL_PATH);
+  // 自己引擎的版本要真的畫出 3D，不能悄悄落到沒有場景的退路
+  if (LITE) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.["rail-rush"]?.drawn ?? false)).toBe(true);
   await tab(page, "遊戲設定");
 };
 const level = (page: Page, name: RegExp) => page.getByRole("radiogroup", { name: "遊戲難度" }).getByRole("radio", { name });
@@ -194,4 +200,27 @@ test("遊玩時右側圓鈕依序排列，暫停倒數、確認後才換地圖�
   await leave.getByRole("button", { name: "離開" }).click();
   await expect(page.getByRole("button", { name: "開始遊戲", exact: true })).toBeVisible();
   await expect(exit).toBeHidden();
+});
+
+test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：沒有場景，格子按鈕照樣能鋪軌、離開", async ({ page }) => {
+  test.skip(!LITE, "只有用自己引擎的網址（RAIL_PATH=/rail-rush-lite）才跑");
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+  await page.addInitScript(() => {
+    delete (window as { OffscreenCanvas?: unknown }).OffscreenCanvas;
+    delete (HTMLCanvasElement.prototype as { transferControlToOffscreen?: unknown }).transferControlToOffscreen;
+  });
+  await openSetup(page, RAIL_PATH);
+  await tab(page, "遊戲設定");
+  await level(page, /困難/).click();
+  await tab(page, "開始遊戲");
+  await expect(page.getByText(/火車 \d+ 秒後出發/)).toBeVisible({ timeout: 10_000 });
+  await tab(page, "暫停");
+  await tab(page, "繼續遊戲");
+  await (await reachable(page, "open")).click();
+  await expect(page.getByText("木材 × 2")).toBeVisible();
+  await tab(page, "離開");
+  await page.getByRole("dialog", { name: "要離開這一局嗎？" }).getByRole("button", { name: "離開" }).click();
+  await expect(page.getByRole("button", { name: "開始遊戲", exact: true })).toBeVisible();
+  expect(errors).toEqual([]);
 });

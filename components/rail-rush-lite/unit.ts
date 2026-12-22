@@ -13,8 +13,8 @@ export const forgetMap = () => { delete (window as MapWindow).__railMap; };
 
 export const railRush = defineLiteUnit({
   name: "rail-rush",
-  // 設定頁的鏡頭框跟 RailStage 的 frame 一樣；舞台是 h-svh、沒有最小高度
-  view: () => ({ ...setupPageView(), height: innerHeight }),
+  // 設定頁的鏡頭框跟 RailStage 的 frame 一樣；舞台是 h-svh、沒有最小高度。手機的設定頁沒有舞台（hidden）
+  view: () => ({ ...setupPageView(), height: innerHeight, hidden: innerWidth < 768 }),
   cap: 2,
   init: () => ({ game: firstMap() }),
 });
