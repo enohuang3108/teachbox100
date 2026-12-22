@@ -3,14 +3,11 @@
 import type { Zone } from "@/lib/noise/herd";
 import { useInsets } from "@/lib/hooks/useInsets";
 import { cn } from "@/lib/utils";
-import dynamic from "next/dynamic";
 import { useState } from "react";
-import type { MeadowLive } from "./MeadowWorld";
+import type { Engine } from "@/components/practice/Spots";
+import { MeadowWorld, type MeadowLive } from "./MeadowWorld";
 import { NoiseMeter } from "./NoiseMeter";
 import { ThresholdSlider } from "./ThresholdSlider";
-
-// three.js 只能在瀏覽器端載
-const MeadowWorld = dynamic(() => import("./MeadowWorld"), { ssr: false });
 
 const ZONE_TEXT: Record<Zone, string> = { quiet: "很安靜", ok: "還可以", loud: "太吵了" };
 // 三段大小跟著區間走，不隨音量連續縮放 —— 一直抖動的字反而讀不清
@@ -25,17 +22,19 @@ const ZONE_LOOK: Record<Zone, { pill: string; dot: string }> = {
  * 畫不出 3D 時換成音量柱，膠囊與敏感度照常能用。
  */
 export function NoiseStage({
+  Engine,
   started,
   zone,
   count,
-  view,
+  live,
   limit,
   onLimit,
 }: {
+  Engine: Engine;
   started: boolean;
   zone: Zone;
   count: number;
-  view: { live: MeadowLive };
+  live: MeadowLive;
   limit: number;
   onLimit: (limit: number) => void;
 }) {
@@ -50,7 +49,7 @@ export function NoiseStage({
         !started && "max-md:hidden",
       )}
     >
-      {!flat && <MeadowWorld view={view} shot={started ? "play" : "setup"} insets={insets} onFail={() => setFlat(true)} />}
+      {!flat && <MeadowWorld Engine={Engine} live={live} shot={started ? "play" : "setup"} insets={insets} onFail={() => setFlat(true)} />}
       <div
         ref={frame}
         className={cn(
@@ -62,7 +61,7 @@ export function NoiseStage({
       >
         {flat && (
           <div className="flex size-full flex-col items-center justify-center gap-6">
-            <NoiseMeter live={view.live} />
+            <NoiseMeter live={live} />
             {started && <p className="text-h2 text-ink">{tally}</p>}
           </div>
         )}

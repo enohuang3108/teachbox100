@@ -1,14 +1,13 @@
 "use client";
 
 import type { PlacedCoin } from "@/components/practice/Money";
-import World, { type WorldProps } from "@/components/practice/World";
+import { useSpots, type Engine, type WorldHandle, type WorldProps } from "@/components/practice/Spots";
 import { AVAILABLE_COINS } from "@/lib/constants/game";
 import type { ShelfProduct } from "@/lib/coin/game";
 import { cn } from "@/lib/utils";
-import { useCallback, useMemo, useRef, type PointerEvent } from "react";
+import { useMemo, useRef, type PointerEvent } from "react";
 import { SPOT, slotLabel, type CartItem } from "./labels";
 import { coinSpots } from "./PayWorld";
-import { buyPlace } from "./place";
 import { useTall } from "./useTall";
 
 export interface BuyView {
@@ -22,7 +21,8 @@ export interface BuyView {
 const DRAG_PX = 8;
 
 /** 購物：架上的商品點一下或拖到籃子裡，籃內的商品點一下拿出來 */
-export default function BuyWorld({
+export function BuyWorld({
+  Engine,
   view,
   locked,
   onAdd,
@@ -30,6 +30,7 @@ export default function BuyWorld({
   onTakeCoin,
   ...props
 }: Omit<WorldProps, "spots"> & {
+  Engine: Engine;
   view: BuyView;
   locked: boolean;
   onAdd: (product: ShelfProduct) => void;
@@ -39,10 +40,11 @@ export default function BuyWorld({
   const { shelf, cart, total, coins } = view;
   const playing = props.shot === "play";
   const [box, tall] = useTall(props.insets);
-  const shop = useRef<ReturnType<typeof buyPlace>>(null);
-  const place = useCallback((ctx: never) => (shop.current = buyPlace(ctx)), []);
+  const shop = useRef<WorldHandle>(null);
+  // 籃子要能放東西進去、又要包著籃內的按鈕，不能只是一層平的按鈕，所以自己跟著場景擺
+  const { update, follow } = useSpots();
   const state = useMemo(
-    () => ({
+    () => tall === null ? null : ({
       shelf: shelf.map(({ id, currentPrice }) => ({ id, price: currentPrice })),
       cart: cart.map(({ key, product }) => ({ key, id: product.id })),
       total,
@@ -67,7 +69,7 @@ export default function BuyWorld({
     if (!held?.on) return;
     dragged.current = true;
     window.setTimeout(() => (dragged.current = false), 0);
-    shop.current?.release(held.i, inside);
+    shop.current?.call("release", held.i, inside);
     if (inside) onAdd(shelf[held.i]);
   };
 
@@ -82,7 +84,7 @@ export default function BuyWorld({
       onPointerMove={(event) => {
         const held = drag.current;
         if (!held) {
-          if (playing && event.pointerType === "mouse") shop.current?.hover(locked ? -1 : slotOf(event));
+          if (playing && event.pointerType === "mouse") shop.current?.call("hover", locked ? -1 : slotOf(event));
           return;
         }
         if (!held.on) {
@@ -91,7 +93,8 @@ export default function BuyWorld({
           event.currentTarget.setPointerCapture(event.pointerId);
         }
         const area = event.currentTarget.getBoundingClientRect();
-        shop.current?.drag(
+        shop.current?.call(
+          "drag",
           held.i,
           ((event.clientX - area.left) / area.width) * 2 - 1,
           1 - ((event.clientY - area.top) / area.height) * 2,
@@ -106,14 +109,15 @@ export default function BuyWorld({
         );
       }}
       onPointerCancel={() => finish(false)}
-      onPointerLeave={() => shop.current?.hover(-1)}
+      onPointerLeave={() => shop.current?.call("hover", -1)}
       onClickCapture={(event) => {
         if (dragged.current) event.stopPropagation();
       }}
     >
-      <World
+      <Engine
         {...props}
-        place={place}
+        handle={shop}
+        onSpots={update}
         state={state}
         spots={[
           ...(playing
@@ -132,16 +136,16 @@ export default function BuyWorld({
         <section
           ref={(element) => {
             basket.current = element;
-            shop.current?.track("cart", element);
+            return follow("cart")(element);
           }}
           aria-label="購物車放置區域"
-          className="absolute"
+          className="absolute top-0 left-0"
         >
           <p className="sr-only">
             <span>總金額</span> <span>{total} 元</span>
           </p>
           {cart.map((item) => (
-            <div key={item.key} ref={(element) => shop.current?.track(`item:${item.key}`, element)} className="absolute">
+            <div key={item.key} ref={follow(`item:${item.key}`, "cart")} className="absolute top-0 left-0">
               <h3 className="sr-only">{item.product.name}</h3>
               <button
                 type="button"

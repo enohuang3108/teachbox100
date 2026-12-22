@@ -18,3 +18,12 @@ export function loadCanvasFont(style: string, text: string) {
     missing ? document.fonts.load(`${style} "Chiron GoRound TC Variable"`, missing) : null,
   ]);
 }
+
+/**
+ * 把字畫到貼圖上：先用手邊的字型畫，字型到了再畫一次。draw 要自己確認內容還沒換掉。
+ * 自己引擎的那一份（components/practice-lite/canvas-font.ts）等字型到了才畫：第一次在 worker 裡畫字要花 30 毫秒，會擋住第一格。
+ */
+export function paintText(text: string, draw: () => void) {
+  draw();
+  loadCanvasFont("900 60px", text).then(draw, () => {});
+}

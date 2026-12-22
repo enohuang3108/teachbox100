@@ -26,7 +26,9 @@ export interface Geo {
 export interface TextureSlot { slot: true }
 export interface ToonMat { k: "toon"; top: V3; left: V3; right: V3; brick: number; ao: number; aoBase: number; crack: number; shade: number; tint: number; pane: V3; hole: V3; depth: number; checker?: [number, number, number, number];
   /** 閃白多少（0–1）：createRenderer 開了 haze 才看得到 */
-  flash?: number }
+  flash?: number;
+  /** 兩面都畫（three.js 的 DoubleSide）：只有一層的布 */
+  double?: boolean }
 export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource | TextureSlot;
   /** 乘上頂點色與每個重複擺放的顏色（three.js 的 vertexColors、instanceColor）；沒開就只有 color */
   tint?: boolean;
@@ -482,7 +484,9 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
         gl.uniform4f(p.u("uChecker"), ...(m.checker ?? ([0, 0, 0, 0] as const)));
         gl.uniform1f(p.u("uReceive"), d.receive ? 1 : 0);
         if (haze) gl.uniform1f(p.u("uFlash"), m.flash ?? 0);
+        if (m.double) gl.disable(gl.CULL_FACE);
         submit(d, p);
+        if (m.double) gl.enable(gl.CULL_FACE);
       }
     }
     // 其他材質：純色、Lambert、玻璃邊緣光

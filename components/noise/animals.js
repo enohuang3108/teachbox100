@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { folk } from "@/components/home/islands/folk";
 import { blob } from "@/components/home/islands/look";
+import { made } from "@/lib/gl/made";
 import { BEASTS, SPECIES } from "@/lib/noise/meadow";
 
 const BLACK = "#1f1714", DARK = "#3f2e28", CREAM = "#fdefd2";
@@ -144,8 +145,8 @@ export function createAnimals(K, root, beasts = BEASTS) {
     sets.push({ im, list });
   };
   for (const [kind, list] of kinds) for (const part of /** @type {const} */ (["body", "head"]))
-    many(mergeGeometries(SHAPES[kind][part]().flat()), list.map((n) => ({ o: n[part], color: n.coat ? DARKER[kind] : "#ffffff" })));
-  if (legs.length) many(rod("#ffffff", [0, 0, 0], [0, -1, 0], 0.13, 0.115), legs);
+    many(made("beast", [kind, part], () => mergeGeometries(SHAPES[kind][part]().flat())), list.map((n) => ({ o: n[part], color: n.coat ? DARKER[kind] : "#ffffff" })));
+  if (legs.length) many(made("beast leg", [], () => rod("#ffffff", [0, 0, 0], [0, -1, 0], 0.13, 0.115)), legs);
   const wool = actors.filter((a) => a.sheep);
   wool.forEach((a, i) => a.coat && herd.sets[0].im.setColorAt(i, color.set(DARKER.sheep)));
 

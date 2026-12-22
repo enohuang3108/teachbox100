@@ -1,3 +1,4 @@
+import { HAND_COLOR } from "@/components/clock/hand-color";
 import { cn } from "@/lib/utils";
 
 export interface ClockTime {
@@ -5,9 +6,6 @@ export interface ClockTime {
   minute: number;
   second: number;
 }
-
-/** 時針紅、分針藍：跟教具鐘一樣，數字與作答欄用同一個顏色對起來 */
-export const HAND_COLOR = { hour: "#cf4a2c", minute: "#2f6fae" };
 
 /** 所有尺寸都是鐘面寬度的比例，外面給多大就畫多大 */
 const HANDS = "absolute top-1/2 left-1/2 z-10 origin-bottom -translate-x-1/2 -translate-y-full rounded-full";

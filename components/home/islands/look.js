@@ -1,8 +1,9 @@
 // 首頁地景共用的圓鈍形狀與混合林。顏色在 themes.js
 import * as THREE from "three";
+import { made } from "@/lib/gl/made";
 
 /** 一團圓鈍、不太規則的形狀：樹冠、矮叢、羊毛都用它。lump 越大越凹凸 */
-export function blob(seed, detail = 3, lump = 0.07) {
+export const blob = (seed, detail = 3, lump = 0.07) => made("blob", [seed, detail, lump], () => {
   const geo = new THREE.IcosahedronGeometry(1, detail), p = geo.attributes.position, v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
@@ -11,7 +12,7 @@ export function blob(seed, detail = 3, lump = 0.07) {
   }
   geo.computeVertexNormals();
   return geo;
-}
+});
 
 /** 把針葉樹換成混合林：每六棵兩棵針葉、四棵圓冠，圓冠依序用這四色。照位置決定，每套配色同一個地方都是同一種樹，只差顏色 */
 export function grove(K, [a, b, c, d], trunk) {

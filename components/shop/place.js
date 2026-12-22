@@ -33,7 +33,7 @@ function stepShelf(K, { w, top, z: [z0, z1] }) {
 
 /** 付款：set({ id, price, coins: [{ id, value }], wallet, tall })；spots 有 `coin:<id>`。wallet 是錢包裡有哪些面額，先抓照片；tall 是讓給攤子的那一塊是直的（手機），擺法不同 */
 export const payPlace = (ctx) => shopPlace(ctx, true);
-/** 購物：set({ shelf: [{ id, price }], cart: [{ key, id }], total, coins, wallet, tall })；spots 有 `slot:<第幾格>`、`coin:<id>`，籃子與籃內商品用 track */
+/** 購物：set({ shelf: [{ id, price }], cart: [{ key, id }], total, coins, wallet, tall })；spots 有 `slot:<第幾格>`、`coin:<id>`、`cart`、`item:<key>` */
 export const buyPlace = (ctx) => shopPlace(ctx, false);
 
 function shopPlace({ K, P, g, F, theme, still, redraw, cam, picture }, pay) {
@@ -52,7 +52,6 @@ function shopPlace({ K, P, g, F, theme, still, redraw, cam, picture }, pay) {
   /** 剛從手上放進籃子的那一個：從放手的地方掉進去，不是從架上飛過來 */
   let dropped = null;
   const cart = new Map(), coins = new Map(), flights = new Map();
-  const tags = new Map(), corner = V(0, 0, 0);
   const ray = new THREE.Raycaster(), hold = new THREE.Plane(V(0, 0, -1), 3.4);
 
   // ---------- 移動：起點到終點，中間可以拋高 ----------
@@ -172,28 +171,6 @@ function shopPlace({ K, P, g, F, theme, still, redraw, cam, picture }, pay) {
     return list;
   }
 
-  /** 每一格都量，鏡頭在飛的時候也跟得上；位置沒變就不寫 */
-  function follow() {
-    if (!tags.size) return;
-    const found = new Map(spots().map((s) => [s.key, s.box]));
-    const rect = (box) => {
-      const r = { l: 9, t: 9, r: -9, b: -9 };
-      for (let i = 0; i < 8; i++) {
-        corner.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(cam);
-        const x = (corner.x + 1) / 2, y = (1 - corner.y) / 2;
-        r.l = Math.min(r.l, x); r.r = Math.max(r.r, x); r.t = Math.min(r.t, y); r.b = Math.max(r.b, y);
-      }
-      return r;
-    };
-    const whole = { l: 0, t: 0, r: 1, b: 1 }, bag = found.has("cart") ? rect(found.get("cart")) : whole, pc = (n) => `${(n * 100).toFixed(2)}%`;
-    for (const [key, tag] of tags) {
-      const box = found.get(key); if (!box) continue;
-      const a = key === "cart" ? bag : rect(box), by = key === "cart" ? whole : bag, w = by.r - by.l, h = by.b - by.t;
-      const css = `left:${pc((a.l - by.l) / w)};top:${pc((a.t - by.t) / h)};width:${pc((a.r - a.l) / w)};height:${pc((a.b - a.t) / h)}`;
-      if (css !== tag.css) tag.el.style.cssText = tag.css = css;
-    }
-  }
-
   const idsOf = (s) => s && (pay ? s.id : s.shelf.map((p) => p.id).join());
 
   return {
@@ -247,16 +224,10 @@ function shopPlace({ K, P, g, F, theme, still, redraw, cam, picture }, pay) {
       redraw();
     },
 
-    /**
-     * 讓 DOM 元素跟著場景裡的東西走。`cart` 用整張畫布的百分比，`item:<key>` 是籃子那個元素的子元素，用籃子的百分比。
-     * 籃子要能放東西進去、又要包著籃內的按鈕，World 的 spots（一層平的按鈕）做不到，所以自己量
-     */
-    track(key, el) { if (el) tags.set(key, { el, css: "" }); else tags.delete(key); },
-
     tick(t, dt) {
       stall.flags.forEach((o, i) => { o.rotation.y = -0.25 + Math.sin(t * 2.4 + i) * 0.28; });
       const moved = flights.size > 0; // 剛好落定的那一格也要畫，不然最後一枚會停在半空
-      fly(dt); follow();
+      fly(dt);
       return moved;
     },
 

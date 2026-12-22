@@ -5,6 +5,7 @@ import { zoneOf } from "@/lib/noise/meter";
 import { useNoiseStore } from "@/lib/noise/store";
 import { useEffect, useState } from "react";
 import type { MeadowLive } from "./MeadowWorld";
+import { noiseOpening } from "./opening";
 import { useNoiseMeter } from "./useNoiseMeter";
 
 /**
@@ -15,11 +16,8 @@ export function useMeadow() {
   const limit = useNoiseStore((s) => s.limit);
   const [zone, setZone] = useState<Zone>("quiet");
   const [count, setCount] = useState(0);
-  const [view] = useState<{ live: MeadowLive }>(() => ({
-    live: { count: 0, alert: false, scares: 0, demo: true, level: 0, limit },
-  }));
+  const [live] = useState<MeadowLive>(() => noiseOpening(limit));
   const [held] = useState(() => ({ herd: newHerd() }));
-  const { live } = view;
   live.limit = limit;
 
   const mic = useNoiseMeter((level, now) => {
@@ -40,5 +38,5 @@ export function useMeadow() {
     setCount(0);
   }, [started, held, live]);
 
-  return { mic, started, zone, count, view };
+  return { mic, started, zone, count, live };
 }

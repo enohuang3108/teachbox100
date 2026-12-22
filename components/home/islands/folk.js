@@ -2,6 +2,7 @@
 // 每個人、羊是一棵空的節點樹（stage 底下，座標是 land 的單位），同一種零件用一個 InstancedMesh 一次畫完。
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { made } from "@/lib/gl/made";
 import { blob } from "./look";
 
 const DARK = "#3f2e28", WOOL = "#fdefd2", BLACK = "#1f1714";
@@ -89,7 +90,7 @@ export function folk(K, land) {
     build() {
       const flat = flatMat(K.C), color = new THREE.Color(), root = new THREE.Group();
       const sets = Object.entries(nodes).filter(([, list]) => list.length).map(([name, list]) => {
-        const geo = PARTS[name](), im = new THREE.InstancedMesh(geo, flat, list.length);
+        const geo = made("folk", [name], PARTS[name]), im = new THREE.InstancedMesh(geo, flat, list.length);
         im.castShadow = true; im.frustumCulled = false; root.add(im);
         list.forEach((n, i) => im.setColorAt(i, color.set(n.color)));
         return { im, list };

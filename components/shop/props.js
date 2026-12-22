@@ -1,26 +1,28 @@
 // 櫃台上的東西：價格牌、小價卡、放錢的斜盤、購物籃。錢在 components/coin/money3d.js。
 import * as THREE from "three";
-import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
+import { CANVAS_FAMILY, paintText } from "@/lib/canvas-font";
 import { BRAND } from "@/lib/design-tokens";
+import { newCanvas } from "@/lib/gl/canvas";
 
 const WOOD = "#b98255", TIMBER = "#a8744c", RED = "#e2583a", CREAM = "#fff3dc", GOLD = "#f2c14e";
 
 /** 正面朝 +z 的一塊字。write 同樣的字不重畫；字型到了再畫一次，並用 ready 要求重畫畫面 */
 export function label(w, h, paint, ready, px = 128) {
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.min(1024, Math.round(w * px)); canvas.height = Math.round((canvas.width * h) / w);
+  const wide = Math.min(1024, Math.round(w * px)), canvas = newCanvas(wide, Math.round((wide * h) / w));
   const c = canvas.getContext("2d"), map = new THREE.CanvasTexture(canvas);
   map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
   let now = null, gone = false;
-  const draw = () => { c.clearRect(0, 0, canvas.width, canvas.height); paint(c, canvas.width, canvas.height, now); map.needsUpdate = true; };
   return {
     mesh,
     write(value) {
       const text = String(value);
       if (text === now) return;
-      now = text; draw();
-      loadCanvasFont("900 60px", `${text}總金額元`).then(() => { if (!gone && now === text) { draw(); ready(); } }).catch(() => {});
+      now = text;
+      paintText(`${text}總金額元`, () => {
+        if (gone || now !== text) return;
+        c.clearRect(0, 0, canvas.width, canvas.height); paint(c, canvas.width, canvas.height, text); map.needsUpdate = true; ready();
+      });
     },
     dispose() { gone = true; map.dispose(); mesh.material.dispose(); mesh.geometry.dispose(); },
   };

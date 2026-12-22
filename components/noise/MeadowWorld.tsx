@@ -1,9 +1,9 @@
 "use client";
 
-import World, { type WorldProps } from "@/components/practice/World";
-import { meadowPlace } from "./place";
+import type { Engine, WorldHandle, WorldProps } from "@/components/practice/Spots";
+import { useEffect, useRef, useState } from "react";
 
-/** 麥克風每一格直接改寫這個物件，不經過 React；3D 那邊自己每一格讀 */
+/** 麥克風每一格直接改寫這個物件，不經過 React */
 export interface MeadowLive {
   count: number;
   /** 太吵了，動物抬頭警戒 */
@@ -16,6 +16,21 @@ export interface MeadowLive {
   limit: number;
 }
 
-export default function MeadowWorld({ view, ...props }: WorldProps & { view: { live: MeadowLive } }) {
-  return <World {...props} place={meadowPlace} state={view} />;
+export function MeadowWorld({ Engine, live, ...props }: WorldProps & { Engine: Engine; live: MeadowLive }) {
+  const meadow = useRef<WorldHandle>(null);
+  const [state] = useState(() => ({ ...live }));
+  // 每一格看一次，變了才送給場景
+  useEffect(() => {
+    let id = 0, sent = "";
+    const watch = () => {
+      id = requestAnimationFrame(watch);
+      const now = JSON.stringify(live);
+      if (now === sent) return;
+      sent = now;
+      meadow.current?.call("hear", { ...live });
+    };
+    watch();
+    return () => cancelAnimationFrame(id);
+  }, [live]);
+  return <Engine {...props} handle={meadow} state={state} />;
 }

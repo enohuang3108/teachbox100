@@ -6,13 +6,8 @@
 //   node scripts/launcher/build-worker.mjs <單元>   單元列在 lib/gl/lite-units.json
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname } from "node:path";
-
-// esbuild 沒有直接列在依賴裡，借 vitest 底下那份
-const require = createRequire(import.meta.url);
-const vite = dirname(require.resolve("vite/package.json", { paths: [dirname(require.resolve("vitest/package.json"))] }));
-const esbuild = createRequire(`${vite}/`)("esbuild");
+import { esbuild } from "./esbuild.mjs";
+import { litePlugin } from "./practice/alias.mjs";
 
 const units = JSON.parse(readFileSync("lib/gl/lite-units.json", "utf8"));
 const name = process.argv[2];
@@ -29,6 +24,9 @@ const result = await esbuild.build({
   metafile: true,
   tsconfig: "tsconfig.json",
   legalComments: "none",
+  // 教學單元：場景程式跟 three.js 版同一份，three 換成自己引擎的替身
+  // 場景用不到的函式會提到替身沒有的東西，打包時會被拿掉；真的用到的 export-practice.mjs 會先跑出錯
+  ...(units[name].practice ? { plugins: [litePlugin], logOverride: { "import-is-undefined": "silent" } } : {}),
 });
 const code = result.outputFiles[0].text;
 const inputs = Object.keys(result.metafile.inputs).sort();

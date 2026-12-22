@@ -6,20 +6,17 @@ import { verdict } from "@/lib/math/multiplication";
 import { useInsets } from "@/lib/hooks/useInsets";
 import { ANSWER_GRID, REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
-import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { AnswerDots, AnswerLog } from "./AnswerLog";
+import { FarmWorld } from "./FarmWorld";
+import type { Engine } from "@/components/practice/Spots";
+import { DEMO_ROWS, demoTable } from "./opening";
 import { FinishCelebration } from "./FinishCelebration";
 import type { QuizRound } from "./useQuiz";
 
-// three.js 只在瀏覽器跑，也不進頁面的主程式
-const FarmWorld = dynamic(() => import("./FarmWorld"), { ssr: false });
-
-/** 設定頁示範的排數 */
-const DEMO_ROWS = 4;
-
 /** 九九乘法的舞台：牧場鋪滿整個畫面，羊的排列框在題目框上面那一塊；做完換成結算 */
 export function MultiplicationStage({
+  Engine,
   quiz,
   started,
   sound,
@@ -27,6 +24,7 @@ export function MultiplicationStage({
   showArray,
   onSettings,
 }: {
+  Engine: Engine;
   quiz: QuizRound;
   started: boolean;
   sound: boolean;
@@ -41,7 +39,7 @@ export function MultiplicationStage({
   // 畫不出 3D 時換成平面的圓點排列
   const [flat, setFlat] = useState(false);
   const playing = started && !finished;
-  const a = (started && question?.a) || tables[tables.length >> 1] || 6;
+  const a = (started && question?.a) || demoTable(tables);
   const b = (started && question?.b) || DEMO_ROWS;
   const view = useMemo(() => ({ a, b, show: showArray, live: !playing }), [a, b, showArray, playing]);
   return (
@@ -54,6 +52,7 @@ export function MultiplicationStage({
     >
       {!flat && (
         <FarmWorld
+          Engine={Engine}
           view={view}
           shot={playing ? "play" : "setup"}
           insets={insets}

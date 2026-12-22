@@ -3,8 +3,9 @@
 import * as THREE from "three";
 import { blob } from "@/components/home/islands/look";
 import { CELL, stream, terraces } from "@/components/home/islands/valley";
-import { SCALE } from "@/components/practice/engine";
+import { SCALE } from "@/components/practice/scene";
 import { createAnimals } from "./animals";
+import { noiseOpening } from "./opening";
 import { BRIDGE, EDGE, FENCE, HILLS, ROCKS, STREAM, TREES, createMeadow, groundAt } from "@/lib/noise/meadow";
 import { SEGMENTS, zoneOf } from "@/lib/noise/meter";
 
@@ -53,7 +54,7 @@ function picket() {
 
 /**
  * @param {any} ctx
- * state.live 每一格由麥克風改寫，不經過 React：{ count, alert, scares, demo, level, limit }
+ * set 與 hear 收同一種東西 { count, alert, scares, demo, level, limit }；hear 是麥克風每一格的音量，不經過 React
  */
 export function meadowPlace({ K, g, theme, still, redraw }) {
   const root = new THREE.Group(); root.scale.setScalar(SCALE); g.add(root);
@@ -135,7 +136,7 @@ export function meadowPlace({ K, g, theme, still, redraw }) {
     return any;
   }
 
-  let live = { count: 0, alert: false, scares: 0, demo: true, level: 0, limit: 65 }, seen = "", drawn = "", mark = null;
+  let live = noiseOpening(), seen = "", drawn = "", mark = null;
   const markAt = (limit) => FENCE.x + ((limit / 100) * SEGMENTS - 0.5) * FENCE.gap;
 
   /** 柵欄跟上音量，回傳還有沒有在動 */
@@ -164,7 +165,8 @@ export function meadowPlace({ K, g, theme, still, redraw }) {
       play: { f: centre(1, 0.6, 0), w: 45 * SCALE, h: 28 * SCALE, el: 34, az: 12, tall: { w: 33 * SCALE, el: 42 } },
     },
     moving: [...trees, flag, ...waters.flatMap((w) => w.lines.map((l) => l.line))],
-    set(state) { live = state.live; redraw(); },
+    set(next) { live = next; redraw(); },
+    hear(next) { live = next; },
     tick(t, dt) {
       const key = `${live.count}/${live.alert}/${live.scares}/${live.demo}`;
       if (key !== seen) { seen = key; meadow.change({ count: live.count, alert: live.alert, scares: live.scares, demo: live.demo }); }

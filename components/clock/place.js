@@ -1,9 +1,10 @@
 // 時鐘在首頁世界裡的地方：鐵道小鎮的鐘樓。鐘面正對鏡頭，牆、尖塔、旗子跟首頁的城堡同一套語彙。
 import * as THREE from "three";
-import { HAND_COLOR } from "@/components/atoms/Clock";
 import { benchAt } from "@/components/home/islands/models";
 import { BRAND } from "@/lib/design-tokens";
-import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
+import { CANVAS_FAMILY, paintText } from "@/lib/canvas-font";
+import { newCanvas } from "@/lib/gl/canvas";
+import { HAND_COLOR } from "./hand-color";
 
 const PX = 1024, R = 6, FACE_Y = 9.7, FRONT = 4.6;
 const TAU = Math.PI * 2;
@@ -49,7 +50,7 @@ function paintSign(c, pm) {
 }
 
 function board(width, height) {
-  const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
+  const canvas = newCanvas(width, height);
   const map = new THREE.CanvasTexture(canvas); map.anisotropy = 8;
   return { c: canvas.getContext("2d"), map };
 }
@@ -131,8 +132,7 @@ export function clockPlace({ K, g, F, theme, still, redraw, picture }) {
       const paint = `${state.minutes}|${state.hour >= 12}`;
       if (paint !== shown) {
         shown = paint;
-        const draw = () => { if (shown !== paint) return; paintFace(face.c, state.minutes); paintSign(sign.c, state.hour >= 12); face.map.needsUpdate = sign.map.needsUpdate = true; redraw(); };
-        draw(); loadCanvasFont("900 60px", "0123456789上午下午").then(draw, () => {});
+        paintText("0123456789上午下午", () => { if (shown !== paint) return; paintFace(face.c, state.minutes); paintSign(sign.c, state.hour >= 12); face.map.needsUpdate = sign.map.needsUpdate = true; redraw(); });
       }
       dragging = state.dragging;
       target.hour = (state.hour % 12) * 30 + state.minute * 0.5; target.minute = state.minute * 6;

@@ -136,7 +136,7 @@ export const GamePageTemplate = ({
         },
       }}
     >
-      {hydrated && children}
+      {children}
     </PageTemplate>
   );
 };

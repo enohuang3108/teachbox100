@@ -3,9 +3,10 @@
 import * as THREE from "three";
 import { label, moneyTray } from "@/components/shop/props";
 import { COUNTER, EAVE, LIFT, buildStall } from "@/components/shop/stall";
-import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
+import { CANVAS_FAMILY, paintText } from "@/lib/canvas-font";
 import { TRAY } from "@/lib/coin/boards";
 import { BRAND } from "@/lib/design-tokens";
+import { newCanvas } from "@/lib/gl/canvas";
 import { createFlights } from "./flights";
 import { moneyMint, packMoney } from "./money3d";
 
@@ -25,7 +26,7 @@ const PLAY = {
 
 /** 收銀機的螢幕：小字「售價」、大字金額 */
 function screen(w, h, picture, redraw) {
-  const canvas = document.createElement("canvas"); canvas.width = 720; canvas.height = Math.round((720 * h) / w);
+  const canvas = newCanvas(720, Math.round((720 * h) / w));
   const c = canvas.getContext("2d"), map = new THREE.CanvasTexture(canvas), W = canvas.width, H = canvas.height; map.anisotropy = 8;
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), picture(map)); mesh.receiveShadow = true;
   let now = null;
@@ -39,7 +40,7 @@ function screen(w, h, picture, redraw) {
     c.textAlign = "left"; const x = W * 0.24 + (W * 0.7 - wide) / 2, y = H / 2 + size * 0.36; font(size); c.fillText(digits, x, y); const next = x + c.measureText(digits).width + size * 0.1; font(size * 0.46); c.fillText("元", next, y);
     map.needsUpdate = true;
   };
-  return { mesh, write(value) { if (value === now) return; now = value; draw(); loadCanvasFont("900 60px", "0123456789售價元").then(() => { if (now === value) { draw(); redraw(); } }, () => {}); } };
+  return { mesh, write(value) { if (value === now) return; now = value; paintText("0123456789售價元", () => { if (now === value) { draw(); redraw(); } }); } };
 }
 
 /** 收銀機：正面朝 +z，原點在底部中央。drawer 是會彈出來的抽屜 */

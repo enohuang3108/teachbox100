@@ -49,12 +49,12 @@ specs_for() {
     app/draw/dice/*|components/dice/*|lib/dice/*) echo dice ;;
     app/draw/*|components/draw/*|components/draw-lite/*|lib/draw/*) echo draw-lite lite-units wheel-result gacha ladder dice ichiban home ;;
     app/memory/*|components/memory/*|lib/memory/*) echo memory-completion ;;
-    app/multiplication/*|components/multiplication/*|lib/math/*) echo multiplication-finish ;;
-    components/practice/*) echo clock-drag coin-buy-cart coin-equivalent-settings coin-introduction game-template multiplication-finish noise-stream ;;
-    app/clock/*|components/clock/*|lib/clock/*) echo clock-drag game-template ;;
+    app/multiplication/*|components/multiplication/*|components/multiplication-lite/*|lib/math/*) echo lite-units multiplication-finish practice-engine ;;
+    components/practice/*|components/practice-lite/*|lib/gl/three-lite/*) echo clock-drag coin-buy-cart coin-equivalent-settings coin-introduction game-template lite-units multiplication-finish noise-stream practice-engine ;;
+    app/clock/*|components/clock/*|components/clock-lite/*|lib/clock/*) echo clock-drag game-template lite-units practice-engine ;;
     components/coin-intro/*|components/coin-intro-lite/*) echo coin-introduction lite-units ;;
-    app/coin/*|components/coin/*|components/shop/*|lib/coin/*) echo coin-buy-cart coin-equivalent-settings coin-introduction game-template lite-units ;;
-    app/noise/*|components/noise/*|lib/noise/*) echo noise-stream instant-tools ;;
+    app/coin/*|components/coin/*|components/coin-*-lite/*|components/shop/*|lib/coin/*) echo coin-buy-cart coin-equivalent-settings coin-introduction game-template lite-units practice-engine ;;
+    app/noise/*|components/noise/*|components/noise-lite/*|lib/noise/*) echo noise-stream instant-tools lite-units practice-engine ;;
     app/timer/*|components/timer/*|lib/timer/*) echo instant-tools ;;
     app/scoreboard/*|components/scoreboard/*|lib/scoreboard/*) echo scoreboard-buzz scoreboard-retry-wait scoreboard-relay-failure instant-tools ;;
     app/page.tsx|app/home.config.ts|components/home/*) echo home home-lite ;;

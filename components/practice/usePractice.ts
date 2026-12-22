@@ -13,7 +13,7 @@ const FEEDBACK_MS = { correct: 1000, wrong: 1600 };
  * 回傳值整包交給 GamePageTemplate；答案對不對、題目怎麼換由頁面自己決定。
  */
 export function usePractice() {
-  // 記在這台裝置的設定要等瀏覽器端才有，先擋住舞台，SEO 文字照常在 HTML 裡
+  // 記在這台裝置的設定要等瀏覽器端才有，先擋住設定卡與 DOM 教具；3D 舞台照預設值先畫
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
   const [started, setStarted] = useState(false);

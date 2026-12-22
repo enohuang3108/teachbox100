@@ -1,7 +1,6 @@
 "use client";
 
-import World, { type WorldProps } from "@/components/practice/World";
-import { farmPlace } from "./place";
+import type { Engine, WorldProps } from "@/components/practice/Spots";
 
 export interface FarmView {
   /** 每排幾隻 */
@@ -14,6 +13,6 @@ export interface FarmView {
   live: boolean;
 }
 
-export default function FarmWorld({ view, ...props }: WorldProps & { view: FarmView }) {
-  return <World {...props} place={farmPlace} state={view} />;
+export function FarmWorld({ Engine, view, ...props }: WorldProps & { Engine: Engine; view: FarmView }) {
+  return <Engine {...props} state={view} />;
 }

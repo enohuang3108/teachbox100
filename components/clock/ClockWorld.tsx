@@ -1,7 +1,6 @@
 "use client";
 
-import World, { type WorldProps } from "@/components/practice/World";
-import { clockPlace } from "./place";
+import type { Engine, WorldProps } from "@/components/practice/Spots";
 
 export interface ClockView {
   /** 0–23 */
@@ -13,6 +12,6 @@ export interface ClockView {
   dragging: boolean;
 }
 
-export default function ClockWorld({ view, ...props }: WorldProps & { view: ClockView }) {
-  return <World {...props} place={clockPlace} state={view} />;
+export function ClockWorld({ Engine, view, ...props }: WorldProps & { Engine: Engine; view: ClockView }) {
+  return <Engine {...props} state={view} />;
 }

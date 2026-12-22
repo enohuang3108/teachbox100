@@ -1,8 +1,10 @@
 // 錢的模型：付款、購物、找零、認識新臺幣、等值換算、數錢共用。
 // 硬幣是有厚度的圓柱、鈔票是微微翹起的紙，貼 public/images/coins 的照片；遊戲用面額那一面（_back），會翻面的才載入人像那面。
 import * as THREE from "three";
-import { CANVAS_FAMILY } from "@/lib/canvas-font";
+import { CANVAS_FAMILY, paintText } from "@/lib/canvas-font";
 import { BRAND } from "@/lib/design-tokens";
+import { newCanvas } from "@/lib/gl/canvas";
+import { made } from "@/lib/gl/made";
 import { COIN_THICK, FACE_INSET, FACE_LIFT, MONEY, NOTE_CURL, NOTE_PARTS, NOTE_THICK } from "./money-size";
 
 export { COIN_THICK, MONEY, NOTE_THICK };
@@ -69,23 +71,27 @@ function pack(values, w, h, { max, gap, corner }, note) {
  * @param {{ both?: boolean }} [options] both：背面也貼照片（會翻面給人看的才需要，圖多載一倍）
  */
 export function moneyMint({ P, picture, redraw }, { both = false } = {}) {
-  const made = new Map(), trash = [], loader = new THREE.TextureLoader();
+  const struck = new Map(), trash = [], loader = new THREE.TextureLoader();
   let gone = false;
   /** 照片抓不到（或還在路上）時頂著：這種錢的底色加面額數字，不會是一塊空白 */
   const plain = (value) => {
-    const { w, h, edge } = MONEY[value], canvas = document.createElement("canvas"); canvas.height = 128; canvas.width = Math.round((128 * w) / h);
-    const c = canvas.getContext("2d"); c.fillStyle = edge; c.fillRect(0, 0, canvas.width, 128);
-    c.fillStyle = BRAND.ink; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `900 ${value === 10 || value === 50 ? 64 : 76}px ${CANVAS_FAMILY}`; c.fillText(String(value), canvas.width / 2, 68);
-    return new THREE.CanvasTexture(canvas);
+    const { w, h, edge } = MONEY[value], canvas = newCanvas(Math.round((128 * w) / h), 128), map = new THREE.CanvasTexture(canvas);
+    paintText(String(value), () => {
+      if (gone) return;
+      const c = canvas.getContext("2d"); c.fillStyle = edge; c.fillRect(0, 0, canvas.width, 128);
+      c.fillStyle = BRAND.ink; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `900 ${value === 10 || value === 50 ? 64 : 76}px ${CANVAS_FAMILY}`; c.fillText(String(value), canvas.width / 2, 68);
+      map.needsUpdate = true;
+    });
+    return map;
   };
   const photo = (name, value) => {
-    const stand = plain(value), mat = picture(stand);
+    const stand = plain(value), mat = picture(stand, MONEY[value].edge);
     const map = loader.load(`/images/coins/${name}.webp`, () => { if (gone) return; map.colorSpace = THREE.SRGBColorSpace; mat.uniforms.uMap.value = map; redraw(); });
     map.anisotropy = 8; trash.push(stand, map, mat);
     return mat;
   };
   /** 紙的兩端微微翹起 */
-  const curl = (geo, w) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + NOTE_CURL * (Math.abs(p.getX(i)) / (w / 2)) ** 3); geo.computeVertexNormals(); return geo; };
+  const curl = (geo, w) => made("curl", [geo, w], () => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + NOTE_CURL * (Math.abs(p.getX(i)) / (w / 2)) ** 3); geo.computeVertexNormals(); return geo; });
   const strike = (value) => {
     const { w, h, edge } = MONEY[value], g = new THREE.Group(), note = isNote(value), t = note ? NOTE_THICK : COIN_THICK;
     const body = note ? curl(new THREE.BoxGeometry(w, h, t, NOTE_PARTS, 1, 1).translate(0, 0, t / 2), w) : new THREE.CylinderGeometry(h / 2, h / 2, t, 48).rotateX(Math.PI / 2).translate(0, 0, t / 2);
@@ -99,7 +105,7 @@ export function moneyMint({ P, picture, redraw }, { both = false } = {}) {
     }
     return g;
   };
-  const make = (value) => { if (!made.has(value)) made.set(value, strike(value)); return made.get(value); };
+  const make = (value) => { if (!struck.has(value)) struck.set(value, strike(value)); return struck.get(value); };
   return {
     /** 先把這幾種面額的照片抓下來，第一次 take 就有圖案。場景建好就呼叫，重複呼叫沒關係 @param {number[]} values */
     preload(values) { values.forEach(make); },

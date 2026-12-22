@@ -14,7 +14,7 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
 - 頁面不蓋轉場等 3D（筆刷 2026-12-22 整套拿掉）：走全站 0.2 秒淡入淡出。
 - 樹、石頭、藤蔓等環境可以用 seed 在 worker 裡長，不必存進場景檔；同一個 seed 要跟 three.js 版長得一樣（`lib/gl/cannon-ivy.test.ts` 那種對照測試）。
 - 設定卡不寫進 HTML。
-- 教學單元（時鐘、金錢、九九乘法、噪音計）的 3D 是 2026-12-22 新做的 three.js 版，共用 `components/practice/engine.js`，商品也改成程式做的模型、不再載 glb。認識新臺幣已搬到自己的引擎（`components/coin-intro-lite/`），其他八頁還沒。
+- 教學單元（時鐘、金錢、九九乘法、噪音計）全部用自己的引擎，做法跟其他單元不同：**場景程式只有一份**（`components/practice/scene.js` 加各單元的 `place.js`），正式網址在 worker 裡原封不動重跑，見下面「教學單元」。認識新臺幣是另外手寫的（`components/coin-intro-lite/`）。
 
 數字與每輪做了什麼記在 `docs/seo/history.md` 的「學校電子白板條件」，新的量測結果也加在那裡。
 
@@ -123,3 +123,21 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - `expect.poll` 第一次是立刻量：等 3D 停穩的 helper 要從「一定不相等」的值開始比。測試點 3D 物件時，桌機的高度比例在手機上可能剛好落在空隙，多點幾個高度。
 - 拿不到 WebGL 的測試要連 `transferControlToOffscreen` 一起拿掉（`e2e/without-webgl.ts` 的 `withoutScene`）：只把主執行緒的 `getContext` 換成 null，worker 照樣畫得出來。
 - 主執行緒畫字再 `createImageBitmap` 傳給 worker，一張約 5 毫秒（白板約 20 毫秒）。換頁的 effect 裡一次畫十幾張會把新頁面擋住 0.24 秒：`texture-feed.ts` 等這一格上了畫面才一張張畫，字型已經在就不畫第二次（抽籤分類頁站內換頁 0.48 → 0.23 秒）。
+
+## 教學單元（時鐘、金錢五頁、九九乘法、噪音計）
+
+場景用 three.js 的寫法寫一次，兩邊跑同一份：開發用的 `/three/<單元>` 用真的 three.js，正式網址在 worker 裡把 `three` 換成 `lib/gl/three-lite`（`scripts/launcher/practice/alias.mjs`）。替身只算位置與矩陣，形狀不做頂點，只記「怎麼做的」指紋；頂點是打包時用真的 three.js 做好放進 `public/launcher/<單元>.bin`，worker 照指紋找。
+
+改了場景（`place.js`、`scene.js`、首頁共用的樹石人羊）就重跑：
+
+```
+node scripts/launcher/export-practice.mjs <單元> && node scripts/launcher/build-worker.mjs <單元>
+```
+
+匯出時會用替身把每個狀態重跑一遍，跟 three.js 逐件比對，不一樣就停下來說是哪一件。規則：
+
+- 自己算頂點的形狀包在 `made(名字, 參數, 做法)`（`lib/gl/made.js`）：參數要包含所有會影響形狀的東西。
+- 新的狀態會長出新形狀，就加進 `scripts/launcher/practice/units.js` 的 `tour`；漏了 worker 會在 console 報「場景檔少了 N 種形狀」。
+- 3D 裡的字用 `paintText` 畫，字要在 `components/practice-lite/canvas-font.ts` 的 `SCENE_TEXT`；加字後跑 `uv run scripts/practice-font.py`，再重包八個單元。
+- 頁面一打開的狀態寫在各單元的 `opening.ts`，頁面的預設值也從那裡拿。引擎在 React 接上之前先照它擺，兩邊不一樣畫面會跳一下（`app/practice-openings.test.ts`）。
+- 每一格都在變的東西（麥克風音量、拖曳中的商品）不走 state，用 `handle.call("方法", …)`。

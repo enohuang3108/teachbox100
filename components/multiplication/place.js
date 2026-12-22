@@ -4,7 +4,8 @@ import { blob } from "@/components/home/islands/look";
 import { folk } from "@/components/home/islands/folk";
 import { clamp, mix, smooth } from "@/components/home/islands/models";
 import { BRAND } from "@/lib/design-tokens";
-import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
+import { CANVAS_FAMILY, paintText } from "@/lib/canvas-font";
+import { newCanvas } from "@/lib/gl/canvas";
 
 const LAND = 0.7, MAX = 81, DEG = Math.PI / 180;
 /** 排內的間距比排跟排之間小，看起來才是一排一排的 */
@@ -27,7 +28,7 @@ const GRAZERS = [[-6.6, -3.4], [-4.3, -4.6], [-1.6, -3.2], [1.4, -4.4], [4.6, -3
   .map(([x, z], i) => ({ x, z: MID + z, turn: -1.6 + Math.sin(i * 2.4) * 1.5, graze: i % 4 === 1 ? 0 : 1 }));
 
 function board(width, height) {
-  const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
+  const canvas = newCanvas(width, height);
   const map = new THREE.CanvasTexture(canvas); map.anisotropy = 8;
   return { c: canvas.getContext("2d"), map, width, height };
 }
@@ -270,8 +271,7 @@ export function farmPlace({ K, g, F, theme, still, redraw, picture }) {
     if (jump || !size) { size = next; grow = null; layPen(size, show ? b : 0); aim(size); } else grow = { from: { ...size }, to: next, at: now, rows: show ? b : 0 };
     if (!show) return;
     const text = [["每排", a, "隻"], ["有", b, "排"]], key = shown;
-    const write = () => { if (shown !== key) return; [across, down].forEach((s, i) => { paintSign(s.art, text[i]); s.art.map.needsUpdate = true; }); redraw(); };
-    write(); loadCanvasFont("900 60px", "0123456789每排隻有").then(write, () => {});
+    paintText("0123456789每排隻有", () => { if (shown !== key) return; [across, down].forEach((s, i) => { paintSign(s.art, text[i]); s.art.map.needsUpdate = true; }); redraw(); });
   }
 
   return {

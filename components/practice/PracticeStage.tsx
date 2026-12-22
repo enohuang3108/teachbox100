@@ -7,18 +7,19 @@ import { cn } from "@/lib/utils";
 import { useInsets } from "@/lib/hooks/useInsets";
 import { useState, type ReactNode } from "react";
 import type { Practice } from "./usePractice";
-import type { WorldProps } from "./World";
+import type { WorldProps } from "./Spots";
 
 /** 交給 world 的：鏡頭要讓開多少、現在是設定頁還是練習中 */
 export type StageView = Pick<WorldProps, "shot" | "insets" | "cheer" | "onFail">;
 
 /**
  * 練習單元的舞台：首頁那個世界裡的一塊地鋪滿螢幕，題目框在下緣，主角剛好框在題目框上面那一塊。
+ * 3D 的畫布伺服器 HTML 裡就要有（引擎不等 React 就先畫），所以舞台不擋 hydrate；只有教具等瀏覽器端。
  * children 是同一題的 DOM 教具：平常看不見（讀螢幕器與測試用），畫不出 3D 時就換它上場。
  * 它那一塊是 size container，裡面的尺寸用 cqw／cqh。舞台一定要有固定高度（h-svh），只給 min-height 的話 cqh 會是 0。
  */
 export function PracticeStage({
-  practice: { started, feedback },
+  practice: { hydrated, started, feedback },
   world,
   tools,
   card,
@@ -60,7 +61,7 @@ export function PracticeStage({
           flat ? "pointer-events-auto" : "opacity-0",
         )}
       >
-        {children}
+        {hydrated && children}
       </div>
       {started && tools && (
         <div className="absolute top-[calc(env(safe-area-inset-top)+4rem)] right-2 z-10 flex h-[17rem] w-13 flex-col items-center md:top-[15.5rem] md:right-4 md:bottom-4 md:h-auto">

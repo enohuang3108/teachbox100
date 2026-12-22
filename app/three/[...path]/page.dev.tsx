@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
 import type { ComponentType } from "react";
 import type { DrawVersion } from "@/components/draw/types";
+import type { Engine } from "@/components/practice/Spots";
 
 // 單元的 three.js 版，只在開發時有這一頁（next.config.js 的 pageExtensions，正式版不打包）：
 // scripts/launcher/ 從這裡匯出場景檔，compare.mjs 拿它跟正式頁比對畫面。three.js 不能進 SSR
@@ -12,6 +13,14 @@ const draw = (load: () => Promise<ComponentType<DrawVersion>>) =>
   page(async () => {
     const [Page, { default: Scene }] = await Promise.all([load(), import("@/components/draw/DrawScene")]);
     return () => <Page Scene={Scene} linkOf={(path) => path.replace(/^\/draw(?=\/|$)/, "/three/draw")} />;
+  });
+
+/** 教學單元：頁面跟正式的同一份，只有畫 3D 的那一層換成 three.js */
+const practice = (load: () => Promise<[ComponentType<{ Engine: Engine }>, Parameters<typeof import("@/components/practice/World").threeWorld>[0]]>) =>
+  page(async () => {
+    const [[Unit, place], { threeWorld }] = await Promise.all([load(), import("@/components/practice/World")]);
+    const World = threeWorld(place);
+    return () => <Unit Engine={World} />;
   });
 
 const PAGES: Record<string, ComponentType> = {
@@ -23,6 +32,14 @@ const PAGES: Record<string, ComponentType> = {
     const [{ IntroPage }, { default: Scene }] = await Promise.all([import("@/components/coin-intro/IntroPage"), import("@/components/coin-intro/IntroWorld")]);
     return () => <IntroPage Scene={Scene} />;
   }),
+  clock: practice(async () => [(await import("@/components/clock/ClockPage")).ClockPage, (await import("@/components/clock/place")).clockPlace]),
+  "coin-buy": practice(async () => [(await import("@/components/shop/BuyPage")).BuyPage, (await import("@/components/shop/place")).buyPlace]),
+  "coin-change": practice(async () => [(await import("@/components/coin/ChangePage")).ChangePage, (await import("@/components/coin/till-place")).tillPlace]),
+  "coin-equivalent": practice(async () => [(await import("@/components/coin/EquivalentPage")).EquivalentPage, (await import("@/components/coin/balance-place")).balancePlace]),
+  "coin-value": practice(async () => [(await import("@/components/coin/ValuePage")).ValuePage, (await import("@/components/coin/picnic-place")).picnicPlace]),
+  multiplication: practice(async () => [(await import("@/components/multiplication/MultiplicationPage")).MultiplicationPage, (await import("@/components/multiplication/place")).farmPlace]),
+  noise: practice(async () => [(await import("@/components/noise/NoisePage")).NoisePage, (await import("@/components/noise/place")).meadowPlace]),
+  "coin-pay": practice(async () => [(await import("@/components/shop/PayPage")).PayPage, (await import("@/components/shop/place")).payPlace]),
   monopoly: page(async () => {
     const [{ MonopolyPage }, { default: Game }] = await Promise.all([import("@/components/monopoly/MonopolyPage"), import("@/components/monopoly/ThreeGame")]);
     return () => <MonopolyPage Game={Game} preload={() => void import("@/components/monopoly/DiceScene").then((m) => m.loadAssets())} />;

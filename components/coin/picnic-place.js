@@ -2,6 +2,7 @@
 // 布的正中間只有錢，籃子、撲滿、陽傘都在布的外面。
 import * as THREE from "three";
 import { CLOTH } from "@/lib/coin/boards";
+import { made } from "@/lib/gl/made";
 import { createFlights } from "./flights";
 import { moneyMint, packMoney } from "./money3d";
 
@@ -31,8 +32,9 @@ function cloth(K, { w, d, z }) {
   };
   const sheet = (shape, h, mat, y) => K.mesh(new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2), mat, g, 0, y, 0);
   sheet(edge(0, 0.16), 0.1, K.m(RED, { top: RED, checker: { color: CREAM, size: 0.56 } }), 0.02);
-  const inner = edge(-0.85, 0), line = edge(-1.04, 0); line.holes.push(new THREE.Path(edge(-1.13, 0).getPoints().reverse()));
-  sheet(inner, 0.07, K.m(CREAM, { top: "#fffaf0" }), 0.1); sheet(line, 0.02, K.m(RED, { top: RED }), 0.17);
+  sheet(edge(-0.85, 0), 0.07, K.m(CREAM, { top: "#fffaf0" }), 0.1);
+  const stitches = made("stitches", [w, d], () => { const line = edge(-1.04, 0); line.holes.push(new THREE.Path(edge(-1.13, 0).getPoints().reverse())); return new THREE.ExtrudeGeometry(line, { depth: 0.02, bevelEnabled: false }).rotateX(-Math.PI / 2); });
+  K.mesh(stitches, K.m(RED, { top: RED }), g, 0, 0.17, 0);
   for (const s of [-1, 1]) for (let i = 0, n = Math.round(d / 0.42); i < n; i++) { const o = K.box(0.55, 0.07, 0.13, i % 2 ? CREAM : RED, g, s * (w / 2 + 0.24), 0.05, ((i + 0.5) / n - 0.5) * (d - 1.6)); o.rotation.y = Math.sin(i * 2.7) * 0.22; }
   K.bake(g, []);
   return g;
@@ -51,7 +53,7 @@ function piggy(K) {
   for (const s of [-1, 1]) {
     ball(0.15, dark, s * 0.3, 2.64, 3.13, 0.8, 1.2, 0.6, body, 12); ball(0.17, dark, s * 0.98, 3.5, 2.02, 1, 1, 0.8, body, 14);
     ball(0.34, m("#ee7a5c", { top: "#ee7a5c" }), s * 1.5, 2.75, 1.86, 0.7, 0.62, 0.5, body, 14);
-const ear = new THREE.Group(); ear.position.set(s * 1.26, 4.02, 1.02); ear.rotation.set(0.12, s * 0.22, -s * 0.34); body.add(ear);
+    const ear = new THREE.Group(); ear.position.set(s * 1.26, 4.02, 1.02); ear.rotation.set(0.12, s * 0.22, -s * 0.34); body.add(ear);
     const flap = (r, h, d) => { const q = new THREE.Shape(); q.moveTo(-r, 0); q.quadraticCurveTo(-r * 0.95, h * 0.62, 0, h); q.quadraticCurveTo(r * 0.95, h * 0.62, r, 0); q.closePath(); return new THREE.ExtrudeGeometry(q, { depth: d, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 2, curveSegments: 8 }); };
     mesh(flap(0.66, 1.3, 0.26), pink, ear); mesh(flap(0.36, 0.86, 0.06), m("#ee7a5c", { top: "#ee7a5c" }), ear, 0, 0.16, 0.32);
   }
@@ -104,14 +106,17 @@ function parasol(K, at) {
   const N = 12, R = 5, H = 2.1, { mesh, m, cyl } = K;
   cyl(0.13, 0.15, 10.2, CREAM, g, 0, 5.1, 0, 10); cyl(0.7, 0.9, 0.5, DARK, g, 0, 0.2, 0, 18);
   for (let i = 0; i < N; i++) {
-    const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2, pos = [], steps = 5;
     // 每一片都是微微鼓起的三角布
-    const at = (k, a) => { const r = R * Math.sin((k * Math.PI) / 2 * 0.98); return [Math.cos(a) * r, 10 - H * k * k, Math.sin(a) * r]; };
-    for (let j = 0; j < steps; j++) { const k0 = j / steps, k1 = (j + 1) / steps, A = at(k0, a0), B = at(k0, a1), C = at(k1, a0), D = at(k1, a1); pos.push(...A, ...B, ...D, ...A, ...D, ...C); }
-    const A = at(1, a0), B = at(1, a1), drop = (p, y = 0.55) => [p[0] * 1.01, p[1] - y, p[2] * 1.01], M = [(A[0] + B[0]) / 2, A[1], (A[2] + B[2]) / 2];
-    pos.push(...A, ...B, ...drop(M, 0.85), ...A, ...drop(M, 0.85), ...drop(A, 0.4), ...B, ...drop(B, 0.4), ...drop(M, 0.85));
-    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
-    const n = geo.attributes.normal; if (n.getY(0) < 0) { for (let v = 0; v < n.count; v++) n.setXYZ(v, -n.getX(v), -n.getY(v), -n.getZ(v)); }
+    const geo = made("parasol", [i], () => {
+      const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2, pos = [], steps = 5;
+      const at = (k, a) => { const r = R * Math.sin((k * Math.PI) / 2 * 0.98); return [Math.cos(a) * r, 10 - H * k * k, Math.sin(a) * r]; };
+      for (let j = 0; j < steps; j++) { const k0 = j / steps, k1 = (j + 1) / steps, A = at(k0, a0), B = at(k0, a1), C = at(k1, a0), D = at(k1, a1); pos.push(...A, ...B, ...D, ...A, ...D, ...C); }
+      const A = at(1, a0), B = at(1, a1), drop = (p, y = 0.55) => [p[0] * 1.01, p[1] - y, p[2] * 1.01], M = [(A[0] + B[0]) / 2, A[1], (A[2] + B[2]) / 2];
+      pos.push(...A, ...B, ...drop(M, 0.85), ...A, ...drop(M, 0.85), ...drop(A, 0.4), ...B, ...drop(B, 0.4), ...drop(M, 0.85));
+      const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
+      const n = geo.attributes.normal; if (n.getY(0) < 0) { for (let v = 0; v < n.count; v++) n.setXYZ(v, -n.getX(v), -n.getY(v), -n.getZ(v)); }
+      return geo;
+    });
     const mat = m(i % 2 ? CREAM : RED); mat.side = THREE.DoubleSide;
     mesh(geo, mat, g).castShadow = false;
   }
