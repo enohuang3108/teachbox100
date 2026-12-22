@@ -2,7 +2,7 @@
 // 顏色都在線性空間算，最後才轉 sRGB；陰影圖畫背面（three.js 對單面材質的做法），取樣 5 點 Vogel disk＋IGN 旋轉。
 // 頂點是壓過的：位置 16 位元（照形狀外框還原）、法線八面體 8 位元 x2。
 
-const DECODE = /* glsl */ `
+export const DECODE = /* glsl */ `
 in vec4 aPos;
 in vec2 aNor;
 /** 頂點色（three.js 的 vertexColors，首頁的小人、羊）：存成 sRGB 的 u8，沒有的形狀是常數白 */

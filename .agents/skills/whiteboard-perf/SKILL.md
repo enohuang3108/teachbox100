@@ -88,6 +88,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - `ImageBitmap` 的上下翻轉不吃 `UNPACK_FLIP_Y`，建 bitmap 時用 `imageOrientation: "flipY"`。
 - 網址判斷不要用 `startsWith("/quiz/<unit>")`：`/quiz/<unit>-lite` 也會中，把 three.js 一起載進來（打怪闖關現在還是這樣寫，搬的時候改）。
 - 材質要乘底色（同一份頂點色畫兩隊）用 `BasicMat.tint`，不要複製形狀。
+- 疊加發光用 `blend: "add"`；three.js 版的 `ShaderMaterial` 搬成 `CustomMat`（renderer.ts，shader 用 `shaders.ts` 的 `DECODE` 開頭），用 `warmCustom` 先編。
 - 補間的迴圈不要用 `some()` 判斷「還有沒有在動」：第一個為真就停，其他物件那格沒更新。
 - 城堡戰 lite 的 e2e 加 `--workers=1`：測試用軟體 GL 只有約 15 fps，兩個同時跑會逾時。
 - 匯出要帶齊材質功能：頂點色、格紋草地、貼圖、renderOrder 漏了，只有截圖比對看得出來。

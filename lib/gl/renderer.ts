@@ -19,12 +19,20 @@ export interface Geo {
 export interface ToonMat { k: "toon"; top: V3; left: V3; right: V3; brick: number; ao: number; aoBase: number; crack: number; shade: number; tint: number; pane: V3; hole: V3; depth: number; checker?: [number, number, number, number] }
 export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource;
   /** 乘上頂點色與每個重複擺放的顏色（three.js 的 vertexColors、instanceColor）；沒開就只有 color */
-  tint?: boolean }
+  tint?: boolean;
+  /** 疊加發光（three.js 的 AdditiveBlending）：要同時 transparent */
+  blend?: "add" }
 /** three.js 的 MeshLambertMaterial：半球光＋太陽＋陰影，可以有貼圖（形狀要帶 uv） */
 export interface LambertMat { k: "lambert"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource }
 /** 玻璃罩的邊緣光（自訂 shader，見 shaders.ts 的 RIM） */
 export interface RimMat { k: "rim"; transparent: true }
-export type Mat = ToonMat | BasicMat | LambertMat | RimMat;
+/**
+ * 單元自己的 shader（three.js 的 ShaderMaterial）。vs 用 shaders.ts 的 DECODE 開頭（位置 uQMin + aPos.xyz * uQScale、modelOf()、
+ * aColor、aInstColor、aUv），uView、uProj 會自動給；fs 要自己把線性顏色轉成 sRGB。同一份 vs＋fs 只編一次。
+ * uniforms 每格重送，直接改數字就好：number、2–4 個數字的陣列、16 個數字的矩陣、貼圖
+ */
+export interface CustomMat { k: "custom"; vs: string; fs: string; uniforms: Record<string, number | ArrayLike<number> | TexImageSource>; transparent?: boolean; double?: boolean; blend?: "add" }
+export type Mat = ToonMat | BasicMat | LambertMat | RimMat | CustomMat;
 
 export interface Draw {
   geo: Geo;
@@ -117,6 +125,24 @@ export function createRenderer(gl: WebGL2RenderingContext) {
     const key = `${kind}|${defines.join(",")}`;
     if (!extra.has(key)) extra.set(key, compile(...SOURCES[kind], defines));
     return extra.get(key)!;
+  }
+  function customProgram(mat: CustomMat, defines: string[]) {
+    const key = `custom|${defines.join(",")}|${mat.vs}|${mat.fs}`;
+    if (!extra.has(key)) extra.set(key, compile(mat.vs, mat.fs, defines));
+    return extra.get(key)!;
+  }
+  function setUniforms(p: Program, uniforms: CustomMat["uniforms"]) {
+    let unit = 1; // 0 留給陰影圖
+    for (const [name, value] of Object.entries(uniforms)) {
+      const at = p.u(name);
+      if (typeof value === "number") gl.uniform1f(at, value);
+      else if ("length" in value) {
+        if (value.length === 2) gl.uniform2fv(at, value as Float32List);
+        else if (value.length === 3) gl.uniform3fv(at, value as Float32List);
+        else if (value.length === 4) gl.uniform4fv(at, value as Float32List);
+        else gl.uniformMatrix4fv(at, false, value as Float32List);
+      } else { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, textureOf(value)); gl.uniform1i(at, unit++); }
+    }
   }
   const shadersReady = () => Object.values(programs).every((p) => p.ready());
   let hemi = { sky: [1, 1, 1] as V3, ground: [1, 1, 1] as V3, intensity: 0 }, sunIntensity = 0;
@@ -365,10 +391,11 @@ export function createRenderer(gl: WebGL2RenderingContext) {
     }
     // 其他材質：純色、Lambert、玻璃邊緣光
     const other = (d: Draw) => {
-      const mat = d.mat as BasicMat | LambertMat | RimMat;
+      const mat = d.mat as Exclude<Mat, ToonMat>;
       const defines = [...(d.instances ? ["INSTANCED"] : [])];
       let p: Program;
-      if (mat.k === "rim") p = programFor("rim", defines);
+      if (mat.k === "custom") p = customProgram(mat, defines);
+      else if (mat.k === "rim") p = programFor("rim", defines);
       else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : [])]);
       else if (mat.tint) p = programFor("basicTint", [...defines, "TINT"]);
       else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", ["MAP", "UV"]);
@@ -376,7 +403,8 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       gl.useProgram(p.program);
       gl.uniformMatrix4fv(p.u("uView"), false, view);
       gl.uniformMatrix4fv(p.u("uProj"), false, proj);
-      if (mat.k !== "rim") {
+      if (mat.k === "custom") setUniforms(p, mat.uniforms);
+      else if (mat.k !== "rim") {
         gl.uniform3f(p.u("uColor"), ...mat.color);
         gl.uniform1f(p.u("uOpacity"), mat.opacity ?? 1);
         if (mat.map) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textureOf(mat.map)); gl.uniform1i(p.u("uMap"), 1); }
@@ -394,11 +422,11 @@ export function createRenderer(gl: WebGL2RenderingContext) {
         gl.uniform1f(p.u("uReceive"), d.receive ? 1 : 0);
         if (d.instances) gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1);
       }
-      if (mat.k === "basic" && mat.tint) { gl.vertexAttrib3f(ATTR.aColor, 1, 1, 1); gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1); }
+      if (mat.k === "custom" || (mat.k === "basic" && mat.tint)) { gl.vertexAttrib3f(ATTR.aColor, 1, 1, 1); gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1); }
       if (mat.k !== "rim" && mat.double) gl.disable(gl.CULL_FACE); else gl.enable(gl.CULL_FACE);
       submit(d, p);
     };
-    const isClear = (m: Mat) => m.k !== "toon" && !!m.transparent && (m.k === "rim" || (m.opacity ?? 1) > 0.001);
+    const isClear = (m: Mat) => m.k !== "toon" && !!m.transparent && (m.k === "rim" || m.k === "custom" || (m.opacity ?? 1) > 0.001);
     for (const d of seen) if (d.mat.k !== "toon" && !d.mat.transparent) other(d);
     // 半透明：先照 order，再由遠到近、不寫深度（three.js 的透明物件也是這樣排）
     const clear = seen.filter((d) => isClear(d.mat));
@@ -406,9 +434,12 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       const far = (d: Draw) => (d.model[12] - cameraPos[0]) ** 2 + (d.model[13] - cameraPos[1]) ** 2 + (d.model[14] - cameraPos[2]) ** 2;
       clear.sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || far(b) - far(a));
       gl.enable(gl.BLEND);
-      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
-      for (const d of clear) other(d);
+      for (const d of clear) {
+        if ("blend" in d.mat && d.mat.blend === "add") gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ONE, gl.ONE);
+        else gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        other(d);
+      }
       gl.depthMask(true);
       gl.disable(gl.BLEND);
     }
@@ -429,6 +460,8 @@ export function createRenderer(gl: WebGL2RenderingContext) {
     /** Lambert 用的光（three.js 的 HemisphereLight＋DirectionalLight 的強度，顏色是線性的） */
     setLights(next: { sky: V3; ground: V3; hemi: number; sun: number }) { hemi = { sky: next.sky, ground: next.ground, intensity: next.hemi }; sunIntensity = next.sun; },
     /** 先在背景編好之後才會用到的 shader（第一次畫到時才不會卡一下） */
+    /** 同上，單元自己的 shader */
+    warmCustom(mat: CustomMat, instanced = false) { customProgram(mat, instanced ? ["INSTANCED"] : []); },
     warm(kinds: { kind: "lambert" | "rim" | "basicUv" | "basicTint"; defines: string[] }[]) { for (const k of kinds) programFor(k.kind, k.defines); },
     setCamera(world: M4, projection: M4) {
       cameraWorld.set(world);
