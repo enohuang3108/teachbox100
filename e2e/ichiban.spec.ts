@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { DRAW_PATH } from "./draw-path";
 
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
 
 test("設定獎項內容後，撕開票券會顯示兩行設定值", async ({ page }) => {
-  await page.goto("/draw/ichiban");
+  await page.goto(`${DRAW_PATH}/ichiban`);
   const prizeList = page.getByLabel("一番賞獎項");
 
   // Radix Select 不是原生 <select>：點開再選
@@ -34,7 +35,7 @@ test("設定獎項內容後，撕開票券會顯示兩行設定值", async ({ pa
 
 test("點攤子上的籤會拿到畫面前，返回就放回去", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/draw/ichiban");
+  await page.goto(`${DRAW_PATH}/ichiban`);
   await page.getByRole("button", { name: "開始", exact: true }).click();
   const tear = page.getByRole("button", { name: "按住一番賞票券，從左往右撕開封條" });
   const { width, height } = page.viewportSize()!;
@@ -52,7 +53,7 @@ test("拿不到 WebGL 也能選籤、看結果", async ({ page }) => {
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext;
   });
-  await page.goto("/draw/ichiban");
+  await page.goto(`${DRAW_PATH}/ichiban`);
   await page.getByRole("button", { name: "開始", exact: true }).click();
   await page.getByRole("button", { name: "第 2 張籤", exact: true }).click();
   await page.getByRole("button", { name: "直接揭曉" }).click();
@@ -60,7 +61,7 @@ test("拿不到 WebGL 也能選籤、看結果", async ({ page }) => {
 });
 
 test("一番賞主畫面不會超出視窗寬度", async ({ page }) => {
-  await page.goto("/draw/ichiban", { waitUntil: "domcontentloaded" });
+  await page.goto(`${DRAW_PATH}/ichiban`, { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "開始", exact: true }).click();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

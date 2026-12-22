@@ -2,7 +2,7 @@
 // 單元的 three.js 引擎在開發模式掛 window.__<名字>.exportable：
 //   { scene, sun, cam,
 //     dyn: [{ o, role, i?, extra? }],   會動的物件（照父子關係匯出成 lib/gl/node.ts 的樹，worker 照 role 找）
-//     skip?: Object3D[],                執行時才有的（匯出當下剛好擺著的棋、特效）：不匯出
+//     skip?: Object3D[],                執行時才有的（匯出當下剛好擺著的棋、特效）：不匯出，掛在會動的物件底下也一樣
 //     mats?: { 名字: Material },        場景裡現在沒用到、但之後會換上的材質（例如連線時的格子）
 //     extra?: () => object,             單元自己的資料（常數、表），原樣放進檔頭的 extra
 //     exact?: true }                    toon 的形狀有壓扁過（三軸縮放不一樣）時照 three.js 的法線上色：這種與會動的都存法線，不用三角形現算
@@ -39,8 +39,10 @@ export function extractScene(global) {
     return texIndex.get(img);
   };
   const lin = (c) => [c.r, c.g, c.b];
+  /** 玻璃罩的邊緣光：引擎有同一支 shader（lib/gl/shaders.ts 的 RIM）。單元把材質取名 "rim" */
+  const isRim = (m) => m.type === "ShaderMaterial" && m.name === "rim";
   const usable = (m) => {
-    if (m.uniforms?.uTop || m.type === "MeshBasicMaterial" || m.type === "MeshLambertMaterial") return true;
+    if (m.uniforms?.uTop || m.type === "MeshBasicMaterial" || m.type === "MeshLambertMaterial" || isRim(m)) return true;
     skipped[m.type] = (skipped[m.type] ?? 0) + 1;
     return false;
   };
@@ -49,6 +51,7 @@ export function extractScene(global) {
       const u = m.uniforms;
       mats.set(m.uuid, u?.uTop
         ? { id: mats.size, k: "toon", top: lin(u.uTop.value), left: lin(u.uLeft.value), right: lin(u.uRight.value), brick: u.uBrick.value, ao: u.uAO.value, aoBase: u.uAOBase.value, crack: u.uCrack.value, shade: u.uShade.value, tint: u.uTint.value, pane: u.uPane.value.toArray(), hole: lin(u.uHole.value), depth: u.uDepth.value, ...(m.defines?.CHECKER_TOP ? { checker: [...lin(u.uCheckerColor.value), u.uCheckerSize.value] } : {}) }
+        : isRim(m) ? { id: mats.size, k: "rim", transparent: true }
         : {
             id: mats.size, k: m.type === "MeshLambertMaterial" ? "lambert" : "basic", color: lin(m.color ?? { r: 1, g: 1, b: 1 }),
             ...(m.map ? { map: texId(m.map) } : {}),
@@ -60,6 +63,7 @@ export function extractScene(global) {
   };
   const arr = (m) => Array.from(m.elements);
   const dynamic = new Set([...X.dyn.map((d) => d.o), ...(X.skip ?? [])]);
+  const omit = new Set(X.skip ?? []);
   const underDynamic = (o) => { for (let p = o; p; p = p.parent) if (dynamic.has(p)) return true; return false; };
 
   const exact = (m) => !!X.exact && !!m.uniforms?.uTop;
@@ -97,13 +101,14 @@ export function extractScene(global) {
           ...(o.isInstancedMesh ? { count: o.count, inst: Array.from(o.instanceMatrix.array.slice(0, o.count * 16)), colors: o.instanceColor ? Array.from(o.instanceColor.array.slice(0, o.count * 3)) : null } : {}),
         },
       } : {}),
-      children: o.children.map(ser),
+      children: o.children.filter((c) => !omit.has(c)).map(ser),
     };
   };
   const named = (o) => !!o.name || o.children.some(named);
   const merged = (o) => {
     const own = ser({ ...pick(o), children: [] }), parts = new Map(), kids = [];
     const visit = (c) => {
+      if (omit.has(c)) return;
       if (named(c)) { kids.push(merged(c)); return; }
       const m = c.isMesh ? [c.material].flat()[0] : null;
       if (m && usable(m)) { const key = [matId(m), c.castShadow, c.receiveShadow, c.renderOrder].join(); parts.set(key, [...(parts.get(key) ?? []), c]); }
@@ -117,7 +122,7 @@ export function extractScene(global) {
     }
     return { ...own, children: kids };
   };
-  const pick = (o) => ({ name: o.name, type: o.type, rotation: o.rotation, position: o.position, scale: o.scale, visible: o.visible, isMesh: o.isMesh, material: o.material, geometry: o.geometry, castShadow: o.castShadow, receiveShadow: o.receiveShadow, renderOrder: o.renderOrder, matrixWorld: o.matrixWorld });
+  const pick = (o) => ({ name: o.name, type: o.type, rotation: o.rotation, position: o.position, scale: o.scale, visible: o.visible, isMesh: o.isMesh, material: o.material, geometry: o.geometry, castShadow: o.castShadow, receiveShadow: o.receiveShadow, renderOrder: o.renderOrder, matrixWorld: o.matrixWorld, isInstancedMesh: o.isInstancedMesh, count: o.count, instanceMatrix: o.instanceMatrix, instanceColor: o.instanceColor });
   // 藏起來的（提示用的淡棋、範本）也要匯出：用 traverse 不用 traverseVisible
   const nodes = X.dyn.map((d) => ({ role: d.role, i: d.i ?? 0, ...(d.extra ? { extra: d.extra } : {}), parent: arr(d.o.parent.matrixWorld), tree: d.merge ? merged(d.o) : ser(d.o) }));
 
@@ -127,7 +132,7 @@ export function extractScene(global) {
     if (!o.isMesh || underDynamic(o)) return;
     const m = [o.material].flat()[0];
     if (!usable(m)) return;
-    const base = { g: geoId(o.geometry, !!m.map), m: matId(m), cast: o.castShadow, receive: o.receiveShadow, ...(o.renderOrder ? { order: o.renderOrder } : {}) };
+    const base = { g: geoId(o.geometry, !!m.map, isRim(m)), m: matId(m), cast: o.castShadow, receive: o.receiveShadow, ...(o.renderOrder ? { order: o.renderOrder } : {}) };
     if (o.isInstancedMesh || m.map || o.renderOrder || m.transparent) {
       const im = o.matrixWorld.clone(), tmp = o.matrixWorld.clone(), matrices = [], colors = [];
       for (let i = 0; i < (o.isInstancedMesh ? o.count : 1); i++) {

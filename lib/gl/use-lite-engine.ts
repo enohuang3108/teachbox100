@@ -20,6 +20,8 @@ export function useLiteEngine(
   workerSrc: string,
   insets: Insets,
   handlers: { onStart?: (state: EngineState) => void; onMessage?: (data: { type: string; [k: string]: unknown }, state: EngineState) => void; onFail?: () => void },
+  /** path：要去的網址，換頁當下 location 還是舊的才要給。grace：離開後幾毫秒才收掉，好幾頁共用一個 worker 的給下一頁時間接手 */
+  { path, grace = 0 }: { path?: string; grace?: number } = {},
 ) {
   const state = useRef<EngineState | null>(null);
   const hidden = useRef(false);
@@ -28,7 +30,7 @@ export function useLiteEngine(
 
   useEffect(() => {
     clearTimeout(leaving.get(unit.key));
-    const lite = unit.start({ source: workerSrc });
+    const lite = unit.start({ source: workerSrc }, undefined, undefined, path);
     state.current = lite;
     if (!lite || lite.failed) { settle(); latest.current.onFail?.(); if (!lite) return; }
     else if (lite.drawn) settle();
@@ -41,9 +43,9 @@ export function useLiteEngine(
     lite.worker.addEventListener("message", onMessage);
     return () => {
       lite.worker.removeEventListener("message", onMessage);
-      leaving.set(unit.key, setTimeout(() => stopEngine(unit.key, lite), 0));
+      leaving.set(unit.key, setTimeout(() => stopEngine(unit.key, lite), grace));
     };
-  }, [unit, workerSrc]);
+  }, [unit, workerSrc, path, grace]);
 
   useEffect(() => {
     const lite = state.current, canvas = lite?.canvas;

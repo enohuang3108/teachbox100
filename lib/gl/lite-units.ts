@@ -2,6 +2,8 @@
 // 新單元：json 加一列、這裡的 UNITS 與 WORKERS 各加一個；lib/gl/lite-units.test.ts 會檢查兩邊與檔案都齊。
 import { cannon } from "@/components/cannon-lite/unit";
 import { WORKER_URL as CANNON_WORKER } from "@/components/cannon-lite/generated/boot";
+import { draw } from "@/components/draw-lite/unit";
+import { WORKER_URL as DRAW_WORKER } from "@/components/draw-lite/generated/boot";
 import { home } from "@/components/home-lite/unit";
 import { WORKER_URL as HOME_WORKER } from "@/components/home-lite/generated/boot";
 import { monopoly } from "@/components/monopoly-lite/unit";
@@ -17,24 +19,24 @@ import { WORKER_URL as TERRITORY_WORKER } from "@/components/territory-lite/gene
 import { password } from "@/components/ultimate-password-lite/unit";
 import { WORKER_URL as PASSWORD_WORKER } from "@/components/ultimate-password-lite/generated/boot";
 import paths from "./lite-units.json";
-import type { LiteName, LiteUnit } from "./lite-unit";
+import { pathsOf, type LiteName, type LiteUnit } from "./lite-unit";
 import { warmOnIntent } from "./shell";
 
-export const UNITS: Record<LiteName, LiteUnit> = { cannon, home, monopoly, morris, quest, "rail-rush": railRush, territory, "ultimate-password": password };
+export const UNITS: Record<LiteName, LiteUnit> = { cannon, draw, home, monopoly, morris, quest, "rail-rush": railRush, territory, "ultimate-password": password };
 const WORKERS: Record<LiteName, string> = {
-  cannon: CANNON_WORKER, home: HOME_WORKER, monopoly: MONOPOLY_WORKER, morris: MORRIS_WORKER, quest: QUEST_WORKER, "rail-rush": RAIL_RUSH_WORKER, territory: TERRITORY_WORKER, "ultimate-password": PASSWORD_WORKER,
+  cannon: CANNON_WORKER, draw: DRAW_WORKER, home: HOME_WORKER, monopoly: MONOPOLY_WORKER, morris: MORRIS_WORKER, quest: QUEST_WORKER, "rail-rush": RAIL_RUSH_WORKER, territory: TERRITORY_WORKER, "ultimate-password": PASSWORD_WORKER,
 };
-/** 預熱時自己做的畫布的 class：首頁的畫布由 home.css 排版 */
-const WARM_CLASS: Partial<Record<LiteName, string>> = { home: "" };
+/** 預熱時自己做的畫布的 class：首頁的畫布由 home.css 排版，抽籤的淡入靠 .draw-canvas */
+const WARM_CLASS: Partial<Record<LiteName, string>> = { home: "", draw: "draw-canvas block size-full" };
 
 /** 這個網址是不是用自己的引擎 */
-export const isLitePath = (pathname: string) => Object.values(paths).some((u) => u.path === pathname);
+export const isLitePath = (pathname: string) => Object.values(paths).some((u) => pathsOf(u).includes(pathname));
 
 /** 滑到（聚焦、觸碰）任何一個單元的連結就先開 worker；每頁都掛，只帶各單元的小檔，不帶 worker 程式碼 */
 export function warmAll() {
-  const stops = (Object.keys(UNITS) as LiteName[]).map((name) => {
+  const stops = (Object.keys(UNITS) as LiteName[]).flatMap((name) => {
     const unit = UNITS[name], url = WORKERS[name];
-    return warmOnIntent(unit.path, unit.key, (canvas, search) => unit.start({ url }, canvas, search), WARM_CLASS[name] ?? "size-full");
+    return unit.paths.map((path) => warmOnIntent(path, unit.key, (canvas, search) => unit.start({ url }, canvas, search, path), WARM_CLASS[name] ?? "size-full"));
   });
   return () => stops.forEach((stop) => stop());
 }

@@ -1,11 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
-import { withoutWebGL } from "./without-webgl";
+import { DRAW_PATH, withoutScene } from "./draw-path";
 
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
 
 async function start(page: Page) {
-  await page.goto("/draw/gacha", { waitUntil: "domcontentloaded" });
+  await page.goto(`${DRAW_PATH}/gacha`, { waitUntil: "domcontentloaded" });
   await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華");
   await page.getByRole("button", { name: "開始", exact: true }).click();
 }
@@ -47,7 +47,7 @@ test("轉出扭蛋、打開揭曉、抽過的不重複，抽完可以全部放�
 });
 
 test("畫不出 3D 時，扭蛋機用文字顯示結果", async ({ page }) => {
-  await withoutWebGL(page);
+  await withoutScene(page);
   await start(page);
   await drawOne(page);
   await expect(page.getByTestId("gacha-result")).toBeInViewport();

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { pathsOf } from "./lite-unit";
 import paths from "./lite-units.json";
 
 // 搬一個單元要碰的地方都從 lite-units.json 讀；這裡擋「json 有、程式或檔案沒跟上」（漏了會在別處靜默退回 three.js 或打包錯單元）
@@ -23,7 +24,6 @@ describe("lite-units.json", () => {
   });
 
   it.each(names)("%s 的網址有頁面", (name) => {
-    const { path } = paths[name];
-    expect(existsSync(`app${path === "/" ? "" : path}/page.tsx`), path).toBe(true);
+    for (const path of pathsOf(paths[name])) expect(existsSync(`app${path === "/" ? "" : path}/page.tsx`), path).toBe(true);
   });
 });
