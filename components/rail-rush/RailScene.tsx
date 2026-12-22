@@ -5,15 +5,9 @@ import { revealStage } from "@/components/atoms/Wipe";
 import type { Insets } from "@/lib/hooks/useInsets";
 import type { Game } from "@/lib/rail-rush/game";
 import { createRailEngine } from "./engine";
-import type { Scene } from "./view";
+import { playRect, type Scene } from "./view";
 
-export default function RailScene({
-  game,
-  stepMs,
-  scene,
-  play,
-  insets,
-}: {
+export interface SceneProps {
   game: Game;
   stepMs: number;
   scene: Scene;
@@ -21,7 +15,15 @@ export default function RailScene({
   play: React.RefObject<HTMLDivElement | null>;
   /** 設定頁的巡禮要避開的四邊 */
   insets: Insets;
-}) {
+}
+
+export default function RailScene({
+  game,
+  stepMs,
+  scene,
+  play,
+  insets,
+}: SceneProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<ReturnType<typeof createRailEngine> | null>(null);
   const drawn = useRef<Game["goal"] | null>(null);
@@ -45,15 +47,8 @@ export default function RailScene({
     engine.current = instance;
     drawn.current = null;
     const fit = () => {
-      const map = play.current;
-      const area = map?.offsetParent as HTMLElement | null | undefined;
-      if (!map || !area) return; // 手機的設定頁整塊藏著，按開始露出來時會再量一次
-      // offset 系列不受全螢幕縮放影響
-      instance.resize(element.clientWidth, element.clientHeight, {
-        left: map.offsetLeft + area.offsetLeft,
-        top: map.offsetTop + area.offsetTop,
-        width: map.offsetWidth,
-      }, inset.current);
+      const rect = playRect(play.current);
+      if (rect) instance.resize(element.clientWidth, element.clientHeight, rect, inset.current);
     };
     refit.current = fit;
     fit();

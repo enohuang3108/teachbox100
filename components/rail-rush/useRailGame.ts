@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { HOLD_MS, START_WOOD, STEP_MS, arrive, createGame, tap, tick, type Cell, type Level, type TapEvent } from "@/lib/rail-rush/game";
+import { HOLD_MS, START_WOOD, STEP_MS, arrive, createGame, tap, tick, type Cell, type Game, type Level, type TapEvent } from "@/lib/rail-rush/game";
 import { ARRIVED_HOLD_MS, CRASH_MS, arriveMs, type Scene } from "./view";
 
 const COUNT = 3;
@@ -11,10 +11,11 @@ const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matche
 /**
  * 設定頁（round 0）按開始，或換地圖後在準備畫面按開始 → 倒數 3、2、1 → 火車停站（可以先清路鋪軌）→ 每 STEP_MS 走一格 → 進站或出事的運鏡 → 結果。
  * paused 時火車停住；運鏡已經分出勝負，不受影響。
+ * firstMap：第一局用的地圖（自己引擎的頁面在 React 之前就先畫了那張）；不給就現場排一張。
  */
-export function useRailGame(level: Level, paused: boolean) {
+export function useRailGame(level: Level, paused: boolean, firstMap?: () => Game) {
   const [round, setRound] = useState(0);
-  const [game, setGame] = useState(() => createGame(level));
+  const [game, setGame] = useState(() => (firstMap && typeof window !== "undefined" ? firstMap() : createGame(level)));
   const [ready, setReady] = useState(false);
   const [ended, setEnded] = useState(false);
   const [countdown, setCountdown] = useState(COUNT);

@@ -43,3 +43,10 @@ export const IMPACT_MS = 1500;
 /** 接上終點後火車一口氣開進站要多久；停妥後再停留一下才顯示結果 */
 export const arriveMs = (cells: number) => Math.min(8500, 4500 + cells * 280);
 export const ARRIVED_HOLD_MS = 1600;
+
+/** 地圖按鈕格在畫布裡的位置。手機的設定頁整塊藏著時是 null，按開始露出來會再量一次 */
+export function playRect(map: HTMLDivElement | null) {
+  const area = map?.offsetParent as HTMLElement | null | undefined;
+  // offset 系列不受全螢幕縮放影響
+  return map && area ? { left: map.offsetLeft + area.offsetLeft, top: map.offsetTop + area.offsetTop, width: map.offsetWidth } : null;
+}

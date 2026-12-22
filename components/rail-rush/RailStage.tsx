@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef } from "react";
+import { useRef, type ComponentType } from "react";
 import { Axe } from "lucide-react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { QuestResult } from "@/components/organisms/QuestResult";
@@ -10,13 +10,14 @@ import { useInsets } from "@/lib/hooks/useInsets";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { VIEW_ASPECT, cellRect, gridStyle } from "./view";
+import type { SceneProps } from "./RailScene";
 import type { RailGame } from "./useRailGame";
 
 // three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
 const loadScene = () => import("./RailScene");
 // 頁面的 JS 一跑就開始抓 3D，不等 hydrate 完才排隊；白板網路上差約半秒。
 // 只在自己這頁：別頁預抓這一頁時，這個模組也會被執行
-if (typeof window !== "undefined" && location.pathname.startsWith("/rail-rush")) void loadScene();
+if (typeof window !== "undefined" && location.pathname === "/rail-rush") void loadScene();
 const RailScene = dynamic(loadScene, { ssr: false });
 
 const WIDE = COLS + 2 * MARGIN_X;
@@ -28,6 +29,7 @@ const BAR = "pointer-events-none absolute inset-x-0 z-10 bg-ink transition-trans
 const CHIP = "rounded-full border-2 border-ink bg-card px-4 py-1 font-display text-body-lg font-extrabold text-ink";
 
 export function RailStage({
+  Scene = RailScene,
   rail,
   started,
   onTap,
@@ -35,6 +37,8 @@ export function RailStage({
   onSettings,
   quiz,
 }: {
+  /** 3D 場景：預設是 three.js 版；自己引擎的頁面傳它的替身（components/rail-rush-lite） */
+  Scene?: ComponentType<SceneProps>;
   rail: RailGame;
   /** 還在設定頁時只有場景與運鏡 */
   started: boolean;
@@ -62,7 +66,7 @@ export function RailStage({
         !started && "max-md:hidden",
       )}
     >
-      <RailScene game={game} stepMs={STEP_MS} scene={scene} play={map} insets={insets} />
+      <Scene game={game} stepMs={STEP_MS} scene={scene} play={map} insets={insets} />
       {/* 設定頁的鏡頭照這一塊取景：扣掉頂列、設定卡與標題 */}
       <div
         ref={frame}

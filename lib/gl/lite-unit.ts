@@ -9,8 +9,8 @@ export type WorkerSource = { url: string } | { source: string };
 
 export interface LiteUnitSpec {
   name: LiteName;
-  /** 第一個場景檔（scripts/launcher/ 匯出的 generated/scene.ts） */
-  scene: { url: string; size?: number };
+  /** 第一個場景檔（scripts/launcher/ 匯出的 generated/scene.ts）；形狀都在 worker 裡做的單元沒有（lite-units.json 標 "scene": false） */
+  scene?: { url: string; size?: number };
   /** 交畫布時一起送的版面（畫面大小、留白…）：還沒排版也要算得出來 */
   view: () => View;
   /** 畫布像素密度的上限（預設 1.75），worker 從 init 拿到同一個數字 */
@@ -39,7 +39,7 @@ export function defineLiteUnit(spec: LiteUnitSpec): LiteUnit {
   return {
     name: key, key, canvasId, path: units[key].path,
     start: (worker, own, slowFrom) =>
-      startEngine({ key, canvasId, worker, scene: spec.scene.url, init: { size: spec.scene.size, ...spec.init?.() }, view: spec.view, cap: spec.cap ?? 1.75, fixedQuality: spec.fixedQuality, own, slowFrom, onFail: spec.onFail }),
+      startEngine({ key, canvasId, worker, scene: spec.scene?.url, init: { size: spec.scene?.size, ...spec.init?.() }, view: spec.view, cap: spec.cap ?? 1.75, fixedQuality: spec.fixedQuality, own, slowFrom, onFail: spec.onFail }),
   };
 }
 

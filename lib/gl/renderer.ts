@@ -23,7 +23,11 @@ export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent
   /** 疊加發光（three.js 的 AdditiveBlending）：要同時 transparent */
   blend?: "add" }
 /** three.js 的 MeshLambertMaterial：半球光＋太陽＋陰影，可以有貼圖（形狀要帶 uv） */
-export interface LambertMat { k: "lambert"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource }
+export interface LambertMat { k: "lambert"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource;
+  /** 照世界座標鋪的棋盤格：另一個顏色、一格多大、從哪裡（x、z）開始 */
+  checker?: { color: V3; cell: V3 } }
+/** Lambert 的額外的光與霧（setScenic）：太陽的顏色、沒有陰影的補光（dir 朝光源、color 含強度）、霧（顏色是 sRGB，照離鏡頭的深度） */
+export interface Scenic { sun: V3; fill: { dir: V3; color: V3 }; fog: { color: V3; near: number; far: number } }
 /** 玻璃罩的邊緣光（自訂 shader，見 shaders.ts 的 RIM） */
 export interface RimMat { k: "rim"; transparent: true }
 /**
@@ -145,7 +149,7 @@ export function createRenderer(gl: WebGL2RenderingContext) {
     }
   }
   const shadersReady = () => Object.values(programs).every((p) => p.ready());
-  let hemi = { sky: [1, 1, 1] as V3, ground: [1, 1, 1] as V3, intensity: 0 }, sunIntensity = 0;
+  let hemi = { sky: [1, 1, 1] as V3, ground: [1, 1, 1] as V3, intensity: 0 }, sunIntensity = 0, scenic: Scenic | null = null;
 
   // ---------- 陰影圖：深度貼圖＋硬體比較（three.js 的 PCF 也是這樣，LinearFilter 一次取 4 點） ----------
   let shadowSize = 0, shadowTex: WebGLTexture | null = null, shadowFbo: WebGLFramebuffer | null = null, shadowDirty = true;
@@ -396,7 +400,7 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       let p: Program;
       if (mat.k === "custom") p = customProgram(mat, defines);
       else if (mat.k === "rim") p = programFor("rim", defines);
-      else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : [])]);
+      else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : []), ...(scenic ? ["SCENIC"] : []), ...(mat.checker ? ["CHECKER"] : [])]);
       else if (mat.tint) p = programFor("basicTint", [...defines, "TINT"]);
       else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", ["MAP", "UV"]);
       else p = mat.map ? programs.basicMap : d.instances ? programs.basicInst : programs.basic;
@@ -421,6 +425,13 @@ export function createRenderer(gl: WebGL2RenderingContext) {
         gl.uniform1f(p.u("uShadowRadius"), light.radius);
         gl.uniform1f(p.u("uReceive"), d.receive ? 1 : 0);
         if (d.instances) gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1);
+        if (mat.checker) { gl.uniform3f(p.u("uChecker"), ...mat.checker.color); gl.uniform3f(p.u("uCell"), ...mat.checker.cell); }
+        if (scenic) {
+          gl.vertexAttrib3f(ATTR.aColor, 1, 1, 1); // 整個場景都沒有 toon 時，沒有人先設成白
+          gl.uniform3f(p.u("uSunColor"), ...scenic.sun);
+          gl.uniform3f(p.u("uFillDir"), ...scenic.fill.dir); gl.uniform3f(p.u("uFillColor"), ...scenic.fill.color);
+          gl.uniform3f(p.u("uFog"), ...scenic.fog.color); gl.uniform2f(p.u("uFogRange"), scenic.fog.near, scenic.fog.far);
+        }
       }
       if (mat.k === "custom" || (mat.k === "basic" && mat.tint)) { gl.vertexAttrib3f(ATTR.aColor, 1, 1, 1); gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1); }
       if (mat.k !== "rim" && mat.double) gl.disable(gl.CULL_FACE); else gl.enable(gl.CULL_FACE);
@@ -459,6 +470,10 @@ export function createRenderer(gl: WebGL2RenderingContext) {
     setLook(next: { sideRight: V3; shadowColor: V3 }) { sideRight = next.sideRight; shadowColor = next.shadowColor; },
     /** Lambert 用的光（three.js 的 HemisphereLight＋DirectionalLight 的強度，顏色是線性的） */
     setLights(next: { sky: V3; ground: V3; hemi: number; sun: number }) { hemi = { sky: next.sky, ground: next.ground, intensity: next.hemi }; sunIntensity = next.sun; },
+    /** Lambert 加上有顏色的太陽、補光與霧；每格都可以換。null（預設）是沒有 */
+    setScenic(next: Scenic | null) { scenic = next; },
+    /** 只搬太陽與陰影範圍，陰影貼圖維持現在的大小（降畫質時不會放大又縮小） */
+    moveLight(l: Omit<Parameters<typeof setLight>[0], "size">) { setLight({ ...l, size: shadowSize }); },
     /** 先在背景編好之後才會用到的 shader（第一次畫到時才不會卡一下） */
     /** 同上，單元自己的 shader */
     warmCustom(mat: CustomMat, instanced = false) { customProgram(mat, instanced ? ["INSTANCED"] : []); },

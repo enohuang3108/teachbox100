@@ -9,7 +9,8 @@ describe("lite-units.json", () => {
 
   it.each(names)("%s 的檔案齊全", (name) => {
     const dir = `components/${name}-lite`;
-    for (const f of ["worker.ts", "unit.ts", "generated/boot.ts", "generated/scene.ts", "generated/worker-src.ts"]) expect(existsSync(`${dir}/${f}`), `${dir}/${f}`).toBe(true);
+    const scene = "scene" in paths[name] ? [] : ["generated/scene.ts"]; // "scene": false 是沒有場景檔的單元
+    for (const f of ["worker.ts", "unit.ts", "generated/boot.ts", ...scene, "generated/worker-src.ts"]) expect(existsSync(`${dir}/${f}`), `${dir}/${f}`).toBe(true);
     expect(readFileSync(`${dir}/unit.ts`, "utf8")).toMatch(new RegExp(`defineLiteUnit\\(\\{\\s*name: "${name}"`));
     // 打包產物還在（換了 hash 沒重跑 build-worker 會掉）
     const boot = readFileSync(`${dir}/generated/boot.ts`, "utf8");
