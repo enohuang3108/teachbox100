@@ -73,7 +73,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 9. 換掉正式路由（每個單元各自換，不等全部搬完；另一個 commit）。條件：截圖一致、e2e 全綠、速度有量。
    - `lite-units.json` 的 `path` 改成正式網址，拿掉 `-lite` 路由，正式頁改傳 `liteCanvas`。
    - 刪掉這個單元給使用者跑的 three.js 元件；引擎檔留作開發時匯出場景用，不打包進正式版。
-   - 平面版留給拿不到 OffscreenCanvas／WebGL2 的瀏覽器。這些瀏覽器會從 3D 降成平面版：第一次換之前先查支援表與站上的瀏覽器佔比，告訴使用者影響多少。
+   - 平面版留給拿不到 OffscreenCanvas／WebGL2 的瀏覽器。這些瀏覽器會從 3D 降成平面版：門檻約是 Chrome 80、Firefox 113、Safari 17。站上的版本查 Sentry：dataset `spans`、query `span.op:pageload environment:vercel-production has:browser`、fields `browser` 與 `count()`（`browser.version` 是空的，Umami 沒有版本）。2026-12-22 查過 90 天：最舊是 Chrome 117、Safari 18.5，沒有低於門檻的；iOS app 內建瀏覽器沒帶版本，約 1%。
 
 ### 坑
 
