@@ -110,6 +110,7 @@ function setState(next: QuestView) {
   dirty = true;
   const prev = target;
   target = next;
+  if (next.feedback && !prev.feedback) snapUntil = 0;
   if (next.monsters !== prev.monsters) {
     shot = null; shown = next; applied = null;
     if (next.feedback) contact(false);
@@ -196,7 +197,7 @@ function apply() {
       }
     }
     const won = s.result === "win";
-    if (won && !crumble) startCrumble(quiet);
+    if (won && !crumble) startCrumble(quiet, first);
     if (!won && crumble) endCrumble();
     if (won && winAt === null) winAt = quiet ? performance.now() - 6000 : performance.now();
     if (!won) winAt = null;
@@ -218,15 +219,19 @@ interface Piece { o: Node; draws: Draw[]; base: V3; half: number; vel: V3; spin:
 let crumble: { parts: Piece[]; at: number; core: { from: V3; gem: Node; draws: Draw[]; glow: Node; burst: boolean } | null } | null = null;
 let coreGlow: BasicMat | null = null;
 
-function startCrumble(instant: boolean) {
+/** 重新整理回到勝利畫面（first）時，three.js 版崩塌那一刻 holder 的世界矩陣還沒算過，碎石從世界原點散開、落在鏡頭後面；照樣算才會一樣 */
+function startCrumble(instant: boolean, first: boolean) {
   const { model, holder } = boss.body!, core = bossJoint("core"), parts: Piece[] = [];
   holder.updateWorld(WORLD);
+  const real = holder.matrixWorld.slice();
+  if (first) { holder.matrixWorld.set(WORLD); model.updateWorld(null, true); }
   const visit = (n: Node) => {
     if (!n.visible) return;
     if (isMesh(n) && n.parent !== core) parts.push(pieceOf(n));
     n.children.forEach(visit);
   };
   visit(model);
+  if (first) { holder.matrixWorld.set(real); model.updateWorld(null, true); }
   model.visible = false; boss.visible = false;
   crumble = { parts, at: performance.now(), core: null };
   if (instant) { for (let i = 0; i < 300; i++) stepCrumble(1 / 60, true); return; }
@@ -308,9 +313,10 @@ function endCrumble() {
 
 // ---------- 換景（engine.js 的 show） ----------
 let view: FirstView["view"] = "tour", trip: (Trip & { foe: Foe }) | null = null, elapsed = 0, arriving = false, returning: Returning | null = null, dirty = true;
-/** 剛載入：真的留白與畫布大小晚一點才到，鏡頭先直接就位 */
+/** 剛載入：真的留白與畫布大小晚一點才到，鏡頭先直接就位；開始玩了就照常慢慢跟 */
 let snapUntil = 0;
 function show(next: FirstView["view"], approaching: boolean) {
+  if (approaching) snapUntil = 0;
   dirty = true;
   if (view === next && trip && !approaching && !arriving && trip.foe === foeAt(target)) return;
   const previous = view === "game" && trip && approaching && trip.foe !== foeAt(target) && target.stage > 0 ? camera.heading() : null;

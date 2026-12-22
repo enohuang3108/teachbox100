@@ -35,15 +35,15 @@ interface Stage { spawn(node: Node, parent: Float32Array): Draw[]; despawn(node:
 export type Sprites = ReturnType<typeof createSprites>;
 /** anchor 決定位置、大小與看不看得到；face() 每格把方形轉向鏡頭 */
 export function createSprites(stage: () => Stage) {
-  const all = new Map<Node, { plane: Node; draw: Draw; draws: Draw[] }>();
+  const all = new Map<Node, { plane: Node; draw: Draw; draws: Draw[]; order: number }>();
   const none = identity();
   const shown = (n: Node | null): boolean => !n || (n.visible && shown(n.parent));
   return {
-    add(anchor: Node, mat: BasicMat, order?: number) {
+    add(anchor: Node, mat: BasicMat, order = 0) {
       const plane = new Node(), draw: Draw = { geo: card, mat, model: plane.matrixWorld, cast: false, receive: false, order };
       plane.draws.push(draw);
       plane.updateWorld();
-      all.set(anchor, { plane, draw, draws: stage().spawn(plane, none) });
+      all.set(anchor, { plane, draw, order, draws: stage().spawn(plane, none) });
     },
     remove(anchor: Node) {
       const s = all.get(anchor);
@@ -51,10 +51,12 @@ export function createSprites(stage: () => Stage) {
     },
     /** anchor 的世界矩陣都更新好了再呼叫；cam 是鏡頭的世界矩陣（沒有縮放） */
     face(cam: M4) {
-      for (const [anchor, { plane, draw }] of all) {
+      for (const [anchor, { plane, draw, order }] of all) {
         draw.visible = shown(anchor);
         const a = anchor.matrixWorld, m = plane.matrixWorld, sx = Math.hypot(a[0], a[1], a[2]), sy = Math.hypot(a[4], a[5], a[6]);
         m.set([cam[0] * sx, cam[1] * sx, cam[2] * sx, 0, cam[4] * sy, cam[5] * sy, cam[6] * sy, 0, cam[8], cam[9], cam[10], 0, a[12], a[13], a[14], 1]);
+        // 幾團光疊在一起時照 three.js 排：比沿視線的深度，不是比離鏡頭的距離
+        draw.order = order + (cam[8] * a[12] + cam[9] * a[13] + cam[10] * a[14]) * 1e-4;
       }
     },
   };
