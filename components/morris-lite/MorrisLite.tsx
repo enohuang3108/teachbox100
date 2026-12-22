@@ -1,17 +1,16 @@
 "use client";
 
-import { useEffect, type RefObject } from "react";
+import { useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { LiteCanvas } from "@/lib/gl/LiteCanvas";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
-import type { Insets } from "@/lib/hooks/useInsets";
-import type { BoardView } from "@/components/morris/MorrisScene";
+import type { MorrisSceneProps } from "@/components/morris/MorrisStage";
 import { BOOT_URL } from "./generated/boot";
 import { WORKER_SRC } from "./generated/worker-src";
 import { morris } from "./unit";
 
 /**
- * MorrisScene（three.js）的替身，props 一樣，但不畫自己的畫布：接手 MorrisLiteCanvas 已經交給 worker 的那個，
+ * 圈叉搶答的 3D：不畫自己的畫布，接手 MorrisLiteCanvas 已經交給 worker 的那個，
  * 盤面、鏡頭、大小都用訊息告訴 worker。九顆格子按鈕還是 MorrisStage 的 DOM：worker 鏡頭一動就把格子投影後的外接框傳回來，這裡擺上去。
  */
 export default function MorrisLite({
@@ -20,13 +19,7 @@ export default function MorrisLite({
   insets,
   buttons,
   onFail,
-}: {
-  view: "tour" | "game";
-  board: BoardView;
-  insets: Insets;
-  buttons: RefObject<(HTMLButtonElement | null)[]>;
-  onFail: () => void;
-}) {
+}: MorrisSceneProps) {
   const state = useLiteEngine(morris, WORKER_SRC, insets, {
     onFail,
     onMessage: (data) => {

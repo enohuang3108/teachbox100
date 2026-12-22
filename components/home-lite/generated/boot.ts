@@ -1,3 +1,3 @@
 // scripts/launcher/build-worker.mjs 產生，不要手改。來源：components/cannon-lite/game.ts、components/cannon-lite/ivy.ts、components/cannon-lite/rig.ts、components/cannon-lite/scene.ts、components/cannon/rig.js、components/home-lite/flock.ts、components/home-lite/folk.ts、components/home-lite/scene.ts、components/home-lite/toys.ts、components/home-lite/worker.ts、lib/gl/first-frame.ts、lib/gl/math.ts、lib/gl/node.ts、lib/gl/obj.ts、lib/gl/quat.ts、lib/gl/renderer.ts、lib/gl/scene-file.ts、lib/gl/shaders.ts、lib/gl/worker-shell.ts、lib/three-quality.ts、node_modules/.pnpm/three@0.183.2/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js
-export const BOOT_URL = "/launcher/home-boot.06da49fb1a.js";
+export const BOOT_URL = "/launcher/home-boot.d84840c7b8.js";
 export const WORKER_URL = "/launcher/home-worker.c8ed5ee68d.js";

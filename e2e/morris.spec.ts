@@ -1,8 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { isLitePath, openSetup } from "./open-setup";
+import { openScene } from "./open-setup";
 
-// MORRIS_PATH=/quiz/morris-lite：同一套測試跑自己引擎的版本（實驗）
-const MORRIS_PATH = process.env.MORRIS_PATH ?? "/quiz/morris";
+const MORRIS_PATH = "/quiz/morris";
 
 /** 棋盤在畫面上的框：九格按鈕的外接框（平面棋盤是格子本身，3D 是 worker 投影過來的位置）；3D 開局時鏡頭還在轉，等兩次量到一樣 */
 async function boardBox(page: Page) {
@@ -44,9 +43,9 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
     );
   }, bank);
 
-  await openSetup(page, MORRIS_PATH);
-  // 自己引擎的版本：確定畫的是 3D（不是退成平面棋盤），點格子才是在測 worker 傳回來的格子位置
-  if (isLitePath(MORRIS_PATH)) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.morris?.drawn ?? false)).toBe(true);
+  await openScene(page, MORRIS_PATH);
+  // 確定畫的是 3D（不是退成平面棋盤），點格子才是在測 worker 傳回來的格子位置
+  await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.morris?.drawn ?? false)).toBe(true);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
 
   await expect(page.getByText("站到自己的題目旁，準備好再按。", { exact: true })).toHaveCount(0);
@@ -154,7 +153,7 @@ test("圈叉搶答連線獲勝時畫出大圈叉並貼上獲勝紙膠帶", async
     );
   }, bank);
 
-  await openSetup(page, MORRIS_PATH);
+  await openScene(page, MORRIS_PATH);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
@@ -187,13 +186,12 @@ test("圈叉搶答連線獲勝時畫出大圈叉並貼上獲勝紙膠帶", async
   await expect(page.getByText("藍隊 獲勝！", { exact: true })).toHaveCount(0);
 });
 
-test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：改用平面棋盤，照樣能下", async ({ page }) => {
-  test.skip(!isLitePath(MORRIS_PATH), "只有用自己引擎的網址（MORRIS_PATH=/quiz/morris-lite）才跑");
+test("拿不到 OffscreenCanvas（舊瀏覽器）：改用平面棋盤，照樣能下", async ({ page }) => {
   await page.addInitScript((questions) => {
     delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>).transferControlToOffscreen;
     localStorage.setItem("morris-game", JSON.stringify({ state: { bank: questions, useDefault: false, cap: "hard", names: ["紅隊", "藍隊"], sound: false }, version: 0 }));
   }, bank);
-  await openSetup(page, MORRIS_PATH);
+  await openScene(page, MORRIS_PATH);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   await page.getByRole("button", { name: "紅隊準備好了", exact: true }).click();
   await page.getByRole("button", { name: "藍隊準備好了", exact: true }).click();
@@ -206,8 +204,8 @@ test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：改用�
 test("手機按開始：棋盤直接就位，鏡頭不從藏著的設定頁那個角度飛過來", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await openSetup(page, MORRIS_PATH);
-  if (isLitePath(MORRIS_PATH)) await page.waitForTimeout(1500); // 讓 worker 在藏著的設定頁先轉一段
+  await openScene(page, MORRIS_PATH);
+  await page.waitForTimeout(1500); // 讓 worker 在藏著的設定頁先轉一段
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   // 就位的寬限是 0.4 秒；飛過來的話 1 秒後還差很多
   await page.waitForTimeout(1000);

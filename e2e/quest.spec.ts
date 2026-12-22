@@ -1,5 +1,5 @@
 import { expect as base, test, type Page } from "@playwright/test";
-import { isLitePath, openSetup } from "./open-setup";
+import { isLitePath, openScene } from "./open-setup";
 
 // QUEST_PATH=/quiz/quest-lite：同一套測試跑自己引擎的版本（實驗）
 const QUEST_PATH = process.env.QUEST_PATH ?? "/quiz/quest";
@@ -35,7 +35,7 @@ async function seed(page: Page, monsters = 3, questions = bank(6)) {
     );
   }, questions);
   // 設定頁就是單元頁：一進來設定卡就開著。three.js 版在這裡沒有 WebGL，只留怪物名字與血量
-  await openSetup(page, QUEST_PATH);
+  await openScene(page, QUEST_PATH);
   if (monsters === 6) {
     await page.getByRole("button", { name: "遊戲設定" }).click();
     await expect(page.getByText("怎麼打怪？")).toHaveCount(0);

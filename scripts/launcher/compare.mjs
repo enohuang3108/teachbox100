@@ -11,7 +11,7 @@
 //       await go(page, 500); await shot(page, "start-0500", { canvas: true });
 //     },
 //   });
-//   node scenes.mjs a http://localhost:3212/quiz/morris && node scenes.mjs b http://localhost:3212/quiz/morris-lite
+//   node scenes.mjs a http://localhost:3212/three/morris && node scenes.mjs b http://localhost:3212/quiz/morris
 //   python3 scripts/launcher/compare.py a b out        左 three.js、右自己的引擎，印出像素差
 // 一次的步長不要超過 40ms：45ms 以上兩版都會以為掉格、降畫質，看起來像相位差。
 import { chromium } from "@playwright/test";

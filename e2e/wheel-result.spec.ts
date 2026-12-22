@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { DRAW_PATH, withoutScene } from "./draw-path";
+import { DRAW_PATH } from "./draw-path";
+import { withoutScene } from "./without-webgl";
 
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });

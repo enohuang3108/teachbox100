@@ -66,18 +66,22 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 1. three.js 引擎在開發模式掛 `window.__<unit>.exportable`（格式寫在 `scene-export.mjs` 開頭）：`dyn` 列出會動的物件與 role，`skip` 列出執行時才有的（示範棋、特效；用 getter，匯出當下才取），`mats` 列出之後會換上的材質，`extra` 放 worker 要的常數。→ 只露資料，不改行為。
 2. 在 `lib/gl/lite-units.json` 加一列（`path` 自己引擎的網址、`three` 原網址、`export.global`），先放好 `generated/{scene,boot,worker-src}.ts` 的空殼（少一個整站都編不過），dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
 3. 建 `components/<unit>-lite/`：`unit.ts`、`worker.ts`、元件，照 `morris-lite`；`lib/gl/lite-units.ts` 接上預熱。大小會隨設定變的場景不能整座匯出，照領地戰做：位置公式抽到兩版共用的 `components/<unit>/layout.ts`，匯出零件（地面從兩種大小量出每個頂點跟著移多少，`parts.js`），worker 用 `lib/gl/stretch.ts` 換大小、用同一個 seed 擺樹石。第一格要知道的設定（格數）由 `unit.ts` 的 `init` 從 localStorage 讀，不等 React。規則與回合狀態留在主執行緒，worker 只負責畫。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`。
-4. 頁面主體搬成 `components/<unit>/<Unit>Page.tsx`，收 `liteCanvas` render prop；`app/<path>-lite/page.tsx` 傳畫布進去（`layout.tsx` 設 noindex），自己引擎的程式才不會打包進原本的頁面。→ `pnpm build` 的路由表裡原頁面大小沒變。
+4. 頁面主體搬成 `components/<unit>/<Unit>Page.tsx`，收 `Scene` 與 `canvas`；比對期間用 `app/<path>-lite/page.tsx` 傳自己引擎的進去（`layout.tsx` 設 noindex），自己引擎的程式才不會打包進原本的頁面。→ `pnpm build` 的路由表裡原頁面大小沒變。
 5. 兩版截圖逐狀態比對：設定頁、遊戲中每種動畫、提示、勝利畫面、點擊位置（按鈕加 outline 截圖）。用 `scripts/launcher/compare.mjs`（假時鐘，兩版停在同一毫秒；檔頭有場景檔範例）拍、`compare.py` 左右拼圖加像素差，場景檔放暫存目錄。拼圖要自己打開看。→ 一樣。
-6. 同一份 e2e 用環境變數換路徑跑 lite（`MORRIS_PATH=/quiz/morris-lite`）（登記在 `lite-units.json` 的網址不會關 WebGL）；本機加 `E2E_GPU=1` 用真的顯示卡，時間約剩一半，幾個單元的環境變數可以一起設、`--workers=3` 一次跑完；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
+6. 同一份 e2e 用環境變數換路徑跑 lite（`MONOPOLY_PATH=/monopoly-lite`）（登記在 `lite-units.json` 的網址不會關 WebGL）；本機加 `E2E_GPU=1` 用真的顯示卡，時間約剩一半，幾個單元的環境變數可以一起設、`--workers=3` 一次跑完；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
 7. `perf-first3d` 跟 three.js 版輪流量；不到 0.5 秒就用 `performance` 的 paint、longtask 與引擎的 marks 拆時間。→ 3D 出現 < 0.5 秒，或寫清楚卡在哪一段。
 8. `docs/testing.md` 加這個單元的列，數字寫進 `docs/seo/history.md`，commit 到 dev（不 push）。
-9. 換掉正式路由（每個單元各自換，不等全部搬完；另一個 commit）。條件：截圖一致、e2e 全綠、速度有量。
-   - `lite-units.json` 的 `path` 改成正式網址，拿掉 `-lite` 路由，正式頁改傳 `liteCanvas`。
-   - 刪掉這個單元給使用者跑的 three.js 元件；引擎檔留作開發時匯出場景用，不打包進正式版。
+9. 換掉正式路由（每個單元各自 commit；`/quiz/morris` 是範例）。條件：用 `compare.mjs` 重拍一次一致、e2e 全綠、速度有量。
+   - 頁面主體的 3D 一律從 props 傳進來（`Scene`、`canvas`），主體與舞台不能 import three.js 版；three.js 版登記到 `app/three/[unit]/page.dev.tsx`（`*.dev.tsx` 只在開發時存在），匯出與比對都從 `/three/<unit>` 跑。
+   - `lite-units.json`：`path` 改正式網址、`three` 改 `/three/<unit>`；正式 `page.tsx` 傳自己引擎的元件，刪 `-lite` 路由。grep 剩下的 `-lite"` 網址（提早載入的 `location.pathname ===` 判斷寫錯不會紅，只會變慢）。
+   - 每個單元的啟動程式都內嵌整份 json：九包全部重跑 `build-worker.mjs`。
+   - 筆刷：`WIPE_PAGES` 的那一列跟頁面裡的 `<Wipe>` 同一個 commit 拿掉，只拿一邊會刷滿了沒人收；從首頁點進去看一次。
+   - e2e：單元自己的 spec 用 `openScene`（3D），其他 spec 的 `openSetup` 走平面版；`e2e/lite-units.spec.ts` 自動檢查引擎有畫、沒有下載 three.js；`.factory/test` 補 `components/<unit>-lite/*`。
    - 平面版留給拿不到 OffscreenCanvas／WebGL2 的瀏覽器。這些瀏覽器會從 3D 降成平面版：門檻約是 Chrome 80、Firefox 113、Safari 17。站上的版本查 Sentry：dataset `spans`、query `span.op:pageload environment:vercel-production has:browser`、fields `browser` 與 `count()`（`browser.version` 是空的，Umami 沒有版本）。2026-12-22 查過 90 天：最舊是 Chrome 117、Safari 18.5，沒有低於門檻的；iOS app 內建瀏覽器沒帶版本，約 1%。
 
 ### 坑
 
+- 重新匯出後 `.bin` 有變不一定是形狀變：會動的東西存的是匯出當下的姿勢。解開比 JSON，只有 `p`、`r` 不同就留原本那份。
 - OffscreenCanvas 的第一格要主執行緒掛上才看得到，之後的每一格不用。React 主程式一開跑就是 0.3 秒的長任務，第一格要趕在它前面：先設真正的大小、clear、讓那一格送出去，**下一段**才編 shader。大小由 `canvasPixels` 一個公式算；之後再設 `width`／`height`（就算一樣大）會清空、要重掛。
 - 串流不要從主執行緒轉交 worker：每一段資料都經過主執行緒，被長任務卡住 0.4 秒。兩邊各 fetch 同一個帶 hash 的網址，靠快取。
 - 站內換頁時預熱就先做一個沒放進頁面的畫布交給 worker，畫好再放進來。

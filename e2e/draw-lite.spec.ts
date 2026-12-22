@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { withoutScene } from "./draw-path";
+import { withoutScene } from "./without-webgl";
 
 // 抽籤六頁自己的引擎（/draw-lite，實驗中）：六頁共用一個 worker、一張畫布，換頁時鏡頭接著飛
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });

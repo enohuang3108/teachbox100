@@ -64,6 +64,8 @@ const withSerwist = withSerwistInit({
 });
 
 const nextConfig = {
+  // *.dev.tsx 的頁面只在開發時存在（app/three：three.js 版，匯出場景檔與比對畫面用），正式版不打包
+  pageExtensions: ["tsx", "ts", "jsx", "js", ...(isDev ? ["dev.tsx"] : [])],
   // 讓驗證用的 build 可以輸出到別的目錄，不會蓋掉正在跑的 next dev 的 .next
   distDir: process.env.NEXT_DIST_DIR || ".next",
   typescript: {

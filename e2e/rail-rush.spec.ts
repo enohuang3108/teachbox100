@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { isLitePath, openSetup } from "./open-setup";
+import { isLitePath, openScene } from "./open-setup";
 import { DEFAULT_QUESTIONS } from "../lib/questions/default-questions";
 
 // RAIL_PATH=/rail-rush-lite 對自己引擎的版本跑同一份
@@ -30,7 +30,7 @@ async function answer(page: Page, correct: boolean) {
 
 const tab = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
 const setup = async (page: Page) => {
-  await openSetup(page, RAIL_PATH);
+  await openScene(page, RAIL_PATH);
   // 自己引擎的版本要真的畫出 3D，不能悄悄落到沒有場景的退路
   if (LITE) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.["rail-rush"]?.drawn ?? false)).toBe(true);
   await tab(page, "遊戲設定");
@@ -210,7 +210,7 @@ test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：沒有�
     delete (window as { OffscreenCanvas?: unknown }).OffscreenCanvas;
     delete (HTMLCanvasElement.prototype as { transferControlToOffscreen?: unknown }).transferControlToOffscreen;
   });
-  await openSetup(page, RAIL_PATH);
+  await openScene(page, RAIL_PATH);
   await tab(page, "遊戲設定");
   await level(page, /困難/).click();
   await tab(page, "開始遊戲");

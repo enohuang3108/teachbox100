@@ -30,10 +30,10 @@ specs_for() {
     e2e/visual.spec.ts|e2e/scoreboard-live.spec.ts|e2e/scoreboard-relay-outage.spec.ts) ;;
     e2e/*.spec.ts) basename "$1" .spec.ts ;;
     *.test.ts|*.test.tsx|*.stories.tsx|*.md) ;;
-    lib/gl/*|scripts/launcher/*|public/launcher/*) echo cannon home-lite ;;
+    lib/gl/*|scripts/launcher/*|public/launcher/*) echo cannon home-lite lite-units morris ;;
     app/home-lite/*|components/home-lite/*) echo home-lite home ;;
     app/quiz/cannon/*|app/quiz/cannon-lite/*|components/cannon/*|components/cannon-lite/*|lib/cannon/*) echo cannon ;;
-    app/quiz/morris/*|components/morris/*|lib/morris/*) echo morris ;;
+    app/quiz/morris/*|components/morris/*|components/morris-lite/*|lib/morris/*) echo morris lite-units ;;
     app/quiz/quest/*|components/quest/*|lib/quest/*) echo quest ;;
     app/quiz/territory/*|components/territory/*|lib/territory/*) echo territory territory-bank territory-speech ;;
     app/rail-rush/*|components/rail-rush/*|lib/rail-rush/*) echo rail-rush ;;

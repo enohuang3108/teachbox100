@@ -2,7 +2,7 @@
 // next start 只有 HTTP/1.1，同一個網站最多 6 條連線，字型、場景檔、程式會排隊；正式站（Vercel）是 HTTP/2，搶頻寬的樣子不一樣。
 // 跟載入順序有關的實驗（preload、fetchPriority、誰先抓）一定要經過這個代理量，HTTP/1.1 量到的方向可能相反。
 //   node scripts/perf-h2.mjs 3443 3198 &
-//   BASE=https://localhost:3443 node scripts/perf-first3d.mjs 3443 /quiz/morris-lite?slow=4 hard
+//   BASE=https://localhost:3443 node scripts/perf-first3d.mjs 3443 /quiz/morris?slow=4 hard
 // 憑證是自簽的，第一次跑在 os.tmpdir() 產生；量測腳本開 Chrome 時要忽略憑證錯誤（perf-first3d 看到 https 的 BASE 會自己加）
 import http2 from "node:http2";
 import http from "node:http";

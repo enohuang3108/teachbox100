@@ -1,4 +1,4 @@
-import { isLitePath, openSetup } from "./open-setup";
+import { isLitePath, openScene } from "./open-setup";
 import { expect, test } from "@playwright/test";
 
 // TERRITORY_PATH=/quiz/territory-lite：同一套測試跑自己引擎的版本（實驗）
@@ -9,7 +9,7 @@ test("領地戰可選小場地與 5 秒倒數，兩隊準備後先看題再倒�
   test.slow(); // 5 秒倒數加上正式版資源載入，慢機器仍要等完整出題
   await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
   await page.addInitScript(() => Object.defineProperty(window, "speechSynthesis", { value: undefined }));
-  await openSetup(page, TERRITORY_PATH);
+  await openScene(page, TERRITORY_PATH);
   // 自己引擎的版本：確定畫的是 3D（不是退成平面棋盤），後面的決勝才是在測 worker 傳回來的「演完了」
   if (LITE) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.territory?.drawn ?? false)).toBe(true);
   await page.getByRole("button", { name: "遊戲設定", exact: true }).click();
@@ -63,7 +63,7 @@ test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：改用�
     delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>).transferControlToOffscreen;
     Object.defineProperty(window, "speechSynthesis", { value: undefined });
   });
-  await openSetup(page, TERRITORY_PATH);
+  await openScene(page, TERRITORY_PATH);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
   const board = page.locator("[data-territory-board]");
   await expect(board.locator("[data-territory-cells] > div").first()).toBeVisible();

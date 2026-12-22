@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { isLitePath, openSetup } from "./open-setup";
+import { isLitePath, openScene } from "./open-setup";
 
 // 扣血、強化彈、冷卻、勝負都在 lib/cannon/game.test.ts；這裡只測畫面有沒有接上
 const bank = (length: number) =>
@@ -35,7 +35,7 @@ async function seed(page: Page, questions: number) {
   );
   // CANNON_PATH=/quiz/cannon-lite：同一套測試跑自己引擎的版本（實驗）
   const path = process.env.CANNON_PATH ?? "/quiz/cannon";
-  await openSetup(page, path);
+  await openScene(page, path);
   // 自己引擎的版本：確定 worker 真的畫了，不是退回沒有場景
   if (isLitePath(path)) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.cannon?.drawn ?? false)).toBe(true);
 }

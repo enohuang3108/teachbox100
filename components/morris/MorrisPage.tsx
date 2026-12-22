@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { MorrisStage } from "@/components/morris/MorrisStage";
+import { MorrisStage, type MorrisSceneProps } from "@/components/morris/MorrisStage";
 import { SetupPanel } from "@/components/morris/SetupPanel";
 import { useMorrisGame } from "@/components/morris/useMorrisGame";
 import { usePause } from "@/components/molecules/PlayBar";
@@ -19,10 +19,10 @@ const pageInfo: PageWithKey = {
 };
 
 /**
- * 圈叉搶答的頁面。liteCanvas：3D 改用自己的引擎（components/morris-lite/，實驗中，只掛在 /quiz/morris-lite）；
- * 畫布由那一頁傳進來，自己引擎的程式才不會打包進 /quiz/morris
+ * 圈叉搶答的頁面。3D 由路由傳進來：正式頁是自己的引擎（components/morris-lite/，canvas 是伺服器 HTML 就有的畫布），
+ * 開發用的 /three/morris 是 three.js 版（MorrisScene），匯出場景檔與比對畫面用
  */
-export function MorrisPage({ liteCanvas }: { liteCanvas?: (started: boolean) => ReactNode } = {}) {
+export function MorrisPage({ Scene, canvas }: { Scene: ComponentType<MorrisSceneProps>; canvas?: (started: boolean) => ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
@@ -111,10 +111,10 @@ export function MorrisPage({ liteCanvas }: { liteCanvas?: (started: boolean) => 
         },
       }}
     >
-      {liteCanvas?.(started)}
+      {canvas?.(started)}
       {hydrated && (
         <MorrisStage
-          lite={!!liteCanvas}
+          Scene={Scene}
           game={game}
           started={started}
           names={names}
