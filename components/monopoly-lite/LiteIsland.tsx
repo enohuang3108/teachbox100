@@ -9,6 +9,12 @@ import { useInsets } from "@/lib/hooks/useInsets";
 import { WORKER_SRC } from "./generated/worker-src";
 import { monopoly, slim } from "./unit";
 
+/** 結算頁與平面棋盤沒有島：畫布在遊戲外面，要另外藏 */
+export function showStage(on: boolean) {
+  const box = document.querySelector<HTMLElement>("[data-monopoly-stage]");
+  if (box) box.style.visibility = on ? "" : "hidden";
+}
+
 /** 已經有元件接過的引擎：再換一個元件來接（重新開始、換一局）就從頭來 */
 const taken = new WeakSet<EngineState>();
 
@@ -40,13 +46,10 @@ export function LiteIsland({ landing, onArrive, onFail, ...props }: IslandProps)
   useEffect(() => {
     if (landing) state.current?.worker.postMessage({ type: "land", pos: landing.pos, color: landing.color });
   }, [state, landing]);
-  // 結算頁與平面棋盤沒有島：畫布在外面，自己藏起來
   useLayoutEffect(() => {
-    const canvas = document.getElementById(monopoly.canvasId) ?? state.current?.canvas, box = canvas?.closest<HTMLElement>("[data-monopoly-stage]");
-    if (!box) return;
-    box.style.visibility = "";
-    return () => { box.style.visibility = "hidden"; };
-  }, [state]);
+    showStage(true);
+    return () => showStage(false);
+  }, []);
 
   return <IslandFrame frame={frame} middle={middle} {...props} />;
 }

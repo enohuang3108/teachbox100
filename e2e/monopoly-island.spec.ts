@@ -54,7 +54,8 @@ test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：改用�
   await expect(page.getByRole("img", { name: /^擲出 .+ 點$/ }).getByText(/[⚀-⚅]/).first()).toBeVisible();
   // 骰子字出來後遊戲要走下去：走到新的格子，跳出題目、卡片或輪到下一位
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("monopoly-game")!).state.game.players[0].position)).toBeGreaterThan(0);
-  await expect(page.getByRole("dialog").or(page.getByText("換你了"))).not.toHaveCount(0, { timeout: 15_000 });
+  const next = page.getByRole("dialog").or(page.getByRole("button", { name: "確定", exact: true })).or(page.getByText("換你了")); // 題目、機會命運卡、下一位
+  await expect(next).not.toHaveCount(0, { timeout: 15_000 });
 });
 
 test("自己引擎的版本連擲很多次：骰子的畫布重複用，島不會因為 WebGL 太多被收走", async ({ page }) => {
@@ -78,4 +79,23 @@ test("自己引擎的版本連擲很多次：骰子的畫布重複用，島不�
   }
   expect(await page.evaluate(() => (window as { handed?: number }).handed)).toBeLessThanOrEqual(3); // 島一張、骰子最多兩張
   expect(await page.evaluate(() => (window as { __engines?: Record<string, { failed: boolean }> }).__engines?.monopoly?.failed)).toBe(false);
+});
+
+test("自己引擎的版本在結算畫面重新整理：島不會留在結果後面，離開回設定頁又看得到", async ({ page }) => {
+  test.skip(!LITE, "只有用自己引擎的網址（MONOPOLY_PATH=/monopoly-lite）才跑");
+  await page.goto(MONOPOLY_PATH, { waitUntil: "domcontentloaded" });
+  await page.getByRole("dialog").getByRole("button", { name: "開始遊戲", exact: true }).click();
+  const bar = page.locator("#game-stage > header");
+  await bar.getByRole("button", { name: "離開", exact: true }).click();
+  await page.getByRole("button", { name: "直接結算", exact: true }).click();
+  const result = page.getByText("先看手上的錢"), stage = page.locator("#monopoly-lite-canvas");
+  await expect(result).toBeVisible();
+  await expect(stage).toBeHidden();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(result).toBeVisible();
+  await expect(stage).toBeHidden();
+  await bar.getByRole("button", { name: "離開", exact: true }).click();
+  await page.getByRole("alertdialog").or(page.getByRole("dialog")).getByRole("button", { name: "離開", exact: true }).click();
+  await expect(page.getByRole("button", { name: "開始遊戲", exact: true })).toBeVisible();
+  await expect(stage).toBeVisible();
 });

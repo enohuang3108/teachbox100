@@ -170,6 +170,8 @@ let ringAt = 0;
 
 /** 頁面的元件剛接上：第一批玩家直接就位，不播動畫 */
 let fresh = true;
+/** 開在結算畫面：島先照那一局畫好但沒有元件接，等真的接上時（重新開始、離開）從頭來 */
+let over = false;
 /** 誰在哪一格、地是誰的、蓋了幾棟。walking 是正在走的棋子目前踩到哪 */
 function setPlayers(players: BoardPlayer[], walking: { playerId: string; pos: number } | null, instant = fresh) {
   fresh = false;
@@ -330,7 +332,7 @@ const stage = runStage<MonopolyFile>({
   init(m) {
     const first = m.first as FirstBoard;
     origin = m.origin as string;
-    touring = first.phase === "setup"; sunk = touring ? 0 : 1;
+    over = first.phase === "over"; touring = first.phase === "setup"; sunk = touring ? 0 : 1;
     dice.start(origin, m);
     stage.whenLoaded(() => { setPlayers(first.players, null, true); fresh = true; }, "players");
     stage.whenLoaded(() => {
@@ -346,7 +348,9 @@ const stage = runStage<MonopolyFile>({
     if (data.type === "mount") {
       fresh = true;
       if (reported) post({ type: "tiles" });
-      if (data.fresh) stage.whenLoaded(() => reset(data.touring));
+      const again = data.fresh || over;
+      over = false;
+      if (again) stage.whenLoaded(() => reset(data.touring));
       else { told = false; sent = ""; dirty = true; }
     } else if (data.type === "tour") stage.whenLoaded(() => tour(data.on), "tour");
     else if (data.type === "players") stage.whenLoaded(() => setPlayers(data.players, data.walking), "players");
