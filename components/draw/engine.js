@@ -16,6 +16,9 @@ import { blend, drawTime, flickAt, flightOf, FOV, goalOf, HALF_FOV, MAX_BALLS, o
 const V3 = THREE.Vector3, DEG = Math.PI / 180, R = WHEEL_R;
 
 // ---------- 轉盤 ----------
+/** 匯出時代替寫字的畫布：字是執行時畫的，不放進場景檔 */
+export const blank = () => new THREE.CanvasTexture(Object.assign(document.createElement("canvas"), { width: 1, height: 1 }));
+
 function buildWheel(K, g) {
   const { m, mesh, box } = K, { root, wheel, tip } = wheelStand(K, g);
   // 後面的立柱一路接到頂，把指針架在盤面前
@@ -33,6 +36,10 @@ function buildWheel(K, g) {
   let count = 1, shown = null, flick = 0;
   return {
     root, wheel, moving: [wheel, pivot],
+    exports: () => {
+      Object.assign(face, { name: "face" }).material.map = blank(); Object.assign(pegs, { name: "pegs" }).count = 1;
+      return { dyn: [{ o: wheel, role: "wheel", merge: true }, { o: pivot, role: "pointer", merge: true }] };
+    },
     paint(labels) {
       const list = labels.slice(0, MAX_BALLS); shown = list; count = Math.max(1, list.length);
       const draw = () => { if (shown !== list) return false; paintFace(ctx, list, CANVAS_FAMILY); map.needsUpdate = true; return true; };
@@ -56,7 +63,17 @@ function buildBalls(machine) {
   const { IT, IB } = machine.capsules(MAX_BALLS), { GR, CY, r, cols } = machine, tint = new THREE.Color(), balls = createBalls({ GR, CY, r, colors: cols.length });
   let version = 0;
   return Object.assign(balls, {
-    halves: [IT, IB],
+    exports: () => {
+      balls.setCount(1); balls.move(1 / 60, 0);
+      const { lidMats, lidIn, lidLip, one, lid, lidM, lidInM, lidLipM, paper } = machine;
+      lid.name = "lid"; lidM.name = "lidOut"; lidInM.name = "lidIn"; lidLipM.name = "lidLip"; paper.material.map = blank();
+      machine.root.traverse((o) => { if (o.material?.type === "ShaderMaterial" && !o.material.uniforms.uTop) o.material.name = "rim"; });
+      return {
+        dyn: [{ o: machine.crank, role: "crank", merge: true }, { o: one, role: "capsule", merge: true }, { o: paper, role: "paper" }, { o: machine.shineG, role: "shine" }, { o: IT, role: "ballTop" }, { o: IB, role: "ballBottom" }],
+        mats: Object.fromEntries([["lidOut", lidMats], ["lidIn", lidIn], ["lidLip", lidLip]].flatMap(([name, list]) => list.map((m, i) => [`${name}${i}`, m]))),
+        extra: { gacha: { GR, CY, r, PW: machine.PW, PH: machine.PH, end: machine.END.toArray(), colors: cols.map((c) => new THREE.Color(c).toArray()) } },
+      };
+    },
     /** 回傳還有沒有在動 */
     move(dt, stir) {
       const moving = balls.step(dt, stir);
@@ -185,6 +202,22 @@ export function createDrawEngine(canvas, { reducedMotion: still, onLost, onLand 
   raf = requestAnimationFrame(frame);
   const lost = (e) => { e.preventDefault(); if (!dead) onLost(); };
   canvas.addEventListener("webglcontextlost", lost);
+
+  // 開發模式：給自己的引擎匯出場景（scripts/launcher/export-unit.mjs draw）。每一台自己說要匯出什麼（各檔的 exports）
+  if (process.env.NODE_ENV !== "production") {
+    /** @type {{ dyn?: any[], skip?: any[], mats?: Record<string, any>, extra?: Record<string, any> }[] | undefined} */
+    let list;
+    const parts = () => (list ??= [wheel, balls, dice, ladder, board].map((one) => one.exports()));
+    const exportable = {
+      scene, sun, cam,
+      draw() { parts(); stall.visible = true; },
+      get dyn() { return [...parts().flatMap((p) => p.dyn ?? []), { o: stall, role: "stall", merge: true }]; },
+      get skip() { return parts().flatMap((p) => p.skip ?? []); },
+      get mats() { return Object.assign({}, ...parts().map((p) => p.mats)); },
+      extra: () => Object.assign({}, ...parts().map((p) => p.extra)),
+    };
+    Object.assign(window, { __draw: { exportable } });
+  }
 
   const ray = new THREE.Raycaster();
 

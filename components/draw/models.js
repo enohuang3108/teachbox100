@@ -27,6 +27,9 @@ const PIPS = [[], [[0, 0]], [[-1, 1], [1, -1]], [[-1, 1], [0, 0], [1, -1]], [[-1
 /** 每一面怎麼從正面（+z）轉過去 */
 const FACE_TURN = FACE_NORMALS.map((n, i) => { const z = new THREE.Vector3(...n), y = new THREE.Vector3(...FACE_UP[i]); return new THREE.Matrix4().makeBasis(y.clone().cross(z), y, z); });
 
+/** 匯出時代替骰面的字，六顆共用一張 */
+const tiny = typeof document === "undefined" ? null : new THREE.CanvasTexture(Object.assign(document.createElement("canvas"), { width: 1, height: 1 }));
+
 let throws;
 const loadThrows = () => (throws ??= fetch("/3d_model/dice-throws.json").then((r) => { if (!r.ok) throw new Error("Dice throws unavailable"); return r.json(); }).catch(() => { throws = undefined; return null; }));
 
@@ -47,8 +50,13 @@ export function diceTray(K, g, ready) {
   const tray = createTray();
   const place = () => tray.poses.forEach(({ p, q }, i) => { dice[i].die.position.set(...p); dice[i].die.quaternion.set(...q); });
   return {
-    /** 匯出給自己的引擎用 */
-    dice, moving: dice.map((d) => d.die),
+    moving: dice.map((d) => d.die),
+    exports: () => ({
+      dyn: dice.map(({ die, pips, words, text }, i) => {
+        pips.name = "pips"; words.name = "words"; text.forEach(({ plane }, k) => { plane.name = `face${k}`; plane.material.map = tiny; });
+        return { o: die, role: "die", i, merge: true };
+      }),
+    }),
     load: () => loadThrows().then((data) => tray.load(data?.sets ?? null)),
     /** roll 換了新的 id 才滾；still 是直接擺結果 */
     set(view, still) {

@@ -19,7 +19,7 @@ const BARE_PATHS = new Set([
   ...Object.values(hubs).map((h) => h.path),
   "/scoreboard/join",
   // 自己引擎的單元頁（還沒換掉正式網址的不在單元目錄裡，但一樣是單元頁）
-  ...Object.values(liteUnits).flatMap((u) => ("setup" in u ? [u.path] : [])),
+  ...Object.values(liteUnits).flatMap((u) => ("setup" in u ? [u.path, ...("also" in u ? u.also : [])] : [])),
 ]);
 
 // 回饋是實心主鈕；分享連結是次要入口，用跟首頁「玩玩大富翁」同一套淡框藥丸，不搶回饋的份量

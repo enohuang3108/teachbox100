@@ -69,6 +69,8 @@ export interface Draw {
   dirty?: boolean;
   /** 重複擺放改了也不自動重畫陰影圖，由呼叫的人用 invalidateShadow 決定（首頁一直走動的人羊，陰影隔幾格才更新） */
   lazyShadow?: boolean;
+  /** 影子兩面都投（three.js 的 DoubleSide）：只有一層的紙用，一般實心的東西只投背面 */
+  castBoth?: boolean;
   /** 半透明的畫的順序（three.js 的 renderOrder）：小的先畫，一樣的才由遠到近 */
   order?: number;
   /** 只畫索引的其中一段（three.js 的 setDrawRange）；執行時才做的形狀才能用，場景檔的三角形順序會重排 */
@@ -416,7 +418,11 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
         const p = inst ? programs.depthInst : programs.depth;
         gl.useProgram(p.program);
         gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
-        for (const d of live) if (d.cast && !!d.instances === inst && !cutout(d.mat) && inside(lightPlanes, d)) submit(d, p);
+        for (const d of live) if (d.cast && !!d.instances === inst && !cutout(d.mat) && inside(lightPlanes, d)) {
+          if (d.castBoth) gl.disable(gl.CULL_FACE);
+          submit(d, p);
+          if (d.castBoth) gl.enable(gl.CULL_FACE);
+        }
       }
       // 挖空的貼圖：影子也要照貼圖的形狀
       for (const d of live) {

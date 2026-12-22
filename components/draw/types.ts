@@ -1,5 +1,9 @@
 import type { IchibanPrize } from "@/lib/ichiban/prizes";
 import type { Ladder } from "@/lib/ladder/game";
+import type { DiceView } from "@/lib/draw/dice-tray";
+import type { Insets } from "@/lib/hooks/useInsets";
+import type { MotionValue } from "motion/react";
+import type { ComponentType, ReactNode } from "react";
 
 /** 島上的五種工具 */
 export type ToolKey = "wheel" | "gacha" | "ladder" | "ichiban" | "dice";
@@ -13,3 +17,37 @@ export type { DiceView } from "@/lib/draw/dice-tray";
 export type GachaPhase = "ready" | "rolling" | "waiting" | "opening" | "revealed";
 export type WheelView = { labels: string[]; rotation: number; spinMs: number };
 export type GachaView = { count: number; total: number; phase: GachaPhase; label: string };
+
+/** 畫場景的元件：three.js 版是 DrawScene.tsx，自己引擎的版本是 components/draw-lite/DrawLiteScene.tsx */
+export interface SceneProps {
+  view: "island" | ToolKey;
+  started: boolean;
+  wheel: WheelView;
+  gacha: GachaView;
+  dice: DiceView;
+  /** 爬格子沒在玩時擺幾個人 */
+  players: number;
+  ladder?: LadderView;
+  pull?: MotionValue<number>;
+  lever?: HTMLElement | null;
+  ichiban: IchibanView;
+  peel?: MotionValue<number>;
+  lifted: number | null;
+  onTicket?: (index: number) => void;
+  onLand?: (player: number) => void;
+  insets: Insets;
+  /** 名牌元素，跟著機器在畫面上的位置走 */
+  tags?: Partial<Record<ToolKey, HTMLElement | null>>;
+  /** null 是點在機器以外的地方 */
+  onTap?: (key: ToolKey | null) => void;
+  /** 沒有 WebGL，或顯示卡中途收走 */
+  onFail: () => void;
+}
+/** 六頁的主體兩版共用，差在這裡；不給就是 three.js 版 */
+export interface DrawVersion {
+  Scene?: ComponentType<SceneProps>;
+  /** hydrate 之前先放的（自己引擎的畫布，伺服器 HTML 就有） */
+  before?: ReactNode;
+  /** 頁面上的連結換成這一版的網址 */
+  linkOf?: (path: string) => string;
+}

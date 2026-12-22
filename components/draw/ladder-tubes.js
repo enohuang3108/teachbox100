@@ -227,6 +227,8 @@ export function ladderTubes(K, g, ready) {
 
   return {
     moving: [root],
+    /** 匯出給自己的引擎：每局重蓋的部分在 worker 裡做，不匯出 */
+    exports: () => ({ skip: [root] }),
     /** 手拉了幾成；變成 0 就是放開 */
     pull(k, now) { if (!k && hand) shot = { at: now, power: hand, spare: true }; hand = k; },
     /** 遊戲中：started 要發射的、done 已經揭曉的。回傳還有沒有在動、這次誰到底 */

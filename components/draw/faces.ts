@@ -11,8 +11,8 @@ const SLICES = ["#f2b632", "#e2583a", "#fff3dc", "#4a86c9"];
 /** 四色輪流；最後一格會跟第一格撞色時改用米色 */
 const sliceColor = (i: number, n: number) => (i === n - 1 && n % 4 === 1 && n > 1 ? SLICES[2] : SLICES[i % 4]);
 
-export function paintFace(c: Ctx, labels: string[], family: string) {
-  const half = FACE / 2, n = labels.length, slice = (Math.PI * 2) / Math.max(1, n);
+export function paintFace(c: Ctx, labels: string[], family: string, size = FACE) {
+  const half = size / 2, n = labels.length, slice = (Math.PI * 2) / Math.max(1, n);
   c.setTransform(1, 0, 0, 1, half, half);
   for (let i = 0; i < Math.max(1, n); i++) {
     c.fillStyle = sliceColor(i, n);
@@ -22,8 +22,8 @@ export function paintFace(c: Ctx, labels: string[], family: string) {
   const room = half * 0.64, base = Math.min(half * 0.17, slice * half * 0.5);
   c.textBaseline = "middle";
   labels.forEach((label, i) => {
-    const size = Math.max(base * 0.62, Math.min(base, room / Math.max(1, [...label].length)));
-    c.font = `900 ${size}px ${family}`;
+    const px = Math.max(base * 0.62, Math.min(base, room / Math.max(1, [...label].length)));
+    c.font = `900 ${px}px ${family}`;
     let text = label;
     for (let chars = [...label]; chars.length > 1 && c.measureText(text).width > room; ) { chars = chars.slice(0, -1); text = chars.join("") + "…"; }
     const mid = (i + 0.5) * slice, left = mid > Math.PI;
@@ -46,6 +46,9 @@ export function paintWords(c: Ctx, w: number, h: number, text: string, color: st
   c.clearRect(0, 0, width, height); c.fillStyle = color; c.font = `900 ${size}px ${family}`; c.textAlign = "center"; c.textBaseline = "middle";
   rows.forEach((row, i) => c.fillText(row, width / 2, height / 2 + (i - (rows.length - 1) / 2) * size * 1.1));
 }
+
+/** 一番賞攤子上的字與顏色：布簾、旗子的兩個字；平面大小是 6.6×1.8、1.35×1.6 */
+export const STALL_SIGNS: [string, string][] = [["一番賞", "#fff3dc"], ["抽", "#e2583a"], ["籤", "#e2583a"]];
 
 /** 扭蛋裡的紙籤：字多就折成兩三行，挑字最大的排法 */
 export const PAPER: [number, number] = [1024, 640];

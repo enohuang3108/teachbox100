@@ -38,6 +38,7 @@ export const PageTemplate = ({
   actions,
   landing,
   setup,
+  linkOf = (path) => path,
 }: {
   page: PageWithKey;
   children: React.ReactNode;
@@ -51,6 +52,8 @@ export const PageTemplate = ({
   };
   /** 設定頁就是遊戲本身：場景鋪滿螢幕，左邊標題、右邊設定卡，按開始後卡片退場。說明與 FAQ 收進頂列的「?」 */
   setup?: SetupStageProps;
+  /** 頂列的連結換成別的網址：自己引擎的實驗版要連到實驗版的姊妹頁 */
+  linkOf?: (path: string) => string;
 }) => {
   const [enteredState, setEntered] = useState(!landing);
   const entered = landing?.entered ?? enteredState;
@@ -58,8 +61,8 @@ export const PageTemplate = ({
   const learningResourceSchema = getLearningResourceSchema(key);
   const breadcrumbSchema = getBreadcrumbSchema(key);
   const faqSchema = getFaqSchema(key);
-  const trail = getBreadcrumbTrail(key);
-  const siblings = siblingsOf(key);
+  const trail = getBreadcrumbTrail(key).map((crumb) => ({ ...crumb, path: linkOf(crumb.path) }));
+  const siblings = siblingsOf(key).map((one) => ({ ...one, path: linkOf(one.path) }));
   const showTools = Boolean(actions && (setup ? setup.started : entered));
 
   const help = <UnitHelp pageKey={key} page={page} className={PLAY_BTN} />;
