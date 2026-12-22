@@ -1,4 +1,5 @@
 // 首頁的自己引擎（主執行緒這一側）。會打進 <head> 的啟動程式，保持很小
+import { screenSize } from "@/lib/gl/early";
 import { defineLiteUnit } from "@/lib/gl/lite-unit";
 import { HOME_FIELD, HOME_REST, HOME_REST_SIZE, HOME_SCENE, HOME_SCENE_SIZE } from "./generated/scene";
 
@@ -11,7 +12,7 @@ export const home = defineLiteUnit({
   name: "home",
   scene: { url: HOME_SCENE, size: HOME_SCENE_SIZE },
   // 排版用的高是 100svh、畫布是 100lvh（scene.js 的 H 與 CH）：還沒排版就先用視窗大小，排好版後 stage.ts 會重送
-  view: () => ({ width: innerWidth, height: innerHeight, canvasHeight: innerHeight, dpr: devicePixelRatio || 1 }),
+  view: () => { const { width, height } = screenSize(); return { width, height, canvasHeight: height, dpr: devicePixelRatio || 1 }; },
   fixedQuality: true,
   init: () => ({ rest: { url: new URL(HOME_REST, location.href).href, size: HOME_REST_SIZE }, field: new URL(HOME_FIELD, location.href).href }),
   onFail: showStill,

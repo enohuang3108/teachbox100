@@ -1,4 +1,5 @@
 // 大富翁的自己引擎（主執行緒這一側）。會打進 <head> 的啟動程式，保持很小：不要引入 store
+import { screenSize } from "@/lib/gl/early";
 import { defineLiteUnit, setupPageView } from "@/lib/gl/lite-unit";
 import { defaultCharacterId } from "@/lib/monopoly/characters";
 import { PLAYER_COLORS } from "@/lib/monopoly/types";
@@ -25,7 +26,7 @@ const fresh = (i: number, color: string, character: string): BoardPlayer => ({ i
 
 /** 鏡頭框跟 IslandFrame 的 frame 一樣；舞台就是 svh，沒有最小高度 */
 function view() {
-  const v = { ...setupPageView(), height: innerHeight };
+  const v = { ...setupPageView(), height: screenSize().height };
   if (firstBoard().phase === "setup") return v;
   return { ...v, insets: v.width < 768 ? { top: 104, right: 4, bottom: 4, left: 4 } : { top: v.height >= v.width ? 48 : 32, right: 64, bottom: 8, left: 64 } };
 }

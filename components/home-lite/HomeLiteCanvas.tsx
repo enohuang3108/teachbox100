@@ -3,8 +3,7 @@
 import { engineOf, stopEngine } from "@/lib/gl/shell";
 import { LiteCanvas } from "@/lib/gl/LiteCanvas";
 import { useEffect, useRef } from "react";
-import { BOOT_URL } from "./generated/boot";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { connectStage } from "./stage";
 import { home } from "./unit";
 
@@ -21,5 +20,5 @@ export function HomeLiteCanvas() {
       setTimeout(() => stopEngine(home.key, state));
     };
   }, []);
-  return <LiteCanvas unit={home} bootUrl={BOOT_URL} workerSrc={WORKER_SRC} wrapperRef={mount} className="home-canvas" data-home="canvas" canvasClassName="" warmClassName="contents" />;
+  return <LiteCanvas unit={home} bootSrc={BOOT_SRC} workerSrc={WORKER_SRC} wrapperRef={mount} className="home-canvas" data-home="canvas" canvasClassName="" warmClassName="contents" />;
 }

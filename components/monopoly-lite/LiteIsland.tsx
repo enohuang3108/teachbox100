@@ -6,7 +6,7 @@ import type { EngineState } from "@/lib/gl/shell";
 import { unitFontFaces } from "@/lib/gl/unit-font-faces";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import { useInsets } from "@/lib/hooks/useInsets";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { monopoly, slim } from "./unit";
 
 /** 結算頁與平面棋盤沒有島：畫布在遊戲外面，要另外藏 */

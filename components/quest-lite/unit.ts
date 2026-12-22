@@ -1,5 +1,6 @@
 // 勇者大冒險的自己引擎（主執行緒這一側）。會打進 <head> 的啟動程式，保持很小
 import type { QuestView } from "@/components/quest/QuestStage";
+import { screenSize } from "@/lib/gl/early";
 import { defineLiteUnit, setupPageView } from "@/lib/gl/lite-unit";
 import { SCENE, SCENE_SIZE } from "./generated/scene";
 
@@ -32,7 +33,7 @@ function view() {
   if (view === "tour") return v;
   return v.width >= 768
     ? { ...v, insets: { top: 24, right: 64, bottom: view === "game" ? 200 : 0, left: 64 } }
-    : { ...v, height: Math.min(544, innerHeight * 0.62), insets: { top: 80, right: 0, bottom: 0, left: 0 } };
+    : { ...v, height: Math.min(544, screenSize().height * 0.62), insets: { top: 80, right: 0, bottom: 0, left: 0 } };
 }
 
 export const quest = defineLiteUnit({ name: "quest", scene: { url: SCENE, size: SCENE_SIZE }, view, init: () => ({ first: firstView() }) });

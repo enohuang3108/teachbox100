@@ -1,3 +1,3 @@
 // scripts/launcher/build-worker.mjs 產生，不要手改。來源：components/morris-lite/worker.ts、lib/gl/first-frame.ts、lib/gl/math.ts、lib/gl/node.ts、lib/gl/orbit.ts、lib/gl/renderer.ts、lib/gl/scene-file.ts、lib/gl/shaders.ts、lib/gl/stage.ts、lib/gl/tween.ts、lib/gl/viewport.ts、lib/gl/worker-shell.ts、lib/three-quality.ts、node_modules/.pnpm/three@0.183.2/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js
-export const BOOT_URL = "/launcher/morris-boot.f070c00bf0.js";
-export const WORKER_URL = "/launcher/morris-worker.7f76ebe4f7.js";
+/** 滑到連結預熱時用的引擎網址 */
+export const WORKER_URL = "/launcher/morris-worker.84d4be5ed0.js";

@@ -5,8 +5,7 @@ import type { SceneProps } from "@/components/quest/QuestStage";
 import { LiteCanvas } from "@/lib/gl/LiteCanvas";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import { cn } from "@/lib/utils";
-import { BOOT_URL } from "./generated/boot";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { quest, viewOf } from "./unit";
 
 /**
@@ -41,7 +40,7 @@ export function QuestLiteCanvas({ started = false }: { started?: boolean }) {
   return (
     <LiteCanvas
       unit={quest}
-      bootUrl={BOOT_URL}
+      bootSrc={BOOT_SRC}
       workerSrc={WORKER_SRC}
       canvasClassName="size-full bg-paper-warm"
       className={cn("pointer-events-none absolute inset-x-0 top-0 h-svh min-h-[32rem] max-md:h-[min(34rem,62svh)] max-md:min-h-0", !started && "max-md:hidden")}

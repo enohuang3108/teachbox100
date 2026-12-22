@@ -10,7 +10,7 @@
   components/templates/generated/unit-font.ts      首屏字型的網址
 
 完整字型（@fontsource-variable/chiron-goround-tc）一頁要抓 13–17 片、2–3.5 MB，在學校電子白板的網路上
-跟遊戲的程式搶頻寬，字還會先用系統字再跳成圓體。這兩個檔跟完整字型同一個名字、宣告在後面：
+跟遊戲的程式搶頻寬，字還會先用系統字再跳成圓體。這兩個檔另外取名 TeachBox Text，排在完整字型前面：
 範圍內的字用小檔，老師自訂題目裡的其他字照舊用完整字型。
 
 改了單元頁的介面文字、說明（lib/seo-content.ts）或內建題庫就重跑：
@@ -70,10 +70,10 @@ def main():
         "/** 兩個小字型收了哪些字（英數標點以外）；3D 畫布只替這以外的字載完整字型（lib/canvas-font.ts） */\n"
         f'export const UNIT_CHARS = "{covered}";\n'
     )
-    name = "Chiron GoRound TC Variable"
+    name = "TeachBox Text"
     (OUT / "unit-text.css").write_text(
         "/* scripts/unit-fonts.py 產生，不要手改。\n"
-        "   跟完整字型同一個名字、宣告在後面：範圍內的字用這兩個小檔，其他字照舊用完整字型 */\n"
+        "   DOM 的字先用這兩個小檔（TeachBox Text），沒有的字才落到完整字型（styles/globals.css 的 --font-sans） */\n"
         + home.face(name, "./unit-text.woff2", rest)
         + face_block(name, url, first)
         + "/* 給 3D 畫布用：document.fonts.load 會把同名字型裡範圍有重疊的檔全部抓下來（包括完整字型的大切片），所以要另外取名 */\n"

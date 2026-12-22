@@ -5,8 +5,7 @@ import { cn } from "@/lib/utils";
 import { LiteCanvas } from "@/lib/gl/LiteCanvas";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import type { MorrisSceneProps } from "@/components/morris/MorrisStage";
-import { BOOT_URL } from "./generated/boot";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { morris } from "./unit";
 
 /**
@@ -45,7 +44,7 @@ export function MorrisLiteCanvas({ started = false }: { started?: boolean }) {
   return (
     <LiteCanvas
       unit={morris}
-      bootUrl={BOOT_URL}
+      bootSrc={BOOT_SRC}
       workerSrc={WORKER_SRC}
       className={cn("pointer-events-none absolute inset-x-0 top-0 h-svh min-h-[32rem] max-md:h-[27rem] max-md:min-h-0", !started && "max-md:hidden")}
     />

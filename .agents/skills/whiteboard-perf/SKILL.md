@@ -46,7 +46,7 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
 
 three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1.4 秒。自己的引擎把這段換成：
 
-`<head>` 的啟動程式（約 4 KB）不等 CSS 與 React → 把場景檔與引擎程式抓進快取，同時開一個幾行字的小 worker（`first-frame.ts`）先清一格送出 → 引擎程式到了接手、自己讀場景檔 → OffscreenCanvas 上照畫面大小順序收一份畫一份。
+引擎程式與啟動程式（約 4 KB）都寫在 HTML 裡、排在畫布後面（`InlineBoot.tsx`），不等 CSS 與 React → 啟動程式抓場景檔進快取，同時開一個幾行字的小 worker（`first-frame.ts`）先清一格送出 → 清完才換引擎程式接手、自己讀場景檔 → OffscreenCanvas 上照畫面大小順序收一份畫一份。
 
 - `lib/gl/`：共用的 renderer（toon／flat／instanced、Lambert、rim、陰影、相機與光源的視錐剔除）、Node 場景樹（API 照 three.js）、`shell.ts`（主執行緒：啟動、預熱、收掉）、`worker-shell.ts`（worker 骨架：出錯回報、`?slow=N`、第一格時間）。單元只寫自己的場景與動畫。
 - 單元的網址只登記在 `lib/gl/lite-units.json`：打包、匯出、預熱、頁面外框、e2e 都讀它，`lib/gl/lite-units.test.ts` 檢查登記與檔案齊全。
@@ -58,7 +58,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 通用的部分都寫好了，單元只寫自己的動畫：
 
 - worker：`lib/gl/stage.ts`（收場景檔、每格順序、到齊前排隊、畫質）、`tween.ts`（補間）、`orbit.ts`（繞焦點的鏡頭、扣掉被 UI 蓋住的邊）、`math.ts` 的 `screenRect`（3D 物件投影成按鈕的框）。
-- 頁面：`lib/gl/lite-unit.ts` 的 `defineLiteUnit`、`LiteCanvas.tsx`（畫布與啟動程式）、`use-lite-engine.ts`（接上 worker、resize、離開收掉）。
+- 頁面：`lib/gl/lite-unit.ts` 的 `defineLiteUnit`、`LiteCanvas.tsx`（畫布；props 的 `bootSrc`、`workerSrc` 來自 `generated/worker-src.ts`）、`use-lite-engine.ts`（接上 worker、resize、離開收掉）。
 - 城堡戰與首頁早於這套，只共用頁面側與 `viewport.ts`；它們的鏡頭與場景格式不同，不要硬併。
 
 `components/morris-lite/` 是最小的完整範例。好幾頁共用一個 worker、一張畫布的照 `components/draw-lite/`（每台機器一個檔、`lite-units.json` 的 `also`）；每局重蓋形狀、玻璃、變形、拿在鏡頭前的東西也看它。形狀全部用程式做、沒有匯出場景檔的單元照 `components/rail-rush-lite/`（`lib/gl/shapes.ts`，`lite-units.json` 標 `"scene": false`）；兩版的位置、顏色、shader 要一樣又不想匯出時，照 `components/coin-intro/{layout,look,plate}.ts`：抽成不引入 three.js 的檔案給兩版一起用；幾百個按鈕跟著 3D 位置走的照 `components/ultimate-password-lite/`；3D 上要寫字、貼圖片的照 `components/monopoly-lite/`（`lib/gl/canvas-text.ts` 在 worker 載字型與圖片、`renderer.setTexture`）；有角色、特效、長運鏡的照 `components/quest-lite/`（`lib/gl/curve.ts` 對照過 three.js 的 CatmullRomCurve3）。
@@ -89,7 +89,11 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 站內換頁時預熱就先做一個沒放進頁面的畫布交給 worker，畫好再放進來。
 - 站內換頁開 worker 會被主執行緒拖約 0.3 秒：滑上連結（pointerover／focusin／touchstart）就預熱（`lib/gl/lite-units.ts` 的 `warmAll`）。
 - 伺服器不壓 `application/octet-stream`：場景檔自己 gzip，worker 用 `DecompressionStream` 解。
-- HTML 裡的 inline script 會被 CSS 擋；用 `<script async src fetchPriority="high">`，React 19 會搬進 `<head>`。
+- HTML 裡一般的 inline script 會被前面還沒到的 CSS 擋；`<script type="module" async>` 不會。
+- 小 worker 一定要「收到畫布、清完一格」才交接給引擎：引擎程式在 HTML 裡一瞬間就到，先交接的話領地戰、全線通車從 0.36 秒退到 0.7 秒。看 `first-frame.ts` 的 `seen`、`busy`。
+- 3D 出現時間分成兩堆（0.3 與 0.7 秒）就是第一格沒趕上 React 的長任務。中位數會騙人：每一次的數字都要看，再把 worker 的時間點、長任務、錄影的每一格排在一起。
+- 載入中讀 `innerWidth`、`innerHeight` 會逼瀏覽器先排版（白板 45 毫秒），`unit.ts` 算版面用 `lib/gl/early.ts` 的 `screenSize()`。
+- 擋第一次上畫面的 CSS 與 preload 字型越小越好：完整字型的 118 段 `@font-face`（38 KB）等頁面穩定才載（`lib/full-font.ts`，用 `FontFace` 加：中途多一份樣式檔會把載好的字型全部重設，字會閃、注音重抓），首頁 preload 的字型只放捲動前看得到的字（`hero.woff2`）。
 - 會裝進每一頁的元件不能 import worker 原始碼字串（`generated/worker-src.ts`），只在 lite 頁面那層傳進去。
 - 上傳新形狀前 `bindVertexArray(null)`，不然索引緩衝會綁到上一個物件。
 - `ImageBitmap` 的上下翻轉不吃 `UNPACK_FLIP_Y`，建 bitmap 時用 `imageOrientation: "flipY"`。

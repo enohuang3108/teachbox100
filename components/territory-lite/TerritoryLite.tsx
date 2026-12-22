@@ -6,8 +6,7 @@ import { useImpactFlash } from "@/components/territory/useImpactFlash";
 import { LiteCanvas } from "@/lib/gl/LiteCanvas";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import { cn } from "@/lib/utils";
-import { BOOT_URL } from "./generated/boot";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { rememberCells, territory } from "./unit";
 
 /**
@@ -55,7 +54,7 @@ export function TerritoryLiteCanvas({ started = false }: { started?: boolean }) 
   return (
     <LiteCanvas
       unit={territory}
-      bootUrl={BOOT_URL}
+      bootSrc={BOOT_SRC}
       workerSrc={WORKER_SRC}
       data-territory-canvas=""
       className={cn("pointer-events-none absolute inset-x-0 top-0 h-svh md:min-h-[32rem]", !started && "max-md:hidden")}

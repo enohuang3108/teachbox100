@@ -7,8 +7,7 @@ import { LiteCanvas } from "@/lib/gl/LiteCanvas";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import type { Game } from "@/lib/rail-rush/game";
 import { cn } from "@/lib/utils";
-import { BOOT_URL } from "./generated/boot";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { firstMap, forgetMap, railRush } from "./unit";
 
 /**
@@ -51,7 +50,7 @@ export function RailLiteCanvas({ started = false }: { started?: boolean }) {
   return (
     <LiteCanvas
       unit={railRush}
-      bootUrl={BOOT_URL}
+      bootSrc={BOOT_SRC}
       workerSrc={WORKER_SRC}
       className={cn("pointer-events-none absolute inset-x-0 top-0 h-svh [#game-stage:fullscreen_&]:h-dvh", !started && "max-md:hidden")}
     />
