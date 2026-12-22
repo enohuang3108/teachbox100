@@ -29,6 +29,7 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
    - `scripts/perf-scroll.mjs`：首頁一路捲到目錄。
 5. 白板條件是主執行緒 CPU 4 倍、20 Mbps。Chrome 不能對 worker 節流，worker 引擎的網址要帶 `?slow=4`。CPU 節流模擬不了 GPU，最後要看真機。
 6. 3D 畫好不等於上畫面：先看 FP／FCP，再怪引擎。
+7. 比載入順序（preload、fetchPriority、誰先抓）要經過 HTTP/2：`node scripts/perf-h2.mjs 3443 3198`，量測腳本加 `BASE=https://localhost:3443`。`next start` 只有 HTTP/1.1、同站 6 條連線，量到的方向可能跟正式站相反（拿掉字型 preload 在 HTTP/1.1 變慢、在 HTTP/2 快 0.3 秒）。
 
 ## three.js 單元頁的規則
 
@@ -74,7 +75,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - `ImageBitmap` 的上下翻轉不吃 `UNPACK_FLIP_Y`，建 bitmap 時用 `imageOrientation: "flipY"`。
 - 匯出要帶齊材質功能：頂點色、格紋草地、貼圖、renderOrder 漏了，只有截圖比對看得出來。
 - 每格都在動的光源會讓陰影每格重畫，陰影 pass 的繪製次數跟主 pass 差不多；不動的東西用 `lazyShadow`。
-- worker 早就畫好也可能看不到：直接開網址先看 FP。單元頁的首屏字型（`first.woff2`，`font-display: block`）還在載時，第一格會等到 React 框架程式的長任務跑完（實驗與數字在 `docs/seo/history.md`，機制未確認）。
+- `font-display: block` 的字型不要 preload：Chrome 會等 preload 的字型載完才畫第一格，worker 早就畫好也看不到（單元頁首屏字型拿掉 preload，3D 出現 0.73 → 0.39 秒，數字在 `docs/seo/history.md`）。要早點抓字型，別用 preload。
 - 匯出時 three.js 版場景裡剛好擺著的東西（設定頁的示範棋）會被當成不會動的烘進去：列進 `skip`。
 - worker 收盤面訊息要照順序：場景檔最後一份到的當下就補做排隊中的訊息，不要等 init 的 await 回來（中間會先收到新的）。
 - 記憶體省得不多（城堡戰整組行程 465 → 450 MB），主要賺在載入時間與主執行緒；不要拿記憶體當搬引擎的理由。

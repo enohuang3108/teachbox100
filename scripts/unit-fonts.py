@@ -4,7 +4,7 @@
 # ///
 """產生單元頁（首頁以外）用的小字型：
 
-  public/fonts/unit/first.woff2           每個單元一打開就看得到的字（scripts/fonts/first-view.txt），PageTemplate 先 preload
+  public/fonts/unit/first.woff2           每個單元一打開就看得到的字（scripts/fonts/first-view.txt），font-display: block、不 preload
   components/templates/generated/unit-text.woff2   其餘介面、說明與內建題庫的字
   components/templates/generated/unit-text.css     兩個檔的 @font-face
   components/templates/generated/unit-font.ts      首屏字型的網址
@@ -48,7 +48,7 @@ def source_text():
 
 
 def face_block(family, url, codes):
-    """首屏那檔用 block：preload 的檔通常比文字先到，就算晚一點也是空一下再出現圓體，不會先畫系統字再跳"""
+    """首屏那檔用 block：字型到之前文字空著，到了直接出現圓體，不會先畫系統字再跳（不 preload，見 UnitFont.tsx）"""
     return home.face(family, url, codes).replace("font-display: swap", "font-display: block")
 
 

@@ -24,7 +24,7 @@ test("單元頁的字都在單元專用的小字型裡，不會去抓完整字�
     await page.waitForTimeout(1500);
   }
   expect(slices).toEqual([]);
-  // 首屏的字是 preload 的：第一個畫面就是圓體，不會先用系統字再跳
+  // 首屏的字在首屏字型裡（font-display: block，不 preload：見 components/templates/UnitFont.tsx）
   expect(first).toBeGreaterThan(0);
   await context.close();
 });

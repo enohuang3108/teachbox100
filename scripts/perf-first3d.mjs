@@ -1,13 +1,16 @@
 // 「3D 第一次出現在畫面上」的時間：錄螢幕，左側舞台區夠多取樣點變成草地綠就算（首頁看右下角跟底色的差，見 homeVisible）。
 // 兩種進頁：hard（直接開網址）、nav（先開 /timer，滑鼠移到連結上 150ms 後用 Next 的 router 站內換頁，從按下算起）。
 // 白板條件：主執行緒 CPU 4 倍、20 Mbps。Chrome 不能對 worker 做 CPU 節流；worker 引擎要自己在網址上帶 ?slow=4 放慢。
-//   CPU=1 看本機原速（預設 4）。RUNS=5 node scripts/perf-first3d.mjs <port> </quiz/cannon,/quiz/cannon-lite?slow=4> [hard,nav]
+//   CPU=1 看本機原速（預設 4）。BASE=https://localhost:3443 經過 scripts/perf-h2.mjs 用 HTTP/2 量（跟正式站一樣；比載入順序一定要用）。
+//   RUNS=5 node scripts/perf-first3d.mjs <port> </quiz/cannon,/quiz/cannon-lite?slow=4> [hard,nav]
 import { chromium } from "@playwright/test";
 import { createRequire } from "node:module";
 
 const { PNG } = createRequire(import.meta.url)("../node_modules/.pnpm/pngjs@5.0.0/node_modules/pngjs");
 const [port = "3198", paths = "/quiz/cannon", entries = "hard,nav"] = process.argv.slice(2);
 const RUNS = Number(process.env.RUNS ?? 3);
+const BASE = process.env.BASE ?? `http://localhost:${port}`;
+const https = BASE.startsWith("https:");
 
 // 草地：綠比紅、藍都高。頁面底（紙色）、筆刷（品牌藍）都不是
 const grass = ([r, g, b]) => g > r + 40 && g > b + 10;
@@ -36,7 +39,7 @@ function homeVisible(png) {
 const isHome = (path) => /^\/(home-lite)?(\?|$)/.test(path);
 
 async function measure(browser, path, entry) {
-  const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, serviceWorkers: "block" });
+  const context = await browser.newContext({ ignoreHTTPSErrors: https, viewport: { width: 1920, height: 1080 }, serviceWorkers: "block" });
   const page = await context.newPage();
   // 首頁的靜態圖不算：擋掉，量的是 3D 自己出來的時間
   if (isHome(path)) await context.route(/\/images\/home\//, (route) => route.abort());
@@ -46,7 +49,7 @@ async function measure(browser, path, entry) {
     await cdp.send("Network.enable");
     await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 20, downloadThroughput: 20e6 / 8, uploadThroughput: 5e6 / 8 });
   };
-  const base = `http://localhost:${port}`;
+  const base = BASE;
   if (entry === "nav") {
     await page.goto(`${base}/timer`, { waitUntil: "load" });
     await page.waitForTimeout(3000);
@@ -86,7 +89,7 @@ async function measure(browser, path, entry) {
   return first;
 }
 
-const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu"] });
+const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", ...(https ? ["--ignore-certificate-errors"] : [])] });
 const out = {};
 for (let run = 0; run < RUNS; run++)
   for (const path of paths.split(","))

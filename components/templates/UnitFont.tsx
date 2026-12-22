@@ -1,11 +1,11 @@
-import { UNIT_FIRST_FONT } from "./generated/unit-font";
 import "./generated/unit-text.css";
 
 /**
- * 單元頁的小字型（scripts/unit-fonts.py）：首屏的字先 preload，第一個畫面就是圓體、不會先用系統字再跳。
+ * 單元頁的小字型（scripts/unit-fonts.py）：首屏的字用 font-display: block，字型到之前文字先不顯示，不會先用系統字再跳。
  * 只放在單元頁與分類頁；首頁有自己的一套（components/home/generated/home-text.css）。
- * 用 <link> 不用 react-dom 的 preload()：單元頁是 client component，preload() 在那裡 SSR 不會輸出；React 會把 <link> 搬進 head
+ * 不 preload：Chrome 會等 preload 的字型載完才畫第一格，白板條件下第一次上畫面從約 0.3 秒拖到 0.6 秒；
+ * 不 preload 字型只晚約 30ms 到（docs/seo/history.md）。元件留著，是為了讓頁面只在這裡引入字型的 CSS
  */
 export function UnitFont() {
-  return <link rel="preload" href={UNIT_FIRST_FONT} as="font" type="font/woff2" crossOrigin="anonymous" />;
+  return null;
 }
