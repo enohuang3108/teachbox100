@@ -30,7 +30,7 @@ mat4 modelOf() {
 `;
 
 /** 陰影取樣（three.js r183 的 PCF：5 點 Vogel disk＋IGN 旋轉），toon 與 Lambert 共用 */
-const SHADOW = /* glsl */ `
+export const SHADOW = /* glsl */ `
 uniform sampler2DShadow uShadowMap; uniform vec2 uShadowMapSize; uniform float uShadowBias, uShadowRadius, uReceive;
 uniform mat4 uShadowMatrix; uniform float uNormalBias;
 const float PI2 = 6.283185307179586;
@@ -207,7 +207,11 @@ void main() {
     fragColor = vec4(sRGB(uColor * vTint), uOpacity);
   #elif defined(MAP)
     vec4 t = texture(uMap, vUv);
+    #ifdef SLOT
+      fragColor = vec4(sRGB(t.rgb * uColor), t.a * uOpacity); // SRGB8_ALPHA8 的貼圖：取出來就是線性的
+    #else
     fragColor = vec4(t.rgb * sRGB(uColor), t.a * uOpacity);
+    #endif
   #else
     fragColor = vec4(sRGB(uColor), uOpacity);
   #endif
@@ -290,7 +294,11 @@ void main() {
   vec4 base = vec4(uColor * vTint, uOpacity);
   #ifdef MAP
     vec4 t = texture(uMap, vUv);
+    #ifdef SLOT
+      base *= t; // SRGB8_ALPHA8 的貼圖：取出來就是線性的
+    #else
     base *= vec4(linear(t.rgb), t.a);
+    #endif
   #endif
   #ifdef CHECKER
     vec2 cell = floor((vW.xz - uCell.yz) / uCell.x);

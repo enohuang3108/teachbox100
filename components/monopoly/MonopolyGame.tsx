@@ -2,16 +2,16 @@
 
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { PlayerAvatar } from "@/components/monopoly/Avatar";
 import { BgmController } from "@/components/monopoly/BgmController";
 import { Board, HouseMarker, HotelMarker } from "@/components/monopoly/Board";
 import { BoardCamera } from "@/components/monopoly/BoardCamera";
-import { BoardIsland } from "@/components/monopoly/BoardIsland";
 import { CardDialog } from "@/components/monopoly/CardDialog";
 import { CardDiceDialog } from "@/components/monopoly/CardDiceDialog";
-import { Dice } from "@/components/monopoly/Dice";
+import { Dice, type DiceView } from "@/components/monopoly/Dice";
+import type { IslandProps } from "@/components/monopoly/IslandFrame";
 import { Settlement } from "@/components/monopoly/Settlement";
 import { MoneyCutscene } from "@/components/monopoly/MoneyCutscene";
 import { MoneyDisplay } from "@/components/monopoly/MoneyDisplay";
@@ -28,8 +28,10 @@ const STEP_MS = 240; // 每走一格的間隔
 const CUTSCENE_MS = 2500; // 金流／監獄／通過起點等過場顯示時間
 const BANNER_MS = 2000; // 「換你了」橫幅顯示時間
 
-/** 只在瀏覽器端掛上。preview 是還沒開局時照設定擺好的棋盤，按開始就是這一盤 */
-export default function MonopolyGame({ preview, onSettings }: { preview: GameState; onSettings: () => void }) {
+export interface GameProps { preview: GameState; onSettings: () => void }
+
+/** 只在瀏覽器端掛上。preview 是還沒開局時照設定擺好的棋盤，按開始就是這一盤。Island、DiceScene 是畫 3D 的部分：three.js 版在 ThreeGame.tsx，自己的引擎在 components/monopoly-lite/ */
+export default function MonopolyGame({ preview, onSettings, Island, DiceScene }: GameProps & { Island: ComponentType<IslandProps>; DiceScene: DiceView }) {
   const [rolling, setRolling] = useState(false);
   const rollComplete = useRef<(() => void) | null>(null);
   const [rollSeq, setRollSeq] = useState(0);
@@ -328,6 +330,7 @@ export default function MonopolyGame({ preview, onSettings }: { preview: GameSta
         })}
       </div>
       <Dice
+        DiceScene={DiceScene}
         lastRoll={game.lastRoll}
         diceCount={game.settings.diceCount}
         rolling={rolling}
@@ -374,7 +377,7 @@ export default function MonopolyGame({ preview, onSettings }: { preview: GameSta
           />
         </BoardCamera>
       ) : (
-        <BoardIsland
+        <Island
           touring={!playing}
           players={game.players}
           currentIndex={game.currentPlayerIndex}
@@ -431,6 +434,7 @@ export default function MonopolyGame({ preview, onSettings }: { preview: GameSta
       )}
       {!busy && pa?.kind === "cardDice" && (
         <CardDiceDialog
+          DiceScene={DiceScene}
           pending={pa}
           player={game.players[game.currentPlayerIndex]}
           onRoll={rollCardDice}

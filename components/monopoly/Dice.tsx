@@ -1,15 +1,17 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
 
-const DiceScene = dynamic(() => import("./DiceScene"), { ssr: false });
+/** 翻滾的骰子：three.js 版 DiceScene.tsx，自己的引擎 components/monopoly-lite/LiteDice.tsx */
+export type DiceView = ComponentType<{ values: number[]; onComplete?: () => void; still?: boolean }>;
 
-export function Die({ value, onComplete }: { value: number; onComplete?: () => void }) {
+export function Die({ DiceScene, value, onComplete }: { DiceScene: DiceView; value: number; onComplete?: () => void }) {
   return <div className="w-72 max-w-full"><DiceScene values={[value]} onComplete={onComplete} /></div>;
 }
 
-export function Dice({ lastRoll, diceCount, rolling, rollSeq, disabled, onRoll, onComplete }: {
+export function Dice({ DiceScene, lastRoll, diceCount, rolling, rollSeq, disabled, onRoll, onComplete }: {
+  DiceScene: DiceView;
   lastRoll: number[] | null;
   diceCount: 1 | 2;
   rolling: boolean;

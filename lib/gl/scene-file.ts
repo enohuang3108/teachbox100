@@ -3,7 +3,7 @@
 // 檔頭是 JSON（材質、光、items 清單＋各單元自己的欄位），本體是 meshopt 壓過的形狀、矩陣、貼圖。
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { identity, type V3 } from "./math";
-import type { Draw, Geo, Mat, Renderer } from "./renderer";
+import type { Draw, Geo, Mat, Renderer, TextureSlot } from "./renderer";
 import { Node } from "./node";
 
 /** 場景檔裡的形狀：meshopt 壓過的索引、位置（u16 x4）、法線（i8 x4，平面著色的沒有） */
@@ -75,7 +75,7 @@ export async function streamScene<F extends SceneFile>(
   const bytes = new Uint8Array(size);
   const reader = body.pipeThrough(new DecompressionStream("gzip") as unknown as ReadableWritablePair<Uint8Array, Uint8Array>).getReader();
   let filled = 0, file: F | null = null, bodyAt = 0, next = 0;
-  const waiting: Record<number, { map?: TexImageSource }[]> = {}, started = new Set<number>(), decodes: Promise<void>[] = [];
+  const waiting: Record<number, { map?: TexImageSource | TextureSlot }[]> = {}, started = new Set<number>(), decodes: Promise<void>[] = [];
   const f32 = (at: number, n: number) => new Float32Array(bytes.buffer.slice(bodyAt + at, bodyAt + at + n * 4));
   const decode = (g: Geo) => decodeGeo(g as FileGeo, bytes, bodyAt);
   for (;;) {

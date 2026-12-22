@@ -16,14 +16,19 @@ export interface Geo {
   /** 執行時會變形的（紙籤攤開）：改了陣列就加一，下一格重新上傳 */
   version?: number;
 }
+/**
+ * 執行時才畫、會重畫的貼圖（2D 畫布上的字與圖）：材質的 map 指著它，renderer.setTexture 上傳或更新內容，freeTexture 釋放。
+ * 跟 three.js 的 CanvasTexture（SRGBColorSpace）一樣用 SRGB8_ALPHA8，縮小時在線性空間平均，字的粗細才一樣
+ */
+export interface TextureSlot { slot: true }
 export interface ToonMat { k: "toon"; top: V3; left: V3; right: V3; brick: number; ao: number; aoBase: number; crack: number; shade: number; tint: number; pane: V3; hole: V3; depth: number; checker?: [number, number, number, number] }
-export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource;
+export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource | TextureSlot;
   /** 乘上頂點色與每個重複擺放的顏色（three.js 的 vertexColors、instanceColor）；沒開就只有 color */
   tint?: boolean;
   /** 疊加發光（three.js 的 AdditiveBlending）：要同時 transparent */
   blend?: "add" }
 /** three.js 的 MeshLambertMaterial：半球光＋太陽＋陰影，可以有貼圖（形狀要帶 uv） */
-export interface LambertMat { k: "lambert"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource;
+export interface LambertMat { k: "lambert"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource | TextureSlot;
   /** 照世界座標鋪的棋盤格：另一個顏色、一格多大、從哪裡（x、z）開始 */
   checker?: { color: V3; cell: V3 } }
 /** Lambert 的額外的光與霧（setScenic）：太陽的顏色、沒有陰影的補光（dir 朝光源、color 含強度）、霧（顏色是 sRGB，照離鏡頭的深度） */
@@ -35,7 +40,9 @@ export interface RimMat { k: "rim"; transparent: true }
  * aColor、aInstColor、aUv），uView、uProj 會自動給；fs 要自己把線性顏色轉成 sRGB。同一份 vs＋fs 只編一次。
  * uniforms 每格重送，直接改數字就好：number、2–4 個數字的陣列、16 個數字的矩陣、貼圖
  */
-export interface CustomMat { k: "custom"; vs: string; fs: string; uniforms: Record<string, number | ArrayLike<number> | TexImageSource>; transparent?: boolean; double?: boolean; blend?: "add" }
+export interface CustomMat { k: "custom"; vs: string; fs: string; uniforms: Record<string, number | ArrayLike<number> | TexImageSource>; transparent?: boolean; double?: boolean; blend?: "add";
+  /** 要看影子（shaders.ts 的 SHADOW）：陰影圖與它的 uniform 由渲染器給 */
+  shadow?: boolean }
 export type Mat = ToonMat | BasicMat | LambertMat | RimMat | CustomMat;
 
 export interface Draw {
@@ -82,7 +89,8 @@ function inside(p: Planes, d: Draw) {
 
 const ATTR = { aPos: 0, aNor: 1, aInst: 2, aInstColor: 6, aColor: 7, aUv: 8 } as const;
 
-export function createRenderer(gl: WebGL2RenderingContext) {
+/** lazy：shader 第一次用到才編（小場景只用得到一兩支，例如骰子的小畫布） */
+export function createRenderer(gl: WebGL2RenderingContext, { lazy = false }: { lazy?: boolean } = {}) {
   const parallel = gl.getExtension("KHR_parallel_shader_compile");
 
   // ---------- shader：先丟出去編，等場景檔的時候 GPU 在背景編 ----------
@@ -111,17 +119,23 @@ export function createRenderer(gl: WebGL2RenderingContext) {
     };
   }
   type Program = ReturnType<typeof compile>;
-  const programs = {
-    toon: compile(TOON_VS, TOON_FS, []),
-    toonInst: compile(TOON_VS, TOON_FS, ["INSTANCED"]),
-    toonFlat: compile(TOON_VS, TOON_FS, ["FLAT"]),
-    toonFlatInst: compile(TOON_VS, TOON_FS, ["FLAT", "INSTANCED"]),
-    basic: compile(BASIC_VS, BASIC_FS, []),
-    basicInst: compile(BASIC_VS, BASIC_FS, ["INSTANCED"]),
-    basicMap: compile(BASIC_VS_UV, BASIC_FS, ["MAP"]),
-    depth: compile(DEPTH_VS, DEPTH_FS, []),
-    depthInst: compile(DEPTH_VS, DEPTH_FS, ["INSTANCED"]),
+  const sources = {
+    toon: () => compile(TOON_VS, TOON_FS, []),
+    toonInst: () => compile(TOON_VS, TOON_FS, ["INSTANCED"]),
+    toonFlat: () => compile(TOON_VS, TOON_FS, ["FLAT"]),
+    toonFlatInst: () => compile(TOON_VS, TOON_FS, ["FLAT", "INSTANCED"]),
+    basic: () => compile(BASIC_VS, BASIC_FS, []),
+    basicInst: () => compile(BASIC_VS, BASIC_FS, ["INSTANCED"]),
+    basicMap: () => compile(BASIC_VS_UV, BASIC_FS, ["MAP"]),
+    depth: () => compile(DEPTH_VS, DEPTH_FS, []),
+    depthInst: () => compile(DEPTH_VS, DEPTH_FS, ["INSTANCED"]),
   };
+  const programs = {} as Record<keyof typeof sources, Program>;
+  for (const name of Object.keys(sources) as (keyof typeof sources)[]) {
+    if (!lazy) programs[name] = sources[name]();
+    // 列舉不到：shadersReady、dispose 只看已經編的
+    else Object.defineProperty(programs, name, { configurable: true, enumerable: false, get() { const value = sources[name](); Object.defineProperty(programs, name, { value, enumerable: true }); return value; } });
+  }
   // 少數場景才用到的（Lambert、玻璃邊緣光、帶 uv 的貼圖）：第一次用到才編，或 warm() 在背景先編
   const extra = new Map<string, Program>();
   const SOURCES: Record<string, [string, string]> = { lambert: [LAMBERT_VS, LAMBERT_FS], rim: [RIM_VS, RIM_FS], basicUv: [BASIC_VS_UV, BASIC_FS], basicTint: [BASIC_VS, BASIC_FS] };
@@ -291,7 +305,29 @@ export function createRenderer(gl: WebGL2RenderingContext) {
 
   // ---------- 貼圖（魔法陣）：同一張圖只上傳一次 ----------
   const textures = new Map<TexImageSource, WebGLTexture>();
-  function textureOf(image: TexImageSource) {
+  const isSlot = (map: TexImageSource | TextureSlot): map is TextureSlot => (map as TextureSlot).slot === true; // 頁面上的元素也有 slot 屬性，是字串
+  const slots = new Map<TextureSlot, WebGLTexture>();
+  const anisotropic = gl.getExtension("EXT_texture_filter_anisotropic");
+  /** 上傳或換掉 slot 的內容（可以用同一塊畫布輪流畫很多張） */
+  function setTexture(slot: TextureSlot, source: TexImageSource, anisotropy = 1) {
+    let tex = slots.get(slot);
+    const fresh = !tex;
+    if (!tex) slots.set(slot, (tex = gl.createTexture()!));
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    if (!fresh) return;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (anisotropic && anisotropy > 1) gl.texParameterf(gl.TEXTURE_2D, anisotropic.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(anisotropy, gl.getParameter(anisotropic.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  }
+  function freeTexture(slot: TextureSlot) { const tex = slots.get(slot); if (tex) { gl.deleteTexture(tex); slots.delete(slot); } }
+  function textureOf(image: TexImageSource | TextureSlot) {
+    if (isSlot(image)) return slots.get(image) ?? null;
     let tex = textures.get(image);
     if (tex) return tex;
     tex = gl.createTexture()!;
@@ -400,14 +436,22 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       let p: Program;
       if (mat.k === "custom") p = customProgram(mat, defines);
       else if (mat.k === "rim") p = programFor("rim", defines);
-      else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : []), ...(scenic ? ["SCENIC"] : []), ...(mat.checker ? ["CHECKER"] : [])]);
+      else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : []), ...(mat.map && isSlot(mat.map) ? ["SLOT"] : []), ...(scenic ? ["SCENIC"] : []), ...(mat.checker ? ["CHECKER"] : [])]);
       else if (mat.tint) p = programFor("basicTint", [...defines, "TINT"]);
-      else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", ["MAP", "UV"]);
+      else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", isSlot(mat.map) ? ["MAP", "UV", "SLOT"] : ["MAP", "UV"]);
       else p = mat.map ? programs.basicMap : d.instances ? programs.basicInst : programs.basic;
       gl.useProgram(p.program);
       gl.uniformMatrix4fv(p.u("uView"), false, view);
       gl.uniformMatrix4fv(p.u("uProj"), false, proj);
-      if (mat.k === "custom") setUniforms(p, mat.uniforms);
+      if (mat.k === "custom") {
+        setUniforms(p, mat.uniforms);
+        if (mat.shadow) {
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadowTex); gl.uniform1i(p.u("uShadowMap"), 0);
+          gl.uniformMatrix4fv(p.u("uShadowMatrix"), false, shadowMatrix); gl.uniform1f(p.u("uNormalBias"), light.normalBias);
+          gl.uniform2f(p.u("uShadowMapSize"), shadowSize, shadowSize);
+          gl.uniform1f(p.u("uShadowBias"), light.bias); gl.uniform1f(p.u("uShadowRadius"), light.radius); gl.uniform1f(p.u("uReceive"), d.receive ? 1 : 0);
+        }
+      }
       else if (mat.k !== "rim") {
         gl.uniform3f(p.u("uColor"), ...mat.color);
         gl.uniform1f(p.u("uOpacity"), mat.opacity ?? 1);
@@ -485,6 +529,9 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       cameraPos = [world[12], world[13], world[14]];
     },
     setSize(w: number, h: number) { width = w; height = h; },
+    /** 會重畫的貼圖（TextureSlot）：上傳或更新、釋放 */
+    setTexture,
+    freeTexture,
     setShadowSize: shadowMap,
     invalidateShadow() { shadowDirty = true; },
     render,
