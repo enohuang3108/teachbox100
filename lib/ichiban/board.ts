@@ -3,6 +3,10 @@ export const TICKET = { w: 6.42, h: 2.67 };
 /** 台上最多擺幾張。再多就看不清楚，抽走一張補一張 */
 export const BOARD_MAX = 120;
 const GAP = 0.36;
+/** 斜台上排籤的範圍（寬、斜面方向的高），mid 是它的中央離斜面下緣多遠 */
+export const FACE = { area: [10.2, 6] as [number, number], mid: 3.25 };
+/** 拿下來、放回去、收走各花多久（毫秒）；頁面照 pick 的時間等票到了才讓人撕 */
+export const BOARD_MS = { pick: 900, back: 600, gone: 450 };
 
 /** 把 count 張橫放的籤排進 w × h 的台面，挑放得最大的欄數；回傳每張的中心（台面中央是 0,0）與縮放 */
 export function boardLayout(count: number, w: number, h: number) {

@@ -10,7 +10,11 @@ export interface DrawFile extends SceneFile {
   /** 各台 exports() 的 mats：名字 → 第幾個材質 */
   named: Record<string, number>;
   /** 各台 exports() 的 extra */
-  extra: { gacha: { GR: number; CY: number; r: number; PW: number; PH: number; end: V3; colors: V3[] } };
+  extra: {
+    gacha: { GR: number; CY: number; r: number; PW: number; PH: number; end: V3; colors: V3[] };
+    /** 四套票色（照材質名字的開頭）與票的燈，都是線性、乘好強度；keyDir 是鏡頭的座標 */
+    ichiban: { tints: Record<string, V3>[]; lights: { sky: V3; ground: V3; key: V3; keyDir: V3 } };
+  };
 }
 
 /** 這一格的鏡頭。world 是鏡頭的世界矩陣（燈、拿在鏡頭前的東西照它轉），far 是離焦點多遠 */
