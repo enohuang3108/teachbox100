@@ -13,7 +13,8 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
 - 3D 要真的畫，不做 3D 預渲染圖。靜態圖只在拿不到 OffscreenCanvas／WebGL2 或顯示卡被收走時才用，一般瀏覽器**不下載**（CSS 背景圖掛在 `html[data-*-still]` 底下）。
 - 壓到 0.5 秒內的頁面不蓋筆刷轉場（從 `WIPE_PAGES` 拿掉）。
 - 樹、石頭、藤蔓等環境可以用 seed 在 worker 裡長，不必存進場景檔；同一個 seed 要跟 three.js 版長得一樣（`lib/gl/cannon-ivy.test.ts` 那種對照測試）。
-- 算數商品單元之後整個重做，它的 glb 不動。設定卡不寫進 HTML。
+- 設定卡不寫進 HTML。
+- 教學單元（時鐘、金錢、九九乘法、噪音計）的 3D 是 2026-12-22 新做的 three.js 版，共用 `components/practice/engine.js`，商品也改成程式做的模型、不再載 glb。還沒搬到自己的引擎。
 
 數字與每輪做了什麼記在 `docs/seo/history.md` 的「學校電子白板條件」，新的量測結果也加在那裡。
 

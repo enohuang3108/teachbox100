@@ -808,33 +808,6 @@ html[data-zhuyin] .zhuyin-text {
   }
 }
 
-/*
- * 購物頁比其他遊戲高一截（商品架 + 購物車 + 付款區），單欄在 1366x768
- * 只能縮到 0.49，硬幣小到看不清楚。全螢幕的橫向空間本來就用不完，
- * 橫向螢幕就改成左右兩欄：左邊挑商品、右邊付錢，剛好照操作順序。
- */
-@media (min-aspect-ratio: 1 / 1) {
-  #game-stage[data-unit="coin-buy"]:fullscreen > [data-stage-inner] {
-    max-width: 88rem;
-  }
-
-  #game-stage[data-unit="coin-buy"]:fullscreen
-    [data-stage-inner]
-    > div:last-child {
-    display: flex;
-    align-items: flex-start;
-    gap: 2rem;
-  }
-
-  #game-stage[data-unit="coin-buy"]:fullscreen
-    [data-stage-inner]
-    > div:last-child
-    > * {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-}
-
 /* 換頁的淡入淡出，瀏覽器預設 0.25 秒。沒有 3D 要等的單元就只有這個；有 3D 的用筆刷（Wipe） */
 ::view-transition-group(*),
 ::view-transition-old(*),
@@ -1371,6 +1344,26 @@ html[data-zhuyin] .zhuyin-text {
   max-width: none;
 }
 #game-stage:is([data-unit="rail-rush"], [data-unit="wheel"], [data-unit="gacha"], [data-unit="ladder"], [data-unit="ichiban"]):fullscreen {
+  padding: 0;
+}
+
+/* 錢放上托盤：從手上落下來，碰到盤子停住 */
+@keyframes coin-drop {
+  from { opacity: 0; translate: 0 -1.4em; }
+  40% { opacity: 1; }
+}
+.coin-drop { animation: coin-drop 180ms cubic-bezier(0.5, 0, 0.9, 0.6); }
+@media (prefers-reduced-motion: reduce) {
+  .coin-drop { animation: none; }
+}
+
+/* 金錢、時鐘、九九乘法、噪音計：舞台自己照視窗排，全螢幕吃滿、不留邊不縮放 */
+#game-stage:is([data-unit="coin-introduction"], [data-unit="clock-current-time"], [data-unit="coin-equivalent"], [data-unit="coin-value"], [data-unit="coin-pay"], [data-unit="coin-buy"], [data-unit="coin-change"], [data-unit="multiplication"], [data-unit="noise"]),
+#game-stage:is([data-unit="coin-introduction"], [data-unit="clock-current-time"], [data-unit="coin-equivalent"], [data-unit="coin-value"], [data-unit="coin-pay"], [data-unit="coin-buy"], [data-unit="coin-change"], [data-unit="multiplication"], [data-unit="noise"]):fullscreen > [data-stage-inner] {
+  --fs-scale: 1;
+  max-width: none;
+}
+#game-stage:is([data-unit="coin-introduction"], [data-unit="clock-current-time"], [data-unit="coin-equivalent"], [data-unit="coin-value"], [data-unit="coin-pay"], [data-unit="coin-buy"], [data-unit="coin-change"], [data-unit="multiplication"], [data-unit="noise"]):fullscreen {
   padding: 0;
 }
 

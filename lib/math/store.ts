@@ -9,10 +9,13 @@ interface MultiplicationStore {
   tables: number[];
   count: number;
   sound: boolean;
+  /** 用羊排出每排幾隻、有幾排 */
+  showArray: boolean;
   toggleTable: (n: number) => void;
   setAllTables: () => void;
   setCount: (n: number) => void;
   setSound: (v: boolean) => void;
+  setShowArray: (v: boolean) => void;
 }
 
 export const useMultiplicationStore = create<MultiplicationStore>()(
@@ -21,6 +24,7 @@ export const useMultiplicationStore = create<MultiplicationStore>()(
       tables: [...TABLES],
       count: 20,
       sound: true,
+      showArray: true,
       toggleTable: (n) =>
         set((s) => ({
           tables: s.tables.includes(n)
@@ -30,6 +34,7 @@ export const useMultiplicationStore = create<MultiplicationStore>()(
       setAllTables: () => set({ tables: [...TABLES] }),
       setCount: (count) => set({ count }),
       setSound: (sound) => set({ sound }),
+      setShowArray: (showArray) => set({ showArray }),
     }),
     { name: "multiplication-practice" },
   ),

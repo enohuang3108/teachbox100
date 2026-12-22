@@ -16,7 +16,7 @@
 ## Driving conventions
 
 - 把手的順序：role＋accessible name（`getByRole("button", { name: "開始使用" })`）→ `aria-*` 值 → `data-*` → `id`。不用座標，也不用 nth 順序
-- 單元有兩種走法：介紹頁「開始使用」或「開始練習」→ 設定對話框逐站「下一步」→「開始」；城堡戰、全線通車、大富翁與抽籤五種，進頁面就是設定卡，步驟是上方分頁
+- 單元有兩種走法：大多數進頁面就是設定卡（步驟是上方分頁），按「開始…」進遊玩頁；計時器與計分板還是介紹頁「開始使用」→ 設定對話框逐站「下一步」→「開始」。認識新臺幣沒有開始鈕，進頁面直接點
 - 新增 journey 時寫成 `e2e/<flow>.spec.ts`，在 `pairs` 加一行 `<sub> <spec>|<標題 regex>`，再在功能檔補一行；`.factory/verify doctor` 會檢查三邊對得上，改了測試標題也會在這裡紅
 - 指令照抄，引號與參數都不改；`BRIGADE_PROJECT=mobile` 改跑 Pixel 5；`BRIGADE_TIMEOUT_MS`（預設 60000）調整單一案例的時間上限，`test.slow()` 的案例是 3 倍
 

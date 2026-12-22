@@ -7,7 +7,7 @@ const pathsOf = (u: { path: string; also?: string[] }) => [u.path, ...(u.also ??
 export const isLitePath = (path: string) => Object.values(liteUnits).some((u) => pathsOf(u).includes(path.split("?")[0]));
 
 /** 設定頁就是單元頁的單元（PageTemplate 的 setup）：一進來設定卡就開著，步驟是上方分頁，沒有介紹頁與「下一步」 */
-export const SETUP_PAGES = [...Object.values(liteUnits).flatMap((u) => ("setup" in u ? pathsOf(u) : [])), "/quiz/cannon", "/rail-rush", "/monopoly", "/quiz/quest", "/quiz/territory", "/quiz/morris", "/memory", "/ultimate-password"];
+export const SETUP_PAGES = [...Object.values(liteUnits).flatMap((u) => ("setup" in u ? pathsOf(u) : [])), "/quiz/cannon", "/rail-rush", "/monopoly", "/quiz/quest", "/quiz/territory", "/quiz/morris", "/memory", "/ultimate-password", "/clock/current-time", "/coin/equivalent", "/coin/value", "/coin/pay", "/coin/buy", "/coin/change", "/multiplication", "/noise"];
 
 /** 進單元並打開設定 */
 export async function openSetup(page: Page, path: string, start: string | RegExp = "開始使用") {

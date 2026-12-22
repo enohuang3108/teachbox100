@@ -29,14 +29,20 @@ test("轉盤與扭蛋機以老師輸入的名單開始", async ({ page }) => {
 test("九九乘法選好範圍後開始，會出現第一題與四個答案", async ({ page }) => {
   test.slow(); // 正式版背景診斷服務短暫不可達時，不讓載入時間吃掉整個操作預算
   await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
-  await page.goto("/multiplication", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
-  // 設定兩站：範圍 → 題數，最後一站才有開始
-  await page.getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("button", { name: "開始練習" }).click();
+  await openSetup(page, "/multiplication");
+  await page.getByRole("button", { name: "開始練習", exact: true }).click();
 
   await expect(page.getByText("第 1 / 20 題・答對 0")).toBeVisible();
-  await expect(page.locator("button").filter({ hasText: /^\d+$/ })).toHaveCount(4);
+  await expect(page.locator(".quiz-enter").getByRole("button", { name: /^\d+$/ })).toHaveCount(4);
+  const array = page.getByRole("img", { name: /^排列圖：每排 \d 隻羊，有 \d 排$/ });
+  await expect(array).toBeVisible();
+
+  // 排列圖可以關掉，不必重新開始
+  await page.getByRole("button", { name: "設定", exact: true }).click();
+  await page.getByRole("switch", { name: /^顯示排列圖/ }).click();
+  await page.getByRole("button", { name: "繼續練習", exact: true }).click();
+  await expect(array).toHaveCount(0);
+  await expect(page.getByText("第 1 / 20 題・答對 0")).toBeVisible();
 });
 
 test("大富翁設定頁直接開局，遊戲中開設定會停錶，改規則才要重新開始", async ({ page }) => {

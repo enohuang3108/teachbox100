@@ -188,7 +188,8 @@ export function TeamQuestion({
   );
 }
 
-function AnswerButton({
+/** 選項按鈕。題目自己排版的單元（時鐘、金錢）直接用這顆 */
+export function AnswerButton({
   side,
   color,
   letter,

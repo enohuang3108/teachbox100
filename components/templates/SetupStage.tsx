@@ -46,7 +46,7 @@ export function SetupStage({
         className={cn("relative w-full", !(started && play) && "max-md:pt-20")}
         style={{ "--setup-w": "clamp(22rem, 42vw, 35rem)" } as CSSProperties}
       >
-        <div data-stage-inner inert={open || play?.pause.paused}>
+        <div data-stage-inner inert={open || play?.pause?.paused}>
           {children}
         </div>
         {started && play && <PlayBar page={page} setupOpen={open} play={play} />}

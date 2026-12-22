@@ -72,12 +72,12 @@ export function FinishCelebration({
       )}
       <div
         ref={score}
-        className="cheer-pop font-display text-[clamp(5rem,16vw,10rem)] leading-none font-black tabular-nums text-foreground"
+        className="cheer-pop font-display text-[clamp(5rem,min(16vw,17svh),9rem)] leading-none font-black tabular-nums text-foreground"
       >
         {shown}
         <span className="text-muted-foreground">/{count}</span>
       </div>
-      <p className="victory-tape mt-6 w-[min(100%,36rem)] bg-primary px-6 py-3 text-center text-[clamp(2rem,5vw,3.5rem)] font-black leading-tight text-primary-foreground">
+      <p className="victory-tape mt-[clamp(0.75rem,2.4svh,1.5rem)] w-[min(100%,36rem)] bg-primary px-6 py-3 text-center text-[clamp(2rem,min(5vw,6svh),3.25rem)] font-black leading-tight text-primary-foreground">
         {cheer.label}
       </p>
     </div>

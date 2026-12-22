@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
 test("計時器開始後可暫停，重設後回到可開始狀態", async ({ page }) => {
   await page.goto("/timer");
@@ -36,8 +37,10 @@ test("噪音計被拒絕麥克風時，會給老師可採取行動的提示", as
       configurable: true,
     });
   });
-  await page.goto("/noise");
+  await openSetup(page, "/noise");
   await page.getByRole("button", { name: "噓", exact: true }).click();
 
-  await expect(page.getByText("瀏覽器擋住了麥克風。", { exact: false })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "瀏覽器擋住了麥克風。" })).toBeVisible();
+  // 還在設定頁，改好權限可以再按一次
+  await expect(page.getByRole("button", { name: "噓", exact: true })).toBeEnabled();
 });
