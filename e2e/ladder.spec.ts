@@ -30,6 +30,9 @@ test("自訂結果：到底就揭曉那一個，全部到底後一行一行列�
   await begin(page);
 
   await page.getByRole("button", { name: "爬下一位" }).click();
+  // 彈珠真的要滾下去：不會按了就有結果
+  await page.waitForTimeout(1500);
+  await expect(page.getByTestId("ladder-result")).toHaveCount(0);
   // 小明到底就知道結果，輪到小華；清單要等全部到底
   await expect(page.getByTestId("ladder-result")).toHaveText(/^小明 → (掃地|擦黑板|澆花)$/, LANDED);
   await expect(page.getByTestId("ladder-turn")).toHaveText("小華", LANDED);
