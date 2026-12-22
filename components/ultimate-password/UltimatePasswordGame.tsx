@@ -7,7 +7,7 @@ import {
   FeedbackOverlay,
   type AnswerFeedback,
 } from "@/components/ultimate-password/FeedbackOverlay";
-import { PasswordStage, type StoneBoard } from "@/components/ultimate-password/PasswordStage";
+import { PasswordStage, type SceneProps, type StoneBoard } from "@/components/ultimate-password/PasswordStage";
 import { useDemoBoard } from "@/components/ultimate-password/demo";
 import { SetupPanel } from "@/components/ultimate-password/SetupPanel";
 import { TimeUpExplosion } from "@/components/ultimate-password/TimeUpExplosion";
@@ -35,6 +35,8 @@ import {
   useMemo,
   useRef,
   useState,
+  type ComponentType,
+  type ReactNode,
 } from "react";
 
 const CORRECT_FEEDBACK_MS = 1000;
@@ -44,7 +46,11 @@ const NO_STONES: number[] = [];
 
 const pageInfo: PageWithKey = { ...pages["ultimate-password"], key: "ultimate-password" };
 
-export function UltimatePasswordGame() {
+/**
+ * 終極密碼的頁面。Scene 是 3D 石台：three.js 版或自己的引擎，由路由傳進來，兩邊的程式才不會互相打包進去；
+ * canvas 是自己引擎的畫布，在伺服器 HTML 就有，所以跟 Scene 分開傳。
+ */
+export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>; canvas?: (started: boolean) => ReactNode }) {
   // persist 要等 client 才有資料；SEO 區塊在 PageTemplate 裡照常 SSR，只擋遊戲本體
   const [hydrated, setHydrated] = useState(false);
   const [started, setStarted] = useState(false);
@@ -316,11 +322,13 @@ export function UltimatePasswordGame() {
           },
         }}
       >
+        {canvas?.(started)}
         {hydrated && (
           // 石台鋪滿螢幕、圓鈕浮在上面；手機的設定頁只有設定卡
           <div className={cn("@container relative flex w-full flex-col overflow-hidden md:h-svh md:min-h-[32rem]", !started && "max-md:hidden")}>
             <section aria-label="石台" className="relative h-[min(34rem,62svh)] shrink-0 md:absolute md:inset-0 md:h-auto">
               <PasswordStage
+                Scene={Scene}
                 view={started ? "game" : "tour"}
                 board={started ? board : demo}
                 insets={insets}
