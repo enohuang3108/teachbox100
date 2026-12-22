@@ -1,3 +1,4 @@
+import { loadFullFont } from "@/lib/full-font";
 import { UNIT_CHARS } from "@/components/templates/generated/unit-font";
 
 /**
@@ -15,7 +16,7 @@ export function loadCanvasFont(style: string, text: string) {
   const missing = [...new Set(text)].filter((c) => c > "~" && !covered.has(c)).join("");
   return Promise.all([
     document.fonts.load(`${style} "TeachBox Unit"`, text),
-    missing ? document.fonts.load(`${style} "Chiron GoRound TC Variable"`, missing) : null,
+    missing ? loadFullFont().then(() => document.fonts.load(`${style} "Chiron GoRound TC Variable"`, missing)) : null,
   ]);
 }
 

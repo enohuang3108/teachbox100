@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { Shot } from "@/lib/cannon/game";
 import type { SceneProps } from "@/components/cannon/CannonStage";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { cannon } from "./unit";
 
 /**

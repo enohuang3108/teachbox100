@@ -7,8 +7,7 @@ import { unitFontFaces } from "@/lib/gl/unit-font-faces";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef } from "react";
-import { BOOT_URL } from "./generated/boot";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { coinIntro } from "./unit";
 
 /** 認識新臺幣的 3D 展場（自己的引擎）：畫布在伺服器的 HTML 裡就有，錢上面疊真的按鈕，位置由 worker 算好送來 */
@@ -33,7 +32,7 @@ export default function IntroLite({ view, insets, spots, onFail }: IntroScenePro
 
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <LiteCanvas unit={coinIntro} bootUrl={BOOT_URL} workerSrc={WORKER_SRC} className="absolute inset-0" canvasClassName="block size-full" />
+      <LiteCanvas unit={coinIntro} bootSrc={BOOT_SRC} workerSrc={WORKER_SRC} className="absolute inset-0" canvasClassName="block size-full" />
       {spots.map(({ key, label, onPress, className }, i) => (
         <button
           key={key}

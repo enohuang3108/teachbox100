@@ -11,7 +11,7 @@ import { useEffect, useImperativeHandle, useRef } from "react";
  * 教學單元的 3D 世界（自己的引擎）：畫布在伺服器的 HTML 裡就有，不等 React 就畫好第一格。
  * 場景在 worker 裡（world.ts），狀態用訊息送過去；點得到的東西在畫面上的框由 worker 算好送回來。
  */
-export const liteWorld = (unit: LiteUnit, bootUrl: string, workerSrc: string): Engine =>
+export const liteWorld = (unit: LiteUnit, bootSrc: string, workerSrc: string): Engine =>
   function LiteWorld({ state, shot, insets, cheer = false, spots, onSpots, onFail, handle }: EngineProps) {
     const { update, follow } = useSpots();
     const engine = useLiteEngine(unit, workerSrc, insets, {
@@ -43,7 +43,7 @@ export const liteWorld = (unit: LiteUnit, bootUrl: string, workerSrc: string): E
 
     return (
       <div className="absolute inset-0 overflow-hidden">
-        <LiteCanvas unit={unit} bootUrl={bootUrl} workerSrc={workerSrc} data-world className="absolute inset-0" canvasClassName="block size-full" />
+        <LiteCanvas unit={unit} bootSrc={bootSrc} workerSrc={workerSrc} data-world className="absolute inset-0" canvasClassName="block size-full" />
         <SpotButtons spots={spots} follow={follow} />
       </div>
     );

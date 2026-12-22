@@ -6,8 +6,7 @@ import type { SceneProps } from "@/components/ultimate-password/PasswordStage";
 import { LiteCanvas } from "@/lib/gl/LiteCanvas";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import { cn } from "@/lib/utils";
-import { BOOT_URL } from "./generated/boot";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { password } from "./unit";
 
 /** worker 投影好的一批洞：每個按鈕左上角的位置（x、y 輪流）、邊長 */
@@ -79,7 +78,7 @@ export function PasswordLiteCanvas({ started = false }: { started?: boolean }) {
   return (
     <LiteCanvas
       unit={password}
-      bootUrl={BOOT_URL}
+      bootSrc={BOOT_SRC}
       workerSrc={WORKER_SRC}
       className={cn("pointer-events-none absolute inset-x-0 top-0 h-svh min-h-[32rem] max-md:h-[min(34rem,62svh)] max-md:min-h-0", !started && "max-md:hidden")}
     />

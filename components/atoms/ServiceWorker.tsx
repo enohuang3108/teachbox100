@@ -1,5 +1,6 @@
 "use client";
 
+import { hasSmallFont, loadFullFont } from "@/lib/full-font";
 import { hasScene, pageSettled, SCENE_SETTLE_MAX_MS, settle } from "@/lib/page-settled";
 import { usePathname, useRouter } from "next/navigation";
 import { warmAll } from "@/lib/gl/lite-units";
@@ -15,8 +16,10 @@ export function ServiceWorker() {
 
   useEffect(() => {
     let alive = true;
+    if (!hasSmallFont()) void loadFullFont();
     pageSettled.then(() => {
       if (!alive) return;
+      void loadFullFont();
       const { serwist } = window as Window & {
         serwist?: { register: () => Promise<unknown> };
       };

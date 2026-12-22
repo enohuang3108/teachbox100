@@ -1,8 +1,7 @@
 "use client";
 
 import { liteWorld } from "@/components/practice-lite/LiteWorld";
-import { BOOT_URL } from "./generated/boot";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { noise } from "./unit";
 
-export default liteWorld(noise, BOOT_URL, WORKER_SRC);
+export default liteWorld(noise, BOOT_SRC, WORKER_SRC);

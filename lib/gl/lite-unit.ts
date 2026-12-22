@@ -1,6 +1,7 @@
 // 一個單元的自己引擎在主執行緒這一側：啟動（開 worker、先發場景檔請求、畫布出現就交出去）。
 // 這份會被打進 <head> 的啟動程式（scripts/launcher/build-worker.mjs），所以不能 import React、worker 程式碼或任何大東西。
 // 單元在 components/<單元>-lite/unit.ts 呼叫 defineLiteUnit；網址與 three.js 版的對照在 lib/gl/lite-units.json。
+import { screenSize } from "./early";
 import units from "./lite-units.json";
 import { startEngine, type EngineState, type View } from "./shell";
 
@@ -49,7 +50,7 @@ export function defineLiteUnit(spec: LiteUnitSpec): LiteUnit {
 
 /** 單元頁的設定頁共用版面：畫布鋪滿寬、高是 svh（至少 32rem）；桌機的鏡頭框扣掉頂列、右邊的設定卡、下緣 */
 export function setupPageView() {
-  const width = innerWidth, height = Math.max(innerHeight, 512), desktop = width >= 768;
+  const screen = screenSize(), { width } = screen, height = Math.max(screen.height, 512), desktop = width >= 768;
   const setupW = Math.min(560, Math.max(352, width * 0.42));
   const insets = desktop ? { top: 80, right: setupW + 12, bottom: 176, left: 0 } : { top: 0, right: 0, bottom: 0, left: 0 };
   return { width, height, dpr: devicePixelRatio || 1, insets };

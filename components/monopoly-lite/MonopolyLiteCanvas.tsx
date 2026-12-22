@@ -4,8 +4,7 @@ import { useEffect } from "react";
 import { MONOPOLY_SKY } from "@/components/home/stage";
 import { LiteCanvas } from "@/lib/gl/LiteCanvas";
 import { engineOf, stopEngine } from "@/lib/gl/shell";
-import { BOOT_URL } from "./generated/boot";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { monopoly } from "./unit";
 
 /** 自己引擎的畫布：鋪滿遊戲那一塊（MonopolyGame 的 h-svh）；手機的設定頁由外層藏起來 */
@@ -20,7 +19,7 @@ export function MonopolyLiteCanvas() {
   return (
     <LiteCanvas
       unit={monopoly}
-      bootUrl={BOOT_URL}
+      bootSrc={BOOT_SRC}
       workerSrc={WORKER_SRC}
       data-monopoly-stage=""
       style={{ background: MONOPOLY_SKY }}

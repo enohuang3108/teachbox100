@@ -6,9 +6,9 @@ import type { SceneProps, ToolKey } from "@/components/draw/types";
 import { DRAW_SKY } from "@/components/home/stage";
 import { engineOf, stopEngine, type EngineState } from "@/lib/gl/shell";
 import { createTextureFeed, type TextureFeed } from "@/lib/gl/texture-feed";
+import { InlineBoot } from "@/lib/gl/InlineBoot";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
-import { BOOT_URL } from "./generated/boot";
-import { WORKER_SRC } from "./generated/worker-src";
+import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { draw, DRAW_BASE } from "./unit";
 import { diceWords } from "./words/dice";
 import { gachaWords } from "./words/gacha";
@@ -37,8 +37,8 @@ function feedOf({ worker }: EngineState) {
  */
 export const DrawLiteCanvas = ({ view }: { view: SceneProps["view"] }) => (
   <div data-draw-stage className={stageBox(view, false)}>
-    <script async src={BOOT_URL} fetchPriority="high" />
     <div aria-hidden className="absolute inset-0" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: `<canvas id="${draw.canvasId}" class="${CANVAS_CLASS}" style="background:${DRAW_SKY}"></canvas>` }} />
+    <InlineBoot unitKey={draw.key} workerSrc={WORKER_SRC} bootSrc={BOOT_SRC} />
   </div>
 );
 

@@ -1,9 +1,8 @@
 // 自己引擎的主執行緒外殼：每個單元共用。開 worker、先把場景檔抓進快取、畫布出現就交出去、滑到連結就預熱。
-// 直接開網址：單元的啟動程式（public/launcher/<單元>-boot.*.js，scripts/launcher/build-worker.mjs 打包）以
-// <script async fetchpriority="high"> 放進 <head>，不等 CSS、不等 React；站內換頁時由單元的畫布元件呼叫同一個 startEngine。
+// 直接開網址：啟動程式與引擎程式都寫在 HTML 裡（lib/gl/InlineBoot.tsx），不等 CSS、不等 React；站內換頁時由單元的畫布元件呼叫同一個 startEngine。
 
 import { startLevel } from "@/lib/three-quality";
-import { canvasPixels, firstFrameWorker } from "./first-frame";
+import { canvasPixels, FIRST_FRAME } from "./first-frame";
 
 export interface EngineState {
   worker: Worker;
@@ -64,13 +63,14 @@ export function startEngine(o: EngineOptions): EngineState | null {
   // 只是提早把檔案抓進瀏覽器快取：worker 還在下載自己的程式時資料已經在路上，worker 開好再自己讀同一個網址（網址帶 hash、永久快取）。
   // 不要把串流轉交給 worker：每一段資料都要經過主執行緒，React hydrate 那段長任務會把它卡住 0.4 秒
   if (url) fetch(url, { priority: "high" } as RequestInit).then((res) => res.arrayBuffer()).catch(() => null);
-  let source: string;
+  const open = (source: string) => new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));
+  let engine: Worker;
   if ("url" in o.worker) {
     const code = new URL(o.worker.url, location.href).href;
-    fetch(code, { priority: "high" } as RequestInit).then((res) => res.arrayBuffer()).catch(() => null); // 一樣先抓進快取
-    source = firstFrameWorker(code);
-  } else source = o.worker.source;
-  const engine = new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));
+    if (!code.startsWith("blob:")) fetch(code, { priority: "high" } as RequestInit).then((res) => res.arrayBuffer()).catch(() => null); // 一樣先抓進快取
+    engine = open(FIRST_FRAME);
+    engine.postMessage({ type: "code", url: code });
+  } else engine = open(o.worker.source);
   const state: EngineState = { worker: engine, canvas: null, drawn: false, failed: false, marks: null, complete: null };
   engine.addEventListener("message", (e) => {
     const type = e.data.type;
@@ -111,6 +111,14 @@ export function startEngine(o: EngineOptions): EngineState | null {
   }
   engines[o.key] = state;
   return state;
+}
+
+/** 直接開網址：HTML 裡的啟動程式呼叫（lib/gl/InlineBoot.tsx），引擎程式就在它前面那段 script 裡 */
+export function bootEngine(unit: { key: string; start(worker: { url: string }): unknown }) {
+  const source = document.getElementById(`${unit.key}-worker-src`)?.textContent;
+  // 給網址、不給字串：會先開清第一格的小 worker（first-frame.ts），引擎程式再接手。
+  // 直接用引擎程式開的話，讀場景、做形狀會排在清那一格前面，畫布就趕不上 React 的長任務（領地戰、全線通車晚 0.3 秒）
+  if (source) unit.start({ url: URL.createObjectURL(new Blob([source], { type: "text/javascript" })) });
 }
 
 /** 收掉這個單元的引擎（離開頁面時）。畫布還在頁面上（dev 的 StrictMode 拆了馬上重掛）就不收 */
