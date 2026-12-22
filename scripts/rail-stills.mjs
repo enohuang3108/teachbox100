@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 產生鋪軌大作戰題目框右上角的樹與石頭（public/images/rail-rush/*.webp）。
- * 造型、顏色、燈光抄自 components/rail-rush/engine.ts 的圓樹與疊層岩；那邊改了就跟著改並重跑。
+ * 造型、顏色、燈光抄自 components/rail-rush/models.ts 的圓樹與疊層岩；那邊改了就跟著改並重跑。
  *
  *   node scripts/rail-stills.mjs
  */

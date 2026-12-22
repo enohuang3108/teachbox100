@@ -3,10 +3,13 @@ import { useEffect, useState } from "react";
 /** 畫布四邊被頂列、設定卡、題目框蓋住多少（px） */
 export type Insets = { top: number; right: number; bottom: number; left: number };
 
+/** 還沒量到時給的值：四個 0 是「不知道」，不是真的 0；自己的引擎靠它分辨（lib/gl/use-lite-engine.ts） */
+export const UNMEASURED: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
+
 /** 量出鏡頭要框的那一塊離畫布四邊多遠。回傳的是 callback ref：那一塊晚一點才掛上（等 hydrate、開始遊戲）也量得到 */
 export function useInsets() {
   const [element, ref] = useState<HTMLDivElement | null>(null);
-  const [insets, setInsets] = useState<Insets>({ top: 0, right: 0, bottom: 0, left: 0 });
+  const [insets, setInsets] = useState(UNMEASURED);
   useEffect(() => {
     if (!element) return;
     const observer = new ResizeObserver(() => {

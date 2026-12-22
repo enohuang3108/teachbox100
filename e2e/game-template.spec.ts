@@ -33,7 +33,9 @@ const PASSWORD_PATH = process.env.ULTIMATE_PASSWORD_PATH ?? "/ultimate-password"
 
 /** 終極密碼：用鍵盤選洞（不經滑鼠點擊的拉近），石頭浮上去後按「放進」 */
 async function placeStone(page: Page, n: number) {
-  await page.getByRole("group", { name: "石台上的洞" }).getByRole("button", { name: `${n} 號洞`, exact: true }).focus();
+  const hole = page.getByRole("group", { name: "石台上的洞" }).getByRole("button", { name: `${n} 號洞`, exact: true });
+  await expect(hole).toBeEnabled(); // 答對的回饋演完才能選洞；還停用時 focus 不會生效
+  await hole.focus();
   await page.keyboard.press("Enter");
   await page.getByRole("button", { name: `放進 ${n} 號洞`, exact: true }).click();
 }

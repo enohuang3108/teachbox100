@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { settle } from "@/lib/page-settled";
-import type { Insets } from "@/lib/hooks/useInsets";
+import { UNMEASURED, type Insets } from "@/lib/hooks/useInsets";
 import { stopEngine, type EngineState } from "./shell";
 import type { LiteUnit } from "./lite-unit";
 
@@ -22,6 +22,7 @@ export function useLiteEngine(
   handlers: { onStart?: (state: EngineState) => void; onMessage?: (data: { type: string; [k: string]: unknown }, state: EngineState) => void; onFail?: () => void },
 ) {
   const state = useRef<EngineState | null>(null);
+  const hidden = useRef(false);
   const latest = useRef(handlers);
   latest.current = handlers;
 
@@ -47,9 +48,13 @@ export function useLiteEngine(
   useEffect(() => {
     const lite = state.current, canvas = lite?.canvas;
     if (!lite || !canvas) return; // 畫布還沒交出去：交出去時已經用同一套公式算好大小
+    if (canvas.clientWidth < 2) hidden.current = true; // 手機的設定頁把舞台藏起來
+    if (insets === UNMEASURED) return; // 沿用啟動程式的估計；照送的話 React 接手時鏡頭會跳到畫面正中央再跳回來
     const post = () => {
-      if (canvas.clientWidth < 2) return;
-      lite.worker.postMessage({ type: "resize", width: canvas.clientWidth, height: canvas.clientHeight, dpr: devicePixelRatio || 1, insets });
+      if (canvas.clientWidth < 2) { hidden.current = true; return; }
+      // appeared：藏著的舞台剛露出來，鏡頭要直接就位（stage.settling）
+      lite.worker.postMessage({ type: "resize", width: canvas.clientWidth, height: canvas.clientHeight, dpr: devicePixelRatio || 1, insets, appeared: hidden.current });
+      hidden.current = false;
     };
     post();
     const observer = new ResizeObserver(post);

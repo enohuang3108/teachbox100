@@ -224,13 +224,17 @@ export const DEPTH_FS = /* glsl */ `#version 300 es
 precision mediump float;
 void main() {}`;
 
-/** three.js 的 MeshLambertMaterial：半球光＋太陽（會被陰影擋），可以有貼圖（sRGB）、重複擺放的顏色、半透明 */
+/** three.js 的 MeshLambertMaterial：半球光＋太陽（會被陰影擋），可以有貼圖（sRGB）、重複擺放的顏色、半透明。
+ * SCENIC（renderer.setScenic）：有顏色的太陽、沒有陰影的補光、照距離化進天空的霧；CHECKER：照世界座標鋪的兩色棋盤格 */
 export const LAMBERT_VS = /* glsl */ `#version 300 es
 precision highp float;
 ${DECODE}
 uniform mat4 uView, uProj, uShadowMatrix;
 uniform float uNormalBias;
 out vec3 vNw; out vec3 vW; out vec3 vTint; out vec2 vUv; out vec4 vShadowCoord;
+#ifdef SCENIC
+out float vDepth;
+#endif
 void main() {
   vec3 position = uQMin + aPos.xyz * uQScale;
   mat4 m = modelOf();
@@ -248,6 +252,9 @@ void main() {
   vTint *= pow(aColor, vec3(2.2));
   vUv = aUv;
   gl_Position = uProj * uView * worldPosition;
+  #ifdef SCENIC
+    vDepth = -(uView * worldPosition).z;
+  #endif
   vShadowCoord = uShadowMatrix * (worldPosition + vec4(vNw * uNormalBias, 0.0));
 }`;
 
@@ -258,6 +265,13 @@ uniform vec3 uColor; uniform float uOpacity;
 uniform vec3 uSky, uGround, uSunDir; uniform float uHemi, uSun;
 #ifdef MAP
 uniform sampler2D uMap;
+#endif
+#ifdef SCENIC
+uniform vec3 uSunColor, uFillDir, uFillColor, uFog; uniform vec2 uFogRange;
+in float vDepth;
+#endif
+#ifdef CHECKER
+uniform vec3 uChecker, uCell;
 #endif
 ${SHADOW}
 in vec3 vNw; in vec3 vW; in vec3 vTint; in vec2 vUv; in vec4 vShadowCoord;
@@ -278,9 +292,20 @@ void main() {
     vec4 t = texture(uMap, vUv);
     base *= vec4(linear(t.rgb), t.a);
   #endif
+  #ifdef CHECKER
+    vec2 cell = floor((vW.xz - uCell.yz) / uCell.x);
+    if (mod(cell.x + cell.y, 2.0) > 0.5) base.rgb = uChecker;
+  #endif
   // three.js（r155 之後）：反射 = 顏色 / π ×（半球光 + 太陽 × cosθ × 陰影）
+  #ifdef SCENIC
+    vec3 irradiance = mix(uGround, uSky, 0.5 * n.y + 0.5) * uHemi + uSunColor * (max(dot(n, uSunDir), 0.0) * uSun * getShadowMask(shadowCoord)) + uFillColor * max(dot(n, uFillDir), 0.0);
+  #else
   vec3 irradiance = mix(uGround, uSky, 0.5 * n.y + 0.5) * uHemi + vec3(max(dot(n, uSunDir), 0.0) * uSun * getShadowMask(shadowCoord));
+  #endif
   fragColor = vec4(sRGB(base.rgb * irradiance * 0.3183098861837907), base.a);
+  #ifdef SCENIC
+    fragColor.rgb = mix(fragColor.rgb, uFog, smoothstep(uFogRange.x, uFogRange.y, vDepth)); // three.js 的霧在轉成 sRGB 之後才混
+  #endif
 }`;
 
 /** 扭蛋機玻璃罩的邊緣光（components/home/islands/models.js 的 rim）：越斜越亮的白 */

@@ -303,7 +303,7 @@ function goal(t: number, dt: number): Orbit & { cut?: boolean } {
   const over = (w: number, h: number, x0: number, x1: number, z0: number, z1: number): Orbit => ({ f: [(x0 + x1) / 2, TOP, (z0 + z1) / 2], az: 0, el: STRAIGHT, d: fit(w, h), ox, oy });
   if (solvedAt !== null) {
     // 重整後直接在破解畫面：沒有剛才的鏡頭，從正上方看整塊石板開始（留白到齊前重算）
-    if (!cineFrom || performance.now() < snapUntil) cineFrom = over(HALF * 2, HALF * 2, 0, 0, 0, 0);
+    if (!cineFrom || stage.settling || performance.now() < snapUntil) cineFrom = over(HALF * 2, HALF * 2, 0, 0, 0, 0);
     const [x, z] = holeAt(board.solved!);
     return { ...cine(performance.now() - solvedAt, { from: cineFrom, x, z, pitch: holes.pitch, fit }), ox, oy, cut: true };
   }
@@ -321,7 +321,7 @@ function goal(t: number, dt: number): Orbit & { cut?: boolean } {
 }
 let warmed = false;
 function aim(t: number, dt: number, r: Renderer) {
-  const to = goal(t, dt), jump = stage.still || to.cut || performance.now() < snapUntil;
+  const to = goal(t, dt), jump = stage.still || to.cut || stage.settling || performance.now() < snapUntil;
   pose = follow(pose, to, jump ? 1 : 1 - Math.exp(-dt * (view === "tour" ? 6 : 3.2)));
   const cam = orbitCamera(pose, { ...stage.file!.camera!, ...stage.viewport.current! });
   r.setCamera(cam.world, cam.proj);
@@ -351,7 +351,7 @@ function sendHoles() {
 }
 
 // ---------- 舞台 ----------
-type Message = { type: "view"; view: "tour" | "game"; cut: boolean } | { type: "board"; board: StoneBoard };
+type Message = { type: "view"; view: "tour" | "game" } | { type: "board"; board: StoneBoard };
 /** 頁面的第一份盤面到了沒（之前是啟動程式從存檔讀的） */
 let met = false;
 const stage = runStage<PasswordFile>({
@@ -379,7 +379,7 @@ const stage = runStage<PasswordFile>({
   after() { if (view === "game" && scene) sendHoles(); },
   message(raw) {
     const data = raw as unknown as Message;
-    if (data.type === "view") { view = data.view; sent = null; if (data.cut) snap(); }
+    if (data.type === "view") { view = data.view; sent = null; }
     else if (data.type === "board") {
       stage.whenLoaded(() => {
         if (!met) { met = true; snap(); }

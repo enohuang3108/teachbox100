@@ -36,7 +36,7 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
   /** 舞台上後來才放的節點（下棋時複製出來的棋）：畫的時候接在 statics 後面 */
   let live: Draw[] = [];
   let file: F | null = null, renderer: Renderer | null = null, insets: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
-  let arrived = 0, total = Infinity, shadowMoved = true, last = 0;
+  let arrived = 0, total = Infinity, shadowMoved = true, last = 0, settleUntil = 0;
   const queued: { key?: string; run: () => void }[] = [];
 
   function setup() {
@@ -111,8 +111,9 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
     frame,
     message(data) {
       if (data.type === "resize") {
-        const v = data as unknown as { width: number; height: number; dpr: number; insets?: Insets };
+        const v = data as unknown as { width: number; height: number; dpr: number; insets?: Insets; appeared?: boolean };
         if (v.insets) insets = v.insets;
+        if (v.appeared) settleUntil = performance.now() + 400;
         viewport.size(v);
       } else unit.message?.(data);
     },
@@ -125,6 +126,8 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
     get file() { return file; },
     get insets() { return insets; },
     get still() { return tweens.still; },
+    /** 藏著的舞台（手機的設定頁）剛露出來：鏡頭直接就位，不從看不到的角度飛過來（three.js 版藏著時不算鏡頭）。題目框的高度晚幾格才量到，所以給 0.4 秒 */
+    get settling() { return performance.now() < settleUntil; },
     /** 場景檔全部到齊 */
     get loaded() { return !!file && arrived === total; },
     /** 換投影子的光（大小會變的場景：範圍照場景大小）。畫布還沒到也可以先換 */

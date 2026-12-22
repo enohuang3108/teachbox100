@@ -191,7 +191,7 @@ function aim(t: number, dt: number, r: Renderer) {
   const shot = finale?.pose(Math.max(1, (1.5 * height) / width)), to = shot ? { ...shot, ox: 0, oy: 0 } : goal(t, dt);
   const jump = shot?.cut && shot.cut !== cut;
   cut = shot?.cut ?? 0;
-  const k = jump || still() ? 1 : 1 - Math.exp(-dt * (shot ? shot.rate : view === "tour" ? 6 : 2.4));
+  const k = jump || still() || stage.settling ? 1 : 1 - Math.exp(-dt * (shot ? shot.rate : view === "tour" ? 6 : 2.4));
   swung = mix(swung, shot?.roll ?? 0, k);
   pose = follow(pose, to, k);
   const s = finale && finale.shake > 0.002 ? finale.shake * pose.d * 0.014 : 0;

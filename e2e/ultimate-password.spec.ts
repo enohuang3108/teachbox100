@@ -110,7 +110,7 @@ test("終極密碼畫不出 3D：改用一格格數字鈕，照樣能破解", as
   else await withoutWebGL(page);
   await seed(page);
   await page.goto(PATH, { waitUntil: "domcontentloaded" });
-  await expect(page.locator("[data-password-flat]")).toBeVisible();
+  await expect(page.locator("[data-password-flat]")).toBeVisible({ timeout: 20_000 }); // three.js 版要先下載完引擎才知道畫不出來
   await hole(page, 20).click();
   await page.getByRole("button", { name: "放進 20 號洞", exact: true }).click();
   await expect(page.getByText("破解成功！", { exact: true })).toBeVisible();

@@ -1,3 +1,3 @@
 // scripts/launcher/build-worker.mjs 產生，不要手改。來源：components/cannon-lite/game.ts、components/cannon-lite/ivy.ts、components/cannon-lite/rig.ts、components/cannon-lite/scene.ts、components/cannon-lite/worker.ts、components/cannon/rig.js、lib/gl/first-frame.ts、lib/gl/math.ts、lib/gl/obj.ts、lib/gl/renderer.ts、lib/gl/shaders.ts、lib/gl/viewport.ts、lib/gl/worker-shell.ts、lib/three-quality.ts
-export const BOOT_URL = "/launcher/cannon-boot.6630236454.js";
-export const WORKER_URL = "/launcher/cannon-worker.06502a3051.js";
+export const BOOT_URL = "/launcher/cannon-boot.708d9b9681.js";
+export const WORKER_URL = "/launcher/cannon-worker.f825598e34.js";

@@ -60,7 +60,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 頁面：`lib/gl/lite-unit.ts` 的 `defineLiteUnit`、`LiteCanvas.tsx`（畫布與啟動程式）、`use-lite-engine.ts`（接上 worker、resize、離開收掉）。
 - 城堡戰與首頁早於這套，只共用頁面側與 `viewport.ts`；它們的鏡頭與場景格式不同，不要硬併。
 
-`components/morris-lite/` 是最小的完整範例。順序照小到大：monopoly → ultimate-password → draw（wheel、gacha、ichiban、ladder、dice）→ quest → rail-rush（morris、territory 已搬）。
+`components/morris-lite/` 是最小的完整範例。剩下的順序：monopoly、quest → draw（wheel、gacha、ichiban、ladder、dice 共用一座引擎與畫布，最後單獨做）。形狀全部用程式做、沒有匯出場景檔的單元照 `components/rail-rush-lite/`（`lib/gl/shapes.ts`，`lite-units.json` 標 `"scene": false`）；幾百個按鈕跟著 3D 位置走的照 `components/ultimate-password-lite/`。
 
 1. three.js 引擎在開發模式掛 `window.__<unit>.exportable`（格式寫在 `scene-export.mjs` 開頭）：`dyn` 列出會動的物件與 role，`skip` 列出執行時才有的（示範棋、特效；用 getter，匯出當下才取），`mats` 列出之後會換上的材質，`extra` 放 worker 要的常數。→ 只露資料，不改行為。
 2. 在 `lib/gl/lite-units.json` 加一列（`path` 自己引擎的網址、`three` 原網址、`export.global`），先放好 `generated/{scene,boot,worker-src}.ts` 的空殼（少一個整站都編不過），dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
@@ -79,7 +79,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 
 - OffscreenCanvas 的第一格要主執行緒掛上才看得到，之後的每一格不用。React 主程式一開跑就是 0.3 秒的長任務，第一格要趕在它前面：先設真正的大小、clear、讓那一格送出去，**下一段**才編 shader。大小由 `canvasPixels` 一個公式算；之後再設 `width`／`height`（就算一樣大）會清空、要重掛。
 - 串流不要從主執行緒轉交 worker：每一段資料都經過主執行緒，被長任務卡住 0.4 秒。兩邊各 fetch 同一個帶 hash 的網址，靠快取。
--站內換頁時預熱就先做一個沒放進頁面的畫布交給 worker，畫好再放進來。
+- 站內換頁時預熱就先做一個沒放進頁面的畫布交給 worker，畫好再放進來。
 - 站內換頁開 worker 會被主執行緒拖約 0.3 秒：滑上連結（pointerover／focusin／touchstart）就預熱（`lib/gl/lite-units.ts` 的 `warmAll`）。
 - 伺服器不壓 `application/octet-stream`：場景檔自己 gzip，worker 用 `DecompressionStream` 解。
 - HTML 裡的 inline script 會被 CSS 擋；用 `<script async src fetchPriority="high">`，React 19 會搬進 `<head>`。
@@ -96,4 +96,10 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - `font-display: block` 的字型不要 preload：preload 時第一格明顯晚畫，worker 早就畫好也看不到（單元頁首屏字型拿掉 preload，3D 出現 0.73 → 0.39 秒，數字在 `docs/seo/history.md`；字型 0.4 秒就到、FP 卻在 0.72 秒，機制未確認）。
 - 匯出時 three.js 版場景裡剛好擺著的東西（設定頁的示範棋）會被當成不會動的烘進去：列進 `skip`。
 - worker 收盤面訊息要照順序：場景檔最後一份到的當下就補做排隊中的訊息，不要等 init 的 await 回來（中間會先收到新的）。
+- `useInsets` 還沒量到時給 `UNMEASURED`（四個 0 是「不知道」），`useLiteEngine` 看到就不送；照送的話 React 接手時鏡頭會跳到正中央再跳回來。insets 要原封不動往下傳，展開成新物件就認不出來。
+- 手機的設定頁把舞台藏起來，worker 還是照算鏡頭：露出來時 `stage.settling` 有 0.4 秒是 true，鏡頭要直接就位（`e2e/morris.spec.ts` 的手機測試）。
+- worker 每格傳回幾百個 DOM 位置：主執行緒合併成一格擺一次，大小與字級寫在外框的 CSS 變數，每個按鈕只改 `transform`（324 個洞從 10 fps 到 52 fps）。
+- 沒寫 `colorspace_fragment` 的 `ShaderMaterial` 不轉 sRGB，搬成 `CustomMat` 也不要轉；數量會變的形狀先留固定數量（索引不會更新）；匯出器不匯出 blending，在 worker 設。
+- Lambert 不會自己設 `aColor`：整個場景沒有 toon 材質時要先設成白。有顏色的太陽、補光與霧用 `renderer.setScenic`。
+- vitest 只收 `lib/`、`app/` 的測試，放在 `components/` 會靜靜地不跑。
 - 記憶體省得不多（城堡戰整組行程 465 → 450 MB），主要賺在載入時間與主執行緒；不要拿記憶體當搬引擎的理由。

@@ -150,7 +150,7 @@ function goal(t: number, dt: number): Orbit {
 let viewProj: M4 = identity();
 function aim(t: number, dt: number, r: Renderer) {
   // 巡禮可能繞了很多圈，開局只走到最近的正向角度（follow 取最近的一圈）
-  pose = follow(pose, goal(t, dt), stage.still ? 1 : 1 - Math.exp(-dt * (view === "tour" ? 6 : 2.4)));
+  pose = follow(pose, goal(t, dt), stage.still || stage.settling ? 1 : 1 - Math.exp(-dt * (view === "tour" ? 6 : 2.4)));
   const { width, height } = stage.viewport.current!, cam = orbitCamera(pose, { ...file().camera!, width, height });
   r.setCamera(cam.world, cam.proj);
   viewProj = cam.viewProj;

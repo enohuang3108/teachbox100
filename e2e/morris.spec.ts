@@ -201,3 +201,18 @@ test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：改用�
   await page.getByRole("button", { name: "空格 1", exact: true }).click();
   await expect(page.locator('[data-morris-cell="0"]')).toHaveAccessibleName("藍隊的棋");
 });
+
+test("手機按開始：棋盤直接就位，鏡頭不從藏著的設定頁那個角度飛過來", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openSetup(page, MORRIS_PATH);
+  if (isLitePath(MORRIS_PATH)) await page.waitForTimeout(1500); // 讓 worker 在藏著的設定頁先轉一段
+  await page.getByRole("button", { name: "開始比賽", exact: true }).click();
+  // 就位的寬限是 0.4 秒；飛過來的話 1 秒後還差很多
+  await page.waitForTimeout(1000);
+  const early = await page.locator('[data-morris-cell]').first().boundingBox();
+  const settled = await boardBox(page);
+  expect(early!.width).toBeGreaterThan(20);
+  expect(Math.abs(early!.x - settled.x)).toBeLessThan(2);
+  expect(Math.abs(early!.y - settled.y)).toBeLessThan(2);
+});

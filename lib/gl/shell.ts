@@ -24,8 +24,8 @@ export interface EngineOptions {
   canvasId: string;
   /** 網址（直接開網址時，有快取）或程式碼字串（站內換頁時跟著頁面的 JS 來，不用再等一個請求） */
   worker: { url: string } | { source: string };
-  /** 第一個場景檔：一開始就抓進快取，worker 開好再自己讀 */
-  scene: string;
+  /** 第一個場景檔：一開始就抓進快取，worker 開好再自己讀。沒有場景檔的單元（形狀都在 worker 裡做）不給 */
+  scene?: string;
   /** 交畫布時一起送的版面（畫面大小、留白…），各單元自己算；canvasHeight：畫布比排版用的高還高時（首頁） */
   view: () => View;
   /** 畫布像素密度的上限 */
@@ -60,10 +60,10 @@ export function startEngine(o: EngineOptions): EngineState | null {
     return null;
   }
   performance.mark(`${o.key}:boot`);
-  const url = new URL(o.scene, location.href).href;
+  const url = o.scene && new URL(o.scene, location.href).href;
   // 只是提早把檔案抓進瀏覽器快取：worker 還在下載自己的程式時資料已經在路上，worker 開好再自己讀同一個網址（網址帶 hash、永久快取）。
   // 不要把串流轉交給 worker：每一段資料都要經過主執行緒，React hydrate 那段長任務會把它卡住 0.4 秒
-  fetch(url, { priority: "high" } as RequestInit).then((res) => res.arrayBuffer()).catch(() => null);
+  if (url) fetch(url, { priority: "high" } as RequestInit).then((res) => res.arrayBuffer()).catch(() => null);
   let source: string;
   if ("url" in o.worker) {
     const code = new URL(o.worker.url, location.href).href;
