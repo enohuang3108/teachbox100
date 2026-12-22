@@ -1,12 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
-import { DRAW_PATH } from "./draw-path";
 import { withoutScene } from "./without-webgl";
 
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
 
 async function start(page: Page) {
-  await page.goto(`${DRAW_PATH}/wheel`, { waitUntil: "domcontentloaded" });
+  await page.goto("/draw/wheel", { waitUntil: "domcontentloaded" });
   await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華");
   await page.getByRole("button", { name: "開始", exact: true }).click();
 }
@@ -50,11 +49,11 @@ test("畫不出 3D 時，抽籤轉盤照樣轉得出結果", async ({ page }) =>
 });
 
 test("在抽籤島點轉盤就進設定，按上一頁回到島", async ({ page }) => {
-  await page.goto(DRAW_PATH);
+  await page.goto("/draw");
   const tag = page.getByRole("navigation", { name: "選一種" }).getByRole("link", { name: "抽籤轉盤" });
   await tag.click();
   await expect(page.getByRole("textbox", { name: "名單，一行一個" })).toBeVisible();
-  await expect(page).toHaveURL(new RegExp(`${DRAW_PATH}/wheel$`));
+  await expect(page).toHaveURL(/\/draw\/wheel$/);
   await page.goBack();
   await expect(tag).toBeVisible();
   await expect(page.locator("main canvas")).toBeVisible();

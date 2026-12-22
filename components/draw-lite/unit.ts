@@ -3,7 +3,7 @@
 import { defineLiteUnit, setupPageView } from "@/lib/gl/lite-unit";
 import { SCENE, SCENE_SIZE } from "./generated/scene";
 
-export const DRAW_BASE = "/draw-lite";
+export const DRAW_BASE = "/draw";
 const viewOf = (path: string) => path.slice(DRAW_BASE.length + 1) || "island";
 
 /** 分類頁：畫布是整個視窗，鏡頭框同 DrawHub 的 FRAME */

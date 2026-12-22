@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { revealStage } from "@/components/atoms/Wipe";
+import { revealStage } from "@/lib/reveal-stage";
 import type { Insets } from "@/lib/hooks/useInsets";
 import type { Game } from "@/lib/rail-rush/game";
 import { createRailEngine } from "./engine";

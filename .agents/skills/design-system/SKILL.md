@@ -92,14 +92,7 @@ DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，那條路徑才跟�
 
 鍵盤觸發的動作不做動畫 —— 一天按上百次的東西，動畫只會讓它變慢。
 
-換頁有兩種，看單元有沒有 3D 要等：
-
-| 換頁 | 用 | 時長 |
-|---|---|---|
-| 進出有 3D 的單元（`WIPE_PAGES`） | 筆刷 `components/atoms/Wipe.tsx` | `--wipe-time` 0.6s；整段播放速度用 `--wipe-ms` 調 |
-| 其他單元（翻牌配對、終極密碼、金錢、時鐘…） | view transition 淡入淡出 | 0.2s（`::view-transition-*`） |
-
-兩個值都在 `styles/globals.css`，別在元件裡另寫時長。
+換頁全站都是 view transition 淡入淡出 0.2s（`styles/globals.css` 的 `::view-transition-*`），別在元件裡另寫時長。3D 還沒畫好時不要拿東西蓋著等。
 
 Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
 

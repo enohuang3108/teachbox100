@@ -1,12 +1,10 @@
 "use client";
 
 import atlas from "@/components/home/generated/monopoly-atlas.webp";
-import { painted, WIPE_COLORS, WIPE_PAGES } from "@/components/atoms/Wipe";
 import { closeIntro, fadeIntro, introOn } from "@/components/home/intro";
 import { ISLANDS } from "@/components/home/stage";
 import { getTheme, onThemeChange } from "@/components/home/theme";
 import { settle } from "@/lib/page-settled";
-import { useTransitionRouter } from "next-view-transitions";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
@@ -43,9 +41,6 @@ if (typeof window !== "undefined" && location.pathname === "/" && worthTrying())
 export function HomeScene() {
   const mount = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const transition = useTransitionRouter();
-  const go = useRef(transition);
-  go.current = transition;
 
   useEffect(() => {
     const root = mount.current?.closest<HTMLElement>(".home");
@@ -80,51 +75,11 @@ export function HomeScene() {
         .finally(() => signal.aborted || closeIntro(intro));
     }
     const tooLong = setTimeout(sceneDone, 3000);
-    // 從單元頁點回來（WipeExit）：筆刷蓋著進來，3D 好了（或等太久）才倒著收
-    if ("wipeBack" in document.documentElement.dataset)
-      loaded
-        .then(painted)
-        .then(() => signal.aborted || delete document.documentElement.dataset.wipeBack);
     signal.addEventListener("abort", () => {
       clearTimeout(tooLong);
       // dev 的 StrictMode 會拆了馬上重掛，畫面還在就留著給下一次
       setTimeout(() => intro?.isConnected || closeIntro(intro));
     });
-
-    // 進單元：筆刷掃進來，蓋滿了才換頁；單元頁好了筆刷再掃走（Wipe）。從各站的按鈕進去，鏡頭還會往那座島推。
-    // 站上按鈕、目錄卡片、「找教具」選單（portal 在 body）都算，所以聽 document；比 Link 的 onClick 早跑，擋下來自己換頁
-    const enter = async (e: MouseEvent) => {
-      const link = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
-      const path = link?.getAttribute("href") ?? "", wipe = WIPE_PAGES[path];
-      if (!link || !wipe || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // 另開分頁，首頁不動
-      e.preventDefault();
-      e.stopPropagation();
-      if ("leaving" in root.dataset) return;
-      root.dataset.leaving = "";
-      router.prefetch(path);
-      root.dispatchEvent(new Event("home-leave", { bubbles: true })); // 選單疊在筆刷上面，要自己關
-      root.style.setProperty("--wipe", WIPE_COLORS[wipe]);
-
-      const still = link.closest(".home-pin")?.querySelector("img");
-      const moves: Animation[] = [];
-      if (still) {
-        const box = still.getBoundingClientRect();
-        const move = { duration: 300, easing: "ease-in-out", fill: "forwards" } as const;
-        const push = { transform: "scale(1.6)" };
-        mount.current!.style.transformOrigin = `${box.x + box.width / 2}px ${box.y + box.height / 2}px`;
-        moves.push(still.animate(push, move), mount.current!.animate(push, move));
-        for (const text of root.querySelectorAll(".home-hero, .home-copy"))
-          text.animate({ opacity: 0 }, { ...move, duration: 150 });
-      }
-      // 筆刷是 CSS transition，data-leaving 一設就開跑；兩邊都好了才換頁
-      const brush = root.querySelector(".home-wipe")?.getAnimations({ subtree: true }) ?? [];
-      await Promise.all([...moves, ...brush].map((a) => a.finished));
-      if (!signal.aborted) go.current.push(path);
-    };
-    document.addEventListener("click", enter, { capture: true, signal });
-    // 換頁變成整頁重載時，按上一頁會拿回離開那一刻的畫面，筆刷要收掉
-    window.addEventListener("pageshow", (e) => e.persisted && "leaving" in root.dataset && location.reload(), { signal });
 
     const backToStills = () => {
       building?.abort();

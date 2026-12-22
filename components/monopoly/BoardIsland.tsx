@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { revealStage } from "@/components/atoms/Wipe";
+import { revealStage } from "@/lib/reveal-stage";
 import { useInsets } from "@/lib/hooks/useInsets";
 import { IslandFrame, type IslandProps } from "./IslandFrame";
 import { createMonopolyIsland } from "./island";

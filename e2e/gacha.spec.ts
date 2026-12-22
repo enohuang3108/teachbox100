@@ -1,12 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
-import { DRAW_PATH } from "./draw-path";
 import { withoutScene } from "./without-webgl";
 
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
 
 async function start(page: Page) {
-  await page.goto(`${DRAW_PATH}/gacha`, { waitUntil: "domcontentloaded" });
+  await page.goto("/draw/gacha", { waitUntil: "domcontentloaded" });
   await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華");
   await page.getByRole("button", { name: "開始", exact: true }).click();
 }

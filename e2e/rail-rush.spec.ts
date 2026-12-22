@@ -1,10 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import { isLitePath, openScene } from "./open-setup";
+import { openScene } from "./open-setup";
 import { DEFAULT_QUESTIONS } from "../lib/questions/default-questions";
 
-// RAIL_PATH=/rail-rush-lite 對自己引擎的版本跑同一份
-const RAIL_PATH = process.env.RAIL_PATH ?? "/rail-rush";
-const LITE = isLitePath(RAIL_PATH);
+const RAIL_PATH = "/rail-rush";
 
 // 朗讀完才能作答，測試環境沒有聲音可等
 test.beforeEach(({ page }) => page.addInitScript(() => Object.defineProperty(window, "speechSynthesis", { value: undefined })));
@@ -31,8 +29,8 @@ async function answer(page: Page, correct: boolean) {
 const tab = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
 const setup = async (page: Page) => {
   await openScene(page, RAIL_PATH);
-  // 自己引擎的版本要真的畫出 3D，不能悄悄落到沒有場景的退路
-  if (LITE) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.["rail-rush"]?.drawn ?? false)).toBe(true);
+  // 要真的畫出 3D，不能悄悄落到沒有場景的退路
+  await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.["rail-rush"]?.drawn ?? false)).toBe(true);
   await tab(page, "遊戲設定");
 };
 const level = (page: Page, name: RegExp) => page.getByRole("radiogroup", { name: "遊戲難度" }).getByRole("radio", { name });
@@ -202,8 +200,7 @@ test("遊玩時右側圓鈕依序排列，暫停倒數、確認後才換地圖�
   await expect(exit).toBeHidden();
 });
 
-test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：沒有場景，格子按鈕照樣能鋪軌、離開", async ({ page }) => {
-  test.skip(!LITE, "只有用自己引擎的網址（RAIL_PATH=/rail-rush-lite）才跑");
+test("拿不到 OffscreenCanvas（舊瀏覽器）：沒有場景，格子按鈕照樣能鋪軌、離開", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   await page.addInitScript(() => {
@@ -226,7 +223,6 @@ test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：沒有�
 });
 
 test("自己引擎的版本：React 接手時鏡頭不跳（還沒量到設定卡之前，不把 0 的四邊送給 worker）", async ({ page }) => {
-  test.skip(!LITE, "只有用自己引擎的網址（RAIL_PATH=/rail-rush-lite）才跑");
   await page.addInitScript(() => {
     const sent: number[] = ((window as { __insets?: number[] }).__insets = []);
     const post = Worker.prototype.postMessage;

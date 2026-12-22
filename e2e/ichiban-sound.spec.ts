@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { DRAW_PATH } from "./draw-path";
 
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
@@ -13,7 +12,7 @@ test("撕票有合成音訊，關閉音效後不再觸發且設定重整保留",
       return start.apply(this, args);
     };
   });
-  await page.goto(`${DRAW_PATH}/ichiban`, { waitUntil: "domcontentloaded" });
+  await page.goto("/draw/ichiban", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "開始", exact: true }).click();
   await page.getByRole("button", { name: "第 1 張籤", exact: true }).press("Enter");
   const tear = page.getByRole("button", { name: "按住一番賞票券，從左往右撕開封條" });

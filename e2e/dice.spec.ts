@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { DRAW_PATH } from "./draw-path";
 
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
@@ -7,7 +6,7 @@ if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-ang
 const FACES = ["跳三下", "拍手五下", "唱首歌", "學動物叫", "原地轉圈", "再擲一次"];
 
 test("設定三顆文字骰，擲出後每顆都是骰面上的字", async ({ page }) => {
-  await page.goto(`${DRAW_PATH}/dice`);
+  await page.goto("/draw/dice");
   await page.getByText("3 顆", { exact: true }).click();
   await page.getByText("文字骰", { exact: true }).click();
   await page.getByRole("button", { name: "骰面", exact: true }).click();
@@ -23,7 +22,7 @@ test("設定三顆文字骰，擲出後每顆都是骰面上的字", async ({ pa
 });
 
 test("數字骰擲兩顆會顯示總和", async ({ page }) => {
-  await page.goto(`${DRAW_PATH}/dice`);
+  await page.goto("/draw/dice");
   await page.getByText("2 顆", { exact: true }).click();
   await page.getByText("數字骰", { exact: true }).click();
   await page.getByRole("button", { name: "開始", exact: true }).click();

@@ -74,7 +74,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 - 運鏡一路等速、只變遠近與位置，不停頓也不切鏡頭；減少動態時停在全景。
 - 遊玩頁沒有頂列：`setup` 傳 `play`（`components/molecules/PlayBar.tsx`），開始後換成浮在場景上的圓鈕。順序每個單元都一樣，左上：離開；右邊直排：全螢幕、說明、聲音、設定、重新、暫停。離開與重新的確認、暫停畫面都在 `PlayBar` 裡，頁面只給 `usePause()` 與要做的事；有計時的遊戲在 `setupOpen || pause.frozen` 時停住。場景上下鋪滿，左右各避開一顆鈕（手機 3.25rem、桌機 4rem）。有結算的遊戲傳 `onFinish`，離開的確認視窗會多「直接結算」；有自己音量面板的傳 `audio`；整局的倒數或目標傳 `status`，固定在左上離開的右邊；內容吃寬的單元傳 `phoneRow`，手機改成上面一排。翻牌配對、大富翁、領地戰已改，其他單元輪到時再改，改完就不用再傳 `actions`。
 - 答題一律用 `components/organisms/TeamQuestionCard.tsx`（`TeamQuestionCard`＋`TeamQuestion`），不另做答題框。全班或輪流答的單元只有一個框，放在畫面中下、桌機寬 60cqw（`components/monopoly/QuestionDialog.tsx`、`components/rail-rush/QuizCard.tsx`）；兩隊搶答的單元左右各一個框貼在畫面下緣（`components/cannon/CannonStage.tsx`、`components/territory/TerritoryStage.tsx`）；不分紅藍隊的傳 `color`，先看題再給選項的傳 `hideOptions`，要老師按了才繼續的傳 `next`。
-- 換頁轉場：有 3D 要等的單元放 `Wipe` 並列進 `WIPE_PAGES`，進出都是筆刷；沒有 3D 的不放，走全站 0.2 秒淡入淡出。
+- 換頁轉場：走全站 0.2 秒淡入淡出，單元不另外放。
 - 加進 `e2e/open-setup.ts` 的 `SETUP_PAGES`。
 
 ### 練習單元：首頁世界裡的一個地方

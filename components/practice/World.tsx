@@ -1,6 +1,6 @@
 "use client";
 
-import { revealStage } from "@/components/atoms/Wipe";
+import { revealStage } from "@/lib/reveal-stage";
 import { getTheme } from "@/components/home/theme";
 import type { Insets } from "@/lib/hooks/useInsets";
 import { cn } from "@/lib/utils";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { revealStage } from "@/components/atoms/Wipe";
+import { revealStage } from "@/lib/reveal-stage";
 import { createDrawEngine } from "./engine";
 import { loadIchibanModel } from "@/lib/ichiban/model";
 import type { SceneProps, ToolKey } from "./types";

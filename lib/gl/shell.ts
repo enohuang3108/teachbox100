@@ -77,12 +77,11 @@ export function startEngine(o: EngineOptions): EngineState | null {
     if (type === "fail") {
       state.failed = true;
       console.warn(`${o.key}（自己的引擎）沒有啟動`, e.data.error ?? "");
-      state.canvas?.setAttribute("data-drawn", ""); // 筆刷、到齊的判斷不要一直等
+      state.canvas?.setAttribute("data-drawn", ""); // 到齊的判斷不要一直等
       o.onFail?.(state);
     } else if (type === "drawn") {
       state.drawn = true;
       state.marks = e.data.marks;
-      // 筆刷（.wipe）看到同一層有 data-drawn 就收，純 CSS，不用等 React
       state.canvas?.setAttribute("data-drawn", "");
     } else if (type === "complete") state.complete = e.data.marks?.complete ?? null;
   });
@@ -143,7 +142,7 @@ function warm(e: Event) {
   const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
   if (!link) return;
   const href = new URL(link.href, location.href);
-  const entry = warmTable.get(href.pathname); // 路徑要完全一樣：/quiz/cannon 不能預熱到 /quiz/cannon-lite
+  const entry = warmTable.get(href.pathname); // 路徑要完全一樣：/draw 不能預熱到 /draw/wheel 的鏡頭
   if (!entry || location.pathname === href.pathname || engineOf(entry.key)) return;
   const canvas = document.createElement("canvas");
   canvas.className = entry.canvasClass;

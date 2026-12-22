@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Shot, Side } from "@/lib/cannon/game";
-import type { Insets } from "@/lib/hooks/useInsets";
+import type { Shot } from "@/lib/cannon/game";
+import type { SceneProps } from "@/components/cannon/CannonStage";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import { WORKER_SRC } from "./generated/worker-src";
 import { cannon } from "./unit";
@@ -19,14 +19,7 @@ export default function LiteScene({
   onCollapsed,
   onLanded,
   showcase,
-}: {
-  shots: Shot[];
-  durability: number;
-  insets: Insets;
-  onCollapsed: (side: Side) => void;
-  onLanded: (shot: Shot) => void;
-  showcase: "orbit" | "tour" | null;
-}) {
+}: SceneProps) {
   const played = useRef(0);
   const built = useRef(durability);
   const waiting = useRef(new Map<number, Shot>());

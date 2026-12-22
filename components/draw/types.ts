@@ -43,11 +43,11 @@ export interface SceneProps {
   /** 沒有 WebGL，或顯示卡中途收走 */
   onFail: () => void;
 }
-/** 六頁的主體兩版共用，差在這裡；不給就是 three.js 版 */
+/** 六頁的主體兩版共用（自己的引擎、開發用的 three.js 版），差在這裡；由路由傳進來 */
 export interface DrawVersion {
-  Scene?: ComponentType<SceneProps>;
+  Scene: ComponentType<SceneProps>;
   /** hydrate 之前先放的（自己引擎的畫布，伺服器 HTML 就有） */
   before?: ReactNode;
-  /** 頁面上的連結換成這一版的網址 */
+  /** 開發用的 three.js 版（/three/draw）：頁面上的連結換成那一版的網址 */
   linkOf?: (path: string) => string;
 }

@@ -18,9 +18,24 @@ let pending: "orbit" | "tour" | null = "tour";
 // 畫布大小與畫質（記憶體小先降、跑不動再降）：lib/gl/viewport.ts
 const viewport = createViewport();
 
-function size(v: View) {
+// 鏡頭現在照著框的留白；設定卡收走、題目框升上來時慢慢移到 view.insets，不能一下跳過去
+let inset: Insets | null = null;
+
+function size(v: View & { appeared?: boolean }) {
+  view = v;
   viewport.size(v);
-  rig?.fit(v.width, v.height, v.insets);
+  // 剛露出來的舞台（手機按開始）與減少動態直接就位
+  if (!inset || reducedMotion || v.appeared) inset = { ...v.insets };
+  rig?.fit(v.width, v.height, inset);
+}
+
+const EDGES = ["top", "right", "bottom", "left"] as const;
+function easeInset(dt: number) {
+  const goal = view?.insets;
+  if (!rig || !view || !goal || !inset || EDGES.every((e) => inset![e] === goal[e])) return;
+  const k = 1 - Math.exp(-dt * 4);
+  for (const e of EDGES) inset[e] = Math.abs(goal[e] - inset[e]) < 0.5 ? goal[e] : inset[e] + (goal[e] - inset[e]) * k;
+  rig.fit(view.width, view.height, inset);
 }
 
 // 兩件事各自先做、都好了才開始畫：場景檔（啟動程式一開就下載）、畫布（頁面上出現才交過來）
@@ -66,6 +81,7 @@ function frame(now: number, r: Renderer) {
   viewport.watch(now);
   const dt = last ? Math.min(0.05, Math.max(0, (now - last) / 1000)) : 0;
   last = now;
+  easeInset(dt);
   game.step(now / 1000, dt);
   const { world, proj } = rig.update(dt);
   r.setCamera(world, proj);
@@ -75,7 +91,7 @@ function frame(now: number, r: Renderer) {
 }
 
 type Message =
-  | ({ type: "resize" } & View)
+  | ({ type: "resize"; appeared?: boolean } & View)
   | { type: "showcase"; mode: "orbit" | "tour" | null }
   | { type: "fire"; id: number; side: number; damage: number; strong: boolean; power: "meteor" | "lightning" | null }
   | { type: "reset"; durability: number }

@@ -34,8 +34,7 @@ for (const path of pages) {
   });
 }
 
-// ULTIMATE_PASSWORD_PATH=/ultimate-password-lite：同一套測試跑自己引擎的版本（實驗）
-const PASSWORD_PATH = process.env.ULTIMATE_PASSWORD_PATH ?? "/ultimate-password";
+const PASSWORD_PATH = "/ultimate-password";
 
 /** 終極密碼：用鍵盤選洞（不經滑鼠點擊的拉近），石頭浮上去後按「放進」 */
 async function placeStone(page: Page, n: number) {

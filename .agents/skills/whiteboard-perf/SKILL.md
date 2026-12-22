@@ -11,7 +11,7 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
 
 - 單元頁 3D 第一次出現 < 0.5 秒，首頁 < 0.3 秒（白板條件、直接開網址）。
 - 3D 要真的畫，不做 3D 預渲染圖。靜態圖只在拿不到 OffscreenCanvas／WebGL2 或顯示卡被收走時才用，一般瀏覽器**不下載**（CSS 背景圖掛在 `html[data-*-still]` 底下）。
-- 壓到 0.5 秒內的頁面不蓋筆刷轉場（從 `WIPE_PAGES` 拿掉）。
+- 頁面不蓋轉場等 3D（筆刷 2026-12-22 整套拿掉）：走全站 0.2 秒淡入淡出。
 - 樹、石頭、藤蔓等環境可以用 seed 在 worker 裡長，不必存進場景檔；同一個 seed 要跟 three.js 版長得一樣（`lib/gl/cannon-ivy.test.ts` 那種對照測試）。
 - 設定卡不寫進 HTML。
 - 教學單元（時鐘、金錢、九九乘法、噪音計）的 3D 是 2026-12-22 新做的 three.js 版，共用 `components/practice/engine.js`，商品也改成程式做的模型、不再載 glb。還沒搬到自己的引擎。
@@ -68,14 +68,16 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 3. 建 `components/<unit>-lite/`：`unit.ts`、`worker.ts`、元件，照 `morris-lite`；`lib/gl/lite-units.ts` 接上預熱。大小會隨設定變的場景不能整座匯出，照領地戰做：位置公式抽到兩版共用的 `components/<unit>/layout.ts`，匯出零件（地面從兩種大小量出每個頂點跟著移多少，`parts.js`），worker 用 `lib/gl/stretch.ts` 換大小、用同一個 seed 擺樹石。第一格要知道的設定（格數）由 `unit.ts` 的 `init` 從 localStorage 讀，不等 React。規則與回合狀態留在主執行緒，worker 只負責畫。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`。
 4. 頁面主體搬成 `components/<unit>/<Unit>Page.tsx`，收 `Scene` 與 `canvas`；比對期間用 `app/<path>-lite/page.tsx` 傳自己引擎的進去（`layout.tsx` 設 noindex），自己引擎的程式才不會打包進原本的頁面。→ `pnpm build` 的路由表裡原頁面大小沒變。
 5. 兩版截圖逐狀態比對：設定頁、遊戲中每種動畫、提示、勝利畫面、點擊位置（按鈕加 outline 截圖）。用 `scripts/launcher/compare.mjs`（假時鐘，兩版停在同一毫秒；檔頭有場景檔範例）拍、`compare.py` 左右拼圖加像素差，場景檔放暫存目錄。拼圖要自己打開看。→ 一樣。
-6. 同一份 e2e 用環境變數換路徑跑 lite（`MONOPOLY_PATH=/monopoly-lite`）（登記在 `lite-units.json` 的網址不會關 WebGL）；本機加 `E2E_GPU=1` 用真的顯示卡，時間約剩一半，幾個單元的環境變數可以一起設、`--workers=3` 一次跑完；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
+6. 同一份 e2e 改網址跑 lite（登記在 `lite-units.json` 的網址不會關 WebGL）；本機加 `E2E_GPU=1` 用真的顯示卡，時間約剩一半，`--workers=3` 一次跑完；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
 7. `perf-first3d` 跟 three.js 版輪流量；不到 0.5 秒就用 `performance` 的 paint、longtask 與引擎的 marks 拆時間。→ 3D 出現 < 0.5 秒，或寫清楚卡在哪一段。
 8. `docs/testing.md` 加這個單元的列，數字寫進 `docs/seo/history.md`，commit 到 dev（不 push）。
-9. 換掉正式路由（每個單元各自 commit；`/quiz/morris` 是範例）。條件：用 `compare.mjs` 重拍一次一致、e2e 全綠、速度有量。
-   - 頁面主體的 3D 一律從 props 傳進來（`Scene`、`canvas`），主體與舞台不能 import three.js 版；three.js 版登記到 `app/three/[unit]/page.dev.tsx`（`*.dev.tsx` 只在開發時存在），匯出與比對都從 `/three/<unit>` 跑。
+9. 換掉正式路由（`/quiz/morris` 是範例）。條件：用 `compare.mjs` 重拍一次一致、e2e 全綠、速度有量。
+   - 頁面主體的 3D 一律從 props 傳進來（`Scene`、`canvas`），主體與舞台不能 import three.js 版；three.js 版登記到 `app/three/[...path]/page.dev.tsx`（`*.dev.tsx` 只在開發時存在），匯出與比對都從 `/three/<unit>` 跑。
    - `lite-units.json`：`path` 改正式網址、`three` 改 `/three/<unit>`；正式 `page.tsx` 傳自己引擎的元件，刪 `-lite` 路由。grep 剩下的 `-lite"` 網址（提早載入的 `location.pathname ===` 判斷寫錯不會紅，只會變慢）。
    - 每個單元的啟動程式都內嵌整份 json：九包全部重跑 `build-worker.mjs`。
-   - 筆刷：`WIPE_PAGES` 的那一列跟頁面裡的 `<Wipe>` 同一個 commit 拿掉，只拿一邊會刷滿了沒人收；從首頁點進去看一次。
+   - `lite-units.json` 的 `also`（好幾頁共用一個引擎）與 `unit.ts` 裡的網址常數（`DRAW_BASE`）一起改。
+   - `-lite` 路由資料夾裡的 `unit.test.ts` 先搬到正式路由再刪：vitest 少跑幾個檔不會紅，刪完比對測試數量。
+   - 正式 `page.tsx` 要匯出 `metadata` 時不能傳元件當 props：包一層 client 元件（`components/draw-lite/LiteHub.tsx`）。
    - e2e：單元自己的 spec 用 `openScene`（3D），其他 spec 的 `openSetup` 走平面版；`e2e/lite-units.spec.ts` 自動檢查引擎有畫、沒有下載 three.js；`.factory/test` 補 `components/<unit>-lite/*`。
    - 平面版留給拿不到 OffscreenCanvas／WebGL2 的瀏覽器。這些瀏覽器會從 3D 降成平面版：門檻約是 Chrome 80、Firefox 113、Safari 17。站上的版本查 Sentry：dataset `spans`、query `span.op:pageload environment:vercel-production has:browser`、fields `browser` 與 `count()`（`browser.version` 是空的，Umami 沒有版本）。2026-12-22 查過 90 天：最舊是 Chrome 117、Safari 18.5，沒有低於門檻的；iOS app 內建瀏覽器沒帶版本，約 1%。
 
@@ -113,8 +115,9 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 預熱（滑到連結）時不要抓大檔案：會跟換頁的 JS 搶頻寬。init 帶 `warm: true` 就等元件接手的訊息再抓圖（`monopoly-lite/worker.ts` 的 `picture`）。
 - 站內換頁慢、但一換過來 3D 就完整：慢的是頁面不是引擎。用 CDP `Profiler` 看長任務、用請求時間看頁面 JS 被誰擠掉。
 - 記憶體省得不多（城堡戰整組行程 465 → 450 MB），主要賺在載入時間與主執行緒；不要拿記憶體當搬引擎的理由。
-- 引擎早就畫好、畫面卻晚出現：先存錄影的每一格來看（`DEBUG=<目錄>`），多半是頁面蓋著（筆刷 `Wipe`、等 `data-drawn` 的淡入），不是引擎慢。lite 的頁面兩樣都不放。
+- 引擎早就畫好、畫面卻晚出現：先存錄影的每一格來看（`DEBUG=<目錄>`），多半是頁面蓋著（轉場、等 `data-drawn` 的淡入），不是引擎慢。lite 的頁面都不放。
 - 先寫深度再畫半透明玻璃：兩支 vertex shader 的 `gl_Position` 算式一樣還不夠，兩邊都要宣告 `invariant gl_Position`，不然玻璃有破點、白邊斷線。
 - 固定種子只給比對用。使用者會看到的隨機（扭蛋的球）每次開頁要不同：種子從 `performance.timeOrigin` 來，`compare.mjs` 會把它釘住。
 - `expect.poll` 第一次是立刻量：等 3D 停穩的 helper 要從「一定不相等」的值開始比。測試點 3D 物件時，桌機的高度比例在手機上可能剛好落在空隙，多點幾個高度。
-- 拿不到 WebGL 的測試要連 `transferControlToOffscreen` 一起拿掉（`e2e/draw-path.ts` 的 `withoutScene`）：只把主執行緒的 `getContext` 換成 null，worker 照樣畫得出來。
+- 拿不到 WebGL 的測試要連 `transferControlToOffscreen` 一起拿掉（`e2e/without-webgl.ts` 的 `withoutScene`）：只把主執行緒的 `getContext` 換成 null，worker 照樣畫得出來。
+- 主執行緒畫字再 `createImageBitmap` 傳給 worker，一張約 5 毫秒（白板約 20 毫秒）。換頁的 effect 裡一次畫十幾張會把新頁面擋住 0.24 秒：`texture-feed.ts` 等這一格上了畫面才一張張畫，字型已經在就不畫第二次（抽籤分類頁站內換頁 0.48 → 0.23 秒）。

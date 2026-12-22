@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { Wipe } from "@/components/atoms/Wipe";
 import { usePause } from "@/components/molecules/PlayBar";
 import { PageTemplate } from "@/components/templates/PageTemplate";
 import { SetupPanel } from "@/components/territory/SetupPanel";
@@ -19,8 +18,8 @@ const pageInfo: PageWithKey = {
   key: "quiz-territory",
 };
 
-/** lite：用自己的引擎畫（畫布在伺服器 HTML 就有，所以跟場景元件分開傳）；沒給就是 three.js 版。從路由傳進來，兩邊的程式才不會互相打包進去 */
-export function TerritoryPage({ lite }: { lite?: { canvas: (started: boolean) => ReactNode; Scene: ComponentType<SceneProps> } }) {
+/** Scene 是畫 3D 的元件、canvas 是自己引擎的畫布（伺服器 HTML 就有，所以分開傳），由路由傳進來 */
+export function TerritoryPage({ Scene, canvas }: { Scene: ComponentType<SceneProps>; canvas?: (started: boolean) => ReactNode }) {
   // persist 要等 client 才有資料；SEO 區塊在 PageTemplate 裡照常 SSR，只擋遊戲本體
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
@@ -138,10 +137,8 @@ export function TerritoryPage({ lite }: { lite?: { canvas: (started: boolean) =>
         },
       }}
     >
-      {lite?.canvas(started)}
-      {hydrated && <TerritoryStage Scene={lite?.Scene} game={game} started={started} preview={draft} names={names} sound={sound} />}
-      {/* 舞台要等 hydrate 才畫，筆刷不能等：伺服器 HTML 就要蓋著；手機設定頁沒有舞台就不蓋 */}
-      {!lite && <Wipe island="castle" className={started ? undefined : "max-md:hidden"} />}
+      {canvas?.(started)}
+      {hydrated && <TerritoryStage Scene={Scene} game={game} started={started} preview={draft} names={names} sound={sound} />}
     </PageTemplate>
   );
 }

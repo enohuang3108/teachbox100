@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useMemo, useState, type ComponentType } from "react";
 import { useInsets } from "@/lib/hooks/useInsets";
 import { useDiceStore } from "@/lib/dice/store";
@@ -13,10 +12,6 @@ import { useIchibanStore } from "@/lib/ichiban/store";
 import { prizeTotal } from "@/lib/ichiban/prizes";
 import type { MotionValue } from "motion/react";
 import type { DiceView, GachaView, IchibanView, LadderView, SceneProps, ToolKey, WheelView } from "./types";
-
-// three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
-// 不像其他單元提早抓 3D：抽籤島的程式大，提早到會在 hydrate 時執行，白板上量起來反而慢（2026-12-21 A/B）
-const DrawScene = dynamic(() => import("./DrawScene"), { ssr: false });
 
 /** 舞台的外框 */
 export const stageBox = (view: "island" | ToolKey, started: boolean) =>
@@ -31,7 +26,7 @@ export const stageBox = (view: "island" | ToolKey, started: boolean) =>
  * 沒在玩的工具照老師存的設定擺著。只能在 hydrate 之後掛上（名單存在瀏覽器裡）。
  */
 export function DrawStage({
-  Scene = DrawScene,
+  Scene,
   view,
   started = false,
   wheel,
@@ -51,7 +46,7 @@ export function DrawStage({
   onFail,
   children,
 }: {
-  Scene?: ComponentType<SceneProps>;
+  Scene: ComponentType<SceneProps>;
   view: "island" | ToolKey;
   started?: boolean;
   wheel?: WheelView;

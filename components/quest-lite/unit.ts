@@ -8,7 +8,7 @@ export interface FirstView { view: "tour" | "ready" | "game"; state: QuestView }
 
 const saved = (storage: Storage, key: string) => JSON.parse(storage.getItem(key) ?? "null") as { state?: Record<string, unknown>; version?: number } | null;
 
-/** 選了幾關、進行中的那一局，都要等 React 才讀得到：先從存檔拿（lib/quest/store.ts，格式由 app/quiz/quest-lite/unit.test.ts 檢查） */
+/** 選了幾關、進行中的那一局，都要等 React 才讀得到：先從存檔拿（lib/quest/store.ts，格式由 app/quiz/quest/unit.test.ts 檢查） */
 export function firstView(): FirstView {
   let monsters = 3, view: FirstView["view"] = "tour";
   try {

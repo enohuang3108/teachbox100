@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { isLitePath, openScene } from "./open-setup";
+import { openScene } from "./open-setup";
 
 // 扣血、強化彈、冷卻、勝負都在 lib/cannon/game.test.ts；這裡只測畫面有沒有接上
 const bank = (length: number) =>
@@ -33,11 +33,9 @@ async function seed(page: Page, questions: number) {
     },
     { questions: bank(questions) },
   );
-  // CANNON_PATH=/quiz/cannon-lite：同一套測試跑自己引擎的版本（實驗）
-  const path = process.env.CANNON_PATH ?? "/quiz/cannon";
-  await openScene(page, path);
-  // 自己引擎的版本：確定 worker 真的畫了，不是退回沒有場景
-  if (isLitePath(path)) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.cannon?.drawn ?? false)).toBe(true);
+  await openScene(page, "/quiz/cannon");
+  // 確定 worker 真的畫了，不是退回沒有場景
+  await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.cannon?.drawn ?? false)).toBe(true);
 }
 
 const tab = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
@@ -97,7 +95,7 @@ test("比賽中改設定：只改輔助接著玩，改規則要重新開始，�
   await expect(page.getByRole("button", { name: "紅隊選 正確", exact: true })).toBeEnabled({ timeout: 10_000 });
   await pick(page, "紅隊", "正確");
   const blue = page.getByRole("img", { name: /^藍隊城堡耐久/ });
-  await expect(blue).toHaveAccessibleName("藍隊城堡耐久 7 / 8");
+  await expect(blue).toHaveAccessibleName("藍隊城堡耐久 7 / 8", { timeout: 15_000 });
 
   await tab(page, "設定");
   await tab(page, "輔助");

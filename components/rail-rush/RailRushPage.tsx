@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { Wipe } from "@/components/atoms/Wipe";
 import { usePause } from "@/components/molecules/PlayBar";
 import { QuizCard } from "@/components/rail-rush/QuizCard";
 import type { SceneProps } from "@/components/rail-rush/RailScene";
@@ -23,16 +22,16 @@ import { playableOf } from "@/lib/territory/rules";
 
 const pageInfo: PageWithKey = { ...pages["rail-rush"], key: "rail-rush" };
 
-export interface RailLite {
-  /** 畫布在伺服器 HTML 就有，所以跟場景元件分開傳 */
-  canvas: (started: boolean) => ReactNode;
+/** 3D 由路由傳進來 */
+export interface RailScene3D {
   Scene: ComponentType<SceneProps>;
+  /** 自己引擎的畫布：伺服器 HTML 就有，所以跟場景元件分開傳 */
+  canvas?: (started: boolean) => ReactNode;
   /** React 之前就先畫了的那張地圖 */
-  firstMap: () => Game;
+  firstMap?: () => Game;
 }
 
-/** lite：用自己的引擎畫；沒給就是 three.js 版。從路由傳進來，兩邊的程式才不會互相打包進去 */
-export function RailRushPage({ lite }: { lite?: RailLite }) {
+export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
   const [started, setStarted] = useState(false);
@@ -65,7 +64,7 @@ export function RailRushPage({ lite }: { lite?: RailLite }) {
 
   // 答題、暫停或開視窗時火車停住，關掉接著開
   const covered = setupOpen || pause.frozen;
-  const rail = useRailGame(round.level, covered || asked !== null, lite?.firstMap);
+  const rail = useRailGame(round.level, covered || asked !== null, firstMap);
   // 換了一局，上一局的題目就不算
   if (asked && asked.round !== rail.round) setAsked(null);
   const sounds = useSound();
@@ -167,10 +166,10 @@ export function RailRushPage({ lite }: { lite?: RailLite }) {
         },
       }}
     >
-      {lite?.canvas(started)}
+      {canvas?.(started)}
       {hydrated && (
         <RailStage
-          Scene={lite?.Scene}
+          Scene={Scene}
           rail={rail}
           started={started}
           onTap={onTap}
@@ -192,8 +191,6 @@ export function RailRushPage({ lite }: { lite?: RailLite }) {
           }
         />
       )}
-      {/* 舞台要等 hydrate 才畫，筆刷不能等：伺服器 HTML 就要蓋著，從首頁換過來才接得上；手機設定頁沒有舞台就不蓋 */}
-      {!lite && <Wipe island="rail" className={started ? undefined : "max-md:hidden"} />}
     </PageTemplate>
   );
 }

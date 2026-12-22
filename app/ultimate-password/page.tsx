@@ -1,8 +1,8 @@
 "use client";
 
-import PasswordScene from "@/components/ultimate-password/PasswordScene";
 import { UltimatePasswordGame } from "@/components/ultimate-password/UltimatePasswordGame";
+import PasswordLite, { PasswordLiteCanvas } from "@/components/ultimate-password-lite/PasswordLite";
 
-export default function UltimatePasswordPage() {
-  return <UltimatePasswordGame Scene={PasswordScene} />;
+export default function Page() {
+  return <UltimatePasswordGame Scene={PasswordLite} canvas={(started) => <PasswordLiteCanvas started={started} />} />;
 }

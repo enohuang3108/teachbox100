@@ -1,9 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { isLitePath } from "./open-setup";
 
-// MONOPOLY_PATH=/monopoly-lite：同一套測試跑自己引擎的版本（實驗）
-const MONOPOLY_PATH = process.env.MONOPOLY_PATH ?? "/monopoly";
-const LITE = isLitePath(MONOPOLY_PATH);
+const MONOPOLY_PATH = "/monopoly";
 
 // 其他大富翁測試都關掉 3D（open-setup.ts），這裡專門顧 3D 島上的棋盤；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
@@ -28,22 +25,15 @@ test("大富翁在 3D 島上開局、擲骰、棋子走到新的格子，顯示�
   const position = await page.evaluate(() => JSON.parse(localStorage.getItem("monopoly-game")!).state.game.players[0].position);
   expect(position).toBeGreaterThan(0);
 
-  if (LITE) {
-    expect(await page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.monopoly?.drawn)).toBe(true);
-    // 畫布交給 worker 了，頁面拿不到它的 WebGL：請 worker 自己收走
-    await page.evaluate(() => (window as { __engines?: Record<string, { worker: Worker }> }).__engines!.monopoly.worker.postMessage({ type: "lose" }));
-  } else await page.evaluate(() => {
-    // 第一張是島，骰子自己還有一張
-    const canvas = document.querySelector("#game-stage canvas") as HTMLCanvasElement;
-    (canvas.getContext("webgl2") as WebGL2RenderingContext).getExtension("WEBGL_lose_context")!.loseContext();
-  });
+  expect(await page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.monopoly?.drawn)).toBe(true);
+  // 畫布交給 worker 了，頁面拿不到它的 WebGL：請 worker 自己收走
+  await page.evaluate(() => (window as { __engines?: Record<string, { worker: Worker }> }).__engines!.monopoly.worker.postMessage({ type: "lose" }));
   await expect(page.getByRole("img", { name: "馬祖藍眼淚" })).toBeVisible();
   await expect(page.getByRole("list", { name: "玩家位置" })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
-test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：改用平面棋盤與骰子字，照樣擲骰走棋", async ({ page }) => {
-  test.skip(!LITE, "只有用自己引擎的網址（MONOPOLY_PATH=/monopoly-lite）才跑");
+test("拿不到 OffscreenCanvas（舊瀏覽器）：改用平面棋盤與骰子字，照樣擲骰走棋", async ({ page }) => {
   await page.addInitScript(() => { delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>).transferControlToOffscreen; });
   await page.goto(MONOPOLY_PATH, { waitUntil: "domcontentloaded" });
   const card = page.getByRole("dialog");
@@ -59,7 +49,6 @@ test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：改用�
 });
 
 test("自己引擎的版本連擲很多次：骰子的畫布重複用，島不會因為 WebGL 太多被收走", async ({ page }) => {
-  test.skip(!LITE, "只有用自己引擎的網址（MONOPOLY_PATH=/monopoly-lite）才跑");
   test.slow();
   await page.addInitScript(() => {
     const make = HTMLCanvasElement.prototype.transferControlToOffscreen, w = window as { handed?: number };
@@ -82,7 +71,6 @@ test("自己引擎的版本連擲很多次：骰子的畫布重複用，島不�
 });
 
 test("自己引擎的版本在結算畫面重新整理：島不會留在結果後面，離開回設定頁又看得到", async ({ page }) => {
-  test.skip(!LITE, "只有用自己引擎的網址（MONOPOLY_PATH=/monopoly-lite）才跑");
   await page.goto(MONOPOLY_PATH, { waitUntil: "domcontentloaded" });
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲", exact: true }).click();
   const bar = page.locator("#game-stage > header");

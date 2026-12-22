@@ -75,10 +75,11 @@ export async function go(page, ms, step = 40) {
 
 /**
  * engine：lite-units.json 的名字；stage：只截畫布時要露出來的選擇器（兩版都寫；背景色在畫布外框上時連外框一起）
+ * whenDrawn：不等場景收齊（城堡戰的 worker 不回報 complete）
  * ready：除了 3D 畫好，還要等哪個選擇器出現
  * 命令列：node 你的檔.mjs <輸出目錄> <網址> [只跑哪幾個場景，逗號分開]
  */
-export async function run({ engine, stage, ready }, scenes) {
+export async function run({ engine, stage, ready, whenDrawn = false }, scenes) {
   const [, , out, url, only] = process.argv;
   mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--mute-audio"] });
@@ -91,10 +92,10 @@ export async function run({ engine, stage, ready }, scenes) {
     const until = Date.now() + 60_000;
     for (;;) {
       await page.evaluate(() => window.__tick(0)).catch(() => {});
-      const ok = await page.evaluate(({ engine, ready }) => {
+      const ok = await page.evaluate(({ engine, ready, whenDrawn }) => {
         const e = window.__engines?.[engine];
-        return (e ? e.complete || e.failed : !!document.querySelector("canvas[data-drawn]")) && (!ready || !!document.querySelector(ready));
-      }, { engine, ready }).catch(() => false);
+        return (e ? e.complete || e.failed || (whenDrawn && e.drawn) : !!document.querySelector("canvas[data-drawn]")) && (!ready || !!document.querySelector(ready));
+      }, { engine, ready, whenDrawn }).catch(() => false);
       if (ok) break;
       if (Date.now() > until) throw new Error(`載入逾時 ${url + path}`);
       await page.waitForTimeout(30);

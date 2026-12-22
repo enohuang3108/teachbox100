@@ -1,11 +1,11 @@
 {
-  "cannon": { "path": "/quiz/cannon-lite", "three": "/quiz/cannon", "setup": true },
-  "draw": { "path": "/draw-lite", "also": ["/draw-lite/wheel", "/draw-lite/gacha", "/draw-lite/ladder", "/draw-lite/ichiban", "/draw-lite/dice"], "three": "/draw", "setup": true, "export": { "global": "__draw" } },
+  "cannon": { "path": "/quiz/cannon", "three": "/three/cannon", "setup": true },
+  "draw": { "path": "/draw", "also": ["/draw/wheel", "/draw/gacha", "/draw/ladder", "/draw/ichiban", "/draw/dice"], "three": "/three/draw", "setup": true, "export": { "global": "__draw" } },
   "home": { "path": "/home-lite", "three": "/" },
-  "rail-rush": { "path": "/rail-rush-lite", "three": "/rail-rush", "setup": true, "scene": false },
-  "monopoly": { "path": "/monopoly-lite", "three": "/monopoly", "setup": true, "export": { "global": "__monopoly" } },
+  "rail-rush": { "path": "/rail-rush", "three": "/three/rail-rush", "setup": true, "scene": false },
+  "monopoly": { "path": "/monopoly", "three": "/three/monopoly", "setup": true, "export": { "global": "__monopoly" } },
   "morris": { "path": "/quiz/morris", "three": "/three/morris", "setup": true, "export": { "global": "__morris" } },
-  "quest": { "path": "/quiz/quest-lite", "three": "/quiz/quest", "setup": true, "export": { "global": "__quest" } },
-  "territory": { "path": "/quiz/territory-lite", "three": "/quiz/territory", "setup": true, "export": { "global": "__territory" } },
-  "ultimate-password": { "path": "/ultimate-password-lite", "three": "/ultimate-password", "setup": true, "export": { "global": "__password" } }
+  "quest": { "path": "/quiz/quest", "three": "/three/quest", "setup": true, "export": { "global": "__quest" } },
+  "territory": { "path": "/quiz/territory", "three": "/three/territory", "setup": true, "export": { "global": "__territory" } },
+  "ultimate-password": { "path": "/ultimate-password", "three": "/three/ultimate-password", "setup": true, "export": { "global": "__password" } }
 }

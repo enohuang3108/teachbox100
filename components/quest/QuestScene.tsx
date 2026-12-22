@@ -1,15 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { revealStage } from "@/components/atoms/Wipe";
+import { revealStage } from "@/lib/reveal-stage";
 import { cn } from "@/lib/utils";
 import type { SceneProps } from "./QuestStage";
 
 type Engine = ReturnType<typeof import("./engine").createQuestEngine>;
 const loadEngine = () => import("./engine");
-// 頁面的 JS 一跑就開始抓 3D，不等 hydrate 完才排隊；白板網路上差約半秒。
-// 只在自己這頁：別頁預抓這一頁時，這個模組也會被執行
-if (typeof window !== "undefined" && location.pathname === "/quiz/quest") void loadEngine();
 
 /** 浮島的 three.js 版（自己的引擎是 components/quest-lite/QuestLite.tsx） */
 export function QuestScene({ view, state, insets, approaching, flat, onArrival, onContact, onFail }: SceneProps) {

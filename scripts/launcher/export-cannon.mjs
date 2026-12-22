@@ -13,7 +13,7 @@ const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gp
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 for (let i = 0; i < 60; i++) {
   try {
-    await page.goto(`http://localhost:${port}/quiz/cannon`, { waitUntil: "load", timeout: 180000 });
+    await page.goto(`http://localhost:${port}/three/cannon`, { waitUntil: "load", timeout: 180000 });
     break;
   } catch {
     await new Promise((r) => setTimeout(r, 3000));

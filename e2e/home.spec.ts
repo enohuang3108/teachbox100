@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { withoutWebGL } from "./without-webgl";
+import { withoutScene, withoutWebGL } from "./without-webgl";
 
 /** 蒐集某一頁卡牆上的單元連結，去重後排序 */
 async function unitHrefs(page: Page, selector: string) {
@@ -228,64 +228,20 @@ test("3D 準備好後換上畫布；捲到一站出現特效按鈕；捲到目�
   expect(errors).toEqual([]);
 });
 
-test("從各站進單元：首頁的筆刷蓋滿才換頁，單元頁的筆刷會掃走，畫不出 3D 也一樣", async ({ page }) => {
-  test.slow();
-  await withoutWebGL(page);
-  // 換頁那一刻舊頁的筆刷每一格都要已經畫出來蓋滿，不然看得到換模型
-  await page.addInitScript(() => {
-    const start = document.startViewTransition.bind(document);
-    document.startViewTransition = ((update: ViewTransitionUpdateCallback) => {
-      const brushes = [...document.querySelectorAll(".wipe path")];
-      const svg = document.querySelector(".wipe svg");
-      const fill = svg && getComputedStyle(svg).fill;
-      Object.assign(window, { covered: brushes.map((brush) => getComputedStyle(brush).visibility), fill });
-      return start(update);
-    }) as typeof document.startViewTransition;
-  });
-  const fills: (string | undefined)[] = [];
-  for (const [name, url] of [
-    ["玩全線通車", /\/rail-rush$/],
-    ["開始抽籤", /\/draw$/],
-  ] as const) {
-    await page.goto("/");
-    await expect(page.locator('.home[data-scene="still"]')).toBeVisible();
-    await expect(page.locator(".home-wipe")).toBeHidden();
-    await page.waitForLoadState("networkidle"); // 還沒 hydrate 就點是一般連結，沒有筆刷
-    await page.locator(".home-stop").getByRole("link", { name }).click();
-    await expect(page).toHaveURL(url);
-    expect((await page.evaluate(() => (window as Window & { covered?: string[] }).covered))?.filter((x) => x !== "visible")).toEqual([]);
-    await expect(page.locator(".home")).toHaveCount(0);
-    // 每座島一個筆刷色：單元頁收回去的筆刷跟首頁刷進來的同色
-    const fill = await page.evaluate(() => (window as Window & { fill?: string }).fill);
-    expect(await page.locator(".wipe svg").evaluate((svg) => getComputedStyle(svg).fill)).toBe(fill);
-    fills.push(fill);
-    await expect(page.locator(".wipe")).toBeHidden();
-  }
-  expect(new Set(fills).size).toBe(2);
+test("從首頁各站、選單進有 3D 的單元，從 logo 回來：直接換頁，沒有東西蓋著", async ({ page }) => {
+  await withoutScene(page);
+  await page.goto("/");
+  await expect(page.locator('.home[data-scene="still"]')).toBeVisible();
+  await page.locator(".home-stop").getByRole("link", { name: "開始抽籤" }).click();
+  await expect(page).toHaveURL(/\/draw$/);
   await expect(page.locator('main img[src*="draw"]')).toBeVisible();
 
-  // 從選單進去、從 logo 回來也一樣：蓋滿才換頁，選單自己讓開
   await page.goto("/");
-  await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "找教具" }).click();
   await page.getByRole("dialog").getByRole("link", { name: "教學大富翁" }).click();
-  await expect(page.getByRole("dialog", { name: "找教具" })).toBeHidden();
   await expect(page).toHaveURL(/\/monopoly$/);
-  expect((await page.evaluate(() => (window as Window & { covered?: string[] }).covered))?.filter((x) => x !== "visible")).toEqual([]);
-  await expect(page.locator(".wipe")).toBeHidden();
-  await page.getByRole("link", { name: "回首頁" }).click();
-  await expect(page.locator("html[data-wipe-back]")).toHaveCount(1);
-  await expect(page.locator(".home")).toBeVisible();
-  expect((await page.evaluate(() => (window as Window & { covered?: string[] }).covered))?.filter((x) => x !== "visible")).toEqual([]);
-  await expect(page.locator(".home-wipe")).toBeHidden();
-
-  // 沒有 3D 要等的單元不用筆刷，直接淡入淡出
-  await page.waitForLoadState("networkidle");
-  await page.getByRole("button", { name: "找教具" }).click();
-  await page.getByRole("dialog").getByRole("link", { name: "翻牌配對" }).click();
-  await expect(page).toHaveURL(/\/memory$/);
-  await expect(page.locator(".wipe")).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "找教具" })).toHaveCount(0);
   await page.getByRole("link", { name: "回首頁" }).click();
   await expect(page.locator(".home")).toBeVisible();
-  await expect(page.locator("html[data-wipe-back]")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });

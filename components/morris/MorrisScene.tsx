@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { revealStage } from "@/components/atoms/Wipe";
+import { revealStage } from "@/lib/reveal-stage";
 import type { Cell, Side } from "@/lib/morris/game";
 import { createMorrisEngine } from "./engine";
 import type { MorrisSceneProps } from "./MorrisStage";

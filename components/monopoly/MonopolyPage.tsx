@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { Wipe } from "@/components/atoms/Wipe";
 import { AudioSettings } from "@/components/monopoly/AudioSettings";
 import { GoalChip } from "@/components/monopoly/GoalChip";
 import type { GameProps } from "@/components/monopoly/MonopolyGame";
@@ -22,7 +21,7 @@ const pageInfo: PageWithKey = { ...pages.monopoly, key: "monopoly" };
 
 /**
  * 大富翁的頁面。Game 是遊戲本體（連同它的 3D），preload 在背景抓它要用的東西。
- * canvas：自己引擎的版本，畫布在伺服器 HTML 就有、不等 React，也不用筆刷轉場
+ * canvas：自己引擎的版本，畫布在伺服器 HTML 就有、不等 React
  */
 export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<GameProps>; preload: () => void; canvas?: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
@@ -127,11 +126,10 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
           },
         }}
       >
-        {/* 棋盤的程式還沒到之前也要有高度，筆刷才蓋得滿 */}
+        {/* 棋盤的程式還沒到之前也要有高度，畫布才有地方放 */}
         <div className={cn("relative", !started && "max-md:hidden md:h-svh")}>
           {canvas}
           {hydrated && <Game key={round} preview={preview} onSettings={() => setSetupOpen(true)} />}
-          {!canvas && <Wipe island="monopoly" />}
         </div>
     </PageTemplate>
   );

@@ -1,7 +1,6 @@
 import "./generated/home-text.css";
 import "./home.css";
 import { OPEN_FONT } from "@/components/home/generated/open-font";
-import { Wipe } from "@/components/atoms/Wipe";
 import { CubeIntro, CubeIntroSwitch } from "@/components/home/CubeIntro";
 import { HomeScene } from "@/components/home/HomeScene";
 import { HOME_SCENE } from "@/components/home-lite/generated/scene";
@@ -126,7 +125,6 @@ export function HomeStage({ children, lite = false, scene }: { children: ReactNo
       ))}
 
       {children}
-      <Wipe className="home-wipe" />
     </main>
   );
 }

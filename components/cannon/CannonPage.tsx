@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { CannonStage } from "@/components/cannon/CannonStage";
-import { LiteCanvas } from "@/components/cannon-lite/LiteCanvas";
+import { CannonStage, type SceneProps } from "@/components/cannon/CannonStage";
 import { SetupPanel } from "@/components/cannon/SetupPanel";
 import { useCannonGame, type Round } from "@/components/cannon/useCannonGame";
 import { usePause } from "@/components/molecules/PlayBar";
@@ -20,8 +19,8 @@ const pageInfo: PageWithKey = {
   key: "quiz-cannon",
 };
 
-/** 城堡戰的頁面。lite：3D 改用自己的引擎（components/cannon-lite/，實驗中，只掛在 /quiz/cannon-lite） */
-export function CannonPage({ lite = false }: { lite?: boolean }) {
+/** 城堡戰的頁面。Scene 是畫 3D 的元件、canvas 是自己引擎的畫布（伺服器 HTML 就有，所以分開傳），由路由傳進來 */
+export function CannonPage({ Scene, canvas }: { Scene: ComponentType<SceneProps>; canvas?: (started: boolean) => ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
 
@@ -108,10 +107,10 @@ export function CannonPage({ lite = false }: { lite?: boolean }) {
         },
       }}
     >
-      {lite && <LiteCanvas started={started} />}
+      {canvas?.(started)}
       {hydrated && (
         <CannonStage
-          lite={lite}
+          Scene={Scene}
           game={game}
           started={started}
           names={names}
@@ -120,8 +119,6 @@ export function CannonPage({ lite = false }: { lite?: boolean }) {
           onSettings={() => setSetupOpen(true)}
         />
       )}
-      {/* 舞台要等 hydrate 才畫，筆刷不能等：伺服器 HTML 就要蓋著，從首頁換過來才接得上；手機設定頁沒有舞台就不蓋 */}
-      {/* 自己的引擎 0.5 秒內就畫好，不用筆刷遮 */}
     </PageTemplate>
   );
 }

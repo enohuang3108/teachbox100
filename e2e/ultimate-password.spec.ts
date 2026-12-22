@@ -1,10 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { isLitePath } from "./open-setup";
-import { withoutWebGL } from "./without-webgl";
+import { withoutScene } from "./without-webgl";
 
-// ULTIMATE_PASSWORD_PATH=/ultimate-password-lite：同一套測試跑自己引擎的版本（實驗）
-const PATH = process.env.ULTIMATE_PASSWORD_PATH ?? "/ultimate-password";
-const LITE = isLitePath(PATH);
+const PATH = "/ultimate-password";
 
 /** 直接從「答對了，來猜密碼」開始：密碼 20、範圍 1–36 */
 const seed = (page: Page) => page.addInitScript(() => {
@@ -19,9 +16,7 @@ const hole = (page: Page, n: number) => page.locator(`[data-hole="${n}"]`);
 
 /** 確定畫的是 3D，不是退成平面按鈕：點洞才是在測引擎投影出來的位置 */
 async function expect3D(page: Page) {
-  if (LITE) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.["ultimate-password"]?.drawn ?? false), { timeout: 20_000 }).toBe(true);
-  // three.js 版沒有標記：洞的按鈕被引擎擺上位置（行內 transform）就是畫過了
-  else await expect.poll(() => hole(page, 1).evaluate((el) => (el as HTMLElement).style.transform), { timeout: 20_000 }).not.toBe("");
+  await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.["ultimate-password"]?.drawn ?? false), { timeout: 20_000 }).toBe(true);
   await expect(page.locator("[data-password-flat]")).toHaveCount(0);
 }
 
@@ -105,12 +100,10 @@ test("終極密碼 3D：換成 1–324 再開始，每個洞都有自己的按�
 });
 
 test("終極密碼畫不出 3D：改用一格格數字鈕，照樣能破解", async ({ page }) => {
-  // 自己的引擎是舊瀏覽器沒有 OffscreenCanvas；three.js 版是沒有 WebGL
-  if (LITE) await page.addInitScript(() => { delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>).transferControlToOffscreen; });
-  else await withoutWebGL(page);
+  await withoutScene(page);
   await seed(page);
   await page.goto(PATH, { waitUntil: "domcontentloaded" });
-  await expect(page.locator("[data-password-flat]")).toBeVisible({ timeout: 20_000 }); // three.js 版要先下載完引擎才知道畫不出來
+  await expect(page.locator("[data-password-flat]")).toBeVisible({ timeout: 20_000 });
   await hole(page, 20).click();
   await page.getByRole("button", { name: "放進 20 號洞", exact: true }).click();
   await expect(page.getByText("破解成功！", { exact: true })).toBeVisible();

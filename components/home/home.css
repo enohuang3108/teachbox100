@@ -541,12 +541,3 @@ body:has(.home[data-scene="still"]:not([data-boot])) .home-theme {
     transition: none !important;
   }
 }
-
-/* 筆刷轉場時頂列跟著淡掉，不浮在刷滿的顏色上 */
-[data-home="chrome"] {
-  transition-property: background-color, opacity;
-}
-:root[data-wipe-back] [data-home="chrome"],
-body:has(.home[data-leaving]) [data-home="chrome"] {
-  opacity: 0;
-}

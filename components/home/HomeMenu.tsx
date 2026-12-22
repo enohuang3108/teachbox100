@@ -8,7 +8,7 @@ import { Content } from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 /**
  * 「找教具」選單：蓋在目前畫面上，24 個單元一次全列，只有小圖和名稱。
@@ -16,12 +16,6 @@ import { useEffect, useState } from "react";
  */
 export function HomeMenu({ className }: { className: string }) {
   const [open, setOpen] = useState(false);
-  // 點了有筆刷轉場的單元（HomeScene）：先讓開，筆刷才看得到
-  useEffect(() => {
-    const close = () => setOpen(false);
-    document.addEventListener("home-leave", close);
-    return () => document.removeEventListener("home-leave", close);
-  }, []);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger className={className}>找教具</DialogTrigger>

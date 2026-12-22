@@ -4,7 +4,7 @@
 //   CPU=1 看本機原速（預設 4）。BASE=https://localhost:3443 經過 scripts/perf-h2.mjs 用 HTTP/2 量（跟正式站一樣；比載入順序一定要用）。
 //   WAIT=2500 縮短每次錄影（毫秒，預設 6000；要比預期的出現時間長得多，沒錄到會是 -1）。
 //   DEBUG=<目錄> 把錄到的每一格存成圖、印時間與顏色數（確認判斷門檻用）。
-//   RUNS=5 node scripts/perf-first3d.mjs <port> </quiz/cannon,/quiz/cannon-lite?slow=4> [hard,nav]
+//   RUNS=5 node scripts/perf-first3d.mjs <port> </quiz/cannon?slow=4,/quiz/morris?slow=4> [hard,nav]
 import { chromium } from "@playwright/test";
 import { execSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
@@ -17,7 +17,7 @@ const RUNS = Number(process.env.RUNS ?? 3);
 const BASE = process.env.BASE ?? `http://localhost:${port}`;
 const https = BASE.startsWith("https:");
 
-// 草地：綠比紅、藍都高。頁面底（紙色）、筆刷（品牌藍）都不是
+// 草地：綠比紅、藍都高。頁面底（紙色）不是
 const grass = ([r, g, b]) => g > r + 40 && g > b + 10;
 function has3D(png) {
   let hits = 0;
@@ -42,7 +42,7 @@ function homeVisible(png) {
   return hits / n >= 0.3;
 }
 
-// 打怪闖關的草偏黃、抽籤島是米色與紅色，都不夠綠；改算取樣點有幾種顏色：只清成天空色的第一格、紙色頁面、筆刷都只有一兩種
+// 打怪闖關的草偏黃、抽籤島是米色與紅色，都不夠綠；改算取樣點有幾種顏色：只清成天空色的第一格、紙色頁面都只有一兩種
 const shades = (png) => {
   const seen = new Map();
   for (let gx = 1; gx <= 12; gx++) for (let gy = 3; gy <= 9; gy++) {

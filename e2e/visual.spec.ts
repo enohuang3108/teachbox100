@@ -105,7 +105,6 @@ test.describe("靜態頁視覺回歸", () => {
         }
         await expect(page.getByRole("button", { name: unit.start!, exact: true })).toBeVisible();
         await settle(page);
-        await expect(page.locator(".wipe")).toBeHidden(); // 筆刷要等場景的程式到了才掃走
         await expect(page).toHaveScreenshot(`setup-${key}.png`);
       });
       continue;

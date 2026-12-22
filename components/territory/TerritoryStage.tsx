@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState, type ComponentType, type CSSProperties } from "react";
 import { useSound } from "@/lib/hooks/useSound";
 import { useInsets, useLaneInset, type Insets } from "@/lib/hooks/useInsets";
@@ -26,14 +25,7 @@ import { SIDE_BORDER, SIDE_COLOR, TeamQuestion, TeamQuestionCard, TeamReady } fr
 import type { TerritoryGame } from "./useTerritoryGame";
 import { VictoryOverlay } from "./VictoryOverlay";
 
-// three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
-const loadScene = () => import("./TerritoryScene");
-// 頁面的 JS 一跑就開始抓 3D，不等 hydrate 完才排隊；白板網路上差約半秒。
-// 只在自己這頁（自己引擎的 /quiz/territory-lite 不載 three.js）：別頁預抓這一頁時，這個模組也會被執行
-if (typeof window !== "undefined" && location.pathname === "/quiz/territory") void loadScene();
-const TerritoryScene = dynamic(loadScene, { ssr: false });
-
-/** 3D 場景元件：three.js 版（TerritoryScene）與自己的引擎（components/territory-lite/）同一組 props */
+/** 3D 場景元件：自己的引擎（components/territory-lite/）與開發用的 three.js 版（TerritoryScene）同一組 props */
 export interface SceneProps {
   /** 每格是誰的 */
   board: Board;
@@ -65,15 +57,14 @@ const OWNER_BG: Record<"left" | "right" | "none", string> = {
 const STAGGER_MS = 90;
 
 export function TerritoryStage({
-  Scene = TerritoryScene,
+  Scene,
   game,
   started,
   preview,
   names,
   sound,
 }: {
-  /** 自己引擎的版本從路由傳進來；預設是 three.js 版 */
-  Scene?: ComponentType<SceneProps>;
+  Scene: ComponentType<SceneProps>;
   game: TerritoryGame;
   /** 按過開始；之前是設定頁：島在左邊轉，題目與按鈕還沒出來 */
   started: boolean;

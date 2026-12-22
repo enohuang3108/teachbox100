@@ -1,7 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import {
   SIDE_BORDER,
   SIDE_COLOR,
@@ -12,19 +11,22 @@ import {
 } from "@/components/organisms/TeamQuestionCard";
 import { QuestResult } from "@/components/organisms/QuestResult";
 import { heartsOf, optionsOf, STRONG_STREAK, type Power, type Shot, type Side } from "@/lib/cannon/game";
-import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
+import { useInsets, useLaneInset, type Insets } from "@/lib/hooks/useInsets";
 import { cn } from "@/lib/utils";
 import { Flame, Heart, Zap } from "lucide-react";
 import type { CannonGame } from "./useCannonGame";
 
-// three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
-const loadScene = () => import("./CannonScene");
-// 頁面的 JS 一跑就開始抓 3D，不等 hydrate 完才排隊；白板網路上差約半秒。
-// 只在自己這頁：別頁預抓這一頁時，這個模組也會被執行
-if (typeof window !== "undefined" && location.pathname === "/quiz/cannon") void loadScene();
-const CannonScene = dynamic(loadScene, { ssr: false });
-// 實驗：自己的引擎（/quiz/cannon-lite）
-const LiteScene = dynamic(() => import("@/components/cannon-lite/LiteScene"), { ssr: false });
+/** 3D 場景元件：自己的引擎（components/cannon-lite/）與開發用的 three.js 版（CannonScene）同一組 props */
+export interface SceneProps {
+  shots: Shot[];
+  durability: number;
+  insets: Insets;
+  onCollapsed: (side: Side) => void;
+  /** 砲彈或強化彈真的打到城堡；沒有 3D 時開砲當下就算打到 */
+  onLanded: (shot: Shot) => void;
+  /** 設定頁巡禮（tour）、等兩隊準備時繞場（orbit）；null 回到遊戲視角 */
+  showcase: "orbit" | "tour" | null;
+}
 
 export function CannonStage({
   game,
@@ -33,11 +35,10 @@ export function CannonStage({
   sound,
   onLanded,
   onSettings,
-  lite = false,
+  Scene,
 }: {
   game: CannonGame;
-  /** 實驗：3D 改用自己的引擎（components/cannon-lite/） */
-  lite?: boolean;
+  Scene: ComponentType<SceneProps>;
   /** 還在設定頁時只有場景與運鏡；按開始後題目框才升上來 */
   started: boolean;
   names: [string, string];
@@ -63,20 +64,7 @@ export function CannonStage({
       )}
     >
       <section aria-label="兩隊的城堡" className="relative h-[28rem] shrink-0 md:absolute md:inset-0 md:h-auto">
-        {lite ? (
-          <LiteScene
-            shots={state.shots}
-            durability={state.rules.durability}
-            insets={insets}
-            onCollapsed={collapse.done}
-            onLanded={(shot) => {
-              shown.land(shot);
-              onLanded(shot);
-            }}
-            showcase={!started ? "tour" : state.phase === "ready" ? "orbit" : null}
-          />
-        ) : (
-        <CannonScene
+        <Scene
           shots={state.shots}
           durability={state.rules.durability}
           insets={insets}
@@ -87,7 +75,6 @@ export function CannonStage({
           }}
           showcase={!started ? "tour" : state.phase === "ready" ? "orbit" : null}
         />
-        )}
         {/* 鏡頭照這一塊框兩座島：設定頁讓出頂列與設定卡，遊玩時讓出圓鈕與題目框 */}
         <div
           ref={frame}

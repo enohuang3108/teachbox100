@@ -373,55 +373,11 @@ html[data-zhuyin] .zhuyin-text {
     view-transition-name: site-logo;
   }
 
-  /*
-   * 進單元的筆刷（Wipe）。蓋滿是預設；首頁還沒點時還沒畫，單元頁 3D 畫好時倒著一格格收回去。
-   * 設計框 4:3、裁切鋪滿畫面（Wipe.tsx 的 viewBox）。
-   * 進場：--t（ms）時出現（visibility），之後一直留著，新的格疊在上面。不能一次只顯示一格：
-   * 相鄰兩格的縫和細毛位置不同，上一格蓋到、下一格沒蓋的地方會每 80ms 露出底下頁面，看起來一直閃。
-   * 收掉倒著播：--back 時藏起來，最後畫的最先藏。--wipe-time 要蓋過最後一格
-   */
-  .wipe {
-    --wipe-ms: 0.5ms; /* 參考動畫的 1ms 播成多久：1ms 是原速（約 1 秒），越小越快 */
-    --wipe-time: 0.6s;
-    position: fixed;
-    z-index: var(--z-modal); /* 設定卡是 overlay 層，筆刷要在它上面 */
-    inset: 0;
-    overflow: clip;
-    pointer-events: none;
-    transition: visibility var(--wipe-time);
-  }
-  .wipe svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .wipe path {
-    transition: visibility 0s calc(var(--t) * var(--wipe-ms));
-  }
-  /* <html data-wipe-back>：單元頁點回首頁，兩頁的筆刷都蓋滿（WipeExit），首頁好了才拿掉、倒著收 */
-  :root:not([data-wipe-back]) .home:not([data-leaving]) > .wipe,
-  :root:not([data-wipe-back]) .home:not([data-leaving]) > .wipe path,
-  :root:not([data-wipe-back]) :has([data-drawn]) > .wipe,
-  :root:not([data-wipe-back]) :has([data-drawn]) > .wipe path {
-    visibility: hidden;
-  }
-  :root:not([data-wipe-back]) .home:not([data-leaving]) > .wipe path,
-  :root:not([data-wipe-back]) :has([data-drawn]) > .wipe path {
-    transition-delay: calc(var(--back) * var(--wipe-ms));
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .wipe,
-    .wipe path {
-      transition: none;
-    }
-  }
-
-  /* 直接開抽籤底下的工具沒有筆刷，畫好第一格才淡入 */
+  /* three.js 版的抽籤（只在開發時用）畫好第一格才淡入 */
   .draw-canvas {
     transition: opacity var(--duration-normal) var(--ease-out);
   }
-  [data-draw-stage]:not(:has(+ .wipe)) .draw-canvas:not([data-drawn]) {
+  .draw-canvas:not([data-drawn]) {
     opacity: 0;
   }
 
@@ -808,7 +764,7 @@ html[data-zhuyin] .zhuyin-text {
   }
 }
 
-/* 換頁的淡入淡出，瀏覽器預設 0.25 秒。沒有 3D 要等的單元就只有這個；有 3D 的用筆刷（Wipe） */
+/* 換頁的淡入淡出，瀏覽器預設 0.25 秒。全站進出都用這個 */
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {

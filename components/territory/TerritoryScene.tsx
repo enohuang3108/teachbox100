@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { revealStage } from "@/components/atoms/Wipe";
+import { revealStage } from "@/lib/reveal-stage";
 import { createTerritoryEngine } from "./engine";
 import type { SceneProps } from "./TerritoryStage";
 import { useImpactFlash } from "./useImpactFlash";

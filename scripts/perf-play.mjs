@@ -1,9 +1,9 @@
 // 遊戲進行中的效能：白板條件（主執行緒 CPU 4 倍；worker 引擎帶 ?slow=4）下打一整局（含強化彈與最後崩塌），
 // 量主執行緒最長卡多久（老師按答案的反應）、3D 最長一格、每格繪製次數、JS heap。
-//   node scripts/perf-play.mjs <port> </quiz/cannon,/quiz/cannon-lite?slow=4>
+//   node scripts/perf-play.mjs <port> </quiz/cannon?slow=4,/quiz/morris?slow=4>
 import { chromium } from "@playwright/test";
 
-const [port = "3198", paths = "/quiz/cannon,/quiz/cannon-lite?slow=4"] = process.argv.slice(2);
+const [port = "3198", paths = "/quiz/cannon?slow=4,/quiz/morris?slow=4"] = process.argv.slice(2);
 const questions = Array.from({ length: 12 }, (_, i) => ({ id: `q${i}`, type: "choice", text: `題目 ${i + 1}`, options: ["正確", "錯誤"], answer: "正確", explanation: "", difficulty: "easy" }));
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--enable-precise-memory-info"] });
 for (const path of paths.split(",")) {

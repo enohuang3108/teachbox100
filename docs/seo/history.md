@@ -180,6 +180,20 @@ worker 在 0.19 秒就畫好第一格，直接開網址卡在整頁第一次上�
 | 頁面 | 直接開網址 | 站內換頁 |
 |---|---:|---:|
 | /quiz/morris | 0.40 s | 0.37 s |
+| /quiz/cannon | 0.45 s | 0.36 s |
+| /quiz/territory | 0.38 s | 0.38 s |
+| /rail-rush | 0.38 s | 0.47 s |
+| /ultimate-password | 0.39 s | 0.36 s |
+| /monopoly | 0.39 s | 0.38 s |
+| /quiz/quest | 0.39 s | 0.35 s |
+| /draw | 0.47 s | 0.23 s |
+| /draw/wheel | 0.50 s | 0.30 s |
+| /draw/gacha | 0.51 s | 0.29 s |
+| /draw/ladder | 0.42 s | 0.31 s |
+| /draw/ichiban | 0.52 s | 0.43 s |
+| /draw/dice | 0.50 s | 0.33 s |
+
+抽籤六頁各 3 次、其餘 5 次。抽籤站內換頁原本是 0.48–0.64 秒：3D 早就畫好，卡在換頁的 effect 一次把六台機器的字畫成貼圖（`createImageBitmap` 共 0.24 秒），改成頁面上了畫面才一張張畫。`/draw` 直接開網址的 3 次裡有 1 次錄影沒抓到第一格；另外開 24 次都有畫好。筆刷轉場整套拿掉，首頁點進單元時鏡頭推近的那一段也跟著拿掉。
 
 ## 全站搜尋成效
 
