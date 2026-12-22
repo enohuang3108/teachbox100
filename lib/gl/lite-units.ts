@@ -6,6 +6,8 @@ import { home } from "@/components/home-lite/unit";
 import { WORKER_URL as HOME_WORKER } from "@/components/home-lite/generated/boot";
 import { morris } from "@/components/morris-lite/unit";
 import { WORKER_URL as MORRIS_WORKER } from "@/components/morris-lite/generated/boot";
+import { quest } from "@/components/quest-lite/unit";
+import { WORKER_URL as QUEST_WORKER } from "@/components/quest-lite/generated/boot";
 import { railRush } from "@/components/rail-rush-lite/unit";
 import { WORKER_URL as RAIL_RUSH_WORKER } from "@/components/rail-rush-lite/generated/boot";
 import { territory } from "@/components/territory-lite/unit";
@@ -16,9 +18,9 @@ import paths from "./lite-units.json";
 import type { LiteName, LiteUnit } from "./lite-unit";
 import { warmOnIntent } from "./shell";
 
-export const UNITS: Record<LiteName, LiteUnit> = { cannon, home, morris, "rail-rush": railRush, territory, "ultimate-password": password };
+export const UNITS: Record<LiteName, LiteUnit> = { cannon, home, morris, quest, "rail-rush": railRush, territory, "ultimate-password": password };
 const WORKERS: Record<LiteName, string> = {
-  cannon: CANNON_WORKER, home: HOME_WORKER, morris: MORRIS_WORKER, "rail-rush": RAIL_RUSH_WORKER, territory: TERRITORY_WORKER, "ultimate-password": PASSWORD_WORKER,
+  cannon: CANNON_WORKER, home: HOME_WORKER, morris: MORRIS_WORKER, quest: QUEST_WORKER, "rail-rush": RAIL_RUSH_WORKER, territory: TERRITORY_WORKER, "ultimate-password": PASSWORD_WORKER,
 };
 /** 預熱時自己做的畫布的 class：首頁的畫布由 home.css 排版 */
 const WARM_CLASS: Partial<Record<LiteName, string>> = { home: "" };

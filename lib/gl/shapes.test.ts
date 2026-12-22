@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { boxShape, cylinderShape, dodecahedronShape, extrudeShape, flatGeo, icosahedronShape } from "./shapes";
+import { boxShape, cylinderShape, dodecahedronShape, extrudeShape, flatGeo, icosahedronShape, tetrahedronShape } from "./shapes";
 
 const V = (p: ArrayLike<number>, i: number) => new THREE.Vector3(p[i], p[i + 1], p[i + 2]);
 /** 三角形照平面分組：法線、離原點多遠、總面積。同一個平面切成哪幾個三角形不影響平面著色的畫面 */
@@ -32,7 +32,8 @@ describe("執行時做的形狀跟 three.js 一樣（頂點、每個面的方向
     same(cylinderShape(0.11, 0.08, 0.28, 12), new THREE.CylinderGeometry(0.11, 0.08, 0.28, 12));
   });
   it("圓錐", () => same(cylinderShape(0, 0.46, 0.65, 6), new THREE.ConeGeometry(0.46, 0.65, 6)));
-  it("二十面體、十二面體", () => {
+  it("四面體、二十面體、十二面體", () => {
+    same(tetrahedronShape(), new THREE.TetrahedronGeometry(1));
     same(icosahedronShape(), new THREE.IcosahedronGeometry(1, 0));
     same(dodecahedronShape(), new THREE.DodecahedronGeometry(1, 0));
   });

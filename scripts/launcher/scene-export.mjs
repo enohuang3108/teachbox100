@@ -4,7 +4,9 @@
 //     dyn: [{ o, role, i?, extra? }],   會動的物件（照父子關係匯出成 lib/gl/node.ts 的樹，worker 照 role 找）
 //     skip?: Object3D[],                執行時才有的（匯出當下剛好擺著的棋、特效）：不匯出
 //     mats?: { 名字: Material },        場景裡現在沒用到、但之後會換上的材質（例如連線時的格子）
-//     extra?: () => object }            單元自己的資料（常數、表），原樣放進檔頭的 extra
+//     extra?: () => object,             單元自己的資料（常數、表），原樣放進檔頭的 extra
+//     exact?: true }                    toon 的形狀有壓扁過（三軸縮放不一樣）時照 three.js 的法線上色：這種與會動的都存法線，不用三角形現算
+//   dyn 加 merge: true：有名字的節點留著，底下沒名字的（跟著走的零件）照材質併成一塊，繪製次數少很多
 // 不會動的照材質合併烘好位置；開場畫面上看起來越大的越早送到。
 //   node scripts/launcher/export-unit.mjs <單元> <port>
 import { chromium } from "@playwright/test";
@@ -19,10 +21,10 @@ export function extractScene(global) {
   X.draw?.();
   scene.updateMatrixWorld(true);
   const geos = new Map(), mats = new Map(), skipped = {}, warn = [];
-  const geoId = (g, withUv = false) => {
-    const key = g.uuid + (withUv ? "|uv" : "");
+  const geoId = (g, withUv = false, smooth = false) => {
+    const key = g.uuid + (withUv ? "|uv" : "") + (smooth ? "|n" : "");
     if (!geos.has(key))
-      geos.set(key, { id: geos.size, pos: Array.from(g.attributes.position.array), nor: Array.from(g.attributes.normal.array), idx: g.index ? Array.from(g.index.array) : null, col: g.attributes.color?.itemSize === 3 ? Array.from(g.attributes.color.array) : null, uv: withUv && g.attributes.uv ? Array.from(g.attributes.uv.array) : null });
+      geos.set(key, { id: geos.size, pos: Array.from(g.attributes.position.array), nor: Array.from(g.attributes.normal.array), idx: g.index ? Array.from(g.index.array) : null, col: g.attributes.color?.itemSize === 3 ? Array.from(g.attributes.color.array) : null, uv: withUv && g.attributes.uv ? Array.from(g.attributes.uv.array) : null, ...(smooth ? { smooth } : {}) });
     return geos.get(key).id;
   };
   const textures = [], texIndex = new Map();
@@ -50,7 +52,7 @@ export function extractScene(global) {
         : {
             id: mats.size, k: m.type === "MeshLambertMaterial" ? "lambert" : "basic", color: lin(m.color ?? { r: 1, g: 1, b: 1 }),
             ...(m.map ? { map: texId(m.map) } : {}),
-            ...(m.transparent ? { transparent: true, opacity: m.opacity } : {}), ...(m.side !== 0 ? { double: true } : {}),
+            ...(m.transparent ? { transparent: true, opacity: m.opacity } : {}), ...(m.side !== 0 ? { double: true } : {}), ...(m.depthTest ? {} : { noDepth: true }),
           });
       if (m.transparent && m.depthWrite) warn.push(`${m.type} 半透明但有寫深度：自己的引擎一律不寫`);
     }
@@ -60,6 +62,29 @@ export function extractScene(global) {
   const dynamic = new Set([...X.dyn.map((d) => d.o), ...(X.skip ?? [])]);
   const underDynamic = (o) => { for (let p = o; p; p = p.parent) if (dynamic.has(p)) return true; return false; };
 
+  const exact = (m) => !!X.exact && !!m.uniforms?.uTop;
+  /** 幾個網格照 from 的座標併成一個形狀 */
+  const joined = (list, from) => {
+    // 一路乘區域矩陣：縮成 0 的關節（還沒張開的）沒有反矩陣
+    const relative = (o) => { const m = o.matrix.clone(); for (let p = o.parent; p !== from; p = p.parent) m.premultiply(p.matrix); return m; };
+    const out = { id: geos.size, pos: [], nor: [], idx: null, col: null, uv: null, smooth: exact([list[0].material].flat()[0]) }, colored = list.some((o) => o.geometry.attributes.color);
+    if (colored) out.col = [];
+    for (const o of list) {
+      const m = relative(o), g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, e = m.elements;
+      const p = g.attributes.position, n = g.attributes.normal, c = g.attributes.color;
+      for (let i = 0; i < p.count; i++) {
+        const [x, y, z, a, b, d] = [p.getX(i), p.getY(i), p.getZ(i), n.getX(i), n.getY(i), n.getZ(i)];
+        out.pos.push(...[0, 1, 2].map((k) => e[k] * x + e[4 + k] * y + e[8 + k] * z + e[12 + k]));
+        const v = [0, 1, 2].map((k) => e[k] * a + e[4 + k] * b + e[8 + k] * d), l = Math.hypot(...v) || 1;
+        out.nor.push(v[0] / l, v[1] / l, v[2] / l);
+        if (colored) out.col.push(...(c ? [c.getX(i), c.getY(i), c.getZ(i)] : [1, 1, 1]));
+      }
+    }
+    geos.set(`joined${out.id}`, out);
+    return out.id;
+  };
+  const uneven = (m) => { const e = m.elements, s = [0, 4, 8].map((k) => Math.hypot(e[k], e[k + 1], e[k + 2])); return Math.max(...s) > Math.min(...s) * 1.001; };
+
   // ---------- 會動的：照父子關係（TRS）匯出 ----------
   const ser = (o) => {
     if (o.rotation.order !== "XYZ") warn.push(`${o.name || o.type} 的旋轉順序是 ${o.rotation.order}`);
@@ -68,15 +93,33 @@ export function extractScene(global) {
       name: o.name, p: o.position.toArray(), r: [o.rotation.x, o.rotation.y, o.rotation.z], s: o.scale.toArray(), v: o.visible,
       ...(m && usable(m) ? {
         mesh: {
-          g: geoId(o.geometry, !!m.map), m: matId(m), cast: o.castShadow, receive: o.receiveShadow, wm: arr(o.matrixWorld), ...(o.renderOrder ? { order: o.renderOrder } : {}),
+          g: geoId(o.geometry, !!m.map, exact(m)), m: matId(m), cast: o.castShadow, receive: o.receiveShadow, wm: arr(o.matrixWorld), ...(o.renderOrder ? { order: o.renderOrder } : {}),
           ...(o.isInstancedMesh ? { count: o.count, inst: Array.from(o.instanceMatrix.array.slice(0, o.count * 16)), colors: o.instanceColor ? Array.from(o.instanceColor.array.slice(0, o.count * 3)) : null } : {}),
         },
       } : {}),
       children: o.children.map(ser),
     };
   };
+  const named = (o) => !!o.name || o.children.some(named);
+  const merged = (o) => {
+    const own = ser({ ...pick(o), children: [] }), parts = new Map(), kids = [];
+    const visit = (c) => {
+      if (named(c)) { kids.push(merged(c)); return; }
+      const m = c.isMesh ? [c.material].flat()[0] : null;
+      if (m && usable(m)) { const key = [matId(m), c.castShadow, c.receiveShadow, c.renderOrder].join(); parts.set(key, [...(parts.get(key) ?? []), c]); }
+      c.children.forEach(visit);
+    };
+    o.children.forEach(visit);
+    const still = { name: "", p: [0, 0, 0], r: [0, 0, 0], s: [1, 1, 1], v: true, children: [] };
+    for (const list of parts.values()) {
+      const [first] = list;
+      kids.push({ ...still, mesh: { g: joined(list, o), m: matId([first.material].flat()[0]), cast: first.castShadow, receive: first.receiveShadow, wm: arr(o.matrixWorld), ...(first.renderOrder ? { order: first.renderOrder } : {}) } });
+    }
+    return { ...own, children: kids };
+  };
+  const pick = (o) => ({ name: o.name, type: o.type, rotation: o.rotation, position: o.position, scale: o.scale, visible: o.visible, isMesh: o.isMesh, material: o.material, geometry: o.geometry, castShadow: o.castShadow, receiveShadow: o.receiveShadow, renderOrder: o.renderOrder, matrixWorld: o.matrixWorld });
   // 藏起來的（提示用的淡棋、範本）也要匯出：用 traverse 不用 traverseVisible
-  const nodes = X.dyn.map((d) => ({ role: d.role, i: d.i ?? 0, ...(d.extra ? { extra: d.extra } : {}), parent: arr(d.o.parent.matrixWorld), tree: ser(d.o) }));
+  const nodes = X.dyn.map((d) => ({ role: d.role, i: d.i ?? 0, ...(d.extra ? { extra: d.extra } : {}), parent: arr(d.o.parent.matrixWorld), tree: d.merge ? merged(d.o) : ser(d.o) }));
 
   // ---------- 不會動的 ----------
   const statics = [], staticInst = [];
@@ -93,15 +136,16 @@ export function extractScene(global) {
         if (o.instanceColor) colors.push(...Array.from(o.instanceColor.array.slice(i * 3, i * 3 + 3)));
       }
       staticInst.push({ ...base, matrices, colors: o.instanceColor ? colors : null });
-    } else statics.push({ ...base, matrix: arr(o.matrixWorld) });
+    } else if (exact(m) && uneven(o.matrixWorld)) statics.push({ ...base, g: joined([o], scene), matrix: arr(scene.matrixWorld) });
+    else statics.push({ ...base, matrix: arr(o.matrixWorld) });
   });
 
-  const named = Object.fromEntries(Object.entries(X.mats ?? {}).map(([k, m]) => [k, matId(m)]));
+  const extraMats = Object.fromEntries(Object.entries(X.mats ?? {}).map(([k, m]) => [k, matId(m)]));
   let toonMat, hemiLight;
   scene.traverse((o) => { if (!toonMat && o.material?.uniforms?.uSideRight) toonMat = o.material; if (o.isHemisphereLight) hemiLight = o; });
   const c = sun.shadow.camera;
   return {
-    geos: [...geos.values()], mats: [...mats.values()], textures, statics, staticInst, nodes, named, skipped, warn,
+    geos: [...geos.values()], mats: [...mats.values()], textures, statics, staticInst, nodes, named: extraMats, skipped, warn,
     extra: X.extra?.() ?? null,
     ...(toonMat ? { sideRight: toonMat.uniforms.uSideRight.value.toArray(), shadowColor: toonMat.uniforms.uShadow.value.toArray() } : {}),
     ...(hemiLight ? { lights: { sky: lin(hemiLight.color), ground: lin(hemiLight.groundColor), hemi: hemiLight.intensity, sun: sun.intensity } } : {}),
