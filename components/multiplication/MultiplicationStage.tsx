@@ -44,6 +44,7 @@ export function MultiplicationStage({
   const view = useMemo(() => ({ a, b, show: showArray, live: !playing }), [a, b, showArray, playing]);
   return (
     <div
+      data-flat={flat || undefined}
       className={cn(
         "@container relative isolate flex h-svh min-h-fit w-full flex-col overflow-clip bg-[#f8f3e8] md:min-h-[32rem] [#game-stage:fullscreen_&]:h-dvh",
         // 手機的設定頁只有設定卡

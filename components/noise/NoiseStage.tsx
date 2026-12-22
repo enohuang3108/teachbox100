@@ -43,6 +43,7 @@ export function NoiseStage({
   const tally = count ? `草地上有 ${count} 隻動物` : "草地上還沒有動物";
   return (
     <div
+      data-flat={flat || undefined}
       className={cn(
         "bg-paper @container relative isolate h-svh w-full overflow-clip [#game-stage:fullscreen_&]:h-dvh",
         // 手機的設定頁只有設定卡

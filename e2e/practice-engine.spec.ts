@@ -9,6 +9,14 @@ type Engines = Window & { __engines: Record<string, { worker: Worker; drawn: boo
 
 const drawn = (page: Page, key: string) => expect.poll(() => page.evaluate((k) => (window as unknown as Engines).__engines?.[k]?.drawn ?? false, key), { timeout: 30_000 }).toBe(true);
 const start = (page: Page) => page.getByRole("dialog").getByRole("button", { name: "開始練習", exact: true }).click();
+/** 顯示卡被收走；之後要看到平面版的教具，不能只剩空的舞台 */
+async function loseGpu(page: Page, key: string) {
+  await page.evaluate((k) => (window as unknown as Engines).__engines[k].worker.postMessage({ type: "lose" }), key);
+  const tool = page.locator("[data-flat] > div").first();
+  await expect(tool).toHaveCSS("opacity", "1");
+  await expect.poll(() => tool.evaluate((el) => { const b = el.firstElementChild?.getBoundingClientRect(); return b ? Math.min(b.width, b.height) : 0; })).toBeGreaterThan(100);
+  await expect(page.locator("[data-world]")).toHaveCount(0);
+}
 const boxOf = async (target: Locator) => { const b = (await target.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }; return { ...b, cx: b.x + b.width / 2, cy: b.y + b.height / 2 }; };
 /** 場景檔少了形狀、worker 出錯都寫在 console */
 function watchErrors(page: Page) {
@@ -28,8 +36,7 @@ for (const [key, path] of Object.entries(UNITS)) {
     await expect(page.locator("[data-world] canvas")).toBeAttached();
     expect(errors).toEqual([]);
 
-    await page.evaluate((k) => (window as unknown as Engines).__engines[k].worker.postMessage({ type: "lose" }), key);
-    await expect(page.locator("[data-world]")).toHaveCount(0);
+    await loseGpu(page, key);
   });
 }
 
@@ -52,6 +59,11 @@ test("付款：錢放到右邊的盤子上，點一下收回來", async ({ page 
   await expect(coin).toHaveCount(0);
   await expect(bill).toBeVisible();
   expect(errors).toEqual([]);
+
+  // 換成平面版，放好的錢還在，照樣收得回來
+  await loseGpu(page, "coin-pay");
+  await bill.click();
+  await expect(bill).toHaveCount(0);
 });
 
 test("購物：架上的商品按左到右排，拖進籃子後按鈕跟著到籃子裡", async ({ page }, { project }) => {
