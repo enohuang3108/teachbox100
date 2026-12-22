@@ -1,14 +1,16 @@
-// 一個模型同時是佈景和對手。wake 從 0 到 1 展開關節，收起時露出原本的木料、樹、水輪或石頭。
+// 一個模型同時是佈景和對手。這裡只建模；關節怎麼動在 poses.ts，跟自己的引擎（components/quest-lite/）共用。
+// 會動的關節都有名字，沒名字的是跟著走的零件。
 import * as THREE from "three";
 import { blob } from "@/components/home/islands/look";
-import { mix } from "@/components/home/islands/models";
+import { jointsOf, poses } from "./poses";
 
 const BARK = "#975634", TIMBER = "#b8713d", TEAL = "#42b5b2", MOSS = "#b4c94c";
 const ROCK = "#bda48e", SAND = "#dab997", GOLD = "#ffb626", DARK = "#422e24";
 const sides = [-1, 1];
 
-export function joint(parent, x = 0, y = 0, z = 0) {
+export function joint(parent, x = 0, y = 0, z = 0, name = "") {
   const o = new THREE.Group();
+  o.name = name;
   parent.add(o);
   o.position.set(x, y, z);
   return o;
@@ -40,7 +42,7 @@ function leaf(K, g, x, y, z, s = 1) {
 
 // 共用霧面眼窩，琥珀色瞳片依角色切成不同形狀。面朝 +z。
 function mask(K, parent, x, y, z, width, kind) {
-  const g = joint(parent, x, y, z);
+  const g = joint(parent, x, y, z, "eyes");
   g.scale.setScalar(width);
   const inset = K.m(DARK, { right: "#39271e", noShade: true });
   if (kind === "wheel") {
@@ -51,7 +53,8 @@ function mask(K, parent, x, y, z, width, kind) {
     K.rbox(1, 0.355, 0.3, 0.14, DARK, g, 0, 0, -0.15).material = inset;
   }
   const amber = K.m("#ffc355", { top: "#ffd470", right: "#ffba39", noShade: true });
-  const open = joint(g);
+  // 只有巨人是閉著眼睛睡，其他的整副一起藏
+  const open = joint(g, 0, 0, 0, kind === "giant" ? "open" : "");
   for (const s of sides) {
     let eye;
     if (kind === "wheel") {
@@ -76,24 +79,23 @@ function mask(K, parent, x, y, z, width, kind) {
     eye.position.x = s * 0.197;
     eye.castShadow = false;
   }
-  return { g, open };
 }
 
 // 在車站旁低頭吃草。跳上橋時蓬開頸毛，反擊時低頭衝撞。
 function sheep(K, root) {
   const wool = "#fff1d4", dark = "#48312b";
-  const ram = joint(root), body = joint(ram, 0, 1.15, 0);
+  const ram = joint(root, 0, 0, 0, "ram"), body = joint(ram, 0, 1.15, 0, "body");
   facet(K, body, wool, 0, 0, -0.1, 1.05, 0.9, 1.14, 3);
   facet(K, body, wool, 0, 0.12, -1.18, 0.24, 0.25, 0.26);
-  const neck = joint(body, 0, 0.23, 0.68);
-  const mane = joint(neck);
+  const neck = joint(body, 0, 0.23, 0.68, "neck");
+  const mane = joint(neck, 0, 0, 0, "mane");
   for (let i = 0; i < 9; i++) {
     const a = i * Math.PI * 2 / 9;
     facet(K, mane, wool, Math.sin(a) * 0.82, Math.cos(a) * 0.64, -0.1, 0.43, 0.41, 0.49, i + 1);
   }
-  const face = joint(neck, 0, 0, 0.32);
+  const face = joint(neck, 0, 0, 0.32, "face");
   K.rbox(1.16, 1.09, 0.84, 0.38, dark, face, 0, 0, 0);
-  const features = joint(face);
+  const features = joint(face, 0, 0, 0, "features");
   const amber = K.m("#ffd065", { right: "#ffbe36", noShade: true });
   for (const s of sides) {
     const ear = joint(features, s * 0.52, 0.15, 0.15);
@@ -113,32 +115,20 @@ function sheep(K, root) {
     new THREE.Vector3(0.54, -0.38, 0.18),
   );
   K.mesh(new THREE.TubeGeometry(strap, 16, 0.036, 8), K.m(BARK), mane);
-  const bell = joint(mane, 0, -0.67, 0.57);
+  const bell = joint(mane, 0, -0.67, 0.57, "bell");
   K.rbox(0.105, 0.145, 0.12, 0.04, BARK, bell, 0, 0.04, 0.013);
   K.cyl(0.113, 0.185, 0.235, GOLD, bell, 0, -0.11, 0, 8);
   K.cyl(0.204, 0.204, 0.064, "#ffcf53", bell, 0, -0.24, 0, 8);
   K.rbox(0.134, 0.125, 0.127, 0.05, BARK, bell, 0, -0.309, 0);
-  const legs = sides.flatMap((s) => sides.map((front) => {
-    const foot = joint(ram, s * 0.55, 0.72, front * 0.59);
+  sides.forEach((s, i) => sides.forEach((front, k) => {
+    const foot = joint(ram, s * 0.55, 0.72, front * 0.59, `foot${i * 2 + k}`);
     K.cyl(0.128, 0.102, 0.59, dark, foot, 0, -0.3, 0, 8);
     K.rbox(0.3, 0.24, 0.38, 0.067, "#372825", foot, 0, -0.6, 0.04);
-    return { foot, front };
   }));
-  return (wake, t, strike) => {
-    ram.scale.setScalar(mix(0.55, 1, wake));
-    ram.rotation.y = 1.2 * (1 - wake);
-    body.position.y = 1.15 + 0.038 * Math.sin(t * 3.4) - 0.18 * strike;
-    neck.rotation.x = (1 - wake) * (0.81 + 0.16 * Math.sin(t * 2)) + strike * 0.66;
-    face.scale.setScalar(mix(0.58, 1, wake));
-    features.visible = wake > 0.24;
-    mane.scale.setScalar(wake);
-    bell.rotation.z = 0.16 * Math.sin(t * 3.4) + 0.49 * strike;
-    for (const { foot, front } of legs) foot.rotation.x = front * (0.85 * Math.sin(wake * Math.PI) - 0.53 * strike);
-  };
 }
 
 function crab(K, root) {
-  const pile = joint(root);
+  const pile = joint(root, 0, 0, 0, "pile");
   pile.rotation.y = 0.7;
   for (const [y, z] of [[0.285, -0.29], [0.285, 0.29], [0.815, 0]]) {
     K.rbox(1.87, 0.57, 0.57, 0.105, TIMBER, pile, 0, y, z);
@@ -148,13 +138,13 @@ function crab(K, root) {
     }
   }
   leaf(K, pile, 0.24, 1.08, 0, 0.91);
-  const limbs = joint(root);
+  const limbs = joint(root, 0, 0, 0, "limbs");
   K.rbox(1.49, 0.49, 0.95, 0.19, BARK, limbs, 0, 0.492, 0);
-  const eyes = mask(K, limbs, 0, 0.45, 0.58, 1.12, "crab").g;
-  const claws = sides.map((s) => {
-    const arm = joint(limbs, s * 0.73, 0.61, 0);
+  mask(K, limbs, 0, 0.45, 0.58, 1.12, "crab");
+  sides.forEach((s, k) => {
+    const arm = joint(limbs, s * 0.73, 0.61, 0, `arm${k}`);
     K.rbox(0.65, 0.18, 0.23, 0.07, BARK, arm, s * 0.32, 0, 0);
-    const palm = joint(arm, s * 0.68, 0, 0);
+    const palm = joint(arm, s * 0.68, 0, 0, `palm${k}`);
     K.cyl(0.125, 0.125, 0.39, "#f7c178", palm, 0, 0, 0, 10).rotation.x = Math.PI / 2;
     for (const dir of sides) {
       const finger = joint(palm);
@@ -162,33 +152,20 @@ function crab(K, root) {
       K.rbox(0.235, 0.46, 0.31, 0.06, TIMBER, finger, 0, 0.24, 0);
       K.rbox(0.165, 0.29, 0.27, 0.05, TIMBER, finger, dir * 0.09, 0.52, 0).rotation.z = -dir * 0.98;
     }
-    const legs = [-1, 0, 1].map((i) => {
-      const leg = joint(limbs, s * 0.51, 0.48, i * 0.28);
+    for (const i of [-1, 0, 1]) {
+      const leg = joint(limbs, s * 0.51, 0.48, i * 0.28, `leg${k}${i + 1}`);
       leg.rotation.y = -s * i * 0.65;
       K.rbox(0.49, 0.15, 0.15, 0.05, BARK, leg, s * 0.21, -0.1, 0).rotation.z = -s * 0.43;
       K.cyl(0.092, 0.033, 0.35, BARK, leg, s * 0.49, -0.33, 0, 6).rotation.z = s * 0.46;
-      return leg;
-    });
-    return { arm, palm, legs, s };
-  });
-  return (wake, t, strike) => {
-    limbs.scale.setScalar(Math.max(0.001, wake));
-    eyes.visible = wake > 0.58;
-    pile.position.y = (0.65 + 0.026 * Math.cos(t * 4)) * wake;
-    root.position.x = wake * (0.13 * Math.sin(2 * t) + 0.28 * strike);
-    for (const { s, arm, palm, legs } of claws) {
-      arm.rotation.z = s * (s * 0.32 + 0.22 * Math.sin(t * 3 + s) + strike * 0.65);
-      palm.rotation.z = -s * 0.68;
-      legs.forEach((leg, i) => { leg.rotation.z = s * 0.19 * Math.max(0, Math.sin(t * 6 + i * 3 + s)); });
     }
-  };
+  });
 }
 
 function tree(K, root) {
-  const trunk = joint(root, 0, 0.49, 0);
+  const trunk = joint(root, 0, 0.49, 0, "trunk");
   K.cyl(0.39, 0.46, 0.67, BARK, trunk, 0, 0.29, 0, 8);
-  const eyes = mask(K, trunk, 0, 0.434, 0.64, 1.09, "tree").g;
-  const crown = joint(trunk, 0, 0.55, 0);
+  mask(K, trunk, 0, 0.434, 0.64, 1.09, "tree");
+  const crown = joint(trunk, 0, 0.55, 0, "crown");
   const main = facet(K, crown, GOLD, -0.12, 0.69, -0.04, 1.53, 1.01, 1.09, 2);
   // 切平樹冠下緣，留下眼睛的凹槽。
   const pos = main.geometry.attributes.position;
@@ -196,31 +173,17 @@ function tree(K, root) {
   main.geometry.computeVertexNormals();
   facet(K, crown, "#f6a41d", 0.97, 0.53, -0.04, 0.71, 0.54, 0.72, 3);
   leaf(K, crown, 0.17, 1.51, 0, 1.37);
-  const limbs = sides.map((s) => {
-    const foot = joint(root, s * 0.239, 0.54, 0);
+  sides.forEach((s, k) => {
+    const foot = joint(root, s * 0.239, 0.54, 0, `foot${k}`);
     K.rbox(0.41, 0.56, 0.47, 0.091, BARK, foot, 0, -0.27, 0);
-    const arm = joint(trunk, s * 0.36, 0.21, 0);
+    const arm = joint(trunk, s * 0.36, 0.21, 0, `arm${k}`);
     K.cyl(0.126, 0.082, 0.46, BARK, arm, 0, -0.21, 0, 7);
     if (s === 1) facet(K, arm, GOLD, 0, -0.51, 0, 0.088, 0.15, 0.06);
-    return { s, foot, arm };
   });
-  return (wake, t, strike) => {
-    const step = Math.sin(t * 3.2) * wake;
-    eyes.visible = wake > 0.2;
-    trunk.rotation.z = -0.085 * step + wake * 0.055;
-    crown.rotation.z = 0.11 * wake - 0.05 * step;
-    trunk.position.y = 0.49 + 0.047 * Math.abs(step);
-    for (const { s, foot, arm } of limbs) {
-      foot.rotation.x = -Math.max(0, step * s) * 0.79;
-      foot.position.x = s * (0.164 + wake * 0.115);
-      arm.rotation.z = s * wake * (0.97 + strike);
-      arm.rotation.x = 0.49 * step * s;
-    }
-  };
 }
 
 function wheel(K, root) {
-  const rotor = joint(root, 0, 1.23, 0);
+  const rotor = joint(root, 0, 1.23, 0, "rotor");
   const rim = new THREE.Shape();
   rim.absarc(0, 0, 1.04, 0, Math.PI * 2, false);
   const hole = new THREE.Path();
@@ -235,35 +198,16 @@ function wheel(K, root) {
   }
   K.cyl(0.507, 0.507, 0.81, TIMBER, rotor, 0, 0, 0, 24).rotation.x = Math.PI / 2;
   K.bake(rotor, []);
-  const eyes = mask(K, root, 0, 1.23, 0.42, 0.83, "wheel").g;
-  const drops = [0, 1, 2].map(() => facet(K, root, "#7ce1db", 0, 0, 0, 1, 1, 1));
-  const fins = sides.map((s) => facet(K, root, TEAL, s * 1.13, 1.22, 0.39, 0.38, 0.14, 0.16));
-  return (wake, t, strike) => {
-    eyes.visible = wake > 0.4;
-    rotor.rotation.z = t * 0.54 + wake * 5.8 + strike * 2.6;
-    root.rotation.y = mix(0, 0.31 + 0.09 * Math.sin(t * 2), wake);
-    root.rotation.z = -0.16 * Math.sin(t * 2) * wake;
-    root.position.x = 1.23 * Math.sin(root.rotation.z);
-    drops.forEach((drop, i) => {
-      const u = (t * 0.93 + i / drops.length) % 1;
-      const s = 0.078 * Math.sin(u * Math.PI) * wake;
-      drop.scale.set(s, s * 1.38, s);
-      drop.position.set(0.59 + u * 0.86, 0.096 + 0.55 * Math.sin(Math.PI * u), 0.27);
-      drop.rotation.z = u - 0.8;
-      drop.visible = wake > 0.1;
-    });
-    fins.forEach((fin, i) => {
-      fin.visible = wake > 0.56;
-      fin.rotation.z = (i ? 1 : -1) * (0.39 * Math.sin(t * 5) - strike);
-    });
-  };
+  mask(K, root, 0, 1.23, 0.42, 0.83, "wheel");
+  for (let i = 0; i < 3; i++) facet(K, root, "#7ce1db", 0, 0, 0, 1, 1, 1).name = `drop${i}`;
+  sides.forEach((s, k) => { facet(K, root, TEAL, s * 1.13, 1.22, 0.39, 0.38, 0.14, 0.16).name = `fin${k}`; });
 }
 
 function pebble(K, root) {
-  const rock = joint(root);
+  const rock = joint(root, 0, 0, 0, "rock");
   facet(K, rock, "#a99888", 0, 0.85, -0.15, 1.25, 0.88, 0.98, 4);
   K.rbox(1.8, 1.06, 1.16, 0.34, ROCK, rock, 0, 0.75, 0.26);
-  const eyes = mask(K, rock, 0, 0.75, 0.91, 1.34, "pebble").g;
+  mask(K, rock, 0, 0.75, 0.91, 1.34, "pebble");
   facet(K, rock, MOSS, -0.15, 1.49, 0, 0.86, 0.29, 0.7);
   facet(K, rock, MOSS, 0.46, 1.39, 0.38, 0.36, 0.23, 0.34);
   leaf(K, rock, -0.36, 1.68, 0);
@@ -271,47 +215,28 @@ function pebble(K, root) {
     K.rbox(0.56, 0.47, 0.73, 0.12, ROCK, root, s * 0.53, 0.234, 0.12);
     K.rbox(0.56, 0.62, 0.76, 0.13, ROCK, rock, s * 1.01, 0.33, 0.57).rotation.z = s * 0.17;
   }
-  return (wake, t, strike) => {
-    eyes.visible = wake > 0.48;
-    rock.position.y = wake * (0.31 + 0.052 * Math.sin(t * 2.2)) - strike * 0.2;
-    rock.rotation.y = wake * 0.25 * Math.sin(t * 1.5);
-  };
 }
 
 function gate(K, root) {
-  const lintel = joint(root, 0, 2.74, 0);
+  const lintel = joint(root, 0, 2.74, 0, "lintel");
   K.rbox(3.38, 0.87, 0.94, 0.16, SAND, lintel, 0, 0, 0);
-  const eyes = mask(K, lintel, 0, 0, 0.54, 1.45, "gate").g;
+  mask(K, lintel, 0, 0, 0.54, 1.45, "gate");
   facet(K, lintel, MOSS, 0.95, 0.43, 0, 0.65, 0.16, 0.52);
   leaf(K, lintel, 1.07, 0.5, 0);
-  const legs = sides.map((s) => {
-    const leg = joint(root, s * 1.124, 2.35, 0);
+  sides.forEach((s, k) => {
+    const leg = joint(root, s * 1.124, 2.35, 0, `leg${k}`);
     K.rbox(0.62, 1.02, 0.69, 0.065, SAND, leg, 0, -0.5, 0);
-    const knee = joint(leg, 0, -1, 0);
+    const knee = joint(leg, 0, -1, 0, `knee${k}`);
     K.rbox(0.655, 1, 0.72, 0.07, SAND, knee, 0, -0.49, 0);
     K.rbox(0.79, 0.41, 0.99, 0.066, SAND, knee, 0, -1.145, 0.08);
-    return { leg, knee, s };
   });
-  return (wake, t, strike) => {
-    const step = wake * Math.sin(t * 2.7);
-    eyes.visible = wake > 0.33;
-    lintel.rotation.z = step * 0.083;
-    for (const { leg, knee, s } of legs) {
-      const lift = Math.max(0, step * s);
-      leg.rotation.x = -0.73 * lift;
-      leg.rotation.z = s * wake * 0.08;
-      knee.rotation.x = lift * 0.39;
-      leg.position.y = 2.35 + s * step * 0.068;
-    }
-    lintel.position.y = 2.74 - strike * 0.33;
-  };
 }
 
 // 三塊石甲共用一道青綠礦脈。兩邊貼著肋骨，正中央的石鎖最厚、最後才碎。
-function armor(K, torso, parts) {
+function armor(K, torso) {
   const vein = K.m("#63eee0", { top: "#b6fff1", right: "#39c4be", noShade: true });
-  parts.shields = [0, -1, 1].map((s) => {
-    const slab = joint(torso, s * 2.23, s ? 2.16 : 1.85, s ? 2.34 : 2.72);
+  [0, -1, 1].forEach((s, k) => {
+    const slab = joint(torso, s * 2.23, s ? 2.16 : 1.85, s ? 2.34 : 2.72, `shield${k}`);
     slab.rotation.set(-0.09, s * 0.31, -s * 0.11);
     const width = s ? 1.94 : 2.48;
     const block = (h, y, color, depth, radius) =>
@@ -334,17 +259,16 @@ function armor(K, torso, parts) {
       K.rbox(0.84, 0.84, 0.36, 0.09, TEAL, lock, 0, 0, 0.24).material = vein;
       K.rbox(0.46, 0.46, 0.28, 0.055, "#366b63", lock, 0, 0, 0.34);
     }
-    return slab;
   });
 
-  const plate = parts.plate = joint(torso, 0, 1.83, 1.98);
+  const plate = joint(torso, 0, 1.83, 1.98, "plate");
   for (const s of sides) {
     const half = joint(plate, s * 0.67, 0, 0);
     K.rbox(1.33, 2.7, 0.68, 0.21, "#947b65", half, 0, 0, 0);
   }
 
   // 胸腔由不規則斷面圍出，岩漿從石塊之間透出來。核心是獨立的發光方塊。
-  const socket = parts.socket = joint(torso, 0, 1.85, 1.76);
+  const socket = joint(torso, 0, 1.85, 1.76, "socket");
   K.rbox(3.39, 3.23, 0.49, 0.24, "#663728", socket, 0, 0, 0);
   K.rbox(2.84, 2.73, 0.52, 0.25, "#462a28", socket, 0, 0, 0.08);
   const molten = K.m("#ff9125", { top: "#ffbc35", right: "#fb5723", noShade: true });
@@ -363,7 +287,7 @@ function armor(K, torso, parts) {
       edge.material = K.m("#974226", { right: "#7a3728", noShade: true });
     }
   }
-  const core = parts.core = joint(socket, 0, 0, 0.82);
+  const core = joint(socket, 0, 0, 0.82, "core");
   const ember = K.rbox(1.29, 1.29, 1.29, 0.14, GOLD, core, 0, 0, 0);
   ember.material = K.m("#ffbb26", { top: "#fffa98", right: "#ff731b", noShade: true });
   ember.castShadow = false;
@@ -371,78 +295,50 @@ function armor(K, torso, parts) {
   const seam = K.rbox(1.315, 0.15, 1.315, 0.07, GOLD, core, 0, 0, 0);
   seam.material = K.m("#fffad4", { top: "#ffffdf", right: "#ffdf5e", noShade: true });
   seam.castShadow = false;
-  const sparks = Array.from({ length: 8 }, (_, i) => {
+  for (let i = 0; i < 8; i++) {
     const size = 0.08 + (i % 3) * 0.04;
     const chip = K.box(size, size, size, GOLD, socket, 0, 0, 0);
+    chip.name = `chip${i}`;
     chip.material = molten;
     chip.castShadow = false;
-    return chip;
-  });
-  return (t) => {
-    socket.visible = !plate.visible;
-    if (!socket.visible) return;
-    core.position.y = 0.12 * Math.sin(t * 2.6);
-    core.rotation.set(0.64, 0.72 + 0.24 * Math.sin(t * 1.3), 0.42, "ZXY");
-    core.scale.setScalar(0.97 + 0.04 * Math.sin(t * 4));
-    sparks.forEach((chip, i) => {
-      const k = (t * 0.47 + 0.382 * i) % 1;
-      const x = 0.84 + 0.36 * Math.sin(i + k * 3);
-      chip.position.set(i % 2 ? x : -x, -1.18 + k * 2.68, 1.51);
-      chip.scale.setScalar(Math.sin(k * Math.PI));
-      chip.rotation.z = i + t * 1.88;
-    });
-  };
+  }
 }
 
 // 巨人伏在山裡，醒來時兩臂撐地、頭轉正，胸口與肩膀一起升起。
-function giant(K, root, parts) {
-  const rise = joint(root);
-  const head = joint(rise, 0, 5.45, 0);
+function giant(K, root) {
+  const rise = joint(root, 0, 0, 0, "rise");
+  const head = joint(rise, 0, 5.45, 0, "head");
   K.rbox(6.5, 4.3, 4.9, 0.91, ROCK, head, 0, 0, 0);
-  const visor = mask(K, head, 0, -0.42, 2.64, 5.49, "giant");
+  mask(K, head, 0, -0.42, 2.64, 5.49, "giant");
   facet(K, head, MOSS, -0.42, 2, 0, 2.73, 0.46, 2.18, 3);
   facet(K, head, MOSS, 1.4, 2, 0.2, 1.31, 0.37, 1.45, 2);
   K.cyl(0.12, 0.2, 1, BARK, head, -1, 2.76, 0);
   facet(K, head, "#ef842d", -1, 3.84, 0, 1.03, 0.99, 1.04);
   K.pine(head, 1.08, -0.7, 0.78, 2.16);
-  const torso = joint(rise);
+  const torso = joint(rise, 0, 0, 0, "torso");
   K.rbox(6.5, 4.15, 4.21, 0.65, "#a48c78", torso, 0, 1.75, -0.48);
   for (const s of sides) {
     K.rbox(2.71, 2.62, 3.39, 0.42, ROCK, root, s * 1.62, 1.22, 0);
     K.rbox(1.65, 3.25, 1.16, 0.3, ROCK, torso, s * 2.25, 2.1, 1.46).rotation.z = -s * 0.11;
   }
-  const animateArmor = armor(K, torso, parts);
-  const hands = sides.map((s) => {
-    const arm = joint(root, s * 4.53, 0, 0);
+  armor(K, torso);
+  sides.forEach((s, k) => {
+    const arm = joint(root, s * 4.53, 0, 0, `arm${k}`);
     K.rbox(3.13, 3, 3.96, 0.58, ROCK, arm, 0, 0, 0);
     facet(K, arm, MOSS, 0, 1.47, 0, 1.5, 0.36, 1.64, 4);
-    const hand = joint(arm);
+    const hand = joint(arm, 0, 0, 0, `hand${k}`);
     K.rbox(3.4, 1.76, 2.31, 0.4, ROCK, hand, 0, 0, 0);
     for (const i of [-1, 0, 1]) {
       K.rbox(1.08, 1.35, 2.24, 0.24, ROCK, hand, i * 1.1, -0.18, 1.14 - Math.abs(i) * 0.18).rotation.x = 0.24;
     }
     K.rbox(1.05, 1.19, 1.76, 0.27, ROCK, hand, -s * 1.81, -0.27, 0.35).rotation.y = -s * 0.39;
-    return { arm, hand, s };
   });
-  return (wake, t, strike) => {
-    const breath = Math.sin(t * 1.42) * 0.06;
-    rise.position.y = mix(-2.54, 1.56, wake) + breath;
-    head.rotation.z = 0.325 * (1 - wake);
-    head.rotation.x = -0.075 * (1 - wake);
-    head.position.z = 1.18 - wake;
-    head.scale.setScalar(1.19 - 0.19 * wake);
-    torso.visible = wake > 0.08;
-    animateArmor(t);
-    visor.open.visible = wake > 0.46;
-    for (const { arm, hand, s } of hands) {
-      const lift = s > 0 ? strike : 0;
-      arm.position.y = 1.52 + wake * 3.13 + breath;
-      arm.rotation.x = -lift * 1.38;
-      hand.position.set(0, -0.32 - wake * 1.56, 3.56 - wake * 1.6);
-      hand.rotation.y = -s * 0.28;
-      hand.rotation.x = -0.04 + wake * 0.59;
-    }
-  };
 }
 
-export const guardians = { crab, sheep, tree, wheel, pebble, gate, giant };
+const build = { crab, sheep, tree, wheel, pebble, gate, giant };
+/** 在 root 底下把 key 這一隻建好，回傳它的關節與每一格擺姿勢的函式 */
+export function guardian(key, K, root) {
+  build[key](K, root);
+  const joints = jointsOf(root);
+  return { joints, pose: poses[key](joints) };
+}
