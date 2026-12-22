@@ -5,7 +5,7 @@ import { createQuality } from "@/lib/three-quality";
 import { createToon } from "@/components/cannon/toon";
 import { benchAt, clamp, gachaMachine, kit, smooth, wheelStand } from "@/components/home/islands/models";
 import { DRAW_SKY } from "@/components/home/stage";
-import { createBalls } from "@/lib/draw/balls";
+import { createBalls, pageSeed } from "@/lib/draw/balls";
 import { ladderTubes } from "./ladder-tubes";
 import { ichibanBoard } from "./ichiban-board";
 import { diceTray, flagAt, lampAt } from "./models";
@@ -60,7 +60,7 @@ function buildWheel(K, g) {
 
 // ---------- 玻璃罩裡的扭蛋：碰撞在 lib/draw/balls.ts，這裡只把每一顆擺上去 ----------
 function buildBalls(machine) {
-  const { IT, IB } = machine.capsules(MAX_BALLS), { GR, CY, r, cols } = machine, tint = new THREE.Color(), balls = createBalls({ GR, CY, r, colors: cols.length });
+  const { IT, IB } = machine.capsules(MAX_BALLS), { GR, CY, r, cols } = machine, tint = new THREE.Color(), balls = createBalls({ GR, CY, r, colors: cols.length, seed: pageSeed() });
   let version = 0;
   return Object.assign(balls, {
     exports: () => {

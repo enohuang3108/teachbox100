@@ -15,7 +15,7 @@ export interface GachaMessage { type: "gacha"; count: number; total: number; pha
 /** 紙籤分成幾段來捲 */
 const ROWS = 40;
 
-export const gachaMachine: MakeMachine = ({ stage, textures, still, camera }) => {
+export const gachaMachine: MakeMachine = ({ stage, textures, still, camera, seed }) => {
   let crank: Node, capsule: Node, lid: Node, paper: Node, shine: Node, top: Draw, bottom: Draw, balls: Balls, info: DrawFile["extra"]["gacha"], version = -1;
   const toMachine = identity(), sheet = { pos: new Float32Array((ROWS + 1) * 6), k: -1 };
   let paperDraw: Draw, lids: Draw[] = [];
@@ -78,7 +78,7 @@ export const gachaMachine: MakeMachine = ({ stage, textures, still, camera }) =>
     roles: {
       crank({ node }) { crank = node; },
       capsule({ node, parent }, file) {
-        info = file.extra.gacha; balls = createBalls({ GR: info.GR, CY: info.CY, r: info.r, colors: info.colors.length });
+        info = file.extra.gacha; balls = createBalls({ GR: info.GR, CY: info.CY, r: info.r, colors: info.colors.length, seed: seed() });
         capsule = node; lid = node.getObjectByName("lid")!; lids = ["lidOut", "lidIn", "lidLip"].map((n) => node.getObjectByName(n)!.draws[0]);
         invert(toMachine, parent);
       },

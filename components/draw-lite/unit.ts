@@ -18,5 +18,6 @@ export const draw = defineLiteUnit({
   name: "draw",
   scene: { url: SCENE, size: SCENE_SIZE },
   view: (path) => (viewOf(path) === "island" ? hubView() : toolView()),
-  init: (path) => ({ view: viewOf(path) }),
+  // seed 同 lib/draw/balls.ts 的 pageSeed；不 import，啟動程式才不會變大
+  init: (path) => ({ view: viewOf(path), seed: Math.floor(performance.timeOrigin) | 0 }),
 });

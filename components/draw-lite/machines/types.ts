@@ -27,6 +27,8 @@ export interface Host {
   /** 上一格的鏡頭（扭蛋的紙籤要轉向它） */
   camera(): CameraView;
   frame(): Frame;
+  /** 這次開頁的亂數種子（扭蛋的球），跟 three.js 版同一個 */
+  seed(): number;
   /** 送訊息回主執行緒（DrawLiteScene.tsx 的 onMessage 收） */
   post(message: { type: string; [k: string]: unknown }): void;
   /** 下一格一定要畫 */

@@ -1,11 +1,14 @@
 // 玻璃罩裡的扭蛋：球跟球、球跟罩子的碰撞自己算，沒有動靜就睡著。
-// 純函式、自帶固定種子的亂數：three.js 版（components/draw/engine.js）與自己的引擎（components/draw-lite/machines/gacha.ts）跑出來一模一樣。
+// 純函式、亂數種子由外面給（頁面用 pageSeed，每次開都不一樣）；同一個種子，three.js 版（components/draw/engine.js）與自己的引擎（components/draw-lite/machines/gacha.ts）跑出來一模一樣。
 import { compose } from "@/lib/gl/obj";
 import type { V3 } from "@/lib/gl/math";
 import { quatAxisAngle, quatMul, type Quat } from "@/lib/gl/quat";
 
 /** p 是罩子中心起算的位置，o 是上一步的位置（速度藏在兩個的差） */
 export interface Ball { p: V3; o: V3; q: Quat; color: number }
+/** 每次開頁都不同的種子。主執行緒才叫：worker 的 timeOrigin 是另一個，要由 init 帶過去。比對截圖時 compare.mjs 把它固定住 */
+export const pageSeed = () => Math.floor(performance.timeOrigin) | 0;
+
 export interface Bowl {
   /** 罩子半徑、中心高度、球最大的半徑、底盤高度 */
   GR: number; CY: number; r: number; floor?: number;

@@ -26,6 +26,7 @@ const EDGES = ["top", "right", "bottom", "left"] as const, NO_INSETS: Insets = {
 const textures = createTextureSlots();
 let shot: ShotKey = "island", from: Orbit | null = null, flyAt = 0, flyMs = 0, pose: Orbit | null = null, insets = NO_INSETS;
 let eye: CameraView = { position: [0, 0, 1], world: identity(), far: 1 }, viewProj: M4 = identity(), proj: M4 = identity();
+let seed = 0;
 let dirty = true, lit = "", stall: Node | null = null, hid = 0, tagsOn = false, hovering = "";
 
 const host: Host = {
@@ -36,6 +37,7 @@ const host: Host = {
   frame,
   post: (message) => stage.shell.ctx.postMessage(message),
   redraw: () => { dirty = true; },
+  seed: () => seed,
 };
 /** 每一格的順序跟 engine.js 的 render 一樣 */
 const machines = { wheel: wheelMachine(host), gacha: gachaMachine(host), dice: diceMachine(host), ladder: ladderMachine(host), ichiban: ichibanMachine(host) } satisfies Record<ToolKey, Machine>;
@@ -75,7 +77,7 @@ function aim(now: number) {
 
 let busy = false;
 const stage = runStage<DrawFile>({
-  init(m) { shot = shotOf(m.view as View, false, "ready"); },
+  init(m) { seed = m.seed as number; shot = shotOf(m.view as View, false, "ready"); },
   roles: rolesOf(),
   step(_t, slow, now) {
     const next = stage.insets, moved = EDGES.some((e) => next[e] !== insets[e]);

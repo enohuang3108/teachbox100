@@ -27,6 +27,7 @@ function install({ clock, local, session, noOffscreen }) {
   let T = 1000, id = 0, n = 0, timerId = 1e9, seed = 7;
   const real = requestAnimationFrame.bind(window), frames = new Map(), timers = new Map(), acks = new Map();
   Object.defineProperty(performance, "now", { value: () => T });
+  Object.defineProperty(performance, "timeOrigin", { value: 20 }); // 抽籤扭蛋的球用它當種子
   window.requestAnimationFrame = (f) => { frames.set(++id, f); return id; };
   window.cancelAnimationFrame = (i) => frames.delete(i);
   Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
