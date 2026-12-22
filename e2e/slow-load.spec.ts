@@ -9,8 +9,8 @@ test("介紹頁載入腳本前，開始鈕停用；載入後能開設定", async
     await route.continue();
   });
 
-  await page.goto("/clock/current-time", { waitUntil: "domcontentloaded" });
-  const start = page.getByRole("button", { name: "開始練習", exact: true });
+  await page.goto("/timer", { waitUntil: "domcontentloaded" });
+  const start = page.getByRole("button", { name: "開始使用", exact: true });
   await expect(start).toBeVisible();
   await expect(start).toBeDisabled();
   await expect(start).toBeEnabled({ timeout: 30_000 });

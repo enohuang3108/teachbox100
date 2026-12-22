@@ -31,6 +31,7 @@ FONT = ROOT / "node_modules/@fontsource-variable/chiron-goround-tc"
 # 首頁畫面上的字來自這些檔案。漏列也不會壞，只是那個字要多抓一片完整字型（e2e/home.spec.ts 會擋）
 TEXT_SOURCES = [
     "app/page.tsx",
+    "components/home/HomePage.tsx",
     "app/home.config.ts",
     "components/home/stage.ts",
     "components/home/HomeStage.tsx",

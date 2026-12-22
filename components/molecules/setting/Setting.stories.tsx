@@ -39,7 +39,6 @@ export const 金錢區間: Story = {
         minAmount={range.minAmount}
         maxAmount={range.maxAmount}
         onChange={setRange}
-        onCommit={setRange}
       />
     );
   },

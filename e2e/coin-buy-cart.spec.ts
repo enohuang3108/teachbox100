@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
 test("桌機拖放、手機點選商品都加入購物車並更新總金額", async ({ page }, testInfo) => {
-  await page.goto("/coin/buy", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始練習", exact: true }).click();
+  await openSetup(page, "/coin/buy");
   await page.getByRole("dialog").getByRole("button", { name: "開始練習", exact: true }).click();
   const product = page.getByRole("button", { name: /^選擇商品：/ }).first();
   await expect(product).toBeVisible();
@@ -16,6 +16,6 @@ test("桌機拖放、手機點選商品都加入購物車並更新總金額", as
   } else {
     await product.dragTo(cart);
   }
-  await expect(cart.getByRole("heading", { name, exact: true })).toBeVisible();
-  await expect(page.getByText("總金額").locator("..")).toContainText(price);
+  await expect(cart.getByRole("button", { name: `拿出 ${name}`, exact: true })).toBeVisible();
+  await expect(cart.getByText("總金額").locator("..")).toContainText(price);
 });

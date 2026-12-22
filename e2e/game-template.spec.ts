@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
-// GamePageTemplate 的共用合約：介紹頁 → 設定 Dialog → 出題，頂列才出現設定類按鈕
+// GamePageTemplate 的共用合約：進頁就是設定卡 → 出題（沒有頂列、圓鈕浮在場景上）→ 離開要確認才回設定頁
 const pages = [
   "/coin/equivalent",
   "/coin/value",
@@ -11,20 +12,25 @@ const pages = [
 ];
 
 for (const path of pages) {
-  test(`${path} 介紹頁按開始練習，設定後出題`, async ({ page }) => {
-    await page.goto(path, { waitUntil: "domcontentloaded" });
+  test(`${path} 設定卡按開始練習就出題，離開要確認`, async ({ page }) => {
+    await openSetup(page, path);
     await expect(page.getByRole("button", { name: "設定", exact: true })).toHaveCount(0);
-
-    await page.getByRole("button", { name: "開始練習" }).click();
-    // 時鐘的設定分兩站，開始鈕在最後一站
-    const dialog = page.getByRole("dialog");
-    const next = dialog.getByRole("button", { name: "下一步" });
-    while (await next.isVisible()) await next.click();
-    await dialog.getByRole("button", { name: "開始練習" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "開始練習", exact: true }).click();
 
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "設定", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "重新出題" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "練習題目" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "換一題", exact: true })).toBeVisible();
+    // 練習沒有一局、不計時
+    await expect(page.getByRole("button", { name: "重新開始", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "暫停", exact: true })).toHaveCount(0);
+
+    // 聲音開關記在這台裝置
+    await page.getByRole("button", { name: "關閉音效", exact: true }).click();
+    expect(await page.evaluate(() => localStorage.getItem("practiceSound"))).toBe("false");
+
+    await page.getByRole("button", { name: "離開", exact: true }).click();
+    await page.getByRole("dialog", { name: "要離開練習嗎？" }).getByRole("button", { name: "離開", exact: true }).click();
+    await expect(page.getByRole("dialog").getByRole("button", { name: "開始練習", exact: true })).toBeVisible();
   });
 }
 

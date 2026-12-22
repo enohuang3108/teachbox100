@@ -65,10 +65,9 @@ for (const unit of units) {
 
 test("九九乘法的非預設範圍與題數會傳到新瀏覽器", async ({ page, browser }) => {
   await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
-  await page.goto("/multiplication", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
+  await openSetup(page, "/multiplication");
   await page.getByRole("button", { name: "2 的乘法" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
+  await page.getByRole("button", { name: "題數", exact: true }).click();
   await page.getByRole("button", { name: "10 題" }).click();
   await page.getByRole("button", { name: "分享設定" }).click();
   const long = page.getByRole("textbox", { name: "完整連結" });
@@ -79,10 +78,12 @@ test("九九乘法的非預設範圍與題數會傳到新瀏覽器", async ({ pa
   const context = await browser.newContext();
   try {
     const recipient = await context.newPage();
+    await withoutWebGL(recipient);
     await recipient.goto(url, { waitUntil: "domcontentloaded" });
+    await recipient.getByRole("dialog").waitFor();
     await expect(recipient.getByText("已載入分享連結", { exact: true })).toBeVisible();
     await expect(recipient.getByRole("button", { name: "2 的乘法" })).toHaveAttribute("aria-pressed", "false");
-    await recipient.getByRole("button", { name: "下一步" }).click();
+    await recipient.getByRole("button", { name: "題數", exact: true }).click();
     await expect(recipient.getByRole("button", { name: "10 題", exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect.poll(() => recipient.url()).toBe(new URL("/multiplication", page.url()).toString());
   } finally {

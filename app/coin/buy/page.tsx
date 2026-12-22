@@ -1,239 +1,119 @@
 "use client";
 
-import AmountDisplay from "@/components/atoms/AmountDisplay";
-import Coin from "@/components/atoms/Coin";
-import { ProductShelf } from "@/components/atoms/ProductShelf";
-import { ShoppingCart } from "@/components/atoms/ShoppingCart";
-import GameAnswerSection from "@/components/molecules/GameAnswerSection";
-import SelectedCoinsList, { type SelectedCoin } from "@/components/molecules/SelectedCoinsList";
-import { useMaxAmount } from "@/components/molecules/setting/MaxAmount";
+import { usePlacedCoins } from "@/components/coin/usePlacedCoins";
+import type { SetupStep } from "@/components/organisms/StepSetup";
+import { CoinWallet } from "@/components/practice/Money";
+import { PracticeCard, PracticeStage } from "@/components/practice/PracticeStage";
+import { usePractice } from "@/components/practice/usePractice";
+import { FlatBuy } from "@/components/shop/Flat";
+import type { CartItem } from "@/components/shop/labels";
+import { MaxAmountSetting } from "@/components/shop/MaxAmountSetting";
+import { MAX_CART, MAX_COINS, shelfQuestion } from "@/components/shop/questions";
 import { GamePageTemplate } from "@/components/templates/GamePageTemplate";
+import type { ShelfProduct } from "@/lib/coin/game";
 import { AVAILABLE_COINS } from "@/lib/constants/game";
-import type { Product } from "@/lib/constants/products";
-import { createShelfProducts, type ShelfProduct } from "@/lib/coin/game";
-import type { Coin as CoinType } from "@/lib/types/types";
-import { getRandomFeedback } from "@/lib/utils/gameFeedback";
-import { useCallback, useEffect, useState } from "react";
+import { useStoredState } from "@/lib/hooks/useStoredState";
+import { SlidersHorizontal } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useMemo, useRef, useState } from "react";
 
+// three.js 只在瀏覽器跑，也不進頁面的主程式
+const BuyWorld = dynamic(() => import("@/components/shop/BuyWorld"), { ssr: false });
 
-interface SelectedProduct extends Product {
-  id: string;
-  price: number;
-}
+export default function CoinBuyPage() {
+  const practice = usePractice();
+  const [maxAmount, setMaxAmount] = useStoredState("maxAmount", 300);
+  const [shelf, setShelf] = useState(() => shelfQuestion(300, true));
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const nextKey = useRef(0);
+  const { coins, total: paid, add, remove, clear } = usePlacedCoins();
+  const [flat, setFlat] = useState(false);
+  const total = cart.reduce((sum, { product }) => sum + product.currentPrice, 0);
+  const view = useMemo(() => ({ shelf, cart, total, coins }), [shelf, cart, total, coins]);
+  const cartFull = cart.length >= MAX_CART, coinsFull = coins.length >= MAX_COINS;
 
-// 根據最大金額動態過濾可用硬幣
-// const getAvailableCoins = (maxAmount: number) => {
-//   return AVAILABLE_COINS.filter((coin) => coin.value <= maxAmount);
-// };
+  const newQuestion = (preview = false) => {
+    setShelf(shelfQuestion(maxAmount, preview));
+    setCart([]);
+    clear();
+  };
+  const put = (product: ShelfProduct) => {
+    if (!cartFull) setCart((prev) => [...prev, { key: nextKey.current++, product }]);
+  };
+  const takeOut = (item: CartItem) => setCart((prev) => prev.filter(({ key }) => key !== item.key));
 
-export default function SelectCoinsPage() {
-  const [targetAmount, setTargetAmount] = useState<number>(0);
-  const [selectedProducts, setSelectedProducts] = useState<SelectedProduct[]>(
-    []
-  );
-  const [currentAmount, setCurrentAmount] = useState(0);
-  const [selectedCoins, setSelectedCoins] = useState<SelectedCoin[]>([]);
-  const [hasAnswer, setHasAnswer] = useState(false);
-  const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
-  const [showFeedback, setShowFeedback] = useState(false);
-  const { maxAmount, MaxAmountComponent } = useMaxAmount();
-  const [isClient, setIsClient] = useState(false);
-
-  // 從產品列表中隨機選取 5 個商品作為商品架（只在客戶端執行）
-  const [shelfProducts, setShelfProducts] = useState<ShelfProduct[]>([]);
-
-  // 確保只在客戶端執行
-  useEffect(() => {
-    setIsClient(true);
-    setShelfProducts(createShelfProducts(maxAmount));
-  }, [maxAmount]);
-
-  const checkAnswer = useCallback(() => {
-    if (currentAmount === targetAmount) {
-      setIsCorrect(true);
-    } else {
-      setIsCorrect(false);
-    }
-    setShowFeedback(true);
-  }, [currentAmount, targetAmount]);
-
-  const setupNewQuestion = (): void => {
-    setSelectedProducts([]);
-    setTargetAmount(0);
-    setCurrentAmount(0);
-    setSelectedCoins([]);
-    setIsCorrect(null);
-    setShowFeedback(false);
-    setHasAnswer(false);
+  // 付錯不清掉：可以改付的錢，也可以少買一樣
+  const check = (animated: boolean) => {
+    const off = paid - total;
+    practice.judge(
+      off === 0,
+      off === 0
+        ? { title: "付款成功！", detail: `買了 ${cart.length} 樣，一共 ${total} 元`, animated }
+        : { title: off > 0 ? "付太多了" : "錢不夠", detail: `${off > 0 ? "多了" : "還少"} ${Math.abs(off)} 元`, animated },
+      () => off === 0 && newQuestion(),
+    );
   };
 
-  const resetGame = (): void => {
-    setupNewQuestion();
-    setShelfProducts(createShelfProducts(maxAmount));
-  };
-
-  // 添加商品到購物車
-  const handleProductSelect = useCallback(
-    (product: ShelfProduct) => {
-      if (!isClient) return; // 防止在 SSR 期間執行
-
-      const selectedProduct: SelectedProduct = {
-        ...product,
-        id: Date.now().toString() + Math.random().toString(36).substring(2, 9),
-        price: product.currentPrice,
-      };
-
-      setSelectedProducts((prev) => [...prev, selectedProduct]);
+  const steps: SetupStep[] = [
+    {
+      key: "question",
+      label: "出題",
+      icon: SlidersHorizontal,
+      summary: `一樣最高 ${maxAmount} 元`,
+      content: <MaxAmountSetting title="賣多少錢的東西？" label="商品單價上限" value={maxAmount} onChange={setMaxAmount} />,
     },
-    [isClient]
-  );
-
-  // 從購物車移除商品
-  const handleProductRemove = useCallback((productId: string) => {
-    setSelectedProducts((prev) =>
-      prev.filter((product) => product.id !== productId)
-    );
-  }, []);
-
-  // 計算購物車總金額
-  useEffect(() => {
-    const total = selectedProducts.reduce(
-      (sum, product) => sum + product.price,
-      0
-    );
-    setTargetAmount(total);
-  }, [selectedProducts]);
-
-  useEffect(() => {
-    resetGame();
-  }, [maxAmount]);
-
-  const handleCoinClick = useCallback(
-    (coin: CoinType): void => {
-      const newAmount: number = currentAmount + coin.value;
-      // 為添加的硬幣創建唯一 ID
-      const newSelectedCoin: SelectedCoin = { ...coin, id: Date.now() + Math.random() };
-
-      setSelectedCoins((prev) => [...prev, newSelectedCoin]); // 儲存 SelectedCoin 物件
-      setCurrentAmount(newAmount);
-      // setHasAnswer(true); // 由 useEffect 處理
-    },
-    [currentAmount] // 移除 showFeedback 依賴
-  );
-
-  // 新增移除硬幣的處理函數
-  const handleRemoveCoin = useCallback((coinToRemove: SelectedCoin): void => {
-    setCurrentAmount((prev: number) => prev - coinToRemove.value);
-    setSelectedCoins((prev) =>
-      prev.filter((coin) => coin.id !== coinToRemove.id)
-    );
-  }, []);
-
-  // 偵測 currentAmount 變化來更新 hasAnswer
-  useEffect(() => {
-    setHasAnswer(selectedCoins.length > 0 && selectedProducts.length > 0);
-  }, [selectedCoins, selectedProducts]);
-
-  const settings = [<MaxAmountComponent name="商品單價上限" key="maxAmount" />];
+  ];
 
   return (
     <GamePageTemplate
       page="coin-buy"
-      resetGame={resetGame}
-      settings={settings}
+      practice={practice}
+      steps={steps}
+      questionKey={`${maxAmount}`}
+      onNewQuestion={newQuestion}
     >
-      {/* 挑商品：全螢幕橫向時整組移到左欄，見 globals.css 的 coin-buy 規則 */}
-      <div>
-        {/* 商品架 - 只在客戶端渲染 */}
-        {isClient ? (
-          <ProductShelf
-            products={shelfProducts}
-            onProductSelect={handleProductSelect}
+      <PracticeStage
+        practice={practice}
+        world={(stage) => (
+          <BuyWorld
+            {...stage}
+            view={view}
+            locked={practice.feedback !== null}
+            onAdd={put}
+            onTakeOut={takeOut}
+            onTakeCoin={remove}
+            onFail={() => {
+              setFlat(true);
+              stage.onFail();
+            }}
           />
-        ) : (
-          <div className="w-full mb-8 flex items-center justify-center h-64 bg-muted rounded-2xl">
-            <div className="text-center">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-ink mb-4"></div>
-              <p className="text-foreground font-medium">正在載入...</p>
-            </div>
-          </div>
         )}
-
-        {/* 購物車和總金額 - 只在客戶端渲染 */}
-        {isClient && (
-          <>
-            <ShoppingCart
-              selectedProducts={selectedProducts}
-              onProductRemove={handleProductRemove}
-              onProductDrop={handleProductSelect}
+        card={
+          <PracticeCard
+            question="挑想買的東西放進籃子，再付剛好的錢"
+            hint="要付多少看籃子前面的牌子；先拿面額大的，不夠再用小的補。"
+            className="max-w-[max(64rem,72cqw)]"
+            onSkip={() => newQuestion()}
+            submit={{ label: "付款", disabled: cart.length === 0 || coins.length === 0, onSubmit: check }}
+          >
+            {/* 九種面額排成一行，題目框才不會擋到櫃台 */}
+            <CoinWallet
+              coins={AVAILABLE_COINS}
+              onPick={(coin) => !coinsFull && add(coin)}
+              className="gap-x-[0.5em] md:text-[clamp(0.8rem,1.08cqw,1.6rem)]"
             />
-
-            {targetAmount > 0 && (
-              <div className="mb-4 flex justify-center">
-                <AmountDisplay
-                  label="總金額"
-                  amount={targetAmount}
-                  amountColor="text-success"
-                />
-              </div>
+            {(cartFull || coinsFull) && (
+              <p role="status" className="text-ink-soft mt-1 font-bold">
+                {coinsFull ? "盤子放滿了，換成面額大的錢" : "籃子裝滿了，先把這些付掉"}
+              </p>
             )}
-          </>
+          </PracticeCard>
+        }
+      >
+        {flat && (
+          <FlatBuy shelf={shelf} cart={cart} total={total} coins={coins} onAdd={put} onTakeOut={takeOut} onTakeCoin={remove} />
         )}
-      </div>
-
-      {/* 付錢：全螢幕橫向時整組移到右欄 */}
-      <div>
-        <GameAnswerSection
-          question="請挑選正確的金額來付款"
-          hasAnswer={hasAnswer}
-          isCorrect={isCorrect}
-          correctFeedback={getRandomFeedback("correctpay")}
-          incorrectFeedback={
-            targetAmount > 0
-              ? currentAmount > targetAmount
-                ? getRandomFeedback("overpay", currentAmount - targetAmount)
-                : getRandomFeedback("underpay", targetAmount - currentAmount)
-              : "請先選擇商品再付款"
-          }
-          submitMessage="付款"
-          showFeedback={showFeedback}
-          checkAnswer={checkAnswer}
-          handleNextQuestion={resetGame}
-        >
-          <div>
-            <div className="mb-6 flex min-h-[80px] w-full flex-col items-center rounded-md border bg-muted p-4">
-              <h2 className="mb-2 self-start text-lg font-semibold">已選硬幣:</h2>
-              <SelectedCoinsList
-                selectedCoins={selectedCoins}
-                onRemoveCoin={handleRemoveCoin}
-              />
-            </div>
-
-            {/* 選擇硬幣區 */}
-            <div className="mb-4">
-              <h2 className="mb-2 text-center text-lg font-semibold">
-                選擇硬幣:
-              </h2>
-              <div className="flex flex-wrap justify-center gap-4">
-                {AVAILABLE_COINS.map((coin) => {
-                  return (
-                    <button
-                      key={coin.value}
-                      onClick={() => handleCoinClick(coin)}
-                      className={
-                        "relative cursor-pointer transition-transform duration-hover hover:-translate-y-[3px] active:scale-[0.97] disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
-                      }
-                      aria-label={`選擇 ${coin.name}`}
-                    >
-                      <Coin coinValue={coin.value} />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </GameAnswerSection>
-      </div>
+      </PracticeStage>
     </GamePageTemplate>
   );
 }

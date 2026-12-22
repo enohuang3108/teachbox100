@@ -49,8 +49,9 @@ specs_for() {
     app/draw/*|components/draw/*) echo wheel-result gacha ladder dice ichiban home ;;
     app/memory/*|components/memory/*|lib/memory/*) echo memory-completion ;;
     app/multiplication/*|components/multiplication/*|lib/math/*) echo multiplication-finish ;;
-    app/clock/*|lib/clock/*) echo clock-drag game-template ;;
-    app/coin/*|lib/coin/*) echo coin-buy-cart coin-equivalent-settings coin-introduction game-template ;;
+    components/practice/*) echo clock-drag coin-buy-cart coin-equivalent-settings coin-introduction game-template multiplication-finish noise-stream ;;
+    app/clock/*|components/clock/*|lib/clock/*) echo clock-drag game-template ;;
+    app/coin/*|components/coin/*|components/coin-intro/*|components/shop/*|lib/coin/*) echo coin-buy-cart coin-equivalent-settings coin-introduction game-template ;;
     app/noise/*|components/noise/*|lib/noise/*) echo noise-stream instant-tools ;;
     app/timer/*|components/timer/*|lib/timer/*) echo instant-tools ;;
     app/scoreboard/*|components/scoreboard/*|lib/scoreboard/*) echo scoreboard-buzz scoreboard-retry-wait scoreboard-relay-failure instant-tools ;;

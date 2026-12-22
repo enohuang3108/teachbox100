@@ -9,7 +9,7 @@ export const pageSettled = new Promise<void>((resolve) => {
 });
 
 /** 有 3D 場景的頁：等第一格畫出來才算到齊，背景下載才不會跟 3D 的程式搶白板的頻寬 */
-const SCENE_PATHS = ["/quiz/", "/rail-rush", "/monopoly", "/ultimate-password", "/draw"];
+const SCENE_PATHS = ["/quiz/", "/rail-rush", "/monopoly", "/ultimate-password", "/draw", "/clock/", "/coin/", "/multiplication", "/noise"];
 export const hasScene = (pathname: string) => SCENE_PATHS.some((path) => pathname.startsWith(path));
 /** 3D 一直沒畫出來（很慢、壞掉）也不能讓背景下載永遠等下去 */
 export const SCENE_SETTLE_MAX_MS = 5000;

@@ -25,12 +25,15 @@ export function usePause() {
 }
 
 interface PlayBase {
-  pause: ReturnType<typeof usePause>;
+  /** 沒有計時的練習、工具不給，就沒有暫停鈕 */
+  pause?: ReturnType<typeof usePause>;
   onSettings: () => void;
-  /** 確認過才會呼叫 */
-  onRestart: () => void;
+  /** 確認過才會呼叫。沒有「一局」可以重來的單元不給，就沒有這顆鈕 */
+  onRestart?: () => void;
   /** 確認過才會呼叫：回到這個單元的設定頁 */
   onExit: () => void;
+  /** 離開前的確認文字；預設是「這一局的進度不會保留」，沒有一局的單元要換掉 */
+  leave?: { title: string; description: string; cancel: string };
   /** 有結算畫面的遊戲：離開前多給一個「直接結算」 */
   onFinish?: () => void;
   /** 整局的倒數或目標，排在離開的右邊；手機放不下，移到離開的下面 */
@@ -39,16 +42,18 @@ interface PlayBase {
   phoneRow?: boolean;
 }
 
-/** 聲音只有開關就給 sound；有自己的音量面板就給 audio（用 PLAY_BTN 的樣式） */
+/** 聲音只有開關就給 sound；有自己的音量面板就給 audio（用 PLAY_BTN 的樣式）；不會出聲的工具給 audio: null，就沒有這顆 */
 export type PlayControls = PlayBase & ({ sound: boolean; onSound: (on: boolean) => void } | { audio: ReactNode });
 
-const CONFIRM = {
-  exit: { title: "要離開這一局嗎？", description: "這一局的進度不會保留，會回到設定頁。", confirm: "離開" },
-  restart: { title: "要重新開始嗎？", description: "這一局的進度會清掉，從頭開始。", confirm: "重新開始" },
+type Copy = { title: string; description: string; cancel: string; confirm: string };
+const CONFIRM: Record<"exit" | "restart", Copy> = {
+  exit: { title: "要離開這一局嗎？", description: "這一局的進度不會保留，會回到設定頁。", cancel: "繼續玩", confirm: "離開" },
+  restart: { title: "要重新開始嗎？", description: "這一局的進度會清掉，從頭開始。", cancel: "繼續玩", confirm: "重新開始" },
 };
 
 /**
  * 遊玩頁浮在場景兩側的圓鈕，每個單元同一個順序：左上離開；右邊由上到下全螢幕、說明、聲音、設定、重新、暫停。
+ * 練習與工具沒有一局、沒有計時，就少掉重新與暫停兩顆，其他順序不變。
  * 直排才不佔內容的高度；場景左右各讓一顆鈕的寬（手機 3.25rem、桌機 4rem）。中間不擋點擊。放在 #game-stage 裡，全螢幕時還在。
  */
 export function PlayBar({
@@ -61,25 +66,25 @@ export function PlayBar({
   setupOpen: boolean;
   play: PlayControls;
 }) {
-  const { onSettings, onRestart, onExit, onFinish, status, phoneRow } = play;
-  const { paused, setPaused, setBlocked } = play.pause;
+  const { pause, onSettings, onRestart, onExit, leave, onFinish, status, phoneRow } = play;
+  const paused = !!pause?.paused;
   const column = cn("flex flex-col gap-1 min-[360px]:gap-1.5 md:gap-2", phoneRow && "max-md:flex-row");
   const [asking, setAsking] = useState<keyof typeof CONFIRM>();
   // 關閉時字留著，不會在消失那一刻變掉
-  const [copy, setCopy] = useState(CONFIRM.exit);
+  const [copy, setCopy] = useState<Copy>(CONFIRM.exit);
   const ask = (what: keyof typeof CONFIRM) => {
-    setCopy(CONFIRM[what]);
+    setCopy(what === "exit" ? { ...CONFIRM.exit, ...leave } : CONFIRM.restart);
     setAsking(what);
-    setBlocked(true);
+    pause?.setBlocked(true);
   };
   const close = () => {
     setAsking(undefined);
-    setBlocked(false);
+    pause?.setBlocked(false);
   };
   const confirm = () => {
     close();
-    setPaused(false);
-    if (asking === "restart") return onRestart();
+    pause?.setPaused(false);
+    if (asking === "restart") return onRestart?.();
     // 設定頁的頂列不在全螢幕那塊裡，離開時一起退出全螢幕
     if (document.fullscreenElement) document.exitFullscreen();
     onExit();
@@ -93,7 +98,7 @@ export function PlayBar({
           <button
             type="button"
             autoFocus
-            onClick={() => setPaused(false)}
+            onClick={() => pause?.setPaused(false)}
             className="bg-card text-ink text-h2 duration-press flex cursor-pointer items-center gap-3 rounded-full px-8 py-5 font-bold transition-transform ease-out active:scale-[0.97]"
           >
             <Play size={28} className="fill-current" aria-hidden />
@@ -120,7 +125,7 @@ export function PlayBar({
           <Tip label="全螢幕" side="left">
             <FullscreenButton targetId={GAME_STAGE_ID} className={PLAY_BTN} floatingExit={false} />
           </Tip>
-          <UnitHelp pageKey={String(page.key)} page={page} className={PLAY_BTN} onOpenChange={setBlocked} />
+          <UnitHelp pageKey={String(page.key)} page={page} className={PLAY_BTN} onOpenChange={pause?.setBlocked} />
           {"audio" in play ? (
             play.audio
           ) : (
@@ -128,25 +133,29 @@ export function PlayBar({
           )}
           <div inert={setupOpen} className={column}>
             <SettingsButton onClick={onSettings} className={PLAY_BTN} tipSide="left" />
-            <Tip label="重新開始" side="left">
-              <RefreshCWIcon className={PLAY_BTN} size={20} aria-label="重新開始" onClick={() => ask("restart")} />
-            </Tip>
-            <Tip label={pauseLabel} side="left">
-              <button type="button" aria-label={pauseLabel} onClick={() => setPaused(!paused)} className={PLAY_BTN}>
-                {paused ? <Play size={20} aria-hidden /> : <Pause size={20} aria-hidden />}
-              </button>
-            </Tip>
+            {onRestart && (
+              <Tip label="重新開始" side="left">
+                <RefreshCWIcon className={PLAY_BTN} size={20} aria-label="重新開始" onClick={() => ask("restart")} />
+              </Tip>
+            )}
+            {pause && (
+              <Tip label={pauseLabel} side="left">
+                <button type="button" aria-label={pauseLabel} onClick={() => pause.setPaused(!paused)} className={PLAY_BTN}>
+                  {paused ? <Play size={20} aria-hidden /> : <Pause size={20} aria-hidden />}
+                </button>
+              </Tip>
+            )}
           </div>
         </div>
       </header>
-      <ConfirmDialog open={!!asking} {...copy} cancel="繼續玩" onCancel={close} onConfirm={confirm}>
-        {onFinish && copy === CONFIRM.exit && (
+      <ConfirmDialog open={!!asking} {...copy} onCancel={close} onConfirm={confirm}>
+        {onFinish && copy.confirm === CONFIRM.exit.confirm && (
           <Button
             variant="outline"
             size="lg"
             onClick={() => {
               close();
-              setPaused(false);
+              pause?.setPaused(false);
               onFinish();
             }}
           >

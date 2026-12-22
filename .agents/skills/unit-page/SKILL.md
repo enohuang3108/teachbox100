@@ -28,11 +28,11 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 
 | 頁型 | 用什麼 | 實例 |
 |---|---|---|
-| 出題型教材 | `GamePageTemplate`（多站設定傳 `steps`，要分享傳 `share` 並接管 `setupOpen`） | 金錢六頁、時鐘 |
+| 一題一題練的教材 | `GamePageTemplate` ＋ `PracticeStage` ＋ 自己的 `place.js`（見「練習單元」） | 時鐘、金錢五頁 |
 | 有 3D 場景的遊戲 | `PageTemplate` 的 `setup`（見「設定頁就是單元頁」） | 城堡戰、鋪軌大作戰、打怪闖關、領地戰、圈叉搶答；翻翻配對、終極密碼同一套但場景是 DOM（`components/memory/MemoryStage.tsx`、`components/ultimate-password/PasswordScene.tsx`） |
 | 自訂操作的教材 | `PageTemplate` ＋ 自拼 `TooltipProvider` | 轉盤、扭蛋機、一番賞、九九乘法、計時器、噪音計 |
 
-`GamePageTemplate` 預設把 `settings` 全塞進一站「出題」，開始鈕寫死「開始練習」，沒有 blocker 與 store。時鐘示範了 `steps`／`share`／`setupOpen` 三個延伸口；需要 blocker 或自己的開始流程，就照領地戰自己組。
+`GamePageTemplate` 給沒有一局、不計時的練習用；要計分、計時或存局面的，照領地戰自己組。
 | 分類頁 hub | 兩者都不用，手寫版型 | `app/draw/page.tsx`、`app/coin/page.tsx` |
 
 `PageTemplate` 的順序：三段 JSON-LD → `PageTitleBar` → `#game-stage`（帶 `data-unit={key}`）→ `data-stage-inner` → children → `UnitSeoSection`。傳了 `landing` 時換成下面「介紹頁」的順序。
@@ -60,7 +60,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 
 實例：計時器、噪音計。
 
-要先設定才能開始的頁，`landing.entered` 交給頁面控制：`onStart` 打開設定 Dialog，設定裡按開始才 `setEntered(true)`。Dialog 要放在 `PageTemplate` **外面** —— 介紹頁階段 children 不渲染。實例：計分板（`app/scoreboard/page.tsx`）。`GamePageTemplate` 內建同一套（設定只有一站「出題」，塞 `settings` 陣列），金錢五頁與時鐘不必自己組。
+要先設定才能開始的頁，`landing.entered` 交給頁面控制：`onStart` 打開設定 Dialog，設定裡按開始才 `setEntered(true)`。Dialog 要放在 `PageTemplate` **外面** —— 介紹頁階段 children 不渲染。實例：計分板（`app/scoreboard/page.tsx`）。
 
 ### 設定頁就是單元頁（setup）
 
@@ -76,6 +76,22 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 - 答題一律用 `components/organisms/TeamQuestionCard.tsx`（`TeamQuestionCard`＋`TeamQuestion`），不另做答題框。全班或輪流答的單元只有一個框，放在畫面中下、桌機寬 60cqw（`components/monopoly/QuestionDialog.tsx`、`components/rail-rush/QuizCard.tsx`）；兩隊搶答的單元左右各一個框貼在畫面下緣（`components/cannon/CannonStage.tsx`、`components/territory/TerritoryStage.tsx`）；不分紅藍隊的傳 `color`，先看題再給選項的傳 `hideOptions`，要老師按了才繼續的傳 `next`。
 - 換頁轉場：有 3D 要等的單元放 `Wipe` 並列進 `WIPE_PAGES`，進出都是筆刷；沒有 3D 的不放，走全站 0.2 秒淡入淡出。
 - 加進 `e2e/open-setup.ts` 的 `SETUP_PAGES`。
+
+### 練習單元：首頁世界裡的一個地方
+
+時鐘、金錢、九九乘法、噪音計的場景都是首頁那個 3D 世界的一角（2026-12-22 定案；平面插畫做過一版，被嫌醜）。台地、溪、鐵軌、混合林、羊與小人、季節配色共用，單元只寫自己的主角。範例是時鐘：`components/clock/{place.js,ClockWorld.tsx}`、`app/clock/current-time/page.tsx`。
+
+- `components/practice/engine.js`：渲染、影子、鏡頭讓位、畫質、地景。單元不改它。
+- `components/<單元>/place.js`：匯出 `xxxPlace(ctx)`。ctx 給 `K`（套了季節配色的零件，做建築與佈景）、`P`（原色零件，做商品）、`g`（主角的群組，原點、正面 +z）、`F`（羊、人、鴨）、`theme`、`picture(texture)`（貼圖片又會吃影子）、`still`、`redraw`。回傳 `shots`（`setup`、`play`、自己的）、`moving`（會動、不能併的物件）、`set(state)`、`tick(t, dt)`（還在動回 true）、`cheer()`、`spots()`（點得到的東西的 Box3）、`land`（`false` 不要共用地景，或 `{ flip, rail }`）。
+- 大小：人 3.2 高、樹 4–6 高，主角留在 x ±12、z −8..12。明暗分界固定在世界座標，同一個 place 各鏡頭的方位差不超過 40 度。
+- 設定頁的鏡頭給 `sway` 慢慢擺，羊和人一直在動；練習時畫面靜止，答對才一起歡呼。
+- 讀數要準的教具（鐘面）練習時正對鏡頭；攤平的東西（錢）俯角要高，認得出面額。
+- `PracticeStage` 的 children 是同一題的 DOM 版：平常透明，給讀螢幕器與 e2e；拿不到 WebGL 時自動換它上場。
+- 場景元件一律 `next/dynamic`（`ssr: false`）。這套還是 three.js，外觀定案後照 whiteboard-perf 搬到自己的引擎。
+
+練習的規則：沒有「重新」與「暫停」，換一題在題目框右上角；答錯不揭曉、留在同一題；聲音開關這幾頁共用（`practiceSound`）；答對、答錯的紙膠帶貼在題目框上，場景要看得到。
+
+完成條件：設定頁與練習各拍冬天、秋天（localStorage `home-theme`）、手機，跟首頁並排看起來是同一個網站；題目框沒有蓋到教具。
 
 ### 設定 → 開始
 
@@ -231,7 +247,7 @@ payload 放 `#` 不放 query：不送到伺服器、沒有長度上限。壓縮�
 | reduced-motion | 收掉的是位移與 3D，結果照樣揭曉、資訊一個都不少 |
 | 退回不重播 | 「上一頁」不重放進場動畫、捲動位置還原（`lib/back-navigation.ts`） |
 
-目前站上有兩處還沒滿足這張表，新頁照表做就好：金錢六頁與時鐘頁會發聲但沒給開關（`GameAnswerSection` 無條件播放）；計時器有開關但沒被記住（`app/timer/page.tsx` 用 `useState`，是全站唯一沒 persist 的音效開關）。
+目前站上有一處還沒滿足這張表，新頁照表做就好：計時器有開關但沒被記住（`app/timer/page.tsx` 用 `useState`，是全站唯一沒 persist 的音效開關）。
 
 **文案與實作是同一份契約。** 改了玩法就要改 `app/pages.config.ts` 的 `intro` 與 `lib/seo-content.ts` 的 `faq` —— 那份同時餵給頁面、搜尋引擎和 `llms.txt`，寫錯一次錯三個地方。刪掉一個設定就把講它的那題 FAQ 一起刪掉。
 

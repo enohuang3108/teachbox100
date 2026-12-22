@@ -1,2 +1,2 @@
 // scripts/home-assets.py 產生，不要手改
-export const OPEN_FONT = "/fonts/home/open.woff2?v=3506bdf9";
+export const OPEN_FONT = "/fonts/home/open.woff2?v=2ef6a14a";
