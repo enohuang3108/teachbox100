@@ -17,7 +17,9 @@ export interface Geo {
   version?: number;
 }
 export interface ToonMat { k: "toon"; top: V3; left: V3; right: V3; brick: number; ao: number; aoBase: number; crack: number; shade: number; tint: number; pane: V3; hole: V3; depth: number; checker?: [number, number, number, number] }
-export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource }
+export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource;
+  /** 乘上頂點色與每個重複擺放的顏色（three.js 的 vertexColors、instanceColor）；沒開就只有 color */
+  tint?: boolean }
 /** three.js 的 MeshLambertMaterial：半球光＋太陽＋陰影，可以有貼圖（形狀要帶 uv） */
 export interface LambertMat { k: "lambert"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource }
 /** 玻璃罩的邊緣光（自訂 shader，見 shaders.ts 的 RIM） */
@@ -110,8 +112,8 @@ export function createRenderer(gl: WebGL2RenderingContext) {
   };
   // 少數場景才用到的（Lambert、玻璃邊緣光、帶 uv 的貼圖）：第一次用到才編，或 warm() 在背景先編
   const extra = new Map<string, Program>();
-  const SOURCES: Record<string, [string, string]> = { lambert: [LAMBERT_VS, LAMBERT_FS], rim: [RIM_VS, RIM_FS], basicUv: [BASIC_VS_UV, BASIC_FS] };
-  function programFor(kind: "lambert" | "rim" | "basicUv", defines: string[]) {
+  const SOURCES: Record<string, [string, string]> = { lambert: [LAMBERT_VS, LAMBERT_FS], rim: [RIM_VS, RIM_FS], basicUv: [BASIC_VS_UV, BASIC_FS], basicTint: [BASIC_VS, BASIC_FS] };
+  function programFor(kind: "lambert" | "rim" | "basicUv" | "basicTint", defines: string[]) {
     const key = `${kind}|${defines.join(",")}`;
     if (!extra.has(key)) extra.set(key, compile(...SOURCES[kind], defines));
     return extra.get(key)!;
@@ -368,6 +370,7 @@ export function createRenderer(gl: WebGL2RenderingContext) {
       let p: Program;
       if (mat.k === "rim") p = programFor("rim", defines);
       else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : [])]);
+      else if (mat.tint) p = programFor("basicTint", [...defines, "TINT"]);
       else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", ["MAP", "UV"]);
       else p = mat.map ? programs.basicMap : d.instances ? programs.basicInst : programs.basic;
       gl.useProgram(p.program);
@@ -391,6 +394,7 @@ export function createRenderer(gl: WebGL2RenderingContext) {
         gl.uniform1f(p.u("uReceive"), d.receive ? 1 : 0);
         if (d.instances) gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1);
       }
+      if (mat.k === "basic" && mat.tint) { gl.vertexAttrib3f(ATTR.aColor, 1, 1, 1); gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1); }
       if (mat.k !== "rim" && mat.double) gl.disable(gl.CULL_FACE); else gl.enable(gl.CULL_FACE);
       submit(d, p);
     };
@@ -425,7 +429,7 @@ export function createRenderer(gl: WebGL2RenderingContext) {
     /** Lambert 用的光（three.js 的 HemisphereLight＋DirectionalLight 的強度，顏色是線性的） */
     setLights(next: { sky: V3; ground: V3; hemi: number; sun: number }) { hemi = { sky: next.sky, ground: next.ground, intensity: next.hemi }; sunIntensity = next.sun; },
     /** 先在背景編好之後才會用到的 shader（第一次畫到時才不會卡一下） */
-    warm(kinds: { kind: "lambert" | "rim" | "basicUv"; defines: string[] }[]) { for (const k of kinds) programFor(k.kind, k.defines); },
+    warm(kinds: { kind: "lambert" | "rim" | "basicUv" | "basicTint"; defines: string[] }[]) { for (const k of kinds) programFor(k.kind, k.defines); },
     setCamera(world: M4, projection: M4) {
       cameraWorld.set(world);
       invert(view, world);

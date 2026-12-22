@@ -9,6 +9,8 @@ const LOOK = 0.35, GLINT = 1, OUT = 1.9, CHASE = 2.95, HIT = 4.1, AFTER = 3.8;
 /** 下墜的音檔 3.2 秒，結尾對上落地 */
 const CAST = HIT - 3.2;
 const GRAVITY = 30, PUFFS = 320;
+/** 衝擊波的圈 */
+export const ringGeometry = () => new THREE.RingGeometry(0.86, 1, 72).rotateX(-Math.PI / 2);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 /**
@@ -47,7 +49,7 @@ export function createFinale({ root, tiles, towers, target, rest, span, dye, col
   const white = new THREE.MeshBasicMaterial({ vertexColors: true });
   // 排在板子來的那條線兩旁，不擋住它
   const clouds = [[-88, 100, -40, 8], [-6, 118, -44, 10], [-96, 134, -60, 9], [-64, 74, -40, 6], [-46, 196, -70, 10]].map(([x, y, z, size]) => {
-    const c = new THREE.Group(); c.position.set(to.x + side * x, y, to.z + z); g.add(c);
+    const c = new THREE.Group(); c.name = "cloud"; c.position.set(to.x + side * x, y, to.z + z); g.add(c);
     for (const [cx, cy, r] of [[-1.3, 0, 0.7], [-0.45, 0.4, 1], [0.6, 0.25, 0.85], [1.45, -0.05, 0.6]]) {
       const puffy = new THREE.Mesh(cloudGeo, white); puffy.position.set(cx * size, cy * size, 0); puffy.scale.setScalar(r * size); c.add(puffy);
     }
@@ -55,24 +57,24 @@ export function createFinale({ root, tiles, towers, target, rest, span, dye, col
   });
 
   // ---------- 閃光：四角星加一圈光環，永遠正對鏡頭 ----------
-  const star = new THREE.Group(); star.position.copy(sky); star.visible = false; g.add(star);
+  const star = new THREE.Group(); star.name = "star"; star.position.copy(sky); star.visible = false; g.add(star);
   const spike = new THREE.Shape();
   for (let i = 0; i < 8; i++) { const a = (i / 8) * TURN, d = i % 2 ? 0.085 : 1; spike[i ? "lineTo" : "moveTo"](Math.cos(a) * d, Math.sin(a) * d); }
   const spikeGeo = new THREE.ShapeGeometry(spike), haloGeo = new THREE.CircleGeometry(1, 48), loopGeo = new THREE.RingGeometry(0.9, 1, 64);
   const [halo, loop, beam, spark] = [[haloGeo, color.light, 0.5], [loopGeo, color.main, 0.9], [spikeGeo, color.main, 1], [spikeGeo, "#ffffff", 1]].map(([geo, c, a], i) => { const m = new THREE.Mesh(geo, glow(c, a)); m.position.z = i * 0.2; star.add(m); return m; });
 
   // 從天上下來的是另外一塊，原本那塊留在格子裡，砸到時才換掉
-  const drop = new THREE.Mesh(hero.geometry, hero.material); drop.owner = hero.owner; drop.castShadow = true; drop.visible = false; dye(drop); g.add(drop);
+  const drop = new THREE.Mesh(hero.geometry, hero.material); drop.name = "drop"; drop.owner = hero.owner; drop.castShadow = true; drop.visible = false; dye(drop); g.add(drop);
 
   // ---------- 板子衝下來時拖的光，跟城堡戰的火球同一種層次 ----------
-  const comet = new THREE.Group(); comet.visible = false; g.add(comet);
+  const comet = new THREE.Group(); comet.name = "comet"; comet.visible = false; g.add(comet);
   comet.quaternion.setFromUnitVectors(new V3(0, 1, 0), far.clone().sub(to).normalize());
   for (const [r, h, c, a] of [[1.9, 19, color.main, 0.45], [1.3, 13, color.light, 0.6], [0.7, 8, "#ffffff", 0.75]]) { const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 20, 1, true), glow(c, a)); m.position.y = h / 2 + 0.9; comet.add(m); }
 
   // ---------- 塵土：一個 InstancedMesh ----------
   const dot = new THREE.Object3D(), tint = new THREE.Color();
   const puffs = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial(), PUFFS);
-  puffs.frustumCulled = false; g.add(puffs);
+  puffs.name = "puffs"; puffs.frustumCulled = false; g.add(puffs);
   const live = Array.from({ length: PUFFS }, () => ({ left: 0, life: 1, size: 0, weight: 0, p: new V3(), v: new V3() }));
   let next = 0;
   dot.scale.setScalar(0); dot.updateMatrix();
@@ -85,7 +87,7 @@ export function createFinale({ root, tiles, towers, target, rest, span, dye, col
 
   // ---------- 衝擊波 ----------
   let waves = [];
-  const ringGeo = new THREE.RingGeometry(0.86, 1, 72).rotateX(-Math.PI / 2);
+  const ringGeo = ringGeometry();
   function wave(color, size, dur, delay) {
     const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false })); m.position.set(to.x, rest + 0.3, to.z); g.add(m);
     waves.push({ t: -delay, dur, tick(k) { m.scale.setScalar(1 + (1 - (1 - k) ** 2.4) * size); m.material.opacity = 0.85 * (1 - k); } });

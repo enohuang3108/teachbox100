@@ -183,10 +183,17 @@ export function packScene(raw) {
 export async function exportUnit({ name, path, global, port, viewport = { width: 1920, height: 1080 }, prepare }) {
   const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu"] });
   const page = await browser.newPage({ viewport });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message.slice(0, 300)));
   for (let i = 0; i < 60; i++) {
     try { await page.goto(`http://localhost:${port}${path}`, { waitUntil: "load", timeout: 180000 }); break; } catch { await new Promise((r) => setTimeout(r, 3000)); }
   }
-  await page.waitForFunction((g) => window[g]?.exportable, global, { timeout: 180000 });
+  // 等不到就把頁面的錯誤印出來：最常見是 dev 編不過（新單元的 generated/ 還沒有檔）
+  await page.waitForFunction((g) => window[g]?.exportable, global, { timeout: 45000 }).catch(async () => {
+    const overlay = await page.evaluate(() => document.querySelector("nextjs-portal")?.shadowRoot?.textContent?.slice(0, 600) ?? "").catch(() => "");
+    await browser.close();
+    throw new Error(`等不到 window.${global}.exportable\n${errors.slice(0, 3).join("\n")}\n${overlay}`);
+  });
   await page.waitForTimeout(1500);
   if (prepare) await prepare(page);
   const raw = await page.evaluate(extractScene, global);

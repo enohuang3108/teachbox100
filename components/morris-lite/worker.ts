@@ -173,7 +173,6 @@ function sendCells() {
 let clothFrames = 0;
 type Message = { type: "view"; view: "tour" | "game" } | ({ type: "board" } & Board);
 const stage = runStage<MorrisFile>({
-  cap: 1.75,
   roles: {
     tile: (item) => { tiles[item.i] = item.node; },
     banner: (item) => { banners[item.i] = { g: item.node, cloth: item.node.getObjectByName("cloth")! }; },

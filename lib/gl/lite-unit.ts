@@ -2,7 +2,7 @@
 // 這份會被打進 <head> 的啟動程式（scripts/launcher/build-worker.mjs），所以不能 import React、worker 程式碼或任何大東西。
 // 單元在 components/<單元>-lite/unit.ts 呼叫 defineLiteUnit；網址與 three.js 版的對照在 lib/gl/lite-units.json。
 import units from "./lite-units.json";
-import { startEngine, type EngineState } from "./shell";
+import { startEngine, type EngineState, type View } from "./shell";
 
 export type LiteName = keyof typeof units;
 export type WorkerSource = { url: string } | { source: string };
@@ -12,7 +12,11 @@ export interface LiteUnitSpec {
   /** 第一個場景檔（scripts/launcher/ 匯出的 generated/scene.ts） */
   scene: { url: string; size?: number };
   /** 交畫布時一起送的版面（畫面大小、留白…）：還沒排版也要算得出來 */
-  view: () => Record<string, unknown>;
+  view: () => View;
+  /** 畫布像素密度的上限（預設 1.75），worker 從 init 拿到同一個數字 */
+  cap?: number;
+  /** 記憶體小的裝置照樣用原本的像素密度 */
+  fixedQuality?: boolean;
   /** init 訊息多帶的欄位；在開 worker 當下算（可以用 location） */
   init?: () => Record<string, unknown>;
   /** 起不來（不支援、worker 回報失敗） */
@@ -35,7 +39,7 @@ export function defineLiteUnit(spec: LiteUnitSpec): LiteUnit {
   return {
     name: key, key, canvasId, path: units[key].path,
     start: (worker, own, slowFrom) =>
-      startEngine({ key, canvasId, worker, scene: spec.scene.url, init: { size: spec.scene.size, ...spec.init?.() }, view: spec.view, own, slowFrom, onFail: spec.onFail }),
+      startEngine({ key, canvasId, worker, scene: spec.scene.url, init: { size: spec.scene.size, ...spec.init?.() }, view: spec.view, cap: spec.cap ?? 1.75, fixedQuality: spec.fixedQuality, own, slowFrom, onFail: spec.onFail }),
   };
 }
 

@@ -5,7 +5,7 @@ import type { Draw, Renderer } from "@/lib/gl/renderer";
 import { identity, lookAt, perspective, type V3 } from "@/lib/gl/math";
 import type { Node } from "@/lib/gl/node";
 import { runWorker, type BaseInit } from "@/lib/gl/worker-shell";
-import { pixelRatio } from "@/lib/three-quality";
+import { canvasPixels } from "@/lib/gl/first-frame";
 import { createGame } from "@/components/cannon-lite/game";
 import { createRig } from "@/components/cannon-lite/rig";
 import { parseScene } from "@/components/cannon-lite/scene";
@@ -36,7 +36,7 @@ const smooth = (k: number) => ((k = clamp(k)), k * k * (3 - 2 * k));
 const outBack = (k: number) => { k = clamp(k); return 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; };
 const DEG = Math.PI / 180, HALF_FOV = Math.tan(13 * DEG);
 
-let renderer: Renderer | null = null, canvas: OffscreenCanvas | null = null, view: View | null = null, file: HomeFile | null = null;
+let cap = 1.75, renderer: Renderer | null = null, canvas: OffscreenCanvas | null = null, view: View | null = null, file: HomeFile | null = null;
 let layout: Layout | null = null, line: Float32Array | null = null;
 const draws: Draw[] = [];
 const roots: { node: Node; parent: Float32Array }[] = [];
@@ -291,12 +291,13 @@ function act(hit: ReturnType<typeof pick>) {
 
 // ---------- 畫面大小 ----------
 function place() {
-  if (!renderer || !view || !file || !canvas) return;
+  if (!view || !canvas) return;
   const { width: W, canvasHeight: CH, dpr } = view;
-  const ratio = pixelRatio({ dpr, cap: 1.75, width: W, height: CH, level: 0 });
-  canvas.width = Math.max(1, Math.round(W * ratio));
-  canvas.height = Math.max(1, Math.round(CH * ratio));
-  renderer.setSize(canvas.width, canvas.height);
+  const [w, h] = canvasPixels({ width: W, height: CH, dpr }, cap, 0);
+  // 大小沒變就不要設：設了會清空畫布，第一格要重新等主執行緒掛上
+  if (canvas.width !== w) canvas.width = w;
+  if (canvas.height !== h) canvas.height = h;
+  renderer?.setSize(canvas.width, canvas.height);
 }
 
 // ---------- 啟動：場景檔與畫布各自先到，兩個都有了才開始畫 ----------
@@ -320,6 +321,7 @@ function take(item: Built) {
 
 async function init(m: Init) {
   reduced = m.reducedMotion;
+  cap = m.cap;
   rest = m.rest;
   fieldUrl = m.field;
   await streamScene(await shell.body(m), m.size, {
@@ -416,10 +418,13 @@ function frame(now: number, r: Renderer) {
 
 const shell = runWorker<Init>({
   init,
-  canvas(r, c, m) {
-    renderer = r;
+  size(c, m) {
     canvas = c;
     view = m as unknown as View;
+    place();
+  },
+  canvas(r) {
+    renderer = r;
     if (file) setup();
   },
   frame,

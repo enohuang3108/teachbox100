@@ -1,5 +1,6 @@
 // 四元數（[x, y, z, w]，跟 three.js 的 Quaternion 一樣）：骰子翻滾這類要插值的旋轉用。歐拉角與單位向量轉換在 obj.ts
 export type Quat = [number, number, number, number];
+import { decompose } from "./obj";
 export { quatFromEuler, quatFromUnitVectors } from "./obj";
 
 /** three.js 的 setFromAxisAngle（axis 要是單位向量） */
@@ -7,6 +8,8 @@ export function quatAxisAngle([x, y, z]: [number, number, number], angle: number
   const s = Math.sin(angle / 2);
   return [x * s, y * s, z * s, Math.cos(angle / 2)];
 }
+/** 矩陣的旋轉部分（沒有縮放的，例如鏡頭） */
+export const quatFromMatrix = (m: ArrayLike<number>): Quat => decompose(m).q;
 /** a × b（three.js 的 multiplyQuaternions：先轉 b 再轉 a） */
 export function quatMul(a: Quat, b: Quat): Quat {
   const [ax, ay, az, aw] = a, [bx, by, bz, bw] = b;

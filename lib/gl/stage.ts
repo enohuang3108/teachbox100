@@ -14,10 +14,10 @@ export interface StageInit extends BaseInit { size: number }
 type Message = { type: string; [k: string]: unknown };
 
 export interface StageUnit<F extends SceneFile> {
-  /** 畫布像素比上限（lib/three-quality.ts 的 cap） */
-  cap: number;
   /** 匯出時標了 role 的節點：單元自己記下來。回傳 "hidden" 表示不放上舞台（例如下棋時才複製的範本） */
   roles?: Record<string, (item: StageNode, file: F) => "hidden" | void>;
+  /** 收到 init：單元在 unit.ts 的 init() 多帶的欄位從這裡拿（場景檔還沒到） */
+  init?(m: StageInit & Record<string, unknown>): void;
   /** 每一格的動畫（場景到齊前也會跑；要等到齊就自己看 stage.loaded）。動到影子就呼叫 stage.moved() */
   step?(t: number, dt: number, now: number): void;
   /** 擺鏡頭（renderer.setCamera） */
@@ -29,7 +29,7 @@ export interface StageUnit<F extends SceneFile> {
 }
 
 export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
-  const viewport = createViewport(unit.cap);
+  const viewport = createViewport();
   const tweens = createTweens();
   const statics: Draw[] = [];
   const roots: { node: Node; parent: Float32Array }[] = [];
@@ -57,7 +57,8 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
 
   async function init(m: StageInit) {
     tweens.still = m.reducedMotion;
-    viewport.start(m.deviceMemory);
+    viewport.start(m);
+    unit.init?.(m as StageInit & Record<string, unknown>);
     await streamScene<F>(await shell.body(m), m.size, {
       onHeader(f) {
         shell.mark("header");
@@ -79,7 +80,7 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
   }
 
   function frame(now: number, r: Renderer) {
-    if (!file || !viewport.current || !statics.length) return false;
+    if (!file || !viewport.current || !(statics.length + live.length)) return false;
     viewport.watch(now);
     const dt = last ? Math.min(0.05, Math.max(0, (now - last) / 1000)) : 0;
     last = now;
@@ -96,11 +97,14 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
 
   const shell = runWorker<StageInit>({
     init,
-    canvas(r, c, m) {
-      renderer = r;
+    size(c, m) {
       const v = m as unknown as { width: number; height: number; dpr: number; insets?: Insets };
       if (v.insets) insets = v.insets;
       viewport.size(v);
+      viewport.attach(c, null);
+    },
+    canvas(r, c) {
+      renderer = r;
       viewport.attach(c, r);
       if (file) setup();
     },
@@ -123,6 +127,8 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
     get still() { return tweens.still; },
     /** 場景檔全部到齊 */
     get loaded() { return !!file && arrived === total; },
+    /** 換投影子的光（大小會變的場景：範圍照場景大小）。畫布還沒到也可以先換 */
+    setLight(light: NonNullable<SceneFile["light"]>) { file!.light = light; if (renderer) { renderer.setLight(light); viewport.shadow(light.size); } shadowMoved = true; },
     /** 影子要重畫 */
     moved() { shadowMoved = true; },
     /** 場景到齊才做；還沒到齊先排隊，到齊的當下照順序補做。有 key 的只留最後一個（例如盤面：只要最新的） */

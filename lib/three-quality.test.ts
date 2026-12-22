@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { canvasPixels } from "./gl/first-frame";
 import { PIXEL_BUDGET, pixelRatio, startLevel } from "./three-quality";
 
 describe("單元 3D 的畫布解析度", () => {
@@ -48,10 +49,15 @@ describe("單元 3D 的畫布解析度", () => {
   });
 
   it("自己的引擎也照同一套：解析度、記憶體小先降、跑不動再降（lib/gl/viewport.ts）", () => {
+    const screen = { width: 1920, height: 1080, dpr: 2 };
+    for (const level of [0, 1, 2]) {
+      const ratio = pixelRatio({ ...screen, cap: 1.5, level });
+      expect(canvasPixels(screen, 1.5, level)).toEqual([Math.round(1920 * ratio), Math.round(1080 * ratio)]);
+    }
     const viewport = readFileSync(join("lib", "gl", "viewport.ts"), "utf8");
-    for (const used of ["pixelRatio(", "startLevel(", "SLOW_MS", "SHADOW_LOW"]) expect(viewport).toContain(used);
+    for (const used of ["canvasPixels(", "startLevel(", "SLOW_MS", "SHADOW_LOW"]) expect(viewport).toContain(used);
     // 首頁 lite 還是自己算（只有解析度上限、不降階）
     expect(readFileSync(join("lib", "gl", "stage.ts"), "utf8")).toContain("createViewport(");
-    for (const unit of ["cannon", "morris"]) expect(readFileSync(join("components", `${unit}-lite`, "worker.ts"), "utf8")).toMatch(/createViewport\(|runStage[<(]/);
+    for (const unit of ["cannon", "morris", "territory"]) expect(readFileSync(join("components", `${unit}-lite`, "worker.ts"), "utf8")).toMatch(/createViewport\(|runStage[<(]/);
   });
 });

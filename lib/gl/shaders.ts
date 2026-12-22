@@ -160,7 +160,18 @@ export const BASIC_VS = /* glsl */ `#version 300 es
 precision highp float;
 ${DECODE}
 uniform mat4 uView, uProj;
-void main() { gl_Position = uProj * uView * modelOf() * vec4(uQMin + aPos.xyz * uQScale, 1.0); }`;
+#ifdef TINT
+out vec3 vTint;
+#endif
+void main() {
+  #ifdef TINT
+    vTint = pow(aColor, vec3(2.2));
+    #ifdef INSTANCED
+      vTint *= aInstColor;
+    #endif
+  #endif
+  gl_Position = uProj * uView * modelOf() * vec4(uQMin + aPos.xyz * uQScale, 1.0);
+}`;
 
 export const BASIC_VS_UV = /* glsl */ `#version 300 es
 precision highp float;
@@ -186,10 +197,15 @@ uniform float uOpacity;
 uniform sampler2D uMap;
 in vec2 vUv;
 #endif
+#ifdef TINT
+in vec3 vTint;
+#endif
 out vec4 fragColor;
 vec3 sRGB(vec3 c) { return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
 void main() {
-  #ifdef MAP
+  #ifdef TINT
+    fragColor = vec4(sRGB(uColor * vTint), uOpacity);
+  #elif defined(MAP)
     vec4 t = texture(uMap, vUv);
     fragColor = vec4(t.rgb * sRGB(uColor), t.a * uOpacity);
   #else

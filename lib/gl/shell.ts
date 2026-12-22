@@ -1,6 +1,9 @@
-// 自己引擎的主執行緒外殼：每個單元共用。開 worker、先發場景檔的請求（串流轉交給 worker）、畫布出現就交出去、滑到連結就預熱。
+// 自己引擎的主執行緒外殼：每個單元共用。開 worker、先把場景檔抓進快取、畫布出現就交出去、滑到連結就預熱。
 // 直接開網址：單元的啟動程式（public/launcher/<單元>-boot.*.js，scripts/launcher/build-worker.mjs 打包）以
 // <script async fetchpriority="high"> 放進 <head>，不等 CSS、不等 React；站內換頁時由單元的畫布元件呼叫同一個 startEngine。
+
+import { startLevel } from "@/lib/three-quality";
+import { canvasPixels, firstFrameWorker } from "./first-frame";
 
 export interface EngineState {
   worker: Worker;
@@ -21,10 +24,14 @@ export interface EngineOptions {
   canvasId: string;
   /** 網址（直接開網址時，有快取）或程式碼字串（站內換頁時跟著頁面的 JS 來，不用再等一個請求） */
   worker: { url: string } | { source: string };
-  /** 第一個場景檔：一開始就發請求，串流轉交給 worker（worker 還在下載自己的程式時資料已經在路上） */
+  /** 第一個場景檔：一開始就抓進快取，worker 開好再自己讀 */
   scene: string;
-  /** 交畫布時一起送的版面（畫面大小、留白…），各單元自己算 */
-  view: () => Record<string, unknown>;
+  /** 交畫布時一起送的版面（畫面大小、留白…），各單元自己算；canvasHeight：畫布比排版用的高還高時（首頁） */
+  view: () => View;
+  /** 畫布像素密度的上限 */
+  cap: number;
+  /** 記憶體小的裝置照樣用原本的像素密度（首頁） */
+  fixedQuality?: boolean;
   /** init 訊息多帶的欄位（其餘場景檔、單元設定…） */
   init?: Record<string, unknown>;
   /** 預熱：自己做一個還沒放進頁面的畫布先交出去（worker 先畫好），頁面渲染時單元的畫布元件直接放進去 */
@@ -34,6 +41,8 @@ export interface EngineOptions {
   /** 起不來（不支援、worker 回報失敗）：例如換成靜態圖 */
   onFail?: (state: EngineState | null) => void;
 }
+
+export type View = { width: number; height: number; dpr: number; canvasHeight?: number; [k: string]: unknown };
 
 type EngineWindow = Window & { __engines?: Record<string, EngineState> };
 
@@ -52,8 +61,16 @@ export function startEngine(o: EngineOptions): EngineState | null {
   }
   performance.mark(`${o.key}:boot`);
   const url = new URL(o.scene, location.href).href;
-  const download = fetch(url, { priority: "high" } as RequestInit).catch(() => null);
-  const engine = new Worker("url" in o.worker ? o.worker.url : URL.createObjectURL(new Blob([o.worker.source], { type: "text/javascript" })));
+  // 只是提早把檔案抓進瀏覽器快取：worker 還在下載自己的程式時資料已經在路上，worker 開好再自己讀同一個網址（網址帶 hash、永久快取）。
+  // 不要把串流轉交給 worker：每一段資料都要經過主執行緒，React hydrate 那段長任務會把它卡住 0.4 秒
+  fetch(url, { priority: "high" } as RequestInit).then((res) => res.arrayBuffer()).catch(() => null);
+  let source: string;
+  if ("url" in o.worker) {
+    const code = new URL(o.worker.url, location.href).href;
+    fetch(code, { priority: "high" } as RequestInit).then((res) => res.arrayBuffer()).catch(() => null); // 一樣先抓進快取
+    source = firstFrameWorker(code);
+  } else source = o.worker.source;
+  const engine = new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));
   const state: EngineState = { worker: engine, canvas: null, drawn: false, failed: false, marks: null, complete: null };
   engine.addEventListener("message", (e) => {
     const type = e.data.type;
@@ -70,24 +87,18 @@ export function startEngine(o: EngineOptions): EngineState | null {
     } else if (type === "complete") state.complete = e.data.marks?.complete ?? null;
   });
   const slow = Number(new URLSearchParams(o.slowFrom ?? location.search).get("slow")) || 1;
-  const init = { type: "init", url, slow, reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, deviceMemory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory, ...o.init };
-  void download.then((res) => {
-    // 串流可以轉交給 worker；不行就讓 worker 自己再抓一次（有快取）
-    const body = res?.ok ? res.body : null;
-    try {
-      if (body) return engine.postMessage({ ...init, body }, [body as unknown as Transferable]);
-    } catch {
-      /* 不能轉交串流的瀏覽器 */
-    }
-    engine.postMessage(init);
-  });
+  const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  const init = { type: "init", url, slow, cap: o.cap, reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, deviceMemory, ...o.init };
+  engine.postMessage(init);
 
   const give = (canvas: HTMLCanvasElement) => {
     canvas.id ||= o.canvasId;
     canvas.setAttribute("data-boot", "");
     const off = canvas.transferControlToOffscreen();
     state.canvas = canvas;
-    engine.postMessage({ type: "canvas", canvas: off, ...o.view() }, [off]);
+    const view = o.view();
+    const pixels = canvasPixels({ ...view, height: view.canvasHeight ?? view.height }, o.cap, o.fixedQuality ? 0 : startLevel(deviceMemory));
+    engine.postMessage({ type: "canvas", canvas: off, pixels, ...view }, [off]);
   };
   const attach = () => {
     const canvas = document.getElementById(o.canvasId) as HTMLCanvasElement | null;

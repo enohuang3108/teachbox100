@@ -3,4 +3,4 @@ import { defineLiteUnit, setupPageView } from "@/lib/gl/lite-unit";
 import { CANNON_SCENE } from "./generated/scene";
 
 /** 設定頁的鏡頭框跟 CannonStage 的 frame 一樣 */
-export const cannon = defineLiteUnit({ name: "cannon", scene: { url: CANNON_SCENE }, view: setupPageView });
+export const cannon = defineLiteUnit({ name: "cannon", scene: { url: CANNON_SCENE }, view: setupPageView, cap: 1.5 });

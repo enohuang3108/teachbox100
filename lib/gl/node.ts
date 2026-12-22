@@ -114,9 +114,9 @@ export class Node {
 
   /**
    * 更新世界矩陣與繪製的可見性：只重算改過的那一支（自己或祖先改了才乘）。
-   * parentMatrix 是樹根上面那層固定的世界矩陣（匯出時記下來的）。
+   * 回傳這一支有沒有東西改了。parentMatrix 是樹根上面那層固定的世界矩陣（匯出時記下來的）。
    */
-  updateWorld(parentMatrix: ArrayLike<number> | null = null, parentChanged = false, parentVisible = true) {
+  updateWorld(parentMatrix: ArrayLike<number> | null = null, parentChanged = false, parentVisible = true): boolean {
     if (this.local) { this.compose(); this.local = false; }
     const changed = this.world || parentChanged;
     const shown = parentVisible && this._visible;
@@ -127,7 +127,9 @@ export class Node {
       for (const d of this.draws) { d.model = this.matrixWorld; d.visible = shown; }
       this.world = false;
     }
-    for (const c of this.children) c.updateWorld(null, changed, shown);
+    let any = changed;
+    for (const c of this.children) any = c.updateWorld(null, changed, shown) || any;
+    return any;
   }
 }
 

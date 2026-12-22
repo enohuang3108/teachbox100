@@ -5,7 +5,9 @@
 //   WAIT=2500 縮短每次錄影（毫秒，預設 6000；要比預期的出現時間長得多，沒錄到會是 -1）。
 //   RUNS=5 node scripts/perf-first3d.mjs <port> </quiz/cannon,/quiz/cannon-lite?slow=4> [hard,nav]
 import { chromium } from "@playwright/test";
+import { execSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 
 const { PNG } = createRequire(import.meta.url)("../node_modules/.pnpm/pngjs@5.0.0/node_modules/pngjs");
 const [port = "3198", paths = "/quiz/cannon", entries = "hard,nav"] = process.argv.slice(2);
@@ -40,7 +42,7 @@ function homeVisible(png) {
 const isHome = (path) => /^\/(home-lite)?(\?|$)/.test(path);
 
 async function measure(browser, path, entry) {
-  const context = await browser.newContext({ ignoreHTTPSErrors: https, viewport: { width: 1920, height: 1080 }, serviceWorkers: "block" });
+  const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, serviceWorkers: "block" });
   const page = await context.newPage();
   // 首頁的靜態圖不算：擋掉，量的是 3D 自己出來的時間
   if (isHome(path)) await context.route(/\/images\/home\//, (route) => route.abort());
@@ -90,7 +92,9 @@ async function measure(browser, path, entry) {
   return first;
 }
 
-const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", ...(https ? ["--ignore-certificate-errors"] : [])] });
+// 指定信任這張自簽憑證，不要只「忽略憑證錯誤」：Chrome 不快取憑證有錯的回應，worker 會再下載一次場景檔，量到的不是正式站的樣子
+const spki = () => execSync(`openssl x509 -in "${tmpdir()}/teachbox-perf-h2/cert.pem" -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64`).toString().trim();
+const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", ...(https ? [`--ignore-certificate-errors-spki-list=${spki()}`] : [])] });
 const out = {};
 for (let run = 0; run < RUNS; run++)
   for (const path of paths.split(","))

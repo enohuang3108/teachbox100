@@ -29,7 +29,8 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
    - `scripts/perf-scroll.mjs`：首頁一路捲到目錄。
 5. 白板條件是主執行緒 CPU 4 倍、20 Mbps。Chrome 不能對 worker 節流，worker 引擎的網址要帶 `?slow=4`。CPU 節流模擬不了 GPU，最後要看真機。
 6. 3D 畫好不等於上畫面：先看 FP／FCP，再怪引擎。
-7. 比載入順序（preload、fetchPriority、誰先抓）要經過 HTTP/2：`node scripts/perf-h2.mjs 3443 3198`，量測腳本加 `BASE=https://localhost:3443`。`next start` 只有 HTTP/1.1、同站 6 條連線，量到的方向可能跟正式站相反（拿掉字型 preload 在 HTTP/1.1 變慢、在 HTTP/2 快 0.3 秒）。
+7. 比載入順序（preload、fetchPriority、誰先抓）要經過 HTTP/2：`node scripts/perf-h2.mjs 3443 3198`，量測腳本加 `BASE=https://localhost:3443`。`next start` 只有 HTTP/1.1、同站 6 條連線，量到的方向可能跟正式站相反（拿掉字型 preload 在 HTTP/1.1 變慢、在 HTTP/2 快 0.3 秒）。自己寫的量測腳本要用 `--ignore-certificate-errors-spki-list` 信任那張憑證（照 `perf-first3d.mjs`）：只忽略憑證錯誤的話 Chrome 不快取任何回應，場景檔會被下載兩次。
+8. 引擎說畫好了（`marks.drawn`）卻很晚才看到，把 marks、FP、longtask、錄影第一格放在同一次量；要知道某一格有沒有上畫面，把那次 clear 染成洋紅色再錄。
 
 ## three.js 單元頁的規則
 
@@ -44,7 +45,7 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
 
 three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1.4 秒。自己的引擎把這段換成：
 
-`<head>` 的啟動程式（1–2 KB）不等 CSS 與 React → 開 worker、fetch 場景檔 → 串流轉交 worker → OffscreenCanvas 上照畫面大小順序收一份畫一份。
+`<head>` 的啟動程式（約 4 KB）不等 CSS 與 React → 把場景檔與引擎程式抓進快取，同時開一個幾行字的小 worker（`first-frame.ts`）先清一格送出 → 引擎程式到了接手、自己讀場景檔 → OffscreenCanvas 上照畫面大小順序收一份畫一份。
 
 - `lib/gl/`：共用的 renderer（toon／flat／instanced、Lambert、rim、陰影、相機與光源的視錐剔除）、Node 場景樹（API 照 three.js）、`shell.ts`（主執行緒：啟動、預熱、收掉）、`worker-shell.ts`（worker 骨架：出錯回報、`?slow=N`、第一格時間）。單元只寫自己的場景與動畫。
 - 單元的網址只登記在 `lib/gl/lite-units.json`：打包、匯出、預熱、頁面外框、e2e 都讀它，`lib/gl/lite-units.test.ts` 檢查登記與檔案齊全。
@@ -59,11 +60,11 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 頁面：`lib/gl/lite-unit.ts` 的 `defineLiteUnit`、`LiteCanvas.tsx`（畫布與啟動程式）、`use-lite-engine.ts`（接上 worker、resize、離開收掉）。
 - 城堡戰與首頁早於這套，只共用頁面側與 `viewport.ts`；它們的鏡頭與場景格式不同，不要硬併。
 
-`components/morris-lite/` 是最小的完整範例。順序照小到大：territory → monopoly → ultimate-password → draw（wheel、gacha、ichiban、ladder、dice）→ quest → rail-rush（morris 已搬）。
+`components/morris-lite/` 是最小的完整範例。順序照小到大：monopoly → ultimate-password → draw（wheel、gacha、ichiban、ladder、dice）→ quest → rail-rush（morris、territory 已搬）。
 
 1. three.js 引擎在開發模式掛 `window.__<unit>.exportable`（格式寫在 `scene-export.mjs` 開頭）：`dyn` 列出會動的物件與 role，`skip` 列出執行時才有的（示範棋、特效；用 getter，匯出當下才取），`mats` 列出之後會換上的材質，`extra` 放 worker 要的常數。→ 只露資料，不改行為。
-2. 在 `lib/gl/lite-units.json` 加一列（`path` 自己引擎的網址、`three` 原網址、`export.global`），dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
-3. 建 `components/<unit>-lite/`：`unit.ts`、`worker.ts`、元件，照 `morris-lite`；`lib/gl/lite-units.ts` 接上預熱。大小會隨設定變的場景（領地戰的行列數）不能整座匯出：匯出零件，在 worker 用同一個 seed 擺。規則與回合狀態留在主執行緒，worker 只負責畫。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`。
+2. 在 `lib/gl/lite-units.json` 加一列（`path` 自己引擎的網址、`three` 原網址、`export.global`），先放好 `generated/{scene,boot,worker-src}.ts` 的空殼（少一個整站都編不過），dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
+3. 建 `components/<unit>-lite/`：`unit.ts`、`worker.ts`、元件，照 `morris-lite`；`lib/gl/lite-units.ts` 接上預熱。大小會隨設定變的場景不能整座匯出，照領地戰做：位置公式抽到兩版共用的 `components/<unit>/layout.ts`，匯出零件（地面從兩種大小量出每個頂點跟著移多少，`parts.js`），worker 用 `lib/gl/stretch.ts` 換大小、用同一個 seed 擺樹石。第一格要知道的設定（格數）由 `unit.ts` 的 `init` 從 localStorage 讀，不等 React。規則與回合狀態留在主執行緒，worker 只負責畫。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`。
 4. 頁面主體搬成 `components/<unit>/<Unit>Page.tsx`，收 `liteCanvas` render prop；`app/<path>-lite/page.tsx` 傳畫布進去（`layout.tsx` 設 noindex），自己引擎的程式才不會打包進原本的頁面。→ `pnpm build` 的路由表裡原頁面大小沒變。
 5. 兩版截圖逐狀態比對：設定頁、遊戲中每種動畫、提示、勝利畫面、點擊位置（按鈕加 outline 截圖）。→ 一樣。
 6. 同一份 e2e 用環境變數換路徑跑 lite（`MORRIS_PATH=/quiz/morris-lite`）（登記在 `lite-units.json` 的網址不會關 WebGL）；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
@@ -76,13 +77,19 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 
 ### 坑
 
-- OffscreenCanvas 的第一格要等主執行緒把它掛上畫面；拿到畫布先 clear 一格。站內換頁時預熱就先做一個沒放進頁面的畫布交給 worker，畫好再放進來。
+- OffscreenCanvas 的第一格要主執行緒掛上才看得到，之後的每一格不用。React 主程式一開跑就是 0.3 秒的長任務，第一格要趕在它前面：先設真正的大小、clear、讓那一格送出去，**下一段**才編 shader。大小由 `canvasPixels` 一個公式算；之後再設 `width`／`height`（就算一樣大）會清空、要重掛。
+- 串流不要從主執行緒轉交 worker：每一段資料都經過主執行緒，被長任務卡住 0.4 秒。兩邊各 fetch 同一個帶 hash 的網址，靠快取。
+-站內換頁時預熱就先做一個沒放進頁面的畫布交給 worker，畫好再放進來。
 - 站內換頁開 worker 會被主執行緒拖約 0.3 秒：滑上連結（pointerover／focusin／touchstart）就預熱（`lib/gl/lite-units.ts` 的 `warmAll`）。
 - 伺服器不壓 `application/octet-stream`：場景檔自己 gzip，worker 用 `DecompressionStream` 解。
 - HTML 裡的 inline script 會被 CSS 擋；用 `<script async src fetchPriority="high">`，React 19 會搬進 `<head>`。
 - 會裝進每一頁的元件不能 import worker 原始碼字串（`generated/worker-src.ts`），只在 lite 頁面那層傳進去。
 - 上傳新形狀前 `bindVertexArray(null)`，不然索引緩衝會綁到上一個物件。
 - `ImageBitmap` 的上下翻轉不吃 `UNPACK_FLIP_Y`，建 bitmap 時用 `imageOrientation: "flipY"`。
+- 網址判斷不要用 `startsWith("/quiz/<unit>")`：`/quiz/<unit>-lite` 也會中，把 three.js 一起載進來（打怪闖關現在還是這樣寫，搬的時候改）。
+- 材質要乘底色（同一份頂點色畫兩隊）用 `BasicMat.tint`，不要複製形狀。
+- 補間的迴圈不要用 `some()` 判斷「還有沒有在動」：第一個為真就停，其他物件那格沒更新。
+- 城堡戰 lite 的 e2e 加 `--workers=1`：測試用軟體 GL 只有約 15 fps，兩個同時跑會逾時。
 - 匯出要帶齊材質功能：頂點色、格紋草地、貼圖、renderOrder 漏了，只有截圖比對看得出來。
 - 每格都在動的光源會讓陰影每格重畫，陰影 pass 的繪製次數跟主 pass 差不多；不動的東西用 `lazyShadow`。
 - `font-display: block` 的字型不要 preload：preload 時第一格明顯晚畫，worker 早就畫好也看不到（單元頁首屏字型拿掉 preload，3D 出現 0.73 → 0.39 秒，數字在 `docs/seo/history.md`；字型 0.4 秒就到、FP 卻在 0.72 秒，機制未確認）。

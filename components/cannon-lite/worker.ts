@@ -16,7 +16,7 @@ let game: ReturnType<typeof createGame> | null = null;
 let durability = 10;
 let pending: "orbit" | "tour" | null = "tour";
 // 畫布大小與畫質（記憶體小先降、跑不動再降）：lib/gl/viewport.ts
-const viewport = createViewport(1.5);
+const viewport = createViewport();
 
 function size(v: View) {
   viewport.size(v);
@@ -27,7 +27,7 @@ function size(v: View) {
 let buffer: ArrayBuffer | null = null, reducedMotion = false, view: View | null = null;
 
 async function init(m: BaseInit) {
-  viewport.start(m.deviceMemory);
+  viewport.start(m);
   reducedMotion = m.reducedMotion;
   // 場景檔是自己 gzip 過的（伺服器不壓二進位），一邊下載一邊解
   buffer = await new Response((await shell.body(m)).pipeThrough(new DecompressionStream("gzip") as unknown as ReadableWritablePair<Uint8Array, Uint8Array>)).arrayBuffer();
@@ -92,9 +92,13 @@ function handle(data: Message) {
 
 const shell = runWorker<BaseInit>({
   init,
-  canvas(r, c, m) {
-    renderer = r;
+  size(c, m) {
     view = m as unknown as View;
+    viewport.size(view);
+    viewport.attach(c, null);
+  },
+  canvas(r, c) {
+    renderer = r;
     viewport.attach(c, r);
     build();
   },

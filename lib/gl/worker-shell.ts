@@ -1,15 +1,16 @@
 // 自己引擎的 worker 骨架：每個單元共用。收畫布（先清一格，畫布才會在頁面第一次上畫面時掛好）、顯示卡收走、每一格的迴圈、
 // 出錯回報、每秒統計、模擬慢 CPU（?slow=N）、第一格與全部到齊的時間點。單元只寫自己的場景與動畫。
+import { CONTEXT } from "./first-frame";
 import { createRenderer, type Renderer } from "./renderer";
 
 /** 主執行緒 lib/gl/shell.ts 送來的 init 共同欄位 */
 export interface BaseInit {
   type: "init";
   url: string;
-  /** 啟動程式已經開始下載的第一個場景檔（轉交過來的串流）；沒有就自己抓 url */
-  body?: ReadableStream<Uint8Array>;
   reducedMotion: boolean;
   deviceMemory?: number;
+  /** 畫布像素密度的上限 */
+  cap: number;
   /** 測試用：Chrome 不能對 worker 做 CPU 節流，這裡每段工作後再空轉 (slow-1) 倍的時間 */
   slow: number;
 }
@@ -18,6 +19,8 @@ export interface CanvasMessage { type: "canvas"; canvas: OffscreenCanvas; [k: st
 export interface WorkerHooks<I extends BaseInit> {
   /** 收到 init：開始讀場景檔 */
   init(m: I): Promise<void> | void;
+  /** 畫布剛收到、還沒有渲染器：把它設成真正的大小（外殼接著清一格送出去） */
+  size(canvas: OffscreenCanvas, m: CanvasMessage): void;
   /** 畫布與渲染器好了（shader 在背景編） */
   canvas(renderer: Renderer, canvas: OffscreenCanvas, m: CanvasMessage): void;
   /** 每一格（渲染器好了才會呼叫）；回傳 false 表示這一格沒畫 */
@@ -34,7 +37,7 @@ export interface WorkerShell {
   /** 模擬慢 CPU：從 start 到現在花的時間，再空轉 (slow-1) 倍 */
   spin(start: number): void;
   slow: number;
-  /** 場景檔的串流：啟動程式轉交的，或自己抓 */
+  /** 第一個場景檔的串流：主執行緒已經先抓進快取 */
   body(m: BaseInit): Promise<ReadableStream<Uint8Array>>;
   /** 全部到齊（量測用）：只回報一次 */
   complete(extra?: Record<string, unknown>): void;
@@ -49,7 +52,7 @@ export function runWorker<I extends BaseInit>(hooks: WorkerHooks<I>): WorkerShel
     ctx, marks, slow: 1,
     mark: (name) => { marks[name] = performance.timeOrigin + performance.now(); },
     spin(start) { if (shell.slow <= 1) return; const until = performance.now() + (performance.now() - start) * (shell.slow - 1); while (performance.now() < until); },
-    async body(m) { return m.body ?? (await fetch(m.url, { priority: "high" } as RequestInit)).body!; },
+    async body(m) { return (await fetch(m.url, { priority: "high" } as RequestInit)).body!; },
     complete(extra) { if (completed) return; completed = true; shell.mark("complete"); ctx.postMessage({ type: "complete", marks, ...extra }); },
     fail(error) { if (reported) return; reported = true; ctx.postMessage({ type: "fail", error: String((error as Error)?.stack ?? error) }); },
   };
@@ -58,15 +61,38 @@ export function runWorker<I extends BaseInit>(hooks: WorkerHooks<I>): WorkerShel
     const t0 = performance.now();
     shell.mark("canvas");
     const canvas = m.canvas;
-    const gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
+    const gl = canvas.getContext("webgl2", CONTEXT) as WebGL2RenderingContext | null;
     if (!gl) return shell.fail("拿不到 WebGL2");
     // 顯示卡中途收走：回報，主執行緒改成沒有場景（各單元自己決定怎麼退）
     canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); dead = true; ctx.postMessage({ type: "fail", error: "webglcontextlost" }); });
-    // 先清一格：畫布在頁面第一次上畫面時就掛好，之後的每一格不用等主執行緒
+    // 先設好大小、清一格、送出去，下一段才編 shader。第一格要趕在 React hydrate 的長任務之前到主執行緒，
+    // 畫布才掛得上；掛上之後的每一格不用等主執行緒。跟編 shader 放同一段的話，這一格要排在 GPU 編完之後，
+    // 多半趕不上，畫好了也要等長任務結束才看得到（白板條件約晚 0.3 秒）。
+    // 大小要先設：之後再設 width／height 會丟掉畫過的內容、換一塊新的畫面，等於重掛一次
+    hooks.size(canvas, m);
+    // 直接開網址時，先開的小 worker（first-frame.ts）已經清好送出了
+    if ((ctx as unknown as { firstFrame?: number }).firstFrame) return prepare(gl, canvas, m);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    renderer = createRenderer(gl); // 趁場景檔還在路上，GPU 在背景編 shader
-    hooks.canvas(renderer, canvas, m);
+    shell.spin(t0);
+    // 這一格在 requestAnimationFrame 的回呼跑完之後才送出，所以再隔一個訊息
+    requestAnimationFrame(() => {
+      const next = new MessageChannel();
+      next.port1.onmessage = () => { next.port1.close(); prepare(gl, canvas, m); };
+      next.port2.postMessage(null);
+    });
+  }
+
+  function prepare(gl: WebGL2RenderingContext, canvas: OffscreenCanvas, m: CanvasMessage) {
+    if (dead) return;
+    const t0 = performance.now();
+    try {
+      renderer = createRenderer(gl); // 趁場景檔還在路上，GPU 在背景編 shader
+      hooks.canvas(renderer, canvas, m);
+    } catch (error) {
+      dead = true;
+      return shell.fail(error);
+    }
     shell.spin(t0);
     requestAnimationFrame(frame);
   }
