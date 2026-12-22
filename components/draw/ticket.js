@@ -3,8 +3,8 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { BRAND } from "@/lib/design-tokens";
-import { fitPrizeTextSize } from "@/lib/ichiban/tear";
 import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
+import { paintPrize, PRIZE } from "./faces";
 
 /** 四套票色輪流用：框是品牌色，票面是同色系的淺色 */
 export const COLORWAYS = [[BRAND.blue, "#d7e6f1"], [BRAND.red, "#f7dccf"], [BRAND.green, "#dfe8d2"], [BRAND.yellow, "#fdf1cf"]];
@@ -46,13 +46,9 @@ export function buildTicket(source, color) {
 }
 
 function prizeLabel(prize, reveal, ready) {
-  const canvas = document.createElement("canvas"); canvas.width = 1536; canvas.height = 430;
-  const c = canvas.getContext("2d"), family = CANVAS_FAMILY, map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-  const line = (text, y, size, least, room, color) => {
-    c.font = `900 ${size}px ${family}`; const fit = fitPrizeTextSize(c.measureText(text).width, room, size, least);
-    c.font = `900 ${fit}px ${family}`; c.fillStyle = color; c.fillText(text, 768, y, room);
-  };
-  const draw = () => { c.clearRect(0, 0, 1536, 430); c.textAlign = "center"; c.textBaseline = "middle"; line(prize.rank, 145, 190, 92, 1120, BRAND.red); line(prize.name, 300, 92, 48, 1260, BRAND.ink); map.needsUpdate = true; ready(); };
+  const canvas = document.createElement("canvas"); [canvas.width, canvas.height] = PRIZE;
+  const c = canvas.getContext("2d"), map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  const draw = () => { paintPrize(c, prize, CANVAS_FAMILY); map.needsUpdate = true; ready(); };
   draw(); loadCanvasFont("900 92px", prize.rank + prize.name).then(draw, () => {});
   const material = new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false });
   material.onBeforeCompile = (s) => {
