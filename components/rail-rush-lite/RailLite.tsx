@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SceneProps } from "@/components/rail-rush/RailScene";
 import { playRect } from "@/components/rail-rush/view";
 import { LiteCanvas } from "@/lib/gl/LiteCanvas";
+import { setupPageView } from "@/lib/gl/lite-unit";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import type { Game } from "@/lib/rail-rush/game";
 import { cn } from "@/lib/utils";
@@ -16,7 +17,10 @@ import { firstMap, forgetMap, railRush } from "./unit";
  * 起不來時沒有場景，格子按鈕與勝負照常運作（跟 three.js 版拿不到 WebGL 時一樣）。
  */
 export default function RailLite({ game, stepMs, scene, play, insets }: SceneProps) {
-  const state = useLiteEngine(railRush, WORKER_SRC, insets, {});
+  // useInsets 量到之前先給四個 0；照送的話鏡頭會跳到畫面正中央再跳回來，所以先沿用啟動程式的估計
+  const [unmeasured] = useState(insets);
+  const [guess] = useState(() => setupPageView().insets);
+  const state = useLiteEngine(railRush, WORKER_SRC, insets === unmeasured ? guess : insets, {});
 
   // 地圖按鈕格在哪：遊戲中的平行鏡頭要跟它重合。畫布大小由 useLiteEngine 送
   useEffect(() => {

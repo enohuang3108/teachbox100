@@ -1,5 +1,5 @@
 // 鋪軌大作戰的東西在自己引擎裡怎麼存：同一種零件（方塊、圓錐、幾種圓柱…）全場只有一次繪製，每一份是一個矩陣加一個顏色；
-// 石頭每顆形狀都不同，照顏色各合成一大批，動到的那顆才改頂點。整張地圖約 12 次繪製（three.js 版約 700 次）。
+// 石頭每顆形狀都不同，照顏色各合成一大批，動到的那顆才改頂點。整張地圖十幾次繪製（three.js 版約 700 次）。
 import { SLAB_BEVEL, bump, type Part, type Shape } from "@/components/rail-rush/models";
 import { identity, multiply, type M4, type V3 } from "@/lib/gl/math";
 import { compose, quatFromEuler, type Q } from "@/lib/gl/obj";

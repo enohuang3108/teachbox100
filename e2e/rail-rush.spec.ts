@@ -224,3 +224,19 @@ test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：沒有�
   await expect(page.getByRole("button", { name: "開始遊戲", exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("自己引擎的版本：React 接手時鏡頭不跳（還沒量到設定卡之前，不把 0 的四邊送給 worker）", async ({ page }) => {
+  test.skip(!LITE, "只有用自己引擎的網址（RAIL_PATH=/rail-rush-lite）才跑");
+  await page.addInitScript(() => {
+    const sent: number[] = ((window as { __insets?: number[] }).__insets = []);
+    const post = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (this: Worker, message: { type?: string; insets?: { right: number } }, ...rest: unknown[]) {
+      if (message?.type === "resize" && message.insets) sent.push(message.insets.right);
+      return Reflect.apply(post, this, [message, ...rest]);
+    } as typeof post;
+  });
+  await setup(page);
+  const sent = await page.evaluate(() => (window as { __insets?: number[] }).__insets!);
+  expect(sent.length).toBeGreaterThan(0);
+  expect(Math.min(...sent)).toBeGreaterThan(300);
+});
