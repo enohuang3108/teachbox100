@@ -75,7 +75,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - `ImageBitmap` 的上下翻轉不吃 `UNPACK_FLIP_Y`，建 bitmap 時用 `imageOrientation: "flipY"`。
 - 匯出要帶齊材質功能：頂點色、格紋草地、貼圖、renderOrder 漏了，只有截圖比對看得出來。
 - 每格都在動的光源會讓陰影每格重畫，陰影 pass 的繪製次數跟主 pass 差不多；不動的東西用 `lazyShadow`。
-- `font-display: block` 的字型不要 preload：Chrome 會等 preload 的字型載完才畫第一格，worker 早就畫好也看不到（單元頁首屏字型拿掉 preload，3D 出現 0.73 → 0.39 秒，數字在 `docs/seo/history.md`）。要早點抓字型，別用 preload。
+- `font-display: block` 的字型不要 preload：preload 時第一格明顯晚畫，worker 早就畫好也看不到（單元頁首屏字型拿掉 preload，3D 出現 0.73 → 0.39 秒，數字在 `docs/seo/history.md`；字型 0.4 秒就到、FP 卻在 0.72 秒，機制未確認）。
 - 匯出時 three.js 版場景裡剛好擺著的東西（設定頁的示範棋）會被當成不會動的烘進去：列進 `skip`。
 - worker 收盤面訊息要照順序：場景檔最後一份到的當下就補做排隊中的訊息，不要等 init 的 await 回來（中間會先收到新的）。
 - 記憶體省得不多（城堡戰整組行程 465 → 450 MB），主要賺在載入時間與主執行緒；不要拿記憶體當搬引擎的理由。
