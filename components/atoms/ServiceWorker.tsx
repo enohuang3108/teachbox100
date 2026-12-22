@@ -2,9 +2,7 @@
 
 import { hasScene, pageSettled, SCENE_SETTLE_MAX_MS, settle } from "@/lib/page-settled";
 import { usePathname, useRouter } from "next/navigation";
-import { warmOnIntent } from "@/components/cannon-lite/warm";
-import { warmHomeOnIntent } from "@/components/home-lite/warm";
-import { warmMorrisOnIntent } from "@/components/morris-lite/warm";
+import { warmAll } from "@/lib/gl/lite-units";
 import { useEffect } from "react";
 
 /**
@@ -52,10 +50,8 @@ export function ServiceWorker() {
     };
   }, [router]);
 
-  // 實驗中的自己引擎（/quiz/cannon-lite）：滑到連結就先開 worker 下載場景
-  useEffect(() => warmOnIntent(), []);
-  useEffect(() => warmHomeOnIntent(), []);
-  useEffect(() => warmMorrisOnIntent(), []);
+  // 自己引擎的單元（lib/gl/lite-units.json）：滑到連結就先開 worker 下載場景
+  useEffect(() => warmAll(), []);
 
   return null;
 }

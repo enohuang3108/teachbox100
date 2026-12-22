@@ -47,8 +47,11 @@ describe("單元 3D 的畫布解析度", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("自己的引擎（城堡戰實驗）也照同一套：解析度、記憶體小先降、跑不動再降", () => {
-    const worker = readFileSync(join("components", "cannon-lite", "worker.ts"), "utf8");
-    for (const used of ["pixelRatio(", "startLevel(", "SLOW_MS", "SHADOW_LOW"]) expect(worker).toContain(used);
+  it("自己的引擎也照同一套：解析度、記憶體小先降、跑不動再降（lib/gl/viewport.ts）", () => {
+    const viewport = readFileSync(join("lib", "gl", "viewport.ts"), "utf8");
+    for (const used of ["pixelRatio(", "startLevel(", "SLOW_MS", "SHADOW_LOW"]) expect(viewport).toContain(used);
+    // 首頁 lite 還是自己算（只有解析度上限、不降階）
+    expect(readFileSync(join("lib", "gl", "stage.ts"), "utf8")).toContain("createViewport(");
+    for (const unit of ["cannon", "morris"]) expect(readFileSync(join("components", `${unit}-lite`, "worker.ts"), "utf8")).toMatch(/createViewport\(|runStage[<(]/);
   });
 });

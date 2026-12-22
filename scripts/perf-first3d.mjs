@@ -2,6 +2,7 @@
 // 兩種進頁：hard（直接開網址）、nav（先開 /timer，滑鼠移到連結上 150ms 後用 Next 的 router 站內換頁，從按下算起）。
 // 白板條件：主執行緒 CPU 4 倍、20 Mbps。Chrome 不能對 worker 做 CPU 節流；worker 引擎要自己在網址上帶 ?slow=4 放慢。
 //   CPU=1 看本機原速（預設 4）。BASE=https://localhost:3443 經過 scripts/perf-h2.mjs 用 HTTP/2 量（跟正式站一樣；比載入順序一定要用）。
+//   WAIT=2500 縮短每次錄影（毫秒，預設 6000；要比預期的出現時間長得多，沒錄到會是 -1）。
 //   RUNS=5 node scripts/perf-first3d.mjs <port> </quiz/cannon,/quiz/cannon-lite?slow=4> [hard,nav]
 import { chromium } from "@playwright/test";
 import { createRequire } from "node:module";
@@ -76,7 +77,7 @@ async function measure(browser, path, entry) {
     await page.evaluate((href) => window.next.router.push(href), path);
     await page.waitForURL(`**${path.split("?")[0]}*`, { timeout: 60000 });
   }
-  await page.waitForTimeout(6000);
+  await page.waitForTimeout(Number(process.env.WAIT ?? 6000));
   await cdp.send("Page.stopScreencast");
   let first = -1;
   for (const f of frames) {

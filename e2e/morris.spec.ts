@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openSetup } from "./open-setup";
+import { isLitePath, openSetup } from "./open-setup";
 
 // MORRIS_PATH=/quiz/morris-lite：同一套測試跑自己引擎的版本（實驗）
 const MORRIS_PATH = process.env.MORRIS_PATH ?? "/quiz/morris";
@@ -45,7 +45,7 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
 
   await openSetup(page, MORRIS_PATH);
   // 自己引擎的版本：確定畫的是 3D（不是退成平面棋盤），點格子才是在測 worker 傳回來的格子位置
-  if (MORRIS_PATH.endsWith("-lite")) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.morris?.drawn ?? false)).toBe(true);
+  if (isLitePath(MORRIS_PATH)) await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.morris?.drawn ?? false)).toBe(true);
   await page.getByRole("button", { name: "開始比賽", exact: true }).click();
 
   await expect(page.getByText("站到自己的題目旁，準備好再按。", { exact: true })).toHaveCount(0);
@@ -187,7 +187,7 @@ test("圈叉搶答連線獲勝時畫出大圈叉並貼上獲勝紙膠帶", async
 });
 
 test("自己引擎的版本拿不到 OffscreenCanvas（舊瀏覽器）：改用平面棋盤，照樣能下", async ({ page }) => {
-  test.skip(!MORRIS_PATH.endsWith("-lite"), "只有 MORRIS_PATH=/quiz/morris-lite 時跑");
+  test.skip(!isLitePath(MORRIS_PATH), "只有用自己引擎的網址（MORRIS_PATH=/quiz/morris-lite）才跑");
   await page.addInitScript((questions) => {
     delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>).transferControlToOffscreen;
     localStorage.setItem("morris-game", JSON.stringify({ state: { bank: questions, useDefault: false, cap: "hard", names: ["紅隊", "藍隊"], sound: false }, version: 0 }));

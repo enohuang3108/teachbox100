@@ -47,27 +47,37 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 `<head>` 的啟動程式（1–2 KB）不等 CSS 與 React → 開 worker、fetch 場景檔 → 串流轉交 worker → OffscreenCanvas 上照畫面大小順序收一份畫一份。
 
 - `lib/gl/`：共用的 renderer（toon／flat／instanced、Lambert、rim、陰影、相機與光源的視錐剔除）、Node 場景樹（API 照 three.js）、`shell.ts`（主執行緒：啟動、預熱、收掉）、`worker-shell.ts`（worker 骨架：出錯回報、`?slow=N`、第一格時間）。單元只寫自己的場景與動畫。
+- 單元的網址只登記在 `lib/gl/lite-units.json`：打包、匯出、預熱、頁面外框、e2e 都讀它，`lib/gl/lite-units.test.ts` 檢查登記與檔案齊全。
 - 場景檔由 three.js 版**匯出**，不是重畫一份：`scripts/launcher/export-*.mjs` 在瀏覽器裡跑 three.js 版、把場景攤平。平面著色的形狀不存法線、頂點共用，meshopt＋gzip（`pack.mjs`），靜態物件按材質與區段合批。
 - 遊戲邏輯照搬 three.js 版的同一份程式（城堡戰 `game.ts` 首頁也在用），不要另寫一份規則。
 
 ### 把一個單元搬過去
 
-通用的部分都寫好了，單元只寫自己的動畫：`scripts/launcher/scene-export.mjs`（匯出）、`lib/gl/scene-file.ts`（邊收邊畫）、`lib/gl/viewport.ts`（畫布大小與降畫質）、`lib/gl/math.ts` 的 `screenRect`（3D 物件投影成按鈕的框）。`components/morris-lite/` 是最小的完整範例。順序照小到大：territory → monopoly → ultimate-password → draw（wheel、gacha、ichiban、ladder、dice）→ quest → rail-rush（morris 已搬）。
+通用的部分都寫好了，單元只寫自己的動畫：
+
+- worker：`lib/gl/stage.ts`（收場景檔、每格順序、到齊前排隊、畫質）、`tween.ts`（補間）、`orbit.ts`（繞焦點的鏡頭、扣掉被 UI 蓋住的邊）、`math.ts` 的 `screenRect`（3D 物件投影成按鈕的框）。
+- 頁面：`lib/gl/lite-unit.ts` 的 `defineLiteUnit`、`LiteCanvas.tsx`（畫布與啟動程式）、`use-lite-engine.ts`（接上 worker、resize、離開收掉）。
+- 城堡戰與首頁早於這套，只共用頁面側與 `viewport.ts`；它們的鏡頭與場景格式不同，不要硬併。
+
+`components/morris-lite/` 是最小的完整範例。順序照小到大：territory → monopoly → ultimate-password → draw（wheel、gacha、ichiban、ladder、dice）→ quest → rail-rush（morris 已搬）。
 
 1. three.js 引擎在開發模式掛 `window.__<unit>.exportable`（格式寫在 `scene-export.mjs` 開頭）：`dyn` 列出會動的物件與 role，`skip` 列出執行時才有的（示範棋、特效；用 getter，匯出當下才取），`mats` 列出之後會換上的材質，`extra` 放 worker 要的常數。→ 只露資料，不改行為。
-2. 在 `scripts/launcher/export-unit.mjs` 的 `UNITS` 加一列，dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
-3. 建 `components/<unit>-lite/`：`boot.ts`、`boot-entry.ts`、`warm.ts`、`worker.ts`、元件，照 `morris-lite`。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`。
-4. 頁面主體搬成 `components/<unit>/<Unit>Page.tsx`，收 `liteCanvas` render prop；`app/<path>-lite/page.tsx` 傳畫布進去（`layout.tsx` 設 noindex），自己引擎的程式才不會打包進原本的頁面。預熱接到 `components/atoms/ServiceWorker.tsx`。→ `pnpm build` 的路由表裡原頁面大小沒變。
+2. 在 `lib/gl/lite-units.json` 加一列（`path` 自己引擎的網址、`three` 原網址、`export.global`），dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
+3. 建 `components/<unit>-lite/`：`unit.ts`、`worker.ts`、元件，照 `morris-lite`；`lib/gl/lite-units.ts` 接上預熱。大小會隨設定變的場景（領地戰的行列數）不能整座匯出：匯出零件，在 worker 用同一個 seed 擺。規則與回合狀態留在主執行緒，worker 只負責畫。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`。
+4. 頁面主體搬成 `components/<unit>/<Unit>Page.tsx`，收 `liteCanvas` render prop；`app/<path>-lite/page.tsx` 傳畫布進去（`layout.tsx` 設 noindex），自己引擎的程式才不會打包進原本的頁面。→ `pnpm build` 的路由表裡原頁面大小沒變。
 5. 兩版截圖逐狀態比對：設定頁、遊戲中每種動畫、提示、勝利畫面、點擊位置（按鈕加 outline 截圖）。→ 一樣。
-6. 同一份 e2e 用環境變數換路徑跑 lite（`MORRIS_PATH=/quiz/morris-lite`），新路由加進 `e2e/open-setup.ts` 的 `SETUP_PAGES`（`-lite` 不關 WebGL）；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
+6. 同一份 e2e 用環境變數換路徑跑 lite（`MORRIS_PATH=/quiz/morris-lite`）（登記在 `lite-units.json` 的網址不會關 WebGL）；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
 7. `perf-first3d` 跟 three.js 版輪流量；不到 0.5 秒就用 `performance` 的 paint、longtask 與引擎的 marks 拆時間。→ 3D 出現 < 0.5 秒，或寫清楚卡在哪一段。
 8. `docs/testing.md` 加這個單元的列，數字寫進 `docs/seo/history.md`，commit 到 dev（不 push）。
-9. lite 版都達標後才換掉正式路由，那是另一個 commit。
+9. 換掉正式路由（每個單元各自換，不等全部搬完；另一個 commit）。條件：截圖一致、e2e 全綠、速度有量。
+   - `lite-units.json` 的 `path` 改成正式網址，拿掉 `-lite` 路由，正式頁改傳 `liteCanvas`。
+   - 刪掉這個單元給使用者跑的 three.js 元件；引擎檔留作開發時匯出場景用，不打包進正式版。
+   - 平面版留給拿不到 OffscreenCanvas／WebGL2 的瀏覽器。這些瀏覽器會從 3D 降成平面版：第一次換之前先查支援表與站上的瀏覽器佔比，告訴使用者影響多少。
 
 ### 坑
 
 - OffscreenCanvas 的第一格要等主執行緒把它掛上畫面；拿到畫布先 clear 一格。站內換頁時預熱就先做一個沒放進頁面的畫布交給 worker，畫好再放進來。
-- 站內換頁開 worker 會被主執行緒拖約 0.3 秒：滑上連結（pointerover／focusin／touchstart）就預熱（`warm.ts`）。
+- 站內換頁開 worker 會被主執行緒拖約 0.3 秒：滑上連結（pointerover／focusin／touchstart）就預熱（`lib/gl/lite-units.ts` 的 `warmAll`）。
 - 伺服器不壓 `application/octet-stream`：場景檔自己 gzip，worker 用 `DecompressionStream` 解。
 - HTML 裡的 inline script 會被 CSS 擋；用 `<script async src fetchPriority="high">`，React 19 會搬進 `<head>`。
 - 會裝進每一頁的元件不能 import worker 原始碼字串（`generated/worker-src.ts`），只在 lite 頁面那層傳進去。

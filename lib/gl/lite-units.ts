@@ -1,0 +1,28 @@
+// 用自己引擎的單元：網址在 lite-units.json（node 腳本、Playwright 也讀），這裡接上各單元的啟動與預熱。
+// 新單元：json 加一列、這裡的 UNITS 與 WORKERS 各加一個；lib/gl/lite-units.test.ts 會檢查兩邊與檔案都齊。
+import { cannon } from "@/components/cannon-lite/unit";
+import { WORKER_URL as CANNON_WORKER } from "@/components/cannon-lite/generated/boot";
+import { home } from "@/components/home-lite/unit";
+import { WORKER_URL as HOME_WORKER } from "@/components/home-lite/generated/boot";
+import { morris } from "@/components/morris-lite/unit";
+import { WORKER_URL as MORRIS_WORKER } from "@/components/morris-lite/generated/boot";
+import paths from "./lite-units.json";
+import type { LiteName, LiteUnit } from "./lite-unit";
+import { warmOnIntent } from "./shell";
+
+export const UNITS: Record<LiteName, LiteUnit> = { cannon, home, morris };
+const WORKERS: Record<LiteName, string> = { cannon: CANNON_WORKER, home: HOME_WORKER, morris: MORRIS_WORKER };
+/** 預熱時自己做的畫布的 class：首頁的畫布由 home.css 排版 */
+const WARM_CLASS: Partial<Record<LiteName, string>> = { home: "" };
+
+/** 這個網址是不是用自己的引擎 */
+export const isLitePath = (pathname: string) => Object.values(paths).some((u) => u.path === pathname);
+
+/** 滑到（聚焦、觸碰）任何一個單元的連結就先開 worker；每頁都掛，只帶各單元的小檔，不帶 worker 程式碼 */
+export function warmAll() {
+  const stops = (Object.keys(UNITS) as LiteName[]).map((name) => {
+    const unit = UNITS[name], url = WORKERS[name];
+    return warmOnIntent(unit.path, unit.key, (canvas, search) => unit.start({ url }, canvas, search), WARM_CLASS[name] ?? "size-full");
+  });
+  return () => stops.forEach((stop) => stop());
+}

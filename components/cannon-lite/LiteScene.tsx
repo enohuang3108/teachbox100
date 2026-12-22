@@ -3,14 +3,9 @@
 import { useEffect, useRef } from "react";
 import type { Shot, Side } from "@/lib/cannon/game";
 import type { Insets } from "@/lib/hooks/useInsets";
-import { settle } from "@/lib/page-settled";
-import { stopEngine } from "@/lib/gl/shell";
-import { LITE_KEY, startEngine, type LiteState } from "./boot";
-import { CANNON_SCENE } from "./generated/scene";
+import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import { WORKER_SRC } from "./generated/worker-src";
-
-// 離開頁面才收掉 worker；StrictMode 在開發時會先卸載再掛上，畫布只能交出去一次，所以晚一拍、掛回來就取消
-let leaving: ReturnType<typeof setTimeout> | undefined;
+import { cannon } from "./unit";
 
 /**
  * CannonStage 裡代替 three.js 場景（CannonScene）的那一塊，規則跟 CannonScene 一樣：
@@ -32,7 +27,6 @@ export default function LiteScene({
   onLanded: (shot: Shot) => void;
   showcase: "orbit" | "tour" | null;
 }) {
-  const state = useRef<LiteState | null>(null);
   const played = useRef(0);
   const built = useRef(durability);
   const waiting = useRef(new Map<number, Shot>());
@@ -42,24 +36,17 @@ export default function LiteScene({
   const landed = useRef(onLanded);
   landed.current = onLanded;
 
-  useEffect(() => {
-    clearTimeout(leaving);
-    const lite = startEngine({ source: WORKER_SRC }, CANNON_SCENE);
-    state.current = lite;
-    if (!lite) return;
-    lite.worker.postMessage({ type: "durability", durability: built.current });
-    if (lite.drawn || lite.failed) settle();
-    const onMessage = ({ data }: MessageEvent) => {
-      if (data.type === "drawn") settle();
-      else if (data.type === "fail") {
-        // 沒有場景了：還在等的砲彈當場算打到
-        settle();
-        for (const shot of waiting.current.values()) landed.current(shot);
-        waiting.current.clear();
-      }
-      else if (data.type === "land") {
-        const shot = waiting.current.get(data.id);
-        waiting.current.delete(data.id);
+  const state = useLiteEngine(cannon, WORKER_SRC, insets, {
+    onStart: (lite) => lite.worker.postMessage({ type: "durability", durability: built.current }),
+    // 沒有場景了：還在等的砲彈當場算打到
+    onFail: () => {
+      for (const shot of waiting.current.values()) landed.current(shot);
+      waiting.current.clear();
+    },
+    onMessage: (data, lite) => {
+      if (data.type === "land") {
+        const shot = waiting.current.get(data.id as number);
+        waiting.current.delete(data.id as number);
         if (shot) landed.current(shot);
       } else if (data.type === "collapsed") collapsed.current(data.side === 0 ? "red" : "blue");
       else if (data.type === "flash") {
@@ -67,26 +54,8 @@ export default function LiteScene({
         const s = data.strength as number;
         lite.canvas?.animate?.([{ filter: `brightness(${1 + 1.4 * s}) saturate(${1 + 0.5 * s})` }, { filter: "none" }], { duration: 420, easing: "ease-out" });
       }
-    };
-    lite.worker.addEventListener("message", onMessage);
-    return () => {
-      lite.worker.removeEventListener("message", onMessage);
-      leaving = setTimeout(() => stopEngine(LITE_KEY, lite), 0);
-    };
-  }, []);
-
-  useEffect(() => {
-    const lite = state.current, canvas = lite?.canvas;
-    if (!lite || !canvas) return; // 畫布還沒交出去：交出去時已經用同一套公式算好大小
-    const post = () => {
-      if (canvas.clientWidth < 2) return;
-      lite.worker.postMessage({ type: "resize", width: canvas.clientWidth, height: canvas.clientHeight, dpr: devicePixelRatio || 1, insets });
-    };
-    post();
-    const observer = new ResizeObserver(post);
-    observer.observe(canvas);
-    return () => observer.disconnect();
-  }, [insets]);
+    },
+  });
 
   useEffect(() => {
     const lite = state.current;

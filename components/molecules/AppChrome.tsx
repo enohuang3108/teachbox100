@@ -10,6 +10,7 @@ import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import liteUnits from "@/lib/gl/lite-units.json";
 
 // 教材頁與分類頁的 logo 已經在 PageTitleBar 裡，不再放一份。
 // 學生的搶答頁也不要：那支手機只有一顆按鈕的任務，logo 與意見回饋都是干擾。
@@ -17,8 +18,8 @@ const BARE_PATHS = new Set([
   ...Object.values(pages).map((p) => p.path),
   ...Object.values(hubs).map((h) => h.path),
   "/scoreboard/join",
-  // 實驗：城堡戰自己的引擎（不在單元目錄裡，但一樣是單元頁）
-  "/quiz/cannon-lite",
+  // 自己引擎的單元頁（還沒換掉正式網址的不在單元目錄裡，但一樣是單元頁）
+  ...Object.values(liteUnits).flatMap((u) => ("setup" in u ? [u.path] : [])),
 ]);
 
 // 回饋是實心主鈕；分享連結是次要入口，用跟首頁「玩玩大富翁」同一套淡框藥丸，不搶回饋的份量

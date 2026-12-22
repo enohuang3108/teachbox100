@@ -1,16 +1,14 @@
 // 匯出單元的場景檔（scripts/launcher/scene-export.mjs）。先開 dev server，再：
 //   node scripts/launcher/export-unit.mjs <單元> <port>
-// 新單元在 UNITS 加一列：three.js 版的網址、window 上掛 exportable 的名字。
+// 單元列在 lib/gl/lite-units.json：three 是 three.js 版的網址，export.global 是它掛 exportable 的 window 名字。
+import { readFileSync } from "node:fs";
 import { exportUnit } from "./scene-export.mjs";
 
-const UNITS = {
-  morris: { path: "/quiz/morris", global: "__morris" },
-};
-
+const units = JSON.parse(readFileSync("lib/gl/lite-units.json", "utf8"));
 const [name, port = "3100"] = process.argv.slice(2);
-const unit = UNITS[name];
-if (!unit) {
-  console.error(`不認得的單元：${name}（有：${Object.keys(UNITS).join("、")}）`);
+const unit = units[name];
+if (!unit?.export) {
+  console.error(`不認得的單元：${name}（lib/gl/lite-units.json 裡有 export 的：${Object.keys(units).filter((k) => units[k].export).join("、")}）`);
   process.exit(1);
 }
-await exportUnit({ name, port, ...unit });
+await exportUnit({ name, port, path: unit.three, global: unit.export.global });

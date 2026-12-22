@@ -1,0 +1,5 @@
+{
+  "cannon": { "path": "/quiz/cannon-lite", "three": "/quiz/cannon", "setup": true },
+  "home": { "path": "/home-lite", "three": "/" },
+  "morris": { "path": "/quiz/morris-lite", "three": "/quiz/morris", "setup": true, "export": { "global": "__morris" } }
+}
