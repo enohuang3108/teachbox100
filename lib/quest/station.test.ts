@@ -1,6 +1,7 @@
 import { Vector2 } from "three";
 import { expect, it } from "vitest";
-import { platform, sleeperWidth, stationRock, stationTrack, trailHalfWidth } from "./station";
+import { platform } from "@/components/quest/route";
+import { sleeperWidth, stationRock, stationTrack, trailHalfWidth } from "./station";
 
 const track = stationTrack();
 const rail = Array.from({ length: 401 }, (_, i) => track.getPoint(i / 400));

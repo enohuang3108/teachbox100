@@ -60,14 +60,14 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 頁面：`lib/gl/lite-unit.ts` 的 `defineLiteUnit`、`LiteCanvas.tsx`（畫布與啟動程式）、`use-lite-engine.ts`（接上 worker、resize、離開收掉）。
 - 城堡戰與首頁早於這套，只共用頁面側與 `viewport.ts`；它們的鏡頭與場景格式不同，不要硬併。
 
-`components/morris-lite/` 是最小的完整範例。剩下的順序：monopoly、quest → draw（wheel、gacha、ichiban、ladder、dice 共用一座引擎與畫布，最後單獨做）。形狀全部用程式做、沒有匯出場景檔的單元照 `components/rail-rush-lite/`（`lib/gl/shapes.ts`，`lite-units.json` 標 `"scene": false`）；幾百個按鈕跟著 3D 位置走的照 `components/ultimate-password-lite/`。
+`components/morris-lite/` 是最小的完整範例。剩下 draw（wheel、gacha、ichiban、ladder、dice 共用一座引擎與畫布）。形狀全部用程式做、沒有匯出場景檔的單元照 `components/rail-rush-lite/`（`lib/gl/shapes.ts`，`lite-units.json` 標 `"scene": false`）；幾百個按鈕跟著 3D 位置走的照 `components/ultimate-password-lite/`；3D 上要寫字、貼圖片的照 `components/monopoly-lite/`（`lib/gl/canvas-text.ts` 在 worker 載字型與圖片、`renderer.setTexture`）；有角色、特效、長運鏡的照 `components/quest-lite/`（`lib/gl/curve.ts` 對照過 three.js 的 CatmullRomCurve3）。
 
 1. three.js 引擎在開發模式掛 `window.__<unit>.exportable`（格式寫在 `scene-export.mjs` 開頭）：`dyn` 列出會動的物件與 role，`skip` 列出執行時才有的（示範棋、特效；用 getter，匯出當下才取），`mats` 列出之後會換上的材質，`extra` 放 worker 要的常數。→ 只露資料，不改行為。
 2. 在 `lib/gl/lite-units.json` 加一列（`path` 自己引擎的網址、`three` 原網址、`export.global`），先放好 `generated/{scene,boot,worker-src}.ts` 的空殼（少一個整站都編不過），dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
 3. 建 `components/<unit>-lite/`：`unit.ts`、`worker.ts`、元件，照 `morris-lite`；`lib/gl/lite-units.ts` 接上預熱。大小會隨設定變的場景不能整座匯出，照領地戰做：位置公式抽到兩版共用的 `components/<unit>/layout.ts`，匯出零件（地面從兩種大小量出每個頂點跟著移多少，`parts.js`），worker 用 `lib/gl/stretch.ts` 換大小、用同一個 seed 擺樹石。第一格要知道的設定（格數）由 `unit.ts` 的 `init` 從 localStorage 讀，不等 React。規則與回合狀態留在主執行緒，worker 只負責畫。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`。
 4. 頁面主體搬成 `components/<unit>/<Unit>Page.tsx`，收 `liteCanvas` render prop；`app/<path>-lite/page.tsx` 傳畫布進去（`layout.tsx` 設 noindex），自己引擎的程式才不會打包進原本的頁面。→ `pnpm build` 的路由表裡原頁面大小沒變。
-5. 兩版截圖逐狀態比對：設定頁、遊戲中每種動畫、提示、勝利畫面、點擊位置（按鈕加 outline 截圖）。→ 一樣。
-6. 同一份 e2e 用環境變數換路徑跑 lite（`MORRIS_PATH=/quiz/morris-lite`）（登記在 `lite-units.json` 的網址不會關 WebGL）；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
+5. 兩版截圖逐狀態比對：設定頁、遊戲中每種動畫、提示、勝利畫面、點擊位置（按鈕加 outline 截圖）。用 `scripts/launcher/compare.mjs`（假時鐘，兩版停在同一毫秒；檔頭有場景檔範例）拍、`compare.py` 左右拼圖加像素差，場景檔放暫存目錄。拼圖要自己打開看。→ 一樣。
+6. 同一份 e2e 用環境變數換路徑跑 lite（`MORRIS_PATH=/quiz/morris-lite`）（登記在 `lite-units.json` 的網址不會關 WebGL）；本機加 `E2E_GPU=1` 用真的顯示卡，時間約剩一半，幾個單元的環境變數可以一起設、`--workers=3` 一次跑完；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
 7. `perf-first3d` 跟 three.js 版輪流量；不到 0.5 秒就用 `performance` 的 paint、longtask 與引擎的 marks 拆時間。→ 3D 出現 < 0.5 秒，或寫清楚卡在哪一段。
 8. `docs/testing.md` 加這個單元的列，數字寫進 `docs/seo/history.md`，commit 到 dev（不 push）。
 9. 換掉正式路由（每個單元各自換，不等全部搬完；另一個 commit）。條件：截圖一致、e2e 全綠、速度有量。
@@ -86,11 +86,11 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 會裝進每一頁的元件不能 import worker 原始碼字串（`generated/worker-src.ts`），只在 lite 頁面那層傳進去。
 - 上傳新形狀前 `bindVertexArray(null)`，不然索引緩衝會綁到上一個物件。
 - `ImageBitmap` 的上下翻轉不吃 `UNPACK_FLIP_Y`，建 bitmap 時用 `imageOrientation: "flipY"`。
-- 網址判斷不要用 `startsWith("/quiz/<unit>")`：`/quiz/<unit>-lite` 也會中，把 three.js 一起載進來（打怪闖關現在還是這樣寫，搬的時候改）。
+- 網址判斷不要用 `startsWith("/quiz/<unit>")`：`/quiz/<unit>-lite` 也會中，把 three.js 一起載進來。
 - 材質要乘底色（同一份頂點色畫兩隊）用 `BasicMat.tint`，不要複製形狀。
 - 疊加發光用 `blend: "add"`；three.js 版的 `ShaderMaterial` 搬成 `CustomMat`（renderer.ts，shader 用 `shaders.ts` 的 `DECODE` 開頭），用 `warmCustom` 先編。
 - 補間的迴圈不要用 `some()` 判斷「還有沒有在動」：第一個為真就停，其他物件那格沒更新。
-- 城堡戰 lite 的 e2e 加 `--workers=1`：測試用軟體 GL 只有約 15 fps，兩個同時跑會逾時。
+- 沒開 `E2E_GPU=1` 時 lite 的 e2e 加 `--workers=1`：軟體 GL 只有約 15 fps，兩個同時跑會逾時。
 - 匯出要帶齊材質功能：頂點色、格紋草地、貼圖、renderOrder 漏了，只有截圖比對看得出來。
 - 每格都在動的光源會讓陰影每格重畫，陰影 pass 的繪製次數跟主 pass 差不多；不動的東西用 `lazyShadow`。
 - `font-display: block` 的字型不要 preload：preload 時第一格明顯晚畫，worker 早就畫好也看不到（單元頁首屏字型拿掉 preload，3D 出現 0.73 → 0.39 秒，數字在 `docs/seo/history.md`；字型 0.4 秒就到、FP 卻在 0.72 秒，機制未確認）。
@@ -102,4 +102,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 沒寫 `colorspace_fragment` 的 `ShaderMaterial` 不轉 sRGB，搬成 `CustomMat` 也不要轉；數量會變的形狀先留固定數量（索引不會更新）；匯出器不匯出 blending，在 worker 設。
 - Lambert 不會自己設 `aColor`：整個場景沒有 toon 材質時要先設成白。有顏色的太陽、補光與霧用 `renderer.setScenic`。
 - vitest 只收 `lib/`、`app/` 的測試，放在 `components/` 會靜靜地不跑。
+- 同一個平面上的幾片半透明（朝鏡頭的光暈、特效）：three.js 照投影深度排、`lib/gl` 照距離排，前後會對調；用 `order` 照建立順序寫死。
+- 畫布掛在遊戲元件外面時，沒有 3D 的狀態（例如結算畫面重新整理）要自己藏畫布，回來時重新開始。
+- 靜止時不重畫的單元用 `stage.busy`；從藏著變成看得見、貼圖晚到都要標成要重畫。
 - 記憶體省得不多（城堡戰整組行程 465 → 450 MB），主要賺在載入時間與主執行緒；不要拿記憶體當搬引擎的理由。

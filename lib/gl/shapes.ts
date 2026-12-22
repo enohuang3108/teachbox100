@@ -33,6 +33,8 @@ export function cylinderShape(top: number, bottom: number, h: number, seg: numbe
 const T = (1 + Math.sqrt(5)) / 2, R = 1 / T;
 const polyhedron = (vertices: number[][], indices: number[]) => flat(indices.map((i) => { const v = vertices[i], l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l] as const; }));
 /** 半徑 1 */
+export const tetrahedronShape = () => polyhedron([[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]], [2, 1, 0, 0, 3, 2, 1, 3, 0, 2, 3, 1]);
+/** 半徑 1 */
 export const icosahedronShape = () =>
   polyhedron(
     [[-1, T, 0], [1, T, 0], [-1, -T, 0], [1, -T, 0], [0, -1, T], [0, 1, T], [0, -1, -T], [0, 1, -T], [T, 0, -1], [T, 0, 1], [-T, 0, -1], [-T, 0, 1]],

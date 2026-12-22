@@ -125,7 +125,7 @@ const unit = ([x, y, z]) => { const l = Math.hypot(x, y, z) || 1; return [x / l,
 const batches = new Map();
 const flatOf = new WeakMap();
 /** 這個形狀要不要用平面著色存（createPacker 開了 flat 才會是） */
-const flatGeo = (geo) => { if (!detectFlat) return false; if (!flatOf.has(geo)) flatOf.set(geo, isFlat(geo.pos, geo.nor, geo.idx)); return flatOf.get(geo); };
+const flatGeo = (geo) => { if (!detectFlat || geo.smooth) return false; if (!flatOf.has(geo)) flatOf.set(geo, isFlat(geo.pos, geo.nor, geo.idx)); return flatOf.get(geo); };
 /** 一個形狀照原樣編碼（重複擺放、單獨的節點用） */
 const encodeGeo = (geo) => { const flat = flatGeo(geo); return encode(weld(geo.pos, geo.nor, geo.idx, flat, geo.col ?? null, geo.uv ?? null), flat); };
 /** 合併好的一批編碼（有一份帶頂點色，整批就都帶，沒有的補白） */

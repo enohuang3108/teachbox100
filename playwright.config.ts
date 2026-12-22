@@ -15,6 +15,8 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     trace: "on-first-retry",
+    // headless 預設用 CPU 模擬顯示卡，3D 單元一個測試要十幾秒；E2E_GPU=1 在 Mac 上改用真的顯示卡（截圖基準線是用預設拍的，visual.spec 不要開）
+    ...(process.env.E2E_GPU === "1" && { launchOptions: { args: ["--use-angle=metal", "--enable-gpu"] } }),
   },
   expect: {
     toHaveScreenshot: {

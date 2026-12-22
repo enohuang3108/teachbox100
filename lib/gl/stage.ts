@@ -14,6 +14,8 @@ export interface StageInit extends BaseInit { size: number }
 type Message = { type: string; [k: string]: unknown };
 
 export interface StageUnit<F extends SceneFile> {
+  /** renderer 的 haze：遠景化進紙色與受擊閃白 */
+  haze?: boolean;
   /** 匯出時標了 role 的節點：單元自己記下來。回傳 "hidden" 表示不放上舞台（例如下棋時才複製的範本） */
   roles?: Record<string, (item: StageNode, file: F) => "hidden" | void>;
   /** 收到 init：單元在 unit.ts 的 init() 多帶的欄位從這裡拿（場景檔還沒到） */
@@ -102,6 +104,7 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
   }
 
   const shell = runWorker<StageInit>({
+    haze: unit.haze,
     init,
     size(c, m) {
       const v = m as unknown as { width: number; height: number; dpr: number; insets?: Insets };

@@ -1,61 +1,11 @@
-// 方島以 x 向右、z 向前。站位和鏡頭一起排，讓遊玩時也能看見下一個地標。
+// 山谷的地景。站位、步道的路線在 route.ts，跟自己的引擎共用。
 import * as THREE from "three";
 import { toyTrain, tunnel } from "@/components/home/islands/models";
 import { folk } from "@/components/home/islands/folk";
-import { platform, sleeperWidth, stationRock, stationTrack, trackX, trackZ, trailHalfWidth } from "@/lib/quest/station";
+import { sleeperWidth, stationRock, stationTrack, trackX, trackZ, trailHalfWidth } from "@/lib/quest/station";
 import { facet, joint } from "./guardians";
-
-export const summit = new THREE.Vector3(-3, 2, -11);
-export const stations = {
-  // 交戰點、偽裝位置、玩家站位 [x,z]。每段腳步沿著下方的弧形步道。
-  crab: { at: [-9.4, 0, 11], hide: [-10.35, 0, 9.5], stop: [-13, 11], height: 2.13, width: 4.3 },
-  sheep: { at: [-5.63, 0.18, 11], hide: [-8.42, 0, 13.56], stop: [-9.48, 11], height: 2.82, width: 3.86 },
-  tree: { at: [-2, 0, 7], hide: [-2.7, 0, 5.5], stop: [-3.2, 11], height: 3.02, width: 3.6 },
-  wheel: { at: [6, 0, 7], hide: [10.5, -0.35, 5.51], stop: [1.85, 7], height: 2.5, width: 3.62 },
-  pebble: { at: [3.6, 0, 2.2], hide: [2.7, 0, 1.3], stop: [6, 5.5], height: 2.46, width: 3.44 },
-  gate: { at: [6, 2, -5.39], hide: [6, 2, -6.5], stop: [6, -0.2], height: 3.77, width: 4.2 },
-  giant: { at: summit.toArray(), stop: [6, -4.47], height: 12, width: 15.3 },
-};
-
-// 步道和鏡頭走同一條中線。格點前後各退一個半徑，用相切的四分之一圓接起來。
-function rounded(points, radius = 1.18) {
-  const path = new THREE.CurvePath();
-  const vertices = points.map(([x, z]) => new THREE.Vector2(x, z));
-  let cursor = vertices[0];
-  for (let i = 1; i < vertices.length - 1; i++) {
-    const corner = vertices[i];
-    const back = vertices[i - 1].clone().sub(corner).normalize();
-    const out = vertices[i + 1].clone().sub(corner).normalize();
-    const entry = corner.clone().addScaledVector(back, radius);
-    const center = entry.clone().addScaledVector(out, radius);
-    const start = Math.atan2(-out.y, -out.x);
-    const turn = out.cross(back);
-    path.add(new THREE.LineCurve(cursor, entry));
-    path.add(new THREE.ArcCurve(center.x, center.y, radius, start, start + turn * Math.PI / 2, turn < 0));
-    cursor = corner.clone().addScaledVector(out, radius);
-  }
-  path.add(new THREE.LineCurve(cursor, vertices.at(-1)));
-  return path;
-}
-
-const { crab, sheep, tree, wheel, pebble, gate, giant } = stations;
-const riverside = [[-2, 11], [-2, 7], [6, 7]];
-const hillside = [[6, 4], [3.6, 4], [3.6, 1], [6, 1]];
-const walks = {
-  crab: rounded([...platform, crab.stop]),
-  sheep: rounded([crab.stop, sheep.stop]),
-  tree: rounded([sheep.stop, tree.stop]),
-  bridge: rounded([crab.stop, tree.stop]),
-  wheel: rounded([tree.stop, ...riverside.slice(0, 2), wheel.stop]),
-  pebble: rounded([wheel.stop, riverside[2], pebble.stop]),
-  gate: rounded([pebble.stop, ...hillside, gate.stop]),
-  giant: rounded([gate.stop, giant.stop]),
-};
-
-export function approach(key, short) {
-  if (short && key === "tree") return walks.bridge;
-  return key === "giant" && short ? walks.pebble : walks[key];
-}
+import { flow, puff } from "./poses";
+import { hillside, platform, riverside, rounded } from "./route";
 
 function railYard(K, land) {
   const mountain = tunnel(K, land, true);
@@ -106,18 +56,13 @@ function railYard(K, land) {
   const chimney = new THREE.Vector3(0.29, 1.22, 0);
   cars[0].localToWorld(chimney);
   return {
-    moving: [sheep.root, ...smoke],
+    moving: [sheep.root, ...smoke], smoke, flock: sheep, chimney,
     tick(t, dt) {
       sheep.tick(t, dt, chimney);
-      smoke.forEach((p, i) => {
-        const u = (t * 0.52 + i / 3) % 1;
-        p.position.copy(chimney).addScaledVector(drift, u);
-        p.scale.setScalar((0.21 + u * 0.59) * Math.min(1, (1 - u) * 4));
-      });
+      puff(smoke, chimney.toArray(), t);
     },
   };
 }
-const drift = new THREE.Vector3(-0.79, 1.83, 0.45);
 
 // 兩側等距放樣。共用接點，避免彎角內側重疊、外側裂開。
 function trail(K, land, y, path) {
@@ -251,11 +196,12 @@ export function valley(K, scene) {
   const moving = [...yard.moving, ...streaks];
   land.traverse((o) => { if (o.geometry?.attributes.color) moving.push(o); });
   K.bake(land, moving);
-  return (t, dt) => {
-    yard.tick(t, dt);
-    streaks.forEach((o, i) => {
-      const u = (t * 0.57 + i * 0.38) % 1;
-      o.position.y = i < 6 ? -0.68 - 3.53 * u : 5.62 - 5.5 * u;
-    });
+  return {
+    tick(t, dt) {
+      yard.tick(t, dt);
+      flow(streaks, t);
+    },
+    // 匯出給自己的引擎用
+    streaks, smoke: yard.smoke, flock: yard.flock, chimney: yard.chimney,
   };
 }

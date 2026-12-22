@@ -21,10 +21,14 @@ export interface Geo {
  * 跟 three.js 的 CanvasTexture（SRGBColorSpace）一樣用 SRGB8_ALPHA8，縮小時在線性空間平均，字的粗細才一樣
  */
 export interface TextureSlot { slot: true }
-export interface ToonMat { k: "toon"; top: V3; left: V3; right: V3; brick: number; ao: number; aoBase: number; crack: number; shade: number; tint: number; pane: V3; hole: V3; depth: number; checker?: [number, number, number, number] }
+export interface ToonMat { k: "toon"; top: V3; left: V3; right: V3; brick: number; ao: number; aoBase: number; crack: number; shade: number; tint: number; pane: V3; hole: V3; depth: number; checker?: [number, number, number, number];
+  /** 閃白多少（0–1）：createRenderer 開了 haze 才看得到 */
+  flash?: number }
 export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource | TextureSlot;
   /** 乘上頂點色與每個重複擺放的顏色（three.js 的 vertexColors、instanceColor）；沒開就只有 color */
   tint?: boolean;
+  /** 不管前面有沒有東西擋著都畫（three.js 的 depthTest: false） */
+  noDepth?: boolean;
   /** 疊加發光（three.js 的 AdditiveBlending）：要同時 transparent */
   blend?: "add" }
 /** three.js 的 MeshLambertMaterial：半球光＋太陽＋陰影，可以有貼圖（形狀要帶 uv） */
@@ -60,6 +64,8 @@ export interface Draw {
   lazyShadow?: boolean;
   /** 半透明的畫的順序（three.js 的 renderOrder）：小的先畫，一樣的才由遠到近 */
   order?: number;
+  /** 只畫索引的其中一段（three.js 的 setDrawRange）；執行時才做的形狀才能用，場景檔的三角形順序會重排 */
+  range?: { start: number; count: number };
   /** 包住整個形狀的球（model 的座標）：有的話，鏡頭或陰影看不到就不畫 */
   bounds?: { c: V3; r: number };
 }
@@ -89,8 +95,11 @@ function inside(p: Planes, d: Draw) {
 
 const ATTR = { aPos: 0, aNor: 1, aInst: 2, aInstColor: 6, aColor: 7, aUv: 8 } as const;
 
-/** lazy：shader 第一次用到才編（小場景只用得到一兩支，例如骰子的小畫布） */
-export function createRenderer(gl: WebGL2RenderingContext, { lazy = false }: { lazy?: boolean } = {}) {
+/**
+ * lazy：shader 第一次用到才編（小場景只用得到一兩支，例如骰子的小畫布）
+ * haze：toon 加上遠景化進紙色與受擊閃白（setFocus、ToonMat.flash），編進同一組 shader
+ */
+export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze = false }: { lazy?: boolean; haze?: boolean } = {}) {
   const parallel = gl.getExtension("KHR_parallel_shader_compile");
 
   // ---------- shader：先丟出去編，等場景檔的時候 GPU 在背景編 ----------
@@ -119,11 +128,13 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false }: { l
     };
   }
   type Program = ReturnType<typeof compile>;
+  const look = haze ? ["HAZE"] : [];
+  let focus = 0;
   const sources = {
-    toon: () => compile(TOON_VS, TOON_FS, []),
-    toonInst: () => compile(TOON_VS, TOON_FS, ["INSTANCED"]),
-    toonFlat: () => compile(TOON_VS, TOON_FS, ["FLAT"]),
-    toonFlatInst: () => compile(TOON_VS, TOON_FS, ["FLAT", "INSTANCED"]),
+    toon: () => compile(TOON_VS, TOON_FS, look),
+    toonInst: () => compile(TOON_VS, TOON_FS, [...look, "INSTANCED"]),
+    toonFlat: () => compile(TOON_VS, TOON_FS, [...look, "FLAT"]),
+    toonFlatInst: () => compile(TOON_VS, TOON_FS, [...look, "FLAT", "INSTANCED"]),
     basic: () => compile(BASIC_VS, BASIC_FS, []),
     basicInst: () => compile(BASIC_VS, BASIC_FS, ["INSTANCED"]),
     basicMap: () => compile(BASIC_VS_UV, BASIC_FS, ["MAP"]),
@@ -356,6 +367,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false }: { l
     setGeo(p, d.geo);
     const type = d.geo.big ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
     if (d.instances) gl.drawElementsInstanced(gl.TRIANGLES, d.geo.i, type, 0, d.instances.count);
+    else if (d.range) gl.drawElements(gl.TRIANGLES, d.range.count, type, d.range.start * (d.geo.big ? 4 : 2));
     else gl.drawElements(gl.TRIANGLES, d.geo.i, type, 0);
     drawCalls.last++;
   }
@@ -407,6 +419,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false }: { l
       gl.uniform2f(p.u("uShadowMapSize"), shadowSize, shadowSize);
       gl.uniform1f(p.u("uShadowBias"), light.bias);
       gl.uniform1f(p.u("uShadowRadius"), light.radius);
+      if (haze) gl.uniform1f(p.u("uFocus"), focus);
       if (inst) gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1); // 沒有顏色的重複擺放：白
       gl.vertexAttrib3f(ATTR.aColor, 1, 1, 1); // 沒有頂點色的形狀：白
       for (const d of seen) {
@@ -426,6 +439,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false }: { l
         gl.uniform1f(p.u("uDepth"), m.depth);
         gl.uniform4f(p.u("uChecker"), ...(m.checker ?? ([0, 0, 0, 0] as const)));
         gl.uniform1f(p.u("uReceive"), d.receive ? 1 : 0);
+        if (haze) gl.uniform1f(p.u("uFlash"), m.flash ?? 0);
         submit(d, p);
       }
     }
@@ -493,7 +507,10 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false }: { l
       for (const d of clear) {
         if ("blend" in d.mat && d.mat.blend === "add") gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ONE, gl.ONE);
         else gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        const through = d.mat.k === "basic" && d.mat.noDepth;
+        if (through) gl.disable(gl.DEPTH_TEST);
         other(d);
+        if (through) gl.enable(gl.DEPTH_TEST);
       }
       gl.depthMask(true);
       gl.disable(gl.BLEND);
@@ -512,6 +529,8 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false }: { l
     setBody(buffer: ArrayBuffer, at: number) { body = buffer; bodyAt = at; },
     setLight,
     setLook(next: { sideRight: V3; shadowColor: V3 }) { sideRight = next.sideRight; shadowColor = next.shadowColor; },
+    /** 鏡頭對焦在多遠：比它遠的慢慢化進紙色（要開 haze） */
+    setFocus(distance: number) { focus = distance; },
     /** Lambert 用的光（three.js 的 HemisphereLight＋DirectionalLight 的強度，顏色是線性的） */
     setLights(next: { sky: V3; ground: V3; hemi: number; sun: number }) { hemi = { sky: next.sky, ground: next.ground, intensity: next.hemi }; sunIntensity = next.sun; },
     /** Lambert 加上有顏色的太陽、補光與霧；每格都可以換。null（預設）是沒有 */

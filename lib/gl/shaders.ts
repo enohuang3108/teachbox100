@@ -89,6 +89,10 @@ precision highp float;
 precision highp sampler2DShadow;
 uniform vec3 uTop, uLeft, uRight, uSideRight, uShadow; uniform float uBrick, uAO, uAOBase, uCrack, uShade, uTint;
 uniform vec3 uPane, uHole; uniform float uDepth;
+#ifdef HAZE
+/** 遠景化進紙色：鏡頭對焦在多遠的地方；受擊閃白（0–1） */
+uniform vec3 uCameraPos; uniform float uFocus, uFlash;
+#endif
 /** 草地的格網（three.js 版的 CHECKER_TOP）：顏色＋格子大小，大小 0 是沒有 */
 uniform vec4 uChecker;
 in vec3 vNw; in vec3 vW; in vec3 vTint; in vec3 vP; in vec3 vRay; in vec4 vShadowCoord;
@@ -154,6 +158,10 @@ void main(){
   if (uAO > 0.5) col *= mix(0.78, 1.0, smoothstep(uAOBase, uAOBase + 1.0, vW.y));
   if (uShade > 0.5) { float sh = getShadowMask(shadowCoord); col = mix(col * uShadow, col, sh); }
   fragColor = vec4(sRGB(uTint > 0.5 ? col * vTint : col * vTint.r), 1.0);
+  #ifdef HAZE
+    float haze = smoothstep(1.0, 24.0, distance(uCameraPos, vW) - uFocus) * (1.0 - smoothstep(12.0, 48.0, uFocus));
+    fragColor.rgb = mix(mix(fragColor.rgb, vec3(1.0, 0.93, 0.78), haze * 0.45), vec3(1.0), uFlash);
+  #endif
 }`;
 
 export const BASIC_VS = /* glsl */ `#version 300 es
