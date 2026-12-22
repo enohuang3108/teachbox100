@@ -2,6 +2,8 @@
 // 新單元：json 加一列、這裡的 UNITS 與 WORKERS 各加一個；lib/gl/lite-units.test.ts 會檢查兩邊與檔案都齊。
 import { cannon } from "@/components/cannon-lite/unit";
 import { WORKER_URL as CANNON_WORKER } from "@/components/cannon-lite/generated/boot";
+import { coinIntro } from "@/components/coin-intro-lite/unit";
+import { WORKER_URL as COIN_INTRO_WORKER } from "@/components/coin-intro-lite/generated/boot";
 import { draw } from "@/components/draw-lite/unit";
 import { WORKER_URL as DRAW_WORKER } from "@/components/draw-lite/generated/boot";
 import { home } from "@/components/home-lite/unit";
@@ -22,9 +24,9 @@ import paths from "./lite-units.json";
 import { pathsOf, type LiteName, type LiteUnit } from "./lite-unit";
 import { warmOnIntent } from "./shell";
 
-export const UNITS: Record<LiteName, LiteUnit> = { cannon, draw, home, monopoly, morris, quest, "rail-rush": railRush, territory, "ultimate-password": password };
+export const UNITS: Record<LiteName, LiteUnit> = { cannon, "coin-intro": coinIntro, draw, home, monopoly, morris, quest, "rail-rush": railRush, territory, "ultimate-password": password };
 const WORKERS: Record<LiteName, string> = {
-  cannon: CANNON_WORKER, draw: DRAW_WORKER, home: HOME_WORKER, monopoly: MONOPOLY_WORKER, morris: MORRIS_WORKER, quest: QUEST_WORKER, "rail-rush": RAIL_RUSH_WORKER, territory: TERRITORY_WORKER, "ultimate-password": PASSWORD_WORKER,
+  cannon: CANNON_WORKER, "coin-intro": COIN_INTRO_WORKER, draw: DRAW_WORKER, home: HOME_WORKER, monopoly: MONOPOLY_WORKER, morris: MORRIS_WORKER, quest: QUEST_WORKER, "rail-rush": RAIL_RUSH_WORKER, territory: TERRITORY_WORKER, "ultimate-password": PASSWORD_WORKER,
 };
 /** 預熱時自己做的畫布的 class：首頁的畫布由 home.css 排版 */
 const WARM_CLASS: Partial<Record<LiteName, string>> = { home: "", draw: "block size-full" };

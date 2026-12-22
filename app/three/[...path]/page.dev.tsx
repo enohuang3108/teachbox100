@@ -19,6 +19,10 @@ const PAGES: Record<string, ComponentType> = {
     const [{ CannonPage }, { default: Scene }] = await Promise.all([import("@/components/cannon/CannonPage"), import("@/components/cannon/CannonScene")]);
     return () => <CannonPage Scene={Scene} />;
   }),
+  "coin-intro": page(async () => {
+    const [{ IntroPage }, { default: Scene }] = await Promise.all([import("@/components/coin-intro/IntroPage"), import("@/components/coin-intro/IntroWorld")]);
+    return () => <IntroPage Scene={Scene} />;
+  }),
   monopoly: page(async () => {
     const [{ MonopolyPage }, { default: Game }] = await Promise.all([import("@/components/monopoly/MonopolyPage"), import("@/components/monopoly/ThreeGame")]);
     return () => <MonopolyPage Game={Game} preload={() => void import("@/components/monopoly/DiceScene").then((m) => m.loadAssets())} />;

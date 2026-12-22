@@ -5,17 +5,30 @@ import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { Tip } from "@/components/templates/GamePageTemplate";
 import { GAME_STAGE_ID } from "@/components/templates/PageTemplate";
-import { useInsets } from "@/lib/hooks/useInsets";
+import { useInsets, type Insets } from "@/lib/hooks/useInsets";
 import { PLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type SyntheticEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type SyntheticEvent } from "react";
 import { MONEY, type MoneyValue } from "@/lib/coin/introduction";
 import { MoneyCard } from "./MoneyCard";
 
-// three.js 只在瀏覽器跑，也不進頁面的主程式
-const IntroWorld = dynamic(() => import("./IntroWorld"), { ssr: false });
+export interface IntroView {
+  /** 正在看的面額；null 是全景 */
+  value: number | null;
+  /** 翻到背面 */
+  back: boolean;
+  /** 指到或按 Tab 停在哪一枚，它會浮起來一點 */
+  hover: number | null;
+}
+/** 3D 展場：正式頁是自己的引擎（components/coin-intro-lite/），開發時的 /three/coin-intro 是 three.js 版（IntroWorld.tsx） */
+export interface IntroSceneProps {
+  view: IntroView;
+  insets: Insets;
+  spots: { key: string; label: string; onPress: () => void; className?: string }[];
+  /** 畫不出 3D，或顯示卡中途收走 */
+  onFail: () => void;
+}
 
 const VALUES = MONEY.map((money) => money.value);
 const nameOf = (value: MoneyValue) => `${value} 元`;
@@ -23,7 +36,7 @@ const nameOf = (value: MoneyValue) => `${value} 元`;
 const valueAt = ({ target }: SyntheticEvent) => VALUES.find((value) => nameOf(value) === (target as Element).closest("button")?.getAttribute("aria-label")) ?? null;
 
 /** 認識新臺幣的舞台：美術館的一面牆鋪滿螢幕，點一枚鏡頭就飛過去，旁邊開說明卡 */
-export function MoneyGallery({ guide }: { guide?: string }) {
+export function MoneyGallery({ guide, Scene }: { guide?: string; Scene: ComponentType<IntroSceneProps> }) {
   const stage = useRef<HTMLDivElement>(null);
   const [zone, insets] = useInsets();
   const [flat, setFlat] = useState(false);
@@ -32,7 +45,7 @@ export function MoneyGallery({ guide }: { guide?: string }) {
   const [open, setOpen] = useState(false);
   const [back, setBack] = useState(false);
   const [hover, setHover] = useState<MoneyValue | null>(null);
-  const view = useMemo(() => ({ value: open ? value : null, back, hover }), [open, value, back, hover]);
+  const view = useMemo<IntroView>(() => ({ value: open ? value : null, back, hover }), [open, value, back, hover]);
 
   const show = (next: MoneyValue) => {
     setValue(next);
@@ -81,8 +94,7 @@ export function MoneyGallery({ guide }: { guide?: string }) {
           onFocus={(event) => setHover(valueAt(event))}
           onBlur={() => setHover(null)}
         >
-          <IntroWorld
-            shot={open ? String(value) : "all"}
+          <Scene
             insets={insets}
             view={view}
             onFail={() => setFlat(true)}

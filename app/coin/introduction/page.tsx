@@ -1,16 +1,8 @@
 "use client";
 
-import { pages } from "@/app/pages.config";
-import { MoneyGallery } from "@/components/coin-intro/MoneyGallery";
-import { PageTemplate } from "@/components/templates/PageTemplate";
+import { IntroPage } from "@/components/coin-intro/IntroPage";
+import IntroLite from "@/components/coin-intro-lite/IntroLite";
 
-const page = { ...pages["coin-introduction"], key: "coin-introduction" as const };
-
-/** 沒有題目也沒有設定：一進來就是展場，不用按開始 */
 export default function CoinIntroductionPage() {
-  return (
-    <PageTemplate page={page} setup={{ open: false, started: true, panel: null, onClose: () => {} }}>
-      <MoneyGallery guide={page.guide} />
-    </PageTemplate>
-  );
+  return <IntroPage Scene={IntroLite} />;
 }

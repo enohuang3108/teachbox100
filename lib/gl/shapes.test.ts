@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { boxShape, cylinderShape, dodecahedronShape, extrudeShape, flatGeo, icosahedronShape, tetrahedronShape } from "./shapes";
+import { boxShape, cylinderShape, dodecahedronShape, extrudeShape, flatGeo, icosahedronShape, latheShape, sphereShape, tetrahedronShape, torusShape } from "./shapes";
 
 const V = (p: ArrayLike<number>, i: number) => new THREE.Vector3(p[i], p[i + 1], p[i + 2]);
 /** 三角形照平面分組：法線、離原點多遠、總面積。同一個平面切成哪幾個三角形不影響平面著色的畫面 */
@@ -36,6 +36,15 @@ describe("執行時做的形狀跟 three.js 一樣（頂點、每個面的方向
     same(tetrahedronShape(), new THREE.TetrahedronGeometry(1));
     same(icosahedronShape(), new THREE.IcosahedronGeometry(1, 0));
     same(dodecahedronShape(), new THREE.DodecahedronGeometry(1, 0));
+  });
+  it("球、只有上半的球殼", () => {
+    same(sphereShape(0.4, 12, 9), new THREE.SphereGeometry(0.4, 12, 9));
+    same(sphereShape(0.54, 24, 10, 0.46), new THREE.SphereGeometry(0.54, 24, 10, 0, Math.PI * 2, 0, Math.PI * 0.46));
+  });
+  it("轉一圈的外輪廓、圓環", () => {
+    const outline = [[0, 0.66], [0.4, 0.68], [0.74, 1.1], [0, 1.2]] as [number, number][];
+    same(latheShape(outline, 28), new THREE.LatheGeometry(outline.map((p) => new THREE.Vector2(...p)), 28));
+    same(torusShape(0.33, 0.15, 8, 18), new THREE.TorusGeometry(0.33, 0.15, 8, 18));
   });
   it("往上長、帶倒角的多邊形（含凹進去的角）", () => {
     let seed = 11;

@@ -124,7 +124,7 @@ test.describe("靜態頁視覺回歸", () => {
 
     if (!unit.setup) {
       test(`${key} 頁面`, async ({ page }) => {
-        await withoutWebGL(page);
+        await withoutScene(page);
         await page.goto(pages[key].path);
         await expect(page.locator("#game-stage")).toBeVisible();
         await settle(page);

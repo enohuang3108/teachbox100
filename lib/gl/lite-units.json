@@ -1,5 +1,6 @@
 {
   "cannon": { "path": "/quiz/cannon", "three": "/three/cannon", "setup": true },
+  "coin-intro": { "path": "/coin/introduction", "three": "/three/coin-intro", "scene": false },
   "draw": { "path": "/draw", "also": ["/draw/wheel", "/draw/gacha", "/draw/ladder", "/draw/ichiban", "/draw/dice"], "three": "/three/draw", "setup": true, "export": { "global": "__draw" } },
   "home": { "path": "/home-lite", "three": "/" },
   "rail-rush": { "path": "/rail-rush", "three": "/three/rail-rush", "setup": true, "scene": false },

@@ -1,5 +1,5 @@
 // 執行時才做的平面著色形狀：頂點跟 three.js 的 BoxGeometry、CylinderGeometry（含圓錐）、IcosahedronGeometry、DodecahedronGeometry、
-// ExtrudeGeometry（一圈倒角）一樣，用在每局不同、不能先匯出的場景（鋪軌大作戰的樹石）。shapes.test.ts 對照 three.js。
+// SphereGeometry、LatheGeometry、TorusGeometry、ExtrudeGeometry（一圈倒角）一樣，用在每局不同、不能先匯出的場景（鋪軌大作戰的樹石）。shapes.test.ts 對照 three.js。
 // 回傳一個三角形三個頂點、不共用的座標；flatGeo 換成引擎吃的格式，法線由 shader 自己算。
 import type { V3 } from "./math";
 import type { Geo } from "./renderer";
@@ -29,6 +29,29 @@ export function cylinderShape(top: number, bottom: number, h: number, seg: numbe
   }
   return flat(out);
 }
+
+/** 一格一格的面：at(i, j) 是第 i 欄、第 j 列的點，照 three.js 的順序切成兩個三角形 */
+function grid(cols: number, rows: number, at: (i: number, j: number) => P, skip: (j: number) => [boolean, boolean] = () => [false, false]) {
+  const out: P[] = [];
+  for (let j = 0; j < rows; j++) {
+    const [first, second] = skip(j);
+    for (let i = 0; i < cols; i++) {
+      const a = at(i + 1, j), b = at(i, j), c = at(i, j + 1), d = at(i + 1, j + 1);
+      if (!first) out.push(a, b, d);
+      if (!second) out.push(b, c, d);
+    }
+  }
+  return flat(out);
+}
+/** SphereGeometry(r, w, h)；cap 是只留上面多少（0–1，1 是整顆），留下的還是切 h 列 */
+export const sphereShape = (r: number, w: number, h: number, cap = 1) =>
+  grid(w, h, (i, j) => { const u = (i / w) * Math.PI * 2, v = (j / h) * Math.PI * cap; return [-r * Math.cos(u) * Math.sin(v), r * Math.cos(v), r * Math.sin(u) * Math.sin(v)]; }, (j) => [j === 0, j === h - 1 && cap === 1]);
+/** LatheGeometry：外輪廓 [半徑, 高]（由下往上）繞 y 軸轉一圈 */
+export const latheShape = (points: readonly (readonly [number, number])[], seg: number) =>
+  grid(seg, points.length - 1, (i, j) => { const a = (i / seg) * Math.PI * 2, [r, y] = points[points.length - 1 - j]; return [r * Math.sin(a), y, r * Math.cos(a)]; });
+/** TorusGeometry(R, r, radial, tubular)：平躺在 xy 平面 */
+export const torusShape = (R: number, r: number, radial: number, tubular: number) =>
+  grid(tubular, radial, (i, j) => { const u = (i / tubular) * Math.PI * 2, v = (-j / radial) * Math.PI * 2, d = R + r * Math.cos(v); return [d * Math.cos(u), d * Math.sin(u), r * Math.sin(v)]; });
 
 const T = (1 + Math.sqrt(5)) / 2, R = 1 / T;
 const polyhedron = (vertices: number[][], indices: number[]) => flat(indices.map((i) => { const v = vertices[i], l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l] as const; }));

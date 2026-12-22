@@ -52,7 +52,8 @@ specs_for() {
     app/multiplication/*|components/multiplication/*|lib/math/*) echo multiplication-finish ;;
     components/practice/*) echo clock-drag coin-buy-cart coin-equivalent-settings coin-introduction game-template multiplication-finish noise-stream ;;
     app/clock/*|components/clock/*|lib/clock/*) echo clock-drag game-template ;;
-    app/coin/*|components/coin/*|components/coin-intro/*|components/shop/*|lib/coin/*) echo coin-buy-cart coin-equivalent-settings coin-introduction game-template ;;
+    components/coin-intro/*|components/coin-intro-lite/*) echo coin-introduction lite-units ;;
+    app/coin/*|components/coin/*|components/shop/*|lib/coin/*) echo coin-buy-cart coin-equivalent-settings coin-introduction game-template lite-units ;;
     app/noise/*|components/noise/*|lib/noise/*) echo noise-stream instant-tools ;;
     app/timer/*|components/timer/*|lib/timer/*) echo instant-tools ;;
     app/scoreboard/*|components/scoreboard/*|lib/scoreboard/*) echo scoreboard-buzz scoreboard-retry-wait scoreboard-relay-failure instant-tools ;;

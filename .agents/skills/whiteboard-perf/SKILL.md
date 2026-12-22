@@ -14,7 +14,7 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
 - 頁面不蓋轉場等 3D（筆刷 2026-12-22 整套拿掉）：走全站 0.2 秒淡入淡出。
 - 樹、石頭、藤蔓等環境可以用 seed 在 worker 裡長，不必存進場景檔；同一個 seed 要跟 three.js 版長得一樣（`lib/gl/cannon-ivy.test.ts` 那種對照測試）。
 - 設定卡不寫進 HTML。
-- 教學單元（時鐘、金錢、九九乘法、噪音計）的 3D 是 2026-12-22 新做的 three.js 版，共用 `components/practice/engine.js`，商品也改成程式做的模型、不再載 glb。還沒搬到自己的引擎。
+- 教學單元（時鐘、金錢、九九乘法、噪音計）的 3D 是 2026-12-22 新做的 three.js 版，共用 `components/practice/engine.js`，商品也改成程式做的模型、不再載 glb。認識新臺幣已搬到自己的引擎（`components/coin-intro-lite/`），其他八頁還沒。
 
 數字與每輪做了什麼記在 `docs/seo/history.md` 的「學校電子白板條件」，新的量測結果也加在那裡。
 
@@ -61,7 +61,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 頁面：`lib/gl/lite-unit.ts` 的 `defineLiteUnit`、`LiteCanvas.tsx`（畫布與啟動程式）、`use-lite-engine.ts`（接上 worker、resize、離開收掉）。
 - 城堡戰與首頁早於這套，只共用頁面側與 `viewport.ts`；它們的鏡頭與場景格式不同，不要硬併。
 
-`components/morris-lite/` 是最小的完整範例。好幾頁共用一個 worker、一張畫布的照 `components/draw-lite/`（每台機器一個檔、`lite-units.json` 的 `also`）；每局重蓋形狀、玻璃、變形、拿在鏡頭前的東西也看它。形狀全部用程式做、沒有匯出場景檔的單元照 `components/rail-rush-lite/`（`lib/gl/shapes.ts`，`lite-units.json` 標 `"scene": false`）；幾百個按鈕跟著 3D 位置走的照 `components/ultimate-password-lite/`；3D 上要寫字、貼圖片的照 `components/monopoly-lite/`（`lib/gl/canvas-text.ts` 在 worker 載字型與圖片、`renderer.setTexture`）；有角色、特效、長運鏡的照 `components/quest-lite/`（`lib/gl/curve.ts` 對照過 three.js 的 CatmullRomCurve3）。
+`components/morris-lite/` 是最小的完整範例。好幾頁共用一個 worker、一張畫布的照 `components/draw-lite/`（每台機器一個檔、`lite-units.json` 的 `also`）；每局重蓋形狀、玻璃、變形、拿在鏡頭前的東西也看它。形狀全部用程式做、沒有匯出場景檔的單元照 `components/rail-rush-lite/`（`lib/gl/shapes.ts`，`lite-units.json` 標 `"scene": false`）；兩版的位置、顏色、shader 要一樣又不想匯出時，照 `components/coin-intro/{layout,look,plate}.ts`：抽成不引入 three.js 的檔案給兩版一起用；幾百個按鈕跟著 3D 位置走的照 `components/ultimate-password-lite/`；3D 上要寫字、貼圖片的照 `components/monopoly-lite/`（`lib/gl/canvas-text.ts` 在 worker 載字型與圖片、`renderer.setTexture`）；有角色、特效、長運鏡的照 `components/quest-lite/`（`lib/gl/curve.ts` 對照過 three.js 的 CatmullRomCurve3）。
 
 1. three.js 引擎在開發模式掛 `window.__<unit>.exportable`（格式寫在 `scene-export.mjs` 開頭）：`dyn` 列出會動的物件與 role，`skip` 列出執行時才有的（示範棋、特效；用 getter，匯出當下才取），`mats` 列出之後會換上的材質，`extra` 放 worker 要的常數。→ 只露資料，不改行為。
 2. 在 `lib/gl/lite-units.json` 加一列（`path` 自己引擎的網址、`three` 原網址、`export.global`），先放好 `generated/{scene,boot,worker-src}.ts` 的空殼（少一個整站都編不過），dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
@@ -74,7 +74,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 9. 換掉正式路由（`/quiz/morris` 是範例）。條件：用 `compare.mjs` 重拍一次一致、e2e 全綠、速度有量。
    - 頁面主體的 3D 一律從 props 傳進來（`Scene`、`canvas`），主體與舞台不能 import three.js 版；three.js 版登記到 `app/three/[...path]/page.dev.tsx`（`*.dev.tsx` 只在開發時存在），匯出與比對都從 `/three/<unit>` 跑。
    - `lite-units.json`：`path` 改正式網址、`three` 改 `/three/<unit>`；正式 `page.tsx` 傳自己引擎的元件，刪 `-lite` 路由。grep 剩下的 `-lite"` 網址（提早載入的 `location.pathname ===` 判斷寫錯不會紅，只會變慢）。
-   - 每個單元的啟動程式都內嵌整份 json：九包全部重跑 `build-worker.mjs`。
+   - 每個單元的啟動程式都內嵌整份 json：`lite-units.json` 裡每個單元都要重跑 `build-worker.mjs`。
    - `lite-units.json` 的 `also`（好幾頁共用一個引擎）與 `unit.ts` 裡的網址常數（`DRAW_BASE`）一起改。
    - `-lite` 路由資料夾裡的 `unit.test.ts` 先搬到正式路由再刪：vitest 少跑幾個檔不會紅，刪完比對測試數量。
    - 正式 `page.tsx` 要匯出 `metadata` 時不能傳元件當 props：包一層 client 元件（`components/draw-lite/LiteHub.tsx`）。
@@ -108,6 +108,8 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - worker 每格傳回幾百個 DOM 位置：主執行緒合併成一格擺一次，大小與字級寫在外框的 CSS 變數，每個按鈕只改 `transform`（324 個洞從 10 fps 到 52 fps）。
 - 沒寫 `colorspace_fragment` 的 `ShaderMaterial` 不轉 sRGB，搬成 `CustomMat` 也不要轉；數量會變的形狀先留固定數量（索引不會更新）；匯出器不匯出 blending，在 worker 設。
 - Lambert 不會自己設 `aColor`：整個場景沒有 toon 材質時要先設成白。有顏色的太陽、補光與霧用 `renderer.setScenic`。
+- `CustomMat` 的 uniform 陣列要一格一格給（`"uLight[0]"`、`"uLight[1]"`…）：整個陣列傳進去，長度 2–4 當成向量、其他當成矩陣。
+- 直橫轉向在 worker 裡重擺就好，不要重掛畫布：畫布交出去之後不能再交一次。
 - vitest 只收 `lib/`、`app/` 的測試，放在 `components/` 會靜靜地不跑。
 - 同一個平面上的幾片半透明（朝鏡頭的光暈、特效）：three.js 照投影深度排、`lib/gl` 照距離排，前後會對調；用 `order` 照建立順序寫死。
 - 畫布掛在遊戲元件外面時，沒有 3D 的狀態（例如結算畫面重新整理）要自己藏畫布，回來時重新開始。

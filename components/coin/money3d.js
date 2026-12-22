@@ -3,19 +3,11 @@
 import * as THREE from "three";
 import { CANVAS_FAMILY } from "@/lib/canvas-font";
 import { BRAND } from "@/lib/design-tokens";
+import { COIN_THICK, FACE_INSET, FACE_LIFT, MONEY, NOTE_CURL, NOTE_PARTS, NOTE_THICK } from "./money-size";
 
-/**
- * 面額 → 高、寬、邊的顏色。單位跟 DOM 版的 Money 一樣是「字級」：硬幣之間照真的大小比例，
- * 鈔票照自己真的長寬比，但高度縮到跟 50 元差不多——照同一把尺，1 元看得清楚時百元鈔會有半個螢幕寬。
- * @type {Record<number, { h: number, w: number, edge: string }>}
- */
-export const MONEY = {
-  1: { h: 2.6, w: 2.6, edge: "#b57a5c" }, 5: { h: 2.85, w: 2.85, edge: "#9a9a96" }, 10: { h: 3.2, w: 3.2, edge: "#a9adb1" }, 50: { h: 3.45, w: 3.45, edge: "#b79a4c" },
-  100: { h: 3.1, w: 6.4, edge: "#e3b7b4" }, 200: { h: 3.1, w: 6.64, edge: "#bcd0bd" }, 500: { h: 3.1, w: 6.94, edge: "#d9b9b0" }, 1000: { h: 3.1, w: 7.13, edge: "#b4c3d8" }, 2000: { h: 3.1, w: 7.38, edge: "#cdb5da" },
-};
+export { COIN_THICK, MONEY, NOTE_THICK };
+
 const isNote = (value) => value >= 100;
-/** 硬幣與鈔票的厚度（字級） */
-export const COIN_THICK = 0.275, NOTE_THICK = 0.06;
 
 /**
  * 把錢排進 w × h 的平面：從 max 開始往下縮到放得進，再把每一行排得差不多長，不會剩一枚落單。
@@ -93,14 +85,14 @@ export function moneyMint({ P, picture, redraw }, { both = false } = {}) {
     return mat;
   };
   /** 紙的兩端微微翹起 */
-  const curl = (geo, w) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + 0.2 * (Math.abs(p.getX(i)) / (w / 2)) ** 3); geo.computeVertexNormals(); return geo; };
+  const curl = (geo, w) => { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + NOTE_CURL * (Math.abs(p.getX(i)) / (w / 2)) ** 3); geo.computeVertexNormals(); return geo; };
   const strike = (value) => {
     const { w, h, edge } = MONEY[value], g = new THREE.Group(), note = isNote(value), t = note ? NOTE_THICK : COIN_THICK;
-    const body = note ? curl(new THREE.BoxGeometry(w, h, t, 12, 1, 1).translate(0, 0, t / 2), w) : new THREE.CylinderGeometry(h / 2, h / 2, t, 48).rotateX(Math.PI / 2).translate(0, 0, t / 2);
+    const body = note ? curl(new THREE.BoxGeometry(w, h, t, NOTE_PARTS, 1, 1).translate(0, 0, t / 2), w) : new THREE.CylinderGeometry(h / 2, h / 2, t, 48).rotateX(Math.PI / 2).translate(0, 0, t / 2);
     const side = P.mesh(body, P.m(edge), g); side.receiveShadow = false;
-    const face = note ? curl(new THREE.PlaneGeometry(w, h, 12, 1), w) : new THREE.CircleGeometry(h / 2 - 0.03, 48);
+    const face = note ? curl(new THREE.PlaneGeometry(w, h, NOTE_PARTS, 1), w) : new THREE.CircleGeometry(h / 2 - FACE_INSET, 48);
     trash.push(body, face);
-    for (const [name, z, turn] of [[`${value}_back`, t + 0.012, 0], ...(both ? [[`${value}`, -0.012, Math.PI]] : [])]) {
+    for (const [name, z, turn] of [[`${value}_back`, t + FACE_LIFT, 0], ...(both ? [[`${value}`, -FACE_LIFT, Math.PI]] : [])]) {
       const o = new THREE.Mesh(turn && note ? face.clone().scale(1, 1, -1) : face, photo(name, value));
       if (turn && note) trash.push(o.geometry);
       o.position.z = z; o.rotation.y = turn; o.receiveShadow = true; g.add(o);
