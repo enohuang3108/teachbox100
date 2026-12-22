@@ -72,6 +72,8 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
+    // CSS 寫進 HTML：另外抓的話會跟 3D 場景、字型搶頻寬，第一次上畫面晚約 0.1 秒。代價是直接開網址每頁多約 35 KB。只在 production 生效
+    inlineCss: true,
     // 帶 "use client" 的 barrel 沒辦法 tree-shake，這個設定會改寫成逐檔匯入
     optimizePackageImports: ["@animateicons/react"],
     webpackBuildWorker: true,
