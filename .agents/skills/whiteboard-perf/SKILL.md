@@ -9,7 +9,7 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
 
 ## 目標與已定案的取捨
 
-- 單元頁 3D 第一次出現 < 0.5 秒，首頁 < 0.3 秒（白板條件、直接開網址）。
+- 單元頁 3D 第一次出現 < 0.5 秒，教學單元 < 0.4 秒，首頁 < 0.3 秒（白板條件、直接開網址）。
 - 3D 要真的畫，不做 3D 預渲染圖。靜態圖只在拿不到 OffscreenCanvas／WebGL2 或顯示卡被收走時才用，一般瀏覽器**不下載**（CSS 背景圖掛在 `html[data-*-still]` 底下）。
 - 頁面不蓋轉場等 3D（筆刷 2026-12-22 整套拿掉）：走全站 0.2 秒淡入淡出。
 - 樹、石頭、藤蔓等環境可以用 seed 在 worker 裡長，不必存進場景檔；同一個 seed 要跟 three.js 版長得一樣（`lib/gl/cannon-ivy.test.ts` 那種對照測試）。
@@ -145,4 +145,5 @@ node scripts/launcher/export-practice.mjs <單元> && node scripts/launcher/buil
 - 新的狀態會長出新形狀，就加進 `scripts/launcher/practice/units.js` 的 `tour`；漏了 worker 會在 console 報「場景檔少了 N 種形狀」。
 - 3D 裡的字用 `paintText` 畫，字要在 `components/practice-lite/canvas-font.ts` 的 `SCENE_TEXT`；加字後跑 `uv run scripts/practice-font.py`，再重包八個單元。
 - 頁面一打開的狀態寫在各單元的 `opening.ts`，頁面的預設值也從那裡拿。引擎在 React 接上之前先照它擺，兩邊不一樣畫面會跳一下（`app/practice-openings.test.ts`）。
+- 場景檔照「開場在畫面上佔的面積 ÷ 三角形數」排，主角先到。裝飾別做太密：野餐籃的編條曾經佔檔案四成，把後面的東西都擋住。
 - 每一格都在變的東西（麥克風音量、拖曳中的商品）不走 state，用 `handle.call("方法", …)`。

@@ -100,7 +100,7 @@ export async function exportPractice(name) {
     });
   }
 
-  // ---------- 開場看起來越大的越早送 ----------
+  // ---------- 開場看起來越大、檔案越小的越早送 ----------
   const vp = arr(first.cam.projectionMatrix.clone().multiply(first.cam.matrixWorldInverse)), clampN = (v) => Math.max(-1.05, Math.min(1.05, v));
   const area = (g, m) => {
     const p = g.attributes.position, I = g.index, n = I ? I.count : p.count, P = new Float64Array(p.count * 3);
@@ -124,7 +124,9 @@ export async function exportPractice(name) {
   // ---------- 打包 ----------
   const packer = createPacker({ flat: true, compress: true }), items = [];
   let tris = 0;
-  for (const s of [...shapes.values()].sort((a, b) => b.score - a.score)) {
+  // 三角形數當檔案大小看；加一點底，不然只有幾個三角形的碎片會全部搶到前面
+  const worth = (s) => s.score / ((s.g.index ?? s.g.attributes.position).count / 3 + 300);
+  for (const s of [...shapes.values()].sort((a, b) => worth(b) - worth(a))) {
     const { position, normal, color, uv } = s.g.attributes, idx = s.g.index;
     const geo = packer.encodeGeo({ pos: position.array, nor: normal.array, idx: idx ? Array.from(idx.array) : null, col: color?.itemSize === 3 ? color.array : null, uv: s.uv ? uv.array : null, smooth: s.smooth });
     for (const k of ["min", "max"]) geo[k] = geo[k].map((v) => Math.round(v * 1e6) / 1e6);

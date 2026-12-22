@@ -1,4 +1,4 @@
 // scripts/launcher/export-practice.mjs 產生，不要手改
-export const SCENE = "/launcher/coin-equivalent.bin?v=719bed41";
+export const SCENE = "/launcher/coin-equivalent.bin?v=62be33ad";
 /** 解開後的大小：worker 先開好這麼大的空間，邊收邊填 */
-export const SCENE_SIZE = 400493;
+export const SCENE_SIZE = 400437;

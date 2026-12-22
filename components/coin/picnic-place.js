@@ -1,6 +1,7 @@
 // 計算金錢：草地上攤開的野餐布，撲滿裡的錢全部倒出來、整整齊齊排在布上數。
 // 布的正中間只有錢，籃子、撲滿、陽傘都在布的外面。
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { CLOTH } from "@/lib/coin/boards";
 import { made } from "@/lib/gl/made";
 import { createFlights } from "./flights";
@@ -77,11 +78,12 @@ function piggy(K) {
 /** 藤編野餐籃：一排一排交錯的編條、兩片掀蓋、提把；裡面有麵包、蘋果和格子布 */
 function hamper(K, at, turn) {
   const g = new THREE.Group(); g.position.set(...at); g.rotation.y = turn;
-  const { mesh, m, rbox, cyl, box } = K, W = 4.6, D = 3, H = 2.3, rows = 6;
+  const { mesh, m, cyl, box } = K, W = 4.6, D = 3, H = 2.3, rows = 6;
   mesh(K.slab(W - 0.3, D - 0.3, H, 0.7), m(WOOD), g);
   for (let r = 0; r < rows; r++) {
     const y = 0.2 + (r + 0.5) * ((H - 0.2) / rows), h = (H - 0.2) / rows - 0.03;
-    const strip = (n, len, put) => { for (let i = 0; i < n; i++) { const o = rbox(len / n - 0.06, h, 0.2, 0.07, (i + r) % 2 ? PLANK : WOOD, g, 0, y, 0); put(o, ((i + 0.5) / n - 0.5) * len); } };
+    // 180 條，圓角只切一段（每條少三分之二的三角形，這個大小看不出來）
+    const strip = (n, len, put) => { for (let i = 0; i < n; i++) { const o = mesh(new RoundedBoxGeometry(len / n - 0.06, h, 0.2, 1, 0.07), m((i + r) % 2 ? PLANK : WOOD), g, 0, y, 0); put(o, ((i + 0.5) / n - 0.5) * len); } };
     for (const s of [-1, 1]) { strip(9, W - 0.7, (o, u) => { o.position.x = u; o.position.z = s * (D / 2 - 0.12); }); strip(6, D - 0.7, (o, u) => { o.rotation.y = Math.PI / 2; o.position.z = u; o.position.x = s * (W / 2 - 0.12); }); }
   }
   mesh(K.slab(W + 0.2, D + 0.2, 0.28, 0.75), m("#b98255"), g, 0, H - 0.05, 0); mesh(K.slab(W - 0.6, D - 0.6, 0.1, 0.5), m("#4a3028", { top: "#4a3028" }), g, 0, H + 0.2, 0);
