@@ -64,7 +64,12 @@ export default function PasswordLite({ view, board, insets, buttons, flat, onFai
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
   // 掛上時也會跑：接上 worker 的當下補送現在的盤面與鏡頭
   useEffect(() => state.current?.worker.postMessage({ type: "board", board }), [state, board]);
-  useEffect(() => state.current?.worker.postMessage({ type: "view", view }), [state, view]);
+  // 手機的設定頁不顯示石台：開始時鏡頭直接就位，不從看不到的那個角度飛過來（three.js 版也是）
+  const seen = useRef(false);
+  useEffect(() => {
+    state.current?.worker.postMessage({ type: "view", view, cut: !seen.current });
+    seen.current = (document.getElementById(password.canvasId)?.clientWidth ?? 0) > 1;
+  }, [state, view]);
   // 換成平面按鈕：畫布在舞台外面，自己藏起來
   useLayoutEffect(() => {
     const canvas = document.getElementById(password.canvasId);

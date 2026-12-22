@@ -288,6 +288,8 @@ function animateSolve(now: number, t: number) {
 let pose: Orbit | null = null, tourAz = -24, viewProj: M4 = identity();
 /** 重新整理回到這一局：頁面的盤面與留白到齊前，鏡頭直接跳到位，不要從估的位置滑過去 */
 let snapUntil = 0;
+/** 鏡頭直接就位；留白與畫布大小可能晚一點才到，0.4 秒內都直接跳過去 */
+const snap = () => { pose = null; snapUntil = performance.now() + 400; };
 function goal(t: number, dt: number): Orbit & { cut?: boolean } {
   const still = stage.still, { width, height } = stage.viewport.current!, { fit, ox, oy } = framing(width, height, stage.insets, stage.file!.camera!.fov);
   if (view === "tour") {
@@ -349,7 +351,7 @@ function sendHoles() {
 }
 
 // ---------- 舞台 ----------
-type Message = { type: "view"; view: "tour" | "game" } | { type: "board"; board: StoneBoard };
+type Message = { type: "view"; view: "tour" | "game"; cut: boolean } | { type: "board"; board: StoneBoard };
 /** 頁面的第一份盤面到了沒（之前是啟動程式從存檔讀的） */
 let met = false;
 const stage = runStage<PasswordFile>({
@@ -377,10 +379,10 @@ const stage = runStage<PasswordFile>({
   after() { if (view === "game" && scene) sendHoles(); },
   message(raw) {
     const data = raw as unknown as Message;
-    if (data.type === "view") { view = data.view; sent = null; }
+    if (data.type === "view") { view = data.view; sent = null; if (data.cut) snap(); }
     else if (data.type === "board") {
       stage.whenLoaded(() => {
-        if (!met) { met = true; if (view === "game") { pose = null; snapUntil = performance.now() + 400; } }
+        if (!met) { met = true; snap(); }
         setBoard(data.board);
       }, "board");
     }
