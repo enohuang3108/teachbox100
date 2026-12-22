@@ -117,7 +117,7 @@ export function PasswordStage({
         </div>
       )}
       {flat && view === "game" && (
-        <div role="group" aria-label="石台上的洞" className="absolute inset-0 overflow-auto p-4 pt-24" onKeyDown={keys}>
+        <div data-password-flat role="group" aria-label="石台上的洞" className="absolute inset-0 overflow-auto p-4 pt-24" onKeyDown={keys}>
           <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] gap-2">
             {numbers.filter(open).map((n) => (
               <button

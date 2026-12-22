@@ -300,8 +300,8 @@ function goal(t: number, dt: number): Orbit & { cut?: boolean } {
   }
   const over = (w: number, h: number, x0: number, x1: number, z0: number, z1: number): Orbit => ({ f: [(x0 + x1) / 2, TOP, (z0 + z1) / 2], az: 0, el: STRAIGHT, d: fit(w, h), ox, oy });
   if (solvedAt !== null) {
-    // 重整後直接在破解畫面：沒有剛才的鏡頭，從正上方看整塊石板開始
-    cineFrom ??= over(HALF * 2, HALF * 2, 0, 0, 0, 0);
+    // 重整後直接在破解畫面：沒有剛才的鏡頭，從正上方看整塊石板開始（留白到齊前重算）
+    if (!cineFrom || performance.now() < snapUntil) cineFrom = over(HALF * 2, HALF * 2, 0, 0, 0, 0);
     const [x, z] = holeAt(board.solved!);
     return { ...cine(performance.now() - solvedAt, { from: cineFrom, x, z, pitch: holes.pitch, fit }), ox, oy, cut: true };
   }

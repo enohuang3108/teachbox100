@@ -22,17 +22,29 @@ export default function PasswordLite({ view, board, insets, buttons, flat, onFai
   const latest = useRef(board);
   latest.current = board;
 
+  const frame = useRef(0);
+
   const put = () => {
+    cancelAnimationFrame(frame.current);
+    frame.current = 0;
     const { low, high, rangeLow, rangeHigh } = latest.current, p = placed.current;
     const ready = p && p.low === low && p.count === high - low + 1 ? p : null, font = ready && numberFont(ready.size, rangeLow, rangeHigh);
+    // 324 個洞逐個寫大小與字級，一次要十幾 ms：大小寫在外框的變數，每個按鈕平常只改位置
+    const group = buttons.current?.find(Boolean)?.parentElement;
+    if (ready && font) {
+      group?.style.setProperty("--hole", `${ready.size}px`);
+      group?.style.setProperty("--hole-font", font(rangeLow));
+    }
     buttons.current?.forEach((el, i) => {
       if (!el || el.hidden) return;
       // 剛開始、剛換洞數：位置還沒傳回來，先藏著，不然整疊在左上角閃一下
-      el.style.visibility = ready ? "" : "hidden";
+      const visibility = ready ? "" : "hidden";
+      if (el.style.visibility !== visibility) el.style.visibility = visibility;
       if (!ready || !font) return;
       el.style.transform = `translate(${ready.xy[i * 2]}px,${ready.xy[i * 2 + 1]}px)`;
-      el.style.width = el.style.height = `${ready.size}px`;
-      el.style.fontSize = font(low + i);
+      if (!el.style.width) el.style.width = el.style.height = "var(--hole)";
+      const size = font(low + i) === "0px" ? "0px" : "var(--hole-font)";
+      if (el.style.fontSize !== size) el.style.fontSize = size;
     });
   };
   const state = useLiteEngine(password, WORKER_SRC, insets, {
@@ -40,7 +52,8 @@ export default function PasswordLite({ view, board, insets, buttons, flat, onFai
     onMessage: (data) => {
       if (data.type !== "holes") return;
       placed.current = data as unknown as Placed;
-      put();
+      // worker 送得比畫面更新快時，一格只擺最後一批
+      frame.current ||= requestAnimationFrame(put);
     },
   });
 
@@ -48,6 +61,7 @@ export default function PasswordLite({ view, board, insets, buttons, flat, onFai
     if (view === "tour") placed.current = null;
     if (!flat) put();
   }, [view, board, flat]);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
   // 掛上時也會跑：接上 worker 的當下補送現在的盤面與鏡頭
   useEffect(() => state.current?.worker.postMessage({ type: "board", board }), [state, board]);
   useEffect(() => state.current?.worker.postMessage({ type: "view", view }), [state, view]);

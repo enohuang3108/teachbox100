@@ -2,7 +2,7 @@
 import { defineLiteUnit, setupPageView } from "@/lib/gl/lite-unit";
 import { SCENE, SCENE_SIZE } from "./generated/scene";
 
-/** 洞的數量（lib/ultimate-password/game.ts 的 GRID_SIZES，unit.test.ts 會檢查一樣） */
+/** 洞的數量（lib/ultimate-password/game.ts 的 GRID_SIZES，app/ultimate-password-lite/unit.test.ts 會檢查一樣） */
 export const SIZES = [36, 100, 144, 324];
 export const DEFAULT_HIGH = 100;
 
