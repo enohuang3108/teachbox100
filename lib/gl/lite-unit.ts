@@ -11,14 +11,14 @@ export interface LiteUnitSpec {
   name: LiteName;
   /** 第一個場景檔（scripts/launcher/ 匯出的 generated/scene.ts）；形狀都在 worker 裡做的單元沒有（lite-units.json 標 "scene": false） */
   scene?: { url: string; size?: number };
-  /** 交畫布時一起送的版面（畫面大小、留白…）：還沒排版也要算得出來 */
-  view: () => View;
+  /** 交畫布時一起送的版面（畫面大小、留白…）：還沒排版也要算得出來。path 是要去的網址（預熱時 location 還在舊頁） */
+  view: (path: string) => View;
   /** 畫布像素密度的上限（預設 1.75），worker 從 init 拿到同一個數字 */
   cap?: number;
   /** 記憶體小的裝置照樣用原本的像素密度 */
   fixedQuality?: boolean;
-  /** init 訊息多帶的欄位；在開 worker 當下算（可以用 location） */
-  init?: () => Record<string, unknown>;
+  /** init 訊息多帶的欄位；在開 worker 當下算。path 同上 */
+  init?: (path: string) => Record<string, unknown>;
   /** 起不來（不支援、worker 回報失敗） */
   onFail?: (state: EngineState | null) => void;
 }
@@ -28,18 +28,22 @@ export interface LiteUnit {
   /** window.__engines 的鍵 */
   key: LiteName;
   canvasId: string;
-  /** 用自己引擎的網址 */
+  /** 用自己引擎的網址；好幾頁共用一個 worker 的還有別的（lite-units.json 的 also），全部在 paths */
   path: string;
-  /** 開 worker；已經開了就回傳同一個。own：預熱時自己做的畫布；slowFrom：測試用 ?slow=N 從哪裡讀 */
-  start(worker: WorkerSource, own?: HTMLCanvasElement, slowFrom?: string): EngineState | null;
+  paths: string[];
+  /** 開 worker；已經開了就回傳同一個。own：預熱時自己做的畫布；slowFrom：測試用 ?slow=N 從哪裡讀；path：要去的網址，不給就是現在這頁 */
+  start(worker: WorkerSource, own?: HTMLCanvasElement, slowFrom?: string, path?: string): EngineState | null;
 }
+
+/** 這個單元的全部網址 */
+export const pathsOf = (unit: { path: string; also?: string[] }) => [unit.path, ...(unit.also ?? [])];
 
 export function defineLiteUnit(spec: LiteUnitSpec): LiteUnit {
   const key = spec.name, canvasId = `${key}-lite-canvas`;
   return {
-    name: key, key, canvasId, path: units[key].path,
-    start: (worker, own, slowFrom) =>
-      startEngine({ key, canvasId, worker, scene: spec.scene?.url, init: { size: spec.scene?.size, ...spec.init?.() }, view: spec.view, cap: spec.cap ?? 1.75, fixedQuality: spec.fixedQuality, own, slowFrom, onFail: spec.onFail }),
+    name: key, key, canvasId, path: units[key].path, paths: pathsOf(units[key]),
+    start: (worker, own, slowFrom, path = location.pathname) =>
+      startEngine({ key, canvasId, worker, scene: spec.scene?.url, init: { size: spec.scene?.size, ...spec.init?.(path) }, view: () => spec.view(path), cap: spec.cap ?? 1.75, fixedQuality: spec.fixedQuality, own, slowFrom, onFail: spec.onFail }),
   };
 }
 

@@ -1,5 +1,6 @@
 {
   "cannon": { "path": "/quiz/cannon-lite", "three": "/quiz/cannon", "setup": true },
+  "draw": { "path": "/draw-lite", "also": ["/draw-lite/wheel", "/draw-lite/gacha", "/draw-lite/ladder", "/draw-lite/ichiban", "/draw-lite/dice"], "three": "/draw", "setup": true, "export": { "global": "__draw" } },
   "home": { "path": "/home-lite", "three": "/" },
   "rail-rush": { "path": "/rail-rush-lite", "three": "/rail-rush", "setup": true, "scene": false },
   "monopoly": { "path": "/monopoly-lite", "three": "/monopoly", "setup": true, "export": { "global": "__monopoly" } },

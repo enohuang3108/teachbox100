@@ -1,7 +1,7 @@
 // 自己的 WebGL2 渲染器：只做城堡戰用得到的——三色平塗、單一方向光陰影、重複擺放、純色材質。
 // 跑在 worker 的 OffscreenCanvas 上。場景檔的格式見 scripts/launcher/export-cannon.mjs。
 import { identity, invert, lookAt, multiply, ortho, type M4, type V3 } from "./math";
-import { BASIC_FS, BASIC_VS, BASIC_VS_UV, DEPTH_FS, DEPTH_VS, LAMBERT_FS, LAMBERT_VS, RIM_FS, RIM_VS, TOON_FS, TOON_VS } from "./shaders";
+import { BASIC_FS, BASIC_VS, BASIC_VS_UV, DEPTH_FS, DEPTH_FS_UV, DEPTH_VS, DEPTH_VS_UV, LAMBERT_FS, LAMBERT_VS, RIM_FS, RIM_VS, TOON_FS, TOON_VS } from "./shaders";
 
 /** 位置 u16 xyz（照外框還原）、法線八面體 i8 x2、索引存差值（wide 時是 i32，不然 i16） */
 export interface Geo {
@@ -13,7 +13,10 @@ export interface Geo {
   col?: number;
   /** 執行時才做的形狀（魔法陣的平面）：直接帶陣列，不從場景檔讀 */
   arrays?: { pos: Uint16Array; nor: Int8Array | null; idx: Uint16Array | Uint32Array; col?: Uint8Array | null; uv?: Float32Array | null };
-  /** 執行時會變形的（紙籤攤開）：改了陣列就加一，下一格重新上傳 */
+  /**
+   * 執行時會變形或整個換掉的：改了就加一，下一格重新上傳。位置（與法線）每次都送；idx、uv、col 換成新的陣列才送。
+   * 換掉整個形狀時 v、i、min、max、big（索引是不是 32 位元）一起改；一開始就要有 version 與會用到的每一種陣列（之後不能多加一種）
+   */
   version?: number;
 }
 /**
@@ -30,7 +33,13 @@ export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent
   /** 不管前面有沒有東西擋著都畫（three.js 的 depthTest: false） */
   noDepth?: boolean;
   /** 疊加發光（three.js 的 AdditiveBlending）：要同時 transparent */
-  blend?: "add" }
+  blend?: "add";
+  /** 貼圖透明度低於這個就不畫，影子也照著挖空（three.js 的 alphaTest）。要有 map、形狀要自己帶 uv；可以重複擺放 */
+  alphaTest?: number;
+  /** 不看貼圖的透明度（three.js 不透明的材質都這樣）：貼圖有挖空、形狀剛好切在邊緣時才不會透出後面的底色 */
+  opaque?: boolean;
+  /** 只寫深度、不上色（three.js 的 colorWrite: false）：要同時 transparent，照 order 排在要被擋的東西前面 */
+  depthOnly?: boolean }
 /** three.js 的 MeshLambertMaterial：半球光＋太陽＋陰影，可以有貼圖（形狀要帶 uv） */
 export interface LambertMat { k: "lambert"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource | TextureSlot;
   /** 照世界座標鋪的棋盤格：另一個顏色、一格多大、從哪裡（x、z）開始 */
@@ -44,7 +53,7 @@ export interface RimMat { k: "rim"; transparent: true }
  * aColor、aInstColor、aUv），uView、uProj 會自動給；fs 要自己把線性顏色轉成 sRGB。同一份 vs＋fs 只編一次。
  * uniforms 每格重送，直接改數字就好：number、2–4 個數字的陣列、16 個數字的矩陣、貼圖
  */
-export interface CustomMat { k: "custom"; vs: string; fs: string; uniforms: Record<string, number | ArrayLike<number> | TexImageSource>; transparent?: boolean; double?: boolean; blend?: "add";
+export interface CustomMat { k: "custom"; vs: string; fs: string; uniforms: Record<string, number | ArrayLike<number> | TexImageSource | TextureSlot>; transparent?: boolean; double?: boolean; blend?: "add";
   /** 要看影子（shaders.ts 的 SHADOW）：陰影圖與它的 uniform 由渲染器給 */
   shadow?: boolean }
 export type Mat = ToonMat | BasicMat | LambertMat | RimMat | CustomMat;
@@ -62,6 +71,8 @@ export interface Draw {
   dirty?: boolean;
   /** 重複擺放改了也不自動重畫陰影圖，由呼叫的人用 invalidateShadow 決定（首頁一直走動的人羊，陰影隔幾格才更新） */
   lazyShadow?: boolean;
+  /** 影子兩面都投（three.js 的 DoubleSide）：只有一層的紙用，一般實心的東西只投背面 */
+  castBoth?: boolean;
   /** 半透明的畫的順序（three.js 的 renderOrder）：小的先畫，一樣的才由遠到近 */
   order?: number;
   /** 只畫索引的其中一段（three.js 的 setDrawRange）；執行時才做的形狀才能用，場景檔的三角形順序會重排 */
@@ -149,8 +160,8 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
   }
   // 少數場景才用到的（Lambert、玻璃邊緣光、帶 uv 的貼圖）：第一次用到才編，或 warm() 在背景先編
   const extra = new Map<string, Program>();
-  const SOURCES: Record<string, [string, string]> = { lambert: [LAMBERT_VS, LAMBERT_FS], rim: [RIM_VS, RIM_FS], basicUv: [BASIC_VS_UV, BASIC_FS], basicTint: [BASIC_VS, BASIC_FS] };
-  function programFor(kind: "lambert" | "rim" | "basicUv" | "basicTint", defines: string[]) {
+  const SOURCES: Record<string, [string, string]> = { lambert: [LAMBERT_VS, LAMBERT_FS], rim: [RIM_VS, RIM_FS], basicUv: [BASIC_VS_UV, BASIC_FS], basicTint: [BASIC_VS, BASIC_FS], depthUv: [DEPTH_VS_UV, DEPTH_FS_UV] };
+  function programFor(kind: "lambert" | "rim" | "basicUv" | "basicTint" | "depthUv", defines: string[]) {
     const key = `${kind}|${defines.join(",")}`;
     if (!extra.has(key)) extra.set(key, compile(...SOURCES[kind], defines));
     return extra.get(key)!;
@@ -201,14 +212,19 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
   }
 
   // ---------- 形狀上傳：同一個形狀（同一段二進位）只上傳一次 ----------
-  const buffers = new Map<number | Geo, { pos: WebGLBuffer; nor: WebGLBuffer | null; idx: WebGLBuffer; col?: WebGLBuffer | null; uv?: WebGLBuffer | null; version?: number }>();
+  const buffers = new Map<number | Geo, { pos: WebGLBuffer; nor: WebGLBuffer | null; idx: WebGLBuffer; col?: WebGLBuffer | null; uv?: WebGLBuffer | null; version?: number; sent?: NonNullable<Geo["arrays"]> }>();
   let body: ArrayBuffer, bodyAt = 0;
   function upload(geo: Geo) {
     const key = geo.arrays ? geo : geo.pos;
     const had = buffers.get(key);
     if (had && had.version !== geo.version && geo.arrays) {
-      // 變形過的形狀：同一組緩衝重新填
+      // 變形過的形狀：同一組緩衝重新填（VAO 記的是緩衝，不用重做）
+      const next = geo.arrays, sent = had.sent!;
       gl.bindVertexArray(null);
+      if (next.idx !== sent.idx) { gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, had.idx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, next.idx, gl.DYNAMIC_DRAW); }
+      if (had.uv && next.uv && next.uv !== sent.uv) { gl.bindBuffer(gl.ARRAY_BUFFER, had.uv); gl.bufferData(gl.ARRAY_BUFFER, next.uv, gl.DYNAMIC_DRAW); }
+      if (had.col && next.col && next.col !== sent.col) { gl.bindBuffer(gl.ARRAY_BUFFER, had.col); gl.bufferData(gl.ARRAY_BUFFER, next.col, gl.DYNAMIC_DRAW); }
+      had.sent = { ...next };
       gl.bindBuffer(gl.ARRAY_BUFFER, had.pos); gl.bufferData(gl.ARRAY_BUFFER, geo.arrays.pos, gl.DYNAMIC_DRAW);
       if (had.nor && geo.arrays.nor) { gl.bindBuffer(gl.ARRAY_BUFFER, had.nor); gl.bufferData(gl.ARRAY_BUFFER, geo.arrays.nor, gl.DYNAMIC_DRAW); }
       had.version = geo.version;
@@ -218,7 +234,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     gl.bindVertexArray(null);
     const make = (target: number, view: ArrayBufferView) => { const b = gl.createBuffer()!; gl.bindBuffer(target, b); gl.bufferData(target, view, gl.STATIC_DRAW); return b; };
     if (geo.arrays) {
-      const own = { pos: make(gl.ARRAY_BUFFER, geo.arrays.pos), nor: geo.arrays.nor && !geo.flat ? make(gl.ARRAY_BUFFER, geo.arrays.nor) : null, idx: make(gl.ELEMENT_ARRAY_BUFFER, geo.arrays.idx), col: geo.arrays.col ? make(gl.ARRAY_BUFFER, geo.arrays.col) : null, uv: geo.arrays.uv ? make(gl.ARRAY_BUFFER, geo.arrays.uv) : null, version: geo.version };
+      const own = { pos: make(gl.ARRAY_BUFFER, geo.arrays.pos), nor: geo.arrays.nor && !geo.flat ? make(gl.ARRAY_BUFFER, geo.arrays.nor) : null, idx: make(gl.ELEMENT_ARRAY_BUFFER, geo.arrays.idx), col: geo.arrays.col ? make(gl.ARRAY_BUFFER, geo.arrays.col) : null, uv: geo.arrays.uv ? make(gl.ARRAY_BUFFER, geo.arrays.uv) : null, version: geo.version, sent: { ...geo.arrays } };
       buffers.set(key, own);
       return own;
     }
@@ -236,10 +252,21 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     buffers.set(key, out);
     return out;
   }
-  const vaos = new WeakMap<Draw, { vao: WebGLVertexArrayObject; inst: WebGLBuffer | null; color: WebGLBuffer | null }>();
+  /** 收掉不再用的執行時形狀 */
+  function freeGeo(geo: Geo) {
+    const key = geo.arrays ? geo : geo.pos, b = buffers.get(key);
+    if (!b) return;
+    for (const one of [b.pos, b.nor, b.idx, b.col, b.uv]) if (one) gl.deleteBuffer(one);
+    buffers.delete(key);
+  }
+  const vaos = new WeakMap<Draw, { geo: Geo; vao: WebGLVertexArrayObject; inst: WebGLBuffer | null; color: WebGLBuffer | null }>();
   function vaoOf(d: Draw) {
     if (d.geo.arrays && d.geo.version !== undefined) upload(d.geo); // 變形過的形狀先重新上傳
     let entry = vaos.get(d);
+    if (entry && entry.geo !== d.geo) { // 換成別的形狀：重新接
+      gl.deleteVertexArray(entry.vao); for (const b of [entry.inst, entry.color]) if (b) gl.deleteBuffer(b);
+      entry = undefined; if (d.instances) d.dirty = true;
+    }
     if (entry && !d.dirty) return entry.vao;
     if (!entry) {
       const b = upload(d.geo), vao = gl.createVertexArray()!;
@@ -280,7 +307,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
           gl.vertexAttribDivisor(ATTR.aInstColor, 1);
         }
       }
-      entry = { vao, inst, color };
+      entry = { geo: d.geo, vao, inst, color };
       vaos.set(d, entry);
     }
     if (d.instances) {
@@ -354,6 +381,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
   }
 
   // ---------- 畫 ----------
+  const cutout = (m: Mat): m is BasicMat => m.k === "basic" && !!m.alphaTest && !!m.map;
   let width = 1, height = 1;
   /** last：上一格的繪製次數（含陰影圖）；shadow：其中畫陰影圖的；seen／live：鏡頭看得到的繪製、全部可見的繪製 */
   const drawCalls = { last: 0, shadow: 0, seen: 0, live: 0 };
@@ -392,7 +420,21 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
         const p = inst ? programs.depthInst : programs.depth;
         gl.useProgram(p.program);
         gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
-        for (const d of live) if (d.cast && !!d.instances === inst && inside(lightPlanes, d)) submit(d, p);
+        for (const d of live) if (d.cast && !!d.instances === inst && !cutout(d.mat) && inside(lightPlanes, d)) {
+          if (d.castBoth) gl.disable(gl.CULL_FACE);
+          submit(d, p);
+          if (d.castBoth) gl.enable(gl.CULL_FACE);
+        }
+      }
+      // 挖空的貼圖：影子也要照貼圖的形狀
+      for (const d of live) {
+        if (!d.cast || !cutout(d.mat) || !inside(lightPlanes, d)) continue;
+        const p = programFor("depthUv", d.instances ? ["INSTANCED"] : []);
+        gl.useProgram(p.program);
+        gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
+        gl.uniform1f(p.u("uAlphaTest"), d.mat.alphaTest!); gl.uniform1f(p.u("uOpacity"), d.mat.opacity ?? 1);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textureOf(d.mat.map!)); gl.uniform1i(p.u("uMap"), 1);
+        submit(d, p);
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       shadowDirty = false;
@@ -452,7 +494,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
       else if (mat.k === "rim") p = programFor("rim", defines);
       else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : []), ...(mat.map && isSlot(mat.map) ? ["SLOT"] : []), ...(scenic ? ["SCENIC"] : []), ...(mat.checker ? ["CHECKER"] : [])]);
       else if (mat.tint) p = programFor("basicTint", [...defines, "TINT"]);
-      else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", isSlot(mat.map) ? ["MAP", "UV", "SLOT"] : ["MAP", "UV"]);
+      else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", [...defines, "MAP", "UV", ...(isSlot(mat.map) ? ["SLOT"] : []), ...(mat.alphaTest ? ["ALPHATEST"] : []), ...(mat.opaque ? ["OPAQUE"] : [])]);
       else p = mat.map ? programs.basicMap : d.instances ? programs.basicInst : programs.basic;
       gl.useProgram(p.program);
       gl.uniformMatrix4fv(p.u("uView"), false, view);
@@ -470,6 +512,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
         gl.uniform3f(p.u("uColor"), ...mat.color);
         gl.uniform1f(p.u("uOpacity"), mat.opacity ?? 1);
         if (mat.map) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textureOf(mat.map)); gl.uniform1i(p.u("uMap"), 1); }
+        if (mat.k === "basic" && mat.alphaTest) gl.uniform1f(p.u("uAlphaTest"), mat.alphaTest);
       }
       if (mat.k === "lambert") {
         gl.uniform3f(p.u("uSky"), ...hemi.sky); gl.uniform3f(p.u("uGround"), ...hemi.ground); gl.uniform1f(p.u("uHemi"), hemi.intensity);
@@ -508,11 +551,15 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
         if ("blend" in d.mat && d.mat.blend === "add") gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ONE, gl.ONE);
         else gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         const through = d.mat.k === "basic" && d.mat.noDepth;
+        const veil = d.mat.k === "basic" && d.mat.depthOnly;
         if (through) gl.disable(gl.DEPTH_TEST);
+        if (veil) { gl.colorMask(false, false, false, false); gl.depthMask(true); gl.depthFunc(gl.LEQUAL); } // 之後同一個形狀再上色，深度剛好相等也要畫
         other(d);
+        if (veil) { gl.colorMask(true, true, true, true); gl.depthMask(false); }
         if (through) gl.enable(gl.DEPTH_TEST);
       }
       gl.depthMask(true);
+      gl.depthFunc(gl.LESS);
       gl.disable(gl.BLEND);
     }
     gl.enable(gl.CULL_FACE);
@@ -540,7 +587,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     /** 先在背景編好之後才會用到的 shader（第一次畫到時才不會卡一下） */
     /** 同上，單元自己的 shader */
     warmCustom(mat: CustomMat, instanced = false) { customProgram(mat, instanced ? ["INSTANCED"] : []); },
-    warm(kinds: { kind: "lambert" | "rim" | "basicUv" | "basicTint"; defines: string[] }[]) { for (const k of kinds) programFor(k.kind, k.defines); },
+    warm(kinds: { kind: "lambert" | "rim" | "basicUv" | "basicTint" | "depthUv"; defines: string[] }[]) { for (const k of kinds) programFor(k.kind, k.defines); },
     setCamera(world: M4, projection: M4) {
       cameraWorld.set(world);
       invert(view, world);
@@ -551,6 +598,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     /** 會重畫的貼圖（TextureSlot）：上傳或更新、釋放 */
     setTexture,
     freeTexture,
+    freeGeo,
     setShadowSize: shadowMap,
     invalidateShadow() { shadowDirty = true; },
     render,

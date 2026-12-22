@@ -168,6 +168,7 @@ export const BASIC_VS = /* glsl */ `#version 300 es
 precision highp float;
 ${DECODE}
 uniform mat4 uView, uProj;
+invariant gl_Position; // 先寫深度、再用 glassMat 畫同一個形狀：不加的話編譯器各自重排算式，深度差一點，玻璃就破洞
 #ifdef TINT
 out vec3 vTint;
 #endif
@@ -205,6 +206,9 @@ uniform float uOpacity;
 uniform sampler2D uMap;
 in vec2 vUv;
 #endif
+#ifdef ALPHATEST
+uniform float uAlphaTest;
+#endif
 #ifdef TINT
 in vec3 vTint;
 #endif
@@ -215,6 +219,13 @@ void main() {
     fragColor = vec4(sRGB(uColor * vTint), uOpacity);
   #elif defined(MAP)
     vec4 t = texture(uMap, vUv);
+    #ifdef ALPHATEST
+      if (t.a * uOpacity < uAlphaTest) discard;
+      t.a = 1.0;
+    #endif
+    #ifdef OPAQUE
+      t.a = 1.0;
+    #endif
     #ifdef SLOT
       fragColor = vec4(sRGB(t.rgb * uColor), t.a * uOpacity); // SRGB8_ALPHA8 的貼圖：取出來就是線性的
     #else
@@ -235,6 +246,19 @@ void main() { gl_Position = uLightViewProj * modelOf() * vec4(uQMin + aPos.xyz *
 export const DEPTH_FS = /* glsl */ `#version 300 es
 precision mediump float;
 void main() {}`;
+
+/** 同上，照貼圖的透明度挖空（alphaTest 的材質） */
+export const DEPTH_VS_UV = /* glsl */ `#version 300 es
+precision highp float;
+${DECODE}
+uniform mat4 uLightViewProj;
+out vec2 vUv;
+void main() { vUv = aUv; gl_Position = uLightViewProj * modelOf() * vec4(uQMin + aPos.xyz * uQScale, 1.0); }`;
+export const DEPTH_FS_UV = /* glsl */ `#version 300 es
+precision mediump float;
+uniform sampler2D uMap; uniform float uAlphaTest, uOpacity;
+in vec2 vUv;
+void main() { if (texture(uMap, vUv).a * uOpacity < uAlphaTest) discard; }`;
 
 /** three.js 的 MeshLambertMaterial：半球光＋太陽（會被陰影擋），可以有貼圖（sRGB）、重複擺放的顏色、半透明。
  * SCENIC（renderer.setScenic）：有顏色的太陽、沒有陰影的補光、照距離化進天空的霧；CHECKER：照世界座標鋪的兩色棋盤格 */

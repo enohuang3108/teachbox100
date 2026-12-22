@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DrawStage } from "./DrawStage";
-import type { ToolKey } from "./types";
+import type { DrawVersion, ToolKey } from "./types";
 
 const FRAME = "inset-x-0 top-52 bottom-8 md:top-20";
 const TAG =
@@ -24,7 +24,7 @@ const TOOLS: [ToolKey, string][] = [
 ];
 
 /** 抽籤分類頁：一座島放五種工具，點哪一個鏡頭就飛過去、進它的設定 */
-export function DrawHub() {
+export function DrawHub({ Scene, before, linkOf = (path) => path }: DrawVersion) {
   const router = useRouter();
   // 從旗下工具退回來時第一次畫就要有場景：畫布是同一張，鏡頭接著飛，不能閃一下筆刷
   const hydrated = useSyncExternalStore(() => () => {}, () => true, () => false);
@@ -35,7 +35,7 @@ export function DrawHub() {
     const found = [...nav.current!.querySelectorAll<HTMLElement>("[data-tool]")];
     setTags(Object.fromEntries(found.map((el) => [el.dataset.tool, el])));
   }, []);
-  const enter = (key: ToolKey | null) => key && router.push(pages[key].path);
+  const enter = (key: ToolKey | null) => key && router.push(linkOf(pages[key].path));
 
   return (
     <main className="relative h-dvh overflow-hidden">
@@ -55,15 +55,15 @@ export function DrawHub() {
           </div>
         </div>
       )}
-      {hydrated && (
-        <DrawStage view="island" frame={FRAME} tags={tags} onTap={enter} onFail={() => setFlat(true)} />
+      {!hydrated ? before : (
+        <DrawStage Scene={Scene} view="island" frame={FRAME} tags={tags} onTap={enter} onFail={() => setFlat(true)} />
       )}
       <Wipe island="draw" />
       {/* 名牌就是入口：3D 還沒好之前先排在中間，好了跟著模型走 */}
       <nav ref={nav} aria-label="選一種" className="pointer-events-none absolute inset-0">
         {TOOLS.map(([key, at]) => (
           <span key={key} data-tool={key} className={`pointer-events-auto absolute ${at} -translate-x-1/2`}>
-            <Link href={pages[key].path} className={`${TAG} block`}>
+            <Link href={linkOf(pages[key].path)} className={`${TAG} block`}>
               {pages[key].title}
             </Link>
           </span>

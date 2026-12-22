@@ -3,17 +3,16 @@
 import * as THREE from "three";
 import { clamp, mix, smooth } from "@/components/home/islands/models";
 import { BRAND } from "@/lib/design-tokens";
-import { BOARD_MAX, boardLayout, boardPlaces, TICKET } from "@/lib/ichiban/board";
+import { BOARD_MAX, BOARD_MS, boardLayout, boardPlaces, FACE, TICKET } from "@/lib/ichiban/board";
+import { STALL_SIGNS } from "./faces";
 import { textPlane } from "./models";
-import { buildTicket, COLORWAYS, parseTicket, ticketLights } from "./ticket";
+import { buildTicket, COLORWAYS, parseTicket, ticketLights, ticketTints } from "./ticket";
 
 const V3 = THREE.Vector3, RED = "#e2583a", CREAM = "#fff3dc", WOOD = "#b98255", BLUE = "#4a6fb0";
-/** 斜台往後靠的角度、寬、斜面長；籤排在 area 這一塊。檯面高 TOP，斜面下緣在 z = FOOT */
-const LEAN = 0.68, W = 10.6, LONG = 6.5, AREA = [10.2, 6], MID = LONG / 2, TOP = 2.7, FOOT = 2.3;
+/** 斜台往後靠的角度、寬、斜面長；籤排在 FACE.area 這一塊。檯面高 TOP，斜面下緣在 z = FOOT */
+const LEAN = 0.68, W = 10.6, LONG = 6.5, { area: AREA, mid: MID } = FACE, TOP = 2.7, FOOT = 2.3;
 /** 攤子的寬、前後柱的 z、布簾下緣的高度；鏡頭要從布簾底下看得到斜台最上排 */
 const WIDE = 12.4, FRONT = 3.4, BACK = -3, EAVE = 9.5;
-/** 拿下來、放回去、收走各花多久（毫秒）；頁面照 pick 的時間等票到了才讓人撕 */
-export const BOARD_MS = { pick: 900, back: 600, gone: 450 };
 
 /** 祭典的抽籤攤：紅白棚頂、寫字的布簾、燈籠、背後的紅白幕、旁邊的旗子 */
 function stallFrame(K, root, ready) {
@@ -30,18 +29,18 @@ function stallFrame(K, root, ready) {
   const front = FRONT + 0.5; box(WIDE + 0.1, 1.95, 0.16, RED, root, 0, EAVE + 1, front);
   for (let i = 0; i < stripes; i++) mesh(flap(sw, 0.65), m(tone(i + 1)), root, (i - (stripes - 1) / 2) * sw, EAVE + 0.05, front - 0.06);
   const n = 5, dz = deep / n; for (const s of [-1, 1]) for (let i = 0; i < n; i++) { const f = mesh(flap(dz, 1.1), m(tone(i)), root, (s * WIDE) / 2, mix(eave, ridge, (i + 0.5) / n) + 0.1, front - (i + 0.5) * dz); f.rotation.y = (s * Math.PI) / 2; }
-  const sign = textPlane(6.6, 1.8, ready); sign.plane.position.set(0, EAVE + 1, front + 0.1); root.add(sign.plane); sign.write("一番賞", CREAM);
+  const sign = textPlane(6.6, 1.8, ready); sign.plane.position.set(0, EAVE + 1, front + 0.1); root.add(sign.plane); sign.write(...STALL_SIGNS[0]);
   for (const s of [-1, 1]) {
     const x = s * (WIDE / 2 + 0.1), z = front + 0.2, y = EAVE - 0.75; cyl(0.03, 0.03, 0.8, "#3b4560", root, x, y + 1, z, 6);
     mesh(new THREE.SphereGeometry(0.6, 20, 14).scale(1, 1.15, 1), m(RED), root, x, y, z); cyl(0.33, 0.33, 0.18, "#3b4560", root, x, y + 0.67, z, 16); cyl(0.33, 0.33, 0.18, "#3b4560", root, x, y - 0.67, z, 16);
   }
   // 旗子
   const fx = WIDE / 2 + 2.4, fz = 1.6; cyl(0.1, 0.1, 9.4, WOOD, root, fx - 0.85, 4.7, fz, 8); cyl(0.07, 0.07, 1.9, WOOD, root, fx, 9.2, fz, 8).rotation.z = Math.PI / 2; box(1.6, 6.4, 0.1, CREAM, root, fx + 0.06, 5.9, fz);
-  [..."抽籤"].forEach((c, i) => { const t = textPlane(1.35, 1.6, ready); t.plane.position.set(fx + 0.06, 7.6 - i * 1.9, fz + 0.07); root.add(t.plane); t.write(c, RED); });
+  return [sign, ...STALL_SIGNS.slice(1).map(([text, color], i) => { const t = textPlane(1.35, 1.6, ready); t.plane.position.set(fx + 0.06, 7.6 - i * 1.9, fz + 0.07); root.add(t.plane); t.write(text, color); return t; })];
 }
 
 export function ichibanBoard(K, g, scene, ready) {
-  const { rbox, mesh, m } = K, root = new THREE.Group(), face = new THREE.Group(); g.add(root); root.add(face); stallFrame(K, root, ready);
+  const { rbox, mesh, m } = K, root = new THREE.Group(), face = new THREE.Group(); g.add(root); root.add(face); const signs = stallFrame(K, root, ready);
   // 斜台：側面是實心的三角形，籤橫放在斜面上
   const tri = new THREE.Shape(); tri.moveTo(0, 0); tri.lineTo(LONG * Math.sin(LEAN), 0); tri.lineTo(LONG * Math.sin(LEAN), LONG * Math.cos(LEAN)); tri.closePath();
   mesh(new THREE.ExtrudeGeometry(tri, { depth: W - 0.3, bevelEnabled: false }).rotateY(Math.PI / 2), m("#f2b632"), root, 0.15 - W / 2, TOP, FOOT);
@@ -87,6 +86,16 @@ export function ichibanBoard(K, g, scene, ready) {
 
   return {
     root, moving: [bed, holes, ...sheets],
+    /** 匯出給自己的引擎：整座攤子是一個會縮小的節點（role: "stall"），台上的籤在 worker 裡做，不匯出 */
+    exports: () => {
+      Object.assign(face, { name: "board" }); Object.assign(holes, { name: "holes" }).count = 1;
+      signs.forEach(({ plane }, i) => { plane.name = `sign${i}`; plane.material.map = new THREE.CanvasTexture(Object.assign(document.createElement("canvas"), { width: 1, height: 1 })); });
+      const rgb = ({ r, g, b }, k = 1) => [r * k, g * k, b * k], [sky, key] = lights.children;
+      return { skip: sheets, extra: { ichiban: {
+        tints: COLORWAYS.map((_, i) => Object.fromEntries(Object.entries(ticketTints(i)).map(([name, c]) => [name, rgb(c)]))),
+        lights: { sky: rgb(sky.color, sky.intensity), ground: rgb(sky.groundColor, sky.intensity), key: rgb(key.color, key.intensity), keyDir: key.position.toArray() },
+      } } };
+    },
     /** 先抓會撕開的模型；抓不到回傳 false */
     load: (fetchModel) => (loading ??= fetchModel().then(parseTicket).then((s) => { source = s; if (held) { dress(); ready(); } return true; }, () => { loading = null; return false; })),
     /** 總共幾張、剩哪幾張（原本的編號）、拿下第幾張、那張的獎項 */

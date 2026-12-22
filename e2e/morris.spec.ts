@@ -11,7 +11,8 @@ async function boardBox(page: Page) {
     const x = Math.min(...r.map((b) => b.left)), y = Math.min(...r.map((b) => b.top));
     return { x, y, width: Math.max(...r.map((b) => b.right)) - x, height: Math.max(...r.map((b) => b.bottom)) - y };
   });
-  let last = await measure();
+  // 第一次檢查是立刻跑的，還沒有上一次可以比，一定要等到隔一秒的下一次
+  let last = { x: Infinity, y: 0, width: 0, height: 0 };
   await expect.poll(async () => { const now = await measure(); const moved = now.width > 0 ? Math.abs(now.x - last.x) + Math.abs(now.width - last.width) : Infinity; last = now; return moved; }, { intervals: [1000], timeout: 15_000 }).toBeLessThan(0.5);
   return last;
 }

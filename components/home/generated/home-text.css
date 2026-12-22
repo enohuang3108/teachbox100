@@ -10,7 +10,7 @@
 }
 @font-face {
   font-family: "Chiron GoRound TC Variable";
-  src: url("/fonts/home/open.woff2?v=2ef6a14a") format("woff2-variations");
+  src: url("/fonts/home/open.woff2?v=57d79cf8") format("woff2-variations");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
@@ -19,7 +19,7 @@
 /* 給 3D 貼圖用：document.fonts.load 會把同名字型裡範圍有重疊的檔全部抓下來，所以要另外取名 */
 @font-face {
   font-family: "TeachBox Home";
-  src: url("/fonts/home/open.woff2?v=2ef6a14a") format("woff2-variations");
+  src: url("/fonts/home/open.woff2?v=57d79cf8") format("woff2-variations");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
