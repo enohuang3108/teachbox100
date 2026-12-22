@@ -42,7 +42,7 @@ function homeVisible(png) {
   return hits / n >= 0.3;
 }
 
-// 打怪闖關的草偏黃、不夠綠；改算取樣點有幾種顏色：只清成天空色的第一格、紙色頁面、筆刷都只有一兩種
+// 打怪闖關的草偏黃、抽籤島是米色與紅色，都不夠綠；改算取樣點有幾種顏色：只清成天空色的第一格、紙色頁面、筆刷都只有一兩種
 const shades = (png) => {
   const seen = new Map();
   for (let gx = 1; gx <= 12; gx++) for (let gy = 3; gy <= 9; gy++) {
@@ -51,8 +51,8 @@ const shades = (png) => {
   }
   return [...seen.values()].filter((n) => n >= 3).length;
 };
-const isQuest = (path) => path.startsWith("/quiz/quest");
-const visible = (path) => (isHome(path) ? homeVisible : isQuest(path) ? (png) => shades(png) >= 4 : has3D);
+const byShades = (path) => /^\/(quiz\/quest|draw)/.test(path);
+const visible = (path) => (isHome(path) ? homeVisible : byShades(path) ? (png) => shades(png) >= 4 : has3D);
 const isHome = (path) => /^\/(home-lite)?(\?|$)/.test(path);
 
 async function measure(browser, path, entry) {
