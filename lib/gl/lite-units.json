@@ -2,5 +2,6 @@
   "cannon": { "path": "/quiz/cannon-lite", "three": "/quiz/cannon", "setup": true },
   "home": { "path": "/home-lite", "three": "/" },
   "morris": { "path": "/quiz/morris-lite", "three": "/quiz/morris", "setup": true, "export": { "global": "__morris" } },
-  "territory": { "path": "/quiz/territory-lite", "three": "/quiz/territory", "setup": true, "export": { "global": "__territory" } }
+  "territory": { "path": "/quiz/territory-lite", "three": "/quiz/territory", "setup": true, "export": { "global": "__territory" } },
+  "ultimate-password": { "path": "/ultimate-password-lite", "three": "/ultimate-password", "setup": true, "export": { "global": "__password" } }
 }
