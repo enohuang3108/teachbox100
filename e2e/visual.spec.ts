@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { SETUP_PAGES, openSetup } from "./open-setup";
-import { withoutWebGL } from "./without-webgl";
+import { withoutScene, withoutWebGL } from "./without-webgl";
 
 import { hubs, pages } from "../app/pages.config";
 
@@ -80,7 +80,8 @@ test.describe("靜態頁視覺回歸", () => {
 
   for (const path of ["/", ...hubPaths]) {
     test(`卡牆 ${path}`, async ({ page }) => {
-      if (path === "/" || path === "/draw") await withoutWebGL(page);
+      if (path === "/") await withoutWebGL(page);
+      if (path === "/draw") await withoutScene(page);
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await settle(page);
@@ -103,7 +104,8 @@ test.describe("靜態頁視覺回歸", () => {
           await expect(valley).toBeVisible({ timeout: 30_000 });
           await valley.evaluate((image: HTMLImageElement) => image.decode());
         }
-        await expect(page.getByRole("button", { name: unit.start!, exact: true })).toBeVisible();
+        // openSetup 已經等到設定卡；抽籤的開始鈕名字各頁不同，沒登記在 UNITS
+        if (unit.start) await expect(page.getByRole("button", { name: unit.start, exact: true })).toBeVisible();
         await settle(page);
         await expect(page).toHaveScreenshot(`setup-${key}.png`);
       });
