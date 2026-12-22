@@ -431,7 +431,8 @@ const stage = runStage<QuestFile>({
     },
     combat({ node: root, draws }) {
       // 每一片的透明度、顏色各自變：材質不共用。刀光只畫其中一段，形狀在這裡做（場景檔會重排三角形）
-      for (const d of draws) d.mat = { ...(d.mat as BasicMat) };
+      // 全部畫在正對鏡頭的同一個平面上，three.js 比深度是平手，照建立的順序疊；這裡的引擎比的是離鏡頭的距離，所以把順序寫進 order
+      draws.forEach((d, i) => { d.mat = { ...(d.mat as BasicMat) }; d.order = (d.order ?? 0) + i * 1e-4; });
       BLADES.forEach(([width, bend], i) => { const { pos, index } = bladeShape(width, bend), d = root.getObjectByName(`cut${i}`)!.draws[0]; d.geo = shapeOf(pos, index); d.bounds = undefined; });
       const halo = glowMat("#ff8738", 0.76, { noDepth: true }), flash = glowMat("#fffce0", 1, { noDepth: true });
       sprites.add(root.getObjectByName("halo")!, halo, 2);
