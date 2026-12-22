@@ -61,7 +61,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 頁面：`lib/gl/lite-unit.ts` 的 `defineLiteUnit`、`LiteCanvas.tsx`（畫布與啟動程式）、`use-lite-engine.ts`（接上 worker、resize、離開收掉）。
 - 城堡戰與首頁早於這套，只共用頁面側與 `viewport.ts`；它們的鏡頭與場景格式不同，不要硬併。
 
-`components/morris-lite/` 是最小的完整範例。剩下 draw（wheel、gacha、ichiban、ladder、dice 共用一座引擎與畫布）。形狀全部用程式做、沒有匯出場景檔的單元照 `components/rail-rush-lite/`（`lib/gl/shapes.ts`，`lite-units.json` 標 `"scene": false`）；幾百個按鈕跟著 3D 位置走的照 `components/ultimate-password-lite/`；3D 上要寫字、貼圖片的照 `components/monopoly-lite/`（`lib/gl/canvas-text.ts` 在 worker 載字型與圖片、`renderer.setTexture`）；有角色、特效、長運鏡的照 `components/quest-lite/`（`lib/gl/curve.ts` 對照過 three.js 的 CatmullRomCurve3）。
+`components/morris-lite/` 是最小的完整範例。好幾頁共用一個 worker、一張畫布的照 `components/draw-lite/`（每台機器一個檔、`lite-units.json` 的 `also`）；每局重蓋形狀、玻璃、變形、拿在鏡頭前的東西也看它。形狀全部用程式做、沒有匯出場景檔的單元照 `components/rail-rush-lite/`（`lib/gl/shapes.ts`，`lite-units.json` 標 `"scene": false`）；幾百個按鈕跟著 3D 位置走的照 `components/ultimate-password-lite/`；3D 上要寫字、貼圖片的照 `components/monopoly-lite/`（`lib/gl/canvas-text.ts` 在 worker 載字型與圖片、`renderer.setTexture`）；有角色、特效、長運鏡的照 `components/quest-lite/`（`lib/gl/curve.ts` 對照過 three.js 的 CatmullRomCurve3）。
 
 1. three.js 引擎在開發模式掛 `window.__<unit>.exportable`（格式寫在 `scene-export.mjs` 開頭）：`dyn` 列出會動的物件與 role，`skip` 列出執行時才有的（示範棋、特效；用 getter，匯出當下才取），`mats` 列出之後會換上的材質，`extra` 放 worker 要的常數。→ 只露資料，不改行為。
 2. 在 `lib/gl/lite-units.json` 加一列（`path` 自己引擎的網址、`three` 原網址、`export.global`），先放好 `generated/{scene,boot,worker-src}.ts` 的空殼（少一個整站都編不過），dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
@@ -109,3 +109,8 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 預熱（滑到連結）時不要抓大檔案：會跟換頁的 JS 搶頻寬。init 帶 `warm: true` 就等元件接手的訊息再抓圖（`monopoly-lite/worker.ts` 的 `picture`）。
 - 站內換頁慢、但一換過來 3D 就完整：慢的是頁面不是引擎。用 CDP `Profiler` 看長任務、用請求時間看頁面 JS 被誰擠掉。
 - 記憶體省得不多（城堡戰整組行程 465 → 450 MB），主要賺在載入時間與主執行緒；不要拿記憶體當搬引擎的理由。
+- 引擎早就畫好、畫面卻晚出現：先存錄影的每一格來看（`DEBUG=<目錄>`），多半是頁面蓋著（筆刷 `Wipe`、等 `data-drawn` 的淡入），不是引擎慢。lite 的頁面兩樣都不放。
+- 先寫深度再畫半透明玻璃：兩支 vertex shader 的 `gl_Position` 算式一樣還不夠，兩邊都要宣告 `invariant gl_Position`，不然玻璃有破點、白邊斷線。
+- 固定種子只給比對用。使用者會看到的隨機（扭蛋的球）每次開頁要不同：種子從 `performance.timeOrigin` 來，`compare.mjs` 會把它釘住。
+- `expect.poll` 第一次是立刻量：等 3D 停穩的 helper 要從「一定不相等」的值開始比。測試點 3D 物件時，桌機的高度比例在手機上可能剛好落在空隙，多點幾個高度。
+- 拿不到 WebGL 的測試要連 `transferControlToOffscreen` 一起拿掉（`e2e/draw-path.ts` 的 `withoutScene`）：只把主執行緒的 `getContext` 換成 null，worker 照樣畫得出來。

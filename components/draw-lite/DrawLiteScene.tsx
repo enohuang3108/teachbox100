@@ -16,7 +16,8 @@ import { ichibanWords } from "./words/ichiban";
 import { ladderWords } from "./words/ladder";
 import { wheelWords } from "./words/wheel";
 
-const CANVAS_CLASS = "draw-canvas block size-full";
+// 不用 three.js 版的 .draw-canvas：那個會等第一格再淡入，白板上晚 0.1 秒才看得清楚
+const CANVAS_CLASS = "block size-full";
 /** 離開一頁後多久收掉引擎：六頁共用同一張畫布，下一頁馬上會接手 */
 const GRACE = 1000;
 const pathOf = (view: SceneProps["view"]) => (view === "island" ? DRAW_BASE : `${DRAW_BASE}/${view}`);

@@ -26,8 +26,8 @@ export const UNITS: Record<LiteName, LiteUnit> = { cannon, draw, home, monopoly,
 const WORKERS: Record<LiteName, string> = {
   cannon: CANNON_WORKER, draw: DRAW_WORKER, home: HOME_WORKER, monopoly: MONOPOLY_WORKER, morris: MORRIS_WORKER, quest: QUEST_WORKER, "rail-rush": RAIL_RUSH_WORKER, territory: TERRITORY_WORKER, "ultimate-password": PASSWORD_WORKER,
 };
-/** 預熱時自己做的畫布的 class：首頁的畫布由 home.css 排版，抽籤的淡入靠 .draw-canvas */
-const WARM_CLASS: Partial<Record<LiteName, string>> = { home: "", draw: "draw-canvas block size-full" };
+/** 預熱時自己做的畫布的 class：首頁的畫布由 home.css 排版 */
+const WARM_CLASS: Partial<Record<LiteName, string>> = { home: "", draw: "block size-full" };
 
 /** 這個網址是不是用自己的引擎 */
 export const isLitePath = (pathname: string) => Object.values(paths).some((u) => pathsOf(u).includes(pathname));

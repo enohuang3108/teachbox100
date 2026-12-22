@@ -62,6 +62,10 @@ export interface Chunk { filled: number; bytes: Uint8Array; bodyAt: number; item
 
 export const decoderReady = MeshoptDecoder.ready;
 const MAGIC = 0x31584254;
+/** 連續解形狀最多幾毫秒 */
+const BREATH = 12;
+/** 等到下一格畫完（requestAnimationFrame 先登記的先跑，畫面那個在前面） */
+const breathe = () => new Promise<void>((next) => requestAnimationFrame(() => next()));
 
 /**
  * 讀 gzip 過的場景檔：size 是解開後的大小（先開好空間，邊收邊填）。
@@ -98,9 +102,12 @@ export async function streamScene<F extends SceneFile>(
       }
     }
     if (file) await decoderReady;
+    let since = performance.now();
     while (file && next < file.items.length && bodyAt + file.items[next].end <= filled) {
       onItem(build(file, file.items[next], bytes, bodyAt));
       next++;
+      // 慢的 CPU 一口氣解完要 0.1 秒，中間一格都送不出去；讓開一下，已經解好的先上畫面
+      if (performance.now() - since > BREATH) { await breathe(); since = performance.now(); }
     }
     file?.textures?.forEach((t, i) => {
       if (started.has(i) || bodyAt + t.at + t.length > filled) return;

@@ -3,6 +3,7 @@
 import { hubs, pages } from "@/app/pages.config";
 import { Wipe } from "@/components/atoms/Wipe";
 import { DRAW_SKY, ISLAND_SIZES, islandStill } from "@/components/home/stage";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -58,11 +59,17 @@ export function DrawHub({ Scene, before, linkOf = (path) => path }: DrawVersion)
       {!hydrated ? before : (
         <DrawStage Scene={Scene} view="island" frame={FRAME} tags={tags} onTap={enter} onFail={() => setFlat(true)} />
       )}
-      <Wipe island="draw" />
+      {/* 自己的引擎 0.5 秒內就有 3D，不蓋筆刷 */}
+      {!before && <Wipe island="draw" />}
       {/* 名牌就是入口：3D 還沒好之前先排在中間，好了跟著模型走 */}
       <nav ref={nav} aria-label="選一種" className="pointer-events-none absolute inset-0">
         {TOOLS.map(([key, at]) => (
-          <span key={key} data-tool={key} className={`pointer-events-auto absolute ${at} -translate-x-1/2`}>
+          <span
+            key={key}
+            data-tool={key}
+            // 沒有筆刷蓋著：引擎擺好位置（寫了 transform）才出現，不會先在錯的地方再跳過去
+            className={cn("pointer-events-auto absolute -translate-x-1/2", at, before && !flat && "not-[[style*=transform]]:opacity-0")}
+          >
             <Link href={linkOf(pages[key].path)} className={`${TAG} block`}>
               {pages[key].title}
             </Link>
