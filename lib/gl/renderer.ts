@@ -36,6 +36,8 @@ export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent
   blend?: "add";
   /** 貼圖透明度低於這個就不畫，影子也照著挖空（three.js 的 alphaTest）。要有 map、形狀要自己帶 uv；可以重複擺放 */
   alphaTest?: number;
+  /** 不看貼圖的透明度（three.js 不透明的材質都這樣）：貼圖有挖空、形狀剛好切在邊緣時才不會透出後面的底色 */
+  opaque?: boolean;
   /** 只寫深度、不上色（three.js 的 colorWrite: false）：要同時 transparent，照 order 排在要被擋的東西前面 */
   depthOnly?: boolean }
 /** three.js 的 MeshLambertMaterial：半球光＋太陽＋陰影，可以有貼圖（形狀要帶 uv） */
@@ -492,7 +494,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
       else if (mat.k === "rim") p = programFor("rim", defines);
       else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : []), ...(mat.map && isSlot(mat.map) ? ["SLOT"] : []), ...(scenic ? ["SCENIC"] : []), ...(mat.checker ? ["CHECKER"] : [])]);
       else if (mat.tint) p = programFor("basicTint", [...defines, "TINT"]);
-      else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", [...defines, "MAP", "UV", ...(isSlot(mat.map) ? ["SLOT"] : []), ...(mat.alphaTest ? ["ALPHATEST"] : [])]);
+      else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", [...defines, "MAP", "UV", ...(isSlot(mat.map) ? ["SLOT"] : []), ...(mat.alphaTest ? ["ALPHATEST"] : []), ...(mat.opaque ? ["OPAQUE"] : [])]);
       else p = mat.map ? programs.basicMap : d.instances ? programs.basicInst : programs.basic;
       gl.useProgram(p.program);
       gl.uniformMatrix4fv(p.u("uView"), false, view);

@@ -222,6 +222,9 @@ void main() {
       if (t.a * uOpacity < uAlphaTest) discard;
       t.a = 1.0;
     #endif
+    #ifdef OPAQUE
+      t.a = 1.0;
+    #endif
     #ifdef SLOT
       fragColor = vec4(sRGB(t.rgb * uColor), t.a * uOpacity); // SRGB8_ALPHA8 的貼圖：取出來就是線性的
     #else

@@ -1,3 +1,3 @@
 // scripts/launcher/build-worker.mjs 產生，不要手改。來源：../../../node_modules/.pnpm/three@0.183.2/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js、components/draw-lite/machines/dice.ts、components/draw-lite/machines/ease.ts、components/draw-lite/machines/gacha.ts、components/draw-lite/machines/ichiban.ts、components/draw-lite/machines/ladder.ts、components/draw-lite/machines/wheel.ts、components/draw-lite/worker.ts、components/draw/faces.ts、components/draw/layout.ts、lib/design-tokens.ts、lib/dice/game.ts、lib/draw/balls.ts、lib/draw/dice-tray.ts、lib/gl/first-frame.ts、lib/gl/math.ts、lib/gl/node.ts、lib/gl/obj.ts、lib/gl/orbit.ts、lib/gl/quantize.ts、lib/gl/quat.ts、lib/gl/renderer.ts、lib/gl/scene-file.ts、lib/gl/shaders.ts、lib/gl/stage.ts、lib/gl/texture-slots.ts、lib/gl/tween.ts、lib/gl/viewport.ts、lib/gl/worker-shell.ts、lib/ichiban/tear.ts、lib/monopoly/dice-math.ts、lib/monopoly/rng.ts、lib/three-quality.ts
-export const BOOT_URL = "/launcher/draw-boot.45c427d6e7.js";
-export const WORKER_URL = "/launcher/draw-worker.08e0f50652.js";
+export const BOOT_URL = "/launcher/draw-boot.6d3bfc887c.js";
+export const WORKER_URL = "/launcher/draw-worker.c1bd66760a.js";

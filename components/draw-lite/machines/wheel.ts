@@ -26,7 +26,7 @@ export const wheelMachine: MakeMachine = ({ textures, still }) => {
       wheel({ node }) {
         wheel = node;
         const face = node.getObjectByName("face")!.draws[0];
-        face.mat = { ...(face.mat as BasicMat), map: textures.slotOf("wheel", plain()) };
+        face.mat = { ...(face.mat as BasicMat), map: textures.slotOf("wheel", plain()), opaque: true };
         pegs = node.getObjectByName("pegs")!.draws[0]; pegs.bounds = undefined;
         setPegs(6);
       },
@@ -43,7 +43,9 @@ export const wheelMachine: MakeMachine = ({ textures, still }) => {
       if (now < spin.at + spin.ms || angle !== spin.to) { angle = spinAt(spin, now); busy = true; }
       const was = flick, want = pegged ? flickAt(angle, count) : 0;
       flick += (want - flick) * (1 - Math.exp(-dt * 40));
-      if (busy || Math.abs(flick - was) > 1e-4) { wheel.rotation.z = -angle * DEG; pivot.rotation.z = flick; }
+      // 指針自己彈回去時鏡頭可能已經停了（手機一露出來就位）：沒停穩就繼續畫
+      if (Math.abs(flick - was) > 1e-3) busy = true;
+      if (busy) { wheel.rotation.z = -angle * DEG; pivot.rotation.z = flick; }
       return busy;
     },
   };

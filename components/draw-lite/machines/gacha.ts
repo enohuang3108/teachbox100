@@ -82,7 +82,7 @@ export const gachaMachine: MakeMachine = ({ stage, textures, still, camera }) =>
         capsule = node; lid = node.getObjectByName("lid")!; lids = ["lidOut", "lidIn", "lidLip"].map((n) => node.getObjectByName(n)!.draws[0]);
         invert(toMachine, parent);
       },
-      paper({ node }) { paper = node; paperDraw = node.draws[0]; paperDraw.bounds = undefined; paperDraw.castBoth = true; paperDraw.mat = { ...(paperDraw.mat as BasicMat), map: textures.slotOf("paper") }; },
+      paper({ node }) { paper = node; paperDraw = node.draws[0]; paperDraw.bounds = undefined; paperDraw.castBoth = true; paperDraw.mat = { ...(paperDraw.mat as BasicMat), map: textures.slotOf("paper"), opaque: true }; },
       shine({ node }) { shine = node; },
       ballTop({ draws }) { top = roomFor(draws[0]); },
       ballBottom({ draws }) { bottom = roomFor(draws[0]); },
