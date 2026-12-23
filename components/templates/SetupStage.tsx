@@ -51,7 +51,8 @@ export function SetupStage({
         id={GAME_STAGE_ID}
         data-unit={String(page.key)}
         // 圓鈕直接浮在場景上，場景鋪滿；有頂列的才讓位
-        className={asPage ? "mx-auto w-full max-w-4xl" : cn("relative w-full", !(started && play) && "max-md:pt-20")}
+        // 開始前先給高度：有些場景等程式到了才出現，沒有高度的話左下角的標題會先跑到畫面外
+        className={asPage ? "mx-auto w-full max-w-4xl" : cn("relative w-full", !started && "md:min-h-svh", !(started && play) && "max-md:pt-20")}
         style={{ "--setup-w": "clamp(22rem, 42vw, 35rem)" } as CSSProperties}
       >
         <div data-stage-inner inert={open || play?.pause?.paused}>
@@ -62,6 +63,7 @@ export function SetupStage({
         {/* 底下墊一層紙色漸層：運鏡拉近時標題後面會是城堡、草地，沒墊會看不清楚 */}
         <div
           aria-hidden={started}
+          data-testid="setup-title"
           className={cn(
             "from-paper via-paper/85 pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t to-transparent pt-28 pr-[calc(var(--setup-w)+2.5rem)] pb-10 pl-10 transition-[opacity,visibility] duration-(--duration-normal) ease-out max-md:hidden",
             started && "invisible opacity-0",
