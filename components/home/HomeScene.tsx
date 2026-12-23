@@ -32,8 +32,8 @@ function canRender() {
 // 直接 import 的話連計時器這種沒有 3D 的頁也要下載、解析整套 three.js。改成動態載入，首頁在 HTML 一到就平行抓
 const loadIslands = () => import("@/components/home/islands/scene");
 type IslandScene = Awaited<ReturnType<Awaited<ReturnType<typeof loadIslands>>["createIslandScene"]>>;
-// 只在首頁：不擋的話每一頁都多抓 3D 的程式與這張 154 KB 的圖
-if (typeof window !== "undefined" && location.pathname === "/" && worthTrying()) {
+// three.js 版只在開發時的 /three/home，正式首頁是 components/home-lite/
+if (typeof window !== "undefined" && location.pathname === "/three/home" && worthTrying()) {
   new Image().src = atlas.src;
   void loadIslands();
 }

@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 
-/** 讓這一頁拿不到 WebGL：首頁就停在靜態圖，畫面固定、可以截圖比對 */
-export const withoutWebGL = (page: Page) =>
+/** 只拿掉主執行緒的 WebGL；worker 照樣畫得出來，測試請用下面的 withoutScene */
+const withoutWebGL = (page: Page) =>
   page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {

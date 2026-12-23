@@ -1,6 +1,7 @@
 // 首頁自己的引擎：worker＋OffscreenCanvas（lib/gl/worker-shell.ts 的共用骨架）。兩個場景檔一邊收一邊畫（開場看得到的先到），
 // 捲動時間軸、火車、鋪軌照 three.js 版（components/home/islands/scene.js、world.js）搬過來，會動的物件用 lib/gl/node.ts 的場景樹。
 // 打包：node scripts/launcher/build-worker.mjs home（輸出 public/launcher/home-worker.*.js）
+import { createSlowWatch } from "@/lib/gl/slow-watch";
 import type { Draw, Renderer } from "@/lib/gl/renderer";
 import { identity, lookAt, perspective, type V3 } from "@/lib/gl/math";
 import type { Node } from "@/lib/gl/node";
@@ -301,11 +302,20 @@ function act(hit: ReturnType<typeof pick>) {
   else if (hit.i === 3) toys?.drawCapsule();
 }
 
+// ---------- 太慢時的退路（跟 three.js 版同一套門檻） ----------
+const speed = createSlowWatch({ slow: 30, tooSlow: 45 });
+let low = false, stopped = false;
+function watchSpeed(now: number) {
+  const act = speed.step(now);
+  if (act === "low") { low = true; shadowMoved = true; place(); }
+  else if (act === "stop") { stopped = true; shell.fail("這台裝置跑不順，改放靜態圖"); }
+}
+
 // ---------- 畫面大小 ----------
 function place() {
   if (!view || !canvas) return;
   const { width: W, canvasHeight: CH, dpr } = view;
-  const [w, h] = canvasPixels({ width: W, height: CH, dpr }, cap, 0);
+  const [w, h] = canvasPixels({ width: W, height: CH, dpr: low ? Math.min(dpr, 1) : dpr }, cap, 0);
   // 大小沒變就不要設：設了會清空畫布，第一格要重新等主執行緒掛上
   if (canvas.width !== w) canvas.width = w;
   if (canvas.height !== h) canvas.height = h;
@@ -361,6 +371,7 @@ async function init(m: Init) {
 }
 
 /** 其餘的世界：開場畫完才抓，不跟開場搶頻寬 */
+let restDone = false;
 async function loadRest() {
   if (restStarted || !rest) return;
   restStarted = true;
@@ -374,6 +385,8 @@ async function loadRest() {
   // 收齊了：同形同材質的合成一批。扭蛋掉出來那顆不合：蓋子每次換材質
   const alone = new Set(toyNodes.filter((n) => n.role === "capsule").flatMap((n) => n.draws)), pooled = poolDraws(draws.filter((d) => !alone.has(d)));
   draws = [...draws.filter((d) => alone.has(d)), ...pooled.draws]; syncPools = pooled.sync;
+  speed.restart(); // 新東西第一次畫要編 shader，那幾格不算慢
+  restDone = true;
   shell.mark("rest");
   shell.ctx.postMessage({ type: "rest", marks: shell.marks });
 }
@@ -387,7 +400,9 @@ function setup() {
 // ---------- 每一格 ----------
 let scrollTarget = 0, y = 0, last = 0;
 function frame(now: number, r: Renderer) {
-  if (!file || !view || !draws.length) return false;
+  if (stopped || !file || !view || !draws.length) return false;
+  watchSpeed(now);
+  if (stopped) return false;
   const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 0.001;
   last = now;
   // 捲動位置由主執行緒平滑好傳來（跟卡片、文字用同一個數字，方塊才落得準）
@@ -430,7 +445,9 @@ function frame(now: number, r: Renderer) {
   sunAt(P.f, 64);
   syncPools();
   if (shadowMoved) { r.invalidateShadow(); shadowMoved = false; }
-  r.render(over < H - 2 ? (game ? game.draws(draws.slice()) : draws) : []);
+  const list = over < H - 2 ? (game ? game.draws(draws.slice()) : draws) : [];
+  if (low) for (const d of list) d.cast = false; // 降畫質：不畫陰影
+  r.render(list);
   if (firstSeen === firstTotal) {
     shell.complete({ drawCalls: r.drawCalls.last });
     void loadRest().catch((error) => shell.fail(error));
@@ -460,6 +477,8 @@ const shell = runWorker<Init>({
     else if (data.type === "play") { if (data.i === 0) meteor(); else if (data.i === 1) { toot = 1; folk?.cheer(); } else if (data.i === 2) toys?.rollDice(); else if (data.i === 3) toys?.drawCapsule(); }
     // 換配色：形狀不動，只把顏色淡過去
     else if (data.type === "theme") { palette?.show(data.theme as ThemeKey, reduced); dyeRunner(); }
+    // React 接手時問：整座世界是不是早就到了
+    else if (data.type === "rest?") { if (restDone) shell.ctx.postMessage({ type: "rest" }); }
     // 紙籤：主執行緒寫好字的圖
     else if (data.type === "paper") toys?.setPaper(data.image as ImageBitmap);
   },

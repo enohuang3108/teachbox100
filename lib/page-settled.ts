@@ -1,6 +1,6 @@
 /**
  * 「這一頁自己要用的東西都到齊了」。統計、離線檔案這些老師看不到的下載都排在它後面。
- * 首頁由 HomeScene 在 3D 好了（或確定不跑 3D）時呼叫 settle；有 3D 的單元頁在畫出第一格時（lib/reveal-stage.ts，自己引擎的是 use-lite-engine.ts）呼叫；
+ * 首頁由 HomeLiteCanvas 在整座世界到齊（或確定不跑 3D）時呼叫 settle；有 3D 的單元頁在畫出第一格時（lib/reveal-stage.ts，自己引擎的是 use-lite-engine.ts）呼叫；
  * 其他頁打開就呼叫，見 ServiceWorker.tsx。
  */
 export let settle = () => {};

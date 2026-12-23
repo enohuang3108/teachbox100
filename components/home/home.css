@@ -67,7 +67,7 @@ html[data-home-still] .home .home-stop:nth-of-type(even) .home-pin::before {
     background-image: url("/images/home/corner-tall.webp");
   }
 }
-/* 自己的引擎（/home-lite，第一版只有開場）：畫布跟著開場那一屏，一出現就看得到，不淡入 */
+/* 自己的引擎還沒接上捲動舞台時：畫布跟著開場那一屏，一出現就看得到，不淡入 */
 .home[data-scene="lite"] .home-canvas {
   position: absolute;
   height: 100svh;

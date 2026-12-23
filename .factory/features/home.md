@@ -22,13 +22,13 @@ Preconditions: baseline。
 
 - `.factory/verify drive home grid` → 三個頁面的連結清單與預期完全相同
 - `.factory/verify drive home tabs` → 三個 tab 各自的卡片輪流出現
-- `.factory/verify drive home still` → 畫面上是靜態圖，沒有 `<canvas>`
+- `.factory/verify drive home still` → 畫面上是靜態圖，看不到 `<canvas>`
 - `.factory/verify drive home scene` → trace 裡看得到畫布、目錄，最後到 `/noise`
 
 ## Gotchas
 
 - `grid` 一個案例裡冷編譯三個路由，dev 第一次跑會比較慢（spec 用了 `test.slow()`）
 - 新增單元時，`grid` 的預期清單要跟著改（`e2e/home.spec.ts`），這是故意的合約
-- 狀態看 `.home` 的 `data-scene`：`still` 是靜態圖、`ready` 是 3D；headless 沒有 GPU，跑久了會自己退回 `still`
+- `.home[data-scene="ready"]` 是 3D，`html[data-home-still]` 是靜態圖；headless 沒有 GPU，跑久了會自己退回靜態圖
 - 改了首頁文字、單元標題或標語，要重跑 `uv run scripts/home-assets.py`，否則新字會去抓整片完整字型（`e2e/home.spec.ts` 會紅）
 - 視覺基準線截的是靜態圖（`e2e/without-webgl.ts`）

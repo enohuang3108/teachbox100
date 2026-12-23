@@ -8,7 +8,7 @@ import { getOrganizationSchema, getWebsiteSchema } from "@/lib/jsonld";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 
-/** 首頁內容；lite：3D 換成自己的引擎（/home-lite，實驗中） */
+/** 首頁內容。lite：3D 用自己的引擎（正式頁）；不給是 three.js 版，只在開發時的 /three/home */
 export function HomePage({ lite = false, scene }: { lite?: boolean; scene?: React.ReactNode }) {
   const websiteSchema = getWebsiteSchema();
   const organizationSchema = getOrganizationSchema();

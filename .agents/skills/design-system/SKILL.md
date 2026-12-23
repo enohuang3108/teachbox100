@@ -115,7 +115,7 @@ Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
 
 ## 首頁場景配色
 
-首頁浮島有六套配色：春、夏、秋、冬、峽谷、午夜。清單在 `components/home/theme.ts`，色票在 `components/home/islands/themes.js`。改了色票要重跑 `scripts/launcher/export-home.mjs`，自己引擎的首頁（`/home-lite`）才會跟著變。
+首頁浮島有六套配色：春、夏、秋、冬、峽谷、午夜。清單在 `components/home/theme.ts`，色票在 `components/home/islands/themes.js`。改了色票要重跑 `scripts/launcher/export-home.mjs`，正式首頁才會跟著變。
 沒選過的話跟著月份走，選了就記在這台裝置上。練習單元（時鐘、金錢、九九乘法、噪音計）的場景用同一套，跟著首頁選的季節走。這是場景的配色，**不是全站的暗色**，別把它接到 `.dark` 或 token 上。
 切換鈕是 `ThemeSwitch`，跑不動 3D 時由 `home.css` 收掉。
 

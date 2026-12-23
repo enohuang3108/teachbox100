@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { SETUP_PAGES, openSetup } from "./open-setup";
-import { withoutWebGL } from "./without-webgl";
+import { withoutScene } from "./without-webgl";
 
 // 大富翁與九九乘法在下面，多驗改過的值
 const units = [
@@ -25,7 +25,7 @@ for (const unit of units) {
     await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
     // 一進來就畫 3D 的頁，CPU 畫會卡到提示訊息過期才看得到
     const flat = SETUP_PAGES.includes(unit.path) || unit.path.startsWith("/draw/");
-    if (flat) await withoutWebGL(page);
+    if (flat) await withoutScene(page);
     await openSetup(page, unit.path);
     if ("names" in unit) {
       await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華");
@@ -47,7 +47,7 @@ for (const unit of units) {
     const recipientContext = await browser.newContext();
     try {
       const recipient = await recipientContext.newPage();
-      if (flat) await withoutWebGL(recipient);
+      if (flat) await withoutScene(recipient);
       await recipient.goto(url, { waitUntil: "domcontentloaded" });
       // 跟 openSetup 一樣：機器忙時設定卡不只 5 秒才出現
       await recipient.getByRole("dialog").waitFor();
@@ -74,7 +74,7 @@ test("九九乘法的非預設範圍與題數會傳到新瀏覽器", async ({ pa
   const context = await browser.newContext();
   try {
     const recipient = await context.newPage();
-    await withoutWebGL(recipient);
+    await withoutScene(recipient);
     await recipient.goto(url, { waitUntil: "domcontentloaded" });
     await recipient.getByRole("dialog").waitFor();
     await expect(recipient.getByText("已載入分享連結", { exact: true })).toBeVisible();
@@ -89,7 +89,7 @@ test("九九乘法的非預設範圍與題數會傳到新瀏覽器", async ({ pa
 
 test("大富翁的非預設玩家與骰子規則會傳到新瀏覽器", async ({ page, browser }) => {
   await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
-  await withoutWebGL(page);
+  await withoutScene(page);
   await openSetup(page, "/monopoly");
   await page.getByRole("button", { name: "玩家", exact: true }).click();
   await page.getByRole("textbox", { name: "第 1 位玩家名字" }).fill("星星隊");
@@ -104,7 +104,7 @@ test("大富翁的非預設玩家與骰子規則會傳到新瀏覽器", async ({
   const context = await browser.newContext();
   try {
     const recipient = await context.newPage();
-    await withoutWebGL(recipient);
+    await withoutScene(recipient);
     await recipient.goto(url, { waitUntil: "domcontentloaded" });
     await expect(recipient.getByText("已載入分享連結", { exact: true })).toBeVisible();
     await recipient.getByRole("button", { name: "玩家", exact: true }).click();

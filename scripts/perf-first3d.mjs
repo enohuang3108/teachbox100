@@ -29,7 +29,7 @@ function has3D(png) {
   return hits >= 4;
 }
 
-// 首頁（/、/home-lite）：草地不一定是綠的（冬天是雪），改看右下那一角跟頁面底色差多少。
+// 首頁：草地不一定是綠的（冬天是雪），改看右下那一角跟頁面底色差多少。
 // 底色取左上（只有紙色）；右下的取樣點有三成以上不是底色就算 3D 出來了
 function homeVisible(png) {
   const at = (fx, fy) => { const i = (Math.round(fy * (png.height - 1)) * png.width + Math.round(fx * (png.width - 1))) * 4; return [png.data[i], png.data[i + 1], png.data[i + 2]]; };
@@ -55,7 +55,7 @@ const byShades = (path) => /^\/(quiz\/quest|draw|coin|clock|multiplication|noise
 // 計算金錢畫面大半是雪地和米色的布，全部到齊也只有 4 種；3 種就是地面、布與錢都在了
 const least = (path) => (path.startsWith("/coin/value") ? 3 : 4);
 const visible = (path) => (isHome(path) ? homeVisible : byShades(path) ? (png) => shades(png) >= least(path) : has3D);
-const isHome = (path) => /^\/(home-lite)?(\?|$)/.test(path);
+const isHome = (path) => /^\/(three\/home)?(\?|$)/.test(path);
 
 async function measure(browser, path, entry) {
   const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, serviceWorkers: "block" });

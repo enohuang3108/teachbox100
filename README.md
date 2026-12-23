@@ -107,7 +107,7 @@ scripts/            SEO snapshot、IndexNow、GSC 排名查詢
 
 ## 開發慣例
 
-- **首頁先是一份看得懂的 HTML，3D 後來才加上去。** `HomeStage` 是 server component，四座島先用靜態圖；`HomeScene` 一有程式就抓 `components/home/islands/` 的 three.js 場景，跑不動就維持靜態圖。改了島的模型要重跑 `node scripts/home-stills.mjs`
+- **首頁先是一份看得懂的 HTML，3D 後來才加上去。** `HomeStage` 是 server component；3D 用自己的引擎（`components/home-lite/`），程式寫在 HTML 裡、場景檔一到就畫，跑不動才放靜態圖。`components/home/islands/` 的 three.js 版只在開發時的 `/three/home`：改了島的模型要重跑 `node scripts/launcher/export-home.mjs`、`node scripts/launcher/build-worker.mjs home` 與 `node scripts/home-stills.mjs`
 - **首頁的速度目標：0.5 秒內首屏完整、1 秒內可以互動。** 首頁用 `scripts/home-assets.py` 產生的小字型與合圖，改了首頁文字、單元標題或標語要重跑（`uv run scripts/home-assets.py`）。統計、畫面錄製、service worker（離線檔案與完整字型約 17 MB）都排在 `lib/page-settled.ts` 後面，等頁面到齊才開始；新增這類背景下載也放那裡。
 - **`app/pages.config.ts` 是單元的唯一資料來源。** 新增單元 = 加一筆 + 放封面圖 + 在 `app/home.config.ts` 選首頁分類，sitemap 會自己接上
 - **大富翁規則是純函式**（`lib/monopoly/rules.ts`），由 Zustand store 呼叫。測邏輯測那裡，不要測 store

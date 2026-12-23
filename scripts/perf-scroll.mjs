@@ -1,9 +1,9 @@
 // 首頁捲動的順暢度：白板條件（主執行緒 CPU 4 倍；worker 引擎帶 ?slow=4）下用滾輪從開場一路捲到目錄，
 // 量主執行緒卡多久（捲動、文字淡入淡出跟不跟手）、3D 最長一格、每格繪製次數、JS heap。
-//   node scripts/perf-scroll.mjs <port> </,/home-lite?slow=4>
+//   node scripts/perf-scroll.mjs <port> </?slow=4,/three/home>
 import { chromium } from "@playwright/test";
 
-const [port = "3198", paths = "/,/home-lite?slow=4"] = process.argv.slice(2);
+const [port = "3198", paths = "/?slow=4"] = process.argv.slice(2);
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu", "--enable-precise-memory-info"] });
 for (const path of paths.split(",")) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });

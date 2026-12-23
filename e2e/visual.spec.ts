@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { SETUP_PAGES, openSetup } from "./open-setup";
-import { withoutScene, withoutWebGL } from "./without-webgl";
+import { withoutScene } from "./without-webgl";
 
 import { hubs, pages } from "../app/pages.config";
 
@@ -80,7 +80,7 @@ test.describe("靜態頁視覺回歸", () => {
 
   for (const path of ["/", ...hubPaths]) {
     test(`卡牆 ${path}`, async ({ page }) => {
-      if (path === "/") await withoutWebGL(page);
+      if (path === "/") await withoutScene(page);
       if (path === "/draw") await withoutScene(page);
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -135,7 +135,7 @@ test.describe("靜態頁視覺回歸", () => {
 
     test(`${key} 設定頁`, async ({ page }) => {
       // 沒有介紹頁的單元，設定卡旁邊就是 3D 場景，關掉才截得穩
-      if (!start) await withoutWebGL(page);
+      if (!start) await withoutScene(page);
       await page.goto(pages[key].path);
       if (start) await page.getByRole("button", { name: start, exact: true }).click();
       const dialog = page.getByRole("dialog");
