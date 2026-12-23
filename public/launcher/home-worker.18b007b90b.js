@@ -5,7 +5,7 @@ onmessage=({data:d})=>{if(d.type==="code"){if(d.url.startsWith("blob:")){code=d.
 fetch(d.url,{priority:"high"}).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>{code=URL.createObjectURL(new Blob([b],{type:"text/javascript"}));go()}).catch(fail);return}
 q.push(d);if(d.type!=="canvas")return;seen=1;if(!d.pixels)return go();
 const c=d.canvas;[c.width,c.height]=d.pixels;const g=c.getContext("webgl2",${JSON.stringify(bt)});if(!g)return go();
-g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);self.firstFrame=busy=1;
+g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);self.firstFrame=busy=1;postMessage({type:"cleared"});
 const next=()=>{if(busy){busy=0;go()}};setTimeout(next,60);
 requestAnimationFrame(()=>{const m=new MessageChannel;m.port1.onmessage=()=>{m.port1.close();next()};m.port2.postMessage(0)})}`;var wa=`
 in vec4 aPos;

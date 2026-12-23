@@ -5,7 +5,7 @@ onmessage=({data:d})=>{if(d.type==="code"){if(d.url.startsWith("blob:")){code=d.
 fetch(d.url,{priority:"high"}).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>{code=URL.createObjectURL(new Blob([b],{type:"text/javascript"}));go()}).catch(fail);return}
 q.push(d);if(d.type!=="canvas")return;seen=1;if(!d.pixels)return go();
 const c=d.canvas;[c.width,c.height]=d.pixels;const g=c.getContext("webgl2",${JSON.stringify(Ge)});if(!g)return go();
-g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);self.firstFrame=busy=1;
+g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);self.firstFrame=busy=1;postMessage({type:"cleared"});
 const next=()=>{if(busy){busy=0;go()}};setTimeout(next,60);
 requestAnimationFrame(()=>{const m=new MessageChannel;m.port1.onmessage=()=>{m.port1.close();next()};m.port2.postMessage(0)})}`;function Kt(){let e=1,a=0,t=0,r=null,o=null,n=null,i=0,l=0,c=0,f=0,m=0,s=()=>{if(!r||!n)return;i++;let[h,R]=It(n,e,a);o&&t&&o.setShadowSize(a>=1?Math.min(t,1024):t),r.width!==h&&(r.width=h),r.height!==R&&(r.height=R),o?.setSize(r.width,r.height)};return{start(h){a=ta(h.deviceMemory),e=h.cap},attach(h,R){r=h,o=R,s()},shadow(h){t=h,s()},size(h){n={width:h.width,height:h.height,dpr:h.dpr},s()},get current(){return n},get version(){return i},watch(h){if(a>=2||!n)return;let R=m?h-m:0;if(m=h,!R)return;if(l<1200){l+=R;return}if(c+=R,f++,c<1500)return;let T=c/f;c=0,f=0,!(T<=45)&&(a++,l=0,s())}}}var ne=`
 in vec4 aPos;

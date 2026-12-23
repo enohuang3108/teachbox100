@@ -340,6 +340,11 @@ html[data-zhuyin] .zhuyin-text {
   --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
 }
 
+/* 直接開網址：小 worker 拿到畫布以前先不排版（lib/gl/shell.ts 的 holdPage，最多 80 毫秒） */
+html[data-engine-hold] body {
+  display: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -71,3 +71,16 @@ test("換配色：只換顏色，不重新下載場景；重新整理後記得",
   await rest();
   await expect.poll(grass, { timeout: 10_000 }).toBeLessThan(winter - 50);
 });
+
+test("worker 一直沒回應：收著的頁面內容照樣放出來", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.Worker = class extends EventTarget { postMessage() {} terminate() {} } as unknown as typeof Worker;
+    // 記下真的有收過，不然這條測試什麼都沒測到
+    const seen = window as Window & { __held?: boolean };
+    new MutationObserver(() => { if (document.documentElement.dataset.engineHold !== undefined) seen.__held = true; }).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-engine-hold"] });
+  });
+  await page.goto("/home-lite");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => (window as Window & { __held?: boolean }).__held)).toBe(true);
+  await expect(page.locator("html[data-engine-hold]")).toHaveCount(0);
+});
