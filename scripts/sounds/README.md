@@ -2,7 +2,7 @@
 
 每個 `.music.js` 是一個音效，用 [Walzer](https://github.com/DominikScholz/walzer)（commit `45fb9de`）算成音檔。整套都用 G 大調五聲音階，跟答對音（G4 B4 D5）同調。
 
-- 檔名是候選編號，例如 `territory-fall/2A.music.js`。名稱、長度上限、目標音量在 `index.json`；`picked` 是 `false` 的還沒選定，也還沒接進遊戲。
+- 檔名是候選編號，例如 `territory-fall/2A.music.js`。`territory-tick` 和 `territory-go` 是一套，同一個編號一起用。名稱、長度上限、目標音量在 `index.json`；`picked` 是 `false` 的還沒選定，也還沒接進遊戲。
 - 檔案由 Sound Studio（`~/side_project/sound-studio`）放進來，不要直接在這裡改。音檔、遊戲錄影和拍點也在那裡。
 
 ## 改一個音效
