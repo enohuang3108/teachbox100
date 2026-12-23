@@ -219,8 +219,8 @@ export function AnswerButton({
         "flex items-center gap-[0.8cqw] rounded-[calc(var(--r)+var(--pad))] p-[var(--pad)] text-left font-bold",
         "transition-[transform,background-color] duration-press ease-out",
         state === "idle" && "bg-ink/[0.06] text-ink hover:bg-brand-yellow/25 data-pressed:bg-brand-yellow/40",
-        state === "answer" && "bg-success text-paper dark:text-ink",
-        state === "wrong" && "quiz-shake bg-danger text-paper dark:text-ink",
+        state === "answer" && "bg-success text-paper",
+        state === "wrong" && "quiz-shake bg-danger text-paper",
         state === "rest" && "bg-muted text-muted-foreground opacity-70",
       )}
     >
