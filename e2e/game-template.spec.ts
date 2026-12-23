@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
-// GamePageTemplate 的共用合約：介紹頁 → 設定 Dialog → 出題，頂列才出現設定類按鈕
+// GamePageTemplate 的共用合約：進頁就是設定卡 → 出題（沒有頂列、圓鈕浮在場景上）→ 離開要確認才回設定頁
 const pages = [
   "/coin/equivalent",
   "/coin/value",
@@ -11,26 +12,35 @@ const pages = [
 ];
 
 for (const path of pages) {
-  test(`${path} 介紹頁按開始練習，設定後出題`, async ({ page }) => {
-    await page.goto(path, { waitUntil: "domcontentloaded" });
+  test(`${path} 設定卡按開始練習就出題，離開要確認`, async ({ page }) => {
+    await openSetup(page, path);
     await expect(page.getByRole("button", { name: "設定", exact: true })).toHaveCount(0);
-
-    await page.getByRole("button", { name: "開始練習" }).click();
-    // 時鐘的設定分兩站，開始鈕在最後一站
-    const dialog = page.getByRole("dialog");
-    const next = dialog.getByRole("button", { name: "下一步" });
-    while (await next.isVisible()) await next.click();
-    await dialog.getByRole("button", { name: "開始練習" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "開始練習", exact: true }).click();
 
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "設定", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "重新出題" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "練習題目" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "換一題", exact: true })).toBeVisible();
+    // 練習沒有一局、不計時
+    await expect(page.getByRole("button", { name: "重新開始", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "暫停", exact: true })).toHaveCount(0);
+
+    // 聲音開關記在這台裝置
+    await page.getByRole("button", { name: "關閉音效", exact: true }).click();
+    expect(await page.evaluate(() => localStorage.getItem("practiceSound"))).toBe("false");
+
+    await page.getByRole("button", { name: "離開", exact: true }).click();
+    await page.getByRole("dialog", { name: "要離開練習嗎？" }).getByRole("button", { name: "離開", exact: true }).click();
+    await expect(page.getByRole("dialog").getByRole("button", { name: "開始練習", exact: true })).toBeVisible();
   });
 }
 
+const PASSWORD_PATH = "/ultimate-password";
+
 /** 終極密碼：用鍵盤選洞（不經滑鼠點擊的拉近），石頭浮上去後按「放進」 */
 async function placeStone(page: Page, n: number) {
-  await page.getByRole("group", { name: "石台上的洞" }).getByRole("button", { name: `${n} 號洞`, exact: true }).focus();
+  const hole = page.getByRole("group", { name: "石台上的洞" }).getByRole("button", { name: `${n} 號洞`, exact: true });
+  await expect(hole).toBeEnabled(); // 答對的回饋演完才能選洞；還停用時 focus 不會生效
+  await hole.focus();
   await page.keyboard.press("Enter");
   await page.getByRole("button", { name: `放進 ${n} 號洞`, exact: true }).click();
 }
@@ -41,7 +51,7 @@ test("/ultimate-password 先選題庫與難度，再答題縮小範圍並顯示�
     // 語音播放由 question-reading.spec.ts 驗證，這裡只走先答題再解鎖的流程。
     localStorage.setItem("question-speech", JSON.stringify({ state: { reading: false }, version: 0 }));
   });
-  await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
+  await page.goto(PASSWORD_PATH, { waitUntil: "domcontentloaded" });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     /\/ultimate-password$/,
@@ -83,7 +93,7 @@ test("/ultimate-password 先選題庫與難度，再答題縮小範圍並顯示�
 
 test("/ultimate-password 答錯題目先揭曉正解，再換題", async ({ page }) => {
   await page.addInitScript(() => { Math.random = () => 0.11; });
-  await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
+  await page.goto(PASSWORD_PATH, { waitUntil: "domcontentloaded" });
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲" }).click();
   await page.getByRole("button", { name: "否", exact: true }).click();
   await expect(page.getByRole("status", { name: "答錯了，正確答案：是" })).toBeVisible();
@@ -92,7 +102,7 @@ test("/ultimate-password 答錯題目先揭曉正解，再換題", async ({ page
 
 test("/ultimate-password 重新整理後接著玩，密碼與範圍都還在", async ({ page }) => {
   await page.addInitScript(() => { Math.random = () => 0.11; });
-  await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
+  await page.goto(PASSWORD_PATH, { waitUntil: "domcontentloaded" });
   await page.getByRole("dialog").getByRole("button", { name: "開始遊戲" }).click();
   await page.getByRole("button", { name: "是", exact: true }).click();
   await placeStone(page, 50);
@@ -113,7 +123,7 @@ test("/ultimate-password 重新整理後接著玩，密碼與範圍都還在", a
 
 test("/ultimate-password 關閉分頁後清空局面，保留老師設定", async ({ page, context }) => {
   await context.addInitScript(() => { Math.random = () => 0.11; });
-  await page.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
+  await page.goto(PASSWORD_PATH, { waitUntil: "domcontentloaded" });
   const setup = page.getByRole("dialog");
   await setup.getByRole("button", { name: "遊戲設定", exact: true }).click();
   await setup.getByRole("radio", { name: "普通以下" }).click();
@@ -124,7 +134,7 @@ test("/ultimate-password 關閉分頁後清空局面，保留老師設定", asyn
   await page.close();
 
   const newPage = await context.newPage();
-  await newPage.goto("/ultimate-password", { waitUntil: "domcontentloaded" });
+  await newPage.goto(PASSWORD_PATH, { waitUntil: "domcontentloaded" });
   await newPage.getByRole("dialog").getByRole("button", { name: "遊戲設定", exact: true }).click();
   await expect(newPage.getByRole("dialog").getByRole("radio", { name: "普通以下" })).toBeChecked();
   await newPage.getByRole("dialog").getByRole("button", { name: "開始遊戲" }).click();

@@ -1,5 +1,10 @@
-import { expect, test, type Page } from "@playwright/test";
-import { openSetup } from "./open-setup";
+import { expect as base, test, type Page } from "@playwright/test";
+import { openScene } from "./open-setup";
+
+const QUEST_PATH = "/quiz/quest";
+// 跑的是 3D：真的走過去、真的出招，等久一點
+const expect = base.configure({ timeout: 20_000 });
+test.describe.configure({ timeout: 90_000 });
 
 // 基本流程用簡單題，兩招輪替。
 const bank = (length: number) =>
@@ -27,8 +32,8 @@ async function seed(page: Page, monsters = 3, questions = bank(6)) {
       JSON.stringify({ state: { bankId: "quest-bank", cap: "hard", monsters: 3, hearts: 3, sound: false }, version: 2 }),
     );
   }, questions);
-  // 設定頁就是單元頁：一進來設定卡就開著。3D 島歸實機檢查，這裡沒有 WebGL，只留怪物名字與血量
-  await openSetup(page, "/quiz/quest");
+  // 設定頁就是單元頁：一進來設定卡就開著
+  await openScene(page, QUEST_PATH);
   if (monsters === 6) {
     await page.getByRole("button", { name: "遊戲設定" }).click();
     await expect(page.getByText("怎麼打怪？")).toHaveCount(0);
@@ -151,4 +156,47 @@ test("山岳巨人：先破護盾、再打核心，打光闖關成功", async ({
   await answer(page, "正確");
   // 先看石像崩塌，約 3.6 秒後才貼結果
   await expect(page.locator('[data-quest-result="win"]')).toHaveText("闖關成功！", { timeout: 10_000 });
+});
+
+/** 確定畫的是 3D，不是退成靜態圖：走到與打中的時間點才是引擎給的 */
+async function expect3D(page: Page) {
+  await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.quest?.drawn ?? false)).toBe(true);
+  await expect(page.locator('img[src*="quest-valley"]')).toHaveCount(0);
+}
+
+test("3D：走到怪物面前才出題目框，打中才扣血，打倒再走向下一隻", async ({ page }) => {
+  test.setTimeout(90_000);
+  const slow = { timeout: 20_000 };
+  const still: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("quest-valley")) still.push(r.url()); });
+  await page.addInitScript((questions) => {
+    localStorage.setItem("question-banks", JSON.stringify({ state: { banks: [{ id: "quest-bank", title: "打怪測試", questions, off: [], updatedAt: 1 }] }, version: 0 }));
+    localStorage.setItem("quest-game", JSON.stringify({ state: { bankId: "quest-bank", cap: "hard", monsters: 3, hearts: 3, sound: false }, version: 2 }));
+  }, bank(6));
+  await page.goto(QUEST_PATH, { waitUntil: "domcontentloaded" });
+  await page.getByRole("dialog").waitFor(slow);
+  await expect3D(page);
+  await page.getByRole("button", { name: "開始闖關", exact: true }).click();
+  await page.getByRole("button", { name: "開始挑戰", exact: true }).click();
+  await page.waitForTimeout(1500);
+  await expect(card(page)).toBeHidden();
+  await expect(card(page).getByRole("img", { name: "木柴蟹・剩 2 顆心" })).toBeVisible(slow);
+  await answer(page, "正確");
+  await expect(card(page).getByRole("img", { name: "木柴蟹・剩 1 顆心" })).toBeVisible(slow);
+  await proceed(page);
+  await answer(page, "正確");
+  await proceed(page);
+  await page.waitForTimeout(1000);
+  await expect(card(page)).toBeHidden();
+  await expect(card(page).getByRole("img", { name: "黃葉樹精・剩 2 顆心" })).toBeVisible(slow);
+  expect(still, "靜態備援圖只在畫不出 3D 時下載").toEqual([]);
+});
+
+test("拿不到 OffscreenCanvas（舊瀏覽器）：改用靜態山谷圖，照樣能打", async ({ page }) => {
+  await page.addInitScript(() => { delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>).transferControlToOffscreen; });
+  const challenge = await seed(page);
+  await expect(page.locator('img[src*="quest-valley"]')).toBeVisible();
+  await challenge.click();
+  await answer(page, "正確");
+  await expect(card(page).getByRole("img", { name: "木柴蟹・剩 1 顆心" })).toBeVisible();
 });

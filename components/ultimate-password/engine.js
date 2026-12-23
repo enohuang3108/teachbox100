@@ -2,20 +2,13 @@
 // 只播放邏輯已經決定的事：setBoard 給範圍、選到哪個洞、放過石頭的洞、破解或爆炸。每個洞都能放，
 // 密碼還可能在的洞淡淡發光，鏡頭跟著範圍拉近。點洞由畫面上的透明按鈕負責，這裡每幀把按鈕擺到洞上。
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { createToon } from "@/components/cannon/toon";
 import { clamp, kit, mix } from "@/components/home/islands/models";
+import { angleOf, boxOf, BUTTON, cine, DEG, FOV, grid, grooves, HALF, HALO, HOLE, ISLAND_D as D, ISLAND_W as W, LAYERS, LINE, LINK_AT, numberFont, pebbleSize as pebbleOf, ribbon, runes, SOLVE, STRAIGHT, TOP, TOUR_DEG } from "./layout";
 
-const V3 = THREE.Vector3, DEG = Math.PI / 180, FOV = 24, HALF_FOV = Math.tan((FOV / 2) * DEG);
-/** 方形台面的半邊長、台面高度 */
-const HALF = 11, TOP = 1.95;
-/** 洞距最大多少：範圍小時洞不會大到像碗 */
-const MAX_PITCH = 2.3;
-/** 方洞半邊長占洞距多少：洞之間留寬一點，不密 */
-const HOLE = 0.24;
-// 遊玩時跟圈叉、領地戰一樣從正上方看；差 0.1 度讓鏡頭分得出哪邊是上
-const STRAIGHT = 89.9 * DEG;
-const TOUR_DEG = 5;
+const V3 = THREE.Vector3, HALF_FOV = Math.tan((FOV / 2) * DEG);
 const EDGES = /** @type {const} */ (["top", "right", "bottom", "left"]);
 // 方洞排成格子、洞距拉開、每個稍微歪一點：一大片一樣的深色圓洞會讓人起雞皮疙瘩（密集恐懼）
 const COLOR = {
@@ -23,17 +16,6 @@ const COLOR = {
   wall: new THREE.Color("#7f7566"),
   lip: new THREE.Color("#988f7e"),
 };
-
-/**
- * 數字排成正方形（範圍只能選 36、100、144、324），從左上往右、一排排往下，跟百數表一樣。
- * @param {number} count
- */
-export function grid(count) {
-  const cols = Math.ceil(Math.sqrt(count)), rows = Math.ceil(count / cols);
-  const pitch = Math.min(MAX_PITCH, (HALF * 2 - 2.6) / Math.max(cols, rows));
-  const pts = Array.from({ length: count }, (_, i) => [((i % cols) - (cols - 1) / 2) * pitch, (Math.floor(i / cols) - (rows - 1) / 2) * pitch]);
-  return { pitch, pts, cols, rows };
-}
 
 /**
  * @param {HTMLCanvasElement} canvas
@@ -47,6 +29,8 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
   // 方向光只拿來投影子，明暗由三色平塗決定
   const sun = new THREE.DirectionalLight("#ffffff", 1); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 1.75, lights: [sun], scene });
   const toon = createToon(); toon.sideRight.value.set(0.92, 0, -0.39);
   const K = kit(toon);
   const sand = K.m("#d8c8a6", { top: "#f4ead0", right: "#c2b08c" });
@@ -56,9 +40,7 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
   const tint = K.m("#ffffff", { top: "#ffffff", right: "#ffffff", tint: 1 });
 
   // ---------- 島：草地、兩層沙岩台座、灰石台面 ----------
-  // 島要大到遊玩時從正上方看，整個畫面都還在島上；斜看（設定頁）時才看得到島浮著
   const root = new THREE.Group(); scene.add(root);
-  const W = 66, D = 54;
   K.base(root, W, D, "#a66a4a", "#c58a5f", "#74452f", "#5fae8c", "#80cba7");
   // 兩層沙岩台座，上面一塊灰石板
   K.rbox(HALF * 2 + 3, 0.6, HALF * 2 + 3, 0.2, "#c9b791", root, 0, 0.3, 0).material = sandDeep;
@@ -143,40 +125,6 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
         #include <colorspace_fragment>
       }`,
   });
-  const lines = [];
-  /** 一條平貼在台面上的帶子；破解時另一份寬的當光暈 */
-  function strip(points, width, closed = false) {
-    band(points, width, closed, TOP + 0.012, lines);
-    band(points, width + 0.34, closed, TOP + 0.016, halos);
-  }
-  const halos = [];
-  function band(points, width, closed, y, into) {
-    const pos = [], n = points.length;
-    for (let i = 0; i < n; i++) {
-      const [x, z] = points[i], prev = points[closed ? (i - 1 + n) % n : Math.max(0, i - 1)], next = points[closed ? (i + 1) % n : Math.min(n - 1, i + 1)];
-      let tx = next[0] - prev[0], tz = next[1] - prev[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
-      pos.push(x - tz * width / 2, y, z + tx * width / 2, x + tz * width / 2, y, z - tx * width / 2);
-    }
-    const index = [];
-    for (let i = 0; i < (closed ? n : n - 1); i++) { const a = i * 2, b = ((i + 1) % n) * 2; index.push(a, b, a + 1, a + 1, b, b + 1); }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(index);
-    into.push(geo);
-  }
-  const circle = (r, n = 96) => Array.from({ length: n }, (_, i) => [r * Math.sin((i / n) * 2 * Math.PI), -r * Math.cos((i / n) * 2 * Math.PI)]);
-  const polygon = (r, n, turn = 0) => Array.from({ length: n }, (_, i) => { const a = (i / n) * 2 * Math.PI + turn; return [r * Math.sin(a), -r * Math.cos(a)]; });
-  const squareLine = (h) => [[-h, -h], [h, -h], [h, h], [-h, h]];
-  // 外圈雙方框，中間一圈符文：短刻線、菱形、小圈輪流
-  strip(squareLine(HALF - 0.35), 0.18, true); strip(squareLine(HALF - 1.25), 0.12, true); strip(squareLine(HALF - 1.45), 0.06, true);
-  const band0 = HALF - 0.8;
-  for (let i = 0, t = -band0 + 0.7; t < band0 - 0.5; t += 1.4, i++) {
-    for (const [cx, cz, nx, nz] of [[t, -band0, 0, 1], [band0, t, 1, 0], [-t, band0, 0, 1], [-band0, -t, 1, 0]]) {
-      if (i % 3 === 0) strip([[cx - nx * 0.28, cz - nz * 0.28], [cx + nx * 0.28, cz + nz * 0.28]], 0.09);
-      else if (i % 3 === 1) strip(polygon(0.2, 4).map(([x, z]) => [x + cx, z + cz]), 0.06, true);
-      else strip(circle(0.13, 12).map(([x, z]) => [x + cx, z + cz]), 0.05, true);
-    }
-  }
-  // 洞底下整面的魔法陣：大圓、六芒星
-  strip(circle(HALF - 1.6, 160), 0.1, true); strip(polygon(HALF - 1.6, 3), 0.11, true); strip(polygon(HALF - 1.6, 3, Math.PI), 0.11, true);
   const holes = { mesh: [], pts: [], pitch: 1, count: 0, low: 0 };
   // 光暈：同一道波前，暖色往外暈開，疊加上去
   const haloMat = carve.clone();
@@ -190,11 +138,10 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
     }`;
   const center = new THREE.Mesh(new THREE.BufferGeometry(), carve); root.add(center);
   const centerHalo = new THREE.Mesh(new THREE.BufferGeometry(), haloMat); centerHalo.renderOrder = 1; root.add(centerHalo);
-  const carving = new THREE.Mesh(mergeLines(lines), carve); root.add(carving);
-  const carvingHalo = new THREE.Mesh(mergeLines(halos), haloMat); carvingHalo.renderOrder = 1; root.add(carvingHalo);
-  function mergeLines(from) {
-    const pos = [], index = []; let base = 0;
-    for (const g of from.splice(0)) { pos.push(...g.attributes.position.array); for (const i of g.index.array) index.push(i + base); base += g.attributes.position.count; g.dispose(); }
+  const carving = new THREE.Mesh(ribbonGeo(runes(), LINE), carve); root.add(carving);
+  const carvingHalo = new THREE.Mesh(ribbonGeo(runes(), HALO), haloMat); carvingHalo.renderOrder = 1; root.add(carvingHalo);
+  function ribbonGeo(strips, kind) {
+    const { pos, index } = ribbon(strips, kind);
     const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(index); return geo;
   }
 
@@ -209,8 +156,6 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
     return new THREE.ShapeGeometry(sh, 4).rotateX(-Math.PI / 2);
   }
   const lipGeo = square(1.2, 0.26), wallGeo = square(1, 0.2), floorGeo = square(0.86, 0.14);
-  /** 每個洞稍微歪多少（正負 12 度），固定亂數，重整也一樣；排成格子還看得出一排排 */
-  const angleOf = (i) => (((((Math.sin(i * 12.9898 + 4.1) * 43758.5453) % 1) + 1) % 1) - 0.5) * 0.42;
   const place = (im, i, x, y, z, size, a) => im.setMatrixAt(i, m4.makeRotationY(a).scale(new V3(size, 1, size)).setPosition(x, y, z));
   // 光圈畫成一片薄板：亮度放在每個洞的 instanceColor.r，貼著洞緣最亮、往外淡掉
   const ringMat = new THREE.ShaderMaterial({
@@ -236,14 +181,13 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
   const m4 = new THREE.Matrix4(), c3 = new THREE.Color();
   function layout(count) {
     for (const o of [...holes.mesh, rings].filter(Boolean)) { root.remove(o); o.dispose(); }
-    const { pitch, pts, cols, rows } = grid(count);
+    const plan = grid(count), { pitch, pts } = plan;
     const r = pitch * HOLE;
-    holes.mesh = [[lipGeo, 0.004], [wallGeo, 0.008], [floorGeo, 0.012]].map(([geo, lift], layer) => {
+    holes.mesh = [lipGeo, wallGeo, floorGeo].map((geo, layer) => {
       const im = new THREE.InstancedMesh(geo, tint, count);
       im.receiveShadow = true;
+      const lift = LAYERS[layer].lift, off = LAYERS[layer].off * r;
       pts.forEach(([x, z], i) => {
-        // 光從左前方來，洞底往左下偏，露出右上那條被照亮的內壁
-        const off = layer === 2 ? r * 0.14 : 0;
         place(im, i, x - off, TOP + 0.02 + lift, z + off, r, angleOf(i));
         im.setColorAt(i, layer === 0 ? COLOR.lip : layer === 1 ? COLOR.wall : COLOR.floor);
       });
@@ -254,15 +198,9 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
     pts.forEach(([x, z], i) => { place(rings, i, x, TOP + 0.05, z, r * 2.2, angleOf(i)); rings.setColorAt(i, c3.setRGB(0, 0, 0)); });
     root.add(rings);
     lit = new Float32Array(count); litTo = new Float32Array(count); litAt = new Float32Array(count);
-    holes.box = { x0: pts[0][0], x1: pts[Math.min(cols, count) - 1][0], z0: pts[0][1], z1: pts[count - 1][1] };
-    // 每一排刻一道溝，把 10 個洞串成一排
-    center.geometry.dispose();
-    for (let row = 0; row < rows; row++) {
-      const first = pts[row * cols], last = pts[Math.min(count, (row + 1) * cols) - 1];
-      strip([[first[0] - pitch * 0.5, first[1]], [last[0] + pitch * 0.5, first[1]]], Math.max(0.05, pitch * 0.07));
-    }
-    center.geometry = mergeLines(lines);
-    centerHalo.geometry.dispose(); centerHalo.geometry = mergeLines(halos);
+    holes.box = boxOf(plan);
+    center.geometry.dispose(); center.geometry = ribbonGeo(grooves(plan), LINE);
+    centerHalo.geometry.dispose(); centerHalo.geometry = ribbonGeo(grooves(plan), HALO);
   }
   const holeAt = (n, o = new V3()) => {
     const p = holes.pts[clamp(n - holes.low, 0, holes.count - 1)] ?? [0, 0];
@@ -277,7 +215,7 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
     const o = new THREE.Mesh(pebbleGeo, pebbleMat); o.castShadow = o.receiveShadow = true; o.visible = false; root.add(o); return o;
   }
   const hover = pebble(), crown = pebble(), rests = [];
-  const pebbleSize = () => holes.pitch * HOLE * 0.78;
+  const pebbleSize = () => pebbleOf(holes.pitch);
   function seat(o, n, y = 0) {
     holeAt(n, o.position); const s = pebbleSize();
     o.scale.set(s, s * 0.5, s); o.position.y = TOP + s * 0.15 + y; o.rotation.set(0, angleAt(n), 0); o.visible = true;
@@ -309,7 +247,7 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
     }
     const orb = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: GOLD, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
     orb.position.set(p.x, p.h + 0.75, p.z); orb.scale.setScalar(0.001); root.add(orb);
-    return { p, rune, orb, rank: 0 };
+    return { p, g, rune, orb, rank: 0 };
   });
   // 繞一圈相鄰的兩根立石之間各一道光：細的芯加一層粗的光暈
   const around = [...shrine].sort((a, b) => Math.atan2(a.p.x, a.p.z) - Math.atan2(b.p.x, b.p.z));
@@ -325,12 +263,6 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
     for (const m of parts) { m.position.copy(from); m.quaternion.copy(q); m.visible = false; m.renderOrder = 3; root.add(m); }
     return { parts, len };
   });
-  /** 破解演出的時間軸（ms，從石頭落進洞算）；改了要一起改 WinCelebration.tsx 的 OPEN_MS */
-  const SOLVE = { ignite: 1900, gap: 170, link: 80 };
-  const linkAt = SOLVE.ignite + shrine.length * SOLVE.gap + 100;
-  /** 光圈連完、開鎖聲與「破解成功！」出來的時候 */
-  const doneAt = linkAt + links.length * SOLVE.link + 120;
-
   // ---------- 狀態 ----------
   let board = { low: 0, high: -1, rangeLow: 0, rangeHigh: -1, guess: null, picking: false, solved: null, lost: null };
   let view = "tour", width = 0, height = 0, free = { top: 0, right: 0, bottom: 0, left: 0 };
@@ -426,7 +358,7 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
     }
     // 光沿著立石一段段連成一圈
     links.forEach((l, i) => {
-      const k = clamp((e - linkAt - i * SOLVE.link) / 220);
+      const k = clamp((e - LINK_AT - i * SOLVE.link) / 220);
       for (const m of l.parts) { m.visible = k > 0; m.scale.set(1, Math.max(0.001, l.len * k), 1); }
     });
   }
@@ -448,7 +380,9 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
     if (solvedAt !== null && view === "game") {
       // 重整後直接在破解畫面：沒有剛才的鏡頭，從正上方看整塊石板開始
       cineFrom ??= { f: new V3(0, TOP, 0), az: 0, el: STRAIGHT, d: fit(HALF * 2, HALF * 2) };
-      return { ...cine(performance.now() - solvedAt, fit), ox, oy, cut: true };
+      const p = holeAt(board.solved);
+      const shot = cine(performance.now() - solvedAt, { from: { ...cineFrom, f: cineFrom.f.toArray() }, x: p.x, z: p.z, pitch: holes.pitch, fit });
+      return { ...shot, f: new V3(...shot.f), ox, oy, cut: true };
     }
     // 爆炸時看整個台面，只剩密碼那個洞開著
     if (board.lost !== null) {
@@ -462,27 +396,6 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
     const pad = holes.pitch * 0.7, least = holes.pitch * 4;
     const w = Math.max(least, x1 - x0 + pad * 2), h = Math.max(least, z1 - z0 + pad * 2);
     return { f: new V3((x0 + x1) / 2, TOP, (z0 + z1) / 2), az: 0, el: STRAIGHT, d: fit(w, h), ox, oy };
-  }
-
-  /**
-   * 破解運鏡：特寫那個洞 → 壓低繞著石台走、看立石一根根亮 → 升高看整圈光。
-   * 關鍵格之間用 Catmull-Rom 串起來，一路連續不停頓。
-   */
-  function cine(e, fit) {
-    const p = holeAt(board.solved), pd = holes.pitch;
-    const keys = [
-      [0, cineFrom.f.x, cineFrom.f.y, cineFrom.f.z, cineFrom.az, cineFrom.el, Math.log(cineFrom.d)],
-      [1100, p.x, TOP, p.z, 0, 58 * DEG, Math.log(fit(pd * 5, pd * 5))],
-      [SOLVE.ignite, 0, TOP + 0.6, 0, 65 * DEG, 20 * DEG, Math.log(fit(HALF * 2.2, HALF * 1.1))],
-      [linkAt, 0, TOP + 0.9, 0, -40 * DEG, 15 * DEG, Math.log(fit(HALF * 2, HALF))],
-      [doneAt + 900, 0, TOP + 2.4, 0, -20 * DEG, 40 * DEG, Math.log(fit(HALF * 2.7, HALF * 2))],
-    ];
-    const last = keys.length - 1, at = Math.min(e, keys[last][0]);
-    let i = 0; while (i < last - 1 && at > keys[i + 1][0]) i++;
-    const u = clamp((at - keys[i][0]) / (keys[i + 1][0] - keys[i][0]));
-    const k0 = keys[Math.max(0, i - 1)], k1 = keys[i], k2 = keys[i + 1], k3 = keys[Math.min(last, i + 2)];
-    const cr = (j) => 0.5 * (2 * k1[j] + (-k0[j] + k2[j]) * u + (2 * k0[j] - 5 * k1[j] + 4 * k2[j] - k3[j]) * u * u + (-k0[j] + 3 * k1[j] - 3 * k2[j] + k3[j]) * u * u * u);
-    return { f: new V3(cr(1), cr(2), cr(3)), az: cr(4), el: cr(5), d: Math.exp(cr(6)) };
   }
 
   function aim(t, dt) {
@@ -504,17 +417,14 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
   }
   function placeButtons() {
     const list = buttonsRef.current ?? [];
-    // 洞夠大每個都寫數字；太密只寫整十與範圍兩端，當路標
-    const size = pitchPx() * 0.94, every = size >= 26;
-    const font = `${every ? Math.min(size * 0.36, 30) : Math.max(11, size * 0.5)}px`;
+    const size = pitchPx() * BUTTON, font = numberFont(size, board.rangeLow, board.rangeHigh);
     list.forEach((el, i) => {
       if (!el || el.hidden) return;
       const p = holes.pts[i]; if (!p) return;
       at.set(p[0], TOP, p[1]).project(cam);
       el.style.transform = `translate(${((at.x + 1) * width) / 2 - size / 2}px,${((1 - at.y) * height) / 2 - size / 2}px)`;
       el.style.width = el.style.height = `${size}px`;
-      const n = holes.low + i;
-      el.style.fontSize = every || n % 10 === 0 || n === board.rangeLow || n === board.rangeHigh ? font : "0px";
+      el.style.fontSize = font(holes.low + i);
     });
   }
 
@@ -532,11 +442,34 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
+    quality.frame(now);
     if (width > 1 && height > 1) render(now, dt);
   }
   raf = requestAnimationFrame(frame);
   const lost = (e) => { e.preventDefault(); if (!dead) onLost(); };
   canvas.addEventListener("webglcontextlost", lost);
+  // 給 scripts/launcher/export-unit.mjs 匯出，正式版沒有。島與台座整座匯出；洞、石頭、連線只匯出一份零件，數量與位置由自己的引擎照 layout.ts 擺
+  if (process.env.NODE_ENV === "development") {
+    let parts = null;
+    const makeParts = () => {
+      const g = new THREE.Group(); g.visible = false; root.add(g);
+      const part = (role, geo, mat, i = 0) => { const o = new THREE.Mesh(geo, mat); g.add(o); return { o, role, i }; };
+      const list = [...[lipGeo, wallGeo, floorGeo].map((geo, i) => part("hole", geo, tint, i)), part("pebble", pebbleGeo, pebbleMat), part("glow", glow.geometry, glowMat), part("link", coreGeo, linkCore, 0), part("link", haloGeo, linkHalo, 1)];
+      for (const { o, role } of list) { o.receiveShadow = role === "hole" || role === "pebble"; o.castShadow = role === "pebble"; }
+      return list;
+    };
+    const lin = (c) => c.toArray(), u = carve.uniforms;
+    Object.assign(window, { __password: { get exportable() {
+      return {
+        scene, sun, cam, dyn: (parts ??= makeParts()),
+        skip: [...holes.mesh, rings, center, centerHalo, carving, carvingHalo, hover, crown, ...rests, glow, ...shrine.flatMap((st) => [st.g, st.orb]), ...links.flatMap((l) => l.parts)],
+        extra: () => ({
+          pillars: pillars.map(({ x, z, h, rot }) => ({ x, z, h, rot: [rot.x, rot.y, rot.z] })),
+          colors: { layers: [COLOR.lip, COLOR.wall, COLOR.floor].map(lin), dark: lin(u.uDark.value), glow: lin(u.uGlow.value), hot: lin(u.uHot.value), ring: lin(ringMat.uniforms.uColor.value), gold: lin(GOLD), carved: lin(CARVED) },
+        }),
+      };
+    } } });
+  }
 
   return {
     /** insets 是畫布四邊被頂列、設定卡、題目框蓋住多少 */
@@ -544,13 +477,14 @@ export function createPasswordEngine(canvas, { reducedMotion: still, onLost }) {
       const sized = w !== width || h !== height;
       width = w; height = h; if (EDGES.some((e) => insets[e] !== free[e])) free = { ...insets };
       if (w < 2 || h < 2) return;
-      if (sized) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); render(performance.now(), 0); }
+      if (sized) { quality.size(w, h); render(performance.now(), 0); }
     },
     show(next) { view = next; },
     /** 照數字順序的洞按鈕；傳 ref，數量跟著範圍變 */
     setButtons(ref) { buttonsRef = ref; },
     setBoard,
     dispose() {
+      quality.dispose();
       dead = true; cancelAnimationFrame(raf); canvas.removeEventListener("webglcontextlost", lost);
       scene.traverse((o) => o.geometry?.dispose());
       [carve, haloMat, glowMat, ringMat, linkCore, linkHalo, ...shrine.flatMap((st) => [st.rune, st.orb.material])].forEach((m) => m.dispose());

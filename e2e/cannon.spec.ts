@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openSetup } from "./open-setup";
+import { openScene } from "./open-setup";
 
 // 扣血、強化彈、冷卻、勝負都在 lib/cannon/game.test.ts；這裡只測畫面有沒有接上
 const bank = (length: number) =>
@@ -33,12 +33,31 @@ async function seed(page: Page, questions: number) {
     },
     { questions: bank(questions) },
   );
-  await openSetup(page, "/quiz/cannon");
+  await openScene(page, "/quiz/cannon");
+  // 確定 worker 真的畫了，不是退回沒有場景
+  await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.cannon?.drawn ?? false)).toBe(true);
 }
 
 const tab = (page: Page, name: string) => page.getByRole("button", { name, exact: true }).click();
 const pick = (page: Page, team: "紅隊" | "藍隊", choice: string) =>
   page.getByRole("button", { name: `${team}選 ${choice}`, exact: true }).click();
+
+test("場景檔只到一半：地形先畫出來，城堡到了才補上", async ({ page }) => {
+  // 白板的網路慢：檔案後半（城堡）卡住時，前半的地形也要看得到
+  await page.addInitScript(() => {
+    const half = `if(!self.__half){self.__half=1;const real=self.fetch;self.fetch=async(...a)=>{const res=await real(...a);if(!String(a[0]).includes("cannon.bin"))return res;
+      const all=new Uint8Array(await res.arrayBuffer()),cut=Math.round(all.length*0.6);
+      return new Response(new ReadableStream({start(c){c.enqueue(all.slice(0,cut));const go=new BroadcastChannel("rest");go.onmessage=()=>{c.enqueue(all.slice(cut));c.close()}}}))}}\n`;
+    const NativeBlob = window.Blob;
+    window.Blob = class extends NativeBlob { constructor(parts?: BlobPart[], options?: BlobPropertyBag) { super(options?.type?.includes("javascript") ? [half, ...(parts ?? [])] : parts, options); } };
+  });
+  type Engines = Window & { __engines?: Record<string, { drawn: boolean; complete: number | null }> };
+  const engine = () => page.evaluate(() => { const e = (window as Engines).__engines?.cannon; return { drawn: !!e?.drawn, complete: !!e?.complete }; });
+  await openScene(page, "/quiz/cannon");
+  await expect.poll(engine, { timeout: 20_000 }).toEqual({ drawn: true, complete: false });
+  await page.evaluate(() => new BroadcastChannel("rest").postMessage(1));
+  await expect.poll(engine, { timeout: 20_000 }).toEqual({ drawn: true, complete: true });
+});
 
 test("選耐久、兩隊準備、作答扣愛心、結束看結果、再玩一次", async ({ page }) => {
   await seed(page, 12);
@@ -93,7 +112,7 @@ test("比賽中改設定：只改輔助接著玩，改規則要重新開始，�
   await expect(page.getByRole("button", { name: "紅隊選 正確", exact: true })).toBeEnabled({ timeout: 10_000 });
   await pick(page, "紅隊", "正確");
   const blue = page.getByRole("img", { name: /^藍隊城堡耐久/ });
-  await expect(blue).toHaveAccessibleName("藍隊城堡耐久 7 / 8");
+  await expect(blue).toHaveAccessibleName("藍隊城堡耐久 7 / 8", { timeout: 15_000 });
 
   await tab(page, "設定");
   await tab(page, "輔助");

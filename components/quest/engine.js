@@ -1,44 +1,21 @@
 // 同一座方島從設定巡禮接進第一人稱。遊戲規則在 lib/quest/game，這裡處理表演與鏡頭。
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { createToon } from "@/components/cannon/toon";
-import { clamp, kit, mix, outBack, smooth } from "@/components/home/islands/models";
+import { kit } from "@/components/home/islands/models";
 import { THEMES } from "@/components/home/islands/themes";
 import { SHIELD, TIER } from "@/lib/quest/game";
-import { combat, contactTime } from "./combat";
+import { combat } from "./combat";
 import { BOSS, lineup, MONSTERS } from "./foes";
-import { guardians, joint } from "./guardians";
-import { approach, stations, summit as BOSS_AT, valley } from "./valley";
+import { guardian, joint } from "./guardians";
+import { chestPose, turnCore } from "./poses";
+import { clamp, contactTime, dice, distanceFraction, dolly, EYE, focusPath, LEAP_MS, mix, PANORAMA_SECONDS, RISE_MS, route, SEED, smooth, stations, summit } from "./route";
+import { valley } from "./valley";
 
 const V3 = THREE.Vector3, DEG = Math.PI / 180;
 const EDGES = /** @type {const} */ (["top", "right", "bottom", "left"]);
-const EYE = 1.44, LEAP_MS = 395, RISE_MS = 940;
+const BOSS_AT = new V3(...summit);
 
-// 待機時同步移動鏡位和視線，從小火車掠過河橋、水磨坊和瀑布，再帶到沉睡的巨人。
-const panorama = (points) => new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new V3(x, y, z)), true, "catmullrom", 0.42);
-const dolly = panorama([
-  [-3, 7.3, 25], [6, 7.6, 22], [16, 9, 17.5], [15, 9, 7.5],
-  [5, 8.5, 4.8], [-5, 8, 6.5], [-11, 11, 14], [-11, 10, 23],
-]);
-const focusPath = panorama([
-  [-12, 1.25, 13], [-5, 1.1, 8.5], [7.5, 1.6, 4.6], [7.4, 3, -7],
-  [-2, 4.45, -10], [-4, 4.35, -9], [-5, 1.8, 0], [-10.5, 1, 11],
-]);
-const PANORAMA_SECONDS = 52;
-
-// 長段不再加速衝刺。前後各一小段等加減速，中段勻速，過橋和轉彎維持步頻。
-function route(foe, short) {
-  const path = approach(foe.key, short), length = path.getLength(), end = path.getPoint(1);
-  const az = Math.atan2(end.x - foe.at.x, end.y - foe.at.z);
-  const walk = foe.key === "crab" ? 4100 : 480 + length * 405;
-  return { foe, path, length, end, az, walk };
-}
-function distanceFraction(ms, duration) {
-  const t = Math.min(ms, duration), ramp = 440;
-  const remaining = duration - t;
-  if (t < ramp) return t * t / (2 * ramp * (duration - ramp));
-  if (remaining < ramp) return 1 - remaining * remaining / (2 * ramp * (duration - ramp));
-  return (t - ramp / 2) / (duration - ramp);
-}
 const COLOR = { shield: "#79ece0", core: "#ffd75e" };
 
 /**
@@ -53,6 +30,8 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
   // 方向光只拿來投影子，明暗由三色平塗決定
   const sun = new THREE.DirectionalLight("#ffffff", 1); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 1.75, lights: [sun], scene });
   const toon = createToon({ shade: THEMES.autumn.shade });
   toon.sideRight.value.set(0.83, 0, -0.56);
   // 近看保留首頁的三色分面，遠景稍微染成紙色，避免後排的樹冠和怪物黏在一起。
@@ -74,7 +53,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
   };
   const style = { low: true, palette: THEMES.autumn.palette };
   const K = kit(toon, style);
-  let seed = 271; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const rnd = dice(SEED);
   sun.position.set(-21, 36, 19);
   Object.assign(sun.shadow.camera, { left: -29, right: 29, top: 29, bottom: -29, near: 0.5, far: 101 });
   sun.shadow.camera.updateProjectionMatrix();
@@ -95,7 +74,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
   const basic = (color) => new THREE.MeshBasicMaterial({ color });
 
   function makeFoe({ key, color }) {
-    const station = stations[key], holder = joint(scene), model = joint(holder), parts = {};
+    const station = stations[key], holder = joint(scene), model = joint(holder, 0, 0, 0, "model");
     // 每隻怪的材質共用自己的受擊亮度，避免同顏色的山壁或磨坊一起變白。
     const flash = { value: 0 };
     const local = kit({ ...toon, mat(color, options) {
@@ -103,11 +82,11 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
       mat.uniforms.uFlash = flash;
       return mat;
     } }, style);
-    const pose = guardians[key](local, model, parts);
+    const { joints, pose } = guardian(key, local, model);
     const at = new V3(...station.at), hide = new V3(...(station.hide ?? station.at));
     holder.position.copy(hide);
     return {
-      key, color, flash, holder, model, parts, pose, at, hide, station, boss: key === BOSS.key,
+      key, color, flash, holder, model, joints, pose, at, hide, station, boss: key === BOSS.key,
       visible: true, phase: rnd() * 6, hitAt: -1e9, attackAt: -1e9,
     };
   }
@@ -138,8 +117,8 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
     }
     if (next === "ready") scenicTime = 0;
     view = next;
-    trip = view !== "tour" ? route(foeAt(target), target.monsters === 3) : null;
-    if (trip) trip.previous = previous;
+    const foe = foeAt(target);
+    trip = view !== "tour" ? { foe, ...route(foe.key, target.monsters === 3), previous } : null;
     arriving = !!trip && approaching;
     elapsed = view === "ready" || (arriving && !still) ? -(returning?.duration ?? 0) : Infinity;
   }
@@ -149,16 +128,17 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
     g.rotation.y = -0.42;
     K.rbox(1, 0.6, 0.7, 0.08, "#b0703f", g, 0, 0.3, 0);
     K.rbox(1.04, 0.12, 0.74, 0.04, "#f2c14e", g, 0, 0.42, 0);
-    const lid = new THREE.Group(); lid.position.set(0, 0.6, -0.35); g.add(lid);
+    const lid = joint(g, 0, 0.6, -0.35, "lid");
     K.rbox(1, 0.28, 0.7, 0.1, "#c2814b", lid, 0, 0.12, 0.35);
-    const heart = glow("#ff6b6b", 0.9, 0); heart.position.set(0, 0.8, 0); g.add(heart);
+    const heart = glow("#ff6b6b", 0.9, 0); heart.position.set(0, 0.8, 0); heart.name = "heart"; g.add(heart);
     chest = { g, lid, heart, openAt: -1e9, open: false };
   }
 
-  const crystals = boss.parts.shields;
+  const { joints: bossJoint } = boss, core = bossJoint("core"), crystals = [0, 1, 2].map((i) => bossJoint(`shield${i}`));
   const coreGlow = glow("#ff7224", 4.9, 0.55);
   coreGlow.material.blending = THREE.AdditiveBlending;
-  boss.parts.core.add(coreGlow);
+  coreGlow.name = "coreGlow";
+  core.add(coreGlow);
 
   // ---------- 粒子：命中閃光、碎片 ----------
   const fx = [];
@@ -191,13 +171,13 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
   // target 是已存檔的答案。shown 控制模型，命中後稍留幾幀再讓怪物解體。
   let target = null, shown = null, applied = null, shot = null, winAt = null, crumble = null;
   let side = 1;
-  const paint = combat(scene, cam, glow);
+  const strikes = combat(scene, cam, glow);
   const foeAt = (s) => (s.stage >= s.monsters ? boss : byKey.get(lineup(s.monsters)[s.stage].key));
   function aimPoint({ foe, s }) {
     const point = new V3();
     if (!foe.boss) return foe.model.getWorldPosition(point).addScaledVector(cam.up, foe.station.height * 0.5);
     if (s.shield) return crystals[Math.min(SHIELD, s.hp + s.feedback.damage) - 1].getWorldPosition(point);
-    return foe.parts.core.getWorldPosition(point);
+    return core.getWorldPosition(point);
   }
 
   function setState(next) {
@@ -219,7 +199,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
     const heavy = correct ? TIER[next.weapon] === "heavy" : foe.boss;
     const now = performance.now();
     if (correct && !heavy) side *= -1;
-    shot = { foe, s: next, correct, heavy, side, contact: now + contactTime(next, foe.boss), landed: false };
+    shot = { foe, s: next, correct, heavy, side, contact: now + contactTime(next.weapon, correct, foe.boss), landed: false };
     if (!correct) foe.attackAt = now;
   }
 
@@ -275,8 +255,8 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
         spark(COLOR.shield, 2.8, at, 460, { grow: 2.4 });
       }
     });
-    const plate = boss.parts.plate, plated = s.stage < s.monsters || crystalsLeft > 0;
-    if (plate && plate.visible !== plated) {
+    const plate = bossJoint("plate"), plated = s.stage < s.monsters || crystalsLeft > 0;
+    if (plate.visible !== plated) {
       plate.visible = plated;
       if (!plated && !first && !still) {
         // 左右兩半沿中央的縫向外剝落，命中當下就看得見核心。
@@ -287,7 +267,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
           const vel = new V3(sign * 5.7, 1.7, 3.5).applyQuaternion(boss.holder.quaternion);
           fx.push({ o: fall, born: performance.now(), life: 950, size: 1, solid: true, vel, fall: 17, spin: new V3(2, sign * 4, 0) });
         });
-        spark(COLOR.core, 3.2, boss.parts.core.getWorldPosition(new V3()), 510, { grow: 1.7 });
+        spark(COLOR.core, 3.2, core.getWorldPosition(new V3()), 510, { grow: 1.7 });
       }
     }
     const won = s.result === "win";
@@ -306,7 +286,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
     const parts = [];
     boss.model.updateMatrixWorld(true);
     boss.model.traverseVisible((o) => {
-      if (!o.isMesh || o.parent === boss.parts.core) return;
+      if (!o.isMesh || o.parent === core) return;
       // 每一塊以自己的中心重新定位，落地判斷才準
       const geo = o.geometry.clone(); geo.computeBoundingBox();
       const c = geo.boundingBox.getCenter(new V3()), size = geo.boundingBox.getSize(new V3());
@@ -321,8 +301,8 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
     boss.model.visible = false; boss.visible = false;
     crumble = { parts, at: performance.now() };
     if (instant) { for (let i = 0; i < 300; i++) stepCrumble(1 / 60, true); return; }
-    const from = boss.parts.core.getWorldPosition(new V3());
-    const gem = boss.parts.core.clone();
+    const from = core.getWorldPosition(new V3());
+    const gem = core.clone();
     gem.position.copy(from);
     scene.add(gem);
     crumble.core = { from, gem, burst: false };
@@ -352,7 +332,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
     const k = (now - crumble.at) / 1000;
     if (k < 1.7) {
       c.gem.position.copy(c.from).y += (1 - (1 - clamp(k / 1.7)) ** 3) * 3.6;
-      c.gem.rotation.y += dt * (2 + k * 9);
+      turnCore(c.gem, c.gem.userData.turn + dt * (2 + k * 9));
       c.gem.scale.setScalar(1 + 0.25 * k);
       if (rnd() < 0.5) spark(COLOR.core, 0.5, c.gem.position, 500, { vel: new V3((rnd() - 0.5) * 2, -0.5, (rnd() - 0.5) * 2), grow: 0.2 });
       return;
@@ -372,7 +352,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
   // ---------- 每一幀的動作 ----------
   function animate(now, t, dt) {
     const s = shown;
-    landscape(t, dt);
+    landscape.tick(t, dt);
     if (view === "game") elapsed += dt * 1000;
     if (elapsed >= 0) returning = null;
     const sinceJump = trip ? elapsed - trip.walk - 140 : 0;
@@ -428,10 +408,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
 
     coreGlow.material.opacity = 0.65 + 0.16 * Math.sin(t * 4);
     // 寶箱
-    const ck = clamp((now - chest.openAt) / 900);
-    chest.lid.rotation.x = chest.open ? -1.9 * outBack(ck) : 0;
-    chest.heart.material.opacity = chest.open && ck < 1 ? Math.sin(ck * Math.PI) : 0;
-    chest.heart.position.y = 0.8 + ck * 1.6;
+    chest.heart.material.opacity = chestPose(chest.lid, chest.heart, chest.open, now - chest.openAt);
   }
 
   // ---------- 鏡頭 ----------
@@ -452,8 +429,8 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
     } else if (view === "ready") {
       if (!still) scenicTime += dt;
       const u = (scenicTime / PANORAMA_SECONDS) % 1;
-      dolly.getPoint(u, cam.position);
-      focusPath.getPoint(u, scenicTarget);
+      cam.position.copy(dolly.getPoint(u));
+      scenicTarget.copy(focusPath.getPoint(u));
       cam.lookAt(scenicTarget);
       depth.value = cam.position.distanceTo(scenicTarget);
       cam.fov = 43 + 12 * clamp(1.65 - width / height);
@@ -489,7 +466,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
       if (shot) {
         const age = now - shot.contact, strength = shot.heavy ? 0.024 : 0.014;
         if (age < 0 && shot.correct) {
-          const draw = Math.sin(Math.PI * clamp(-age / contactTime(shot.s, f.boss)));
+          const draw = Math.sin(Math.PI * clamp(-age / contactTime(shot.s.weapon, true, f.boss)));
           if (shot.s.weapon === "light") cam.rotation.z += shot.side * draw * 0.024;
           cam.rotation.x += strength * draw;
         } else if (age >= 0) {
@@ -539,7 +516,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
     const point = shot && (shot.correct
       ? shot.point ?? aimPoint(shot)
       : new V3(0, (free.bottom - free.top) / height, 0.85).unproject(cam));
-    paint(shot, now, point);
+    strikes.tick(shot, now, point);
     renderer.render(scene, cam);
   }
 
@@ -547,6 +524,7 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
+    quality.frame(now);
     if (width > 1 && height > 1 && (!still || dirty)) {
       render(now, dt);
       dirty = false;
@@ -556,18 +534,19 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
   const lost = (e) => { e.preventDefault(); if (!dead) onLost(); };
   canvas.addEventListener("webglcontextlost", lost);
 
-  return {
+  const instance = {
     /** insets 是畫布四邊被頂列、設定卡、題目框蓋住多少 */
     resize(w, h, insets) {
       dirty = true;
       const sized = w !== width || h !== height;
       width = w; height = h; if (EDGES.some((e) => insets[e] !== free[e])) free = { ...insets };
       if (w < 2 || h < 2) return;
-      if (sized) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); render(performance.now(), 0); }
+      if (sized) { quality.size(w, h); render(performance.now(), 0); }
     },
     show,
     setState,
     dispose() {
+      quality.dispose();
       dead = true; cancelAnimationFrame(raf); canvas.removeEventListener("webglcontextlost", lost);
       const materials = new Set();
       scene.traverse((o) => {
@@ -581,5 +560,59 @@ export function createQuestEngine(canvas, { reducedMotion: still, onLost, onArri
       glowTex.dispose();
       renderer.dispose();
     },
+    // 匯出給自己的引擎用（scripts/launcher/export-unit.mjs quest）：地景烘成一份，怪物、寶箱、招式留著關節
+    get exportable() {
+      brighten();
+      const chunk = (color) => K.m(color), debris = ["#af8d70", "#cfb294", "#c9b791", "#e8bd84", ...MONSTERS.map((m) => m.color)];
+      const { flock, streaks, smoke, chimney } = landscape;
+      return {
+        scene, sun, cam, exact: true,
+        dyn: [
+          ...cast.map((f, i) => ({ o: f.holder, role: "foe", i, extra: { key: f.key }, merge: !f.boss })),
+          { o: chest.g, role: "chest", merge: true },
+          { o: strikes.root, role: "combat" },
+          ...streaks.map((o, i) => ({ o, role: "streak", i })),
+          ...smoke.map((o, i) => ({ o, role: "smoke", i })),
+          ...flock.sets.map(({ im }, i) => ({ o: im, role: "flock", i })),
+        ],
+        mats: Object.fromEntries(debris.map((color) => [color, chunk(color)])),
+        extra: () => ({ chimney: chimney.toArray(), flock: flockFile(flock) }),
+      };
+    },
+  };
+  // 塊面的明暗最高到 1.03，場景檔的頂點色存不下超過 1 的：除下來的倍率移到材質上，畫面不變
+  let bright = false;
+  function brighten() {
+    if (bright) return;
+    bright = true;
+    const seen = new Set();
+    scene.traverse(({ geometry, material }) => {
+      if (geometry && !geometry.attributes.normal) geometry.computeVertexNormals(); // 招式的平面沒存法線，匯出器要
+      if (!material?.vertexColors || material.uniforms.uTint.value) return;
+      const c = geometry.attributes.color;
+      for (let i = 0; i < c.count; i++) { c.setX(i, c.getX(i) / 1.05); c.setY(i, c.getY(i) / 1.05); }
+      c.needsUpdate = true;
+      if (seen.has(material)) return;
+      seen.add(material);
+      for (const key of ["uTop", "uLeft", "uRight"]) material.uniforms[key].value.multiplyScalar(1.05);
+    });
+  }
+  if (process.env.NODE_ENV === "development") Object.assign(window, { __quest: instance });
+  return instance;
+}
+
+/** 羊的關節與動作參數，components/home-lite/folk.ts 照著動 */
+function flockFile({ stage, actors, sets }) {
+  const list = [];
+  stage.traverse((o) => { if (o !== stage) list.push(o); });
+  list.unshift(stage);
+  const at = (o) => (o ? list.indexOf(o) : -1);
+  return {
+    joints: list.map((o) => ({ parent: o === stage ? -1 : at(o.parent), p: o.position.toArray(), r: [o.rotation.x, o.rotation.y, o.rotation.z], s: o.scale.toArray() })),
+    sets: sets.map(({ list: nodes }) => nodes.map(({ o }) => at(o))),
+    actors: actors.map((a) => ({
+      root: at(a.root), body: at(a.body), top: at(a.top), neck: at(a.neck), legs: a.legs.map(at), arms: a.arms.map(at),
+      home: a.home.toArray(), turn: a.turn, phase: a.phase, to: a.to?.toArray() ?? null, pose: a.pose ?? null, sheep: !!a.sheep, duck: !!a.duck,
+    })),
   };
 }

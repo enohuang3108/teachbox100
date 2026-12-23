@@ -1,7 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useRef } from "react";
+import { useRef, type ComponentType } from "react";
 import { Axe } from "lucide-react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { QuestResult } from "@/components/organisms/QuestResult";
@@ -10,10 +9,8 @@ import { useInsets } from "@/lib/hooks/useInsets";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { VIEW_ASPECT, cellRect, gridStyle } from "./view";
+import type { SceneProps } from "./RailScene";
 import type { RailGame } from "./useRailGame";
-
-// three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
-const RailScene = dynamic(() => import("./RailScene"), { ssr: false });
 
 const WIDE = COLS + 2 * MARGIN_X;
 const CELLS: Cell[] = Array.from({ length: WIDE * (ROWS + 2 * MARGIN_Y) }, (_, i) => ({
@@ -24,6 +21,7 @@ const BAR = "pointer-events-none absolute inset-x-0 z-10 bg-ink transition-trans
 const CHIP = "rounded-full border-2 border-ink bg-card px-4 py-1 font-display text-body-lg font-extrabold text-ink";
 
 export function RailStage({
+  Scene,
   rail,
   started,
   onTap,
@@ -31,6 +29,8 @@ export function RailStage({
   onSettings,
   quiz,
 }: {
+  /** 3D 場景：自己的引擎（components/rail-rush-lite/）或開發用的 three.js 版（RailScene） */
+  Scene: ComponentType<SceneProps>;
   rail: RailGame;
   /** 還在設定頁時只有場景與運鏡 */
   started: boolean;
@@ -58,7 +58,7 @@ export function RailStage({
         !started && "max-md:hidden",
       )}
     >
-      <RailScene game={game} stepMs={STEP_MS} scene={scene} play={map} insets={insets} />
+      <Scene game={game} stepMs={STEP_MS} scene={scene} play={map} insets={insets} />
       {/* 設定頁的鏡頭照這一塊取景：扣掉頂列、設定卡與標題 */}
       <div
         ref={frame}

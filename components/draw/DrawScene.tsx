@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { revealStage } from "@/components/atoms/Wipe";
-import type { Insets } from "@/lib/hooks/useInsets";
+import { revealStage } from "@/lib/reveal-stage";
 import { createDrawEngine } from "./engine";
 import { loadIchibanModel } from "@/lib/ichiban/model";
-import type { MotionValue } from "motion/react";
-import type { DiceView, GachaView, IchibanView, LadderView, ToolKey, WheelView } from "./types";
+import type { SceneProps, ToolKey } from "./types";
 
 type Engine = ReturnType<typeof createDrawEngine>;
 
@@ -58,30 +56,7 @@ export default function DrawScene({
   tags,
   onTap,
   onFail,
-}: {
-  view: "island" | ToolKey;
-  started: boolean;
-  wheel: WheelView;
-  gacha: GachaView;
-  dice: DiceView;
-  /** 爬格子沒在玩時擺幾個人 */
-  players: number;
-  ladder?: LadderView;
-  pull?: MotionValue<number>;
-  lever?: HTMLElement | null;
-  ichiban: IchibanView;
-  peel?: MotionValue<number>;
-  lifted: number | null;
-  onTicket?: (index: number) => void;
-  onLand?: (player: number) => void;
-  insets: Insets;
-  /** 名牌元素，跟著機器在畫面上的位置走 */
-  tags?: Partial<Record<ToolKey, HTMLElement | null>>;
-  /** null 是點在機器以外的地方 */
-  onTap?: (key: ToolKey | null) => void;
-  /** 沒有 WebGL，或顯示卡中途收走 */
-  onFail: () => void;
-}) {
+}: SceneProps) {
   const host = useRef<HTMLDivElement>(null);
   const engine = useRef<Engine | null>(null);
   const latest = useRef({ insets, onTap, onFail, onTicket, onLand });

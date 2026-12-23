@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { withoutWebGL } from "./without-webgl";
+import { withoutScene } from "./without-webgl";
 
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
@@ -8,19 +8,18 @@ if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-ang
 const LIST = { name: "全部結果" };
 const LANDED = { timeout: 30_000 };
 
-/** 設定頁按開始、看完每個人的彈珠再按開始，等彈珠全部進管子 */
+/** 設定頁按開始，彈珠自己進管子，第一位出場亮名字，收掉後才能發射 */
 async function begin(page: Page) {
-  const start = page.getByRole("button", { name: "開始", exact: true });
-  await start.click();
-  const roster = page.getByRole("dialog", { name: "每個人的彈珠" });
-  const people = await roster.getByRole("listitem").count();
-  expect(people).toBeGreaterThan(1);
-  await expect(page.getByRole("button", { name: "爬下一位" })).toBeDisabled();
-  await roster.getByRole("button", { name: "開始" }).click();
-  await expect(roster).toHaveCount(0, { timeout: 15_000 });
+  await page.getByRole("button", { name: "開始", exact: true }).click();
+  const next = page.getByRole("button", { name: "爬下一位" });
+  await expect(next).toBeDisabled();
+  await expect(page.getByTestId("ladder-contestant")).toHaveAttribute("aria-label", /^第 1 位：/, { timeout: 15_000 });
+  await expect(next).toBeDisabled();
+  await expect(page.getByTestId("ladder-contestant")).toHaveCount(0, { timeout: 5_000 });
+  await expect(next).toBeEnabled();
 }
 
-test("自訂結果：全部到底才一行一行揭曉，每人對到不同結果", async ({ page }) => {
+test("自訂結果：到底就揭曉那一個，全部到底後一行一行列出，每人對到不同結果", async ({ page }) => {
   test.slow();
   await page.goto("/draw/ladder");
   await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華\n小美");
@@ -31,7 +30,11 @@ test("自訂結果：全部到底才一行一行揭曉，每人對到不同結�
   await begin(page);
 
   await page.getByRole("button", { name: "爬下一位" }).click();
-  // 小明到底後輪到小華，結果還沒揭曉
+  // 彈珠真的要滾下去：不會按了就有結果
+  await page.waitForTimeout(1500);
+  await expect(page.getByTestId("ladder-result")).toHaveCount(0);
+  // 小明到底就知道結果，輪到小華；清單要等全部到底
+  await expect(page.getByTestId("ladder-result")).toHaveText(/^小明 → (掃地|擦黑板|澆花)$/, LANDED);
   await expect(page.getByTestId("ladder-turn")).toHaveText("小華", LANDED);
   await expect(page.getByRole("dialog", LIST)).toHaveCount(0);
   await page.getByRole("button", { name: "同時進行" }).click();
@@ -103,7 +106,7 @@ test("分組：同時進行後結果列出每一組，人數最多差一人", as
 
 test("畫不出 3D 時改用平面格子，爬過的路線留在板子上", async ({ page }) => {
   test.slow();
-  await withoutWebGL(page);
+  await withoutScene(page);
   await page.goto("/draw/ladder");
   await page.getByRole("button", { name: "開始", exact: true }).click();
   await page.getByRole("button", { name: "同時進行" }).click();

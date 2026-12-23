@@ -3,23 +3,28 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { BRAND } from "@/lib/design-tokens";
-import { fitPrizeTextSize } from "@/lib/ichiban/tear";
+import { CANVAS_FAMILY, loadCanvasFont } from "@/lib/canvas-font";
+import { peelWeights } from "@/lib/ichiban/tear";
+import { paintPrize, PRIZE } from "./faces";
 
 /** 四套票色輪流用：框是品牌色，票面是同色系的淺色 */
 export const COLORWAYS = [[BRAND.blue, "#d7e6f1"], [BRAND.red, "#f7dccf"], [BRAND.green, "#dfe8d2"], [BRAND.yellow, "#fdf1cf"]];
 const PEEL = 20;
+/** 第幾套票色的三塊各塗什麼，照模型裡材質名字的開頭找；其他材質用模型自己的顏色 */
+export function ticketTints(slot) {
+  const [frame, face] = COLORWAYS[slot % COLORWAYS.length], Yellow = new THREE.Color(face), { h, s, l } = Yellow.getHSL({ h: 0, s: 0, l: 0 });
+  return { Blue: new THREE.Color(frame), Yellow: Yellow.setHSL(h, s * 0.5, l), Paper: new THREE.Color(BRAND.paper) };
+}
 
 export const parseTicket = (buffer) => new GLTFLoader().parseAsync(buffer, "").then((g) => g.scene);
 
 /** 一張可以撕的票：中心在原點，票面朝 +z */
 export function buildTicket(source, color) {
-  const model = source.clone(true), root = new THREE.Group(), [frame, face] = COLORWAYS[color % COLORWAYS.length], strips = [];
+  const model = source.clone(true), root = new THREE.Group(), tints = Object.entries(ticketTints(color)), strips = [];
   model.traverse((o) => {
     if (!o.isMesh) return;
     o.material = o.material.clone(); o.material.emissive.set(0); o.material.toneMapped = false;
-    if (o.material.name.startsWith("Blue")) o.material.color.set(frame);
-    if (o.material.name.startsWith("Yellow")) { const { h, s, l } = o.material.color.set(face).getHSL({ h: 0, s: 0, l: 0 }); o.material.color.setHSL(h, s * 0.5, l); }
-    if (o.material.name.startsWith("Paper")) o.material.color.set(BRAND.paper);
+    for (const [name, tint] of tints) if (o.material.name.startsWith(name)) o.material.color.copy(tint);
     if (o.morphTargetInfluences?.length === PEEL) { o.morphTargetInfluences = o.morphTargetInfluences.map(() => 0); strips.push(o); }
   });
   model.position.y = -0.05;
@@ -29,12 +34,8 @@ export function buildTicket(source, color) {
     group,
     /** 封條撕開幾成 */
     peel(k) {
-      reveal.value = k; const at = Math.min(1, Math.max(0, k)) * PEEL;
-      for (const s of strips) {
-        const w = s.morphTargetInfluences; s.visible = k < 0.985; w.fill(0);
-        if (at <= 1) { w[0] = at; continue; }
-        const low = Math.min(PEEL - 1, Math.floor(at) - 1), rest = at - Math.floor(at); w[low] = 1 - rest; if (low < PEEL - 1) w[low + 1] = rest;
-      }
+      reveal.value = k;
+      for (const s of strips) { s.visible = k < 0.985; peelWeights(k, s.morphTargetInfluences); }
     },
     /** 獎項夾在底紙與封條之間，掀到哪裡才露到哪裡 */
     write(prize, ready) {
@@ -45,14 +46,10 @@ export function buildTicket(source, color) {
 }
 
 function prizeLabel(prize, reveal, ready) {
-  const canvas = document.createElement("canvas"); canvas.width = 1536; canvas.height = 430;
-  const c = canvas.getContext("2d"), family = getComputedStyle(document.body).fontFamily, map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-  const line = (text, y, size, least, room, color) => {
-    c.font = `900 ${size}px ${family}`; const fit = fitPrizeTextSize(c.measureText(text).width, room, size, least);
-    c.font = `900 ${fit}px ${family}`; c.fillStyle = color; c.fillText(text, 768, y, room);
-  };
-  const draw = () => { c.clearRect(0, 0, 1536, 430); c.textAlign = "center"; c.textBaseline = "middle"; line(prize.rank, 145, 190, 92, 1120, BRAND.red); line(prize.name, 300, 92, 48, 1260, BRAND.ink); map.needsUpdate = true; ready(); };
-  draw(); document.fonts.load(`900 92px ${family}`, prize.rank + prize.name).then(draw, () => {});
+  const canvas = document.createElement("canvas"); [canvas.width, canvas.height] = PRIZE;
+  const c = canvas.getContext("2d"), map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  const draw = () => { paintPrize(c, prize, CANVAS_FAMILY); map.needsUpdate = true; ready(); };
+  draw(); loadCanvasFont("900 92px", prize.rank + prize.name).then(draw, () => {});
   const material = new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false });
   material.onBeforeCompile = (s) => {
     s.uniforms.uReveal = reveal;

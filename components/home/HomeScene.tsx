@@ -1,13 +1,10 @@
 "use client";
 
 import atlas from "@/components/home/generated/monopoly-atlas.webp";
-import { painted, WIPE_COLORS, WIPE_PAGES } from "@/components/atoms/Wipe";
 import { closeIntro, fadeIntro, introOn } from "@/components/home/intro";
-import { createIslandScene } from "@/components/home/islands/scene";
 import { ISLANDS } from "@/components/home/stage";
 import { getTheme, onThemeChange } from "@/components/home/theme";
 import { settle } from "@/lib/page-settled";
-import { useTransitionRouter } from "next-view-transitions";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 
@@ -31,15 +28,19 @@ function canRender() {
   return Boolean(gl);
 }
 
-// 3D 的程式跟首頁打包在一起：HTML 一到就平行抓，不用等 React 接手後才開始下載
-if (typeof window !== "undefined" && worthTrying()) new Image().src = atlas.src;
+// 島的 3D（含 three.js）不能直接 import：這個模組會跟著共用的換頁元件（next-view-transitions）出現在每一頁，
+// 直接 import 的話連計時器這種沒有 3D 的頁也要下載、解析整套 three.js。改成動態載入，首頁在 HTML 一到就平行抓
+const loadIslands = () => import("@/components/home/islands/scene");
+type IslandScene = Awaited<ReturnType<Awaited<ReturnType<typeof loadIslands>>["createIslandScene"]>>;
+// three.js 版只在開發時的 /three/home，正式首頁是 components/home-lite/
+if (typeof window !== "undefined" && location.pathname === "/three/home" && worthTrying()) {
+  new Image().src = atlas.src;
+  void loadIslands();
+}
 
 export function HomeScene() {
   const mount = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const transition = useTransitionRouter();
-  const go = useRef(transition);
-  go.current = transition;
 
   useEffect(() => {
     const root = mount.current?.closest<HTMLElement>(".home");
@@ -47,7 +48,7 @@ export function HomeScene() {
     root.dataset.boot = ""; // 先不放靜態圖，免得閃一下又換成 3D
     const abort = new AbortController();
     const { signal } = abort;
-    let scene: Awaited<ReturnType<typeof createIslandScene>> = null;
+    let scene: IslandScene = null;
     let building: AbortController | undefined;
     let busy = 0; // 正在背後蓋新配色、或新舊還疊著
 
@@ -74,51 +75,11 @@ export function HomeScene() {
         .finally(() => signal.aborted || closeIntro(intro));
     }
     const tooLong = setTimeout(sceneDone, 3000);
-    // 從單元頁點回來（WipeExit）：筆刷蓋著進來，3D 好了（或等太久）才倒著收
-    if ("wipeBack" in document.documentElement.dataset)
-      loaded
-        .then(painted)
-        .then(() => signal.aborted || delete document.documentElement.dataset.wipeBack);
     signal.addEventListener("abort", () => {
       clearTimeout(tooLong);
       // dev 的 StrictMode 會拆了馬上重掛，畫面還在就留著給下一次
       setTimeout(() => intro?.isConnected || closeIntro(intro));
     });
-
-    // 進單元：筆刷掃進來，蓋滿了才換頁；單元頁好了筆刷再掃走（Wipe）。從各站的按鈕進去，鏡頭還會往那座島推。
-    // 站上按鈕、目錄卡片、「找教具」選單（portal 在 body）都算，所以聽 document；比 Link 的 onClick 早跑，擋下來自己換頁
-    const enter = async (e: MouseEvent) => {
-      const link = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
-      const path = link?.getAttribute("href") ?? "", wipe = WIPE_PAGES[path];
-      if (!link || !wipe || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // 另開分頁，首頁不動
-      e.preventDefault();
-      e.stopPropagation();
-      if ("leaving" in root.dataset) return;
-      root.dataset.leaving = "";
-      router.prefetch(path);
-      root.dispatchEvent(new Event("home-leave", { bubbles: true })); // 選單疊在筆刷上面，要自己關
-      root.style.setProperty("--wipe", WIPE_COLORS[wipe]);
-
-      const still = link.closest(".home-pin")?.querySelector("img");
-      const moves: Animation[] = [];
-      if (still) {
-        const box = still.getBoundingClientRect();
-        const move = { duration: 300, easing: "ease-in-out", fill: "forwards" } as const;
-        const push = { transform: "scale(1.6)" };
-        mount.current!.style.transformOrigin = `${box.x + box.width / 2}px ${box.y + box.height / 2}px`;
-        moves.push(still.animate(push, move), mount.current!.animate(push, move));
-        for (const text of root.querySelectorAll(".home-hero, .home-copy"))
-          text.animate({ opacity: 0 }, { ...move, duration: 150 });
-      }
-      // 筆刷是 CSS transition，data-leaving 一設就開跑；兩邊都好了才換頁
-      const brush = root.querySelector(".home-wipe")?.getAnimations({ subtree: true }) ?? [];
-      await Promise.all([...moves, ...brush].map((a) => a.finished));
-      if (!signal.aborted) go.current.push(path);
-    };
-    document.addEventListener("click", enter, { capture: true, signal });
-    // 換頁變成整頁重載時，按上一頁會拿回離開那一刻的畫面，筆刷要收掉
-    window.addEventListener("pageshow", (e) => e.persisted && "leaving" in root.dataset && location.reload(), { signal });
 
     const backToStills = () => {
       building?.abort();
@@ -136,6 +97,7 @@ export function HomeScene() {
       busy++;
       try {
         if (!old && !canRender()) return;
+        const { createIslandScene } = await loadIslands();
         const next = await createIslandScene({
           root,
           theme: getTheme(),

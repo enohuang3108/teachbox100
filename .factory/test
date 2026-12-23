@@ -18,6 +18,8 @@ case $cp in
 esac
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT" || exit 1
+# push and release run Playwright: the whole run waits for a test slot, so the production server is not up while it waits.
+case $cp in push|release) [ -n "${FACTORY_SLOT_HELD:-}" ] || exec .factory/bin/slot "$ROOT/.factory/test" "$cp" "$@" ;; esac
 fail=0
 run() { local out; out=$("$@" 2>&1) || { printf '✗ %s\n%s\n' "$(printf '%s' "$*" | cut -c1-200)" "$out" >&2; fail=1; }; }
 
@@ -28,13 +30,16 @@ specs_for() {
     e2e/visual.spec.ts|e2e/scoreboard-live.spec.ts|e2e/scoreboard-relay-outage.spec.ts) ;;
     e2e/*.spec.ts) basename "$1" .spec.ts ;;
     *.test.ts|*.test.tsx|*.stories.tsx|*.md) ;;
-    app/quiz/cannon/*|components/cannon/*|lib/cannon/*) echo cannon ;;
-    app/quiz/morris/*|components/morris/*|lib/morris/*) echo morris ;;
-    app/quiz/quest/*|components/quest/*|lib/quest/*) echo quest ;;
-    app/quiz/territory/*|components/territory/*|lib/territory/*) echo territory territory-bank territory-speech ;;
-    app/rail-rush/*|components/rail-rush/*|lib/rail-rush/*) echo rail-rush ;;
-    app/ultimate-password/*|components/ultimate-password/*|lib/ultimate-password/*) echo game-template question-reading ;;
-    app/monopoly/*|components/monopoly/*|lib/monopoly/*) echo monopoly-island setup-and-start question-reading ;;
+    lib/gl/*|scripts/launcher/*|public/launcher/*) echo cannon draw-lite home-lite lite-units morris ;;
+    app/three/*) ;; # dev only
+    app/home-lite/*|components/home-lite/*) echo home-lite home ;;
+    app/quiz/cannon/*|components/cannon/*|components/cannon-lite/*|lib/cannon/*) echo cannon lite-units ;;
+    app/quiz/morris/*|components/morris/*|components/morris-lite/*|lib/morris/*) echo morris lite-units ;;
+    app/quiz/quest/*|components/quest/*|components/quest-lite/*|lib/quest/*) echo quest lite-units ;;
+    app/quiz/territory/*|components/territory/*|components/territory-lite/*|lib/territory/*) echo lite-units territory territory-bank territory-speech ;;
+    app/rail-rush/*|components/rail-rush/*|components/rail-rush-lite/*|lib/rail-rush/*) echo lite-units rail-rush ;;
+    app/ultimate-password/*|components/ultimate-password/*|components/ultimate-password-lite/*|lib/ultimate-password/*) echo game-template lite-units question-reading ultimate-password ;;
+    app/monopoly/*|components/monopoly/*|components/monopoly-lite/*|lib/monopoly/*) echo lite-units monopoly-island setup-and-start question-reading ;;
     lib/questions/*|components/organisms/BankEditor.tsx|components/organisms/QuestionBankStep.tsx) echo question-library question-reading shared-bank-selection ;;
     lib/share/*|lib/short-link.ts|app/api/share/*|app/s/*) echo open-share-link memory-photo-share ;;
     app/draw/wheel/*|components/wheel/*|lib/wheel/*) echo wheel-result ;;
@@ -42,16 +47,21 @@ specs_for() {
     app/draw/ichiban/*|components/ichiban/*|lib/ichiban/*) echo ichiban ichiban-sound ;;
     app/draw/ladder/*|components/ladder/*|lib/ladder/*) echo ladder ;;
     app/draw/dice/*|components/dice/*|lib/dice/*) echo dice ;;
-    app/draw/*|components/draw/*) echo wheel-result gacha ladder dice ichiban home ;;
+    app/draw/*|components/draw/*|components/draw-lite/*|lib/draw/*) echo draw-lite lite-units wheel-result gacha ladder dice ichiban home ;;
     app/memory/*|components/memory/*|lib/memory/*) echo memory-completion ;;
-    app/multiplication/*|components/multiplication/*|lib/math/*) echo multiplication-finish ;;
-    app/clock/*|lib/clock/*) echo clock-drag game-template ;;
-    app/coin/*|lib/coin/*) echo coin-buy-cart coin-equivalent-settings coin-introduction game-template ;;
-    app/noise/*|components/noise/*|lib/noise/*) echo noise-stream instant-tools ;;
-    app/timer/*|components/timer/*|lib/timer/*) echo instant-tools ;;
-    app/scoreboard/*|components/scoreboard/*|lib/scoreboard/*) echo scoreboard-buzz scoreboard-retry-wait scoreboard-relay-failure instant-tools ;;
-    app/page.tsx|app/home.config.ts|components/home/*) echo home ;;
-    app/*|components/*|lib/*|hooks/*|styles/*|next.config.js|package.json|pnpm-lock.yaml) echo home setup-and-start game-template ;;
+    app/multiplication/*|components/multiplication/*|components/multiplication-lite/*|lib/math/*) echo lite-units multiplication-finish practice-engine ;;
+    components/practice/*|components/practice-lite/*|lib/gl/three-lite/*) echo clock-drag coin-buy-cart coin-equivalent-settings coin-hub coin-introduction game-template lite-units multiplication-finish noise-stream practice-engine ;;
+    app/clock/*|components/clock/*|components/clock-lite/*|lib/clock/*) echo clock-drag game-template lite-units practice-engine ;;
+    components/coin-intro/*|components/coin-intro-lite/*) echo coin-introduction lite-units ;;
+    app/coin/page.tsx|components/coin-hub/*|components/coin-hub-lite/*) echo coin-hub home lite-units ;;
+    app/coin/*|components/coin/*|components/coin-*-lite/*|components/shop/*|lib/coin/*) echo coin-buy-cart coin-equivalent-settings coin-introduction game-template lite-units practice-engine ;;
+    app/noise/*|components/noise/*|components/noise-lite/*|lib/noise/*) echo noise-stream instant-tools lite-units practice-engine ;;
+    app/timer/*|components/timer/*|lib/timer/*) echo instant-tools slow-load shared-setup ;;
+    app/scoreboard/*|components/scoreboard/*|components/scoreboard-lite/*|lib/scoreboard/*) echo scoreboard-buzz scoreboard-retry-wait scoreboard-relay-failure instant-tools lite-units practice-engine ;;
+    app/page.tsx|app/home.config.ts|components/home/*) echo home home-lite ;;
+    components/templates/HubTemplate.tsx) echo coin-hub draw-lite home ;;
+    components/templates/UnitFont.tsx|components/templates/generated/*|public/fonts/unit/*|scripts/unit-fonts.py|scripts/fonts/*|lib/canvas-font.ts) echo unit-fonts ;;
+    app/*|components/*|lib/*|hooks/*|styles/*|next.config.js|package.json|pnpm-lock.yaml) echo home setup-and-start game-template unit-fonts ;;
   esac
 }
 pick() { for f in "$@"; do specs_for "$f"; done | tr ' ' '\n' | sed '/^$/d' | sort -u; }

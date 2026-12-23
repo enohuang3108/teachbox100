@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { SETUP_PAGES, openSetup } from "./open-setup";
-import { withoutWebGL } from "./without-webgl";
+import { withoutScene } from "./without-webgl";
 
 // 大富翁與九九乘法在下面，多驗改過的值
 const units = [
@@ -8,7 +8,8 @@ const units = [
   { path: "/draw/gacha", names: true },
   { path: "/draw/ichiban" },
   { path: "/memory" },
-  { path: "/scoreboard", start: "開始使用" },
+  { path: "/scoreboard" },
+  { path: "/timer" },
   { path: "/quiz/territory" },
   { path: "/quiz/morris" },
   { path: "/quiz/quest" },
@@ -24,13 +25,8 @@ for (const unit of units) {
     await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
     // 一進來就畫 3D 的頁，CPU 畫會卡到提示訊息過期才看得到
     const flat = SETUP_PAGES.includes(unit.path) || unit.path.startsWith("/draw/");
-    if (flat) await withoutWebGL(page);
-    if (SETUP_PAGES.includes(unit.path)) await openSetup(page, unit.path);
-    else {
-      await page.goto(unit.path, { waitUntil: "domcontentloaded" });
-      // 沒有介紹頁的單元，進頁面就是設定卡
-      if ("start" in unit) await page.getByRole("button", { name: unit.start, exact: true }).click();
-    }
+    if (flat) await withoutScene(page);
+    await openSetup(page, unit.path);
     if ("names" in unit) {
       await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華");
     }
@@ -51,7 +47,7 @@ for (const unit of units) {
     const recipientContext = await browser.newContext();
     try {
       const recipient = await recipientContext.newPage();
-      if (flat) await withoutWebGL(recipient);
+      if (flat) await withoutScene(recipient);
       await recipient.goto(url, { waitUntil: "domcontentloaded" });
       // 跟 openSetup 一樣：機器忙時設定卡不只 5 秒才出現
       await recipient.getByRole("dialog").waitFor();
@@ -65,10 +61,9 @@ for (const unit of units) {
 
 test("九九乘法的非預設範圍與題數會傳到新瀏覽器", async ({ page, browser }) => {
   await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
-  await page.goto("/multiplication", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
+  await openSetup(page, "/multiplication");
   await page.getByRole("button", { name: "2 的乘法" }).click();
-  await page.getByRole("button", { name: "下一步" }).click();
+  await page.getByRole("button", { name: "題數", exact: true }).click();
   await page.getByRole("button", { name: "10 題" }).click();
   await page.getByRole("button", { name: "分享設定" }).click();
   const long = page.getByRole("textbox", { name: "完整連結" });
@@ -79,10 +74,12 @@ test("九九乘法的非預設範圍與題數會傳到新瀏覽器", async ({ pa
   const context = await browser.newContext();
   try {
     const recipient = await context.newPage();
+    await withoutScene(recipient);
     await recipient.goto(url, { waitUntil: "domcontentloaded" });
+    await recipient.getByRole("dialog").waitFor();
     await expect(recipient.getByText("已載入分享連結", { exact: true })).toBeVisible();
     await expect(recipient.getByRole("button", { name: "2 的乘法" })).toHaveAttribute("aria-pressed", "false");
-    await recipient.getByRole("button", { name: "下一步" }).click();
+    await recipient.getByRole("button", { name: "題數", exact: true }).click();
     await expect(recipient.getByRole("button", { name: "10 題", exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect.poll(() => recipient.url()).toBe(new URL("/multiplication", page.url()).toString());
   } finally {
@@ -92,7 +89,7 @@ test("九九乘法的非預設範圍與題數會傳到新瀏覽器", async ({ pa
 
 test("大富翁的非預設玩家與骰子規則會傳到新瀏覽器", async ({ page, browser }) => {
   await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
-  await withoutWebGL(page);
+  await withoutScene(page);
   await openSetup(page, "/monopoly");
   await page.getByRole("button", { name: "玩家", exact: true }).click();
   await page.getByRole("textbox", { name: "第 1 位玩家名字" }).fill("星星隊");
@@ -107,7 +104,7 @@ test("大富翁的非預設玩家與骰子規則會傳到新瀏覽器", async ({
   const context = await browser.newContext();
   try {
     const recipient = await context.newPage();
-    await withoutWebGL(recipient);
+    await withoutScene(recipient);
     await recipient.goto(url, { waitUntil: "domcontentloaded" });
     await expect(recipient.getByText("已載入分享連結", { exact: true })).toBeVisible();
     await recipient.getByRole("button", { name: "玩家", exact: true }).click();

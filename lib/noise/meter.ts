@@ -40,3 +40,6 @@ export function zoneOf(level: number, limit: number): "quiet" | "ok" | "loud" {
   if (level >= limit * 0.5) return "ok";
   return "quiet";
 }
+
+/** 多大聲算太吵的預設值 */
+export const DEFAULT_LIMIT = 65;

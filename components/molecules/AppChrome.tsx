@@ -26,7 +26,7 @@ const SOFT_PILL =
   "bg-paper text-ink ring-1 ring-ink/15 hover:bg-sand cursor-pointer rounded-full font-bold transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]";
 
 const Logo = ({ size }: { size: number }) => (
-  <Link href="/" passHref prefetch={true} aria-label="回到首頁">
+  <Link href="/" passHref prefetch={false} aria-label="回到首頁">
     <Image
       src="/icons/logo-192.webp"
       alt="TeachBox100"
@@ -82,7 +82,8 @@ const HomeChrome = () => {
 export const AppChrome = () => {
   const pathname = usePathname();
   if (pathname === "/") return <HomeChrome />;
-  if (pathname && BARE_PATHS.has(pathname)) return null;
+  // /three/…：開發時比對用的 three.js 版（app/three）
+  if (pathname && (BARE_PATHS.has(pathname) || pathname.startsWith("/three/"))) return null;
 
   return (
     <>

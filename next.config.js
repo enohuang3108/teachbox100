@@ -64,12 +64,16 @@ const withSerwist = withSerwistInit({
 });
 
 const nextConfig = {
+  // *.dev.tsx 的頁面只在開發時存在（app/three：three.js 版，匯出場景檔與比對畫面用），正式版不打包
+  pageExtensions: ["tsx", "ts", "jsx", "js", ...(isDev ? ["dev.tsx"] : [])],
   // 讓驗證用的 build 可以輸出到別的目錄，不會蓋掉正在跑的 next dev 的 .next
   distDir: process.env.NEXT_DIST_DIR || ".next",
   typescript: {
     ignoreBuildErrors: true,
   },
   experimental: {
+    // CSS 寫進 HTML：另外抓的話會跟 3D 場景、字型搶頻寬，第一次上畫面晚約 0.1 秒。代價是直接開網址每頁多約 35 KB。只在 production 生效
+    inlineCss: true,
     // 帶 "use client" 的 barrel 沒辦法 tree-shake，這個設定會改寫成逐檔匯入
     optimizePackageImports: ["@animateicons/react"],
     webpackBuildWorker: true,
@@ -83,6 +87,12 @@ const nextConfig = {
     // 沒辦法 precache（precache 認的是 /images/xxx.webp 這種固定路徑）。
     // 關掉最佳化換來「圖片能離線」，對教室情境划算。
     unoptimized: true,
+  },
+  async headers() {
+    // 自己引擎的檔案（scripts/launcher/）與單元頁首屏字型（scripts/unit-fonts.py）網址都帶內容的 hash（?v=），
+    // 內容變了網址就變：可以永久快取。首屏字型被兩個字型名稱引用（頁面文字與 3D 畫布），不快取的話第二次會再下載一次
+    const forever = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+    return [{ source: "/launcher/:path*", headers: forever }, { source: "/fonts/unit/:path*", headers: forever }];
   },
   async redirects() {
     // 抽籤機改版成扭蛋機後換了網址，舊網址在 Google 還有曝光，轉過去承接排名

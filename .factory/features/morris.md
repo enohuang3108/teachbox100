@@ -22,4 +22,4 @@ Preconditions: baseline。spec 先把題庫寫進 localStorage 的 `morris-game`
 ## Gotchas
 
 - 兩隊題目不同，所以這個遊戲不朗讀，也沒有朗讀設定
-- 3D 棋盤（`components/morris/engine.js`）的格子是透明按鈕，引擎每幀把它們擺到投影後的位置；e2e 關掉 WebGL，3D 的點擊只能實機看
+- 3D 棋盤由自己的引擎畫（`components/morris-lite/`），格子是透明按鈕，worker 鏡頭一動就傳回投影後的位置；`e2e/morris.spec.ts` 用 3D 跑，其他共用的 spec 用平面版。`components/morris/engine.js` 是 three.js 版，只在開發時的 `/three/morris` 用

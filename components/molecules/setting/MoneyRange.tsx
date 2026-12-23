@@ -42,37 +42,29 @@ export function MoneyRange({
   minAmount,
   maxAmount,
   onChange,
-  onCommit,
 }: {
   minAmount: number;
   maxAmount: number;
   onChange: (range: typeof DEFAULT_RANGE) => void;
-  onCommit: (range: typeof DEFAULT_RANGE) => void;
 }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-medium text-foreground">金錢區間</h3>
-        <span className="rounded-full bg-secondary px-2 py-1 text-sm font-medium text-foreground">
+        <h4 className="text-ink text-sm font-medium">總金額</h4>
+        <span className="text-ink text-sm font-medium tabular-nums">
           {minAmount}～{maxAmount} 元
         </span>
       </div>
-
       <Slider
-        aria-label="金錢區間"
+        aria-label="總金額"
         value={[minAmount, maxAmount]}
         min={MIN_LIMIT}
         max={MAX_LIMIT}
         step={STEP}
         minStepsBetweenThumbs={1}
-        onValueChange={([nextMinAmount, nextMaxAmount]) =>
-          onChange({ minAmount: nextMinAmount, maxAmount: nextMaxAmount })
-        }
-        onValueCommit={([nextMinAmount, nextMaxAmount]) =>
-          onCommit({ minAmount: nextMinAmount, maxAmount: nextMaxAmount })
-        }
+        onValueChange={([min, max]) => onChange({ minAmount: min, maxAmount: max })}
       />
-      <div className="flex justify-between text-xs text-muted-foreground">
+      <div className="text-caption text-muted-foreground flex justify-between">
         <span>{MIN_LIMIT} 元</span>
         <span>{MAX_LIMIT} 元</span>
       </div>

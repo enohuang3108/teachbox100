@@ -2,6 +2,7 @@
 // 只播放邏輯已經決定的事：setBoard 給九格是誰的、誰在下、搬棋選了哪枚、哪條線贏，
 // 前後差一枚就是落子，同一隊少一枚又多一枚就是搬棋，清空就收掉。點格子由畫面上的透明按鈕負責，這裡每幀把格子投影過去。
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { createToon } from "@/components/cannon/toon";
 import { clamp, kit, mix } from "@/components/home/islands/models";
@@ -32,6 +33,8 @@ export function createMorrisEngine(canvas, { reducedMotion: still, onLost }) {
   // 方向光只拿來投影子，明暗由三色平塗決定
   const sun = new THREE.DirectionalLight("#ffffff", 1); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 1.75, lights: [sun], scene });
   const toon = createToon(); toon.sideRight.value.set(0.92, 0, -0.39);
   const K = kit(toon);
   const tileMat = {
@@ -247,11 +250,35 @@ export function createMorrisEngine(canvas, { reducedMotion: still, onLost }) {
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
+    quality.frame(now);
     if (width > 1 && height > 1) render(now, dt);
   }
   raf = requestAnimationFrame(frame);
   const lost = (e) => { e.preventDefault(); if (!dead) onLost(); };
   canvas.addEventListener("webglcontextlost", lost);
+  // 開發模式：給自己的引擎匯出場景（scripts/launcher/export-unit.mjs morris）。棋子是下棋時才做的，這裡各做一枚藏著當範本
+  if (process.env.NODE_ENV !== "production") {
+    const templates = /** @type {const} */ (["red", "blue"]).map((side) => { const g = piece(side); g.visible = false; root.add(g); return { o: g, role: "piece", i: side === "red" ? 0 : 1 }; });
+    Object.assign(banners.red.cloth, { name: "cloth" }); Object.assign(banners.blue.cloth, { name: "cloth" });
+    Object.assign(window, {
+      __morris: {
+        exportable: {
+          scene, sun, cam,
+          draw: () => { width ||= canvas.clientWidth; height ||= canvas.clientHeight; render(performance.now(), 0); },
+          dyn: [
+            ...tiles.map((o, i) => ({ o, role: "tile", i })),
+            { o: banners.red.g, role: "banner", i: 0 }, { o: banners.blue.g, role: "banner", i: 1 },
+            ...ghosts.flatMap((pair, i) => [{ o: pair.red, role: "ghostRed", i }, { o: pair.blue, role: "ghostBlue", i }]),
+            ...templates,
+          ],
+          // 設定頁擺著的示範棋是執行時下的，不是場景
+          get skip() { return pieces.filter(Boolean).map((p) => p.g); },
+          mats: { plain: tileMat.plain, win: tileMat.win },
+          extra: () => ({ FOV, CELL, GAP, RIM, MARGIN, BOARD, TILE_Y, W, D, TOUR_DEG }),
+        },
+      },
+    });
+  }
 
   return {
     /** insets 是畫布四邊被頂列、設定卡、題目框蓋住多少 */
@@ -259,7 +286,7 @@ export function createMorrisEngine(canvas, { reducedMotion: still, onLost }) {
       const sized = w !== width || h !== height;
       width = w; height = h; if (EDGES.some((e) => insets[e] !== free[e])) free = { ...insets };
       if (w < 2 || h < 2) return;
-      if (sized) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); render(performance.now(), 0); }
+      if (sized) { quality.size(w, h); render(performance.now(), 0); }
     },
     show(next) { view = next; },
     /** 九顆格子按鈕，照格子順序 */
@@ -289,6 +316,7 @@ export function createMorrisEngine(canvas, { reducedMotion: still, onLost }) {
       });
     },
     dispose() {
+      quality.dispose();
       dead = true; cancelAnimationFrame(raf); canvas.removeEventListener("webglcontextlost", lost);
       scene.traverse((o) => o.geometry?.dispose());
       Object.values(ghostMat).forEach((m) => m.dispose());

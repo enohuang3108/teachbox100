@@ -1,5 +1,5 @@
-import * as THREE from "three";
 import { distanceOf, eyeOf, type Pose } from "./shots";
+import { Vec } from "./vec";
 
 const FOV = 36;
 const DEG = Math.PI / 180;
@@ -25,12 +25,12 @@ export const OVERVIEW = 7;
 /** 每秒走「鏡頭距離的幾成」：照距離算，拉近時畫面才不會突然變快 */
 const SPEED = 0.2;
 
-export function createTour(train: THREE.Vector3, goal: THREE.Vector3, aspect: number) {
+export function createTour(train: Vec, goal: Vec, aspect: number) {
   // 畫面窄的時候退遠一點，左右才不會切到
   const wide = Math.max(1, 1.25 / aspect);
   const stop = (i: number) => {
     const s = STOPS[((i % STOPS.length) + STOPS.length) % STOPS.length];
-    const look = train.clone().lerp(goal, s.from).add(new THREE.Vector3(...s.at));
+    const look = train.clone().lerp(goal, s.from).add(new Vec(...s.at));
     return [look.x, look.y, look.z, s.az * DEG, s.el * DEG, Math.log(s.dist * wide), s.open];
   };
   const at = (u: number): Pose & { open: number } => {
@@ -39,8 +39,10 @@ export function createTour(train: THREE.Vector3, goal: THREE.Vector3, aspect: nu
     const [x, y, z, azimuth, elevation, zoom, open] = b.map(
       (p, n) => p + 0.5 * k * (c[n] - a[n] + k * (2 * a[n] - 5 * p + 4 * c[n] - d[n] + k * (3 * (p - c[n]) + d[n] - a[n]))),
     );
-    return { look: new THREE.Vector3(x, y, z), azimuth, elevation, height: 2 * Math.exp(zoom) * Math.tan((FOV * DEG) / 2), fov: FOV, open };
+    return { look: new Vec(x, y, z), azimuth, elevation, height: 2 * Math.exp(zoom) * Math.tan((FOV * DEG) / 2), fov: FOV, open };
   };
+  /** 整圈的取樣點只算一次：每棵樹石都要查 */
+  let route: { pose: ReturnType<typeof at>; eye: Vec }[] | null = null;
   return {
     at,
     /** 從 u 走 dt 秒之後在哪 */
@@ -50,9 +52,12 @@ export function createTour(train: THREE.Vector3, goal: THREE.Vector3, aspect: nu
       return (u + (dt * SPEED * 0.01 * distanceOf(here)) / moved) % STOPS.length;
     },
     /** 整圈下來會擋到主角或撞上鏡頭的樹石：一開始就收掉，路上才不會有東西突然消失 */
-    blocks: (p: THREE.Vector3) => {
-      for (let u = 0; u < STOPS.length; u += 0.08) {
-        const pose = at(u), eye = eyeOf(pose);
+    blocks: (p: Vec) => {
+      if (!route) {
+        route = [];
+        for (let u = 0; u < STOPS.length; u += 0.08) { const pose = at(u); route.push({ pose, eye: eyeOf(pose) }); }
+      }
+      for (const { pose, eye } of route) {
         const dx = pose.look.x - eye.x, dz = pose.look.z - eye.z;
         const s = Math.max(0, Math.min(1, ((p.x - eye.x) * dx + (p.z - eye.z) * dz) / (dx * dx + dz * dz)));
         if (s < pose.open && eye.y + (pose.look.y - eye.y) * s < 1.7 && Math.hypot(eye.x + dx * s - p.x, eye.z + dz * s - p.z) < 1.1) return true;

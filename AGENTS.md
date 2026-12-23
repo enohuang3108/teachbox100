@@ -26,3 +26,7 @@ Before adding a teaching unit or a hub page, or restructuring an existing one, r
 4. Keep `intro` and `faq` true to what the unit actually does. That copy is what the page, search engines, and AI crawlers all read, so a stale sentence is wrong in three places at once.
 
 Done means the unit is reachable from the home catalogue, `pnpm test` and `pnpm lint:tokens` are clean, and `docs/testing.md` describes its public behavior.
+
+# Performance
+
+Before changing how a page loads — 3D loading, fonts, prefetch, memory — or moving a unit to our own WebGL engine (`lib/gl`, `components/*-lite`), read [the whiteboard performance guide](.agents/skills/whiteboard-perf/SKILL.md). School whiteboards are the target device; it holds the load targets, how to measure, and the porting steps.

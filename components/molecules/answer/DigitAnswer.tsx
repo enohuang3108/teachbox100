@@ -10,6 +10,8 @@ export interface DigitConfig {
   label: string;
   max: number; // Max value (exclusive for modulo)
   digits: number; // Number of digits to display (e.g., 2 for HH or MM)
+  /** 標籤與數字的顏色，跟教具上同一個東西對起來（時針、分針） */
+  color?: string;
 }
 
 export type DigitValue = Record<string, number>;
@@ -173,28 +175,27 @@ export default function DigitAnswer({
   return (
     <div
       className={cn(
-        "flex items-center justify-center gap-3 md:gap-6 select-none",
+        "flex items-center justify-center gap-4 md:gap-10 select-none",
         className,
       )}
     >
-      {Object.entries(config).map(([key, { label }]) => (
-        <div key={key} className="flex flex-col items-center">
-          <div className="mb-1 text-lg font-medium text-muted-foreground">{label}</div>
+      {Object.entries(config).map(([key, { label, color }]) => (
+        <div key={key} className="flex items-center gap-2 md:gap-3">
           <div className="flex flex-col items-center gap-1">
             <Button
               variant="ghost"
               size="icon"
-              className="h-12 w-12 rounded-full transition-transform hover:bg-accent active:scale-95 [&_svg]:size-8"
+              className="h-11 w-16 rounded-full transition-transform duration-press ease-out hover:bg-accent active:scale-[0.97] [&_svg]:size-7"
               onMouseDown={() => !isMobile && startLongPress(key, 1)}
               onMouseUp={() => !isMobile && stopLongPress()}
               onMouseLeave={() => !isMobile && stopLongPress()}
               onTouchStart={() => isMobile && startLongPress(key, 1)}
               onTouchEnd={() => isMobile && stopLongPress()}
-              aria-label={`add ${label}`}
+              aria-label={`${label}加 1`}
             >
               <ChevronUp />
             </Button>
-            <div className="relative min-w-[3.5rem] min-h-[3.5rem] overflow-hidden rounded-md border border-border bg-card px-2 py-1 text-2xl font-bold shadow-sm md:h-14 md:min-w-[4rem] md:text-3xl">
+            <div className="relative bg-paper min-h-14 min-w-16 overflow-hidden rounded-xl border-2 border-border px-2 py-1 text-3xl font-extrabold tabular-nums md:min-h-16 md:min-w-20 md:text-4xl" style={{ color }}>
               <span
                 ref={setStagingRef(key)}
                 className="absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-in-out"
@@ -210,17 +211,18 @@ export default function DigitAnswer({
             <Button
               variant="ghost"
               size="icon"
-              className="h-12 w-12 rounded-full transition-transform hover:bg-accent active:scale-95 [&_svg]:size-8"
+              className="h-11 w-16 rounded-full transition-transform duration-press ease-out hover:bg-accent active:scale-[0.97] [&_svg]:size-7"
               onMouseDown={() => !isMobile && startLongPress(key, -1)}
               onMouseUp={() => !isMobile && stopLongPress()}
               onMouseLeave={() => !isMobile && stopLongPress()}
               onTouchStart={() => isMobile && startLongPress(key, -1)}
               onTouchEnd={() => isMobile && stopLongPress()}
-              aria-label={`decrease ${label}`}
+              aria-label={`${label}減 1`}
             >
               <ChevronDown />
             </Button>
           </div>
+          <div className="text-ink-soft text-h3 font-bold" style={{ color }}>{label}</div>
         </div>
       ))}
     </div>

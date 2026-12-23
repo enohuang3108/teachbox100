@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Shot, Side } from "@/lib/cannon/game";
-import { revealStage } from "@/components/atoms/Wipe";
-import type { Insets } from "@/lib/hooks/useInsets";
+import type { Shot } from "@/lib/cannon/game";
+import { revealStage } from "@/lib/reveal-stage";
+import type { SceneProps } from "./CannonStage";
 import { createCannonEngine } from "./engine";
 
 type Engine = ReturnType<typeof createCannonEngine>;
@@ -19,16 +19,7 @@ export default function CannonScene({
   onCollapsed,
   onLanded,
   showcase,
-}: {
-  shots: Shot[];
-  durability: number;
-  insets: Insets;
-  onCollapsed: (side: Side) => void;
-  /** 砲彈或強化彈真的打到城堡；沒有 3D 時開砲當下就算打到 */
-  onLanded: (shot: Shot) => void;
-  /** 設定頁巡禮（tour）、等兩隊準備時繞場（orbit）；null 回到遊戲視角 */
-  showcase: "orbit" | "tour" | null;
-}) {
+}: SceneProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Engine | null>(null);
   const played = useRef(0);
@@ -58,6 +49,7 @@ export default function CannonScene({
       return;
     }
     engine.current = instance;
+    if (process.env.NODE_ENV !== "production") Object.assign(window, { __cannon: instance });
     played.current = 0;
     built.current = durability;
     const fit = () => instance.resize(element.clientWidth, element.clientHeight, inset.current);

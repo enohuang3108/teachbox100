@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { withoutWebGL } from "./without-webgl";
+import { withoutScene } from "./without-webgl";
 
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
@@ -42,7 +42,7 @@ test("抽籤轉盤轉完會顯示名單中的結果；中途看設定再繼續�
 });
 
 test("畫不出 3D 時，抽籤轉盤照樣轉得出結果", async ({ page }) => {
-  await withoutWebGL(page);
+  await withoutScene(page);
   await start(page);
   await expect(page.getByRole("button", { name: "轉動轉盤" })).toBeVisible();
   await spinOnce(page);

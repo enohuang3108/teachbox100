@@ -1,88 +1,36 @@
-import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import Image from "next/image";
 
-interface CoinProps {
-  coinValue: number;
-  scale?: number;
-  front?: boolean;
-}
-
-const size = (coinValue: number): number => {
-  switch (coinValue) {
-    case 1:
-    case 5:
-      return 70;
-    case 10:
-      return 90;
-    case 50:
-      return 100;
-    case 100:
-      return 110;
-    case 200:
-      return 120;
-    case 500:
-      return 130;
-    case 1000:
-      return 140;
-    case 2000:
-      return 150;
-    default:
-      return 70;
-  }
-};
-
+/** 會翻面的錢幣照片：front 改變時繞直軸轉半圈。寬度由 className 給 */
 export default function ThreeDCoin({
   coinValue,
-  scale = 1,
   front = true,
-}: CoinProps) {
-  const [isFlipped, setIsFlipped] = useState(false);
-  const imageSize = size(coinValue) * scale;
-  const frontSrc = `/images/coins/${coinValue}.webp`;
-  const backSrc = `/images/coins/${coinValue}_back.webp`;
-
+  className,
+}: {
+  coinValue: number;
+  front?: boolean;
+  className?: string;
+}) {
+  const [width, height] = coinValue >= 100 ? [750, 340] : [600, 600];
   return (
-    <div
-      className="relative m-auto [perspective:2000px]"
-      style={{ width: `${imageSize}px` }}
-      onMouseEnter={() => setIsFlipped(true)}
-      onMouseLeave={() => setIsFlipped(false)}
-    >
+    <div className={cn("relative mx-auto [perspective:2000px]", className)}>
       <div
         className={cn(
-          "relative w-full",
-          "[transform-style:preserve-3d]",
-          "transition-transform duration-700",
-          isFlipped
-            ? "[transform:rotateY(180deg)]"
-            : "[transform:rotateY(0deg)]"
+          "relative duration-(--duration-flip) w-full transition-transform ease-in-out [transform-style:preserve-3d] motion-reduce:transition-none",
+          !front && "[transform:rotateY(180deg)]",
         )}
       >
-        {/* 底層圖片，提供自然高度 */}
-        <Image
-          src={front ? frontSrc : backSrc}
-          alt={`${coinValue}元 ${front ? "正面" : "背面"}`}
-          width={imageSize}
-          height={imageSize}
-          className={cn(
-            "h-auto w-full object-contain",
-            "[backface-visibility:hidden] [transform:rotateY(0deg)]"
-          )}
-          priority
-        />
-        
-        {/* 頂層圖片，疊加顯示 */}
-        <Image
-          src={front ? backSrc : frontSrc}
-          alt={`${coinValue}元 ${front ? "背面" : "正面"}`}
-          width={imageSize}
-          height={imageSize}
-          className={cn(
-            "absolute inset-0 h-auto w-full object-contain",
-            "[backface-visibility:hidden] [transform:rotateY(180deg)]"
-          )}
-        />
+        {(["正面", "背面"] as const).map((side) => (
+          <Image
+            key={side}
+            src={`/images/coins/${coinValue}${side === "正面" ? "" : "_back"}.webp`}
+            alt={`${coinValue}元 ${side}`}
+            aria-hidden={(side === "正面") !== front}
+            width={width}
+            height={height}
+            className={cn("h-auto w-full [backface-visibility:hidden]", side === "背面" && "absolute inset-0 [transform:rotateY(180deg)]")}
+          />
+        ))}
       </div>
     </div>
   );

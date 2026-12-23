@@ -44,13 +44,13 @@ pairs() {
     home) printf '%s\n' "grid home.spec.ts|首頁目錄列出全部單元" "tabs home.spec.ts|目錄依用途分三類" \
       "still home.spec.ts|跑不動 3D 時看靜態圖" "scene home.spec.ts|3D 準備好後換上畫布" ;;
     draw) printf '%s\n' "wheel wheel-result.spec.ts|抽籤轉盤轉完" "wheel-start setup-and-start.spec.ts|轉盤與扭蛋機以老師輸入的名單開始" \
-      "gacha gacha.spec.ts|轉出扭蛋、打開揭曉" "ladder ladder.spec.ts|自訂結果：全部到底才一行一行揭曉" \
+      "gacha gacha.spec.ts|轉出扭蛋、打開揭曉" "ladder ladder.spec.ts|自訂結果：到底就揭曉那一個" \
       "dice dice.spec.ts|設定三顆文字骰" "ichiban ichiban.spec.ts|設定獎項內容後，撕開票券" \
       "redirect gacha.spec.ts|舊的抽籤機網址永久轉到扭蛋機" ;;
     tools) printf '%s\n' "timer instant-tools.spec.ts|計時器開始後可暫停" "noise noise-stream.spec.ts|合成音訊讓噪音刻度升降" \
       "noise-blocked instant-tools.spec.ts|噪音計被拒絕麥克風時" "score instant-tools.spec.ts|計分板點組別加分" ;;
     memory) printf '%s\n' "start setup-and-start.spec.ts|翻牌配對以有效預設牌組開始" "finish memory-completion.spec.ts|翻牌配對完成後顯示結算" ;;
-    clock) printf '%s\n' "drag clock-drag.spec.ts|右下角時間滑桿跨越 12 點" ;;
+    clock) printf '%s\n' "drag clock-drag.spec.ts|右邊的時間滑桿跨越 12 點" ;;
     multiplication) printf '%s\n' "start setup-and-start.spec.ts|九九乘法選好範圍後開始" "finish multiplication-finish.spec.ts|九九乘法完成後保留作答紀錄" \
       "perfect multiplication-finish.spec.ts|九九乘法全對時" ;;
     quiz) printf '%s\n' "territory territory.spec.ts|領地戰可選小場地" "library question-library.spec.ts|瀏覽器建立題庫後七個遊戲共用" \
@@ -61,8 +61,8 @@ pairs() {
     monopoly) printf '%s\n' "island monopoly-island.spec.ts|大富翁在 3D 島上開局" "settings setup-and-start.spec.ts|大富翁設定頁直接開局" ;;
     morris) printf '%s\n' "play morris.spec.ts|圈叉搶答會鎖場下棋" "win morris.spec.ts|圈叉搶答連線獲勝時" ;;
     ultimate-password) printf '%s\n' "play game-template.spec.ts|/ultimate-password 先選題庫與難度" "resume game-template.spec.ts|/ultimate-password 重新整理後接著玩" ;;
-    coin) printf '%s\n' "value game-template.spec.ts|/coin/value 介紹頁按開始練習" "pay game-template.spec.ts|/coin/pay 介紹頁按開始練習" \
-      "change game-template.spec.ts|/coin/change 介紹頁按開始練習" "introduction coin-introduction.spec.ts|認識新臺幣列出九種面額" \
+    coin) printf '%s\n' "value game-template.spec.ts|/coin/value 設定卡按開始練習就出題" "pay game-template.spec.ts|/coin/pay 設定卡按開始練習就出題" \
+      "change game-template.spec.ts|/coin/change 設定卡按開始練習就出題" "introduction coin-introduction.spec.ts|認識新臺幣一進來就看得到九種面額" \
       "equivalent coin-equivalent-settings.spec.ts|金錢等值換算記住關閉的硬幣面額" "buy coin-buy-cart.spec.ts|桌機拖放、手機點選商品" ;;
     *) return 1 ;;
   esac
@@ -212,6 +212,8 @@ cleanup() {
   say "evidence kept in $ROOT/.factory/evidence/"
 }
 
+# drive and smoke run Playwright: wait for a test slot (.factory/bin/slot). A server from an earlier `launch` stays up meanwhile.
+case ${1:-smoke} in drive|smoke) [ -n "${FACTORY_SLOT_HELD:-}" ] || exec "$ROOT/.factory/bin/slot" "$ROOT/.factory/verify" "$@" ;; esac
 case ${1:-smoke} in
   doctor) doctor ;;
   launch) shift; launch "${1:-dev}" ;;

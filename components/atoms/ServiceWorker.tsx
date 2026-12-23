@@ -1,7 +1,9 @@
 "use client";
 
-import { pageSettled, settle } from "@/lib/page-settled";
-import { usePathname } from "next/navigation";
+import { hasSmallFont, loadFullFont } from "@/lib/full-font";
+import { hasScene, pageSettled, SCENE_SETTLE_MAX_MS, settle } from "@/lib/page-settled";
+import { usePathname, useRouter } from "next/navigation";
+import { warmAll } from "@/lib/gl/lite-units";
 import { useEffect } from "react";
 
 /**
@@ -10,11 +12,14 @@ import { useEffect } from "react";
  */
 export function ServiceWorker() {
   const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     let alive = true;
+    if (!hasSmallFont()) void loadFullFont();
     pageSettled.then(() => {
       if (!alive) return;
+      void loadFullFont();
       const { serwist } = window as Window & {
         serwist?: { register: () => Promise<unknown> };
       };
@@ -26,10 +31,30 @@ export function ServiceWorker() {
     };
   }, []);
 
-  // 首頁由 HomeScene 決定什麼時候算到齊；還沒好就離開首頁，也算到齊
+  // 首頁由 HomeLiteCanvas 決定什麼時候算到齊；還沒好就離開首頁，也算到齊。
+  // 有 3D 的單元頁等第一格畫出來（revealStage），最多等 SCENE_SETTLE_MAX_MS
   useEffect(() => {
-    if (pathname !== "/") settle();
+    if (pathname === "/") return;
+    if (!hasScene(pathname)) return settle();
+    const timer = window.setTimeout(settle, SCENE_SETTLE_MAX_MS);
+    return () => window.clearTimeout(timer);
   }, [pathname]);
+
+  // 回首頁的 logo 不在進頁時預抓：首頁的預抓會帶著首頁的模型與字型，跟這一頁的 3D 搶頻寬。到齊之後再抓
+  useEffect(() => {
+    let alive = true;
+    pageSettled.then(() => {
+      if (!alive || location.pathname === "/") return;
+      const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 200));
+      idle(() => alive && router.prefetch("/"));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [router]);
+
+  // 自己引擎的單元（lib/gl/lite-units.json）：滑到連結就先開 worker 下載場景
+  useEffect(() => warmAll(), []);
 
   return null;
 }

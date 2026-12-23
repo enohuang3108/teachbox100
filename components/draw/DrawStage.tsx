@@ -1,7 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ComponentType } from "react";
 import { useInsets } from "@/lib/hooks/useInsets";
 import { useDiceStore } from "@/lib/dice/store";
 import { useLadderStore } from "@/lib/ladder/store";
@@ -12,16 +11,22 @@ import { cn } from "@/lib/utils";
 import { useIchibanStore } from "@/lib/ichiban/store";
 import { prizeTotal } from "@/lib/ichiban/prizes";
 import type { MotionValue } from "motion/react";
-import type { DiceView, GachaView, IchibanView, LadderView, ToolKey, WheelView } from "./types";
+import type { DiceView, GachaView, IchibanView, LadderView, SceneProps, ToolKey, WheelView } from "./types";
 
-// three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
-const DrawScene = dynamic(() => import("./DrawScene"), { ssr: false });
+/** 舞台的外框 */
+export const stageBox = (view: "island" | ToolKey, started: boolean) =>
+  cn(
+    "relative overflow-clip",
+    view === "island" ? "h-full" : "h-[calc(100svh-5rem)] md:h-svh [#game-stage:fullscreen_&]:h-dvh",
+    view !== "island" && !started && "max-md:hidden",
+  );
 
 /**
  * 抽籤島的舞台：場景鋪滿螢幕，children 疊在上面。
  * 沒在玩的工具照老師存的設定擺著。只能在 hydrate 之後掛上（名單存在瀏覽器裡）。
  */
 export function DrawStage({
+  Scene,
   view,
   started = false,
   wheel,
@@ -41,6 +46,7 @@ export function DrawStage({
   onFail,
   children,
 }: {
+  Scene: ComponentType<SceneProps>;
   view: "island" | ToolKey;
   started?: boolean;
   wheel?: WheelView;
@@ -85,14 +91,10 @@ export function DrawStage({
     // 手機排在頂列下面，設定時只有設定卡，場景先藏著準備
     <div
       data-draw-stage
-      className={cn(
-        "relative overflow-clip",
-        view === "island" ? "h-full" : "h-[calc(100svh-5rem)] md:h-svh [#game-stage:fullscreen_&]:h-dvh",
-        view !== "island" && !started && "max-md:hidden",
-      )}
+      className={stageBox(view, started)}
     >
       {!flat && (
-        <DrawScene
+        <Scene
           view={view}
           started={started}
           wheel={wheel ?? idleWheel}

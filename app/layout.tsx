@@ -3,6 +3,7 @@ import { INDEXABLE, SITE_URL } from "@/lib/seo";
 import { Background } from "@/components/atoms/Background";
 import { AppChrome } from "@/components/molecules/AppChrome";
 import { BackScrollRestoration } from "@/components/atoms/BackScrollRestoration";
+import { PageTransitions } from "@/components/atoms/PageTransitions";
 import { OfflineReadyToast } from "@/components/atoms/OfflineReadyToast";
 import { ServiceWorker } from "@/components/atoms/ServiceWorker";
 import { ZhuyinFontController } from "@/components/atoms/ZhuyinFontController";
@@ -10,7 +11,6 @@ import { WarningIcon } from "@/components/atoms/icons/warning";
 import { PostHogPageView } from "@/components/PostHogPageView";
 import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
-import { ViewTransitions } from "next-view-transitions";
 import Script from "next/script";
 import { Toaster } from "sonner";
 import type React from "react";
@@ -70,7 +70,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <ViewTransitions>
+    <PageTransitions>
       <html lang="zh-TW">
         {process.env.NEXT_PUBLIC_UMAMI_URL &&
           process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID && (
@@ -122,6 +122,6 @@ export default function RootLayout({
           </div>
         </body>
       </html>
-    </ViewTransitions>
+    </PageTransitions>
   );
 }

@@ -4,10 +4,11 @@
 # ///
 """產生首頁專用的小檔（public/fonts/home/open.woff2，其他都在 components/home/generated/）：
 
-  open.woff2           開場畫面、四座島的文字與 3D 裡的字，最先載
+  hero.woff2           捲動前看得到的字，preload。要小：Chrome 等預載的字型到了才第一次上畫面
+  open.woff2           四座島的文字與 3D 裡的字
   home-text.woff2      首頁其餘的字
   home-text.css        兩個檔的 @font-face。沒收進來的字會自動用完整字型
-  open-font.ts         開場字型的網址，HomeStage 拿去 preload
+  open-font.ts         hero.woff2 的網址，HomeStage 拿去 preload
   monopoly-atlas.webp  大富翁那座島用到的 25 張圖，拼成一張
 
 改了首頁、首頁彈窗、單元標題或標語的文字，或棋盤上的圖，就重跑一次：
@@ -31,6 +32,7 @@ FONT = ROOT / "node_modules/@fontsource-variable/chiron-goround-tc"
 # 首頁畫面上的字來自這些檔案。漏列也不會壞，只是那個字要多抓一片完整字型（e2e/home.spec.ts 會擋）
 TEXT_SOURCES = [
     "app/page.tsx",
+    "components/home/HomePage.tsx",
     "app/home.config.ts",
     "components/home/stage.ts",
     "components/home/HomeStage.tsx",
@@ -46,7 +48,9 @@ TEXT_SOURCES = [
 ]
 
 
-# 寫在 HomeStage 與 AppChrome 裡、一打開就看得到的字。漏了也只是改由 home-text.woff2 補上，晚一點出現
+# 捲動前看得到的字（HomeStage 的開場、AppChrome 的按鈕）。漏了會晚一點出現
+HERO_TEXT = "遊戲開始，知識留下。城堡戰、全線通車、教學大富翁⋯⋯投影到教室前面，全班一起玩。完全免費。使用分享連結使用回饋回饋春天夏天秋天冬天找教具"
+# 四座島一捲到就看得到的字。漏了也只是改由 home-text.woff2 補上，晚一點出現
 OPEN_TEXT = (
     "遊戲開始，知識留下使用分享連結使用回饋春天夏天秋天冬天峽谷午夜找教具城堡戰全線通車教學大富翁抽籤"
     "答對就開砲，打垮對方的城堡火車開過來了，快鋪鐵軌！最多 20 人同樂的教學大富翁轉盤、扭蛋機、一番賞、爬格子、骰子，五種抽法"
@@ -160,22 +164,25 @@ def face(family, url, codes=None):
 
 def fonts():
     glyphs = re.search(r'GLYPHS = "(.*?)"', (ROOT / "components/home/islands/scene.js").read_text())[1]
-    opening = font(chars((ROOT / "components/home/stage.ts").read_text()) | chars(OPEN_TEXT + glyphs), PUBLIC / "open.woff2")
-    everything = chars(unit_names()) | chars("".join((ROOT / f).read_text() for f in TEXT_SOURCES))
+    hero = font(chars(HERO_TEXT), PUBLIC / "hero.woff2")
     # 留一個 A，合併才找得到英數那片當底
-    rest = font((everything - opening) | {ord("A")}, OUT / "home-text.woff2") - opening
+    opening = font((chars((ROOT / "components/home/stage.ts").read_text()) | chars(OPEN_TEXT + glyphs)) - hero | {ord("A")}, PUBLIC / "open.woff2") - hero
+    everything = chars(unit_names()) | chars("".join((ROOT / f).read_text() for f in TEXT_SOURCES))
+    rest = font((everything - opening - hero) | {ord("A")}, OUT / "home-text.woff2") - opening - hero
 
     # service worker 對 /fonts/ 是存過就不再問，內容變了網址一定要跟著變
-    url = f"/fonts/home/open.woff2?v={hashlib.md5((PUBLIC / 'open.woff2').read_bytes()).hexdigest()[:8]}"
-    (OUT / "open-font.ts").write_text(f'// scripts/home-assets.py 產生，不要手改\nexport const OPEN_FONT = "{url}";\n')
-    name = "Chiron GoRound TC Variable"
+    url, hero_url = (f"/fonts/home/{f}?v={hashlib.md5((PUBLIC / f).read_bytes()).hexdigest()[:8]}" for f in ("open.woff2", "hero.woff2"))
+    (OUT / "open-font.ts").write_text(f'// scripts/home-assets.py 產生，不要手改\nexport const HERO_FONT = "{hero_url}";\n')
+    name = "TeachBox Text"
     (OUT / "home-text.css").write_text(
         "/* scripts/home-assets.py 產生，不要手改。\n"
-        "   跟完整字型同一個名字、宣告在後面：範圍內的字用這兩個小檔，其他字照舊用完整字型 */\n"
+        "   DOM 的字先用這兩個小檔（TeachBox Text），沒有的字才落到完整字型（styles/globals.css 的 --font-sans） */\n"
         + face(name, "./home-text.woff2", rest)
         + face(name, url, opening)
+        + face(name, hero_url, hero)
         + "/* 給 3D 貼圖用：document.fonts.load 會把同名字型裡範圍有重疊的檔全部抓下來，所以要另外取名 */\n"
-        + face("TeachBox Home", url)
+        + face("TeachBox Home", url, opening)
+        + face("TeachBox Home", hero_url, hero)
     )
 
 

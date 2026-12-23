@@ -35,7 +35,7 @@ const pagesConfig = {
     title: "認識新臺幣",
     slogan: "硬幣和鈔票，一個一個認識",
     intro:
-      "硬幣有大有小，有銀色也有金色，每張鈔票的圖案都不一樣。點開一枚翻到背面看看，順便算算一個 5 元可以換幾個 1 元。",
+      "硬幣有大有小，有紅銅色、銀色，也有金色，每張鈔票的圖案都不一樣。點開一枚翻到背面看看，順便算算一個 5 元可以換幾個 1 元。",
     guide: "點一下硬幣或鈔票，看它的特色和可以換成哪些錢。",
   },
   "coin-equivalent": {
@@ -74,9 +74,9 @@ const pagesConfig = {
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/Afzv4wMGBQADBAD7+wD//wAHBgD8/f37+wQBCAjY19mfp602IR0VBQMDJSYTDAsmJyUA//To7eLXFRUVgn14///19evi8+jd/PDkAgAHB8vO0Pf39iYmJquFe3iHke30/gMFAgIA/v4YFhYxLy4wKyaszd3VzskD/PIAAQMB/PDkAAAA7e7vDAwLCgwMAAAA/fr6AAAAKC5DHUTkuowAAAAASUVORK5CYII=",
     title: "購物",
-    slogan: "自己挑、自己算、自己付",
+    slogan: "想買什麼，自己挑、自己付",
     intro:
-      "想買什麼自己挑，總共多少自己算，錢也自己付，跟真的去商店買東西一樣。",
+      "架上的東西想買什麼自己挑，放進籃子看總共多少，再從錢包挑出剛好的錢，跟真的去商店買東西一樣。",
   },
   "coin-change": {
     path: "/coin/change",
@@ -167,7 +167,7 @@ const pagesConfig = {
     title: "噪音計",
     slogan: "教室太吵了嗎？",
     intro:
-      "與其一直喊「小聲一點」，不如讓孩子自己看到音量。安靜時是綠色，太吵就變紅，投影在教室前面，孩子會開始提醒彼此。",
+      "與其一直喊「小聲一點」，不如讓孩子自己看到音量。安靜一陣子，動物會一隻一隻走出來；太吵就全部跑掉，孩子會開始提醒彼此。",
   },
   scoreboard: {
     path: "/scoreboard",
@@ -177,7 +177,7 @@ const pagesConfig = {
     title: "計分板",
     slogan: "點一下，幫這組加分",
     intro:
-      "不用再把分數寫在黑板角落擦擦改改。每組一張卡片，點一下就加分；想玩搶答，學生用手機掃 QR code 就能按鈴。",
+      "不用再把分數寫在黑板角落擦擦改改。每組一格，點一下就加分；想玩搶答，學生用手機掃 QR code 就能按鈴。",
   },
   multiplication: {
     path: "/multiplication",

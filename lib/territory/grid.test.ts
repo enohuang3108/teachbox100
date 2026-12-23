@@ -1,0 +1,9 @@
+import { expect, it } from "vitest";
+import { DEFAULT_CELLS } from "@/components/territory-lite/unit";
+import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
+import { boardCells, playableOf } from "./rules";
+
+// 自己引擎的啟動程式不能載題庫，格數寫死；內建題庫改了題數，第一格的島會先蓋錯大小再重蓋
+it("啟動程式寫死的格數就是內建題庫自動排出來的格數", () => {
+  expect(DEFAULT_CELLS).toBe(boardCells("auto", playableOf(DEFAULT_QUESTIONS, "hard").length));
+});

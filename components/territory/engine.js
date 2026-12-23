@@ -1,26 +1,14 @@
 // 領地戰的 3D 場景：一座浮島，島頂是一格格的土地，藍隊城塔在左上角外、紅隊在右下角外。
 // 只播放邏輯已經決定的事：setBoard 給每格是誰的、這一題哪些格換手（照先後），格子一格接一格彈起來換色。
 import * as THREE from "three";
+import { createQuality } from "@/lib/three-quality";
 import { createToon } from "@/components/cannon/toon";
 import { clamp, kit, mix, smooth } from "@/components/home/islands/models";
 import { createFinale } from "./finale";
+import { CELL, cellAt, CROP, FLIP_MS, FOV, GAP, ISLAND_MARGIN, plantsFor, STAGGER_MS, STRAIGHT, sunFor, TEAM, TILE_H, TILE_Y, TOUR_DEG, towerAt } from "./layout";
+import { territoryParts } from "./parts";
 
-const V3 = THREE.Vector3, DEG = Math.PI / 180, FOV = 24, HALF_FOV = Math.tan((FOV / 2) * DEG);
-/** 一格多寬、格子之間的縫、棋盤外留多少草地 */
-const CELL = 2.4, GAP = 0.22, MARGIN = 4.2;
-/** 島底在四周各多留一格草地，給外圍的樹石 */
-const ISLAND_MARGIN = MARGIN + CELL;
-/** 土地一塊接一塊翻面的間隔、翻一塊多久；TILE_Y 是土地中心的高度，繞著中心翻 */
-const STAGGER_MS = 150, FLIP_MS = 640, TILE_H = 0.34, TILE_Y = 0.12 + TILE_H / 2;
-/** 遊戲中最下面一列可以被題目框蓋住多少（一格的幾成），棋盤才放得大 */
-const CROP = 0.35;
-/** 遊戲中從正上方看，棋盤不傾斜。差 0.1 度是為了讓鏡頭還分得出哪邊是上 */
-const STRAIGHT = 89.9 * DEG;
-const TOUR_DEG = 5;
-const TEAM = {
-  left: { main: "#3f78c9", light: "#5d93dd", dark: "#2d5a9e", roof: "#2d5a9e" },
-  right: { main: "#e2583a", light: "#f07a52", dark: "#b8432b", roof: "#b8432b" },
-};
+const V3 = THREE.Vector3, DEG = Math.PI / 180, HALF_FOV = Math.tan((FOV / 2) * DEG);
 const EDGES = /** @type {const} */ (["top", "right", "bottom", "left"]);
 
 /**
@@ -35,6 +23,8 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
   // 方向光只拿來投影子，明暗由三色平塗決定
   const sun = new THREE.DirectionalLight("#ffffff", 1); scene.add(sun, sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+  // 效能好的裝置照 DPR；記憶體小或跑不動才降畫布像素與陰影（lib/three-quality.ts）
+  const quality = createQuality(renderer, { cap: 1.75, lights: [sun], scene });
   const toon = createToon(); toon.sideRight.value.set(0.92, 0, -0.39);
   const K = kit(toon);
   const tileMat = {
@@ -50,8 +40,6 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
   /** 正在播的動作：{ at, ms, run(k) } */
   let acts = [];
 
-  const cellAt = (i, cols, rows) => new V3(((i % cols) - (cols - 1) / 2) * CELL, 0, (Math.floor(i / cols) - (rows - 1) / 2) * CELL);
-
   function clear() {
     if (!world) return;
     finale?.dispose(); finale = null; cue = null;
@@ -59,6 +47,8 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
     world.root.traverse((o) => o.geometry?.dispose());
     world = null;
   }
+
+  const tileGeo = () => K.slab(CELL - GAP, CELL - GAP, TILE_H, 0.42).translate(0, -TILE_H / 2, 0);
 
   /** 城塔：圓柱塔身、隊色尖頂與小旗 */
   function tower(g, team, x, z, turn) {
@@ -77,6 +67,12 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
     return t;
   }
 
+  /** 島底與棋盤底下一整片深一點的土，格子之間的縫看起來是溝 */
+  function ground(g, W, D) {
+    K.base(g, W + ISLAND_MARGIN * 2, D + ISLAND_MARGIN * 2, "#a66a4a", "#c58a5f", "#74452f", "#5fae8c", "#80cba7");
+    K.mesh(K.slab(W + 0.5, D + 0.5, 0.12, 0.6), K.m("#b48a62", { top: "#c49a70" }), g, 0, 0, 0).castShadow = false;
+  }
+
   /** 照行列重蓋整座島；行列一樣就不重蓋 */
   function build(cols, rows) {
     const key = `${cols}x${rows}`;
@@ -84,44 +80,23 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
     clear(); layoutKey = key; acts = [];
     const root = new THREE.Group(); scene.add(root);
     const W = cols * CELL, D = rows * CELL;
-    K.base(root, W + ISLAND_MARGIN * 2, D + ISLAND_MARGIN * 2, "#a66a4a", "#c58a5f", "#74452f", "#5fae8c", "#80cba7");
-    // 棋盤底下一整片深一點的土，格子之間的縫看起來是溝
-    K.mesh(K.slab(W + 0.5, D + 0.5, 0.12, 0.6), K.m("#b48a62", { top: "#c49a70" }), root, 0, 0, 0).castShadow = false;
+    ground(root, W, D);
     const tiles = [];
     for (let i = 0; i < cols * rows; i++) {
-      const p = cellAt(i, cols, rows);
-      const tile = K.mesh(K.slab(CELL - GAP, CELL - GAP, TILE_H, 0.42).translate(0, -TILE_H / 2, 0), tileMat.none, root, p.x, TILE_Y, p.z);
+      const [x, z] = cellAt(i, cols, rows), p = new V3(x, 0, z);
+      const tile = K.mesh(tileGeo(), tileMat.none, root, x, TILE_Y, z);
       tile.owner = null; tile.home = p;
       tiles.push(tile);
     }
-    // 兩隊的城塔站在出發那格的外側；從正上方看時上下都被切掉，所以放在左右
-    const tx = W / 2 + MARGIN * 0.55, tz = D / 2 - CELL / 2;
-    const towers = [tower(root, TEAM.left, -tx, -tz, 0.6), tower(root, TEAM.right, tx, tz, -0.5)];
-    // 沿棋盤四邊交錯放在草地內側、中段與外緣，角落也有景物
-    let seed = cols * 31 + rows * 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const ring = [];
-    const spacing = 2.6, corner = MARGIN / 2;
-    const depths = [MARGIN * 0.55, MARGIN * 0.87, ISLAND_MARGIN - 1.55];
-    const depth = (index) => depths[index % depths.length];
-    for (let x = -W / 2 - corner, i = 0; x <= W / 2 + corner; x += spacing, i++) {
-      ring.push([x, -D / 2 - depth(i)], [x, D / 2 + depth(i + 1)]);
-    }
-    for (let z = -D / 2 + 1, i = 0; z <= D / 2 - 1; z += spacing, i++) {
-      ring.push([-W / 2 - depth(i + 2), z], [W / 2 + depth(i), z]);
-    }
-    for (const [x, z] of ring) {
-      if (Math.hypot(x + tx, z + tz) < 2.6 || Math.hypot(x - tx, z - tz) < 2.6) continue;
-      const pick = rnd(), jx = (rnd() - 0.5) * 0.8, jz = (rnd() - 0.5) * 0.8;
-      if (pick < 0.42) K.round(root, x + jx, z + jz, 0.55 + rnd() * 0.25);
-      else if (pick < 0.7) K.pine(root, x + jx, z + jz, 0.55 + rnd() * 0.2);
-      else if (pick < 0.85) K.rock(root, x + jx, z + jz, 0.35 + rnd() * 0.25);
-    }
+    const at = towerAt(cols, rows);
+    const towers = [tower(root, TEAM.left, -at.x, -at.z, 0.6), tower(root, TEAM.right, at.x, at.z, -0.5)];
+    for (const p of plantsFor(cols, rows)) { const o = K[p.kind](root, p.x, p.z, p.s); if (p.kind === "rock") o.rotation.y = p.yaw; }
     const moving = [...tiles, ...towers];
     K.bake(root, moving);
     world = { root, cols, rows, W, D, tiles, towers };
-    const half = Math.max(W, D) / 2 + ISLAND_MARGIN + 3;
-    sun.target.position.set(0, 0, 0); sun.position.set(-18, 40, 26);
-    Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 1, far: 160 }); sun.shadow.camera.updateProjectionMatrix();
+    const light = sunFor(cols, rows);
+    sun.target.position.set(0, 0, 0); sun.position.set(...light.position);
+    Object.assign(sun.shadow.camera, light.camera); sun.shadow.camera.updateProjectionMatrix();
   }
 
   function play(ms, run, delay = 0) {
@@ -212,11 +187,14 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
+    quality.frame(now);
     if (width > 1 && height > 1) render(now, dt);
   }
   raf = requestAnimationFrame(frame);
   const lost = (e) => { e.preventDefault(); if (!dead) onLost(); };
   canvas.addEventListener("webglcontextlost", lost);
+  // 給 scripts/launcher/export-unit.mjs 匯出零件，正式版沒有
+  if (process.env.NODE_ENV === "development") Object.assign(window, { __territory: { get exportable() { return world && territoryParts({ K, toon, tower, ground, tileGeo, tileMat, sun, cam }); } } });
 
   return {
     /** insets 是畫布四邊被頂列、設定卡蓋住多少 */
@@ -224,7 +202,7 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
       const sized = w !== width || h !== height;
       width = w; height = h; if (EDGES.some((e) => insets[e] !== free[e])) free = { ...insets };
       if (w < 2 || h < 2) return;
-      if (sized) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); renderer.setSize(w, h, false); render(performance.now(), 0); }
+      if (sized) { quality.size(w, h); render(performance.now(), 0); }
     },
     show(next) { view = next; },
     /**
@@ -256,6 +234,7 @@ export function createTerritoryEngine(canvas, { reducedMotion: still, onLost }) 
       cue = { winner, changed: [], ...calls };
     },
     dispose() {
+      quality.dispose();
       dead = true; cancelAnimationFrame(raf); canvas.removeEventListener("webglcontextlost", lost);
       clear();
       // 不強制收掉 context：開發模式掛兩次會拿同一張畫布再建一次

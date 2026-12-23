@@ -87,5 +87,7 @@ export function scenery(K, land, scale, drop) {
   return {
     root,
     tick(t) { moving.forEach((o, i) => { o.rotation.y = o === top ? Math.sin(t * .35) * .4 : Math.sin(t * 2.6 + i) * .3; }); },
+    // 匯出給自己的引擎用
+    moving, top,
   };
 }

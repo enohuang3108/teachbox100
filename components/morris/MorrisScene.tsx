@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
-import { revealStage } from "@/components/atoms/Wipe";
-import type { Insets } from "@/lib/hooks/useInsets";
+import { useEffect, useRef } from "react";
+import { revealStage } from "@/lib/reveal-stage";
 import type { Cell, Side } from "@/lib/morris/game";
 import { createMorrisEngine } from "./engine";
+import type { MorrisSceneProps } from "./MorrisStage";
 
 type Engine = ReturnType<typeof createMorrisEngine>;
 
@@ -17,7 +17,7 @@ export interface BoardView {
 }
 
 /**
- * 3D 島只畫棋盤與棋；點格子靠 buttons 裡的九顆透明按鈕，引擎每幀把它們擺到格子上。
+ * three.js 版，只在開發時用（/three/morris：匯出場景檔、比對畫面）。3D 島只畫棋盤與棋；點格子靠 buttons 裡的九顆透明按鈕，引擎每幀把它們擺到格子上。
  * 畫面畫滿整塊，鏡頭照扣掉 insets 後的那塊框。
  */
 export default function MorrisScene({
@@ -26,14 +26,7 @@ export default function MorrisScene({
   insets,
   buttons,
   onFail,
-}: {
-  view: "tour" | "game";
-  board: BoardView;
-  insets: Insets;
-  buttons: RefObject<(HTMLButtonElement | null)[]>;
-  /** 沒有 WebGL，或顯示卡中途收走 */
-  onFail: () => void;
-}) {
+}: MorrisSceneProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Engine | null>(null);
   const latest = useRef({ insets, onFail });

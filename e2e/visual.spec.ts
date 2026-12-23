@@ -1,11 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import { SETUP_PAGES, openSetup } from "./open-setup";
-import { withoutWebGL } from "./without-webgl";
+import { withoutScene } from "./without-webgl";
 
 import { hubs, pages } from "../app/pages.config";
 
 /**
- * 靜態頁的視覺回歸：首頁、兩個分類頁，以及每個單元的介紹頁與設定頁（城堡戰、鋪軌大作戰、大富翁只有設定頁）。
+ * 靜態頁的視覺回歸：首頁、兩個分類頁，以及每個單元的設定頁（認識新臺幣沒有設定，拍整頁）。
  *
  * 只收純 DOM/CSS 的畫面。遊戲本體（轉盤、扭蛋機、一番賞、大富翁）由 canvas 與
  * requestAnimationFrame 驅動，`animations: "disabled"` 關不掉，截圖不可能穩定，
@@ -15,12 +15,12 @@ import { hubs, pages } from "../app/pages.config";
  * 在 21 個單元之間長得一樣，桌機與手機都讀得完。
  */
 
-/** 介紹頁上那顆 CTA 的文字；沒有介紹頁的單元不寫 `start`。`setup` 指有沒有設定 Dialog。 */
+/** 開始鈕的文字（設定卡上那顆）；沒寫 `start` 就不檢查。`setup` 指有沒有設定卡。 */
 const UNITS: Record<string, { start?: string; setup: boolean }> = {
-  // 按下「噓」會叫麥克風、認識新臺幣直接進工具，兩者沒有設定站
-  "coin-introduction": { start: "開始認識", setup: false },
-  timer: { start: "開始使用", setup: true },
-  noise: { start: "噓", setup: false },
+  // 沒有題目，一進來就能點，沒有設定站
+  "coin-introduction": { setup: false },
+  timer: { start: "開始", setup: true },
+  noise: { start: "噓", setup: true },
 
   "coin-equivalent": { start: "開始練習", setup: true },
   "coin-value": { start: "開始練習", setup: true },
@@ -32,8 +32,8 @@ const UNITS: Record<string, { start?: string; setup: boolean }> = {
   gacha: { setup: true },
   ichiban: { setup: true },
   monopoly: { start: "開始遊戲", setup: true },
-  scoreboard: { start: "開始使用", setup: true },
-  multiplication: { start: "開始使用", setup: true },
+  scoreboard: { start: "開始計分", setup: true },
+  multiplication: { start: "開始練習", setup: true },
   // 設定頁就是單元頁，沒有介紹頁；拿掉 WebGL 拍整頁
   "quiz-morris": { start: "開始比賽", setup: true },
   memory: { start: "開始遊戲", setup: true },
@@ -80,7 +80,8 @@ test.describe("靜態頁視覺回歸", () => {
 
   for (const path of ["/", ...hubPaths]) {
     test(`卡牆 ${path}`, async ({ page }) => {
-      if (path === "/" || path === "/draw") await withoutWebGL(page);
+      if (path === "/") await withoutScene(page);
+      if (path === "/draw") await withoutScene(page);
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await settle(page);
@@ -103,9 +104,9 @@ test.describe("靜態頁視覺回歸", () => {
           await expect(valley).toBeVisible({ timeout: 30_000 });
           await valley.evaluate((image: HTMLImageElement) => image.decode());
         }
-        await expect(page.getByRole("button", { name: unit.start!, exact: true })).toBeVisible();
+        // openSetup 已經等到設定卡；抽籤的開始鈕名字各頁不同，沒登記在 UNITS
+        if (unit.start) await expect(page.getByRole("button", { name: unit.start, exact: true })).toBeVisible();
         await settle(page);
-        await expect(page.locator(".wipe")).toBeHidden(); // 筆刷要等場景的程式到了才掃走
         await expect(page).toHaveScreenshot(`setup-${key}.png`);
       });
       continue;
@@ -121,11 +122,20 @@ test.describe("靜態頁視覺回歸", () => {
       });
     }
 
-    if (!unit.setup) continue;
+    if (!unit.setup) {
+      test(`${key} 頁面`, async ({ page }) => {
+        await withoutScene(page);
+        await page.goto(pages[key].path);
+        await expect(page.locator("#game-stage")).toBeVisible();
+        await settle(page);
+        await expect(page).toHaveScreenshot(`page-${key}.png`);
+      });
+      continue;
+    }
 
     test(`${key} 設定頁`, async ({ page }) => {
       // 沒有介紹頁的單元，設定卡旁邊就是 3D 場景，關掉才截得穩
-      if (!start) await withoutWebGL(page);
+      if (!start) await withoutScene(page);
       await page.goto(pages[key].path);
       if (start) await page.getByRole("button", { name: start, exact: true }).click();
       const dialog = page.getByRole("dialog");

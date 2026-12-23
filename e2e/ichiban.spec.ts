@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { withoutScene } from "./without-webgl";
 
 // 3D 一直在動，軟體算圖會慢到按鈕等不到穩定；本機用真的 GPU
 if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
@@ -40,7 +41,7 @@ test("點攤子上的籤會拿到畫面前，返回就放回去", async ({ page 
   const { width, height } = page.viewportSize()!;
   // 3D 還在載入時點了沒反應，點到有為止
   await expect(async () => {
-    for (const y of [0.5, 0.53]) if (!(await tear.isVisible())) await page.mouse.click(width * 0.5, height * y);
+    for (const y of [0.5, 0.53, 0.56, 0.59]) if (!(await tear.isVisible())) await page.mouse.click(width * 0.5, height * y);
     await expect(tear).toBeVisible({ timeout: 500 });
   }).toPass();
   await page.getByRole("button", { name: "返回" }).click();
@@ -49,11 +50,22 @@ test("點攤子上的籤會拿到畫面前，返回就放回去", async ({ page 
 });
 
 test("拿不到 WebGL 也能選籤、看結果", async ({ page }) => {
+  await withoutScene(page);
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext;
   });
   await page.goto("/draw/ichiban");
   await page.getByRole("button", { name: "開始", exact: true }).click();
+  await page.getByRole("button", { name: "第 2 張籤", exact: true }).click();
+  await page.getByRole("button", { name: "直接揭曉" }).click();
+  await expect(page.locator("output")).toBeVisible();
+});
+
+test("會撕開的票抓不到時改用文字版，還是抽得完", async ({ page }) => {
+  await page.route("**/ichiban-crayon.glb", (route) => route.abort());
+  await page.goto("/draw/ichiban");
+  await page.getByRole("button", { name: "開始", exact: true }).click();
+  await expect(page.locator("[data-draw-stage] canvas")).toHaveCount(0, { timeout: 20_000 });
   await page.getByRole("button", { name: "第 2 張籤", exact: true }).click();
   await page.getByRole("button", { name: "直接揭曉" }).click();
   await expect(page.locator("output")).toBeVisible();

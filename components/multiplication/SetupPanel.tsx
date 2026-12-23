@@ -2,6 +2,8 @@
 
 import { Button } from "@/components/atoms/shadcn/button";
 import { DialogDescription } from "@/components/atoms/shadcn/dialog";
+import { Label } from "@/components/atoms/shadcn/label";
+import { Switch } from "@/components/atoms/shadcn/switch";
 import { StepSetup } from "@/components/organisms/StepSetup";
 import { QUESTION_COUNTS, useMultiplicationStore } from "@/lib/math/store";
 import { TABLES } from "@/lib/math/multiplication";
@@ -9,23 +11,40 @@ import { Grid3x3, ListOrdered } from "lucide-react";
 
 /** 圓角膠囊選項，選中是實心墨色。按下縮 0.97 給即時回饋。 */
 const chip = (active: boolean) =>
-  `rounded-full border px-4 py-2 text-base font-semibold tabular-nums transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.97] ${
+  `rounded-full border px-4 py-2 text-base font-semibold tabular-nums transition-[background-color,color,border-color,transform] duration-press ease-out active:scale-[0.97] ${
     active
       ? "bg-ink border-ink text-paper"
       : "bg-paper-warm border-ink/10 text-ink-soft hover:text-ink"
   }`;
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
-  const { tables, count, toggleTable, setAllTables, setCount } =
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: {
+  startLabel: string;
+  onStart: () => void;
+  cancel?: { label: string; onClick: () => void };
+  note?: string;
+  /** 練習中打開的，不給分享 */
+  playing: boolean;
+}) {
+  const { tables, count, showArray, toggleTable, setAllTables, setCount, setShowArray } =
     useMultiplicationStore();
 
   return (
     <StepSetup
+      tabs
       title="九九乘法設定"
       blocker={tables.length === 0 ? "至少選一段乘法表" : null}
-      startLabel="開始練習"
-      share={{ unit: "multiplication", setup: { tables, count } }}
+      startLabel={startLabel}
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : { unit: "multiplication", setup: { tables, count } }}
       offerZhuyin
+      zhuyinPosition="after"
       onStart={onStart}
       steps={[
         {
@@ -72,6 +91,10 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
               >
                 全部選起來
               </Button>
+              <div className="flex items-center space-x-2">
+                <Switch id="show-array" checked={showArray} onCheckedChange={setShowArray} />
+                <Label htmlFor="show-array">顯示排列圖（羊排成每排幾隻、有幾排）</Label>
+              </div>
             </section>
           ),
         },

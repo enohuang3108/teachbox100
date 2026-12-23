@@ -2,6 +2,8 @@
 // 每座島回傳 { play, tick(t, dt, p, cam) }：p 是捲動進度（0–1），往回捲就自然倒退；play 是點擊效果，用時間驅動、疊在捲動狀態上。
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { joined } from "@/lib/gl/made";
+import { newCanvas } from "@/lib/gl/canvas";
 import { valley } from "./valley";
 import atlas from "@/components/home/generated/monopoly-atlas.webp";
 const V3 = THREE.Vector3, v = (x, y, z) => new V3(x, y, z);
@@ -11,6 +13,8 @@ export const smooth = (k) => ((k = clamp(k)), k * k * (3 - 2 * k));
 export const outBack = (k) => { k = clamp(k); return 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; };
 const bounce = (k) => { k = clamp(k); const a = 7.5625, d = 2.75; return k < 1/d ? a*k*k : k < 2/d ? a*(k -= 1.5/d)*k + .75 : k < 2.5/d ? a*(k -= 2.25/d)*k + .9375 : a*(k -= 2.625/d)*k + .984375; };
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+/** 從頭骰：同一個場景每次蓋都一模一樣（教學單元的形狀是打包時先做好的，要對得起來） */
+export const reseed = () => { seed = 11; };
 const img = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("圖片載入失敗：" + src)); i.src = src; });
 // 大富翁用的圖拼成一張，檔名在 public/images/monopoly/。改了要重跑 scripts/home-assets.py，它讀這裡的順序
 const ATLAS_COLS = 5, ATLAS_CELL = 192;
@@ -19,7 +23,7 @@ const ATLAS = `start-v3 jail-v4 chance-v2 fate-v2 landmark-01-v2
   landmark-07b-v2 landmark-08-v2 landmark-09-v2 landmark-10-v2 landmark-11-v2
   landmark-12-v2 landmark-13-v2 landmark-14-v2 landmark-15-v2 landmark-17-v2
   landmark-01x-v2 landmark-24-v2 character/capybara character/panda character/tiger`.split(/\s+/);
-const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const canvasTex = (w, h, draw) => { const c = newCanvas(w, h); draw(c.getContext("2d")); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 const FONT = '"TeachBox Home","Chiron GoRound TC Variable",sans-serif';
 
 // 這幾個深色自動調暗會變全黑，暗面直接給色
@@ -69,10 +73,7 @@ export function kit(C, { low = false, palette = {} } = {}) {
     visit(root);
     for (const list of by.values()) {
       if (list.length < 2) continue;
-      const parts = list.map((o) => { const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); return geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); });
-      const merged = new THREE.BufferGeometry();
-      for (const name of ["position", "normal"]) { const out = new Float32Array(parts.reduce((n, p) => n + p.attributes[name].array.length, 0)); let at = 0; for (const p of parts) { out.set(p.attributes[name].array, at); at += p.attributes[name].array.length; } merged.setAttribute(name, new THREE.BufferAttribute(out, 3)); }
-      parts.forEach((p) => p.dispose());
+      const merged = joined(list.map((o) => ({ geometry: o.geometry, matrix: new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld) })));
       const one = new THREE.Mesh(merged, list[0].material); one.castShadow = list[0].castShadow; one.receiveShadow = true; root.add(one);
       // 底下可能還掛著別的東西，只換掉網格本身
       for (const o of list) { if (o.children.length) { o.geometry = new THREE.BufferGeometry(); } else o.removeFromParent(); }
@@ -182,6 +183,8 @@ export async function monopolyIsland(K, g, rest) {
   K.bake(g, [B, D, ...tiles.map((x) => x.o), ...tokens.map((x) => x.o)]); for (const o of [B, D, ...tokens.map((x) => x.o)]) K.bake(o, []);
   let roll = null, walk = null, turnIdx = 0;
   return {
+    // 匯出給自己的引擎用（scripts/launcher/export-home.mjs）
+    parts: { tiles, tokens, B, D, cells, REST, faces, y0 },
     play: () => { if (roll || walk) return; const num = 1 + Math.floor(Math.random() * 6); roll = { t: 0, num, q0: D.quaternion.clone(), q1: new THREE.Quaternion().setFromAxisAngle(v(0, 1, 0), Math.random() * 6).multiply(up(num)), ax: v(1, .3, -.8).normalize() }; },
     tick: (t, dt, p, cam) => {
       if (roll) {
@@ -258,7 +261,9 @@ export function gachaMachine(K, g, x, z) {
   const hide = () => { one.visible = paper.visible = false; crank.rotation.z = 0; };
   // 玻璃反光永遠在鏡頭的左上方
   const shineAt = (cam) => { g.worldToLocal(tmp.copy(cam)); shineG.rotation.y = Math.atan2(tmp.x - x, tmp.z - z) - .75; shineG.rotation.x = -.15; };
-  return { root: Mx, moving: [crank, one, paper, shineG], crank, CY, GR, r, cols, capsules, write, pose, hide, shineAt, wobble: (a) => { one.rotation.z = a; }, setLid: (i) => { lidM.material = lidMats[i]; lidInM.material = lidIn[i]; lidLipM.material = lidLip[i]; } };
+  return { root: Mx, moving: [crank, one, paper, shineG], crank, CY, GR, r, cols, capsules, write, pose, hide, shineAt, wobble: (a) => { one.rotation.z = a; }, setLid: (i) => { lidM.material = lidMats[i]; lidInM.material = lidIn[i]; lidLipM.material = lidLip[i]; },
+    // 匯出給自己的引擎用：掉出來那顆的零件與五種蓋子顏色、紙籤、反光
+    one, lid, paper, shineG, lidM, lidInM, lidLipM, lidMats, lidIn, lidLip, END, PW: 6.4, PH: 4, x, z };
 }
 
 // 轉盤的架子：盤面（半徑 2.7、厚 0.36，面向 +z）由呼叫端放進 wheel
@@ -292,6 +297,8 @@ export function gachaIsland(K, g) {
   K.bake(g, [...M.moving, wheel]); K.bake(wheel, []);
   let draw = null, spin = 0, ci = 0, shake = 0; const mm = new THREE.Matrix4(), one3 = v(1, 1, 1), dq = new THREE.Quaternion(), tmp = v(0, 0, 0);
   return {
+    // 匯出給自己的引擎用（scripts/launcher/export-home.mjs）
+    parts: { M, IT, IB, caps, wheel },
     play: () => { if (draw) return; draw = { t: 0 }; const n = 1 + Math.floor(Math.random() * 30); M.write(`${n} 號`, { max: n > 9 ? 150 : 180 }); M.setLid(ci++ % 5); spin = 13; },
     tick: (t, dt, p, cam) => {
       const down = v(0, 0, 0);
@@ -338,6 +345,7 @@ export function plinth(gltf, K, keep, reduced, land) {
     // 玩具群的中心：直式螢幕放不下整個構圖，鏡頭改對準這裡
     focus: keep.position.clone().lerp(die.position, 0.5),
     die,
+    waterfall,
     play() {
       if (!roll) {
         // 往前翻 2–4 個四分之一圈，再隨機側翻、轉向；都是整數圈，落地一定正面朝上

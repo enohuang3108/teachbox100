@@ -1,11 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { revealStage } from "@/components/atoms/Wipe";
+import { useRef, useState, type ComponentType, type KeyboardEvent, type RefObject } from "react";
 import type { Insets } from "@/lib/hooks/useInsets";
 import { cn } from "@/lib/utils";
-
-type Engine = ReturnType<typeof import("./engine").createPasswordEngine>;
 
 /** 石台上看得到的一切：範圍、選到哪個洞、破解或爆炸 */
 export interface StoneBoard {
@@ -26,11 +23,25 @@ export interface StoneBoard {
   lost: number | null;
 }
 
+/** 3D 場景元件：three.js 版（PasswordScene）與自己的引擎（components/ultimate-password-lite/）同一組 props */
+export interface SceneProps {
+  view: "tour" | "game";
+  board: StoneBoard;
+  insets: Insets;
+  /** 照數字順序的洞按鈕，由場景擺到洞上、設字的大小 */
+  buttons: RefObject<(HTMLButtonElement | null)[]>;
+  /** 已經換成平面按鈕：畫布藏起來 */
+  flat: boolean;
+  /** 畫不出 3D（沒有 WebGL、OffscreenCanvas），或顯示卡中途收走 */
+  onFail: () => void;
+}
+
 /**
  * 3D 石台＋每個洞一顆透明按鈕（引擎每幀擺到洞上）。沒有 WebGL 時換成一排排數字按鈕。
  * 點一下選洞、石頭浮在上面；再點同一個洞（或 onConfirm 的按鈕）才放進去。洞太密時第一下只拉近。
  */
 export function PasswordStage({
+  Scene,
   view,
   board,
   insets,
@@ -38,6 +49,8 @@ export function PasswordStage({
   onConfirm,
   className,
 }: {
+  /** 從路由傳進來，兩種引擎的程式才不會互相打包進去 */
+  Scene: ComponentType<SceneProps>;
   view: "tour" | "game";
   board: StoneBoard;
   insets: Insets;
@@ -45,48 +58,8 @@ export function PasswordStage({
   onConfirm?: () => void;
   className?: string;
 }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const engine = useRef<Engine | null>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const [flat, setFlat] = useState(false);
-  const latest = useRef({ insets, board, view });
-  latest.current = { insets, board, view };
-
-  useEffect(() => {
-    const element = canvas.current;
-    if (!element) return;
-    let alive = true, observer: ResizeObserver | undefined;
-    const fail = () => { if (alive) setFlat(true); revealStage(element); };
-    import("./engine").then(({ createPasswordEngine }) => {
-      if (!alive) return;
-      const instance = createPasswordEngine(element, {
-        reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-        onLost: fail,
-      });
-      engine.current = instance;
-      instance.setButtons(buttons);
-      instance.setBoard(latest.current.board);
-      instance.show(latest.current.view);
-      const fit = () => instance.resize(element.clientWidth, element.clientHeight, latest.current.insets);
-      fit();
-      observer = new ResizeObserver(fit);
-      observer.observe(element);
-      revealStage(element);
-    }).catch(fail);
-    return () => {
-      alive = false;
-      observer?.disconnect();
-      engine.current?.dispose();
-      engine.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    const element = canvas.current;
-    if (element) engine.current?.resize(element.clientWidth, element.clientHeight, insets);
-  }, [insets]);
-  useEffect(() => engine.current?.setBoard(board), [board]);
-  useEffect(() => engine.current?.show(view), [view]);
 
   const { low, high, guess, picking, stones } = board;
   const numbers = Array.from({ length: high - low + 1 }, (_, i) => low + i);
@@ -118,7 +91,7 @@ export function PasswordStage({
 
   return (
     <div className={cn("absolute inset-0", className)}>
-      <canvas ref={canvas} aria-hidden className={cn("absolute inset-0 size-full", flat && "hidden")} />
+      <Scene view={view} board={board} insets={insets} buttons={buttons} flat={flat} onFail={() => setFlat(true)} />
       {view === "game" && !flat && (
         <div role="group" aria-label="石台上的洞" className="pointer-events-none absolute inset-0" onKeyDown={keys}>
           {numbers.map((n, i) => (
@@ -144,7 +117,7 @@ export function PasswordStage({
         </div>
       )}
       {flat && view === "game" && (
-        <div role="group" aria-label="石台上的洞" className="absolute inset-0 overflow-auto p-4 pt-24" onKeyDown={keys}>
+        <div data-password-flat role="group" aria-label="石台上的洞" className="absolute inset-0 overflow-auto p-4 pt-24" onKeyDown={keys}>
           <div className="mx-auto grid max-w-3xl grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] gap-2">
             {numbers.filter(open).map((n) => (
               <button

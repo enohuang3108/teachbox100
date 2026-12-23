@@ -1,7 +1,6 @@
 import { ArcCurve, CurvePath, LineCurve, Vector2 } from "three";
 
-// 車站區域的平面座標都是 [x, z]。起點到第一個轉角也是第一人稱鏡頭的路線。
-export const platform = [[-14.6, 14.4], [-14.6, 11]];
+// 車站區域的平面座標都是 [x, z]。步道的路線在 components/quest/route.ts。
 export const trailHalfWidth = 0.91;
 export const sleeperWidth = 1.73;
 export const stationRock = { x: -18.7, z: 11, size: 0.46 };

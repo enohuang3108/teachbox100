@@ -2,49 +2,30 @@
 
 import { TickSlider } from "@/components/atoms/TickSlider";
 
+/** 太吵的門檻能調的範圍 */
+const MIN = 20, MAX = 95;
+
 /**
- * 「敏感度」直立刻度尺，固定在螢幕最右邊、垂直置中。
- * 存的是「太吵的門檻」，畫面上反過來給老師看：往上 = 越敏感 = 門檻越低，一點聲音就算太吵。
- * 刻度每 5 一格、每 25 加深；粗線本身就是拉把，數字放在標題下面。
+ * 「敏感度」刻度尺。存的是「太吵的門檻」，畫面上反過來給老師看：
+ * 越高 = 越敏感 = 門檻越低，一點聲音就算太吵。刻度每 5 一格、每 25 加深。
+ * 直的是遊玩時排在右邊圓鈕下面那一條，橫的放在設定卡裡。
  */
-export function ThresholdSlider({
-  value,
-  onChange,
-  min = 20,
-  max = 95,
-}: {
-  value: number;
-  onChange: (v: number) => void;
-  min?: number;
-  max?: number;
-}) {
-  // 門檻與敏感度互為反向：同一個範圍裡鏡射
-  // 只停在 5 的倍數；舊存檔可能留著 67 這種值，顯示時一併對齊
-  const sensitivity = Math.round((min + max - value) / 5) * 5;
+export function ThresholdSlider({ value, onChange, vertical = false }: { value: number; onChange: (v: number) => void; vertical?: boolean }) {
+  // 門檻與敏感度互為反向：同一個範圍裡鏡射。只停在 5 的倍數；舊存檔可能留著 67 這種值，顯示時一併對齊
+  const sensitivity = Math.round((MIN + MAX - value) / 5) * 5;
+  const slider = {
+    value: sensitivity, min: MIN, max: MAX, step: 5, tickEvery: 5, majorEvery: 25, label: "敏感度",
+    onChange: (v: number) => onChange(MIN + MAX - v),
+  };
+  if (!vertical) return <TickSlider {...slider} />;
   return (
-    <div className="fixed top-1/2 right-4 z-(--z-sticky) flex h-[60vh] -translate-y-1/2 flex-col items-center gap-2">
-      <div className="flex flex-col items-center leading-none">
-        <span className="text-caption font-semibold text-muted-foreground">
-          敏感度
-        </span>
-        <output className="mt-1 text-h3 font-bold text-ink tabular-nums">
-          {sensitivity}
-        </output>
-      </div>
-      <div className="min-h-0 flex-1 rounded-2xl border border-border bg-card/60 px-2 py-4">
-        <TickSlider
-          orientation="vertical"
-          value={sensitivity}
-          min={min}
-          max={max}
-          step={5}
-          tickEvery={5}
-          majorEvery={25}
-          label="敏感度"
-          onChange={(v) => onChange(min + max - v)}
-          className="h-full"
-        />
-      </div>
+    <div className="border-border bg-card flex h-full max-h-120 min-h-0 flex-col items-center gap-2 rounded-full border px-1.5 pt-4 pb-3 shadow-xs">
+      <TickSlider {...slider} orientation="vertical" className="min-h-0 flex-1" />
+      <span aria-hidden className="text-ink-soft text-center text-xs leading-tight font-bold">
+        敏感度
+        <br />
+        {sensitivity}
+      </span>
     </div>
   );
 }

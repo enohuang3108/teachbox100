@@ -22,7 +22,6 @@ test("live: 學生按鈴會顯示在老師端", async ({ browser }) => {
 
   try {
     await teacher.goto("/scoreboard");
-    await teacher.getByRole("button", { name: "開始使用" }).click();
     await teacher.getByRole("switch", { name: /連線搶答/ }).click();
     const qr = teacher.locator('img[alt^="加入搶答的 QR code，房號 "]');
     await expect(qr).toBeVisible({ timeout: 20_000 });
@@ -35,7 +34,6 @@ test("live: 學生按鈴會顯示在老師端", async ({ browser }) => {
 
     // 關掉 QR 對話框，再走完設定流程進計分板，才點得到搶答控制列
     await teacher.locator('[role="dialog"] button:has-text("Close")').last().click();
-    await teacher.getByRole("button", { name: "下一步" }).click();
     await teacher.getByRole("button", { name: "開始計分" }).click();
     await expect(teacher.locator('[role="dialog"]')).toHaveCount(0, { timeout: 5_000 });
     const start = teacher.getByRole("button", { name: "開始搶答" });
@@ -68,7 +66,6 @@ test("live: 同名的兩個學生各佔一格，先加入的按鈴也顯示", as
   const students = [] as { ctx: Awaited<ReturnType<typeof browser.newContext>>; page: typeof teacher }[];
   try {
     await teacher.goto("/scoreboard");
-    await teacher.getByRole("button", { name: "開始使用" }).click();
     await teacher.getByRole("switch", { name: /連線搶答/ }).click();
     const qr = teacher.locator('img[alt^="加入搶答的 QR code，房號 "]');
     await expect(qr).toBeVisible({ timeout: 20_000 });
@@ -86,7 +83,6 @@ test("live: 同名的兩個學生各佔一格，先加入的按鈴也顯示", as
     await expect(teacher.getByText("已加入 2 人", { exact: true })).toBeVisible({ timeout: 25_000 });
 
     await teacher.locator('[role="dialog"] button:has-text("Close")').last().click();
-    await teacher.getByRole("button", { name: "下一步" }).click();
     await teacher.getByRole("button", { name: "開始計分" }).click();
     await teacher.getByRole("button", { name: "開始搶答" }).click();
 
@@ -111,7 +107,6 @@ test("live: 同一個瀏覽器開第二個分頁會被擋住", async ({ browser 
   });
   try {
     await teacher.goto("/scoreboard");
-    await teacher.getByRole("button", { name: "開始使用" }).click();
     await teacher.getByRole("switch", { name: /連線搶答/ }).click();
     const qr = teacher.locator('img[alt^="加入搶答的 QR code，房號 "]');
     await expect(qr).toBeVisible({ timeout: 20_000 });
@@ -153,7 +148,6 @@ test("live: 老師關閉再重開連線後，兩支手機會重新加入並能�
 
   try {
     await teacher.goto("/scoreboard");
-    await teacher.getByRole("button", { name: "開始使用" }).click();
     const linkSwitch = teacher.getByRole("switch", { name: /連線搶答/ });
     await linkSwitch.click();
     const qr = teacher.locator('img[alt^="加入搶答的 QR code，房號 "]');
@@ -184,7 +178,6 @@ test("live: 老師關閉再重開連線後，兩支手機會重新加入並能�
       timeout: 25_000,
     });
 
-    await teacher.getByRole("button", { name: "下一步" }).click();
     await teacher.getByRole("button", { name: "開始計分" }).click();
     await teacher.getByRole("button", { name: "開始搶答" }).click();
     const buzzers = students.map((student) => student.getByRole("button", { name: "搶答" }));
@@ -210,7 +203,6 @@ test("live: 一支學生端離線再連回，原有搶答名次仍保留", async
   const students = await Promise.all(studentContexts.map((context) => context.newPage()));
   try {
     await teacher.goto("/scoreboard");
-    await teacher.getByRole("button", { name: "開始使用" }).click();
     await teacher.getByRole("switch", { name: /連線搶答/ }).click();
     const qr = teacher.locator('img[alt^="加入搶答的 QR code，房號 "]');
     await expect(qr).toBeVisible({ timeout: 20_000 });
@@ -224,7 +216,6 @@ test("live: 一支學生端離線再連回，原有搶答名次仍保留", async
     await expect(teacher.getByText("已加入 2 人", { exact: true })).toBeVisible({ timeout: 25_000 });
     await teacher.getByRole("dialog", { name: "掃描加入搶答" })
       .getByRole("button", { name: "Close" }).click();
-    await teacher.getByRole("button", { name: "下一步" }).click();
     await teacher.getByRole("button", { name: "開始計分" }).click();
     await teacher.getByRole("button", { name: "開始搶答" }).click();
     await expect(students[0].getByRole("button", { name: "搶答" })).toBeEnabled({ timeout: 15_000 });
@@ -252,7 +243,6 @@ test("live: 老師更換房號後舊學生看到斷線提示，新房號能重�
   let student = await studentContext.newPage();
   try {
     await teacher.goto("/scoreboard");
-    await teacher.getByRole("button", { name: "開始使用" }).click();
     await teacher.getByRole("switch", { name: /連線搶答/ }).click();
     const qr = teacher.locator('img[alt^="加入搶答的 QR code，房號 "]');
     await expect(qr).toBeVisible({ timeout: 20_000 });

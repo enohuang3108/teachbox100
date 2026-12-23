@@ -1,9 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type ComponentType, type CSSProperties } from "react";
 import { useSound } from "@/lib/hooks/useSound";
-import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
+import { useInsets, useLaneInset, type Insets } from "@/lib/hooks/useInsets";
 import type { Question } from "@/lib/questions/types";
 import type { Difficulty } from "@/lib/questions/types";
 import {
@@ -15,6 +14,7 @@ import {
   newBoard,
   optionsOf,
   playableOf,
+  type Board,
   type BoardSize,
   type Owner,
   type Side,
@@ -25,8 +25,26 @@ import { SIDE_BORDER, SIDE_COLOR, TeamQuestion, TeamQuestionCard, TeamReady } fr
 import type { TerritoryGame } from "./useTerritoryGame";
 import { VictoryOverlay } from "./VictoryOverlay";
 
-// three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
-const TerritoryScene = dynamic(() => import("./TerritoryScene"), { ssr: false });
+/** 3D 場景元件：自己的引擎（components/territory-lite/）與開發用的 three.js 版（TerritoryScene）同一組 props */
+export interface SceneProps {
+  /** 每格是誰的 */
+  board: Board;
+  /** 目前設定要幾格（還沒排成幾乘幾） */
+  planned: number;
+  /** 這一題換手的格子（照暈開先後） */
+  changed: number[];
+  view: "tour" | "game";
+  insets: Insets;
+  /** 贏家，有值就演決勝：最後那塊土地從天上砸下來。演完停在最後的鏡頭，結果蓋在上面，重開才收掉 */
+  finale: Side | null;
+  /** 板子開始往下衝，之後 3.2 秒落地 */
+  onCast: () => void;
+  onImpact: () => void;
+  /** 演完了 */
+  onFinale: () => void;
+  /** 畫不出 3D（沒有 WebGL、OffscreenCanvas），或顯示卡中途收走 */
+  onFail: () => void;
+}
 
 const NONE: number[] = [];
 
@@ -39,12 +57,14 @@ const OWNER_BG: Record<"left" | "right" | "none", string> = {
 const STAGGER_MS = 90;
 
 export function TerritoryStage({
+  Scene,
   game,
   started,
   preview,
   names,
   sound,
 }: {
+  Scene: ComponentType<SceneProps>;
   game: TerritoryGame;
   /** 按過開始；之前是設定頁：島在左邊轉，題目與按鈕還沒出來 */
   started: boolean;
@@ -55,10 +75,11 @@ export function TerritoryStage({
 }) {
   const { question, over, winner } = game;
   // 還沒開始時照設定卡排一個空棋盤，跟開局同一個算法，看到的就是開打後的格數
+  const cellsPlanned = useMemo(() => boardCells(preview.size, playableOf(preview.bank, preview.cap).length), [preview.bank, preview.cap, preview.size]);
   const planned = useMemo(() => {
-    const { cols, rows } = gridFor(boardCells(preview.size, playableOf(preview.bank, preview.cap).length), boardAspect());
+    const { cols, rows } = gridFor(cellsPlanned, boardAspect());
     return newBoard(cols, rows);
-  }, [preview.bank, preview.cap, preview.size]);
+  }, [cellsPlanned]);
   const board = started ? game.board : planned;
   // 沒有 WebGL 或顯示卡中途收走：換回平面棋盤，題目與結果照常
   const [flat, setFlat] = useState(false);
@@ -93,8 +114,9 @@ export function TerritoryStage({
         {flat ? (
           <span hidden data-drawn="" />
         ) : (
-          <TerritoryScene
+          <Scene
             board={board}
+            planned={cellsPlanned}
             changed={started ? game.changed : NONE}
             view={started ? "game" : "tour"}
             insets={insets}

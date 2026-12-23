@@ -1,7 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useMemo, useRef, useState, type ReactNode, type Ref } from "react";
+import { useMemo, useRef, useState, type ComponentType, type ReactNode, type Ref, type RefObject } from "react";
 import { ReleaseButton } from "@/components/atoms/ReleaseButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import {
@@ -12,7 +11,7 @@ import {
   TeamQuestionCard,
   TeamReady,
 } from "@/components/organisms/TeamQuestionCard";
-import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
+import { useInsets, useLaneInset, type Insets } from "@/lib/hooks/useInsets";
 import {
   countPieces,
   optionsOf,
@@ -23,11 +22,18 @@ import {
 import { ANSWER_CONTENT, ANSWER_GRID, answerTextClass, REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { Check, Circle, X } from "lucide-react";
+import type { BoardView } from "./MorrisScene";
 import { MorrisVictory } from "./MorrisVictory";
 import type { MorrisGame } from "./useMorrisGame";
 
-// three.js 只在瀏覽器跑；不能進 SSR，否則 build 會在別的頁面噴錯
-const MorrisScene = dynamic(() => import("./MorrisScene"), { ssr: false });
+export interface MorrisSceneProps {
+  view: "tour" | "game";
+  board: BoardView;
+  insets: Insets;
+  buttons: RefObject<(HTMLButtonElement | null)[]>;
+  /** 沒有 WebGL，或顯示卡中途收走 */
+  onFail: () => void;
+}
 
 export function MorrisStage({
   game,
@@ -35,8 +41,11 @@ export function MorrisStage({
   names,
   sound,
   onSettings,
+  Scene,
 }: {
   game: MorrisGame;
+  /** 畫 3D 的元件，見 MorrisPage */
+  Scene: ComponentType<MorrisSceneProps>;
   /** 按過開始；之前是設定頁：島在左邊轉，題目框還沒升上來 */
   started: boolean;
   names: [string, string];
@@ -73,7 +82,7 @@ export function MorrisStage({
     >
       <section aria-label="棋盤" className="relative h-[27rem] shrink-0 md:absolute md:inset-0 md:h-auto">
         {!flat && (
-          <MorrisScene
+          <Scene
             view={started ? "game" : "tour"}
             board={view}
             insets={insets}
@@ -459,6 +468,7 @@ function FlatBoard({
     <div className="pointer-events-auto relative aspect-square h-[min(80%,90cqw)] max-h-[38rem]">
       <div
         data-morris-grid
+        data-morris-flat
         data-mover={moving ?? undefined}
         className={cn(
           "grid size-full grid-cols-3 grid-rows-3 gap-[3%] rounded-[6%] bg-paper p-[3%] shadow-md transition-[box-shadow] duration-hover",

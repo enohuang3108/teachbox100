@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { STARTER_DECK } from "@/lib/memory/game";
 import { defaultIchibanPrizes } from "@/lib/ichiban/prizes";
 import { DEFAULT_SETTINGS } from "@/lib/monopoly/types";
+import { defineCodec, RS, US } from "./codec";
 import { decodeFor, encodeFor, type SetupOf, type ShareUnit } from "./units";
 
 const samples: { [K in ShareUnit]: SetupOf<K> } = {
@@ -49,10 +50,9 @@ const samples: { [K in ShareUnit]: SetupOf<K> } = {
   multiplication: { tables: [2, 7, 9], count: 30 },
   "clock-current-time": { period: "pm", showMinuteHint: false, answerMethod: "keypad" },
   scoreboard: {
+    mode: "groups",
     names: ["第 1 組", "小明"],
     step: 5,
-    tone: "pastel",
-    hueSeed: 123.4,
   },
   "quiz-territory": {
     cap: "normal",
@@ -145,6 +145,16 @@ it("各單元不會解別的單元的連結當成自己的", async () => {
   const hash = await encodeFor("scoreboard", samples.scoreboard);
   expect(await decodeFor("multiplication", hash)).toBeNull();
   expect(await decodeFor("wheel", hash)).toBeNull();
+});
+
+it("計分板兩隊 PK 的連結帶著模式", async () => {
+  const setup = { mode: "duel" as const, names: ["獅子隊", "老鷹隊"], step: 2 };
+  expect(await decodeFor("scoreboard", "#" + (await encodeFor("scoreboard", setup)))).toEqual(setup);
+});
+
+it("計分板還能選配色時分享的連結照樣打得開", async () => {
+  const old = defineCodec<null>(() => [["1", 5, "pastel", 123.4].join(US), "第 1 組", "小明"].join(RS), () => null);
+  expect(await decodeFor("scoreboard", "#" + (await old.encode(null)))).toEqual(samples.scoreboard);
 });
 
 describe("出題順序跟著分享連結走", () => {

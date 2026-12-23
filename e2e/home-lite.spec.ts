@@ -1,0 +1,112 @@
+import { expect, test } from "@playwright/test";
+import { keepScene } from "./without-webgl";
+
+test.beforeEach(({ page }) => keepScene(page));
+
+// 首頁自己的引擎：開場的靜態圖只給 3D 起不來的瀏覽器，一般瀏覽器不下載
+const CORNER = /\/images\/home\/corner(-tall)?\.webp/;
+
+test("一般瀏覽器：開場 3D 畫出來，不下載開場靜態圖", async ({ page }) => {
+  const stills: string[] = [];
+  page.on("request", (request) => CORNER.test(request.url()) && stills.push(request.url()));
+  await page.goto("/");
+  await page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
+  await expect(page.locator("html[data-home-still]")).toHaveCount(0);
+  await page.waitForLoadState("networkidle");
+  expect(stills).toEqual([]);
+});
+
+test("拿不到 OffscreenCanvas（舊瀏覽器）：放開場靜態圖", async ({ page }) => {
+  await page.addInitScript(() => {
+    delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>).transferControlToOffscreen;
+  });
+  const still = page.waitForResponse(CORNER);
+  await page.goto("/");
+  await expect(page.locator("html[data-home-still]")).toHaveCount(1);
+  expect((await still).ok()).toBe(true);
+  const image = await page.locator(".home-open").evaluate((el) => getComputedStyle(el, "::after").backgroundImage);
+  expect(image).toMatch(/corner/);
+});
+
+test("畫面停著時，陰影圖不會每一格都重畫", async ({ page }) => {
+  test.slow(); // 電腦很忙時一秒只有幾格，扭蛋要很久才落定
+  await page.goto("/");
+  await page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
+  // worker 每秒回報平均繪製次數；人、羊、熱氣球一直在動，陰影每 3 格更新一次，平均約是畫面那一趟的三分之一
+  const ratio = () => page.evaluate(() => new Promise<number>((done) => {
+    const worker = (window as unknown as { __engines: { home: { worker: Worker } } }).__engines.home.worker;
+    worker.addEventListener("message", function once(e: MessageEvent) {
+      if (e.data.type !== "stats" || e.data.seen < 150) return; // 整座世界都到了才算
+      worker.removeEventListener("message", once);
+      done(e.data.shadowAvg / (e.data.drawsAvg - e.data.shadowAvg));
+    });
+  }));
+  await expect.poll(ratio, { timeout: 60_000 }).toBeLessThan(0.6);
+});
+
+test("換配色：只換顏色，不重新下載場景；重新整理後記得", async ({ page }) => {
+  const scenes: string[] = [];
+  page.on("request", (request) => /\/launcher\/home-.*\.bin/.test(request.url()) && scenes.push(request.url()));
+  await page.addInitScript(() => { if (!localStorage.getItem("home-theme")) localStorage.setItem("home-theme", "winter"); });
+  const rest = () => page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
+  await page.goto("/");
+  await rest();
+  await expect.poll(() => ["home-rest", "home-field"].every((name) => scenes.some((url) => url.includes(name))), { timeout: 20_000 }).toBe(true);
+  await page.waitForLoadState("networkidle");
+  const before = scenes.length;
+  // 開場草地的正中央：冬天是雪白，午夜是深藍
+  const grass = async () => {
+    const shot = (await page.screenshot()).toString("base64");
+    return page.evaluate(async (data) => {
+      const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const c = new OffscreenCanvas(image.width, image.height).getContext("2d")!;
+      c.drawImage(image, 0, 0);
+      const { data: px } = c.getImageData(Math.round(image.width * 0.7), Math.round(image.height * 0.3), Math.round(image.width * 0.25), Math.round(image.height * 0.6));
+      let sum = 0;
+      for (let i = 0; i < px.length; i += 4) sum += px[i];
+      return sum / (px.length / 4);
+    }, shot);
+  };
+  const winter = await grass();
+  await page.locator(".home-theme").click();
+  await page.getByRole("menuitemradio", { name: "午夜" }).click();
+  await expect.poll(grass, { timeout: 10_000 }).toBeLessThan(winter - 50);
+  expect(scenes).toHaveLength(before);
+  await page.reload();
+  await rest();
+  await expect.poll(grass, { timeout: 10_000 }).toBeLessThan(winter - 50);
+});
+
+test("worker 一直沒回應：收著的頁面內容照樣放出來", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.Worker = class extends EventTarget { postMessage() {} terminate() {} } as unknown as typeof Worker;
+    // 電腦很忙時畫面會先出現，那時照設計不收；這裡固定成「還沒上畫面」
+    const entries = performance.getEntriesByType.bind(performance);
+    performance.getEntriesByType = (type) => (type === "paint" ? [] : entries(type));
+    // 記下真的有收過，不然這條測試什麼都沒測到
+    const seen = window as Window & { __held?: boolean };
+    new MutationObserver(() => { if (document.documentElement.dataset.engineHold !== undefined) seen.__held = true; }).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-engine-hold"] });
+  });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => (window as Window & { __held?: boolean }).__held)).toBe(true);
+  await expect(page.locator("html[data-engine-hold]")).toHaveCount(0);
+});
+
+test("在別頁滑過 logo：首頁先畫好一格就停，不在背景一直畫；點進去接著動", async ({ page }) => {
+  await page.goto("/timer");
+  const rest: string[] = [];
+  page.on("request", (request) => /home-(rest|field)\.bin/.test(request.url()) && rest.push(request.url()));
+  type Engines = Window & { __engines?: Record<string, { drawn: boolean; worker: Worker }> };
+  const logo = page.getByRole("link", { name: "回首頁" }).first();
+  await logo.hover();
+  await page.waitForFunction(() => (window as Engines).__engines?.home?.drawn, null, { timeout: 20_000 });
+  // 整座世界是第一格之後的下一格才下載：一直在畫的話，這段時間早就抓了
+  await page.waitForTimeout(2500);
+  expect(rest).toEqual([]);
+  await logo.click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('.home[data-scene="ready"]')).toBeVisible({ timeout: 20_000 });
+  await expect.poll(() => rest.length, { timeout: 20_000 }).toBeGreaterThan(0);
+  await expect(page.locator("html[data-home-still]")).toHaveCount(0);
+});
