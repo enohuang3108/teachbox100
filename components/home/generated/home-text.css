@@ -10,7 +10,7 @@
 }
 @font-face {
   font-family: "TeachBox Text";
-  src: url("/fonts/home/open.woff2?v=fd53caa4") format("woff2-variations");
+  src: url("/fonts/home/open.woff2?v=51e0a2d6") format("woff2-variations");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
@@ -18,16 +18,16 @@
 }
 @font-face {
   font-family: "TeachBox Text";
-  src: url("/fonts/home/hero.woff2?v=fe5a6da1") format("woff2-variations");
+  src: url("/fonts/home/hero.woff2?v=0dccd503") format("woff2-variations");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+22EF,U+3001,U+3002,U+4E00,U+4E0B,U+4EAB,U+4F7F,U+514D,U+5168,U+5177,U+51AC,U+5206,U+5230,U+524D,U+56DE,U+57CE,U+5821,U+590F,U+5927,U+5929,U+59CB,U+5B78,U+5B8C,U+5BA4,U+5BCC,U+5F71,U+6230,U+6232,U+627E,U+6295,U+6559,U+6625,U+73A9,U+73ED,U+7528,U+7559,U+77E5,U+79CB,U+7D50,U+7DDA,U+7FC1,U+8B58,U+8CBB,U+8D77,U+8ECA,U+901A,U+9023,U+904A,U+958B,U+9762,U+994B,U+FF0C;
+  unicode-range: U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+22EF,U+3001,U+3002,U+4E00,U+4E0B,U+4EAB,U+4F7F,U+514D,U+5168,U+5177,U+51AC,U+5206,U+5230,U+524D,U+56DE,U+57CE,U+5821,U+590F,U+5927,U+5929,U+59CB,U+5B78,U+5B8C,U+5BA4,U+5BCC,U+5C08,U+5F71,U+6230,U+6232,U+627E,U+6295,U+6301,U+652F,U+6559,U+6625,U+6848,U+73A9,U+73ED,U+7528,U+7559,U+77E5,U+79CB,U+7D50,U+7DDA,U+7FC1,U+8B58,U+8CBB,U+8D77,U+8ECA,U+901A,U+9023,U+904A,U+958B,U+9762,U+994B,U+FF0C;
 }
 /* 給 3D 貼圖用：document.fonts.load 會把同名字型裡範圍有重疊的檔全部抓下來，所以要另外取名 */
 @font-face {
   font-family: "TeachBox Home";
-  src: url("/fonts/home/open.woff2?v=fd53caa4") format("woff2-variations");
+  src: url("/fonts/home/open.woff2?v=51e0a2d6") format("woff2-variations");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
@@ -35,9 +35,9 @@
 }
 @font-face {
   font-family: "TeachBox Home";
-  src: url("/fonts/home/hero.woff2?v=fe5a6da1") format("woff2-variations");
+  src: url("/fonts/home/hero.woff2?v=0dccd503") format("woff2-variations");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+22EF,U+3001,U+3002,U+4E00,U+4E0B,U+4EAB,U+4F7F,U+514D,U+5168,U+5177,U+51AC,U+5206,U+5230,U+524D,U+56DE,U+57CE,U+5821,U+590F,U+5927,U+5929,U+59CB,U+5B78,U+5B8C,U+5BA4,U+5BCC,U+5F71,U+6230,U+6232,U+627E,U+6295,U+6559,U+6625,U+73A9,U+73ED,U+7528,U+7559,U+77E5,U+79CB,U+7D50,U+7DDA,U+7FC1,U+8B58,U+8CBB,U+8D77,U+8ECA,U+901A,U+9023,U+904A,U+958B,U+9762,U+994B,U+FF0C;
+  unicode-range: U+20,U+21,U+22,U+23,U+24,U+25,U+26,U+27,U+28,U+29,U+2A,U+2B,U+2C,U+2D,U+2E,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3A,U+3B,U+3C,U+3D,U+3E,U+3F,U+40,U+41,U+42,U+43,U+44,U+45,U+46,U+47,U+48,U+49,U+4A,U+4B,U+4C,U+4D,U+4E,U+4F,U+50,U+51,U+52,U+53,U+54,U+55,U+56,U+57,U+58,U+59,U+5A,U+5B,U+5C,U+5D,U+5E,U+5F,U+60,U+61,U+62,U+63,U+64,U+65,U+66,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+71,U+72,U+73,U+74,U+75,U+76,U+77,U+78,U+79,U+7A,U+7B,U+7C,U+7D,U+7E,U+22EF,U+3001,U+3002,U+4E00,U+4E0B,U+4EAB,U+4F7F,U+514D,U+5168,U+5177,U+51AC,U+5206,U+5230,U+524D,U+56DE,U+57CE,U+5821,U+590F,U+5927,U+5929,U+59CB,U+5B78,U+5B8C,U+5BA4,U+5BCC,U+5C08,U+5F71,U+6230,U+6232,U+627E,U+6295,U+6301,U+652F,U+6559,U+6625,U+6848,U+73A9,U+73ED,U+7528,U+7559,U+77E5,U+79CB,U+7D50,U+7DDA,U+7FC1,U+8B58,U+8CBB,U+8D77,U+8ECA,U+901A,U+9023,U+904A,U+958B,U+9762,U+994B,U+FF0C;
 }

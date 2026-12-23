@@ -133,7 +133,7 @@ scripts/            SEO snapshot、IndexNow、GSC 排名查詢
 
 | 文件                                                                                                             | 內容                                                         |
 | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| [`CONTEXT.md`](CONTEXT.md)                                                                                       | 領域詞彙 glossary（繁中／English／定義），含已知的命名踩雷點 |
+| [`GLOSSARY.md`](GLOSSARY.md)                                                                                     | 領域詞彙 glossary（繁中／English／定義），含已知的命名踩雷點 |
 | [`docs/superpowers/specs/2026-09-02-home-redesign.md`](docs/superpowers/specs/2026-09-02-home-redesign.md)       | 設計語言、design token、動效原則、生圖 prompt 與後製流程     |
 | [`docs/superpowers/specs/2026-06-01-monopoly-design.md`](docs/superpowers/specs/2026-06-01-monopoly-design.md)   | 大富翁單元的設計決策                                         |
 | [`docs/superpowers/specs/2026-09-02-page-transitions.md`](docs/superpowers/specs/2026-09-02-page-transitions.md) | 換頁轉場與上一頁行為：view transition 與捲動還原踩過的四個坑 |

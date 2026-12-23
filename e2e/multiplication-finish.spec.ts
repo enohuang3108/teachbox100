@@ -60,9 +60,7 @@ test("九九乘法完成後保留作答紀錄，窄螢幕不遮住分數", async
   expect(horizontalOverlap && verticalOverlap).toBe(false);
 
   if (process.env.QA_CAPTURE_DIR) {
-    await page.screenshot({ path: `${process.env.QA_CAPTURE_DIR}/MULT-004-${testInfo.project.name}-light.png`, fullPage: true });
-    await page.locator("html").evaluate((element) => element.classList.add("dark"));
-    await page.screenshot({ path: `${process.env.QA_CAPTURE_DIR}/MULT-004-${testInfo.project.name}-dark.png`, fullPage: true });
+    await page.screenshot({ path: `${process.env.QA_CAPTURE_DIR}/MULT-004-${testInfo.project.name}.png`, fullPage: true });
   }
 });
 

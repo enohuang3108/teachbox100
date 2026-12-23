@@ -38,6 +38,17 @@ const Logo = ({ size }: { size: number }) => (
   </Link>
 );
 
+/** 手機頂列放不下全名，看得到的只有「分享連結」「回饋」；報讀軟體照樣唸全名 */
+const UseLabel = ({ children }: { children: string }) => (
+  <>
+    <span className="sr-only">使用{children}</span>
+    <span aria-hidden>
+      <span className="max-md:hidden">使用</span>
+      {children}
+    </span>
+  </>
+);
+
 /** 首頁：整列浮在場景上，不佔位。捲到最下面的目錄就收起「找教具」這一顆 */
 const HomeChrome = () => {
   const [atCatalog, setAtCatalog] = useState(false);
@@ -54,7 +65,7 @@ const HomeChrome = () => {
     return () => observer.disconnect();
   }, []);
 
-  const pill = "whitespace-nowrap px-2 min-[380px]:px-3 py-2 text-[13px] md:px-4 md:py-2.5 md:text-sm";
+  const pill = "whitespace-nowrap px-2 py-2 text-[13px] min-[420px]:px-2.5 md:px-4 md:py-2.5 md:text-sm";
   return (
     // 到了目錄要有底色，不然 logo 與按鈕會壓到捲過去的標籤和圖
     <header
@@ -65,9 +76,13 @@ const HomeChrome = () => {
       <div className="pointer-events-auto [&_img]:size-11 md:[&_img]:size-16">
         <Logo size={64} />
       </div>
-      <div className="pointer-events-auto flex items-center gap-1.5 md:gap-2">
-        <OpenShareLinkButton className={`${SOFT_PILL} ${pill}`} label="使用分享連結" />
-        <FeedbackButton className={`${SOFT_PILL} ${pill}`} />
+      <div className="pointer-events-auto flex items-center gap-1 min-[380px]:gap-1.5 md:gap-2">
+        <OpenShareLinkButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>分享連結</UseLabel>} />
+        <FeedbackButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>回饋</UseLabel>} />
+        {/* 比 360 還窄的手機放不下 */}
+        <Link href="/sponsor" prefetch={false} className={`${SOFT_PILL} ${pill} max-[359px]:hidden`}>
+          支持專案
+        </Link>
         {!atCatalog && (
           <>
             <ThemeSwitch className={`${SOFT_PILL} ${pill}`} />

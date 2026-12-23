@@ -142,7 +142,7 @@ export function BankEditor({
                         aria-label={`第 ${i + 1} 題正確答案 ${LETTERS[k]}`}
                         checked={r.answer === String(k)}
                         onChange={() => patch(i, { answer: String(k) })}
-                        className="size-4 accent-primary dark:[color-scheme:dark]"
+                        className="size-4 accent-primary"
                       />
                       <Input
                         aria-label={`第 ${i + 1} 題選項 ${LETTERS[k]}`}
@@ -170,7 +170,7 @@ export function BankEditor({
                         name={`answer-${r.id}`}
                         checked={r.answer === a}
                         onChange={() => patch(i, { answer: a })}
-                        className="size-4 accent-primary dark:[color-scheme:dark]"
+                        className="size-4 accent-primary"
                       />
                       {a}
                     </label>

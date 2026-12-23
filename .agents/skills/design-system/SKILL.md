@@ -10,14 +10,13 @@ description: TeachBox100 的紙感設計語言 —— 色彩、字級、層級�
 ## 動手前
 
 1. 跑 `pnpm storybook`，看 Foundations 三頁（色彩、字級、動效）與既有元件 —— **要的東西多半已經有了**。
-2. 開 `styles/globals.css`，看 `@theme inline`（產生 utility）與 `:root` / `.dark`（值）。
+2. 開 `styles/globals.css`，看 `@theme inline`（產生 utility）與 `:root`（值）。
 3. 照下面四張表挑 token。表上沒有的角色，先問這個角色是不是真的新的 —— 多半是既有 token 換個名字。
 4. 可按的東西補 `active:scale-[0.97]`；有位移的動畫在 `@media (prefers-reduced-motion: reduce)` 收掉位移、留住透明度。
 5. 跑 `pnpm lint:tokens`。改到共用元件再跑 `pnpm test:stories`（需要 Storybook 開著）。
 6. 改到 `--paper` / `--ink` / `--brand-*` 的值 → 同步 `lib/design-tokens.ts`，`pnpm test` 會比對兩邊。
 
-**完成條件：`pnpm lint:tokens` 乾淨，而且亮色與暗色都親眼看過。**
-站上還沒有暗色切換 UI，在 devtools 給 `<html>` 加 `class="dark"`；Storybook 有工具列可切。
+**完成條件：`pnpm lint:tokens` 乾淨，而且改動親眼看過。** 這個產品沒有暗色：不用檢查，也不要寫 `dark:`。
 
 ## 色彩
 
@@ -40,7 +39,7 @@ description: TeachBox100 的紙感設計語言 —— 色彩、字級、層級�
 站的顏色在 `components/home/stage.ts`，樣式在 `components/home/home.css`，別搬到其他頁。
 
 canvas 與 particle 引擎吃不到 CSS 變數，那裡 `import { BRAND } from "@/lib/design-tokens"`。
-DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，那條路徑才跟得上暗色。
+DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，改 token 時才會跟著變。
 
 ## 字級
 
@@ -116,7 +115,7 @@ Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
 ## 首頁場景配色
 
 首頁浮島有六套配色：春、夏、秋、冬、峽谷、午夜。清單在 `components/home/theme.ts`，色票在 `components/home/islands/themes.js`。改了色票要重跑 `scripts/launcher/export-home.mjs`，正式首頁才會跟著變。
-沒選過的話跟著月份走，選了就記在這台裝置上。練習單元（時鐘、金錢、九九乘法、噪音計）的場景用同一套，跟著首頁選的季節走。這是場景的配色，**不是全站的暗色**，別把它接到 `.dark` 或 token 上。
+沒選過的話跟著月份走，選了就記在這台裝置上。練習單元（時鐘、金錢、九九乘法、噪音計）的場景用同一套，跟著首頁選的季節走。這是場景的配色，別把它接到 token 上。
 切換鈕是 `ThemeSwitch`，跑不動 3D 時由 `home.css` 收掉。
 
 ## 已廢止（看到就改掉）
@@ -139,7 +138,6 @@ Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
 
 共用元件的清單就是 Storybook 本身：`pnpm storybook`（6006 埠）。分四層 ——
 Foundations（token）、Primitives（vendored 的 shadcn）、Atoms、Molecules。
-工具列右上角可切亮暗，每個 story 兩邊都要看得下去。
 
 **新增共用元件就補一個 `.stories.tsx`**，放在元件旁邊。story 用真的 props 與真的文案，
 不要 lorem ipsum —— 中文的字寬與換行跟英文差很多，假字看不出版型會不會爆。

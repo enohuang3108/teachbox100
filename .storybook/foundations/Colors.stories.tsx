@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 /**
- * 色票的權威來源是 `styles/globals.css`。這一頁把它們畫出來，
- * 用工具列的亮暗切換看每一格在兩個主題下各是什麼。
+ * 色票的權威來源是 `styles/globals.css`。這一頁把它們畫出來。
  */
 const meta = {
   title: "Foundations/色彩",
@@ -38,7 +37,7 @@ export const 色票: Story = {
         <Swatch token="bg-muted" note="凹下去的區塊" />
         <Swatch token="bg-secondary" note="次級底、選取態" />
         <Swatch token="bg-accent" note="hover" />
-        <Swatch token="bg-panel" note="實體面板；刻意不跟暗色翻面" />
+        <Swatch token="bg-panel" note="實體面板：畫的是物件，不是介面表面" />
       </Group>
 
       <Group title="文字與線">

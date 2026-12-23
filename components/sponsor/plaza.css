@@ -1,0 +1,386 @@
+/* 請過咖啡的人散步的草地：接在島的岩壁下面，整片草地跟島同一個斜度（--tilt，火車軌道的方向）。
+   人、擺設都放在斜的容器裡再各自扳正，所以往右走就會自然往上 */
+.plaza {
+  --tilt: -7.9deg;
+  /* 地面 1 單位是多少 px；人約 4.6 單位高 */
+  --u: clamp(20px, 1.75vw, 30px);
+  --stage: min(100vw, 178svh);
+  /* 右邊緣的草地從哪裡開始；左邊會因為斜度再低 14vw */
+  --line: 3vw;
+  --cols: 4;
+  --row: 6.8;
+  --turf: var(--sand);
+  --turf-check: transparent;
+  --turf-edge: var(--stone);
+  --on-turf: var(--ink);
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  /* 左邊比右邊低 14vw，最後一排才不會被切掉 */
+  padding-bottom: calc(14vw + 48px);
+  /* 沒捲到就不排版、不跑動畫 */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 1000px;
+  color: var(--on-turf);
+}
+.plaza[data-theme="night"] {
+  --on-turf: var(--paper);
+}
+.plaza-ground {
+  position: absolute;
+  inset: var(--line) 0 -20vw;
+  z-index: -1;
+  border-top: 7px solid var(--turf-edge);
+  background: var(--turf);
+  transform: skewY(var(--tilt));
+  transform-origin: right top;
+}
+.plaza-pond {
+  /* 瀑布在舞台的 62%；舞台靠右，所以從右邊量 */
+  --x: calc(var(--stage) * 0.379);
+  --size: calc(var(--stage) * var(--w));
+  position: absolute;
+  top: calc(var(--line) + var(--x) * 0.1389);
+  right: var(--x);
+  width: var(--size);
+  transform: translate(calc(100% - 100% * var(--foot-x)), calc(-100% * var(--foot-y)));
+}
+.plaza-pond img {
+  width: 100%;
+  height: auto;
+}
+
+/* 矮的擺設與人各一層、格子一樣：矮的永遠在人的後面，名字才不會被擋住。高的跟人同一層，照前後擋 */
+.plaza-field {
+  position: relative;
+  /* 讓出瀑布下的池塘 */
+  margin-top: 25vw;
+  transform: skewY(var(--tilt));
+  transform-origin: right top;
+}
+.plaza-decor {
+  position: absolute;
+  inset: 0;
+}
+.plaza-crowd {
+  position: relative;
+}
+.plaza-decor,
+.plaza-crowd {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-auto-rows: calc(var(--u) * var(--row));
+  padding-inline: 3vw;
+}
+.plaza-decor li,
+.plaza-crowd li {
+  position: relative;
+}
+.plaza-prop {
+  --size: calc(var(--u) * 84 * var(--w));
+  position: absolute;
+  /* 比這一格裡走得最遠的人還遠一點，前後才不會排錯 */
+  top: calc(2% + var(--late) * 28%);
+  left: calc(66% + var(--deep) * 34%);
+  width: var(--size);
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  transform: skewY(calc(var(--tilt) * -1)) translate(calc(-100% * var(--foot-x)), calc(-100% * var(--foot-y)));
+}
+.plaza-prop img {
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+/* 走路、轉身、喝咖啡的時間表每個人不同，在 Stroller.tsx 排 */
+.plaza-walk {
+  --wide: calc(100cqw - var(--u) * 6.4);
+  --deep-way: calc(var(--u) * var(--row) * 0.58);
+  position: absolute;
+  top: 36%;
+  left: calc(var(--u) * 2.6);
+}
+.plaza-crowd li {
+  container-type: inline-size;
+}
+
+/* ---------- 小人 ---------- */
+.person {
+  position: absolute;
+  display: block;
+}
+.plaza .person {
+  transform: skewY(calc(var(--tilt) * -1));
+}
+.person-turn {
+  position: absolute;
+  display: block;
+}
+.person-frame {
+  --h: calc(var(--u) * 6);
+  position: absolute;
+  top: calc(var(--h) * var(--foot-y) * -1);
+  left: calc(var(--h) * var(--ratio) * var(--foot-x) * -1);
+  width: calc(var(--h) * var(--ratio));
+  height: var(--h);
+  overflow: hidden;
+}
+/* 一張大圖切格子。用背景圖而不是平移整張圖：平移的話每個人都要一張大貼圖，人一多白板的顯示卡吃不消 */
+.person-frame span {
+  position: absolute;
+  inset: 0;
+  background: url("/images/sponsor/people.webp") 0 var(--look) / var(--sheet);
+}
+.person-frame .person-back {
+  background: url("/images/sponsor/people-back.webp") 0 var(--look) / var(--back-sheet);
+}
+.person-walk,
+.person-back {
+  opacity: 0;
+}
+.person-hold {
+  position: absolute;
+}
+.plaza-walk .person-walk,
+.plaza-walk .person-back {
+  animation: person-steps calc(1s + var(--late) * 0.3s) calc(var(--late) * -1s) steps(6, jump-none) infinite;
+}
+.plaza-walk[data-off] * {
+  animation-play-state: paused;
+}
+/* 背面那張圖只有走路的 6 格 */
+.person-back {
+  --walk-end: 100%;
+}
+@keyframes person-steps {
+  to {
+    background-position-x: var(--walk-end);
+  }
+}
+
+/* 手上那疊咖啡，整疊一起輕輕晃；越高晃的角度越小，塔頂才不會甩太遠 */
+.person-stack {
+  --cup: calc(var(--u) * 1.2);
+  position: absolute;
+  top: calc(var(--u) * 6 * (var(--hold-y) - var(--foot-y)));
+  left: calc(var(--u) * 6 * var(--ratio) * (var(--hold-x) - var(--foot-x)));
+  animation: person-sway 1.3s ease-in-out infinite alternate;
+}
+.person-stack img {
+  position: absolute;
+  top: calc(var(--cup) * -0.93 - var(--n) * var(--cup) * 0.64);
+  left: calc(var(--cup) * (var(--pile) * 0.8 - 0.5));
+  width: var(--cup);
+  max-width: none;
+  height: auto;
+}
+@keyframes person-sway {
+  from {
+    transform: rotate(-2.4deg);
+  }
+  to {
+    transform: rotate(2.4deg);
+  }
+}
+
+/* 只有一杯的會停下來喝：舉杯、仰頭、放下。草地上的節奏在 Stroller.tsx，這裡是感謝頁站著的那一個 */
+.person[data-sip] .person-stack {
+  animation: none;
+}
+.person[data-sip] .person-stack img {
+  transform-origin: 50% 74%;
+}
+.newcomer .person[data-sip] .person-stack img {
+  animation: cup-drink var(--lap) var(--wait) ease-in-out infinite;
+}
+@keyframes person-drink {
+  0%,
+  55.5% {
+    background-position-x: 0;
+  }
+  43.5%,
+  54.5% {
+    background-position-x: var(--lift);
+  }
+  45% {
+    background-position-x: 100%;
+  }
+}
+@keyframes cup-drink {
+  0%,
+  43%,
+  56%,
+  100% {
+    transform: none;
+  }
+  45.5%,
+  54% {
+    transform: translate(calc(var(--u) * var(--sip-x)), calc(var(--u) * var(--sip-y))) rotate(-52deg);
+  }
+}
+
+/* 名字寫在腳下的草地上 */
+.person-name {
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: max-content;
+  max-width: 9em;
+  font-size: clamp(13px, 1.05vw, 17px);
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  transform: translateX(-50%);
+}
+.person-name b {
+  display: inline-block;
+  margin-right: 0.4em;
+  padding: 0 0.55em;
+  border-radius: 99px;
+  background: var(--brand-yellow);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* 自己的小人永遠在最前面，名字才不會被別人的咖啡塔擋住 */
+.plaza-crowd li[data-mine] {
+  z-index: 1;
+}
+.newcomer .person[data-sip] .person-stand {
+  animation: person-drink var(--lap) var(--wait) step-end infinite;
+}
+
+/* 剛加入的那一個：腳下一圈黃光，先跳三下 */
+.plaza-crowd li[data-mine] .person::before,
+.newcomer .person::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--u) * -0.75);
+  left: calc(var(--u) * -1.7);
+  width: calc(var(--u) * 3.4);
+  height: calc(var(--u) * 1.5);
+  border-radius: 50%;
+  background: var(--brand-yellow);
+}
+.plaza-crowd li[data-mine] .person-name,
+.newcomer .person-name {
+  top: calc(var(--u) * 0.95);
+}
+.plaza-crowd li[data-mine] .person-frame,
+.plaza-crowd li[data-mine] .person-stack {
+  animation: person-hop 0.42s 0.5s var(--ease-out) 6 alternate;
+}
+@keyframes person-hop {
+  to {
+    translate: 0 calc(var(--u) * -1.1);
+  }
+}
+
+.plaza-more {
+  margin: 24px 0 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- 感謝頁：火車到站後噗一團煙，小人就在煙裡 ---------- */
+.newcomer {
+  --u: max(2.05cqw, 17px);
+  /* 站著不走，只給喝咖啡的節奏用：出現後不久喝第一口 */
+  --lap: 9s;
+  --wait: -1.2s;
+  position: absolute;
+  color: var(--ink);
+}
+.newcomer[data-theme="night"] {
+  color: var(--paper);
+}
+.sponsor-view[data-ready] .newcomer .person {
+  animation: newcomer-in 0.01s 1.36s backwards;
+}
+/* 高過煙霧的咖啡從下往上一杯一杯疊出來，名字最後才出現 */
+.sponsor-view[data-ready] .newcomer .person:not([data-sip]) .person-stack img {
+  animation: newcomer-in 0.01s calc(1.4s + var(--n) * 45ms) backwards;
+}
+.sponsor-view[data-ready] .newcomer .person-name {
+  animation: newcomer-name 0.2s 1.75s var(--ease-out) backwards;
+}
+@keyframes newcomer-name {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes newcomer-in {
+  from {
+    visibility: hidden;
+  }
+}
+/* 每一球從身體中間脹開、往外飄，再縮小不見 */
+.puff {
+  --d: calc(var(--u) * var(--r) * 2);
+  position: absolute;
+  top: calc(var(--u) * -2.1 - var(--d) / 2);
+  left: calc(var(--d) / -2);
+  width: var(--d);
+  max-width: none;
+  height: var(--d);
+  opacity: 0;
+}
+.sponsor-view[data-ready] .puff {
+  animation: puff 0.9s calc(1s + var(--late) * 90ms) var(--ease-out);
+}
+@keyframes puff {
+  from {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  38% {
+    opacity: 1;
+    transform: translate(calc(var(--u) * var(--x) * 0.8), calc(var(--u) * var(--y) * 0.8)) scale(1);
+    animation-timing-function: ease-in;
+  }
+  to {
+    opacity: 1;
+    transform: translate(calc(var(--u) * var(--x) * 1.25), calc(var(--u) * (var(--y) * 1.25 - 0.9))) scale(0);
+  }
+}
+
+@media (max-width: 1099px) {
+  .plaza {
+    --cols: 3;
+  }
+}
+
+/* 直的螢幕：島的圖比較大，池塘也大 */
+@media (max-aspect-ratio: 1/1), (max-width: 767px) {
+  .plaza {
+    --u: clamp(18px, 5vw, 26px);
+    --stage: 162vw;
+    --line: 5vw;
+  }
+  .plaza-field {
+    margin-top: 50vw;
+  }
+}
+@media (max-width: 767px) {
+  .plaza {
+    --cols: 2;
+    --row: 8.6;
+  }
+  /* 手機一排只有兩格：空格不留，才不用滑過一大片草地 */
+  .plaza-field li[data-empty] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person-stack,
+  .plaza-crowd li[data-mine] :is(.person-frame, .person-stack),
+  .newcomer .person[data-sip] :is(.person-stand, .person-stack img),
+  .sponsor-view[data-ready] .newcomer :is(.person, .person-name),
+  .sponsor-view[data-ready] .newcomer .person:not([data-sip]) .person-stack img,
+  .sponsor-view[data-ready] .puff {
+    animation: none;
+  }
+}

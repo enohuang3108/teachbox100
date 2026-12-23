@@ -347,9 +347,9 @@ function QuestionLane({
                       "min-h-12 rounded-xl border-2 px-3 py-1.5 font-bold shadow-sm md:min-h-[3.6cqw]",
                       "transition-[transform,background-color,border-color] duration-press ease-out",
                       !answered && cn(SIDE_BORDER[side], "bg-paper text-ink"),
-                      // 答對、選錯用實心紅綠配白字，投影時後排也看得出來；暗色模式的 ink 是淺色
-                      answered && isAnswer && "border-success bg-success text-paper dark:text-ink",
-                      answered && isPicked && !isAnswer && "quiz-shake border-danger bg-danger text-paper dark:text-ink",
+                      // 答對、選錯用實心紅綠配白字，投影時後排也看得出來
+                      answered && isAnswer && "border-success bg-success text-paper",
+                      answered && isPicked && !isAnswer && "quiz-shake border-danger bg-danger text-paper",
                       answered && !isAnswer && !isPicked && "border-border bg-muted text-muted-foreground",
                       state.phase === "move" && !answered && "border-border bg-muted text-muted-foreground",
                     )}
