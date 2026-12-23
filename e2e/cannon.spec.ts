@@ -86,7 +86,8 @@ test("選耐久、兩隊準備、作答扣愛心、結束看結果、再玩一�
   await page.mouse.up();
   await expect(red).toBeEnabled();
   await pick(page, "紅隊", "正確");
-  await expect(page.getByRole("img", { name: "藍隊城堡耐久 4 / 5" })).toBeVisible();
+  // 砲彈落地才扣：CPU 模擬顯示卡時一秒只畫 8 格，遊戲跟著變慢，落地要 4 秒多，貼著預設的 5 秒
+  await expect(page.getByRole("img", { name: "藍隊城堡耐久 4 / 5" })).toBeVisible({ timeout: 15_000 });
   await pick(page, "藍隊", "錯誤");
   await expect(page.locator('[data-cannon-lane="blue"]')).toContainText("砲台卡住了");
   await expect(page.getByRole("img", { name: "紅隊城堡耐久 5 / 5" })).toBeVisible();
