@@ -13,7 +13,7 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
 - 3D 要真的畫，不做 3D 預渲染圖。靜態圖只在拿不到 OffscreenCanvas／WebGL2 或顯示卡被收走時才用，一般瀏覽器**不下載**（CSS 背景圖掛在 `html[data-*-still]` 底下）。
 - 頁面不蓋轉場等 3D（筆刷 2026-12-22 整套拿掉）：走全站 0.2 秒淡入淡出。
 - 樹、石頭、藤蔓等環境可以用 seed 在 worker 裡長，不必存進場景檔；同一個 seed 要跟 three.js 版長得一樣（`lib/gl/cannon-ivy.test.ts` 那種對照測試）。
-- 設定卡不寫進 HTML。單元頁的 LCP 因此就是設定卡出現的時間，換字型、拿掉動畫都不會變快（試過，見 history.md）。
+- 設定卡不寫進 HTML。有題庫的遊戲頁 LCP 因此是設定卡出現的時間（React 接手之後），擋掉大字型不會變快（試過，見 history.md）。
 - 教學單元（時鐘、金錢、九九乘法、噪音計）全部用自己的引擎，做法跟其他單元不同：**場景程式只有一份**（`components/practice/scene.js` 加各單元的 `place.js`），正式網址在 worker 裡原封不動重跑，見下面「教學單元」。認識新臺幣是另外手寫的（`components/coin-intro-lite/`）。
 
 數字與每輪做了什麼記在 `docs/seo/history.md` 的「學校電子白板條件」，新的量測結果也加在那裡。

@@ -6,6 +6,7 @@ import { expect, test } from "@playwright/test";
 const PATHS = [...readFileSync("app/pages.config.ts", "utf8").matchAll(/path: "(\/[^"]+)"/g)].map((m) => m[1]);
 
 test("程式還沒到，設定頁左下角的標題就在畫面裡", async ({ page }) => {
+  test.setTimeout(180_000); // 全部單元頁走一遍，dev 冷啟動每頁都要編譯
   await page.setViewportSize({ width: 1350, height: 940 });
   await page.route("**/_next/static/chunks/**", (route) => route.abort());
   const outside: string[] = [];
