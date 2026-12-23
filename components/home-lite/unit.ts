@@ -15,6 +15,10 @@ export const home = defineLiteUnit({
   // 排版用的高是 100svh、畫布是 100lvh（scene.js 的 H 與 CH）：還沒排版就先用視窗大小，排好版後 stage.ts 會重送
   view: () => { const { width, height } = screenSize(); return { width, height, canvasHeight: height, dpr: devicePixelRatio || 1 }; },
   fixedQuality: true,
-  init: () => ({ theme: savedTheme(), rest: { url: new URL(HOME_REST, location.href).href, size: HOME_REST_SIZE }, field: new URL(HOME_FIELD, location.href).href }),
+  // __keepScene：沒有顯示卡的自動化測試用，再慢也不收掉 3D
+  init: () => ({ keep: "__keepScene" in window, theme: savedTheme(), rest: { url: new URL(HOME_REST, location.href).href, size: HOME_REST_SIZE }, field: new URL(HOME_FIELD, location.href).href }),
   onFail: showStill,
 });
+/** 這次造訪已經確定跑不動（showStill）：回到首頁或滑過 logo 都不再開引擎、不再下載場景 */
+const { start } = home;
+home.start = (...args) => (document.documentElement.dataset.homeStill === undefined ? start(...args) : null);

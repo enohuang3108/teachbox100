@@ -51,7 +51,7 @@ const shades = (png) => {
   }
   return [...seen.values()].filter((n) => n >= 3).length;
 };
-const byShades = (path) => /^\/(quiz\/quest|draw|coin|clock|multiplication|noise)/.test(path);
+const byShades = (path) => /^\/(quiz\/quest|draw|coin|clock|multiplication|noise|scoreboard)/.test(path);
 // 計算金錢畫面大半是雪地和米色的布，全部到齊也只有 4 種；3 種就是地面、布與錢都在了
 const least = (path) => (path.startsWith("/coin/value") ? 3 : 4);
 const visible = (path) => (isHome(path) ? homeVisible : byShades(path) ? (png) => shades(png) >= least(path) : has3D);

@@ -21,7 +21,7 @@ import { invert, multiply } from "@/lib/gl/math";
 import { quatFromEuler, quatAxisAngle, quatMul, type Quat } from "@/lib/gl/quat";
 import { streamScene, type Built, type HomeFile, type Pose } from "./scene";
 
-type Init = BaseInit & {
+type Init = BaseInit & { keep: boolean;
   size: number;
   /** 其餘的世界：開場畫完才抓 */
   rest: { url: string; size: number };
@@ -304,7 +304,7 @@ function act(hit: ReturnType<typeof pick>) {
 
 // ---------- 太慢時的退路（跟 three.js 版同一套門檻） ----------
 const speed = createSlowWatch({ slow: 30, tooSlow: 45 });
-let low = false, stopped = false;
+let low = false, stopped = false, warming = false, keep = false;
 function watchSpeed(now: number) {
   const act = speed.step(now);
   if (act === "low") { low = true; shadowMoved = true; place(); }
@@ -345,6 +345,8 @@ function take(item: Built) {
 
 async function init(m: Init) {
   reduced = m.reducedMotion;
+  warming = !!m.warm;
+  keep = m.keep;
   cap = m.cap;
   rest = m.rest;
   fieldUrl = m.field;
@@ -401,7 +403,9 @@ function setup() {
 let scrollTarget = 0, y = 0, last = 0;
 function frame(now: number, r: Renderer) {
   if (stopped || !file || !view || !draws.length) return false;
-  watchSpeed(now);
+  // 滑過 logo 的預熱：人還在別頁（可能正在玩），畫好一格就停，進到首頁（stage.ts 送來版面）才繼續
+  if (warming && !layout && firstSeen === firstTotal && shell.marks.drawn) return false;
+  if (layout && !keep) watchSpeed(now);
   if (stopped) return false;
   const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 0.001;
   last = now;
@@ -448,7 +452,7 @@ function frame(now: number, r: Renderer) {
   const list = over < H - 2 ? (game ? game.draws(draws.slice()) : draws) : [];
   if (low) for (const d of list) d.cast = false; // 降畫質：不畫陰影
   r.render(list);
-  if (firstSeen === firstTotal) {
+  if (firstSeen === firstTotal && (layout || !warming)) {
     shell.complete({ drawCalls: r.drawCalls.last });
     void loadRest().catch((error) => shell.fail(error));
     void loadField().catch((error) => shell.fail(error));

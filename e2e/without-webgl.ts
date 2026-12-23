@@ -14,3 +14,6 @@ export async function withoutScene(page: Page) {
   await withoutWebGL(page);
   await page.addInitScript(() => { Reflect.deleteProperty(HTMLCanvasElement.prototype, "transferControlToOffscreen"); });
 }
+
+/** 沒有顯示卡時首頁的 3D 會被當成慢機器收掉：要看 3D 的首頁測試先說一聲留著 */
+export const keepScene = (page: Page) => page.addInitScript(() => { Object.assign(window, { __keepScene: true }); });

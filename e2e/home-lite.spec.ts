@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { keepScene } from "./without-webgl";
+
+test.beforeEach(({ page }) => keepScene(page));
 
 // 首頁自己的引擎：開場的靜態圖只給 3D 起不來的瀏覽器，一般瀏覽器不下載
 const CORNER = /\/images\/home\/corner(-tall)?\.webp/;
@@ -26,6 +29,7 @@ test("拿不到 OffscreenCanvas（舊瀏覽器）：放開場靜態圖", async (
 });
 
 test("畫面停著時，陰影圖不會每一格都重畫", async ({ page }) => {
+  test.slow(); // 電腦很忙時一秒只有幾格，扭蛋要很久才落定
   await page.goto("/");
   await page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
   // worker 每秒回報平均繪製次數；人、羊、熱氣球一直在動，陰影每 3 格更新一次，平均約是畫面那一趟的三分之一
@@ -37,7 +41,7 @@ test("畫面停著時，陰影圖不會每一格都重畫", async ({ page }) => 
       done(e.data.shadowAvg / (e.data.drawsAvg - e.data.shadowAvg));
     });
   }));
-  await expect.poll(ratio, { timeout: 20_000 }).toBeLessThan(0.6);
+  await expect.poll(ratio, { timeout: 60_000 }).toBeLessThan(0.6);
 });
 
 test("換配色：只換顏色，不重新下載場景；重新整理後記得", async ({ page }) => {
@@ -47,6 +51,7 @@ test("換配色：只換顏色，不重新下載場景；重新整理後記得",
   const rest = () => page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
   await page.goto("/");
   await rest();
+  await expect.poll(() => ["home-rest", "home-field"].every((name) => scenes.some((url) => url.includes(name))), { timeout: 20_000 }).toBe(true);
   await page.waitForLoadState("networkidle");
   const before = scenes.length;
   // 開場草地的正中央：冬天是雪白，午夜是深藍
@@ -86,4 +91,22 @@ test("worker 一直沒回應：收著的頁面內容照樣放出來", async ({ p
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(await page.evaluate(() => (window as Window & { __held?: boolean }).__held)).toBe(true);
   await expect(page.locator("html[data-engine-hold]")).toHaveCount(0);
+});
+
+test("在別頁滑過 logo：首頁先畫好一格就停，不在背景一直畫；點進去接著動", async ({ page }) => {
+  await page.goto("/timer");
+  const rest: string[] = [];
+  page.on("request", (request) => /home-(rest|field)\.bin/.test(request.url()) && rest.push(request.url()));
+  type Engines = Window & { __engines?: Record<string, { drawn: boolean; worker: Worker }> };
+  const logo = page.getByRole("link", { name: "回首頁" }).first();
+  await logo.hover();
+  await page.waitForFunction(() => (window as Engines).__engines?.home?.drawn, null, { timeout: 20_000 });
+  // 整座世界是第一格之後的下一格才下載：一直在畫的話，這段時間早就抓了
+  await page.waitForTimeout(2500);
+  expect(rest).toEqual([]);
+  await logo.click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('.home[data-scene="ready"]')).toBeVisible({ timeout: 20_000 });
+  await expect.poll(() => rest.length, { timeout: 20_000 }).toBeGreaterThan(0);
+  await expect(page.locator("html[data-home-still]")).toHaveCount(0);
 });
