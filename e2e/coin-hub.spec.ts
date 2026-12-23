@@ -4,6 +4,8 @@ import { expect, test, type Page } from "@playwright/test";
 const ORDER = ["/coin/introduction", "/coin/equivalent", "/coin/value", "/coin/pay", "/coin/buy", "/coin/change"];
 type Engines = Window & { __engines: Record<string, { worker: Worker; drawn: boolean; complete: number | null }> };
 const stops = (page: Page) => page.locator('main ol a[href^="/coin/"]');
+/** 卡片上的說明；「?」裡也有同一段字，只看頁面本體 */
+const note = (page: Page) => page.locator("main").getByText("建議二年級、學過借位減法之後再來");
 const boxes = (page: Page) => stops(page).evaluateAll((all) => all.map((a) => { const b = a.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; }));
 const complete = (page: Page) => expect.poll(() => page.evaluate(() => (window as unknown as Engines).__engines?.["coin-hub"]?.complete ?? null), { timeout: 30_000 }).not.toBeNull();
 
@@ -16,6 +18,8 @@ test("六站照學習順序排在場景上，點一站就進那個單元", async
   expect(errors).toEqual([]);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   expect(await stops(page).evaluateAll((all) => all.map((a) => a.getAttribute("href")))).toEqual(ORDER);
+
+  await expect(note(page)).toBeHidden();
 
   // 位置由引擎算：都在畫面裡，後排由左到右 1、2、3，前排由右到左 4、5、6
   await expect.poll(async () => (await boxes(page)).every((b) => b.w > 100 && b.h > 80)).toBe(true);
@@ -33,7 +37,7 @@ test("手機與直的螢幕是六張卡片，寫得出每一關練什麼；畫�
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/coin");
   await expect(stops(page)).toHaveCount(6);
-  await expect(page.getByText("建議二年級、學過借位減法之後再來", { exact: false }).first()).toBeVisible();
+  await expect(note(page)).toBeVisible();
   const at = await boxes(page);
   for (let i = 1; i < 6; i++) expect(at[i].y).toBeGreaterThan(at[i - 1].y + at[i - 1].h - 1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -42,7 +46,7 @@ test("手機與直的螢幕是六張卡片，寫得出每一關練什麼；畫�
   await complete(page);
   await page.evaluate(() => (window as unknown as Engines).__engines["coin-hub"].worker.postMessage({ type: "lose" }));
   await expect(page.locator("[data-world]")).toHaveCount(0);
-  await expect(page.getByText("建議二年級、學過借位減法之後再來", { exact: false }).first()).toBeVisible();
+  await expect(note(page)).toBeVisible();
   await expect(page.locator("main h1")).toBeInViewport();
 });
 

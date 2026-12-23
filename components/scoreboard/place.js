@@ -57,8 +57,8 @@ export function fieldPlace({ K, P, g, F, theme, still, redraw, picture }) {
     for (const s of [-1, 1]) { const leg = box(0.42, 4.4, 0.42, TIMBER, g, x, 1.7, s * 1.35); leg.rotation.x = -s * 0.66; }
   }
   const rod = cyl(0.2, 0.2, right - left, IRON, g, 0, top + 0.16, 0, 12); rod.rotation.z = Math.PI / 2;
-  // 頁的後面是一塊木板，下面一條紅藍的底座
-  rbox(right - left - 0.6, BOARD.h + 0.7, 0.36, 0.14, WOOD, g, 0, BOARD.y - 0.25, -0.62);
+  // 頁的後面是一塊木板（兩邊伸到柱子後面，不然中間會漏光），下面一條紅藍的底座
+  rbox(right - left + 0.2, BOARD.h + 0.7, 0.36, 0.14, WOOD, g, 0, BOARD.y - 0.25, -0.62);
   for (const [s, color] of [[-1, RED], [1, BLUE]]) P.rbox(8.1, 1.15, 1, 0.24, color, g, s * 4.23, BOARD.y - BOARD.h / 2 - 0.75, -0.1);
   rbox(right - left + 0.6, 0.42, 1.3, 0.16, TIMBER, g, 0, BOARD.y - BOARD.h / 2 - 1.5, -0.1);
   for (const y of [BOARD.y + 1, BOARD.y - 1]) mesh(new THREE.SphereGeometry(0.36, 16, 12), gold, g, 0, y, 0.05);
