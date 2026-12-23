@@ -25,7 +25,7 @@ const PLAY = {
 };
 
 /** 收銀機的螢幕：小字「售價」、大字金額 */
-function screen(w, h, picture, redraw) {
+export function screen(w, h, picture, redraw) {
   const canvas = newCanvas(720, Math.round((720 * h) / w));
   const c = canvas.getContext("2d"), map = new THREE.CanvasTexture(canvas), W = canvas.width, H = canvas.height; map.anisotropy = 8;
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), picture(map)); mesh.receiveShadow = true;
@@ -44,7 +44,7 @@ function screen(w, h, picture, redraw) {
 }
 
 /** 收銀機：正面朝 +z，原點在底部中央。drawer 是會彈出來的抽屜 */
-function register(K, display) {
+export function register(K, display) {
   const g = new THREE.Group(), drawer = new THREE.Group(), body = new THREE.Group(), { m, mesh, box, rbox, cyl } = K, gold = m(GOLD);
   g.add(body, drawer);
   const side = (pts, w, mat, to = body) => { const s = new THREE.Shape(); pts.forEach(([z, y], i) => (i ? s.lineTo(z, y) : s.moveTo(z, y))); s.closePath(); return mesh(new THREE.ExtrudeGeometry(s, { depth: w - 0.2, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.1, bevelSegments: 2 }).rotateY(-Math.PI / 2).translate((w - 0.2) / 2, 0, 0), mat, to); };

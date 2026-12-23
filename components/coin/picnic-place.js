@@ -42,7 +42,7 @@ function cloth(K, { w, d, z }) {
 }
 
 /** 撲滿：粉紅小豬，背上有投錢的縫，兩側各畫一朵花。臉朝 +z */
-function piggy(K) {
+export function piggy(K) {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
   const { mesh, m, cyl, box } = K, pink = m(PINK), deep = m(PINK, { top: PINK }), dark = m("#4a3028", { top: "#4a3028" });
   const ball = (r, mat, x, y, z, sx = 1, sy = 1, sz = 1, to = body, seg = 28) => mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.7)).scale(sx, sy, sz), mat, to, x, y, z);

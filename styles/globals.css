@@ -4,6 +4,26 @@
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant reduced-motion (@media (prefers-reduced-motion: reduce));
+/* 認識金錢分類頁（components/coin-hub/）的兩種版面：park 是橫的大螢幕，整頁 3D、每一站就是連結；
+   list 是手機、直的螢幕與畫不出 3D 時的卡片。條件跟 components/coin-hub-lite/unit.ts 一樣，改一邊要改另一邊 */
+@custom-variant park {
+  @media (min-width: 768px) and (min-height: 480px) and (min-aspect-ratio: 1/1) {
+    [data-coin-hub]:not([data-flat]) &,
+    [data-coin-hub]:not([data-flat])& {
+      @slot;
+    }
+  }
+}
+@custom-variant list {
+  @media not ((min-width: 768px) and (min-height: 480px) and (min-aspect-ratio: 1/1)) {
+    [data-coin-hub] & {
+      @slot;
+    }
+  }
+  [data-coin-hub][data-flat] & {
+    @slot;
+  }
+}
 
 /* 使用者提供的字嗨注音黑體 1.400，完整授權與來源放在同目錄；只在開啟時下載。 */
 @font-face {

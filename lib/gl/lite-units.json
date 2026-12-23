@@ -1,6 +1,7 @@
 {
   "cannon": { "path": "/quiz/cannon", "three": "/three/cannon", "setup": true },
   "coin-intro": { "path": "/coin/introduction", "three": "/three/coin-intro", "scene": false },
+  "coin-hub": { "path": "/coin", "three": "/three/coin-hub", "practice": true },
   "clock": { "path": "/clock/current-time", "three": "/three/clock", "setup": true, "practice": true },
   "coin-buy": { "path": "/coin/buy", "three": "/three/coin-buy", "setup": true, "practice": true },
   "coin-change": { "path": "/coin/change", "three": "/three/coin-change", "setup": true, "practice": true },

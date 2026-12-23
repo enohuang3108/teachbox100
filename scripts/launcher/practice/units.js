@@ -2,6 +2,7 @@
 // 新的狀態會長出新形狀就加在 tour，漏了 worker 會回報 missing（e2e 會紅）。
 import { clockOpening } from "@/components/clock/opening";
 import { clockPlace } from "@/components/clock/place";
+import { hubPlace } from "@/components/coin-hub/place";
 import { balancePlace } from "@/components/coin/balance-place";
 import { changeOpening, equivalentOpening, valueOpening } from "@/components/coin/opening";
 import { picnicPlace } from "@/components/coin/picnic-place";
@@ -31,6 +32,7 @@ export const UNITS = {
   },
   "coin-change": { place: tillPlace, tour: (tall) => [changeOpening(tall), { ...changeOpening(tall), money: VALUES, coins: every }] },
   "coin-equivalent": { place: balancePlace, tour: (tall) => [equivalentOpening(tall), { ...equivalentOpening(tall), target: 1000, coins: every, wallet: VALUES }, { ...equivalentOpening(tall), coins: [] }] },
+  "coin-hub": { place: hubPlace, tour: () => [{}] },
   "coin-pay": { place: payPlace, products, tour: (tall) => [payOpening(tall), { ...payOpening(tall), coins: every, wallet: VALUES }] },
   "coin-value": { place: picnicPlace, tour: (tall) => [valueOpening(tall), { ...valueOpening(tall), coins: VALUES, wallet: VALUES }] },
   multiplication: { place: farmPlace, tour: () => [multiplicationOpening(), { a: 9, b: 9, show: true, live: false }, { a: 2, b: 1, show: true, live: false }, { a: 6, b: 4, show: false, live: false }] },

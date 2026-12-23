@@ -34,6 +34,7 @@ const PAGES: Record<string, ComponentType> = {
   }),
   clock: practice(async () => [(await import("@/components/clock/ClockPage")).ClockPage, (await import("@/components/clock/place")).clockPlace]),
   "coin-buy": practice(async () => [(await import("@/components/shop/BuyPage")).BuyPage, (await import("@/components/shop/place")).buyPlace]),
+  "coin-hub": practice(async () => [(await import("@/components/coin-hub/CoinHubPage")).CoinHubPage, (await import("@/components/coin-hub/place")).hubPlace]),
   "coin-change": practice(async () => [(await import("@/components/coin/ChangePage")).ChangePage, (await import("@/components/coin/till-place")).tillPlace]),
   "coin-equivalent": practice(async () => [(await import("@/components/coin/EquivalentPage")).EquivalentPage, (await import("@/components/coin/balance-place")).balancePlace]),
   "coin-value": practice(async () => [(await import("@/components/coin/ValuePage")).ValuePage, (await import("@/components/coin/picnic-place")).picnicPlace]),
