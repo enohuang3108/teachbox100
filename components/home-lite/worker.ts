@@ -13,6 +13,7 @@ import type { Geo, Mat } from "@/lib/gl/renderer";
 import type { createFolk } from "./folk";
 import { createToys } from "./toys";
 import { createFlock, type Dom } from "./flock";
+import { poolDraws } from "@/lib/gl/pool";
 import { invert, multiply } from "@/lib/gl/math";
 import { quatFromEuler, quatAxisAngle, quatMul, type Quat } from "@/lib/gl/quat";
 import { streamScene, type Built, type HomeFile, type Pose } from "./scene";
@@ -38,7 +39,7 @@ const DEG = Math.PI / 180, HALF_FOV = Math.tan(13 * DEG);
 
 let cap = 1.75, renderer: Renderer | null = null, canvas: OffscreenCanvas | null = null, view: View | null = null, file: HomeFile | null = null;
 let layout: Layout | null = null, line: Float32Array | null = null;
-const draws: Draw[] = [];
+let draws: Draw[] = [], syncPools = () => {};
 const roots: { node: Node; parent: Float32Array }[] = [];
 const cars: Node[] = [], laid: { node: Node; rest: number }[] = [], blocks: { node: Node; i: number; s: V3; k: number; gone: boolean }[] = [];
 let flag: Node | null = null;
@@ -183,7 +184,7 @@ function animate(t: number, dt: number, head: number) {
 }
 
 // ---------- 兩座城堡：城堡戰的 game.ts（scene.js 的 stepCastles、VOLLEY、meteor） ----------
-let folk: ReturnType<typeof createFolk> | null = null, folkFrames = 0;
+let folk: ReturnType<typeof createFolk> | null = null, idleFrames = 0;
 let game: ReturnType<typeof createGame> | null = null, rigC: ReturnType<typeof createRig> | null = null;
 let fieldUrl = "", fieldStarted = false, headWas = Infinity, nextSide = 1;
 const down = [0, 0];
@@ -355,6 +356,9 @@ async function loadRest() {
   const R = restFile as HomeFile | null;
   if (R?.flock && decode) { flockFile = R.flock; flock = createFlock(R.flock, R.mats, (decode as (g: Geo) => Geo)(R.flock.geo), reduced); draws.push(...flock.draws); }
   if (R?.toys) toys = createToys(R.toys, R.mats, toyNodes, (text, max) => shell.ctx.postMessage({ type: "write", text, max }));
+  // 收齊了：同形同材質的合成一批。扭蛋掉出來那顆不合：蓋子每次換材質
+  const alone = new Set(toyNodes.filter((n) => n.role === "capsule").flatMap((n) => n.draws)), pooled = poolDraws(draws.filter((d) => !alone.has(d)));
+  draws = [...draws.filter((d) => alone.has(d)), ...pooled.draws]; syncPools = pooled.sync;
   shell.mark("rest");
   shell.ctx.postMessage({ type: "rest", marks: shell.marks });
 }
@@ -379,8 +383,9 @@ function frame(now: number, r: Renderer) {
   stepDeskDie(dt);
   castles(dt, head);
   // 人與羊一直在動：照 folk.js 每格寫回，陰影跟著重畫（three.js 版的陰影本來就每格重畫）
-  // 人很小：只有人羊在動時陰影圖每 3 格重畫一次（慢 1/20 秒看不出來），捲動、開砲時照樣每格重畫
-  if (folk && !reduced) { const c = cars[0]?.position; folk.tick(now / 1000, dt, c ? [c.x, c.y, c.z] : [1e4, 0, 0]); if (++folkFrames % 3 === 0) shadowMoved = true; }
+  // 人很小，熱氣球、轉盤很慢：只有它們在動時陰影圖每 3 格重畫一次（慢 1/20 秒看不出來），捲動、開砲時照樣每格重畫
+  if (folk && !reduced) { const c = cars[0]?.position; folk.tick(now / 1000, dt, c ? [c.x, c.y, c.z] : [1e4, 0, 0]); }
+  if (((folk && !reduced) || toys) && ++idleFrames % 3 === 0) shadowMoved = true;
   game?.step(now / 1000, dt);
   if (game?.busy()) shadowMoved = true;
   for (const root of roots) root.node.updateWorld(root.parent);
@@ -407,6 +412,7 @@ function frame(now: number, r: Renderer) {
     flock.drift(now / 1000, dt, v, dom);
   }
   sunAt(P.f, 64);
+  syncPools();
   if (shadowMoved) { r.invalidateShadow(); shadowMoved = false; }
   r.render(over < H - 2 ? (game ? game.draws(draws.slice()) : draws) : []);
   if (firstSeen === firstTotal) {

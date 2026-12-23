@@ -27,7 +27,8 @@ export function createToys(T: ToysFile, mats: Mat[], nodes: { role: string; i: n
 
   // ---------- 大富翁站 ----------
   const M = T.monopoly;
-  const tiles = pick("tile").map((x) => ({ o: x.node, k: 0, touched: 0 }));
+  let moved = false;
+  const tiles = pick("tile").map((x) => ({ o: x.node, k: 0, touched: 0, placed: false }));
   const tokens = pick("token").map((x) => ({ o: x.node, at: x.extra!.at as number, off: x.extra!.off as number }));
   const B = one("balloon")?.node, D = one("dice")?.node;
   const up = (num: number) => quatFromUnitVectors(M.faces.find((f) => f[0] === num)![1], [0, 1, 0]);
@@ -67,7 +68,10 @@ export function createToys(T: ToysFile, mats: Mat[], nodes: { role: string; i: n
     tiles.forEach((tl, i) => {
       tl.touched = Math.max(0, tl.touched - dt);
       const occupied = tokens.some((k) => k.at === i), want = Math.max(clamp(p * 27 - i - 0.5), tl.touched > 0 || occupied ? 1 : 0);
+      if (tl.placed && tl.k === want) return; // 停好了：矩陣與影子都不用動
       tl.k += (want - tl.k) * (1 - Math.exp(-dt * 9));
+      if (Math.abs(want - tl.k) < 1e-4) tl.k = want;
+      tl.placed = moved = true;
       tl.o.rotation.x = Math.PI * (1 - tl.k);
       tl.o.position.y = 0.75 + Math.sin(tl.k * Math.PI) * 2.2;
     });
@@ -85,7 +89,7 @@ export function createToys(T: ToysFile, mats: Mat[], nodes: { role: string; i: n
   // 紙籤：1×1、40 段的平面，攤開到哪就重算頂點（gachaMachine 的 unroll）。量化的外框固定包住所有姿勢
   const ROWS = 40, paperGeo = paperShape(ROWS, G.PW, G.PH);
   if (paper?.draws[0]) { paper.draws[0].geo = paperGeo; paper.draws[0].bounds = undefined; }
-  let draw: { t: number } | null = null, spin = 0, ci = 0, shake = 0;
+  let draw: { t: number } | null = null, spin = 0, ci = 0, shake = 0, shook = true;
   function unroll(k: number) {
     const a = paperGeo.arrays!.pos, { min, max } = paperGeo, PH = G.PH, PW = G.PW;
     for (let i = 0; i < (ROWS + 1) * 2; i++) {
@@ -135,11 +139,14 @@ export function createToys(T: ToysFile, mats: Mat[], nodes: { role: string; i: n
       pose(s, smooth((s - 6.2) / 0.4), cam);
       if (s > 6.7) { draw = null; hide(); }
     }
-    if (IT && IB) {
+    // 扭蛋停好就不重算：每一格都標記「改了」會讓整張陰影圖每格重畫
+    if (IT && IB && (shake > 0 || shook || caps.some((c, i) => c.k !== clamp(p * 26 + 9 - i)))) {
+      shook = shake > 0; moved = true; // 搖完再寫一次，回到原位
       const mt = IT.instances!.matrices, mb = IB.instances!.matrices;
       caps.forEach((c, i) => {
         const want = clamp(p * 26 + 9 - i);
         c.k += (want - c.k) * (1 - Math.exp(-dt * 5));
+        if (Math.abs(want - c.k) < 1e-4) c.k = want;
         const k = c.k, drop = (1 - bounce(k)) * 13, at: V3 = [...c.p];
         if (shake > 0) { at[0] += Math.sin(t * 31 + i * 2) * 0.14 * shake; at[1] += Math.abs(Math.sin(t * 24 + i)) * 0.5 * shake; at[2] += Math.cos(t * 27 + i * 3) * 0.14 * shake; }
         at[1] += drop;
@@ -156,12 +163,13 @@ export function createToys(T: ToysFile, mats: Mat[], nodes: { role: string; i: n
 
   return {
     /** p：這兩站各自捲進來的進度（0–1）；cam：鏡頭的世界座標 */
-    tick(t: number, dt: number, pMonopoly: number, pGacha: number, cam: V3) { monopoly(t, dt, pMonopoly, cam); gacha(t, dt, pGacha, cam); },
+    tick(t: number, dt: number, pMonopoly: number, pGacha: number, cam: V3) { moved = false; monopoly(t, dt, pMonopoly, cam); gacha(t, dt, pGacha, cam); },
     rollDice,
     drawCapsule,
     /** 主執行緒寫好字的紙籤 */
     setPaper(image: ImageBitmap) { const m = mats[G.paper]; if (m && m.k === "basic") m.map = image; },
-    busy: () => !!roll || !!walk || !!draw,
+    /** 這一格有投影子的東西在動（熱氣球、轉盤一直慢慢動，不算在內：陰影每 3 格更新一次就夠） */
+    busy: () => !!roll || !!walk || !!draw || moved,
   };
 }
 

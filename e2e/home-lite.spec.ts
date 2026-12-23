@@ -24,3 +24,18 @@ test("拿不到 OffscreenCanvas（舊瀏覽器）：放開場靜態圖", async (
   const image = await page.locator(".home-open").evaluate((el) => getComputedStyle(el, "::after").backgroundImage);
   expect(image).toMatch(/corner/);
 });
+
+test("畫面停著時，陰影圖不會每一格都重畫", async ({ page }) => {
+  await page.goto("/home-lite");
+  await page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
+  // worker 每秒回報平均繪製次數；人、羊、熱氣球一直在動，陰影每 3 格更新一次，平均約是畫面那一趟的三分之一
+  const ratio = () => page.evaluate(() => new Promise<number>((done) => {
+    const worker = (window as unknown as { __engines: { home: { worker: Worker } } }).__engines.home.worker;
+    worker.addEventListener("message", function once(e: MessageEvent) {
+      if (e.data.type !== "stats" || e.data.seen < 150) return; // 整座世界都到了才算
+      worker.removeEventListener("message", once);
+      done(e.data.shadowAvg / (e.data.drawsAvg - e.data.shadowAvg));
+    });
+  }));
+  await expect.poll(ratio, { timeout: 20_000 }).toBeLessThan(0.6);
+});
