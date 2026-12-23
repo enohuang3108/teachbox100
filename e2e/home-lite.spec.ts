@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-// 首頁自己的引擎（/home-lite，實驗中）：開場的靜態圖只給 3D 起不來的瀏覽器，一般瀏覽器不下載
+// 首頁自己的引擎：開場的靜態圖只給 3D 起不來的瀏覽器，一般瀏覽器不下載
 const CORNER = /\/images\/home\/corner(-tall)?\.webp/;
 
 test("一般瀏覽器：開場 3D 畫出來，不下載開場靜態圖", async ({ page }) => {
   const stills: string[] = [];
   page.on("request", (request) => CORNER.test(request.url()) && stills.push(request.url()));
-  await page.goto("/home-lite");
+  await page.goto("/");
   await page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
   await expect(page.locator("html[data-home-still]")).toHaveCount(0);
   await page.waitForLoadState("networkidle");
@@ -18,7 +18,7 @@ test("拿不到 OffscreenCanvas（舊瀏覽器）：放開場靜態圖", async (
     delete (HTMLCanvasElement.prototype as Partial<HTMLCanvasElement>).transferControlToOffscreen;
   });
   const still = page.waitForResponse(CORNER);
-  await page.goto("/home-lite");
+  await page.goto("/");
   await expect(page.locator("html[data-home-still]")).toHaveCount(1);
   expect((await still).ok()).toBe(true);
   const image = await page.locator(".home-open").evaluate((el) => getComputedStyle(el, "::after").backgroundImage);
@@ -26,7 +26,7 @@ test("拿不到 OffscreenCanvas（舊瀏覽器）：放開場靜態圖", async (
 });
 
 test("畫面停著時，陰影圖不會每一格都重畫", async ({ page }) => {
-  await page.goto("/home-lite");
+  await page.goto("/");
   await page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
   // worker 每秒回報平均繪製次數；人、羊、熱氣球一直在動，陰影每 3 格更新一次，平均約是畫面那一趟的三分之一
   const ratio = () => page.evaluate(() => new Promise<number>((done) => {
@@ -45,7 +45,7 @@ test("換配色：只換顏色，不重新下載場景；重新整理後記得",
   page.on("request", (request) => /\/launcher\/home-.*\.bin/.test(request.url()) && scenes.push(request.url()));
   await page.addInitScript(() => { if (!localStorage.getItem("home-theme")) localStorage.setItem("home-theme", "winter"); });
   const rest = () => page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
-  await page.goto("/home-lite");
+  await page.goto("/");
   await rest();
   await page.waitForLoadState("networkidle");
   const before = scenes.length;
@@ -75,11 +75,14 @@ test("換配色：只換顏色，不重新下載場景；重新整理後記得",
 test("worker 一直沒回應：收著的頁面內容照樣放出來", async ({ page }) => {
   await page.addInitScript(() => {
     window.Worker = class extends EventTarget { postMessage() {} terminate() {} } as unknown as typeof Worker;
+    // 電腦很忙時畫面會先出現，那時照設計不收；這裡固定成「還沒上畫面」
+    const entries = performance.getEntriesByType.bind(performance);
+    performance.getEntriesByType = (type) => (type === "paint" ? [] : entries(type));
     // 記下真的有收過，不然這條測試什麼都沒測到
     const seen = window as Window & { __held?: boolean };
     new MutationObserver(() => { if (document.documentElement.dataset.engineHold !== undefined) seen.__held = true; }).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-engine-hold"] });
   });
-  await page.goto("/home-lite");
+  await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(await page.evaluate(() => (window as Window & { __held?: boolean }).__held)).toBe(true);
   await expect(page.locator("html[data-engine-hold]")).toHaveCount(0);

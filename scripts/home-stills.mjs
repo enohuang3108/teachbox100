@@ -25,7 +25,7 @@ try {
   // 開場整個畫面的構圖（CSS 用 object-fit: contain 置中）：橫式一張、直式一張
   for (const [file, view, scale] of [["corner", { width: 1440, height: 900 }, 1], ["corner-tall", { width: 390, height: 844 }, 2]]) {
     const page = await browser.newPage({ viewport: view });
-    await page.goto(base);
+    await page.goto(`${base}/three/home`);
     await page.waitForFunction(() => window.__homeScene, null, { timeout: 60_000 });
     await page.waitForTimeout(1500);
     const webp = await page.evaluate(async ([w, h]) => {
@@ -43,7 +43,7 @@ try {
   }
   for (const [i, { key, w }] of islands.entries()) {
     const page = await browser.newPage({ viewport: VIEW });
-    await page.goto(base);
+    await page.goto(`${base}/three/home`);
     await page.waitForFunction(() => window.__homeScene, null, { timeout: 60_000 });
     await page.waitForTimeout(2000); // 等扭蛋掉進機器
     const url = await page.evaluate(

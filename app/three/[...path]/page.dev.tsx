@@ -24,6 +24,10 @@ const practice = (load: () => Promise<[ComponentType<{ Engine: Engine }>, Parame
   });
 
 const PAGES: Record<string, ComponentType> = {
+  home: page(async () => {
+    const [{ HomePage }, { HomeScene }] = await Promise.all([import("@/components/home/HomePage"), import("@/components/home/HomeScene")]);
+    return () => <HomePage scene={<HomeScene />} />;
+  }),
   cannon: page(async () => {
     const [{ CannonPage }, { default: Scene }] = await Promise.all([import("@/components/cannon/CannonPage"), import("@/components/cannon/CannonScene")]);
     return () => <CannonPage Scene={Scene} />;

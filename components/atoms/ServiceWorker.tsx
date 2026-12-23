@@ -31,7 +31,7 @@ export function ServiceWorker() {
     };
   }, []);
 
-  // 首頁由 HomeScene 決定什麼時候算到齊；還沒好就離開首頁，也算到齊。
+  // 首頁由 HomeLiteCanvas 決定什麼時候算到齊；還沒好就離開首頁，也算到齊。
   // 有 3D 的單元頁等第一格畫出來（revealStage），最多等 SCENE_SETTLE_MAX_MS
   useEffect(() => {
     if (pathname === "/") return;

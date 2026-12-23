@@ -2,7 +2,6 @@ import "./generated/home-text.css";
 import "./home.css";
 import { HERO_FONT } from "@/components/home/generated/open-font";
 import { CubeIntro, CubeIntroSwitch } from "@/components/home/CubeIntro";
-import { HomeScene } from "@/components/home/HomeScene";
 import { HOME_SCENE } from "@/components/home-lite/generated/scene";
 import { CUBE_INTRO } from "@/components/home/intro";
 import {
@@ -22,10 +21,11 @@ const vars = (values: Record<`--${string}`, string | number>) =>
 
 /**
  * 首頁的捲動舞台：開場（左邊標題、右下角一塊 3D 檯面）→ 四站 → 目錄（children）。
- * 這份 HTML 自己就看得懂、點得到（靜態圖）；3D 準備好後 HomeScene 把 data-scene 改成 ready，
- * 畫布淡入、靜態圖淡出。兩種狀態頁面一樣高，切換時不會跳。
+ * 這份 HTML 自己就看得懂、點得到；3D 準備好後 data-scene 改成 ready（home-lite/stage.ts），
+ * 四站才切成捲動舞台。兩種狀態頁面一樣高，切換時不會跳。
  */
-/** lite：3D 換成自己的引擎，畫布由 /home-lite 的 page 傳進來（scene）。這個模組跟著共用元件出現在每一頁，不能直接 import 引擎 */
+/** scene：畫布，由頁面傳進來。這個模組跟著共用元件出現在每一頁，不能直接 import 引擎。
+    lite：正式頁用的自己引擎；不給是 three.js 版（只在開發時的 /three/home，匯出場景檔與靜態圖用） */
 export function HomeStage({ children, lite = false, scene }: { children: ReactNode; lite?: boolean; scene?: ReactNode }) {
   // 靜態圖只是 3D 起不來時的備援，不跟 3D 的模型搶頻寬
   const still = { alt: "", sizes: "100vw", loading: "eager", fetchPriority: "low" } as const;
@@ -47,7 +47,7 @@ export function HomeStage({ children, lite = false, scene }: { children: ReactNo
         "--last": STAGE_COLORS[5],
       })}
     >
-      {lite ? scene : <HomeScene />}
+      {scene}
       {CUBE_INTRO && <CubeIntro />}
 
       <section className="home-open" data-home="open">

@@ -21,7 +21,7 @@ const THEMES = ["winter", "spring", "summer", "autumn", "canyon", "night"];
 async function openHome(theme) {
   const page = await (await browser.newContext({ viewport: { width: VIEWPORTS[0][0], height: VIEWPORTS[0][1] } })).newPage();
   await page.addInitScript((key) => localStorage.setItem("home-theme", key), theme);
-  await page.goto(`http://localhost:${port}/`, { waitUntil: "load", timeout: 180000 });
+  await page.goto(`http://localhost:${port}/three/home`, { waitUntil: "load", timeout: 180000 });
   // 三站的玩具在畫面出來後才在背景蓋：等蓋完
   await page.waitForFunction(() => window.__home && performance.getEntriesByName("home:furnished").length, null, { timeout: 180000 });
   await page.waitForTimeout(1000);
