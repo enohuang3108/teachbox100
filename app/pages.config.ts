@@ -177,7 +177,7 @@ const pagesConfig = {
     title: "計分板",
     slogan: "點一下，幫這組加分",
     intro:
-      "不用再把分數寫在黑板角落擦擦改改。每組一張卡片，點一下就加分；想玩搶答，學生用手機掃 QR code 就能按鈴。",
+      "不用再把分數寫在黑板角落擦擦改改。每組一格，點一下就加分；想玩搶答，學生用手機掃 QR code 就能按鈴。",
   },
   multiplication: {
     path: "/multiplication",

@@ -4,7 +4,7 @@ import { openScene } from "./open-setup";
 // 教學單元的 3D 那條路（自己的引擎，components/practice-lite/）。其他 spec 用 openSetup 測的是平面版。
 // 按鈕疊在 3D 的東西上，位置由 worker 算好送來：按名稱點驗不出按鈕疊錯地方，所以這裡都看位置。
 
-const UNITS = { clock: "/clock/current-time", "coin-pay": "/coin/pay", "coin-buy": "/coin/buy", "coin-change": "/coin/change", "coin-equivalent": "/coin/equivalent", "coin-value": "/coin/value", multiplication: "/multiplication", noise: "/noise" };
+const UNITS = { clock: "/clock/current-time", "coin-pay": "/coin/pay", "coin-buy": "/coin/buy", "coin-change": "/coin/change", "coin-equivalent": "/coin/equivalent", "coin-value": "/coin/value", multiplication: "/multiplication", noise: "/noise", scoreboard: "/scoreboard" };
 type Engines = Window & { __engines: Record<string, { worker: Worker; drawn: boolean; complete: number | null }> };
 
 const drawn = (page: Page, key: string) => expect.poll(() => page.evaluate((k) => (window as unknown as Engines).__engines?.[k]?.drawn ?? false, key), { timeout: 30_000 }).toBe(true);
@@ -32,13 +32,37 @@ for (const [key, path] of Object.entries(UNITS)) {
     await openScene(page, path);
     await drawn(page, key);
     await expect.poll(() => page.evaluate((k) => (window as unknown as Engines).__engines[k].complete !== null, key), { timeout: 30_000 }).toBe(true);
-    if (key !== "noise") await start(page);
+    if (!["noise", "scoreboard"].includes(key)) await start(page);
     await expect(page.locator("[data-world] canvas")).toBeAttached();
     expect(errors).toEqual([]);
 
     await loseGpu(page, key);
   });
 }
+
+test("計分板兩隊 PK：點翻頁記分牌的左右兩半加分，顯示卡被收走也接著計", async ({ page }) => {
+  const errors = watchErrors(page);
+  await openScene(page, "/scoreboard");
+  await page.getByRole("radio", { name: "兩隊 PK" }).click();
+  await page.getByRole("textbox", { name: "左邊隊名" }).fill("獅子隊");
+  await page.getByRole("button", { name: "開始計分" }).click();
+  await drawn(page, "scoreboard");
+  const red = page.getByRole("button", { name: "獅子隊 加 1 分" }), blue = page.getByRole("button", { name: "藍隊 加 1 分" });
+  // 左右各一半，中間不重疊，合起來佔掉大半個畫面寬
+  await expect.poll(async () => { const l = await boxOf(red), r = await boxOf(blue), w = page.viewportSize()!.width; return l.x + l.width <= r.x + 1 && l.width + r.width > w * 0.6; }).toBe(true);
+  await red.click();
+  await red.click();
+  await blue.click();
+  const total = page.locator("#game-stage output");
+  await expect(total).toHaveText("獅子隊 2 分，藍隊 1 分");
+  expect(errors).toEqual([]);
+
+  await page.evaluate(() => (window as unknown as Engines).__engines.scoreboard.worker.postMessage({ type: "lose" }));
+  const scores = page.locator("[data-score-value]");
+  await expect(scores).toHaveText(["2", "1"]);
+  await red.click();
+  await expect(scores).toHaveText(["3", "1"]);
+});
 
 test("付款：錢放到右邊的盤子上，點一下收回來", async ({ page }) => {
   const errors = watchErrors(page);

@@ -18,11 +18,14 @@ export interface SetupStageProps {
   onClose: () => void;
   /** 給了就在開始之後把頂列換成遊玩頁的圓鈕（PlayBar） */
   play?: PlayControls;
+  /** 開始後是一般的頁面（頂列、內容置中），不是鋪滿的舞台。計時器用：使用畫面固定，只有設定頁換成設定卡 */
+  plain?: boolean;
 }
 
 /**
  * 設定頁與遊戲是同一個舞台：場景（children）一直都在，設定卡浮在右邊、標題在左下。
  * 場景要自己避開設定卡：右邊讓出 --setup-w。手機只有設定卡。
+ * plain 的 class 要跟 PageTemplate 沒有 setup 時的版面一樣。
  */
 export function SetupStage({
   page,
@@ -31,23 +34,28 @@ export function SetupStage({
   panel,
   onClose,
   play,
+  plain = false,
   children,
 }: SetupStageProps & { page: PageWithKey; children: ReactNode }) {
   // 退場動畫中留住關閉前的內容，按鈕字才不會在滑出去時變掉
   const shown = useRef(panel);
   if (open) shown.current = panel;
+  const asPage = plain && started;
 
   return (
-    <main className={cn(!started && "h-dvh overflow-hidden")}>
+    <main
+      className={cn(!started && "h-dvh overflow-hidden", asPage && "flex min-h-[calc(100svh-4rem)] flex-col items-center p-4 md:p-8")}
+      style={asPage ? { justifyContent: "safe center" } : undefined}
+    >
       <div
         id={GAME_STAGE_ID}
         data-unit={String(page.key)}
         // 圓鈕直接浮在場景上，場景鋪滿；有頂列的才讓位
-        className={cn("relative w-full", !(started && play) && "max-md:pt-20")}
+        className={asPage ? "mx-auto w-full max-w-4xl" : cn("relative w-full", !(started && play) && "max-md:pt-20")}
         style={{ "--setup-w": "clamp(22rem, 42vw, 35rem)" } as CSSProperties}
       >
         <div data-stage-inner inert={open || play?.pause?.paused}>
-          {children}
+          {asPage ? <div className="w-full">{children}</div> : children}
         </div>
         {started && play && <PlayBar page={page} setupOpen={open} play={play} />}
 
@@ -57,6 +65,9 @@ export function SetupStage({
           className={cn(
             "from-paper via-paper/85 pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t to-transparent pt-28 pr-[calc(var(--setup-w)+2.5rem)] pb-10 pl-10 transition-[opacity,visibility] duration-(--duration-normal) ease-out max-md:hidden",
             started && "invisible opacity-0",
+            // 背後是紙不是場景，不用墊
+            plain && "bg-none",
+            asPage && "hidden",
           )}
         >
           <p className="text-hero text-ink">{page.title}</p>

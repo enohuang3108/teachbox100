@@ -9,6 +9,8 @@ import { multiplicationOpening } from "@/components/multiplication/opening";
 import { NoisePage } from "@/components/noise/NoisePage";
 import { noiseOpening } from "@/components/noise/opening";
 import type { Engine, EngineProps } from "@/components/practice/Spots";
+import { scoreboardOpening } from "@/components/scoreboard/opening";
+import { ScoreboardPage } from "@/components/scoreboard/ScoreboardPage";
 import { BuyPage } from "@/components/shop/BuyPage";
 import { buyOpening, payOpening } from "@/components/shop/opening";
 import { PayPage } from "@/components/shop/PayPage";
@@ -33,6 +35,7 @@ describe("教學單元的 3D 開場跟頁面一打開的狀態一樣", () => {
     ["計算金錢", ValuePage, valueOpening(false)],
     ["九九乘法", MultiplicationPage, multiplicationOpening()],
     ["噪音計", NoisePage, noiseOpening()],
+    ["計分板", ScoreboardPage, scoreboardOpening()],
   ])("%s", (_, Page, opening) => {
     let seen: EngineProps | null = null;
     renderToStaticMarkup(createElement(Page, { Engine: (props) => ((seen = props), null) }));

@@ -34,6 +34,8 @@ interface PlayBase {
   onExit: () => void;
   /** 離開前的確認文字；預設是「這一局的進度不會保留」，沒有一局的單元要換掉 */
   leave?: { title: string; description: string; cancel: string };
+  /** 重新開始前的確認文字；預設是「這一局的進度會清掉」 */
+  restart?: Partial<Copy>;
   /** 有結算畫面的遊戲：離開前多給一個「直接結算」 */
   onFinish?: () => void;
   /** 整局的倒數或目標，排在離開的右邊；手機放不下，移到離開的下面 */
@@ -66,14 +68,14 @@ export function PlayBar({
   setupOpen: boolean;
   play: PlayControls;
 }) {
-  const { pause, onSettings, onRestart, onExit, leave, onFinish, status, phoneRow } = play;
+  const { pause, onSettings, onRestart, onExit, leave, restart, onFinish, status, phoneRow } = play;
   const paused = !!pause?.paused;
   const column = cn("flex flex-col gap-1 min-[360px]:gap-1.5 md:gap-2", phoneRow && "max-md:flex-row");
   const [asking, setAsking] = useState<keyof typeof CONFIRM>();
   // 關閉時字留著，不會在消失那一刻變掉
   const [copy, setCopy] = useState<Copy>(CONFIRM.exit);
   const ask = (what: keyof typeof CONFIRM) => {
-    setCopy(what === "exit" ? { ...CONFIRM.exit, ...leave } : CONFIRM.restart);
+    setCopy(what === "exit" ? { ...CONFIRM.exit, ...leave } : { ...CONFIRM.restart, ...restart });
     setAsking(what);
     pause?.setBlocked(true);
   };

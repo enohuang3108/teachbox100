@@ -18,6 +18,8 @@ import { multiplication } from "@/components/multiplication-lite/unit";
 import { WORKER_URL as MULTIPLICATION_WORKER } from "@/components/multiplication-lite/generated/boot";
 import { noise } from "@/components/noise-lite/unit";
 import { WORKER_URL as NOISE_WORKER } from "@/components/noise-lite/generated/boot";
+import { scoreboard } from "@/components/scoreboard-lite/unit";
+import { WORKER_URL as SCOREBOARD_WORKER } from "@/components/scoreboard-lite/generated/boot";
 import { coinPay } from "@/components/coin-pay-lite/unit";
 import { WORKER_URL as COIN_PAY_WORKER } from "@/components/coin-pay-lite/generated/boot";
 import { draw } from "@/components/draw-lite/unit";
@@ -40,9 +42,9 @@ import paths from "./lite-units.json";
 import { pathsOf, type LiteName, type LiteUnit } from "./lite-unit";
 import { warmOnIntent } from "./shell";
 
-export const UNITS: Record<LiteName, LiteUnit> = { cannon, "coin-intro": coinIntro, clock, "coin-buy": coinBuy, "coin-change": coinChange, "coin-equivalent": coinEquivalent, "coin-value": coinValue, multiplication, noise, "coin-pay": coinPay, draw, home, monopoly, morris, quest, "rail-rush": railRush, territory, "ultimate-password": password };
+export const UNITS: Record<LiteName, LiteUnit> = { cannon, "coin-intro": coinIntro, clock, "coin-buy": coinBuy, "coin-change": coinChange, "coin-equivalent": coinEquivalent, "coin-value": coinValue, multiplication, noise, scoreboard, "coin-pay": coinPay, draw, home, monopoly, morris, quest, "rail-rush": railRush, territory, "ultimate-password": password };
 const WORKERS: Record<LiteName, string> = {
-  cannon: CANNON_WORKER, "coin-intro": COIN_INTRO_WORKER, clock: CLOCK_WORKER, "coin-buy": COIN_BUY_WORKER, "coin-change": COIN_CHANGE_WORKER, "coin-equivalent": COIN_EQUIVALENT_WORKER, "coin-value": COIN_VALUE_WORKER, multiplication: MULTIPLICATION_WORKER, noise: NOISE_WORKER, "coin-pay": COIN_PAY_WORKER, draw: DRAW_WORKER, home: HOME_WORKER, monopoly: MONOPOLY_WORKER, morris: MORRIS_WORKER, quest: QUEST_WORKER, "rail-rush": RAIL_RUSH_WORKER, territory: TERRITORY_WORKER, "ultimate-password": PASSWORD_WORKER,
+  cannon: CANNON_WORKER, "coin-intro": COIN_INTRO_WORKER, clock: CLOCK_WORKER, "coin-buy": COIN_BUY_WORKER, "coin-change": COIN_CHANGE_WORKER, "coin-equivalent": COIN_EQUIVALENT_WORKER, "coin-value": COIN_VALUE_WORKER, multiplication: MULTIPLICATION_WORKER, noise: NOISE_WORKER, scoreboard: SCOREBOARD_WORKER, "coin-pay": COIN_PAY_WORKER, draw: DRAW_WORKER, home: HOME_WORKER, monopoly: MONOPOLY_WORKER, morris: MORRIS_WORKER, quest: QUEST_WORKER, "rail-rush": RAIL_RUSH_WORKER, territory: TERRITORY_WORKER, "ultimate-password": PASSWORD_WORKER,
 };
 /** 預熱時自己做的畫布的 class：首頁的畫布由 home.css 排版 */
 const WARM_CLASS: Partial<Record<LiteName, string>> = { home: "", draw: "block size-full" };

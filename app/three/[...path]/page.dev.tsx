@@ -39,6 +39,7 @@ const PAGES: Record<string, ComponentType> = {
   "coin-value": practice(async () => [(await import("@/components/coin/ValuePage")).ValuePage, (await import("@/components/coin/picnic-place")).picnicPlace]),
   multiplication: practice(async () => [(await import("@/components/multiplication/MultiplicationPage")).MultiplicationPage, (await import("@/components/multiplication/place")).farmPlace]),
   noise: practice(async () => [(await import("@/components/noise/NoisePage")).NoisePage, (await import("@/components/noise/place")).meadowPlace]),
+  scoreboard: practice(async () => [(await import("@/components/scoreboard/ScoreboardPage")).ScoreboardPage, (await import("@/components/scoreboard/place")).fieldPlace]),
   "coin-pay": practice(async () => [(await import("@/components/shop/PayPage")).PayPage, (await import("@/components/shop/place")).payPlace]),
   monopoly: page(async () => {
     const [{ MonopolyPage }, { default: Game }] = await Promise.all([import("@/components/monopoly/MonopolyPage"), import("@/components/monopoly/ThreeGame")]);

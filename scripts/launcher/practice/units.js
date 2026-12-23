@@ -10,10 +10,13 @@ import { multiplicationOpening } from "@/components/multiplication/opening";
 import { farmPlace } from "@/components/multiplication/place";
 import { noiseOpening } from "@/components/noise/opening";
 import { meadowPlace } from "@/components/noise/place";
+import { scoreboardOpening } from "@/components/scoreboard/opening";
+import { fieldPlace } from "@/components/scoreboard/place";
 import { buyOpening, payOpening } from "@/components/shop/opening";
 import { buyPlace, payPlace } from "@/components/shop/place";
 import { AVAILABLE_COINS } from "@/lib/constants/game";
 import { PRODUCTS } from "@/lib/constants/products";
+import { MAX_TEAMS } from "@/lib/scoreboard/rules";
 
 const VALUES = AVAILABLE_COINS.map(({ value }) => value);
 const every = VALUES.map((value, id) => ({ id, value }));
@@ -32,4 +35,5 @@ export const UNITS = {
   "coin-value": { place: picnicPlace, tour: (tall) => [valueOpening(tall), { ...valueOpening(tall), coins: VALUES, wallet: VALUES }] },
   multiplication: { place: farmPlace, tour: () => [multiplicationOpening(), { a: 9, b: 9, show: true, live: false }, { a: 2, b: 1, show: true, live: false }, { a: 6, b: 4, show: false, live: false }] },
   noise: { place: meadowPlace, tour: () => [noiseOpening(), { ...noiseOpening(), demo: false, count: 99, level: 40 }, { ...noiseOpening(), demo: false, count: 99, level: 90, alert: true }] },
+  scoreboard: { place: fieldPlace, tour: () => [scoreboardOpening(), scoreboardOpening(MAX_TEAMS), { count: 0, scores: [0, 99] }] },
 };

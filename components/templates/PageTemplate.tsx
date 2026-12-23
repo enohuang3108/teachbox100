@@ -111,7 +111,7 @@ export const PageTemplate = ({
       {!(setup?.started && setup.play) && <PageTitleBar
         trail={trail}
         siblings={siblings}
-        card={!!setup}
+        card={!!setup && !(setup.plain && setup.started)}
         compact={showTools || setup?.started}
         floatingActions={showTools}
         actions={toolbar}

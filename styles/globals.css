@@ -633,110 +633,112 @@ html[data-zhuyin] .zhuyin-text {
   max-width: none;
 }
 
-/*
- * 計分板全螢幕是投影用的，卡片要鋪滿整個畫面。
- * 40 張卡撐出來的高度會讓 --fs-scale 把整塊等比縮小，於是左右多出一大片留白——
- * 所以這一頁把 scale 固定成 1，改成讓格線自己吃滿寬高、卡片跟著格子縮。
- */
-/* 計分板一般模式也跟全螢幕同一套：舞台吃滿頂列以下的視窗，卡片平分高度、字級跟著卡片縮放 */
-#game-stage[data-unit="scoreboard"] {
-  max-width: none;
-  /* 扣掉頂列 4rem 與 main 上下的 padding（p-4 / md:p-8） */
-  height: calc(100svh - 6rem);
+/* 計分板：格子平分整個畫面，一般與全螢幕同一套。空出來的只有左上的離開、右上的圓鈕、右下的操作鈕 */
+[data-score-root] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100dvh;
+  /* 手機：圓鈕在上面一排、操作鈕在下面一排，寬度全留給格子 */
+  padding: calc(env(safe-area-inset-top) + 4rem) 0.75rem calc(env(safe-area-inset-bottom) + 5.5rem);
 }
-
+[data-score-root][data-buzz] {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 7.5rem);
+}
+[data-score-tools] {
+  position: absolute;
+  right: 0.75rem;
+  bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+@media (max-width: 767px) {
+  [data-score-tools] {
+    left: 0.75rem;
+    justify-content: center;
+  }
+}
 @media (min-width: 768px) {
-  #game-stage[data-unit="scoreboard"] {
-    height: calc(100svh - 8rem);
+  [data-score-root] {
+    padding-top: 0.75rem;
+    padding-inline: 4rem;
+  }
+}
+/* 夠高才把操作鈕排成右邊一直排；橫拿的手機跟上面的圓鈕會疊在一起 */
+@media (min-width: 768px) and (min-height: 640px) {
+  [data-score-root] {
+    padding: 0.75rem 5.75rem 0.75rem 4rem;
+  }
+  [data-score-root][data-buzz] {
+    padding: 0.75rem 7.75rem 0.75rem 4rem;
+  }
+  [data-score-tools] {
+    flex-direction: column;
   }
 }
 
-#game-stage[data-unit="scoreboard"]:fullscreen {
-  height: 100%;
-  padding: 0.75rem;
+/* 兩隊 PK：鏡頭把記分牌放進這一塊，跟格子版留一樣的邊 */
+[data-duel-frame] {
+  inset: calc(env(safe-area-inset-top) + 4rem) 0.75rem calc(env(safe-area-inset-bottom) + 5.5rem);
+}
+[data-duel-frame][data-buzz] {
+  top: calc(env(safe-area-inset-top) + 8rem);
+  bottom: calc(env(safe-area-inset-bottom) + 7.5rem);
+}
+[data-duel-order] {
+  inset: calc(env(safe-area-inset-top) + 4rem) 0.75rem auto;
+}
+[data-duel-name] {
+  container-type: size;
+}
+[data-duel-name] > span {
+  /* 隊名長就縮到一行放得下 */
+  font-size: min(62cqh, calc(94cqw / var(--chars)));
+  line-height: 1.3;
+}
+@media (min-width: 768px) {
+  [data-duel-frame] {
+    inset: 0.75rem 4rem 5rem;
+  }
+  [data-duel-frame][data-buzz] {
+    top: 5rem;
+    bottom: 7rem;
+  }
+  [data-duel-order] {
+    inset: 0.75rem 7.75rem auto;
+  }
+}
+@media (min-width: 768px) and (min-height: 640px) {
+  [data-duel-frame] {
+    right: 5.75rem;
+    bottom: 0.75rem;
+  }
+  [data-duel-frame][data-buzz] {
+    right: 7.75rem;
+    bottom: 0.75rem;
+  }
 }
 
-#game-stage[data-unit="scoreboard"]:fullscreen > [data-stage-inner] {
-  --fs-scale: 1;
-  /* 蓋掉下面 #game-stage:fullscreen 通用的 64rem 上限，寬螢幕才鋪得滿 */
-  max-width: none;
-}
-
-#game-stage[data-unit="scoreboard"] > [data-stage-inner] {
-  max-width: none;
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-/* PageTemplate 在 stage-inner 與遊戲之間還包了一層 div，不一起拉伸就撐不到底 */
-#game-stage[data-unit="scoreboard"] > [data-stage-inner] > div,
-#game-stage[data-unit="scoreboard"] [data-score-root] {
-  display: flex;
+[data-score-grid] {
   flex: 1;
   min-height: 0;
-  flex-direction: column;
-}
-
-#game-stage[data-unit="scoreboard"] [data-score-grid] {
-  flex: 1;
-  min-height: 0;
-  /* 欄數隨寬度長，列高平均分掉剩下的高度 —— 組數越多每張卡越矮，不會溢出 */
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  /* 欄數由 useFitColumns 算；列高平均分掉剩下的高度，組數越多每格越矮，不會溢出 */
   grid-auto-rows: minmax(0, 1fr);
 }
-
-#game-stage[data-unit="scoreboard"] [data-score-card] {
+[data-score-card] {
   min-height: 0;
-  justify-content: center;
-  gap: 0;
-  padding: 0.4rem;
-  /* 卡片高度由格線決定，所以卡內字級可以反過來吃卡片自己的高度（cqh） */
+  /* 高度由格線決定，所以字級可以反過來吃格子自己的高度（cqh） */
   container-type: size;
-  /* 不能 hidden：皇冠刻意壓在卡片右上角外緣，裁掉就少一半 */
-  overflow: visible;
 }
-
-/* 字級吃格子高度：組數越多卡片越矮，字跟著小，40 組也塞得下 */
-#game-stage[data-unit="scoreboard"] [data-score-value] {
-  /* 不設固定上限：卡片多大字就多大，寬度那邊也要顧到三位數分數 */
-  font-size: min(46cqh, 28cqw);
+[data-score-value] {
+  /* 分數佔半格高；位數多的時候改由寬度決定，全部的格子一樣大（--digits） */
+  font-size: min(64cqh, calc(132cqw / var(--digits)));
 }
-
-#game-stage[data-unit="scoreboard"] [data-score-name] {
-  font-size: min(18cqh, 9cqw);
-  line-height: 1.3;
-  padding-block: 0;
-}
-
-#game-stage[data-unit="scoreboard"] [data-score-foot] button {
-  height: min(4rem, 26cqh);
-  width: min(4rem, 26cqh);
-}
-
-#game-stage[data-unit="scoreboard"] [data-score-foot] span {
-  font-size: min(1.25rem, 10cqh);
-}
-
-/* 皇冠掛上來時輕輕落下，不是憑空出現（沒有東西是從 scale(0) 冒出來的） */
-[data-score-crown] {
-  transition:
-    transform 200ms var(--ease-out),
-    opacity 200ms var(--ease-out);
-}
-
-@starting-style {
-  [data-score-crown] {
-    opacity: 0;
-    transform: translateY(-3px) rotate(8deg) scale(0.9);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-score-crown] {
-    transition: opacity 200ms var(--ease-out);
-  }
+[data-score-name] {
+  font-size: min(16cqh, 11cqw);
+  line-height: 1.35;
 }
 
 /* 大富翁：棋盤自己照容器縮放，鋪滿整個畫面 */
@@ -1312,13 +1314,13 @@ html[data-zhuyin] .zhuyin-text {
   .coin-drop { animation: none; }
 }
 
-/* 金錢、時鐘、九九乘法、噪音計：舞台自己照視窗排，全螢幕吃滿、不留邊不縮放 */
-#game-stage:is([data-unit="coin-introduction"], [data-unit="clock-current-time"], [data-unit="coin-equivalent"], [data-unit="coin-value"], [data-unit="coin-pay"], [data-unit="coin-buy"], [data-unit="coin-change"], [data-unit="multiplication"], [data-unit="noise"]),
-#game-stage:is([data-unit="coin-introduction"], [data-unit="clock-current-time"], [data-unit="coin-equivalent"], [data-unit="coin-value"], [data-unit="coin-pay"], [data-unit="coin-buy"], [data-unit="coin-change"], [data-unit="multiplication"], [data-unit="noise"]):fullscreen > [data-stage-inner] {
+/* 金錢、時鐘、九九乘法、噪音計、計分板：舞台自己照視窗排，全螢幕吃滿、不留邊不縮放 */
+#game-stage:is([data-unit="coin-introduction"], [data-unit="clock-current-time"], [data-unit="coin-equivalent"], [data-unit="coin-value"], [data-unit="coin-pay"], [data-unit="coin-buy"], [data-unit="coin-change"], [data-unit="multiplication"], [data-unit="noise"], [data-unit="scoreboard"]),
+#game-stage:is([data-unit="coin-introduction"], [data-unit="clock-current-time"], [data-unit="coin-equivalent"], [data-unit="coin-value"], [data-unit="coin-pay"], [data-unit="coin-buy"], [data-unit="coin-change"], [data-unit="multiplication"], [data-unit="noise"], [data-unit="scoreboard"]):fullscreen > [data-stage-inner] {
   --fs-scale: 1;
   max-width: none;
 }
-#game-stage:is([data-unit="coin-introduction"], [data-unit="clock-current-time"], [data-unit="coin-equivalent"], [data-unit="coin-value"], [data-unit="coin-pay"], [data-unit="coin-buy"], [data-unit="coin-change"], [data-unit="multiplication"], [data-unit="noise"]):fullscreen {
+#game-stage:is([data-unit="coin-introduction"], [data-unit="clock-current-time"], [data-unit="coin-equivalent"], [data-unit="coin-value"], [data-unit="coin-pay"], [data-unit="coin-buy"], [data-unit="coin-change"], [data-unit="multiplication"], [data-unit="noise"], [data-unit="scoreboard"]):fullscreen {
   padding: 0;
 }
 

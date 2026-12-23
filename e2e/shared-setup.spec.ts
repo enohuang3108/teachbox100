@@ -8,7 +8,8 @@ const units = [
   { path: "/draw/gacha", names: true },
   { path: "/draw/ichiban" },
   { path: "/memory" },
-  { path: "/scoreboard", start: "開始使用" },
+  { path: "/scoreboard" },
+  { path: "/timer" },
   { path: "/quiz/territory" },
   { path: "/quiz/morris" },
   { path: "/quiz/quest" },
@@ -25,12 +26,7 @@ for (const unit of units) {
     // 一進來就畫 3D 的頁，CPU 畫會卡到提示訊息過期才看得到
     const flat = SETUP_PAGES.includes(unit.path) || unit.path.startsWith("/draw/");
     if (flat) await withoutWebGL(page);
-    if (SETUP_PAGES.includes(unit.path)) await openSetup(page, unit.path);
-    else {
-      await page.goto(unit.path, { waitUntil: "domcontentloaded" });
-      // 沒有介紹頁的單元，進頁面就是設定卡
-      if ("start" in unit) await page.getByRole("button", { name: unit.start, exact: true }).click();
-    }
+    await openSetup(page, unit.path);
     if ("names" in unit) {
       await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華");
     }

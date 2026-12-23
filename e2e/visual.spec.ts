@@ -5,7 +5,7 @@ import { withoutScene, withoutWebGL } from "./without-webgl";
 import { hubs, pages } from "../app/pages.config";
 
 /**
- * 靜態頁的視覺回歸：首頁、兩個分類頁，以及每個單元的設定頁（計時器與計分板另有介紹頁；認識新臺幣沒有設定，拍整頁）。
+ * 靜態頁的視覺回歸：首頁、兩個分類頁，以及每個單元的設定頁（認識新臺幣沒有設定，拍整頁）。
  *
  * 只收純 DOM/CSS 的畫面。遊戲本體（轉盤、扭蛋機、一番賞、大富翁）由 canvas 與
  * requestAnimationFrame 驅動，`animations: "disabled"` 關不掉，截圖不可能穩定，
@@ -15,11 +15,11 @@ import { hubs, pages } from "../app/pages.config";
  * 在 21 個單元之間長得一樣，桌機與手機都讀得完。
  */
 
-/** 開始鈕的文字（設定卡或介紹頁上那顆）；沒寫 `start` 就不檢查。`setup` 指有沒有設定卡。 */
+/** 開始鈕的文字（設定卡上那顆）；沒寫 `start` 就不檢查。`setup` 指有沒有設定卡。 */
 const UNITS: Record<string, { start?: string; setup: boolean }> = {
   // 沒有題目，一進來就能點，沒有設定站
   "coin-introduction": { setup: false },
-  timer: { start: "開始使用", setup: true },
+  timer: { start: "開始", setup: true },
   noise: { start: "噓", setup: true },
 
   "coin-equivalent": { start: "開始練習", setup: true },
@@ -32,7 +32,7 @@ const UNITS: Record<string, { start?: string; setup: boolean }> = {
   gacha: { setup: true },
   ichiban: { setup: true },
   monopoly: { start: "開始遊戲", setup: true },
-  scoreboard: { start: "開始使用", setup: true },
+  scoreboard: { start: "開始計分", setup: true },
   multiplication: { start: "開始練習", setup: true },
   // 設定頁就是單元頁，沒有介紹頁；拿掉 WebGL 拍整頁
   "quiz-morris": { start: "開始比賽", setup: true },

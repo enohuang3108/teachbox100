@@ -7,7 +7,7 @@ const pathsOf = (u: { path: string; also?: string[] }) => [u.path, ...(u.also ??
 export const isLitePath = (path: string) => Object.values(liteUnits).some((u) => pathsOf(u).includes(path.split("?")[0]));
 
 /** 設定頁就是單元頁的單元（PageTemplate 的 setup）：一進來設定卡就開著，步驟是上方分頁，沒有介紹頁與「下一步」 */
-export const SETUP_PAGES = [...Object.values(liteUnits).flatMap((u) => ("setup" in u ? pathsOf(u) : [])), "/memory"];
+export const SETUP_PAGES = [...Object.values(liteUnits).flatMap((u) => ("setup" in u ? pathsOf(u) : [])), "/memory", "/timer"];
 
 /** 單元自己的 spec 用：自己引擎的網址留著 3D（就是要測那條路），其他跟 openSetup 一樣 */
 export const openScene = (page: Page, path: string) => openSetup(page, path, undefined, isLitePath(path));
