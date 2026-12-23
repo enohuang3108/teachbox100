@@ -33,4 +33,4 @@ Before changing how a page loads — 3D loading, fonts, prefetch, memory — or 
 
 # Glossary
 
-[GLOSSARY.md](GLOSSARY.md) defines this project's own terms in Chinese and English. Use those names in UI copy, code, and docs, and update the entry when a term changes. Skills that look for `CONTEXT.md` mean this file.
+[GLOSSARY.md](GLOSSARY.md) defines this project's own terms in Chinese and English. Use those names in UI copy, code, and docs, and update the entry when a term changes.
