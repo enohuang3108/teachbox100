@@ -2,6 +2,7 @@ import "./generated/home-text.css";
 import "./home.css";
 import { HERO_FONT } from "@/components/home/generated/open-font";
 import { CubeIntro, CubeIntroSwitch } from "@/components/home/CubeIntro";
+import { FindToolsLink } from "@/components/home/FindToolsLink";
 import { HOME_SCENE } from "@/components/home-lite/generated/scene";
 import { CUBE_INTRO } from "@/components/home/intro";
 import {
@@ -63,6 +64,7 @@ export function HomeStage({ children, lite = false, scene }: { children: ReactNo
             <br />
             投影到教室前面，全班一起玩。完全免費。
           </p>
+          <FindToolsLink className="home-go" />
         </div>
         {/* 跟 3D 開場同構圖：橫式一張、直式一張（scripts/home-stills.mjs）。
             lite 沒有靜態圖，3D 自己 0.3 秒內出來；起不來才由 CSS 放（home.css 的 data-home-still），沒開 JS 的放 noscript 這張 */}

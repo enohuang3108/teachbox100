@@ -52,7 +52,7 @@ const glints: { node: Node; offset: number; fall: number }[] = [], sways: { node
 /** 大富翁站與扭蛋站的玩具（toys.ts）：第二個檔收齊才建 */
 const toyNodes: Parameters<typeof createToys>[2] = [];
 let toys: ReturnType<typeof createToys> | null = null;
-let flock: ReturnType<typeof createFlock> | null = null, flockFile: HomeFile["flock"] | null = null, dom: Dom = { cards: [], texts: [] };
+let flock: ReturnType<typeof createFlock> | null = null, flockFile: HomeFile["flock"] | null = null, dom: Dom = { texts: [] };
 // 鏡頭這一格的矩陣（點擊、方塊用）
 let camWorld = identity(), camProj = identity(), camEye: V3 = [0, 0, 0];
 let firstTotal = 0, firstSeen = 0, restStarted = false;
@@ -382,7 +382,7 @@ async function loadRest() {
   let decode: ((g: Geo) => Geo) | null = null;
   await streamScene(res.body!, rest.size, { onHeader(f) { restFile = f; palette!.mats(f.mats, file!.themes!); }, onItem: take, onDone(g) { decode = g; } });
   const R = restFile as HomeFile | null;
-  if (R?.flock && decode) { flockFile = R.flock; flock = createFlock(R.flock, R.mats, (decode as (g: Geo) => Geo)(R.flock.geo), reduced); draws.push(...flock.draws); for (const b of R.flock.blocks) palette!.tints(b.color, file!.themes!, "flock"); const drift = flock.draws[1]; palette!.tints(drift.instances!.colors!, file!.themes!, "flock", () => (drift.dirty = true)); }
+  if (R?.flock && decode) { flockFile = R.flock; flock = createFlock(R.flock, R.mats, (decode as (g: Geo) => Geo)(R.flock.geo), reduced); const drift = flock.draw; draws.push(drift); palette!.tints(drift.instances!.colors!, file!.themes!, "flock", () => (drift.dirty = true)); }
   if (R?.toys) toys = createToys(R.toys, R.mats, toyNodes, (text, max) => shell.ctx.postMessage({ type: "write", text, max }));
   // 收齊了：同形同材質的合成一批。扭蛋掉出來那顆不合：蓋子每次換材質
   const alone = new Set(toyNodes.filter((n) => n.role === "capsule").flatMap((n) => n.draws)), pooled = poolDraws(draws.filter((d) => !alone.has(d)));
@@ -409,7 +409,7 @@ function frame(now: number, r: Renderer) {
   if (stopped) return false;
   const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 0.001;
   last = now;
-  // 捲動位置由主執行緒平滑好傳來（跟卡片、文字用同一個數字，方塊才落得準）
+  // 捲動位置由主執行緒平滑好傳來（跟標題、四站文字的淡入淡出用同一個數字）
   y = scrollTarget;
   const { width: W, height: H, canvasHeight: CH } = view, aspect = W / H;
   const { head, pose: P, p, stage } = timeline(y, H, aspect);
@@ -440,11 +440,9 @@ function frame(now: number, r: Renderer) {
   camProj = perspective(identity(), { fov, aspect, near, far, view: { fullWidth: W, fullHeight: H, offsetX: P.ox * W, offsetY: P.oy * H + over, width: W, height: CH } });
   camEye = eye;
   r.setCamera(camWorld, camProj);
-  // 目錄方塊從兩節貨車上跳下來；背景方塊照捲動飄
+  // 背景方塊照捲動飄
   if (flock) {
-    const v = { W, H, pose: P, stage, y, over, camera: camWorld };
-    flock.blocks(v, dom, (i) => { const m = cars[1 + (i % 2)]?.matrixWorld; return m ? [m[12], m[13] + 1.2, m[14]] : [0, 0, 0]; });
-    flock.drift(now / 1000, dt, v, dom);
+    flock.drift(now / 1000, dt, { W, H, pose: P, stage, y, over, camera: camWorld }, dom);
   }
   sunAt(P.f, 64);
   syncPools();
@@ -474,7 +472,7 @@ const shell = runWorker<Init>({
   message(data) {
     if (data.type === "resize") { view = data as unknown as View; place(); }
     else if (data.type === "layout") layout = data as unknown as Layout;
-    else if (data.type === "frame") { scrollTarget = data.y as number; dom = { cards: data.cards as Dom["cards"], texts: data.texts as Dom["texts"] }; }
+    else if (data.type === "frame") { scrollTarget = data.y as number; dom = { texts: data.texts as Dom["texts"] }; }
     // 點擊或滑過去：打中什麼（滑過去只回報有沒有，讓主執行緒換游標）
     else if (data.type === "pick") { const hit = pick(data.x as number, data.y as number); if (data.hover) shell.ctx.postMessage({ type: "hover", hit: !!hit }); else act(hit); }
     // 四站的動作按鈕（data-play）：城堡戰放隕石、全線通車鳴笛（大富翁、抽籤之後補）

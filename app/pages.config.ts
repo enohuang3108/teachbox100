@@ -131,7 +131,7 @@ const pagesConfig = {
   ichiban: {
     path: "/draw/ichiban",
     imageSrc: "/images/covers/warm/ichiban-ticket-apple-transparent.png",
-    illustrationSrc: "/images/covers/warm/ichiban-ticket-apple-transparent.png",
+    illustrationSrc: "/images/covers/cutout/ichiban.webp",
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/Affw5f//AAEAAP7//gUGCgIB/QMFBfr4+AQBAQACAgD7AQEJAwnu69bBxtvs7fBbWVMC+v0C+fXvC9jA7OzT+PjujpKay8zOCA0QAuHr9ziB3lOY5iZr1MLqNFZNQsnN0PHu7QQbEQUyJRD/Az51EgIpFPgRKStjXwz8+fkB+PDlBwkDAAQAAAICAPb8+/8DBQcG9/T1heZHJwNihoAAAAAASUVORK5CYII=",
     title: "一番賞",
@@ -232,7 +232,6 @@ const pagesConfig = {
   "rail-rush": {
     path: "/rail-rush",
     imageSrc: "/images/covers/warm/rail-rush.webp",
-    illustrationSrc: "/images/covers/warm/rail-rush.webp",
     blurDataURL: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAoUlEQVQImQGWAGn/AGKqiFufdliZamOog3Owinm/l26kjnqqmABrjpdttY1utI96wJiatrSUs62NwamJqqQAl6uOgaeMnaqEeZJ1dKCBfqKGjr6gaLGIAHuqlHmgkXGVe3e7lG62joHFnmy3jlupfwCanq6FpptzqoxYpHhPm21oq4deoHNWmnMAhLehcLKKe8ObcruTg6SelKusoqm5i6eksxhRkgdH8Z4AAAAASUVORK5CYII=",
     title: "全線通車",
     slogan: "火車開過來了，快鋪鐵軌！",
@@ -242,7 +241,7 @@ const pagesConfig = {
   "ultimate-password": {
     path: "/ultimate-password",
     imageSrc: "/images/covers/warm/ultimate-password-unlocked.png",
-    illustrationSrc: "/images/covers/warm/ultimate-password-unlocked.png",
+    illustrationSrc: "/images/covers/cutout/ultimate-password.webp",
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/Afry5v/++gEBAwAEC//otf304Qkmafz7+gL//voB6LAAAwn/+OkB6bIJAtvk17j9AQcEBgYK9hhdCPjf9/sAydkL7+bOoMLea2sGAeXgz9Tj6jEQ4g8SHvYLN0hGRgECArGtowLZ496+xayTv9v4+BoQDwI3NTAGBAEICAgB/vXq+/z78PPvEQoOAQgH2tnc+fn5LzEvbK1MgAx6lX0AAAAASUVORK5CYII=",
     title: "終極密碼",

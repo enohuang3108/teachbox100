@@ -27,7 +27,7 @@ export interface HomeFile extends SceneFile {
   folk?: FolkFile;
   /** 大富翁站與扭蛋站（toys.ts） */
   toys?: ToysFile;
-  /** 目錄方塊、背景飄的方塊、點擊範圍（flock.ts） */
+  /** 背景飄的方塊、點擊範圍（flock.ts） */
   flock?: FlockFile;
   /** 鐵軌曲線取樣（land 的座標）：每 step 一筆 x、y、z、turn、pitch */
   line?: { step: number; n: number; at: number; end: number };

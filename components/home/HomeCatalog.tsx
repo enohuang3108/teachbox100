@@ -1,116 +1,170 @@
 "use client";
 
-import { homeGroups } from "@/app/home.config";
+import { homeFilters, homeGroups } from "@/app/home.config";
 import { hubs, pages } from "@/app/pages.config";
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
+import { ANY, canPick, matching, pick, type Picks } from "@/lib/home-filter";
 import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
-import * as Tabs from "@radix-ui/react-tabs";
+import { cn } from "@/lib/utils";
+import * as Radio from "@radix-ui/react-radio-group";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
-import { type CSSProperties, useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
-/** 終極密碼沒有去背插圖，直接畫玩法：在 28 和 61 之間猜一個數 */
-const PasswordArt = () => (
-  <span className="home-password" aria-hidden>
-    <b>28</b>
-    <strong>?</strong>
-    <b>61</b>
-  </span>
-);
+/** 「不限」的值；radio 的值只能是字串 */
+const ALL = "all";
 
-// 從單元回到首頁時，停在剛才選的分類。只記這個分頁，讀寫被瀏覽器擋掉就回到第一類
-const GROUP_KEY = "home-group";
-const readGroup = () => {
+// 從單元回到首頁時，標籤停在剛才選的。只記這個分頁，讀寫被瀏覽器擋掉就當沒選
+const PICKS_KEY = "home-picks";
+function readPicks(): Picks {
   try {
-    return sessionStorage.getItem(GROUP_KEY);
+    const saved: Picks = { ...ANY, ...JSON.parse(sessionStorage.getItem(PICKS_KEY) ?? "{}") };
+    return matching(saved).size > 0 ? saved : ANY;
   } catch {
-    return null;
+    return ANY;
   }
-};
+}
 
-/** 教具目錄。三組都在 HTML 裡（forceMount），沒選到的用 CSS 藏起來，爬蟲才讀得到全部單元 */
+/**
+ * 一組標籤：一次選一個，再按一次選到的就取消。
+ * 「不限」用淡色，只有真的選了才是黑的，一眼看得出現在篩了什麼。
+ * 跟別組湊不出東西的（fits 是 false）變淡，但還是能按：按了別組會讓開
+ */
+function Tags({ title, options, value, fits, onChange }: {
+  title: string;
+  options: readonly { value: string; label: string }[];
+  value: string | null;
+  fits: (value: string) => boolean;
+  onChange: (value: string | null) => void;
+}) {
+  return (
+    <div className="flex items-center gap-2">
+      <span aria-hidden className="text-muted-foreground text-sm font-bold whitespace-nowrap">{title}</span>
+      <Radio.Root
+        aria-label={title}
+        value={value ?? ALL}
+        onValueChange={(next) => onChange(next === ALL ? null : next)}
+        className="bg-sand flex rounded-full p-[3px]"
+      >
+        {[{ value: ALL, label: "不限" }, ...options].map((o) => (
+          <Radio.Item
+            key={o.value}
+            value={o.value}
+            onClick={() => o.value === value && onChange(null)}
+            className={cn(
+              "data-[state=unchecked]:hover:bg-ink/8 h-11 cursor-pointer rounded-full px-2 text-base font-extrabold whitespace-nowrap transition-[background-color,color,transform] duration-hover active:scale-[0.97] md:px-2.5",
+              o.value === ALL ? "data-[state=checked]:bg-paper" : "data-[state=checked]:bg-ink data-[state=checked]:text-paper",
+              o.value !== ALL && !fits(o.value) && "text-ink/40",
+            )}
+          >
+            {o.label}
+          </Radio.Item>
+        ))}
+      </Radio.Root>
+    </div>
+  );
+}
+
+/**
+ * 首頁最下面的「找教具」：24 個單元一次全列（都在 HTML 裡，爬蟲讀得到），上面三組標籤可以一起選。
+ * 電腦三欄，每欄 2×4 張圖，圖跟著螢幕高度縮，一屏看完；不符合的變淡、位置不動。
+ * 手機一路往下滑，不符合的收起來，才不用滑過一堆淡掉的圖
+ */
 export function HomeCatalog() {
-  const [group, setGroup] = useState<string>(homeGroups[0].key);
-  // server 不知道選了哪一類，第一次 render 一律是第一類；在畫出來之前換過去，不會閃
-  useLayoutEffect(() => {
-    const saved = readGroup();
-    if (homeGroups.some((g) => g.key === saved)) setGroup(saved!);
-  }, []);
-  const choose = (key: string) => {
-    setGroup(key);
+  const [picks, setPicks] = useState(ANY);
+  // server 不知道選了什麼，第一次 render 一律全部；在畫出來之前換過去，不會閃
+  useLayoutEffect(() => setPicks(readPicks()), []);
+  const choose = (next: Picks) => {
+    setPicks(next);
     try {
-      sessionStorage.setItem(GROUP_KEY, key);
+      sessionStorage.setItem(PICKS_KEY, JSON.stringify(next));
     } catch {
       /* 存不了就算了 */
     }
   };
+  const found = matching(picks);
+  const filtered = Object.values(picks).some(Boolean);
 
   return (
-    <Tabs.Root value={group} onValueChange={choose}>
-      <Tabs.List className="home-tabs" aria-label="依用途分類">
-        {homeGroups.map((group) => (
-          <Tabs.Trigger key={group.key} value={group.key} className="home-tab">
-            {group.title}
-          </Tabs.Trigger>
-        ))}
-      </Tabs.List>
+    <>
+      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2.5">
+        <div className="flex min-h-11 items-center gap-2.5">
+          {/* 右上角的「找教具」跳過來時，焦點落在這裡 */}
+          <h2 id="find-tools" tabIndex={-1} className="whitespace-nowrap outline-none">找教具</h2>
+          <output className="text-base font-bold whitespace-nowrap">{filtered && `${found.size} 個`}</output>
+          {filtered && (
+            <button
+              type="button"
+              onClick={() => choose(ANY)}
+              className="ring-ink/15 hover:bg-sand h-11 cursor-pointer rounded-full px-3 text-base font-extrabold whitespace-nowrap ring-1 transition-[background-color,transform] duration-hover active:scale-[0.97]"
+            >
+              清除
+            </button>
+          )}
+        </div>
+        <div className="flex basis-full flex-wrap gap-x-4 gap-y-1.5 xl:ml-auto xl:basis-auto">
+          {homeFilters.map(({ key, title, options }) => (
+            <Tags
+              key={key}
+              title={title}
+              options={options}
+              value={picks[key]}
+              fits={(value) => canPick(picks, key, value)}
+              onChange={(value) => choose(pick(picks, key, value))}
+            />
+          ))}
+        </div>
+      </div>
 
-      {homeGroups.map((group) => (
-        <Tabs.Content
-          key={group.key}
-          value={group.key}
-          forceMount
-          tabIndex={-1}
-          className="home-panel"
-        >
-          <ul className="home-grid">
-            {group.units.map(([key, tint]) => {
-              const unit = pages[key];
-              const src = getUnitIllustrationSrc(unit);
-              return (
-                <li key={key}>
+      <div className="grid gap-5 md:grid-cols-3">
+        {homeGroups.map((group) => (
+          <section
+            key={group.key}
+            aria-labelledby={`catalog-${group.key}`}
+            className={group.units.some(({ key }) => found.has(key)) ? undefined : "max-md:hidden"}
+          >
+            <h3 id={`catalog-${group.key}`} className="text-muted-foreground mb-1.5 text-base leading-snug font-bold">
+              {group.title}
+            </h3>
+            <ul className="grid grid-cols-3 gap-2.5 md:grid-cols-2 md:gap-y-2">
+              {group.units.map(({ key }) => (
+                <li
+                  key={key}
+                  inert={!found.has(key)}
+                  className="transition-opacity duration-200 ease-out inert:opacity-[0.14] motion-reduce:transition-none max-md:inert:hidden"
+                >
                   <Link
-                    href={unit.path}
-                    className="home-card"
-                    data-home="card"
-                    data-tint={tint}
-                    style={{ "--tint": tint } as CSSProperties}
+                    href={pages[key].path}
+                    className="group block rounded-xl text-center transition-transform duration-press ease-out active:scale-[0.97]"
                   >
-                    <h3>{unit.title}</h3>
-                    <p>{unit.slogan}</p>
-                    <span className="home-art">
-                      {key === "ultimate-password" ? (
-                        <PasswordArt />
-                      ) : (
-                        <Image
-                          src={src}
-                          alt=""
-                          width={560}
-                          height={420}
-                          sizes="(max-width: 1000px) 46vw, 24vw"
-                          // 沒有去背圖的單元放整張封面，加圓角框起來
-                          data-full={src.includes("/warm/") || undefined}
-                        />
-                      )}
+                    <span className="bg-sand block aspect-3/2 w-full overflow-hidden rounded-xl md:max-h-[calc((100svh-418px)/4)] xl:max-h-[calc((100svh-360px)/4)]">
+                      <Image
+                        src={getUnitIllustrationSrc(pages[key])}
+                        alt=""
+                        width={208}
+                        height={156}
+                        className="duration-hover size-full object-contain p-[3px] transition-transform ease-out group-hover:scale-105 motion-reduce:transition-none"
+                      />
                     </span>
+                    <span className="mt-1 block text-sm leading-snug font-extrabold md:text-base lg:text-lg lg:leading-snug">{pages[key].title}</span>
                   </Link>
                 </li>
-              );
-            })}
-          </ul>
-          {group.key === "practice" && (
-            <p className="home-more">
-              六個金錢單元照順序學：
-              <Link href={hubs.coin.path}>{hubs.coin.title}</Link>
-            </p>
-          )}
-        </Tabs.Content>
-      ))}
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
 
-      <p className="home-more">
-        還缺哪一件教具？
-        <FeedbackButton className="home-link" label="寫給我們" />
-      </p>
-    </Tabs.Root>
+      <div className="home-more">
+        <p>
+          六個金錢單元照順序學：
+          <Link href={hubs.coin.path}>{hubs.coin.title}</Link>
+        </p>
+        <p>
+          還缺哪一件教具？
+          <FeedbackButton className="home-link" label="寫給我們" />
+        </p>
+      </div>
+    </>
   );
 }

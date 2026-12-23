@@ -11,7 +11,7 @@
   open-font.ts         hero.woff2 的網址，HomeStage 拿去 preload
   monopoly-atlas.webp  大富翁那座島用到的 25 張圖，拼成一張
 
-改了首頁、首頁彈窗、單元標題或標語的文字，或棋盤上的圖，就重跑一次：
+改了首頁、首頁彈窗、單元標題或四站標語的文字，或棋盤上的圖，就重跑一次：
 
   uv run scripts/home-assets.py
 """
@@ -37,7 +37,7 @@ TEXT_SOURCES = [
     "components/home/stage.ts",
     "components/home/HomeStage.tsx",
     "components/home/HomeCatalog.tsx",
-    "components/home/HomeMenu.tsx",
+    "components/home/FindToolsLink.tsx",
     "components/home/theme.ts",
     "components/home/islands/scene.js",
     "components/home/islands/models.js",
@@ -63,9 +63,9 @@ def chars(text):
 
 
 def unit_names():
-    """單元說明（intro、guide）很長，但首頁只顯示標題與標語"""
-    found = re.findall(r'\b(?:title|slogan):\s*"(.*?)"', (ROOT / "app/pages.config.ts").read_text())
-    assert len(found) > 40, "pages.config.ts 的寫法變了，抓不到標題與標語"
+    """單元說明（intro、guide）很長，首頁的目錄只顯示標題；四站的標語在 OPEN_TEXT"""
+    found = re.findall(r'\btitle:\s*"(.*?)"', (ROOT / "app/pages.config.ts").read_text())
+    assert len(found) > 20, "pages.config.ts 的寫法變了，抓不到標題"
     return "".join(found)
 
 

@@ -9,7 +9,7 @@
 
 ## How to get to it (user POV)
 
-- 首頁目錄切到「自己練習」→「學習讀時鐘」卡 → 設定卡「開始練習」→ 右邊的滑桿
+- 首頁目錄切到「教學」→「學習讀時鐘」卡 → 設定卡「開始練習」→ 右邊的滑桿
 
 ## Driving it with Playwright
 
