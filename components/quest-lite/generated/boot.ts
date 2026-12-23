@@ -1,3 +1,3 @@
 // scripts/launcher/build-worker.mjs 產生，不要手改。來源：components/home-lite/folk.ts、components/quest-lite/camera.ts、components/quest-lite/sprites.ts、components/quest-lite/worker.ts、components/quest/foes.ts、components/quest/poses.ts、components/quest/route.ts、lib/gl/curve.ts、lib/gl/first-frame.ts、lib/gl/math.ts、lib/gl/node.ts、lib/gl/obj.ts、lib/gl/quat.ts、lib/gl/renderer.ts、lib/gl/scene-file.ts、lib/gl/shaders.ts、lib/gl/shapes.ts、lib/gl/stage.ts、lib/gl/tween.ts、lib/gl/viewport.ts、lib/gl/worker-shell.ts、lib/quest/game.ts、lib/questions/deck.ts、lib/questions/types.ts、lib/three-quality.ts、node_modules/.pnpm/three@0.183.2/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js
 /** 滑到連結預熱時用的引擎網址 */
-export const WORKER_URL = "/launcher/quest-worker.6c27e12a67.js";
+export const WORKER_URL = "/launcher/quest-worker.86bfa67a8c.js";

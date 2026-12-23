@@ -1,3 +1,3 @@
 // scripts/launcher/build-worker.mjs 產生，不要手改。來源：components/coin-intro-lite/materials.ts、components/coin-intro-lite/models.ts、components/coin-intro-lite/people.ts、components/coin-intro-lite/worker.ts、components/coin-intro/layout.ts、components/coin-intro/look.ts、components/coin-intro/plate.ts、components/coin/money-size.ts、components/home-lite/folk.ts、lib/coin/introduction.ts、lib/design-tokens.ts、lib/gl/canvas-text.ts、lib/gl/first-frame.ts、lib/gl/math.ts、lib/gl/node.ts、lib/gl/obj.ts、lib/gl/orbit.ts、lib/gl/renderer.ts、lib/gl/scene-file.ts、lib/gl/shaders.ts、lib/gl/shapes.ts、lib/gl/toon-color.ts、lib/gl/viewport.ts、lib/gl/worker-shell.ts、lib/three-quality.ts、node_modules/.pnpm/three@0.183.2/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js
 /** 滑到連結預熱時用的引擎網址 */
-export const WORKER_URL = "/launcher/coin-intro-worker.f6f5395571.js";
+export const WORKER_URL = "/launcher/coin-intro-worker.c11f85dca4.js";

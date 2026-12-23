@@ -6,6 +6,7 @@ import { streamScene as stream, type Built, type SceneFile } from "@/lib/gl/scen
 import { createFolk, type FolkFile } from "./folk";
 import type { ToysFile } from "./toys";
 import type { FlockFile } from "./flock";
+import type { ThemeTable } from "./palette";
 
 export type { Built };
 export interface Pose { f: V3; az: number; el: number; d: number; ox: number; oy: number }
@@ -20,6 +21,8 @@ export interface HomeFile extends SceneFile {
   open?: { wide: Pose; narrow: Pose };
   track?: Track;
   consts?: { RAIL_TOP: number; TRAIN: number; GAP: number; CELL: number; from: number };
+  /** 六套配色的顏色表（palette.ts），在第一個檔 */
+  themes?: ThemeTable;
   /** 人、羊、鴨子（folk.ts） */
   folk?: FolkFile;
   /** 大富翁站與扭蛋站（toys.ts） */

@@ -74,6 +74,7 @@ export function startEngine(o: EngineOptions): EngineState | null {
   const state: EngineState = { worker: engine, canvas: null, drawn: false, failed: false, marks: null, complete: null };
   engine.addEventListener("message", (e) => {
     const type = e.data.type;
+    if (type === "cleared" || type === "fail") showPage();
     if (type === "fail") {
       state.failed = true;
       console.warn(`${o.key}（自己的引擎）沒有啟動`, e.data.error ?? "");
@@ -118,7 +119,23 @@ export function bootEngine(unit: { key: string; start(worker: { url: string }): 
   const source = document.getElementById(`${unit.key}-worker-src`)?.textContent;
   // 給網址、不給字串：會先開清第一格的小 worker（first-frame.ts），引擎程式再接手。
   // 直接用引擎程式開的話，讀場景、做形狀會排在清那一格前面，畫布就趕不上 React 的長任務（領地戰、全線通車晚 0.3 秒）
-  if (source) unit.start({ url: URL.createObjectURL(new Blob([source], { type: "text/javascript" })) });
+  if (!source) return;
+  holdPage();
+  if (!unit.start({ url: URL.createObjectURL(new Blob([source], { type: "text/javascript" })) })) showPage();
+}
+
+/**
+ * 直接開網址時，頁面內容先收著（styles/globals.css 的 data-engine-hold），等小 worker 拿到畫布再排版。
+ * 為什麼：開 worker 與在 worker 裡拿 WebGL2 都要主執行緒空一下（白板條件共約 40 毫秒）；第一次排版搶先的話，兩件事要多等 0.1 秒以上。
+ * 首頁 3D 0.36 → 0.29 秒，文字晚 0.02 秒。最多收 80 毫秒；畫面已經出現過就不收，才不會閃一下
+ */
+function holdPage() {
+  if (performance.getEntriesByType("paint").length) return;
+  document.documentElement.dataset.engineHold = "";
+  setTimeout(showPage, 80);
+}
+function showPage() {
+  delete document.documentElement.dataset.engineHold;
 }
 
 /** 收掉這個單元的引擎（離開頁面時）。畫布還在頁面上（dev 的 StrictMode 拆了馬上重掛）就不收 */

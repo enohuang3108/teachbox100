@@ -81,7 +81,8 @@ const HomeChrome = () => {
 
 export const AppChrome = () => {
   const pathname = usePathname();
-  if (pathname === "/") return <HomeChrome />;
+  // /home-lite：換上自己引擎的首頁，比對完才搬到 /
+  if (pathname === "/" || pathname === "/home-lite") return <HomeChrome />;
   // /three/…：開發時比對用的 three.js 版（app/three）
   if (pathname && (BARE_PATHS.has(pathname) || pathname.startsWith("/three/"))) return null;
 

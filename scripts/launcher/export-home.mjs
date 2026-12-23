@@ -10,16 +10,24 @@ import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createPacker } from "./pack.mjs";
 import { extractField, packField } from "./field.mjs";
+import { fieldThemes, homeThemes } from "./home-themes.mjs";
 
 const port = process.argv[2] ?? "3100";
 // 白板與筆電常見的長寬比；比 13:10 窄的版面（字在上、島在下）之後再收
 const VIEWPORTS = [[1920, 1080], [1440, 900], [1366, 768], [1600, 1200]];
 const browser = await chromium.launch({ args: ["--use-angle=metal", "--enable-gpu"] });
-const page = await browser.newPage({ viewport: { width: VIEWPORTS[0][0], height: VIEWPORTS[0][1] } });
-await page.goto(`http://localhost:${port}/`, { waitUntil: "load", timeout: 180000 });
-// 三站的玩具在畫面出來後才在背景蓋：等蓋完
-await page.waitForFunction(() => window.__home && performance.getEntriesByName("home:furnished").length, null, { timeout: 180000 });
-await page.waitForTimeout(1000);
+/** 六套配色（components/home/theme-key.ts）：形狀都一樣，只差顏色。每一套各蓋一次，形狀取第一套的，顏色逐一對起來 */
+const THEMES = ["winter", "spring", "summer", "autumn", "canyon", "night"];
+async function openHome(theme) {
+  const page = await (await browser.newContext({ viewport: { width: VIEWPORTS[0][0], height: VIEWPORTS[0][1] } })).newPage();
+  await page.addInitScript((key) => localStorage.setItem("home-theme", key), theme);
+  await page.goto(`http://localhost:${port}/`, { waitUntil: "load", timeout: 180000 });
+  // 三站的玩具在畫面出來後才在背景蓋：等蓋完
+  await page.waitForFunction(() => window.__home && performance.getEntriesByName("home:furnished").length, null, { timeout: 180000 });
+  await page.waitForTimeout(1000);
+  return page;
+}
+const page = await openHome(THEMES[0]);
 
 // 每種長寬比：開場那一格看得到哪些物件（重複擺放的記到每一份）
 const seen = {};
@@ -38,7 +46,8 @@ for (const [width, height] of VIEWPORTS) {
       return p.map((v) => v / l);
     });
     const inside = (c, r) => planes.every((p) => p[0] * c.x + p[1] * c.y + p[2] * c.z + p[3] > -r);
-    const hit = {};
+    const hit = {}, order = new Map(); // 記第幾個物件，不記 uuid：每一套配色都用得上
+    scene.traverse((o) => order.set(o, order.size));
     scene.traverseVisible((o) => {
       if (!o.isMesh) return;
       const g = o.geometry;
@@ -47,7 +56,7 @@ for (const [width, height] of VIEWPORTS) {
       for (let i = 0; i < n; i++) {
         if (o.isInstancedMesh) { o.getMatrixAt(i, im); wm.copy(o.matrixWorld).multiply(im); } else wm.copy(o.matrixWorld);
         const c = g.boundingSphere.center.clone().applyMatrix4(wm), r = g.boundingSphere.radius * wm.getMaxScaleOnAxis();
-        if (r > 0 && inside(c, r)) (hit[o.uuid] ??= []).push(i);
+        if (r > 0 && inside(c, r)) (hit[order.get(o)] ??= []).push(i);
       }
     });
     return hit;
@@ -63,12 +72,13 @@ const poseAt = async (width, height) => {
 const narrow = await poseAt(1000, 1000);
 const wide = await poseAt(VIEWPORTS[0][0], VIEWPORTS[0][1]);
 
-const raw = await page.evaluate((seen) => {
+const capture = (page) => page.evaluate((seen) => {
   const h = window.__home, { scene, cam, draw, sun, world: w } = h;
   window.scrollTo(0, 0);
   draw(performance.now(), 0.001);
   scene.updateMatrixWorld(true);
-  const geos = new Map(), mats = new Map(), skipped = {}, warn = [];
+  const geos = new Map(), mats = new Map(), skipped = {}, warn = [], order = new Map();
+  scene.traverse((o) => order.set(o, order.size));
   /** withUv：有貼圖的才帶貼圖座標（其他的不帶，檔案小一點） */
   const geoId = (g, withUv = false) => {
     const key = g.uuid + (withUv ? "|uv" : "");
@@ -176,7 +186,7 @@ const raw = await page.evaluate((seen) => {
       // 開場看得到的那幾份放第一個檔，其餘放第二個
       const im = o.matrixWorld.clone(), tmp = o.matrixWorld.clone(), parts = { first: { matrices: [], colors: [] }, rest: { matrices: [], colors: [] } };
       // 有貼圖、有指定順序的單一物件也走這裡（一份），貼圖座標與順序才留得住
-      const inFirst = new Set(seen[o.uuid] ?? []), count = o.isInstancedMesh ? o.count : 1;
+      const inFirst = new Set(seen[order.get(o)] ?? []), count = o.isInstancedMesh ? o.count : 1;
       for (let i = 0; i < count; i++) {
         const part = parts[inFirst.has(i) ? "first" : "rest"];
         if (o.isInstancedMesh) o.getMatrixAt(i, im); else im.identity();
@@ -184,7 +194,7 @@ const raw = await page.evaluate((seen) => {
         if (o.instanceColor) part.colors.push(...Array.from(o.instanceColor.array.slice(i * 3, i * 3 + 3)));
       }
       for (const [file, part] of Object.entries(parts)) if (part.matrices.length) staticInst.push({ ...base, file, matrices: part.matrices, colors: o.instanceColor ? part.colors : null });
-    } else statics.push({ ...base, file: seen[o.uuid] ? "first" : "rest", matrix: arr(o.matrixWorld) });
+    } else statics.push({ ...base, file: seen[order.get(o)] ? "first" : "rest", matrix: arr(o.matrixWorld) });
   });
 
   // 鋪軌：讓整條都鋪好，記下每一節停好的位置（worker 照車頭位置再收起來）
@@ -251,14 +261,25 @@ const raw = await page.evaluate((seen) => {
     line: { step: STEP, n: N, data: line },
   };
 }, seen);
-const fieldRaw = await page.evaluate(extractField, "home");
+const captureField = (page) => page.evaluate(extractField, "home");
 // 城堡被打中時逃跑的人偶（folk.js 的 runaway）：紅隊、藍隊各一個形狀，頂點色上色
-const runner = await page.evaluate(() => {
+const captureRunner = (page) => page.evaluate(() => {
   const shapes = [];
   for (const side of [-1, 1]) window.__home.runner({ mat: () => null, mesh: (geo) => { shapes.push(geo); return {}; } }, side);
   return shapes.map((g) => ({ pos: Array.from(g.attributes.position.array), nor: Array.from(g.attributes.normal.array), idx: g.index ? Array.from(g.index.array) : null, col: Array.from(g.attributes.color.array) }));
 });
+// 兩套一起蓋：一次開六個場景顯示卡會太忙
+const shots = [];
+for (let i = 0; i < THEMES.length; i += 2)
+  shots.push(...(await Promise.all(THEMES.slice(i, i + 2).map(async (theme, k) => {
+    const own = i + k ? await openHome(theme) : page;
+    const shot = { raw: await capture(own), field: await captureField(own), runner: await captureRunner(own) };
+    await own.context().close();
+    return shot;
+  }))));
 await browser.close();
+const { raw, field: fieldRaw, runner } = shots[0];
+const themes = homeThemes(THEMES, shots.map((s) => s.raw));
 if (raw.warn.length) console.warn("注意：", [...new Set(raw.warn)].join("；"));
 
 // ---------- 開場畫面上的面積：決定第一個檔裡的順序 ----------
@@ -331,7 +352,7 @@ function pack(file) {
   const common = { version: 3, mats: raw.mats, items: out, ...(folk ? { folk } : {}), ...(file === "rest" ? { textures, toys: raw.toys, flock } : {}) };
   // 鐵軌曲線表放在第一個檔的最後：火車要它，但開場的畫面不用等它
   const header = file === "first"
-    ? { ...common, sideRight: raw.sideRight, shadowColor: raw.shadowColor, light: raw.light, lights: raw.lights, camera: raw.camera, open: { wide, narrow }, track: raw.track, consts: raw.consts, line: { step: raw.line.step, n: raw.line.n, at: push(Float32Array.from(raw.line.data)), end: packer.offset } }
+    ? { ...common, themes, sideRight: raw.sideRight, shadowColor: raw.shadowColor, light: raw.light, lights: raw.lights, camera: raw.camera, open: { wide, narrow }, track: raw.track, consts: raw.consts, line: { step: raw.line.step, n: raw.line.n, at: push(Float32Array.from(raw.line.data)), end: packer.offset } }
     : common;
   const result = finish(header);
   const tris = out.reduce((a, d) => a + (d.geo ? (d.geo.i / 3) * (d.count ?? 1) : 0), 0);
@@ -344,6 +365,7 @@ const first = pack("first"), rest = pack("rest");
 // ---------- 城堡與砲台：城堡戰的場景檔格式（components/cannon-lite/scene.ts 讀），外加首頁的人偶 ----------
 const fieldPacker = createPacker();
 const fieldHeader = packField(fieldRaw, fieldPacker);
+fieldHeader.themes = fieldThemes(THEMES, shots.map((s) => s.field), shots.map((s) => s.runner));
 const white = [1, 1, 1];
 fieldHeader.runner = {
   geos: runner.map((g) => fieldPacker.encode(fieldPacker.weld(g.pos, g.nor, g.idx, false, g.col))),

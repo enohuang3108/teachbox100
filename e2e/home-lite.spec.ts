@@ -39,3 +39,48 @@ test("畫面停著時，陰影圖不會每一格都重畫", async ({ page }) => 
   }));
   await expect.poll(ratio, { timeout: 20_000 }).toBeLessThan(0.6);
 });
+
+test("換配色：只換顏色，不重新下載場景；重新整理後記得", async ({ page }) => {
+  const scenes: string[] = [];
+  page.on("request", (request) => /\/launcher\/home-.*\.bin/.test(request.url()) && scenes.push(request.url()));
+  await page.addInitScript(() => { if (!localStorage.getItem("home-theme")) localStorage.setItem("home-theme", "winter"); });
+  const rest = () => page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
+  await page.goto("/home-lite");
+  await rest();
+  await page.waitForLoadState("networkidle");
+  const before = scenes.length;
+  // 開場草地的正中央：冬天是雪白，午夜是深藍
+  const grass = async () => {
+    const shot = (await page.screenshot()).toString("base64");
+    return page.evaluate(async (data) => {
+      const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const c = new OffscreenCanvas(image.width, image.height).getContext("2d")!;
+      c.drawImage(image, 0, 0);
+      const { data: px } = c.getImageData(Math.round(image.width * 0.7), Math.round(image.height * 0.3), Math.round(image.width * 0.25), Math.round(image.height * 0.6));
+      let sum = 0;
+      for (let i = 0; i < px.length; i += 4) sum += px[i];
+      return sum / (px.length / 4);
+    }, shot);
+  };
+  const winter = await grass();
+  await page.locator(".home-theme").click();
+  await page.getByRole("menuitemradio", { name: "午夜" }).click();
+  await expect.poll(grass, { timeout: 10_000 }).toBeLessThan(winter - 50);
+  expect(scenes).toHaveLength(before);
+  await page.reload();
+  await rest();
+  await expect.poll(grass, { timeout: 10_000 }).toBeLessThan(winter - 50);
+});
+
+test("worker 一直沒回應：收著的頁面內容照樣放出來", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.Worker = class extends EventTarget { postMessage() {} terminate() {} } as unknown as typeof Worker;
+    // 記下真的有收過，不然這條測試什麼都沒測到
+    const seen = window as Window & { __held?: boolean };
+    new MutationObserver(() => { if (document.documentElement.dataset.engineHold !== undefined) seen.__held = true; }).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-engine-hold"] });
+  });
+  await page.goto("/home-lite");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => (window as Window & { __held?: boolean }).__held)).toBe(true);
+  await expect(page.locator("html[data-engine-hold]")).toHaveCount(0);
+});
