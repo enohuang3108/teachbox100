@@ -1,0 +1,13 @@
+# 音效的原始碼
+
+每個 `.music.js` 是一個音效，用 [Walzer](https://github.com/DominikScholz/walzer)（commit `45fb9de`）算成音檔。整套都用 G 大調五聲音階，跟答對音（G4 B4 D5）同調。
+
+- 檔名是候選編號，例如 `territory-fall/2A.music.js`。名稱、長度上限、目標音量在 `index.json`；`picked` 是 `false` 的還沒選定，也還沒接進遊戲。
+- 檔案由 Sound Studio（`~/side_project/sound-studio`）放進來，不要直接在這裡改。音檔、遊戲錄影和拍點也在那裡。
+
+## 改一個音效
+
+1. 照 Sound Studio 的 `AGENTS.md`「改一個現有的聲音」做出新候選，在它的網頁試聽、選用。
+2. 在 Sound Studio 跑 `node bin/studio.js source teachbox100 --out ../teachbox100/scripts/sounds`，選好的會留下，其他的會清掉。
+
+Walzer 算出來的是原始音檔；修剪、限長、調音量是 Sound Studio 接著做的，所以要走它才會得到一樣的成品。

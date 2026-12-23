@@ -1,0 +1,185 @@
+{
+  "product": "teachbox100",
+  "sounds": [
+    {
+      "file": "monopoly-money/2A.music.js",
+      "title": "大富翁：金錢進出",
+      "label": "按下一聲，金額彈出時幾枚硬幣落進手裡",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 1.2,
+      "target_lufs": -25
+    },
+    {
+      "file": "monopoly-money/2B.music.js",
+      "title": "大富翁：金錢進出",
+      "label": "按下一聲，金額彈出時櫃檯鈴響",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 1.2,
+      "target_lufs": -25
+    },
+    {
+      "file": "territory-fall/2A.music.js",
+      "title": "領地戰：決勝土地從天上掉下來",
+      "label": "倒放的鑼和銅鈸，越近越快越亮",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 3.7,
+      "target_lufs": -22
+    },
+    {
+      "file": "territory-fall/2B.music.js",
+      "title": "領地戰：決勝土地從天上掉下來",
+      "label": "木頭越敲越急，衝到最後變成滾奏",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 3.7,
+      "target_lufs": -22
+    },
+    {
+      "file": "territory-go/2A.music.js",
+      "title": "領地戰：開始搶答",
+      "label": "木琴和弦一次敲下，接倒數的暖木琴",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 0.9,
+      "target_lufs": -24
+    },
+    {
+      "file": "territory-go/2B.music.js",
+      "title": "領地戰：開始搶答",
+      "label": "豎琴往上一掃，接倒數的木頭叩",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 0.9,
+      "target_lufs": -24
+    },
+    {
+      "file": "territory-impact/2A.music.js",
+      "title": "領地戰：決勝土地砸到棋盤",
+      "label": "砸下後悶悶的餘音，木塊由近到遠啪啦落回",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 3,
+      "target_lufs": -20
+    },
+    {
+      "file": "territory-impact/2B.music.js",
+      "title": "領地戰：決勝土地砸到棋盤",
+      "label": "砸下後吸一口氣，土地一整下蓋回去",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 3,
+      "target_lufs": -20
+    },
+    {
+      "file": "territory-ready/2A.music.js",
+      "title": "領地戰：準備好了",
+      "label": "木琴一下，空空的兩個音",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 0.5,
+      "target_lufs": -25
+    },
+    {
+      "file": "territory-ready/2B.music.js",
+      "title": "領地戰：準備好了",
+      "label": "拇指琴兩個音，往上一小步",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 0.5,
+      "target_lufs": -25
+    },
+    {
+      "file": "territory-tick/2A.music.js",
+      "title": "領地戰：倒數每一拍",
+      "label": "木琴，暖暖的一聲",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 0.4,
+      "target_lufs": -27
+    },
+    {
+      "file": "territory-tick/2B.music.js",
+      "title": "領地戰：倒數每一拍",
+      "label": "木頭短短叩一下",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 0.4,
+      "target_lufs": -27
+    },
+    {
+      "file": "territory-tie/2A.music.js",
+      "title": "領地戰：平手",
+      "label": "木琴和豎琴一起敲開，拇指琴像紙屑飄下來",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 2,
+      "target_lufs": -23
+    },
+    {
+      "file": "territory-tie/2B.music.js",
+      "title": "領地戰：平手",
+      "label": "兩把琴一起彈答對的三個音：兩隊都答對了",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 2,
+      "target_lufs": -23
+    },
+    {
+      "file": "territory-tile/2A.music.js",
+      "title": "領地戰：一塊土地翻面落下",
+      "label": "木塊放回格子",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 0.35,
+      "target_lufs": -29
+    },
+    {
+      "file": "territory-tile/2B.music.js",
+      "title": "領地戰：一塊土地翻面落下",
+      "label": "軟軟落下，底下有一點悶的碰撞",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 0.35,
+      "target_lufs": -29
+    },
+    {
+      "file": "territory-victory/2A.music.js",
+      "title": "領地戰：勝利旗子落地",
+      "label": "豎琴往上刮，布條拉開時鐘聲和鋼琴一起響",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 3,
+      "target_lufs": -22
+    },
+    {
+      "file": "territory-victory/2B.music.js",
+      "title": "領地戰：勝利旗子落地",
+      "label": "鼓隊：先一擊，滾奏衝上去，再一起收",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 3,
+      "target_lufs": -22
+    },
+    {
+      "file": "territory-wrong/2A.music.js",
+      "title": "領地戰：答錯",
+      "label": "木琴悶悶敲兩下，同一個音",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 0.8,
+      "target_lufs": -26
+    },
+    {
+      "file": "territory-wrong/2B.music.js",
+      "title": "領地戰：答錯",
+      "label": "豎琴輕輕退一小步",
+      "engine": "walzer",
+      "picked": false,
+      "max_seconds": 0.8,
+      "target_lufs": -26
+    }
+  ]
+}
