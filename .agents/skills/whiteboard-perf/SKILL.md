@@ -1,6 +1,6 @@
 ---
 name: whiteboard-perf
-description: TeachBox100 頁面在學校電子白板上的效能 —— 載入目標、量法、three.js 單元頁已做的優化，以及把單元搬到自己的 WebGL 引擎（lib/gl、components/*-lite）的步驟與坑。動載入速度、記憶體、字型、3D 載入或 worker，或把一個單元搬到自己的引擎之前讀。
+description: TeachBox100 頁面在學校電子白板上的效能 —— 載入目標、量法、three.js 單元頁已做的優化，把單元搬到自己的 WebGL 引擎（lib/gl、components/*-lite）的步驟與坑，以及從零做一個 3D 單元的步驟與範本。動載入速度、記憶體、字型、3D 載入或 worker，把一個單元搬到自己的引擎、或新做一個有 3D 的單元之前讀。
 ---
 
 # 白板效能
@@ -53,6 +53,10 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 場景檔由 three.js 版**匯出**，不是重畫一份：`scripts/launcher/export-*.mjs` 在瀏覽器裡跑 three.js 版、把場景攤平。平面著色的形狀不存法線、頂點共用，meshopt＋gzip（`pack.mjs`），靜態物件按材質與區段合批。
 - 遊戲邏輯照搬 three.js 版的同一份程式（城堡戰 `game.ts` 首頁也在用），不要另寫一份規則。
 
+### 從零做一個新單元
+
+沒有 three.js 版要搬時，不用先寫 three.js 再轉：照 [new-unit/GUIDE.md](new-unit/GUIDE.md)，範本在 `new-unit/template/`。
+
 ### 把一個單元搬過去
 
 通用的部分都寫好了，單元只寫自己的動畫：
@@ -90,6 +94,9 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - layout 用到的 client 元件，若套件的同一個模組別頁也用，打包可能把它記在別頁那包底下，每一頁都先下載那一頁的程式。包一層只給 layout 用的檔案（`components/atoms/PageTransitions.tsx`）；檢查法：HTML 裡的 `app/…/page-*.js` 應該只有自己那一頁（`e2e/lite-units.spec.ts`）。
 - OffscreenCanvas 的第一格要主執行緒掛上才看得到，之後的每一格不用。React 主程式一開跑就是 0.3 秒的長任務，第一格要趕在它前面：先設真正的大小、clear、讓那一格送出去，**下一段**才編 shader。大小由 `canvasPixels` 一個公式算；之後再設 `width`／`height`（就算一樣大）會清空、要重掛。
 - 串流不要從主執行緒轉交 worker：每一段資料都經過主執行緒，被長任務卡住 0.4 秒。兩邊各 fetch 同一個帶 hash 的網址，靠快取。
+- 首頁的連結（logo）每一頁都有，滑過就會預熱：首頁的 worker 畫好一格就停，收到版面（真的進到首頁）才繼續。會一直動的單元要被常駐的連結指到時，也要這樣停。
+- 太慢就放棄 3D 的判斷（`lib/gl/slow-watch.ts`，首頁在用）在沒有顯示卡的 e2e 一定會觸發：要看 3D 的測試先呼叫 `keepScene`（`e2e/without-webgl.ts`）。
+- 場景檔一到齊才畫的單元，先看檔案裡誰在前面：城堡戰前半是地形、後半是城堡，只改讀法（`components/cannon-lite/scene.ts` 的 `streamCannon`）就先看得到島，不用重新匯出。
 - 站內換頁時預熱就先做一個沒放進頁面的畫布交給 worker，畫好再放進來。
 - 站內換頁開 worker 會被主執行緒拖約 0.3 秒：滑上連結（pointerover／focusin／touchstart）就預熱（`lib/gl/lite-units.ts` 的 `warmAll`）。
 - 伺服器不壓 `application/octet-stream`：場景檔自己 gzip，worker 用 `DecompressionStream` 解。
