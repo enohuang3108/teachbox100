@@ -62,6 +62,13 @@ html[data-home-still] .home .home-pin::before {
 html[data-home-still] .home .home-stop:nth-of-type(even) .home-pin::before {
   background-position: right center;
 }
+/* 直式：圖在上、字在下，跟 .home-still 同一個位置 */
+@media (max-aspect-ratio: 4/5) {
+  html[data-home-still] .home .home-stop .home-pin::before {
+    background-position: center 30%;
+    background-size: 90% auto;
+  }
+}
 @media (max-aspect-ratio: 13/10) {
   html[data-home-still] .home .home-open::after {
     background-image: url("/images/home/corner-tall.webp");

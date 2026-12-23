@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { withoutScene } from "./without-webgl";
+import { keepScene, withoutScene } from "./without-webgl";
 
 /** 蒐集某一頁卡牆上的單元連結，去重後排序 */
 async function unitHrefs(page: Page, selector: string) {
@@ -173,6 +173,7 @@ test("跑不動 3D 時看靜態圖：開場有標題、各站的島都進得去�
 
 test("3D 準備好後換上畫布；捲到一站出現特效按鈕；捲到目錄卡片排好；離開首頁會收掉", async ({ page }) => {
   test.slow();
+  await keepScene(page);
   // 沒選過就依月份：七月是夏天
   await page.addInitScript(() => (Date.prototype.getMonth = () => 6));
   const errors: string[] = [];
@@ -227,7 +228,8 @@ test("從首頁各站、選單進有 3D 的單元，從 logo 回來：直接換�
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("3D 跑到一半停掉：標題、四站的文字與按鈕都還在，換成靜態圖；統計與離線檔案照樣開始", async ({ page }) => {
+test("3D 跑到一半停掉：標題、四站的文字與按鈕都還在，換成靜態圖；再回來不重開", async ({ page }) => {
+  await keepScene(page);
   await page.goto("/");
   await expect(page.locator('.home[data-scene="ready"]')).toBeVisible({ timeout: 30_000 });
   await page.evaluate(() => window.scrollTo(0, innerHeight * 1.5));
@@ -239,4 +241,11 @@ test("3D 跑到一半停掉：標題、四站的文字與按鈕都還在，換�
   await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("opacity", "1");
   await expect(page.locator(".home-hero")).toBeVisible();
   await expect(page.locator(".home-stop").getByRole("link", { name: "玩城堡戰" })).toBeVisible();
+  // 進別頁再回來：不再開引擎
+  await page.getByRole("button", { name: "找教具" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: /計時/ }).click();
+  await expect(page).toHaveURL(/\/timer$/);
+  await page.getByRole("link", { name: "回首頁" }).first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { __engines: Record<string, unknown> }).__engines.home)).toBeUndefined();
 });
