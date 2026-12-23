@@ -1,0 +1,164 @@
+/* 贊助頁與感謝頁：跟首頁開場同一個構圖，一邊是字、另一邊是出血的島。
+   舞台是 16:10；火車與咖啡的位置是百分比（generated/layout.ts），跟著舞台一起縮放 */
+.sponsor {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  color: var(--ink);
+}
+/* 島往下接到廣場，所以出血的裁切放在最外層 */
+.sponsor-page {
+  overflow: clip;
+}
+.sponsor-copy {
+  --side: max(56px, (100vw - 1320px) / 2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  /* 島從 37% 的地方開始，字要停在它前面 */
+  width: calc(var(--side) + min(24rem, 37vw - var(--side) - 20px));
+  padding: 88px 0 40px var(--side);
+}
+.sponsor[data-page="thanks"] .sponsor-copy {
+  margin-left: auto;
+  padding: 88px var(--side) 40px 0;
+}
+.sponsor-copy h1 {
+  font-size: clamp(40px, min(4.6vw, 8.6svh), 72px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+  white-space: nowrap;
+}
+/* 感謝頁的標題第二行有 7 個字：小一號，島右邊那一欄才放得下 */
+.sponsor[data-page="thanks"] h1 {
+  font-size: clamp(38px, min(3.9vw, 8.6svh), 58px);
+}
+.sponsor-lead {
+  margin-top: 20px;
+  color: var(--ink-soft);
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.75;
+}
+/* 一小句一塊，放不下就整句換行，不會只掉一兩個字 */
+.sponsor-lead span {
+  display: inline-block;
+}
+
+.sponsor-view {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.sponsor-view[data-ready] {
+  opacity: 1;
+}
+.sponsor-stage {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  /* 太扁的螢幕照高度縮，島才不會從上面被切掉 */
+  width: min(100%, 178svh);
+  aspect-ratio: 16 / 10;
+}
+.sponsor-view[data-page="thanks"] .sponsor-stage {
+  right: auto;
+  left: 0;
+}
+
+/* 火車往右上方開，--rise 是走一個車長要往上多少（用自己的高度算） */
+.sponsor-train {
+  position: absolute;
+}
+.sponsor-view[data-page="sponsor"] .sponsor-train[data-away] {
+  transform: translate(160%, calc(var(--rise) * -160%));
+  transition: transform 0.9s var(--ease-in-out);
+}
+.sponsor-view[data-page="thanks"] .sponsor-train[data-away] {
+  visibility: hidden;
+}
+.sponsor-view[data-page="thanks"][data-ready] .sponsor-train:not([data-away]) {
+  animation: sponsor-arrive 1.4s var(--ease-out) backwards;
+}
+@keyframes sponsor-arrive {
+  from {
+    transform: translate(-120%, calc(var(--rise) * 120%));
+  }
+}
+
+/* 咖啡從上面放到車上，一杯接一杯；拿走比放上去快 */
+.sponsor-cup {
+  position: absolute;
+  opacity: 0;
+  transform: translateY(-46%);
+  transition:
+    transform 0.16s var(--ease-out),
+    opacity 0.16s var(--ease-out);
+}
+.sponsor-cup[data-on] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.36s, 0.12s;
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+.sponsor-stage {
+  container-type: inline-size;
+}
+
+/* 直的螢幕：字在上、島在下面接到底 */
+@media (max-aspect-ratio: 1/1), (max-width: 767px) {
+  .sponsor {
+    flex-direction: column;
+  }
+  .sponsor-copy,
+  .sponsor[data-page="thanks"] .sponsor-copy {
+    width: 100%;
+    max-width: 34rem;
+    margin: 0;
+    padding: 96px 32px 8px;
+  }
+  .sponsor-lead {
+    font-size: 18px;
+  }
+  .sponsor-view {
+    position: relative;
+    inset: auto;
+    flex: 1 0 74vw;
+  }
+  .sponsor-stage {
+    /* 島頂貼著字；底圖比舞台高半截，瀏覽器再長也接得到底 */
+    top: max(-20vw, calc(100% - 151.8vw));
+    bottom: auto;
+    width: 162vw;
+  }
+}
+
+/* 手機的頂列佔位置，不是浮著的 */
+@media (max-width: 767px) {
+  .sponsor {
+    min-height: calc(100svh - 57px);
+  }
+  .sponsor-copy,
+  .sponsor[data-page="thanks"] .sponsor-copy {
+    padding: 28px 20px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-cup {
+    transform: none;
+  }
+  .sponsor-view[data-page="sponsor"] .sponsor-train[data-away] {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.2s;
+  }
+  .sponsor-view[data-page="thanks"][data-ready] .sponsor-train:not([data-away]) {
+    animation: none;
+  }
+}

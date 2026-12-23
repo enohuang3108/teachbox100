@@ -58,6 +58,7 @@ specs_for() {
     app/noise/*|components/noise/*|components/noise-lite/*|lib/noise/*) echo noise-stream instant-tools lite-units practice-engine ;;
     app/timer/*|components/timer/*|lib/timer/*) echo instant-tools slow-load shared-setup ;;
     app/scoreboard/*|components/scoreboard/*|components/scoreboard-lite/*|lib/scoreboard/*) echo scoreboard-buzz scoreboard-retry-wait scoreboard-relay-failure instant-tools lite-units practice-engine ;;
+    app/sponsor/*|app/api/sponsor/*|components/sponsor/*|lib/sponsor*|lib/payuni*) echo sponsor ;;
     app/page.tsx|app/home.config.ts|components/home/*) echo home home-lite ;;
     components/templates/HubTemplate.tsx) echo coin-hub draw-lite home ;;
     components/templates/UnitFont.tsx|components/templates/generated/*|public/fonts/unit/*|scripts/unit-fonts.py|scripts/fonts/*|lib/canvas-font.ts) echo unit-fonts ;;
