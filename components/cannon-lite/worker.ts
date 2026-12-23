@@ -1,17 +1,17 @@
 // 城堡戰自己的引擎：整個跑在 worker 的 OffscreenCanvas 上（lib/gl/worker-shell.ts 的共用骨架），主執行緒忙著跑 React 也不會卡。
 // 打包：node scripts/launcher/build-worker.mjs（輸出 public/launcher/cannon-worker.*.js）
-import type { Renderer } from "@/lib/gl/renderer";
+import type { Draw, Renderer } from "@/lib/gl/renderer";
 import { runWorker, type BaseInit } from "@/lib/gl/worker-shell";
 import { createViewport } from "@/lib/gl/viewport";
 import { createRig, type Insets } from "./rig";
 import { createGame } from "./game";
-import { buildScene } from "./scene";
+import { streamCannon } from "./scene";
 
 type View = { width: number; height: number; dpr: number; insets: Insets };
 
 let renderer: Renderer | null = null;
 let rig: ReturnType<typeof createRig> | null = null;
-let statics: ReturnType<typeof buildScene>["draws"] = [];
+const statics: Draw[] = [];
 let game: ReturnType<typeof createGame> | null = null;
 let durability = 10;
 let pending: "orbit" | "tour" | null = "tour";
@@ -38,25 +38,38 @@ function easeInset(dt: number) {
   rig.fit(view.width, view.height, inset);
 }
 
-// 兩件事各自先做、都好了才開始畫：場景檔（啟動程式一開就下載）、畫布（頁面上出現才交過來）
-let buffer: ArrayBuffer | null = null, reducedMotion = false, view: View | null = null;
+// 三段，各自等得到就先做：檔頭＋畫布好了 → 架鏡頭、開始畫已經收到的地形；整個檔到齊 → 蓋城堡、開始運鏡
+type Scene = Parameters<Parameters<typeof streamCannon>[2]["onHeader"]>[0];
+let scene: Scene | null = null, loaded = false, reducedMotion = false, view: View | null = null, moved = false;
 
-async function init(m: BaseInit) {
+async function init(m: BaseInit & { size: number }) {
   viewport.start(m);
   reducedMotion = m.reducedMotion;
-  // 場景檔是自己 gzip 過的（伺服器不壓二進位），一邊下載一邊解
-  buffer = await new Response((await shell.body(m)).pipeThrough(new DecompressionStream("gzip") as unknown as ReadableWritablePair<Uint8Array, Uint8Array>)).arrayBuffer();
+  await streamCannon(await shell.body(m), m.size, {
+    onHeader(s) { scene = s; shell.mark("header"); stage(); },
+    onDraw(draw) { statics.push(draw); moved = true; },
+  });
+  loaded = true;
   shell.mark("arrived");
   build();
 }
 
+function stage() {
+  if (!scene || !renderer || !view || rig) return;
+  const t0 = performance.now(), { file } = scene;
+  renderer.setBody(scene.buffer, scene.bodyAt);
+  renderer.setLight(file.light);
+  renderer.setLook({ sideRight: file.sideRight, shadowColor: file.shadowColor });
+  viewport.shadow(file.light.size);
+  rig = createRig(file.teams.map((t) => Float32Array.from(t.castleParent)), reducedMotion);
+  size(view);
+  shell.spin(t0);
+  build();
+}
+
 function build() {
-  if (!buffer || !renderer || !view || rig) return;
+  if (!scene || !loaded || !renderer || !rig || game) return;
   const t0 = performance.now();
-  const scene = buildScene(buffer, renderer);
-  viewport.shadow(scene.file.light.size);
-  statics = scene.draws;
-  rig = createRig(scene.file.teams.map((t) => Float32Array.from(t.castleParent)), reducedMotion);
   game = createGame(scene.file, scene.f32, rig, {
     reducedMotion,
     events: {
@@ -68,8 +81,8 @@ function build() {
   game.setHp(durability);
   // 場景還沒好之前收到的開砲、重開，照順序補做
   for (const m of queued.splice(0)) handle(m);
-  size(view);
   rig.showcase(pending);
+  moved = true;
   renderer.checkShaders();
   shell.spin(t0);
   shell.mark("built");
@@ -77,17 +90,19 @@ function build() {
 
 let last = 0;
 function frame(now: number, r: Renderer) {
-  if (!rig || !game) return false;
+  if (!rig || !statics.length) return false;
   viewport.watch(now);
   const dt = last ? Math.min(0.05, Math.max(0, (now - last) / 1000)) : 0;
   last = now;
   easeInset(dt);
-  game.step(now / 1000, dt);
+  game?.step(now / 1000, dt);
   const { world, proj } = rig.update(dt);
   r.setCamera(world, proj);
-  // 砲彈、碎塊、小人在動：陰影跟著重畫；場景不動時陰影圖整段跳過
-  if (game.busy()) r.invalidateShadow();
-  r.render(game.draws(statics.slice()));
+  // 砲彈、碎塊、小人在動，或又收到一份：陰影跟著重畫；場景不動時陰影圖整段跳過
+  if (moved || game?.busy()) r.invalidateShadow();
+  moved = false;
+  r.render(game ? game.draws(statics.slice()) : statics);
+  if (game) shell.complete({ drawCalls: r.drawCalls.last });
 }
 
 type Message =
@@ -100,13 +115,13 @@ const queued: Message[] = [];
 function handle(data: Message) {
   if (!game && (data.type === "fire" || data.type === "reset")) { queued.push(data); return; }
   if (data.type === "resize") size(data);
-  else if (data.type === "showcase") { pending = data.mode; rig?.showcase(data.mode); }
+  else if (data.type === "showcase") { pending = data.mode; if (game) rig?.showcase(data.mode); }
   else if (data.type === "fire") game?.fire(data.side, data.damage, data.strong, data.power, () => shell.ctx.postMessage({ type: "land", id: data.id }));
   else if (data.type === "reset") { durability = data.durability; game?.reset(data.durability); }
   else if (data.type === "durability") { durability = data.durability; game?.setHp(data.durability); }
 }
 
-const shell = runWorker<BaseInit>({
+const shell = runWorker<BaseInit & { size: number }>({
   init,
   size(c, m) {
     view = m as unknown as View;
@@ -116,7 +131,7 @@ const shell = runWorker<BaseInit>({
   canvas(r, c) {
     renderer = r;
     viewport.attach(c, r);
-    build();
+    stage();
   },
   frame,
   message: (data) => handle(data as unknown as Message),

@@ -42,6 +42,23 @@ const tab = (page: Page, name: string) => page.getByRole("button", { name, exact
 const pick = (page: Page, team: "紅隊" | "藍隊", choice: string) =>
   page.getByRole("button", { name: `${team}選 ${choice}`, exact: true }).click();
 
+test("場景檔只到一半：地形先畫出來，城堡到了才補上", async ({ page }) => {
+  // 白板的網路慢：檔案後半（城堡）卡住時，前半的地形也要看得到
+  await page.addInitScript(() => {
+    const half = `if(!self.__half){self.__half=1;const real=self.fetch;self.fetch=async(...a)=>{const res=await real(...a);if(!String(a[0]).includes("cannon.bin"))return res;
+      const all=new Uint8Array(await res.arrayBuffer()),cut=Math.round(all.length*0.6);
+      return new Response(new ReadableStream({start(c){c.enqueue(all.slice(0,cut));const go=new BroadcastChannel("rest");go.onmessage=()=>{c.enqueue(all.slice(cut));c.close()}}}))}}\n`;
+    const NativeBlob = window.Blob;
+    window.Blob = class extends NativeBlob { constructor(parts?: BlobPart[], options?: BlobPropertyBag) { super(options?.type?.includes("javascript") ? [half, ...(parts ?? [])] : parts, options); } };
+  });
+  type Engines = Window & { __engines?: Record<string, { drawn: boolean; complete: number | null }> };
+  const engine = () => page.evaluate(() => { const e = (window as Engines).__engines?.cannon; return { drawn: !!e?.drawn, complete: !!e?.complete }; });
+  await openScene(page, "/quiz/cannon");
+  await expect.poll(engine, { timeout: 20_000 }).toEqual({ drawn: true, complete: false });
+  await page.evaluate(() => new BroadcastChannel("rest").postMessage(1));
+  await expect.poll(engine, { timeout: 20_000 }).toEqual({ drawn: true, complete: true });
+});
+
 test("選耐久、兩隊準備、作答扣愛心、結束看結果、再玩一次", async ({ page }) => {
   await seed(page, 12);
   await tab(page, "遊戲設定");

@@ -64,22 +64,52 @@ export function parseScene(buffer: ArrayBuffer) {
   return { file, bodyAt, f32 };
 }
 
-/** 不會動的：地形、樹石、小屋。城堡、大砲由 game.ts 照檔案的父子關係蓋 */
-export function buildScene(buffer: ArrayBuffer, renderer: Renderer) {
-  const parsed = parseScene(buffer);
-  const { file, bodyAt, f32 } = parsed;
-  renderer.setBody(buffer, bodyAt);
-  renderer.setLight(file.light);
-  renderer.setLook({ sideRight: file.sideRight, shadowColor: file.shadowColor });
-  const mat = (m: number) => file.mats[m];
-  const draws: Draw[] = [];
-  for (const b of file.staticBatches) draws.push({ geo: b.geo, mat: mat(b.m), model: identity(), cast: b.cast, receive: b.receive });
-  for (const s of file.staticInstanced)
-    draws.push({
-      geo: file.shapes[s.g], mat: mat(s.m), model: identity(), cast: s.cast, receive: s.receive,
-      instances: { count: s.count, matrices: f32(s.inst, s.count * 16).slice(), colors: s.colors !== null ? f32(s.colors, s.count * 3).slice() : null },
-    });
-  for (const s of file.staticNodes) draws.push({ geo: file.shapes[s.g], mat: mat(s.m), model: f32(s.matrix, 16).slice(), cast: s.cast, receive: s.receive });
-  return { draws, file, f32 };
+/** 形狀在本體裡的結尾：收到這裡就能上傳 */
+const endOf = (g: Geo) => Math.max(g.pos + g.v * 6, g.flat ? 0 : g.nor + g.v * 2, g.idx + g.i * (g.wide ? 4 : 2), g.colored ? g.col! + g.v * 4 : 0);
+
+/**
+ * 邊下載邊解：不會動的（地形、樹石、小屋）收到一份就能畫一份，檔案前半是地形，先看得到島。
+ * 城堡、大砲由 game.ts 照檔案的父子關係蓋，要等整個檔到齊（這個函式結束）。
+ * size 是解開後的大小：先開好整塊空間，形狀的位移從頭到尾都對同一塊
+ */
+export async function streamCannon(
+  body: ReadableStream<Uint8Array>,
+  size: number,
+  { onHeader, onDraw }: { onHeader: (scene: ReturnType<typeof parseScene> & { buffer: ArrayBuffer }) => void; onDraw: (draw: Draw) => void },
+) {
+  const buffer = new ArrayBuffer(size), bytes = new Uint8Array(buffer);
+  const reader = body.pipeThrough(new DecompressionStream("gzip") as unknown as ReadableWritablePair<Uint8Array, Uint8Array>).getReader();
+  let filled = 0, scene: ReturnType<typeof parseScene> | null = null, waiting: { end: number; make: () => Draw }[] = [];
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (filled + value.length > size) throw new Error("場景檔比預期大：重新匯出後大小沒更新");
+    bytes.set(value, filled);
+    filled += value.length;
+    if (!scene && filled >= 8 && filled >= 8 + new DataView(buffer).getUint32(4, true)) {
+      scene = parseScene(buffer);
+      waiting = staticsOf(scene);
+      onHeader({ ...scene, buffer });
+    }
+    if (!scene) continue;
+    const got = filled - scene.bodyAt;
+    waiting = waiting.filter((w) => { if (w.end > got) return true; onDraw(w.make()); return false; });
+  }
+  if (!scene || filled !== size) throw new Error("場景檔不完整");
 }
 
+/** 不會動的東西，各自要收到哪裡才能畫 */
+function staticsOf({ file, f32 }: ReturnType<typeof parseScene>): { end: number; make: () => Draw }[] {
+  const mat = (m: number) => file.mats[m];
+  return [
+    ...file.staticBatches.map((b) => ({ end: endOf(b.geo), make: (): Draw => ({ geo: b.geo, mat: mat(b.m), model: identity(), cast: b.cast, receive: b.receive }) })),
+    ...file.staticInstanced.map((s) => ({
+      end: Math.max(endOf(file.shapes[s.g]), s.inst + s.count * 64, s.colors !== null ? s.colors + s.count * 12 : 0),
+      make: (): Draw => ({
+        geo: file.shapes[s.g], mat: mat(s.m), model: identity(), cast: s.cast, receive: s.receive,
+        instances: { count: s.count, matrices: f32(s.inst, s.count * 16).slice(), colors: s.colors !== null ? f32(s.colors, s.count * 3).slice() : null },
+      }),
+    })),
+    ...file.staticNodes.map((s) => ({ end: Math.max(endOf(file.shapes[s.g]), s.matrix + 64), make: (): Draw => ({ geo: file.shapes[s.g], mat: mat(s.m), model: f32(s.matrix, 16).slice(), cast: s.cast, receive: s.receive }) })),
+  ];
+}

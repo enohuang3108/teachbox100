@@ -34,5 +34,5 @@ mkdirSync("public/launcher", { recursive: true });
 writeFileSync("public/launcher/cannon.bin", packed);
 const hash = createHash("md5").update(packed).digest("hex").slice(0, 8);
 mkdirSync("components/cannon-lite/generated", { recursive: true });
-writeFileSync("components/cannon-lite/generated/scene.ts", `// scripts/launcher/export-cannon.mjs 產生，不要手改\nexport const CANNON_SCENE = "/launcher/cannon.bin?v=${hash}";\n`);
+writeFileSync("components/cannon-lite/generated/scene.ts", `// scripts/launcher/export-cannon.mjs 產生，不要手改\nexport const CANNON_SCENE = "/launcher/cannon.bin?v=${hash}";\n/** 解開後的大小：worker 先開好這麼大的空間，邊收邊填 */\nexport const CANNON_SIZE = ${rawSize};\n`);
 console.log(`cannon.bin 傳輸 ${Math.round(packed.length / 1024)} KB（解開 ${Math.round(rawSize / 1024)} KB；brotli 可到 ${Math.round(brSize / 1024)} KB）；合併 ${staticBatches.length} 批、重複擺放 ${staticInstanced.length} 組、門窗 ${staticNodes.length} 個、形狀 ${Object.keys(shapes).length} 種、JSON ${Math.round(jsonSize / 1024)} KB`);
