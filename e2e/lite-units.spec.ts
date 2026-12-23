@@ -5,12 +5,13 @@ import liteUnits from "../lib/gl/lite-units.json" with { type: "json" };
 for (const [name, unit] of Object.entries(liteUnits)) {
   if (!unit.three.startsWith("/three/")) continue;
   for (const path of [unit.path, ...("also" in unit ? unit.also : [])]) test(`${path} 用自己的引擎，不下載 three.js`, async ({ page, request }) => {
-    // 第一次上畫面要等啟動程式讀到（lib/gl/InlineBoot.tsx）：少了這行，直接開網址時 3D 有一半的機會晚 0.1 秒
+    // 收頁面的那一小段要排在引擎程式前面（lib/gl/InlineBoot.tsx）：少了它，直接開網址時 3D 有一半的機會晚 0.1 秒
     const html = await (await request.get(path)).text();
-    const wait = html.indexOf(`<link rel="expect" href="#${name}-boot" blocking="render"`);
-    expect(wait).toBeGreaterThan(0);
-    expect(wait).toBeLessThan(html.indexOf("</head>"));
-    expect(html).toContain(`<script id="${name}-boot"`);
+    const hold = html.indexOf(`<script id="${name}-hold"`);
+    expect(hold).toBeGreaterThan(0);
+    expect(hold).toBeLessThan(html.indexOf(`id="${name}-worker-src"`));
+    // 打包時共用的元件被記在首頁那包底下，每一頁都會先下載首頁的程式（components/atoms/PageTransitions.tsx）
+    if (path !== "/") expect(html).not.toMatch(/<script src="[^"]*\/app\/page-/);
 
     const scripts: Promise<string>[] = [];
     page.on("response", (r) => { if (r.request().resourceType() === "script" && r.ok()) scripts.push(r.text().catch(() => "")); });

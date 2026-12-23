@@ -85,7 +85,9 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 
 - 重新匯出後 `.bin` 有變不一定是形狀變：會動的東西存的是匯出當下的姿勢。解開比 JSON，只有 `p`、`r` 不同就留原本那份。
 - 開 worker（連第一行都還沒跑）與在 worker 裡 `getContext("webgl2")` 都要主執行緒空一下。第一次排版（白板條件約 0.11 秒）搶先的話兩件事都要等它，3D 晚約 0.08 秒。直接開網址時 `shell.ts` 的 `holdPage` 先收著頁面內容、等畫布好了再排版（最多 80 毫秒）。提早開 worker（放 `<head>`、放引擎程式前面）沒用，`getContext` 一樣卡在排版後面；字型寫進 CSS 會更慢。
-- 收頁面要啟動程式跑得到才算數：HTML 還在下載時，瀏覽器大約一半的機會先排版、畫一次空頁面，啟動程式從 0.09 秒延到 0.18 秒，3D 晚 0.1 秒。`InlineBoot` 的 `<link rel="expect" blocking="render">` 請瀏覽器讀到啟動程式才畫第一次。量到的數字分成差 0.1 秒的兩群時，先看 `<單元>:boot` 這個 mark 是不是也分兩群。
+- 收頁面要啟動程式跑得到才算數：引擎程式還在下載時，瀏覽器大約一半的機會先排版、畫一次，啟動程式從 0.09 秒延到 0.18 秒，3D 晚 0.1 秒。`InlineBoot` 在引擎程式前面先收最多 50 毫秒。量到的數字分成差 0.1 秒的兩群時，先看 `<單元>:boot` 這個 mark 是不是也分兩群。
+- 改第一次上畫面的時機，要連 4 Mbps 的 first-contentful-paint 一起量：沒有上限的擋法（`<link rel="expect" blocking="render">`）在 20 Mbps 看不出問題，4 Mbps 時文字晚 0.5 秒以上。
+- layout 用到的 client 元件，若套件的同一個模組別頁也用，打包可能把它記在別頁那包底下，每一頁都先下載那一頁的程式。包一層只給 layout 用的檔案（`components/atoms/PageTransitions.tsx`）；檢查法：HTML 裡的 `app/…/page-*.js` 應該只有自己那一頁（`e2e/lite-units.spec.ts`）。
 - OffscreenCanvas 的第一格要主執行緒掛上才看得到，之後的每一格不用。React 主程式一開跑就是 0.3 秒的長任務，第一格要趕在它前面：先設真正的大小、clear、讓那一格送出去，**下一段**才編 shader。大小由 `canvasPixels` 一個公式算；之後再設 `width`／`height`（就算一樣大）會清空、要重掛。
 - 串流不要從主執行緒轉交 worker：每一段資料都經過主執行緒，被長任務卡住 0.4 秒。兩邊各 fetch 同一個帶 hash 的網址，靠快取。
 - 站內換頁時預熱就先做一個沒放進頁面的畫布交給 worker，畫好再放進來。

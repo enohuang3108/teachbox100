@@ -130,7 +130,9 @@ export function bootEngine(unit: { key: string; start(worker: { url: string }): 
  * 首頁 3D 0.36 → 0.29 秒，文字晚 0.02 秒。最多收 80 毫秒；畫面已經出現過就不收，才不會閃一下
  */
 function holdPage() {
-  if (performance.getEntriesByType("paint").length) return;
+  const early = document.documentElement.dataset.engineHold; // InlineBoot 最前面那段已經先收了：接手，不然它的計時器會提早放開
+  if (early) clearTimeout(Number(early));
+  else if (performance.getEntriesByType("paint").length) return;
   document.documentElement.dataset.engineHold = "";
   setTimeout(showPage, 80);
 }
