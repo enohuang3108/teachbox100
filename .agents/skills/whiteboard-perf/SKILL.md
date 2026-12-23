@@ -106,6 +106,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 匯出要帶齊材質功能：頂點色、格紋草地、貼圖、renderOrder 漏了，只有截圖比對看得出來。
 - 每格都在動的光源會讓陰影每格重畫，陰影 pass 的繪製次數跟主 pass 差不多；不動的東西用 `lazyShadow`。
 - 重複擺放（`instances`）只在矩陣真的變了才設 `dirty`：會投影子的一標記，整張陰影圖那一格就重畫，就算它不在畫面上、數值也沒變。首頁的扭蛋因此讓繪製次數多了四成。用 `stats` 訊息的 `shadowAvg` 檢查：畫面停著時要遠小於 `drawsAvg - shadowAvg`。拿掉這種標記時，靠它順便更新影子的東西（慢慢飄的、轉的）要自己有重畫條件。
+- 場景有多套配色時形狀只存一份：每一套各蓋一次、照物件順序把材質對起來，檔頭多一張顏色表（`scripts/launcher/home-themes.mjs` 匯出，`components/home-lite/palette.ts` 換色）。首頁六套只多 4 KB。蓋場景時照材質合併的，兩個東西在某一套剛好同色就會被併掉、每套批次不一樣，要給它們各自的材質（`look.js` 的 `tag`）。
 - 同形同材質、各自會動的節點用 `lib/gl/pool.ts` 的 `poolDraws` 合成一次繪製，動畫程式不用改；執行時會換材質、換形狀的不要放進去。
 - `font-display: block` 的字型不要 preload：preload 時第一格明顯晚畫，worker 早就畫好也看不到（單元頁首屏字型拿掉 preload，3D 出現 0.73 → 0.39 秒，數字在 `docs/seo/history.md`；字型 0.4 秒就到、FP 卻在 0.72 秒，機制未確認）。
 - 匯出時 three.js 版場景裡剛好擺著的東西（設定頁的示範棋）會被當成不會動的烘進去：列進 `skip`。

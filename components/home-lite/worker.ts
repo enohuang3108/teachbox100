@@ -14,6 +14,8 @@ import type { createFolk } from "./folk";
 import { createToys } from "./toys";
 import { createFlock, type Dom } from "./flock";
 import { poolDraws } from "@/lib/gl/pool";
+import type { ThemeKey } from "@/components/home/theme-key";
+import { createPalette, dyeBytes, type ThemeTable } from "./palette";
 import { invert, multiply } from "@/lib/gl/math";
 import { quatFromEuler, quatAxisAngle, quatMul, type Quat } from "@/lib/gl/quat";
 import { streamScene, type Built, type HomeFile, type Pose } from "./scene";
@@ -24,6 +26,8 @@ type Init = BaseInit & {
   rest: { url: string; size: number };
   /** 兩座城堡與砲台（城堡戰的場景檔格式）：開場畫完才抓 */
   field: string;
+  /** 六套配色的哪一套（theme-key.ts） */
+  theme: ThemeKey;
 };
 /** width × height 是排版用的畫面（100svh），canvasHeight 是畫布實際的高（100lvh）：手機網址列伸縮時場景不跳 */
 type View = { width: number; height: number; canvasHeight: number; dpr: number };
@@ -52,6 +56,8 @@ let flock: ReturnType<typeof createFlock> | null = null, flockFile: HomeFile["fl
 let camWorld = identity(), camProj = identity(), camEye: V3 = [0, 0, 0];
 let firstTotal = 0, firstSeen = 0, restStarted = false;
 let rest: Init["rest"] | null = null;
+/** 配色（palette.ts）；dyeRunner：逃跑的人偶是頂點色，換了要重新上傳 */
+let palette: ReturnType<typeof createPalette> | null = null, dyeRunner = () => {};
 
 // ---------- 鏡頭：scene.js 的 placeOpen、follow、timeline、aim ----------
 const dirOf = (az: number, el: number): V3 => [Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)];
@@ -199,7 +205,12 @@ async function loadField() {
   const { file: F, bodyAt, f32 } = parseScene(buffer);
   renderer.setBody(buffer, bodyAt);
   rigC = createRig(F.teams.map((t) => Float32Array.from(t.castleParent)), reduced);
-  const runner = (F as unknown as { runner: { geos: [Geo, Geo]; mat: Mat } }).runner;
+  const { runner, themes } = F as unknown as { runner: { geos: [Geo, Geo]; mat: Mat }; themes: ThemeTable };
+  palette!.mats(F.mats, themes);
+  const skins = runner.geos.map((geo) => { const bytes = new Uint8Array(buffer, bodyAt + geo.col!, geo.v * 4); return { geo, bytes, base: bytes.slice() }; });
+  // 從場景檔的本體上色再讓渲染器重傳；正在跑的那幾個跑完就沒了，不用追
+  dyeRunner = () => { for (const s of skins) { s.bytes.set(dyeBytes(s.base, themes, palette!.theme)); renderer!.freeGeo(s.geo); } };
+  dyeRunner();
   game = createGame(F, f32, rigC, { reducedMotion: reduced, events: { land() {}, collapsed() {}, flash() {} }, ground, runner });
   game.setHp(3);
   shadowMoved = true;
@@ -315,6 +326,8 @@ function take(item: Built) {
     else if (item.role === "sway") sways.push({ node: item.node, i: item.i, top: !!item.extra?.top });
     else if (item.role === "deskDie") { die = item.node; dieY = item.node.position.y; }
     else toyNodes.push({ role: item.role, i: item.i, extra: item.extra as Record<string, number | boolean> | undefined, node: item.node, draws: item.draws });
+    // 扭蛋每一顆各有顏色
+    for (const d of item.draws) if (d.instances?.colors) palette!.tints(d.instances.colors, file!.themes!, "items", () => (d.dirty = true));
     item.node.updateWorld(item.parent);
   }
   shadowMoved = true;
@@ -325,10 +338,12 @@ async function init(m: Init) {
   cap = m.cap;
   rest = m.rest;
   fieldUrl = m.field;
+  palette = createPalette(m.theme, (shadowColor) => renderer?.setLook({ sideRight: file!.sideRight!, shadowColor }));
   await streamScene(await shell.body(m), m.size, {
     onHeader(f) {
       shell.mark("header");
       file = f;
+      palette!.mats(f.mats, f.themes!);
       firstTotal = f.items.length;
       if (renderer) setup();
     },
@@ -340,7 +355,7 @@ async function init(m: Init) {
       shell.spin(t0);
     },
     onLine(l) { line = l; },
-    onFolk(f) { folk = f; draws.push(...f.draws); },
+    onFolk(f) { folk = f; for (const d of f.draws) palette!.tints(d.instances!.colors!, file!.themes!, "folk", () => (d.dirty = true)); draws.push(...f.draws); },
   });
   shell.mark("arrived");
 }
@@ -352,9 +367,9 @@ async function loadRest() {
   const res = await fetch(rest.url);
   let restFile: HomeFile | null = null;
   let decode: ((g: Geo) => Geo) | null = null;
-  await streamScene(res.body!, rest.size, { onHeader(f) { restFile = f; }, onItem: take, onDone(g) { decode = g; } });
+  await streamScene(res.body!, rest.size, { onHeader(f) { restFile = f; palette!.mats(f.mats, file!.themes!); }, onItem: take, onDone(g) { decode = g; } });
   const R = restFile as HomeFile | null;
-  if (R?.flock && decode) { flockFile = R.flock; flock = createFlock(R.flock, R.mats, (decode as (g: Geo) => Geo)(R.flock.geo), reduced); draws.push(...flock.draws); }
+  if (R?.flock && decode) { flockFile = R.flock; flock = createFlock(R.flock, R.mats, (decode as (g: Geo) => Geo)(R.flock.geo), reduced); draws.push(...flock.draws); for (const b of R.flock.blocks) palette!.tints(b.color, file!.themes!, "flock"); const drift = flock.draws[1]; palette!.tints(drift.instances!.colors!, file!.themes!, "flock", () => (drift.dirty = true)); }
   if (R?.toys) toys = createToys(R.toys, R.mats, toyNodes, (text, max) => shell.ctx.postMessage({ type: "write", text, max }));
   // 收齊了：同形同材質的合成一批。扭蛋掉出來那顆不合：蓋子每次換材質
   const alone = new Set(toyNodes.filter((n) => n.role === "capsule").flatMap((n) => n.draws)), pooled = poolDraws(draws.filter((d) => !alone.has(d)));
@@ -364,7 +379,7 @@ async function loadRest() {
 }
 
 function setup() {
-  renderer!.setLook({ sideRight: file!.sideRight!, shadowColor: file!.shadowColor! });
+  palette!.shadow(file!.themes!);
   if (file!.lights) renderer!.setLights(file!.lights);
   place();
 }
@@ -379,6 +394,7 @@ function frame(now: number, r: Renderer) {
   y = scrollTarget;
   const { width: W, height: H, canvasHeight: CH } = view, aspect = W / H;
   const { head, pose: P, p, stage } = timeline(y, H, aspect);
+  palette?.step(dt);
   animate(now / 1000, dt, head);
   stepDeskDie(dt);
   castles(dt, head);
@@ -442,6 +458,8 @@ const shell = runWorker<Init>({
     else if (data.type === "pick") { const hit = pick(data.x as number, data.y as number); if (data.hover) shell.ctx.postMessage({ type: "hover", hit: !!hit }); else act(hit); }
     // 四站的動作按鈕（data-play）：城堡戰放隕石、全線通車鳴笛（大富翁、抽籤之後補）
     else if (data.type === "play") { if (data.i === 0) meteor(); else if (data.i === 1) { toot = 1; folk?.cheer(); } else if (data.i === 2) toys?.rollDice(); else if (data.i === 3) toys?.drawCapsule(); }
+    // 換配色：形狀不動，只把顏色淡過去
+    else if (data.type === "theme") { palette?.show(data.theme as ThemeKey, reduced); dyeRunner(); }
     // 紙籤：主執行緒寫好字的圖
     else if (data.type === "paper") toys?.setPaper(data.image as ImageBitmap);
   },
