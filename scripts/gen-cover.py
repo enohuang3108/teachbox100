@@ -6,7 +6,7 @@ API key 放 macOS 鑰匙圈：security add-generic-password -s openai-api-key-fo
 用法：
     python3 scripts/gen-cover.py timer            # 產生 public/images/covers/warm/timer.webp
     python3 scripts/gen-cover.py timer /tmp/x.png # 跳過生成，只做後製
-接著跑 python3 scripts/cutout-covers.py 產去背版。
+去背版是另外拍的 3D 道具，見 scripts/covers/shoot.mjs。
 """
 
 import base64

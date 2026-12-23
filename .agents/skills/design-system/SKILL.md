@@ -36,8 +36,8 @@ description: TeachBox100 的紙感設計語言 —— 色彩、字級、層級�
 `-soft` 是底色、`-ink` 是壓在 soft 上的字色。**`text-warning` 當字色對比不足，要字就用 `text-warning-ink`。**
 
 **顏色只出現在插圖、狀態、分類點。** 卡片本身一律 `bg-card` —— 八張卡各一個底色會變雜貨店。
-首頁是唯一例外（2026-12-07 定案）：每站一個素色底、目錄卡片用六個淡色，因為漂浮的方塊要排成那些卡片。
-顏色在 `components/home/stage.ts` 與 `app/home.config.ts`，樣式在 `components/home/home.css`，別搬到其他頁。
+首頁是唯一例外（2026-12-07 定案）：每站一個素色底。最下面「找教具」的圖一律 `--sand`（2026-12-23 定案，六個淡色太花），彩色留給 3D 封面。
+站的顏色在 `components/home/stage.ts`，樣式在 `components/home/home.css`，別搬到其他頁。
 
 canvas 與 particle 引擎吃不到 CSS 變數，那裡 `import { BRAND } from "@/lib/design-tokens"`。
 DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，那條路徑才跟得上暗色。

@@ -157,7 +157,7 @@ async function build({ root, theme: themeKey, intro, hold = false, busy = () => 
     if (k >= 1) grow = null;
   }
 
-  // ---------- 火車載來的積木：到終點站後一顆顆跳下車，飛到目錄排成教具卡。平常不在畫面上 ----------
+  // ---------- 火車載來的積木。目錄不再放 [data-home="card"]，所以不會跳出來；只有匯出場景檔（export-home.mjs）還讀它，下次重新匯出時一起拿掉 ----------
   const blockMesh = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, 0.13), new THREE.MeshLambertMaterial({ color: "#fff" }), BLOCKS);
   blockMesh.frustumCulled = false; scene.add(blockMesh);
   let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;

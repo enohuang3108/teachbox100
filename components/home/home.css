@@ -1,4 +1,4 @@
-/* 首頁專用：捲動舞台與彩色目錄卡。3D 開關看 .home[data-scene]，直式版面看 max-aspect-ratio: 4/5（跟 scene.js 的 phone 同一條線） */
+/* 首頁專用：捲動舞台與最下面的「找教具」。3D 開關看 .home[data-scene]，直式版面看 max-aspect-ratio: 4/5（跟 scene.js 的 phone 同一條線） */
 
 /* 標題字：Bungee，只切出 TEACHBOX10 這 10 個字元。授權在同一個資料夾 */
 @font-face {
@@ -140,6 +140,11 @@ html[data-home-still] .home-theme {
   font-weight: 500;
   line-height: 1.8;
 }
+.home-hero .home-go {
+  align-self: flex-start;
+  margin-top: 30px;
+  pointer-events: auto;
+}
 .home-corner {
   position: absolute;
   inset: 0;
@@ -270,7 +275,8 @@ html[data-home-still] .home-theme {
 .home-catalog {
   position: relative;
   min-height: 100svh;
-  padding: 11svh 0 72px;
+  /* 上面讓出固定的頂列 */
+  padding: 96px 0 56px;
 }
 .home-catalog h2 {
   font-size: clamp(34px, 4vw, 60px);
@@ -278,99 +284,10 @@ html[data-home-still] .home-theme {
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
-.home-tabs {
-  display: flex;
-  gap: 8px;
-  margin: 26px 0 30px;
-}
-.home-tab {
-  padding: 13px 26px;
-  border-radius: 99px;
-  background: var(--sand);
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 1.5;
-  cursor: pointer;
-  transition: background-color 0.15s;
-}
-.home-tab[data-state="active"] {
-  background: var(--ink);
-  color: var(--paper);
-}
-.home-panel[data-state="inactive"] {
-  display: none;
-}
-.home-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-.home-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 304px;
-  padding: 20px 22px 0;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--tint);
-}
-.home-card h3 {
-  font-size: 25px;
-  font-weight: 900;
-  line-height: 1.25;
-}
-.home-card p {
-  margin-top: 3px;
-  color: var(--ink-soft);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-.home-art {
-  display: flex;
-  flex: 1;
-  align-items: flex-end;
-  justify-content: center;
-  min-height: 0;
-  margin-top: 8px;
-}
-.home-art img {
-  width: 100%;
-  height: 186px;
-  padding-bottom: 14px;
-  object-fit: contain;
-  transform-origin: 50% 100%;
-  transition: transform 0.2s ease-out;
-}
-.home-art img[data-full] {
-  padding: 0;
-  border-radius: 14px 14px 0 0;
-  object-fit: cover;
-}
-.home-card:hover img {
-  transform: translateY(-4px);
-}
-.home-card:hover img[data-full] {
-  transform: scale(1.03);
-}
-.home-password {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-bottom: 24px;
-}
-.home-password b {
-  font-size: 44px;
-  font-weight: 800;
-}
-.home-password strong {
-  color: var(--brand-red);
-  font-size: 130px;
-  font-weight: 900;
-  line-height: 1;
-}
 .home-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
   margin-top: 26px;
   font-size: 17px;
 }
@@ -399,9 +316,6 @@ html[data-home-still] .home-theme {
 }
 
 @media (max-width: 1000px) {
-  .home-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .home-pin,
   .home-wrap {
     width: calc(100% - 56px);
@@ -433,7 +347,11 @@ html[data-home-still] .home-theme {
   }
   .home-hero p {
     margin-top: 14px;
-    font-size: 15px;
+    /* 320px 寬的手機縮一點，才不會多折一行、把按鈕擠到城堡上 */
+    font-size: min(15px, 4.4vw);
+  }
+  .home-hero .home-go {
+    margin-top: 20px;
   }
   .home-pin,
   .home-stop:nth-of-type(even) .home-pin {
@@ -483,8 +401,14 @@ html[data-home-still] .home-theme {
   .home-hero {
     padding-top: 40px;
   }
+  .home-brand {
+    margin-bottom: 10px;
+  }
   .home-hero p {
     margin-top: 0.3em;
+  }
+  .home-hero .home-go {
+    margin-top: 10px;
   }
   .home-acts {
     flex-wrap: nowrap;
@@ -503,44 +427,7 @@ html[data-home-still] .home-theme {
     width: calc(100% - 32px);
   }
   .home-catalog {
-    padding: 72px 0 56px;
-  }
-  .home-tabs {
-    gap: 6px;
-    margin: 18px 0;
-  }
-  .home-tab {
-    flex: 1;
-    padding: 12px 0;
-    font-size: 17px;
-  }
-  .home-grid {
-    gap: 10px;
-  }
-  .home-card {
-    min-height: 208px;
-    padding: 14px 14px 0;
-  }
-  .home-card h3 {
-    font-size: 19px;
-  }
-  .home-card p {
-    font-size: 14px;
-    line-height: 1.4;
-  }
-  .home-art img {
-    height: 112px;
-    padding-bottom: 10px;
-  }
-  .home-password {
-    gap: 10px;
-    padding-bottom: 12px;
-  }
-  .home-password b {
-    font-size: 28px;
-  }
-  .home-password strong {
-    font-size: 84px;
+    padding: 72px 0 48px;
   }
 }
 

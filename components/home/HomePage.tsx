@@ -28,9 +28,8 @@ export function HomePage({ lite = false, scene }: { lite?: boolean; scene?: Reac
         }}
       />
       <HomeStage lite={lite} scene={scene}>
-        <section id="games" className="home-catalog">
+        <section id="games" className="home-catalog" aria-labelledby="find-tools">
           <div className="home-wrap">
-            <h2>找教具</h2>
             <HomeCatalog />
           </div>
         </section>

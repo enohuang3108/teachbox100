@@ -41,7 +41,7 @@ new_evidence() {
 # Feature map → "sub spec|test-title-regex" per line, then the routes to screenshot. Keep in step with .factory/features/*.md.
 pairs() {
   case $1 in
-    home) printf '%s\n' "grid home.spec.ts|首頁目錄列出全部單元" "tabs home.spec.ts|目錄依用途分三類" \
+    home) printf '%s\n' "grid home.spec.ts|首頁目錄列出全部單元" "filter home.spec.ts|找教具的三組標籤一起篩選" \
       "still home.spec.ts|跑不動 3D 時看靜態圖" "scene home.spec.ts|3D 準備好後換上畫布" ;;
     draw) printf '%s\n' "wheel wheel-result.spec.ts|抽籤轉盤轉完" "wheel-start setup-and-start.spec.ts|轉盤與扭蛋機以老師輸入的名單開始" \
       "gacha gacha.spec.ts|轉出扭蛋、打開揭曉" "ladder ladder.spec.ts|自訂結果：到底就揭曉那一個" \

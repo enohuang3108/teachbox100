@@ -2,7 +2,7 @@
 
 import { hubs, pages } from "@/app/pages.config";
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
-import { HomeMenu } from "@/components/home/HomeMenu";
+import { FindToolsLink } from "@/components/home/FindToolsLink";
 import { ThemeSwitch } from "@/components/home/ThemeSwitch";
 import { STAGE_COLORS } from "@/components/home/stage";
 import { OpenShareLinkButton } from "@/components/molecules/OpenShareLinkButton";
@@ -38,7 +38,7 @@ const Logo = ({ size }: { size: number }) => (
   </Link>
 );
 
-/** 首頁：整列浮在場景上，不佔位。「找教具」打開選單蓋在畫面上；捲到最下面的目錄就收起這一顆 */
+/** 首頁：整列浮在場景上，不佔位。捲到最下面的目錄就收起「找教具」這一顆 */
 const HomeChrome = () => {
   const [atCatalog, setAtCatalog] = useState(false);
   useEffect(() => {
@@ -56,7 +56,7 @@ const HomeChrome = () => {
 
   const pill = "whitespace-nowrap px-2 min-[380px]:px-3 py-2 text-[13px] md:px-4 md:py-2.5 md:text-sm";
   return (
-    // 到了目錄要有底色，不然 logo 與按鈕會壓到捲過去的分類鈕和卡片
+    // 到了目錄要有底色，不然 logo 與按鈕會壓到捲過去的標籤和圖
     <header
       data-home="chrome"
       className="pointer-events-none fixed inset-x-0 top-0 z-(--z-overlay) flex items-center justify-between px-3 pt-[calc(env(safe-area-inset-top)+0.375rem)] pb-1.5 transition-colors duration-200 md:px-4 md:pt-3"
@@ -71,7 +71,7 @@ const HomeChrome = () => {
         {!atCatalog && (
           <>
             <ThemeSwitch className={`${SOFT_PILL} ${pill}`} />
-            <HomeMenu className={`${PILL} ${pill}`} />
+            <FindToolsLink className={`${PILL} ${pill}`} />
           </>
         )}
       </div>

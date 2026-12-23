@@ -1,36 +1,55 @@
 import type { PageKey } from "@/app/pages.config";
 
-/** 卡片底色，也是首頁漂浮方塊排成卡片時變成的顏色 */
-const YELLOW = "#ffd468", SKY = "#bfe0ef", GREEN = "#b5dfc4", PINK = "#f6c3b4", SAND = "#f3e6c8", LILAC = "#c9cfee";
+/** 一個單元，與「找教具」篩選用的標籤。工具不分人數，沒有合作或比賽之分的就不寫 play */
+export interface HomeUnit {
+  key: PageKey;
+  players?: ("solo" | "duel" | "many")[];
+  play?: "team" | "race";
+}
+
+const solo = (key: PageKey): HomeUnit => ({ key, players: ["solo"] });
 
 /**
- * 首頁最下面的教具目錄：依用途分三個 tab，每個單元剛好出現一次（lib/home-config.test.ts 會擋漏掛）。
+ * 首頁最下面的「找教具」：分三欄，每個單元剛好出現一次（lib/home-config.test.ts 會擋漏掛）。
  * 同一組裡照 GSC 搜尋點擊排序（docs/seo/history.md，2026-09-29），沒有流量資料的新單元排後面；
- * 金錢六個單元照學習順序。每組排滿四欄的整數列，格線才不會缺角。
+ * 金錢六個單元照學習順序。每組 8 個，三欄才會一樣高。
  */
-export const homeGroups: { key: string; title: string; units: [PageKey, string][] }[] = [
+export const homeGroups: { key: string; title: string; units: HomeUnit[] }[] = [
   {
     key: "tools",
-    title: "課堂工具",
+    title: "工具",
     units: [
-      ["wheel", YELLOW], ["noise", LILAC], ["gacha", PINK], ["scoreboard", GREEN],
-      ["timer", SKY], ["dice", SAND], ["ichiban", LILAC], ["ladder", YELLOW],
+      { key: "wheel" }, { key: "noise" }, { key: "gacha" }, { key: "scoreboard" },
+      { key: "timer" }, { key: "dice" }, { key: "ichiban" }, { key: "ladder" },
     ],
   },
   {
-    key: "class",
-    title: "全班一起玩",
+    key: "teaching",
+    title: "教學",
     units: [
-      ["memory", YELLOW], ["monopoly", PINK], ["quiz-territory", SAND], ["quiz-cannon", LILAC],
-      ["rail-rush", GREEN], ["quiz-quest", SKY], ["quiz-morris", PINK], ["ultimate-password", YELLOW],
+      solo("coin-introduction"), solo("coin-equivalent"), solo("coin-value"), solo("coin-pay"),
+      solo("coin-buy"), solo("coin-change"), solo("clock-current-time"), solo("multiplication"),
     ],
   },
   {
-    key: "practice",
-    title: "自己練習",
+    key: "games",
+    title: "遊戲",
     units: [
-      ["coin-introduction", YELLOW], ["coin-equivalent", SKY], ["coin-value", GREEN], ["coin-pay", PINK],
-      ["coin-buy", SAND], ["coin-change", LILAC], ["clock-current-time", PINK], ["multiplication", GREEN],
+      { key: "memory", players: ["solo", "many"] },
+      { key: "monopoly", players: ["many"], play: "race" },
+      { key: "quiz-territory", players: ["duel", "many"], play: "race" },
+      { key: "quiz-cannon", players: ["duel", "many"], play: "race" },
+      { key: "rail-rush", players: ["solo", "many"], play: "team" },
+      { key: "quiz-quest", players: ["solo", "many"], play: "team" },
+      { key: "quiz-morris", players: ["duel", "many"], play: "race" },
+      { key: "ultimate-password", players: ["many"], play: "team" },
     ],
   },
 ];
+
+/** 「找教具」上方的三組標籤，每組前面都有一個「不限」 */
+export const homeFilters = [
+  { key: "kind", title: "類型", options: homeGroups.map(({ key, title }) => ({ value: key, label: title })) },
+  { key: "players", title: "人數", options: [{ value: "solo", label: "單人" }, { value: "duel", label: "雙人對戰" }, { value: "many", label: "多人" }] },
+  { key: "play", title: "玩法", options: [{ value: "team", label: "合作" }, { value: "race", label: "比賽" }] },
+] as const;
