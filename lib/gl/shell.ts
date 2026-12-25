@@ -75,6 +75,13 @@ export function startEngine(o: EngineOptions): EngineState | null {
   engine.addEventListener("message", (e) => {
     const type = e.data.type;
     if (type === "cleared" || type === "fail") showPage();
+    // 預熱失敗（引擎檔沒抓到、改版後舊檔不在了）而且還沒點進來：丟掉，進頁面時用頁面自己帶的程式重開。留著的話整頁沒有 3D
+    if (type === "fail" && o.own && !o.own.isConnected) {
+      console.warn(`${o.key}（自己的引擎）沒有啟動`, e.data.error ?? "", "進頁面時重開");
+      engine.terminate();
+      if (engines[o.key] === state) delete engines[o.key];
+      return;
+    }
     if (type === "fail") {
       state.failed = true;
       console.warn(`${o.key}（自己的引擎）沒有啟動`, e.data.error ?? "");

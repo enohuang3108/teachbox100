@@ -141,3 +141,30 @@ test("比賽中改設定：只改輔助接著玩，改規則要重新開始，�
   await page.getByRole("dialog", { name: "要重新開始嗎？" }).getByRole("button", { name: "重新開始", exact: true }).click();
   await expect(page.getByRole("button", { name: "紅隊準備好了", exact: true })).toBeEnabled();
 });
+
+test("開砲聲在倒數時就先抓好，第一砲不會晚響", async ({ page }) => {
+  const sounds: string[] = [];
+  page.on("request", (request) => { if (request.url().includes("/sounds/")) sounds.push(new URL(request.url()).pathname); });
+  await seed(page, 12);
+  await tab(page, "開始比賽");
+  await page.locator("#game-stage > header").getByRole("button", { name: /聲音|音效/ }).click();
+  expect(sounds).toEqual([]);
+  await tab(page, "紅隊準備好了");
+  await tab(page, "藍隊準備好了");
+  await expect.poll(() => sounds).toEqual(expect.arrayContaining(["/sounds/cannon.mp3", "/sounds/castle-hit.mp3"]));
+  // 還沒有人作答
+  await expect(page.getByRole("img", { name: "藍隊城堡耐久 8 / 8" })).toBeVisible();
+});
+
+test("滑過連結時引擎沒抓到，點進來照樣有 3D", async ({ page }) => {
+  await page.route("**/launcher/cannon-worker.*", (route) => route.fulfill({ status: 404 }));
+  const failed = page.waitForEvent("console", (message) => message.text().includes("cannon（自己的引擎）沒有啟動"));
+  await page.goto("/");
+  const link = page.locator('a[href="/quiz/cannon"]').first();
+  await expect(async () => {
+    await link.dispatchEvent("pointerover");
+    await Promise.race([failed, new Promise((_, no) => setTimeout(() => no(new Error("還沒預熱")), 1000))]);
+  }).toPass({ timeout: 20_000 });
+  await link.click();
+  await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.cannon?.drawn ?? false), { timeout: 30_000 }).toBe(true);
+});

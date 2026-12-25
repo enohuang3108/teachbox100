@@ -34,6 +34,9 @@ const howls: Partial<Record<keyof typeof BASE_VOLUME, Howl>> = {};
 const howl = (name: keyof typeof BASE_VOLUME) =>
   (howls[name] ??= new Howl({ src: [url(name)], volume: BASE_VOLUME[name] }));
 
+/** 遊戲開始時先抓好等一下要用的音檔，照用到的順序給：播的時候才抓，第一聲會比畫面晚。重複呼叫不會重抓 */
+export const loadSounds = (...names: (keyof typeof BASE_VOLUME)[]) => names.forEach(howl);
+
 export const useSound = () => {
   const sfxVolume = useAudioStore((s) => s.sfxVolume);
 
@@ -87,10 +90,8 @@ export const useSound = () => {
     chop.play();
   }, [sfxVolume]);
 
-  /** 城堡戰開砲；命中、強化彈、倒塌都在後面，順便先抓它們的音檔 */
+  /** 城堡戰開砲 */
   const playCannonSound = useCallback(() => {
-    Object.values(CAST).forEach(howl);
-    (["meteor-boom", "castle-hit", "castle-collapse"] as const).forEach(howl);
     const cannon = howl("cannon");
     cannon.volume(BASE_VOLUME.cannon * sfxVolume);
     cannon.play();

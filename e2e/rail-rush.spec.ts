@@ -57,7 +57,10 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   // 時間停住、只由測試推進；不然 3D 畫得慢時，火車會自己先開走
   await page.clock.pauseAt(Date.now() + 60_000);
   // 設定頁已經看過場景，按開始直接倒數，不再停準備畫面
+  // 砍樹聲一開始就先抓好，第一次拆才不會晚響
+  const chop = page.waitForRequest(/\/sounds\/chop\.mp3/);
   await tab(page, "開始遊戲");
+  await chop;
 
   // 倒數 3、2、1 之後才能點
   const board = page.locator("[data-rail-board]");
@@ -96,9 +99,7 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   await expect(page.getByText("火車 8 秒後出發")).toBeVisible();
   await expect(page.getByText("木材 × 3")).toBeVisible();
   await tree.click();
-  const chop = page.waitForRequest(/\/sounds\/chop\.mp3/);
   await answer(page, true);
-  await chop;
   await expect(tree).toHaveCount(0);
   await expect(page.getByText("木材 × 4")).toBeVisible();
   await (await reachable(page, "open")).click();

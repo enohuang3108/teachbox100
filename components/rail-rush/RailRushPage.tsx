@@ -10,7 +10,7 @@ import { SetupPanel } from "@/components/rail-rush/SetupPanel";
 import { useRailGame } from "@/components/rail-rush/useRailGame";
 import { IMPACT_MS } from "@/components/rail-rush/view";
 import { PageTemplate } from "@/components/templates/PageTemplate";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { drawFromDeck, type QuestionDeck } from "@/lib/questions/deck";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
@@ -69,6 +69,9 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
   if (asked && asked.round !== rail.round) setAsked(null);
   const sounds = useSound();
   const { countdown, game, scene } = rail;
+  useEffect(() => {
+    if (sound && scene === "play") loadSounds("chop");
+  }, [sound, scene]);
 
   useEffect(() => {
     if (!sound) return;
