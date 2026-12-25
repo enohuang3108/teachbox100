@@ -13,7 +13,7 @@ import { QuestStage, type QuestView, type SceneProps } from "@/components/quest/
 import { SetupPanel } from "@/components/quest/SetupPanel";
 import { PageTemplate } from "@/components/templates/PageTemplate";
 import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import {
   answer,
   chooseWeapon,
@@ -70,6 +70,9 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
   }, []);
 
   const { bankId, cap, monsters, hearts, sound, setSound } = useQuestStore();
+  useEffect(() => {
+    if (sound && started) loadSounds("chop", "castle-hit");
+  }, [sound, started]);
   useSharedSetup("quiz-quest", (setup) => {
     useQuestStore.setState({
       bankId: receiveSharedBank(setup.bank, setup.title),

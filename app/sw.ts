@@ -13,6 +13,9 @@ declare const self: ServiceWorkerGlobalScope;
 
 const serwist = new Serwist({
   precacheEntries: self.__SW_MANIFEST,
+  // 一次只抓一個：第一次進站與每次改版後，這裡會在背景抓三百多個檔。預設同時抓 10 個，
+  // 這時點進單元，3D 場景檔要跟它們搶網路（Firefox 核心、20 Mbps：3D 出現 0.28 → 1.27 秒，設定卡先出來、場景空著）
+  precacheOptions: { concurrency: 1 },
   skipWaiting: true,
   clientsClaim: true,
   navigationPreload: true,

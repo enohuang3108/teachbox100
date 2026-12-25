@@ -7,7 +7,7 @@ import { SetupPanel } from "@/components/cannon/SetupPanel";
 import { useCannonGame, type Round } from "@/components/cannon/useCannonGame";
 import { usePause } from "@/components/molecules/PlayBar";
 import { PageTemplate } from "@/components/templates/PageTemplate";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import type { Shot } from "@/lib/cannon/game";
 import { useCannonStore } from "@/lib/cannon/store";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
@@ -136,6 +136,12 @@ function useGameSounds(
   const shots = state.shots.length;
   const previousShots = useRef(shots);
   const lastShot = state.shots.at(-1);
+
+  // 比賽中途才開聲音也會抓
+  const playing = state.phase === "countdown" || state.phase === "quiz";
+  useEffect(() => {
+    if (enabled && playing) loadSounds("cannon", "castle-hit", "meteor-fall", "lightning-charge", "meteor-boom", "castle-collapse");
+  }, [enabled, playing]);
 
   useEffect(() => {
     const previous = previousCountdown.current;
