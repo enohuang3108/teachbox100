@@ -74,33 +74,6 @@
       "target_lufs": -12
     },
     {
-      "file": "territory-tile/3A.music.js",
-      "title": "領地戰：一塊土地翻面落下",
-      "label": "木塊落進木盤，低低一聲",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.35,
-      "target_lufs": -18
-    },
-    {
-      "file": "territory-tile/3B.music.js",
-      "title": "領地戰：一塊土地翻面落下",
-      "label": "厚木牌蓋下去，悶而紮實",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.35,
-      "target_lufs": -18
-    },
-    {
-      "file": "territory-tile/3C.music.js",
-      "title": "領地戰：一塊土地翻面落下",
-      "label": "木條敲一下，帶一點音高",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.35,
-      "target_lufs": -18
-    },
-    {
       "file": "territory-victory/2C.music.js",
       "title": "領地戰：勝利旗子落地",
       "label": "木琴隊蹦蹦跳跳往上跑，像遊行",
