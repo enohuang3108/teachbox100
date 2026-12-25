@@ -25,6 +25,12 @@ const BASE_VOLUME = {
   "meteor-boom": 1,
   "castle-hit": 1,
   "castle-collapse": 1,
+  // Sound Studio 選好的，原始碼與對照表在 scripts/sounds/
+  press: 1,
+  countdown: 1,
+  "countdown-go": 1,
+  "territory-victory": 1,
+  "territory-tie": 1,
 } as const;
 
 const CAST = { meteor: "meteor-fall", lightning: "lightning-charge" } as const satisfies Record<Power, string>;
@@ -157,6 +163,16 @@ export const useSound = () => {
     ui.play("progress-step", { volume: sfxVolume });
   }, [sfxVolume]);
 
+  /** 播一個 Sound Studio 選好的音檔。領地戰先換，其他單元還用上面那組 uisfx */
+  const playFile = useCallback(
+    (name: "press" | "countdown" | "countdown-go" | "territory-victory" | "territory-tie") => {
+      const file = howl(name);
+      file.volume(BASE_VOLUME[name] * sfxVolume);
+      file.play();
+    },
+    [sfxVolume],
+  );
+
   /** 倒數結束、題目出現 */
   const playGoSound = useCallback(() => {
     ui.play("start", { volume: sfxVolume });
@@ -184,6 +200,7 @@ export const useSound = () => {
     playBonusSound,
     playCountdownTick,
     playGoSound,
+    playFile,
     playDiceSound,
     playMoneySound,
     playJailSound,

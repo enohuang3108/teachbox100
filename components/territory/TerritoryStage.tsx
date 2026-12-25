@@ -84,7 +84,11 @@ export function TerritoryStage({
   // 沒有 WebGL 或顯示卡中途收走：換回平面棋盤，題目與結果照常
   const [flat, setFlat] = useState(false);
   const { deciding, conclude } = game;
-  const { playPowerCast, playPowerBoom, stopPowerCast } = useSound();
+  const { playPowerCast, playPowerBoom, stopPowerCast, playFile } = useSound();
+  const markReady = (side: Side) => {
+    if (sound) playFile("press");
+    game.markReady(side);
+  };
   // 演到一半重開或離開，下墜的聲音跟著停
   useEffect(() => (deciding ? stopPowerCast : undefined), [deciding, stopPowerCast]);
   useEffect(() => {
@@ -183,8 +187,8 @@ export function TerritoryStage({
           (over || deciding) && "max-md:hidden",
         )}
       >
-        <TeamLane side="left" game={game} nameOf={nameOf} speak={speak} />
-        <TeamLane side="right" game={game} nameOf={nameOf} speak={speak} />
+        <TeamLane side="left" game={game} nameOf={nameOf} speak={speak} onReady={markReady} />
+        <TeamLane side="right" game={game} nameOf={nameOf} speak={speak} onReady={markReady} />
       </div>
 
       {/* 決勝時上下壓黑邊，跟一般作答的畫面分開 */}
@@ -222,11 +226,13 @@ function TeamLane({
   game,
   nameOf,
   speak,
+  onReady,
 }: {
   side: Side;
   game: TerritoryGame;
   nameOf: (side: Side) => string;
   speak: ((text: string) => void) | null;
+  onReady: (side: Side) => void;
 }) {
   const { question, flash, missed } = game;
   const team = side === "left" ? "blue" : "red";
@@ -280,7 +286,7 @@ function TeamLane({
           onAnswer={(option) => game.answer(side, option)}
         />
       ) : (
-        <TeamReady name={name} ready={game.ready[side]} onReady={() => game.markReady(side)} />
+        <TeamReady name={name} ready={game.ready[side]} onReady={() => onReady(side)} />
       )}
     </TeamQuestionCard>
   );

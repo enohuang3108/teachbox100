@@ -17,9 +17,20 @@
 | 答對 | 遊戲現在的 uisfx `success`，不用換 |
 | 答錯 | 遊戲現在的 uisfx `stop`，不用換 |
 
+## 遊戲裡用到哪了
+
+音檔在 `public/sounds/`，由 `lib/hooks/useSound.ts` 播。領地戰已經換好，其他單元還是舊的聲音。
+
+| 音檔 | 原始碼 |
+| --- | --- |
+| `press.mp3` | `shared-press` |
+| `countdown.mp3`、`countdown-go.mp3` | `shared-tick`、`shared-tick-go` |
+| `territory-victory.mp3`、`territory-tie.mp3` | 同名 |
+
 ## 改一個音效
 
 1. 照 Sound Studio 的 `AGENTS.md`「改一個現有的聲音」做出新候選，在它的網頁試聽、選用。
 2. 在 Sound Studio 跑 `node bin/studio.js source teachbox100 --out ../teachbox100/scripts/sounds`，選好的會留下，其他的會清掉。
+3. 跑 `node bin/studio.js export teachbox100`，把 `projects/teachbox100/export/` 的音檔照上表複製過來，並把 `useSound.ts` 的 `V` 加一。
 
 Walzer 算出來的是原始音檔；修剪、限長、調音量是 Sound Studio 接著做的，所以要走它才會得到一樣的成品。
