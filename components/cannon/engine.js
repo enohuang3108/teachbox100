@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { createQuality } from "@/lib/three-quality";
 import { ConvexGeometry } from "three/examples/jsm/geometries/ConvexGeometry.js";
+import { runaway } from "@/components/home/islands/folk";
 import { createToon } from "./toon";
 import { FIT, TOUR, TOUR_SPEED, VIEW as view } from "./rig";
 
@@ -20,7 +21,7 @@ import { FIT, TOUR, TOUR_SPEED, VIEW as view } from "./rig";
  *   low?: boolean, shade?: number[], bare?: { cannon: [number, number, number], ammo: [number, number], ground: (p: THREE.Vector3) => number | null, runner?: (parts: object, side: number) => THREE.Group },
  * }} options low：圓角與樹少切幾面，給看得遠的首頁用；
  *   bare：只要兩座城堡與砲台，地形由呼叫端自己鋪（首頁）。城堡在 ±islandX、地面高 0；
- *   cannon 是砲台離自家城堡多遠（往對面、往鏡頭、高度），ammo 是砲彈堆離砲台多遠，ground 回傳那一點的地面高度，runner 換掉逃跑的小人
+ *   cannon 是砲台離自家城堡多遠（往對面、往鏡頭、高度），ammo 是砲彈堆離砲台多遠，ground 回傳那一點的地面高度，runner 是照配色換過衣服的逃跑小人
  */
 export function createBattlefield(scene, { durability, reducedMotion, onCollapsed, islandX = 15.5, plates = true, meteor, soil, onFlash, low = false, bare, shade }) {
   const V3 = THREE.Vector3;
@@ -710,22 +711,19 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
   }
 
   // ---------- 城堡被打時，隊色小人從城堡跑出來，跑到島邊就跳下去 ----------
-  const runners = [];
-  const RUN = { red: mat("#d8432a"), blue: mat("#2f5fc0"), skin: mat("#ffd9b0") };
-  const runBody = new THREE.CapsuleGeometry(0.2, 0.34, 4, 8), runHead = new THREE.SphereGeometry(0.19, 12, 8);
+  const runners = [], WAIST = 1.6; // 身體中心的高度：跳下去時繞這裡往前翻，不是繞腳底甩
+  const runner = bare?.runner ?? runaway(["#d8432a", "#2f5fc0"]);
   function spawnRunners(e, pW, n){
     const center = e.castle.root.getWorldPosition(new V3());
     for (let i = 0; i < n; i++){
-      const g = bare?.runner?.({ mat, mesh }, e.side) ?? new THREE.Group();
-      if (!g.children.length){
-        const body = mesh(runBody, e.side < 0 ? RUN.red : RUN.blue, g), head = mesh(runHead, RUN.skin, g);
-        body.position.y = 0.37; head.position.y = 0.86; g.scale.setScalar(2);
-      }
+      const g = new THREE.Group(), roll = new THREE.Group(), body = runner({ mat, mesh }, e.side);
+      roll.position.y = WAIST; body.position.y = -WAIST; roll.add(body); g.add(roll);
+      if (!bare) g.scale.setScalar(0.5); // 城堡戰縮成一半，首頁照原本的大小
       const a = Math.random()*Math.PI*2, start = center.clone().add(new V3(Math.cos(a)*3.6, 0, Math.sin(a)*3.6));
       g.position.copy(start); g.position.y = groundAt(start) ?? 0;
       const away = start.clone().sub(center).setY(0).normalize().add(new V3((Math.random()-.5)*0.6, 0, (Math.random()-.5)*0.6)).normalize();
       scene.add(g);
-      runners.push({ g, v:away.multiplyScalar(3.2 + Math.random()*1.8), vy:0, air:false, t:Math.random()*3, delay:i*0.12 + Math.random()*0.2 });
+      runners.push({ g, roll, v:away.multiplyScalar(3.2 + Math.random()*1.8), vy:0, w:4 + Math.random()*1.5, air:false, t:Math.random()*3, delay:i*0.12 + Math.random()*0.2 });
     }
   }
   function stepRunners(dt){
@@ -744,7 +742,8 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
         r.g.rotation.z = Math.sin(r.t*16)*0.12;
       } else {
         r.vy -= 18*dt; p.x += r.v.x*dt; p.y += r.vy*dt; p.z += r.v.z*dt;
-        r.g.rotation.x += dt*7;
+        r.g.rotation.z *= Math.exp(-dt*8);
+        r.roll.rotation.x += dt*r.w;
         if (p.y < -40){ scene.remove(r.g); runners.splice(i, 1); }
       }
     }
@@ -996,8 +995,8 @@ export function createBattlefield(scene, { durability, reducedMotion, onCollapse
     step, fire, teams, rig, fitRig, updateRig, showcase, resetCastle,
     /** 匯出給自己的引擎（scripts/launcher/export-cannon.mjs）：特效用的形狀與材質、旗子、地形高度，遊戲不讀 */
     exportable: {
-      geos: { ball:ballGeo, bigBall:bigBallGeo, puff:puffIM.geometry, chip:chipIM.geometry, flame:flameGeo, runBody, runHead, unitCyl, wave:waveGeo, core:coreGeo, tail:tailGeo },
-      mats: { ball:M.ball, puff:M.puff, fireR:M.fireR, fireO:M.fireO, fireY:M.fireY, runRed:RUN.red, runBlue:RUN.blue, skin:RUN.skin, chip:TEAM.red.M.stonePlain },
+      geos: { ball:ballGeo, bigBall:bigBallGeo, puff:puffIM.geometry, chip:chipIM.geometry, flame:flameGeo, unitCyl, wave:waveGeo, core:coreGeo, tail:tailGeo },
+      mats: { ball:M.ball, puff:M.puff, fireR:M.fireR, fireO:M.fireO, fireY:M.fireY, chip:TEAM.red.M.stonePlain },
       flags, isl:ISL, powerCam,
     },
     /** 這一隊的城堡已經垮了，或還有砲彈在飛 */

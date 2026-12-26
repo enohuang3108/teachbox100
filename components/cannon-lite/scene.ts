@@ -35,8 +35,8 @@ interface FileTeam {
 interface SceneFile {
   version: number;
   prefabs: {
-    geos: Record<"ball" | "bigBall" | "puff" | "chip" | "flame" | "runBody" | "runHead" | "unitCyl" | "wave" | "core" | "tail", number>;
-    mats: Record<"ball" | "puff" | "fireR" | "fireO" | "fireY" | "runRed" | "runBlue" | "skin" | "chip", number>;
+    geos: Record<"ball" | "bigBall" | "puff" | "chip" | "flame" | "unitCyl" | "wave" | "core" | "tail", number>;
+    mats: Record<"ball" | "puff" | "fireR" | "fireO" | "fireY" | "chip", number>;
   };
   isl: { cx: number; w: number; d: number };
   powerCam: {

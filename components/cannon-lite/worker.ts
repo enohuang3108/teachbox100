@@ -1,6 +1,7 @@
 // 城堡戰自己的引擎：整個跑在 worker 的 OffscreenCanvas 上（lib/gl/worker-shell.ts 的共用骨架），主執行緒忙著跑 React 也不會卡。
 // 打包：node scripts/launcher/build-worker.mjs（輸出 public/launcher/cannon-worker.*.js）
-import type { Draw, Renderer } from "@/lib/gl/renderer";
+import { runawayGeo } from "@/components/home-lite/folk-parts";
+import type { Draw, Geo, Renderer, ToonMat } from "@/lib/gl/renderer";
 import { runWorker, type BaseInit } from "@/lib/gl/worker-shell";
 import { createViewport } from "@/lib/gl/viewport";
 import { createRig, type Insets } from "./rig";
@@ -67,11 +68,16 @@ function stage() {
   build();
 }
 
+/** 城堡被打時逃跑的小人（首頁那種，縮成一半才不會比城堡的門還高）：開場不用，畫面出來之後才做；全白、乘頂點色、不吃影子 */
+const FLAT: ToonMat = { k: "toon", top: [1, 1, 1], left: [1, 1, 1], right: [1, 1, 1], brick: 0, ao: 0, aoBase: 0, crack: 0, shade: 0, tint: 1, pane: [0, 0, 0], hole: [0.07, 0.03, 0.02], depth: 0 };
+let shapes: [Geo, Geo] | null = null;
+const runner = { get geos() { return (shapes ??= [runawayGeo("#d8432a"), runawayGeo("#2f5fc0")]); }, mat: FLAT, size: 0.5 };
+
 function build() {
   if (!scene || !loaded || !renderer || !rig || game) return;
   const t0 = performance.now();
   game = createGame(scene.file, scene.f32, rig, {
-    reducedMotion,
+    reducedMotion, runner,
     events: {
       land: (id) => shell.ctx.postMessage({ type: "land", id }),
       collapsed: (side) => shell.ctx.postMessage({ type: "collapsed", side }),
@@ -86,6 +92,7 @@ function build() {
   renderer.checkShaders();
   shell.spin(t0);
   shell.mark("built");
+  setTimeout(() => runner.geos, 1000);
 }
 
 let last = 0;
