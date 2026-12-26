@@ -42,14 +42,14 @@ test("遊玩頁的圓鈕：八張牌整盤放得進畫面；重新與離開都�
   const bar = page.locator("#game-stage > header");
   await bar.getByRole("button", { name: "暫停" }).click();
   expect(await bar.getByRole("button").evaluateAll((all) => all.map((b) => b.getAttribute("aria-label")))).toEqual(
-    expect.arrayContaining(["離開", "說明", "繼續", "設定", "開啟音效", "重新開始"]),
+    expect.arrayContaining(["離開", "說明", "繼續", "設定", "聲音設定", "重新開始"]),
   );
   // 偷看只有兩秒：暫停、開設定都要停住
   const hidden = page.locator('.memory-card[data-face-up="false"]');
   await page.waitForTimeout(2300);
   await expect(hidden).toHaveCount(0);
   await page.getByRole("button", { name: "繼續遊戲" }).click();
-  await bar.getByRole("button", { name: "設定" }).click();
+  await bar.getByRole("button", { name: "設定", exact: true }).click();
   await page.waitForTimeout(2300);
   await expect(hidden).toHaveCount(0);
   await page.getByRole("dialog").getByRole("button", { name: "繼續遊戲" }).click();

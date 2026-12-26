@@ -1,5 +1,6 @@
 "use client";
 
+import { useSfxVolume } from "@/lib/audio";
 import { pages, type PageWithKey } from "@/app/pages.config";
 import { Button } from "@/components/atoms/shadcn/button";
 import { DrawStage, SETUP_FRAME } from "./DrawStage";
@@ -68,6 +69,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
     show();
   });
 
+  const sfxVolume = useSfxVolume();
   const [round, setRound] = useState<Round | null>(null);
   const [revealed, setRevealed] = useState<number[]>([]);
   const [focus, setFocus] = useState<number | null>(null);
@@ -113,7 +115,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
     const fresh = finished.filter((p) => !revealed.includes(p));
     if (!fresh.length) return;
     setRevealed((r) => [...r, ...fresh]);
-    if (sound) ui.play(three ? "select" : "reward");
+    if (sound) ui.play(three ? "select" : "reward", { volume: sfxVolume });
   };
   const finished = players > 0 && revealed.length === players;
   useEffect(() => {
@@ -155,7 +157,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
     const timer = window.setTimeout(
       () => {
         setLoaded((l) => Math.min(players, l + 1));
-        if (sound) ui.play("press", { volume: 0.5 });
+        if (sound) ui.play("press", { volume: 0.5 * sfxVolume });
       },
       loaded === 0 ? 400 : Math.min(320, 4500 / players),
     );
@@ -179,7 +181,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
     if (!loadedAll || open || listed || running || turn === null || turn === -1 || heralded.current.has(turn)) return;
     heralded.current.add(turn);
     setHerald(turn);
-    if (sound) ui.play("progress-step");
+    if (sound) ui.play("progress-step", { volume: sfxVolume });
   }, [loadedAll, open, listed, running, turn, sound]);
   useEffect(() => {
     if (herald === null) return;
@@ -278,7 +280,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
                 {listed && !open && (
                   <ResultList
                     rows={round.names.map((name, i) => ({ name, result: resultOf(i) }))}
-                    onRow={(last) => sound && ui.play(last ? "reward" : "progress-step")}
+                    onRow={(last) => sound && ui.play(last ? "reward" : "progress-step", { volume: sfxVolume })}
                     onPick={(player) => {
                       setFocus(player);
                       setListed(false);

@@ -53,4 +53,7 @@ test("大富翁：背景音樂循環，結算的加分、三下與冠軍各響�
   await page.getByRole("button", { name: "公佈最終結果" }).click();
   await expect.poll(() => heard(false)).toEqual(["monopoly-bonus", "monopoly-drum", "monopoly-drum", "monopoly-drum", "monopoly-victory"]);
   expect(await heard(true)).toEqual(["gameover"]);
+  // 結算音樂的原檔大聲很多，要壓到不蓋過音效
+  const award = await page.evaluate(() => (window as unknown as { Howler: { _howls: { _src: string; volume: () => number }[] } }).Howler._howls.find((howl) => howl._src.includes("gameover"))!.volume());
+  expect(award).toBeCloseTo(0.3 * 0.25);
 });

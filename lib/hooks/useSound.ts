@@ -2,7 +2,7 @@ import { Howl } from "howler";
 import { useCallback, useEffect } from "react";
 import { createUISFX } from "uisfx";
 import type { Power } from "@/lib/cannon/game";
-import { useAudioStore } from "@/lib/monopoly/audio";
+import { useSfxVolume } from "@/lib/audio";
 
 // 答對／答錯改用 uisfx 合成音（minimal pack），不再抓 mp3。
 // createUISFX 有 typeof window 守衛、AudioContext 延遲建立，模組層級建立在 SSR 下安全。
@@ -47,7 +47,7 @@ const howl = (name: keyof typeof BASE_VOLUME) =>
 export const loadSounds = (...names: (keyof typeof BASE_VOLUME)[]) => names.forEach(howl);
 
 export const useSound = () => {
-  const sfxVolume = useAudioStore((s) => s.sfxVolume);
+  const sfxVolume = useSfxVolume();
 
   // 在組件卸載時停止所有音效
   useEffect(() => {

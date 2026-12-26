@@ -26,7 +26,7 @@
 | `press.mp3` | `shared-press` |
 | `countdown.mp3`、`countdown-go.mp3` | `shared-tick`、`shared-tick-go` |
 | `territory-victory.mp3`、`territory-tie.mp3` | 同名 |
-| `monopoly-bgm.mp3`（循環，由 `BgmController.tsx` 播）、`monopoly-bonus.mp3`、`monopoly-drum.mp3`、`monopoly-victory.mp3` | 同名 |
+| `monopoly-bgm.mp3`（循環，由 `components/molecules/UnitMusic.tsx` 播，每個單元共用）、`monopoly-bonus.mp3`、`monopoly-drum.mp3`、`monopoly-victory.mp3` | 同名 |
 
 ## 改一個音效
 

@@ -165,7 +165,7 @@ test("遊玩時右側圓鈕依序排列，暫停倒數、確認後才換地圖�
   await setup(page);
   await tab(page, "開始遊戲");
 
-  const names = ["全螢幕", "說明", "關閉音效", "設定", "重新開始", "暫停"];
+  const names = ["全螢幕", "說明", "聲音設定", "設定", "重新開始", "暫停"];
   const controls = names.map((name) => page.getByRole("button", { name, exact: true }));
   await expect(controls.at(-1)!).toBeVisible();
   const right = await Promise.all(controls.map((control) => control.boundingBox()));

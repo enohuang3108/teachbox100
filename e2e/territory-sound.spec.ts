@@ -59,7 +59,9 @@ test("領地戰：準備好了、倒數、開始與勝負各響自己的聲音�
   await expect(board.getByText(/隊 獲勝！/)).toBeVisible();
   await expect.poll(async () => (await heard()).at(-1)).toBe("territory-victory");
 
+  await page.getByRole("button", { name: "聲音設定", exact: true }).click();
   await page.getByRole("button", { name: "關閉音效" }).click();
+  await page.keyboard.press("Escape");
   const before = (await heard()).length;
   await page.getByRole("button", { name: "再來一局", exact: true }).click();
   await ready();

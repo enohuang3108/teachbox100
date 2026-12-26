@@ -9,12 +9,14 @@ import {
 } from "@/lib/jsonld";
 import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
 import { PLAY_BTN } from "@/lib/ui-classes";
 import { Tip } from "./GamePageTemplate";
 import { UnitHelp } from "@/components/organisms/UnitHelp";
+import { hasMusic } from "@/lib/audio";
+import { SoundPanel } from "../molecules/SoundPanel";
+import { UnitMusic, type Track } from "../molecules/UnitMusic";
 import { SetupStage, type SetupStageProps } from "./SetupStage";
 import { UnitFont } from "./UnitFont";
 import { PageTitleBar } from "../molecules/PageTitleBar";
@@ -34,6 +36,7 @@ export const PageTemplate = ({
   children,
   actions,
   setup,
+  track,
   linkOf = (path) => path,
 }: {
   page: PageWithKey;
@@ -41,6 +44,8 @@ export const PageTemplate = ({
   actions?: UnitActions;
   /** 設定頁就是遊戲本身：場景鋪滿螢幕，左邊標題、右邊設定卡，按開始後卡片退場。說明與 FAQ 收進頂列的「?」 */
   setup: SetupStageProps;
+  /** 現在放哪一首背景音樂；不給就是遊玩那首 */
+  track?: Track;
   /** 頂列的連結換成別的網址：自己引擎的實驗版要連到實驗版的姊妹頁 */
   linkOf?: (path: string) => string;
 }) => {
@@ -63,7 +68,7 @@ export const PageTemplate = ({
       {help}
       <div className="contents" inert={setup.open}>
         {actions.hint}
-        {actions.sound && <SoundToggleButton {...actions.sound} className={PLAY_BTN} tipSide="left" />}
+        {actions.sound && <SoundPanel unit={key} sound={actions.sound.on} onSound={actions.sound.onToggle} />}
         {actions.onSettings && <SettingsButton onClick={actions.onSettings} className={PLAY_BTN} tipSide="left" />}
         {actions.reset && (
           <Tip label={actions.reset.label} side="left">
@@ -72,11 +77,18 @@ export const PageTemplate = ({
         )}
       </div>
     </TooltipProvider>
+  ) : setup.started && !setup.play && hasMusic(key) ? (
+    // 沒有設定也沒有工具的展示頁（認識新臺幣）：音樂還是要關得掉
+    <TooltipProvider delayDuration={350} skipDelayDuration={600}>
+      {help}
+      <SoundPanel unit={key} />
+    </TooltipProvider>
   ) : help;
 
   return (
     <>
       <UnitFont />
+      {hasMusic(key) && <UnitMusic unit={key} playing={setup.started} track={track} />}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -5,9 +5,9 @@ import { RefreshCWIcon } from "@/components/atoms/ani-icons/refresh-cw";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { FullscreenButton } from "@/components/atoms/FullscreenButton";
 import { SettingsButton } from "@/components/atoms/SettingsButton";
-import { SoundToggleButton } from "@/components/atoms/SoundToggleButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { TooltipProvider } from "@/components/atoms/shadcn/tooltip";
+import { SoundPanel } from "@/components/molecules/SoundPanel";
 import { UnitHelp } from "@/components/organisms/UnitHelp";
 import { Tip } from "@/components/templates/GamePageTemplate";
 import { GAME_STAGE_ID } from "@/components/templates/PageTemplate";
@@ -44,8 +44,8 @@ interface PlayBase {
   phoneRow?: boolean;
 }
 
-/** 聲音只有開關就給 sound；有自己的音量面板就給 audio（用 PLAY_BTN 的樣式）；不會出聲的工具給 audio: null，就沒有這顆 */
-export type PlayControls = PlayBase & ({ sound: boolean; onSound: (on: boolean) => void } | { audio: ReactNode });
+/** sound 是這個單元的音效開關；背景音樂由 PageTemplate 放、面板自己調。完全不能出聲的（噪音計）給 audio: null，就沒有這顆 */
+export type PlayControls = PlayBase & ({ sound: boolean; onSound: (on: boolean) => void } | { audio: null });
 
 type Copy = { title: string; description: string; cancel: string; confirm: string };
 const CONFIRM: Record<"exit" | "restart", Copy> = {
@@ -128,11 +128,7 @@ export function PlayBar({
             <FullscreenButton targetId={GAME_STAGE_ID} className={PLAY_BTN} floatingExit={false} />
           </Tip>
           <UnitHelp pageKey={String(page.key)} page={page} className={PLAY_BTN} onOpenChange={pause?.setBlocked} />
-          {"audio" in play ? (
-            play.audio
-          ) : (
-            <SoundToggleButton on={play.sound} onToggle={play.onSound} className={PLAY_BTN} tipSide="left" />
-          )}
+          {"sound" in play && <SoundPanel unit={String(page.key)} sound={play.sound} onSound={play.onSound} />}
           <div inert={setupOpen} className={column}>
             <SettingsButton onClick={onSettings} className={PLAY_BTN} tipSide="left" />
             {onRestart && (

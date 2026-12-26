@@ -25,7 +25,9 @@ for (const path of pages) {
     await expect(page.getByRole("button", { name: "暫停", exact: true })).toHaveCount(0);
 
     // 聲音開關記在這台裝置
+    await page.getByRole("button", { name: "聲音設定", exact: true }).click();
     await page.getByRole("button", { name: "關閉音效", exact: true }).click();
+    await page.keyboard.press("Escape");
     expect(await page.evaluate(() => localStorage.getItem("practiceSound"))).toBe("false");
 
     await page.getByRole("button", { name: "離開", exact: true }).click();

@@ -6,7 +6,7 @@ import { ACTION_BTN } from "@/components/templates/GamePageTemplate";
 import { FeedbackButton } from "./FeedbackButton";
 import { FullscreenButton } from "./FullscreenButton";
 import { SettingsButton } from "./SettingsButton";
-import { SoundToggleButton } from "./SoundToggleButton";
+import { SoundPanel } from "@/components/molecules/SoundPanel";
 
 /**
  * 教材頁右上角那一排。全部共用 `ACTION_BTN` 這一組 class，
@@ -35,18 +35,10 @@ export const 整排: Story = {
     return (
       <>
         <FeedbackButton className={ACTION_BTN} label="使用回饋" />
-        <SoundToggleButton on={sound} onToggle={setSound} />
+        <SoundPanel unit="territory" sound={sound} onSound={setSound} />
         <SettingsButton onClick={() => {}} />
         <FullscreenButton targetId="storybook-stage" />
       </>
     );
-  },
-};
-
-/** 音效鈕是唯一有開關狀態的一顆，`aria-pressed` 要跟著換。 */
-export const 音效開關: Story = {
-  render: () => {
-    const [sound, setSound] = useState(true);
-    return <SoundToggleButton on={sound} onToggle={setSound} />;
   },
 };
