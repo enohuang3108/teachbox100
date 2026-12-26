@@ -61,12 +61,18 @@ function Row({ label, icon: Icon, off: Off, on, volume, fallback, onChange }: {
  * 遊玩頁的聲音鈕：打開後背景音樂與音效各一列，各自靜音、各自調音量。
  * 不會出聲的單元不給 sound，就只有背景音樂。要放在 TooltipProvider 裡面。
  */
-export function SoundPanel({ unit, sound, onSound }: { unit: string; sound?: boolean; onSound?: (on: boolean) => void }) {
+export function SoundPanel({ unit, sound, onSound, row = false }: {
+  unit: string;
+  sound?: boolean;
+  onSound?: (on: boolean) => void;
+  /** 桌機的圓鈕也是橫排。橫排往下開，才不會切掉或蓋住旁邊的鈕；手機每個單元都是橫排 */
+  row?: boolean;
+}) {
   const { bgmVolume, sfxVolume } = useAudioStore();
   const music = useMusicOn(unit);
   const sfx = !!sound && sfxVolume > 0;
-  // 手機的圓鈕排成一排，左邊放不下面板
-  const side = useIsMobile() ? "bottom" : "left";
+  const isMobile = useIsMobile();
+  const side = row || isMobile ? "bottom" : "left";
 
   return (
     <Popover>

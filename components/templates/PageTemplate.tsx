@@ -81,7 +81,7 @@ export const PageTemplate = ({
     // 沒有設定也沒有工具的展示頁（認識新臺幣）：音樂還是要關得掉
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>
       {help}
-      <SoundPanel unit={key} />
+      <SoundPanel unit={key} row />
     </TooltipProvider>
   ) : help;
 
