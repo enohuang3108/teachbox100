@@ -19,13 +19,14 @@
 
 ## 遊戲裡用到哪了
 
-音檔在 `public/sounds/`，由 `lib/hooks/useSound.ts` 播。領地戰已經換好，其他單元還是舊的聲音。
+音檔在 `public/sounds/`，由 `lib/hooks/useSound.ts` 播。領地戰與大富翁已經換好，其他單元還是舊的聲音。大富翁的擲骰子、進監獄、金錢進出、結算音樂聽過後決定沿用原本的，不用換。
 
 | 音檔 | 原始碼 |
 | --- | --- |
 | `press.mp3` | `shared-press` |
 | `countdown.mp3`、`countdown-go.mp3` | `shared-tick`、`shared-tick-go` |
 | `territory-victory.mp3`、`territory-tie.mp3` | 同名 |
+| `monopoly-bgm.mp3`（循環，由 `BgmController.tsx` 播）、`monopoly-bonus.mp3`、`monopoly-drum.mp3`、`monopoly-victory.mp3` | 同名 |
 
 ## 改一個音效
 

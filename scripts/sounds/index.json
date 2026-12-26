@@ -2,31 +2,40 @@
   "product": "teachbox100",
   "sounds": [
     {
-      "file": "monopoly-money/2A.music.js",
-      "title": "大富翁：金錢進出",
-      "label": "按下一聲，金額彈出時幾枚硬幣落進手裡",
+      "file": "monopoly-bgm/1A.music.js",
+      "title": "大富翁：背景音樂",
+      "label": "木琴散步：木琴唱旋律，後半換鐵琴回答",
       "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.2,
+      "picked": true,
+      "max_seconds": 32,
+      "target_lufs": -20
+    },
+    {
+      "file": "monopoly-bonus/1C.music.js",
+      "title": "大富翁：公布加分",
+      "label": "鐵琴和弦鋪底，木琴叮叮兩下像錢幣",
+      "engine": "walzer",
+      "picked": true,
+      "max_seconds": 1.5,
       "target_lufs": -14
     },
     {
-      "file": "monopoly-money/2B.music.js",
-      "title": "大富翁：金錢進出",
-      "label": "按下一聲，金額彈出時櫃檯鈴響",
+      "file": "monopoly-drum/1D.music.js",
+      "title": "大富翁：公布冠軍前的三下",
+      "label": "大鼓悶悶一下，高音木琴點一下",
       "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.2,
-      "target_lufs": -14
+      "picked": true,
+      "max_seconds": 0.5,
+      "target_lufs": -16
     },
     {
-      "file": "monopoly-money/2C.music.js",
-      "title": "大富翁：金錢進出",
-      "label": "按下一聲，金額彈出時撥幾顆算盤珠",
+      "file": "monopoly-victory/1D.music.js",
+      "title": "大富翁：公布冠軍",
+      "label": "一開始就是最大的和弦，接著音像紙屑一個一個落下來",
       "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.2,
-      "target_lufs": -14
+      "picked": true,
+      "max_seconds": 3,
+      "target_lufs": -11
     },
     {
       "file": "shared-press/1P.music.js",

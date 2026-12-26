@@ -31,6 +31,9 @@ const BASE_VOLUME = {
   "countdown-go": 1,
   "territory-victory": 1,
   "territory-tie": 1,
+  "monopoly-bonus": 1,
+  "monopoly-drum": 1,
+  "monopoly-victory": 1,
 } as const;
 
 const CAST = { meteor: "meteor-fall", lightning: "lightning-charge" } as const satisfies Record<Power, string>;
@@ -163,9 +166,9 @@ export const useSound = () => {
     ui.play("progress-step", { volume: sfxVolume });
   }, [sfxVolume]);
 
-  /** 播一個 Sound Studio 選好的音檔。領地戰先換，其他單元還用上面那組 uisfx */
+  /** 播一個 Sound Studio 選好的音檔。領地戰與大富翁換好了，其他單元還用上面那組 uisfx */
   const playFile = useCallback(
-    (name: "press" | "countdown" | "countdown-go" | "territory-victory" | "territory-tie") => {
+    (name: "press" | "countdown" | "countdown-go" | "territory-victory" | "territory-tie" | "monopoly-bonus" | "monopoly-drum" | "monopoly-victory") => {
       const file = howl(name);
       file.volume(BASE_VOLUME[name] * sfxVolume);
       file.play();

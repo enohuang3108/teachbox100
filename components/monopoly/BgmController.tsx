@@ -11,7 +11,7 @@ import type { GamePhase } from "@/lib/monopoly/types";
 // 也不要等到開局才建：howler 在建第一個 Howl 時才開始聽「使用者碰了畫面」，iPad 要靠按「開始遊戲」那一下解鎖聲音
 const create = () => {
   const loop = (src: string) => new Howl({ src: [src], loop: true, volume: 0.3 });
-  return { bgm: loop("/sounds/bgm.mp3"), gameover: loop("/sounds/gameover.mp3") };
+  return { bgm: loop("/sounds/monopoly-bgm.mp3"), gameover: loop("/sounds/gameover.mp3") };
 };
 let tracks: ReturnType<typeof create> | undefined;
 const music = () => (tracks ??= create());

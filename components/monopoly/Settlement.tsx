@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/atoms/shadcn/button";
 import { realisticEffect } from "@/lib/helpers/confetti-effects";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { settle, type BonusAward, type SettlementRow } from "@/lib/monopoly/rules";
 import { BONUS_LABEL, type GameState, type Player } from "@/lib/monopoly/types";
 import { cn } from "@/lib/utils";
@@ -48,14 +48,17 @@ export function Settlement({
   const { awards, rows } = useMemo(() => settle(game), [game]);
   const players = useMemo(() => game.players, [game.players]);
   const reduce = !!useReducedMotion();
-  const { playBonusSound, playCountdownTick, playVictorySound } = useSound();
+  const { playFile } = useSound();
   // scene：0 現金、1..n 第幾項加分、n+1 最終結果
   const finalScene = awards.length + 1;
   const [scene, setScene] = useState(0);
   const [drumming, setDrumming] = useState(false);
   const timers = useRef<number[]>([]);
 
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => {
+    loadSounds("monopoly-bonus", "monopoly-drum", "monopoly-victory");
+    return () => timers.current.forEach(clearTimeout);
+  }, []);
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
   };
@@ -66,23 +69,23 @@ export function Settlement({
     if (to < finalScene) {
       setScene(to);
       // 得獎者彈出來的那一刻響
-      if (awards[to - 1].winners.length > 0) later(playBonusSound, reduce ? 0 : 380);
+      if (awards[to - 1].winners.length > 0) later(() => playFile("monopoly-bonus"), reduce ? 0 : 380);
       return;
     }
     // 最後一步：先停頓「最終結果是...」，每個點一聲，再揭曉
     setDrumming(true);
-    [0, 1, 2].forEach((d) => later(playCountdownTick, 300 + d * 400));
+    [0, 1, 2].forEach((d) => later(() => playFile("monopoly-drum"), 300 + d * 400));
     later(() => {
       setDrumming(false);
       setScene(finalScene);
       later(() => {
-        playVictorySound();
+        playFile("monopoly-victory");
         realisticEffect();
       }, reduce ? 0 : 900);
     }, DRUM_MS);
     // later 只寫 ref，不必列進依賴
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drumming, scene, finalScene, awards, reduce, playBonusSound, playCountdownTick, playVictorySound]);
+  }, [drumming, scene, finalScene, awards, reduce, playFile]);
 
   // 遙控筆／鍵盤翻頁：焦點在按鈕上時讓按鈕自己處理 Enter／空白，免得一次跳兩幕
   useEffect(() => {
