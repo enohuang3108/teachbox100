@@ -141,7 +141,8 @@ const RELAY_RETRY_MS = 5000;
  */
 export function watchRelays(
   { getRelaySockets, setRelayConnectivity }: Awaited<ReturnType<typeof loadSignaling>>,
-  feature: string,
+  /** 送 Sentry 時標明是哪個單元；unit 寫進訊息，改字會讓既有的 issue 斷成兩個 */
+  { feature, unit }: { feature: string; unit: string },
   onStatus: (relay: RelayStatus) => void,
 ) {
   const startedAt = Date.now();
@@ -158,7 +159,7 @@ export function watchRelays(
     if (status === "up") reportedDown = false;
     if (status === "down" && !reportedDown) {
       reportedDown = true;
-      Sentry.captureMessage("Classroom signaling relays unavailable", {
+      Sentry.captureMessage(`${unit} signaling relays unavailable`, {
         level: "warning",
         tags: { feature, phase: "relay-connect" },
         extra: {

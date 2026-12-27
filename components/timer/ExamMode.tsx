@@ -27,7 +27,7 @@ export function ExamMode({
   soundOn: boolean;
 }) {
   const [now, setNow] = useState(() => Date.now());
-  const { playBonusSound, playGoSound } = useSound();
+  const { playFile, stopFile, playGoSound } = useSound();
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 100);
@@ -46,7 +46,7 @@ export function ExamMode({
   const exams = slots.filter((s) => !s.rest);
   const started = exams.filter((s) => hasStarted(s, clock, date)).length;
 
-  // 看著畫面時：開考播一聲、考完響三聲。剛打開頁面、或剛改過時間表時已經過的不算
+  // 看著畫面時：開考播一聲、考完響鈴。剛打開頁面、或剛改過時間表時已經過的不算
   const last = useRef<{
     slots: ExamSlot[];
     started: number;
@@ -57,14 +57,15 @@ export function ExamMode({
     last.current = { slots, started, over: examsOver };
     if (!prev || prev.slots !== slots || !soundOn) return;
     const ended = examsOver > prev.over;
-    if (ended) {
-      [0, 520, 1040].forEach((d) => window.setTimeout(playBonusSound, d));
-    }
-    // 上一科結束與下一科開始在同一刻時，等鈴響完再播開考，兩個聲音才分得出來
+    if (ended) playFile("timer-ring");
+    // 上一科結束與下一科開始在同一刻時，等鈴響完（1.7 秒）再播開考，兩個聲音才分得出來
     if (started > prev.started) {
       window.setTimeout(playGoSound, ended ? 1800 : 0);
     }
-  }, [slots, started, examsOver, soundOn, playBonusSound, playGoSound]);
+  }, [slots, started, examsOver, soundOn, playFile, playGoSound]);
+  useEffect(() => {
+    if (!soundOn) stopFile("timer-ring");
+  }, [soundOn, stopFile]);
 
   return (
     <div

@@ -25,6 +25,9 @@ import { playableOf } from "@/lib/territory/rules";
 
 const pageInfo: PageWithKey = { ...pages["rail-rush"], key: "rail-rush" };
 
+/** 火車停站時車頭在 path 的第幾格，對應 lib/rail-rush/game.ts 的 createGame */
+const START_HEAD = 2;
+
 /** 3D 由路由傳進來 */
 export interface RailScene3D {
   Scene: ComponentType<SceneProps>;
@@ -85,7 +88,7 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
   const sounds = useSound();
   const { countdown, game, scene } = rail;
   useEffect(() => {
-    if (sound && scene === "play") loadSounds("chop");
+    if (sound && scene === "play") loadSounds("chop", "rail-track", "rail-depart", "rail-connect");
   }, [sound, scene]);
 
   useEffect(() => {
@@ -102,15 +105,32 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
   useEffect(() => {
-    if (sound && game.connected) sounds.playGoSound();
+    // 火車真的走出第一格才鳴笛，不是倒數完那一刻
+    if (sound && game.head === START_HEAD + 1 && !game.connected) sounds.playFile("rail-depart");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game.head]);
+  useEffect(() => {
+    if (!sound || !game.connected) return;
+    // 兩聲都是汽笛，剛開動就接通時只留接通
+    sounds.stopFile("rail-depart");
+    sounds.playFile("rail-connect");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [game.connected]);
+  const { stopFile } = sounds;
+  useEffect(() => {
+    if (!sound) return;
+    // 關掉音效、重新開始或離開這一局，汽笛就停
+    return () => {
+      stopFile("rail-depart");
+      stopFile("rail-connect");
+    };
+  }, [sound, rail.round, stopFile]);
 
   const press = (cell: Cell, quiet = false) => {
     const event = rail.press(cell);
     if (!sound || !event || (quiet && event.startsWith("no"))) return;
     if (event === "clear") sounds.playChopSound();
-    else if (event === "rail") sounds.playAddSound();
+    else if (event === "rail") sounds.playFile("rail-track");
     else sounds.playWrongSound();
   };
   const pull = (cell: Cell) => {

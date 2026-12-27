@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type ComponentType, type ReactNode, type Ref, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode, type Ref, type RefObject } from "react";
 import { ReleaseButton } from "@/components/atoms/ReleaseButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import {
@@ -11,6 +11,7 @@ import {
   TeamQuestionCard,
   TeamReady,
 } from "@/components/organisms/TeamQuestionCard";
+import { useSound } from "@/lib/hooks/useSound";
 import { useInsets, useLaneInset, type Insets } from "@/lib/hooks/useInsets";
 import {
   countPieces,
@@ -60,6 +61,7 @@ export function MorrisStage({
   // 沒有 WebGL 或顯示卡中途收走：換回平面棋盤，題目與結果照常。
   // 一開始就先試，不等場景的程式載完才發現，畫面不會先排 3D 版再跳
   const [flat, setFlat] = useState(noWebGL);
+  usePlaceSound(state.board, sound, flat);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const moving = state.phase === "move" ? state.movingSide : null;
   const relocating = moving ? countPieces(state.board, moving) >= 3 : false;
@@ -183,6 +185,25 @@ export function MorrisStage({
       )}
     </div>
   );
+}
+
+/** 棋從按下到碰到棋盤多久，對應 components/morris-lite/worker.ts：add 掉 520ms、drop 在七成時到底；move 搬 560ms、最後才放下 */
+const DROP_LAND_MS = 520 * 0.7;
+const MOVE_LAND_MS = 560;
+
+/** 棋落到棋盤那一刻響；平面棋盤與減少動態時棋直接出現，立刻響 */
+function usePlaceSound(board: Cell[], enabled: boolean, flat: boolean) {
+  const { playFile } = useSound();
+  const previous = useRef(board);
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = board;
+    if (!enabled || before === board || !board.some(Boolean)) return;
+    const instant = flat || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const moved = board.filter(Boolean).length === before.filter(Boolean).length;
+    const timer = window.setTimeout(() => playFile("morris-place"), instant ? 0 : moved ? MOVE_LAND_MS : DROP_LAND_MS);
+    return () => window.clearTimeout(timer);
+  }, [board, enabled, flat, playFile]);
 }
 
 function noWebGL() {

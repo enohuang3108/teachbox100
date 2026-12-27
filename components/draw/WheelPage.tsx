@@ -9,6 +9,7 @@ import { PageTemplate } from "@/components/templates/PageTemplate";
 import { SetupPanel } from "@/components/wheel/SetupPanel";
 import { useWheel } from "@/components/wheel/useWheel";
 import { Wheel } from "@/components/wheel/Wheel";
+import { loadSounds } from "@/lib/hooks/useSound";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { cn } from "@/lib/utils";
 import { parseEntries } from "@/lib/wheel/game";
@@ -23,7 +24,10 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
   useEffect(() => setHydrated(true), []);
 
   const { text, removeOnPick, sound, setSound } = useWheelStore();
-  const { open, show, started, round, changed, resume, panel } = useSetupRound({ text, removeOnPick }, useWheelStore.setState, () => wheel.restoreAll());
+  const { open, show, started, round, changed, resume, panel } = useSetupRound({ text, removeOnPick }, useWheelStore.setState, () => {
+    if (sound) loadSounds("wheel-spin");
+    wheel.restoreAll();
+  });
   useSharedSetup("wheel", (setup) => {
     useWheelStore.setState(setup);
     show();

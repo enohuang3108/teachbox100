@@ -7,7 +7,7 @@ import { SetupPanel } from "@/components/morris/SetupPanel";
 import { useMorrisGame } from "@/components/morris/useMorrisGame";
 import { usePause } from "@/components/molecules/PlayBar";
 import { PageTemplate } from "@/components/templates/PageTemplate";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { useMorrisStore } from "@/lib/morris/store";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
@@ -56,6 +56,7 @@ export function MorrisPage({ Scene, canvas }: { Scene: ComponentType<MorrisScene
   const over = game.state.phase === "over";
 
   const begin = () => {
+    if (sound) loadSounds("morris-place");
     setRound(draft);
     game.restart();
     setSetupOpen(false);
@@ -133,12 +134,10 @@ function useGameSounds(
   const {
     playCorrectSound,
     playWrongSound,
-    playAddSound,
     playCountdownTick,
     playGoSound,
   } = useSound();
   const previousCountdown = useRef<number | null>(null);
-  const previousBoard = useRef(state.board);
   const previousFeedback = useRef({
     red: state.lanes.red.feedback,
     blue: state.lanes.blue.feedback,
@@ -171,10 +170,4 @@ function useGameSounds(
     playCorrectSound,
     playWrongSound,
   ]);
-
-  useEffect(() => {
-    const changed = previousBoard.current !== state.board;
-    previousBoard.current = state.board;
-    if (enabled && changed && state.board.some(Boolean)) playAddSound();
-  }, [enabled, state.board, playAddSound]);
 }

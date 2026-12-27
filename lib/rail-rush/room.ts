@@ -75,7 +75,7 @@ async function enter(code: string, asHost: boolean) {
   try {
     const signaling = await loadSignaling();
     stopRelays?.();
-    stopRelays = watchRelays(signaling, FEATURE, (relay) => set({ relay }));
+    stopRelays = watchRelays(signaling, { feature: FEATURE, unit: "Rail rush" }, (relay) => set({ relay }));
     return signaling.joinRoom(
       { appId: APP_ID, passive: !asHost, relayConfig: { urls: RELAYS, redundancy: RELAYS.length } },
       `${APP_ID}-${code}`,

@@ -96,7 +96,7 @@ async function connect(code: string, host: boolean) {
     const signaling = await loadSignaling();
     set({ relay: "connecting" });
     stopRelays?.();
-    stopRelays = watchRelays(signaling, "scoreboard-buzz", (relay) => set({ relay }));
+    stopRelays = watchRelays(signaling, { feature: "scoreboard-buzz", unit: "Scoreboard" }, (relay) => set({ relay }));
     phase = "join-room";
     r = signaling.joinRoom(
       { appId: APP_ID, relayConfig: { urls: RELAYS, redundancy: RELAYS.length } },
