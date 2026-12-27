@@ -98,13 +98,14 @@ test("live: 三台平板一起玩：同一格只有一個人做、別人看得�
   await expect(cell(loser, tree)).toBeEnabled();
   await answer(c, true);
   await expect(cell(a, rock)).toHaveCount(0);
-  for (const page of students) await expect(page.getByText("石頭 × 4", { exact: true })).toBeVisible();
+  for (const page of [teacher, ...students]) await expect(page.getByText("石頭 × 4", { exact: true })).toBeVisible();
+  await shot(teacher, "materials");
 
   // 誰都能鋪，一段花兩種材料
   await b.getByRole("button", { name: "回到軌道盡頭" }).click();
   await b.waitForTimeout(500);
   await cell(b, (await reachable(b, "open"))!).click();
-  for (const page of students) {
+  for (const page of [teacher, ...students]) {
     await expect(page.getByText("石頭 × 3", { exact: true })).toBeVisible();
     await expect(page.getByText("木材 × 2", { exact: true })).toBeVisible();
   }
@@ -126,17 +127,25 @@ test("live: 三台平板一起玩：同一格只有一個人做、別人看得�
     await a.mouse.up();
   }
   await a.waitForTimeout(400);
-  const far = await a.locator('[data-cell="tree"], [data-cell="rock"]').evaluateAll((cells) =>
-    cells.map((el) => el.getAttribute("aria-label")!).filter((label) => Number(label.match(/第 (\d+) 列/)![1]) >= 19));
-  expect(far.length).toBeGreaterThan(0);
-  await cell(a, far[far.length - 1]).click();
+  // 第 19 列起一定在大螢幕外；挑沒被按鈕或標籤蓋住的
+  const far = await a.locator('[data-cell="tree"]:not(:disabled), [data-cell="rock"]:not(:disabled)').evaluateAll((cells) =>
+    cells
+      .filter((el) => Number(el.getAttribute("aria-label")!.match(/第 (\d+) 列/)![1]) >= 19)
+      .find((el) => {
+        const box = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      })
+      ?.getAttribute("aria-label"),
+  );
+  expect(far).toBeTruthy();
+  await cell(a, far!).click({ timeout: 5000 });
   await expect(card(a)).toBeVisible();
   await a.waitForTimeout(600);
   await shot(a, "outer");
-  const [spot, asked] = [(await cell(a, far[far.length - 1]).boundingBox())!, (await card(a).boundingBox())!];
+  const [spot, asked] = [(await cell(a, far!).boundingBox())!, (await card(a).boundingBox())!];
   expect(spot.y + spot.height / 2).toBeLessThan(asked.y);
   await answer(a, true);
-  await expect(cell(b, far[far.length - 1])).toHaveCount(0);
+  await expect(cell(b, far!)).toHaveCount(0);
 
   // 做到一半斷線：那一格放開，重新加入還是原本的顏色
   const again = (await reachable(a, "tree"))!;

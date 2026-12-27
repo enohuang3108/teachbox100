@@ -236,3 +236,18 @@ test("自己引擎的版本：React 接手時鏡頭不跳（還沒量到設定�
   expect(sent.length).toBeGreaterThan(0);
   expect(Math.min(...sent)).toBeGreaterThan(300);
 });
+
+test("平板慢：程式載好之前就打好名字，載好之後名字還在、可以按加入", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/_next/static/chunks/**/*.js*", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto(`${RAIL_PATH}/join#ABCD`, { waitUntil: "commit" });
+  await page.getByRole("textbox", { name: "你的名字" }).fill("小明");
+  release();
+  await expect(page.getByRole("textbox", { name: "房號" })).toHaveValue("ABCD");
+  await expect(page.getByRole("textbox", { name: "你的名字" })).toHaveValue("小明");
+  await expect(page.getByRole("button", { name: "加入" })).toBeEnabled();
+});

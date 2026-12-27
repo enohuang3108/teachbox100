@@ -87,18 +87,17 @@ function TabletStage({ snapshot, game, color, live }: { snapshot: Snapshot; game
   const gliding = useRef(0);
   const clamp = useCallback(
     (p: { x: number; y: number }) => {
-      // 最外圈的樹石也要拖得進畫面；往下多讓四分之一個畫面，最下排的題目才不會蓋住它
+      // 最外圈的樹石也要拖得進畫面；答題時往下多讓四分之一個畫面，題目才不會蓋住最下排
       const x = Math.max(unit * 11, unit * 15.5 - size.width / 2), up = Math.max(unit * 7, unit * 11.5 - size.height / 2);
-      const down = unit * 10.5 + size.height / 4;
+      const down = asking.current ? unit * 10.5 + size.height / 4 : up;
       return { x: Math.max(-x, Math.min(x, p.x)), y: Math.max(-up, Math.min(down, p.y)) };
     },
     [unit, size],
   );
-  /** 滑過去看某一格；lift 是往上讓多少，題目才不會蓋住它 */
-  const glide = useCallback(
-    (cell: Cell, lift = 0) => {
+  const glideTo = useCallback(
+    (point: { x: number; y: number }) => {
       cancelAnimationFrame(gliding.current);
-      const from = lookNow.current, at = cellOffset(cell, unit), to = clamp({ x: at.x, y: at.y + lift });
+      const from = lookNow.current, to = clamp(point);
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches, since = performance.now();
       const step = (now: number) => {
         const k = still ? 1 : Math.min(1, (now - since) / 350), e = 1 - (1 - k) ** 3;
@@ -107,7 +106,15 @@ function TabletStage({ snapshot, game, color, live }: { snapshot: Snapshot; game
       };
       gliding.current = requestAnimationFrame(step);
     },
-    [clamp, unit],
+    [clamp],
+  );
+  /** 滑過去看某一格；lift 是往上讓多少，題目才不會蓋住它 */
+  const glide = useCallback(
+    (cell: Cell, lift = 0) => {
+      const at = cellOffset(cell, unit);
+      glideTo({ x: at.x, y: at.y + lift });
+    },
+    [glideTo, unit],
   );
   useEffect(() => () => cancelAnimationFrame(gliding.current), []);
 
@@ -174,6 +181,8 @@ function TabletStage({ snapshot, game, color, live }: { snapshot: Snapshot; game
   const targetCell = target?.cell;
   useEffect(() => {
     if (targetCell) glide(targetCell, size.height / 4);
+    // 題目收起來：看到地圖外面的空地就滑回來
+    else if (!ask && clamp(lookNow.current).y !== lookNow.current.y) glideTo(lookNow.current);
     // 只在換題時對準一次，之後學生可以自己拖開
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ask?.id]);

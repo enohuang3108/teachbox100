@@ -25,7 +25,7 @@ const DENSEST = 6;
 export const HOLD_MS = 20_000;
 /** crew 是連線的人數：人多材料來得快，火車跟著快 */
 export const stepMs = (level: Level, crew = 1) =>
-  level === "easy" ? 6000 : level === "hard" ? 8000 : Math.round(Math.min(30_000, Math.max(3000, 36_000 / Math.max(1, crew))));
+  level === "easy" ? 4500 : level === "hard" ? 6000 : Math.round(Math.max(2500, 27_000 / Math.max(1, crew)));
 
 /** 一局最多幾關 */
 export const MAX_STAGES = 10;

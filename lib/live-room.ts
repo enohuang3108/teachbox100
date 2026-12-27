@@ -222,14 +222,14 @@ export function addPlayer(
 ): Member[] {
   const name = String(raw.name).trim().slice(0, 12) || "同學";
   const uid = String(raw.uid);
+  // 一條連線一個身分：不能換 uid 多佔名額，也不能頂替斷線的同學
+  if (players.some((p) => p.id === peerId && p.uid !== uid)) return players;
   const owner = players.find((p) => p.uid === uid);
   if (owner) {
     if (owner.id !== peerId && online.has(owner.id)) return players;
     if (owner.id === peerId && owner.name === name) return players;
     return players.map((p) => (p === owner ? { ...p, id: peerId, name } : p));
   }
-  // 一條連線一個名額，不能換 uid 一直報到把名單塞滿
-  if (players.some((p) => p.id === peerId)) return players;
   // 計分板上限 40 組
   if (!uid || players.length >= MAX_PLAYERS) return players;
   return [...players, { id: peerId, uid, name }];

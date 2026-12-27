@@ -8,7 +8,7 @@ import { useInsets } from "@/lib/hooks/useInsets";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { MapGrid } from "./MapGrid";
-import { CHIP, StageStatus } from "./StageStatus";
+import { CHIP, Materials, StageStatus } from "./StageStatus";
 import { VIEW_ASPECT } from "./view";
 import type { SceneProps } from "./RailScene";
 import type { RailGame } from "./useRailGame";
@@ -35,7 +35,7 @@ export function RailStage({
   started: boolean;
   work: SceneProps["work"];
   paused: boolean;
-  /** 多人連線：大螢幕只看，沒有格子、狀態與題目 */
+  /** 多人連線：大螢幕只看，有材料數量，沒有格子與題目 */
   watch?: boolean;
   /** 多人連線：一個學生都沒連著 */
   alone?: boolean;
@@ -75,7 +75,7 @@ export function RailStage({
           filming && "invisible opacity-0",
         )}
       >
-        {!watch && <StageStatus game={game} countdown={countdown} hold={hold} />}
+        {watch ? <Materials game={game} /> : <StageStatus game={game} countdown={countdown} hold={hold} />}
         {watch && alone && <p className={CHIP}>沒有學生連線，火車先停著等</p>}
       </div>
 

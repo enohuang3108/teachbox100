@@ -54,6 +54,10 @@ describe("addPlayer", () => {
     expect(addPlayer([a, b], "a", { uid: "u-other", name: "灌水" }, new Set(["a", "b"]))).toEqual([a, b]);
   });
 
+  it("已經在名單裡的連線，不能拿斷線同學的 uid 頂替他", () => {
+    expect(addPlayer([a, b], "a", { uid: "u-b", name: "冒名" }, new Set(["a"]))).toEqual([a, b]);
+  });
+
   it("格子的主人還在線時，別人拿他的 uid 不能搶走格子", () => {
     expect(addPlayer([a, b], "evil", { uid: "u-a", name: "假的" }, new Set(["a", "b"]))).toEqual([a, b]);
   });

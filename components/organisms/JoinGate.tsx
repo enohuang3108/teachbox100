@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { claimDevice, type RelayStatus } from "@/lib/live-room";
 
@@ -23,6 +23,8 @@ export function JoinGate({
   // 房號走 hash 不走 query：不必包 Suspense，也不會被當成兩個不同網址收錄
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
+  const codeInput = useRef<HTMLInputElement>(null);
+  const nameInput = useRef<HTMLInputElement>(null);
   const [joined, setJoined] = useState(false);
   const [busy, setBusy] = useState(false);
   /** 這台裝置已經有另一個分頁加入了 */
@@ -71,12 +73,14 @@ export function JoinGate({
   useEffect(() => {
     // QR 頁一打開就預載；使用者填名字時連線模組已經在路上。
     warm();
-    const c = location.hash.slice(1).toUpperCase();
-    const n = localStorage.getItem("buzz-name") ?? "";
+    // 平板慢時，學生會在這段程式載好之前就先打字，不能蓋掉他打的
+    const typedCode = codeInput.current?.value.toUpperCase(), typedName = nameInput.current?.value;
+    const c = typedCode || location.hash.slice(1).toUpperCase();
+    const n = typedName || (localStorage.getItem("buzz-name") ?? "");
     setCode(c);
     setName(n);
-    // 掃過一次之後，重新整理就直接回到遊戲 —— 手機斷線時最快的復原方式
-    if (c && n) join(c, n);
+    // 掃過一次之後，重新整理就直接回到遊戲 —— 手機斷線時最快的復原方式。正在打字就等他自己按加入
+    if (c && n && !typedCode && !typedName) join(c, n);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -101,6 +105,7 @@ export function JoinGate({
         <label className="text-ink-soft flex flex-col gap-1 text-sm">
           房號
           <input
+            ref={codeInput}
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             autoCapitalize="characters"
@@ -110,6 +115,7 @@ export function JoinGate({
         <label className="text-ink-soft flex flex-col gap-1 text-sm">
           你的名字
           <input
+            ref={nameInput}
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={12}

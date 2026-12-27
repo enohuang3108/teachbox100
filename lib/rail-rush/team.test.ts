@@ -68,7 +68,7 @@ describe("全線通車多人", () => {
   it("人越多火車越快，有上下限", () => {
     const speeds = [1, 2, 5, 10, 40].map((n) => stepMs("team", n));
     expect(speeds).toEqual([...speeds].sort((a, b) => b - a));
-    expect(speeds.at(-1)).toBe(3000);
-    expect(speeds[0]).toBeLessThanOrEqual(30_000);
+    expect(speeds.at(-1)).toBe(2500);
+    expect(speeds[0]).toBe(27_000);
   });
 });
