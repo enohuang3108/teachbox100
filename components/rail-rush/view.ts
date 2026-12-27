@@ -35,6 +35,12 @@ export const cellRect = ({ x, y }: Cell) => ({
   height: `${100 / ROWS}%`,
 });
 
+/** 格子中心離地圖框正中央多遠；unit 是一格的像素。平板拖著看地圖時用來對準某一格 */
+export const cellOffset = ({ x, y }: Cell, unit: number) => {
+  const gx = (x - (COLS - 1) / 2) * unit, gy = (y - (ROWS - 1) / 2) * unit;
+  return { x: cos * gx - sin * gy, y: tilt * (sin * gx + cos * gy) };
+};
+
 /** 運鏡：準備畫面 → 遊戲 → 進站或出事 */
 export type Scene = "ready" | "play" | "arrive" | "crash";
 /** 出事運鏡多長、第幾毫秒出軌或撞上 */

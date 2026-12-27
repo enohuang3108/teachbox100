@@ -4,9 +4,11 @@ import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNod
 import { pages, type PageWithKey } from "@/app/pages.config";
 import { usePause } from "@/components/molecules/PlayBar";
 import { QuizCard } from "@/components/rail-rush/QuizCard";
-import type { SceneProps } from "@/components/rail-rush/RailScene";
+import type { SceneProps, Work } from "@/components/rail-rush/RailScene";
 import { RailStage } from "@/components/rail-rush/RailStage";
 import { SetupPanel } from "@/components/rail-rush/SetupPanel";
+import { TeamLobby } from "@/components/rail-rush/TeamLobby";
+import { useTeamHost } from "@/components/rail-rush/useTeamHost";
 import { useRailGame } from "@/components/rail-rush/useRailGame";
 import { IMPACT_MS } from "@/components/rail-rush/view";
 import { PageTemplate } from "@/components/templates/PageTemplate";
@@ -16,6 +18,7 @@ import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
 import type { Question } from "@/lib/questions/types";
 import { obstacleAt, type Cell, type Game, type Obstacle } from "@/lib/rail-rush/game";
+import { openRoom, stayInRoom, useRailRoom } from "@/lib/rail-rush/room";
 import { useRailStore } from "@/lib/rail-rush/store";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { playableOf } from "@/lib/territory/rules";
@@ -38,13 +41,15 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
   const [setupOpen, setSetupOpen] = useState(true);
   const pause = usePause();
 
-  const { level, bankId, cap, ordered, sound, setSound } = useRailStore();
+  const { mode, level, stages, bankId, cap, ordered, sound, setSound } = useRailStore();
   const saved = useSelectedBank(bankId);
   const deck = useRef<QuestionDeck | null>(null);
   const [asked, setAsked] = useState<{ round: number; target: Obstacle; question: Question } | null>(null);
   useSharedSetup("rail-rush", (setup) => {
     useRailStore.setState({
+      mode: setup.mode ?? "solo",
       level: setup.level,
+      stages: setup.stages,
       bankId: receiveSharedBank(setup.bank, setup.title),
       cap: setup.cap,
       ordered: setup.ordered ?? false,
@@ -54,19 +59,29 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
 
   // 設定卡上現在的題庫與規則；round 是這一局開始時的那一份
   const draft = useMemo(
-    () => ({ level, bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap, ordered }),
-    [level, bankId, saved, cap, ordered],
+    () => ({ mode, level, stages, bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap, ordered }),
+    [mode, level, stages, bankId, saved, cap, ordered],
   );
   const [round, setRound] = useState(draft);
   // 比內容：改了又改回來就不用重開。朗讀、注音、音效不在裡面，隨時改都能接著玩
   const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
   const playable = useMemo(() => playableOf(round.bank, round.cap), [round]);
 
-  // 答題、暫停或開視窗時火車停住，關掉接著開
+  // 暫停或開視窗時火車停住，關掉接著開；答題時火車照開
   const covered = setupOpen || pause.frozen;
-  const rail = useRailGame(round.level, covered || asked !== null, firstMap);
-  // 換了一局，上一局的題目就不算
-  if (asked && asked.round !== rail.round) setAsked(null);
+  const team = round.mode === "team";
+  /** 多人：開始前讓學生掃 QR 加入 */
+  const [lobby, setLobby] = useState(false);
+  const online = useRailRoom((s) => s.online);
+  const code = useRailRoom((s) => s.code);
+  useEffect(stayInRoom, []);
+  // 一個學生都沒連著時火車停著等
+  const alone = team && online === 0;
+  const rail = useRailGame(team ? "team" : round.level, round.stages, covered || alone, firstMap, online);
+  // 換了一局，或答到一半火車出事、進站，這一題就不算
+  if (asked && (asked.round !== rail.round || rail.scene !== "play")) setAsked(null);
+  /** 正在答哪一格的題目，那一格就有工具在敲 */
+  const work = useMemo<Work[]>(() => (asked ? [{ id: asked.target.id }] : []), [asked]);
   const sounds = useSound();
   const { countdown, game, scene } = rail;
   useEffect(() => {
@@ -91,33 +106,41 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [game.connected]);
 
-  const press = (cell: Cell) => {
+  const press = (cell: Cell, quiet = false) => {
     const event = rail.press(cell);
-    if (!sound || !event) return;
+    if (!sound || !event || (quiet && event.startsWith("no"))) return;
     if (event === "clear") sounds.playChopSound();
     else if (event === "rail") sounds.playAddSound();
     else sounds.playWrongSound();
   };
+  const teamWork = useTeamHost({ active: started && team, rail, paused: covered || alone, playable, ordered: round.ordered, press });
   /** 放鐵軌直接放；樹和石頭先答一題 */
   const onTap = (cell: Cell) => {
     if (covered || !rail.tappable) return;
     const target = rail.tappable ? obstacleAt(game, cell) : undefined;
     if (!target) return press(cell);
+    if (asked) return; // 一次答一題；鐵軌可以邊答邊鋪
     const drawn = drawFromDeck(playable, deck.current, Math.random, round.ordered);
     deck.current = drawn.deck;
     if (drawn.item) setAsked({ round: rail.round, target, question: drawn.item });
   };
 
+  const next = () => {
+    if (draft.mode === "solo") return begin();
+    setLobby(true);
+    openRoom().catch(() => {}); // 連不上時等候室會寫出來
+  };
   const begin = () => {
+    setLobby(false);
     if (changed) deck.current = null;
     setRound(draft);
-    rail.start(draft.level);
+    rail.start(draft.mode === "team" ? "team" : draft.level);
     setSetupOpen(false);
     setStarted(true);
   };
   /** 回到剛才那一局；題庫與規則改回這一局用的 */
   const resume = () => {
-    useRailStore.setState({ level: round.level, bankId: round.bankId, cap: round.cap, ordered: round.ordered });
+    useRailStore.setState({ mode: round.mode, level: round.level, stages: round.stages, bankId: round.bankId, cap: round.cap, ordered: round.ordered });
     setSetupOpen(false);
   };
   const decided = scene === "arrive" || scene === "crash";
@@ -125,20 +148,20 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
     !started || decided ? (
       <SetupPanel
         playing={started}
-        startLabel="開始遊戲"
-        onStart={begin}
+        startLabel={draft.mode === "team" ? "讓學生加入" : "開始遊戲"}
+        onStart={next}
         cancel={decided ? { label: "回到結果", onClick: resume } : undefined}
       />
     ) : changed ? (
       <SetupPanel
         playing
-        startLabel="重新開始"
-        onStart={begin}
+        startLabel={draft.mode === "team" ? "讓學生加入" : "重新開始"}
+        onStart={next}
         cancel={{ label: "不改了，繼續", onClick: resume }}
         note="改了題庫或規則，要重新開始"
       />
     ) : (
-      <SetupPanel playing startLabel="繼續遊戲" onStart={resume} note="火車停著等" />
+      <SetupPanel playing startLabel="繼續遊戲" onStart={resume} note={team && code ? `火車停著等。房號 ${code}，晚到的人打開 /rail-rush/join 加入` : "火車停著等"} />
     );
 
   const exit = () => {
@@ -163,7 +186,7 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
           onSettings: () => setSetupOpen(true),
           sound,
           onSound: setSound,
-          onRestart: rail.restart,
+          onRestart: () => rail.restart(),
           onExit: exit,
           phoneRow: true,
         },
@@ -175,6 +198,10 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
           Scene={Scene}
           rail={rail}
           started={started}
+          work={team ? teamWork : work}
+          paused={covered || alone}
+          watch={team}
+          alone={alone && scene === "play"}
           onTap={onTap}
           sound={sound}
           onSettings={() => setSetupOpen(true)}
@@ -194,6 +221,7 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
           }
         />
       )}
+      <TeamLobby open={lobby} onClose={() => setLobby(false)} onStart={begin} />
     </PageTemplate>
   );
 }

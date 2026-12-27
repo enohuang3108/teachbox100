@@ -3,7 +3,9 @@
 import type { Insets } from "@/lib/hooks/useInsets";
 import { quatAxisAngle, quatMul, type Quat } from "@/lib/gl/quat";
 import { goalStation, obstacleAt, startStation, key, type Cell, type Game } from "@/lib/rail-rush/game";
-import { along, at, plantModel, railModel, stationModel, type Part } from "./models";
+import { along, at, plantModel, railModel, stationModel, toolModel, waterModel, type Part } from "./models";
+import type { Work } from "./RailScene";
+import { THEMES, type Theme } from "./themes";
 import { blend, clamp01, easeOut, eyeOf, mix, pose, smooth, type Pose } from "./shots";
 import { OVERVIEW, createTour } from "./tour";
 import { AZIMUTH, CENTER_Z, ELEVATION, HALF_H, HALF_W, IMPACT_MS, arriveMs, type Scene } from "./view";
@@ -21,10 +23,24 @@ export interface Plant extends Body { id: number; debris: string; layered: boole
 /** 碎塊：一邊往前翻（turn）一邊掉 */
 export interface Chip { position: Vec; turn: number; size: number; color: string; velocity: Vec; age: number }
 
+/** 正在敲的工具；t 是敲了幾秒 */
+export interface Tool extends Body { plant: Plant; tree: boolean; color?: string; t: number }
+
+/** 敲一下幾秒；到第幾成時敲到 */
+const SWING = 0.8, HIT = 0.72;
+/** 舉起時往外傾、敲到時倒向樹石的角度（從直立算起） */
+const RAISED = -0.2, STRUCK = { tree: 1.5, rock: 1.95 };
+/** 握柄尾端浮在樹石右前方、比隔壁的石頭高：連成一塊的石頭才不會把工具埋住 */
+const GRIP = { tree: v3(1.4, 0.75, 0.75), rock: v3(1.3, 1.45, 0.8) };
+/** 比樹石大一號，投影到教室後面也看得出在敲 */
+const TOOL_SCALE = 1.45;
+
 /** 畫的那一邊：東西出現、消失時通知 */
 export interface Host {
   /** 換地圖：樹石、鐵軌、車站全部收掉 */
   clear(): void;
+  /** 換場景配色：地面、天空、霧 */
+  theme(t: Theme): void;
   plant(p: Plant, parts: Part[]): void;
   unplant(p: Plant): void;
   /** 不會動、換地圖才收的：車站、終點站前的軌道 */
@@ -33,6 +49,8 @@ export interface Host {
   rail(parts: Part[]): void;
   /** 只留前 n 格鐵軌 */
   trimRails(n: number): void;
+  tool(t: Tool, parts: Part[]): void;
+  untool(t: Tool): void;
   chip(c: Chip): void;
   unchip(c: Chip): void;
 }
@@ -90,6 +108,9 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
   let movedAt = 0;
   let stepMs = 1;
   let debris: Chip[] = [];
+  const tools = new Map<number, Tool>();
+  let paused = false;
+  let theme = THEMES.summer;
   let current: Scene = "play";
   let sceneAt = 0;
   let last: Pose | null = null;
@@ -107,6 +128,10 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
 
   const reset = (game: Game) => {
     host.clear();
+    tools.forEach(host.untool);
+    tools.clear();
+    theme = THEMES[game.theme];
+    host.theme(theme);
     rails = 0;
     obstacles = new Map();
     const rocks = new Map(game.obstacles.filter((o) => o.kind === "rock").map((o) => [key(o.cell), o]));
@@ -121,13 +146,14 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
           pull.addScaledVector(v3(dx, 0, dy), joined ? 0.15 : -0.07);
           besideLayered ||= !!obstacles.get(beside.id)?.layered;
         }
-      const { position, parts, layered } = plantModel(o, pull, besideLayered);
-      const plant: Plant = { ...body(position), id: o.id, layered, shown: 1, debris: o.kind === "tree" ? "#e0b07c" : "#cfc8e6" };
+      const { position, parts, layered } = plantModel(o, pull, besideLayered, theme);
+      const plant: Plant = { ...body(position), id: o.id, layered, shown: 1, debris: o.kind === "tree" ? "#e0b07c" : theme.dye["#d3cde9"] ?? "#cfc8e6" };
       obstacles.set(o.id, plant);
       host.plant(plant, parts);
     }
     for (const { position, parts } of [stationModel(startStation, "#3f6fc4", "#f2c14e"), stationModel(goalStation(game.goal), "#e2583a", "#e2583a")])
       host.fixed(parts, position);
+    if (game.water.length) host.fixed(waterModel(game.water, theme), new Vec());
     // 終點站前的軌道一開始就在
     for (const i of [0, 1]) host.fixed(railModel([game.goal, { x: game.goal.x + 1, y: game.goal.y }], i), new Vec());
     path = [];
@@ -147,7 +173,7 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
     }
   };
 
-  const sync = (game: Game, next: { stepMs: number; fresh: boolean; scene: Scene }) => {
+  const sync = (game: Game, next: { stepMs: number; fresh: boolean; scene: Scene; work?: Work[]; paused?: boolean }) => {
     const id = `${key(game.goal)}`;
     if (next.fresh || id !== goal) {
       goal = id;
@@ -160,6 +186,23 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
       host.unplant(plant);
       obstacles.delete(obstacle);
     });
+    const working = new Map((next.work ?? []).map((w) => [w.id, w]));
+    tools.forEach((tool, id) => {
+      const w = working.get(id);
+      if (w && w.color === tool.color && obstacles.has(id)) return;
+      tool.plant.quaternion = LEVEL;
+      host.untool(tool);
+      tools.delete(id);
+    });
+    working.forEach(({ color }, id) => {
+      const plant = obstacles.get(id);
+      if (!plant || tools.has(id)) return;
+      const tree = game.obstacles.find((o) => o.id === id)!.kind === "tree";
+      const tool: Tool = { ...body(plant.position.clone().add(GRIP[tree ? "tree" : "rock"])), scale: TOOL_SCALE, plant, tree, color, t: 0 };
+      tools.set(id, tool);
+      host.tool(tool, toolModel(tree ? "tree" : "rock", color ?? theme.tool));
+    });
+    paused = !!next.paused;
     if (game.path.length !== path.length) {
       // 上一格可能從直線變成轉彎，連它一起重畫
       const start = Math.max(0, path.length - 1);
@@ -174,8 +217,8 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
       stepMs = next.stepMs;
     }
     if (next.fresh || next.scene !== current) {
-      before = next.fresh ? null : (last ?? playPose());
-      beforeInset = framed;
+      before = next.fresh ? (next.scene === "play" ? docked() : null) : (last ?? playPose());
+      beforeInset = next.fresh ? NONE : framed;
       tour = null;
       toured = 0;
       current = next.scene;
@@ -260,6 +303,35 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
     if (away.length() < 2.8) ahead.copy(engine).addScaledVector(away.lengthSq() > 0.01 ? away.normalize() : heading, 2.8);
     return { name: "chase", eye: ahead.setY(1), look: engine.clone().add(v3(0, 0.7, 0)), fov: 42 };
   };
+
+  /** 換一關的第一個鏡頭：跟上一關進站停妥時同一個角度看火車，接起來只有四周的場景換掉 */
+  const docked = (): Pose => {
+    train.forEach((o, i) => place(o, shown - i * 1.02));
+    const engine = train[0].position;
+    const shot = { name: "docked", eye: engine.clone().add(v3(3.5, 1, 1.9)), look: engine.clone().add(v3(-0.2, 0.75, -0.35)), fov: 38 };
+    clearView(shot, 0, true);
+    framed = NONE;
+    return pose(shot.eye, shot.look, shot.fov, size.width / size.height);
+  };
+
+  /** 工具一直敲：慢慢舉起、快快落下，敲到時樹晃一下、噴一點碎屑 */
+  const chop = (dt: number) =>
+    tools.forEach((tool) => {
+      const was = tool.t % SWING;
+      tool.t += dt;
+      const p = (reducedMotion ? HIT : tool.t % SWING) / (reducedMotion ? 1 : SWING);
+      const k = p < 0.55 ? 1 - smooth(p / 0.55) : p < HIT ? ((p - 0.55) / (HIT - 0.55)) ** 2 : 1;
+      // 柄往樹石裡面斜一點，刃才落在它身上
+      tool.quaternion = quatMul(quatAxisAngle(UP, -0.5), quatAxisAngle([0, 0, 1], mix(RAISED, STRUCK[tool.tree ? "tree" : "rock"], k)));
+      if (reducedMotion) return;
+      const at = p * SWING, struck = HIT * SWING;
+      if (tool.tree) {
+        const since = (at - struck + SWING) % SWING;
+        const shake = tool.t > struck ? Math.sin(since * 38) * Math.exp(-since * 9) * 0.09 : 0;
+        tool.plant.quaternion = quatAxisAngle([0, 0, 1], shake);
+      }
+      if (dt > 0 && was < struck && at >= struck) burst(tool.plant.position, tool.plant.debris, 3);
+    });
 
   /** 軌道盡頭的位置與方向 */
   const brink = () => {
@@ -433,7 +505,9 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
   const frame = (now: number) => {
     const seconds = (now - sceneAt) / 1000;
     let dt = Math.min(0.05, (now - lastFrame) / 1000);
+    if (paused) movedAt += now - lastFrame; // 暫停時火車停在半路，繼續時從那裡接著開
     lastFrame = now;
+    chop(paused ? 0 : dt);
     if (path.length > 1) {
       if (current === "crash") crash(reducedMotion ? 99 : seconds);
       else {
@@ -468,6 +542,7 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
     sync, frame, train, puffs, ortho, sun, fill,
     get window() { return frameBox(); },
     get obstacles() { return obstacles.values(); },
+    get tools() { return tools.values(); },
     get debris() { return debris; },
     resize: ({ width, height, play, insets }: Layout) => {
       const unit = (2 * HALF_W) / play.width;

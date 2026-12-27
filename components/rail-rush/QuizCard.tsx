@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /** 答錯停久一點，全班看得完正確答案 */
 const FEEDBACK_MS = { correct: 1000, wrong: 2500 };
 
-/** 點了樹或石頭先答一題，題目框和城堡戰同款、浮在場景下緣；火車停著等，回饋播完才回報對錯 */
+/** 點了樹或石頭先答一題，題目框和城堡戰同款、浮在場景下緣；火車照開，回饋播完才回報對錯 */
 export function QuizCard({
   kind,
   question,

@@ -65,14 +65,14 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   // 倒數 3、2、1 之後才能點
   const board = page.locator("[data-rail-board]");
   await expect(board.getByText("3", { exact: true })).toBeVisible();
-  for (const next of ["2", "1", "火車 8 秒後出發"])
+  for (const next of ["2", "1", "火車 20 秒後出發"])
     await advance(page, 1000, (timeout) => expect(board.getByText(next, { exact: true })).toBeVisible({ timeout }));
   await expect(page.getByText("木材 × 3")).toBeVisible();
 
-  // 題目開著火車不動；答錯樹還在，換一題答對才拆掉
+  // 題目開著火車照樣倒數；答錯樹還在，換一題答對才拆掉
   const tree = await reachable(page, "tree");
   await tree.click();
-  await page.clock.fastForward(20_000);
+  await advance(page, 1000, (timeout) => expect(board.getByText("火車 19 秒後出發")).toBeVisible({ timeout }));
   // 題目右上角的樹：短題目壓在紅線正中央，長題目往上讓，不蓋到字
   const card = page.getByRole("dialog", { name: "全班題目" });
   const [short, long] = await card.evaluate(async (el) => {
@@ -96,19 +96,18 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   expect(Math.abs(short.lift)).toBeLessThan(8);
   expect(long.gap).toBeGreaterThanOrEqual(0);
   await answer(page, false);
-  await expect(page.getByText("火車 8 秒後出發")).toBeVisible();
   await expect(page.getByText("木材 × 3")).toBeVisible();
   await tree.click();
   await answer(page, true);
   await expect(tree).toHaveCount(0);
-  await expect(page.getByText("木材 × 4")).toBeVisible();
+  await expect(page.getByText("木材 × 5")).toBeVisible();
   await (await reachable(page, "open")).click();
-  await expect(page.getByText("木材 × 3")).toBeVisible();
+  await expect(page.getByText("木材 × 4")).toBeVisible();
 
   // 每一拍一個 timer，一拍一拍推讓 React 排下一拍
   const result = page.locator("[data-quest-result]");
   const map = page.getByRole("group", { name: "地圖" });
-  for (let i = 0; i < 60 && (await map.isVisible()); i++) await page.clock.fastForward(3000);
+  for (let i = 0; i < 60 && (await map.isVisible()); i++) await page.clock.fastForward(8000);
   // 先播出事的運鏡，播完才顯示結果
   await expect(map).toBeHidden();
   await page.clock.fastForward(3000);
@@ -156,7 +155,7 @@ test("遊戲中改設定：只改輔助接著玩，改難度要重新開始，�
   await tab(page, "遊戲設定");
   await level(page, /簡單/).click();
   await page.getByRole("dialog").getByRole("button", { name: "重新開始", exact: true }).click();
-  await expect(page.getByText(/距離車站 \d+ 格/)).toBeVisible();
+  await expect(page.getByText(/還要鋪 \d+ 格/)).toBeVisible();
   await expect(page.getByText(/木材 ×/)).toHaveCount(0);
   expect(await cells()).not.toBe(map);
 });

@@ -7,12 +7,23 @@ import type { Game } from "@/lib/rail-rush/game";
 import { createRailEngine } from "./engine";
 import { playRect, type Scene } from "./view";
 
+/** 有人正在拆的障礙：畫一把工具在那裡敲。樹用斧頭、石頭用十字鎬；color 是工具頭的顏色，不給就照場景配色 */
+export interface Work {
+  id: number;
+  color?: string;
+}
+
 export interface SceneProps {
   game: Game;
   stepMs: number;
   scene: Scene;
+  work: Work[];
+  /** 暫停中：火車與工具停在原地 */
+  paused: boolean;
   /** 地圖按鈕格，3D 的棋盤要跟它重合 */
   play: React.RefObject<HTMLDivElement | null>;
+  /** 按鈕格換了位置（平板拖著看地圖）：大小沒變時 ResizeObserver 不會通知，靠這個值變了重量 */
+  at?: string;
   /** 設定頁的巡禮要避開的四邊 */
   insets: Insets;
 }
@@ -21,6 +32,8 @@ export default function RailScene({
   game,
   stepMs,
   scene,
+  work,
+  paused,
   play,
   insets,
 }: SceneProps) {
@@ -67,9 +80,9 @@ export default function RailScene({
 
   useEffect(() => {
     // 同一張地圖的 goal 一直是同一個物件；從設定頁按開始沿用原本的地圖，不重蓋
-    engine.current?.sync(game, { stepMs, fresh: drawn.current !== game.goal, scene });
+    engine.current?.sync(game, { stepMs, fresh: drawn.current !== game.goal, scene, work, paused });
     drawn.current = game.goal;
-  }, [game, stepMs, scene]);
+  }, [game, stepMs, scene, work, paused]);
 
   return <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />;
 }

@@ -1,6 +1,7 @@
 // 鋪軌大作戰的造型：樹、石頭、鐵軌、車站、火車各由哪些零件組成、擺在哪。只有數字，不依賴 three.js：
 // engine.ts（three.js）與 components/rail-rush-lite（自己的引擎）都照這份做，亂數順序才會一樣、兩版長得一樣。
 import { COLS, ROWS, type Cell } from "@/lib/rail-rush/game";
+import type { Theme } from "./themes";
 import { Vec, v3 } from "./vec";
 
 type Triple = [number, number, number];
@@ -94,13 +95,31 @@ const rock = (g: Part[], besideLayered: boolean) => {
   return false;
 };
 /** 一格樹或石頭。pull 是石頭往隔壁石頭靠過去的位移，靠近了就自然嵌在一起 */
-export function plantModel(o: { id: number; kind: "tree" | "rock"; cell: Cell }, pull: Vec, besideLayered: boolean) {
+export function plantModel(o: { id: number; kind: "tree" | "rock"; cell: Cell }, pull: Vec, besideLayered: boolean, theme: Theme) {
   seed = 1000 + o.id * 97 + o.cell.x * 31 + o.cell.y;
   rnd(); // 種子小的時候第一個亂數永遠偏小，丟掉
   const parts: Part[] = [];
-  if (o.kind === "tree") return { position: tree(parts, o.cell), parts, layered: false };
-  const layered = rock(parts, besideLayered);
-  return { position: at(o.cell).add(pull), parts, layered };
+  const position = o.kind === "tree" ? tree(parts, o.cell) : at(o.cell).add(pull);
+  const layered = o.kind === "rock" && rock(parts, besideLayered);
+  for (const p of parts) p.color = theme.dye[p.color] ?? p.color;
+  return { position, parts, layered };
+}
+
+// ---------- 工具：柄的尾端在原點、往上長，刃朝 -x（往那邊敲） ----------
+const TOOL_LENGTH = 1.05;
+export function toolModel(kind: "tree" | "rock", color: string) {
+  const g: Part[] = [], top = TOOL_LENGTH - 0.12;
+  cylinder(g, 0.045, 0.06, TOOL_LENGTH, "#a8744c", 0, TOOL_LENGTH / 2, 0, 8);
+  if (kind === "tree") {
+    box(g, 0.24, 0.2, 0.13, color, -0.04, top, 0);
+    box(g, 0.2, 0.3, 0.09, color, -0.2, top, 0);
+    box(g, 0.08, 0.44, 0.05, "#ffffff", -0.33, top, 0); // 磨亮的刃
+  } else {
+    box(g, 0.2, 0.17, 0.15, color, 0, top, 0);
+    // 兩邊各一根尖角，微微往下彎
+    for (const side of [-1, 1]) cylinder(g, 0, 0.085, 0.52, color, side * 0.33, top - 0.05, 0, 6).r[2] = -side * (Math.PI / 2 + 0.2);
+  }
+  return g;
 }
 
 // ---------- 鐵軌：每格畫「從哪一邊進、往哪一邊出」 ----------
@@ -137,6 +156,23 @@ export function stationModel(cells: Cell[], roof: string, flag: string) {
   box(g, 0.06, 1.3, 0.06, "#3b4560", 0.9, 0.83, 0.3);
   box(g, 0.42, 0.26, 0.04, flag, 1.14, 1.33, 0.3);
   return { position: at(cells[0]).add(v3(0.5, 0, 0)), parts: g };
+}
+
+// ---------- 河與湖 ----------
+/** 一格一格接成一片，只有靠岸的那幾邊有岸；水面比岸低一點 */
+export function waterModel(cells: Cell[], theme: Theme) {
+  const g: Part[] = [], wet = new Set(cells.map(({ x, y }) => `${x},${y}`));
+  const { top, glint, bank } = theme.water;
+  for (const cell of cells) {
+    const { x, z } = at(cell);
+    box(g, 1, 0.04, 1, top, x, 0.02, z);
+    // 每隔幾格一道亮紋，長短不一
+    const k = (cell.x * 7 + cell.y * 13 + 700) % 5;
+    if (k < 2) box(g, 0.3 + k * 0.18, 0.02, 0.06, glint, x + (k - 0.5) * 0.3, 0.045, z + 0.2 - k * 0.35);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]])
+      if (!wet.has(`${cell.x + dx},${cell.y + dy}`)) box(g, dx ? 0.14 : 1.14, 0.13, dx ? 1.14 : 0.14, bank, x + dx * 0.5, 0.05, z + dy * 0.5);
+  }
+  return g;
 }
 
 // ---------- 火車：車頭、木材車、礦車 ----------

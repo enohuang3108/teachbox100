@@ -12,7 +12,9 @@ const samples: { [K in ShareUnit]: SetupOf<K> } = {
     questions: null,
   },
   "rail-rush": {
+    mode: "team",
     level: "hard",
+    stages: 5,
     cap: "normal",
     title: "社會第二課",
     ordered: true,
@@ -170,4 +172,10 @@ describe("出題順序跟著分享連結走", () => {
     const setup = { ...samples.monopoly, settings: { ...DEFAULT_SETTINGS, ordered: true } };
     expect(await decodeFor("monopoly", "#" + (await encodeFor("monopoly", setup)))).toEqual(setup);
   });
+});
+
+it("全線通車：沒有關數的舊連結照樣打得開，是一關", async () => {
+  const old = ["1", "hard", "n", "d", "0", ""].join(US);
+  const hash = await defineCodec<string>((text) => text, (text) => text).encode(old);
+  expect(await decodeFor("rail-rush", hash)).toMatchObject({ level: "hard", stages: 1 });
 });
