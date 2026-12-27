@@ -29,7 +29,7 @@ describe("全線通車多人", () => {
     for (const kind of ["tree", "rock"] as const) game = tap(game, game.obstacles.find((o) => o.kind === kind && railable("team", o.cell))!.cell).game;
     expect([game.wood, game.stone]).toEqual([start.wood + 1, start.stone + 1]);
     const next: Cell = { x: game.path.at(-1)!.x + 1, y: game.path.at(-1)!.y };
-    const open = { ...game, obstacles: [], water: [] };
+    const open = { ...game, obstacles: [], walls: [] };
     const laid = tap(open, next);
     expect([laid.event, laid.game.wood, laid.game.stone]).toEqual(["rail", start.wood, start.stone]);
     expect(tap({ ...open, stone: 0 }, next).event).toBe("noStone");
@@ -49,7 +49,7 @@ describe("全線通車多人", () => {
     const game = createTeamGame({ seed: 9, stage: 1, avoid: null });
     expect(game.obstacles.some((o) => o.cell.x > COLS)).toBe(true);
     for (const o of game.obstacles) expect(tap(game, o.cell).event).toBe("clear");
-    const edge: Game = { ...game, obstacles: [], water: [], path: [...game.path, { x: 5, y: 0 }] };
+    const edge: Game = { ...game, obstacles: [], walls: [], path: [...game.path, { x: 5, y: 0 }] };
     expect(placeableCells(edge)).not.toContainEqual({ x: 5, y: -1 });
   });
 

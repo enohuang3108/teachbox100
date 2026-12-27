@@ -39,6 +39,9 @@ export type ThemeKey = (typeof THEME_KEYS)[number];
 export type Cell = { x: number; y: number };
 /** 一格一個；相鄰的石頭畫面上接成一塊，但要一格一格拆。長什麼樣子由 3D 決定 */
 export type Obstacle = { id: number; kind: "tree" | "rock"; cell: Cell };
+/** 拆不掉的地形，一片一筆：河或湖、高山、村子的房子 */
+export const WALL_KINDS = ["water", "peak", "house"] as const;
+export type Wall = { kind: (typeof WALL_KINDS)[number]; cells: Cell[] };
 export type TapEvent = "clear" | "rail" | "noWood" | "noStone" | null;
 
 /** 多人連線只傳這三樣，平板自己排出同一張地圖（team.ts） */
@@ -52,8 +55,8 @@ export interface Game {
   /** 多人連線的地圖才有 */
   origin?: MapSeed;
   obstacles: Obstacle[];
-  /** 河與湖：不能清、不能鋪，只能繞過去 */
-  water: Cell[];
+  /** 拆不掉的地形：不能清、不能鋪，只能繞過去 */
+  walls: Wall[];
   /** 鐵軌，從出發站排到盡頭 */
   path: Cell[];
   /** 車頭在 path 的第幾格 */
@@ -108,54 +111,82 @@ function shortest(from: Cell, goal: Cell, blocked: Set<string>, allowed: (c: Cel
   }
   return null;
 }
-/** 還要鋪幾格才到得了終點；被水和自己的鐵軌圍住、怎麼走都到不了是 null */
+/** 還要鋪幾格才到得了終點；被地形和自己的鐵軌圍住、怎麼走都到不了是 null */
 export function railsLeft(game: Game) {
-  const blocked = [...game.path, ...game.water, ...startStation, ...goalStation(game.goal), ...goalTrack(game.goal)];
+  const blocked = [...game.path, ...game.walls.flatMap((w) => w.cells), ...startStation, ...goalStation(game.goal), ...goalTrack(game.goal)];
   return shortest(game.path[game.path.length - 1], game.goal, new Set(blocked.map(key)), (c) => railable(game.level, c));
 }
 
-/** 比沒有水的時候至少、最多多繞幾格 */
+/** 比沒有地形的時候至少、最多多繞幾格 */
 const DETOUR = { first: 2, later: 4, most: 12 };
 /**
- * 河與湖：一到三道水擋在兩站中間，有的從上緣流下來、有的從下緣流上來、有的是中間一座湖。
- * 排好先找路，一定到得了、而且一定要繞，不合就重排。
+ * 拆不掉的地形：兩站中間每隔幾欄擋一道（河、湖或一排高山），再散幾座山和小村子。
+ * 每張地圖三種都有。排好先找路，一定到得了、而且一定要繞，不合就重排。
  */
-function waterOf(stage: number, goal: Cell, end: Cell, fixed: Cell[], rng: () => number): Cell[] {
+function wallsOf(stage: number, goal: Cell, end: Cell, stations: Cell[], reserved: Set<string>, rng: () => number): Wall[] {
   const int = (n: number) => Math.floor(rng() * n);
-  const stations = fixed.map(key), direct = shortest(end, goal, new Set(stations), onBoard)!;
+  const solid = stations.map(key), direct = shortest(end, goal, new Set(solid), onBoard)!;
   const least = stage === 1 ? DETOUR.first : DETOUR.later;
-  for (let attempt = 0; attempt < 300; attempt++) {
-    const water = new Map<string, Cell>();
+  for (let attempt = 0; attempt < 500; attempt++) {
+    const walls: Wall[] = [], used = new Set(reserved);
+    const put = (kind: Wall["kind"], cells: Cell[]) => {
+      if (!cells.every((c) => inside(c) && !used.has(key(c)))) return;
+      cells.forEach((c) => used.add(key(c)));
+      walls.push({ kind, cells });
+    };
     const count = stage === 1 ? 1 + int(2) : 2 + int(2);
-    // 每道水之間留得下鐵軌轉彎：x 只在 6–13，兩站前面都空著
+    // 每道之間留得下鐵軌轉彎：x 只在 6–13，兩站前面都空著
     const lanes = count === 1 ? [7 + int(5)] : count === 2 ? [6 + int(2), 11 + int(2)] : [6, 9, 12];
-    const flip = int(2);
+    const flip = int(2), wet = int(count); // 至少一道是水
     lanes.forEach((lane, i) => {
-      const kind = rng() < 0.25 ? "lake" : (i + flip) % 2 ? "top" : "bottom";
-      const reach = 3 + int(4), from = kind === "bottom" ? ROWS - reach : kind === "top" ? -MARGIN_Y : 1 + int(3);
-      const to = kind === "bottom" ? ROWS + MARGIN_Y - 1 : kind === "top" ? reach - 1 : from + 3 + int(3);
-      if (kind === "lake") {
-        // 兩格寬，頭尾各缺一角、中間凸一格，才不會像長方形的游泳池
-        const bulge = from + 1 + int(to - from - 1), side = lane + 2 <= 13 ? lane + 2 : lane - 1;
-        for (let y = from; y <= to; y++)
-          for (const x of y === from ? [lane + 1] : y === to ? [lane] : y === bulge ? [lane, lane + 1, side] : [lane, lane + 1])
-            water.set(key({ x, y }), { x, y });
-        return;
-      }
-      const wide = 1 + int(2);
-      let x = lane;
-      for (let y = from; y <= to; y++) {
-        for (let w = 0; w < wide; w++) if (x + w <= 13) water.set(key({ x: x + w, y }), { x: x + w, y });
-        const drift = int(5) - 2; // 多半直直流，偶爾彎一格；彎的那一列兩格都是水，斜角才不會漏
-        const next = Math.max(lane, Math.min(lane + 1, x + (Math.abs(drift) === 2 ? Math.sign(drift) : 0)));
-        if (next !== x && y < to) water.set(key({ x: next, y }), { x: next, y });
-        x = next;
-      }
+      if (i !== wet && rng() < 0.4) {
+        // 一排高山：兩座上下相接
+        const y = 1 + int(4);
+        for (const top of [y, y + 2]) put("peak", block(lane, top, 2, 2));
+      } else put("water", waterAt(lane, rng() < 0.3 ? "lake" : (i + flip) % 2 ? "top" : "bottom", rng));
     });
-    const steps = shortest(end, goal, new Set([...stations, ...water.keys()]), onBoard);
-    if (steps !== null && steps - direct >= least && steps - direct <= DETOUR.most) return [...water.values()];
+    // 場上散一座山、一兩個村子；外圍再各放一些當風景
+    const somewhere = () => ({ x: 5 + int(9), y: int(ROWS - 1) });
+    const outskirts = () => ({ x: int(COLS + 2 * MARGIN_X) - MARGIN_X, y: rng() < 0.5 ? -MARGIN_Y + int(5) : ROWS + 1 + int(4) });
+    const mountain = ({ x, y }: Cell) => put("peak", block(x, y, 2 + int(2), 2));
+    const village = ({ x, y }: Cell) => put("house", VILLAGES[int(VILLAGES.length)].map(([dx, dy]) => ({ x: x + dx, y: y + dy })));
+    mountain(somewhere());
+    for (let n = 1 + int(2); n; n--) village(somewhere());
+    for (let n = 0; n < 3; n++) mountain(outskirts());
+    for (let n = 0; n < 2; n++) village(outskirts());
+    if (!WALL_KINDS.every((kind) => walls.some((w) => w.kind === kind && w.cells.every(onBoard)) || kind === "water")) continue;
+    const steps = shortest(end, goal, new Set([...solid, ...walls.flatMap((w) => w.cells.map(key))]), onBoard);
+    if (steps !== null && steps - direct >= least && steps - direct <= DETOUR.most) return walls;
   }
   return [];
+}
+const block = (x: number, y: number, w: number, h: number): Cell[] =>
+  Array.from({ length: w * h }, (_, i) => ({ x: x + (i % w), y: y + Math.floor(i / w) }));
+/** 村子的格子：兩三格相鄰，每格一間房子或菜園 */
+const VILLAGES = [[[0, 0], [1, 0]], [[0, 0], [1, 0], [2, 0]], [[0, 0], [1, 0], [1, 1]], [[0, 0], [0, 1], [1, 1]]];
+/** 一道水：從上緣流下來、從下緣流上來，或是中間一座湖 */
+function waterAt(lane: number, kind: "lake" | "top" | "bottom", rng: () => number): Cell[] {
+  const int = (n: number) => Math.floor(rng() * n);
+  const water = new Map<string, Cell>(), add = (x: number, y: number) => water.set(key({ x, y }), { x, y });
+  if (kind === "lake") {
+    // 兩格寬，頭尾各缺一角、一側凸出兩格高的一塊，像腰子不像十字
+    const from = 1 + int(3), to = from + 3 + int(3);
+    const bulge = from + 1 + int(to - from - 2), side = lane + 2 <= 13 ? lane + 2 : lane - 1;
+    for (let y = from; y <= to; y++)
+      for (const x of y === from ? [lane + 1] : y === to ? [lane] : y === bulge || y === bulge + 1 ? [lane, lane + 1, side] : [lane, lane + 1]) add(x, y);
+    return [...water.values()];
+  }
+  const reach = 3 + int(4), wide = 1 + int(2);
+  const from = kind === "bottom" ? ROWS - reach : -MARGIN_Y, to = kind === "bottom" ? ROWS + MARGIN_Y - 1 : reach - 1;
+  let x = lane;
+  for (let y = from; y <= to; y++) {
+    for (let w = 0; w < wide; w++) if (x + w <= 13) add(x + w, y);
+    const drift = int(5) - 2; // 多半直直流，偶爾彎一格；彎的那一列兩格都是水，斜角才不會漏
+    const next = Math.max(lane, Math.min(lane + 1, x + (Math.abs(drift) === 2 ? Math.sign(drift) : 0)));
+    if (next !== x && y < to) add(next, y);
+    x = next;
+  }
+  return [...water.values()];
 }
 
 /** 樹石怎麼散布：回傳某一格放得下的機會 0–1。第 1 關平均散開，之後從三種裡抽 */
@@ -192,8 +223,8 @@ export function createGame(level: Level, rng: () => number = Math.random, stage 
       { x: 4, y: START_ROW }, { x: 5, y: START_ROW },
     ].map(key),
   );
-  const water = waterOf(stage, goal, path[3], [...path, ...startStation, ...goalStation(goal), ...goalTrack(goal)], rng);
-  water.forEach((c) => taken.add(key(c)));
+  const walls = wallsOf(stage, goal, path[3], [...path, ...startStation, ...goalStation(goal), ...goalTrack(goal)], taken, rng);
+  walls.forEach((w) => w.cells.forEach((c) => taken.add(key(c))));
   const obstacles: Obstacle[] = [];
   const anywhere = () => ({ x: int(COLS + 2 * MARGIN_X) - MARGIN_X, y: int(ROWS + 2 * MARGIN_Y) - MARGIN_Y });
   const visible = () => ({ x: int(COLS + 2) - 1, y: int(ROWS) });
@@ -214,7 +245,7 @@ export function createGame(level: Level, rng: () => number = Math.random, stage 
     const cell = must ? visible() : anywhere();
     if ((must || rng() <= chance.tree(cell)) && add("tree", [cell])) n++;
   }
-  return { level, stage, theme, water, obstacles, path, head: 2, ...RULES[level].start, goal, connected: false, status: "playing" };
+  return { level, stage, theme, walls, obstacles, path, head: 2, ...RULES[level].start, goal, connected: false, status: "playing" };
 }
 
 export const obstacleAt = (game: Game, cell: Cell) => game.obstacles.find((o) => same(o.cell, cell));
@@ -224,7 +255,7 @@ export function placeableCells(game: Game): Cell[] {
   if (game.connected || game.status !== "playing") return [];
   const end = game.path[game.path.length - 1];
   const blocked = new Set(
-    [...game.path, ...game.water, ...startStation, ...goalStation(game.goal), ...goalTrack(game.goal), ...game.obstacles.map((o) => o.cell)].map(key),
+    [...game.path, ...game.walls.flatMap((w) => w.cells), ...startStation, ...goalStation(game.goal), ...goalTrack(game.goal), ...game.obstacles.map((o) => o.cell)].map(key),
   );
   return [[1, 0], [0, 1], [0, -1], [-1, 0]]
     .map(([dx, dy]) => ({ x: end.x + dx, y: end.y + dy }))
@@ -259,6 +290,19 @@ export function tap(game: Game, cell: Cell): { game: Game; event: TapEvent } {
     },
     event: "rail",
   };
+}
+
+/** 出發站前一開始就鋪好的那幾格，拆不掉 */
+const LAID = 4;
+/** 現在拆得掉的那一段：只有盡頭那段，火車還沒開到、也還沒接上車站；沒有是 null */
+export function removable(game: Game): Cell | null {
+  const last = game.path.length - 1;
+  return game.status === "playing" && !game.connected && last >= LAID && last > game.head ? game.path[last] : null;
+}
+/** 拆掉盡頭那段鐵軌，材料不退 */
+export function undo(game: Game, cell: Cell): Game {
+  const last = removable(game);
+  return last && same(last, cell) ? { ...game, path: game.path.slice(0, -1) } : game;
 }
 
 /** 火車走一格；已經在盡頭時決定輸贏 */

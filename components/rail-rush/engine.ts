@@ -50,6 +50,11 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
       return new THREE.ExtrudeGeometry(new THREE.Shape(s.points.map((p) => new THREE.Vector2(...p))), {
         depth: s.height, bevelEnabled: true, bevelThickness: SLAB_BEVEL.thickness, bevelSize: SLAB_BEVEL.size, bevelSegments: 1,
       }).rotateX(-Math.PI / 2);
+    if (s.k === "tris") {
+      const geo = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(s.v, 3));
+      geo.computeVertexNormals();
+      return geo;
+    }
     const geo = new THREE.DodecahedronGeometry(1, 0);
     const corners = geo.attributes.position;
     const v = new THREE.Vector3();

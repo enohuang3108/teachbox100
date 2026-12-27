@@ -13,7 +13,9 @@ export type Shape =
   /** 多邊形往上長、上下各一圈倒角（SLAB_BEVEL）；points 是 three.js Shape 的平面座標（y 是 -z） */
   | { k: "slab"; points: [number, number][]; height: number }
   /** 十二面體，每個角照 bump 微微凸出或凹入，再縮放 */
-  | { k: "bumpy"; salt: number; size: Triple };
+  | { k: "bumpy"; salt: number; size: Triple }
+  /** 直接給三角形的頂點，每片面自己一個方向 */
+  | { k: "tris"; v: number[] };
 export interface Part { shape: Shape; color: string; p: Triple; r: Triple; s: Triple }
 
 export const SLAB_BEVEL = { thickness: 0.07, size: 0.05 };
@@ -34,10 +36,16 @@ const part = (parts: Part[], shape: Shape, color: string, x: number, y: number, 
   parts.push(o);
   return o;
 };
-const box = (parts: Part[], w: number, h: number, d: number, color: string, x: number, y: number, z: number) =>
+export const box = (parts: Part[], w: number, h: number, d: number, color: string, x: number, y: number, z: number) =>
   part(parts, { k: "box", size: [w, h, d] }, color, x, y, z);
-const cylinder = (parts: Part[], top: number, bottom: number, h: number, color: string, x: number, y: number, z: number, seg = 12) =>
+export const cylinder = (parts: Part[], top: number, bottom: number, h: number, color: string, x: number, y: number, z: number, seg = 12) =>
   part(parts, { k: "cylinder", top, bottom, h, seg }, color, x, y, z);
+export const tris = (parts: Part[], v: number[], color: string) => part(parts, { k: "tris", v }, color, 0, 0, 0);
+/** 自己一串亂數，不動到樹石那一串 */
+export const dice = (start: number) => {
+  let s = start * 16807 % 2147483647;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+};
 const turned = (o: Part) => {
   o.r[1] = rnd() * 6;
   return o;
@@ -49,7 +57,7 @@ const pine = (g: Part[], k: number, x = 0, z = 0) => {
   turned(cylinder(g, 0, 0.46 * k, 0.65 * k, "#3f9a6c", x, 0.65 * k, z, 6));
   turned(cylinder(g, 0, 0.33 * k, 0.55 * k, "#4fb07c", x, 1.02 * k, z, 6));
 };
-const ico = (g: Part[], r: number, color: string, x: number, y: number, z: number) => part(g, { k: "ico", r }, color, x, y, z);
+export const ico = (g: Part[], r: number, color: string, x: number, y: number, z: number) => part(g, { k: "ico", r }, color, x, y, z);
 const tree = (g: Part[], cell: Cell) => {
   const position = at(cell).add(v3(rnd() * 0.2 - 0.1, 0, rnd() * 0.2 - 0.1));
   const t = rnd(), k = 0.7 + rnd() * 0.35;
@@ -156,23 +164,6 @@ export function stationModel(cells: Cell[], roof: string, flag: string) {
   box(g, 0.06, 1.3, 0.06, "#3b4560", 0.9, 0.83, 0.3);
   box(g, 0.42, 0.26, 0.04, flag, 1.14, 1.33, 0.3);
   return { position: at(cells[0]).add(v3(0.5, 0, 0)), parts: g };
-}
-
-// ---------- 河與湖 ----------
-/** 一格一格接成一片，只有靠岸的那幾邊有岸；水面比岸低一點 */
-export function waterModel(cells: Cell[], theme: Theme) {
-  const g: Part[] = [], wet = new Set(cells.map(({ x, y }) => `${x},${y}`));
-  const { top, glint, bank } = theme.water;
-  for (const cell of cells) {
-    const { x, z } = at(cell);
-    box(g, 1, 0.04, 1, top, x, 0.02, z);
-    // 每隔幾格一道亮紋，長短不一
-    const k = (cell.x * 7 + cell.y * 13 + 700) % 5;
-    if (k < 2) box(g, 0.3 + k * 0.18, 0.02, 0.06, glint, x + (k - 0.5) * 0.3, 0.045, z + 0.2 - k * 0.35);
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]])
-      if (!wet.has(`${cell.x + dx},${cell.y + dy}`)) box(g, dx ? 0.14 : 1.14, 0.13, dx ? 1.14 : 0.14, bank, x + dx * 0.5, 0.05, z + dy * 0.5);
-  }
-  return g;
 }
 
 // ---------- 火車：車頭、木材車、礦車 ----------

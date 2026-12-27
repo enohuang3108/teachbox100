@@ -113,7 +113,10 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
     else if (event === "rail") sounds.playAddSound();
     else sounds.playWrongSound();
   };
-  const teamWork = useTeamHost({ active: started && team, rail, paused: covered || alone, playable, ordered: round.ordered, press });
+  const pull = (cell: Cell) => {
+    if (rail.pull(cell) && sound) sounds.playChopSound();
+  };
+  const teamWork = useTeamHost({ active: started && team, rail, paused: covered || alone, playable, ordered: round.ordered, press, pull });
   /** 放鐵軌直接放；樹和石頭先答一題 */
   const onTap = (cell: Cell) => {
     if (covered || !rail.tappable) return;
@@ -203,6 +206,7 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
           watch={team}
           alone={alone && scene === "play"}
           onTap={onTap}
+          onPull={(cell) => !covered && pull(cell)}
           sound={sound}
           onSettings={() => setSetupOpen(true)}
           quiz={

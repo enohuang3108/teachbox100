@@ -20,6 +20,7 @@ export function useTeamHost({
   playable,
   ordered,
   press,
+  pull,
 }: {
   /** 多人模式而且已經開始 */
   active: boolean;
@@ -29,6 +30,8 @@ export function useTeamHost({
   ordered: boolean;
   /** 清掉或放鐵軌；quiet：沒放成也不出聲 */
   press: (cell: Cell, quiet?: boolean) => void;
+  /** 拆掉盡頭那段鐵軌 */
+  pull: (cell: Cell) => void;
 }): Work[] {
   const { game, scene, countdown, hold, pace, ended, tappable, round } = rail;
   const players = useRailRoom((s) => s.players);
@@ -60,6 +63,9 @@ export function useTeamHost({
         question: { id: question.id, text: question.text, type: question.type, options: optionsOf(question) },
       });
     },
+    onPull: (cell: Cell) => {
+      if (active && !paused) pull(cell);
+    },
     onAnswer: (uid: string, id: number, choice: string) => {
       const job = jobs.current.find((one) => one.id === id && one.uid === uid);
       const target = game.obstacles.find((o) => o.id === id);
@@ -76,6 +82,7 @@ export function useTeamHost({
   useEffect(() => {
     setHost({
       onTap: (player, cell) => latest.current.onTap(player.uid, cell),
+      onPull: (cell) => latest.current.onPull(cell),
       onAnswer: (player, id, choice) => latest.current.onAnswer(player.uid, id, choice),
       // 斷線就放開，別人可以接手
       onLeave: (player) => update(jobs.current.filter((job) => job.uid !== player.uid)),

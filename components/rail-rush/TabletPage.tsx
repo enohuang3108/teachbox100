@@ -10,7 +10,7 @@ import { TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuest
 import { UnitFont } from "@/components/templates/UnitFont";
 import { warmSignaling } from "@/lib/live-room";
 import type { Cell, Game } from "@/lib/rail-rush/game";
-import { joinRoom, sendAnswer, sendTap, setNoteHandler, stayInRoom, useRailRoom, type Ask, type Verdict } from "@/lib/rail-rush/room";
+import { joinRoom, sendAnswer, sendPull, sendTap, setNoteHandler, stayInRoom, useRailRoom, type Ask, type Verdict } from "@/lib/rail-rush/room";
 import { colorOf, gameKey, unpackGame, type Snapshot } from "@/lib/rail-rush/team";
 import { PLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
@@ -202,6 +202,9 @@ function TabletStage({ snapshot, game, color, live }: { snapshot: Snapshot; game
     if (dragged.current) return;
     sendTap(cell);
   }, []);
+  const onPull = useCallback((cell: Cell) => {
+    if (!dragged.current) sendPull(cell);
+  }, []);
 
   const width = Math.round(2 * HALF_W * unit), height = Math.round(width / VIEW_ASPECT);
   const left = Math.round((size.width - width) / 2 - look.x), top = Math.round((size.height - height) / 2 - look.y);
@@ -232,7 +235,7 @@ function TabletStage({ snapshot, game, color, live }: { snapshot: Snapshot; game
       {/* 地圖框的位置就是鏡頭的位置：3D 照它對齊 */}
       <div className="absolute inset-0" inert={paused || !live}>
         <div ref={map} className="@container absolute" style={{ left, top, width, height }}>
-          <MapGrid game={game} visible={playing && settled && countdown === 0} busy={busy} onTap={onTap} />
+          <MapGrid game={game} visible={playing && settled && countdown === 0} busy={busy} onTap={onTap} onPull={onPull} />
         </div>
       </div>
       {measured && (

@@ -24,6 +24,7 @@ export function RailStage({
   watch = false,
   alone = false,
   onTap,
+  onPull,
   sound,
   onSettings,
   quiz,
@@ -40,6 +41,7 @@ export function RailStage({
   /** 多人連線：一個學生都沒連著 */
   alone?: boolean;
   onTap: (cell: Cell) => void;
+  onPull: (cell: Cell) => void;
   sound: boolean;
   onSettings: () => void;
   /** 點了樹或石頭跳出來的題目 */
@@ -87,7 +89,7 @@ export function RailStage({
           style={{ aspectRatio: VIEW_ASPECT, width: `min(100cqw, 100cqh * ${VIEW_ASPECT})` }}
         >
           {/* 鏡頭還在搖的時候格子對不上，倒數完才出現 */}
-          {!watch && <MapGrid game={game} visible={!filming && countdown === 0} onTap={onTap} />}
+          {!watch && <MapGrid game={game} visible={!filming && countdown === 0} onTap={onTap} onPull={onPull} />}
         </div>
       </div>
 

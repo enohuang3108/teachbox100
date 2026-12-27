@@ -3,7 +3,8 @@
 import type { Insets } from "@/lib/hooks/useInsets";
 import { quatAxisAngle, quatMul, type Quat } from "@/lib/gl/quat";
 import { goalStation, obstacleAt, startStation, key, type Cell, type Game } from "@/lib/rail-rush/game";
-import { along, at, plantModel, railModel, stationModel, toolModel, waterModel, type Part } from "./models";
+import { along, at, plantModel, railModel, stationModel, toolModel, type Part } from "./models";
+import { wallModel } from "./terrain";
 import type { Work } from "./RailScene";
 import { THEMES, type Theme } from "./themes";
 import { blend, clamp01, easeOut, eyeOf, mix, pose, smooth, type Pose } from "./shots";
@@ -19,7 +20,7 @@ const UP: [number, number, number] = [0, 1, 0];
 export interface Body { position: Vec; quaternion: Quat; scale: number; visible: boolean }
 const body = (position = new Vec()): Body => ({ position, quaternion: LEVEL, scale: 1, visible: true });
 /** 一格樹或石頭；shown 是這顆鏡頭裡要不要露出來 */
-export interface Plant extends Body { id: number; debris: string; layered: boolean; shown: number }
+export interface Plant extends Body { id: number; debris: string; layered: boolean; shown: number; /** 山和村子佔好幾格：每一格的位置 */ spots?: Vec[] }
 /** 碎塊：一邊往前翻（turn）一邊掉 */
 export interface Chip { position: Vec; turn: number; size: number; color: string; velocity: Vec; age: number }
 
@@ -99,6 +100,9 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
   const train = [body(), body(), body()];
   const puffs = reducedMotion ? [] : [body(), body(), body()];
   let obstacles = new Map<number, Plant>();
+  /** 高山與村子：拆不掉，但擋到運鏡一樣要讓開 */
+  let lands: Plant[] = [];
+  const spotsOf = (g: Plant) => g.spots ?? [g.position];
   let rails = 0;
   let path: Cell[] = [];
   let goal = "";
@@ -121,7 +125,7 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
   let goalCell: Cell = { x: 0, y: 0 };
   let run = { from: 0, ms: 1 };
   /** 軌道盡頭正前方擋著的東西；沒有就是衝出軌道 */
-  let wall: { solid: boolean; tree: Plant | null; rock: Plant | null } = { solid: false, tree: null, rock: null };
+  let wall: { solid: boolean; tree: Plant | null; rock: Plant | null; land?: Plant } = { solid: false, tree: null, rock: null };
   /** 鏡頭在軌道的哪一側，火車也往這側翻：先挑空的，都一樣就挑向陽面 */
   let lit = 1;
   let boomed = false;
@@ -153,7 +157,17 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
     }
     for (const { position, parts } of [stationModel(startStation, "#3f6fc4", "#f2c14e"), stationModel(goalStation(game.goal), "#e2583a", "#e2583a")])
       host.fixed(parts, position);
-    if (game.water.length) host.fixed(waterModel(game.water, theme), new Vec());
+    lands = [];
+    game.walls.forEach((w, i) => {
+      const parts = wallModel(w, theme);
+      if (w.kind === "water") return host.fixed(parts, new Vec());
+      // 從自己的中心縮放，收起來才不會往場地中央飛
+      const spots = w.cells.map(at), center = spots.reduce((sum, p) => sum.addScaledVector(p, 1 / spots.length), new Vec());
+      for (const p of parts) p.p = [p.p[0] - center.x, p.p[1], p.p[2] - center.z];
+      const land: Plant = { ...body(center), id: -1 - i, layered: false, shown: 1, debris: "", spots };
+      lands.push(land);
+      host.plant(land, parts);
+    });
     // 終點站前的軌道一開始就在
     for (const i of [0, 1]) host.fixed(railModel([game.goal, { x: game.goal.x + 1, y: game.goal.y }], i), new Vec());
     path = [];
@@ -203,9 +217,12 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
       host.tool(tool, toolModel(tree ? "tree" : "rock", color ?? theme.tool));
     });
     paused = !!next.paused;
-    if (game.path.length !== path.length) {
-      // 上一格可能從直線變成轉彎，連它一起重畫
-      const start = Math.max(0, path.length - 1);
+    if (game.path !== path) {
+      // 拆掉又鋪可能一次送來，從第一格不一樣的開始；它的前一格可能從直線變成轉彎，一起重畫
+      let kept = 0;
+      while (kept < path.length && kept < game.path.length && key(path[kept]) === key(game.path[kept])) kept++;
+      if (!reducedMotion) for (const c of path.slice(kept)) burst(at(c), "#a8744c", 8);
+      const start = kept === path.length && kept === game.path.length ? kept : Math.max(0, kept - 1);
       if (rails > start) host.trimRails((rails = start));
       path = game.path;
       for (let i = start; i < path.length; i++) { host.rail(railModel(path, i)); rails++; }
@@ -233,7 +250,8 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
         const hit = obstacleAt(game, ahead);
         const blocker = (hit && obstacles.get(hit.id)) ?? null;
         const house = [...startStation, ...goalStation(game.goal)].some((c) => key(c) === key(ahead));
-        wall = { solid: !!hit || house, tree: hit?.kind === "tree" ? blocker : null, rock: hit?.kind === "rock" ? blocker : null };
+        const spot = at(ahead), land = lands.find((g) => g.spots!.some((p) => p.x === spot.x && p.z === spot.z));
+        wall = { land, solid: !!hit || house || !!land, tree: hit?.kind === "tree" ? blocker : null, rock: hit?.kind === "rock" ? blocker : null };
         const dx = b.x - a.x, dy = b.y - a.y;
         const crowd = (side: number) =>
           [0, 1, 2].filter((i) => obstacleAt(game, { x: b.x + dx * i - dy * side, y: b.y + dy * i + dx * side })).length;
@@ -419,12 +437,12 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
 
   /** 擋在鏡頭和主角中間的樹石先收起來；換鏡頭時直接切，跟拍時慢慢縮 */
   const clearView = (shot: Shot | null, dt: number, instant: boolean) => {
-    obstacles.forEach((g) => {
+    [...obstacles.values(), ...lands].forEach((g) => {
       let show = 1;
-      if (shot && g !== wall.tree && g !== wall.rock) {
+      if (shot && g !== wall.tree && g !== wall.rock && g !== wall.land) for (const spot of spotsOf(g)) {
         const dx = shot.look.x - shot.eye.x, dz = shot.look.z - shot.eye.z;
-        const u = clamp01(((g.position.x - shot.eye.x) * dx + (g.position.z - shot.eye.z) * dz) / (dx * dx + dz * dz));
-        const gap = Math.hypot(shot.eye.x + dx * u - g.position.x, shot.eye.z + dz * u - g.position.z);
+        const u = clamp01(((spot.x - shot.eye.x) * dx + (spot.z - shot.eye.z) * dz) / (dx * dx + dz * dz));
+        const gap = Math.hypot(shot.eye.x + dx * u - spot.x, shot.eye.z + dz * u - spot.z);
         if (gap < Math.max(1.1, 0.75 * (shot.width ?? 1)) * mix(1, 0.7, u) && mix(shot.eye.y, shot.look.y, u) < 2.4) show = 0;
       }
       if (shot && !instant) show = Math.min(show, g.shown); // 同一顆鏡頭裡收掉的不會又冒出來
@@ -442,8 +460,8 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
       const aspect = frameIn(inset);
       if (!tour) {
         const route = (tour = createTour(train[0].position, at(goalCell), aspect));
-        obstacles.forEach((g) => {
-          g.visible = !route.blocks(g.position);
+        [...obstacles.values(), ...lands].forEach((g) => {
+          g.visible = !spotsOf(g).some((p) => route.blocks(p));
           g.scale = g.visible ? 1 : 0;
         });
         lightUp(v3(0, 0, 0), 18);

@@ -46,6 +46,7 @@ const FEATURE = "rail-rush-room";
 
 interface HostHandlers {
   onTap: (player: Member, cell: Cell) => void;
+  onPull: (cell: Cell) => void;
   onAnswer: (player: Member, id: number, choice: string) => void;
   onLeave: (player: Member) => void;
 }
@@ -59,6 +60,7 @@ type Link = {
   publish?: () => void;
   note?: (uid: string, note: Note) => void;
   tap?: (cell: Cell) => void;
+  pull?: (cell: Cell) => void;
   answer?: (id: number, choice: string) => void;
   join?: () => void;
 };
@@ -89,6 +91,8 @@ const actionsOf = (r: Entered) => ({
   note: r.makeAction<Note>("note"),
   join: r.makeAction<JoinPayload>("join"),
   tap: r.makeAction<Cell>("tap"),
+  // 拆鐵軌跟「點這一格」分開：兩個人同時點同一格「＋」，慢的那個才不會變成拆掉
+  pull: r.makeAction<Cell>("pull"),
   answer: r.makeAction<{ id: number; choice: string }>("answer"),
 });
 
@@ -116,6 +120,7 @@ export async function openRoom() {
   };
   act.join.onMessage((payload, { peerId }) => admit(peerId, payload));
   act.tap.onMessage((cell, { peerId }) => { const p = by(peerId); if (p) host?.onTap(p, { x: Number(cell.x), y: Number(cell.y) }); });
+  act.pull.onMessage((cell, { peerId }) => { if (by(peerId)) host?.onPull({ x: Number(cell.x), y: Number(cell.y) }); });
   act.answer.onMessage(({ id, choice }, { peerId }) => { const p = by(peerId); if (p) host?.onAnswer(p, Number(id), String(choice)); });
   r.onPeerJoin(({ peerId }) => synchronizeNewPeer(() => latest && quiet(act.state.send(latest, { target: peerId }))));
   r.onPeerLeave(({ peerId }) => {
@@ -193,9 +198,11 @@ export async function joinRoom(code: string, name: string) {
     leave: () => void r.leave(),
     join,
     tap: (cell) => { if (teacher) quiet(act.tap.send(cell, { target: teacher })); },
+    pull: (cell) => { if (teacher) quiet(act.pull.send(cell, { target: teacher })); },
     answer: (id, choice) => { if (teacher) quiet(act.answer.send({ id, choice }, { target: teacher })); },
   };
   set({ code });
 }
 export const sendTap = (cell: Cell) => link?.tap?.(cell);
+export const sendPull = (cell: Cell) => link?.pull?.(cell);
 export const sendAnswer = (id: number, choice: string) => link?.answer?.(id, choice);

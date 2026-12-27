@@ -104,6 +104,14 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   await (await reachable(page, "open")).click();
   await expect(page.getByText("木材 × 4")).toBeVisible();
 
+  // 鋪錯點「×」拆掉，材料不退；剛鋪好那一下按不到，連點「＋」不會拆掉自己鋪的
+  const pull = page.getByRole("button", { name: "拆掉最後一段鐵軌，材料不退" });
+  await expect(pull).toBeDisabled();
+  await advance(page, 700, (timeout) => expect(pull).toBeEnabled({ timeout }));
+  await pull.click();
+  await expect(pull).toHaveCount(0);
+  await expect(page.getByText("木材 × 4")).toBeVisible();
+
   // 每一拍一個 timer，一拍一拍推讓 React 排下一拍
   const result = page.locator("[data-quest-result]");
   const map = page.getByRole("group", { name: "地圖" });

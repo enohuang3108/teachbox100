@@ -110,6 +110,15 @@ test("live: 三台平板一起玩：同一格只有一個人做、別人看得�
     await expect(page.getByText("木材 × 2", { exact: true })).toBeVisible();
   }
 
+  // 別人鋪的也能拆，材料不退
+  await shot(teacher, "laid");
+  await shot(b, "laid-tablet");
+  await c.getByRole("button", { name: "回到軌道盡頭" }).click();
+  await c.waitForTimeout(500);
+  await c.locator('[data-cell="pull"]').click();
+  for (const page of students) await expect(page.locator('[data-cell="pull"]')).toHaveCount(0);
+  for (const page of [teacher, ...students]) await expect(page.getByText("木材 × 2", { exact: true })).toBeVisible();
+
   // 拖地圖不會點到東西
   await a.mouse.move(500, 400);
   await a.mouse.down();

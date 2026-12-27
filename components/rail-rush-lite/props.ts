@@ -39,9 +39,9 @@ function slotIn(key: string, make: () => number[], cast: boolean) {
   return { batch: b, slot };
 }
 
-// ---------- 石頭 ----------
-/** 石頭出得了的範圍：量化位置用，整張地圖固定一個框，動一顆不用重算其他顆 */
-const MIN: V3 = [-16, -0.6, -13], SPAN: V3 = [32, 3.4, 26];
+// ---------- 石頭與地形 ----------
+/** 石頭、山、水出得了的範圍：量化位置用，整張地圖固定一個框，動一顆不用重算其他顆 */
+const MIN: V3 = [-16, -0.6, -20], SPAN: V3 = [32, 3.4, 40];
 const rocks = new Map<string, { draw: Draw; pos: Uint16Array; used: number }>();
 function rockIn(color: string, vertices: number) {
   let r = rocks.get(color);
@@ -59,6 +59,7 @@ function rockIn(color: string, vertices: number) {
 const dodecahedron = dodecahedronShape().map(Math.fround);
 function rockShape(s: Shape) {
   if (s.k === "slab") return extrudeShape(s.points, s.height, SLAB_BEVEL.thickness, SLAB_BEVEL.size);
+  if (s.k === "tris") return s.v;
   if (s.k !== "bumpy") throw new Error("不是石頭");
   const out = [...dodecahedron];
   for (let i = 0; i < out.length; i += 3) { const k = bump(out[i], out[i + 1], out[i + 2], s.salt); for (let a = 0; a < 3; a++) out[i + a] *= k * s.size[a]; }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HOLD_MS, RULES, arrive, createGame, stepMs, tap, tick, type Cell, type Game, type Level, type TapEvent } from "@/lib/rail-rush/game";
+import { HOLD_MS, RULES, arrive, createGame, stepMs, tap, tick, undo, type Cell, type Game, type Level, type TapEvent } from "@/lib/rail-rush/game";
 import { createTeamGame, newSeed } from "@/lib/rail-rush/team";
 import { ARRIVED_HOLD_MS, CRASH_MS, arriveMs, type Scene } from "./view";
 
@@ -109,7 +109,14 @@ export function useRailGame(level: Level, stages: number, paused: boolean, first
     return result.event;
   };
 
-  return { game, pace, round, scene, ended, countdown, hold, tappable, press, start, restart, reset,
+  /** 拆掉盡頭那段鐵軌；回傳有沒有拆成 */
+  const pull = (cell: Cell) => {
+    if (!tappable || undo(game, cell) === game) return false;
+    setGame((current) => undo(current, cell));
+    return true;
+  };
+
+  return { game, pace, round, scene, ended, countdown, hold, tappable, press, pull, start, restart, reset,
     /** 失敗從那一關再來（換新地圖），過關從第 1 關再玩一次 */
     again: () => restart(level, true, game.status === "lost" ? game.stage : 1),
     begin: () => setReady(false) };
