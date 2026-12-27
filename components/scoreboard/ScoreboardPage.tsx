@@ -3,6 +3,7 @@
 import { pages, type PageWithKey } from "@/app/pages.config";
 import type { Engine } from "@/components/practice/Spots";
 import { PageTemplate } from "@/components/templates/PageTemplate";
+import { loadSounds } from "@/lib/hooks/useSound";
 import { clearOrder } from "@/lib/scoreboard/buzz";
 import { MAX_TEAMS } from "@/lib/scoreboard/rules";
 import { useScoreboardStore } from "@/lib/scoreboard/store";
@@ -48,6 +49,7 @@ export function ScoreboardPage({ Engine }: { Engine: Engine }) {
             key={loaded}
             startLabel={started ? "繼續計分" : "開始計分"}
             onStart={() => {
+              if (sound) loadSounds("scoreboard-plus", "scoreboard-minus");
               setSettings(false);
               setStarted(true);
             }}

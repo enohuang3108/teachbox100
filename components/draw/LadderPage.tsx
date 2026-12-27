@@ -12,7 +12,7 @@ import { ResultList } from "@/components/ladder/ResultList";
 import { Contestant } from "@/components/ladder/Contestant";
 import { SetupPanel } from "@/components/ladder/SetupPanel";
 import { PageTemplate } from "@/components/templates/PageTemplate";
-import { ui } from "@/lib/hooks/useSound";
+import { loadSounds, ui, useSound } from "@/lib/hooks/useSound";
 import {
   buildLadder,
   groupLabels,
@@ -62,7 +62,10 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
   } = useSetupRound(
     { names, mode, results, groupCount, hideResults },
     useLadderStore.setState,
-    () => redraw(),
+    () => {
+      if (sound) loadSounds("ladder-turn");
+      redraw();
+    },
   );
   useSharedSetup("ladder", (setup) => {
     useLadderStore.setState(setup);
@@ -70,6 +73,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
   });
 
   const sfxVolume = useSfxVolume();
+  const { playFile } = useSound();
   const [round, setRound] = useState<Round | null>(null);
   const [revealed, setRevealed] = useState<number[]>([]);
   const [focus, setFocus] = useState<number | null>(null);
@@ -181,8 +185,8 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
     if (!loadedAll || open || listed || running || turn === null || turn === -1 || heralded.current.has(turn)) return;
     heralded.current.add(turn);
     setHerald(turn);
-    if (sound) ui.play("progress-step", { volume: sfxVolume });
-  }, [loadedAll, open, listed, running, turn, sound]);
+    if (sound) playFile("ladder-turn");
+  }, [loadedAll, open, listed, running, turn, sound, playFile]);
   useEffect(() => {
     if (herald === null) return;
     const timer = window.setTimeout(() => setHerald(null), HERALD_MS);

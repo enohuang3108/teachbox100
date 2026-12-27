@@ -1,0 +1,116 @@
+import { openSetup } from "./open-setup";
+import { expect, test, type Page } from "@playwright/test";
+
+/** 記下頁面上每個音檔（不算循環的背景音樂）什麼時候響、最後一次按是什麼時候。一個檔一個 AudioBuffer，靠長度認得是哪一個 */
+async function listen(page: Page, path: string, names: string[]) {
+  await page.addInitScript(() => {
+    const qa = { heard: [] as { seconds: number; at: number }[], pressed: 0 };
+    Object.assign(window, { qa });
+    addEventListener("click", () => { qa.pressed = performance.now(); }, true);
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.buffer && !this.loop) qa.heard.push({ seconds: this.buffer.duration, at: performance.now() - qa.pressed });
+      return start.apply(this, args);
+    };
+  });
+  await openSetup(page, path);
+  const lengths = await page.evaluate(async (names) => {
+    const context = new AudioContext();
+    return Promise.all(names.map(async (name) => {
+      const file = await fetch(`/sounds/${name}.mp3`).then((response) => response.arrayBuffer());
+      return [name, (await context.decodeAudioData(file)).duration] as const;
+    }));
+  }, names);
+  /** 響過的音檔，at 是最後一次按之後幾毫秒 */
+  return async () => {
+    const list = await page.evaluate(() => (window as unknown as { qa: { heard: { seconds: number; at: number }[] } }).qa.heard);
+    return list.flatMap(({ seconds, at }) => {
+      const name = lengths.find(([, length]) => Math.abs(length - seconds) < 0.005)?.[0];
+      return name ? [{ name, at }] : [];
+    });
+  };
+}
+
+test("扭蛋機：掉到地上那一刻響、按打開就響", async ({ page }) => {
+  const heard = await listen(page, "/draw/gacha", ["gacha-drop", "gacha-open"]);
+  await page.getByRole("button", { name: "開始", exact: true }).click();
+  await page.getByRole("button", { name: "轉扭蛋", exact: true }).click();
+  await expect.poll(async () => (await heard()).map((s) => s.name)).toEqual(["gacha-drop"]);
+  const [drop] = await heard();
+  expect(drop.at).toBeGreaterThan(1050);
+  expect(drop.at).toBeLessThan(1500);
+
+  await page.getByRole("button", { name: "打開", exact: true }).click();
+  await expect.poll(async () => (await heard()).map((s) => s.name)).toEqual(["gacha-drop", "gacha-open"]);
+  expect((await heard())[1].at).toBeLessThan(500);
+});
+
+test("計時器：時間到只響一次，再調音效也不重響", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("timer", JSON.stringify({ state: { seconds: 1 }, version: 0 })));
+  const heard = await listen(page, "/timer", ["timer-ring"]);
+  await page.getByRole("dialog").getByRole("button", { name: "開始", exact: true }).click();
+  await expect(page.getByRole("button", { name: "再一次", exact: true })).toBeVisible();
+  await expect.poll(async () => (await heard()).length).toBe(1);
+  await page.getByRole("button", { name: "聲音設定", exact: true }).click();
+  await page.getByRole("button", { name: "關閉音效" }).click();
+  await page.getByRole("button", { name: "開啟音效" }).click();
+  await page.waitForTimeout(1200);
+  expect((await heard()).length).toBe(1);
+});
+
+test("翻牌配對：翻一張響一次，關掉音效就不響", async ({ page }) => {
+  await page.addInitScript(() => {
+    const deck = ["甲", "乙"].map((face) => ({ id: face, faces: [`${face}一`, `${face}二`], sameFace: false }));
+    localStorage.setItem("memory-game", JSON.stringify({ state: { deck, preview: false, sound: true }, version: 0 }));
+  });
+  const heard = await listen(page, "/memory", ["memory-flip"]);
+  const flip = (face: string) => page.locator("button.memory-card").filter({ hasText: face }).click();
+  await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
+  await flip("甲一");
+  await flip("甲二");
+  await expect.poll(async () => (await heard()).length).toBe(2);
+
+  await page.getByRole("button", { name: "聲音設定", exact: true }).click();
+  await page.getByRole("button", { name: "關閉音效" }).click();
+  await page.keyboard.press("Escape");
+  await flip("乙一");
+  await flip("乙二");
+  await expect(page.getByText("全部配對完成！", { exact: true })).toBeVisible();
+  expect((await heard()).length).toBe(2);
+});
+
+test("全線通車：火車真正開動才鳴笛，倒數完還不響，一局只響一次", async ({ page }) => {
+  test.slow();
+  await page.addInitScript(() => Object.defineProperty(window, "speechSynthesis", { value: undefined }));
+  await page.clock.install();
+  const heard = await listen(page, "/rail-rush", ["rail-depart", "rail-connect"]);
+  const names = async () => (await heard()).map((s) => s.name);
+  await page.clock.pauseAt(Date.now() + 60_000);
+  const loaded = page.waitForResponse(/\/sounds\/rail-depart\.mp3/);
+  await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
+  await loaded;
+
+  const board = page.locator("[data-rail-board]");
+  const hold = board.getByText(/火車 \d+ 秒後出發/);
+  await expect(board.getByText("3", { exact: true })).toBeVisible();
+  // 一秒一個 timer，等畫面換了再推下一秒
+  for (const next of ["2", "1", ...[8, 7, 6, 5, 4, 3, 2, 1].map((n) => `火車 ${n} 秒後出發`)]) {
+    await page.clock.fastForward(1000);
+    await expect(board.getByText(next, { exact: true })).toBeVisible();
+  }
+  await page.clock.fastForward(1000);
+  await expect(hold).toHaveCount(0);
+  await page.clock.fastForward(2900);
+  await page.waitForTimeout(300);
+  expect(await names()).toEqual([]);
+  await page.clock.fastForward(200);
+  await expect.poll(names).toEqual(["rail-depart"]);
+
+  // 沒鋪鐵軌，一路開到出事也不再響
+  const map = page.getByRole("group", { name: "地圖" });
+  await expect(async () => {
+    await page.clock.fastForward(3000);
+    await expect(map).toBeHidden({ timeout: 500 });
+  }).toPass();
+  expect(await names()).toEqual(["rail-depart"]);
+});

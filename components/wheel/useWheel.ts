@@ -25,7 +25,7 @@ export function useWheel(
   const pendingLabel = useRef<string | null>(null);
   /** 這一輪抽過的名字，照順序 */
   const [history, setHistory] = useState<string[]>([]);
-  const { playSpinLoop, playBonusSound } = useSound();
+  const { playFile, stopFile, playBonusSound } = useSound();
 
   const active = entries
     .map((label, index) => ({ label, index }))
@@ -53,13 +53,18 @@ export function useWheel(
     setSpinMs(reduced ? 0 : SPIN_MS);
     setRotation((r) => rotationFor(slot, pool.length, r, defaultRng));
     setSpinning(true);
-  }, [spinning, result, removeOnPick, removed, entries]);
+    // 音檔照 4.2 秒減速做好，不循環
+    if (soundOn && !reduced) playFile("wheel-spin");
+  }, [spinning, result, removeOnPick, removed, entries, soundOn, playFile]);
+
+  // 中途關掉音效就停；離開頁面由 useSound 收
+  useEffect(() => {
+    if (!soundOn) stopFile("wheel-spin");
+  }, [soundOn, stopFile]);
 
   useEffect(() => {
     if (!spinning) return;
-    const loop = soundOn ? playSpinLoop() : null;
     const t = window.setTimeout(() => {
-      loop?.stop();
       setSpinning(false);
       setResult(pending.current);
       // 抽中當下就記名字，不在 effect deps 放 entries（每次 render 都是新陣列，計時會一直重來）
@@ -68,11 +73,8 @@ export function useWheel(
       if (soundOn) playBonusSound();
       realisticEffect();
     }, spinMs + 60);
-    return () => {
-      loop?.stop();
-      window.clearTimeout(t);
-    };
-  }, [spinning, spinMs, soundOn, playSpinLoop, playBonusSound]);
+    return () => window.clearTimeout(t);
+  }, [spinning, spinMs, soundOn, playBonusSound]);
 
   const restoreAll = () => {
     setRemoved(new Set());

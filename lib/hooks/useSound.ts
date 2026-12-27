@@ -34,6 +34,19 @@ const BASE_VOLUME = {
   "monopoly-bonus": 1,
   "monopoly-drum": 1,
   "monopoly-victory": 1,
+  "gacha-drop": 1,
+  "gacha-open": 1,
+  "wheel-spin": 1,
+  "ladder-turn": 1,
+  "memory-flip": 1,
+  "morris-place": 1,
+  "rail-track": 1,
+  "scoreboard-plus": 1,
+  "scoreboard-minus": 1,
+  "timer-ring": 1,
+  "rail-depart": 1,
+  "rail-connect": 1,
+  "password-unlock": 1,
 } as const;
 
 const CAST = { meteor: "meteor-fall", lightning: "lightning-charge" } as const satisfies Record<Power, string>;
@@ -142,21 +155,6 @@ export const useSound = () => {
     collapse.play();
   }, [sfxVolume]);
 
-  /** 轉盤轉動中的迴圈音，回傳 handle 讓呼叫端在結果出來時 stop() */
-  const playSpinLoop = useCallback(
-    () => ui.play("loading", { volume: sfxVolume }),
-    [sfxVolume],
-  );
-
-  /** 計分板加分／減分：短促、可連按，不用慶祝感的 success */
-  const playAddSound = useCallback(() => {
-    ui.play("select", { volume: sfxVolume });
-  }, [sfxVolume]);
-
-  const playSubtractSound = useCallback(() => {
-    ui.play("deselect", { volume: sfxVolume });
-  }, [sfxVolume]);
-
   const playBonusSound = useCallback(() => {
     ui.play("bonus", { volume: sfxVolume });
   }, [sfxVolume]);
@@ -166,9 +164,9 @@ export const useSound = () => {
     ui.play("progress-step", { volume: sfxVolume });
   }, [sfxVolume]);
 
-  /** 播一個 Sound Studio 選好的音檔。領地戰與大富翁換好了，其他單元還用上面那組 uisfx */
+  /** 播一個 Sound Studio 選好的音檔；還沒選的用上面那組 uisfx（對照表在 scripts/sounds/README.md） */
   const playFile = useCallback(
-    (name: "press" | "countdown" | "countdown-go" | "territory-victory" | "territory-tie" | "monopoly-bonus" | "monopoly-drum" | "monopoly-victory") => {
+    (name: "press" | "countdown" | "countdown-go" | "territory-victory" | "territory-tie" | "monopoly-bonus" | "monopoly-drum" | "monopoly-victory" | "gacha-drop" | "gacha-open" | "wheel-spin" | "ladder-turn" | "memory-flip" | "morris-place" | "rail-track" | "scoreboard-plus" | "scoreboard-minus" | "timer-ring" | "rail-depart" | "rail-connect" | "password-unlock") => {
       const file = howl(name);
       file.volume(BASE_VOLUME[name] * sfxVolume);
       file.play();
@@ -176,15 +174,14 @@ export const useSound = () => {
     [sfxVolume],
   );
 
+  /** 提早停掉還在播的音檔；沒播過就不做事 */
+  const stopFile = useCallback((name: keyof typeof BASE_VOLUME) => {
+    howls[name]?.stop();
+  }, []);
+
   /** 倒數結束、題目出現 */
   const playGoSound = useCallback(() => {
     ui.play("start", { volume: sfxVolume });
-  }, [sfxVolume]);
-
-  /** 破解密碼：鎖打開，緊接一段完整的慶祝 */
-  const playUnlockSound = useCallback(() => {
-    ui.play("unlock", { volume: sfxVolume });
-    window.setTimeout(() => ui.play("achievement", { volume: sfxVolume }), 120);
   }, [sfxVolume]);
 
   /** 一局分出勝負 */
@@ -194,16 +191,13 @@ export const useSound = () => {
 
   return {
     playCorrectSound,
-    playUnlockSound,
     playVictorySound,
     playWrongSound,
-    playSpinLoop,
-    playAddSound,
-    playSubtractSound,
     playBonusSound,
     playCountdownTick,
     playGoSound,
     playFile,
+    stopFile,
     playDiceSound,
     playMoneySound,
     playJailSound,
