@@ -228,6 +228,8 @@ export function addPlayer(
     if (owner.id === peerId && owner.name === name) return players;
     return players.map((p) => (p === owner ? { ...p, id: peerId, name } : p));
   }
+  // 一條連線一個名額，不能換 uid 一直報到把名單塞滿
+  if (players.some((p) => p.id === peerId)) return players;
   // 計分板上限 40 組
   if (!uid || players.length >= MAX_PLAYERS) return players;
   return [...players, { id: peerId, uid, name }];

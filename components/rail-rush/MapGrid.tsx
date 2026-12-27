@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { COLS, MARGIN_X, MARGIN_Y, ROWS, key, placeableCells, playable, shortOf, type Cell, type Game } from "@/lib/rail-rush/game";
+import { COLS, MARGIN_X, MARGIN_Y, ROWS, key, placeableCells, shortOf, type Cell, type Game } from "@/lib/rail-rush/game";
 import { cn } from "@/lib/utils";
 import { THEMES } from "./themes";
 import { cellRect, gridStyle } from "./view";
@@ -31,7 +31,7 @@ export const MapGrid = memo(function MapGrid({
       {CELLS.map((cell) => {
         const obstacle = obstacles.get(key(cell));
         const open = placeable.has(key(cell));
-        if ((!obstacle && !open) || !playable(game.level, cell)) return null;
+        if (!obstacle && !open) return null;
         const what = obstacle ? (obstacle.kind === "tree" ? "樹" : "石頭") : "放鐵軌";
         const taken = !!obstacle && !!busy?.has(obstacle.id);
         return (

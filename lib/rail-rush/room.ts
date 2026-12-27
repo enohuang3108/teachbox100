@@ -171,33 +171,31 @@ export async function joinRoom(code: string, name: string) {
   const act = actionsOf(r);
   // 第一個送局面來的就是老師；斷線才重新認
   let teacher: string | null = null;
-  const join = () => { if (Object.keys(r.getPeers()).length) quiet(act.join.send({ uid: myUid(), name: myName })); };
+  // 報到只給老師：身分 id 不能讓別的裝置看到，不然會被冒用
+  const join = () => { if (teacher) quiet(act.join.send({ uid: myUid(), name: myName }, { target: teacher })); };
   act.state.onMessage((snapshot, { peerId }) => {
     teacher ??= peerId;
     if (peerId !== teacher) return;
     set({ snapshot, connected: true });
-    if (get().player < 0) join(); // 剛連上時送的報到可能漏掉
+    if (get().player < 0) join(); // 老師收到報到才會回第幾個；還沒回就再送
   });
   act.note.onMessage((note, { peerId }) => {
-    if (teacher && peerId !== teacher) return;
+    if (peerId !== teacher) return;
     if (note.type === "you") set({ player: note.player });
     else onNote?.(note);
   });
-  r.onPeerJoin(join);
   r.onPeerLeave(({ peerId }) => {
     if (peerId !== teacher) return;
     teacher = null;
     set({ connected: false });
   });
-  const toTeacher = () => (teacher ? { target: teacher } : undefined);
   link = {
     leave: () => void r.leave(),
     join,
-    tap: (cell) => quiet(act.tap.send(cell, toTeacher())),
-    answer: (id, choice) => quiet(act.answer.send({ id, choice }, toTeacher())),
+    tap: (cell) => { if (teacher) quiet(act.tap.send(cell, { target: teacher })); },
+    answer: (id, choice) => { if (teacher) quiet(act.answer.send({ id, choice }, { target: teacher })); },
   };
   set({ code });
-  join();
 }
 export const sendTap = (cell: Cell) => link?.tap?.(cell);
 export const sendAnswer = (id: number, choice: string) => link?.answer?.(id, choice);

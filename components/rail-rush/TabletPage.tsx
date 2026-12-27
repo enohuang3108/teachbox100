@@ -87,10 +87,12 @@ function TabletStage({ snapshot, game, color, live }: { snapshot: Snapshot; game
   const gliding = useRef(0);
   const clamp = useCallback(
     (p: { x: number; y: number }) => {
-      const x = unit * 11, y = unit * 7;
-      return { x: Math.max(-x, Math.min(x, p.x)), y: Math.max(-y, Math.min(y, p.y)) };
+      // 最外圈的樹石也要拖得進畫面；往下多讓四分之一個畫面，最下排的題目才不會蓋住它
+      const x = Math.max(unit * 11, unit * 15.5 - size.width / 2), up = Math.max(unit * 7, unit * 11.5 - size.height / 2);
+      const down = unit * 10.5 + size.height / 4;
+      return { x: Math.max(-x, Math.min(x, p.x)), y: Math.max(-up, Math.min(down, p.y)) };
     },
-    [unit],
+    [unit, size],
   );
   /** 滑過去看某一格；lift 是往上讓多少，題目才不會蓋住它 */
   const glide = useCallback(

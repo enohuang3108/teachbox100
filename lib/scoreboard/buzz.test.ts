@@ -50,6 +50,10 @@ describe("handRaiser", () => {
 });
 
 describe("addPlayer", () => {
+  it("同一條連線換 uid 再報到，不會多佔名額", () => {
+    expect(addPlayer([a, b], "a", { uid: "u-other", name: "灌水" }, new Set(["a", "b"]))).toEqual([a, b]);
+  });
+
   it("格子的主人還在線時，別人拿他的 uid 不能搶走格子", () => {
     expect(addPlayer([a, b], "evil", { uid: "u-a", name: "假的" }, new Set(["a", "b"]))).toEqual([a, b]);
   });

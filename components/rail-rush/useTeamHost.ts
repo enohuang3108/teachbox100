@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { drawFromDeck, type QuestionDeck } from "@/lib/questions/deck";
 import type { Question } from "@/lib/questions/types";
-import { obstacleAt, playable as inReach, type Cell } from "@/lib/rail-rush/game";
+import { obstacleAt, type Cell } from "@/lib/rail-rush/game";
 import { publish, sendNote, setHost, useRailRoom } from "@/lib/rail-rush/room";
 import { JOB_SECONDS, age, canClaim, colorOf, packGame, type Job } from "@/lib/rail-rush/team";
 import { optionsOf } from "@/lib/territory/rules";
@@ -45,7 +45,7 @@ export function useTeamHost({
 
   const handlers = {
     onTap: (uid: string, cell: Cell) => {
-      if (!active || paused || !tappable || !inReach(game.level, cell)) return;
+      if (!active || paused || !tappable) return;
       const target = obstacleAt(game, cell);
       // 材料不夠、或慢一步鋪到別人剛鋪的格子，都不用在大螢幕上響
       if (!target) return press(cell, true);

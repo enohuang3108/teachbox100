@@ -31,7 +31,7 @@ async function answer(page: Page, correct: boolean) {
 }
 
 test("live: 三台平板一起玩：同一格只有一個人做、別人看得到、答對拿材料、鋪軌大家都看到，大螢幕不出現題目", async ({ browser }) => {
-  test.setTimeout(100_000);
+  test.setTimeout(120_000);
   const errors: string[] = [];
   const open = async (viewport: { width: number; height: number }) => {
     const page = await (await browser.newContext({ viewport })).newPage();
@@ -117,6 +117,26 @@ test("live: 三台平板一起玩：同一格只有一個人做、別人看得�
   await a.waitForTimeout(400);
   await expect(card(a)).toHaveCount(0);
   await shot(a, "dragged");
+
+  // 大螢幕外圍的樹石也能做：拖到最右下，點最外圈的一格，題目不蓋住它
+  for (let i = 0; i < 4; i++) {
+    await a.mouse.move(900, 650);
+    await a.mouse.down();
+    await a.mouse.move(100, 200, { steps: 6 });
+    await a.mouse.up();
+  }
+  await a.waitForTimeout(400);
+  const far = await a.locator('[data-cell="tree"], [data-cell="rock"]').evaluateAll((cells) =>
+    cells.map((el) => el.getAttribute("aria-label")!).filter((label) => Number(label.match(/第 (\d+) 列/)![1]) >= 19));
+  expect(far.length).toBeGreaterThan(0);
+  await cell(a, far[far.length - 1]).click();
+  await expect(card(a)).toBeVisible();
+  await a.waitForTimeout(600);
+  await shot(a, "outer");
+  const [spot, asked] = [(await cell(a, far[far.length - 1]).boundingBox())!, (await card(a).boundingBox())!];
+  expect(spot.y + spot.height / 2).toBeLessThan(asked.y);
+  await answer(a, true);
+  await expect(cell(b, far[far.length - 1])).toHaveCount(0);
 
   // 做到一半斷線：那一格放開，重新加入還是原本的顏色
   const again = (await reachable(a, "tree"))!;

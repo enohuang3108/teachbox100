@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COLS, MAX_STAGES, RULES, playable, railsLeft, stepMs, tap, type Cell } from "./game";
+import { COLS, MAX_STAGES, RULES, placeableCells, railable, railsLeft, stepMs, tap, type Cell, type Game } from "./game";
 import { JOB_SECONDS, age, canClaim, createTeamGame, packGame, unpackGame, type Job, type Snapshot } from "./team";
 
 const question = { id: "q", type: "boolean" as const, text: "", answer: "是" };
@@ -26,7 +26,7 @@ describe("全線通車多人", () => {
   it("樹給木材、石頭給石頭；鋪一段兩種各花一份，缺哪種就說哪種", () => {
     let game = createTeamGame({ seed: 5, stage: 1, avoid: null });
     const { start } = RULES.team;
-    for (const kind of ["tree", "rock"] as const) game = tap(game, game.obstacles.find((o) => o.kind === kind && playable("team", o.cell))!.cell).game;
+    for (const kind of ["tree", "rock"] as const) game = tap(game, game.obstacles.find((o) => o.kind === kind && railable("team", o.cell))!.cell).game;
     expect([game.wood, game.stone]).toEqual([start.wood + 1, start.stone + 1]);
     const next: Cell = { x: game.path.at(-1)!.x + 1, y: game.path.at(-1)!.y };
     const open = { ...game, obstacles: [], water: [] };
@@ -41,21 +41,23 @@ describe("全線通車多人", () => {
       const game = createTeamGame({ seed, stage: 1 + (seed % MAX_STAGES), avoid: null });
       const need = railsLeft(game)!;
       for (const kind of ["tree", "rock"] as const)
-        expect(game.obstacles.filter((o) => o.kind === kind && playable("team", o.cell)).length).toBeGreaterThan(need * 1.2);
+        expect(game.obstacles.filter((o) => o.kind === kind && railable("team", o.cell)).length).toBeGreaterThan(need * 1.2);
     }
   });
 
-  it("大螢幕看不到的格子不能做", () => {
+  it("地圖上每一棵樹、每一格石頭都能清，外圍的也能；鐵軌只鋪在大螢幕看得到的範圍", () => {
     const game = createTeamGame({ seed: 9, stage: 1, avoid: null });
-    const outside = game.obstacles.find((o) => o.cell.x > COLS)!;
-    expect(tap(game, outside.cell).event).toBeNull();
+    expect(game.obstacles.some((o) => o.cell.x > COLS)).toBe(true);
+    for (const o of game.obstacles) expect(tap(game, o.cell).event).toBe("clear");
+    const edge: Game = { ...game, obstacles: [], water: [], path: [...game.path, { x: 5, y: 0 }] };
+    expect(placeableCells(edge)).not.toContainEqual({ x: 5, y: -1 });
   });
 
   it("平板收到局面後排出跟老師一樣的一局；同一張地圖的 goal 一直是同一個物件", () => {
     let game = createTeamGame({ seed: 77, stage: 4, avoid: "winter" });
     const first = unpackGame(wire(packGame(game)))!;
     expect(first).toEqual(game);
-    game = tap(game, game.obstacles.find((o) => playable("team", o.cell))!.cell).game;
+    game = tap(game, game.obstacles.find((o) => railable("team", o.cell))!.cell).game;
     const later = unpackGame(wire(packGame(game)))!;
     expect(later).toEqual(game);
     expect(later.goal).toBe(first.goal);

@@ -71,9 +71,10 @@ const same = (a: Cell, b: Cell) => a.x === b.x && a.y === b.y;
 const adjacent = (a: Cell, b: Cell) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
 const inside = (c: Cell) => c.x >= -MARGIN_X && c.x < COLS + MARGIN_X && c.y >= -MARGIN_Y && c.y < ROWS + MARGIN_Y;
 
-/** 多人時只有大螢幕上整格看得到的範圍能做，全班才看得到每把工具；外圍的樹石只是風景 */
+/** 大螢幕上整格看得到的範圍。樹石整張地圖都能清；多人時鐵軌只鋪在這裡面，全班才看得到火車 */
 const onBoard = (c: Cell) => c.x >= -1 && c.x <= COLS && c.y >= 0 && c.y < ROWS;
-export const playable = (level: Level, c: Cell) => (level === "team" ? onBoard(c) : inside(c));
+/** 這一格能不能鋪鐵軌 */
+export const railable = (level: Level, c: Cell) => (level === "team" ? onBoard(c) : inside(c));
 /** 多人時這個範圍內至少要有幾棵樹、幾堆石頭：全鋪完還有剩，可以繞路 */
 const ON_BOARD = { tree: 32, rock: 20 };
 
@@ -110,7 +111,7 @@ function shortest(from: Cell, goal: Cell, blocked: Set<string>, allowed: (c: Cel
 /** 還要鋪幾格才到得了終點；被水和自己的鐵軌圍住、怎麼走都到不了是 null */
 export function railsLeft(game: Game) {
   const blocked = [...game.path, ...game.water, ...startStation, ...goalStation(game.goal), ...goalTrack(game.goal)];
-  return shortest(game.path[game.path.length - 1], game.goal, new Set(blocked.map(key)), (c) => playable(game.level, c));
+  return shortest(game.path[game.path.length - 1], game.goal, new Set(blocked.map(key)), (c) => railable(game.level, c));
 }
 
 /** 比沒有水的時候至少、最多多繞幾格 */
@@ -227,7 +228,7 @@ export function placeableCells(game: Game): Cell[] {
   );
   return [[1, 0], [0, 1], [0, -1], [-1, 0]]
     .map(([dx, dy]) => ({ x: end.x + dx, y: end.y + dy }))
-    .filter((c) => playable(game.level, c) && !blocked.has(key(c)));
+    .filter((c) => railable(game.level, c) && !blocked.has(key(c)));
 }
 
 /** 材料不夠再鋪一段：缺哪一種 */
@@ -237,7 +238,7 @@ export function shortOf(game: Game): "noWood" | "noStone" | null {
 }
 
 export function tap(game: Game, cell: Cell): { game: Game; event: TapEvent } {
-  if (game.status !== "playing" || !playable(game.level, cell)) return { game, event: null };
+  if (game.status !== "playing") return { game, event: null };
   const hit = obstacleAt(game, cell);
   const rules = RULES[game.level];
   if (hit) {
