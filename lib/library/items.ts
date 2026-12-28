@@ -1,4 +1,4 @@
-import { MAX_GAMES, MAX_GAME_TITLE, type Game } from "@/lib/games/library";
+import { MAX_LESSONS, MAX_LESSON_TITLE, type Lesson } from "@/lib/lessons/library";
 import { MAX_BANKS, type SavedBank } from "@/lib/questions/library";
 import { SHARE_KEY } from "@/lib/share/codec";
 import { DIFFICULTIES, type Question } from "@/lib/questions/types";
@@ -6,9 +6,9 @@ import type { SyncUser } from "./state";
 import { MAX_ROSTERS, rosterError, type Roster } from "@/lib/rosters/library";
 
 /** 會同步的三種東西。伺服器與瀏覽器共用這一份 */
-export type Kind = "bank" | "roster" | "game";
-export type Item = SavedBank | Roster | Game;
-export const LIMITS: Record<Kind, number> = { bank: MAX_BANKS, roster: MAX_ROSTERS, game: MAX_GAMES };
+export type Kind = "bank" | "roster" | "lesson";
+export type Item = SavedBank | Roster | Lesson;
+export const LIMITS: Record<Kind, number> = { bank: MAX_BANKS, roster: MAX_ROSTERS, lesson: MAX_LESSONS };
 /** 一份的大小上限；100 題約 25 KB */
 export const MAX_ITEM_BYTES = 256_000;
 
@@ -54,10 +54,10 @@ export const isBank = (v: unknown): v is SavedBank =>
 export const isRoster = (v: unknown): v is Roster =>
   isObject(v) && isText(v.id) && isText(v.title) && isTime(v.updatedAt) && isTexts(v.names) && rosterError({ title: v.title, names: v.names }) === null;
 /** 只看外形；設定讀不讀得出來要解壓縮，伺服器另外用 isReadable 查 */
-export const isGame = (v: unknown): v is Game =>
-  isObject(v) && v.v === 1 && isText(v.id) && isText(v.title) && v.title.trim() !== "" && v.title.length <= MAX_GAME_TITLE && isTime(v.updatedAt) && isText(v.unit) && isText(v.setup) && v.setup.startsWith(SHARE_KEY) &&
+export const isLesson = (v: unknown): v is Lesson =>
+  isObject(v) && v.v === 1 && isText(v.id) && isText(v.title) && v.title.trim() !== "" && v.title.length <= MAX_LESSON_TITLE && isTime(v.updatedAt) && isText(v.unit) && isText(v.setup) && v.setup.startsWith(SHARE_KEY) &&
   (v.bank === null || (isObject(v.bank) && isText(v.bank.id) && v.bank.id.length <= 64 && isText(v.bank.title)));
-const CHECK: Record<Kind, (v: unknown) => boolean> = { bank: isBank, roster: isRoster, game: isGame };
+const CHECK: Record<Kind, (v: unknown) => boolean> = { bank: isBank, roster: isRoster, lesson: isLesson };
 
 function isChange(v: unknown): v is Change {
   if (!isObject(v) || !isText(v.kind) || !Object.hasOwn(CHECK, v.kind) || !isText(v.id) || !v.id || v.id.length > 64 || !isTime(v.updatedAt)) return false;

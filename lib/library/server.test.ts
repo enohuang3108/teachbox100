@@ -12,7 +12,7 @@ vi.mock("@/lib/db", () => ({ transaction: (run: (query: unknown) => unknown) => 
 const T = 1_700_000_000_000;
 const roster = (id: string, names: string[], at = T): Change => ({ kind: "roster", id, updatedAt: at, data: { id, title: id, names, updatedAt: at } });
 const bank = (id: string, at = T): Change => ({ kind: "bank", id, updatedAt: at, data: { id, title: id, questions: [{ id: "q", type: "boolean", text: "題目", answer: "是" }], off: [], updatedAt: at } });
-const game = (id: string, at = T): Change => ({ kind: "game", id, updatedAt: at, data: { v: 1, id, title: id, unit: "wheel", setup: "setup=王小明", bank: { id: "b1", title: "自然" }, updatedAt: at } });
+const lesson = (id: string, at = T): Change => ({ kind: "lesson", id, updatedAt: at, data: { v: 1, id, title: id, unit: "wheel", setup: "setup=王小明", bank: { id: "b1", title: "自然" }, updatedAt: at } });
 const gone = (id: string, at: number): Change => ({ kind: "roster", id, updatedAt: at, data: null });
 
 beforeAll(async () => {
@@ -24,7 +24,7 @@ beforeEach(async () => {
   await pg.exec(`delete from "user"; insert into "user" (id, name, email, "emailVerified") values ('u1', '甲', 'a@x', true), ('u2', '乙', 'b@x', true)`);
 });
 
-describe("同步題庫、名單與我的遊戲", () => {
+describe("同步題庫、名單與我的課程", () => {
   it("一台存、另一台拿得到；資料庫裡看不到姓名；別人的帳號看不到", async () => {
     const first = await syncLibrary("u1", { cursor: 0, changes: [roster("三年二班", ["王小明"]), bank("自然")] });
     expect(first).toMatchObject({ items: [], more: false, rejected: [] });
@@ -69,15 +69,15 @@ describe("同步題庫、名單與我的遊戲", () => {
     expect((await syncLibrary("u1", { cursor, changes: [roster("r1", ["乙"], T + 1), bank("題庫")] })).rejected).toEqual([]);
   });
 
-  it("我的遊戲同一套規則：另一台拿得到、資料庫裡看不到內容、自己算 50 場、刪除會傳到別台", async () => {
-    const full = Array.from({ length: LIMITS.game }, (_, i) => game(`g${i}`));
-    const { cursor, rejected } = await syncLibrary("u1", { cursor: 0, changes: [...full, game("多的"), bank("題庫")] });
-    expect(rejected).toEqual(["game:多的"]);
+  it("我的課程同一套規則：另一台拿得到、資料庫裡看不到內容、自己算 50 堂、刪除會傳到別台", async () => {
+    const full = Array.from({ length: LIMITS.lesson }, (_, i) => lesson(`g${i}`));
+    const { cursor, rejected } = await syncLibrary("u1", { cursor: 0, changes: [...full, lesson("多的"), bank("題庫")] });
+    expect(rejected).toEqual(["lesson:多的"]);
     expect((await syncLibrary("u1", { cursor: 0, changes: [] })).items).toHaveLength(51);
-    const { rows } = await pg.query<{ payload: Uint8Array }>("select payload from library where kind = 'game'");
+    const { rows } = await pg.query<{ payload: Uint8Array }>("select payload from library where kind = 'lesson'");
     expect(rows).toHaveLength(50);
     expect(rows.some((row) => Buffer.from(row.payload).includes("王小明"))).toBe(false);
-    const removed: Change = { kind: "game", id: "g0", updatedAt: T + 1, data: null };
+    const removed: Change = { kind: "lesson", id: "g0", updatedAt: T + 1, data: null };
     await syncLibrary("u1", { cursor, changes: [removed] });
     expect((await syncLibrary("u1", { cursor, changes: [] })).items).toEqual([removed]);
   });
@@ -117,12 +117,12 @@ describe("同步題庫、名單與我的遊戲", () => {
 });
 
 it("格式不對的整包不收", () => {
-  const ok = { userId: "u1", cursor: 0, changes: [bank("a"), roster("b", ["甲"]), game("d"), gone("c", T)] };
+  const ok = { userId: "u1", cursor: 0, changes: [bank("a"), roster("b", ["甲"]), lesson("d"), gone("c", T)] };
   expect(isSyncRequest(ok)).toBe(true);
   expect(isSyncRequest({ userId: null, cursor: 0, changes: [] })).toBe(true);
-  const badGame = (patch: object) => ({ userId: "u1", cursor: 0, changes: [{ ...game("a"), data: { ...game("a").data, ...patch } }] });
+  const badLesson = (patch: object) => ({ userId: "u1", cursor: 0, changes: [{ ...lesson("a"), data: { ...lesson("a").data, ...patch } }] });
   const bad = [
-    badGame({ v: 2 }), badGame({ title: " " }), badGame({ title: "長".repeat(31) }), badGame({ unit: 1 }), badGame({ setup: "<script>" }), badGame({ bank: undefined }), badGame({ bank: { id: "b1" } }),
+    badLesson({ v: 2 }), badLesson({ title: " " }), badLesson({ title: "長".repeat(31) }), badLesson({ unit: 1 }), badLesson({ setup: "<script>" }), badLesson({ bank: undefined }), badLesson({ bank: { id: "b1" } }),
     { userId: "u1", cursor: 0, changes: [{ ...bank("a"), kind: "toString" }] },
     null, {}, { cursor: 0, changes: [] }, { userId: null, cursor: 0, changes: [bank("a")] }, { userId: "u1", cursor: 0, changes: [bank("a"), bank("a", T + 1)] }, { userId: "u1", cursor: -1, changes: [] }, { userId: "u1", cursor: 0, changes: [{ ...bank("a"), kind: "user" }] },
     { userId: "u1", cursor: 0, changes: [{ ...bank("a"), id: "別的" }] }, { userId: "u1", cursor: 0, changes: [{ ...bank("a"), updatedAt: T + 1 }] },

@@ -58,6 +58,7 @@ export function SyncButton() {
 /** 「我的教材」左欄下面：存在哪裡、同步得怎麼樣。帳號本身（信箱、登出）在右上角的頭像裡 */
 export function Account({ count }: { count: string }) {
   const { user, status, over } = useAccount();
+  const skipped = useSyncState((s) => Object.keys(s.skipped).length);
   return (
     <div className="space-y-3">
       <p aria-live="polite">
@@ -66,7 +67,8 @@ export function Account({ count }: { count: string }) {
         {user && status === "failed" && <button type="button" onClick={() => void sync()} className={cn(LINK, "ml-1")}>再試一次</button>}
       </p>
       {(!user || status === "expired") && <SignInButton label={user ? "重新登入" : "登入 Google 同步教材"} className="h-12 w-full px-5 text-base sm:w-auto lg:w-full" />}
-      {user && over > 0 && <p className="text-warning-ink">有 {over} 份超過數量上限，只留在這台裝置。</p>}
+      {user && over > 0 && <p className="text-warning-ink">有 {over} 份太大或超過數量上限，只留在這台裝置。</p>}
+      {user && skipped > 0 && <p className="text-warning-ink">有 {skipped} 堂課這台裝置放不下，還在帳號裡。刪掉用不到的課程就會補上。</p>}
     </div>
   );
 }

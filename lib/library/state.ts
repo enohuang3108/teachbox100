@@ -17,17 +17,19 @@ interface SyncState {
   known: Record<string, number>;
   /** 老師親手刪掉、還沒告訴雲端的。資料單純不見（清快取）不會進來，雲端才不會跟著被清掉 */
   removed: Record<string, number>;
+  /** 雲端有、這台放不下的課程：`lesson:<id>` → 雲端那一版。記著才不會每次都當成弄丟了，從頭再抓 */
+  skipped: Record<string, number>;
 }
-export const NOBODY: SyncState = { user: null, cursor: 0, known: {}, removed: {} };
+export const NOBODY: SyncState = { user: null, cursor: 0, known: {}, removed: {}, skipped: {} };
 
 export const useSyncState = create<SyncState>()(persist(() => NOBODY, { name: "library-sync" }));
 
 interface SyncView {
   status: "idle" | "syncing" | "failed" | "expired";
-  /** 超過份數上限、只留在這台的 */
+  /** 太大或超過份數上限、只留在這台的 */
   over: number;
   /** 剛登入，這台原本就有東西：等老師決定要不要加進帳號 */
-  asking: { games: number; banks: number; rosters: number } | null;
+  asking: { lessons: number; banks: number; rosters: number } | null;
   /** 正在確認登出或刪除帳號；left 是還沒同步的改動數 */
   leaving: { act: "out" | "delete"; left: number } | null;
 }

@@ -42,12 +42,12 @@ specs_for() {
     app/monopoly/*|components/monopoly/*|components/monopoly-lite/*|lib/monopoly/*) echo lite-units monopoly-island setup-and-start question-reading ;;
     lib/questions/*|components/organisms/BankEditor.tsx|components/organisms/QuestionBankStep.tsx) echo question-library question-reading shared-bank-selection ;;
     lib/rosters/*|components/organisms/RosterPicker.tsx) echo class-roster my-library ;;
-    lib/auth.ts|lib/library/*|app/api/library/*|app/api/auth/*|components/my/Account.tsx|components/molecules/Account*.tsx) echo account my-games my-library class-roster ;;
-    lib/games/*|components/organisms/SaveGameDialog.tsx) echo my-games shared-setup ;;
-    app/my/*|components/my/*) echo my-games my-library account ;;
+    lib/auth.ts|lib/library/*|app/api/library/*|app/api/auth/*|components/my/Account.tsx|components/molecules/Account*.tsx) echo account my-lessons my-library class-roster ;;
+    lib/lessons/*|components/organisms/SaveLessonDialog.tsx|components/organisms/LessonAsk.tsx) echo my-lessons shared-setup ;;
+    app/my/*|components/my/*) echo my-lessons my-library account ;;
     components/organisms/useBankTools.ts) echo question-library my-library ;;
     lib/load-watch.ts|components/atoms/AppStarted.tsx) echo load-watch ;;
-    lib/share/*|lib/shares.ts|lib/db.ts|lib/crypt.ts|lib/short-link.ts|app/api/share/*|app/s/*) echo open-share-link memory-photo-share my-games ;;
+    lib/share/*|lib/shares.ts|lib/db.ts|lib/crypt.ts|lib/short-link.ts|app/api/share/*|app/s/*) echo open-share-link memory-photo-share my-lessons ;;
     app/draw/wheel/*|components/wheel/*|lib/wheel/*) echo class-roster wheel-result ;;
     app/draw/gacha/*|components/gacha/*|lib/gacha/*) echo gacha unit-sounds ;;
     app/draw/ichiban/*|components/ichiban/*|lib/ichiban/*) echo ichiban ichiban-sound ;;

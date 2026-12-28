@@ -53,6 +53,11 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
     });
     setSetupOpen(false);
     setRound((n) => n + 1);
+  }, {
+    losing: () => {
+      const { game } = useMonopolyStore.getState();
+      return game && game.phase !== "gameover" ? "玩到一半的進度" : null;
+    },
   });
 
   const started = hydrated && game !== null;

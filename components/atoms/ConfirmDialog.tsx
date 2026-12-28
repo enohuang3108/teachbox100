@@ -39,6 +39,8 @@ export function ConfirmDialog({
         event.preventDefault();
         onCancel();
       }}
+      // 後面有設定卡時，Esc 會先被它攔下來，原生的 cancel 就不會來
+      onKeyDown={(event) => event.key === "Escape" && event.defaultPrevented && onCancel()}
       onClick={(event) => event.target === event.currentTarget && onCancel()}
       className="bg-card text-foreground backdrop:bg-ink/40 m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-2xl"
     >

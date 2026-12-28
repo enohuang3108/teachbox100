@@ -82,6 +82,13 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
       hearts: setup.hearts,
     });
     setSetupOpen(true);
+  }, {
+    losing: () => {
+      const { run } = useQuestProgress.getState();
+      // 輸了還能從這一隻再挑戰，也算還沒結束
+      return run && run.result !== "win" ? "玩到一半的進度" : null;
+    },
+    leave: () => exit(),
   });
 
   // 設定卡改的是 store；roundSetup 是這一局開始時的設定，不一樣就要重新開始。音效不放進來

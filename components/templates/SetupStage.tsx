@@ -2,6 +2,7 @@
 
 import type { PageWithKey } from "@/app/pages.config";
 import { PlayBar, type PlayControls } from "@/components/molecules/PlayBar";
+import { LessonAsk } from "@/components/organisms/LessonAsk";
 import { cn } from "@/lib/utils";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useRef, type CSSProperties, type ReactNode } from "react";
@@ -59,6 +60,7 @@ export function SetupStage({
           {asPage ? <div className="w-full">{children}</div> : children}
         </div>
         {started && play && <PlayBar page={page} setupOpen={open} play={play} />}
+        <LessonAsk onBlock={play?.pause?.setBlocked} />
 
         {/* 底下墊一層紙色漸層：運鏡拉近時標題後面會是城堡、草地，沒墊會看不清楚 */}
         <div

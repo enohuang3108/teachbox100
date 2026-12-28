@@ -14,7 +14,7 @@ export function AccountDialogs() {
   useEffect(() => {
     if (location.search.includes("signed-in")) void engine().then((m) => m.watch());
   }, []);
-  const what = asking && [asking.games && `${asking.games} 場遊戲`, asking.banks && `${asking.banks} 份題庫`, asking.rosters && `${asking.rosters} 班名單`].filter(Boolean).join("、");
+  const what = asking && [asking.lessons && `${asking.lessons} 堂課`, asking.banks && `${asking.banks} 份題庫`, asking.rosters && `${asking.rosters} 班名單`].filter(Boolean).join("、");
   const join = (add: boolean) => void engine().then((m) => m.join(add));
   const close = () => useSync.setState({ leaving: null });
   const leave = async () => {
@@ -44,7 +44,7 @@ export function AccountDialogs() {
         title={leaving?.act === "delete" ? "要刪除帳號嗎？" : "要登出嗎？"}
         description={
           leaving?.act === "delete"
-            ? "帳號裡的遊戲、題庫和名單會全部刪除，救不回來。已經發出去的分享連結不受影響。"
+            ? "帳號裡的課程、題庫和名單會全部刪除，救不回來。已經發出去的分享連結不受影響。"
             : `${leaving?.left ? `有 ${leaving.left} 個改動還沒同步，登出就沒了。` : "教材都存在帳號裡，下次登入就回來。"}這台裝置上的教材，和各個遊戲裡填過的內容會清掉。`
         }
         cancel="取消"

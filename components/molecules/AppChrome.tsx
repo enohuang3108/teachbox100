@@ -53,7 +53,7 @@ const UseLabel = ({ children }: { children: string }) => (
 
 /** 手機頂列放不下，改從頭像選單進去 */
 const MyLink = ({ className }: { className: string }) => (
-  <Link href="/my/banks" prefetch={false} className={`${SOFT_PILL} ${className} max-md:hidden`}>
+  <Link href="/my/lessons" prefetch={false} className={`${SOFT_PILL} ${className} max-md:hidden`}>
     我的教材
   </Link>
 );

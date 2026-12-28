@@ -3,7 +3,7 @@ import { STARTER_DECK } from "@/lib/memory/game";
 import { defaultIchibanPrizes } from "@/lib/ichiban/prizes";
 import { DEFAULT_SETTINGS } from "@/lib/monopoly/types";
 import { defineCodec, RS, SHARE_MAX_HASH, US } from "./codec";
-import { gameDraft, isReadable, openGame } from "@/lib/games/setup";
+import { lessonDraft, isReadable, openLesson } from "@/lib/lessons/setup";
 import { decodeFor, encodeFor, withQuestions, type SetupOf, type ShareConfig, type ShareUnit } from "./units";
 
 const samples: { [K in ShareUnit]: SetupOf<K> } = {
@@ -138,10 +138,10 @@ describe.each(Object.keys(samples) as ShareUnit[])("%s 分享連結", (unit) => 
     expect(await decodeFor(unit, "#" + hash)).toEqual(samples[unit]);
   });
 
-  it("存成我的遊戲伺服器收得下，打開設定一樣，只少了題目", async () => {
-    const draft = await gameDraft({ unit, setup: samples[unit], bankId: null } as ShareConfig, "一場");
+  it("存成我的課程伺服器收得下，打開設定一樣，只少了題目", async () => {
+    const draft = await lessonDraft({ unit, setup: samples[unit], bankId: null } as ShareConfig, "一堂課");
     expect(await isReadable(draft!)).toBe(true);
-    const opened = await openGame(unit, { ...draft!, v: 1, id: "g", updatedAt: 1 }, []);
+    const opened = await openLesson(unit, { ...draft!, v: 1, id: "g", updatedAt: 1 }, []);
     expect(opened!.setup).toEqual(withQuestions(samples[unit], null));
   });
 

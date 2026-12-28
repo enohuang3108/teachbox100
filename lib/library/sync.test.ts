@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
-import type { Change } from "./items";
-import { batches, merge, pending } from "./sync";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LIMITS, MAX_ITEM_BYTES, type Change, type SyncRequest } from "./items";
+import { batches, merge, pending, sendable } from "./sync";
 
 const item = (id: string, updatedAt: number, name = "甲") => ({ id, title: id, names: [name], updatedAt });
 const change = (id: string, updatedAt: number, name = "甲"): Change => ({ kind: "roster", id, updatedAt, data: item(id, updatedAt, name) });
@@ -12,12 +12,126 @@ describe("這台有哪些改動要送", () => {
     expect(pending(items, known, { "roster:刪掉": 9 })).toEqual([change("改過", 5), change("新的", 3), { kind: "roster", id: "刪掉", updatedAt: 9, data: null }]);
   });
 
-  it("我的遊戲跟題庫、名單一起算", () => {
-    expect(pending([], {}, { "game:g1": 9 })).toEqual([{ kind: "game", id: "g1", updatedAt: 9, data: null }]);
+  it("我的課程跟題庫、名單一起算", () => {
+    expect(pending([], {}, { "lesson:g1": 9 })).toEqual([{ kind: "lesson", id: "g1", updatedAt: 9, data: null }]);
   });
 
   it("東西不見了但不是老師刪的，不會叫雲端刪", () => {
     expect(pending([], { "roster:a": 1, "bank:b": 1 }, {})).toEqual([]);
+  });
+});
+
+describe("雲端收不下的不重送", () => {
+  const full = Object.fromEntries(Array.from({ length: LIMITS.roster }, (_, i) => [`roster:r${i}`, 1]));
+  it("份數滿了：新的先留著，改既有的照送；這次有刪就補上", () => {
+    expect(sendable([change("新的", 1), change("r0", 2)], full)).toEqual([change("r0", 2)]);
+    const gone: Change = { kind: "roster", id: "r1", updatedAt: 2, data: null };
+    expect(sendable([change("新的", 1), change("又一班", 1), gone], full)).toEqual([change("新的", 1), gone]);
+  });
+
+  it("太大的不送，不會拖累其他份", () => {
+    expect(sendable([change("大", 1, "甲".repeat(MAX_ITEM_BYTES)), change("小", 1)], {})).toEqual([change("小", 1)]);
+  });
+});
+
+/** 只放得下 limit 個字的瀏覽器 */
+function smallStorage(limit: number) {
+  const map = new Map<string, string>();
+  return {
+    getItem: (k: string) => map.get(k) ?? null,
+    setItem: (k: string, v: string) => {
+      if ([...map].reduce((n, [key, old]) => n + (key === k ? 0 : old.length), v.length) > limit) throw new Error("QuotaExceededError");
+      map.set(k, v);
+    },
+    removeItem: (k: string) => void map.delete(k),
+  };
+}
+
+describe("帳號裡的課程比這台裝置的空間多", () => {
+  const photo = (id: string, updatedAt: number) => ({ v: 1 as const, id, title: id, unit: "memory", setup: `setup=${"x".repeat(200_000)}`, bank: null, updatedAt });
+  const up = (id: string, updatedAt: number): Change => ({ kind: "lesson", id, updatedAt, data: photo(id, updatedAt) });
+  let cloud: Change[];
+  let sent: SyncRequest[];
+  /** 重新整理：程式重來一次，只剩瀏覽器裡存的 */
+  const reload = async () => {
+    vi.resetModules();
+    const [{ sync, unsynced }, { useSyncState, useSync }, { useLessonLibrary }, { useRosterLibrary }] = await Promise.all([import("./sync"), import("./state"), import("@/lib/lessons/library"), import("@/lib/rosters/library")]);
+    return { sync, unsynced, useSyncState, useSync, useLessonLibrary, useRosterLibrary, titles: () => useLessonLibrary.getState().lessons.map((l) => l.id) };
+  };
+  beforeEach(() => {
+    sent = [];
+    cloud = Array.from({ length: 6 }, (_, i) => up(`c${i}`, i + 1));
+    const localStorage = smallStorage(1_000_000);
+    vi.stubGlobal("localStorage", localStorage);
+    vi.stubGlobal("window", { localStorage });
+    // rev 就是在 cloud 裡的位置
+    vi.stubGlobal("fetch", async (_url: string, init: { body: string }) => {
+      const body = JSON.parse(init.body) as SyncRequest;
+      sent.push(body);
+      for (const c of body.changes) cloud = [...cloud.map((old) => (old.kind === c.kind && old.id === c.id ? { ...old, data: null, updatedAt: -1 } : old)), c];
+      const news = cloud.slice(body.cursor).filter((c) => c.updatedAt >= 0 && !body.changes.some((x) => x.id === c.id));
+      return Response.json({ user: { id: "u1" }, items: news, cursor: cloud.length, more: false, rejected: [] });
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("新的先放，其他留在帳號；重新整理後不會從頭抓、也不重送；刪一堂就補上一堂", async () => {
+    let app = await reload();
+    app.useSyncState.setState({ user: { id: "u1", email: "", name: "", image: null } });
+    app.useRosterLibrary.setState({ rosters: [item("三年二班", 1)] });
+    await app.sync();
+    const kept = app.titles();
+    expect(kept).toEqual(["c5", "c4", "c3"]);
+    expect(app.useSync.getState().status).toBe("idle");
+    expect(Object.keys(app.useSyncState.getState().skipped).sort()).toEqual(["lesson:c0", "lesson:c1", "lesson:c2"]);
+
+    for (let i = 0; i < 3; i++) {
+      app = await reload();
+      expect(app.titles()).toEqual(kept);
+      sent = [];
+      await app.sync();
+      expect(sent).toHaveLength(1);
+      expect(sent[0].changes).toEqual([]);
+      expect(sent[0].cursor).toBeGreaterThan(0);
+    }
+
+    // 存新的在當下就說放不下，原本的不動、也不會往雲端送
+    const { v: _, updatedAt: __, id: ___, ...draft } = photo("新的", 9);
+    expect(app.useLessonLibrary.getState().saveLesson(draft)).toBe(false);
+    expect(app.titles()).toEqual(kept);
+    expect(app.unsynced()).toBe(0);
+
+    app.useLessonLibrary.getState().removeLesson("c5");
+    await app.sync();
+    expect(app.titles()).toEqual(["c4", "c3", "c2"]);
+    expect(sent.flatMap((s) => s.changes).map((c) => [c.id, c.data])).toEqual([["c5", null]]);
+  });
+
+  it("別台把一堂改大到這台放不下：留著這台的舊版，不把舊版送回去", async () => {
+    cloud = [up("a", 1), up("b", 1), up("c", 1)];
+    let app = await reload();
+    app.useSyncState.setState({ user: { id: "u1", email: "", name: "", image: null } });
+    await app.sync();
+    cloud = [...cloud, { ...up("a", 5), data: { ...photo("a", 5), setup: `setup=${"y".repeat(450_000)}` } }];
+    await app.sync();
+    app = await reload();
+    sent = [];
+    await app.sync();
+    expect(app.useLessonLibrary.getState().lessons.find((l) => l.id === "a")?.updatedAt).toBe(1);
+    expect(sent.flatMap((s) => s.changes)).toEqual([]);
+    expect(app.unsynced()).toBe(0);
+  });
+
+  it("瀏覽器資料掉了一份：重新抓回來，其他的不用重送", async () => {
+    cloud = [up("a", 1), up("b", 1)];
+    const app = await reload();
+    app.useSyncState.setState({ user: { id: "u1", email: "", name: "", image: null } });
+    await app.sync();
+    app.useLessonLibrary.setState((s) => ({ lessons: s.lessons.filter((l) => l.id !== "a") }));
+    sent = [];
+    await app.sync();
+    expect(app.titles().sort()).toEqual(["a", "b"]);
+    expect(sent.flatMap((s) => s.changes)).toEqual([]);
   });
 });
 

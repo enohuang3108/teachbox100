@@ -1,7 +1,7 @@
-import { useGameLibrary, type Game } from "@/lib/games/library";
+import { storeLessons, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
 import { useQuestionLibrary, type SavedBank } from "@/lib/questions/library";
 import { useRosterLibrary, type Roster } from "@/lib/rosters/library";
-import { keyOf, type Change, type Kind, type SyncResponse } from "./items";
+import { keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type Kind, type SyncResponse } from "./items";
 import { NOBODY, useSync, useSyncState } from "./state";
 
 /** 一次送多少；伺服器一包收 2 MB */
@@ -13,23 +13,33 @@ const GUEST = "library-guest";
  * 換人用這台裝置時留下來的，其他全部清掉：工具設定裡到處都可能有學生的名字（名單、隊名、骰面、檢討題目）。
  * 列「留」不列「清」，以後新增的設定預設就會清掉。
  */
-const KEEP = new Set([GUEST, "library-sync", "question-banks", "class-rosters", "my-games", "question-speech", "noise-meter", "practiceSound", "home-theme", "offline-assets-version", "buzz-uid"]);
+const KEEP = new Set([GUEST, "library-sync", "question-banks", "class-rosters", "my-lessons", "question-speech", "noise-meter", "practiceSound", "home-theme", "offline-assets-version", "buzz-uid"]);
 
 const local = (): Change[] => [
   ...useQuestionLibrary.getState().banks.map((data) => ({ kind: "bank" as const, id: data.id, updatedAt: data.updatedAt, data })),
   ...useRosterLibrary.getState().rosters.map((data) => ({ kind: "roster" as const, id: data.id, updatedAt: data.updatedAt, data })),
-  ...useGameLibrary.getState().games.map((data) => ({ kind: "game" as const, id: data.id, updatedAt: data.updatedAt, data })),
+  ...useLessonLibrary.getState().lessons.map((data) => ({ kind: "lesson" as const, id: data.id, updatedAt: data.updatedAt, data })),
 ];
 
-/** 還沒告訴雲端的改動 */
-export function pending(items: Change[], known: Record<string, number>, removed: Record<string, number>): Change[] {
+/** 還沒告訴雲端的改動。這台放不下雲端的新版、留著舊版的不算 */
+export function pending(items: Change[], known: Record<string, number>, removed: Record<string, number>, skipped: Record<string, number> = {}): Change[] {
   const alive = new Set(items.map(keyOf));
   return [
-    ...items.filter((item) => known[keyOf(item)] !== item.updatedAt),
+    ...items.filter((item) => known[keyOf(item)] !== item.updatedAt && !(skipped[keyOf(item)] > item.updatedAt)),
     ...Object.entries(removed)
       .filter(([key]) => !alive.has(key))
-      .map(([key, updatedAt]) => ({ kind: key.slice(0, key.indexOf(":")) as Kind, id: key.slice(key.indexOf(":") + 1), updatedAt, data: null })),
+      .map(([key, updatedAt]) => ({ kind: kindOf(key), id: key.slice(key.indexOf(":") + 1), updatedAt, data: null })),
   ];
+}
+
+const kindOf = (key: string) => key.slice(0, key.indexOf(":")) as Kind;
+
+/** 雲端收得下的才送：太大的、份數滿了的送幾次都一樣，每次重送會用完一天的量 */
+export function sendable(changes: Change[], known: Record<string, number>): Change[] {
+  const room = { ...LIMITS };
+  for (const key of Object.keys(known)) room[kindOf(key)]--;
+  for (const change of changes) if (!change.data && keyOf(change) in known) room[change.kind]++;
+  return changes.filter((c) => !c.data || (JSON.stringify(c.data).length <= MAX_ITEM_BYTES && (keyOf(c) in known || room[c.kind]-- > 0)));
 }
 
 /** 分成幾包；至少一包，沒有改動也要問有沒有新的 */
@@ -77,8 +87,27 @@ function apply(sent: Change[], { items, cursor, rejected }: SyncResponse) {
   });
   useQuestionLibrary.setState((s) => ({ banks: merge<SavedBank>(s.banks, "bank", items).sort((a, b) => b.updatedAt - a.updatedAt) }));
   useRosterLibrary.setState((s) => ({ rosters: merge<Roster>(s.rosters, "roster", items) }));
-  // 放最後：有照片的遊戲可能超過這台瀏覽器的空間而丟錯，題庫與名單要先存好
-  useGameLibrary.setState((s) => ({ games: merge<Game>(s.games, "game", items).sort((a, b) => b.updatedAt - a.updatedAt) }));
+  receiveLessons(items.filter((c) => c.kind === "lesson"));
+}
+
+/** 課程可能有照片，這台不一定放得下：放不下的記著不拿，原本的不動 */
+function receiveLessons(items: Change[]) {
+  if (!items.length) return;
+  const add = (changes: Change[]) => storeLessons(merge<Lesson>(useLessonLibrary.getState().lessons, "lesson", changes).sort((a, b) => b.updatedAt - a.updatedAt));
+  const failed = new Set<string>();
+  if (!add(items)) {
+    // 先刪再加，新的先放
+    add(items.filter((c) => !c.data));
+    for (const change of items.filter((c) => c.data).sort((a, b) => b.updatedAt - a.updatedAt)) if (!add([change])) failed.add(keyOf(change));
+  }
+  useSyncState.setState((s) => {
+    const skipped = { ...s.skipped };
+    for (const change of items) {
+      if (failed.has(keyOf(change))) skipped[keyOf(change)] = change.updatedAt;
+      else delete skipped[keyOf(change)];
+    }
+    return { skipped };
+  });
 }
 
 class SignedOut extends Error {}
@@ -93,22 +122,21 @@ async function call(userId: string | null, cursor: number, changes: Change[]): P
 }
 
 async function round() {
-  const { known, removed, user } = useSyncState.getState();
+  const { known, user } = useSyncState.getState();
   if (!user) return;
-  let over = 0;
-  for (const changes of batches(pending(local(), known, removed))) {
+  for (const changes of batches(sendable(changed(), known))) {
     let sent = changes;
     for (;;) {
       const answer = await call(user.id, useSyncState.getState().cursor, sent);
       // 等回應的時候別的分頁登出或換了帳號：這份不是給現在這些資料的
       if (useSyncState.getState().user?.id !== user.id) return;
       apply(sent, answer);
-      over += answer.rejected.length;
       if (!answer.more) break;
       sent = [];
     }
   }
-  useSync.setState({ over });
+  const left = changed();
+  useSync.setState({ over: left.length - sendable(left, useSyncState.getState().known).length });
 }
 
 let running: Promise<void> | null = null;
@@ -120,8 +148,12 @@ export function sync(): Promise<void> {
     try {
       // 記得雲端有、這台卻不見了，又不是老師刪的：從頭再拿一次
       const here = new Set(local().map(keyOf));
-      const { known, removed } = useSyncState.getState();
-      if (Object.keys(known).some((key) => !here.has(key) && !(key in removed))) useSyncState.setState({ cursor: 0, known: {} });
+      const { known, removed, skipped } = useSyncState.getState();
+      const lost = Object.keys(known).filter((key) => !here.has(key) && !(key in removed) && !(key in skipped));
+      // 剛刪掉課程、騰出空間了：放不下的也再拿一次
+      const freed = Object.keys(skipped).length > 0 && Object.keys(removed).some((key) => key.startsWith("lesson:"));
+      // 只忘掉不見的那幾份，其他的不用重送
+      if (lost.length || freed) useSyncState.setState({ cursor: 0, known: Object.fromEntries(Object.entries(known).filter(([key]) => !lost.includes(key))) });
       await round();
       useSync.setState({ status: "idle" });
     } catch (error) {
@@ -135,10 +167,11 @@ export function sync(): Promise<void> {
   })());
 }
 
-export const unsynced = () => {
-  const { known, removed } = useSyncState.getState();
-  return pending(local(), known, removed).length;
+const changed = () => {
+  const { known, removed, skipped } = useSyncState.getState();
+  return pending(local(), known, removed, skipped);
 };
+export const unsynced = () => changed().length;
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 let watching = false;
@@ -161,7 +194,7 @@ export function watch() {
   };
   useQuestionLibrary.subscribe(later);
   useRosterLibrary.subscribe(later);
-  useGameLibrary.subscribe(later);
+  useLessonLibrary.subscribe(later);
   window.addEventListener("online", later);
   // 改完馬上關掉分頁：來得及就送，來不及下次打開會補
   document.addEventListener("visibilitychange", () => document.hidden && unsynced() && void sync());
@@ -192,9 +225,9 @@ async function arrive() {
       return location.replace(`${location.pathname}?signed-in=1`);
     }
     useSync.setState({ status: "idle" });
-    const { games, banks, rosters } = localShelf();
+    const { lessons, banks, rosters } = localShelf();
     arrived = user;
-    if (games.length || banks.length || rosters.length) useSync.setState({ asking: { games: games.length, banks: banks.length, rosters: rosters.length } });
+    if (lessons.length || banks.length || rosters.length) useSync.setState({ asking: { lessons: lessons.length, banks: banks.length, rosters: rosters.length } });
     else join(true);
   } catch (error) {
     useSync.setState({ status: error instanceof SignedOut ? "expired" : "failed" });
@@ -205,22 +238,22 @@ let arrived: SyncResponse["user"] | null = null;
 interface Shelf {
   banks: SavedBank[];
   rosters: Roster[];
-  games: Game[];
+  lessons: Lesson[];
 }
-const NOTHING: Shelf = { banks: [], rosters: [], games: [] };
-const localShelf = (): Shelf => ({ banks: useQuestionLibrary.getState().banks, rosters: useRosterLibrary.getState().rosters, games: useGameLibrary.getState().games });
+const NOTHING: Shelf = { banks: [], rosters: [], lessons: [] };
+const localShelf = (): Shelf => ({ banks: useQuestionLibrary.getState().banks, rosters: useRosterLibrary.getState().rosters, lessons: useLessonLibrary.getState().lessons });
 
-function replaceLocal({ banks, rosters, games }: Shelf) {
+function replaceLocal({ banks, rosters, lessons }: Shelf) {
   useQuestionLibrary.setState({ banks });
   useRosterLibrary.setState({ rosters });
-  useGameLibrary.setState({ games });
+  useLessonLibrary.setState({ lessons });
 }
 
 /** 這台原本的東西要不要加進帳號；不要的先收著，登出後放回來 */
 export function join(add: boolean) {
   if (!arrived) return;
   if (!add) {
-    // 先清再收：兩份同時放著，有照片的遊戲會超過瀏覽器的空間
+    // 先清再收：兩份同時放著，有照片的課程會超過瀏覽器的空間
     const guest = localShelf();
     replaceLocal(NOTHING);
     try {
@@ -254,7 +287,7 @@ async function leave() {
   const guest = JSON.parse(localStorage.getItem(GUEST) ?? "null") as Partial<Shelf> | null;
   localStorage.removeItem(GUEST);
   await wipe({ ...NOTHING, ...guest });
-  location.assign("/my/banks");
+  location.assign("/my/lessons");
 }
 
 /** 登出前先把還沒存的送上去，再問一次 */

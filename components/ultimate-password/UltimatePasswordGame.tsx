@@ -84,6 +84,12 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
       ordered: setup.ordered ?? false,
     });
     setSetupOpen(true);
+  }, {
+    losing: () => {
+      const { round, answerNumber, timeUp } = useUltimatePasswordProgress.getState();
+      return round && answerNumber === null && !timeUp ? "玩到一半的進度" : null;
+    },
+    leave: () => exit(),
   });
 
   const sfx = useSound();

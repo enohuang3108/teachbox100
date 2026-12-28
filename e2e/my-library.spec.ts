@@ -7,6 +7,9 @@ test("題庫頁：新增、複製、刪除，遊戲設定裡跟著變", async ({
   await page.goto("/");
   await page.getByRole("link", { name: "我的教材" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "我的教材" })).toBeVisible();
+  // 進來先看到我的課程
+  await expect(page).toHaveURL(/\/my\/lessons$/);
+  await page.getByRole("link", { name: "題庫", exact: true }).click();
   await expect(page.getByText(/^還沒有題庫/)).toBeVisible();
 
   await page.getByRole("button", { name: "新增題庫" }).click();

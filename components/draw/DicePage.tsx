@@ -4,7 +4,7 @@ import { pages, type PageWithKey } from "@/app/pages.config";
 import { DrawControls } from "./DrawControls";
 import { DrawStage, SETUP_FRAME } from "./DrawStage";
 import type { DrawVersion } from "./types";
-import { useKeepRound, useSetupRound } from "./useSetupRound";
+import { readRound, useKeepRound, useSetupRound } from "./useSetupRound";
 import { SetupPanel } from "@/components/dice/SetupPanel";
 import { PageTemplate } from "@/components/templates/PageTemplate";
 import { faceLabel, ROLL_MS, rollDice } from "@/lib/dice/game";
@@ -54,6 +54,9 @@ export function DicePage({ Scene, before, linkOf }: DrawVersion) {
   useSharedSetup("dice", (setup) => {
     useDiceStore.setState(setup);
     show();
+  }, {
+    losing: () => (readRound<{ progress: unknown[] }>("dice")?.progress.length ? "擲過的紀錄" : null),
+    leave: setup.leave,
   });
   // 改設定時骰盤跟著變；沒改就維持這一輪擲出來的樣子
   const view = useMemo(() => (changed ? undefined : { ...round, roll }), [changed, round, roll]);
