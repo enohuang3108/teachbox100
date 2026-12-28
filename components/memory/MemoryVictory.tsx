@@ -1,5 +1,6 @@
 "use client";
 
+import { useFinished } from "@/lib/track";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { REPLAY_BTN } from "@/lib/ui-classes";
@@ -27,6 +28,7 @@ export function MemoryVictory({
   onRestart: () => void;
   onSettings: () => void;
 }) {
+  useFinished("memory");
   const tape = useRef<HTMLParagraphElement>(null);
   const { playVictorySound } = useSound();
 

@@ -2,8 +2,8 @@
 // engine.ts（three.js）與 components/rail-rush-lite/worker.ts（自己的引擎）各接一份畫法，動畫與運鏡只有這一份。
 import type { Insets } from "@/lib/hooks/useInsets";
 import { quatAxisAngle, quatMul, type Quat } from "@/lib/gl/quat";
-import { goalStation, obstacleAt, startStation, key, type Cell, type Game } from "@/lib/rail-rush/game";
-import { along, at, plantModel, railModel, stationModel, toolModel, type Part } from "./models";
+import { goalStation, goalTrack, isWater, obstacleAt, passed, startStation, key, type Cell, type Game } from "@/lib/rail-rush/game";
+import { along, arrowModel, at, bridgeModel, cargoModel, cartModel, gateArm, gatePost, guideFloor, guideModel, markModel, plantModel, railModel, stationModel, toolModel, type Part } from "./models";
 import { wallModel } from "./terrain";
 import type { Work } from "./RailScene";
 import { THEMES, type Theme } from "./themes";
@@ -17,7 +17,11 @@ const LEVEL: Quat = [0, 0, 0, 1];
 const UP: [number, number, number] = [0, 1, 0];
 
 /** 會動的東西：位置、方向、大小、看不看得到。畫的那一邊每格照抄 */
-export interface Body { position: Vec; quaternion: Quat; scale: number; visible: boolean }
+export interface Body {
+  position: Vec; quaternion: Quat; scale: number; visible: boolean;
+  /** 往另一個顏色淡過去幾成 */
+  fade?: { to: string; k: number };
+}
 const body = (position = new Vec()): Body => ({ position, quaternion: LEVEL, scale: 1, visible: true });
 /** 一格樹或石頭；shown 是這顆鏡頭裡要不要露出來 */
 export interface Plant extends Body { id: number; debris: string; layered: boolean; shown: number; /** 山和村子佔好幾格：每一格的位置 */ spots?: Vec[] }
@@ -35,6 +39,9 @@ const RAISED = -0.2, STRUCK = { tree: 1.5, rock: 1.95 };
 const GRIP = { tree: v3(1.4, 0.75, 0.75), rock: v3(1.3, 1.45, 0.8) };
 /** 比樹石大一號，投影到教室後面也看得出在敲 */
 const TOOL_SCALE = 1.45;
+/** 車站上的箭頭離地多高；上下飄一輪多久 */
+const ARROW_Y = 2;
+const PULSE_MS = 2000;
 
 /** 畫的那一邊：東西出現、消失時通知 */
 export interface Host {
@@ -46,6 +53,8 @@ export interface Host {
   unplant(p: Plant): void;
   /** 不會動、換地圖才收的：車站、終點站前的軌道 */
   fixed(parts: Part[], position: Vec): void;
+  /** 會動或會收起來的擺設：箭頭、柵欄、黃格；換地圖才收 */
+  prop(b: Body, parts: Part[], cast: boolean): void;
   /** 接一格鐵軌 */
   rail(parts: Part[]): void;
   /** 只留前 n 格鐵軌 */
@@ -104,6 +113,13 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
   let lands: Plant[] = [];
   const spotsOf = (g: Plant) => g.spots ?? [g.position];
   let rails = 0;
+  // 目標的指示：箭頭、中途站前的淡黃鐵軌、終點柵欄、補給車旁的黃格。沒有的關卡是 null
+  type Guide = Body & { fade: NonNullable<Body["fade"]> };
+  let signs: { goal: Body; shut: Body; midway: Body | null; guide: Guide | null; floor: Body | null; arm: Body | null; marks: Body | null } | null = null;
+  let cargo: Plant | null = null;
+  /** 中途站過了沒（沒有中途站也算過）；柵欄升到幾成 */
+  let open = true;
+  let raised = 1;
   let path: Cell[] = [];
   let goal = "";
   let shown = 0;
@@ -168,6 +184,35 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
       lands.push(land);
       host.plant(land, parts);
     });
+    // 補給車：鏡頭要拍後面時跟山一樣讓開
+    const load = (parts: Part[]) => {
+      const plant: Plant = { ...body(at(game.supply!)), quaternion: quatAxisAngle(UP, 0.25), id: -1 - game.walls.length, layered: false, shown: 1, debris: "#e0b07c", spots: [at(game.supply!)] };
+      lands.push(plant);
+      host.plant(plant, parts);
+      return plant;
+    };
+    if (game.supply) load(cartModel());
+    cargo = game.supply && !game.supplied ? load(cargoModel()) : null;
+    const prop = <B extends Body>(b: B, parts: Part[], cast = false) => { host.prop(b, parts, cast); return b; };
+    /** 箭頭正對遊戲中的鏡頭 */
+    const arrow = (cell: Cell, color: string) =>
+      prop({ ...body(at(cell).add(v3(0.5, ARROW_Y, -1.1))), quaternion: quatMul(quatAxisAngle(UP, AZIMUTH), quatAxisAngle([1, 0, 0], -ELEVATION)), visible: false }, arrowModel(color));
+    const { midway, supply } = game;
+    open = passed(game);
+    raised = open ? 1 : 0;
+    signs = {
+      goal: arrow(game.goal, "#e2583a"), shut: arrow(game.goal, "#a9a49b"),
+      midway: midway && arrow(midway, "#f8b003"),
+      guide: midway && prop({ ...body(), fade: { to: theme.ground.light, k: 0 } }, guideModel(goalTrack(midway))),
+      floor: midway && prop(body(), guideFloor(goalTrack(midway))),
+      arm: midway && prop(body(at(game.goal).add(v3(-0.65, 0.68, 0.55))), gateArm(), true),
+      marks: supply && prop(body(), [[1, 0], [-1, 0], [0, 1], [0, -1]].flatMap(([dx, dy]) => markModel({ x: supply.x + dx, y: supply.y + dy }))),
+    };
+    if (midway) {
+      const { position, parts } = stationModel(goalStation(midway), "#f2b52e", "#f2b52e");
+      host.fixed(parts, position);
+      host.fixed([gatePost()], at(game.goal).add(v3(-0.65, 0, 0.55)));
+    }
     // 終點站前的軌道一開始就在
     for (const i of [0, 1]) host.fixed(railModel([game.goal, { x: game.goal.x + 1, y: game.goal.y }], i), new Vec());
     path = [];
@@ -225,7 +270,14 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
       const start = kept === path.length && kept === game.path.length ? kept : Math.max(0, kept - 1);
       if (rails > start) host.trimRails((rails = start));
       path = game.path;
-      for (let i = start; i < path.length; i++) { host.rail(railModel(path, i)); rails++; }
+      for (let i = start; i < path.length; i++) { host.rail(isWater(game, path[i]) ? [...bridgeModel(path[i]), ...railModel(path, i)] : railModel(path, i)); rails++; }
+    }
+    open = passed(game);
+    if (cargo && game.supplied) {
+      if (!reducedMotion) { burst(cargo.position, "#b57c4e", 8); burst(cargo.position, "#c9bfe4", 8); }
+      host.unplant(cargo);
+      lands = lands.filter((g) => g !== cargo);
+      cargo = null;
     }
     if (game.head !== to) {
       from = shown;
@@ -249,7 +301,7 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
         const ahead = { x: 2 * b.x - a.x, y: 2 * b.y - a.y };
         const hit = obstacleAt(game, ahead);
         const blocker = (hit && obstacles.get(hit.id)) ?? null;
-        const house = [...startStation, ...goalStation(game.goal)].some((c) => key(c) === key(ahead));
+        const house = [...startStation, ...goalStation(game.goal), ...(game.midway ? goalStation(game.midway) : [])].some((c) => key(c) === key(ahead));
         const spot = at(ahead), land = lands.find((g) => g.spots!.some((p) => p.x === spot.x && p.z === spot.z));
         wall = { land, solid: !!hit || house || !!land, tree: hit?.kind === "tree" ? blocker : null, rock: hit?.kind === "rock" ? blocker : null };
         const dx = b.x - a.x, dy = b.y - a.y;
@@ -518,6 +570,29 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
     if (u < 1 - b) return peak * (u - a / 2);
     return 1 - (peak * (1 - Math.min(1, u)) ** 2) / (2 * b);
   };
+  /** 箭頭上下飄、淡黃鐵軌一明一暗、柵欄升降。只有遊戲中指路，運鏡時收起來 */
+  const guideFrame = (now: number, dt: number) => {
+    if (!signs) return;
+    const seconds = (now - sceneAt) / 1000, wave = reducedMotion ? 0 : 0.5 - Math.cos((now / PULSE_MS) * Math.PI * 2) / 2;
+    // 鏡頭升到定位才冒出來
+    const shown = current !== "play" ? 0 : reducedMotion ? 1 : clamp01((seconds - 2.2) / 0.3);
+    const arrow = (b: Body | null, on: boolean, bob: number) => {
+      if (!b) return;
+      b.visible = on && shown > 0;
+      b.scale = shown;
+      b.position.y = ARROW_Y + bob * 0.36;
+    };
+    arrow(signs.goal, open, wave);
+    arrow(signs.shut, !open, 0);
+    arrow(signs.midway, !open, wave);
+    if (signs.guide) {
+      signs.guide.visible = signs.floor!.visible = !open;
+      signs.guide.fade.k = wave * 0.85;
+    }
+    raised = reducedMotion ? +open : clamp01(raised + (open ? dt : -dt) / 0.5);
+    if (signs.arm) signs.arm.quaternion = quatAxisAngle([1, 0, 0], smooth(raised) * 1.35);
+    if (signs.marks) signs.marks.visible = !!cargo;
+  };
   let lastFrame = clock();
   /** 走一格；回傳運鏡的姿勢，null 是遊戲中的平行鏡頭 */
   const frame = (now: number) => {
@@ -526,6 +601,7 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
     if (paused) movedAt += now - lastFrame; // 暫停時火車停在半路，繼續時從那裡接著開
     lastFrame = now;
     chop(paused ? 0 : dt);
+    guideFrame(now, dt);
     if (path.length > 1) {
       if (current === "crash") crash(reducedMotion ? 99 : seconds);
       else {

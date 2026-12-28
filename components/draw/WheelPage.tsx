@@ -4,7 +4,7 @@ import { pages, type PageWithKey } from "@/app/pages.config";
 import { DrawControls } from "./DrawControls";
 import { DrawStage, SETUP_FRAME } from "./DrawStage";
 import type { DrawVersion } from "./types";
-import { useSetupRound } from "./useSetupRound";
+import { useKeepRound, useSetupRound } from "./useSetupRound";
 import { PageTemplate } from "@/components/templates/PageTemplate";
 import { SetupPanel } from "@/components/wheel/SetupPanel";
 import { useWheel } from "@/components/wheel/useWheel";
@@ -24,10 +24,11 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
   useEffect(() => setHydrated(true), []);
 
   const { text, removeOnPick, sound, setSound } = useWheelStore();
-  const { open, show, started, round, changed, resume, panel } = useSetupRound({ text, removeOnPick }, useWheelStore.setState, () => {
+  const setup = useSetupRound({ text, removeOnPick }, useWheelStore.setState, () => {
     if (sound) loadSounds("wheel-spin");
     wheel.restoreAll();
   });
+  const { open, show, started, round, changed, resume, panel } = setup;
   useSharedSetup("wheel", (setup) => {
     useWheelStore.setState(setup);
     show();
@@ -35,6 +36,7 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
   const draft = useMemo(() => parseEntries(text), [text]);
   const entries = useMemo(() => parseEntries(round.text), [round.text]);
   const wheel = useWheel(entries, sound, round.removeOnPick);
+  useKeepRound("wheel", setup, wheel.progress, wheel.load);
 
   const exhausted = started && wheel.active.length < 2;
   // 剩一格時轉盤停用，最後那個人等於自動抽中，一起列進紀錄
@@ -54,11 +56,24 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
     <PageTemplate
       page={pageInfo}
       linkOf={linkOf}
-      setup={{ open: hydrated && open, started, panel: <SetupPanel {...panel} />, onClose: resume }}
-      actions={{
-        onSettings: () => !wheel.spinning && show(),
-        sound: { on: sound, onToggle: setSound },
-        reset: { label: "全部放回", onClick: () => !wheel.spinning && wheel.restoreAll() },
+      setup={{
+        open: hydrated && open,
+        started,
+        panel: <SetupPanel {...panel} />,
+        onClose: resume,
+        play: {
+          phoneRow: true,
+          onSettings: () => !wheel.spinning && show(),
+          sound,
+          onSound: setSound,
+          onRestart: wheel.restoreAll,
+          restart: { title: "要全部放回嗎？", description: "抽過的都放回轉盤，抽籤紀錄清空。", cancel: "繼續抽", confirm: "全部放回" },
+          onExit: () => {
+            wheel.restoreAll();
+            setup.leave();
+          },
+          leave: { title: "要離開轉盤嗎？", description: "抽籤紀錄會清空，名單會留著。", cancel: "繼續抽" },
+        },
       }}
     >
       {!hydrated ? before : (
@@ -69,7 +84,7 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
           wheel={view}
           frame={
             started
-              ? "inset-x-0 top-28 bottom-32 md:top-48 md:bottom-3 [#game-stage:fullscreen_&]:top-36"
+              ? "inset-x-0 top-44 bottom-32 md:top-32 md:bottom-3"
               : SETUP_FRAME
           }
           onTap={(key) => key === "wheel" && spin()}
@@ -79,7 +94,7 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
               <>
                 {/* 抽到的結果在指針上方，下一次轉才拿掉 */}
                 <div
-                  className="pointer-events-none absolute inset-x-4 top-2 flex flex-col items-center text-center md:inset-x-68 md:top-20 [#game-stage:fullscreen_&]:top-4"
+                  className="pointer-events-none absolute inset-x-4 top-[calc(env(safe-area-inset-top)+4rem)] flex flex-col items-center text-center md:inset-x-68 md:top-4"
                   aria-live="polite"
                 >
                   {wheel.result !== null && !wheel.spinning && (
@@ -98,7 +113,7 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
                   )}
                 </div>
                 {flat && (
-                  <div className="absolute inset-x-4 top-32 bottom-32 grid place-items-center md:top-52 md:bottom-6">
+                  <div className="absolute inset-x-4 top-44 bottom-32 grid place-items-center md:top-36 md:bottom-6">
                     <Wheel
                       labels={view.labels}
                       rotation={view.rotation}

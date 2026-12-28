@@ -1,6 +1,7 @@
 import { SHARE_MAX_HASH } from "@/lib/share/codec";
 import { decodeFor, encodeFor, isShareUnit } from "@/lib/share/units";
-import { allowCreate, createShortLink } from "@/lib/short-link";
+import { createShare } from "@/lib/shares";
+import { allowCreate } from "@/lib/short-link";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
@@ -28,10 +29,9 @@ export async function POST(req: Request) {
     }
     // 重新編碼成伺服器的版本，同一份設定才會得到同一個 id
     return NextResponse.json(
-      await createShortLink(unit, await encodeFor(unit, setup)),
+      await createShare(unit, await encodeFor(unit, setup)),
     );
   } catch (error) {
-    // Redis 掛掉或額度用完：前端會退回完整連結
     console.error("[share] create failed", error);
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }

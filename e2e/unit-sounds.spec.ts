@@ -100,7 +100,7 @@ test("全線通車：火車真正開動才鳴笛，倒數完還不響，一局�
   }
   await page.clock.fastForward(1000);
   await expect(hold).toHaveCount(0);
-  await page.clock.fastForward(4400); // 簡單模式 4.5 秒走一格
+  await page.clock.fastForward(5900); // 普通車速 6 秒走一格
   await page.waitForTimeout(300);
   expect(await names()).toEqual([]);
   await page.clock.fastForward(200);

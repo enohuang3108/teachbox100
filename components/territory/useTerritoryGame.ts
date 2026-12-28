@@ -1,5 +1,6 @@
 "use client";
 
+import { clearReview, logAnswer } from "@/lib/questions/review";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { speakQuestion, useSpeechStore } from "@/lib/questions/speech";
 import { defaultRng } from "@/lib/monopoly/rng";
@@ -72,6 +73,7 @@ export function useTerritoryGame(
   /** 每題開搶前從幾開始倒數 */
   countdownFrom: number,
   size: BoardSize,
+  names: [string, string],
   onResult?: (correct: boolean) => void,
   sound = true,
   enabled = true,
@@ -94,6 +96,7 @@ export function useTerritoryGame(
   const timer = useRef<number | null>(null);
 
   const restart = useCallback(() => {
+    clearReview("quiz-territory");
     if (timer.current) window.clearTimeout(timer.current);
     const q = drawQuestions(bank, cap, defaultRng);
     // 棋盤比例開局就定下來，中途切全螢幕只縮放、不重排，局面才不會亂
@@ -208,6 +211,7 @@ export function useTerritoryGame(
         choice,
         answer: r.roundOver ? question.answer : null,
       });
+      logAnswer("quiz-territory", question, { who: side === "left" ? names[0] || "藍隊" : names[1] || "紅隊", choice, correct: r.correct });
       onResult?.(r.correct);
 
       if (won) {
@@ -228,7 +232,7 @@ export function useTerritoryGame(
       }
       // 對方接手同一題：棋盤已經動了，但題目還在
     },
-    [enabled, phase, question, settling, over, lockedOut, board, onResult, nextRound, decide],
+    [enabled, phase, question, settling, over, lockedOut, board, names, onResult, nextRound, decide],
   );
 
   const finish = useCallback(() => {

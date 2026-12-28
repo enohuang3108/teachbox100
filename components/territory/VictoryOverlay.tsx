@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
+import { AnswerReview } from "@/components/organisms/AnswerReview";
 import { StageConfetti } from "@/components/organisms/StageConfetti";
 import { BRAND } from "@/lib/design-tokens";
 import {
@@ -168,17 +169,23 @@ export function VictoryOverlay({
                 {detail}
               </p>
             )}
-            <Button size="lg" className={cn("victory-late mt-[2cqw]", REPLAY_BTN)} onClick={onRestart}>
-              再來一局
-            </Button>
+            <div className="victory-late mt-[2cqw] flex flex-wrap justify-center gap-[1cqw]">
+              <Button size="lg" className={REPLAY_BTN} onClick={onRestart}>
+                再來一局
+              </Button>
+              <AnswerReview unit="quiz-territory" />
+            </div>
           </div>
         ) : (
           <div ref={anchor} className="quiz-enter flex flex-col items-center gap-[2cqw] rounded-[2cqw] bg-card px-[5cqw] py-[3.5cqw] text-center shadow-lg">
             <p className={cn("text-ink", TITLE)}>平手！</p>
             {detail && <p className={cn("text-muted-foreground", DETAIL)}>{detail}</p>}
-            <Button size="lg" className={REPLAY_BTN} onClick={onRestart}>
-              再來一局
-            </Button>
+            <div className="flex flex-wrap justify-center gap-[1cqw]">
+              <Button size="lg" className={REPLAY_BTN} onClick={onRestart}>
+                再來一局
+              </Button>
+              <AnswerReview unit="quiz-territory" />
+            </div>
           </div>
         )}
       </div>

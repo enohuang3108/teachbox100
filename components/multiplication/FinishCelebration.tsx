@@ -1,5 +1,6 @@
 "use client";
 
+import { useFinished } from "@/lib/track";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { StageConfetti } from "@/components/organisms/StageConfetti";
 import {
@@ -23,6 +24,7 @@ export function FinishCelebration({
   count: number;
   sound: boolean;
 }) {
+  useFinished("multiplication");
   const cheer = celebration(correct, count);
   const score = useRef<HTMLDivElement>(null);
   const { playVictorySound, playCountdownTick } = useSound();

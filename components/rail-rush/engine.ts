@@ -103,6 +103,7 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
   const plants = new Map<Body, THREE.Group>();
   const chips = new Map<object, THREE.Mesh>();
   const tools = new Map<Body, THREE.Group>();
+  const props = new Map<Body, THREE.Group>();
   const rails: THREE.Group[] = [];
   let stations: THREE.Group[] = [];
   const director = createDirector(
@@ -110,6 +111,8 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
       clear() {
         plants.forEach(dispose);
         plants.clear();
+        props.forEach(dispose);
+        props.clear();
         rails.splice(0).forEach(dispose);
         stations.forEach(dispose);
         stations = [];
@@ -142,6 +145,14 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
         g.position.copy(position);
         stations.push(g);
       },
+      prop(b, parts, cast) {
+        const g = group(parts);
+        g.traverse((o) => {
+          o.castShadow = cast;
+          if (b.fade && o instanceof THREE.Mesh) o.material = o.material.clone(); // 會變色的不能跟別人共用材質
+        });
+        props.set(b, g);
+      },
       rail: (parts) => rails.push(group(parts)),
       trimRails: (n) => rails.splice(n).forEach(dispose),
       chip: (c) => chips.set(c, mesh(one({ k: "box", size: [c.size, c.size, c.size] }, c.color), scene)),
@@ -166,6 +177,14 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
     const shot = director.frame(now);
     plants.forEach((g, p) => pose(g, p));
     tools.forEach((g, t) => pose(g, t));
+    props.forEach((g, b) => {
+      pose(g, b);
+      if (b.fade) g.children.forEach((o) => {
+        const m = (o as THREE.Mesh).material as THREE.MeshLambertMaterial;
+        m.userData.own ??= m.color.clone();
+        m.color.copy(m.userData.own).lerp(new THREE.Color(b.fade!.to), b.fade!.k);
+      });
+    });
     train.forEach((o, i) => pose(o, director.train[i]));
     puffs.forEach((o, i) => pose(o, director.puffs[i]));
     for (const d of director.debris) {

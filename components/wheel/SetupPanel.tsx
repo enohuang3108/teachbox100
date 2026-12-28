@@ -1,11 +1,12 @@
 "use client";
 
+import { RosterPicker } from "@/components/organisms/RosterPicker";
 import { Button } from "@/components/atoms/shadcn/button";
 import { DialogDescription } from "@/components/atoms/shadcn/dialog";
 import { Switch } from "@/components/atoms/shadcn/switch";
 import type { SetupPanelProps } from "@/components/draw/useSetupRound";
 import { StepSetup } from "@/components/organisms/StepSetup";
-import { MAX_ENTRIES, parseEntries, validateEntries } from "@/lib/wheel/game";
+import { MAX_ENTRIES, STARTER_TEXT, parseEntries, validateEntries } from "@/lib/wheel/game";
 import { useWheelStore } from "@/lib/wheel/store";
 import { ListOrdered, SlidersHorizontal } from "lucide-react";
 
@@ -51,6 +52,7 @@ export function SetupPanel({
                   {entries.length}／{MAX_ENTRIES}
                 </span>
               </header>
+              <RosterPicker text={text} starter={STARTER_TEXT} onPick={setText} />
               <textarea
                 aria-label="名單，一行一個"
                 value={text}

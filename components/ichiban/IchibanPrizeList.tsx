@@ -12,7 +12,7 @@ export function IchibanPrizeList() {
   return (
     <aside
       aria-label="一番賞獎項"
-      className="bg-card/95 absolute inset-x-4 top-2 z-10 overflow-x-auto rounded-2xl px-4 py-2 shadow-sm md:top-20 xl:right-auto xl:max-h-[calc(100%-6rem)] xl:w-64 xl:overflow-y-auto xl:rounded-3xl xl:px-5 xl:pt-5 xl:pb-4 [#game-stage:fullscreen_&]:top-4"
+      className="bg-card/95 absolute inset-x-3 top-[calc(env(safe-area-inset-top)+4rem)] z-10 overflow-x-auto rounded-2xl px-4 py-2 shadow-sm md:inset-x-16 md:top-3 xl:top-16 xl:left-3 xl:right-auto xl:max-h-[calc(100%-6rem)] xl:w-64 xl:overflow-y-auto xl:rounded-3xl xl:px-5 xl:pt-5 xl:pb-4"
     >
       <h2 className="font-display text-ink text-2xl font-extrabold max-xl:sr-only">一番賞獎項</h2>
       <p className="text-caption text-ink-soft mt-0.5 tabular-nums max-xl:sr-only">共 {prizeTotal(prizes)} 張</p>

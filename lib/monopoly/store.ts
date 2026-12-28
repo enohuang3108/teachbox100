@@ -1,3 +1,4 @@
+import { clearReview } from "@/lib/questions/review";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { adoptLegacyBank } from "@/lib/questions/library";
@@ -105,6 +106,7 @@ export const useMonopolyStore = create<MonopolyStore>()(
       begin: (questions) => {
         const { draftSettings, draftPlayers, bankId } = get();
         if (questions.length === 0 || draftPlayers.length < 2) return;
+        clearReview("monopoly");
         set({
           game: startGame(draftSettings, questions, draftPlayers, now()),
           roundBankId: bankId,
@@ -114,6 +116,7 @@ export const useMonopolyStore = create<MonopolyStore>()(
       },
       restart: () => {
         const g = get().game;
+        clearReview("monopoly");
         if (g) set({ game: startGame(g.settings, g.questions, g.players, now()), pausedAt: null });
       },
       pause: () => set((s) => ({ pausedAt: s.pausedAt ?? now() })),

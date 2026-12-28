@@ -7,9 +7,10 @@ import type { Cell } from "@/lib/rail-rush/game";
 import { useInsets } from "@/lib/hooks/useInsets";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
-import { MapGrid } from "./MapGrid";
-import { CHIP, Materials, StageStatus } from "./StageStatus";
-import { VIEW_ASPECT } from "./view";
+import { MapGrid, SupplyMarks } from "./MapGrid";
+import { ResourceHint } from "./ResourceHint";
+import { CHIP, Materials, SpokenStatus } from "./StageStatus";
+import { mapStyle } from "./view";
 import type { SceneProps } from "./RailScene";
 import type { RailGame } from "./useRailGame";
 
@@ -50,6 +51,7 @@ export function RailStage({
   const { game, round, scene, ended, countdown, hold } = rail;
   /** 運鏡中：收起標籤與格子，上下加電影黑邊 */
   const filming = scene !== "play";
+  const playing = !filming && countdown === 0;
   const map = useRef<HTMLDivElement>(null);
   const [frame, insets] = useInsets();
 
@@ -77,19 +79,22 @@ export function RailStage({
           filming && "invisible opacity-0",
         )}
       >
-        {watch ? <Materials game={game} /> : <StageStatus game={game} countdown={countdown} hold={hold} />}
+        <Materials game={game} />
+        <SpokenStatus game={game} countdown={countdown} hold={hold} />
         {watch && alone && <p className={CHIP}>沒有學生連線，火車先停著等</p>}
       </div>
 
-      {/* 上方讓給狀態標籤；地圖在剩下的空間裡維持比例置中 */}
-      <div className="@container-size absolute inset-x-0 top-[calc(env(safe-area-inset-top)+8.5rem)] bottom-0 grid place-items-center md:inset-x-16 md:top-[calc(env(safe-area-inset-top)+4rem)]">
+      {/* 上方讓給狀態標籤；地圖在剩下的空間裡維持比例，場地中央對準正中央 */}
+      <div className="@container-size absolute inset-x-0 top-[calc(env(safe-area-inset-top)+8.5rem)] bottom-0 md:inset-x-16 md:top-[calc(env(safe-area-inset-top)+4rem)]">
         <div
           ref={map}
-          className="@container relative"
-          style={{ aspectRatio: VIEW_ASPECT, width: `min(100cqw, 100cqh * ${VIEW_ASPECT})` }}
+          className="@container absolute"
+          style={mapStyle(game.stage)}
         >
           {/* 鏡頭還在搖的時候格子對不上，倒數完才出現 */}
-          {!watch && <MapGrid game={game} visible={!filming && countdown === 0} onTap={onTap} onPull={onPull} />}
+          {playing && <SupplyMarks game={game} />}
+          {!watch && <MapGrid game={game} visible={playing} onTap={onTap} onPull={onPull} />}
+          {!watch && <ResourceHint game={game} active={playing && !paused} busy={!!quiz} />}
         </div>
       </div>
 
@@ -100,7 +105,7 @@ export function RailStage({
           // 放在下面的黑邊裡，像字幕一樣不擋火車與車站
           <div className="pointer-events-auto absolute inset-x-0 bottom-0 flex min-h-[18%] flex-wrap items-center justify-center gap-x-[3cqw] gap-y-2 bg-ink px-4 py-3 text-center">
             <p className="font-display text-[clamp(1.1rem,2.2cqw,2.25rem)] font-extrabold text-paper">
-              清掉樹和石頭，把鐵軌鋪到紅色車站
+              {game.midway ? "鐵軌先經過黃色車站，再鋪到紅色車站" : "清掉樹和石頭，把鐵軌鋪到紅色車站"}
             </p>
             <Button size="lg" className={cn(REPLAY_BTN, "min-h-11 min-w-20")} onClick={rail.begin}>
               開始
@@ -124,6 +129,7 @@ export function RailStage({
           <div className="pointer-events-auto absolute inset-0">
             <QuestResult
               key={round}
+              unit="rail-rush"
               result={game.status === "won" ? "win" : "lose"}
               nameOf={() => ""}
               sound={sound}

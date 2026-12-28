@@ -34,6 +34,7 @@ import {
 } from "@/lib/quest/game";
 import { useQuestProgress, useQuestStore } from "@/lib/quest/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
+import { clearReview, logAnswer } from "@/lib/questions/review";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { cn } from "@/lib/utils";
@@ -114,6 +115,7 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
 
   // 巡覽山谷時只保存設定。此時重新整理仍要等「開始挑戰」，不跳到第一隻怪。
   const prepare = (setup: typeof draft) => {
+    clearReview("quiz-quest");
     setApproaching(false);
     setPending(null);
     setRoundSetup(setup);
@@ -151,6 +153,7 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
     const after = answer(run, choice);
     if (after === run) return;
     if (sound) (after.feedback?.correct ? sfx.playCorrectSound : sfx.playWrongSound)();
+    logAnswer("quiz-quest", run.question!, { choice, correct: !!after.feedback?.correct });
     setPending(run);
     setRun(after);
   };
@@ -246,6 +249,7 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
             </div>
           ) : started && run?.result === "lose" ? (
             <QuestResult
+              unit="quiz-quest"
               result="lose"
               nameOf={() => ""}
               sound={sound}
@@ -255,7 +259,7 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
             />
           ) : started && won ? (
             revealed && (
-              <QuestResult result="win" nameOf={() => ""} sound={sound} onRestart={restart} onSettings={() => setSetupOpen(true)} />
+              <QuestResult unit="quiz-quest" result="win" nameOf={() => ""} sound={sound} onRestart={restart} onSettings={() => setSetupOpen(true)} />
             )
           ) : started && run && (
             <div

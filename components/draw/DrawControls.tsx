@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 const ROUND = "size-24 rounded-full p-0 font-bold shadow-sm transition-transform duration-press ease-out active:scale-[0.97]";
 
-/** 轉盤、扭蛋機與骰子共用：左上紀錄、右下主要動作、抽完的提示。疊在場景上，設定卡開著時跟場景一起停用 */
+/** 轉盤、扭蛋機與骰子共用：左上離開鈕下面的紀錄、右下主要動作、抽完的提示。疊在場景上，設定卡開著時跟場景一起停用 */
 export function DrawControls({
   title,
   empty = "還沒抽。",
@@ -47,7 +47,7 @@ export function DrawControls({
         <aside
           id={id}
           aria-label={title ?? "已抽出的名單"}
-          className="bg-card border-border absolute top-2 left-3 z-10 w-60 rounded-2xl border px-5 pt-4 pb-3 md:top-20 [#game-stage:fullscreen_&]:top-3"
+          className="bg-card border-border absolute top-[calc(env(safe-area-inset-top)+4rem)] left-3 z-10 w-60 rounded-2xl border px-5 pt-4 pb-3"
         >
           <h2 className="text-h3 text-ink">{title ?? "抽籤紀錄"}</h2>
           {left !== undefined && (

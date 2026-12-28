@@ -48,7 +48,7 @@ export function CannonPage({ Scene, canvas }: { Scene: ComponentType<SceneProps>
   const [round, setRound] = useState(draft);
   // 比內容：改了又改回來就不用重開。隊名、注音、音效不在裡面，隨時改都能接著玩
   const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
-  const game = useCannonGame(round, setupOpen || pause.frozen);
+  const game = useCannonGame(round, names, setupOpen || pause.frozen);
   const landSound = useGameSounds(game.state, sound);
 
   const begin = () => {

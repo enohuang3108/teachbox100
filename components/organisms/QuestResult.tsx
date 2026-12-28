@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
+import { AnswerReview } from "@/components/organisms/AnswerReview";
 import { StageConfetti } from "@/components/organisms/StageConfetti";
 import { BRAND } from "@/lib/design-tokens";
 import { originOf, paperBurst, paperCannons } from "@/lib/helpers/confetti-effects";
@@ -26,6 +27,7 @@ const ALL_CONFETTI = [BRAND.red, BRAND.blue, BRAND.yellow, BRAND.green, BRAND.pa
 
 /** 比賽：獲勝隊的紙膠帶與那一側的紙屑；合作：過關兩側一起噴，失敗只貼膠帶與一句鼓勵 */
 export function QuestResult({
+  unit,
   result,
   nameOf,
   sound,
@@ -33,6 +35,8 @@ export function QuestResult({
   restartLabel = "再玩一次",
   onSettings,
 }: {
+  /** 哪個單元的題目，給「檢討題目」 */
+  unit: string;
   result: Result;
   nameOf: (side: Side) => string;
   sound: boolean;
@@ -103,10 +107,11 @@ export function QuestResult({
           {note && (
             <p className="victory-late mt-[1.5cqw] text-[clamp(1.1rem,2cqw,2rem)] font-bold text-ink">{note}</p>
           )}
-          <div className="victory-late mt-[2cqw] flex gap-[1cqw]">
+          <div className="victory-late mt-[2cqw] flex flex-wrap justify-center gap-[1cqw]">
             <Button size="lg" className={REPLAY_BTN} onClick={onRestart}>
               {restartLabel}
             </Button>
+            <AnswerReview unit={unit} />
             <Button size="lg" variant="outline" className={REPLAY_BTN} onClick={onSettings}>
               設定
             </Button>

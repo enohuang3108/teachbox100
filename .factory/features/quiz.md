@@ -18,7 +18,7 @@
 
 ## Driving it with Playwright
 
-Preconditions: baseline。`territory` 關掉 `speechSynthesis`，不朗讀；`share-open` 攔截 `/api/share/*`，不碰 Redis。
+Preconditions: baseline。`territory` 關掉 `speechSynthesis`，不朗讀；`share-open` 攔截 `/api/share/*`，不碰資料庫與 Redis。
 
 - `.factory/verify drive quiz territory`（關掉 WebGL，走平面棋盤）→ 棋盤 12–15 格、2 支灰旗；兩隊準備後出現「5」，倒數完出現「藍隊選…」按鈕
 - `.factory/verify drive quiz library` → 七個遊戲的題庫清單都有「QA共用題庫」，編輯框的第 1 題維持原文
@@ -30,4 +30,4 @@ Preconditions: baseline。`territory` 關掉 `speechSynthesis`，不朗讀；`sh
 - `library` 一個案例走七個路由；`drive quiz` 會先預熱它們。只要有檔案寫進 worktree，dev 就會重新編譯，頁面會整頁重載、按鈕一直 disabled（10/28 卡了 3 分鐘）
 - `territory` 斷言要看到倒數的「5」；機器很忙時，從點下按鈕到開始斷言之間倒數可能已經跑完，失敗畫面會直接停在選項上。這種情況先在負載低時重跑，不要直接判定產品壞了
 - 朗讀的實際聲音與尾音、各瀏覽器差異屬於真機驗收；headless 沒有中文語音
-- 真的建短連結（`POST /api/share`）會寫進正式共用的 Redis（README door 10）；這裡的 journey 都用攔截，不要改成打真的 API
+- 真的建分享連結（`POST /api/share`）會寫進資料庫與正式共用的 Redis（README door 10）；這裡的 journey 都用攔截，不要改成打真的 API

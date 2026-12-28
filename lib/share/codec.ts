@@ -1,14 +1,17 @@
 /**
  * 分享連結的共用層：各單元把設定寫成純文字（不用 JSON：欄位名與引號在題庫裡佔掉約三成），
- * 這裡負責 deflate-raw → base64url，放在 `#setup=` 後面。
+ * 這裡負責 deflate-raw → base64url，前面加 `setup=`。存進資料庫的是這一串；
+ * 2026-12 以前的完整連結把它直接放在網址 `#` 後面，要一直解得開。
  *
  * 文字格式慣例：記錄以 RS 分隔、欄位以 US 分隔、欄位內清單以 GS 分隔；
  * 第一筆記錄的第一欄是版本號，改格式就加版本 —— 舊連結還在別人手上。
  */
 
 export const SHARE_KEY = "setup=";
-/** 短連結收的 hash 上限；文字設定都只有幾 KB（大富翁 40 題約 2KB），會碰到的只有翻牌照片 */
-export const SHARE_MAX_HASH = 64_000;
+/** 一份分享的上限；文字設定都只有幾 KB（大富翁 40 題約 2KB），會碰到的只有翻牌照片 */
+export const SHARE_MAX_HASH = 256_000;
+/** 解壓後的上限：小小一包可以解出上千倍，內容是別人給的，不能讓它吃光記憶體 */
+const MAX_TEXT = 4_000_000;
 export const RS = "\x1e";
 export const US = "\x1f";
 export const GS = "\x1d";
@@ -53,7 +56,15 @@ async function pipe(
   bytes: Uint8Array<ArrayBuffer>,
   stream: GenericTransformStream,
 ) {
-  const out = new Blob([bytes]).stream().pipeThrough(stream);
+  let size = 0;
+  const limit = new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      size += chunk.length;
+      if (size > MAX_TEXT) controller.error(new Error("share payload too large"));
+      else controller.enqueue(chunk);
+    },
+  });
+  const out = new Blob([bytes]).stream().pipeThrough(stream).pipeThrough(limit);
   return new Uint8Array(await new Response(out).arrayBuffer());
 }
 

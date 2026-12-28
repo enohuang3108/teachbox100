@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 // vi.mock 會被提到檔案最上面，這個 import 拿到的是接上假 Redis 的版本
 import {
   allowCreate,
-  createShortLink,
+  extendShortLink,
+  peekShortLink,
   RATE_LIMIT,
-  resolveShortLink,
 } from "./short-link";
 
 vi.mock("server-only", () => ({}));
@@ -31,10 +31,8 @@ vi.mock("@upstash/redis", () => {
     },
   };
   class Redis {
-    async set(k: string, value: unknown, o: { ex: number; nx?: boolean }) {
-      if (o.nx && store.has(k)) return null;
-      store.set(k, { value, ttl: o.ex });
-      return "OK";
+    async expire(k: string, s: number, o?: string) {
+      return ops.expire(k, s, o);
     }
     pipeline() {
       const queue: (() => unknown)[] = [];
@@ -58,49 +56,27 @@ const DAY = 60 * 60 * 24;
 
 beforeEach(() => store.clear());
 
-describe("短連結", () => {
-  it("同一份內容拿到同一個 id，內容不同就不同", async () => {
-    const a1 = await createShortLink("monopoly", "setup=AAA");
-    const a2 = await createShortLink("monopoly", "setup=AAA");
-    const b = await createShortLink("monopoly", "setup=BBB");
-    expect(a2.id).toBe(a1.id);
-    expect(b.id).not.toBe(a1.id);
-    expect(store.size).toBe(2);
+describe("2026-12 以前的短連結", () => {
+  const put = (days: number) => store.set("share:ABCDEFGH", { value: "monopoly#setup=AAA", ttl: days * DAY });
+
+  it("讀出單元、內容與到期日；不存在回 null", async () => {
+    put(100);
+    const link = await peekShortLink("ABCDEFGH");
+    expect(link).toMatchObject({ unit: "monopoly", hash: "setup=AAA" });
+    expect(Math.round((link!.expiresAt - Date.now()) / 1000)).toBe(100 * DAY);
+    expect(await peekShortLink("abcdefgh")).toBeNull();
   });
 
-  it("雜湊 id 被別份內容佔走時換隨機 id，不覆蓋對方", async () => {
-    const { id } = await createShortLink("monopoly", "setup=AAA");
-    store.set(`share:${id}`, { value: "monopoly#setup=OTHER", ttl: 30 * DAY });
-    const again = await createShortLink("monopoly", "setup=AAA");
-    expect(again.id).not.toBe(id);
-    expect(store.get(`share:${id}`)?.value).toBe("monopoly#setup=OTHER");
-  });
-
-  it("打開不存在的連結回 null", async () => {
-    expect(await resolveShortLink("ABCDEFGH")).toBeNull();
-  });
-
-  it("剩很多天時打開不延長、不縮短", async () => {
-    const { id } = await createShortLink("monopoly", "setup=AAA");
-    store.get(`share:${id}`)!.ttl = 100 * DAY;
-    const link = await resolveShortLink(id);
-    expect(link?.target).toBe("monopoly#setup=AAA");
-    expect(link?.extended).toBe(false);
-    expect(store.get(`share:${id}`)?.ttl).toBe(100 * DAY);
-  });
-
-  it("剩不到一個月時打開延長到 30 天", async () => {
-    const { id } = await createShortLink("monopoly", "setup=AAA");
-    store.get(`share:${id}`)!.ttl = 3600;
-    const link = await resolveShortLink(id);
-    expect(link?.extended).toBe(true);
-    expect(store.get(`share:${id}`)?.ttl).toBe(30 * DAY);
-  });
-
-  it("本機 TTL 剛好 30 天時，打開不算延長", async () => {
-    const { id } = await createShortLink("monopoly", "setup=AAA");
-    store.get(`share:${id}`)!.ttl = 30 * DAY - 5;
-    expect((await resolveShortLink(id))?.extended).toBe(false);
+  it("打開時快到期的延到 30 天，剩很多天的不縮短，沒有的不會長出來", async () => {
+    const inDays = (days: number) => Date.now() + days * DAY * 1000;
+    put(1);
+    await extendShortLink("ABCDEFGH", inDays(1));
+    expect(store.get("share:ABCDEFGH")?.ttl).toBe(30 * DAY);
+    put(100);
+    await extendShortLink("ABCDEFGH", inDays(100));
+    expect(store.get("share:ABCDEFGH")?.ttl).toBe(100 * DAY);
+    await extendShortLink("abcdefgh", inDays(1));
+    expect(store.has("share:abcdefgh")).toBe(false);
   });
 });
 

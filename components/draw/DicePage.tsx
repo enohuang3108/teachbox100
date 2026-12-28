@@ -4,7 +4,7 @@ import { pages, type PageWithKey } from "@/app/pages.config";
 import { DrawControls } from "./DrawControls";
 import { DrawStage, SETUP_FRAME } from "./DrawStage";
 import type { DrawVersion } from "./types";
-import { useSetupRound } from "./useSetupRound";
+import { useKeepRound, useSetupRound } from "./useSetupRound";
 import { SetupPanel } from "@/components/dice/SetupPanel";
 import { PageTemplate } from "@/components/templates/PageTemplate";
 import { faceLabel, ROLL_MS, rollDice } from "@/lib/dice/game";
@@ -39,7 +39,7 @@ export function DicePage({ Scene, before, linkOf }: DrawVersion) {
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const { open, show, started, round, changed, resume, panel } = useSetupRound(
+  const setup = useSetupRound(
     { count: draftCount, mode: draftMode, faces: draftFaces },
     useDiceStore.setState,
     () => {
@@ -49,6 +49,8 @@ export function DicePage({ Scene, before, linkOf }: DrawVersion) {
       setHistory([]);
     },
   );
+  const { open, show, started, round, changed, resume, panel } = setup;
+  useKeepRound("dice", setup, history, setHistory);
   useSharedSetup("dice", (setup) => {
     useDiceStore.setState(setup);
     show();
@@ -81,10 +83,23 @@ export function DicePage({ Scene, before, linkOf }: DrawVersion) {
     <PageTemplate
       page={pageInfo}
       linkOf={linkOf}
-      setup={{ open: hydrated && open, started, panel: <SetupPanel {...panel} />, onClose: resume }}
-      actions={{
-        onSettings: () => !rolling && show(),
-        sound: { on: sound, onToggle: setSound },
+      setup={{
+        open: hydrated && open,
+        started,
+        panel: <SetupPanel {...panel} />,
+        onClose: resume,
+        play: {
+          phoneRow: true,
+          onSettings: () => !rolling && show(),
+          sound,
+          onSound: setSound,
+          onExit: () => {
+            window.clearTimeout(timer.current);
+            setRolling(false);
+            setup.leave();
+          },
+          leave: { title: "要離開骰子嗎？", description: "擲骰紀錄會清空，骰子的設定會留著。", cancel: "繼續擲" },
+        },
       }}
     >
       {!hydrated ? before : (
@@ -93,7 +108,7 @@ export function DicePage({ Scene, before, linkOf }: DrawVersion) {
           view="dice"
           started={started}
           dice={view}
-          frame={started ? "inset-x-0 top-4 bottom-32 md:top-24 md:bottom-6 [#game-stage:fullscreen_&]:top-6" : SETUP_FRAME}
+          frame={started ? "inset-x-0 top-16 bottom-32 md:top-6 md:bottom-6" : SETUP_FRAME}
           onTap={(key) => key === "dice" && throwDice()}
         >
           {(flat) =>

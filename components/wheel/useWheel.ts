@@ -6,6 +6,8 @@ import { pickIndex, defaultRng } from "@/lib/monopoly/rng";
 import { rotationFor, SPIN_MS } from "@/lib/wheel/game";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+export interface WheelProgress { removed: number[]; history: string[]; result: number | null; rotation: number }
+
 /**
  * 一輪抽選的進行狀態。規則在 lib/wheel/game，這裡只管時序。
  * entries 是老師設定的完整名單；removed 記「已抽走」的原始 index，盤面只畫剩下的。
@@ -82,7 +84,18 @@ export function useWheel(
     setHistory([]);
   };
 
+  /** 重整後接著抽：轉到一半的那一次不算 */
+  const load = (saved: WheelProgress) => {
+    setRemoved(new Set(saved.removed));
+    setHistory(saved.history);
+    setResult(saved.result);
+    setSpinMs(0);
+    setRotation(saved.rotation);
+  };
+
   return {
+    progress: { removed: [...removed], history, result, rotation: spinning ? 0 : rotation } satisfies WheelProgress,
+    load,
     active,
     rotation,
     spinMs,

@@ -32,7 +32,7 @@ const pageInfo: PageWithKey = { ...pages.ladder, key: "ladder" };
 
 /** 鏡頭框的範圍：扣掉頂列與右下的按鈕 */
 const PLAY_FRAME =
-  "inset-x-2 top-16 bottom-56 md:top-24 md:right-32 md:bottom-4 md:left-4 [#game-stage:fullscreen_&]:top-4";
+  "inset-x-2 top-16 bottom-56 md:top-6 md:right-32 md:bottom-4 md:left-16";
 /** 最後一顆到底後，停多久才把結果搬到畫面前 */
 const PAUSE_MS = 900;
 /** 出場卡停多久才能發射 */
@@ -58,6 +58,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
     show,
     started: entered,
     resume,
+    leave,
     panel,
   } = useSetupRound(
     { names, mode, results, groupCount, hideResults },
@@ -197,16 +198,21 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
     <PageTemplate
       page={pageInfo}
       linkOf={linkOf}
-      actions={{
-        onSettings: show,
-        sound: { on: sound, onToggle: setSound },
-        reset: { label: "重畫格子", onClick: redraw },
-      }}
       setup={{
         open: hydrated && open,
         started: entered,
         panel: <SetupPanel {...panel} />,
         onClose: resume,
+        play: {
+          phoneRow: true,
+          onSettings: show,
+          sound,
+          onSound: setSound,
+          onRestart: redraw,
+          restart: { title: "要重畫格子嗎？", description: "換一張新的格子，每個人都從頭爬。", confirm: "重畫格子" },
+          onExit: leave,
+          leave: { title: "要離開爬格子嗎？", description: "這一次的結果不會保留，名單會留著。", cancel: "繼續玩" },
+        },
       }}
     >
       {!hydrated ? before : (
@@ -230,8 +236,8 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
                   className={cn(
                     "absolute inset-0 flex flex-col items-center",
                     three
-                      ? "pointer-events-none px-4 md:pt-20 md:pr-32 [#game-stage:fullscreen_&]:pt-2"
-                      : "justify-end overflow-x-hidden overflow-y-auto pr-28 pb-4 pl-4 md:px-32 md:pt-20 [#game-stage:fullscreen_&]:pt-2",
+                      ? "pointer-events-none px-4 md:pr-32"
+                      : "justify-end overflow-x-hidden overflow-y-auto pr-28 pb-4 pl-4 md:px-32 pt-16 md:pt-4",
                   )}
                 >
                   {/* 輪到誰、看誰的路線只唸給螢幕閱讀器，畫面上不放字 */}

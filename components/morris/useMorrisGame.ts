@@ -1,5 +1,6 @@
 "use client";
 
+import { clearReview, logAnswer } from "@/lib/questions/review";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   answerQuestion,
@@ -25,11 +26,14 @@ export interface MorrisGame {
 }
 
 /** paused：遊戲中打開設定時，倒數與冷卻停住，關掉接著數 */
-export function useMorrisGame(bank: Question[], cap: Difficulty, paused = false): MorrisGame {
+export function useMorrisGame(bank: Question[], cap: Difficulty, names: [string, string], paused = false): MorrisGame {
   const makeGame = useCallback(() => createGame(bank, cap, defaultRng), [bank, cap]);
   const [state, setState] = useState<GameState>(makeGame);
 
-  const restart = useCallback(() => setState(makeGame()), [makeGame]);
+  const restart = useCallback(() => {
+    clearReview("quiz-morris");
+    setState(makeGame());
+  }, [makeGame]);
   useEffect(restart, [restart]);
 
   useEffect(() => {
@@ -61,12 +65,17 @@ export function useMorrisGame(bank: Question[], cap: Difficulty, paused = false)
     () => ({
       state,
       markReady: (side: Side) => setState((current) => markReady(current, side)),
-      answer: (side: Side, choice: string) =>
-        setState((current) => answerQuestion(current, side, choice)),
+      answer: (side: Side, choice: string) => {
+        const question = state.lanes[side].current;
+        // 規則說這一下不算（冷卻中、對方在下棋）就不記
+        if (question && answerQuestion(state, side, choice) !== state)
+          logAnswer("quiz-morris", question, { who: side === "red" ? names[0] || "紅隊" : names[1] || "藍隊", choice, correct: choice === question.answer });
+        setState((current) => answerQuestion(current, side, choice));
+      },
       chooseCell: (index: number) => setState((current) => chooseCell(current, index)),
       endAsDraw: () => setState(endAsDraw),
       restart,
     }),
-    [state, restart],
+    [state, restart, names],
   );
 }

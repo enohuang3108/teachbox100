@@ -70,6 +70,8 @@ export type Snapshot = {
   head: number;
   wood: number;
   stone: number;
+  /** 補給車拿過了 */
+  supplied: boolean;
   connected: boolean;
   status: Game["status"];
   countdown: number;
@@ -90,7 +92,7 @@ export const packGame = (game: Game) => {
     map,
     cleared: !map ? [] : createdFrom(map).obstacles.filter((o) => !left.has(o.id)).map((o) => o.id),
     path: game.path.flatMap((c) => [c.x, c.y]),
-    head: game.head, wood: game.wood, stone: game.stone, connected: game.connected, status: game.status,
+    head: game.head, wood: game.wood, stone: game.stone, supplied: game.supplied, connected: game.connected, status: game.status,
   };
 };
 
@@ -110,9 +112,9 @@ export function unpackGame(s: Snapshot): Game | null {
   for (let i = 0; i + 1 < s.path.length; i += 2) path.push({ x: s.path[i], y: s.path[i + 1] });
   return {
     ...base, path, obstacles: gone.size ? base.obstacles.filter((o) => !gone.has(o.id)) : base.obstacles,
-    head: s.head, wood: s.wood, stone: s.stone, connected: s.connected, status: s.status,
+    head: s.head, wood: s.wood, stone: s.stone, supplied: s.supplied, connected: s.connected, status: s.status,
   };
 }
 
 /** 一局裡會變的部分；倒數與暫停不算，平板才不用每秒重排整片格子 */
-export const gameKey = (s: Snapshot) => JSON.stringify([s.map, s.cleared, s.path, s.head, s.wood, s.stone, s.connected, s.status]);
+export const gameKey = (s: Snapshot) => JSON.stringify([s.map, s.cleared, s.path, s.head, s.wood, s.stone, s.supplied, s.connected, s.status]);

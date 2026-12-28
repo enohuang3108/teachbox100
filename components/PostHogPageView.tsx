@@ -1,6 +1,7 @@
 "use client";
 
 import { pageSettled } from "@/lib/page-settled";
+import { redactShare } from "@/lib/redact-share";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { PostHog } from "posthog-js";
 import { Suspense, useEffect } from "react";
@@ -20,6 +21,7 @@ async function load(key: string) {
     api_host: "/ingest",
     ui_host:
       process.env.NEXT_PUBLIC_POSTHOG_UI_HOST || "https://us.posthog.com",
+    before_send: (event) => redactShare(event),
     capture_pageview: false,
     capture_pageleave: true,
   });

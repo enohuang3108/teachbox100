@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COLS, MAX_STAGES, RULES, placeableCells, railable, railsLeft, stepMs, tap, type Cell, type Game } from "./game";
+import { COLS, RULES, onBoard, placeableCells, tap, type Cell, type Game } from "./game";
 import { MAX_PLAYERS, type Member } from "@/lib/live-room";
 import { JOB_SECONDS, age, canClaim, createTeamGame, packGame, takeSeat, unpackGame, type Job, type Snapshot } from "./team";
 
@@ -40,30 +40,19 @@ describe("全線通車多人", () => {
     expect(jobs).toEqual([job(2, "b", JOB_SECONDS - 1)]);
   });
 
-  it("樹給木材、石頭給石頭；鋪一段兩種各花一份，缺哪種就說哪種", () => {
-    let game = createTeamGame({ seed: 5, stage: 1, avoid: null });
-    const { start } = RULES.team;
-    for (const kind of ["tree", "rock"] as const) game = tap(game, game.obstacles.find((o) => o.kind === kind && railable("team", o.cell))!.cell).game;
-    expect([game.wood, game.stone]).toEqual([start.wood + 1, start.stone + 1]);
-    const next: Cell = { x: game.path.at(-1)!.x + 1, y: game.path.at(-1)!.y };
-    const open = { ...game, obstacles: [], walls: [] };
-    const laid = tap(open, next);
-    expect([laid.event, laid.game.wood, laid.game.stone]).toEqual(["rail", start.wood, start.stone]);
-    expect(tap({ ...open, stone: 0 }, next).event).toBe("noStone");
-    expect(tap({ ...open, wood: 0 }, next).event).toBe("noWood");
-  });
-
-  it("每張地圖大螢幕看得到的範圍內，樹和石頭都夠鋪到終點還有剩", () => {
-    for (let seed = 1; seed <= 60; seed++) {
-      const game = createTeamGame({ seed, stage: 1 + (seed % MAX_STAGES), avoid: null });
-      const need = railsLeft(game)!;
-      for (const kind of ["tree", "rock"] as const)
-        expect(game.obstacles.filter((o) => o.kind === kind && railable("team", o.cell)).length).toBeGreaterThan(need * 1.2);
-    }
+  it("清一格各得一份，全隊共用；第 1 關跟單人一樣只用木頭", () => {
+    let game = createTeamGame({ seed: 5, stage: 2, avoid: null });
+    const { start, gain } = RULES.team;
+    for (const kind of ["tree", "rock"] as const) game = tap(game, game.obstacles.find((o) => o.kind === kind)!.cell).game;
+    expect([game.wood, game.stone]).toEqual([start + gain, start + gain]);
+    const first = createTeamGame({ seed: 5, stage: 1, avoid: null });
+    const next: Cell = { x: first.path.at(-1)!.x + 1, y: first.path.at(-1)!.y };
+    const laid = tap({ ...first, obstacles: [], walls: [] }, next);
+    expect([laid.event, laid.game.wood, laid.game.stone]).toEqual(["rail", start - 1, 0]);
   });
 
   it("地圖上每一棵樹、每一格石頭都能清，外圍的也能；鐵軌只鋪在大螢幕看得到的範圍", () => {
-    const game = createTeamGame({ seed: 9, stage: 1, avoid: null });
+    const game = createTeamGame({ seed: 9, stage: 4, avoid: null });
     expect(game.obstacles.some((o) => o.cell.x > COLS)).toBe(true);
     for (const o of game.obstacles) expect(tap(game, o.cell).event).toBe("clear");
     const edge: Game = { ...game, obstacles: [], walls: [], path: [...game.path, { x: 5, y: 0 }] };
@@ -74,7 +63,7 @@ describe("全線通車多人", () => {
     let game = createTeamGame({ seed: 77, stage: 4, avoid: "winter" });
     const first = unpackGame(wire(packGame(game)))!;
     expect(first).toEqual(game);
-    game = tap(game, game.obstacles.find((o) => railable("team", o.cell))!.cell).game;
+    game = tap(game, game.obstacles.find((o) => onBoard(4, o.cell))!.cell).game;
     const later = unpackGame(wire(packGame(game)))!;
     expect(later).toEqual(game);
     expect(later.goal).toBe(first.goal);
@@ -82,10 +71,12 @@ describe("全線通車多人", () => {
     expect(JSON.stringify(packGame({ ...game, obstacles: [] })).length).toBeLessThan(3000);
   });
 
-  it("人越多火車越快，有上下限", () => {
-    const speeds = [1, 2, 5, 10, 40].map((n) => stepMs("team", n));
-    expect(speeds).toEqual([...speeds].sort((a, b) => b - a));
-    expect(speeds.at(-1)).toBe(2500);
-    expect(speeds[0]).toBe(27_000);
+  it("補給車拿過沒、經過中途站沒，平板跟老師一樣", () => {
+    const start = createTeamGame({ seed: 3, stage: 3, avoid: null });
+    const taken = unpackGame(wire(packGame({ ...start, supplied: true, wood: 9 })))!;
+    expect([taken.supplied, taken.supply]).toEqual([true, start.supply]);
+    expect(unpackGame(wire(packGame(start)))!.supplied).toBe(false);
+    const stop = createTeamGame({ seed: 3, stage: 5, avoid: null });
+    expect(unpackGame(wire(packGame(stop)))!.midway).toEqual(stop.midway);
   });
 });

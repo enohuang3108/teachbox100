@@ -3,6 +3,7 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import { pageSettled } from "@/lib/page-settled";
+import { redactShare } from "@/lib/redact-share";
 import * as Sentry from "@sentry/nextjs";
 
 // E2E 的 server 一律綁 127.0.0.1（playwright.config.ts），開發用 localhost；
@@ -41,13 +42,12 @@ Sentry.init({
   // Define how likely Replay events are sampled when an error occurs.
   replaysOnErrorSampleRate: 1.0,
 
-  dataCollection: {
-    // To disable sending user data and HTTP bodies, uncomment the lines below. For more info visit:
-    // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#dataCollection
-    // userInfo: false,
-    // httpBodies: [],
-  },
+  // 分享設定的請求內容有學生名單
+  dataCollection: { httpBodies: [] },
+  beforeSendSpan: (span) => redactShare(span),
 });
+// 錯誤、效能紀錄與錄影都會經過
+Sentry.addEventProcessor((event) => redactShare(event));
 
 // 畫面錄製約 40 KB，等頁面到齊才載；錯誤回報從一開始就有。載不到就只是沒有錄影
 if (process.env.NODE_ENV === "production")
@@ -55,6 +55,7 @@ if (process.env.NODE_ENV === "production")
     .then(() => import("@/lib/sentry-replay"))
     .then(({ replayIntegration }) => Sentry.addIntegration(replayIntegration({
       // 重新整理的線索（lib/gl/stall-report.ts）量可能很多，不為它錄影
+      beforeAddRecordingEvent: (event) => redactShare(event),
       beforeErrorSampling: (event) => event.tags?.phase !== "quick-reload",
     })))
     .catch(() => {});

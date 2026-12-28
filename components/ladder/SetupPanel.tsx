@@ -1,5 +1,6 @@
 "use client";
 
+import { RosterPicker } from "@/components/organisms/RosterPicker";
 import { Button } from "@/components/atoms/shadcn/button";
 import { DialogDescription } from "@/components/atoms/shadcn/dialog";
 import { Switch } from "@/components/atoms/shadcn/switch";
@@ -17,6 +18,7 @@ import {
   MAX_PLAYERS,
   MAX_RESULT_LENGTH,
   MIN_GROUPS,
+  STARTER_NAMES,
   parseNames,
   parseResults,
   validateSetup,
@@ -75,6 +77,7 @@ export function SetupPanel({ startLabel, onStart, cancel, note, playing }: Setup
                   {nameList.length}／{MAX_PLAYERS}
                 </span>
               </header>
+              <RosterPicker text={names} starter={STARTER_NAMES} onPick={store.setNames} />
               <textarea
                 aria-label="名單，一行一個"
                 value={names}

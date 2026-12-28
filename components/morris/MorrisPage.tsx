@@ -51,7 +51,7 @@ export function MorrisPage({ Scene, canvas }: { Scene: ComponentType<MorrisScene
   // 比內容：改了又改回來就不用重開。隊名、注音、音效不在裡面，隨時改都能接著玩
   const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
 
-  const game = useMorrisGame(round.bank, round.cap, setupOpen || pause.frozen);
+  const game = useMorrisGame(round.bank, round.cap, names, setupOpen || pause.frozen);
   useGameSounds(game.state, sound);
   const over = game.state.phase === "over";
 

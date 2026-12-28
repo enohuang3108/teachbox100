@@ -86,15 +86,24 @@ export default function TimerPage() {
   return (
     <PageTemplate
       page={pageInfo}
-      actions={{
-        onSettings: () => setSettings(true),
-        sound: { on: sound, onToggle: setSound },
-        reset: exam ? undefined : { label: "重設", onClick: timer.reset },
-      }}
       setup={{
         open,
         started,
         plain: true,
+        play: {
+          phoneRow: true,
+          onSettings: () => setSettings(true),
+          sound,
+          onSound: setSound,
+          onExit: () => {
+            timer.reset();
+            setRound(null);
+            setSettings(false);
+          },
+          leave: exam
+            ? { title: "要離開考試時間嗎？", description: "科目和時間都會留著，下次按開始接著用。", cancel: "繼續" }
+            : { title: "要離開計時器嗎？", description: "倒數會停下來，回到設定頁。", cancel: "繼續計時" },
+        },
         onClose: keep,
         panel: (
           <SetupPanel

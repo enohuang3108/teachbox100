@@ -1,5 +1,5 @@
 // 跟 three 分開：畫面上的按鈕格也要用，不能把 3D 拉進 SSR
-import { COLS, ROWS, type Cell } from "@/lib/rail-rush/game";
+import { COLS, ROWS, boardOf, type Cell } from "@/lib/rail-rush/game";
 
 /** 鏡頭往下看（ELEVATION）再偏一個角度（AZIMUTH），棋盤斜斜的、右邊比較高 */
 export const ELEVATION = 0.93;
@@ -40,6 +40,29 @@ export const cellOffset = ({ x, y }: Cell, unit: number) => {
   const gx = (x - (COLS - 1) / 2) * unit, gy = (y - (ROWS - 1) / 2) * unit;
   return { x: cos * gx - sin * gy, y: tilt * (sin * gx + cos * gy) };
 };
+
+/** 地圖框在外面那層 `@container` 裡的大小與位置：場地小的關卡拉近，場地中央對準畫面中央 */
+export function mapStyle(stage: number) {
+  const { cols, rows, top } = boardOf(stage);
+  const zoom = Math.min(COLS / cols, ROWS / rows + 0.12);
+  const middle = cellOffset({ x: (cols - 1) / 2, y: top + (rows - 1) / 2 }, 1 / (2 * HALF_W));
+  const width = `min(100cqw, 100cqh * ${VIEW_ASPECT}) * ${zoom}`;
+  return {
+    width: `calc(${width})`,
+    aspectRatio: VIEW_ASPECT,
+    left: `calc(50% - ${width} * ${0.5 + middle.x})`,
+    top: `calc(50% - ${width} * ${0.5 / VIEW_ASPECT + middle.y})`,
+  };
+}
+
+/** 某一格上方 up 格高的地方，在地圖框裡的位置：不跟著棋盤斜的東西（泡泡）用 */
+export function pointStyle(cell: Cell, up = 0) {
+  const { x, y } = cellOffset(cell, UNIT);
+  return {
+    left: `calc(50% + ${x + CENTER_Z * sin * UNIT}cqw)`,
+    top: `calc(50% + ${y - (CENTER_Z * tilt * cos + up * Math.cos(ELEVATION)) * UNIT}cqw)`,
+  };
+}
 
 /** 運鏡：準備畫面 → 遊戲 → 進站或出事 */
 export type Scene = "ready" | "play" | "arrive" | "crash";

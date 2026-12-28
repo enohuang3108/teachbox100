@@ -1,5 +1,6 @@
 "use client";
 
+import { logAnswer } from "@/lib/questions/review";
 import { useEffect, useRef, useState } from "react";
 import { TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuestionCard";
 import { useSound } from "@/lib/hooks/useSound";
@@ -64,6 +65,7 @@ export function QuizCard({
   const answer = (choice: string) => {
     const correct = choice === question.answer;
     if (sound) (correct ? sfx.playCorrectSound : sfx.playWrongSound)();
+    logAnswer("rail-rush", question, { choice, correct });
     setFeedback({ correct, choice });
   };
 

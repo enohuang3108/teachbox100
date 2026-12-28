@@ -68,7 +68,7 @@ export function OpenShareLinkButton({
         <DialogHeader>
           <DialogTitle>使用分享連結</DialogTitle>
           <DialogDescription>
-            輸入短連結 s/ 後面的 8 碼，英文大小寫要一樣。
+            輸入分享連結 s/ 後面的 8 碼，英文大小寫要一樣。
           </DialogDescription>
         </DialogHeader>
         <form

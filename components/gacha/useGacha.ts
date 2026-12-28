@@ -84,6 +84,9 @@ export function useGacha(entries: string[], putBack: boolean, sound: boolean) {
   };
 
   return {
+    picked,
+    /** 重整後接著抽 */
+    load: setPicked,
     phase,
     label: current === null ? "" : entries[current],
     remaining: remaining.length,

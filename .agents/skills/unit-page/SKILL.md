@@ -60,7 +60,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 - 一局開始時把題庫與規則存成 `round`，設定卡改的是 store。遊戲中打開設定就暫停：內容跟 `round` 一樣給「繼續」，不一樣給「重新開始」與「不改了，繼續」（把 store 改回 `round`）。輔助、隊名、音效不放進 `round`。
 - 大富翁的棋盤在首頁那座 3D 島上（`components/monopoly/island.js`），玩家資訊與骰子是疊在棋盤中央的 DOM；開始後鏡頭在正上方往下看、不傾斜（使用者 2026-12-19 定案），棋子躺平成圓牌；設定頁的繞島運鏡維持傾斜；畫不出 3D 就用平面棋盤 `Board`＋`BoardCamera`。改格子、房子、棋子的呈現兩邊都要改；局面存在 store，重整接著玩，`started` 看 store 有沒有局。
 - 運鏡一路等速、只變遠近與位置，不停頓也不切鏡頭；減少動態時停在全景。
-- 遊玩頁沒有頂列：`setup` 傳 `play`（`components/molecules/PlayBar.tsx`），開始後換成浮在場景上的圓鈕。順序每個單元都一樣，左上：離開；右邊直排：全螢幕、說明、聲音、設定、重新、暫停。離開與重新的確認、暫停畫面都在 `PlayBar` 裡，頁面只給 `usePause()` 與要做的事；有計時的遊戲在 `setupOpen || pause.frozen` 時停住。場景上下鋪滿，左右各避開一顆鈕（手機 3.25rem、桌機 4rem）。有結算的遊戲傳 `onFinish`，離開的確認視窗會多「直接結算」；`sound`、`onSound` 是這個單元的音效開關，完全不能出聲的（噪音計）傳 `audio: null`；整局的倒數或目標傳 `status`，固定在左上離開的右邊；內容吃寬的單元傳 `phoneRow`，手機改成上面一排。還在用 `actions` 的只剩計時器與抽籤五頁（轉盤、扭蛋機、一番賞、爬格子、骰子），換成 `play` 後就不用再傳。
+- 遊玩頁沒有頂列：`setup` 傳 `play`（`components/molecules/PlayBar.tsx`），開始後換成浮在場景上的圓鈕。順序每個單元都一樣，左上：離開；右邊直排：全螢幕、說明、聲音、設定、重新、暫停。離開與重新的確認、暫停畫面都在 `PlayBar` 裡，頁面只給 `usePause()` 與要做的事；有計時的遊戲在 `setupOpen || pause.frozen` 時停住。場景上下鋪滿，左右各避開一顆鈕（手機 3.25rem、桌機 4rem）。有結算的遊戲傳 `onFinish`，離開的確認視窗會多「直接結算」；`sound`、`onSound` 是這個單元的音效開關，完全不能出聲的（噪音計）傳 `audio: null`；整局的倒數或目標傳 `status`，固定在左上離開的右邊；內容吃寬的單元傳 `phoneRow`，手機改成上面一排。沒有「一局」的工具（抽籤、骰子、計時器）給 `leave`、`restart` 換掉確認文字。
 - 答題一律用 `components/organisms/TeamQuestionCard.tsx`（`TeamQuestionCard`＋`TeamQuestion`），不另做答題框。全班或輪流答的單元只有一個框，放在畫面中下、桌機寬 60cqw（`components/monopoly/QuestionDialog.tsx`、`components/rail-rush/QuizCard.tsx`）；兩隊搶答的單元左右各一個框貼在畫面下緣（`components/cannon/CannonStage.tsx`、`components/territory/TerritoryStage.tsx`）；不分紅藍隊的傳 `color`，先看題再給選項的傳 `hideOptions`，要老師按了才繼續的傳 `next`。
 - 設定頁左邊放的就是開始後會看到的東西（計時器是錶面、計分板是插幾面旗），不另外擺展示用的道具。計時器與考試時間的使用畫面刻意保持素的，不加場景與裝飾：考試時不能分心。
 - 分數、名單會留著的單元（計分板），`play` 傳 `restart` 換掉「重新」的說明文字，講清楚哪些會清掉。
@@ -97,32 +97,29 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 
 老師設定完，把設定（名單、牌組、題目…）分享給別的老師。有 `StepSetup` 設定的單元都要有，清單就是 `lib/share/units.ts` 的 `SHARE_CODECS`；金錢五頁與噪音計的設定只記在這台裝置，不分享。
 
-**兩種連結，同一份 payload：**
+分享連結是 `/s/<8 碼>`（`lib/shares.ts`）：分享那一刻的設定與題目，加密存在 Neon，建立後內容不變。正式站一年過期、本機與 preview 30 天；為什麼這樣做見 `docs/adr/0002-accounts-and-cloud-data.md`。
 
-| | 完整連結 | 短連結 |
-|---|---|---|
-| 長相 | `<pages[key].path>#setup=<payload>` | `/s/<8 碼>` |
-| 存在哪 | 網址本身 | Upstash Redis（`lib/short-link.ts`） |
-| 期限 | 不會過期、離線可開 | 正式站 6 個月、本機與 preview 30 天；打開或重複分享時剩不到 1 個月就延到 1 個月 |
+打開時 `/s/[id]` 導到 `<pages[key].path>#share=<代碼>`，單元頁再跟 `/api/share/<代碼>` 拿內容。代碼放 `#` 不放 query：拿到代碼就看得到名單，不能跟著網址進流量統計。
 
-payload 放 `#` 不放 query：不送到伺服器、沒有長度上限。壓縮與編碼在 `lib/share/codec.ts`；各單元只寫「設定 ⇄ 純文字」，慣例（分隔字元、版本號）寫在那個檔案開頭。**改格式就加版本，舊連結還在別人手上。** decode 面對的是別人給的字串，任何不對一律回 `null`。
+payload 的壓縮與編碼在 `lib/share/codec.ts`；各單元只寫「設定 ⇄ 純文字」，慣例（分隔字元、版本號）寫在那個檔案開頭。**改格式就加版本，舊連結還在別人手上** —— 包括 2026-12 以前把內容整個放在網址裡的 `#setup=<payload>`，那種永遠不會過期，解碼不能拿掉。decode 面對的是別人給的字串，任何不對一律回 `null`。
 
 **加進一個新單元：**
 
 1. `lib/<game>/share.ts`：`defineCodec(serialize, parse, prepare?)`，只放要分享的欄位 —— 音效開關、進行中的進度、分數不放。會變大的內容（翻牌照片）在 `prepare` 裡縮到預算內：它只在瀏覽器端、分享那一刻跑，老師本機存的不動。在 `lib/share/units.test.ts` 的 `samples` 補一份。
-2. `lib/share/units.ts` 的 `SHARE_CODECS` 加一行，key 用 `pages.config` 的 key（短連結靠它導回 `pages[key].path`；有連結在外面之後不能改名）。API 與 `/s/[id]` 自動吃到。
+2. `lib/share/units.ts` 的 `SHARE_CODECS` 加一行，key 用 `pages.config` 的 key（連結靠它導回 `pages[key].path`；有連結在外面之後不能改名）。API 與 `/s/[id]` 自動吃到。
 3. 設定面板給 `StepSetup` 傳 `share={{ unit, setup }}`。setup 取**面板正在編輯的草稿**（一番賞的 `draft`、計分板框裡的名單），不是 store 裡上次存的。按鈕一直在開始鈕左邊，有 `blocker` 時不能按。
 4. 頁面呼叫 `useSharedSetup(unit, (setup) => { 寫進 store; 打開設定 Dialog })`。toast、到期日、清掉網址都在 hook 裡。
 5. `lib/seo-content.ts` 該單元的 FAQ 補一題怎麼分享。
 
-**完成條件：** 本機把設定改成跟預設不同 → 分享 → 用乾淨的瀏覽器 context 打開短連結，該單元 localStorage 的設定跟送出的一致、設定 Dialog 開著、右下角 toast 有到期日；`pnpm test` 的 `units.test.ts` 綠。
+**完成條件：** 本機把設定改成跟預設不同 → 分享 → 用乾淨的瀏覽器 context 打開分享連結，該單元 localStorage 的設定跟送出的一致、設定 Dialog 開著、右下角 toast 有到期日；`pnpm test` 的 `units.test.ts` 綠。
 
 **陷阱：**
 
-- **短連結 id 是內容雜湊**（SHA-256 前 8 碼），同內容同 id。伺服器先 decode 再自己 encode 才算雜湊 —— 不同瀏覽器的 deflate 輸出不一樣。撞到不同內容才退回隨機 id（`SET NX` 後比對 value）。
-- `lib/short-link.ts` 有 `import "server-only"`，token 只活在 `/api/share` 與 `app/s/[id]`。env 用 `KV_REST_API_URL`／`KV_REST_API_TOKEN`（見 `.example.env.local`），沒填時分享視窗只給完整連結。
-- 本機、preview、正式站**共用同一個 Redis**，所以 TTL 看 `VERCEL_ENV`；免費額度 256MB、每月 50 萬指令，`/api/share` 每 IP 每分鐘 5 次（本機驗證多個單元會撞到，隔一分鐘再測）、payload 上限 64KB（`SHARE_MAX_HASH`，超過時分享視窗直接說原因、只給完整連結；翻牌照片先壓到 `SHARE_IMAGE_BUDGET`，最低一級還放不下就提示圖片過大）。
-- 「有沒有延長」看打開前剩多少（差超過一天才算）：本機 TTL 等於延長量，用 `EXPIRE GT` 的回傳值判斷會每次都說有延長。
+- **id 是內容帶金鑰的雜湊**（HMAC 前 8 碼），同內容同 id。伺服器先 decode 再自己 encode 才算雜湊 —— 不同瀏覽器的 deflate 輸出不一樣。撞到不同內容才退回隨機 id。
+- env 要 `DATABASE_URL`、`DATA_KEY` 與 `KV_REST_API_*`（見 `.example.env.local`），沒填時分享視窗會說連結沒有產生。`DATA_KEY` 換掉，之前的連結全部解不開。
+- `/api/share` 每 IP 每分鐘 5 次（本機驗證多個單元會撞到，隔一分鐘再測）、payload 上限 256KB（`SHARE_MAX_HASH`；翻牌照片先壓到 `SHARE_IMAGE_BUDGET`，最低一級還放不下就提示圖片過大）。
+- 讀過的連結由 `unstable_cache` 留一天，不再叫醒資料庫；直接在資料庫改或刪一筆，最多一天後才生效。
+- 2026-12 以前的 Redis 短連結只讀不寫（`lib/short-link.ts`），打開時延到至少 1 個月。
 - React hook 只用 Next 內建 React 有的 API：`useEffectEvent` 型別與 vitest 都過，頁面執行時才 500。
 - `app/api/**/route.ts` 只能 export HTTP method 與 route 設定，常數留在檔內。
 - 動態路由（`/s/[id]`）不進 PWA precache，`next.config.js` 的 `pageUrls` 已排除含 `[` 的路徑。
@@ -130,7 +127,7 @@ payload 放 `#` 不放 query：不送到伺服器、沒有長度上限。壓縮�
 
 ### 圓鈕
 
-遊玩頁的圓鈕由 `PlayBar` 排好，頁面只傳 `setup.play`，順序與確認視窗都在元件裡（見上面「設定頁就是單元頁」）。還在用 `PageTemplate` 的 `actions` 的單元傳物件（`onSettings`、`sound`、`reset`、`hint`），元件固定排成全螢幕 → 說明 → 提示 → 聲音 → 設定 → 重設。兩種都不傳 JSX、不自己排。
+遊玩頁的圓鈕由 `PlayBar` 排好，頁面只傳 `setup.play`，順序與確認視窗都在元件裡（見上面「設定頁就是單元頁」）。不傳 JSX、不自己排。
 
 自己多做一顆時用 `PLAY_BTN`（`lib/ui-classes.ts`）包在 `Tip` 裡，外面要有 `<TooltipProvider delayDuration={350} skipDelayDuration={600}>`，並給自己的 `aria-label`：讀螢幕器不靠 tooltip。
 
@@ -166,6 +163,12 @@ payload 放 `#` 不放 query：不送到伺服器、沒有長度上限。壓縮�
 - blocker：題庫或難度上限抽不到題時講原因。
 - 第二站放難度上限，與題庫分開。
 - 第三站是輔助：要朗讀題目的單元用 `useAssistStep()`，只標注音的自己給一站 `key: "assist"`（照 `components/cannon/SetupPanel.tsx`）。注音開關由 `StepSetup` 的 `zhuyinStepKey="assist"` 接上。
+
+### 班級名單與檢討
+
+- 填學生名單的框上面放 `RosterPicker`（`components/organisms/RosterPicker.tsx`），傳現在的字、示範名單與 `onPick`。名單仍存在單元自己的 store，選班級只是填進去。
+- 出題的單元作答時叫 `logAnswer(unit, question, { who, choice, correct })`，開新的一局叫 `clearReview(unit)`（`lib/questions/review.ts`），結算的按鈕旁放 `<AnswerReview unit />`。用 `QuestResult` 的已經有了，傳 `unit` 就好。
+- 沒有檢討的結算畫面叫 `useFinished(unit)`（`lib/track.ts`），使用紀錄才知道玩完了；開始與時間由 `PageTemplate` 記。
 
 ### 答題回饋與慶祝
 
@@ -215,11 +218,11 @@ payload 放 `#` 不放 query：不送到伺服器、沒有長度上限。壓縮�
 |---|---|
 | 知道自己在哪 | 教材頁、分類頁與滿版遊戲都有麵包屑，一路點得回分類頁與首頁。學生專用畫面（搶答）刻意不給，那支手機只有一個任務 |
 | 內容自己決定 | 名單、牌組、題庫、獎項、金額範圍由老師自訂，不寫死在程式裡 |
-| 設定會記住 | 老師調過的設定留在這台裝置，下次打開還在；學生玩到一半的進度重整就沒了。例外是全班一局的遊戲，重整接著玩：終極密碼、勇者大冒險存 sessionStorage，大富翁存在 store |
-| 回得去 | 「恢復預設名單／牌組」與「全部放回」是固定字眼，頂列 `aria-label`、剩餘數、抽完提示三處用同一個詞 |
+| 設定會記住 | 老師調過的設定留在這台裝置，下次打開還在；學生玩到一半的進度重整就沒了。例外是全班一局的遊戲與抽籤，重整接著玩：轉盤、扭蛋機、一番賞、骰子（`useKeepRound`）、終極密碼、勇者大冒險存 sessionStorage，大富翁存在 store |
+| 回得去 | 「恢復預設名單／牌組」與「全部放回」是固定字眼，重新鈕的確認視窗、剩餘數、抽完提示三處用同一個詞 |
 | 有聲音就能關 | 會發出聲音的頁就有「聲音設定」圓鈕，背景音樂與音效分開靜音、分開調音量。開關與音量也是設定，一樣要被記住 |
 | 沒有壓力 | 教材類不計時、不計分、不排名、不扣分。答錯停留得比答對久，並把正解標出來，鼓勵重試 |
-| 分享帶得走 | 有設定的單元給「分享設定」：短連結與完整連結並列，短連結標出失效日期；打開別人的連結先進設定讓老師確認，不直接開局 |
+| 分享帶得走 | 有設定的單元給「分享設定」：只有一個連結、標出能用到哪一天；打開別人的連結先進設定讓老師確認，不直接開局 |
 | 上限講明 | 名單 60 個、每項 20 字、翻牌 2–15 組、計分板 2–40 組、爬格子 2–20 人、骰子 1–6 顆且每面 6 字。UI 上以「已用 / 上限」呈現；超限時錯誤訊息出現在「開始」上方，同時 disable 按鈕 |
 | 免費免註冊 | 全站無登入、無付費牆、無廣告。學生搶答只要一個名字，不建帳號 |
 | 可離線 | 素材要放 `public/` 的 images｜3d_model｜sounds｜lottie｜icons｜fonts 之一，用固定路徑才抓得到。離線導頁落在 `/offline` |

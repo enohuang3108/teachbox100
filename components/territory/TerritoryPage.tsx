@@ -59,6 +59,7 @@ export function TerritoryPage({ Scene, canvas }: { Scene: ComponentType<ScenePro
     round.cap,
     round.countdown,
     round.size,
+    names,
     (correct) => {
       if (!sound) return;
       if (correct) playCorrectSound();

@@ -1,0 +1,159 @@
+"use client";
+
+import { useState } from "react";
+import { Pencil, Plus } from "lucide-react";
+import { Button } from "@/components/atoms/shadcn/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
+import { Input } from "@/components/atoms/shadcn/input";
+import { BackupButton } from "@/components/organisms/BackupButton";
+import { MAX_ROSTER, parseNames, rosterError, useRosterLibrary, type RosterDraft } from "@/lib/rosters/library";
+import { track } from "@/lib/track";
+import { cn } from "@/lib/utils";
+
+const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
+
+/**
+ * 名單框上面的「班級名單」：點一班就整份填進下面的框，鉛筆改那一班。
+ * 框裡之後怎麼改都只影響這個工具，不會改到班級名單。
+ */
+export function RosterPicker({ text, starter, onPick }: {
+  /** 名單框現在的字 */
+  text: string;
+  /** 工具自帶的示範名單，新增班級時不帶進去 */
+  starter: string;
+  onPick: (text: string) => void;
+}) {
+  const { rosters, saveRoster, removeRoster } = useRosterLibrary();
+  const [editing, setEditing] = useState<RosterDraft | null>(null);
+  const current = parseNames(text).join("\n");
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-ink text-sm font-semibold">班級名單</p>
+        <BackupButton />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {rosters.map((roster) => {
+          const names = roster.names.join("\n");
+          const active = names === current;
+          return (
+            <span key={roster.id} className={cn("flex max-w-full items-center rounded-full border", active ? "border-ink bg-secondary" : "border-border bg-background")}>
+              <button
+                type="button"
+                aria-pressed={active}
+                onClick={() => onPick(names)}
+                className={cn("focus-visible:ring-ring flex min-h-10 min-w-0 cursor-pointer items-center gap-2 rounded-full pl-4 text-sm outline-none focus-visible:ring-2", PRESS)}
+              >
+                <span className="text-ink truncate font-bold">{roster.title}</span>
+                <span className="text-muted-foreground shrink-0 tabular-nums">{roster.names.length} 人</span>
+              </button>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={`編輯${roster.title}`}
+                onClick={() => setEditing(roster)}
+                className={cn("text-muted-foreground size-10 shrink-0 rounded-full", PRESS)}
+              >
+                <Pencil className="size-4" aria-hidden />
+              </Button>
+            </span>
+          );
+        })}
+        <Button
+          variant="outline"
+          className={cn("h-10 rounded-full border-dashed", PRESS)}
+          onClick={() => setEditing({ title: "", names: current === parseNames(starter).join("\n") ? [] : parseNames(text) })}
+        >
+          <Plus className="size-4" aria-hidden />
+          新增班級
+        </Button>
+      </div>
+      {editing && (
+        <RosterEditor
+          initial={editing}
+          others={rosters.filter((r) => r.id !== editing.id).map((r) => r.title)}
+          onClose={() => setEditing(null)}
+          onSave={(draft) => {
+            track("save-roster", { names: draft.names.length });
+            saveRoster(draft);
+            onPick(draft.names.join("\n"));
+            setEditing(null);
+          }}
+          onDelete={
+            editing.id
+              ? () => {
+                  removeRoster(editing.id!);
+                  setEditing(null);
+                }
+              : undefined
+          }
+        />
+      )}
+    </div>
+  );
+}
+
+function RosterEditor({ initial, others, onSave, onDelete, onClose }: {
+  initial: RosterDraft;
+  others: string[];
+  onSave: (draft: RosterDraft) => void;
+  onDelete?: () => void;
+  onClose: () => void;
+}) {
+  const [title, setTitle] = useState(initial.title);
+  const [text, setText] = useState(initial.names.join("\n"));
+  const [tried, setTried] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const draft = { id: initial.id, title, names: parseNames(text) };
+  const error = rosterError(draft, others);
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="bg-card max-h-[94dvh] max-w-md overflow-y-auto rounded-2xl">
+        <DialogTitle className="text-h3 text-ink">{initial.id ? "編輯班級" : "新增班級"}</DialogTitle>
+        <DialogDescription>轉盤、扭蛋機、爬格子、計分板都能選。只存在這台裝置。</DialogDescription>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-ink text-sm font-semibold">班級名稱</span>
+          <Input value={title} maxLength={MAX_TITLE} placeholder="例如：三年二班" onChange={(e) => setTitle(e.target.value)} />
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="flex justify-between text-sm">
+            <span className="text-ink font-semibold">學生，一行一個</span>
+            <span className="text-caption text-muted-foreground tabular-nums">
+              {draft.names.length}／{MAX_ROSTER}
+            </span>
+          </span>
+          <textarea
+            value={text}
+            rows={10}
+            spellCheck={false}
+            onChange={(e) => setText(e.target.value)}
+            className="border-border bg-background text-ink focus-visible:ring-ring w-full resize-y rounded-2xl border px-4 py-3 text-base leading-[1.75] focus-visible:ring-2 focus-visible:outline-none"
+          />
+        </label>
+        {tried && error && <p role="alert" className="bg-danger-soft text-danger-ink rounded-xl px-4 py-3 text-sm">{error}</p>}
+        <div className="flex items-center justify-between gap-2">
+          {onDelete ? (
+            <Button variant="ghost" className="text-danger-ink rounded-full" onClick={() => (confirming ? onDelete() : setConfirming(true))}>
+              {confirming ? "確定刪除" : "刪除"}
+            </Button>
+          ) : (
+            <span />
+          )}
+          <Button
+            size="lg"
+            className={cn("rounded-full", PRESS)}
+            onClick={() => {
+              setTried(true);
+              if (!error) onSave(draft);
+            }}
+          >
+            儲存
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+const MAX_TITLE = 20;
