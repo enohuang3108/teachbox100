@@ -25,7 +25,7 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
 
   const { text, removeOnPick, sound, setSound } = useWheelStore();
   const setup = useSetupRound({ text, removeOnPick }, useWheelStore.setState, () => {
-    if (sound) loadSounds("wheel-spin");
+    if (sound) loadSounds("wheel-spin", "wheel-win");
     wheel.restoreAll();
   });
   const { open, show, started, round, changed, resume, panel } = setup;

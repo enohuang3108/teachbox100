@@ -33,7 +33,7 @@ export function GachaPage({ Scene, before, linkOf }: DrawVersion) {
 
   const { text, putBack, sound, setSound } = useGachaStore();
   const setup = useSetupRound({ text, putBack }, useGachaStore.setState, () => {
-    if (sound) loadSounds("gacha-drop", "gacha-open");
+    if (sound) loadSounds("gacha-turn", "gacha-drop", "gacha-open");
     gacha.restoreAll();
   });
   const { open, show, started, round, changed, resume, panel } = setup;

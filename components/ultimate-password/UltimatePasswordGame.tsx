@@ -17,7 +17,7 @@ import { usePause } from "@/components/molecules/PlayBar";
 import { SIDE_BORDER, SIDE_COLOR, TeamMessage, TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuestionCard";
 import { PageTemplate } from "@/components/templates/PageTemplate";
 import { useInsets, useLaneInset } from "@/lib/hooks/useInsets";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import {
   drawQuestion,
   resolveRoundGuess,
@@ -87,6 +87,9 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
   });
 
   const sfx = useSound();
+  useEffect(() => {
+    if (sound && started) loadSounds("password-put", "password-boom");
+  }, [sound, started]);
   const playCorrectSound = () => sound && sfx.playCorrectSound();
   const playWrongSound = () => sound && sfx.playWrongSound();
   const { question, round, answerAccepted, numberGuess, stones = NO_STONES, answerNumber, timeUp } =
@@ -161,7 +164,7 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
     setMessage("");
   };
 
-  // 爆炸的滴答與音效交給 TimeUpExplosion
+  // 爆炸的音效交給 TimeUpExplosion
   const explode = () => {
     clearFeedback();
     patch({ timeUp: true });
@@ -183,6 +186,8 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
       setMessage(`請猜 ${range.low} 到 ${range.high} 之間的整數。`);
       return;
     }
+    // 檔案從按下開始算，0.32 秒石頭落到洞底才出聲
+    if (sound) sfx.playFile("password-put");
     if (result.correct) {
       // 音效交給破解動畫：搖晃的滴答、炸開的開鎖聲
       patch({ answerNumber: round.secret });
