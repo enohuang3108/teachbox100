@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HOLD_MS, RULES, arrive, createGame, stepMs, tap, tick, undo, type Cell, type Game, type Level, type TapEvent } from "@/lib/rail-rush/game";
+import { EASE_AFTER, HOLD_MS, arrive, createGame, stepMs, tap, tick, undo, type Cell, type Game, type Mode, type Speed, type TapEvent } from "@/lib/rail-rush/game";
 import { clearReview } from "@/lib/questions/review";
 import { createTeamGame, newSeed } from "@/lib/rail-rush/team";
 import { ARRIVED_HOLD_MS, CRASH_MS, arriveMs, type Scene } from "./view";
@@ -17,48 +17,50 @@ const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matche
  * crew：多人連線現在有幾個人，決定火車多快。
  * firstMap：第一局用的地圖（自己引擎的頁面在 React 之前就先畫了那張）；不給就現場排一張。
  */
-export function useRailGame(level: Level, stages: number, paused: boolean, firstMap?: () => Game, crew = 1) {
+export function useRailGame(mode: Mode, speed: Speed, stages: number, paused: boolean, firstMap?: () => Game, crew = 1) {
   const [round, setRound] = useState(0);
-  const [game, setGame] = useState(() => (firstMap && typeof window !== "undefined" ? firstMap() : createGame(level)));
+  const [game, setGame] = useState(() => (firstMap && typeof window !== "undefined" ? firstMap() : createGame(mode)));
   const [ready, setReady] = useState(false);
   const [ended, setEnded] = useState(false);
   const [countdown, setCountdown] = useState(COUNT);
   const [hold, setHold] = useState(HOLD_MS / 1000);
+  /** 這一關連續失敗幾次：卡住時火車慢一級 */
+  const [fails, setFails] = useState(0);
 
   /** after 是剛過關的那一局：接著開下一關；不給就從第 1 關開始 */
-  const loadMap = useCallback((next: Level, wait: boolean, stage = 1, after?: Game) => {
+  const loadMap = useCallback((next: Mode, wait: boolean, stage = 1, after?: Game, failed = 0) => {
     if (stage === 1) clearReview("rail-rush"); // 從頭開始的一局；過關接下一關、從失敗那關再來都接著記
     setGame(next === "team" ? createTeamGame({ seed: newSeed(), stage, avoid: after?.theme ?? null }) : createGame(next, Math.random, stage, after?.theme));
     setReady(wait);
+    setFails(failed);
     setEnded(false);
     setCountdown(COUNT);
     setHold(HOLD_MS / 1000);
   }, []);
 
   const restart = useCallback(
-    (next: Level = level, wait = true, stage = 1) => {
-      loadMap(next, wait, stage);
+    (next: Mode = mode, wait = true, stage = 1, failed = 0) => {
+      loadMap(next, wait, stage, undefined, failed);
       setRound((r) => r + 1);
     },
-    [level, loadMap],
+    [mode, loadMap],
   );
 
-  const reset = (next: Level) => {
-    loadMap(next, false);
+  const reset = () => {
+    loadMap("solo", false);
     setRound(0);
   };
 
   /** 設定卡按開始：第一局就用運鏡裡那張地圖，鏡頭直接接過去；之後是新地圖。都不再停準備畫面 */
-  const start = (next: Level) => {
+  const start = (next: Mode) => {
     if (round > 0 || next === "team") return restart(next, false);
     clearReview("rail-rush");
-    setGame((current) => ({ ...current, level: next, ...RULES[next].start }));
     setRound(1);
   };
 
   // round 0 是設定頁，不跑時間
   const running = round > 0 && !ready && !paused && !game.connected && game.status === "playing";
-  const pace = stepMs(game.level, crew);
+  const pace = stepMs(game.mode, speed, crew, fails >= EASE_AFTER);
   /** 這一拍還剩多久：暫停再繼續要接著走，不能重新算一整格 */
   const beat = useRef({ key: "", ms: 0 });
   useEffect(() => {
@@ -89,7 +91,7 @@ export function useRailGame(level: Level, stages: number, paused: boolean, first
     const id = window.setTimeout(
       () => {
         if (scene === "arrive" && game.stage < stages) {
-          loadMap(game.level, false, game.stage + 1, game);
+          loadMap(game.mode, false, game.stage + 1, game);
           setRound((r) => r + 1);
           return;
         }
@@ -121,7 +123,7 @@ export function useRailGame(level: Level, stages: number, paused: boolean, first
 
   return { game, pace, round, scene, ended, countdown, hold, tappable, press, pull, start, restart, reset,
     /** 失敗從那一關再來（換新地圖），過關從第 1 關再玩一次 */
-    again: () => restart(level, true, game.status === "lost" ? game.stage : 1),
+    again: () => (game.status === "lost" ? restart(mode, true, game.stage, fails + 1) : restart()),
     begin: () => setReady(false) };
 }
 

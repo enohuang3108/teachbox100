@@ -54,13 +54,13 @@ const srgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2),
 let fogColor = srgb(LOOK.sky[0]);
 
 // ---------- 導演說什麼東西出現、消失 ----------
-const plants = new Map<Plant, Prop>(), chips = new Map<Chip, Prop>(), tools = new Map<Tool, Prop>(), rails: Prop[] = [];
+const plants = new Map<Plant, Prop>(), props = new Map<Body, Prop>(), chips = new Map<Chip, Prop>(), tools = new Map<Tool, Prop>(), rails: Prop[] = [];
 let fixed: Prop[] = [];
 const put = (parts: Part[], position?: Vec) => { const p = new Prop(parts); p.place(position?.toArray() ?? [0, 0, 0], LEVEL, 1); return p; };
 const host = {
   clear() {
-    for (const p of [...plants.values(), ...rails, ...fixed]) p.remove();
-    plants.clear(); rails.length = 0; fixed = [];
+    for (const p of [...plants.values(), ...props.values(), ...rails, ...fixed]) p.remove();
+    plants.clear(); props.clear(); rails.length = 0; fixed = [];
     clearRocks();
   },
   theme(t: Theme) {
@@ -73,6 +73,7 @@ const host = {
   untool(t: Tool) { tools.get(t)?.remove(); tools.delete(t); },
   plant: (p: Plant, parts: Part[]) => void plants.set(p, new Prop(parts)),
   unplant(p: Plant) { plants.get(p)?.remove(); plants.delete(p); },
+  prop: (b: Body, parts: Part[], cast: boolean) => void props.set(b, new Prop(parts, cast)),
   fixed: (parts: Part[], position: Vec) => void fixed.push(put(parts, position)),
   rail: (parts: Part[]) => void rails.push(put(parts)),
   trimRails: (n: number) => rails.splice(n).forEach((r) => r.remove()),
@@ -101,6 +102,7 @@ function frame(now: number, r: Renderer) {
   const shot = director.frame(now);
   for (const [b, p] of plants) pose(p, b);
   for (const [b, p] of tools) pose(p, b);
+  for (const [b, p] of props) { pose(p, b); if (b.fade) p.tint(b.fade.to, b.fade.k); }
   train.forEach((p, i) => pose(p, director.train[i]));
   puffs.forEach((p, i) => pose(p, director.puffs[i]));
   for (const [c, p] of chips) p.place(c.position.toArray(), quatAxisAngle([1, 0, 0], c.turn), 1);

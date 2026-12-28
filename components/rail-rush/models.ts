@@ -166,6 +166,82 @@ export function stationModel(cells: Cell[], roof: string, flag: string) {
   return { position: at(cells[0]).add(v3(0.5, 0, 0)), parts: g };
 }
 
+/** 蓋在水面上的橋：木板橋面與四根橋樁，鐵軌鋪在上面 */
+export function bridgeModel(cell: Cell) {
+  const g: Part[] = [], { x, z } = at(cell);
+  for (let i = 0; i < 5; i++) box(g, 0.19, 0.05, 1, i % 2 ? "#c9986a" : "#bb8757", x - 0.4 + i * 0.2, 0.035, z);
+  for (const dx of [-0.44, 0.44]) for (const dz of [-0.44, 0.44]) box(g, 0.12, 0.34, 0.12, "#8a5a3a", x + dx, 0.17, z + dz);
+  return g;
+}
+
+// ---------- 補給車與中途站 ----------
+/** 補給車的車身，原點是那一格的中心 */
+export function cartModel() {
+  const g: Part[] = [], wood = "#8a5a3a";
+  box(g, 1, 0.1, 0.74, "#c08a5a", 0, 0.26, 0);
+  for (const z of [-0.36, 0.36]) box(g, 1.04, 0.1, 0.05, wood, 0, 0.36, z);
+  for (const x of [-0.5, 0, 0.5]) box(g, 0.05, 0.1, 0.74, wood, x, 0.36, 0);
+  for (const x of [-0.32, 0.32]) for (const z of [-0.4, 0.4]) {
+    cylinder(g, 0.17, 0.17, 0.08, "#3b4560", x, 0.17, z).r[0] = Math.PI / 2;
+    cylinder(g, 0.07, 0.07, 0.1, "#f2c14e", x, 0.17, z).r[0] = Math.PI / 2;
+  }
+  return g;
+}
+/** 車上的貨：左邊木頭、右邊石頭；拿走就收掉 */
+export function cargoModel() {
+  const g: Part[] = [];
+  for (const [x, y] of [[-0.38, 0.42], [-0.14, 0.42], [-0.26, 0.61]]) {
+    cylinder(g, 0.115, 0.115, 0.66, "#b57c4e", x, y, 0).r[0] = Math.PI / 2;
+    for (const end of [-0.335, 0.335]) cylinder(g, 0.09, 0.09, 0.02, "#f0cf9c", x, y, end).r[0] = Math.PI / 2;
+  }
+  for (const [x, y, z, r, color] of [
+    [0.17, 0.43, -0.18, 0.15, "#b9b1d4"], [0.36, 0.43, -0.12, 0.14, "#d3cde9"], [0.18, 0.43, 0.15, 0.15, "#d3cde9"], [0.37, 0.43, 0.17, 0.14, "#b9b1d4"], [0.27, 0.62, 0.02, 0.15, "#c9bfe4"],
+  ] as const) ico(g, r, color, x, y, z).r[1] = x * 9 + z * 5;
+  return g;
+}
+/** 補給車旁邊的黃格：跟「＋」一樣的圓角粗框，平貼在地上，車子才蓋得住它；圖示由頁面上的 SupplyMarks 畫 */
+export function markModel(cell: Cell) {
+  const g: Part[] = [], { x, z } = at(cell);
+  const plate = (half: number, round: number, y: number, color: string) => {
+    const edge = Array.from({ length: 24 }, (_, i): [number, number] => {
+      const corner = Math.floor(i / 6), a = ((corner + (i % 6) / 5) * Math.PI) / 2;
+      const [sx, sz] = [[1, 1], [-1, 1], [-1, -1], [1, -1]][corner];
+      return [x + sx * (half - round) + Math.cos(a) * round, z + sz * (half - round) + Math.sin(a) * round];
+    });
+    tris(g, edge.flatMap((a, i) => { const b = edge[(i + 1) % 24]; return [x, y, z, b[0], y, b[1], a[0], y, a[1]]; }), color);
+  };
+  plate(0.5, 0.12, 0.014, "#020d15");
+  plate(0.44, 0.08, 0.02, "#ffdf80");
+  return g;
+}
+/** 中途站前的淡黃鐵軌：照著鋪過去 */
+export function guideModel([a, b]: Cell[]) {
+  const pale: Record<string, string> = { "#3b4560": "#c79a3a", "#a8744c": "#e6c67c" };
+  const path = [{ x: a.x - 1, y: a.y }, a, b, { x: b.x + 1, y: b.y }];
+  return [1, 2].flatMap((i) => railModel(path, i)).map((p) => ({ ...p, color: pale[p.color] }));
+}
+export function guideFloor(cells: Cell[]) {
+  const g: Part[] = [];
+  for (const cell of cells) { const { x, z } = at(cell); box(g, 0.86, 0.02, 0.86, "#fff0b8", x, 0.012, z); }
+  return g;
+}
+/** 浮在車站上面的箭頭，尖端朝下、正面朝 +z；原點在尖端上方 0.4 */
+export function arrowModel(color: string) {
+  const g: Part[] = [];
+  box(g, 0.32, 0.4, 0.1, color, 0, 0.38, 0);
+  const head = cylinder(g, 0.4, 0.4, 0.1, color, 0, 0, 0, 3);
+  head.r[0] = Math.PI / 2;
+  head.s[0] = 1.2;
+  return g;
+}
+/** 終點前的柵欄：柱子與橫桿；橫桿原點在轉軸，放下時朝 -z 伸出去 */
+export const gatePost = () => cylinder([], 0.07, 0.09, 0.8, "#3b4560", 0, 0.4, 0, 8);
+export function gateArm() {
+  const g: Part[] = [];
+  for (let i = 0; i < 6; i++) box(g, 0.09, 0.11, 0.2, i % 2 ? "#ffffff" : "#e2583a", 0, 0, -0.1 - i * 0.2);
+  return g;
+}
+
 // ---------- 火車：車頭、木材車、礦車 ----------
 export function trainModel(): Part[][] {
   seed = 7;

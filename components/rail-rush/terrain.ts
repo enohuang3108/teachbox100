@@ -173,8 +173,8 @@ function peak(cells: Cell[], theme: Theme) {
 }
 
 // ---------- 村子 ----------
-/** 屋頂避開車站的紅與藍，才不會認錯站 */
-const ROOFS = [["#f0b04a", "#f7c878"], ["#e98a92", "#f3aab0"], ["#4f9f98", "#74b9b2"]];
+/** 屋頂避開車站的紅、藍、黃，才不會認錯站 */
+const ROOFS = [["#b9835f", "#d3a380"], ["#e98a92", "#f3aab0"], ["#4f9f98", "#74b9b2"]];
 function house(g: Part[], x: number, z: number, rnd: () => number, roof: string[], tall: boolean) {
   const w = 0.72 + rnd() * 0.08, d = 0.6, h = tall ? 0.76 : 0.5, wall = rnd() < 0.5 ? "#fbeed8" : "#f4dfc4";
   box(g, w + 0.08, 0.06, d + 0.08, "#cdbfb4", x, 0.03, z);

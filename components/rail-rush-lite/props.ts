@@ -67,7 +67,7 @@ function rockShape(s: Shape) {
 }
 
 // ---------- 一組零件：一起動的（一棵樹、一節車、一格鐵軌） ----------
-type Item = { batch: Batch; slot: number; local: M4 } | { batch: ReturnType<typeof rockIn>["batch"]; start: number; at: Float32Array };
+type Item = { batch: Batch; slot: number; local: M4; color: V3 } | { batch: ReturnType<typeof rockIn>["batch"]; start: number; at: Float32Array };
 export class Prop {
   private items: Item[];
   private last = new Float32Array(16).fill(NaN);
@@ -78,8 +78,9 @@ export class Prop {
       if (unit) {
         const at = slotIn(cast ? unit.key : `${unit.key}|no-shadow`, unit.make, cast);
         const size = unit.size.map((x, i) => x * part.s[i]) as V3;
-        at.batch.draw.instances!.colors!.set(linear(part.color), at.slot * 3);
-        return { ...at, local: compose(identity(), part.p, quatFromEuler(part.r), size) };
+        const color = linear(part.color);
+        at.batch.draw.instances!.colors!.set(color, at.slot * 3);
+        return { ...at, color, local: compose(identity(), part.p, quatFromEuler(part.r), size) };
       }
       const pos = rockShape(part.shape), m = compose(identity(), part.p, quatFromEuler(part.r), part.s), at = new Float32Array(pos.length);
       for (let i = 0; i < pos.length; i += 3) for (let a = 0; a < 3; a++) at[i + a] = m[a] * pos[i] + m[4 + a] * pos[i + 1] + m[8 + a] * pos[i + 2] + m[12 + a];
@@ -103,6 +104,17 @@ export class Prop {
         for (let a = 0; a < 3; a++) pos[start * 3 + i + a] = Math.round(((m[a] * at[i] + m[4 + a] * at[i + 1] + m[8 + a] * at[i + 2] + m[12 + a] - MIN[a]) / SPAN[a]) * 65535);
       batch.draw.geo.version!++;
       rocksMoved = true;
+    }
+  }
+  /** 往另一個顏色淡過去幾成；只有重複擺放的零件會變 */
+  private tinted = 0;
+  tint(to: string, k: number) {
+    if (k === this.tinted) return;
+    this.tinted = k;
+    const goal = linear(to);
+    for (const item of this.items) if ("slot" in item) {
+      item.batch.draw.instances!.colors!.set(item.color.map((c, i) => c + (goal[i] - c) * k), item.slot * 3);
+      item.batch.draw.dirty = true;
     }
   }
   /** 收掉：重複擺放的位子讓給之後的；石頭縮成一點，換地圖時一起清 */
