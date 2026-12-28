@@ -7,13 +7,13 @@ import { useRef } from "react";
 const ENOUGH = 0.3;
 
 /** 疊在 3D 彈簧上的透明把手（位置與大小由場景擺）：往下拉、放開就發射下一位；點一下或按 Enter 由機器自己拉 */
-export function Lever({ ref, pull, onLaunch }: { ref: React.Ref<HTMLButtonElement>; pull: MotionValue<number>; onLaunch?: () => void }) {
+export function Lever({ ref, pull, onLaunch }: { ref: React.Ref<HTMLButtonElement>; pull: MotionValue<number>; onLaunch?: (byHand: boolean) => void }) {
   const drag = useRef<{ from: number; held: boolean; moved: boolean } | null>(null);
   const release = (fire: boolean) => {
     const power = pull.get();
     if (drag.current) drag.current.held = false;
     pull.set(0);
-    if (fire && power >= ENOUGH) onLaunch?.();
+    if (fire && power >= ENOUGH) onLaunch?.(true);
   };
 
   return (
@@ -41,7 +41,7 @@ export function Lever({ ref, pull, onLaunch }: { ref: React.Ref<HTMLButtonElemen
         // 拉完放開也會有一次 click，那次已經處理過了
         const moved = drag.current?.moved;
         drag.current = null;
-        if (!moved) onLaunch?.();
+        if (!moved) onLaunch?.(false);
       }}
     />
   );

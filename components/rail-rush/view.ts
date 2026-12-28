@@ -66,7 +66,7 @@ export function pointStyle(cell: Cell, up = 0) {
 
 /** 運鏡：準備畫面 → 遊戲 → 進站或出事 */
 export type Scene = "ready" | "play" | "arrive" | "crash";
-/** 出事運鏡多長、第幾毫秒出軌或撞上 */
+/** 出事運鏡多長、第幾毫秒出軌或撞上。改了要重做 rail-crash.mp3 */
 export const CRASH_MS = 5800;
 export const IMPACT_MS = 1500;
 /** 接上終點後火車一口氣開進站要多久；停妥後再停留一下才顯示結果 */

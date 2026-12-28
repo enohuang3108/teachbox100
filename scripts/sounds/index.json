@@ -20,184 +20,22 @@
       "target_lufs": -14
     },
     {
-      "file": "gacha-turn/4A.music.js",
+      "file": "gacha-turn/6A.music.js",
       "title": "扭蛋機：轉動扭蛋",
-      "label": "旋鈕喀、喀、喀，三下一樣清楚",
+      "label": "喀、喀、喀！扎實的旋鈕",
       "engine": "walzer",
-      "picked": false,
+      "picked": true,
       "max_seconds": 1.3,
       "target_lufs": -15
     },
     {
-      "file": "gacha-turn/4B.music.js",
-      "title": "扭蛋機：轉動扭蛋",
-      "label": "每一下是「喀嗒」，轉過去再卡住",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.3,
-      "target_lufs": -15
-    },
-    {
-      "file": "gacha-turn/4C.music.js",
-      "title": "扭蛋機：轉動扭蛋",
-      "label": "木片撥三下，跟轉盤同一種木頭",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.3,
-      "target_lufs": -15
-    },
-    {
-      "file": "gacha-turn/4D.music.js",
-      "title": "扭蛋機：轉動扭蛋",
-      "label": "三下喀，越轉越低，最後卡到底",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.3,
-      "target_lufs": -15
-    },
-    {
-      "file": "ladder-finish/2A.music.js",
+      "file": "ladder-finish/2E.music.js",
       "title": "爬格子：彈珠到終點",
-      "label": "叩一聲落進去，喀、喀滾停",
+      "label": "木琴兩個音疊一下，木板聲更輕",
       "engine": "walzer",
-      "picked": false,
+      "picked": true,
       "max_seconds": 0.8,
       "target_lufs": -15
-    },
-    {
-      "file": "ladder-finish/2B.music.js",
-      "title": "爬格子：彈珠到終點",
-      "label": "石頭喀一聲，停住",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.8,
-      "target_lufs": -15
-    },
-    {
-      "file": "ladder-finish/2C.music.js",
-      "title": "爬格子：彈珠到終點",
-      "label": "木琴往下落一步，到了",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.8,
-      "target_lufs": -15
-    },
-    {
-      "file": "ladder-finish/2D.music.js",
-      "title": "爬格子：彈珠到終點",
-      "label": "木琴兩個音疊一下，圓圓的",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.8,
-      "target_lufs": -15
-    },
-    {
-      "file": "ladder-launch/2A.music.js",
-      "title": "爬格子：發射彈珠",
-      "label": "啵一聲彈出去",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.2,
-      "target_lufs": -15
-    },
-    {
-      "file": "ladder-launch/2B.music.js",
-      "title": "爬格子：發射彈珠",
-      "label": "木琴很快往上跑，彈珠衝上去",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.2,
-      "target_lufs": -15
-    },
-    {
-      "file": "ladder-launch/2C.music.js",
-      "title": "爬格子：發射彈珠",
-      "label": "喀一聲放開，木片一路響上去",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.2,
-      "target_lufs": -15
-    },
-    {
-      "file": "ladder-launch/2D.music.js",
-      "title": "爬格子：發射彈珠",
-      "label": "木琴一個音往上滑，像彈簧",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.2,
-      "target_lufs": -15
-    },
-    {
-      "file": "ladder-load/2A.music.js",
-      "title": "爬格子：彈珠滾進管子",
-      "label": "小小一聲石頭喀",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.4,
-      "target_lufs": -19
-    },
-    {
-      "file": "ladder-load/2B.music.js",
-      "title": "爬格子：彈珠滾進管子",
-      "label": "木琴低低一點，很短",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.4,
-      "target_lufs": -19
-    },
-    {
-      "file": "ladder-load/2C.music.js",
-      "title": "爬格子：彈珠滾進管子",
-      "label": "木片輕輕碰一下",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.4,
-      "target_lufs": -19
-    },
-    {
-      "file": "ladder-load/2D.music.js",
-      "title": "爬格子：彈珠滾進管子",
-      "label": "小小的「啵」，像塞進去",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.4,
-      "target_lufs": -19
-    },
-    {
-      "file": "ladder-reveal/2A.music.js",
-      "title": "爬格子：最後一個結果揭曉",
-      "label": "木琴一個音，停一下，再打開成和弦",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -14
-    },
-    {
-      "file": "ladder-reveal/2B.music.js",
-      "title": "爬格子：最後一個結果揭曉",
-      "label": "四個音像唱完一句，落回主音",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -14
-    },
-    {
-      "file": "ladder-reveal/2C.music.js",
-      "title": "爬格子：最後一個結果揭曉",
-      "label": "由低往高刷成一個和弦",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -14
-    },
-    {
-      "file": "ladder-reveal/2D.music.js",
-      "title": "爬格子：最後一個結果揭曉",
-      "label": "短、短、長，最後停在高的",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -14
     },
     {
       "file": "ladder-turn/1A.music.js",
@@ -254,103 +92,76 @@
       "target_lufs": -15
     },
     {
-      "file": "password-boom/2A.music.js",
+      "file": "password-boom/4A.music.js",
       "title": "終極密碼：時間到，炸開",
-      "label": "跟原本的砲一樣沉，轟一下就收",
+      "label": "轟！從亮沉到底，一團收掉",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 2,
-      "target_lufs": -13
+      "target_lufs": -18
     },
     {
-      "file": "password-boom/2B.music.js",
+      "file": "password-boom/4B.music.js",
       "title": "終極密碼：時間到，炸開",
-      "label": "咚一聲，木琴低和弦一起敲下去",
+      "label": "砰！接著彩帶灑下來",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 2,
-      "target_lufs": -13
+      "target_lufs": -18
     },
     {
-      "file": "password-boom/2C.music.js",
+      "file": "password-boom/4C.music.js",
       "title": "終極密碼：時間到，炸開",
-      "label": "咚，木琴一個一個落下來，像碎片",
+      "label": "舞台煙火：噗轟—",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 2,
-      "target_lufs": -13
+      "target_lufs": -18
     },
     {
-      "file": "password-boom/2D.music.js",
+      "file": "password-boom/4D.music.js",
       "title": "終極密碼：時間到，炸開",
-      "label": "啵一聲爆開，底下咚一下，不嚇人",
+      "label": "卡通爆炸：砰！嗡一下彈開",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 2,
-      "target_lufs": -13
+      "target_lufs": -18
     },
     {
-      "file": "password-fuse/2A.music.js",
-      "title": "終極密碼：引信燃燒",
-      "label": "石頭喀一下",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.4,
-      "target_lufs": -16
-    },
-    {
-      "file": "password-fuse/2B.music.js",
-      "title": "終極密碼：引信燃燒",
-      "label": "木琴低音敲一下，跟倒數同一家",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.4,
-      "target_lufs": -16
-    },
-    {
-      "file": "password-fuse/2D.music.js",
-      "title": "終極密碼：引信燃燒",
-      "label": "喀，帶一點木琴，懸著",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 0.4,
-      "target_lufs": -16
-    },
-    {
-      "file": "password-put/2A.music.js",
+      "file": "password-put/4A.music.js",
       "title": "終極密碼：石頭放進洞裡",
-      "label": "石頭喀一聲卡進洞，比下棋重",
+      "label": "石頭卡進去：喀！",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 1,
-      "target_lufs": -15
+      "target_lufs": -22
     },
     {
-      "file": "password-put/2B.music.js",
+      "file": "password-put/4B.music.js",
       "title": "終極密碼：石頭放進洞裡",
-      "label": "咚一聲落進去，輕輕喀一下卡住",
+      "label": "厚石頭：叩，再一點點磨到底",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 1,
-      "target_lufs": -15
+      "target_lufs": -22
     },
     {
-      "file": "password-put/2C.music.js",
+      "file": "password-put/4C.music.js",
       "title": "終極密碼：石頭放進洞裡",
-      "label": "石頭喀，底下一個木琴低音",
+      "label": "小一點的石頭：答！",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 1,
-      "target_lufs": -15
+      "target_lufs": -22
     },
     {
-      "file": "password-put/2D.music.js",
+      "file": "password-put/4D.music.js",
       "title": "終極密碼：石頭放進洞裡",
-      "label": "只有低低一聲咚",
+      "label": "石頭喀，洞裡輕輕回一聲",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 1,
-      "target_lufs": -15
+      "target_lufs": -22
     },
     {
       "file": "password-unlock/2A.music.js",
@@ -362,76 +173,76 @@
       "target_lufs": -12
     },
     {
-      "file": "quest-slash/2A.music.js",
+      "file": "quest-slash/5A.music.js",
       "title": "勇者大冒險：揮劍打中怪物",
-      "label": "照原本那聲：短、沉、俐落",
+      "label": "唰啪！刀光一閃，又亮又短",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 0.8,
-      "target_lufs": -14
+      "target_lufs": -23
     },
     {
-      "file": "quest-slash/2B.music.js",
+      "file": "quest-slash/5B.music.js",
       "title": "勇者大冒險：揮劍打中怪物",
-      "label": "石頭喀一聲敲中，底下有份量",
+      "label": "冰晶敲碎：叮喀！",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 0.8,
-      "target_lufs": -14
+      "target_lufs": -23
     },
     {
-      "file": "quest-slash/2C.music.js",
+      "file": "quest-slash/5C.music.js",
       "title": "勇者大冒險：揮劍打中怪物",
-      "label": "很快兩下，叩喀",
+      "label": "卡通一拳：啪！圓圓的",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 0.8,
-      "target_lufs": -14
+      "target_lufs": -23
     },
     {
-      "file": "quest-slash/2D.music.js",
+      "file": "quest-slash/5D.music.js",
       "title": "勇者大冒險：揮劍打中怪物",
-      "label": "木片撥過去再敲中",
+      "label": "敲在木頭上：扣！",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 0.8,
-      "target_lufs": -14
+      "target_lufs": -23
     },
     {
-      "file": "quest-smash/2A.music.js",
+      "file": "quest-smash/5A.music.js",
       "title": "勇者大冒險：重擊、被怪物打到",
-      "label": "照原本那聲：沉沉一撞，留一點碎響",
+      "label": "砰！又重又乾脆",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 1.2,
-      "target_lufs": -14
+      "target_lufs": -20
     },
     {
-      "file": "quest-smash/2B.music.js",
+      "file": "quest-smash/5B.music.js",
       "title": "勇者大冒險：重擊、被怪物打到",
-      "label": "咚一聲，馬上收乾淨",
+      "label": "重擊，接著「啵」一聲炸開",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 1.2,
-      "target_lufs": -14
+      "target_lufs": -20
     },
     {
-      "file": "quest-smash/2C.music.js",
+      "file": "quest-smash/5C.music.js",
       "title": "勇者大冒險：重擊、被怪物打到",
-      "label": "咚，石頭喀喀掉兩下",
+      "label": "冰槍撞碎：鏗砰！",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 1.2,
-      "target_lufs": -14
+      "target_lufs": -20
     },
     {
-      "file": "quest-smash/2D.music.js",
+      "file": "quest-smash/5D.music.js",
       "title": "勇者大冒險：重擊、被怪物打到",
-      "label": "咚，帶一個木琴低音",
+      "label": "真的木箱被打爛的一下，收得很短",
       "engine": "walzer",
       "picked": false,
       "max_seconds": 1.2,
-      "target_lufs": -14
+      "target_lufs": -20
     },
     {
       "file": "rail-connect/3B.music.js",
@@ -441,42 +252,6 @@
       "picked": true,
       "max_seconds": 2.2,
       "target_lufs": -13
-    },
-    {
-      "file": "rail-crash/3A.music.js",
-      "title": "鋪軌大作戰：火車撞上",
-      "label": "沉沉一撞，停一下，再咚地翻倒",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -14
-    },
-    {
-      "file": "rail-crash/3B.music.js",
-      "title": "鋪軌大作戰：火車撞上",
-      "label": "咚一聲，木琴一路滾下來",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -14
-    },
-    {
-      "file": "rail-crash/3C.music.js",
-      "title": "鋪軌大作戰：火車撞上",
-      "label": "咚，低低的木琴同音兩下，跟答錯同一家",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -14
-    },
-    {
-      "file": "rail-crash/3D.music.js",
-      "title": "鋪軌大作戰：火車撞上",
-      "label": "撞一下，輪子喀、喀、喀慢慢停",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -14
     },
     {
       "file": "rail-depart/1E.music.js",
@@ -596,38 +371,11 @@
       "target_lufs": -17
     },
     {
-      "file": "wheel-win/2A.music.js",
-      "title": "轉盤：抽中了",
-      "label": "跟扭蛋打開同一句：一個音，再亮成和弦",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -13
-    },
-    {
       "file": "wheel-win/2B.music.js",
       "title": "轉盤：抽中了",
       "label": "木琴連跳三步，越跳越高",
       "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -13
-    },
-    {
-      "file": "wheel-win/2C.music.js",
-      "title": "轉盤：抽中了",
-      "label": "同一個音很快三下，打開成和弦",
-      "engine": "walzer",
-      "picked": false,
-      "max_seconds": 1.5,
-      "target_lufs": -13
-    },
-    {
-      "file": "wheel-win/2D.music.js",
-      "title": "轉盤：抽中了",
-      "label": "指針喀一聲停住，木琴和弦跟著響",
-      "engine": "walzer",
-      "picked": false,
+      "picked": true,
       "max_seconds": 1.5,
       "target_lufs": -13
     }
