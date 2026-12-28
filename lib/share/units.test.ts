@@ -13,7 +13,7 @@ const samples: { [K in ShareUnit]: SetupOf<K> } = {
   },
   "rail-rush": {
     mode: "team",
-    level: "hard",
+    speed: "hard",
     stages: 5,
     cap: "normal",
     title: "社會第二課",
@@ -177,7 +177,14 @@ describe("出題順序跟著分享連結走", () => {
 it("全線通車：沒有關數的舊連結照樣打得開，是一關", async () => {
   const old = ["1", "hard", "n", "d", "0", ""].join(US);
   const hash = await defineCodec<string>((text) => text, (text) => text).encode(old);
-  expect(await decodeFor("rail-rush", hash)).toMatchObject({ level: "hard", stages: 1 });
+  expect(await decodeFor("rail-rush", hash)).toMatchObject({ speed: "normal", stages: 1 });
+});
+
+it("全線通車：舊連結的簡單照舊、困難變普通，關數換成下一個較大的選項", async () => {
+  const open = async (level: string, stages: string) =>
+    decodeFor("rail-rush", await defineCodec<string>((text) => text, (text) => text).encode(["2", level, "n", "d", "0", "", stages, "s"].join(US)));
+  expect(await open("easy", "4")).toMatchObject({ speed: "easy", stages: 5 });
+  expect(await open("hard", "10")).toMatchObject({ speed: "normal", stages: 10 });
 });
 
 it("解開後大得離譜的內容不採用，不會吃光記憶體", async () => {

@@ -33,7 +33,8 @@ const setup = async (page: Page) => {
   await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.["rail-rush"]?.drawn ?? false)).toBe(true);
   await tab(page, "遊戲設定");
 };
-const level = (page: Page, name: RegExp) => page.getByRole("radiogroup", { name: "遊戲難度" }).getByRole("radio", { name });
+const speed = (page: Page, name: RegExp) => page.getByRole("radiogroup", { name: "火車速度" }).getByRole("radio", { name });
+const wood = (page: Page, count: number) => page.getByRole("img", { name: `木頭 ${count}`, exact: true });
 
 /** 地圖比螢幕大，挑一個整格都在畫面內、中心點真的點得到的格子；只露一半的，Playwright 會改點露出來的部分，點到頂列 */
 async function reachable(page: Page, kind: "tree" | "open") {
@@ -49,11 +50,10 @@ async function reachable(page: Page, kind: "tree" | "open") {
   return page.getByRole("button", { name: label!, exact: true });
 }
 
-test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花木材，沒鋪到車站就失敗，再玩一次換新局", async ({ page }) => {
+test("答對才拆樹拿木頭、答錯沒有處罰、鋪軌花木頭、拆鐵軌要確認，沒鋪到車站就失敗，再玩一次換新局", async ({ page }) => {
   test.slow(); // 3D 場景在 headless 沒有 GPU，一局跑到底要十幾秒，平行跑會超過 30 秒
   await page.clock.install();
   await setup(page);
-  await level(page, /困難/).click();
   // 時間停住、只由測試推進；不然 3D 畫得慢時，火車會自己先開走
   await page.clock.pauseAt(Date.now() + 60_000);
   // 設定頁已經看過場景，按開始直接倒數，不再停準備畫面
@@ -67,7 +67,7 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   await expect(board.getByText("3", { exact: true })).toBeVisible();
   for (const next of ["2", "1", "火車 20 秒後出發"])
     await advance(page, 1000, (timeout) => expect(board.getByText(next, { exact: true })).toBeVisible({ timeout }));
-  await expect(page.getByText("木材 × 3")).toBeVisible();
+  await expect(wood(page, 3)).toBeVisible();
 
   // 題目開著火車照樣倒數；答錯樹還在，換一題答對才拆掉
   const tree = await reachable(page, "tree");
@@ -96,21 +96,29 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   expect(Math.abs(short.lift)).toBeLessThan(8);
   expect(long.gap).toBeGreaterThanOrEqual(0);
   await answer(page, false);
-  await expect(page.getByText("木材 × 3")).toBeVisible();
+  await expect(wood(page, 3)).toBeVisible();
   await tree.click();
   await answer(page, true);
   await expect(tree).toHaveCount(0);
-  await expect(page.getByText("木材 × 5")).toBeVisible();
+  await expect(wood(page, 7)).toBeVisible();
   await (await reachable(page, "open")).click();
-  await expect(page.getByText("木材 × 4")).toBeVisible();
+  await expect(wood(page, 6)).toBeVisible();
 
-  // 鋪錯點「×」拆掉，材料不退；剛鋪好那一下按不到，連點「＋」不會拆掉自己鋪的
-  const pull = page.getByRole("button", { name: "拆掉最後一段鐵軌，材料不退" });
+  // 鋪錯點那段鐵軌、再按垃圾桶才拆，材料不退；剛鋪好那一下按不到，連點「＋」不會跳出確認
+  const pull = page.getByRole("button", { name: "拆掉最後一段鐵軌" });
+  const sure = page.getByRole("button", { name: "拆掉", exact: true });
   await expect(pull).toBeDisabled();
   await advance(page, 700, (timeout) => expect(pull).toBeEnabled({ timeout }));
   await pull.click();
+  await page.getByRole("button", { name: "不拆" }).click();
+  await expect(sure).toHaveCount(0);
+  await expect(pull).toBeVisible();
+  await pull.click();
+  await advance(page, 4000, (timeout) => expect(sure).toHaveCount(0, { timeout }));
+  await pull.click();
+  await sure.click();
   await expect(pull).toHaveCount(0);
-  await expect(page.getByText("木材 × 4")).toBeVisible();
+  await expect(wood(page, 6)).toBeVisible();
 
   // 每一拍一個 timer，一拍一拍推讓 React 排下一拍
   const result = page.locator("[data-quest-result]");
@@ -131,15 +139,14 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   await expect(result).toHaveCount(0);
   // 再玩一次換新地圖，先停在準備畫面，按開始才動
   await page.clock.fastForward(5000);
-  await expect(page.getByText("木材 × 3")).toBeHidden();
+  await expect(wood(page, 3)).toBeHidden();
   await page.getByRole("button", { name: "開始", exact: true }).click();
-  await expect(page.getByText("木材 × 3")).toBeVisible();
+  await expect(wood(page, 3)).toBeVisible();
 });
 
-test("遊戲中改設定：只改輔助接著玩，改難度要重新開始，反悔就回到原本那一局；簡單模式不顯示木材", async ({ page }) => {
+test("遊戲中改設定：只改輔助接著玩，改車速要重新開始，反悔就回到原本那一局", async ({ page }) => {
   test.slow();
   await setup(page);
-  await level(page, /困難/).click();
   await tab(page, "開始遊戲");
   const hold = page.getByText(/火車 \d+ 秒後出發/);
   await expect(hold).toBeVisible({ timeout: 10_000 });
@@ -158,17 +165,16 @@ test("遊戲中改設定：只改輔助接著玩，改難度要重新開始，�
 
   await tab(page, "設定");
   await tab(page, "遊戲設定");
-  await level(page, /簡單/).click();
+  await speed(page, /簡單/).click();
   await tab(page, "不改了，繼續");
-  await expect(page.getByText("木材 × 3")).toBeVisible();
+  await expect(wood(page, 3)).toBeVisible();
   expect(await cells()).toBe(map);
 
   await tab(page, "設定");
   await tab(page, "遊戲設定");
-  await level(page, /簡單/).click();
+  await speed(page, /簡單/).click();
   await page.getByRole("dialog").getByRole("button", { name: "重新開始", exact: true }).click();
-  await expect(page.getByText(/還要鋪 \d+ 格/)).toBeVisible();
-  await expect(page.getByText(/木材 ×/)).toHaveCount(0);
+  await expect(hold).toBeVisible({ timeout: 10_000 });
   expect(await cells()).not.toBe(map);
 });
 
@@ -220,14 +226,12 @@ test("拿不到 OffscreenCanvas（舊瀏覽器）：沒有場景，格子按鈕�
     delete (HTMLCanvasElement.prototype as { transferControlToOffscreen?: unknown }).transferControlToOffscreen;
   });
   await openScene(page, RAIL_PATH);
-  await tab(page, "遊戲設定");
-  await level(page, /困難/).click();
   await tab(page, "開始遊戲");
   await expect(page.getByText(/火車 \d+ 秒後出發/)).toBeVisible({ timeout: 10_000 });
   await tab(page, "暫停");
   await tab(page, "繼續遊戲");
   await (await reachable(page, "open")).click();
-  await expect(page.getByText("木材 × 2")).toBeVisible();
+  await expect(wood(page, 2)).toBeVisible();
   await tab(page, "離開");
   await page.getByRole("dialog", { name: "要離開這一局嗎？" }).getByRole("button", { name: "離開" }).click();
   await expect(page.getByRole("button", { name: "開始遊戲", exact: true })).toBeVisible();

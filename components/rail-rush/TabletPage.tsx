@@ -14,8 +14,9 @@ import { joinRoom, sendAnswer, sendPull, sendTap, setNoteHandler, stayInRoom, us
 import { colorOf, gameKey, unpackGame, type Snapshot } from "@/lib/rail-rush/team";
 import { PLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
-import { MapGrid } from "./MapGrid";
-import { CHIP, StageStatus } from "./StageStatus";
+import { MapGrid, SupplyMarks } from "./MapGrid";
+import { ResourceHint } from "./ResourceHint";
+import { CHIP, Materials, SpokenStatus } from "./StageStatus";
 import { HALF_W, VIEW_ASPECT, cellOffset } from "./view";
 
 /** 平板上一格至少多寬：手指點得準 */
@@ -209,6 +210,7 @@ function TabletStage({ snapshot, game, color, live }: { snapshot: Snapshot; game
   const width = Math.round(2 * HALF_W * unit), height = Math.round(width / VIEW_ASPECT);
   const left = Math.round((size.width - width) / 2 - look.x), top = Math.round((size.height - height) / 2 - look.y);
   const playing = scene === "play";
+  const shown = playing && settled && countdown === 0;
 
   return (
     <div
@@ -235,7 +237,9 @@ function TabletStage({ snapshot, game, color, live }: { snapshot: Snapshot; game
       {/* 地圖框的位置就是鏡頭的位置：3D 照它對齊 */}
       <div className="absolute inset-0" inert={paused || !live}>
         <div ref={map} className="@container absolute" style={{ left, top, width, height }}>
-          <MapGrid game={game} visible={playing && settled && countdown === 0} busy={busy} onTap={onTap} onPull={onPull} />
+          {shown && <SupplyMarks game={game} />}
+          <MapGrid game={game} visible={shown} busy={busy} onTap={onTap} onPull={onPull} />
+          <ResourceHint game={game} active={shown && !paused} busy={!!ask} />
         </div>
       </div>
       {measured && (
@@ -257,7 +261,8 @@ function TabletStage({ snapshot, game, color, live }: { snapshot: Snapshot; game
             <span aria-hidden className="size-5 rounded-full border-2 border-ink" style={{ backgroundColor: color }} />
             我的顏色
           </p>
-          <StageStatus game={game} countdown={countdown} hold={hold} />
+          <Materials game={game} />
+          <SpokenStatus game={game} countdown={countdown} hold={hold} />
           {late && <p role="status" className={CHIP}>時間到，這一格放開了</p>}
         </div>
       )}

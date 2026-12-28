@@ -1,15 +1,12 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { Difficulty } from "@/lib/questions/types";
-import { DEFAULT_STAGES, type Level } from "./game";
-
-/** solo：全班看大螢幕同一題；team：學生用平板連線，各答各的 */
-export type Mode = "solo" | "team";
+import { DEFAULT_STAGES, nearestStages, type Mode, type Speed } from "./game";
 
 interface RailStore {
+  /** solo：全班看大螢幕同一題；team：學生用平板連線，各答各的 */
   mode: Mode;
-  /** 單人的遊戲難度；多人固定要兩種材料 */
-  level: Exclude<Level, "team">;
+  speed: Speed;
   /** 一局闖幾關 */
   stages: number;
   /** 選用的共用題庫；null 用內建 */
@@ -19,7 +16,7 @@ interface RailStore {
   ordered: boolean;
   sound: boolean;
   setMode: (mode: Mode) => void;
-  setLevel: (level: Exclude<Level, "team">) => void;
+  setSpeed: (speed: Speed) => void;
   setStages: (stages: number) => void;
   selectBank: (id: string | null) => void;
   setCap: (cap: Difficulty) => void;
@@ -31,20 +28,28 @@ export const useRailStore = create<RailStore>()(
   persist(
     (set) => ({
       mode: "solo",
-      level: "easy",
+      speed: "normal",
       stages: DEFAULT_STAGES,
       bankId: null,
       cap: "hard",
       ordered: false,
       sound: true,
       setMode: (mode) => set({ mode }),
-      setLevel: (level) => set({ level }),
+      setSpeed: (speed) => set({ speed }),
       setStages: (stages) => set({ stages }),
       selectBank: (bankId) => set({ bankId }),
       setCap: (cap) => set({ cap }),
       setOrdered: (ordered) => set({ ordered }),
       setSound: (sound) => set({ sound }),
     }),
-    { name: "rail-rush" },
+    {
+      name: "rail-rush",
+      version: 1,
+      // 之前的難度是有沒有材料，跟現在的車速不是同一件事：回到預設
+      migrate: (old) => {
+        const { level: _level, ...rest } = old as Partial<RailStore> & { level?: string };
+        return { ...rest, stages: nearestStages(rest.stages ?? DEFAULT_STAGES) } as RailStore;
+      },
+    },
   ),
 );

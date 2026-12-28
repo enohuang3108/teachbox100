@@ -91,8 +91,8 @@ test("live: 三台平板一起玩：同一格只有一個人做、別人看得�
   await expect(cell(loser, tree)).toBeDisabled();
   await expect(cell(c, tree)).toBeDisabled();
 
-  const rock = (await reachable(c, "rock"))!;
-  await cell(c, rock).click();
+  const another = (await reachable(c, "tree"))!;
+  await cell(c, another).click();
   await expect(card(c)).toBeVisible();
   await a.waitForTimeout(500);
   await Promise.all([shot(teacher, "board"), shot(winner, "asked"), shot(loser, "watching")]);
@@ -103,17 +103,16 @@ test("live: 三台平板一起玩：同一格只有一個人做、別人看得�
   await answer(winner, false);
   await expect(cell(loser, tree)).toBeEnabled();
   await answer(c, true);
-  await expect(cell(a, rock)).toHaveCount(0);
-  for (const page of [teacher, ...students]) await expect(page.getByText("石頭 × 4", { exact: true })).toBeVisible();
+  await expect(cell(a, another)).toHaveCount(0);
+  for (const page of [teacher, ...students]) await expect(page.getByRole("img", { name: "木頭 4", exact: true })).toBeVisible();
   await shot(teacher, "materials");
 
-  // 誰都能鋪，一段花兩種材料
+  // 誰都能鋪，第 1 關一段花 1 木頭
   await b.getByRole("button", { name: "回到軌道盡頭" }).click();
   await b.waitForTimeout(500);
   await cell(b, (await reachable(b, "open"))!).click();
   for (const page of [teacher, ...students]) {
-    await expect(page.getByText("石頭 × 3", { exact: true })).toBeVisible();
-    await expect(page.getByText("木材 × 2", { exact: true })).toBeVisible();
+    await expect(page.getByRole("img", { name: "木頭 3", exact: true })).toBeVisible();
   }
 
   // 別人鋪的也能拆，材料不退
@@ -122,8 +121,9 @@ test("live: 三台平板一起玩：同一格只有一個人做、別人看得�
   await c.getByRole("button", { name: "回到軌道盡頭" }).click();
   await c.waitForTimeout(500);
   await c.locator('[data-cell="pull"]').click();
+  await c.getByRole("button", { name: "拆掉", exact: true }).click();
   for (const page of students) await expect(page.locator('[data-cell="pull"]')).toHaveCount(0);
-  for (const page of [teacher, ...students]) await expect(page.getByText("木材 × 2", { exact: true })).toBeVisible();
+  for (const page of [teacher, ...students]) await expect(page.getByRole("img", { name: "木頭 3", exact: true })).toBeVisible();
 
   // 拖地圖不會點到東西
   await a.mouse.move(500, 400);

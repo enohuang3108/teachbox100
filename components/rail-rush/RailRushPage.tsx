@@ -44,14 +44,14 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
   const [setupOpen, setSetupOpen] = useState(true);
   const pause = usePause();
 
-  const { mode, level, stages, bankId, cap, ordered, sound, setSound } = useRailStore();
+  const { mode, speed, stages, bankId, cap, ordered, sound, setSound } = useRailStore();
   const saved = useSelectedBank(bankId);
   const deck = useRef<QuestionDeck | null>(null);
   const [asked, setAsked] = useState<{ round: number; target: Obstacle; question: Question } | null>(null);
   useSharedSetup("rail-rush", (setup) => {
     useRailStore.setState({
       mode: setup.mode ?? "solo",
-      level: setup.level,
+      speed: setup.speed,
       stages: setup.stages,
       bankId: receiveSharedBank(setup.bank, setup.title),
       cap: setup.cap,
@@ -62,8 +62,8 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
 
   // 設定卡上現在的題庫與規則；round 是這一局開始時的那一份
   const draft = useMemo(
-    () => ({ mode, level, stages, bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap, ordered }),
-    [mode, level, stages, bankId, saved, cap, ordered],
+    () => ({ mode, speed, stages, bankId, bank: saved ? activeQuestions(saved) : DEFAULT_QUESTIONS, cap, ordered }),
+    [mode, speed, stages, bankId, saved, cap, ordered],
   );
   const [round, setRound] = useState(draft);
   // 比內容：改了又改回來就不用重開。朗讀、注音、音效不在裡面，隨時改都能接著玩
@@ -80,7 +80,7 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
   useEffect(stayInRoom, []);
   // 一個學生都沒連著時火車停著等
   const alone = team && online === 0;
-  const rail = useRailGame(team ? "team" : round.level, round.stages, covered || alone, firstMap, online);
+  const rail = useRailGame(round.mode, round.speed, round.stages, covered || alone, firstMap, online);
   // 換了一局，或答到一半火車出事、進站，這一題就不算
   if (asked && (asked.round !== rail.round || rail.scene !== "play")) setAsked(null);
   /** 正在答哪一格的題目，那一格就有工具在敲 */
@@ -157,13 +157,13 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
     setLobby(false);
     if (changed) deck.current = null;
     setRound(draft);
-    rail.start(draft.mode === "team" ? "team" : draft.level);
+    rail.start(draft.mode);
     setSetupOpen(false);
     setStarted(true);
   };
   /** 回到剛才那一局；題庫與規則改回這一局用的 */
   const resume = () => {
-    useRailStore.setState({ mode: round.mode, level: round.level, stages: round.stages, bankId: round.bankId, cap: round.cap, ordered: round.ordered });
+    useRailStore.setState({ mode: round.mode, speed: round.speed, stages: round.stages, bankId: round.bankId, cap: round.cap, ordered: round.ordered });
     setSetupOpen(false);
   };
   const decided = scene === "arrive" || scene === "crash";
@@ -191,7 +191,7 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
     deck.current = null;
     setAsked(null);
     setRound(draft);
-    rail.reset(draft.level);
+    rail.reset();
     setStarted(false);
     setSetupOpen(true);
   };
