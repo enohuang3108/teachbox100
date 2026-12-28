@@ -147,6 +147,7 @@ export function SetupPanel({
       note={note}
       share={playing ? undefined : {
         unit: "quiz-morris",
+        bankId: saved?.id ?? null,
         setup: { bank: saved ? activeQuestions(saved) : null, title: saved?.title, cap, names },
       }}
     />

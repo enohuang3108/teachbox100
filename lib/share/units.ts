@@ -16,6 +16,7 @@ import { scoreboardShare } from "@/lib/scoreboard/share";
 import { territoryShare } from "@/lib/territory/share";
 import { timerShare } from "@/lib/timer/share";
 import { wheelShare } from "@/lib/wheel/share";
+import type { Question } from "@/lib/questions/types";
 import type { ShareCodec } from "./codec";
 
 /**
@@ -45,6 +46,27 @@ export const SHARE_CODECS = {
 export type ShareUnit = keyof typeof SHARE_CODECS;
 export type SetupOf<K extends ShareUnit> =
   (typeof SHARE_CODECS)[K] extends ShareCodec<infer T> ? T : never;
+
+/** 出題的單元，題目放在設定的哪一欄 */
+type Quizzed = { bank: Question[] | null; title?: string } | { questions: Question[] | null; title?: string };
+
+/** 設定卡交出來的一份：分享、存成我的遊戲都用它。出題的單元要說選了哪份題庫（內建是 null） */
+export type ShareConfig = {
+  [K in ShareUnit]: { unit: K; setup: SetupOf<K> } & (SetupOf<K> extends Quizzed ? { bankId: string | null } : { bankId?: undefined });
+}[ShareUnit];
+
+/** 設定裡的題目與題庫名稱；不出題的單元是 null */
+export function questionsIn(setup: object): { questions: Question[] | null; title?: string } | null {
+  const { bank, questions = bank, title } = setup as { bank?: Question[] | null; questions?: Question[] | null; title?: string };
+  return questions === undefined ? null : { questions, title };
+}
+
+/** 換掉設定裡的題目；不出題的單元原樣回傳 */
+export function withQuestions<T extends object>(setup: T, questions: Question[] | null, title?: string): T {
+  if (!questionsIn(setup)) return setup;
+  const { title: _, ...rest } = setup as T & { title?: string };
+  return { ...rest, ["bank" in setup ? "bank" : "questions"]: questions, ...(title && { title }) } as unknown as T;
+}
 
 export const isShareUnit = (unit: unknown): unit is ShareUnit =>
   typeof unit === "string" && Object.hasOwn(SHARE_CODECS, unit);

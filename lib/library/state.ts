@@ -27,7 +27,7 @@ interface SyncView {
   /** 超過份數上限、只留在這台的 */
   over: number;
   /** 剛登入，這台原本就有東西：等老師決定要不要加進帳號 */
-  asking: { banks: number; rosters: number } | null;
+  asking: { games: number; banks: number; rosters: number } | null;
   /** 正在確認登出或刪除帳號；left 是還沒同步的改動數 */
   leaving: { act: "out" | "delete"; left: number } | null;
 }

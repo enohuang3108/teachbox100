@@ -107,14 +107,17 @@ payload 的壓縮與編碼在 `lib/share/codec.ts`；各單元只寫「設定 �
 
 1. `lib/<game>/share.ts`：`defineCodec(serialize, parse, prepare?)`，只放要分享的欄位 —— 音效開關、進行中的進度、分數不放。會變大的內容（翻牌照片）在 `prepare` 裡縮到預算內：它只在瀏覽器端、分享那一刻跑，老師本機存的不動。在 `lib/share/units.test.ts` 的 `samples` 補一份。
 2. `lib/share/units.ts` 的 `SHARE_CODECS` 加一行，key 用 `pages.config` 的 key（連結靠它導回 `pages[key].path`；有連結在外面之後不能改名）。API 與 `/s/[id]` 自動吃到。
-3. 設定面板給 `StepSetup` 傳 `share={{ unit, setup }}`。setup 取**面板正在編輯的草稿**（一番賞的 `draft`、計分板框裡的名單），不是 store 裡上次存的。按鈕一直在開始鈕左邊，有 `blocker` 時不能按。
-4. 頁面呼叫 `useSharedSetup(unit, (setup) => { 寫進 store; 打開設定 Dialog })`。toast、到期日、清掉網址都在 hook 裡。
+3. 設定面板給 `StepSetup` 傳 `share={{ unit, setup }}`，出題的單元多傳 `bankId`（選了哪份題庫，內建是 `null`）。「存成我的遊戲」與「分享設定」都吃這一份。setup 取**面板正在編輯的草稿**（一番賞的 `draft`、計分板框裡的名單），不是 store 裡上次存的。按鈕一直在開始鈕左邊，有 `blocker` 時不能按。
+4. 頁面呼叫 `useSharedSetup(unit, (setup, bankId) => { 寫進 store; 打開設定 Dialog })`。出題的單元把 `bankId` 寫進 store，不自己收題庫。分享連結與「我的遊戲」（`#game=<id>`）都從這裡進來。toast、到期日、清掉網址都在 hook 裡。
 5. `lib/seo-content.ts` 該單元的 FAQ 補一題怎麼分享。
 
 **完成條件：** 本機把設定改成跟預設不同 → 分享 → 用乾淨的瀏覽器 context 打開分享連結，該單元 localStorage 的設定跟送出的一致、設定 Dialog 開著、右下角 toast 有到期日；`pnpm test` 的 `units.test.ts` 綠。
 
+**我的遊戲**（`lib/games/`）跟分享連結用同一套 codec，照上面做完就有。題目不存進去，只記題庫 id，打開時才拿那份現在的題目；題庫不見了改用內建並說明。
+
 **陷阱：**
 
+- **伺服器會把每一場解開檢查，一場讀不出來就整包不收**，那位老師的題庫與名單也跟著不能同步。codec 改嚴之前，先確定以前存的都還讀得出來。
 - **id 是內容帶金鑰的雜湊**（HMAC 前 8 碼），同內容同 id。伺服器先 decode 再自己 encode 才算雜湊 —— 不同瀏覽器的 deflate 輸出不一樣。撞到不同內容才退回隨機 id。
 - env 要 `DATABASE_URL`、`DATA_KEY` 與 `KV_REST_API_*`（見 `.example.env.local`），沒填時分享視窗會說連結沒有產生。`DATA_KEY` 換掉，之前的連結全部解不開。
 - `/api/share` 每 IP 每分鐘 5 次（本機驗證多個單元會撞到，隔一分鐘再測）、payload 上限 256KB（`SHARE_MAX_HASH`；翻牌照片先壓到 `SHARE_IMAGE_BUDGET`，最低一級還放不下就提示圖片過大）。

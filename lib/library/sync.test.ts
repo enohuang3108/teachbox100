@@ -12,6 +12,10 @@ describe("這台有哪些改動要送", () => {
     expect(pending(items, known, { "roster:刪掉": 9 })).toEqual([change("改過", 5), change("新的", 3), { kind: "roster", id: "刪掉", updatedAt: 9, data: null }]);
   });
 
+  it("我的遊戲跟題庫、名單一起算", () => {
+    expect(pending([], {}, { "game:g1": 9 })).toEqual([{ kind: "game", id: "g1", updatedAt: 9, data: null }]);
+  });
+
   it("東西不見了但不是老師刪的，不會叫雲端刪", () => {
     expect(pending([], { "roster:a": 1, "bank:b": 1 }, {})).toEqual([]);
   });

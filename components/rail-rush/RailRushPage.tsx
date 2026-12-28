@@ -14,7 +14,7 @@ import { PageTemplate } from "@/components/templates/PageTemplate";
 import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { drawFromDeck, type QuestionDeck } from "@/lib/questions/deck";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
-import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import type { Question } from "@/lib/questions/types";
 import { obstacleAt, type Cell, type Game, type Obstacle } from "@/lib/rail-rush/game";
 import { openRoom, stayInRoom, useRailRoom } from "@/lib/rail-rush/room";
@@ -47,12 +47,12 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
   const saved = useSelectedBank(bankId);
   const deck = useRef<QuestionDeck | null>(null);
   const [asked, setAsked] = useState<{ round: number; target: Obstacle; question: Question } | null>(null);
-  useSharedSetup("rail-rush", (setup) => {
+  useSharedSetup("rail-rush", (setup, bankId) => {
     useRailStore.setState({
       mode: setup.mode ?? "solo",
       speed: setup.speed,
       stages: setup.stages,
-      bankId: receiveSharedBank(setup.bank, setup.title),
+      bankId,
       cap: setup.cap,
       ordered: setup.ordered ?? false,
     });

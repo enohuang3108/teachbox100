@@ -17,7 +17,7 @@ export async function syncLibrary(userId: string, { cursor, changes }: Pick<Sync
     await query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [userId]);
     const { rows } = await query<Row>("select kind, id, updated_at, rev, payload is null as gone from library where user_id = $1", [userId]);
     const have = new Map(rows.map((row) => [keyOf(row), row]));
-    const count = { bank: 0, roster: 0 };
+    const count: Record<Kind, number> = { bank: 0, roster: 0, game: 0 };
     for (const row of rows) if (!row.gone) count[row.kind]++;
 
     const rejected: string[] = [];

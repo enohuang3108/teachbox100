@@ -1,3 +1,4 @@
+import { encodeFor } from "@/lib/share/units";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
@@ -10,6 +11,7 @@ vi.mock("@/lib/library/server", () => ({ syncLibrary: (...a: unknown[]) => syncL
 vi.mock("@/lib/short-link", () => ({ allowSync: (...a: unknown[]) => allowSync(...a) }));
 
 const roster = { kind: "roster", id: "a", updatedAt: 1, data: { id: "a", title: "三年二班", names: ["王小明"], updatedAt: 1 } };
+const game = (setup: string) => ({ kind: "game", id: "g", updatedAt: 1, data: { v: 1, id: "g", title: "三年二班抽籤", unit: "wheel", setup, bank: null, updatedAt: 1 } });
 const post = (body: unknown) => POST(new Request("http://x/api/library", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) }));
 
 beforeEach(() => {
@@ -28,6 +30,14 @@ describe("POST /api/library", () => {
 
   it("舊分頁拿著上一位的教材：回 409，一筆都不寫", async () => {
     expect((await post({ userId: "u0", cursor: 0, changes: [roster] })).status).toBe(409);
+    expect(syncLibrary).not.toHaveBeenCalled();
+  });
+
+  it("我的遊戲要讀得出設定才收，有一場讀不出來就整包不寫", async () => {
+    const good = game(await encodeFor("wheel", { text: "王小明", removeOnPick: true }));
+    expect((await post({ userId: "u1", cursor: 0, changes: [good] })).status).toBe(200);
+    syncLibrary.mockClear();
+    expect((await post({ userId: "u1", cursor: 0, changes: [roster, game("setup=AAAA")] })).status).toBe(400);
     expect(syncLibrary).not.toHaveBeenCalled();
   });
 

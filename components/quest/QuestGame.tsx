@@ -35,7 +35,7 @@ import {
 import { useQuestProgress, useQuestStore } from "@/lib/quest/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { clearReview, logAnswer } from "@/lib/questions/review";
-import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { cn } from "@/lib/utils";
 
@@ -74,9 +74,9 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
   useEffect(() => {
     if (sound && started) loadSounds("chop", "castle-hit");
   }, [sound, started]);
-  useSharedSetup("quiz-quest", (setup) => {
+  useSharedSetup("quiz-quest", (setup, bankId) => {
     useQuestStore.setState({
-      bankId: receiveSharedBank(setup.bank, setup.title),
+      bankId,
       cap: setup.cap,
       monsters: setup.monsters,
       hearts: setup.hearts,

@@ -721,6 +721,7 @@ export function SetupPanel({
         note={note}
         share={playing ? undefined : {
           unit: "monopoly",
+          bankId: saved?.id ?? null,
           setup: {
             settings: draftSettings,
             players: draftPlayers,

@@ -10,7 +10,7 @@ import { PageTemplate } from "@/components/templates/PageTemplate";
 import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import type { Shot } from "@/lib/cannon/game";
 import { useCannonStore } from "@/lib/cannon/store";
-import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 
@@ -30,9 +30,9 @@ export function CannonPage({ Scene, canvas }: { Scene: ComponentType<SceneProps>
 
   const { bankId, cap, durability, names, sound, setSound } = useCannonStore();
   const saved = useSelectedBank(bankId);
-  useSharedSetup("quiz-cannon", (setup) => {
+  useSharedSetup("quiz-cannon", (setup, bankId) => {
     useCannonStore.setState({
-      bankId: receiveSharedBank(setup.bank, setup.title),
+      bankId,
       cap: setup.cap,
       durability: setup.durability,
       names: setup.names,

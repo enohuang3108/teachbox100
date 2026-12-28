@@ -68,6 +68,7 @@ export function SetupPanel({
       note={note}
       share={playing ? undefined : {
         unit: "rail-rush",
+        bankId: saved?.id ?? null,
         setup: { mode, speed, stages, bank: saved ? active : null, title: saved?.title, cap, ordered },
       }}
       steps={[

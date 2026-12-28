@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS = [
+  { path: "/my/games", label: "我的遊戲" },
   { path: "/my/banks", label: "題庫" },
   { path: "/my/rosters", label: "名單" },
 ];

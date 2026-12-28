@@ -13,7 +13,7 @@ import { SHARE_MAX_HASH } from "@/lib/share/codec";
 import {
   encodeFor,
   prepareFor,
-  type SetupOf,
+  type ShareConfig,
   type ShareUnit,
 } from "@/lib/share/units";
 import { cn } from "@/lib/utils";
@@ -30,10 +30,6 @@ type Link =
   | { state: "loading" }
   | { state: "ok"; url: string; expiresAt: number }
   | { state: "failed"; reason: string; retry: boolean };
-
-export type ShareConfig = {
-  [K in ShareUnit]: { unit: K; setup: SetupOf<K> };
-}[ShareUnit];
 
 async function createLink({ unit, setup }: ShareConfig): Promise<Link> {
   const tooLarge: Link = { state: "failed", reason: tooLargeReason(unit), retry: false };

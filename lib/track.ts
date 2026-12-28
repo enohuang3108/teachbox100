@@ -13,6 +13,7 @@ interface Events {
   "unit-time": { unit: string; minutes: number; range: string };
   share: { unit: string };
   "save-bank": { questions: number };
+  "save-game": { unit: string };
   "save-roster": { names: number };
 }
 

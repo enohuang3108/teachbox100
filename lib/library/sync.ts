@@ -1,3 +1,4 @@
+import { useGameLibrary, type Game } from "@/lib/games/library";
 import { useQuestionLibrary, type SavedBank } from "@/lib/questions/library";
 import { useRosterLibrary, type Roster } from "@/lib/rosters/library";
 import { keyOf, type Change, type Kind, type SyncResponse } from "./items";
@@ -6,17 +7,18 @@ import { NOBODY, useSync, useSyncState } from "./state";
 /** 一次送多少；伺服器一包收 2 MB */
 const BATCH_BYTES = 500_000;
 const DEBOUNCE = 3_000;
-/** 沒有登入時的題庫與名單，登出後放回來 */
+/** 沒有登入時的教材，登出後放回來 */
 const GUEST = "library-guest";
 /**
  * 換人用這台裝置時留下來的，其他全部清掉：工具設定裡到處都可能有學生的名字（名單、隊名、骰面、檢討題目）。
  * 列「留」不列「清」，以後新增的設定預設就會清掉。
  */
-const KEEP = new Set([GUEST, "library-sync", "question-banks", "class-rosters", "question-speech", "noise-meter", "practiceSound", "home-theme", "offline-assets-version", "buzz-uid"]);
+const KEEP = new Set([GUEST, "library-sync", "question-banks", "class-rosters", "my-games", "question-speech", "noise-meter", "practiceSound", "home-theme", "offline-assets-version", "buzz-uid"]);
 
 const local = (): Change[] => [
   ...useQuestionLibrary.getState().banks.map((data) => ({ kind: "bank" as const, id: data.id, updatedAt: data.updatedAt, data })),
   ...useRosterLibrary.getState().rosters.map((data) => ({ kind: "roster" as const, id: data.id, updatedAt: data.updatedAt, data })),
+  ...useGameLibrary.getState().games.map((data) => ({ kind: "game" as const, id: data.id, updatedAt: data.updatedAt, data })),
 ];
 
 /** 還沒告訴雲端的改動 */
@@ -75,6 +77,8 @@ function apply(sent: Change[], { items, cursor, rejected }: SyncResponse) {
   });
   useQuestionLibrary.setState((s) => ({ banks: merge<SavedBank>(s.banks, "bank", items).sort((a, b) => b.updatedAt - a.updatedAt) }));
   useRosterLibrary.setState((s) => ({ rosters: merge<Roster>(s.rosters, "roster", items) }));
+  // 放最後：有照片的遊戲可能超過這台瀏覽器的空間而丟錯，題庫與名單要先存好
+  useGameLibrary.setState((s) => ({ games: merge<Game>(s.games, "game", items).sort((a, b) => b.updatedAt - a.updatedAt) }));
 }
 
 class SignedOut extends Error {}
@@ -139,7 +143,7 @@ export const unsynced = () => {
 let timer: ReturnType<typeof setTimeout> | undefined;
 let watching = false;
 let last = 0;
-/** 用到題庫或名單的頁面掛上來時叫：先同步一次，之後改完停 3 秒就存 */
+/** 用到教材的頁面掛上來時叫：先同步一次，之後改完停 3 秒就存 */
 export function watch() {
   if (location.search.includes("signed-in")) {
     history.replaceState(null, "", location.pathname + location.hash);
@@ -157,6 +161,7 @@ export function watch() {
   };
   useQuestionLibrary.subscribe(later);
   useRosterLibrary.subscribe(later);
+  useGameLibrary.subscribe(later);
   window.addEventListener("online", later);
   // 改完馬上關掉分頁：來得及就送，來不及下次打開會補
   document.addEventListener("visibilitychange", () => document.hidden && unsynced() && void sync());
@@ -183,14 +188,13 @@ async function arrive() {
     }
     // 上一位老師沒登出就換人：先把他的東西清乾淨，重新載入再當成剛登入
     if (before) {
-      await wipe([], []);
+      await wipe(NOTHING);
       return location.replace(`${location.pathname}?signed-in=1`);
     }
     useSync.setState({ status: "idle" });
-    const banks = useQuestionLibrary.getState().banks.length;
-    const rosters = useRosterLibrary.getState().rosters.length;
+    const { games, banks, rosters } = localShelf();
     arrived = user;
-    if (banks || rosters) useSync.setState({ asking: { banks, rosters } });
+    if (games.length || banks.length || rosters.length) useSync.setState({ asking: { games: games.length, banks: banks.length, rosters: rosters.length } });
     else join(true);
   } catch (error) {
     useSync.setState({ status: error instanceof SignedOut ? "expired" : "failed" });
@@ -198,17 +202,33 @@ async function arrive() {
 }
 let arrived: SyncResponse["user"] | null = null;
 
-function replaceLocal(banks: SavedBank[], rosters: Roster[]) {
+interface Shelf {
+  banks: SavedBank[];
+  rosters: Roster[];
+  games: Game[];
+}
+const NOTHING: Shelf = { banks: [], rosters: [], games: [] };
+const localShelf = (): Shelf => ({ banks: useQuestionLibrary.getState().banks, rosters: useRosterLibrary.getState().rosters, games: useGameLibrary.getState().games });
+
+function replaceLocal({ banks, rosters, games }: Shelf) {
   useQuestionLibrary.setState({ banks });
   useRosterLibrary.setState({ rosters });
+  useGameLibrary.setState({ games });
 }
 
 /** 這台原本的東西要不要加進帳號；不要的先收著，登出後放回來 */
 export function join(add: boolean) {
   if (!arrived) return;
   if (!add) {
-    localStorage.setItem(GUEST, JSON.stringify({ banks: useQuestionLibrary.getState().banks, rosters: useRosterLibrary.getState().rosters }));
-    replaceLocal([], []);
+    // 先清再收：兩份同時放著，有照片的遊戲會超過瀏覽器的空間
+    const guest = localShelf();
+    replaceLocal(NOTHING);
+    try {
+      localStorage.setItem(GUEST, JSON.stringify(guest));
+    } catch (error) {
+      replaceLocal(guest);
+      throw error;
+    }
   }
   useSyncState.setState({ ...NOBODY, user: arrived });
   arrived = null;
@@ -217,12 +237,13 @@ export function join(add: boolean) {
 }
 
 /** 把這位老師的東西從這台清掉。記憶體裡還有一份，呼叫完要馬上重新載入 */
-async function wipe(banks: SavedBank[], rosters: Roster[]) {
+async function wipe(next: Shelf) {
   clearTimeout(timer);
   // 先忘掉帳號再換資料，換資料時才不會觸發同步
   useSyncState.setState(NOBODY);
-  replaceLocal(banks, rosters);
+  replaceLocal(NOTHING);
   for (const key of Object.keys(localStorage)) if (!KEEP.has(key)) localStorage.removeItem(key);
+  replaceLocal(next);
   sessionStorage.clear();
   // 打開過的分享連結也可能有名單
   if ("caches" in window) await caches.delete("apis").catch(() => false);
@@ -230,9 +251,9 @@ async function wipe(banks: SavedBank[], rosters: Roster[]) {
 
 /** 登出：放回登入前的 */
 async function leave() {
-  const guest = JSON.parse(localStorage.getItem(GUEST) ?? "null") as { banks: SavedBank[]; rosters: Roster[] } | null;
+  const guest = JSON.parse(localStorage.getItem(GUEST) ?? "null") as Partial<Shelf> | null;
   localStorage.removeItem(GUEST);
-  await wipe(guest?.banks ?? [], guest?.rosters ?? []);
+  await wipe({ ...NOTHING, ...guest });
   location.assign("/my/banks");
 }
 

@@ -26,7 +26,7 @@ import {
 import { ULTIMATE_PASSWORD_QUESTIONS } from "@/lib/ultimate-password/questions";
 import { useUltimatePasswordProgress, useUltimatePasswordStore } from "@/lib/ultimate-password/store";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
-import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import { useOptionReading, useQuestionReading } from "@/lib/questions/speech";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
@@ -74,9 +74,9 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
   const [roundSetup, setRoundSetup] = useState(draft);
   const changed = JSON.stringify(draft) !== JSON.stringify(roundSetup);
   const saved = useSelectedBank(bankId);
-  useSharedSetup("ultimate-password", (setup) => {
+  useSharedSetup("ultimate-password", (setup, bankId) => {
     useUltimatePasswordStore.setState({
-      bankId: receiveSharedBank(setup.bank, setup.title),
+      bankId,
       cap: setup.cap,
       low: setup.low,
       high: setup.high,
