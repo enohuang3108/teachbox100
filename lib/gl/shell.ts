@@ -15,6 +15,10 @@ export interface EngineState {
   marks: Record<string, number> | null;
   /** 場景都畫上了（量測用） */
   complete: number | null;
+  /** 頁面自己帶的引擎程式：預熱時引擎檔沒抓到就改用它 */
+  spare?: string;
+  /** 引擎檔沒抓到，小 worker 還在等程式 */
+  waiting?: boolean;
 }
 
 export interface EngineOptions {
@@ -49,11 +53,22 @@ export function engineOf(key: string) {
   return (window as EngineWindow).__engines?.[key];
 }
 
+/** 小 worker 在等程式、頁面也帶了程式來，就遞給它；畫布與收過的訊息都還在它手上 */
+function feed(state: EngineState) {
+  if (!state.waiting || !state.spare) return;
+  state.waiting = false;
+  state.worker.postMessage({ type: "code", url: URL.createObjectURL(new Blob([state.spare], { type: "text/javascript" })) });
+}
+
 /** 開這個單元的引擎；已經開了就回傳同一個（重複呼叫不會重開） */
 export function startEngine(o: EngineOptions): EngineState | null {
   const w = window as EngineWindow;
   const engines = (w.__engines ??= {});
-  if (engines[o.key]) return engines[o.key];
+  const opened = engines[o.key];
+  if (opened) {
+    if ("source" in o.worker) { opened.spare = o.worker.source; feed(opened); }
+    return opened;
+  }
   if (!window.Worker || !("transferControlToOffscreen" in HTMLCanvasElement.prototype) || typeof DecompressionStream === "undefined") {
     o.onFail?.(null);
     return null;
@@ -74,8 +89,14 @@ export function startEngine(o: EngineOptions): EngineState | null {
   const state: EngineState = { worker: engine, canvas: null, drawn: false, failed: false, marks: null, complete: null };
   engine.addEventListener("message", (e) => {
     const type = e.data.type;
+    // 引擎檔沒抓到（網路斷一下、改版後舊檔不在了）：點進頁面時會帶程式來，可能已經來了，也可能還沒
+    if (type === "no-code") {
+      console.warn(`${o.key}（自己的引擎）沒有啟動`, e.data.error, "改用頁面自己帶的程式");
+      state.waiting = true;
+      return feed(state);
+    }
     if (type === "cleared" || type === "fail") showPage();
-    // 預熱失敗（引擎檔沒抓到、改版後舊檔不在了）而且還沒點進來：丟掉，進頁面時用頁面自己帶的程式重開。留著的話整頁沒有 3D
+    // 預熱失敗而且還沒點進來：丟掉，進頁面時用頁面自己帶的程式重開。留著的話整頁沒有 3D
     if (type === "fail" && o.own && !o.own.isConnected) {
       console.warn(`${o.key}（自己的引擎）沒有啟動`, e.data.error ?? "", "進頁面時重開");
       engine.terminate();

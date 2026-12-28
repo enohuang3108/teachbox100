@@ -353,7 +353,8 @@ void main() {
 const fail=e=>postMessage({type:"fail",error:String(e&&e.stack||e)});
 const go=()=>{if(!code||busy||!seen||!q)return;const a=q;q=null;try{importScripts(code);for(const data of a)onmessage({data})}catch(e){fail(e)}};
 onmessage=({data:d})=>{if(d.type==="code"){if(d.url.startsWith("blob:")){code=d.url;go();return}
-fetch(d.url,{priority:"high"}).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>{code=URL.createObjectURL(new Blob([b],{type:"text/javascript"}));go()}).catch(fail);return}
+fetch(d.url,{priority:"high"}).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>{code=URL.createObjectURL(new Blob([b],{type:"text/javascript"}));go()}).catch(e=>postMessage({type:"no-code",error:String(e)}));return}
+if(d.type==="dispose")return close();
 q.push(d);if(d.type!=="canvas")return;seen=1;if(!d.pixels)return go();
 const c=d.canvas;[c.width,c.height]=d.pixels;const g=c.getContext("webgl2",${JSON.stringify(Pt)});if(!g)return go();
 g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);self.firstFrame=busy=1;postMessage({type:"cleared"});
