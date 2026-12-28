@@ -93,7 +93,7 @@ export const focusPath = loop([
 export const PANORAMA_SECONDS = 52;
 
 const WINDUP: Record<Weapon, number> = { light: 265, ice: 440, heavy: 620, thunder: 520 };
-/** 按下答案到打中要多久：答對照招式，答錯是怪物反擊 */
+/** 按下答案到打中要多久：答對照招式，答錯是怪物反擊。改了要重做 public/sounds/quest-*.mp3 */
 export const contactTime = (weapon: Weapon, correct: boolean, boss: boolean) => (correct ? WINDUP[weapon] : boss ? 595 : 325);
 
 /** 場景用的亂數：兩版從同一個 seed、照同樣的順序抽，碎片才會飛得一樣 */

@@ -35,7 +35,7 @@ specs_for() {
     app/home-lite/*|components/home-lite/*) echo home-lite home ;;
     app/quiz/cannon/*|components/cannon/*|components/cannon-lite/*|lib/cannon/*) echo cannon lite-units ;;
     app/quiz/morris/*|components/morris/*|components/morris-lite/*|lib/morris/*) echo morris lite-units ;;
-    app/quiz/quest/*|components/quest/*|components/quest-lite/*|lib/quest/*) echo quest lite-units ;;
+    app/quiz/quest/*|components/quest/*|components/quest-lite/*|lib/quest/*) echo quest lite-units unit-sounds ;;
     app/quiz/territory/*|components/territory/*|components/territory-lite/*|lib/territory/*) echo lite-units territory territory-bank territory-speech ;;
     app/rail-rush/*|components/rail-rush/*|components/rail-rush-lite/*|lib/rail-rush/*) echo lite-units rail-rush unit-sounds ;;
     app/ultimate-password/*|components/ultimate-password/*|components/ultimate-password-lite/*|lib/ultimate-password/*) echo game-template lite-units question-reading ultimate-password ;;

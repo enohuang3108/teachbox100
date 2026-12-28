@@ -9,7 +9,8 @@ async function listen(page: Page, path: string, names: string[], scene = false) 
   await page.addInitScript(() => {
     const qa = { heard: [] as { seconds: number; at: number }[], pressed: 0 };
     Object.assign(window, { qa });
-    addEventListener("click", () => { qa.pressed = performance.now(); }, true);
+    // 有的按鈕放開手指就算按了，比 click 早
+    for (const type of ["pointerup", "click"]) addEventListener(type, () => { qa.pressed = performance.now(); }, true);
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (...args) {
       if (this.buffer && !this.loop) qa.heard.push({ seconds: this.buffer.duration, at: performance.now() - qa.pressed });
@@ -61,6 +62,27 @@ test("爬格子：彈珠一顆比一顆高、停在最高音，彈簧放開才�
   const launch = (await heard())[7];
   expect(launch.at).toBeGreaterThan(400);
   expect(launch.at).toBeLessThan(700);
+});
+
+test("勇者大冒險：按下答案就響那一招，答錯響被怪物打到", async ({ page }) => {
+  test.slow();
+  await page.addInitScript(() => {
+    const questions = [1, 2, 3].map((n) => ({ id: `q-${n}`, type: "choice", text: `題目 ${n}`, options: ["正確", "錯誤"], answer: "正確", explanation: "", difficulty: "easy" }));
+    localStorage.setItem("question-banks", JSON.stringify({ state: { banks: [{ id: "b", title: "測試", questions, off: [], updatedAt: 1 }] }, version: 0 }));
+    localStorage.setItem("quest-game", JSON.stringify({ state: { bankId: "b", cap: "hard", monsters: 3, hearts: 3, sound: true }, version: 2 }));
+  });
+  const heard = await listen(page, "/quiz/quest", ["quest-slash", "quest-smash", "quest-hurt", "quest-hurt-quick"], true);
+  const names = async () => (await heard()).map((s) => s.name);
+  await page.getByRole("button", { name: "開始闖關", exact: true }).click();
+  await page.getByRole("button", { name: "開始挑戰", exact: true }).click();
+  await page.getByRole("button", { name: /^疾風斬/ }).click({ timeout: 20_000 });
+  await page.getByRole("button", { name: "正確", exact: true }).click();
+  await expect.poll(names).toEqual(["quest-slash"]);
+  expect((await heard())[0].at).toBeLessThan(200);
+  await page.getByRole("button", { name: "下一題", exact: true }).click();
+  await page.getByRole("button", { name: /^冰晶槍/ }).click();
+  await page.getByRole("button", { name: "錯誤", exact: true }).click();
+  await expect.poll(names).toEqual(["quest-slash", "quest-hurt-quick"]);
 });
 
 test("計時器：時間到只響一次，再調音效也不重響", async ({ page }) => {

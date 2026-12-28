@@ -34,6 +34,7 @@
 | `rail-depart.mp3`、`rail-connect.mp3`（火車開動、鐵路接通） | 同名 |
 | `ladder-load-1.mp3`～`-6.mp3`、`ladder-launch.mp3`（彈珠進管子、發射） | 選的是試聽用的對照音，做法在 Sound Studio 的 `projects/teachbox100/references/ladder-src/`；進管子是把一句六個音切開 |
 | `ladder-finish.mp3`（彈珠到底） | 同名 |
+| `quest-slash.mp3`、`quest-smash.mp3`、`quest-meteor.mp3`、`quest-thunder.mp3`、`quest-hurt.mp3`（勇者大冒險：疾風斬、冰晶槍、火隕石、落雷擊、被打到，從出招響到打中） | 做法在 Sound Studio 的 `projects/teachbox100/references/quest-src/`；小怪出手快 0.27 秒，`quest-hurt-quick.mp3` 是切掉開頭的同一聲 |
 | `rail-crash.mp3`（火車往前衝到倒地，照 `IMPACT_MS` 對好的） | 木琴加現成錄音混的，做法在 Sound Studio 的 `projects/teachbox100/references/rail-crash-src/` |
 | `password-unlock.mp3`（終極密碼破解，一個檔就是完整的慶祝） | 同名 |
 | `scoreboard-plus.mp3`、`scoreboard-minus.mp3`（計分板加分、扣分） | 同名 |

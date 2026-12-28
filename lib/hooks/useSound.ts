@@ -56,6 +56,12 @@ const BASE_VOLUME = {
   "rail-connect": 1,
   "rail-crash": 1,
   "password-unlock": 1,
+  "quest-slash": 1,
+  "quest-smash": 1,
+  "quest-meteor": 1,
+  "quest-thunder": 1,
+  "quest-hurt": 1,
+  "quest-hurt-quick": 1,
 } as const;
 
 /** 爬格子的彈珠進管子：六顆一句，一顆比一顆高 */
@@ -178,7 +184,7 @@ export const useSound = () => {
 
   /** 播一個 Sound Studio 選好的音檔；還沒選的用上面那組 uisfx（對照表在 scripts/sounds/README.md） */
   const playFile = useCallback(
-    (name: "press" | "countdown" | "countdown-go" | "territory-victory" | "territory-tie" | "monopoly-bonus" | "monopoly-drum" | "monopoly-victory" | "gacha-drop" | "gacha-open" | "wheel-spin" | "ladder-turn" | `ladder-load-${LoadStep}` | "ladder-launch" | "ladder-finish" | "memory-flip" | "morris-place" | "rail-track" | "scoreboard-plus" | "scoreboard-minus" | "timer-ring" | "rail-depart" | "rail-connect" | "rail-crash" | "password-unlock") => {
+    (name: "press" | "countdown" | "countdown-go" | "territory-victory" | "territory-tie" | "monopoly-bonus" | "monopoly-drum" | "monopoly-victory" | "gacha-drop" | "gacha-open" | "wheel-spin" | "ladder-turn" | `ladder-load-${LoadStep}` | "ladder-launch" | "ladder-finish" | "memory-flip" | "morris-place" | "rail-track" | "scoreboard-plus" | "scoreboard-minus" | "timer-ring" | "rail-depart" | "rail-connect" | "rail-crash" | "password-unlock" | "quest-slash" | "quest-smash" | "quest-meteor" | "quest-thunder" | "quest-hurt" | "quest-hurt-quick") => {
       const file = howl(name);
       file.volume(BASE_VOLUME[name] * sfxVolume);
       file.play();
