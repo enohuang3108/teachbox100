@@ -1,0 +1,338 @@
+{
+ "questions": {
+  "g9-chinese-001": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/粗獷"
+  },
+  "g9-chinese-002": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/憧憬"
+  },
+  "g9-chinese-003": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/一蹶不振"
+  },
+  "g9-chinese-004": {
+   "topic": "字形字音與字義"
+  },
+  "g9-chinese-005": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/再接再厲"
+  },
+  "g9-chinese-006": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/龜裂"
+  },
+  "g9-chinese-007": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/瞠目結舌"
+  },
+  "g9-chinese-008": {
+   "topic": "字形字音與字義"
+  },
+  "g9-chinese-009": {
+   "topic": "字形字音與字義"
+  },
+  "g9-chinese-010": {
+   "topic": "字形字音與字義"
+  },
+  "g9-chinese-011": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/汗流浹背"
+  },
+  "g9-chinese-012": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/差強人意"
+  },
+  "g9-chinese-013": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/參差"
+  },
+  "g9-chinese-014": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/不脛而走"
+  },
+  "g9-chinese-015": {
+   "topic": "字形字音與字義",
+   "source": "https://www.moedict.tw/無遠弗屆"
+  },
+  "g9-chinese-016": {
+   "topic": "字形字音與字義"
+  },
+  "g9-chinese-017": {
+   "topic": "詞語與成語"
+  },
+  "g9-chinese-018": {
+   "topic": "詞語與成語"
+  },
+  "g9-chinese-019": {
+   "topic": "詞語與成語"
+  },
+  "g9-chinese-020": {
+   "topic": "詞語與成語"
+  },
+  "g9-chinese-021": {
+   "topic": "詞語與成語"
+  },
+  "g9-chinese-022": {
+   "topic": "詞語與成語"
+  },
+  "g9-chinese-023": {
+   "topic": "詞語與成語",
+   "source": "https://www.moedict.tw/罄竹難書"
+  },
+  "g9-chinese-024": {
+   "topic": "詞語與成語",
+   "source": "https://www.moedict.tw/布鼓雷門"
+  },
+  "g9-chinese-025": {
+   "topic": "詞語與成語",
+   "source": "https://www.moedict.tw/篳路藍縷"
+  },
+  "g9-chinese-026": {
+   "topic": "詞語與成語",
+   "source": "https://www.moedict.tw/緣木求魚"
+  },
+  "g9-chinese-027": {
+   "topic": "詞語與成語",
+   "source": "https://www.moedict.tw/首當其衝"
+  },
+  "g9-chinese-028": {
+   "topic": "詞語與成語"
+  },
+  "g9-chinese-029": {
+   "topic": "詞語與成語",
+   "source": "https://www.moedict.tw/弄瓦之喜"
+  },
+  "g9-chinese-030": {
+   "topic": "詞語與成語",
+   "source": "https://www.moedict.tw/不以為然"
+  },
+  "g9-chinese-031": {
+   "topic": "造字原則與書體"
+  },
+  "g9-chinese-032": {
+   "topic": "造字原則與書體"
+  },
+  "g9-chinese-033": {
+   "topic": "造字原則與書體"
+  },
+  "g9-chinese-034": {
+   "topic": "造字原則與書體"
+  },
+  "g9-chinese-035": {
+   "topic": "造字原則與書體"
+  },
+  "g9-chinese-036": {
+   "topic": "造字原則與書體"
+  },
+  "g9-chinese-037": {
+   "topic": "造字原則與書體"
+  },
+  "g9-chinese-038": {
+   "topic": "造字原則與書體",
+   "source": "https://zh.wikipedia.org/wiki/蘭亭集序"
+  },
+  "g9-chinese-039": {
+   "topic": "文言字詞與虛字"
+  },
+  "g9-chinese-040": {
+   "topic": "文言字詞與虛字"
+  },
+  "g9-chinese-041": {
+   "topic": "文言字詞與虛字"
+  },
+  "g9-chinese-042": {
+   "topic": "文言字詞與虛字"
+  },
+  "g9-chinese-043": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/與宋元思書"
+  },
+  "g9-chinese-044": {
+   "topic": "文言字詞與虛字"
+  },
+  "g9-chinese-045": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/與宋元思書"
+  },
+  "g9-chinese-046": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/孟子/告子下"
+  },
+  "g9-chinese-047": {
+   "topic": "文言字詞與虛字"
+  },
+  "g9-chinese-048": {
+   "topic": "文言字詞與虛字"
+  },
+  "g9-chinese-049": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/與宋元思書"
+  },
+  "g9-chinese-050": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/雜說四"
+  },
+  "g9-chinese-051": {
+   "topic": "文言字詞與虛字"
+  },
+  "g9-chinese-052": {
+   "topic": "文言字詞與虛字"
+  },
+  "g9-chinese-053": {
+   "topic": "標點句型與句子邏輯"
+  },
+  "g9-chinese-054": {
+   "topic": "標點句型與句子邏輯"
+  },
+  "g9-chinese-055": {
+   "topic": "標點句型與句子邏輯"
+  },
+  "g9-chinese-056": {
+   "topic": "標點句型與句子邏輯"
+  },
+  "g9-chinese-057": {
+   "topic": "標點句型與句子邏輯"
+  },
+  "g9-chinese-058": {
+   "topic": "標點句型與句子邏輯"
+  },
+  "g9-chinese-059": {
+   "topic": "標點句型與句子邏輯"
+  },
+  "g9-chinese-060": {
+   "topic": "標點句型與句子邏輯"
+  },
+  "g9-chinese-061": {
+   "topic": "標點句型與句子邏輯"
+  },
+  "g9-chinese-062": {
+   "topic": "標點句型與句子邏輯"
+  },
+  "g9-chinese-063": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-064": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-065": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-066": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-067": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-068": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-069": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-070": {
+   "topic": "修辭與表述手法",
+   "source": "https://zh.wikisource.org/wiki/白雲歌送劉十六歸山"
+  },
+  "g9-chinese-071": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-072": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-073": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-074": {
+   "topic": "修辭與表述手法"
+  },
+  "g9-chinese-075": {
+   "topic": "詩詞曲",
+   "source": "https://zh.wikisource.org/wiki/虞美人_(李煜)"
+  },
+  "g9-chinese-076": {
+   "topic": "詩詞曲"
+  },
+  "g9-chinese-077": {
+   "topic": "詩詞曲"
+  },
+  "g9-chinese-078": {
+   "topic": "詩詞曲"
+  },
+  "g9-chinese-079": {
+   "topic": "詩詞曲"
+  },
+  "g9-chinese-080": {
+   "topic": "詩詞曲",
+   "source": "https://zh.wikisource.org/wiki/南鄉子_(辛棄疾)"
+  },
+  "g9-chinese-081": {
+   "topic": "詩詞曲"
+  },
+  "g9-chinese-082": {
+   "topic": "詩詞曲"
+  },
+  "g9-chinese-083": {
+   "topic": "詩詞曲"
+  },
+  "g9-chinese-084": {
+   "topic": "詩詞曲"
+  },
+  "g9-chinese-085": {
+   "topic": "古文與古典小說",
+   "source": "https://zh.wikisource.org/wiki/孟子/告子下"
+  },
+  "g9-chinese-086": {
+   "topic": "古文與古典小說"
+  },
+  "g9-chinese-087": {
+   "topic": "古文與古典小說",
+   "source": "https://zh.wikisource.org/wiki/孟子/告子下"
+  },
+  "g9-chinese-088": {
+   "topic": "古文與古典小說",
+   "source": "https://zh.wikisource.org/wiki/習慣說"
+  },
+  "g9-chinese-089": {
+   "topic": "古文與古典小說",
+   "source": "https://zh.wikisource.org/wiki/座右銘_(崔瑗)"
+  },
+  "g9-chinese-090": {
+   "topic": "古文與古典小說"
+  },
+  "g9-chinese-091": {
+   "topic": "古文與古典小說"
+  },
+  "g9-chinese-092": {
+   "topic": "古文與古典小說"
+  },
+  "g9-chinese-093": {
+   "topic": "對聯與書信"
+  },
+  "g9-chinese-094": {
+   "topic": "對聯與書信"
+  },
+  "g9-chinese-095": {
+   "topic": "對聯與書信"
+  },
+  "g9-chinese-096": {
+   "topic": "對聯與書信"
+  },
+  "g9-chinese-097": {
+   "topic": "文化常識",
+   "source": "https://www.moedict.tw/弱冠"
+  },
+  "g9-chinese-098": {
+   "topic": "文化常識",
+   "source": "https://www.moedict.tw/重陽節"
+  },
+  "g9-chinese-099": {
+   "topic": "文化常識",
+   "source": "https://www.moedict.tw/令尊"
+  },
+  "g9-chinese-100": {
+   "topic": "文化常識"
+  }
+ }
+}

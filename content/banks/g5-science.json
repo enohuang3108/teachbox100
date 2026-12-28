@@ -1,0 +1,1240 @@
+{
+ "id": "g5-science",
+ "title": "108 課綱 5 年級自然",
+ "questions": [
+  {
+   "id": "g5-science-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "太陽每天大約從哪個方位升起？",
+   "options": [
+    "北方",
+    "東方",
+    "西方",
+    "南方"
+   ],
+   "answer": "東方",
+   "explanation": "地球由西向東自轉，所以看到太陽從東方升起。"
+  },
+  {
+   "id": "g5-science-002",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "一天之中，太陽在天空的位置會改變嗎？",
+   "answer": "是",
+   "explanation": "太陽早上從東方升起，中午最高，傍晚從西方落下。"
+  },
+  {
+   "id": "g5-science-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "雨後出現彩虹，說明陽光是由什麼組成的？",
+   "options": [
+    "只有紅光",
+    "水蒸氣",
+    "只有白光",
+    "不同的色光"
+   ],
+   "answer": "不同的色光",
+   "explanation": "水滴把陽光分成紅、橙、黃、綠、藍、紫等色光。"
+  },
+  {
+   "id": "g5-science-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "晴天時，一天中什麼時候的影子通常最短？",
+   "options": [
+    "上午 8 點",
+    "清晨",
+    "中午",
+    "傍晚"
+   ],
+   "answer": "中午",
+   "explanation": "中午太陽的高度角最大，影子就最短。"
+  },
+  {
+   "id": "g5-science-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "太陽在東邊時，竹竿的影子會在哪一邊？",
+   "options": [
+    "西邊",
+    "南邊",
+    "北邊",
+    "東邊"
+   ],
+   "answer": "西邊",
+   "explanation": "影子出現在光源的另一邊，太陽在東，影子就在西。"
+  },
+  {
+   "id": "g5-science-006",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "可以直接用眼睛看太陽來觀察位置嗎？",
+   "answer": "否",
+   "explanation": "直視太陽會傷害眼睛，要用影子或太陽觀測器來觀察。"
+  },
+  {
+   "id": "g5-science-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "描述太陽的位置，除了方位還要量什麼？",
+   "options": [
+    "溫度",
+    "亮度",
+    "高度角",
+    "重量"
+   ],
+   "answer": "高度角",
+   "explanation": "方位說明在哪個方向，高度角說明離地平面多高。"
+  },
+  {
+   "id": "g5-science-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在臺灣，哪一天的白天最長？",
+   "options": [
+    "秋分",
+    "冬至",
+    "春分",
+    "夏至"
+   ],
+   "answer": "夏至",
+   "explanation": "夏至時太陽在空中的時間最長，所以白天最長。"
+  },
+  {
+   "id": "g5-science-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣冬至的中午，太陽會在哪個方位的天空？",
+   "options": [
+    "南方",
+    "北方",
+    "西方",
+    "東方"
+   ],
+   "answer": "南方",
+   "explanation": "冬至時太陽直射南半球，在臺灣看中午的太陽偏南。"
+  },
+  {
+   "id": "g5-science-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "筷子插進水裡看起來像折斷，是什麼現象？",
+   "options": [
+    "光的直進",
+    "光的折射",
+    "磁力",
+    "光的反射"
+   ],
+   "answer": "光的折射",
+   "explanation": "光從水進入空氣時會改變方向，這就是折射。"
+  },
+  {
+   "id": "g5-science-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用放大鏡把陽光照成一個小亮點，是利用什麼？",
+   "options": [
+    "聚集光線",
+    "阻擋光線",
+    "吸收聲音",
+    "產生光線"
+   ],
+   "answer": "聚集光線",
+   "explanation": "放大鏡中間厚、邊緣薄，光線折射後會聚在一起。"
+  },
+  {
+   "id": "g5-science-012",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "照鏡子看見自己，是因為光的折射嗎？",
+   "answer": "否",
+   "explanation": "照鏡子是光碰到鏡面後反射，不是折射。"
+  },
+  {
+   "id": "g5-science-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣的夏天，太陽會從正東偏哪個方向升起？",
+   "options": [
+    "偏西",
+    "不會偏",
+    "偏南",
+    "偏北"
+   ],
+   "answer": "偏北",
+   "explanation": "夏至前後，日出的位置在東方偏北。"
+  },
+  {
+   "id": "g5-science-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同一根竹竿，中午影子冬天長、夏天短，原因是什麼？",
+   "options": [
+    "太陽變大",
+    "太陽高度角不同",
+    "地面變熱",
+    "竹竿會縮短"
+   ],
+   "answer": "太陽高度角不同",
+   "explanation": "冬天中午的太陽比較低，高度角小，影子就比較長。"
+  },
+  {
+   "id": "g5-science-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想自己製造彩虹，噴水時應該怎麼站？",
+   "options": [
+    "面對太陽",
+    "抬頭看天",
+    "背對太陽",
+    "站在屋內"
+   ],
+   "answer": "背對太陽",
+   "explanation": "彩虹出現在太陽的對面，背對太陽噴水才看得到。"
+  },
+  {
+   "id": "g5-science-016",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "從岸上看池底，池水看起來比實際深嗎？",
+   "answer": "否",
+   "explanation": "光從水中射出時會折射，池底看起來比實際淺，玩水要小心。"
+  },
+  {
+   "id": "g5-science-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "太陽系裡，哪個天體會自己發光？",
+   "options": [
+    "月球",
+    "火星",
+    "太陽",
+    "地球"
+   ],
+   "answer": "太陽",
+   "explanation": "太陽是恆星，會自己發光；行星和月球是反射陽光。"
+  },
+  {
+   "id": "g5-science-018",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "地球是繞著太陽轉的行星嗎？",
+   "answer": "是",
+   "explanation": "地球是太陽系八大行星之一，繞著太陽公轉。"
+  },
+  {
+   "id": "g5-science-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用星座盤找星星時，要先對準什麼？",
+   "options": [
+    "日期和時間",
+    "身高和體重",
+    "月亮和太陽",
+    "溫度和溼度"
+   ],
+   "answer": "日期和時間",
+   "explanation": "把日期和時刻對齊，星座盤才會顯示當時的星空。"
+  },
+  {
+   "id": "g5-science-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "北極星大約在天空的哪個方位？",
+   "options": [
+    "西方",
+    "東方",
+    "南方",
+    "北方"
+   ],
+   "answer": "北方",
+   "explanation": "北極星幾乎在正北方，可以用來找方向。"
+  },
+  {
+   "id": "g5-science-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個行星離太陽最近？",
+   "options": [
+    "木星",
+    "水星",
+    "金星",
+    "火星"
+   ],
+   "answer": "水星",
+   "explanation": "由近到遠是水星、金星、地球、火星、木星、土星、天王星、海王星。"
+  },
+  {
+   "id": "g5-science-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "整晚觀察星空，哪顆星的位置幾乎不變？",
+   "options": [
+    "北極星",
+    "織女星",
+    "天狼星",
+    "牛郎星"
+   ],
+   "answer": "北極星",
+   "explanation": "北極星靠近地球自轉軸所指的方向，看起來幾乎不動。"
+  },
+  {
+   "id": "g5-science-023",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "冬天和夏天的晚上 8 點，看到的星座完全相同嗎？",
+   "answer": "否",
+   "explanation": "地球繞太陽公轉，不同季節的晚上會看到不同的星座。"
+  },
+  {
+   "id": "g5-science-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「夏季大三角」是由幾顆亮星連成的？",
+   "options": [
+    "5 顆",
+    "7 顆",
+    "3 顆",
+    "4 顆"
+   ],
+   "answer": "3 顆",
+   "explanation": "由織女星、牛郎星和天津四三顆亮星連成三角形。"
+  },
+  {
+   "id": "g5-science-025",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "晚上 8 點在東方的星座，到了半夜會往哪邊移？",
+   "options": [
+    "往北極星",
+    "往東",
+    "不會移",
+    "往西"
+   ],
+   "answer": "往西",
+   "explanation": "地球由西向東自轉，看起來星星由東往西移動。"
+  },
+  {
+   "id": "g5-science-026",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "找北極星時，可以利用哪一組星星？",
+   "options": [
+    "天蠍座",
+    "北斗七星",
+    "獵戶座",
+    "夏季大三角"
+   ],
+   "answer": "北斗七星",
+   "explanation": "把北斗七星斗口兩顆星的連線延長約 5 倍，就能找到。"
+  },
+  {
+   "id": "g5-science-027",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "植物主要用哪個部位吸收土裡的水分？",
+   "options": [
+    "花",
+    "種子",
+    "根",
+    "果實"
+   ],
+   "answer": "根",
+   "explanation": "根長在土裡，能吸收水分，也能固定植物。"
+  },
+  {
+   "id": "g5-science-028",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "植物的葉子可以製造養分嗎？",
+   "answer": "是",
+   "explanation": "葉子利用陽光、水和二氧化碳製造養分，叫光合作用。"
+  },
+  {
+   "id": "g5-science-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "植物行光合作用時需要什麼？",
+   "options": [
+    "陽光",
+    "磁鐵",
+    "黑暗",
+    "聲音"
+   ],
+   "answer": "陽光",
+   "explanation": "光合作用要有陽光、水和二氧化碳。"
+  },
+  {
+   "id": "g5-science-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "花朵授粉以後，哪個部分會慢慢長成果實？",
+   "options": [
+    "花瓣",
+    "子房",
+    "雄蕊",
+    "花萼"
+   ],
+   "answer": "子房",
+   "explanation": "授粉後子房長成果實，裡面的胚珠長成種子。"
+  },
+  {
+   "id": "g5-science-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蒲公英的種子帶著絨毛，主要靠什麼傳播？",
+   "options": [
+    "彈力",
+    "螞蟻",
+    "水",
+    "風"
+   ],
+   "answer": "風",
+   "explanation": "絨毛讓它很輕，風一吹就能飄到遠方。"
+  },
+  {
+   "id": "g5-science-032",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "所有植物都只能用種子繁殖嗎？",
+   "answer": "否",
+   "explanation": "有些植物也能用根、莖或葉繁殖，例如馬鈴薯用塊莖。"
+  },
+  {
+   "id": "g5-science-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把帶葉的芹菜插進紅墨水，過一陣子葉子會怎麼樣？",
+   "options": [
+    "馬上枯掉",
+    "開出紅花",
+    "長出根",
+    "慢慢變紅"
+   ],
+   "answer": "慢慢變紅",
+   "explanation": "芹菜能把水往上運送，紅色的水會跑到葉子。"
+  },
+  {
+   "id": "g5-science-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "葉子上的水分變成水蒸氣散出去，叫做什麼？",
+   "options": [
+    "蒸散作用",
+    "發芽",
+    "授粉",
+    "光合作用"
+   ],
+   "answer": "蒸散作用",
+   "explanation": "水分從葉子的氣孔散出去，能幫助根往上吸水。"
+  },
+  {
+   "id": "g5-science-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "椰子的果實適合靠什麼傳播？",
+   "options": [
+    "彈力",
+    "鳥的羽毛",
+    "水",
+    "風"
+   ],
+   "answer": "水",
+   "explanation": "椰子的果皮含有空氣，能浮在水面漂到遠方。"
+  },
+  {
+   "id": "g5-science-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "落地生根可以用哪個部位長出新的植株？",
+   "options": [
+    "花瓣",
+    "葉",
+    "種皮",
+    "果實"
+   ],
+   "answer": "葉",
+   "explanation": "落地生根的葉緣會長出小芽，落到土裡就能長大。"
+  },
+  {
+   "id": "g5-science-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "仙人掌的針狀葉，主要有什麼好處？",
+   "options": [
+    "多吸陽光",
+    "讓花更香",
+    "減少水分散失",
+    "吸引蝴蝶"
+   ],
+   "answer": "減少水分散失",
+   "explanation": "葉子變成針狀，表面積小，水分比較不會散失。"
+  },
+  {
+   "id": "g5-science-038",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "植物的氣孔主要在花瓣上嗎？",
+   "answer": "否",
+   "explanation": "氣孔主要在葉子上，讓氣體和水蒸氣進出。"
+  },
+  {
+   "id": "g5-science-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "水珠在荷葉上會滾來滾去，是因為葉面怎麼樣？",
+   "options": [
+    "黏黏的",
+    "有很多洞",
+    "非常平滑",
+    "有細小的凸起"
+   ],
+   "answer": "有細小的凸起",
+   "explanation": "荷葉表面有細小凸起和蠟質，水珠不容易附著。"
+  },
+  {
+   "id": "g5-science-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "剝掉莖的一圈樹皮，樹會慢慢死掉，主要因為什麼？",
+   "options": [
+    "養分送不到根",
+    "花不會開",
+    "根曬不到太陽",
+    "葉子變太多"
+   ],
+   "answer": "養分送不到根",
+   "explanation": "樹皮裡有運送養分的構造，被切斷後根得不到養分。"
+  },
+  {
+   "id": "g5-science-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用塑膠袋包住枝葉，隔天袋內有水珠，水從哪來？",
+   "options": [
+    "雨水滲進去",
+    "葉子散出的水",
+    "花的蜜",
+    "塑膠袋流汗"
+   ],
+   "answer": "葉子散出的水",
+   "explanation": "葉子蒸散出的水蒸氣碰到袋子，凝結成小水珠。"
+  },
+  {
+   "id": "g5-science-042",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "用扦插種出來的植物，和原來那株的特徵會很像嗎？",
+   "answer": "是",
+   "explanation": "扦插是用原來植株的一部分長成，特徵和原來的幾乎一樣。"
+  },
+  {
+   "id": "g5-science-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "魚主要用什麼在水中呼吸？",
+   "options": [
+    "鰓",
+    "鼻子",
+    "皮膚",
+    "肺"
+   ],
+   "answer": "鰓",
+   "explanation": "魚用鰓吸收溶在水中的氧氣。"
+  },
+  {
+   "id": "g5-science-044",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "人的骨骼和肌肉合作，身體才能活動嗎？",
+   "answer": "是",
+   "explanation": "肌肉收縮會拉動骨骼，關節就能彎曲或伸直。"
+  },
+  {
+   "id": "g5-science-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "竹節蟲長得像樹枝，主要有什麼好處？",
+   "options": [
+    "叫得更大聲",
+    "不容易被發現",
+    "跑得更快",
+    "長得更大"
+   ],
+   "answer": "不容易被發現",
+   "explanation": "外形和環境相似，可以躲避敵人，叫做擬態。"
+  },
+  {
+   "id": "g5-science-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "母雞繁殖下一代的方式是什麼？",
+   "options": [
+    "分裂",
+    "扦插",
+    "胎生",
+    "卵生"
+   ],
+   "answer": "卵生",
+   "explanation": "母雞生蛋，小雞在蛋裡長大再孵出來，是卵生。"
+  },
+  {
+   "id": "g5-science-047",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "螞蟻會分工合作，一起搬食物嗎？",
+   "answer": "是",
+   "explanation": "螞蟻是有社會性行為的動物，工蟻會合作搬運食物。"
+  },
+  {
+   "id": "g5-science-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種動物是胎生的？",
+   "options": [
+    "青蛙",
+    "鴿子",
+    "海豚",
+    "烏龜"
+   ],
+   "answer": "海豚",
+   "explanation": "海豚是哺乳類，在媽媽體內長大後才出生。"
+  },
+  {
+   "id": "g5-science-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蜜蜂跳 8 字舞，是要告訴同伴什麼？",
+   "options": [
+    "快要下雨了",
+    "有敵人來了",
+    "食物的位置",
+    "要搬新家了"
+   ],
+   "answer": "食物的位置",
+   "explanation": "8 字舞的方向和時間，能傳達食物的方位和距離。"
+  },
+  {
+   "id": "g5-science-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "狗在電線桿旁撒尿，常常是為了什麼？",
+   "options": [
+    "洗乾淨地面",
+    "留下氣味記號",
+    "幫植物施肥",
+    "讓身體變輕"
+   ],
+   "answer": "留下氣味記號",
+   "explanation": "狗用尿的氣味做記號，讓別的狗知道牠來過。"
+  },
+  {
+   "id": "g5-science-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "候鳥冬天往南飛，主要是為了什麼？",
+   "options": [
+    "找溫暖有食物處",
+    "躲避月光",
+    "比賽速度",
+    "練習飛行"
+   ],
+   "answer": "找溫暖有食物處",
+   "explanation": "北方冬天寒冷又缺食物，候鳥會飛到溫暖的地方過冬。"
+  },
+  {
+   "id": "g5-science-052",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "鯨魚住在海裡，所以牠是魚類嗎？",
+   "answer": "否",
+   "explanation": "鯨魚用肺呼吸、胎生又餵母乳，是哺乳類。"
+  },
+  {
+   "id": "g5-science-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蛇沒有腳，牠怎麼往前移動？",
+   "options": [
+    "用鰭划",
+    "用尾巴跳",
+    "用翅膀飛",
+    "身體彎曲推地"
+   ],
+   "answer": "身體彎曲推地",
+   "explanation": "蛇靠肌肉和腹部的鱗片推著地面前進。"
+  },
+  {
+   "id": "g5-science-054",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "小貓的毛色可能和媽媽不一樣嗎？",
+   "answer": "是",
+   "explanation": "子代和親代相似，但不會完全一樣，毛色也會有差異。"
+  },
+  {
+   "id": "g5-science-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "壁虎斷掉尾巴逃走，這是哪一種行為？",
+   "options": [
+    "自我保護",
+    "求偶",
+    "育幼",
+    "覓食"
+   ],
+   "answer": "自我保護",
+   "explanation": "斷掉的尾巴還會動，能引開敵人，壁虎趁機逃走。"
+  },
+  {
+   "id": "g5-science-056",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "雄孔雀展開漂亮的尾羽，最主要的目的是什麼？",
+   "options": [
+    "遮太陽",
+    "飛得更高",
+    "吸引雌孔雀",
+    "保溫"
+   ],
+   "answer": "吸引雌孔雀",
+   "explanation": "展示尾羽是求偶行為，能吸引雌孔雀。"
+  },
+  {
+   "id": "g5-science-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鳥的骨頭有些是中空的，這對牠有什麼幫助？",
+   "options": [
+    "聽得更遠",
+    "可以裝食物",
+    "游泳更快",
+    "減輕重量好飛行"
+   ],
+   "answer": "減輕重量好飛行",
+   "explanation": "中空的骨頭比較輕，飛行時比較省力。"
+  },
+  {
+   "id": "g5-science-058",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "青蛙一次產很多卵，是因為親代都會細心照顧嗎？",
+   "answer": "否",
+   "explanation": "多數青蛙產卵後不照顧，卵容易被吃掉，要靠數量多來延續後代。"
+  },
+  {
+   "id": "g5-science-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蘋果從樹上掉下來，是受到什麼力的作用？",
+   "options": [
+    "浮力",
+    "地球引力",
+    "磁力",
+    "摩擦力"
+   ],
+   "answer": "地球引力",
+   "explanation": "地球會吸引物體，所以蘋果往地面掉。"
+  },
+  {
+   "id": "g5-science-060",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用彈簧秤可以測量力的大小嗎？",
+   "answer": "是",
+   "explanation": "力越大，彈簧拉得越長，看刻度就知道力的大小。"
+  },
+  {
+   "id": "g5-science-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "騎腳踏車按煞車，是增加哪一種力？",
+   "options": [
+    "浮力",
+    "磁力",
+    "地球引力",
+    "摩擦力"
+   ],
+   "answer": "摩擦力",
+   "explanation": "煞車皮壓住車輪，摩擦力變大，車就慢下來。"
+  },
+  {
+   "id": "g5-science-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同樣跑 100 公尺，花的時間最短的人怎麼樣？",
+   "options": [
+    "跑得最快",
+    "一樣快",
+    "跑得最慢",
+    "跑得最遠"
+   ],
+   "answer": "跑得最快",
+   "explanation": "距離相同時，時間越短表示速度越快。"
+  },
+  {
+   "id": "g5-science-063",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "磁鐵不用碰到迴紋針，就能吸引它嗎？",
+   "answer": "是",
+   "explanation": "磁力不用接觸也能作用，是超距力。"
+  },
+  {
+   "id": "g5-science-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種鞋底最能防滑？",
+   "options": [
+    "磨得光滑",
+    "有深刻紋路",
+    "塗上油",
+    "包塑膠膜"
+   ],
+   "answer": "有深刻紋路",
+   "explanation": "鞋底有紋路，摩擦力較大，比較不會滑倒。"
+  },
+  {
+   "id": "g5-science-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小車 5 秒跑 10 公尺，平均 1 秒跑幾公尺？",
+   "options": [
+    "50 公尺",
+    "5 公尺",
+    "2 公尺",
+    "15 公尺"
+   ],
+   "answer": "2 公尺",
+   "explanation": "10÷5＝2，平均 1 秒跑 2 公尺。"
+  },
+  {
+   "id": "g5-science-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在輪軸加潤滑油，是為了什麼？",
+   "options": [
+    "增加摩擦力",
+    "產生磁力",
+    "增加重量",
+    "減少摩擦力"
+   ],
+   "answer": "減少摩擦力",
+   "explanation": "潤滑油讓接觸面變滑，摩擦力變小，轉得更順。"
+  },
+  {
+   "id": "g5-science-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩隊拔河，繩子不動，兩隊的力怎麼樣？",
+   "options": [
+    "右隊比較大",
+    "大小相等",
+    "都沒有力",
+    "左隊比較大"
+   ],
+   "answer": "大小相等",
+   "explanation": "兩邊的力大小相等、方向相反，繩子就會不動。"
+  },
+  {
+   "id": "g5-science-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同一個木塊在哪裡最容易滑動？",
+   "options": [
+    "光滑的冰面",
+    "地毯",
+    "草地",
+    "粗糙的砂紙"
+   ],
+   "answer": "光滑的冰面",
+   "explanation": "冰面光滑，摩擦力最小，木塊最容易滑動。"
+  },
+  {
+   "id": "g5-science-069",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "在同樣的地面上，物體越重，摩擦力通常越小嗎？",
+   "answer": "否",
+   "explanation": "同樣的地面，物體越重，摩擦力通常越大。"
+  },
+  {
+   "id": "g5-science-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "彈簧伸長和重量成正比，掛 100 公克伸長 2 公分，掛 300 公克呢？",
+   "options": [
+    "8 公分",
+    "4 公分",
+    "6 公分",
+    "2 公分"
+   ],
+   "answer": "6 公分",
+   "explanation": "重量變 3 倍，伸長也變 3 倍，2×3＝6。"
+  },
+  {
+   "id": "g5-science-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲 10 秒跑 60 公尺，乙 8 秒跑 56 公尺，誰比較快？",
+   "options": [
+    "一樣快",
+    "無法比較",
+    "甲",
+    "乙"
+   ],
+   "answer": "乙",
+   "explanation": "甲 1 秒跑 6 公尺，乙 1 秒跑 7 公尺，乙比較快。"
+  },
+  {
+   "id": "g5-science-072",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "地面如果完全沒有摩擦力，走路會更輕鬆嗎？",
+   "answer": "否",
+   "explanation": "沒有摩擦力腳會一直打滑，根本沒辦法往前走。"
+  },
+  {
+   "id": "g5-science-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "空氣中含量最多的氣體是什麼？",
+   "options": [
+    "二氧化碳",
+    "氮氣",
+    "水蒸氣",
+    "氧氣"
+   ],
+   "answer": "氮氣",
+   "explanation": "氮氣約占空氣的五分之四，氧氣約占五分之一。"
+  },
+  {
+   "id": "g5-science-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "能幫助東西燃燒的氣體是什麼？",
+   "options": [
+    "氧氣",
+    "氮氣",
+    "水蒸氣",
+    "二氧化碳"
+   ],
+   "answer": "氧氣",
+   "explanation": "氧氣有助燃性，東西燃燒時需要氧氣。"
+  },
+  {
+   "id": "g5-science-075",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "燃燒需要可燃物、助燃物和達到燃點嗎？",
+   "answer": "是",
+   "explanation": "這三個條件叫燃燒三要素，少一個就燒不起來。"
+  },
+  {
+   "id": "g5-science-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用玻璃杯蓋住燃燒的蠟燭，蠟燭會怎麼樣？",
+   "options": [
+    "沒有改變",
+    "燒得更旺",
+    "慢慢熄滅",
+    "燒得更久"
+   ],
+   "answer": "慢慢熄滅",
+   "explanation": "杯內的氧氣變少，蠟燭就會熄滅。"
+  },
+  {
+   "id": "g5-science-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鐵放在哪裡最容易生鏽？",
+   "options": [
+    "抽真空的袋子",
+    "乾燥的盒子",
+    "潮溼的地方",
+    "裝滿油的瓶子"
+   ],
+   "answer": "潮溼的地方",
+   "explanation": "鐵碰到水和氧氣容易生鏽，潮溼的地方最快。"
+  },
+  {
+   "id": "g5-science-078",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "炒菜油鍋起火，可以馬上潑水滅火嗎？",
+   "answer": "否",
+   "explanation": "油比水輕，潑水會讓油火噴濺，應該蓋上鍋蓋、關火。"
+  },
+  {
+   "id": "g5-science-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "要檢查瓶中的氣體是不是二氧化碳，可以用什麼？",
+   "options": [
+    "澄清石灰水",
+    "糖水",
+    "食鹽水",
+    "紅墨水"
+   ],
+   "answer": "澄清石灰水",
+   "explanation": "二氧化碳會讓澄清石灰水變混濁。"
+  },
+  {
+   "id": "g5-science-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小蘇打加醋，產生的氣體主要是什麼？",
+   "options": [
+    "氧氣",
+    "氮氣",
+    "氫氣",
+    "二氧化碳"
+   ],
+   "answer": "二氧化碳",
+   "explanation": "小蘇打和醋混合會冒泡，產生二氧化碳。"
+  },
+  {
+   "id": "g5-science-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "關掉瓦斯開關來滅火，是移除哪個燃燒條件？",
+   "options": [
+    "燃點",
+    "可燃物",
+    "水分",
+    "助燃物"
+   ],
+   "answer": "可燃物",
+   "explanation": "瓦斯是可燃物，沒有可燃物火就會熄滅。"
+  },
+  {
+   "id": "g5-science-082",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "在鐵欄杆塗上油漆，可以防止生鏽嗎？",
+   "answer": "是",
+   "explanation": "油漆讓鐵不接觸水和氧氣，就不容易生鏽。"
+  },
+  {
+   "id": "g5-science-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "點燃的線香放進裝滿氧氣的瓶子，會怎麼樣？",
+   "options": [
+    "沒有改變",
+    "火變小",
+    "馬上熄滅",
+    "燒得更旺"
+   ],
+   "answer": "燒得更旺",
+   "explanation": "氧氣能助燃，線香會燒得更旺。"
+  },
+  {
+   "id": "g5-science-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "生火時把木柴架出空隙，火比較旺，主要因為什麼？",
+   "options": [
+    "木柴變得更重",
+    "木柴變得更多",
+    "空氣容易流通",
+    "燃點會變高"
+   ],
+   "answer": "空氣容易流通",
+   "explanation": "有空隙，空氣容易進去，氧氣足夠就燒得旺。"
+  },
+  {
+   "id": "g5-science-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "裝溼鋼絲絨的瓶子倒插水中，數天後瓶內水面怎麼樣？",
+   "options": [
+    "上升",
+    "下降",
+    "不變",
+    "結冰"
+   ],
+   "answer": "上升",
+   "explanation": "鋼絲絨生鏽用掉瓶內的氧氣，水就會進到瓶內補上。"
+  },
+  {
+   "id": "g5-science-086",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "金紙燃點比木炭低，所以金紙比較不容易點燃嗎？",
+   "answer": "否",
+   "explanation": "燃點越低，越容易達到燃燒的溫度，所以金紙比較容易點燃。"
+  },
+  {
+   "id": "g5-science-087",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "糖加進水裡攪拌後看不見了，糖還在水裡嗎？",
+   "answer": "是",
+   "explanation": "糖溶解在水裡，只是變得很小，水喝起來是甜的。"
+  },
+  {
+   "id": "g5-science-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "酸性的水溶液會讓藍色石蕊試紙變成什麼顏色？",
+   "options": [
+    "黑色",
+    "紅色",
+    "藍色",
+    "綠色"
+   ],
+   "answer": "紅色",
+   "explanation": "酸性水溶液能讓藍色石蕊試紙變紅色。"
+  },
+  {
+   "id": "g5-science-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "10 公克的鹽完全溶在 100 公克的水裡，總共多重？",
+   "options": [
+    "10 公克",
+    "100 公克",
+    "110 公克",
+    "90 公克"
+   ],
+   "answer": "110 公克",
+   "explanation": "溶解前後總重量不變，100＋10＝110。"
+  },
+  {
+   "id": "g5-science-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一種水溶液是鹼性的？",
+   "options": [
+    "小蘇打水",
+    "汽水",
+    "醋",
+    "檸檬汁"
+   ],
+   "answer": "小蘇打水",
+   "explanation": "小蘇打水能讓紅色石蕊試紙變藍，是鹼性。"
+  },
+  {
+   "id": "g5-science-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "紫色高麗菜汁加進檸檬汁，會變成什麼顏色？",
+   "options": [
+    "黑色",
+    "綠色",
+    "黃色",
+    "紅色"
+   ],
+   "answer": "紅色",
+   "explanation": "紫色高麗菜汁遇到酸性的東西會變成偏紅的顏色。"
+  },
+  {
+   "id": "g5-science-092",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "食鹽水可以導電嗎？",
+   "answer": "是",
+   "explanation": "食鹽水能讓電流通過，所以溼手不可以碰電器。"
+  },
+  {
+   "id": "g5-science-093",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在醋裡慢慢加入小蘇打水，醋的酸性會怎麼樣？",
+   "options": [
+    "不變",
+    "變弱",
+    "先弱後強",
+    "變強"
+   ],
+   "answer": "變弱",
+   "explanation": "酸和鹼混合會互相作用，酸性會慢慢變弱。"
+  },
+  {
+   "id": "g5-science-094",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "不知道是什麼的水溶液，可以喝喝看來判斷嗎？",
+   "answer": "否",
+   "explanation": "不明的液體可能有毒，要用試紙等安全的方法檢驗。"
+  },
+  {
+   "id": "g5-science-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "物體怎麼樣才會發出聲音？",
+   "options": [
+    "變冷",
+    "發光",
+    "振動",
+    "變重"
+   ],
+   "answer": "振動",
+   "explanation": "物體振動時會發出聲音，停止振動聲音就停。"
+  },
+  {
+   "id": "g5-science-096",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用力敲鼓，鼓聲會比較大聲嗎？",
+   "answer": "是",
+   "explanation": "敲得越用力，鼓面振動的幅度越大，聲音越大。"
+  },
+  {
+   "id": "g5-science-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吉他的弦調得越緊，聲音會怎麼樣？",
+   "options": [
+    "越低",
+    "沒有聲音",
+    "越小聲",
+    "越高"
+   ],
+   "answer": "越高",
+   "explanation": "弦越緊，振動得越快，聲音就越高。"
+  },
+  {
+   "id": "g5-science-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "只聽聲音就能分辨鋼琴和笛子，是因為什麼不同？",
+   "options": [
+    "音色",
+    "音量",
+    "方向",
+    "時間"
+   ],
+   "answer": "音色",
+   "explanation": "不同樂器有不同的音色，所以聽得出來。"
+  },
+  {
+   "id": "g5-science-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同樣的玻璃瓶，用筷子敲，哪一瓶的聲音最高？",
+   "options": [
+    "裝滿水",
+    "空瓶",
+    "裝半瓶水",
+    "裝三分之一"
+   ],
+   "answer": "空瓶",
+   "explanation": "用敲的時，水越少，瓶子振動越快，聲音越高。"
+  },
+  {
+   "id": "g5-science-100",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "太空中沒有空氣，太空人能直接聽見遠處的爆炸聲嗎？",
+   "answer": "否",
+   "explanation": "聲音要靠空氣等物質傳播，太空中幾乎沒有，所以傳不過來。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}
