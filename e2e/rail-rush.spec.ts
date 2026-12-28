@@ -144,6 +144,28 @@ test("答對才拆樹拿木頭、答錯沒有處罰、鋪軌花木頭、拆鐵�
   await expect(wood(page, 3)).toBeVisible();
 });
 
+test("問要不要拆鐵軌時，先收起材料提示，不疊在按鈕上", async ({ page }) => {
+  test.slow();
+  await page.clock.install();
+  await setup(page);
+  await page.clock.pauseAt(Date.now() + 60_000);
+  await tab(page, "開始遊戲");
+  const board = page.locator("[data-rail-board]");
+  await expect(board.getByText("3", { exact: true })).toBeVisible();
+  for (const next of ["2", "1", "火車 20 秒後出發"])
+    await advance(page, 1000, (timeout) => expect(board.getByText(next, { exact: true })).toBeVisible({ timeout }));
+  const hint = page.locator("[data-hint]");
+  await expect(hint).toBeVisible();
+
+  await (await reachable(page, "open")).click();
+  const pull = page.getByRole("button", { name: "拆掉最後一段鐵軌" });
+  await advance(page, 700, (timeout) => expect(pull).toBeEnabled({ timeout }));
+  await expect(hint).toBeVisible();
+  await pull.click();
+  await expect(page.getByRole("button", { name: "不拆" })).toBeVisible();
+  await expect(hint).toBeHidden();
+});
+
 test("遊戲中改設定：只改輔助接著玩，改車速要重新開始，反悔就回到原本那一局", async ({ page }) => {
   test.slow();
   await setup(page);
