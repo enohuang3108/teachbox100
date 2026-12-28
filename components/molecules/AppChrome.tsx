@@ -17,6 +17,7 @@ const BARE_PATHS = new Set([
   ...Object.values(pages).map((p) => p.path),
   ...Object.values(hubs).map((h) => h.path),
   "/scoreboard/join",
+  "/rail-rush/join",
 ]);
 
 // 回饋是實心主鈕；分享連結是次要入口，用跟首頁「玩玩大富翁」同一套淡框藥丸，不搶回饋的份量

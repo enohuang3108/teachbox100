@@ -298,7 +298,7 @@ export function Cards({ minus = false, onTap }: { minus?: boolean; onTap?: (id: 
 /** 點一組加分。按了「扣分」的下一次是扣，扣完就回到加分，不會忘記切回來 */
 export function useScoring() {
   const { step, sound, addScore } = useScoreboardStore();
-  const { playAddSound, playSubtractSound } = useSound();
+  const { playFile } = useSound();
   const [minus, setMinus] = useState(false);
   const score = (id: number) => {
     const total = () => activeTeams(useScoreboardStore.getState()).find((t) => t.id === id)?.score;
@@ -306,7 +306,7 @@ export function useScoring() {
     addScore(id, minus ? -step : step);
     // 翻頁記分牌翻到底了：什麼都沒發生要講原因
     if (total() === before) toast.info(minus ? "已經是 0 分了" : `翻頁記分牌最多翻到 ${DUEL_MAX} 分`, { id: "duel-limit", duration: 2000 });
-    else if (sound) (minus ? playSubtractSound : playAddSound)();
+    else if (sound) playFile(minus ? "scoreboard-minus" : "scoreboard-plus");
     setMinus(false);
   };
   return { minus, setMinus, score };

@@ -14,7 +14,7 @@ import { firstMap, forgetMap, railRush } from "./unit";
  * RailScene（three.js）的替身，props 一樣，但不畫自己的畫布：接手 RailLiteCanvas 已經交給 worker 的那個，局面與版面用訊息告訴 worker。
  * 起不來時沒有場景，格子按鈕與勝負照常運作（跟 three.js 版拿不到 WebGL 時一樣）。
  */
-export default function RailLite({ game, stepMs, scene, play, insets }: SceneProps) {
+export default function RailLite({ game, stepMs, scene, work, paused, play, insets, at }: SceneProps) {
   const state = useLiteEngine(railRush, WORKER_SRC, insets, {});
 
   // 地圖按鈕格在哪：遊戲中的平行鏡頭要跟它重合。畫布大小由 useLiteEngine 送
@@ -30,15 +30,15 @@ export default function RailLite({ game, stepMs, scene, play, insets }: ScenePro
     observer.observe(map);
     if (map.parentElement) observer.observe(map.parentElement);
     return () => observer.disconnect();
-  }, [play, state]);
+  }, [play, state, at]);
 
   // 啟動程式已經把第一張地圖交給 worker 畫了；同一張地圖的 goal 一直是同一個物件
   const drawn = useRef<Game["goal"] | null>(null);
   useEffect(() => {
     drawn.current ??= firstMap().goal;
-    state.current?.worker.postMessage({ type: "sync", game, stepMs, fresh: drawn.current !== game.goal, scene });
+    state.current?.worker.postMessage({ type: "sync", game, stepMs, fresh: drawn.current !== game.goal, scene, work, paused });
     drawn.current = game.goal;
-  }, [game, stepMs, scene, state]);
+  }, [game, stepMs, scene, work, paused, state]);
 
   useEffect(() => forgetMap, []);
 

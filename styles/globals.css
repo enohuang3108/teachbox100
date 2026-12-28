@@ -1092,6 +1092,18 @@ html[data-engine-hold] body {
   .cheer-pop { animation: none; }
 }
 
+/* 全線通車：材料多了少了，數字旁邊跳出 +1、−1 再淡掉 */
+@keyframes rail-delta {
+  0% { opacity: 0; transform: translateY(-6px) scale(0.95); }
+  20%, 70% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes rail-delta-still { 0%, 100% { opacity: 0; } 20%, 70% { opacity: 1; } }
+.rail-delta { animation: rail-delta 1.1s var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .rail-delta { animation-name: rail-delta-still; }
+}
+
 /* 圈叉搶答獲勝（MorrisVictory）：遮罩淡入、大圈叉畫出來，畫完是 --hit（元件的 HIT_MS）；基底都是最後的樣子 */
 @keyframes morris-win-fade {
   from { opacity: 0; }

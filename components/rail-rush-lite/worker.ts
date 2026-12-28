@@ -1,10 +1,12 @@
 // 鋪軌大作戰自己的引擎：跑在 worker 的 OffscreenCanvas 上。沒有場景檔，所以直接用 worker-shell.ts，不經過 stage.ts。
 // 造型（models.ts）、動畫與運鏡（director.ts）跟 three.js 版是同一份，這裡只有光、天空、地面與鏡頭怎麼交給渲染器。
 // 打包：node scripts/launcher/build-worker.mjs rail-rush
-import { PLAY_CAMERA, SUN, createDirector, type Body, type Chip, type Director, type Layout, type Plant } from "@/components/rail-rush/director";
+import { PLAY_CAMERA, SUN, createDirector, type Body, type Chip, type Director, type Layout, type Plant, type Tool } from "@/components/rail-rush/director";
 import { LOOK, PUFF, trainModel, type Part } from "@/components/rail-rush/models";
 import { eyeOf, lens } from "@/components/rail-rush/shots";
+import type { Work } from "@/components/rail-rush/RailScene";
 import type { Scene } from "@/components/rail-rush/view";
+import type { Theme } from "@/components/rail-rush/themes";
 import type { Vec } from "@/components/rail-rush/vec";
 import { identity, lookAt, multiply, ortho, perspective, transform, invert, type V3 } from "@/lib/gl/math";
 import { quatAxisAngle } from "@/lib/gl/quat";
@@ -48,10 +50,11 @@ void main() {
 };
 const sky: Draw = { geo: flatGeo([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, 1, 0]), mat: skyMat, model: identity(), cast: false, receive: false };
 /** 霧的顏色是 sRGB */
-const FOG = [1, 3, 5].map((i) => parseInt(LOOK.sky[0].slice(i, i + 2), 16) / 255) as V3;
+const srgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as V3;
+let fogColor = srgb(LOOK.sky[0]);
 
 // ---------- 導演說什麼東西出現、消失 ----------
-const plants = new Map<Plant, Prop>(), chips = new Map<Chip, Prop>(), rails: Prop[] = [];
+const plants = new Map<Plant, Prop>(), chips = new Map<Chip, Prop>(), tools = new Map<Tool, Prop>(), rails: Prop[] = [];
 let fixed: Prop[] = [];
 const put = (parts: Part[], position?: Vec) => { const p = new Prop(parts); p.place(position?.toArray() ?? [0, 0, 0], LEVEL, 1); return p; };
 const host = {
@@ -60,6 +63,14 @@ const host = {
     plants.clear(); rails.length = 0; fixed = [];
     clearRocks();
   },
+  theme(t: Theme) {
+    Object.assign(ground.mat, { color: linear(t.ground.dark), checker: { color: linear(t.ground.light), cell: [1, 0, 0.5] } });
+    t.sky.forEach((c, i) => { skyMat.uniforms[`u${"ABCD"[i]}`] = linear(c); });
+    fogColor = srgb(t.sky[0]);
+  },
+  // 工具不投影：同時可能有很多把一直在動
+  tool: (t: Tool, parts: Part[]) => void tools.set(t, new Prop(parts, false)),
+  untool(t: Tool) { tools.get(t)?.remove(); tools.delete(t); },
   plant: (p: Plant, parts: Part[]) => void plants.set(p, new Prop(parts)),
   unplant(p: Plant) { plants.get(p)?.remove(); plants.delete(p); },
   fixed: (parts: Part[], position: Vec) => void fixed.push(put(parts, position)),
@@ -89,6 +100,7 @@ function frame(now: number, r: Renderer) {
   layout();
   const shot = director.frame(now);
   for (const [b, p] of plants) pose(p, b);
+  for (const [b, p] of tools) pose(p, b);
   train.forEach((p, i) => pose(p, director.train[i]));
   puffs.forEach((p, i) => pose(p, director.puffs[i]));
   for (const [c, p] of chips) p.place(c.position.toArray(), quatAxisAngle([1, 0, 0], c.turn), 1);
@@ -106,7 +118,7 @@ function frame(now: number, r: Renderer) {
   r.setScenic({
     sun: linear(LOOK.sun.color),
     fill: { dir: fill.position.clone().sub(fill.target).normalize().toArray(), color: times(linear(LOOK.fill), fill.intensity) },
-    fog: { color: FOG, near: fogNear, far: fogFar },
+    fog: { color: fogColor, near: fogNear, far: fogFar },
   });
   if (shot) {
     const { width, height, x, y } = director.window, { near, far } = lens(shot), size = viewport.current;
@@ -128,7 +140,7 @@ function frame(now: number, r: Renderer) {
   shell.complete({ drawCalls: r.drawCalls.last });
 }
 
-type Sync = { game: Game; stepMs: number; fresh: boolean; scene: Scene };
+type Sync = { game: Game; stepMs: number; fresh: boolean; scene: Scene; work: Work[]; paused: boolean };
 const shell = runWorker<BaseInit & { game: Game }>({
   init(m) {
     viewport.start(m);

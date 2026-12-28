@@ -31,15 +31,15 @@ export interface GameEvents {
   flash: (strength: number) => void;
 }
 
-/** 首頁用（scene.js 傳給 createBattlefield 的 bare）：地面高度由外面給、逃跑的小人換成首頁的人偶。城堡戰都不用給 */
+/** 首頁用（scene.js 傳給 createBattlefield 的 bare）：地面高度由外面給。城堡戰不用給 */
 export interface FieldOptions {
   /** 這一點（世界座標）的地面高；null 是掉出地形外 */
   ground?: (p: V3) => number | null;
-  /** 逃跑的小人：紅隊、藍隊各一個形狀，共用一個材質（城堡戰預設是膠囊身體＋球頭） */
-  runner?: { geos: [Geo, Geo]; mat: Mat };
 }
 
-export function createGame(file: File, f32: (at: number, n: number) => Float32Array, rig: Rig, { reducedMotion, events, ground, runner }: { reducedMotion: boolean; events: GameEvents } & FieldOptions) {
+export function createGame(file: File, f32: (at: number, n: number) => Float32Array, rig: Rig, { reducedMotion, events, ground, runner }: { reducedMotion: boolean; events: GameEvents;
+  /** 逃跑的小人：紅隊、藍隊各一個形狀，共用一個材質 */
+  runner: { geos: [Geo, Geo]; mat: Mat; size?: number } } & FieldOptions) {
   const shape = (g: number) => file.shapes[g];
   const mat = (m: number) => file.mats[m];
   const P = file.prefabs;
@@ -322,24 +322,23 @@ export function createGame(file: File, f32: (at: number, n: number) => Float32Ar
   }
 
   // ---------- 城堡被打時，隊色小人從城堡跑出來，跑到島邊就跳下去 ----------
-  const runners: { g: Obj; v: V3; vy: number; air: boolean; t: number; delay: number }[] = [];
+  /** 身體中心的高度：跳下去時繞這裡往前翻，不是繞腳底甩 */
+  const WAIST = 1.6;
+  const runners: { g: Obj; roll: Obj; v: V3; vy: number; w: number; air: boolean; t: number; delay: number }[] = [];
   function spawnRunners(e: (typeof teams)[number], pW: V3, n: number) {
     const center = e.castle.root.toWorld([0, 0, 0]);
     for (let i = 0; i < n; i++) {
       const g = new Obj();
-      if (runner) g.add(meshObj(runner.geos[e.side < 0 ? 0 : 1], runner.mat));
-      else {
-        const body = meshObj(G.runBody, e.side < 0 ? M.runRed : M.runBlue), head = meshObj(G.runHead, M.skin);
-        body.position = [0, 0.37, 0]; head.position = [0, 0.86, 0];
-        g.add(body, head);
-        g.scale = [2, 2, 2];
-      }
+      const roll = new Obj(), body = meshObj(runner.geos[e.side < 0 ? 0 : 1], runner.mat);
+      roll.position = [0, WAIST, 0]; roll.rotation = [0, 0, 0]; body.position = [0, -WAIST, 0];
+      roll.add(body); g.add(roll);
+      const size = runner.size ?? 1; g.scale = [size, size, size];
       const a = rnd() * Math.PI * 2, start = add(center, [Math.cos(a) * 3.6, 0, Math.sin(a) * 3.6]);
       g.position = [start[0], groundAt(start) ?? 0, start[2]];
       const away = norm(add(norm([start[0] - center[0], 0, start[2] - center[2]]), [(rnd() - 0.5) * 0.6, 0, (rnd() - 0.5) * 0.6]));
       g.euler();
       scene.add(g);
-      runners.push({ g, v: mul(away, 3.2 + rnd() * 1.8), vy: 0, air: false, t: rnd() * 3, delay: i * 0.12 + rnd() * 0.2 });
+      runners.push({ g, roll, v: mul(away, 3.2 + rnd() * 1.8), vy: 0, w: 4 + rnd() * 1.5, air: false, t: rnd() * 3, delay: i * 0.12 + rnd() * 0.2 });
     }
   }
   function stepRunners(dt: number) {
@@ -357,7 +356,8 @@ export function createGame(file: File, f32: (at: number, n: number) => Float32Ar
         rot[2] = Math.sin(r.t * 16) * 0.12;
       } else {
         r.vy -= 18 * dt; p[0] += r.v[0] * dt; p[1] += r.vy * dt; p[2] += r.v[2] * dt;
-        rot[0] += dt * 7;
+        rot[2] *= Math.exp(-dt * 8);
+        r.roll.rotation![0] += dt * r.w;
         if (p[1] < -40) { scene.remove(r.g); runners.splice(i, 1); }
       }
     }

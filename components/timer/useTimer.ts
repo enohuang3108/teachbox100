@@ -14,7 +14,14 @@ export function useTimer(soundOn: boolean) {
   const [running, setRunning] = useState(false);
   const [done, setDone] = useState(false);
   const deadline = useRef(0);
-  const { playBonusSound } = useSound();
+  const { playFile, stopFile } = useSound();
+  // 時間到的那一刻才看音效開沒開；放進倒數的 deps 的話，調音量會讓鈴再響一次
+  const ring = useRef(() => {});
+  useEffect(() => {
+    ring.current = () => {
+      if (soundOn) playFile("timer-ring");
+    };
+  }, [soundOn, playFile]);
 
   useEffect(() => {
     if (!running) return;
@@ -24,6 +31,8 @@ export function useTimer(soundOn: boolean) {
         setRemaining(0);
         setRunning(false);
         setDone(true);
+        window.clearInterval(id);
+        ring.current();
       } else {
         setRemaining(left);
       }
@@ -31,12 +40,10 @@ export function useTimer(soundOn: boolean) {
     return () => window.clearInterval(id);
   }, [running]);
 
-  // 響鈴：三聲，間隔 520ms。開關關掉就整段不播。
+  // 鈴還在響時關掉音效、重設或再來一次，馬上停
   useEffect(() => {
-    if (!done || !soundOn) return;
-    const ids = [0, 520, 1040].map((d) => window.setTimeout(playBonusSound, d));
-    return () => ids.forEach(window.clearTimeout);
-  }, [done, soundOn, playBonusSound]);
+    if (done && soundOn) return () => stopFile("timer-ring");
+  }, [done, soundOn, stopFile]);
 
   const start = useCallback(() => {
     if (remaining <= 0) return;

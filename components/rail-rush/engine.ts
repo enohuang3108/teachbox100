@@ -50,6 +50,11 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
       return new THREE.ExtrudeGeometry(new THREE.Shape(s.points.map((p) => new THREE.Vector2(...p))), {
         depth: s.height, bevelEnabled: true, bevelThickness: SLAB_BEVEL.thickness, bevelSize: SLAB_BEVEL.size, bevelSegments: 1,
       }).rotateX(-Math.PI / 2);
+    if (s.k === "tris") {
+      const geo = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(s.v, 3));
+      geo.computeVertexNormals();
+      return geo;
+    }
     const geo = new THREE.DodecahedronGeometry(1, 0);
     const corners = geo.attributes.position;
     const v = new THREE.Vector3();
@@ -97,6 +102,7 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
   // ---------- 導演說什麼東西出現、消失 ----------
   const plants = new Map<Body, THREE.Group>();
   const chips = new Map<object, THREE.Mesh>();
+  const tools = new Map<Body, THREE.Group>();
   const rails: THREE.Group[] = [];
   let stations: THREE.Group[] = [];
   const director = createDirector(
@@ -107,6 +113,24 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
         rails.splice(0).forEach(dispose);
         stations.forEach(dispose);
         stations = [];
+      },
+      theme(t) {
+        const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)).concat(255);
+        const [light, dark] = [rgb(t.ground.light), rgb(t.ground.dark)];
+        (checker.image.data as Uint8Array).set([...light, ...dark, ...dark, ...light]);
+        (sky.image.data as Uint8Array).set(t.sky.flatMap(rgb));
+        checker.needsUpdate = sky.needsUpdate = true;
+        fog.color.set(t.sky[0]);
+        renderer.setClearColor(t.sky[0]);
+      },
+      tool(t, parts) {
+        const g = group(parts);
+        g.traverse((o) => (o.castShadow = false));
+        tools.set(t, g);
+      },
+      untool(t) {
+        dispose(tools.get(t)!);
+        tools.delete(t);
       },
       plant: (p, parts) => plants.set(p, group(parts)),
       unplant(p) {
@@ -141,6 +165,7 @@ export function createRailEngine(canvas: HTMLCanvasElement, { reducedMotion }: {
   const show = (now: number) => {
     const shot = director.frame(now);
     plants.forEach((g, p) => pose(g, p));
+    tools.forEach((g, t) => pose(g, t));
     train.forEach((o, i) => pose(o, director.train[i]));
     puffs.forEach((o, i) => pose(o, director.puffs[i]));
     for (const d of director.debris) {

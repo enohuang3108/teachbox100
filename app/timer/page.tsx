@@ -14,6 +14,7 @@ import { SetupPanel } from "@/components/timer/SetupPanel";
 import { TimerDial } from "@/components/timer/TimerDial";
 import { TimerPreview } from "@/components/timer/TimerPreview";
 import { useTimer } from "@/components/timer/useTimer";
+import { loadSounds } from "@/lib/hooks/useSound";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import type { TimerMode } from "@/lib/timer/share";
 import { useTimerStore } from "@/lib/timer/store";
@@ -62,6 +63,7 @@ export default function TimerPage() {
   });
 
   const start = () => {
+    if (sound) loadSounds("timer-ring");
     // 換成考試時間就不再倒數，考到一半才不會響上一個計時的鈴
     if (exam) timer.reset();
     else timer.begin(seconds);

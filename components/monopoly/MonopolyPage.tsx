@@ -2,12 +2,12 @@
 
 import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
-import { AudioSettings } from "@/components/monopoly/AudioSettings";
 import { GoalChip } from "@/components/monopoly/GoalChip";
 import type { GameProps } from "@/components/monopoly/MonopolyGame";
 import { SetupPanel } from "@/components/monopoly/SetupPanel";
 import { usePause } from "@/components/molecules/PlayBar";
 import { PageTemplate } from "@/components/templates/PageTemplate";
+import { SfxMuted, useAudioStore } from "@/lib/audio";
 import { DEFAULT_QUESTIONS } from "@/lib/monopoly/default-questions";
 import { preloadMonopoly } from "@/lib/monopoly/preload";
 import { sameRound } from "@/lib/monopoly/round";
@@ -29,6 +29,7 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
   const [round, setRound] = useState(0);
   const [setupOpen, setSetupOpen] = useState(false);
   const pause = usePause();
+  const sound = useAudioStore((s) => s.monopolySound);
   const { game, pausedAt, bankId, draftSettings, draftPlayers, rosterChanged, begin, restart, endNow } =
     useMonopolyStore();
   const saved = useSelectedBank(bankId);
@@ -102,6 +103,7 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
   return (
     <PageTemplate
         page={pageInfo}
+        track={over ? "award" : "play"}
         setup={{
           open,
           started,
@@ -110,7 +112,8 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
           play: {
             pause,
             onSettings: () => setSetupOpen(true),
-            audio: <AudioSettings />,
+            sound,
+            onSound: (on) => useAudioStore.setState({ monopolySound: on }),
             onRestart: () => {
               setRound((n) => n + 1);
               restart();
@@ -129,7 +132,9 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
         {/* 棋盤的程式還沒到之前也要有高度，畫布才有地方放 */}
         <div className={cn("relative", !started && "max-md:hidden md:h-svh")}>
           {canvas}
-          {hydrated && <Game key={round} preview={preview} onSettings={() => setSetupOpen(true)} />}
+          <SfxMuted value={!sound}>
+            {hydrated && <Game key={round} preview={preview} onSettings={() => setSetupOpen(true)} />}
+          </SfxMuted>
         </div>
     </PageTemplate>
   );

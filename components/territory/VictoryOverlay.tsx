@@ -118,12 +118,12 @@ export function VictoryOverlay({
   onRestart: () => void;
 }) {
   const anchor = useRef<HTMLDivElement>(null);
-  const { playVictorySound } = useSound();
+  const { playFile } = useSound();
   const hitAt = winner ? FLAG_LAND_MS : TIE_HIT_MS;
 
   useEffect(() => {
     if (!sound) return;
-    const t = setTimeout(playVictorySound, hitAt);
+    const t = setTimeout(() => playFile(winner ? "territory-victory" : "territory-tie"), hitAt);
     return () => clearTimeout(t);
     // 只在這次揭曉排一次，音量變動不重播
     // eslint-disable-next-line react-hooks/exhaustive-deps

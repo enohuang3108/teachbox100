@@ -1,0 +1,170 @@
+import { expect, test, type Page } from "@playwright/test";
+import { DEFAULT_QUESTIONS } from "../lib/questions/default-questions";
+
+/** 真實 WebRTC：老師開房、三台平板加入一起玩。手動 LIVE_WEBRTC=1 才跑，要連得到公開的 nostr relay。 */
+test.skip(!process.env.LIVE_WEBRTC, "requires public Nostr relays and WebRTC");
+
+const SHOTS = process.env.RAIL_SHOTS;
+const shot = (page: Page, name: string) => (SHOTS ? page.screenshot({ path: `${SHOTS}/${name}.png` }) : undefined);
+const card = (page: Page) => page.getByRole("region", { name: "我的題目" });
+
+/** 畫面上整格看得到、沒被擋住、沒人在做的一格 */
+const reachable = (page: Page, kind: "tree" | "rock" | "open") =>
+  page.locator(`[data-cell="${kind}"]:not(:disabled)`).evaluateAll((cells) =>
+    cells
+      .find((cell) => {
+        const box = cell.getBoundingClientRect();
+        if (box.x < 0 || box.y < 80 || box.right > innerWidth || box.bottom > innerHeight) return false;
+        return cell.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      })
+      ?.getAttribute("aria-label"),
+  );
+const cell = (page: Page, label: string) => page.locator(`[aria-label^="${label}"]`);
+
+async function answer(page: Page, correct: boolean) {
+  const text = await card(page).locator(".zhuyin-text").first().textContent();
+  const question = DEFAULT_QUESTIONS.find((q) => q.text === text)!;
+  const options = question.type === "boolean" ? ["是", "否"] : question.options!;
+  await card(page).getByRole("button", { name: options.find((option) => (option === question.answer) === correct)!, exact: true }).click();
+  await expect(card(page).getByText(correct ? "答對了！" : "答錯了，再點一次換一題")).toBeVisible();
+  await expect(card(page)).toHaveCount(0);
+}
+
+test("live: 三台平板一起玩：同一格只有一個人做、別人看得到、答對拿材料、鋪軌大家都看到，大螢幕不出現題目", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const errors: string[] = [];
+  const open = async (viewport: { width: number; height: number }) => {
+    const page = await (await browser.newContext({ viewport })).newPage();
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.addInitScript(() => {
+      const made: RTCPeerConnection[] = ((window as unknown as { __pcs: RTCPeerConnection[] }).__pcs = []);
+      const Native = RTCPeerConnection;
+      window.RTCPeerConnection = class extends Native {
+        constructor(config?: RTCConfiguration) { super(config); made.push(this); }
+      };
+    });
+    return page;
+  };
+  const teacher = await open({ width: 1280, height: 720 });
+  await teacher.goto("/rail-rush");
+  await teacher.getByRole("button", { name: "遊戲設定", exact: true }).click();
+  await teacher.getByRole("radio", { name: /多人/ }).click();
+  await teacher.getByRole("button", { name: "讓學生加入", exact: true }).click();
+  const qr = teacher.locator('img[alt^="加入全線通車的 QR code，房號 "]');
+  await expect(qr).toBeVisible({ timeout: 20_000 });
+  const code = (await qr.getAttribute("alt"))!.match(/房號 (\w{4})$/)![1];
+
+  const students = await Promise.all(["小明", "小華", "小美"].map(async (name) => {
+    const page = await open({ width: 1024, height: 768 });
+    await page.goto(`/rail-rush/join#${code}`);
+    await page.getByRole("textbox", { name: "你的名字" }).fill(name);
+    await page.getByRole("button", { name: "加入" }).click();
+    await expect(page.getByText(`${name}，已經加入了`)).toBeVisible({ timeout: 30_000 });
+    return page;
+  }));
+  const [a, b, c] = students;
+  await expect(teacher.getByText("已加入 3 人", { exact: true })).toBeVisible();
+  await shot(teacher, "lobby");
+  await shot(a, "joined");
+  await teacher.getByRole("button", { name: "開始遊戲", exact: true }).click();
+  for (const page of students) await expect(page.getByText(/火車 \d+ 秒後出發/)).toBeVisible({ timeout: 15_000 });
+
+  // 平板之間不互連：每台只有跟老師的那一條
+  const links = (page: Page) => page.evaluate(() => (window as unknown as { __pcs: RTCPeerConnection[] }).__pcs.filter((pc) => pc.connectionState === "connected").length);
+  expect(await links(teacher)).toBe(3);
+  for (const page of students) expect(await links(page)).toBe(1);
+
+  // 兩個人同時點同一格，只有一個拿到題目
+  await a.waitForTimeout(3000);
+  const tree = (await reachable(a, "tree"))!;
+  await Promise.all([cell(a, tree).click(), cell(b, tree).click()]);
+  await expect.poll(async () => (await card(a).count()) + (await card(b).count())).toBe(1);
+  await a.waitForTimeout(600);
+  expect((await card(a).count()) + (await card(b).count())).toBe(1);
+  const [winner, loser] = (await card(a).count()) ? [a, b] : [b, a];
+  await expect(cell(loser, tree)).toBeDisabled();
+  await expect(cell(c, tree)).toBeDisabled();
+
+  const rock = (await reachable(c, "rock"))!;
+  await cell(c, rock).click();
+  await expect(card(c)).toBeVisible();
+  await a.waitForTimeout(500);
+  await Promise.all([shot(teacher, "board"), shot(winner, "asked"), shot(loser, "watching")]);
+  await expect(teacher.getByRole("region", { name: /題目/ })).toHaveCount(0);
+  await expect(teacher.locator("[data-cell]")).toHaveCount(0);
+
+  // 答錯放開、答對清掉並拿到材料
+  await answer(winner, false);
+  await expect(cell(loser, tree)).toBeEnabled();
+  await answer(c, true);
+  await expect(cell(a, rock)).toHaveCount(0);
+  for (const page of [teacher, ...students]) await expect(page.getByText("石頭 × 4", { exact: true })).toBeVisible();
+  await shot(teacher, "materials");
+
+  // 誰都能鋪，一段花兩種材料
+  await b.getByRole("button", { name: "回到軌道盡頭" }).click();
+  await b.waitForTimeout(500);
+  await cell(b, (await reachable(b, "open"))!).click();
+  for (const page of [teacher, ...students]) {
+    await expect(page.getByText("石頭 × 3", { exact: true })).toBeVisible();
+    await expect(page.getByText("木材 × 2", { exact: true })).toBeVisible();
+  }
+
+  // 別人鋪的也能拆，材料不退
+  await shot(teacher, "laid");
+  await shot(b, "laid-tablet");
+  await c.getByRole("button", { name: "回到軌道盡頭" }).click();
+  await c.waitForTimeout(500);
+  await c.locator('[data-cell="pull"]').click();
+  for (const page of students) await expect(page.locator('[data-cell="pull"]')).toHaveCount(0);
+  for (const page of [teacher, ...students]) await expect(page.getByText("木材 × 2", { exact: true })).toBeVisible();
+
+  // 拖地圖不會點到東西
+  await a.mouse.move(500, 400);
+  await a.mouse.down();
+  await a.mouse.move(300, 300, { steps: 6 });
+  await a.mouse.up();
+  await a.waitForTimeout(400);
+  await expect(card(a)).toHaveCount(0);
+  await shot(a, "dragged");
+
+  // 大螢幕外圍的樹石也能做：拖到最右下，點最外圈的一格，題目不蓋住它
+  for (let i = 0; i < 4; i++) {
+    await a.mouse.move(900, 650);
+    await a.mouse.down();
+    await a.mouse.move(100, 200, { steps: 6 });
+    await a.mouse.up();
+  }
+  await a.waitForTimeout(400);
+  // 第 19 列起一定在大螢幕外；挑沒被按鈕或標籤蓋住的
+  const far = await a.locator('[data-cell="tree"]:not(:disabled), [data-cell="rock"]:not(:disabled)').evaluateAll((cells) =>
+    cells
+      .filter((el) => Number(el.getAttribute("aria-label")!.match(/第 (\d+) 列/)![1]) >= 19)
+      .find((el) => {
+        const box = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+      })
+      ?.getAttribute("aria-label"),
+  );
+  expect(far).toBeTruthy();
+  await cell(a, far!).click({ timeout: 5000 });
+  await expect(card(a)).toBeVisible();
+  await a.waitForTimeout(600);
+  await shot(a, "outer");
+  const [spot, asked] = [(await cell(a, far!).boundingBox())!, (await card(a).boundingBox())!];
+  expect(spot.y + spot.height / 2).toBeLessThan(asked.y);
+  await answer(a, true);
+  await expect(cell(b, far!)).toHaveCount(0);
+
+  // 做到一半斷線：那一格放開，重新加入還是原本的顏色
+  const again = (await reachable(a, "tree"))!;
+  await cell(a, again).click();
+  await expect(card(a)).toBeVisible();
+  await expect(cell(b, again)).toBeDisabled();
+  a.on("dialog", (dialog) => dialog.accept());
+  await a.reload();
+  await expect(cell(b, again)).toBeEnabled({ timeout: 20_000 });
+  await expect(a.getByText("我的顏色")).toBeVisible({ timeout: 25_000 });
+  await expect(teacher.getByText("沒有學生連線，火車先停著等")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

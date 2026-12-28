@@ -8,7 +8,8 @@ test("撕票有合成音訊，關閉音效後不再觸發且設定重整保留",
     const start = AudioBufferSourceNode.prototype.start;
     Object.assign(window, { qaSoundStarts: 0 });
     AudioBufferSourceNode.prototype.start = function (...args) {
-      (window as unknown as { qaSoundStarts: number }).qaSoundStarts += 1;
+      // 背景音樂是循環的，不算
+      if (!this.loop) (window as unknown as { qaSoundStarts: number }).qaSoundStarts += 1;
       return start.apply(this, args);
     };
   });
@@ -32,11 +33,14 @@ test("撕票有合成音訊，關閉音效後不再觸發且設定重整保留",
   const count = () => page.evaluate(() => (window as unknown as { qaSoundStarts: number }).qaSoundStarts);
   await dragPartway();
   await expect.poll(count).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "聲音設定", exact: true }).click();
   await page.getByRole("button", { name: "關閉音效" }).click();
+  await page.keyboard.press("Escape");
   const mutedBaseline = await count();
   await dragPartway();
   expect(await count()).toBe(mutedBaseline);
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "開始", exact: true }).click();
+  await page.getByRole("button", { name: "聲音設定", exact: true }).click();
   await expect(page.getByRole("button", { name: "開啟音效" })).toBeVisible();
 });

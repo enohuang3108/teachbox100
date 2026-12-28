@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { PlayerAvatar } from "@/components/monopoly/Avatar";
-import { BgmController } from "@/components/monopoly/BgmController";
 import { Board, HouseMarker, HotelMarker } from "@/components/monopoly/Board";
 import { BoardCamera } from "@/components/monopoly/BoardCamera";
 import { CardDialog } from "@/components/monopoly/CardDialog";
@@ -355,8 +354,6 @@ export default function MonopolyGame({ preview, onSettings, Island, DiceScene }:
         !playing && "max-md:hidden",
       )}
     >
-      {playing && <BgmController phase={game.phase} />}
-
       {/* 棋盤放在首頁那座 3D 島上，畫不出 3D 就用平面棋盤。
           gameover 可能在擲骰當下就成立，等棋子走完、過場播完才換成結算頁 */}
       {game.phase === "gameover" && !busy ? (

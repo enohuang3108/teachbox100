@@ -1,30 +1,30 @@
 "use client";
 
 import { useRef, type ComponentType } from "react";
-import { Axe } from "lucide-react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { QuestResult } from "@/components/organisms/QuestResult";
-import { COLS, MARGIN_X, MARGIN_Y, ROWS, STEP_MS, key, obstacleAt, placeableCells, type Cell } from "@/lib/rail-rush/game";
+import type { Cell } from "@/lib/rail-rush/game";
 import { useInsets } from "@/lib/hooks/useInsets";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
-import { VIEW_ASPECT, cellRect, gridStyle } from "./view";
+import { MapGrid } from "./MapGrid";
+import { CHIP, Materials, StageStatus } from "./StageStatus";
+import { VIEW_ASPECT } from "./view";
 import type { SceneProps } from "./RailScene";
 import type { RailGame } from "./useRailGame";
 
-const WIDE = COLS + 2 * MARGIN_X;
-const CELLS: Cell[] = Array.from({ length: WIDE * (ROWS + 2 * MARGIN_Y) }, (_, i) => ({
-  x: (i % WIDE) - MARGIN_X,
-  y: Math.floor(i / WIDE) - MARGIN_Y,
-}));
 const BAR = "pointer-events-none absolute inset-x-0 z-10 bg-ink transition-transform duration-slow ease-in-out motion-reduce:hidden";
-const CHIP = "rounded-full border-2 border-ink bg-card px-4 py-1 font-display text-body-lg font-extrabold text-ink";
 
 export function RailStage({
   Scene,
   rail,
   started,
+  work,
+  paused,
+  watch = false,
+  alone = false,
   onTap,
+  onPull,
   sound,
   onSettings,
   quiz,
@@ -34,7 +34,14 @@ export function RailStage({
   rail: RailGame;
   /** 還在設定頁時只有場景與運鏡 */
   started: boolean;
+  work: SceneProps["work"];
+  paused: boolean;
+  /** 多人連線：大螢幕只看，有材料數量，沒有格子與題目 */
+  watch?: boolean;
+  /** 多人連線：一個學生都沒連著 */
+  alone?: boolean;
   onTap: (cell: Cell) => void;
+  onPull: (cell: Cell) => void;
   sound: boolean;
   onSettings: () => void;
   /** 點了樹或石頭跳出來的題目 */
@@ -45,9 +52,6 @@ export function RailStage({
   const filming = scene !== "play";
   const map = useRef<HTMLDivElement>(null);
   const [frame, insets] = useInsets();
-  const placeable = new Set(placeableCells(game).map(key));
-  const noWood = game.level === "hard" && game.wood === 0;
-  const left = game.goal.x - game.path[game.path.length - 1].x + Math.abs(game.goal.y - game.path[game.path.length - 1].y);
 
   return (
     // 場景鋪滿整個螢幕，遊玩鈕浮在場景上；手機的設定頁先藏起場景
@@ -58,7 +62,7 @@ export function RailStage({
         !started && "max-md:hidden",
       )}
     >
-      <Scene game={game} stepMs={STEP_MS} scene={scene} play={map} insets={insets} />
+      <Scene game={game} stepMs={rail.pace} scene={scene} work={work} paused={paused} play={map} insets={insets} />
       {/* 設定頁的鏡頭照這一塊取景：扣掉頂列、設定卡與標題 */}
       <div
         ref={frame}
@@ -73,58 +77,19 @@ export function RailStage({
           filming && "invisible opacity-0",
         )}
       >
-        {game.level === "hard" && (
-          <p className={cn(CHIP, noWood && "bg-warning-soft text-warning-ink")}>木材 × {game.wood}</p>
-        )}
-        <p className={CHIP}>{game.connected ? "軌道接好了！" : `距離車站 ${left - 1} 格`}</p>
-        {countdown === 0 && hold > 0 && game.status === "playing" && <p className={CHIP}>火車 {hold} 秒後出發</p>}
-        {noWood && game.status === "playing" && !game.connected && (
-          <p className={cn(CHIP, "inline-flex items-center gap-1")}>
-            <Axe aria-hidden className="size-5" />
-            先砍樹
-          </p>
-        )}
+        {watch ? <Materials game={game} /> : <StageStatus game={game} countdown={countdown} hold={hold} />}
+        {watch && alone && <p className={CHIP}>沒有學生連線，火車先停著等</p>}
       </div>
 
       {/* 上方讓給狀態標籤；地圖在剩下的空間裡維持比例置中 */}
-      <div className="@container-size absolute inset-x-0 top-[calc(env(safe-area-inset-top)+8.5rem)] bottom-0 grid place-items-center md:inset-x-16 md:top-[calc(env(safe-area-inset-top)+4rem)]" inert={!!quiz}>
+      <div className="@container-size absolute inset-x-0 top-[calc(env(safe-area-inset-top)+8.5rem)] bottom-0 grid place-items-center md:inset-x-16 md:top-[calc(env(safe-area-inset-top)+4rem)]">
         <div
           ref={map}
           className="@container relative"
           style={{ aspectRatio: VIEW_ASPECT, width: `min(100cqw, 100cqh * ${VIEW_ASPECT})` }}
         >
           {/* 鏡頭還在搖的時候格子對不上，倒數完才出現 */}
-          <div role="group" aria-label="地圖" className={cn("absolute", (filming || countdown > 0) && "invisible")} style={gridStyle}>
-            {CELLS.map((cell) => {
-              const obstacle = obstacleAt(game, cell);
-              const open = placeable.has(key(cell));
-              if (!obstacle && !open) return null;
-              const what = obstacle ? (obstacle.kind === "tree" ? "樹" : "石頭") : "放鐵軌";
-              return (
-                <button
-                  key={key(cell)}
-                  type="button"
-                  aria-label={`第 ${cell.y + MARGIN_Y + 1} 列第 ${cell.x + MARGIN_X + 1} 欄 ${what}`}
-                  data-cell={obstacle?.kind ?? "open"}
-                  className={cn(
-                    "absolute touch-manipulation rounded-lg outline-none focus-visible:ring-4 focus-visible:ring-ring",
-                    open
-                      ? cn(
-                          "z-10 grid place-items-center border-[clamp(2px,0.3cqw,5px)] font-display text-[clamp(1rem,2.6cqw,2.5rem)] leading-none font-extrabold",
-                          noWood ? "border-stone text-stone" : "border-card text-card",
-                        )
-                      : "hover:bg-card/25 active:bg-card/40",
-                  )}
-                  style={cellRect(cell)}
-                  onClick={() => onTap(cell)}
-                >
-                  {open && <span aria-hidden>＋</span>}
-                  {/* 樹冠畫得比格子高，點樹冠也要算它；只蓋到上一格的下緣，不碰到它的中心 */}
-                  {obstacle?.kind === "tree" && <span aria-hidden className="absolute inset-x-[10%] bottom-full h-[40%]" />}
-                </button>
-              );
-            })}
-          </div>
+          {!watch && <MapGrid game={game} visible={!filming && countdown === 0} onTap={onTap} onPull={onPull} />}
         </div>
       </div>
 
@@ -162,7 +127,7 @@ export function RailStage({
               result={game.status === "won" ? "win" : "lose"}
               nameOf={() => ""}
               sound={sound}
-              onRestart={() => rail.restart()}
+              onRestart={rail.again}
               onSettings={onSettings}
             />
           </div>

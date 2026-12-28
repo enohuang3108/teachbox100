@@ -11,6 +11,7 @@ import { faceLabel, ROLL_MS, rollDice } from "@/lib/dice/game";
 import { useDiceStore } from "@/lib/dice/store";
 import { defaultRng } from "@/lib/monopoly/rng";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
+import { useSfxVolume } from "@/lib/audio";
 import { Howl } from "howler";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 
@@ -18,8 +19,9 @@ const pageInfo: PageWithKey = { ...pages.dice, key: "dice" };
 const PIPS = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 
 let diceSound: Howl | undefined;
-function playDiceSound() {
-  diceSound ??= new Howl({ src: ["/sounds/dice.mp3?v=2"], volume: 0.6 });
+function playDiceSound(sfxVolume: number) {
+  diceSound ??= new Howl({ src: ["/sounds/dice.mp3?v=2"] });
+  diceSound.volume(0.85 * sfxVolume);
   // 延後到骰子落地翻滾的那一刻，按下當下就響會比畫面早
   window.setTimeout(() => diceSound?.play(), 460);
 }
@@ -32,6 +34,7 @@ export function DicePage({ Scene, before, linkOf }: DrawVersion) {
 
   const [roll, setRoll] = useState<{ id: number; values: number[] } | null>(null);
   const [rolling, setRolling] = useState(false);
+  const sfxVolume = useSfxVolume();
   const [history, setHistory] = useState<string[]>([]);
   const timer = useRef(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -61,7 +64,7 @@ export function DicePage({ Scene, before, linkOf }: DrawVersion) {
     const values = rollDice(round.count, defaultRng);
     setRoll({ id: Date.now(), values });
     setRolling(true);
-    if (sound) playDiceSound();
+    if (sound) playDiceSound(sfxVolume);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     timer.current = window.setTimeout(
       () => {

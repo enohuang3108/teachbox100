@@ -7,7 +7,7 @@ import { PageTemplate } from "@/components/templates/PageTemplate";
 import { SetupPanel } from "@/components/territory/SetupPanel";
 import { TerritoryStage, type SceneProps } from "@/components/territory/TerritoryStage";
 import { useTerritoryGame } from "@/components/territory/useTerritoryGame";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
@@ -52,8 +52,7 @@ export function TerritoryPage({ Scene, canvas }: { Scene: ComponentType<ScenePro
   // 比內容：改了又改回來就不用重開。隊名、注音、朗讀、音效不在裡面，隨時改都能接著玩
   const changed = useMemo(() => JSON.stringify(draft) !== JSON.stringify(round), [draft, round]);
 
-  const { playCorrectSound, playWrongSound, playCountdownTick, playGoSound } =
-    useSound();
+  const { playCorrectSound, playWrongSound, playFile } = useSound();
   const pause = usePause();
   const game = useTerritoryGame(
     round.bank,
@@ -75,9 +74,14 @@ export function TerritoryPage({ Scene, canvas }: { Scene: ComponentType<ScenePro
     const prev = lastCount.current;
     lastCount.current = game.countdown;
     if (!sound || prev === game.countdown) return;
-    if (game.countdown !== null) playCountdownTick();
-    else if (prev === 1 && game.question) playGoSound();
-  }, [game.countdown, game.question, sound, playCountdownTick, playGoSound]);
+    if (game.countdown !== null) playFile("countdown");
+    else if (prev === 1 && game.question) playFile("countdown-go");
+  }, [game.countdown, game.question, sound, playFile]);
+
+  // 開局就先抓好，第一聲才不會比畫面晚
+  useEffect(() => {
+    if (sound && started) loadSounds("press", "countdown", "countdown-go", "meteor-fall", "meteor-boom", "territory-victory", "territory-tie");
+  }, [sound, started]);
 
   const begin = () => {
     setRound(draft);

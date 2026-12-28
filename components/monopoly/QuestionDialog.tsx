@@ -3,7 +3,7 @@
 import { Button } from "@/components/atoms/shadcn/button";
 import { TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuestionCard";
 import { useSound } from "@/lib/hooks/useSound";
-import { useAudioStore } from "@/lib/monopoly/audio";
+import { useSfxVolume } from "@/lib/audio";
 import type { PendingAction, Player, Question } from "@/lib/monopoly/types";
 import { useOptionReading, useQuestionReading } from "@/lib/questions/speech";
 import { cn } from "@/lib/utils";
@@ -37,8 +37,8 @@ export function QuestionDialog({
     if (!paused) card.current?.focus({ preventScroll: true });
   }, [paused]);
 
-  // 跳出題目先唸，唸完才開放作答；音效拉到 0 就當靜音
-  const muted = useAudioStore((s) => s.sfxVolume === 0);
+  // 跳出題目先唸，唸完才開放作答；音效關掉就不唸
+  const muted = useSfxVolume() === 0;
   const live = paused || feedback ? null : question;
   const reading = useQuestionReading(live, question.text, !muted);
   const speak = useOptionReading(live, !muted);

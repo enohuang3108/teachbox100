@@ -1,6 +1,7 @@
 // 鋪軌大作戰的造型：樹、石頭、鐵軌、車站、火車各由哪些零件組成、擺在哪。只有數字，不依賴 three.js：
 // engine.ts（three.js）與 components/rail-rush-lite（自己的引擎）都照這份做，亂數順序才會一樣、兩版長得一樣。
 import { COLS, ROWS, type Cell } from "@/lib/rail-rush/game";
+import type { Theme } from "./themes";
 import { Vec, v3 } from "./vec";
 
 type Triple = [number, number, number];
@@ -12,7 +13,9 @@ export type Shape =
   /** 多邊形往上長、上下各一圈倒角（SLAB_BEVEL）；points 是 three.js Shape 的平面座標（y 是 -z） */
   | { k: "slab"; points: [number, number][]; height: number }
   /** 十二面體，每個角照 bump 微微凸出或凹入，再縮放 */
-  | { k: "bumpy"; salt: number; size: Triple };
+  | { k: "bumpy"; salt: number; size: Triple }
+  /** 直接給三角形的頂點，每片面自己一個方向 */
+  | { k: "tris"; v: number[] };
 export interface Part { shape: Shape; color: string; p: Triple; r: Triple; s: Triple }
 
 export const SLAB_BEVEL = { thickness: 0.07, size: 0.05 };
@@ -33,10 +36,16 @@ const part = (parts: Part[], shape: Shape, color: string, x: number, y: number, 
   parts.push(o);
   return o;
 };
-const box = (parts: Part[], w: number, h: number, d: number, color: string, x: number, y: number, z: number) =>
+export const box = (parts: Part[], w: number, h: number, d: number, color: string, x: number, y: number, z: number) =>
   part(parts, { k: "box", size: [w, h, d] }, color, x, y, z);
-const cylinder = (parts: Part[], top: number, bottom: number, h: number, color: string, x: number, y: number, z: number, seg = 12) =>
+export const cylinder = (parts: Part[], top: number, bottom: number, h: number, color: string, x: number, y: number, z: number, seg = 12) =>
   part(parts, { k: "cylinder", top, bottom, h, seg }, color, x, y, z);
+export const tris = (parts: Part[], v: number[], color: string) => part(parts, { k: "tris", v }, color, 0, 0, 0);
+/** 自己一串亂數，不動到樹石那一串 */
+export const dice = (start: number) => {
+  let s = start * 16807 % 2147483647;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+};
 const turned = (o: Part) => {
   o.r[1] = rnd() * 6;
   return o;
@@ -48,7 +57,7 @@ const pine = (g: Part[], k: number, x = 0, z = 0) => {
   turned(cylinder(g, 0, 0.46 * k, 0.65 * k, "#3f9a6c", x, 0.65 * k, z, 6));
   turned(cylinder(g, 0, 0.33 * k, 0.55 * k, "#4fb07c", x, 1.02 * k, z, 6));
 };
-const ico = (g: Part[], r: number, color: string, x: number, y: number, z: number) => part(g, { k: "ico", r }, color, x, y, z);
+export const ico = (g: Part[], r: number, color: string, x: number, y: number, z: number) => part(g, { k: "ico", r }, color, x, y, z);
 const tree = (g: Part[], cell: Cell) => {
   const position = at(cell).add(v3(rnd() * 0.2 - 0.1, 0, rnd() * 0.2 - 0.1));
   const t = rnd(), k = 0.7 + rnd() * 0.35;
@@ -94,13 +103,31 @@ const rock = (g: Part[], besideLayered: boolean) => {
   return false;
 };
 /** 一格樹或石頭。pull 是石頭往隔壁石頭靠過去的位移，靠近了就自然嵌在一起 */
-export function plantModel(o: { id: number; kind: "tree" | "rock"; cell: Cell }, pull: Vec, besideLayered: boolean) {
+export function plantModel(o: { id: number; kind: "tree" | "rock"; cell: Cell }, pull: Vec, besideLayered: boolean, theme: Theme) {
   seed = 1000 + o.id * 97 + o.cell.x * 31 + o.cell.y;
   rnd(); // 種子小的時候第一個亂數永遠偏小，丟掉
   const parts: Part[] = [];
-  if (o.kind === "tree") return { position: tree(parts, o.cell), parts, layered: false };
-  const layered = rock(parts, besideLayered);
-  return { position: at(o.cell).add(pull), parts, layered };
+  const position = o.kind === "tree" ? tree(parts, o.cell) : at(o.cell).add(pull);
+  const layered = o.kind === "rock" && rock(parts, besideLayered);
+  for (const p of parts) p.color = theme.dye[p.color] ?? p.color;
+  return { position, parts, layered };
+}
+
+// ---------- 工具：柄的尾端在原點、往上長，刃朝 -x（往那邊敲） ----------
+const TOOL_LENGTH = 1.05;
+export function toolModel(kind: "tree" | "rock", color: string) {
+  const g: Part[] = [], top = TOOL_LENGTH - 0.12;
+  cylinder(g, 0.045, 0.06, TOOL_LENGTH, "#a8744c", 0, TOOL_LENGTH / 2, 0, 8);
+  if (kind === "tree") {
+    box(g, 0.24, 0.2, 0.13, color, -0.04, top, 0);
+    box(g, 0.2, 0.3, 0.09, color, -0.2, top, 0);
+    box(g, 0.08, 0.44, 0.05, "#ffffff", -0.33, top, 0); // 磨亮的刃
+  } else {
+    box(g, 0.2, 0.17, 0.15, color, 0, top, 0);
+    // 兩邊各一根尖角，微微往下彎
+    for (const side of [-1, 1]) cylinder(g, 0, 0.085, 0.52, color, side * 0.33, top - 0.05, 0, 6).r[2] = -side * (Math.PI / 2 + 0.2);
+  }
+  return g;
 }
 
 // ---------- 鐵軌：每格畫「從哪一邊進、往哪一邊出」 ----------

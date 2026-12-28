@@ -10,6 +10,7 @@ import { useGacha } from "@/components/gacha/useGacha";
 import { PageTemplate } from "@/components/templates/PageTemplate";
 import { parseEntries } from "@/lib/gacha/game";
 import { useGachaStore } from "@/lib/gacha/store";
+import { loadSounds } from "@/lib/hooks/useSound";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { cn } from "@/lib/utils";
 import { useEffect, useMemo, useState } from "react";
@@ -31,7 +32,10 @@ export function GachaPage({ Scene, before, linkOf }: DrawVersion) {
   useEffect(() => setHydrated(true), []);
 
   const { text, putBack, sound, setSound } = useGachaStore();
-  const { open, show, started, round, changed, resume, panel } = useSetupRound({ text, putBack }, useGachaStore.setState, () => gacha.restoreAll());
+  const { open, show, started, round, changed, resume, panel } = useSetupRound({ text, putBack }, useGachaStore.setState, () => {
+    if (sound) loadSounds("gacha-drop", "gacha-open");
+    gacha.restoreAll();
+  });
   useSharedSetup("gacha", (setup) => {
     useGachaStore.setState(setup);
     show();
