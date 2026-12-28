@@ -115,7 +115,11 @@ test("困難模式：答對才拆樹拿木材、答錯沒有處罰、鋪軌花�
   // 每一拍一個 timer，一拍一拍推讓 React 排下一拍
   const result = page.locator("[data-quest-result]");
   const map = page.getByRole("group", { name: "地圖" });
-  for (let i = 0; i < 60 && (await map.isVisible()); i++) await page.clock.fastForward(8000);
+  // 不能數固定次數：電腦忙時 React 還沒排好下一拍，那次快轉就白推了
+  await expect(async () => {
+    if (await map.isVisible()) await page.clock.fastForward(8000);
+    await expect(map).toBeHidden({ timeout: 50 });
+  }).toPass({ intervals: [0], timeout: 30_000 });
   // 先播出事的運鏡，播完才顯示結果
   await expect(map).toBeHidden();
   await page.clock.fastForward(3000);

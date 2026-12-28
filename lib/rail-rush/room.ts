@@ -1,11 +1,12 @@
 import { create } from "zustand";
 import * as Sentry from "@sentry/nextjs";
 import {
-  RELAYS, addPlayer, hushCloseNoise, loadSignaling, makeCode, myUid, quiet, synchronizeNewPeer, watchRelays,
+  RELAYS, hushCloseNoise, loadSignaling, myUid, quiet, synchronizeNewPeer, watchRelays,
   type JoinPayload, type Member, type RelayStatus,
 } from "@/lib/live-room";
 import type { Cell } from "./game";
-import type { Snapshot } from "./team";
+import { isTeacher, makeIdentity, makeNonce, type Proof } from "./identity";
+import { takeSeat, type Snapshot } from "./team";
 
 /**
  * 全線通車的連線：老師的電腦當主機，學生的平板加入。
@@ -89,6 +90,9 @@ type Entered = Awaited<ReturnType<typeof enter>>;
 const actionsOf = (r: Entered) => ({
   state: r.makeAction<Snapshot>("state"),
   note: r.makeAction<Note>("note"),
+  // 平板先出題、老師簽名，認得了才報到（見 identity.ts）
+  who: r.makeAction<string>("who"),
+  proof: r.makeAction<Proof>("proof"),
   join: r.makeAction<JoinPayload>("join"),
   tap: r.makeAction<Cell>("tap"),
   // 拆鐵軌跟「點這一格」分開：兩個人同時點同一格「＋」，慢的那個才不會變成拆掉
@@ -101,28 +105,32 @@ let latest: Snapshot | null = null;
 export async function openRoom() {
   if (link && get().code) return;
   const mine = ++visit;
-  const code = makeCode();
+  const identity = await makeIdentity();
+  if (mine !== visit) return;
+  const { code } = identity;
   const r = await enter(code, true);
   if (mine !== visit) return void r.leave();
-  const act = actionsOf(r);
+  const act = actionsOf(r), self = r.getSelf();
   const online = () => new Set(Object.keys(r.getPeers()));
   const count = () => { const on = online(); set({ online: get().players.filter((p) => on.has(p.id)).length }); };
   const by = (peerId: string) => get().players.find((p) => p.id === peerId);
   // 舊連線還沒斷乾淨時先記著，斷了再補收
   const waiting = new Map<string, JoinPayload>();
   const admit = (peerId: string, payload: JoinPayload) => {
-    set({ players: addPlayer(get().players, peerId, payload, online()) });
+    set({ players: takeSeat(get().players, peerId, payload, online()) });
     const player = get().players.findIndex((p) => p.id === peerId);
     if (player < 0) return void waiting.set(peerId, payload);
     waiting.delete(peerId);
     count();
     quiet(act.note.send({ type: "you", player }, { target: peerId }));
+    if (latest) quiet(act.state.send(latest, { target: peerId }));
   };
+  act.who.onMessage((nonce, { peerId }) =>
+    quiet(self.then((me) => identity.prove(String(nonce), me.peerId, peerId)).then((proof) => act.proof.send(proof, { target: peerId }))));
   act.join.onMessage((payload, { peerId }) => admit(peerId, payload));
   act.tap.onMessage((cell, { peerId }) => { const p = by(peerId); if (p) host?.onTap(p, { x: Number(cell.x), y: Number(cell.y) }); });
   act.pull.onMessage((cell, { peerId }) => { if (by(peerId)) host?.onPull({ x: Number(cell.x), y: Number(cell.y) }); });
   act.answer.onMessage(({ id, choice }, { peerId }) => { const p = by(peerId); if (p) host?.onAnswer(p, Number(id), String(choice)); });
-  r.onPeerJoin(({ peerId }) => synchronizeNewPeer(() => latest && quiet(act.state.send(latest, { target: peerId }))));
   r.onPeerLeave(({ peerId }) => {
     const gone = by(peerId);
     waiting.delete(peerId);
@@ -174,24 +182,43 @@ export async function joinRoom(code: string, name: string) {
   const r = await enter(code, false);
   if (mine !== visit) return void r.leave();
   const act = actionsOf(r);
-  // 第一個送局面來的就是老師；斷線才重新認
+  const self = r.getSelf();
+  /** 證明過自己是老師的那條連線；斷線就重新認 */
   let teacher: string | null = null;
+  /** 老師這次連線回過「你是第幾個」了沒 */
+  let seated = false;
+  const nonces = new Map<string, string>();
   // 報到只給老師：身分 id 不能讓別的裝置看到，不然會被冒用
   const join = () => { if (teacher) quiet(act.join.send({ uid: myUid(), name: myName }, { target: teacher })); };
+  r.onPeerJoin(({ peerId }) => {
+    const nonce = makeNonce();
+    nonces.set(peerId, nonce);
+    synchronizeNewPeer(() => quiet(act.who.send(nonce, { target: peerId })));
+  });
+  act.proof.onMessage(async (proof, { peerId }) => {
+    const nonce = nonces.get(peerId);
+    if (!nonce || !(await isTeacher(code, proof, nonce, peerId, (await self).peerId))) return;
+    if (nonces.get(peerId) !== nonce) return; // 驗到一半斷線了
+    teacher = peerId;
+    join();
+  });
   act.state.onMessage((snapshot, { peerId }) => {
-    teacher ??= peerId;
     if (peerId !== teacher) return;
     set({ snapshot, connected: true });
-    if (get().player < 0) join(); // 老師收到報到才會回第幾個；還沒回就再送
+    if (!seated) join(); // 老師收到報到才會回第幾個；還沒回就再送
   });
   act.note.onMessage((note, { peerId }) => {
     if (peerId !== teacher) return;
-    if (note.type === "you") set({ player: note.player });
-    else onNote?.(note);
+    if (note.type === "you") {
+      seated = true;
+      set({ player: note.player });
+    } else onNote?.(note);
   });
   r.onPeerLeave(({ peerId }) => {
+    nonces.delete(peerId);
     if (peerId !== teacher) return;
     teacher = null;
+    seated = false;
     set({ connected: false });
   });
   link = {

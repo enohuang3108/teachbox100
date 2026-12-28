@@ -1,5 +1,6 @@
 /** 多人連線的規則與傳給平板的局面。老師的電腦是唯一跑遊戲的一台，平板只送「點哪一格」「選哪個答案」 */
 import { createGame, type Cell, type Game, type MapSeed } from "./game";
+import { MAX_PLAYERS, addPlayer, type JoinPayload, type Member } from "@/lib/live-room";
 import type { Question } from "@/lib/questions/types";
 
 /** 工具頭的顏色：學生照加入順序拿，超過 12 人從頭輪 */
@@ -7,6 +8,19 @@ export const TEAM_COLORS = [
   "#e2583a", "#4a86c9", "#f8b003", "#8a4fc0", "#ffffff", "#e8629a", "#22203a", "#1fa3a3", "#ff8a1f", "#8fd14f", "#7a4a2b", "#9fd6f2",
 ];
 export const colorOf = (index: number) => TEAM_COLORS[index % TEAM_COLORS.length];
+
+/**
+ * 報到。名單滿了就把離線的人的位子讓給新的人：這裡的位子只決定工具顏色，沒有分數要留（計分板才要）。
+ * 原地換人，其他人的順序不動，顏色才不會跟著變。沒位子就回傳原本那份。
+ */
+export function takeSeat(players: Member[], peerId: string, payload: JoinPayload, online: Set<string>): Member[] {
+  const next = addPlayer(players, peerId, payload, online);
+  if (next !== players || players.length < MAX_PLAYERS) return next;
+  if (players.some((p) => p.id === peerId || p.uid === String(payload.uid))) return players;
+  const away = players.findIndex((p) => !online.has(p.id));
+  const [seated] = addPlayer([], peerId, payload);
+  return away < 0 || !seated ? players : players.map((p, i) => (i === away ? seated : p));
+}
 
 /** 佔住一格之後幾秒沒答就放開 */
 export const JOB_SECONDS = 30;
