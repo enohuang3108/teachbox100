@@ -10,7 +10,7 @@ import { toast } from "sonner";
 
 const LINK = "text-ink focus-visible:ring-ring cursor-pointer rounded font-bold underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2";
 
-function SignInButton({ label, className }: { label: string; className?: string }) {
+export function SignInButton({ label, className }: { label: string; className?: string }) {
   const [going, setGoing] = useState(false);
   return (
     <button

@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useQuestionLibrary } from "@/lib/questions/library";
+import { useRosterLibrary } from "@/lib/rosters/library";
 import { LIMITS, MAX_ITEM_BYTES, type Change, type SyncRequest } from "./items";
-import { batches, merge, pending, sendable } from "./sync";
+import { batches, local, merge, pending, sendable } from "./sync";
 
 const item = (id: string, updatedAt: number, name = "甲") => ({ id, title: id, names: [name], updatedAt });
 const change = (id: string, updatedAt: number, name = "甲"): Change => ({ kind: "roster", id, updatedAt, data: item(id, updatedAt, name) });
@@ -154,4 +156,10 @@ describe("雲端送來的併進這台", () => {
     expect(merge([item("a", 5, "剛改")], "roster", [change("a", 3, "雲端")])).toEqual([item("a", 5, "剛改")]);
     expect(merge([item("a", 5, "剛改")], "roster", [{ kind: "roster", id: "a", updatedAt: 3, data: null }])).toEqual([item("a", 5, "剛改")]);
   });
+});
+
+it("名單比題庫先送：分包時伺服器才認得出題庫裡的學生姓名", () => {
+  useQuestionLibrary.setState({ banks: [{ id: "b", title: "b", questions: [], off: [], updatedAt: 1 }] });
+  useRosterLibrary.setState({ rosters: [item("r", 1)] });
+  expect(local().map((c) => c.kind)).toEqual(["roster", "bank"]);
 });

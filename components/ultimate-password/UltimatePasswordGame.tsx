@@ -72,8 +72,11 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
   // 設定卡改的是 store；roundSetup 是這一局開始時的設定，不一樣就要重新開始。音效不放進來
   const draft = { bankId, cap, ordered, low, high, minutes };
   const [roundSetup, setRoundSetup] = useState(draft);
-  const changed = JSON.stringify(draft) !== JSON.stringify(roundSetup);
   const saved = useSelectedBank(bankId);
+  const bank = useMemo(() => (saved ? activeQuestions(saved) : ULTIMATE_PASSWORD_QUESTIONS), [saved]);
+  const roundBank = useUltimatePasswordProgress((state) => state.bank) ?? bank;
+  const sameBank = useMemo(() => bank === roundBank || JSON.stringify(bank) === JSON.stringify(roundBank), [bank, roundBank]);
+  const changed = !sameBank || JSON.stringify(draft) !== JSON.stringify(roundSetup);
   useSharedSetup("ultimate-password", (setup, bankId) => {
     useUltimatePasswordStore.setState({
       bankId,
@@ -140,22 +143,21 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
   const range = round?.range ?? bounds;
   const [frame, insets] = useInsets();
   const [lane, laneInset] = useLaneInset();
-  const playable = useMemo(
-    () => playableOf(saved ? activeQuestions(saved) : ULTIMATE_PASSWORD_QUESTIONS, cap),
-    [saved, cap],
-  );
+  const playable = useMemo(() => playableOf(roundBank, cap), [roundBank, cap]);
 
   const clearFeedback = () => {
     finishFeedback.current = null;
     setFeedback(null);
   };
 
-  const resetGame = () => {
+  /** 重新開始沿用這一局的題目；按開始才換成設定卡上那一份 */
+  const resetGame = (bank = roundBank) => {
     clearReview("ultimate-password");
     clearFeedback();
     setPausedAt(null);
     patch({
-      ...drawQuestion(playable, null, Math.random, ordered),
+      ...drawQuestion(playableOf(bank, cap), null, Math.random, ordered),
+      bank,
       round: startRound({ bounds: { low, high }, minutes }),
       answerAccepted: false,
       numberGuess: null,
@@ -256,7 +258,7 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
   }
 
   const begin = () => {
-    resetGame();
+    resetGame(bank);
     setRoundSetup(draft);
     setSetupOpen(false);
     setStarted(true);
@@ -323,7 +325,7 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
             sound,
             onSound: setSound,
             onSettings: () => setSetupOpen(true),
-            onRestart: resetGame,
+            onRestart: () => resetGame(),
             onExit: exit,
             // 整局倒數放在離開鈕右邊；暫停時先收掉，恢復後照順延的截止時間重掛
             status: round?.endsAt && !over && !frozen && pausedAt === null
@@ -364,7 +366,7 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
                 <output className="sr-only">時間到，爆炸了！正確密碼是 {round.secret}</output>
                 <TimeUpExplosion secret={round.secret} sound={sound} />
                 <div className="pointer-events-auto flex flex-wrap justify-center gap-3">
-                  <Button size="lg" className={REPLAY_BTN} onClick={resetGame}>
+                  <Button size="lg" className={REPLAY_BTN} onClick={() => resetGame()}>
                     再玩一局
                   </Button>
                   <AnswerReview unit="ultimate-password" />
@@ -375,7 +377,7 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
                 <output className="sr-only">破解成功！正確密碼是 {answerNumber}</output>
                 <WinCelebration sound={sound}>
                   <div className="pointer-events-auto flex flex-wrap justify-center gap-3">
-                    <Button size="lg" className={REPLAY_BTN} onClick={resetGame}>
+                    <Button size="lg" className={REPLAY_BTN} onClick={() => resetGame()}>
                       再玩一局
                     </Button>
                     <AnswerReview unit="ultimate-password" />

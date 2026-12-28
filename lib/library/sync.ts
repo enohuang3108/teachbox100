@@ -1,7 +1,11 @@
 import { storeLessons, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
 import { useQuestionLibrary, type SavedBank } from "@/lib/questions/library";
 import { useRosterLibrary, type Roster } from "@/lib/rosters/library";
-import { keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type Kind, type SyncResponse } from "./items";
+import { toast } from "sonner";
+import type { Sharing } from "./bank-code";
+import { changeSharing, takeDown } from "./follow";
+import { keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type DevicePlays, type Kind, type SyncResponse } from "./items";
+import { landed, resetPlays, takePlays, useBankPlays } from "./my-plays";
 import { NOBODY, useSync, useSyncState } from "./state";
 
 /** 一次送多少；伺服器一包收 2 MB */
@@ -15,9 +19,10 @@ const GUEST = "library-guest";
  */
 const KEEP = new Set([GUEST, "library-sync", "question-banks", "class-rosters", "my-lessons", "question-speech", "noise-meter", "practiceSound", "home-theme", "offline-assets-version", "buzz-uid"]);
 
-const local = (): Change[] => [
-  ...useQuestionLibrary.getState().banks.map((data) => ({ kind: "bank" as const, id: data.id, updatedAt: data.updatedAt, data })),
+/** 名單排前面：分好幾包送時，伺服器要先有名單，才認得出題庫裡的學生姓名、不會先共享出去 */
+export const local = (): Change[] => [
   ...useRosterLibrary.getState().rosters.map((data) => ({ kind: "roster" as const, id: data.id, updatedAt: data.updatedAt, data })),
+  ...useQuestionLibrary.getState().banks.map((data) => ({ kind: "bank" as const, id: data.id, updatedAt: data.updatedAt, data })),
   ...useLessonLibrary.getState().lessons.map((data) => ({ kind: "lesson" as const, id: data.id, updatedAt: data.updatedAt, data })),
 ];
 
@@ -71,7 +76,10 @@ export function merge<T extends { id: string; updatedAt: number }>(mine: T[], ki
   return [...kept, ...[...news.values()].filter((c) => c.data && !ids.has(c.id)).map((c) => c.data as unknown as T)];
 }
 
-function apply(sent: Change[], { items, cursor, rejected }: SyncResponse) {
+function apply(sent: Change[], { items, cursor, rejected, sharing, takenDown }: SyncResponse) {
+  // 先拿掉再併：併進來的刪除紀錄沒有原因，老師只會看到它不見了
+  if (takenDown?.length) takeDown(takenDown);
+  tellPulled(useSyncState.getState().sharing, sharing);
   const skip = new Set([...rejected, ...items.map(keyOf)]);
   useSyncState.setState((s) => {
     const known = { ...s.known };
@@ -83,7 +91,7 @@ function apply(sent: Change[], { items, cursor, rejected }: SyncResponse) {
       // 送出去之後又刪了一次的，留著下次再送
       if ((removed[key] ?? 0) <= change.updatedAt) delete removed[key];
     }
-    return { cursor, known, removed };
+    return { cursor, known, removed, sharing: sharing ?? s.sharing };
   });
   useQuestionLibrary.setState((s) => ({ banks: merge<SavedBank>(s.banks, "bank", items).sort((a, b) => b.updatedAt - a.updatedAt) }));
   useRosterLibrary.setState((s) => ({ rosters: merge<Roster>(s.rosters, "roster", items) }));
@@ -110,11 +118,17 @@ function receiveLessons(items: Change[]) {
   });
 }
 
+/** 原本共享中、改完出現學生姓名而收回的：馬上說，不能等老師自己發現 */
+function tellPulled(before: Sharing, after: Sharing | undefined) {
+  for (const { id, title } of useQuestionLibrary.getState().banks)
+    if (before.banks[id]?.open && after?.banks[id]?.reason === "names") toast.warning(`「${title}」有學生姓名，已改成只有自己`, { duration: 10_000 });
+}
+
 class SignedOut extends Error {}
 class OtherAccount extends Error {}
 
-async function call(userId: string | null, cursor: number, changes: Change[]): Promise<SyncResponse> {
-  const res = await fetch("/api/library", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId, cursor, changes }) });
+async function call(userId: string | null, cursor: number, changes: Change[], plays?: DevicePlays): Promise<SyncResponse> {
+  const res = await fetch("/api/library", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId, cursor, changes, plays }) });
   if (res.status === 401) throw new SignedOut();
   if (res.status === 409) throw new OtherAccount();
   if (!res.ok) throw new Error(String(res.status));
@@ -124,13 +138,17 @@ async function call(userId: string | null, cursor: number, changes: Change[]): P
 async function round() {
   const { known, user } = useSyncState.getState();
   if (!user) return;
+  // 跟著第一包走，不為了次數多送一次；題庫也不會因為玩了一局就重存
+  let plays = takePlays(useQuestionLibrary.getState().banks.map((b) => b.id));
   for (const changes of batches(sendable(changed(), known))) {
     let sent = changes;
     for (;;) {
-      const answer = await call(user.id, useSyncState.getState().cursor, sent);
+      const answer = await call(user.id, useSyncState.getState().cursor, sent, plays);
       // 等回應的時候別的分頁登出或換了帳號：這份不是給現在這些資料的
       if (useSyncState.getState().user?.id !== user.id) return;
       apply(sent, answer);
+      landed(plays, answer.sharing?.mine);
+      plays = undefined;
       if (!answer.more) break;
       sent = [];
     }
@@ -213,7 +231,7 @@ export async function signIn() {
 async function arrive() {
   useSync.setState({ status: "syncing" });
   try {
-    const { user } = await call(null, 0, []);
+    const { user, sharing } = await call(null, 0, []);
     const before = useSyncState.getState().user;
     if (before?.id === user.id) {
       useSync.setState({ status: "idle" });
@@ -227,7 +245,8 @@ async function arrive() {
     useSync.setState({ status: "idle" });
     const { lessons, banks, rosters } = localShelf();
     arrived = user;
-    if (lessons.length || banks.length || rosters.length) useSync.setState({ asking: { lessons: lessons.length, banks: banks.length, rosters: rosters.length } });
+    // 還沒問過要不要共享的，這台沒有東西也要問：不能讓題庫默默公開
+    if (lessons.length || banks.length || rosters.length || sharing?.byDefault === null) useSync.setState({ asking: { lessons: lessons.length, banks: banks.length, rosters: rosters.length, byDefault: sharing?.byDefault ?? true } });
     else join(true);
   } catch (error) {
     useSync.setState({ status: error instanceof SignedOut ? "expired" : "failed" });
@@ -249,34 +268,38 @@ function replaceLocal({ banks, rosters, lessons }: Shelf) {
   useLessonLibrary.setState({ lessons });
 }
 
-/** 這台原本的東西要不要加進帳號；不要的先收著，登出後放回來 */
-export function join(add: boolean) {
+/** 這台原本的東西要不要加進帳號；不要的先收著，登出後放回來。byDefault 是題庫要不要共享，沒問就不帶 */
+export function join(add: boolean, byDefault?: boolean) {
   if (!arrived) return;
   if (!add) {
     // 先清再收：兩份同時放著，有照片的課程會超過瀏覽器的空間
     const guest = localShelf();
     replaceLocal(NOTHING);
     try {
-      localStorage.setItem(GUEST, JSON.stringify(guest));
+      localStorage.setItem(GUEST, JSON.stringify({ ...guest, plays: useBankPlays.getState().counts }));
     } catch (error) {
       replaceLocal(guest);
       throw error;
     }
+    resetPlays();
   }
   useSyncState.setState({ ...NOBODY, user: arrived });
   arrived = null;
-  useSync.setState({ asking: null });
-  void sync();
+  // 還沒送出去之前不能寫「已同步」
+  useSync.setState({ asking: null, status: "syncing" });
+  // 先存選擇再送題庫。沒存成的話伺服器當作還沒問過，不會公開，「我的教材」會再問一次
+  void (byDefault === undefined ? Promise.resolve() : changeSharing({ byDefault }).catch(() => {})).then(sync);
 }
 
 /** 把這位老師的東西從這台清掉。記憶體裡還有一份，呼叫完要馬上重新載入 */
-async function wipe(next: Shelf) {
+async function wipe(next: Shelf, plays: Record<string, number> = {}) {
   clearTimeout(timer);
   // 先忘掉帳號再換資料，換資料時才不會觸發同步
   useSyncState.setState(NOBODY);
   replaceLocal(NOTHING);
   for (const key of Object.keys(localStorage)) if (!KEEP.has(key)) localStorage.removeItem(key);
   replaceLocal(next);
+  resetPlays(plays);
   sessionStorage.clear();
   // 打開過的分享連結也可能有名單
   if ("caches" in window) await caches.delete("apis").catch(() => false);
@@ -284,9 +307,10 @@ async function wipe(next: Shelf) {
 
 /** 登出：放回登入前的 */
 async function leave() {
-  const guest = JSON.parse(localStorage.getItem(GUEST) ?? "null") as Partial<Shelf> | null;
+  const guest = JSON.parse(localStorage.getItem(GUEST) ?? "null") as (Partial<Shelf> & { plays?: Record<string, number> }) | null;
   localStorage.removeItem(GUEST);
-  await wipe({ ...NOTHING, ...guest });
+  const { plays, ...shelf } = guest ?? {};
+  await wipe({ ...NOTHING, ...shelf }, plays);
   location.assign("/my/lessons");
 }
 

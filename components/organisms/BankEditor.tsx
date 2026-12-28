@@ -11,7 +11,9 @@ import {
   DialogTitle,
 } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
+import { GradeSubject } from "@/components/molecules/GradeSubject";
 import { DifficultyTabs } from "@/components/molecules/DifficultyTabs";
+import { useSyncState } from "@/lib/library/state";
 import { blankRow, rowErrors, toBank, toRows, type DraftRow } from "@/lib/questions/bank-draft";
 import type { BankDraft } from "@/lib/questions/library";
 import { cn } from "@/lib/utils";
@@ -39,6 +41,11 @@ export function BankEditor({
 }) {
   const [title, setTitle] = useState(initial.title);
   const [rows, setRows] = useState<DraftRow[]>(() => toRows(initial.questions, initial.off));
+  const [place, setPlace] = useState({ grade: initial.grade ?? null, subject: initial.subject ?? null });
+  const { user, sharing } = useSyncState();
+  const share = initial.id ? sharing.banks[initial.id] : undefined;
+  /** 存好之後別的老師會不會看到 */
+  const goesPublic = user && (share ? share.open : sharing.byDefault);
   const [tried, setTried] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const errors = rowErrors(rows);
@@ -52,7 +59,7 @@ export function BankEditor({
   function save() {
     setTried(true);
     if (titleError || errors.some(Boolean) || used === 0) return;
-    onSave({ id: initial.id, title: title.trim(), ...toBank(rows) });
+    onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(initial.copied && { copied: initial.copied }), ...toBank(rows) });
   }
 
   return (
@@ -61,11 +68,17 @@ export function BankEditor({
         <header className="space-y-3 border-b border-border px-5 py-4 pr-12 md:px-8">
           <DialogTitle className="text-h3 text-ink">編輯題庫</DialogTitle>
           <DialogDescription className="sr-only">修改題目，勾選這次要出的題目</DialogDescription>
-          <label className="flex flex-col gap-1.5">
-            <span className="text-sm font-semibold text-ink">題庫名稱</span>
-            <Input value={title} maxLength={40} onChange={(e) => setTitle(e.target.value)} placeholder="例如：三年級自然・太陽" />
-            {tried && titleError && <span className="text-caption text-danger-ink">{titleError}</span>}
-          </label>
+          <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_18rem]">
+            <label className="flex flex-col gap-1.5">
+              <span className="text-sm font-semibold text-ink">題庫名稱</span>
+              <Input value={title} maxLength={40} onChange={(e) => setTitle(e.target.value)} placeholder="例如：三年級自然・太陽" />
+              {tried && titleError && <span className="text-caption text-danger-ink">{titleError}</span>}
+            </label>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-sm font-semibold text-ink">分類</span>
+              <GradeSubject any={["選年級", "選科目"]} {...place} onChange={setPlace} />
+            </div>
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="flex cursor-pointer items-center gap-2 text-sm text-ink">
               <Checkbox
@@ -75,6 +88,7 @@ export function BankEditor({
               />
               使用 {used} / {rows.length} 題
             </label>
+            {goesPublic && <span className="text-caption text-muted-foreground">共享題庫看得到這份，別放學生姓名。</span>}
             {tried && used === 0 && <span className="text-caption text-danger-ink">至少勾選一題</span>}
           </div>
         </header>

@@ -1,10 +1,12 @@
 const CODE = /(\/s\/|\/api\/share\/|\bshare(?::|%3A)|(?:#|%23)share(?:=|%3D))[A-Za-z0-9]{8}(?![A-Za-z0-9])/g;
+// 題庫代碼 6 碼：/b/、#bank=、快取的 tag、送出的內容，還有資料庫錯誤訊息的 Key (code)=(…)
+const BANK_CODE = /(\/b\/|(?:#|%23)bank(?:=|%3D)|\bbank-code(?::|%3A)|"code\\?":\s*\\?"|\(code\)=\()[A-Za-z0-9]{6}(?![A-Za-z0-9])/g;
 const CONTENT = /setup=[\w-]+/g;
 
-const clean = (text: string) => text.replace(CODE, "$1[code]").replace(CONTENT, "setup=[content]");
+const clean = (text: string) => text.replace(CODE, "$1[code]").replace(BANK_CODE, "$1[code]").replace(CONTENT, "setup=[content]");
 
 /**
- * 拿到分享代碼就看得到裡面的名單，送去 Sentry、PostHog 之前先遮掉。直接改傳進來的物件。
+ * 拿到分享代碼就看得到裡面的名單、拿到題庫代碼就讀得到題庫，送去 Sentry、PostHog 之前先遮掉。直接改傳進來的物件。
  * sdkProcessingMetadata 是 Sentry 自己用的活物件，不會送出去，別走進去。
  */
 export function redactShare<T>(value: T, seen = new WeakSet<object>()): T {

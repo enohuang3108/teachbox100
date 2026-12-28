@@ -1,12 +1,26 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 // vi.mock 會被提到檔案最上面，這個 import 拿到的是接上假 Redis 的版本
 import {
+  addPlay,
+  allowAction,
+  allowPlay,
+  closedHours,
+  dropHour,
+  firstPlay,
+  playsOf,
+  PLAYS_PER_SOURCE,
+  allowGuess,
   allowRequest,
   allowWrite,
   extendShortLink,
   peekShortLink,
+  refundGuess,
   BYTES_PER_DAY,
+  changedAt,
   clientKey,
+  MISSES_PER_HOUR,
+  MISSES_PER_IP,
+  noteChanged,
   IP_BYTES_PER_DAY,
   PER_MINUTE,
 } from "./short-link";
@@ -35,12 +49,33 @@ vi.mock("@upstash/redis", () => {
     },
   };
   class Redis {
+    async set(k: string, value: unknown, { nx, ex }: { nx?: boolean; ex: number }) {
+      if (nx && store.has(k)) return null;
+      store.set(k, { value, ttl: ex });
+      return "OK";
+    }
+    async smembers(k: string) {
+      return [...((store.get(k)?.value as Set<string>) ?? [])];
+    }
+    async hgetall(k: string) {
+      return store.get(k)?.value ?? null;
+    }
+    async mget(...keys: string[]) {
+      return keys.map(ops.get);
+    }
     async expire(k: string, s: number, o?: string) {
       return ops.expire(k, s, o);
     }
     pipeline() {
       const queue: (() => unknown)[] = [];
       const p = {
+        hincrby: (k: string, field: string, by: number) => {
+          const hash = (store.get(k)?.value ?? {}) as Record<string, number>;
+          return (queue.push(() => store.set(k, { value: { ...hash, [field]: (hash[field] ?? 0) + by }, ttl: -1 })), p);
+        },
+        sadd: (k: string, v: string) => (queue.push(() => store.set(k, { value: new Set([...((store.get(k)?.value as Set<string>) ?? []), v]), ttl: -1 })), p),
+        srem: (k: string, v: string) => (queue.push(() => (store.get(k)!.value as Set<string>).delete(v)), p),
+        set: (k: string, value: unknown, { ex }: { ex: number }) => (queue.push(() => store.set(k, { value, ttl: ex })), p),
         get: (k: string) => (queue.push(() => ops.get(k)), p),
         ttl: (k: string) => (queue.push(() => ops.ttl(k)), p),
         incrby: (k: string, by: number) => (queue.push(() => ops.incrby(k, by)), p),
@@ -104,6 +139,66 @@ describe("建立次數與寫入量", () => {
       expect(await allowWrite(`10.0.0.${i}`, IP_BYTES_PER_DAY)).toBe(true);
     }
     expect(await allowWrite("5.6.7.8", 1)).toBe(false);
+  });
+
+  it("猜題庫代碼：查到的還回去，一個 IP 猜錯一天 300 次就擋，換 IPv6 後半段也一樣", async () => {
+    for (let i = 0; i < 400; i++) {
+      expect(await allowGuess("2001:db8:1:2::1")).toBe("yes");
+      await refundGuess("2001:db8:1:2::1");
+    }
+    for (let i = 0; i < MISSES_PER_IP; i++) expect(await allowGuess(`2001:db8:1:2::${i}`)).toBe("yes");
+    expect(await allowGuess("2001:db8:1:2::1")).toBe("no");
+    expect(await allowGuess("5.6.7.8")).toBe("yes");
+  });
+
+  it("分散在很多 IP 的亂猜也有全站上限；一個 IP 用不完全站的，猜對的不算", async () => {
+    for (let i = 0; i < 2 * MISSES_PER_HOUR; i++) await allowGuess("6.6.6.6");
+    expect(await allowGuess("5.6.7.8")).toBe("yes");
+    for (let i = 0; i < MISSES_PER_HOUR; i++) {
+      await allowGuess(`10.0.${i >> 8}.${i & 255}`);
+      await refundGuess(`10.0.${i >> 8}.${i & 255}`);
+    }
+    expect(await allowGuess("5.6.7.8")).toBe("yes");
+    for (let i = 0; i < MISSES_PER_HOUR; i++) await allowGuess(`10.1.${i >> 8}.${i & 255}`);
+    expect(await allowGuess("5.6.7.9")).toBe("cached");
+  });
+
+  it("局數：短時間重複只算一次，個人用完只擋自己；過了那個小時才能寫回，沒寫回的不會過期", async () => {
+    expect([await firstPlay("s1", "a"), await firstPlay("s1", "a"), await firstPlay("s2", "a")]).toEqual([true, false, true]);
+    let ok = 0;
+    for (let i = 0; i < 2 * PLAYS_PER_SOURCE; i++) if (await allowPlay("s1")) ok++;
+    expect(ok).toBe(PLAYS_PER_SOURCE);
+    expect(await allowPlay("s2")).toBe(true);
+
+    vi.useFakeTimers({ now: Date.parse("2026-12-28T01:59:59Z"), toFake: ["Date"] });
+    await addPlay("a");
+    await addPlay("a");
+    vi.setSystemTime(Date.parse("2026-12-28T02:04:59Z"));
+    expect(await closedHours()).toEqual([]);
+    vi.setSystemTime(Date.parse("2026-12-28T02:05:01Z"));
+    const [hour] = await closedHours();
+    expect(await playsOf(hour)).toEqual({ a: 2 });
+    expect(store.get(`plays:${hour}`)?.ttl).toBe(-1);
+    await dropHour(hour);
+    expect(await closedHours()).toEqual([]);
+    vi.useRealTimers();
+  });
+
+  it("變動時間記得住、會過期，沒變動過是 0", async () => {
+    await noteChanged(["from-a"]);
+    const [a, b] = await changedAt(["from-a", "from-b"]);
+    expect(Math.abs(Date.now() - a)).toBeLessThan(1_000);
+    expect(b).toBe(0);
+    expect(store.get("changed:from-a")?.ttl).toBe(DAY);
+    expect(await changedAt([])).toEqual([]);
+  });
+
+  it("一個人狂按只擋自己，不會用掉全站的量", async () => {
+    let ok = 0;
+    for (let i = 0; i < 1_000; i++) if (await allowAction("sharing", "u1")) ok++;
+    expect(ok).toBe(30);
+    expect([...store].find(([key]) => /^sharing-day:[^:]+$/.test(key))?.[1].value).toBe(30);
+    expect(await allowAction("sharing", "u2")).toBe(true);
   });
 
   it("IPv6 同一段算同一個來源", () => {

@@ -1,0 +1,307 @@
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { fingerprint } from "@/lib/questions/library";
+import { isBankCode, type SharedBank } from "./bank-code";
+import { later } from "./cache-mock";
+import { NotCached } from "./cached";
+import { isSyncRequest, type Change } from "./items";
+import { joinedId } from "./joined-id";
+import { deleteUser, followBanks, readBank, readSharing, setAuthor, setDefault, setOpen } from "./sharing";
+import { admin, bank, gone, migrate, pg, q, query, reset, roster, sync, T } from "./test-db";
+
+vi.mock("server-only", () => ({}));
+vi.mock("@/lib/db", () => import("./test-db"));
+vi.mock("@/lib/short-link", () => import("./cache-mock"));
+vi.mock("next/cache", () => import("./cache-mock"));
+
+const follow = async ({ id, code, version }: SharedBank) => (await followBanks([{ id, code, version }])).banks[0];
+const read = async (code: string) => {
+  const got = await readBank(code);
+  if (typeof got === "string") throw new Error(got);
+  return got;
+};
+const state = async (user = "u1") => Object.fromEntries(Object.entries((await readSharing(user)).banks).map(([id, b]) => [id, b.open || b.reason]));
+/** u1 的一份，回代碼 */
+const share = async (id = "自然", more = {}) => (await sync("u1", [bank(id, T, more)])).sharing.banks[id].code;
+/** 別人加入之後手上那一份 */
+const joined = (got: SharedBank, at = T): Change => ({ kind: "bank", id: got.id, updatedAt: at, data: { id: got.id, title: got.title, questions: got.questions, off: [], updatedAt: at, from: { code: got.code, author: got.author, version: got.version } } });
+
+beforeAll(migrate);
+beforeEach(reset);
+
+describe("題庫代碼", () => {
+  it("存進帳號就有代碼，再同步還是同一個；名單與加入的題庫沒有", async () => {
+    const { sharing } = await sync("u1", [bank("自然"), bank("數學"), roster(["王小明"]), bank("from-abc", T, { from: { code: "K7M3QP", author: "乙", version: 1 } })]);
+    expect(Object.keys(sharing.banks).sort()).toEqual(["數學", "自然"].sort());
+    expect(isBankCode(sharing.banks["自然"].code)).toBe(true);
+    expect(sharing.banks["自然"].code).not.toBe(sharing.banks["數學"].code);
+    expect((await sync("u1", [bank("自然", T + 1)])).sharing).toEqual(sharing);
+  });
+
+  it("拿代碼讀得到題目與中性的稱呼，看不到 Google 的名字與信箱；作者停用的題目不給", async () => {
+    const code = await share("自然", { questions: [1, 2, 3, 4, 5, 6].map((n) => q(String(n))), off: ["6"] });
+    const got = await read(code);
+    expect(got).toMatchObject({ title: "自然", author: "一位老師" });
+    expect(got.questions).toHaveLength(5);
+    expect(JSON.stringify(got)).not.toMatch(/王大明|1@x|u1/);
+    await setAuthor("u1", "阿明老師");
+    expect((await read(code)).author).toBe("阿明老師");
+    await setAuthor("u1", "");
+    expect((await read(code)).author).toBe("一位老師");
+  });
+
+  it("作者改了，加入的人拿到新的；沒改就不重送，也不再查資料庫", async () => {
+    const mine = await read(await share());
+    later(61_000); // 剛變動的一分鐘內每次都查
+    await read(mine.code);
+    await read(mine.code);
+    query.mockClear();
+    expect(await follow(mine)).toEqual({ id: mine.id, state: "same", author: "一位老師" });
+    expect(query).not.toHaveBeenCalled();
+    await sync("u1", [bank("自然", T + 1, { title: "自然二" })]);
+    expect(await follow(mine)).toMatchObject({ state: "new", bank: { id: mine.id, title: "自然二" } });
+  });
+
+  it("改成只有自己就讀不到、加入的人知道停了；再打開是同一個代碼；別人關不掉", async () => {
+    const mine = await read(await share());
+    expect(await setOpen("u2", "自然", false)).toBe(false);
+    expect(await setOpen("u1", "自然", false)).toBe(true);
+    expect(await readBank(mine.code)).toBe("closed");
+    expect(await follow(mine)).toEqual({ id: mine.id, state: "closed" });
+    await setOpen("u1", "自然", true);
+    expect(await read(mine.code)).toEqual(mine);
+  });
+
+  it("刪掉題庫就讀不到，復原後還是同一個代碼", async () => {
+    const code = await share();
+    await read(code);
+    expect((await sync("u1", [gone("自然", T + 1)])).sharing.banks).toEqual({});
+    expect(await readBank(code)).toBe("closed");
+    expect((await sync("u1", [bank("自然", T + 2)])).sharing.banks["自然"].code).toBe(code);
+    expect(await read(code)).toBeTruthy();
+  });
+
+  it("刪除帳號後代碼馬上失效，名字一起刪掉", async () => {
+    const code = await share();
+    await setAuthor("u1", "阿明老師");
+    await read(code);
+    await deleteUser("u1");
+    expect(await readBank(code)).toBe("closed");
+    expect((await pg.query("select 1 from bank_shares union all select 1 from authors where user_id = 'u1'")).rows).toHaveLength(0);
+  });
+
+  it("問有沒有新的時要帶對的 id：不能拿來猜代碼", async () => {
+    const code = await share();
+    expect(await followBanks([{ id: "from-0", code, version: 0 }])).toEqual({ banks: [], next: 1 });
+    expect(joinedId(code)).not.toContain(code);
+  });
+
+  it("一次放不完就分次給，每一份都拿得到", async () => {
+    const big = Array.from({ length: 4 }, (_, i) => bank(`b${i}`, T, { questions: Array.from({ length: 5 }, (_, n) => ({ ...q(`${i}${n}`), text: `${i}${n}${"字".repeat(40_000)}` })) }));
+    const { sharing } = await sync("u1", big);
+    const asked = Object.values(sharing.banks).map(({ code }) => ({ id: joinedId(code), code, version: 0 }));
+    const seen: string[] = [];
+    let rounds = 0;
+    for (let at = 0; at < asked.length; rounds++) {
+      const page = await followBanks(asked.slice(at));
+      seen.push(...page.banks.map((b) => b.id));
+      at += page.next;
+    }
+    expect(rounds).toBeGreaterThan(1);
+    expect(seen).toEqual(asked.map((a) => a.id));
+  });
+});
+
+describe("要不要自動共享", () => {
+  it("還沒問過就都不共享；答應之後才放，沒答應的留著只有自己", async () => {
+    await pg.exec("delete from authors");
+    expect((await sync("u1", [bank("自然")])).sharing).toMatchObject({ byDefault: null, banks: { 自然: { open: false, reason: "unasked" } } });
+    await setDefault("u1", true);
+    expect(await state()).toEqual({ 自然: true });
+    await setDefault("u1", false);
+    expect(await state()).toEqual({ 自然: "private" });
+  });
+
+  it("自己切換過的不跟著預設變", async () => {
+    await sync("u1", [bank("a"), bank("b")]);
+    await setOpen("u1", "a", false);
+    await setOpen("u1", "b", true);
+    await setDefault("u1", false);
+    expect(await state()).toEqual({ a: "private", b: true });
+    await setDefault("u1", true);
+    expect(await state()).toEqual({ a: "private", b: true });
+  });
+
+  it("不到 5 題、跟來源一樣的不自動放；改過內容或自己打開就可以", async () => {
+    const questions = [1, 2, 3, 4, 5].map((n) => q(String(n)));
+    await sync("u1", [bank("少", T, { questions: questions.slice(0, 4) }), bank("抄", T, { questions, copied: fingerprint(questions) })]);
+    expect(await state()).toEqual({ 少: "small", 抄: "copied" });
+    await setOpen("u1", "少", true);
+    await sync("u1", [bank("抄", T + 1, { questions: [...questions.slice(0, 4), q("自己出的")], copied: fingerprint(questions) })]);
+    expect(await state()).toEqual({ 少: true, 抄: true });
+  });
+
+  it.each(["題目", "選項", "答案", "解析", "名稱"])("%s出現名單上的學生姓名就不放", async (where) => {
+    const name = "王小明";
+    const bad = { ...q("0"), ...(where === "題目" && { text: `王 小明有 3 顆蘋果` }), ...(where === "選項" && { type: "choice", options: [name, "是"] }), ...(where === "答案" && { type: "short", answer: name }), ...(where === "解析" && { explanation: `${name}答對了` }) };
+    await sync("u1", [roster(["王小明"]), bank("自然", T, { title: where === "名稱" ? `${name}的題庫` : "自然", questions: [...[1, 2, 3, 4, 5].map((n) => q(String(n))), bad] })]);
+    expect(await state()).toEqual({ 自然: "names" });
+  });
+
+  it("全部停用時給別人的是全部題目，姓名也照全部檢查", async () => {
+    const questions = [...[1, 2, 3, 4, 5].map((n) => q(String(n))), { ...q("6"), text: "王小明有幾顆蘋果" }];
+    await sync("u1", [roster(["王小明"]), bank("全停", T, { questions, off: questions.map((x) => x.id) }), bank("停一題", T, { questions, off: ["6"] })]);
+    expect(await state()).toEqual({ 全停: "names", 停一題: true });
+    expect((await read((await readSharing("u1")).banks["停一題"].code)).questions).toHaveLength(5);
+  });
+
+  it.each(["王\u200b小明", "王・小明", "王-小-明", "王\u2060小\ufe0f明", "王\u3000小明", "王★小⭐明"])("姓名中間塞東西（%j）也認得", async (title) => {
+    await sync("u1", [roster(["王小明"]), bank("自然", T, { title })]);
+    expect(await state()).toEqual({ 自然: "names" });
+  });
+
+  it("座號、單字、別的英文字裡的一段不算姓名", async () => {
+    await sync("u1", [roster(["12", "3號", "明", "Al"]), bank("自然", T, { title: "12 個 3號 明天 also" })]);
+    expect(await state()).toEqual({ 自然: true });
+    await sync("u1", [bank("自然", T + 1, { title: "Al 的題目" })]);
+    expect(await state()).toEqual({ 自然: "names" });
+  });
+
+  it("原本共享中，改題庫或改名單後出現姓名就收回；代碼同時讀不到", async () => {
+    const code = await share("自然", { title: "陳小華的太陽" });
+    await read(code);
+    await sync("u1", [roster(["陳小華"])]);
+    expect(await state()).toEqual({ 自然: "names" });
+    expect(await readBank(code)).toBe("closed");
+    // 老師看過說可以：這個名字不再擋，別的名字照擋
+    await setOpen("u1", "自然", true, ["陳小華"]);
+    expect(await state()).toEqual({ 自然: true });
+    await sync("u1", [roster(["陳小華", "林大同"], T + 1), bank("自然", T + 1, { title: "陳小華與林大同" })]);
+    expect(await state()).toEqual({ 自然: "names" });
+  });
+
+  it("沒看過的名字不能一起放行；資料庫裡看不到姓名", async () => {
+    await sync("u1", [roster(["陳小華"]), bank("自然", T, { title: "陳小華" })]);
+    await setOpen("u1", "自然", true);
+    expect(await state()).toEqual({ 自然: "names" });
+    await setOpen("u1", "自然", true, ["陳小華"]);
+    const { rows } = await pg.query("select allowed from bank_shares");
+    expect(JSON.stringify(rows)).not.toContain("陳小華");
+  });
+});
+
+describe("管理者下架", () => {
+  it("代碼說得出是下架；別的老師加入的那份從帳號拿掉，另一台裝置也帶不回來", async () => {
+    const got = await read(await share());
+    const { cursor } = await sync("u2", [joined(got)]);
+    await admin("remove", got.code);
+    expect(await readBank(got.code)).toBe("removed");
+    expect(await follow(got)).toEqual({ id: got.id, state: "removed" });
+    // 第一台同步：就算剛好帶著同一份，也會收到刪除
+    const first = await sync("u2", [joined(got, T + 5)], { cursor });
+    expect(first.takenDown).toEqual([got.id]);
+    expect(first.items).toMatchObject([{ id: got.id, data: null }]);
+    // 另一台還有舊的，改過也帶不回來
+    const other = await sync("u2", [joined(got, Date.now() + 60_000)], { cursor });
+    expect(other.items.at(-1)).toMatchObject({ id: got.id, data: null });
+    expect((await sync("u2")).items.filter((i) => i.data)).toEqual([]);
+  });
+
+  it("作者的原稿還在但不能再共享，改了內容也一樣；刪掉帳號之後別人那份照樣算下架", async () => {
+    const code = await share();
+    await admin("remove", code);
+    const { sharing, items } = await sync("u1", [bank("自然", T + 1, { title: "改名" })]);
+    expect(sharing.banks["自然"]).toMatchObject({ open: false, reason: "hidden" }); // 新的一版：要管理者再看
+    expect(items).toEqual([]);
+    await setOpen("u1", "自然", true);
+    await sync("u1", [bank("自然", T + 2, { questions: [6, 7, 8, 9, 10].map((n) => q(String(n))) })]);
+    expect(await state()).toEqual({ 自然: "hidden" });
+    await deleteUser("u1");
+    expect(await readBank(code)).toBe("removed");
+  });
+
+  it("另存的副本留著，但同樣的內容要管理者看過才能共享：換順序、加空白標點、改名也認得", async () => {
+    const got = await read(await share());
+    await admin("remove", got.code);
+    const same = got.questions.toReversed().map((x, i) => ({ ...x, id: `new${i}`, text: `${x.text} ？` }));
+    await sync("u2", [bank("副本", T, { questions: same }), bank("別的")]);
+    expect(await state("u2")).toEqual({ 副本: "hidden", 別的: true });
+    await setOpen("u2", "副本", true);
+    expect(await state("u2")).toEqual({ 副本: "hidden", 別的: true });
+  });
+
+  it("恢復之後，作者下次同步就能再共享；被移除的不會自己回來", async () => {
+    const got = await read(await share());
+    await sync("u2", [joined(got)]);
+    await admin("remove", got.code);
+    await sync("u2");
+    await admin("restore", got.code);
+    expect((await sync("u1")).sharing.banks["自然"]).toMatchObject({ open: true });
+    expect(await read(got.code)).toBeTruthy();
+    expect((await sync("u2")).items.filter((i) => i.data)).toEqual([]);
+  });
+});
+
+describe("讀到一半時變動了", () => {
+  it.each([
+    ["改成只有自己", () => setOpen("u1", "自然", false)],
+    ["刪除題庫", () => sync("u1", [gone("自然", T + 1)])],
+    ["刪除帳號", () => deleteUser("u1")],
+  ])("%s：之前開始的讀取晚回來、把舊的存進快取，再讀還是拿不到", async (_, act) => {
+    const code = await share();
+    // 這次讀取拿到內容了，但還沒寫回快取
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    query.mockImplementation(async (sql, params) => {
+      const rows = await pg.query(sql, params);
+      if (sql.includes("where s.code = $1")) await held;
+      return rows;
+    });
+    const slow = readBank(code);
+    await vi.waitFor(() => expect(query.mock.lastCall?.[0]).toContain("where s.code = $1"));
+    query.mockImplementation((sql, params) => pg.query(sql, params));
+    await act();
+    release();
+    expect(await slow).toBeTypeOf("object");
+    expect(await readBank(code)).toBe("closed");
+    // 過了多久都一樣：快取裡那份舊的不能再回來
+    for (const ms of [59_000, 5_000, 3_600_000]) {
+      later(ms);
+      expect(await readBank(code)).toBe("closed");
+    }
+  });
+
+  it("Next 過期的快取會先回舊的：超過一小時的不用", async () => {
+    const code = await share();
+    later(61_000);
+    await readBank(code);
+    await pg.query("update bank_shares set open = false"); // 沒經過 setOpen，快取不知道
+    later(3_598_000);
+    expect(await readBank(code)).toBeTypeOf("object");
+    later(3_000);
+    expect(await readBank(code)).toBe("closed");
+  });
+});
+
+it("全站猜錯太多時只回快取裡有的，不查資料庫", async () => {
+  const { sharing } = await sync("u1", [bank("自然"), bank("數學")]);
+  later(61_000);
+  await readBank(sharing.banks["自然"].code);
+  await readBank(sharing.banks["自然"].code);
+  query.mockClear();
+  expect(await readBank(sharing.banks["自然"].code, true)).toMatchObject({ title: "自然" });
+  await expect(readBank(sharing.banks["數學"].code, true)).rejects.toThrow(NotCached);
+  expect(query).not.toHaveBeenCalled();
+});
+
+it("同步時收得下加入的題庫、分類與次數；寫壞的不收", () => {
+  const from = { code: "K7M3QP", author: "乙", version: 1 };
+  const request = (change: Change, more = {}) => ({ userId: "u1", cursor: 0, changes: [change], ...more });
+  const plays = { device: "device-1", counts: { a: 3 } };
+  expect(isSyncRequest(request(bank("from-a", T, { from })))).toBe(true);
+  expect(isSyncRequest(request(bank("from-a", T, { from: { ...from, closed: true } })))).toBe(true);
+  expect(isSyncRequest(request(bank("a", T, { grade: 0, subject: "自然", copied: "x" }), { plays }))).toBe(true);
+  for (const bad of [bank("自己的", T, { from }), bank("from-a", T, { from: { ...from, code: "00OO11" } }), bank("from-a", T, { from: { ...from, author: "字".repeat(41) } }), bank("from-a", T, { from: "x" }), bank("a", T, { grade: 7 }), bank("a", T, { subject: "魔法" }), bank("a", T, { copied: "x".repeat(33) })])
+    expect(isSyncRequest(request(bad))).toBe(false);
+  for (const counts of [{ a: 10_001 }, { a: 0 }, { a: 1.5 }, { a: "1" }, Object.fromEntries(Array.from({ length: 51 }, (_, i) => [i, 1]))]) expect(isSyncRequest(request(bank("a"), { plays: { ...plays, counts } }))).toBe(false);
+  expect(isSyncRequest({ userId: null, cursor: 0, changes: [], plays })).toBe(false);
+});

@@ -3,28 +3,56 @@
 import { Button } from "@/components/atoms/shadcn/button";
 import { Input } from "@/components/atoms/shadcn/input";
 import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
+import { ShareBankDialog } from "@/components/my/ShareBankDialog";
+import { SharingRow } from "@/components/my/SharingRow";
+import { AskShare, ShareDefault } from "@/components/my/ShareDefault";
+import { BankFacts } from "@/components/molecules/BankFacts";
 import { BankEditor } from "@/components/organisms/BankEditor";
-import { DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
-import { bankFull, saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
-import { noteRestored } from "@/lib/library/state";
-import { copyTitle, MAX_BANKS, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
-import { DIFFICULTIES, DIFFICULTY_LABEL, difficultyOf } from "@/lib/questions/types";
+import { JoinBankDialog } from "@/components/organisms/JoinBankDialog";
+import { JoinedBankViewer, saveAsOwn } from "@/components/organisms/JoinedBankViewer";
+import { saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
+import { BANK_REF, bankCodeFrom } from "@/lib/library/bank-code";
+import { refreshJoined } from "@/lib/library/follow";
+import { useMyPlays } from "@/lib/library/my-plays";
+import { noteRestored, useSyncState } from "@/lib/library/state";
+import { bankFull } from "@/lib/library/full";
+import { copyTitle, fingerprint, MAX_BANKS, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
+import { DIFFICULTIES, difficultyOf, type Difficulty } from "@/lib/questions/types";
 import { cn } from "@/lib/utils";
-import { Copy, Plus, Trash2, Upload } from "lucide-react";
-import { useState } from "react";
+import { Copy, KeyRound, Plus, Search, Trash2, Upload } from "lucide-react";
+import { Link } from "next-view-transitions";
+import { useEffect, useState } from "react";
 
 const ICON = "text-muted-foreground hover:text-ink hover:bg-sand size-11 shrink-0 rounded-full transition-[background-color,color,transform] duration-hover active:scale-[0.97]";
+const MORE_LINK = "text-ink focus-visible:ring-ring mt-1 flex h-9 cursor-pointer items-center gap-1.5 rounded font-bold underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2";
 /** 超過這個數才需要找 */
 const SEARCH_FROM = 8;
 
 export function BankList() {
   const { banks, removeBank } = useQuestionLibrary();
   const [editing, setEditing] = useState<BankDraft | null>(null);
+  /** 只會開一個：看別人的、分享自己的、輸入代碼 */
+  const [viewing, setViewing] = useState<string | null>(null);
+  const [sharingId, setSharingId] = useState<string | null>(null);
+  const [joining, setJoining] = useState<string | null>(null);
+  const shares = useSyncState((s) => s.sharing.banks);
   const [query, setQuery] = useState("");
   const [dragging, setDragging] = useState(false);
   const { errors, importFile, copied, downloadTemplate } = useBankTools({ allowShort: true, templateName: "TeachBox100 題庫範本.xlsx" });
   const word = banks.length > SEARCH_FROM ? query.trim().toLowerCase() : "";
   const shown = banks.filter((b) => b.title.toLowerCase().includes(word));
+
+  useEffect(() => {
+    void refreshJoined();
+    // 從 /b/<代碼> 進來：代碼用完就從網址拿掉
+    const code = location.hash.startsWith(`#${BANK_REF}`) && bankCodeFrom(location.hash);
+    if (!code) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    setJoining(code);
+  }, []);
+
+  const viewed = banks.find((b) => b.id === viewing);
+  const shared = banks.find((b) => b.id === sharingId && shares[b.id]?.open);
 
   const remove = (bank: SavedBank) => {
     removeBank(bank.id);
@@ -77,18 +105,33 @@ export function BankList() {
           </>
         }
         more={
-          <p>
-            想讓 AI 出題？下載範本時會一起複製提示詞，貼給 AI 就好。
-            <button
-              type="button"
-              onClick={downloadTemplate}
-              className="text-ink focus-visible:ring-ring mt-1 flex h-9 cursor-pointer items-center rounded font-bold underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2"
-            >
-              {copied ? "已複製提示詞" : "下載題庫範本"}
-            </button>
-          </p>
+          <>
+            <ShareDefault />
+            <p>
+              用其他老師出的題庫：
+              <Link href="/banks" className={MORE_LINK}>
+                <Search className="size-4" aria-hidden />
+                共享題庫
+              </Link>
+              <button type="button" onClick={() => setJoining("")} className={MORE_LINK}>
+                <KeyRound className="size-4" aria-hidden />
+                輸入代碼
+              </button>
+            </p>
+            <p>
+              想讓 AI 出題？下載範本時會一起複製提示詞，貼給 AI 就好。
+              <button
+                type="button"
+                onClick={downloadTemplate}
+                className={MORE_LINK}
+              >
+                {copied ? "已複製提示詞" : "下載題庫範本"}
+              </button>
+            </p>
+          </>
         }
       >
+        <AskShare />
         {banks.length > SEARCH_FROM && (
           <Input
             type="search"
@@ -102,42 +145,39 @@ export function BankList() {
         {shown.length === 0 && <p className="text-body text-ink-soft py-10 text-center">沒有符合「{query.trim()}」的題庫。</p>}
         <ul className="space-y-2.5">
           {shown.map((bank) => (
-            <li key={bank.id} className="bg-paper ring-ink/10 has-[button:first-child:hover]:ring-ink/30 duration-hover flex items-center rounded-2xl pr-2 ring-1 transition-shadow">
+            <li key={bank.id} className="bg-paper ring-ink/10 has-[button:first-child:hover]:ring-ink/30 duration-hover flex flex-wrap items-center rounded-2xl ring-1 transition-shadow">
               <button
                 type="button"
-                aria-label={`編輯${bank.title}`}
-                onClick={() => setEditing(bank)}
+                aria-label={`${bank.from ? "查看" : "編輯"}${bank.title}`}
+                onClick={() => (bank.from ? setViewing(bank.id) : setEditing(bank))}
                 className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer rounded-2xl py-4 pl-5 text-left outline-none focus-visible:ring-2 md:pl-6"
               >
                 <span className="text-h3 line-clamp-2">{bank.title}</span>
                 <span className="text-caption text-ink-soft mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 tabular-nums">
-                  <span className="text-ink font-bold">{bank.questions.length} 題</span>
-                  {DIFFICULTIES.map((d) => {
-                    const n = bank.questions.filter((q) => difficultyOf(q) === d).length;
-                    return (
-                      n > 0 && (
-                        <span key={d} className="flex items-center gap-1.5">
-                          <span className={cn("size-2 rounded-full", DIFFICULTY_DOT[d])} aria-hidden />
-                          {DIFFICULTY_LABEL[d]} {n}
-                        </span>
-                      )
-                    );
-                  })}
+                  <BankFacts counts={Object.fromEntries(DIFFICULTIES.map((d) => [d, bank.questions.filter((q) => difficultyOf(q) === d).length])) as Record<Difficulty, number>} />
                   {bank.off.length > 0 && <span>停用 {bank.off.length}</span>}
+                  <MyPlays id={bank.id} />
+                  {bank.from && (
+                    <span>
+                      來自{bank.from.author}
+                      {bank.from.closed && "，已停止更新"}
+                    </span>
+                  )}
                 </span>
               </button>
               <Button
                 variant="ghost"
                 size="icon"
                 className={ICON}
-                aria-label={`複製${bank.title}`}
-                onClick={() => saveBank({ title: copyTitle(bank.title, banks), questions: bank.questions, off: bank.off })}
+                aria-label={bank.from ? `把${bank.title}另存成我的題庫` : `複製${bank.title}`}
+                onClick={() => (bank.from ? saveAsOwn(bank) : saveBank({ title: copyTitle(bank.title, banks), questions: bank.questions, off: bank.off, grade: bank.grade, subject: bank.subject, copied: fingerprint(bank.questions) }))}
               >
                 <Copy className="size-5" aria-hidden />
               </Button>
-              <Button variant="ghost" size="icon" className={ICON} aria-label={`刪除${bank.title}`} onClick={() => remove(bank)}>
+              <Button variant="ghost" size="icon" className={cn(ICON, "mr-2")} aria-label={`刪除${bank.title}`} onClick={() => remove(bank)}>
                 <Trash2 className="size-5" aria-hidden />
               </Button>
+              {!bank.from && shares[bank.id] && <SharingRow bank={bank} share={shares[bank.id]} onCode={() => setSharingId(bank.id)} />}
             </li>
           ))}
         </ul>
@@ -148,6 +188,18 @@ export function BankList() {
             <li key={error}>{error}</li>
           ))}
         </ul>
+      )}
+      {joining !== null && <JoinBankDialog initial={joining} onClose={() => setJoining(null)} />}
+      {shared && <ShareBankDialog title={shared.title} code={shares[shared.id].code} onClose={() => setSharingId(null)} />}
+      {viewed && (
+        <JoinedBankViewer
+          bank={viewed}
+          onClose={() => setViewing(null)}
+          onRemove={() => {
+            setViewing(null);
+            remove(viewed);
+          }}
+        />
       )}
       {editing && (
         <BankEditor
@@ -161,4 +213,10 @@ export function BankList() {
       )}
     </div>
   );
+}
+
+/** 自己用這份玩過幾次 */
+function MyPlays({ id }: { id: string }) {
+  const n = useMyPlays(id);
+  return n > 0 && <span>用過 {n} 次</span>;
 }

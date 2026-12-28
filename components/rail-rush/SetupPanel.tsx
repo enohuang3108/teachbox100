@@ -6,6 +6,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-grou
 import { useAssistStep } from "@/components/organisms/AssistStep";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup } from "@/components/organisms/StepSetup";
+import { useFreshBank } from "@/components/organisms/useFreshBank";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, DIFFICULTY_CAP_LABEL, type Difficulty, type Question } from "@/lib/questions/types";
@@ -49,21 +50,21 @@ export function SetupPanel({
   const active = saved ? activeQuestions(saved) : DEFAULT_QUESTIONS;
   const playable = playableOf(active, cap);
 
+  const blocker =
+    playable.length > 0
+      ? null
+      : playableAll(active).length === 0
+        ? "這份題庫沒有勾選可用的題目（只收選擇題與是非題）"
+        : "這個難度上限抽不到題目，放寬一點";
+  const start = useFreshBank({ bankId, resuming: playing && !cancel, startsLater: mode === "team", blocker, startLabel, onStart });
+
   return (
     <StepSetup
       title="全線通車設定"
       zhuyinStepKey="assist"
       zhuyinPosition="after"
-      blocker={
-        playable.length > 0
-          ? null
-          : playableAll(active).length === 0
-            ? "這份題庫沒有勾選可用的題目（只收選擇題與是非題）"
-            : "這個難度上限抽不到題目，放寬一點"
-      }
       tabs
-      startLabel={startLabel}
-      onStart={onStart}
+      {...start}
       cancel={cancel}
       note={note}
       share={playing ? undefined : {

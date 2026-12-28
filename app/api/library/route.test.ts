@@ -6,7 +6,11 @@ const getSession = vi.fn();
 const syncLibrary = vi.fn();
 const allowSync = vi.fn();
 vi.mock("@/lib/auth", () => ({ auth: () => ({ api: { getSession } }) }));
-vi.mock("@/lib/db", () => ({ db: vi.fn() }));
+const forgetShared = vi.fn();
+const settleChanges = vi.fn();
+const addMine = vi.fn();
+vi.mock("@/lib/library/sharing", () => ({ forgetShared: (...a: unknown[]) => forgetShared(...a), settleChanges: (...a: unknown[]) => settleChanges(...a), readSharing: async () => ({ author: "", banks: {} }), deleteUser: vi.fn() }));
+vi.mock("@/lib/library/plays", () => ({ addMine: (...a: unknown[]) => addMine(...a) }));
 vi.mock("@/lib/library/server", () => ({ syncLibrary: (...a: unknown[]) => syncLibrary(...a) }));
 vi.mock("@/lib/short-link", () => ({ allowSync: (...a: unknown[]) => allowSync(...a) }));
 
@@ -16,7 +20,14 @@ const post = (body: unknown) => POST(new Request("http://x/api/library", { metho
 
 beforeEach(() => {
   getSession.mockReset().mockResolvedValue({ user: { id: "u1", email: "a@x", name: "甲" } });
-  syncLibrary.mockReset().mockResolvedValue({ items: [], cursor: 1, more: false, rejected: [] });
+  settleChanges.mockReset().mockResolvedValue({ codes: ["K7M3QP"], dropped: ["from-a"] });
+  forgetShared.mockReset();
+  addMine.mockReset();
+  syncLibrary.mockReset().mockImplementation(async (_id, _body, after) => {
+    const again = await after();
+    expect(forgetShared).not.toHaveBeenCalled(); // 還沒 commit
+    return { items: again, cursor: 1, more: false, rejected: [] };
+  });
   allowSync.mockReset().mockResolvedValue(true);
 });
 
@@ -24,8 +35,21 @@ describe("POST /api/library", () => {
   it("登入的人存自己的", async () => {
     const res = await post({ userId: "u1", cursor: 0, changes: [roster] });
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ user: { id: "u1", image: null }, cursor: 1 });
+    expect(await res.json()).toMatchObject({ user: { id: "u1", image: null }, cursor: 1, sharing: { banks: {} } });
     expect(syncLibrary.mock.calls[0][0]).toBe("u1");
+    expect(forgetShared).toHaveBeenCalledWith(["K7M3QP"]);
+  });
+
+  it("同時算出能不能共享、收下這台的次數；下架的要送回去並說是下架", async () => {
+    const plays = { device: "device-1", counts: { a: 1 } };
+    const body = await (await post({ userId: "u1", cursor: 0, changes: [roster], plays })).json();
+    expect(body).toMatchObject({ items: [{ kind: "bank", id: "from-a" }], takenDown: ["from-a"] });
+    expect(addMine.mock.calls[0].slice(1)).toEqual(["u1", plays]);
+  });
+
+  it("只問現在是誰的那一次，不能動到共享：老師還沒回答", async () => {
+    expect((await post({ userId: null, cursor: 0, changes: [] })).status).toBe(200);
+    expect(settleChanges).not.toHaveBeenCalled();
   });
 
   it("舊分頁拿著上一位的教材：回 409，一筆都不寫", async () => {
