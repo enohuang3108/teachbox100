@@ -37,7 +37,8 @@ description: TeachBox100 頁面在學校電子白板上的效能 —— 載入�
 
 - 模組最上層不放副作用（提早 `import()`、`new Image().src`、`new Howl`）：Next 預抓別頁時會執行那頁的模組。必要時加 `location.pathname` 判斷。
 - 3D 頁等第一格畫出來才開 service worker、PostHog 與預抓。
-- 畫質一律走 `lib/three-quality.ts`：記憶體 4 GB 以下或掉格才降畫布像素與陰影貼圖，陰影只在投影的東西動了才重畫。
+- 自己的引擎什麼時候降畫質看 `lib/gl/pace.ts`（不順就試降、沒用升回來）；每一階多少像素在 `lib/three-quality.ts`。
+- three.js 版的畫質一律走 `lib/three-quality.ts`：記憶體 4 GB 以下或掉格才降畫布像素與陰影貼圖，陰影只在投影的東西動了才重畫。
 - 大套件延後到用的那一刻（SheetJS 只在匯入或下載範本時載）。
 - 字型：單元頁用 `scripts/unit-fonts.py` 做的兩個小字型；介面字改了要重跑（首屏字有變先跑 `scripts/fonts/collect-first-view.mjs`），`e2e/unit-fonts.spec.ts` 會擋。3D 畫布寫字用 `lib/canvas-font.ts`，不要直接 `document.fonts.load` 完整字型（會抓整片）。
 - 第一屏以下的區塊加 `content-visibility: auto`，首屏排版才不會卡住第一次上畫面。

@@ -55,7 +55,7 @@ describe("單元 3D 的畫布解析度", () => {
       expect(canvasPixels(screen, 1.5, level)).toEqual([Math.round(1920 * ratio), Math.round(1080 * ratio)]);
     }
     const viewport = readFileSync(join("lib", "gl", "viewport.ts"), "utf8");
-    for (const used of ["canvasPixels(", "startLevel(", "SLOW_MS", "SHADOW_LOW"]) expect(viewport).toContain(used);
+    for (const used of ["canvasPixels(", "startLevel(", "createPace(", "SHADOW_LOW"]) expect(viewport).toContain(used);
     // 首頁 lite 還是自己算（只有解析度上限、不降階）
     expect(readFileSync(join("lib", "gl", "stage.ts"), "utf8")).toContain("createViewport(");
     for (const unit of ["cannon", "morris", "territory"]) expect(readFileSync(join("components", `${unit}-lite`, "worker.ts"), "utf8")).toMatch(/createViewport\(|runStage[<(]/);
