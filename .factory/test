@@ -47,7 +47,7 @@ specs_for() {
     app/draw/wheel/*|components/wheel/*|lib/wheel/*) echo class-roster wheel-result ;;
     app/draw/gacha/*|components/gacha/*|lib/gacha/*) echo gacha unit-sounds ;;
     app/draw/ichiban/*|components/ichiban/*|lib/ichiban/*) echo ichiban ichiban-sound ;;
-    app/draw/ladder/*|components/ladder/*|lib/ladder/*) echo ladder ;;
+    app/draw/ladder/*|components/ladder/*|lib/ladder/*) echo ladder unit-sounds ;;
     app/draw/dice/*|components/dice/*|lib/dice/*) echo dice ;;
     app/draw/*|components/draw/*|components/draw-lite/*|lib/draw/*) echo draw-lite lite-units wheel-result gacha ladder dice ichiban home ;;
     app/memory/*|components/memory/*|lib/memory/*) echo memory-completion unit-sounds ;;

@@ -12,7 +12,7 @@ import { ResultList } from "@/components/ladder/ResultList";
 import { Contestant } from "@/components/ladder/Contestant";
 import { SetupPanel } from "@/components/ladder/SetupPanel";
 import { PageTemplate } from "@/components/templates/PageTemplate";
-import { loadSounds, ui, useSound } from "@/lib/hooks/useSound";
+import { loadSounds, ui, useSound, type LoadStep } from "@/lib/hooks/useSound";
 import {
   buildLadder,
   groupLabels,
@@ -37,6 +37,10 @@ const PLAY_FRAME =
 const PAUSE_MS = 900;
 /** 出場卡停多久才能發射 */
 const HERALD_MS = 1600;
+/** 按按鈕時機器自己拉彈簧要多久才放開，跟 lib/ladder/table.ts 的 DRAW_MS 一樣 */
+const DRAW_MS = 420;
+/** 第幾顆彈珠響哪個音：每六顆從低往上，從最後一顆倒著數，最後一顆一定停在最高音 */
+const loadStep = (index: number, players: number) => (6 - ((players - 1 - index) % 6)) as LoadStep;
 
 const ROUND_BTN =
   "size-20 rounded-full p-0 text-base font-bold transition-transform duration-press ease-out active:scale-[0.97]";
@@ -64,7 +68,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
     { names, mode, results, groupCount, hideResults },
     useLadderStore.setState,
     () => {
-      if (sound) loadSounds("ladder-turn");
+      if (sound) loadSounds("ladder-load-1", "ladder-load-2", "ladder-load-3", "ladder-load-4", "ladder-load-5", "ladder-load-6", "ladder-turn", "ladder-launch", "ladder-finish");
       redraw();
     },
   );
@@ -89,9 +93,13 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
   /** 正在出場的人；出場過的記在 heralded，不再出場第二次 */
   const [herald, setHerald] = useState<number | null>(null);
   const heralded = useRef(new Set<number>());
+  /** 等彈簧放開才響的那一聲 */
+  const launching = useRef(0);
+  useEffect(() => () => window.clearTimeout(launching.current), []);
 
   // 每次開始或重畫都亂畫一張新的格子；名單與結果照設定
   const redraw = () => {
+    window.clearTimeout(launching.current);
     const list = parseNames(names);
     const ladder = buildLadder(list.length, defaultRng);
     const labels =
@@ -120,7 +128,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
     const fresh = finished.filter((p) => !revealed.includes(p));
     if (!fresh.length) return;
     setRevealed((r) => [...r, ...fresh]);
-    if (sound) ui.play(three ? "select" : "reward", { volume: sfxVolume });
+    if (sound) playFile("ladder-finish");
   };
   const finished = players > 0 && revealed.length === players;
   useEffect(() => {
@@ -132,8 +140,17 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
   // 彈珠還沒全部進管子時不能出發；出發後換看別人，原本在爬的照樣爬完
   const start = (players: number[]) =>
     setStarted((s) => [...s, ...players.filter((p) => !s.includes(p))]);
-  const pick = (player: number) => {
+  /** 彈珠射出去那一刻響；手拉的放開就射。減少動態時彈珠直接到底，不響 */
+  const launch = (delay = DRAW_MS) => {
+    if (!sound || !three || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    window.clearTimeout(launching.current);
+    launching.current = window.setTimeout(() => {
+      if (useLadderStore.getState().sound) playFile("ladder-launch");
+    }, delay);
+  };
+  const pick = (player: number, delay?: number) => {
     if (!ready) return;
+    launch(delay);
     setFocus(player);
     start([player]);
   };
@@ -162,12 +179,12 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
     const timer = window.setTimeout(
       () => {
         setLoaded((l) => Math.min(players, l + 1));
-        if (sound) ui.play("press", { volume: 0.5 * sfxVolume });
+        if (sound) playFile(`ladder-load-${loadStep(loaded, players)}`);
       },
       loaded === 0 ? 400 : Math.min(320, 4500 / players),
     );
     return () => window.clearTimeout(timer);
-  }, [three, entered, open, round, loaded, players, sound]);
+  }, [three, entered, open, round, loaded, players, sound, playFile]);
 
   const view = useMemo<LadderView | undefined>(
     () => (round ? { ladder: round.ladder, labels: round.labels.map((label, end) => (!hideResults || revealed.some((p) => ends[p] === end) ? label : null)), loaded, started, done: revealed, focus } : undefined),
@@ -231,7 +248,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
             entered &&
             round && (
               <>
-                {three && <Lever ref={setLever} pull={pull} onLaunch={next === -1 || !ready ? undefined : () => pick(next)} />}
+                {three && <Lever ref={setLever} pull={pull} onLaunch={next === -1 || !ready ? undefined : (byHand) => pick(next, byHand ? 0 : undefined)} />}
                 <div
                   className={cn(
                     "absolute inset-0 flex flex-col items-center",
@@ -271,6 +288,7 @@ export function LadderPage({ Scene, before, linkOf }: DrawVersion) {
                     onClick={() => {
                       setFocus(null);
                       round.names.forEach((_, i) => heralded.current.add(i));
+                      launch(); // 接連發射只響一次，不然疊成一團
                       start(round.names.map((_, i) => i));
                     }}
                   >

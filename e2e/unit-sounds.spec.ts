@@ -1,8 +1,11 @@
 import { openSetup } from "./open-setup";
 import { expect, test, type Page } from "@playwright/test";
 
+// 3D 一直在動，軟體算圖會慢；本機用真的 GPU
+if (process.platform === "darwin") test.use({ launchOptions: { args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } });
+
 /** 記下頁面上每個音檔（不算循環的背景音樂）什麼時候響、最後一次按是什麼時候。一個檔一個 AudioBuffer，靠長度認得是哪一個 */
-async function listen(page: Page, path: string, names: string[]) {
+async function listen(page: Page, path: string, names: string[], scene = false) {
   await page.addInitScript(() => {
     const qa = { heard: [] as { seconds: number; at: number }[], pressed: 0 };
     Object.assign(window, { qa });
@@ -13,7 +16,7 @@ async function listen(page: Page, path: string, names: string[]) {
       return start.apply(this, args);
     };
   });
-  await openSetup(page, path);
+  await openSetup(page, path, undefined, scene);
   const lengths = await page.evaluate(async (names) => {
     const context = new AudioContext();
     return Promise.all(names.map(async (name) => {
@@ -43,6 +46,21 @@ test("扭蛋機：掉到地上那一刻響、按打開就響", async ({ page }) 
   await page.getByRole("button", { name: "打開", exact: true }).click();
   await expect.poll(async () => (await heard()).map((s) => s.name)).toEqual(["gacha-drop", "gacha-open"]);
   expect((await heard())[1].at).toBeLessThan(500);
+});
+
+test("爬格子：彈珠一顆比一顆高、停在最高音，彈簧放開才響發射，到底響一次", async ({ page }) => {
+  test.slow();
+  const steps = [1, 2, 3, 4, 5, 6].map((step) => `ladder-load-${step}`);
+  const heard = await listen(page, "/draw/ladder", [...steps, "ladder-turn", "ladder-launch", "ladder-finish"], true);
+  const names = async () => (await heard()).map((s) => s.name);
+  await page.getByRole("button", { name: "開始", exact: true }).click();
+  const ready = [...steps, "ladder-turn"];
+  await expect.poll(names, { timeout: 15_000 }).toEqual(ready);
+  await page.getByRole("button", { name: "爬下一位" }).click();
+  await expect.poll(names, { timeout: 30_000 }).toEqual([...ready, "ladder-launch", "ladder-finish", "ladder-turn"]);
+  const launch = (await heard())[7];
+  expect(launch.at).toBeGreaterThan(400);
+  expect(launch.at).toBeLessThan(700);
 });
 
 test("計時器：時間到只響一次，再調音效也不重響", async ({ page }) => {

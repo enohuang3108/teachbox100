@@ -32,6 +32,8 @@
 | `wheel-spin.mp3`（轉盤轉動，照 4.2 秒減速做的，改 `SPIN_MS` 要重做） | 同名 |
 | `ladder-turn.mp3`（爬格子輪到下一位）、`memory-flip.mp3`（翻牌）、`morris-place.mp3`（圈叉落棋）、`rail-track.mp3`（放鐵軌） | 同名 |
 | `rail-depart.mp3`、`rail-connect.mp3`（火車開動、鐵路接通） | 同名 |
+| `ladder-load-1.mp3`～`-6.mp3`、`ladder-launch.mp3`（彈珠進管子、發射） | 選的是試聽用的對照音，做法在 Sound Studio 的 `projects/teachbox100/references/ladder-src/`；進管子是把一句六個音切開 |
+| `ladder-finish.mp3`（彈珠到底） | 同名 |
 | `rail-crash.mp3`（火車往前衝到倒地，照 `IMPACT_MS` 對好的） | 木琴加現成錄音混的，做法在 Sound Studio 的 `projects/teachbox100/references/rail-crash-src/` |
 | `password-unlock.mp3`（終極密碼破解，一個檔就是完整的慶祝） | 同名 |
 | `scoreboard-plus.mp3`、`scoreboard-minus.mp3`（計分板加分、扣分） | 同名 |
