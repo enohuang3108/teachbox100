@@ -1,5 +1,7 @@
 import { appInfo } from "@/app/pages.config";
 import { INDEXABLE, SITE_URL } from "@/lib/seo";
+import { loadWatchScript } from "@/lib/load-watch";
+import { AppStarted } from "@/components/atoms/AppStarted";
 import { Background } from "@/components/atoms/Background";
 import { AppChrome } from "@/components/molecules/AppChrome";
 import { BackScrollRestoration } from "@/components/atoms/BackScrollRestoration";
@@ -71,6 +73,18 @@ export default function RootLayout({
   return (
     <PageTransitions>
       <html lang="zh-TW">
+        {process.env.NODE_ENV === "production" && (
+          <head>
+            <script
+              dangerouslySetInnerHTML={{
+                __html: loadWatchScript({
+                  release: process.env.VERCEL_GIT_COMMIT_SHA ?? "",
+                  environment: `vercel-${process.env.VERCEL_ENV ?? "local"}`,
+                }),
+              }}
+            />
+          </head>
+        )}
         {process.env.NEXT_PUBLIC_UMAMI_URL &&
           process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID && (
             <Script
@@ -110,6 +124,7 @@ export default function RootLayout({
           </div>
           <div className="block noscript:hidden">
             {/* PostHog 先關掉（2026-12-28）：每頁省約 190 KB。要開回來就在這裡放回 components/PostHogPageView.tsx 的 <PostHogPageView /> */}
+            <AppStarted />
             <ZhuyinFontController />
             <BackScrollRestoration />
             <AppChrome />
