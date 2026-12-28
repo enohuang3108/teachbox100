@@ -10,7 +10,7 @@ const KEEP_REMOVED = 200;
 
 type Row = { kind: Kind; id: string; updated_at: string | number; rev: string | number; gone: boolean };
 
-export async function syncLibrary(userId: string, { cursor, changes }: SyncRequest): Promise<Omit<SyncResponse, "user">> {
+export async function syncLibrary(userId: string, { cursor, changes }: Pick<SyncRequest, "cursor" | "changes">): Promise<Omit<SyncResponse, "user">> {
   return transaction(async (query) => {
     const box = ({ kind, id }: Pick<Change, "kind" | "id">) => `library:${userId}:${kind}:${id}`;
     // 同一個人的兩台裝置排隊寫，份數才算得準、rev 才不會跳過還沒寫完的

@@ -8,8 +8,11 @@ const BATCH_BYTES = 500_000;
 const DEBOUNCE = 3_000;
 /** 沒有登入時的題庫與名單，登出後放回來 */
 const GUEST = "library-guest";
-/** 登出時一起清掉的工具設定：老師填過學生或隊伍的名字 */
-const WITH_NAMES = ["wheel-spinner", "gacha-machine", "ladder", "scoreboard", "monopoly-game", "territory-game", "morris-game", "cannon-game"];
+/**
+ * 換人用這台裝置時留下來的，其他全部清掉：工具設定裡到處都可能有學生的名字（名單、隊名、骰面、檢討題目）。
+ * 列「留」不列「清」，以後新增的設定預設就會清掉。
+ */
+const KEEP = new Set([GUEST, "library-sync", "question-banks", "class-rosters", "question-speech", "noise-meter", "practiceSound", "home-theme", "offline-assets-version", "buzz-uid"]);
 
 const local = (): Change[] => [
   ...useQuestionLibrary.getState().banks.map((data) => ({ kind: "bank" as const, id: data.id, updatedAt: data.updatedAt, data })),
@@ -75,23 +78,26 @@ function apply(sent: Change[], { items, cursor, rejected }: SyncResponse) {
 }
 
 class SignedOut extends Error {}
+class OtherAccount extends Error {}
 
-async function call(cursor: number, changes: Change[]): Promise<SyncResponse> {
-  const res = await fetch("/api/library", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cursor, changes }) });
+async function call(userId: string | null, cursor: number, changes: Change[]): Promise<SyncResponse> {
+  const res = await fetch("/api/library", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId, cursor, changes }) });
   if (res.status === 401) throw new SignedOut();
+  if (res.status === 409) throw new OtherAccount();
   if (!res.ok) throw new Error(String(res.status));
   return res.json();
 }
 
 async function round() {
   const { known, removed, user } = useSyncState.getState();
+  if (!user) return;
   let over = 0;
   for (const changes of batches(pending(local(), known, removed))) {
     let sent = changes;
     for (;;) {
-      const answer = await call(useSyncState.getState().cursor, sent);
-      // 別的分頁換了帳號：這份回應不是給現在這些資料的
-      if (answer.user.id !== user?.id || useSyncState.getState().user?.id !== user.id) return;
+      const answer = await call(user.id, useSyncState.getState().cursor, sent);
+      // 等回應的時候別的分頁登出或換了帳號：這份不是給現在這些資料的
+      if (useSyncState.getState().user?.id !== user.id) return;
       apply(sent, answer);
       over += answer.rejected.length;
       if (!answer.more) break;
@@ -115,6 +121,7 @@ export function sync(): Promise<void> {
       await round();
       useSync.setState({ status: "idle" });
     } catch (error) {
+      if (error instanceof OtherAccount) return void arrive();
       useSync.setState({ status: error instanceof SignedOut ? "expired" : "failed" });
     } finally {
       running = null;
@@ -168,14 +175,17 @@ export async function signIn() {
 async function arrive() {
   useSync.setState({ status: "syncing" });
   try {
-    const { user } = await call(0, []);
+    const { user } = await call(null, 0, []);
     const before = useSyncState.getState().user;
     if (before?.id === user.id) {
       useSync.setState({ status: "idle" });
       return void sync();
     }
-    // 上一位老師沒登出就換人：他的東西不能進到這個帳號
-    if (before) replaceLocal([], []);
+    // 上一位老師沒登出就換人：先把他的東西清乾淨，重新載入再當成剛登入
+    if (before) {
+      await wipe([], []);
+      return location.replace(`${location.pathname}?signed-in=1`);
+    }
     useSync.setState({ status: "idle" });
     const banks = useQuestionLibrary.getState().banks.length;
     const rosters = useRosterLibrary.getState().rosters.length;
@@ -206,17 +216,23 @@ export function join(add: boolean) {
   void sync();
 }
 
-/** 把這位老師的東西從這台清掉，放回登入前的，重新載入 */
-async function leave() {
-  const guest = JSON.parse(localStorage.getItem(GUEST) ?? "null") as { banks: SavedBank[]; rosters: Roster[] } | null;
+/** 把這位老師的東西從這台清掉。記憶體裡還有一份，呼叫完要馬上重新載入 */
+async function wipe(banks: SavedBank[], rosters: Roster[]) {
   clearTimeout(timer);
+  // 先忘掉帳號再換資料，換資料時才不會觸發同步
   useSyncState.setState(NOBODY);
-  replaceLocal(guest?.banks ?? [], guest?.rosters ?? []);
-  localStorage.removeItem(GUEST);
-  for (const name of WITH_NAMES) localStorage.removeItem(name);
+  replaceLocal(banks, rosters);
+  for (const key of Object.keys(localStorage)) if (!KEEP.has(key)) localStorage.removeItem(key);
   sessionStorage.clear();
   // 打開過的分享連結也可能有名單
   if ("caches" in window) await caches.delete("apis").catch(() => false);
+}
+
+/** 登出：放回登入前的 */
+async function leave() {
+  const guest = JSON.parse(localStorage.getItem(GUEST) ?? "null") as { banks: SavedBank[]; rosters: Roster[] } | null;
+  localStorage.removeItem(GUEST);
+  await wipe(guest?.banks ?? [], guest?.rosters ?? []);
   location.assign("/my/banks");
 }
 

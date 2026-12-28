@@ -102,13 +102,14 @@ describe("同步題庫與名單", () => {
 });
 
 it("格式不對的整包不收", () => {
-  const ok = { cursor: 0, changes: [bank("a"), roster("b", ["甲"]), gone("c", T)] };
+  const ok = { userId: "u1", cursor: 0, changes: [bank("a"), roster("b", ["甲"]), gone("c", T)] };
   expect(isSyncRequest(ok)).toBe(true);
+  expect(isSyncRequest({ userId: null, cursor: 0, changes: [] })).toBe(true);
   const bad = [
-    null, {}, { cursor: -1, changes: [] }, { cursor: 0, changes: [{ ...bank("a"), kind: "user" }] },
-    { cursor: 0, changes: [{ ...bank("a"), id: "別的" }] }, { cursor: 0, changes: [{ ...bank("a"), updatedAt: T + 1 }] },
-    { cursor: 0, changes: [roster("b", [])] }, { cursor: 0, changes: [roster("b", Array(61).fill("甲"))] },
-    { cursor: 0, changes: [{ ...bank("a"), kind: "roster" }] },
+    null, {}, { cursor: 0, changes: [] }, { userId: null, cursor: 0, changes: [bank("a")] }, { userId: "u1", cursor: 0, changes: [bank("a"), bank("a", T + 1)] }, { userId: "u1", cursor: -1, changes: [] }, { userId: "u1", cursor: 0, changes: [{ ...bank("a"), kind: "user" }] },
+    { userId: "u1", cursor: 0, changes: [{ ...bank("a"), id: "別的" }] }, { userId: "u1", cursor: 0, changes: [{ ...bank("a"), updatedAt: T + 1 }] },
+    { userId: "u1", cursor: 0, changes: [roster("b", [])] }, { userId: "u1", cursor: 0, changes: [roster("b", Array(61).fill("甲"))] },
+    { userId: "u1", cursor: 0, changes: [{ ...bank("a"), kind: "roster" }] },
   ];
   for (const value of bad) expect(isSyncRequest(value)).toBe(false);
 });

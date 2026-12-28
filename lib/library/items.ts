@@ -18,6 +18,8 @@ export interface Change {
   data: Item | null;
 }
 export interface SyncRequest {
+  /** 這些改動是誰的；伺服器比對登入的人，不同就不收。null 只用來問「現在登入的是誰」，不能帶改動 */
+  userId: string | null;
   cursor: number;
   changes: Change[];
 }
@@ -58,4 +60,7 @@ function isChange(v: unknown): v is Change {
 
 /** 內容是別人的瀏覽器送來的，一筆不對就整包不收 */
 export const isSyncRequest = (v: unknown): v is SyncRequest =>
-  isObject(v) && isTime(v.cursor) && Array.isArray(v.changes) && v.changes.length <= 200 && v.changes.every(isChange);
+  isObject(v) && isTime(v.cursor) && Array.isArray(v.changes) && v.changes.length <= 200 && v.changes.every(isChange) &&
+  // 同一份重複出現會讓份數算錯
+  new Set(v.changes.map(keyOf)).size === v.changes.length &&
+  (isText(v.userId) || (v.userId === null && v.changes.length === 0));

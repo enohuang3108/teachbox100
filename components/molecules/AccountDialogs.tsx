@@ -45,7 +45,7 @@ export function AccountDialogs() {
         description={
           leaving?.act === "delete"
             ? "帳號裡的題庫和名單會全部刪除，救不回來。已經發出去的分享連結不受影響。"
-            : `${leaving?.left ? `有 ${leaving.left} 個改動還沒同步，登出就沒了。` : "教材都存在帳號裡，下次登入就回來。"}這台裝置上的教材，和抽籤、計分板裡填過的名字會清掉。`
+            : `${leaving?.left ? `有 ${leaving.left} 個改動還沒同步，登出就沒了。` : "教材都存在帳號裡，下次登入就回來。"}這台裝置上的教材，和各個遊戲裡填過的內容會清掉。`
         }
         cancel="取消"
         confirm={leaving?.act === "delete" ? "刪除帳號" : "登出"}

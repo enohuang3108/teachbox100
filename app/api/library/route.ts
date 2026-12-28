@@ -23,6 +23,8 @@ export async function POST(request: Request) {
       return fail("invalid", 400);
     }
     if (!isSyncRequest(body)) return fail("invalid", 400);
+    // 另一個分頁換了帳號、這個分頁還拿著上一位的教材：一筆都不能寫進來
+    if (body.userId !== null && body.userId !== session.user.id) return fail("other account", 409);
     if (body.changes.some((change) => JSON.stringify(change.data).length > MAX_ITEM_BYTES)) return fail("too large", 413);
     const { id, email, name, image = null } = session.user;
     return NextResponse.json({ user: { id, email, name, image }, ...(await syncLibrary(id, body)) });

@@ -99,3 +99,27 @@ test("首頁與單元頁的頭像都能登入；從首頁登入回來照樣問",
   await expect.poll(() => cloud.sent.length).toBe(1);
   await expect(page.getByRole("button", { name: "帳號：teacher@example.com" })).toBeVisible();
 });
+
+test("沒登出就換人登入：舊分頁的改動不會送進新帳號，填過的名字清掉", async ({ page }) => {
+  const seen: { userId: string | null; changes: Item[] }[] = [];
+  await page.route("**/api/library", async (route) => {
+    const body = route.request().postDataJSON() as { userId: string | null; changes: Item[] };
+    seen.push(body);
+    // 伺服器認得的是乙老師
+    if (body.userId !== null && body.userId !== "u2") return route.fulfill({ status: 409, json: {} });
+    await route.fulfill({ json: { user: { id: "u2", email: "b@example.com", name: "乙老師", image: null }, items: [], cursor: 1, more: false, rejected: [] } });
+  });
+  await page.goto("/privacy");
+  await page.evaluate(() => {
+    const save = (key: string, state: unknown) => localStorage.setItem(key, JSON.stringify({ state, version: 0 }));
+    save("library-sync", { user: { id: "u1", email: "a@example.com", name: "甲老師", image: null }, cursor: 1, known: {}, removed: {} });
+    save("class-rosters", { rosters: [{ id: "r1", title: "甲的班", names: ["王小明"], updatedAt: 1 }] });
+    save("wheel-spinner", { text: "王小明" });
+    localStorage.setItem("buzz-name", "王小明");
+  });
+  await page.goto("/my/rosters");
+  await expect(page.getByRole("button", { name: "帳號：b@example.com" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "編輯甲的班" })).toHaveCount(0);
+  expect(seen.filter((r) => r.userId !== "u1").flatMap((r) => r.changes)).toEqual([]);
+  expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain("王小明");
+});
