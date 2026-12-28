@@ -43,7 +43,7 @@ specs_for() {
     lib/questions/*|components/organisms/BankEditor.tsx|components/organisms/QuestionBankStep.tsx) echo question-library question-reading shared-bank-selection ;;
     lib/rosters/*|lib/backup.ts|components/organisms/RosterPicker.tsx|components/organisms/BackupButton.tsx) echo class-roster ;;
     lib/load-watch.ts|components/atoms/AppStarted.tsx) echo load-watch ;;
-    lib/share/*|lib/short-link.ts|app/api/share/*|app/s/*) echo open-share-link memory-photo-share ;;
+    lib/share/*|lib/shares.ts|lib/db.ts|lib/crypt.ts|lib/short-link.ts|app/api/share/*|app/s/*) echo open-share-link memory-photo-share ;;
     app/draw/wheel/*|components/wheel/*|lib/wheel/*) echo class-roster wheel-result ;;
     app/draw/gacha/*|components/gacha/*|lib/gacha/*) echo gacha unit-sounds ;;
     app/draw/ichiban/*|components/ichiban/*|lib/ichiban/*) echo ichiban ichiban-sound ;;

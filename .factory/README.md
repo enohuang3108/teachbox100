@@ -9,7 +9,7 @@ agent 冷啟動時讀這份：哪些能自己驗證、哪些動作要停手。�
 |---|---|---|---|---|
 | 網站（Next.js 15 App Router，21 個單元＋首頁、分類頁） | ✅ | 人手開的在 3100（`pnpm dev`）。agent 另開：`E2E_PORT=3199 NEXT_DIST_DIR=.next-e2e pnpm test:e2e <檔>`（Playwright 自己起 server）；3D 單元（一番賞）加 `E2E_SERVER_MODE=production` | `curl -sf http://127.0.0.1:3199/` 回 200 | ✅ headless Chromium；canvas／3D 需要 GPU 才準 |
 | PWA 離線（`@serwist/next` service worker） | | `pnpm build && pnpm start`（dev 不註冊 SW） | 瀏覽器 `navigator.serviceWorker.controller` 不是 null | ✅ |
-| 短連結 API（`app/api/share`，Upstash Redis） | | 跟網站同一台 server；需要 `.env.local` 的 `KV_REST_API_*` | `POST /api/share` 回 200 | ⚠️ 要金鑰，且寫進**正式共用的 Redis**（見 Doors #10） |
+| 分享連結 API（`app/api/share`，Neon＋Upstash Redis） | | 跟網站同一台 server；需要 `.env.local` 的 `DATABASE_URL`、`DATA_KEY`、`KV_REST_API_*` | `POST /api/share` 回 200 | ⚠️ 要金鑰；次數限制寫進**正式共用的 Redis**，連結寫進 `DATABASE_URL` 指的那個庫（見 Doors #10） |
 | 計分板搶答（WebRTC＋公開 nostr relay） | | `LIVE_WEBRTC=1 pnpm test:e2e e2e/scoreboard-live.spec.ts` | 兩個學生瀏覽器加入房間 | ⚠️ 要能連外網的 relay；真手機斷線重連只能實機 |
 | 麥克風、觸控手感、音效、投影可讀性 | | — | — | ❌ 真機，見 `docs/testing.md` 第三欄、`docs/qa/cases/` |
 
@@ -44,12 +44,12 @@ one-way 全部在 `one-way-doors`，由 hook 擋下；改規則後跑 `~/agent-k
 | 2 | 改寫遠端歷史：`push --force`／`-f`／`--force-with-lease`、`--delete`、`:ref`、`+ref`、`--mirror`、`--prune` | one-way | 遠端歷史消失 | 無 |
 | 3 | 丟棄未提交的改動：`checkout --`／`checkout .`／`-f`、`restore`、`reset --hard`、`clean -f`、`stash drop/clear`、`switch --discard-changes` | one-way | 使用者手改的檔案會一起消失。還原自己的暫存改動：先 `cp` 備份、再 `cp` 回來 | 無 |
 | 4 | Vercel CLI：`--prod`、`rollback`、`promote`、`remove`／`rm`、`redeploy`、`alias`、`env add/rm/update`、`domains add/rm` | one-way | 動到正式站；env 沒有歷史 | 無 |
-| 5 | Upstash Redis 刪資料：REST `/del`、`/flushdb`、`/flushall`、`redis-cli del/flush*`、`.del(` | one-way | 本機與正式站共用同一個 Redis（`lib/short-link.ts:15`），刪掉的是老師分享出去的連結 | 無 |
+| 5 | Upstash Redis 刪資料：REST `/del`、`/flushdb`、`/flushall`、`redis-cli del/flush*`、`.del(` | one-way | 本機與正式站共用同一個 Redis，刪掉的是老師以前分享出去的連結與贊助紀錄 | 無 |
 | 6 | `pnpm seo:indexnow`（送 sitemap 到 IndexNow） | two-way | 重送只是再通知搜尋引擎一次，無害 | 不需要；照慣例部署後跑 |
 | 7 | `gh issue create/comment/close` | two-way | 自己的 repo；`qa.md:91` 仍規定 issue 內文先給使用者看 | `gh issue delete <n> --yes`、`gh issue reopen <n>` |
 | 8 | 一般 `git push`（非 main 分支） | two-way | 只產生 Vercel preview | 刪遠端分支屬 #2，要人做 |
 | 9 | `pnpm build` 上傳 Sentry source map（`.env.sentry-build-plugin` 有 token） | two-way | 只是符號檔 | Sentry 後台刪 release 檔案 |
-| 10 | dev／e2e 建短連結寫進共用 Redis | two-way | 非 production 的連結 30 天自動過期（`lib/short-link.ts:15`） | 等 TTL |
+| 10 | dev／e2e 建分享連結寫進 `DATABASE_URL` | two-way | 非 production 的連結 30 天自動過期（`lib/shares.ts`） | 等 TTL |
 
 不算 door：計分板對公開 nostr relay 只送 ephemeral event；`pnpm seo:rank` 只讀 GSC、結果寫進本機 `docs/seo/history.md`。
 
@@ -79,7 +79,7 @@ agent 推分支一律寫出分支名：`git push -u origin <branch>`。
 
 ## 平台限制
 
-- **網站、PWA、短連結 API**：雲端 Linux 可以跑 `pnpm lint`、`pnpm test`、`pnpm test:e2e`（headless Chromium）。短連結要 Redis 金鑰，且會寫進正式共用庫；沒金鑰時只跑 `lib/short-link.test.ts` 這類替身測試
+- **網站、PWA、分享連結 API**：雲端 Linux 可以跑 `pnpm lint`、`pnpm test`、`pnpm test:e2e`（headless Chromium）。建分享連結要資料庫與 Redis 金鑰；沒金鑰時只跑 `lib/shares.test.ts`（PGlite）、`lib/short-link.test.ts` 這類測試
 - **canvas、three.js（一番賞、扭蛋機）**：headless 沒 GPU 時畫面與時序不準；計時別用 Playwright `waitFor`；要在 Mac（真 GPU）或開 GPU 的 headless 跑
 - **計分板 WebRTC**：要能連公開 nostr relay（`scripts/probe-relays.mjs` 測寫入）；校園網路、手機飛航重連只能實機
 - **麥克風、觸控手感、喇叭、投影全螢幕**：只能實機，走 `/qa-test`（`docs/qa/cases/`）
@@ -99,7 +99,7 @@ agent 推分支一律寫出分支名：`git push -u origin <branch>`。
 |---|---|---|
 | 網站 | 這個 worktree 自己的 `next dev`（port 3200–3299）＋ repo 的 Playwright spec（`E2E_REUSE_SERVER`、`--trace on`）＋ `playwright screenshot` | ✅ 5 個功能、14 個 sub（`home`／`draw`／`clock`／`multiplication`／`quiz`） |
 | PWA 離線 | `launch prod` | 已建檔，沒有在 brigade 跑過 journey |
-| 短連結 API | 攔截 `/api/share/*`（`quiz share-open`） | 只驗 client 端；真的 `POST` 會寫進正式 Redis，不放進 drive |
+| 分享連結 API | 攔截 `/api/share/*`（`quiz share-open`） | 只驗 client 端；真的 `POST` 會寫進資料庫與正式 Redis，不放進 drive |
 | 計分板搶答 | `LIVE_WEBRTC=1 pnpm test:e2e e2e/scoreboard-live.spec.ts` | 不在 map 裡：要連公開 relay，結果看 relay 狀況 |
 | 麥克風、觸控、音效、投影 | — | verified-unreachable：要實機，走 `/qa-test`（`docs/testing.md` 第三欄） |
 
@@ -107,7 +107,7 @@ agent 推分支一律寫出分支名：`git push -u origin <branch>`。
 
 - headless Chromium 代替真實瀏覽器：沒有 GPU 合成、沒有中文語音（領地戰的 journey 關掉了 `speechSynthesis`）、沒有真的觸控
 - `next dev` 代替正式部署：沒有 Vercel CDN 快取、沒有 service worker（只有 `launch prod` 才有）、Sentry environment 是 `e2e`
-- 分享連結的 API 用攔截代替：預覽 UI 驗過了，Redis 讀寫與 TTL 只靠 `lib/short-link.test.ts`
+- 分享連結的 API 用攔截代替：預覽 UI 驗過了，資料庫讀寫靠 `lib/shares.test.ts`、舊短連結靠 `lib/short-link.test.ts`
 - `Math.random` 固定（multiplication `finish`）：題序可以重現，但紙屑會疊成一片
 
 **隔離**：每個 worktree 用自己的 port（`3200 + 路徑雜湊 % 100`）、distDir（`.next-brigade-<n>`）、state（`$TMPDIR/teachbox100-brigade-<key>/`）。

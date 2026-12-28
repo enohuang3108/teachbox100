@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { STARTER_DECK } from "@/lib/memory/game";
 import { defaultIchibanPrizes } from "@/lib/ichiban/prizes";
 import { DEFAULT_SETTINGS } from "@/lib/monopoly/types";
-import { defineCodec, RS, US } from "./codec";
+import { defineCodec, RS, SHARE_MAX_HASH, US } from "./codec";
 import { decodeFor, encodeFor, type SetupOf, type ShareUnit } from "./units";
 
 const samples: { [K in ShareUnit]: SetupOf<K> } = {
@@ -178,4 +178,10 @@ it("全線通車：沒有關數的舊連結照樣打得開，是一關", async (
   const old = ["1", "hard", "n", "d", "0", ""].join(US);
   const hash = await defineCodec<string>((text) => text, (text) => text).encode(old);
   expect(await decodeFor("rail-rush", hash)).toMatchObject({ level: "hard", stages: 1 });
+});
+
+it("解開後大得離譜的內容不採用，不會吃光記憶體", async () => {
+  const bomb = await defineCodec<null>(() => ["1", "0"].join(US) + RS + "a".repeat(5_000_000), () => null).encode(null);
+  expect(bomb.length).toBeLessThan(SHARE_MAX_HASH);
+  expect(await decodeFor("memory", bomb)).toBeNull();
 });

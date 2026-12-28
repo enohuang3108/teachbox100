@@ -1,6 +1,7 @@
 import { openSetup } from "./open-setup";
 import { expect, test } from "@playwright/test";
 import * as XLSX from "xlsx";
+import { interceptShare, receiveShare } from "./share-link";
 
 const workbook = XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet([
@@ -12,7 +13,7 @@ const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
 
 test("題庫清單：匯入用檔名、鉛筆編輯與勾選、分享後對方看得到題庫名稱", async ({ page, browser }) => {
   await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
-  await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
+  const shared = await interceptShare(page);
   await openSetup(page, "/quiz/territory");
   const list = page.getByRole("radiogroup", { name: "題庫" });
   await expect(list.getByRole("radio", { name: "內建題庫" })).toBeChecked();
@@ -40,14 +41,12 @@ test("題庫清單：匯入用檔名、鉛筆編輯與勾選、分享後對方�
   await expect(list).toContainText("停用 1");
 
   await page.getByRole("button", { name: "分享設定", exact: true }).click();
-  const long = page.getByRole("textbox", { name: "完整連結" });
-  await expect(long).toHaveValue(/#.+/);
-  const url = await long.inputValue();
+  const shareLink = await shared("/quiz/territory");
 
   const context = await browser.newContext();
   try {
     const recipient = await context.newPage();
-    await recipient.goto(url, { waitUntil: "domcontentloaded" });
+    await receiveShare(recipient, shareLink);
     await expect(recipient.getByText("已載入分享連結", { exact: true })).toBeVisible();
     const theirs = recipient.getByRole("radiogroup", { name: "題庫" });
     await expect(theirs.getByRole("radio", { name: "三年級自然" })).toBeChecked();

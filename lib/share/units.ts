@@ -19,7 +19,7 @@ import { wheelShare } from "@/lib/wheel/share";
 import type { ShareCodec } from "./codec";
 
 /**
- * 有分享連結的單元。key 同 `pages.config`：短連結存 `<key>#<hash>`，打開時導回 `pages[key].path`。
+ * 有分享連結的單元。key 同 `pages.config`：分享時存的是 key，打開時導回 `pages[key].path`。
  * key 一旦有連結在外面就不能改名。
  */
 export const SHARE_CODECS = {

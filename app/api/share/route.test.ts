@@ -4,10 +4,12 @@ import { DEFAULT_SETTINGS } from "@/lib/monopoly/types";
 import { POST } from "./route";
 
 const allowCreate = vi.fn();
-const createShortLink = vi.fn();
+const createShare = vi.fn();
 vi.mock("@/lib/short-link", () => ({
   allowCreate: (...a: unknown[]) => allowCreate(...a),
-  createShortLink: (...a: unknown[]) => createShortLink(...a),
+}));
+vi.mock("@/lib/shares", () => ({
+  createShare: (...a: unknown[]) => createShare(...a),
 }));
 
 let validHash = "";
@@ -30,7 +32,7 @@ const post = (body: unknown) =>
 
 beforeEach(() => {
   allowCreate.mockReset().mockResolvedValue(true);
-  createShortLink
+  createShare
     .mockReset()
     .mockResolvedValue({ id: "abcdEFGH", expiresAt: 1 });
 });
@@ -49,15 +51,15 @@ describe("POST /api/share", () => {
     ["未知單元", () => ({ unit: "timer", hash: validHash })],
     ["單元和內容對不上", () => ({ unit: "wheel", hash: validHash })],
     ["壞掉的 payload", () => ({ unit: "monopoly", hash: "setup=AAAA" })],
-  ])("%s 回 400，不碰 Redis", async (_, body) => {
+  ])("%s 回 400，不碰資料庫", async (_, body) => {
     expect((await post(body())).status).toBe(400);
     expect(allowCreate).not.toHaveBeenCalled();
   });
 
-  it("超過 64KB 回 413，不碰 Redis", async () => {
+  it("超過 256KB 回 413，不碰資料庫", async () => {
     const res = await post({
       unit: "monopoly",
-      hash: "setup=" + "A".repeat(64_001),
+      hash: "setup=" + "A".repeat(256_001),
     });
     expect(res.status).toBe(413);
     expect(allowCreate).not.toHaveBeenCalled();
@@ -68,12 +70,12 @@ describe("POST /api/share", () => {
     expect((await post({ unit: "monopoly", hash: validHash })).status).toBe(
       429,
     );
-    expect(createShortLink).not.toHaveBeenCalled();
+    expect(createShare).not.toHaveBeenCalled();
   });
 
-  it("Redis 出錯回 503", async () => {
+  it("資料庫出錯回 503", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    createShortLink.mockRejectedValue(new Error("down"));
+    createShare.mockRejectedValue(new Error("down"));
     expect((await post({ unit: "monopoly", hash: validHash })).status).toBe(
       503,
     );

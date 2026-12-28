@@ -13,7 +13,6 @@ import { SHARE_MAX_HASH } from "@/lib/share/codec";
 import {
   encodeFor,
   prepareFor,
-  sharePath,
   type SetupOf,
   type ShareUnit,
 } from "@/lib/share/units";
@@ -22,25 +21,44 @@ import { useEffect, useState } from "react";
 
 // 會超過上限的只有翻牌照片（已先壓到最小一級），講具體原因老師才知道要改什麼
 const tooLargeReason = (unit: ShareUnit) =>
-  unit === "memory"
-    ? "圖片過大，短連結放不下。請減少照片，或改用完整連結"
-    : "內容過大，短連結放不下，請用完整連結";
+  unit === "memory" ? "圖片過大，請減少照片再分享" : "內容過大，請減少題目再分享";
 
 const PRESS =
   "transition-transform duration-press ease-out active:scale-[0.97]";
 
-type Short =
+type Link =
   | { state: "loading" }
   | { state: "ok"; url: string; expiresAt: number }
-  | { state: "failed"; reason: string };
+  | { state: "failed"; reason: string; retry: boolean };
 
 export type ShareConfig = {
   [K in ShareUnit]: { unit: K; setup: SetupOf<K> };
 }[ShareUnit];
 
+async function createLink({ unit, setup }: ShareConfig): Promise<Link> {
+  const tooLarge: Link = { state: "failed", reason: tooLargeReason(unit), retry: false };
+  try {
+    const hash = await encodeFor(unit, await prepareFor(unit, setup as never));
+    // 已知放不下就不打 API，省一次往返與次數額度
+    if (hash.length > SHARE_MAX_HASH) return tooLarge;
+    const res = await fetch("/api/share", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ unit, hash }),
+    });
+    if (res.status === 413) return tooLarge;
+    if (res.status === 429) return { state: "failed", reason: "分享太頻繁，請一分鐘後再試", retry: true };
+    if (!res.ok) throw new Error(String(res.status));
+    const { id, expiresAt } = (await res.json()) as { id: string; expiresAt: number };
+    return { state: "ok", url: `${location.origin}/s/${id}`, expiresAt };
+  } catch {
+    return { state: "failed", reason: "連結沒有產生，請檢查網路再試一次", retry: true };
+  }
+}
+
 /**
- * 按分享才掛載（`{open && <ShareDialog />}`）：掛載時編碼、建短連結，
- * 每次打開都是新的狀態，沒按分享就不佔 Redis 額度。
+ * 按分享才掛載（`{open && <ShareDialog />}`）：掛載時編碼、建連結，
+ * 每次打開都是新的狀態，沒按分享就不佔資料庫。
  */
 export function ShareDialog({
   share,
@@ -49,125 +67,25 @@ export function ShareDialog({
   share: ShareConfig;
   onClose: () => void;
 }) {
-  const [long, setLong] = useState("");
-  const [short, setShort] = useState<Short>({ state: "loading" });
+  const [link, setLink] = useState<Link>({ state: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  const [copied, setCopied] = useState(false);
   // 取打開那一刻的設定；視窗開著時設定不會變
   const [snapshot] = useState(share);
 
+  useEffect(() => track("share", { unit: snapshot.unit }), [snapshot]);
+
   useEffect(() => {
     let alive = true;
-    const { unit, setup } = snapshot;
-    track("share", { unit });
-    prepareFor(unit, setup as never)
-      .then((prepared) => encodeFor(unit, prepared))
-      .then(async (hash) => {
-        if (!alive) return;
-        setLong(`${location.origin}${sharePath(unit)}#${hash}`);
-        // 已知放不下就不打 API，省一次往返與次數額度
-        if (hash.length > SHARE_MAX_HASH) {
-          if (alive)
-            setShort({ state: "failed", reason: tooLargeReason(unit) });
-          return;
-        }
-        try {
-          const res = await fetch("/api/share", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ unit, hash }),
-          });
-          if (res.status === 413) {
-            if (alive)
-              setShort({
-                state: "failed",
-                reason: tooLargeReason(unit),
-              });
-            return;
-          }
-          if (res.status === 429) {
-            if (alive)
-              setShort({
-                state: "failed",
-                reason: "分享太頻繁，請一分鐘後再試，或先用完整連結",
-              });
-            return;
-          }
-          if (!res.ok) throw new Error(String(res.status));
-          const { id, expiresAt } = (await res.json()) as {
-            id: string;
-            expiresAt: number;
-          };
-          if (alive)
-            setShort({
-              state: "ok",
-              url: `${location.origin}/s/${id}`,
-              expiresAt,
-            });
-        } catch {
-          // 離線或額度用完：完整連結照樣能用
-          if (alive)
-            setShort({ state: "failed", reason: "暫時無法產生，請用完整連結" });
-        }
-      });
+    void createLink(snapshot).then((next) => alive && setLink(next));
     return () => {
       alive = false;
     };
-  }, [snapshot]);
+  }, [snapshot, attempt]);
 
-  return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-lg">
-        <DialogHeader>
-          <DialogTitle>分享設定</DialogTitle>
-          <DialogDescription>
-            打開連結會帶入同樣的設定，對方確認後就能開始。
-          </DialogDescription>
-        </DialogHeader>
-        <LinkRow
-          label="短連結"
-          hint={
-            short.state === "ok"
-              ? `於 ${new Date(short.expiresAt).toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric" })} 失效`
-              : short.state === "loading"
-                ? "約 6 個月後失效"
-                : ""
-          }
-          value={
-            short.state === "ok"
-              ? short.url
-              : short.state === "loading"
-                ? null
-                : undefined
-          }
-          error={short.state === "failed" ? short.reason : undefined}
-        />
-        <LinkRow
-          label="完整連結"
-          hint="連結不會失效，但比較長"
-          value={long || null}
-        />
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-/** value：null 產生中、undefined 產生失敗 */
-function LinkRow({
-  label,
-  hint,
-  value,
-  error,
-}: {
-  label: string;
-  hint: string;
-  value: string | null | undefined;
-  error?: string;
-}) {
-  const [copied, setCopied] = useState(false);
-
-  async function copy() {
-    if (!value) return;
+  async function copy(url: string) {
     try {
-      await navigator.clipboard.writeText(value);
+      await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -175,31 +93,53 @@ function LinkRow({
     }
   }
 
+  function retry() {
+    setLink({ state: "loading" });
+    setAttempt((n) => n + 1);
+  }
+
   return (
-    <div className="space-y-1.5">
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="text-sm font-semibold text-ink">{label}</span>
-        <span className="text-caption text-muted-foreground">{hint}</span>
-      </div>
-      <div className="flex gap-2">
-        <input
-          readOnly
-          aria-label={label}
-          value={value ?? (value === null ? "產生中…" : error)}
-          onFocus={(e) => e.currentTarget.select()}
-          className={cn(
-            "h-10 min-w-0 flex-1 truncate rounded-xl bg-muted px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            value ? "text-ink" : "text-muted-foreground",
-          )}
-        />
-        <Button
-          className={cn("w-20 shrink-0 rounded-full", PRESS)}
-          disabled={!value}
-          onClick={copy}
-        >
-          {copied ? "已複製" : "複製"}
-        </Button>
-      </div>
-    </div>
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-w-lg">
+        <DialogHeader>
+          <DialogTitle>分享設定</DialogTitle>
+          <DialogDescription>
+            打開連結會帶入現在的設定，對方確認後就能開始。
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-1.5">
+          <div className="flex gap-2">
+            <input
+              readOnly
+              aria-label="分享連結"
+              value={link.state === "ok" ? link.url : link.state === "loading" ? "產生中…" : ""}
+              onFocus={(e) => e.currentTarget.select()}
+              className={cn(
+                "h-10 min-w-0 flex-1 truncate rounded-xl bg-muted px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                link.state === "ok" ? "text-ink" : "text-muted-foreground",
+              )}
+            />
+            {link.state === "failed" && link.retry ? (
+              <Button className={cn("shrink-0 rounded-full", PRESS)} onClick={retry}>
+                再試一次
+              </Button>
+            ) : (
+              <Button
+                className={cn("w-20 shrink-0 rounded-full", PRESS)}
+                disabled={link.state !== "ok"}
+                onClick={() => link.state === "ok" && copy(link.url)}
+              >
+                {copied ? "已複製" : "複製"}
+              </Button>
+            )}
+          </div>
+          <p aria-live="polite" className={cn("min-h-5 text-sm", link.state === "failed" ? "text-danger-ink" : "text-muted-foreground")}>
+            {link.state === "failed" && link.reason}
+            {link.state === "ok" &&
+              `${new Date(link.expiresAt).toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric" })}前可以打開`}
+          </p>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

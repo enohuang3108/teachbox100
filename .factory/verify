@@ -110,7 +110,7 @@ doctor() {
   ls "$HOME/Library/Caches/ms-playwright" "$HOME/.cache/ms-playwright" 2>/dev/null | grep -q '^chromium' \
     || { say "FAIL Playwright Chromium missing: pnpm exec playwright install chromium"; bad=2; }
   [ -f "$ROOT/.env.local" ] && grep -q '^KV_REST_API_URL=' "$ROOT/.env.local" \
-    && say "note: .env.local points at the shared production Redis; share links created here live 30 days (.factory/README.md door 10)" \
+    && say "note: .env.local points at the shared production Redis; share rate limits are counted there (.factory/README.md door 10)" \
     || say "note: no KV_REST_API_* in .env.local; /api/share will fail, journeys that mock it still run"
   [ $bad -eq 0 ] && { map_check || bad=1; }
   p=$(port_pid); w=$(web_pid)

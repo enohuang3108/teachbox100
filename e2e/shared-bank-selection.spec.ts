@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page, type TestInfo } from "@playwright/test";
 import { writeFile } from "node:fs/promises";
+import { interceptShare, receiveShare } from "./share-link";
 
 const title = "QA分享勾選題目";
 const assets = "docs/qa/reports/assets/2026-10-19-71adf62";
@@ -16,12 +17,10 @@ async function createBank(page: Page, baseURL: string, disableSecond: boolean) {
 }
 
 async function receiveBank(page: Page, browser: Browser, baseURL: string, testInfo: TestInfo) {
-  await page.route("**/api/share", (route) => route.fulfill({ status: 503 }));
+  const shared = await interceptShare(page);
   await createBank(page, baseURL, false);
   await page.getByRole("button", { name: "分享設定", exact: true }).click();
-  const long = page.getByRole("textbox", { name: "完整連結" });
-  await expect(long).toHaveValue(/#.+/);
-  const url = await long.inputValue();
+  const shareLink = await shared("/quiz/territory");
   const context = await browser.newContext({
     viewport: testInfo.project.name === "mobile" ? { width: 390, height: 844 } : { width: 1440, height: 900 },
   });
@@ -30,7 +29,7 @@ async function receiveBank(page: Page, browser: Browser, baseURL: string, testIn
     await createBank(setup, baseURL, true);
     await setup.close();
     const recipient = await context.newPage();
-    await recipient.goto(url, { waitUntil: "domcontentloaded" });
+    await receiveShare(recipient, shareLink);
     await expect.poll(() => new URL(recipient.url()).hash).toBe("");
     await expect(recipient.getByRole("dialog", { name: "領地戰設定" })).toBeVisible();
     return { context, recipient };
