@@ -1,6 +1,7 @@
 import { MAX_BANKS, type SavedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, type Question } from "@/lib/questions/types";
 import { isBankCode, JOINED, type Sharing } from "./bank-code";
+import { isGrade, isSubject } from "./public";
 import type { SyncUser } from "./state";
 import { MAX_ROSTERS, rosterError, type Roster } from "@/lib/rosters/library";
 
@@ -23,6 +24,12 @@ export interface SyncRequest {
   userId: string | null;
   cursor: number;
   changes: Change[];
+  /** 這台裝置上每份題庫玩過幾次（累計），一次同步只有第一包帶 */
+  plays?: DevicePlays;
+}
+export interface DevicePlays {
+  device: string;
+  counts: Record<string, number>;
 }
 export interface SyncResponse {
   user: SyncUser;
@@ -32,6 +39,8 @@ export interface SyncResponse {
   more: boolean;
   /** 超過份數上限、沒收下的 */
   rejected: string[];
+  /** 加入的題庫被管理者下架、剛從帳號拿掉的 */
+  takenDown?: string[];
   /** 自己的題庫各自的代碼 */
   sharing: Sharing;
 }
@@ -53,6 +62,7 @@ function isQuestion(v: unknown): v is Question {
 const isSource = (v: unknown) => isObject(v) && isBankCode(v.code) && isText(v.author) && v.author.length <= 40 && isTime(v.version) && (v.closed === undefined || typeof v.closed === "boolean");
 export const isBank = (v: unknown): v is SavedBank =>
   isObject(v) && isText(v.id) && isText(v.title) && isTime(v.updatedAt) && isTexts(v.off) && Array.isArray(v.questions) && v.questions.length > 0 && v.questions.every(isQuestion) &&
+  (v.grade === undefined || isGrade(v.grade)) && (v.subject === undefined || isSubject(v.subject)) && (v.copied === undefined || (isText(v.copied) && v.copied.length <= 32)) &&
   (v.from === undefined || (v.id.startsWith(JOINED) && isSource(v.from)));
 export const isRoster = (v: unknown): v is Roster =>
   isObject(v) && isText(v.id) && isText(v.title) && isTime(v.updatedAt) && isTexts(v.names) && rosterError({ title: v.title, names: v.names }) === null;
@@ -63,9 +73,16 @@ function isChange(v: unknown): v is Change {
   return (v.kind === "bank" ? isBank(v.data) : isRoster(v.data)) && (v.data as Item).id === v.id && (v.data as Item).updatedAt === v.updatedAt;
 }
 
+/** 一台裝置一份最多算幾次：只有自己看得到，但也不收離譜的數字 */
+export const MAX_PLAYS = 10_000;
+const isPlays = (v: unknown): v is DevicePlays =>
+  isObject(v) && isText(v.device) && /^[\w-]{8,64}$/.test(v.device) && isObject(v.counts) && Object.keys(v.counts).length <= MAX_BANKS &&
+  Object.entries(v.counts).every(([id, n]) => id.length <= 64 && Number.isInteger(n) && (n as number) > 0 && (n as number) <= MAX_PLAYS);
+
 /** 內容是別人的瀏覽器送來的，一筆不對就整包不收 */
 export const isSyncRequest = (v: unknown): v is SyncRequest =>
   isObject(v) && isTime(v.cursor) && Array.isArray(v.changes) && v.changes.length <= 200 && v.changes.every(isChange) &&
   // 同一份重複出現會讓份數算錯
   new Set(v.changes.map(keyOf)).size === v.changes.length &&
-  (isText(v.userId) || (v.userId === null && v.changes.length === 0));
+  (v.plays === undefined || isPlays(v.plays)) &&
+  (isText(v.userId) || (v.userId === null && v.changes.length === 0 && v.plays === undefined));

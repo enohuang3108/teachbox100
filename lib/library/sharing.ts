@@ -1,109 +1,131 @@
 import "server-only";
-import { digest, unseal } from "@/lib/crypt";
-import { db } from "@/lib/db";
+import { unseal } from "@/lib/crypt";
+import { db, transaction, type Query } from "@/lib/db";
 import { activeQuestions, type SavedBank } from "@/lib/questions/library";
-import { revalidateTag, unstable_cache } from "next/cache";
-import { randomInt } from "node:crypto";
-import { CODE_CHARS, JOINED, NO_NAME, type FollowRequest, type FollowResponse, type SharedBank, type Sharing } from "./bank-code";
+import { changedAt } from "@/lib/short-link";
+import { JOINED, NO_NAME, type FollowRequest, type FollowResponse, type SharedBank, type Sharing } from "./bank-code";
+import { cached, changed } from "./cached";
 import type { Change } from "./items";
+import { joinedId } from "./joined-id";
+import { flushPlays, forgetMine, myPlays, playerPass } from "./plays";
+import { forgetPublic } from "./public-server";
+import { dropRemoved, lockUser, nameMark, settle } from "./settle";
 
 /** 一次回應最多放多少：平台的回應上限是 4.5 MB */
 const PAGE_BYTES = 2_000_000;
-/** 作者改了會馬上清掉快取；這是清除剛好跟讀取撞在一起時，舊的最多留多久 */
+/** 作者改了馬上失效；沒改的也最多留一小時 */
 const HOUR = 60 * 60;
 
-const tag = (code: string) => `bank-code:${code}`;
-const forget = (codes: string[]) => codes.forEach((code) => revalidateTag(tag(code)));
-const newCode = () => Array.from({ length: 6 }, () => CODE_CHARS[randomInt(CODE_CHARS.length)]).join("");
+/** 代碼變動過：之後讀到的一定是新的（lib/library/cached.ts） */
+const forget = (codes: string[]) => changed(codes.map(joinedId));
 
-/** 加入的題庫在別人裝置上的 id。算不出來就代表代碼不是我們給的 */
-export const joinedId = (code: string) => JOINED + digest(`bank-code:${code}`).toString("hex").slice(0, 24);
-
-/** 這位老師每份題庫的代碼。登入後預設就是分享中：還沒有代碼的在這裡補上 */
+/** 這位老師每份題庫的代碼與共享狀態 */
 export async function readSharing(userId: string): Promise<Sharing> {
-  for (let tries = 0; ; tries++) {
-    const { rows } = await db().query<{ id: string; code: string | null; open: boolean | null }>(
-      `select l.id, s.code, s.open from library l
-       left join bank_shares s on s.user_id = l.user_id and s.bank_id = l.id
-       where l.user_id = $1 and l.kind = 'bank' and l.payload is not null and l.id not like $2`,
-      [userId, `${JOINED}%`],
-    );
-    const missing = rows.filter((row) => !row.code).map((row) => row.id);
-    if (!missing.length) {
-      const author = await db().query<{ name: string }>("select name from authors where user_id = $1", [userId]);
-      return { author: author.rows[0]?.name ?? "", banks: Object.fromEntries(rows.map((row) => [row.id, { code: row.code!, open: row.open! }])) };
-    }
-    if (tries === 5) throw new Error("bank code collision");
-    // 撞到別人的代碼、或另一台裝置同時補過，就再讀一次看還缺哪些
-    const codes = missing.map(newCode);
-    await db().query(
-      "insert into bank_shares (code, user_id, bank_id) select code, $1, id from unnest($2::text[], $3::text[]) as fresh (code, id) on conflict do nothing",
-      [userId, codes, missing],
-    );
-    forget(codes); // 有人猜過這個代碼時，「沒有」也存在快取裡
-  }
+  await flushPlays().catch((error) => console.error("[plays] flush failed", error));
+  const { rows } = await db().query<{ id: string } & Sharing["banks"][string]>(
+    `select s.bank_id as id, s.code, s.open, s.reason, case when exists (select 1 from removed_banks r where r.joined_id = s.joined_id) then 'removed' else s.public_state end as state, s.plays from bank_shares s
+     join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id and l.payload is not null
+     where s.user_id = $1`,
+    [userId],
+  );
+  const author = await db().query<{ name: string; by_default: boolean | null }>("select name, by_default from authors where user_id = $1", [userId]);
+  return { author: author.rows[0]?.name ?? "", byDefault: author.rows[0]?.by_default ?? null, player: playerPass(userId), mine: await myPlays(userId), banks: Object.fromEntries(rows.map(({ id, ...bank }) => [id, bank])) };
 }
 
-/** 作者的題庫存好之後叫：加入的人下次就拿到新的 */
-export async function banksChanged(userId: string, changes: Change[]) {
-  const ids = changes.filter((c) => c.kind === "bank" && !c.id.startsWith(JOINED)).map((c) => c.id);
-  if (!ids.length) return;
-  const { rows } = await db().query<{ code: string }>("select code from bank_shares where user_id = $1 and bank_id = any($2)", [userId, ids]);
-  forget(rows.map((row) => row.code));
+/** 同步的交易裡最後一步：拿掉下架的、算出每份要不要共享。codes 是 commit 之後要失效的代碼 */
+export async function settleChanges(query: Query, userId: string, changes: Change[]) {
+  const dropped = await dropRemoved(query, userId);
+  return { dropped, codes: await settleOwn(query, userId, changes) };
+}
+async function settleOwn(query: Query, userId: string, changes: Change[]) {
+  await forgetMine(query, userId, changes.filter((c) => c.kind === "bank" && !c.data).map((c) => c.id));
+  if (changes.some((c) => c.kind === "roster")) return settle(query, userId, null);
+  return settle(query, userId, changes.filter((c) => c.kind === "bank" && !c.id.startsWith(JOINED)).map((c) => c.id));
+}
+/** 交易 commit 之後才能叫 */
+export async function forgetShared(codes: string[]) {
+  if (!codes.length) return;
+  await forget(codes);
+  await forgetPublic();
 }
 
-/** 開關一份題庫的分享；不是自己的、還沒有代碼的回 false */
-export async function setOpen(userId: string, bankId: string, open: boolean) {
-  const { rows } = await db().query<{ code: string }>("update bank_shares set open = $3 where user_id = $1 and bank_id = $2 returning code", [userId, bankId, open]);
-  forget(rows.map((row) => row.code));
-  return rows.length > 0;
+/**
+ * 老師自己切換一份。names 是他看過、確定可以放的姓名；伺服器找到別的名字就還是不共享。
+ * 不是自己的、還沒同步的回 false。
+ */
+export async function setOpen(userId: string, bankId: string, open: boolean, names: string[] = []) {
+  const codes = await transaction(async (query) => {
+    await lockUser(query, userId);
+    const { rows } = await query<{ code: string }>(
+      "update bank_shares set choice = $3, allowed = case when $3 = 'share' then $4::text[] else allowed end where user_id = $1 and bank_id = $2 returning code",
+      [userId, bankId, open ? "share" : "private", names.map((name) => nameMark(userId, name))],
+    );
+    return rows.length ? settle(query, userId, [bankId]) : null;
+  });
+  if (codes) await forgetShared(codes);
+  return codes !== null;
+}
+
+/** 題庫預設要不要共享；自己切換過的那幾份不受影響 */
+export async function setDefault(userId: string, byDefault: boolean) {
+  const codes = await transaction(async (query) => {
+    await lockUser(query, userId);
+    await query("insert into authors (user_id, by_default) values ($1, $2) on conflict (user_id) do update set by_default = excluded.by_default", [userId, byDefault]);
+    return settle(query, userId, null);
+  });
+  await forgetShared(codes);
 }
 
 const codesOf = async (userId: string) =>
   (await db().query<{ code: string }>("select code from bank_shares where user_id = $1", [userId])).rows.map((row) => row.code);
 
+/** 分享時顯示的名字；空字串是不留名字 */
 export async function setAuthor(userId: string, name: string) {
-  if (name) await db().query("insert into authors (user_id, name) values ($1, $2) on conflict (user_id) do update set name = excluded.name", [userId, name]);
-  else await db().query("delete from authors where user_id = $1", [userId]);
-  forget(await codesOf(userId));
+  await db().query("insert into authors (user_id, name) values ($1, $2) on conflict (user_id) do update set name = excluded.name", [userId, name]);
+  await forgetShared(await codesOf(userId));
 }
 
 export async function deleteUser(userId: string) {
-  // 刪掉之後就查不到代碼了，先記著才清得掉快取
+  // 刪掉之後就查不到代碼了，先記著才能讓它們失效。刪之前也記一次：
+  // 刪完那一刻 Redis 剛好斷線也不能重試，靠這一次照樣失效（變動後 60 秒內開始的讀取都不留用）
   const codes = await codesOf(userId);
+  await forgetShared(codes);
   await db().query('delete from "user" where id = $1', [userId]);
-  forget(codes);
+  await forgetShared(codes).catch((error) => console.error("[sharing] forget after delete failed", error));
 }
 
-/** 快取裡放的是密文；沒有這個代碼、作者關掉或刪掉都是 null，一樣存起來 */
-const load = (code: string) =>
-  unstable_cache(
-    async () => {
-      const { rows } = await db().query<{ user_id: string; bank_id: string; payload: Uint8Array; rev: string | number; name: string | null }>(
-        `select s.user_id, s.bank_id, l.payload, l.rev, a.name from bank_shares s
-         join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id
-         left join authors a on a.user_id = s.user_id
-         where s.code = $1 and s.open and l.payload is not null`,
-        [code],
-      );
-      const row = rows[0];
-      return row ? { box: `library:${row.user_id}:bank:${row.bank_id}`, payload: Buffer.from(row.payload).toString("base64"), version: Number(row.rev), author: row.name ?? NO_NAME } : null;
-    },
-    ["bank-code", code],
-    { tags: [tag(code)], revalidate: HOUR },
-  )();
+/** 快取裡放的是密文。沒有這個代碼、作者收回或刪掉、被檢舉隱藏都是 closed；removed 是管理者下架 */
+const load = (code: string, options: { changed?: number; cachedOnly?: boolean } = {}) =>
+  cached({ key: ["bank-code", joinedId(code)], mark: joinedId(code), maxAge: HOUR, ...options }, async () => {
+    const removed = await db().query("select 1 from removed_banks where joined_id = $1", [joinedId(code)]);
+    if (removed.rows.length) return { state: "removed" as const };
+    const { rows } = await db().query<{ user_id: string; bank_id: string; payload: Uint8Array; rev: string | number; name: string | null }>(
+      `select s.user_id, s.bank_id, l.payload, l.rev, a.name from bank_shares s
+       join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id
+       left join authors a on a.user_id = s.user_id
+       where s.code = $1 and s.open and s.public_state = 'ok' and l.payload is not null`,
+      [code],
+    );
+    const row = rows[0];
+    if (!row) return { state: "closed" as const };
+    return { state: "ok" as const, box: `library:${row.user_id}:bank:${row.bank_id}`, payload: Buffer.from(row.payload).toString("base64"), version: Number(row.rev), author: row.name || NO_NAME };
+  });
 
-type Loaded = NonNullable<Awaited<ReturnType<typeof load>>>;
+type Loaded = Extract<Awaited<ReturnType<typeof load>>, { state: "ok" }>;
 function open(code: string, { box, payload, version, author }: Loaded): SharedBank {
   const bank = JSON.parse(unseal(Buffer.from(payload, "base64"), box)) as SavedBank;
   // 作者停用的題目不給，跟分享連結一樣；全部停用就當成沒停用
   const active = activeQuestions(bank);
-  return { id: joinedId(code), code, version, author, title: bank.title, questions: active.length ? active : bank.questions };
+  return { id: joinedId(code), code, version, author, title: bank.title, grade: bank.grade, subject: bank.subject, questions: active.length ? active : bank.questions };
 }
 
-export async function readBank(code: string): Promise<SharedBank | null> {
-  const found = await load(code);
-  return found && open(code, found);
+/** 這個代碼現在能不能用 */
+export const isShared = async (code: string) => (await load(code)).state === "ok";
+
+/** cachedOnly：全站猜錯太多次時不查資料庫，快取裡沒有就丟 NotCached */
+export async function readBank(code: string, cachedOnly = false): Promise<SharedBank | "closed" | "removed"> {
+  const found = await load(code, { cachedOnly });
+  return found.state === "ok" ? open(code, found) : found.state;
 }
 
 /** 加入過的題庫有沒有新的。id 對不上代碼的跳過：不能拿這裡來猜代碼 */
@@ -111,11 +133,12 @@ export async function followBanks(asked: FollowRequest["banks"]): Promise<Follow
   const banks: FollowResponse["banks"] = [];
   let bytes = 0;
   let next = 0;
+  const changes = await changedAt(asked.map((b) => joinedId(b.code)));
   for (; next < asked.length; next++) {
     const { id, code, version } = asked[next];
     if (id !== joinedId(code)) continue;
-    const found = await load(code);
-    if (!found) banks.push({ id, state: "closed" });
+    const found = await load(code, { changed: changes[next] });
+    if (found.state !== "ok") banks.push({ id, state: found.state });
     // 快取偶爾比對方手上的舊，舊的不送
     else if (found.version <= version) banks.push({ id, state: "same", author: found.author });
     else {

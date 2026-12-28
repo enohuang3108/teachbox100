@@ -1,6 +1,6 @@
 import "server-only";
 import { seal, unseal } from "@/lib/crypt";
-import { transaction } from "@/lib/db";
+import { transaction, type Query } from "@/lib/db";
 import { keyOf, LIMITS, type Change, type Kind, type SyncRequest, type SyncResponse } from "./items";
 
 /** 一次回應最多放多少：平台的回應上限是 4.5 MB */
@@ -10,7 +10,7 @@ const KEEP_REMOVED = 200;
 
 type Row = { kind: Kind; id: string; updated_at: string | number; rev: string | number; gone: boolean };
 
-export async function syncLibrary(userId: string, { cursor, changes }: Pick<SyncRequest, "cursor" | "changes">): Promise<Omit<SyncResponse, "user" | "sharing">> {
+export async function syncLibrary(userId: string, { cursor, changes }: Pick<SyncRequest, "cursor" | "changes">, after?: (query: Query) => Promise<Pick<Change, "kind" | "id">[]>): Promise<Omit<SyncResponse, "user" | "sharing">> {
   return transaction(async (query) => {
     const box = ({ kind, id }: Pick<Change, "kind" | "id">) => `library:${userId}:${kind}:${id}`;
     // 同一個人的兩台裝置排隊寫，份數才算得準、rev 才不會跳過還沒寫完的
@@ -61,6 +61,9 @@ export async function syncLibrary(userId: string, { cursor, changes }: Pick<Sync
         [userId, KEEP_REMOVED],
       );
     }
+
+    // 要跟改動一起成功的事，例如判斷題庫能不能共享。它又改過的，剛收下的也要送回去
+    for (const item of (await after?.(query)) ?? []) settled.delete(keyOf(item));
 
     const news = await query<{ kind: Kind; id: string; updated_at: string; rev: string; size: number }>(
       "select kind, id, updated_at, rev, coalesce(octet_length(payload), 0) as size from library where user_id = $1 and (rev > $2 or kind || ':' || id = any($3)) order by rev",

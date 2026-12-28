@@ -1,6 +1,8 @@
 -- 題庫代碼（ADR-0002）。內容不另存一份：拿代碼讀的就是 library 裡作者自己的那一份
 create table bank_shares (
   code text primary key,
+  -- 加入的人手上的 id，由代碼算出來、推不回代碼；玩了幾局用它記
+  joined_id text not null unique,
   user_id text not null,
   kind text not null default 'bank' check (kind = 'bank'),
   bank_id text not null,

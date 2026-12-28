@@ -3,7 +3,7 @@
 import { Button } from "@/components/atoms/shadcn/button";
 import { BankViewer } from "@/components/organisms/BankViewer";
 import { saveBank } from "@/components/organisms/useBankTools";
-import { copyTitle, useQuestionLibrary, type SavedBank } from "@/lib/questions/library";
+import { copyTitle, fingerprint, useQuestionLibrary, type SavedBank } from "@/lib/questions/library";
 import { toast } from "sonner";
 
 const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
@@ -12,7 +12,7 @@ const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]"
 export function saveAsOwn(bank: SavedBank) {
   const own = useQuestionLibrary.getState().banks.filter((b) => !b.from);
   const title = own.some((b) => b.title === bank.title) ? copyTitle(bank.title, own) : bank.title;
-  const id = saveBank({ title, questions: bank.questions, off: [] });
+  const id = saveBank({ title, questions: bank.questions, off: [], grade: bank.grade, subject: bank.subject, copied: fingerprint(bank.questions) });
   if (id) toast(`已另存成你的題庫「${title}」`);
   return id;
 }
@@ -23,7 +23,7 @@ export function JoinedBankViewer({ bank, onSavedAsOwn, onRemove, onClose }: { ba
     <BankViewer
       title={bank.title}
       description={`${bank.from?.author}的題庫，共 ${bank.questions.length} 題。${bank.from?.closed ? "" : "作者改了會跟著更新。"}`}
-      notice={bank.from?.closed ? "作者停止分享了，這是最後一版，還是可以用。" : undefined}
+      notice={bank.from?.closed ? "已停止更新，這是最後一版。" : undefined}
       questions={bank.questions}
       onClose={onClose}
       actions={

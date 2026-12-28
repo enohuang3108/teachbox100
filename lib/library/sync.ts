@@ -1,6 +1,10 @@
 import { useQuestionLibrary, type SavedBank } from "@/lib/questions/library";
 import { useRosterLibrary, type Roster } from "@/lib/rosters/library";
-import { keyOf, type Change, type Kind, type SyncResponse } from "./items";
+import { toast } from "sonner";
+import { keyOf, type Change, type DevicePlays, type Kind, type SyncResponse } from "./items";
+import type { Sharing } from "./bank-code";
+import { changeSharing, takeDown } from "./follow";
+import { landed, resetPlays, takePlays, useBankPlays } from "./my-plays";
 import { NOBODY, useSync, useSyncState } from "./state";
 
 /** 一次送多少；伺服器一包收 2 MB */
@@ -59,7 +63,10 @@ export function merge<T extends { id: string; updatedAt: number }>(mine: T[], ki
   return [...kept, ...[...news.values()].filter((c) => c.data && !ids.has(c.id)).map((c) => c.data as unknown as T)];
 }
 
-function apply(sent: Change[], { items, cursor, rejected, sharing }: SyncResponse) {
+function apply(sent: Change[], { items, cursor, rejected, sharing, takenDown }: SyncResponse) {
+  // 先拿掉再併：併進來的刪除紀錄沒有原因，老師只會看到它不見了
+  if (takenDown?.length) takeDown(takenDown);
+  tellPulled(useSyncState.getState().sharing, sharing);
   const skip = new Set([...rejected, ...items.map(keyOf)]);
   useSyncState.setState((s) => {
     const known = { ...s.known };
@@ -77,11 +84,17 @@ function apply(sent: Change[], { items, cursor, rejected, sharing }: SyncRespons
   useRosterLibrary.setState((s) => ({ rosters: merge<Roster>(s.rosters, "roster", items) }));
 }
 
+/** 原本共享中、改完出現學生姓名而收回的：馬上說，不能等老師自己發現 */
+function tellPulled(before: Sharing, after: Sharing | undefined) {
+  for (const { id, title } of useQuestionLibrary.getState().banks)
+    if (before.banks[id]?.open && after?.banks[id]?.reason === "names") toast.warning(`「${title}」有學生姓名，已改成只有自己`, { duration: 10_000 });
+}
+
 class SignedOut extends Error {}
 class OtherAccount extends Error {}
 
-async function call(userId: string | null, cursor: number, changes: Change[]): Promise<SyncResponse> {
-  const res = await fetch("/api/library", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId, cursor, changes }) });
+async function call(userId: string | null, cursor: number, changes: Change[], plays?: DevicePlays): Promise<SyncResponse> {
+  const res = await fetch("/api/library", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId, cursor, changes, plays }) });
   if (res.status === 401) throw new SignedOut();
   if (res.status === 409) throw new OtherAccount();
   if (!res.ok) throw new Error(String(res.status));
@@ -92,13 +105,17 @@ async function round() {
   const { known, removed, user } = useSyncState.getState();
   if (!user) return;
   let over = 0;
+  // 跟著第一包走，不為了次數多送一次；題庫也不會因為玩了一局就重存
+  let plays = takePlays(useQuestionLibrary.getState().banks.map((b) => b.id));
   for (const changes of batches(pending(local(), known, removed))) {
     let sent = changes;
     for (;;) {
-      const answer = await call(user.id, useSyncState.getState().cursor, sent);
+      const answer = await call(user.id, useSyncState.getState().cursor, sent, plays);
       // 等回應的時候別的分頁登出或換了帳號：這份不是給現在這些資料的
       if (useSyncState.getState().user?.id !== user.id) return;
       apply(sent, answer);
+      landed(plays, answer.sharing?.mine);
+      plays = undefined;
       over += answer.rejected.length;
       if (!answer.more) break;
       sent = [];
@@ -175,7 +192,7 @@ export async function signIn() {
 async function arrive() {
   useSync.setState({ status: "syncing" });
   try {
-    const { user } = await call(null, 0, []);
+    const { user, sharing } = await call(null, 0, []);
     const before = useSyncState.getState().user;
     if (before?.id === user.id) {
       useSync.setState({ status: "idle" });
@@ -190,7 +207,8 @@ async function arrive() {
     const banks = useQuestionLibrary.getState().banks.length;
     const rosters = useRosterLibrary.getState().rosters.length;
     arrived = user;
-    if (banks || rosters) useSync.setState({ asking: { banks, rosters } });
+    // 還沒問過要不要共享的，這台沒有東西也要問：不能讓題庫默默公開
+    if (banks || rosters || sharing?.byDefault === null) useSync.setState({ asking: { banks, rosters, byDefault: sharing?.byDefault ?? true } });
     else join(true);
   } catch (error) {
     useSync.setState({ status: error instanceof SignedOut ? "expired" : "failed" });
@@ -203,26 +221,30 @@ function replaceLocal(banks: SavedBank[], rosters: Roster[]) {
   useRosterLibrary.setState({ rosters });
 }
 
-/** 這台原本的東西要不要加進帳號；不要的先收著，登出後放回來 */
-export function join(add: boolean) {
+/** 這台原本的東西要不要加進帳號；不要的先收著，登出後放回來。byDefault 是題庫要不要共享，沒問就不帶 */
+export function join(add: boolean, byDefault?: boolean) {
   if (!arrived) return;
   if (!add) {
-    localStorage.setItem(GUEST, JSON.stringify({ banks: useQuestionLibrary.getState().banks, rosters: useRosterLibrary.getState().rosters }));
+    localStorage.setItem(GUEST, JSON.stringify({ banks: useQuestionLibrary.getState().banks, rosters: useRosterLibrary.getState().rosters, plays: useBankPlays.getState().counts }));
     replaceLocal([], []);
+    resetPlays();
   }
   useSyncState.setState({ ...NOBODY, user: arrived });
   arrived = null;
-  useSync.setState({ asking: null });
-  void sync();
+  // 還沒送出去之前不能寫「已同步」
+  useSync.setState({ asking: null, status: "syncing" });
+  // 先存選擇再送題庫。沒存成的話伺服器當作還沒問過，不會公開，「我的教材」會再問一次
+  void (byDefault === undefined ? Promise.resolve() : changeSharing({ byDefault }).catch(() => {})).then(sync);
 }
 
 /** 把這位老師的東西從這台清掉。記憶體裡還有一份，呼叫完要馬上重新載入 */
-async function wipe(banks: SavedBank[], rosters: Roster[]) {
+async function wipe(banks: SavedBank[], rosters: Roster[], plays: Record<string, number> = {}) {
   clearTimeout(timer);
   // 先忘掉帳號再換資料，換資料時才不會觸發同步
   useSyncState.setState(NOBODY);
   replaceLocal(banks, rosters);
   for (const key of Object.keys(localStorage)) if (!KEEP.has(key)) localStorage.removeItem(key);
+  resetPlays(plays);
   sessionStorage.clear();
   // 打開過的分享連結也可能有名單
   if ("caches" in window) await caches.delete("apis").catch(() => false);
@@ -230,9 +252,9 @@ async function wipe(banks: SavedBank[], rosters: Roster[]) {
 
 /** 登出：放回登入前的 */
 async function leave() {
-  const guest = JSON.parse(localStorage.getItem(GUEST) ?? "null") as { banks: SavedBank[]; rosters: Roster[] } | null;
+  const guest = JSON.parse(localStorage.getItem(GUEST) ?? "null") as { banks: SavedBank[]; rosters: Roster[]; plays?: Record<string, number> } | null;
   localStorage.removeItem(GUEST);
-  await wipe(guest?.banks ?? [], guest?.rosters ?? []);
+  await wipe(guest?.banks ?? [], guest?.rosters ?? [], guest?.plays);
   location.assign("/my/banks");
 }
 

@@ -1,0 +1,87 @@
+-- 共享題庫（ADR-0002）：登入後題庫預設就在裡面，別的老師搜尋得到
+alter table bank_shares
+  -- open 是現在有沒有共享，由伺服器算；choice 是老師自己按的，沒按過是 null
+  add column choice text check (choice in ('share', 'private')),
+  -- 沒有共享的原因：自己選的、還沒問過、有學生姓名、別人的內容、題目太少、內容被下架
+  add column reason text check (reason in ('private', 'unasked', 'names', 'copied', 'small', 'removed')),
+  -- 給別人的那些題目的雜湊（帶金鑰），用來認出跟下架的一樣
+  add column content bytea,
+  -- 老師看過、確定不是學生的名字（帶金鑰的雜湊）。之後出現別的名字才再收回
+  add column allowed text[] not null default '{}',
+  -- 被檢舉先隱藏，等管理者看。自己關掉再打開洗不掉
+  add column public_state text not null default 'ok' check (public_state in ('ok', 'hidden')),
+  -- 大家玩過幾局，不記是誰。收回再共享還在
+  add column plays int not null default 0;
+alter table bank_shares alter column open set default false;
+update bank_shares set open = false, reason = 'unasked';
+
+-- 老師選的預設；null 是還沒問過，問之前什麼都不公開
+alter table authors add column by_default boolean;
+alter table authors alter column name set default '';
+
+-- 為了搜尋不加密，所以只放清單與預覽要的；完整題目還是用代碼去讀 library。只有自己的題庫不會有這一列
+create table public_banks (
+  user_id text not null,
+  bank_id text not null,
+  -- 照共享的先後排，也當分頁的位置
+  seq bigint not null generated always as identity,
+  title text not null,
+  -- 0 是不分年級，-1 是老師沒填
+  grade smallint not null check (grade between -1 and 6),
+  subject text not null,
+  easy int not null,
+  normal int not null,
+  hard int not null,
+  -- 跟 bank_shares.plays 一樣，放這裡排序才用得到索引
+  plays int not null,
+  -- 前幾題
+  sample jsonb not null,
+  -- 名稱拆成單字與相鄰兩字：中文沒有空白可以斷詞，這樣找子字串才用得到索引
+  terms text[] not null,
+  primary key (user_id, bank_id),
+  -- 刪除紀錄清掉、帳號刪除時一起消失
+  foreign key (user_id, bank_id) references bank_shares (user_id, bank_id) on delete cascade
+);
+create index public_banks_seq on public_banks (seq desc);
+create index public_banks_plays on public_banks (plays desc, seq desc);
+create index public_banks_grade on public_banks (grade, seq desc);
+create index public_banks_subject on public_banks (subject, seq desc);
+create index public_banks_terms on public_banks using gin (terms);
+
+create table bank_reports (
+  user_id text not null,
+  bank_id text not null,
+  reporter_id text not null references "user" (id) on delete cascade,
+  reason text not null,
+  created_at timestamptz not null default now(),
+  -- 管理者看過了，不再算進隱藏的門檻
+  handled boolean not null default false,
+  -- 同一人同一份只算一次
+  primary key (user_id, bank_id, reporter_id),
+  foreign key (user_id, bank_id) references bank_shares (user_id, bank_id) on delete cascade
+);
+create index bank_reports_reporter on bank_reports (reporter_id);
+
+-- 大家玩過幾局先記在 Redis，每小時一桶，整批寫回來。寫過的桶記在這裡，重做一次也不會多算
+create table play_batches (
+  hour text primary key
+);
+
+-- 老師自己每份題庫玩過幾次，只有自己看得到。每台裝置送自己的累計數，留比較大的：重送不會多算，幾台加起來就是總數
+create table my_plays (
+  user_id text not null,
+  kind text not null default 'bank' check (kind = 'bank'),
+  bank_id text not null,
+  device text not null,
+  n int not null,
+  primary key (user_id, bank_id, device),
+  foreign key (user_id, kind, bank_id) references library (user_id, kind, id) on delete cascade
+);
+
+-- 管理者下架的。不跟著題庫或帳號刪除：作者刪掉帳號，別人手上那份照樣要移除，同樣的內容也不能再共享
+create table removed_banks (
+  joined_id text primary key,
+  content bytea not null,
+  removed_at timestamptz not null default now()
+);
+create index removed_banks_content on removed_banks (content);

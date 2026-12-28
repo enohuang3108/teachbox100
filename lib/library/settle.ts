@@ -1,0 +1,127 @@
+import "server-only";
+import { digest, unseal } from "@/lib/crypt";
+import type { Query } from "@/lib/db";
+import { activeQuestions, fingerprint, type SavedBank } from "@/lib/questions/library";
+import { DIFFICULTIES, difficultyOf, type Question } from "@/lib/questions/types";
+import type { Roster } from "@/lib/rosters/library";
+import { randomInt } from "node:crypto";
+import { CODE_CHARS, JOINED, type HoldReason } from "./bank-code";
+import { joinedId } from "./joined-id";
+import { namesIn } from "./names";
+import { NO_GRADE, titleTerms, UNSORTED } from "./public";
+
+/** 少於這個題數不自動共享：多半是試做，或只有範本那兩題 */
+export const MIN_SHARED = 5;
+const SAMPLE = 3;
+
+const newCode = () => Array.from({ length: 6 }, () => CODE_CHARS[randomInt(CODE_CHARS.length)]).join("");
+/** 跟 syncLibrary 同一把鎖：同一個人的兩台裝置、同步與按開關都排隊 */
+export const lockUser = (query: Query, userId: string) => query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [userId]);
+export const nameMark = (userId: string, name: string) => digest(`name:${userId}:${name}`).toString("base64").slice(0, 16);
+
+const cut = (text: string, max: number) => (text.length > max ? `${text.slice(0, max)}…` : text);
+/** 預覽的題目：太長的截掉，不讓一份塞滿整頁 */
+const brief = (q: Question, i: number): Question => ({
+  id: String(i),
+  type: q.type,
+  text: cut(q.text, 200),
+  ...(q.options && { options: q.options.slice(0, 6).map((o) => cut(o, 60)) }),
+  answer: cut(q.answer, 60),
+  difficulty: difficultyOf(q),
+});
+
+/** 這一份現在要不要共享；不要的話是為什麼 */
+function holdReason(bank: SavedBank, removed: boolean, unknownNames: string[], choice: string | null, byDefault: boolean | null): HoldReason | null {
+  if (removed) return "removed"; // 只有管理者能恢復
+  if (choice === "private") return "private";
+  if (unknownNames.length) return "names"; // 按過共享也一樣：那時候還沒有這個名字
+  if (choice === "share") return null;
+  if (byDefault === null) return "unasked";
+  if (!byDefault) return "private";
+  if (bank.copied !== undefined && bank.copied === fingerprint(bank.questions)) return "copied";
+  return activeQuestions(bank).length < MIN_SHARED ? "small" : null;
+}
+
+/** 題目內容的雜湊：順序、空白、標點、大小寫、選項排列、難度不同都算同一份 */
+export function contentMark(bank: Pick<SavedBank, "questions" | "off">) {
+  const plain = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[\s\p{P}]/gu, "");
+  const active = activeQuestions(bank);
+  const lines = (active.length ? active : bank.questions).map((q) => [q.type, plain(q.text), ...(q.options ?? []).map(plain).sort(), plain(q.answer)].join("|"));
+  return digest(`content:${lines.sort().join("\n")}`);
+}
+
+/** 管理者下架的，這位老師加入過的那份改成刪除紀錄：每台裝置都會拿掉，也不會被別台又帶回來。回傳題庫 id */
+export async function dropRemoved(query: Query, userId: string) {
+  const { rows } = await query<{ id: string }>(
+    `update library set payload = null, updated_at = greatest(updated_at + 1, $2), rev = nextval('library_rev')
+     where user_id = $1 and kind = 'bank' and payload is not null and id in (select joined_id from removed_banks) returning id`,
+    [userId, Date.now()],
+  );
+  return rows.map((row) => row.id);
+}
+
+type Row = { id: string; code: string | null; choice: string | null; allowed: string[] | null; reason: string | null };
+
+/**
+ * 算出每份題庫要不要共享，把共享題庫那一份寫成一樣。要跟改動在同一個交易裡：
+ * 分開做的話，剛出現學生姓名的那一版會先被別人讀到。
+ * ids 是動過的題庫，null 是全部（名單或預設變了）。回傳要失效的代碼。
+ */
+export async function settle(query: Query, userId: string, ids: string[] | null): Promise<string[]> {
+  const { rows } = await query<Row>(
+    `select l.id, s.code, s.choice, s.allowed, s.reason from library l left join bank_shares s on s.user_id = l.user_id and s.bank_id = l.id
+     where l.user_id = $1 and l.kind = 'bank' and l.payload is not null and l.id not like $2`,
+    [userId, `${JOINED}%`],
+  );
+  // 還沒有代碼的也要：帳號裡原本就有的題庫。下架的每次都看，管理者恢復了才知道
+  const todo = rows.filter((row) => !ids || !row.code || row.reason === "removed" || ids.includes(row.id));
+  const live = new Set(rows.map((row) => row.id));
+  const gone = ids?.filter((id) => !live.has(id)) ?? [];
+  const codes: string[] = [];
+  if (gone.length) {
+    await query("delete from public_banks where user_id = $1 and bank_id = any($2)", [userId, gone]);
+    // 刪掉的題庫局數也不留；代碼留著，復原才拿得回同一個
+    codes.push(...(await query<{ code: string }>("update bank_shares set plays = 0 where user_id = $1 and bank_id = any($2) returning code", [userId, gone])).rows.map((row) => row.code));
+  }
+  if (!todo.length) return codes;
+
+  const read = async <T>(kind: string, id: string) => {
+    const found = await query<{ payload: Uint8Array }>("select payload from library where user_id = $1 and kind = $2 and id = $3", [userId, kind, id]);
+    return JSON.parse(unseal(Buffer.from(found.rows[0].payload), `library:${userId}:${kind}:${id}`)) as T;
+  };
+  const rosters = await query<{ id: string }>("select id from library where user_id = $1 and kind = 'roster' and payload is not null", [userId]);
+  const names: string[] = [];
+  for (const { id } of rosters.rows) names.push(...(await read<Roster>("roster", id)).names);
+  const byDefault = (await query<{ by_default: boolean | null }>("select by_default from authors where user_id = $1", [userId])).rows[0]?.by_default ?? null;
+
+  for (const row of todo) {
+    for (let tries = 0; !row.code; tries++) {
+      if (tries === 5) throw new Error("bank code collision");
+      const code = newCode();
+      const made = await query<{ code: string }>("insert into bank_shares (code, joined_id, user_id, bank_id) values ($1, $2, $3, $4) on conflict (code) do nothing returning code", [code, joinedId(code), userId, row.id]);
+      row.code = made.rows[0]?.code ?? null;
+    }
+    codes.push(row.code);
+    const bank = await read<SavedBank>("bank", row.id);
+    const unknown = namesIn(bank, names).filter((name) => !row.allowed?.includes(nameMark(userId, name)));
+    const content = contentMark(bank);
+    const gone = await query("select 1 from removed_banks where joined_id = $1 or content = $2 limit 1", [joinedId(row.code), content]);
+    const reason = holdReason(bank, gone.rows.length > 0, unknown, row.choice, byDefault);
+    await query("update bank_shares set open = $3, reason = $4, content = $5 where user_id = $1 and bank_id = $2", [userId, row.id, reason === null, reason, content]);
+    if (reason !== null) {
+      await query("delete from public_banks where user_id = $1 and bank_id = $2", [userId, row.id]);
+      continue;
+    }
+    const active = activeQuestions(bank);
+    const questions = active.length ? active : bank.questions;
+    const title = cut(bank.title, 60);
+    await query(
+      `insert into public_banks (user_id, bank_id, title, grade, subject, easy, normal, hard, sample, terms, plays)
+       select $1, $2, $3, $4::smallint, $5, $6::int, $7::int, $8::int, $9::jsonb, $10::text[], plays from bank_shares where user_id = $1 and bank_id = $2
+       on conflict (user_id, bank_id) do update set title = excluded.title, grade = excluded.grade, subject = excluded.subject,
+         easy = excluded.easy, normal = excluded.normal, hard = excluded.hard, sample = excluded.sample, terms = excluded.terms`,
+      [userId, row.id, title, bank.grade ?? NO_GRADE, bank.subject ?? UNSORTED, ...DIFFICULTIES.map((d) => questions.filter((q) => difficultyOf(q) === d).length), JSON.stringify(questions.slice(0, SAMPLE).map(brief)), titleTerms(title)],
+    );
+  }
+  return codes;
+}

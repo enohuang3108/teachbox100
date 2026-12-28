@@ -14,6 +14,7 @@ import { PageTemplate } from "@/components/templates/PageTemplate";
 import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { drawFromDeck, type QuestionDeck } from "@/lib/questions/deck";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
+import { countPlay } from "@/lib/library/follow";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
 import type { Question } from "@/lib/questions/types";
 import { obstacleAt, type Cell, type Game, type Obstacle } from "@/lib/rail-rush/game";
@@ -159,6 +160,7 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
     setLobby(false);
     if (changed) deck.current = null;
     setRound(draft);
+    if (draft.mode === "team") countPlay(draft.bankId);
     rail.start(draft.mode);
     setSetupOpen(false);
     setStarted(true);

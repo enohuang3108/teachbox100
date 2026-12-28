@@ -61,7 +61,7 @@ export function AccountMenu({ className }: { className: string }) {
               <span className="text-muted-foreground block truncate text-sm">{user.email}</span>
             </p>
           ) : (
-            <p className="text-ink-soft px-3 pt-2 pb-2.5 text-sm leading-[1.7]">登入後，題庫和名單換電腦也在。</p>
+            <p className="text-ink-soft px-3 pt-2 pb-2.5 text-sm leading-[1.7]">登入後，題庫和名單換電腦也在。題庫會放進共享題庫給其他老師參考，也能改成只有自己。</p>
           )}
           {(!user || expired) && (
             <Menu.Item onSelect={() => void signIn()} className={ITEM}>

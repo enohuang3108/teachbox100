@@ -4,9 +4,10 @@ import { POST } from "./route";
 const getSession = vi.fn();
 const setOpen = vi.fn();
 const setAuthor = vi.fn();
+const setDefault = vi.fn();
 const allowAction = vi.fn();
 vi.mock("@/lib/auth", () => ({ auth: () => ({ api: { getSession } }) }));
-vi.mock("@/lib/library/sharing", () => ({ setOpen: (...a: unknown[]) => setOpen(...a), setAuthor: (...a: unknown[]) => setAuthor(...a), readSharing: async () => ({ author: "", banks: {} }) }));
+vi.mock("@/lib/library/sharing", () => ({ setOpen: (...a: unknown[]) => setOpen(...a), setAuthor: (...a: unknown[]) => setAuthor(...a), setDefault: (...a: unknown[]) => setDefault(...a), readSharing: async () => ({ author: "", banks: {} }) }));
 vi.mock("@/lib/short-link", () => ({ allowAction: (...a: unknown[]) => allowAction(...a) }));
 const post = (body: unknown) => POST(new Request("http://x/api/library/sharing", { method: "POST", body: JSON.stringify(body) }));
 
@@ -19,7 +20,11 @@ beforeEach(() => {
 
 it("改的是登入那個人的", async () => {
   expect((await post({ userId: "u1", bankId: "a", open: false })).status).toBe(200);
-  expect(setOpen).toHaveBeenCalledWith("u1", "a", false);
+  expect(setOpen).toHaveBeenCalledWith("u1", "a", false, undefined);
+  expect((await post({ userId: "u1", bankId: "a", open: true, names: ["王小明"] })).status).toBe(200);
+  expect(setOpen).toHaveBeenLastCalledWith("u1", "a", true, ["王小明"]);
+  expect((await post({ userId: "u1", byDefault: false })).status).toBe(200);
+  expect(setDefault).toHaveBeenCalledWith("u1", false);
   expect((await post({ userId: "u1", author: "阿明老師" })).status).toBe(200);
   expect(setAuthor).toHaveBeenCalledWith("u1", "阿明老師");
 });
@@ -29,6 +34,7 @@ it.each([
   ["太頻繁", 429, () => allowAction.mockResolvedValue(false), { userId: "u1", bankId: "a", open: false }],
   ["畫面上是別的帳號", 409, () => {}, { userId: "u2", bankId: "a", open: false }],
   ["名字是 email", 400, () => {}, { userId: "u1", author: "a@b.c" }],
+  ["姓名清單不對", 400, () => {}, { userId: "u1", bankId: "a", open: true, names: [1] }],
   ["少了開或關", 400, () => {}, { userId: "u1", bankId: "a" }],
 ])("%s回 %i，不寫", async (_, status, prepare, body) => {
   prepare();

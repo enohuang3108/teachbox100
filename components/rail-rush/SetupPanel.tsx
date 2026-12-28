@@ -56,7 +56,7 @@ export function SetupPanel({
       : playableAll(active).length === 0
         ? "這份題庫沒有勾選可用的題目（只收選擇題與是非題）"
         : "這個難度上限抽不到題目，放寬一點";
-  const start = useFreshBank({ bankId, resuming: playing && !cancel, blocker, startLabel, onStart });
+  const start = useFreshBank({ bankId, resuming: playing && !cancel, startsLater: mode === "team", blocker, startLabel, onStart });
 
   return (
     <StepSetup

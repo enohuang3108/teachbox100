@@ -1,7 +1,8 @@
 import { auth } from "@/lib/auth";
 import { isSyncRequest, MAX_ITEM_BYTES } from "@/lib/library/items";
+import { addMine } from "@/lib/library/plays";
 import { syncLibrary } from "@/lib/library/server";
-import { banksChanged, deleteUser, readSharing } from "@/lib/library/sharing";
+import { deleteUser, forgetShared, readSharing, settleChanges } from "@/lib/library/sharing";
 import { allowSync } from "@/lib/short-link";
 import { NextResponse } from "next/server";
 
@@ -27,9 +28,18 @@ export async function POST(request: Request) {
     if (body.userId !== null && body.userId !== session.user.id) return fail("other account", 409);
     if (body.changes.some((change) => JSON.stringify(change.data).length > MAX_ITEM_BYTES)) return fail("too large", 413);
     const { id, email, name, image = null } = session.user;
-    const synced = await syncLibrary(id, body);
-    await banksChanged(id, body.changes);
-    return NextResponse.json({ user: { id, email, name, image }, ...synced, sharing: await readSharing(id) });
+    let codes: string[] = [];
+    let takenDown: string[] = [];
+    const synced = await syncLibrary(id, body, async (query) => {
+      // 只問「現在是誰」的那一次不算：這時老師還沒回答要不要共享
+      if (!body.userId) return [];
+      const settled = await settleChanges(query, id, body.changes);
+      ({ codes, dropped: takenDown } = settled);
+      if (body.plays) await addMine(query, id, body.plays);
+      return takenDown.map((bank) => ({ kind: "bank" as const, id: bank }));
+    });
+    await forgetShared(codes);
+    return NextResponse.json({ user: { id, email, name, image }, ...synced, takenDown, sharing: await readSharing(id) });
   } catch (error) {
     console.error("[library] sync failed", error);
     return fail("unavailable", 503);

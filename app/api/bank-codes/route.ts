@@ -1,4 +1,5 @@
 import { isBankCode, type FollowRequest } from "@/lib/library/bank-code";
+import { NotCached } from "@/lib/library/cached";
 import { followBanks, readBank } from "@/lib/library/sharing";
 import { MAX_BANKS } from "@/lib/questions/library";
 import { allowCodeRead, allowGuess, refundGuess } from "@/lib/short-link";
@@ -20,12 +21,16 @@ export async function POST(request: Request) {
     const body = (await request.json().catch(() => null)) as { code?: unknown; banks?: unknown } | null;
     if (body && isFollow(body)) return NextResponse.json(await followBanks(body.banks));
     if (!isBankCode(body?.code)) return fail("invalid", 400);
-    if (!(await allowGuess(ip))) return fail("too many", 429);
-    const bank = await readBank(body.code);
-    if (!bank) return fail("not found", 404);
+    const guess = await allowGuess(ip);
+    if (guess === "no") return fail("too many", 429);
+    const bank = await readBank(body.code, guess === "cached");
+    if (bank === "closed") return fail("not found", 404);
     await refundGuess(ip);
+    if (bank === "removed") return fail("removed", 410);
     return NextResponse.json(bank);
   } catch (error) {
+    // 全站猜錯太多次，這個代碼又不在快取裡：先不查
+    if (error instanceof NotCached) return fail("too many", 429);
     console.error("[bank-codes] read failed", error);
     return fail("unavailable", 503);
   }

@@ -1,6 +1,8 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { putJoined, useQuestionLibrary } from "@/lib/questions/library";
-import { refreshJoined } from "./follow";
+import { countPlay, refreshJoined } from "./follow";
+import { resetPlays, useBankPlays } from "./my-plays";
+import { NOBODY, useSyncState } from "./state";
 
 const bank = (id: string, version: number, title = id) => ({ id: `from-${id}`, code: "K7M3QP", author: "阿明老師", version, title, questions: [{ id: "q", type: "boolean" as const, text: "題目", answer: "是" }] });
 const titles = () => useQuestionLibrary.getState().banks.map((b) => b.title);
@@ -10,6 +12,8 @@ beforeEach(() => {
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.stubGlobal("fetch", fetched.mockReset());
   useQuestionLibrary.setState({ banks: [] });
+  useSyncState.setState(NOBODY);
+  resetPlays();
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -47,4 +51,55 @@ it("等回應的時候刪掉的不會長回來", async () => {
   });
   await refreshJoined();
   expect(titles()).toEqual([]);
+});
+
+it("只有明白說下架才拿掉；收回、404、503、斷線都留著", async () => {
+  const has = () => useQuestionLibrary.getState().banks.length === 1;
+  putJoined(bank("a", 1));
+  for (const status of [404, 503]) {
+    fetched.mockResolvedValueOnce(new Response("{}", { status }));
+    await refreshJoined();
+    expect(has()).toBe(true);
+  }
+  fetched.mockRejectedValueOnce(new TypeError("offline"));
+  await refreshJoined();
+  expect(has()).toBe(true);
+  fetched.mockResolvedValueOnce(answer({ banks: [{ id: "from-a", state: "closed" }], next: 1 }));
+  await refreshJoined();
+  expect(has()).toBe(true);
+  fetched.mockResolvedValueOnce(answer({ banks: [{ id: "from-a", state: "removed" }], next: 1 }));
+  await refreshJoined();
+  expect(has()).toBe(false);
+});
+
+describe("開始一局", () => {
+  const own = (id: string) => ({ id, title: id, questions: [], off: [], updatedAt: 1 });
+  const share = (open: boolean) => ({ code: "K7M3QP", open, reason: null, state: "ok" as const, plays: 0 });
+  const sent = () => fetched.mock.calls.map(([url, { body }]) => [url, JSON.parse(body)]);
+  beforeEach(() => void fetched.mockResolvedValue(new Response(null, { status: 204 })));
+
+  it("加入的：自己記一次，也告訴伺服器；幾分鐘內重複開始都不再算；題庫沒有變成改過", () => {
+    putJoined(bank("a", 1));
+    const before = useQuestionLibrary.getState().banks;
+    countPlay("from-a");
+    countPlay("from-a");
+    expect(sent()).toEqual([["/api/bank-codes/play", { id: "from-a", code: "K7M3QP" }]]);
+    expect(useBankPlays.getState().counts).toEqual({ "from-a": 1 });
+    expect(useQuestionLibrary.getState().banks).toBe(before);
+  });
+
+  it("自己的：共享中兩邊都算，只有自己的只記自己用過；內建題庫不記", () => {
+    useQuestionLibrary.setState({ banks: [own("開"), own("關")] });
+    useSyncState.setState({ sharing: { ...NOBODY.sharing, player: "u1.x", banks: { 開: share(true), 關: share(false) } } });
+    for (const id of ["開", "關", null]) countPlay(id);
+    expect(sent()).toEqual([["/api/bank-codes/play", { code: "K7M3QP", player: "u1.x" }]]);
+    expect(useBankPlays.getState().counts).toEqual({ 開: 1, 關: 1 });
+  });
+
+  it("斷線不丟錯", async () => {
+    putJoined(bank("a", 1));
+    fetched.mockImplementation(() => Promise.reject(new TypeError("offline")));
+    expect(() => countPlay("from-a")).not.toThrow();
+    await Promise.resolve();
+  });
 });

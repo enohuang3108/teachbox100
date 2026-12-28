@@ -14,6 +14,7 @@ async function fakeCloud(page: Page, items: Item[]) {
     cloud.sent.push(...changes);
     await route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, items: cursor ? [] : items, cursor: 1, more: false, rejected: [] } });
   });
+  await page.route("**/api/library/sharing", (route) => route.fulfill({ json: { author: "", byDefault: true, player: "", mine: {}, banks: {} } }));
   await page.route("**/api/auth/sign-out", (route) => route.fulfill({ json: { success: true } }));
   return cloud;
 }

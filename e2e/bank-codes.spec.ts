@@ -11,7 +11,11 @@ const shared = (version: number, word: string) => ({ id: "from-1", code: CODE, v
 
 /** 作者那一邊：改 bank 就是作者改了題目，null 是停止分享 */
 async function fakeAuthor(page: Page) {
-  const author = { bank: shared(1, "舊") as ReturnType<typeof shared> | null, down: false, looked: [] as string[], followed: 0 };
+  const author = { bank: shared(1, "舊") as ReturnType<typeof shared> | null, removed: false, down: false, plays: [] as object[], looked: [] as string[], followed: 0 };
+  await page.route("**/api/bank-codes/play", async (route) => {
+    author.plays.push(route.request().postDataJSON() as object);
+    await route.fulfill({ status: 204 });
+  });
   await page.route("**/api/bank-codes", async (route) => {
     if (author.down) return route.abort();
     const body = route.request().postDataJSON() as { code?: string; banks?: { id: string; version: number }[] };
@@ -19,7 +23,7 @@ async function fakeAuthor(page: Page) {
     if (body.code) return author.bank && body.code === CODE ? route.fulfill({ json: author.bank }) : route.fulfill({ status: 404, json: {} });
     author.followed++;
     const [mine] = body.banks!;
-    const answer = !author.bank ? { state: "closed" } : author.bank.version > mine.version ? { state: "new", bank: author.bank } : { state: "same", author: author.bank.author };
+    const answer = author.removed ? { state: "removed" } : !author.bank ? { state: "closed" } : author.bank.version > mine.version ? { state: "new", bank: author.bank } : { state: "same", author: author.bank.author };
     await route.fulfill({ json: { banks: [{ id: mine.id, ...answer }], next: 1 } });
   });
   return author;
@@ -47,20 +51,24 @@ test("用連結加入別人的題庫：不能直接改，另存之後才可以",
   await expect(page.getByRole("dialog", { name: "編輯題庫" })).toBeVisible();
 });
 
-test("作者停止分享後留著最後一版，打錯代碼會說明", async ({ page }) => {
+test("作者收回後留著最後一版，打錯代碼會說明；管理者下架才從清單移除", async ({ page }) => {
   const author = await fakeAuthor(page);
   await joinByLink(page);
   author.bank = null;
   await page.reload();
   const row = page.getByRole("button", { name: "查看自然太陽" });
-  await expect(row).toContainText("已停止分享");
+  await expect(row).toContainText("已停止更新");
   await row.click();
   await expect(page.getByRole("dialog").getByText("舊第 1 題")).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "用代碼加入" }).click();
+  await page.getByRole("button", { name: "輸入代碼" }).click();
   await page.getByRole("textbox", { name: "題庫代碼" }).fill("AAAAAA");
   await expect(page.getByText(/^找不到這個代碼/)).toBeVisible();
   await expect(page.getByRole("button", { name: "加入我的題庫" })).toBeDisabled();
+  author.removed = true;
+  await page.reload();
+  await expect(page.getByText("「自然太陽」已下架，從你的題庫移除了")).toBeVisible();
+  await expect(row).toHaveCount(0);
 });
 
 test("「使用分享連結」也收 6 碼；打 8 碼不會多查一次", async ({ page }) => {
@@ -86,7 +94,7 @@ test("在遊戲設定用代碼加入就選好；按開始拿到剛改的題目�
     if (!localStorage.getItem("ultimate-password-game")) localStorage.setItem("ultimate-password-game", JSON.stringify({ state: { bankId: null, cap: "hard", ordered: true, sound: false, low: 1, high: 25, minutes: 0 }, version: 2 }));
   });
   await openSetup(page, "/ultimate-password");
-  await page.getByRole("button", { name: "用代碼加入" }).click();
+  await page.getByRole("button", { name: "用別人的題庫" }).click();
   await page.getByRole("textbox", { name: "題庫代碼" }).fill(CODE);
   await page.getByRole("button", { name: "加入我的題庫" }).click();
   await expect(page.getByRole("radio", { name: /自然太陽/ })).toBeChecked();
@@ -94,6 +102,7 @@ test("在遊戲設定用代碼加入就選好；按開始拿到剛改的題目�
   author.bank = shared(2, "新");
   await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
   await expect(page.getByText("新第 1 題")).toBeVisible();
+  await expect.poll(() => author.plays).toEqual([{ id: "from-1", code: CODE }]);
 
   author.bank = shared(3, "更新");
   const asked = author.followed;
@@ -111,6 +120,10 @@ test("在遊戲設定用代碼加入就選好；按開始拿到剛改的題目�
   await expect(page.getByText("新第 1 題")).toBeVisible();
   await page.getByRole("button", { name: /否$/ }).click();
   await expect(page.getByText("新第 2 題")).toBeVisible();
+  // 按「繼續遊戲」、重新整理接著玩，都不是新的一局
+  expect(author.plays).toHaveLength(1);
+  await page.goto("/my/banks");
+  await expect(page.getByRole("button", { name: "查看自然太陽" })).toContainText("用過 1 次");
 });
 
 test("連不上時用上次那份開始", async ({ page }) => {
@@ -123,22 +136,43 @@ test("連不上時用上次那份開始", async ({ page }) => {
   await expect(page.getByRole("button", { name: "藍隊準備好了", exact: true })).toBeVisible();
 });
 
-test("自己的題庫登入後就在分享中，可以關掉再打開、改作者名稱", async ({ page }) => {
-  const sharing = { author: "", banks: { b1: { code: CODE, open: true } } };
-  const bank = { id: "b1", title: "我的自然", questions: [question(1, "題目")], off: [], updatedAt: 1 };
-  await page.route("**/api/library", (route) => route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王大明", image: null }, items: [{ kind: "bank", id: "b1", updatedAt: 1, data: bank }], cursor: 1, more: false, rejected: [], sharing } }));
-  const sent: object[] = [];
+const own = { code: CODE, open: true, reason: null as string | null, state: "ok", plays: 12_345 };
+async function fakeAccount(page: Page, banks: { id: string; title: string }[], sharing: { author: string; byDefault: boolean | null; player: string; mine: object; banks: Record<string, typeof own> }) {
+  const sent: { userId: string; open?: boolean; names?: string[]; author?: string; byDefault?: boolean }[] = [];
+  const items = banks.map(({ id, title }) => ({ kind: "bank", id, updatedAt: 1, data: { id, title, questions: [question(1, "題目")], off: [], updatedAt: 1 } }));
+  const roster = { kind: "roster", id: "r1", updatedAt: 1, data: { id: "r1", title: "三年二班", names: ["王小明"], updatedAt: 1 } };
+  await page.route("**/api/library", (route) => route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王大明", image: null }, items: [...items, roster], cursor: 1, more: false, rejected: [], sharing } }));
   await page.route("**/api/library/sharing", async (route) => {
-    const body = route.request().postDataJSON() as { open?: boolean; author?: string };
+    const body = route.request().postDataJSON() as (typeof sent)[number] & { bankId?: string };
     sent.push(body);
-    if (body.open !== undefined) sharing.banks.b1.open = body.open;
+    const bank = sharing.banks[body.bankId ?? ""];
+    if (bank && body.open !== undefined) Object.assign(bank, { open: body.open, reason: body.open ? null : "private" });
     if (body.author !== undefined) sharing.author = body.author;
+    if (body.byDefault !== undefined) sharing.byDefault = body.byDefault;
     await route.fulfill({ json: sharing });
   });
+  return sent;
+}
+
+test("第一次登入先問要不要共享；回答之前什麼都不送", async ({ page }) => {
+  const sent = await fakeAccount(page, [], { author: "", byDefault: null, player: "", mine: {}, banks: {} });
   await page.goto("/my/banks?signed-in=1");
-  const row = page.getByRole("button", { name: "編輯我的自然" });
-  await expect(row).toContainText("分享中");
-  await page.getByRole("button", { name: "分享我的自然" }).click();
+  const ask = page.getByRole("dialog", { name: "讓其他老師也能用你的題庫？" });
+  await expect(ask).toBeVisible();
+  expect(sent).toEqual([]);
+  await ask.getByRole("button", { name: "先不要" }).click();
+  await expect.poll(() => sent).toEqual([{ userId: "u1", byDefault: false }]);
+  await expect(page.getByRole("switch", { name: /題庫預設共享/ })).not.toBeChecked();
+});
+
+test("清單上一下就能切換共享；有學生姓名要再確認一次；分享視窗拿代碼、改名字", async ({ page }) => {
+  const sent = await fakeAccount(page, [{ id: "b1", title: "我的自然" }, { id: "b2", title: "王小明的生字" }], { author: "", byDefault: true, player: "u1.x", mine: { b1: 3 }, banks: { b1: { ...own }, b2: { ...own, open: false, reason: "names", plays: 0 } } });
+  await page.goto("/my/banks?signed-in=1");
+  const row = page.getByRole("listitem").filter({ hasText: "我的自然" });
+  await expect(row).toContainText("用過 3 次");
+  await expect(row).toContainText("1.2 萬");
+  await expect(row.getByTitle("共玩過 12345 局")).toBeVisible();
+  await row.getByRole("button", { name: "分享我的自然" }).click();
   const dialog = page.getByRole("dialog", { name: "分享「我的自然」" });
   await expect(dialog.getByLabel("代碼", { exact: true })).toHaveText(CODE);
   await expect(dialog).not.toContainText("王大明");
@@ -147,9 +181,19 @@ test("自己的題庫登入後就在分享中，可以關掉再打開、改作�
   await dialog.getByLabel("對方看到的名字").fill("阿明老師");
   await dialog.getByRole("button", { name: "儲存" }).click();
   await expect(dialog.getByRole("button", { name: "已存好" })).toBeVisible();
-  await dialog.getByRole("switch", { name: "分享這份題庫" }).click();
-  await expect(dialog.getByLabel("代碼", { exact: true })).toHaveCount(0);
-  expect(sent).toEqual([{ userId: "u1", author: "阿明老師" }, { userId: "u1", bankId: "b1", open: false }]);
   await page.keyboard.press("Escape");
-  await expect(row).toContainText("沒有分享");
+
+  await row.getByRole("switch", { name: "共享我的自然" }).click();
+  await expect(row).toContainText("只有自己");
+  await expect(row.getByRole("button", { name: "分享我的自然" })).toHaveCount(0);
+
+  const other = page.getByRole("listitem").filter({ hasText: "王小明的生字" });
+  await expect(other).toContainText("有學生姓名");
+  await other.getByRole("switch").click();
+  const warn = page.getByRole("dialog", { name: "題庫裡有學生姓名" });
+  await expect(warn).toContainText("王小明");
+  expect(sent).toHaveLength(2);
+  await warn.getByRole("button", { name: "還是共享" }).click();
+  await expect(other).toContainText("共享中");
+  expect(sent).toEqual([{ userId: "u1", author: "阿明老師" }, { userId: "u1", bankId: "b1", open: false }, { userId: "u1", bankId: "b2", open: true, names: ["王小明"] }]);
 });

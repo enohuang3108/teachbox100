@@ -31,7 +31,7 @@ export function JoinBankDialog({ initial = "", onJoined, onClose }: { initial?: 
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle>用題庫代碼加入</DialogTitle>
-          <DialogDescription>不用登入。作者改了題目，下次開始遊戲就是新的。</DialogDescription>
+          <DialogDescription>作者改了題目，下次開始遊戲就是新的。</DialogDescription>
         </DialogHeader>
         <form
           className="space-y-4"
@@ -55,6 +55,10 @@ export function JoinBankDialog({ initial = "", onJoined, onClose }: { initial?: 
           <Button type="submit" disabled={preview.state !== "ok"} className="duration-press w-full rounded-full transition-transform ease-out active:scale-[0.97]">
             加入我的題庫
           </Button>
+          {/* 另開分頁：設定頁留著，在那邊加入這邊馬上看得到 */}
+          <a href="/banks" target="_blank" className="text-muted-foreground hover:text-ink focus-visible:ring-ring block rounded text-center text-sm underline decoration-1 underline-offset-4 outline-none focus-visible:ring-2">
+            沒有代碼？到共享題庫找
+          </a>
         </form>
       </DialogContent>
     </Dialog>

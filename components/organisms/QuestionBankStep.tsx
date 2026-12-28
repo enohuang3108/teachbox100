@@ -12,7 +12,7 @@ import { JoinedBankViewer } from "@/components/organisms/JoinedBankViewer";
 import { saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
 import { AnswerLengthNotice, DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
 import { bankFull } from "@/lib/library/full";
-import { activeQuestions, findBank, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
+import { activeQuestions, findBank, fingerprint, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import { DIFFICULTIES, DIFFICULTY_LABEL, difficultyOf, type Question } from "@/lib/questions/types";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
@@ -149,8 +149,8 @@ export function QuestionBankStep({
                       ? setViewing(own.id)
                       : setEditing(
                           own
-                            ? { id: own.id, title: own.title, questions: own.questions, off: own.off }
-                            : { title: "內建題庫（我的版本）", questions: builtIn, off: [] },
+                            ? own
+                            : { title: "內建題庫（我的版本）", questions: builtIn, off: [], copied: fingerprint(builtIn) },
                         )
                   }
                 >
@@ -181,7 +181,7 @@ export function QuestionBankStep({
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" className={cn("rounded-full", PRESS)} onClick={() => setJoining(true)}>
             <KeyRound className="size-4" aria-hidden />
-            用代碼加入
+            用別人的題庫
           </Button>
           <Button
             variant="outline"

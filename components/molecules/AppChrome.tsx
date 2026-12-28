@@ -111,8 +111,8 @@ export const AppChrome = () => {
   // /three/…：開發時比對用的 three.js 版（app/three）
   if (pathname && (BARE_PATHS.has(pathname) || pathname.startsWith("/three/"))) return null;
 
-  // 「我的教材」頁的實心鈕是「新增」，頂列不跟它搶
-  const feedback = pathname?.startsWith("/my/") ? SOFT_PILL : PILL;
+  // 「我的教材」與共享題庫的實心鈕在頁面裡，頂列不跟它搶
+  const feedback = pathname?.startsWith("/my/") || pathname === "/banks" ? SOFT_PILL : PILL;
   return (
     <>
       {/* 手機：實心 header 佔位。浮動元素會壓到卡片標題，小螢幕沒有空間可以讓 */}

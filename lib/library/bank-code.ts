@@ -30,7 +30,7 @@ export interface BankSource {
   author: string;
   /** 作者那一份的版本；越大越新 */
   version: number;
-  /** 作者停止分享或刪掉了，這是最後一版 */
+  /** 作者收回、刪掉，或被檢舉在等管理者看：先停在最後一版，恢復了再繼續更新 */
   closed?: boolean;
 }
 /** 加入的題庫 id 都是這個開頭：伺服器不替它們產生代碼，別人的題庫才不會被轉分享 */
@@ -41,19 +41,51 @@ export interface SharedBank extends Omit<BankSource, "closed"> {
   /** 由代碼算出來、推不回代碼：每台裝置加入同一份都是同一個 id，放進網頁也不會洩漏代碼 */
   id: string;
   title: string;
+  grade?: number;
+  subject?: string;
   questions: Question[];
 }
+/** 用共享中的題庫開始了一局。id 是加入的題庫的；玩自己的沒有 id，靠 player */
+export interface PlayRequest {
+  code: string;
+  id?: string;
+  player?: string;
+}
+/** 同一份這麼久以內重複開始只算一局；大家的局數（伺服器）與我玩過（裝置）同一個規則 */
+export const PLAY_GAP = 5 * 60_000;
 export interface FollowRequest {
   banks: Pick<SharedBank, "id" | "code" | "version">[];
 }
 export interface FollowResponse {
-  banks: ({ id: string; state: "closed" } | { id: string; state: "same"; author: string } | { id: string; state: "new"; bank: SharedBank })[];
+  /** closed 是停止更新、留著最後一版；removed 是管理者下架，要從清單拿掉 */
+  banks: ({ id: string; state: "closed" | "removed" } | { id: string; state: "same"; author: string } | { id: string; state: "new"; bank: SharedBank })[];
   /** 這次處理到第幾份；一次放不完就從這裡再要 */
   next: number;
 }
 
-/** 作者自己的題庫各自的代碼：題庫 id → 代碼與有沒有開著 */
+/** 沒有共享的原因：自己選的、還沒問過、有學生姓名、別人的內容沒改過、題目太少、內容被管理者下架 */
+export type HoldReason = "private" | "unasked" | "names" | "copied" | "small" | "removed";
+
+/** 作者自己的題庫各自的代碼與共享狀態 */
 export interface Sharing {
   author: string;
-  banks: Record<string, { code: string; open: boolean }>;
+  /** 題庫預設要不要放進共享題庫；null 是還沒問過，問之前都不放 */
+  byDefault: boolean | null;
+  /** 證明是這個帳號：開始一局時送出去，用帳號擋重複又不用查資料庫 */
+  player: string;
+  /** 這位老師自己每份玩過幾次，每台裝置加起來；加入別人的也有 */
+  mine: Record<string, number>;
+  banks: Record<
+    string,
+    {
+      code: string;
+      /** 共享中：共享題庫找得到，代碼也能用 */
+      open: boolean;
+      reason: HoldReason | null;
+      /** hidden：被檢舉，先停用等管理者看；removed：這一份被管理者下架 */
+      state: "ok" | "hidden" | "removed";
+      /** 大家玩過幾局 */
+      plays: number;
+    }
+  >;
 }
