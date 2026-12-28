@@ -33,6 +33,7 @@ export function useSharedSetup<K extends ShareUnit>(
 ) {
   // 不用 useEffectEvent：Next 15 內建的 React 沒有它，build 過得了、執行時才 500
   const applyRef = useRef(apply);
+  const idRef = useRef<string | null>(null);
   useEffect(() => {
     applyRef.current = apply;
   });
@@ -47,23 +48,30 @@ export function useSharedSetup<K extends ShareUnit>(
         duration: 6_000,
         description: expiresAt && `這個連結會在 ${dateLabel(expiresAt)} 過期`,
       });
-      clearHash();
     };
 
-    const id = shareRefFrom(location.hash);
+    // 代碼讀了就從網址拿掉，統計與錄影才不會記到；記在 ref，dev 的 StrictMode 跑第二次時還在
+    idRef.current ??= shareRefFrom(location.hash);
+    const id = idRef.current;
     if (id) {
-      fetchShare(unit, id)
-        .then((share) => {
-          if (!alive) return;
-          if (share) return loaded(share.setup, share.expiresAt);
-          toast.error("找不到這個分享連結，可能已過期");
-          clearHash();
-        })
-        // hash 留著，重新整理就會再抓一次
-        .catch(() => alive && toast.error("分享的設定沒有載入，請重新整理再試一次", { duration: 10_000 }));
+      clearHash();
+      const open = () =>
+        void fetchShare(unit, id)
+          .then((share) => {
+            if (!alive) return;
+            if (share) loaded(share.setup, share.expiresAt);
+            else toast.error("找不到這個分享連結，可能已過期");
+          })
+          .catch(() => {
+            if (alive)
+              toast.error("分享的設定沒有載入", { duration: Infinity, action: { label: "再試一次", onClick: open } });
+          });
+      open();
     } else {
       void decodeFor(unit, location.hash).then((setup) => {
-        if (alive && setup) loaded(setup);
+        if (!alive || !setup) return;
+        loaded(setup);
+        clearHash();
       });
     }
     return () => {

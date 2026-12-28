@@ -118,7 +118,7 @@ test("2026-12 以前發出去的完整連結照樣打得開", async ({ page }) =
   await expect(page.getByRole("button", { name: "7 的乘法" })).toHaveAttribute("aria-pressed", "true");
 });
 
-test("連結建不出來可以再試；打開時連不上，重新整理會再抓一次", async ({ page }) => {
+test("連結建不出來可以再試；打開時連不上也可以再試", async ({ page }) => {
   await withoutScene(page);
   let down = true;
   await page.route("**/api/share", (route) =>
@@ -134,11 +134,12 @@ test("連結建不出來可以再試；打開時連不上，重新整理會再�
   down = true;
   await page.route("**/api/share/abcdEFGH", (route) =>
     down ? route.fulfill({ status: 503 }) : route.fulfill({ json: { unit: "multiplication", hash, expiresAt: Date.now() + 86_400_000 } }));
+  await page.goto("about:blank"); // 同一頁只換 hash 不會重新載入
   await page.goto("/multiplication#share=abcdEFGH");
-  await page.reload(); // 同一頁只換 hash 不會重新載入
-  await expect(page.getByText("分享的設定沒有載入，請重新整理再試一次")).toBeVisible();
+  await expect(page.getByText("分享的設定沒有載入")).toBeVisible();
+  expect(new URL(page.url()).hash).toBe("");
   down = false;
-  await page.reload();
+  await page.getByRole("button", { name: "再試一次" }).click();
   await expect(page.getByText("已載入分享連結", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "2 的乘法" })).toHaveAttribute("aria-pressed", "false");
 });

@@ -96,6 +96,8 @@ export default function RootLayout({
               // Lighthouse 是實驗室數據，排名看的是這個。每次頁面載入會多送一筆
               // performance 事件，資料列數約翻倍，以目前流量可忽略。
               data-performance="true"
+              // # 後面可能是分享代碼，拿到就看得到名單
+              data-exclude-hash="true"
               strategy="afterInteractive"
             />
           )}
