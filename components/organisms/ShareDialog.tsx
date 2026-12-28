@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { Button } from "@/components/atoms/shadcn/button";
 import {
   Dialog,
@@ -56,6 +57,7 @@ export function ShareDialog({
   useEffect(() => {
     let alive = true;
     const { unit, setup } = snapshot;
+    track("share", { unit });
     prepareFor(unit, setup as never)
       .then((prepared) => encodeFor(unit, prepared))
       .then(async (hash) => {

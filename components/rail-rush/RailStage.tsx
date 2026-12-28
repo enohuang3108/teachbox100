@@ -124,6 +124,7 @@ export function RailStage({
           <div className="pointer-events-auto absolute inset-0">
             <QuestResult
               key={round}
+              unit="rail-rush"
               result={game.status === "won" ? "win" : "lose"}
               nameOf={() => ""}
               sound={sound}

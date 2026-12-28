@@ -1,5 +1,6 @@
 "use client";
 
+import { clearReview, logAnswer } from "@/lib/questions/review";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   answerQuestion,
@@ -32,14 +33,17 @@ export interface Round {
 }
 
 /** round 換一份就開新的一局；paused 時倒數與冷卻都停住 */
-export function useCannonGame(round: Round, paused: boolean): CannonGame {
+export function useCannonGame(round: Round, names: [string, string], paused: boolean): CannonGame {
   const makeGame = useCallback(
     () => createGame(round.bank, round.cap, { durability: round.durability }, defaultRng),
     [round],
   );
   const [state, setState] = useState<GameState>(makeGame);
 
-  const restart = useCallback(() => setState(makeGame()), [makeGame]);
+  const restart = useCallback(() => {
+    clearReview("quiz-cannon");
+    setState(makeGame());
+  }, [makeGame]);
   useEffect(restart, [restart]);
 
   useEffect(() => {
@@ -62,12 +66,17 @@ export function useCannonGame(round: Round, paused: boolean): CannonGame {
     () => ({
       state,
       markReady: (side: Side) => setState((current) => markReady(current, side)),
-      answer: (side: Side, choice: string) =>
-        setState((current) => answerQuestion(current, side, choice, defaultRng)),
+      answer: (side: Side, choice: string) => {
+        const question = state.lanes[side].current;
+        // 規則說這一下不算（冷卻中、對方在下棋）就不記
+        if (question && answerQuestion(state, side, choice, defaultRng) !== state)
+          logAnswer("quiz-cannon", question, { who: side === "red" ? names[0] || "紅隊" : names[1] || "藍隊", choice, correct: choice === question.answer });
+        setState((current) => answerQuestion(current, side, choice, defaultRng));
+      },
       restart,
       end: () => setState(endGame),
     }),
-    [state, restart],
+    [state, restart, names],
   );
 }
 

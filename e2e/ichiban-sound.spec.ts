@@ -39,8 +39,8 @@ test("撕票有合成音訊，關閉音效後不再觸發且設定重整保留",
   const mutedBaseline = await count();
   await dragPartway();
   expect(await count()).toBe(mutedBaseline);
+  // 重整直接回到攤子前，不經過設定頁
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始", exact: true }).click();
   await page.getByRole("button", { name: "聲音設定", exact: true }).click();
   await expect(page.getByRole("button", { name: "開啟音效" })).toBeVisible();
 });

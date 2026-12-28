@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HOLD_MS, RULES, arrive, createGame, stepMs, tap, tick, undo, type Cell, type Game, type Level, type TapEvent } from "@/lib/rail-rush/game";
+import { clearReview } from "@/lib/questions/review";
 import { createTeamGame, newSeed } from "@/lib/rail-rush/team";
 import { ARRIVED_HOLD_MS, CRASH_MS, arriveMs, type Scene } from "./view";
 
@@ -26,6 +27,7 @@ export function useRailGame(level: Level, stages: number, paused: boolean, first
 
   /** after 是剛過關的那一局：接著開下一關；不給就從第 1 關開始 */
   const loadMap = useCallback((next: Level, wait: boolean, stage = 1, after?: Game) => {
+    if (stage === 1) clearReview("rail-rush"); // 從頭開始的一局；過關接下一關、從失敗那關再來都接著記
     setGame(next === "team" ? createTeamGame({ seed: newSeed(), stage, avoid: after?.theme ?? null }) : createGame(next, Math.random, stage, after?.theme));
     setReady(wait);
     setEnded(false);
@@ -49,6 +51,7 @@ export function useRailGame(level: Level, stages: number, paused: boolean, first
   /** 設定卡按開始：第一局就用運鏡裡那張地圖，鏡頭直接接過去；之後是新地圖。都不再停準備畫面 */
   const start = (next: Level) => {
     if (round > 0 || next === "team") return restart(next, false);
+    clearReview("rail-rush");
     setGame((current) => ({ ...current, level: next, ...RULES[next].start }));
     setRound(1);
   };

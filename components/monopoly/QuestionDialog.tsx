@@ -1,5 +1,6 @@
 "use client";
 
+import { logAnswer } from "@/lib/questions/review";
 import { Button } from "@/components/atoms/shadcn/button";
 import { TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuestionCard";
 import { useSound } from "@/lib/hooks/useSound";
@@ -55,6 +56,7 @@ export function QuestionDialog({
   const judged = question.type === "short";
   const answer = (choice: string) => {
     const correct = judged ? choice === JUDGE[0] : choice === question.answer;
+    logAnswer("monopoly", question, { who: player.name, choice, correct });
     setFeedback({ correct, choice });
     (correct ? playCorrectSound : playWrongSound)();
   };

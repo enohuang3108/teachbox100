@@ -1,5 +1,6 @@
 "use client";
 
+import { AnswerReview } from "@/components/organisms/AnswerReview";
 import { Button } from "@/components/atoms/shadcn/button";
 import { realisticEffect } from "@/lib/helpers/confetti-effects";
 import { loadSounds, useSound } from "@/lib/hooks/useSound";
@@ -143,10 +144,13 @@ export function Settlement({
 
       <div className="flex justify-end gap-3">
         {done ? (
-          <Button size="lg" className={cn("h-14 rounded-full px-8 text-lg font-bold", PRESS)} onClick={onRestart}>
-            <RotateCcw className="size-5" />
-            回到設定，再玩一局
-          </Button>
+          <>
+            <AnswerReview unit="monopoly" className="h-14 px-8 py-0 text-lg font-bold" />
+            <Button size="lg" className={cn("h-14 rounded-full px-8 text-lg font-bold", PRESS)} onClick={onRestart}>
+              <RotateCcw className="size-5" />
+              回到設定，再玩一局
+            </Button>
+          </>
         ) : (
           <Button
             size="lg"

@@ -60,7 +60,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 - 一局開始時把題庫與規則存成 `round`，設定卡改的是 store。遊戲中打開設定就暫停：內容跟 `round` 一樣給「繼續」，不一樣給「重新開始」與「不改了，繼續」（把 store 改回 `round`）。輔助、隊名、音效不放進 `round`。
 - 大富翁的棋盤在首頁那座 3D 島上（`components/monopoly/island.js`），玩家資訊與骰子是疊在棋盤中央的 DOM；開始後鏡頭在正上方往下看、不傾斜（使用者 2026-12-19 定案），棋子躺平成圓牌；設定頁的繞島運鏡維持傾斜；畫不出 3D 就用平面棋盤 `Board`＋`BoardCamera`。改格子、房子、棋子的呈現兩邊都要改；局面存在 store，重整接著玩，`started` 看 store 有沒有局。
 - 運鏡一路等速、只變遠近與位置，不停頓也不切鏡頭；減少動態時停在全景。
-- 遊玩頁沒有頂列：`setup` 傳 `play`（`components/molecules/PlayBar.tsx`），開始後換成浮在場景上的圓鈕。順序每個單元都一樣，左上：離開；右邊直排：全螢幕、說明、聲音、設定、重新、暫停。離開與重新的確認、暫停畫面都在 `PlayBar` 裡，頁面只給 `usePause()` 與要做的事；有計時的遊戲在 `setupOpen || pause.frozen` 時停住。場景上下鋪滿，左右各避開一顆鈕（手機 3.25rem、桌機 4rem）。有結算的遊戲傳 `onFinish`，離開的確認視窗會多「直接結算」；`sound`、`onSound` 是這個單元的音效開關，完全不能出聲的（噪音計）傳 `audio: null`；整局的倒數或目標傳 `status`，固定在左上離開的右邊；內容吃寬的單元傳 `phoneRow`，手機改成上面一排。還在用 `actions` 的只剩計時器與抽籤五頁（轉盤、扭蛋機、一番賞、爬格子、骰子），換成 `play` 後就不用再傳。
+- 遊玩頁沒有頂列：`setup` 傳 `play`（`components/molecules/PlayBar.tsx`），開始後換成浮在場景上的圓鈕。順序每個單元都一樣，左上：離開；右邊直排：全螢幕、說明、聲音、設定、重新、暫停。離開與重新的確認、暫停畫面都在 `PlayBar` 裡，頁面只給 `usePause()` 與要做的事；有計時的遊戲在 `setupOpen || pause.frozen` 時停住。場景上下鋪滿，左右各避開一顆鈕（手機 3.25rem、桌機 4rem）。有結算的遊戲傳 `onFinish`，離開的確認視窗會多「直接結算」；`sound`、`onSound` 是這個單元的音效開關，完全不能出聲的（噪音計）傳 `audio: null`；整局的倒數或目標傳 `status`，固定在左上離開的右邊；內容吃寬的單元傳 `phoneRow`，手機改成上面一排。沒有「一局」的工具（抽籤、骰子、計時器）給 `leave`、`restart` 換掉確認文字。
 - 答題一律用 `components/organisms/TeamQuestionCard.tsx`（`TeamQuestionCard`＋`TeamQuestion`），不另做答題框。全班或輪流答的單元只有一個框，放在畫面中下、桌機寬 60cqw（`components/monopoly/QuestionDialog.tsx`、`components/rail-rush/QuizCard.tsx`）；兩隊搶答的單元左右各一個框貼在畫面下緣（`components/cannon/CannonStage.tsx`、`components/territory/TerritoryStage.tsx`）；不分紅藍隊的傳 `color`，先看題再給選項的傳 `hideOptions`，要老師按了才繼續的傳 `next`。
 - 設定頁左邊放的就是開始後會看到的東西（計時器是錶面、計分板是插幾面旗），不另外擺展示用的道具。計時器與考試時間的使用畫面刻意保持素的，不加場景與裝飾：考試時不能分心。
 - 分數、名單會留著的單元（計分板），`play` 傳 `restart` 換掉「重新」的說明文字，講清楚哪些會清掉。
@@ -130,7 +130,7 @@ payload 放 `#` 不放 query：不送到伺服器、沒有長度上限。壓縮�
 
 ### 圓鈕
 
-遊玩頁的圓鈕由 `PlayBar` 排好，頁面只傳 `setup.play`，順序與確認視窗都在元件裡（見上面「設定頁就是單元頁」）。還在用 `PageTemplate` 的 `actions` 的單元傳物件（`onSettings`、`sound`、`reset`、`hint`），元件固定排成全螢幕 → 說明 → 提示 → 聲音 → 設定 → 重設。兩種都不傳 JSX、不自己排。
+遊玩頁的圓鈕由 `PlayBar` 排好，頁面只傳 `setup.play`，順序與確認視窗都在元件裡（見上面「設定頁就是單元頁」）。不傳 JSX、不自己排。
 
 自己多做一顆時用 `PLAY_BTN`（`lib/ui-classes.ts`）包在 `Tip` 裡，外面要有 `<TooltipProvider delayDuration={350} skipDelayDuration={600}>`，並給自己的 `aria-label`：讀螢幕器不靠 tooltip。
 
@@ -166,6 +166,12 @@ payload 放 `#` 不放 query：不送到伺服器、沒有長度上限。壓縮�
 - blocker：題庫或難度上限抽不到題時講原因。
 - 第二站放難度上限，與題庫分開。
 - 第三站是輔助：要朗讀題目的單元用 `useAssistStep()`，只標注音的自己給一站 `key: "assist"`（照 `components/cannon/SetupPanel.tsx`）。注音開關由 `StepSetup` 的 `zhuyinStepKey="assist"` 接上。
+
+### 班級名單與檢討
+
+- 填學生名單的框上面放 `RosterPicker`（`components/organisms/RosterPicker.tsx`），傳現在的字、示範名單與 `onPick`。名單仍存在單元自己的 store，選班級只是填進去。
+- 出題的單元作答時叫 `logAnswer(unit, question, { who, choice, correct })`，開新的一局叫 `clearReview(unit)`（`lib/questions/review.ts`），結算的按鈕旁放 `<AnswerReview unit />`。用 `QuestResult` 的已經有了，傳 `unit` 就好。
+- 沒有檢討的結算畫面叫 `useFinished(unit)`（`lib/track.ts`），使用紀錄才知道玩完了；開始與時間由 `PageTemplate` 記。
 
 ### 答題回饋與慶祝
 
@@ -215,8 +221,8 @@ payload 放 `#` 不放 query：不送到伺服器、沒有長度上限。壓縮�
 |---|---|
 | 知道自己在哪 | 教材頁、分類頁與滿版遊戲都有麵包屑，一路點得回分類頁與首頁。學生專用畫面（搶答）刻意不給，那支手機只有一個任務 |
 | 內容自己決定 | 名單、牌組、題庫、獎項、金額範圍由老師自訂，不寫死在程式裡 |
-| 設定會記住 | 老師調過的設定留在這台裝置，下次打開還在；學生玩到一半的進度重整就沒了。例外是全班一局的遊戲，重整接著玩：終極密碼、勇者大冒險存 sessionStorage，大富翁存在 store |
-| 回得去 | 「恢復預設名單／牌組」與「全部放回」是固定字眼，頂列 `aria-label`、剩餘數、抽完提示三處用同一個詞 |
+| 設定會記住 | 老師調過的設定留在這台裝置，下次打開還在；學生玩到一半的進度重整就沒了。例外是全班一局的遊戲與抽籤，重整接著玩：轉盤、扭蛋機、一番賞、骰子（`useKeepRound`）、終極密碼、勇者大冒險存 sessionStorage，大富翁存在 store |
+| 回得去 | 「恢復預設名單／牌組」與「全部放回」是固定字眼，重新鈕的確認視窗、剩餘數、抽完提示三處用同一個詞 |
 | 有聲音就能關 | 會發出聲音的頁就有「聲音設定」圓鈕，背景音樂與音效分開靜音、分開調音量。開關與音量也是設定，一樣要被記住 |
 | 沒有壓力 | 教材類不計時、不計分、不排名、不扣分。答錯停留得比答對久，並把正解標出來，鼓勵重試 |
 | 分享帶得走 | 有設定的單元給「分享設定」：短連結與完整連結並列，短連結標出失效日期；打開別人的連結先進設定讓老師確認，不直接開局 |

@@ -117,6 +117,7 @@ export function CannonStage({
       {state.phase === "over" && state.result && collapse.settled && (
         <div className="absolute inset-0 z-10">
           <QuestResult
+            unit="quiz-cannon"
             result={state.result}
             nameOf={nameOf}
             sound={sound}

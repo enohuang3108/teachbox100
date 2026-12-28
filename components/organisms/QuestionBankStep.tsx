@@ -1,5 +1,6 @@
 "use client";
 
+import { BackupButton } from "@/components/organisms/BackupButton";
 import { useState } from "react";
 import { Download, Pencil, Plus, Upload } from "lucide-react";
 import { Button } from "@/components/atoms/shadcn/button";
@@ -10,6 +11,7 @@ import { AnswerLengthNotice, DIFFICULTY_DOT } from "@/components/organisms/Quest
 import { aiQuestionPrompt, buildTemplateBlob, parseQuestions, rowsFromFile } from "@/lib/questions/excel";
 import { activeQuestions, findBank, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import { DIFFICULTIES, DIFFICULTY_LABEL, difficultyOf, type Question } from "@/lib/questions/types";
+import { track } from "@/lib/track";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +52,11 @@ export function QuestionBankStep({
   ordered?: boolean;
   onOrderedChange?: (ordered: boolean) => void;
 }) {
-  const { banks, saveBank, removeBank } = useQuestionLibrary();
+  const { banks, saveBank: store, removeBank } = useQuestionLibrary();
+  const saveBank = (draft: BankDraft) => {
+    track("save-bank", { questions: draft.questions.length });
+    return store(draft);
+  };
   const [errors, setErrors] = useState<string[]>([]);
   const [skipped, setSkipped] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -109,8 +115,9 @@ export function QuestionBankStep({
 
   return (
     <section className="space-y-5">
-      <header>
+      <header className="flex items-center justify-between gap-2">
         <h3 className="text-h3 text-ink">要用哪份題庫？</h3>
+        <BackupButton />
       </header>
       {/* 整個清單都收拖進來的 Excel */}
       <div

@@ -1,5 +1,6 @@
 "use client";
 
+import { RosterPicker } from "@/components/organisms/RosterPicker";
 import { MAX_TEAMS, MIN_TEAMS, flagColor } from "@/lib/scoreboard/rules";
 import { DUEL_NAMES, useScoreboardStore, type Mode } from "@/lib/scoreboard/store";
 import { OptionPills } from "@/components/molecules/OptionPills";
@@ -7,17 +8,12 @@ import { Switch } from "@/components/atoms/shadcn/switch";
 import { Badge } from "@/components/atoms/shadcn/badge";
 import { DialogDescription } from "@/components/atoms/shadcn/dialog";
 import { StepSetup } from "@/components/organisms/StepSetup";
+import { parseNames } from "@/lib/rosters/library";
 import { Users } from "lucide-react";
 import { Input } from "@/components/atoms/shadcn/input";
 import { useState } from "react";
 import { BuzzPanel } from "./BuzzPanel";
 import { closeRoom, openRoom, useBuzzStore } from "@/lib/scoreboard/buzz";
-
-const parseNames = (text: string) =>
-  text
-    .split("\n")
-    .map((n) => n.trim())
-    .filter(Boolean);
 
 const MODES: { value: Mode; label: string; hint: string }[] = [
   { value: "groups", label: "多組", hint: "每組一格，點一下就加分，領先的那格變黃。" },
@@ -42,8 +38,9 @@ export function SetupPanel({ startLabel, onStart }: { startLabel: string; onStar
     setDraft(next.map((t) => t.name).join("\n"));
   };
 
-  const applyNames = () => {
-    const names = parseNames(draft);
+  const applyNames = (text = draft) => {
+    setDraft(text);
+    const names = parseNames(text);
     if (names.length < MIN_TEAMS) return;
     setNames(names);
     setCountText(String(useScoreboardStore.getState().teams.length));
@@ -180,11 +177,17 @@ export function SetupPanel({ startLabel, onStart }: { startLabel: string; onStar
                     <p className="text-caption text-muted-foreground">
                       一行一個，貼上全班名單就會一人一格。分數不會被清掉。
                     </p>
+                    <RosterPicker
+                      text={draft}
+                      // 預設的「第 1 組…」不是名單
+                      starter={teams.every((t, i) => t.name === `第 ${i + 1} 組`) ? draft : ""}
+                      onPick={applyNames}
+                    />
                     <textarea
                       aria-label="組名，一行一個"
                       value={draft}
                       onChange={(e) => setDraft(e.target.value)}
-                      onBlur={applyNames}
+                      onBlur={() => applyNames()}
                       rows={Math.min(12, Math.max(4, teams.length))}
                       spellCheck={false}
                       className="w-full resize-y rounded-2xl border border-border bg-background px-4 py-3 text-base leading-[1.75] text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"

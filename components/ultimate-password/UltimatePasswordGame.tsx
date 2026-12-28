@@ -11,6 +11,7 @@ import { PasswordStage, type SceneProps, type StoneBoard } from "@/components/ul
 import { useDemoBoard } from "@/components/ultimate-password/demo";
 import { SetupPanel } from "@/components/ultimate-password/SetupPanel";
 import { TimeUpExplosion } from "@/components/ultimate-password/TimeUpExplosion";
+import { AnswerReview } from "@/components/organisms/AnswerReview";
 import { WinCelebration } from "@/components/ultimate-password/WinCelebration";
 import { usePause } from "@/components/molecules/PlayBar";
 import { SIDE_BORDER, SIDE_COLOR, TeamMessage, TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuestionCard";
@@ -29,6 +30,7 @@ import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/quest
 import { useOptionReading, useQuestionReading } from "@/lib/questions/speech";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
+import { clearReview, logAnswer } from "@/lib/questions/review";
 import { playableOf } from "@/lib/territory/rules";
 import {
   useEffect,
@@ -143,6 +145,7 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
   };
 
   const resetGame = () => {
+    clearReview("ultimate-password");
     clearFeedback();
     setPausedAt(null);
     patch({
@@ -213,6 +216,7 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
   function checkQuestionAnswer(value: string, pointerActivated: boolean) {
     if (!question || selectedAnswer) return;
     setSelectedAnswer(value);
+    logAnswer("ultimate-password", question, { choice: value, correct: value === question.answer });
     if (value === question.answer) {
       playCorrectSound();
       setMessage("");
@@ -353,17 +357,23 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
               <div className="password-win-enter pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 p-4">
                 <output className="sr-only">時間到，爆炸了！正確密碼是 {round.secret}</output>
                 <TimeUpExplosion secret={round.secret} sound={sound} />
-                <Button size="lg" className={cn("pointer-events-auto", REPLAY_BTN)} onClick={resetGame}>
-                  再玩一局
-                </Button>
+                <div className="pointer-events-auto flex flex-wrap justify-center gap-3">
+                  <Button size="lg" className={REPLAY_BTN} onClick={resetGame}>
+                    再玩一局
+                  </Button>
+                  <AnswerReview unit="ultimate-password" />
+                </div>
               </div>
             ) : started && answerNumber !== null ? (
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center p-4 pb-[max(2rem,6svh)]">
                 <output className="sr-only">破解成功！正確密碼是 {answerNumber}</output>
                 <WinCelebration sound={sound}>
-                  <Button size="lg" className={cn("pointer-events-auto", REPLAY_BTN)} onClick={resetGame}>
-                    再玩一局
-                  </Button>
+                  <div className="pointer-events-auto flex flex-wrap justify-center gap-3">
+                    <Button size="lg" className={REPLAY_BTN} onClick={resetGame}>
+                      再玩一局
+                    </Button>
+                    <AnswerReview unit="ultimate-password" />
+                  </div>
                 </WinCelebration>
               </div>
             ) : started && (

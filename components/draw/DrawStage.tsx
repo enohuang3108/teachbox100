@@ -17,7 +17,7 @@ import type { DiceView, GachaView, IchibanView, LadderView, SceneProps, ToolKey,
 export const stageBox = (view: "island" | ToolKey, started: boolean) =>
   cn(
     "relative overflow-clip",
-    view === "island" ? "h-full" : "h-[calc(100svh-5rem)] md:h-svh [#game-stage:fullscreen_&]:h-dvh",
+    view === "island" ? "h-full" : "h-svh [#game-stage:fullscreen_&]:h-dvh",
     view !== "island" && !started && "max-md:hidden",
   );
 
@@ -88,7 +88,7 @@ export function DrawStage({
   const idleDice = useMemo(() => ({ count, mode, faces, roll: null }), [count, mode, faces]);
 
   return (
-    // 手機排在頂列下面，設定時只有設定卡，場景先藏著準備
+    // 手機的設定頁只有設定卡，場景先藏著準備
     <div
       data-draw-stage
       className={stageBox(view, started)}

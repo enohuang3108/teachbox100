@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { drawFromDeck, type QuestionDeck } from "@/lib/questions/deck";
+import { logAnswer } from "@/lib/questions/review";
 import type { Question } from "@/lib/questions/types";
 import { obstacleAt, type Cell } from "@/lib/rail-rush/game";
 import { publish, sendNote, setHost, useRailRoom } from "@/lib/rail-rush/room";
@@ -72,6 +73,7 @@ export function useTeamHost({
       if (!active || !job || !target) return;
       const correct = choice === job.question.answer;
       update(jobs.current.filter((one) => one !== job));
+      logAnswer("rail-rush", job.question, { who: players.find((p) => p.uid === uid)?.name, choice, correct });
       sendNote(uid, { type: "verdict", id, correct, choice, answer: job.question.answer, explanation: job.question.explanation ?? "" });
       if (correct) press(target.cell);
     },

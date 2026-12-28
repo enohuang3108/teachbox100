@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode, type Ref, type RefObject } from "react";
+import { AnswerReview } from "@/components/organisms/AnswerReview";
 import { ReleaseButton } from "@/components/atoms/ReleaseButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import {
@@ -159,7 +160,7 @@ export function MorrisStage({
           <dialog
             open
             aria-labelledby="morris-result-title"
-            className="relative m-0 w-[min(100%,36rem)] rounded-2xl border-2 border-ink bg-card px-6 py-8 text-center text-ink shadow-lg md:px-10 md:py-10"
+            className="relative m-0 w-[min(100%,46rem)] rounded-2xl border-2 border-ink bg-card px-6 py-8 text-center text-ink shadow-lg md:px-10 md:py-10"
           >
             <p
               id="morris-result-title"
@@ -168,10 +169,11 @@ export function MorrisStage({
             >
               和局
             </p>
-            <div className="mt-6 flex justify-center gap-2">
+            <div className="mt-6 flex flex-wrap justify-center gap-2">
               <Button onClick={game.restart} className={REPLAY_BTN}>
                 再玩一次
               </Button>
+              <AnswerReview unit="quiz-morris" />
               <Button
                 variant="outline"
                 onClick={onSettings}

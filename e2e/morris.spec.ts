@@ -121,6 +121,15 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
   await page.getByRole("dialog", { name: "要離開這一局嗎？" }).getByRole("button", { name: "直接結算", exact: true }).click();
   await expect(page.getByText("和局", { exact: true })).toBeVisible();
   const resultDialog = page.getByRole("dialog", { name: "和局", exact: true });
+  // 紅隊答錯過的那題排第一，點開是大畫面
+  await resultDialog.getByRole("button", { name: "檢討題目", exact: true }).click();
+  const review = page.getByRole("dialog", { name: "檢討題目", exact: true });
+  await expect(review.getByRole("listitem").first()).toContainText("紅隊選「錯誤」");
+  await review.getByRole("listitem").first().getByRole("button").click();
+  const big = page.getByRole("dialog", { name: /^第 1 \/ \d+ 題$/ });
+  await expect(big.getByText(/^解析 /)).toBeVisible();
+  await expect(big.getByText("紅隊", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
   const resultTitle = resultDialog.locator("[data-morris-result-title]");
   const stageBox = await page.locator("[data-morris-board]").boundingBox();
   const dialogBox = await resultDialog.boundingBox();

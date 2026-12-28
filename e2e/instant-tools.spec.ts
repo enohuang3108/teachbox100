@@ -6,8 +6,7 @@ test("計時器開始後可暫停，重設後回到可開始狀態", async ({ pa
   await page.getByRole("dialog").getByRole("button", { name: "開始", exact: true }).click();
   await expect(page.getByRole("button", { name: "暫停", exact: true })).toBeVisible();
 
-  // 頂列與右下角各有一顆「重設」，做的事一樣
-  await page.getByRole("button", { name: "重設", exact: true }).first().click();
+  await page.getByRole("button", { name: "重設", exact: true }).click();
   // 設定卡退場到一半時裡面也有一顆「開始」
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(page.locator("#game-stage").getByRole("button", { name: "開始", exact: true })).toBeVisible();

@@ -31,7 +31,6 @@ export const PageTitleBar = ({
   asHeading = true,
   card = false,
   compact = false,
-  floatingActions = false,
 }: {
   trail: Crumb[];
   siblings: Sibling[];
@@ -42,8 +41,6 @@ export const PageTitleBar = ({
   card?: boolean;
   /** 遊戲中操作鈕多，手機收起「首頁」與回饋（logo 一樣回首頁） */
   compact?: boolean;
-  /** 使用單元時，桌機的操作鈕排在畫面右側，手機維持右上橫排 */
-  floatingActions?: boolean;
 }) => (
   // 底色從紙色淡到透明：內容捲到下面時不會被一條硬邊切開
   <header
@@ -52,7 +49,6 @@ export const PageTitleBar = ({
       card
         ? "bg-card border-border fixed inset-x-3 top-[calc(env(safe-area-inset-top)+0.75rem)] min-h-14 rounded-2xl border"
         : "header-scrim sticky top-0 min-h-16 w-full pt-[env(safe-area-inset-top)] sm:px-5",
-      floatingActions && "max-[360px]:gap-1.5 max-[360px]:px-1.5 md:pr-20",
     )}
   >
     <Link
@@ -75,10 +71,7 @@ export const PageTitleBar = ({
         所以連結與文字都從 getBreadcrumbTrail 同一份資料來 */}
     <nav
       aria-label="麵包屑"
-      className={cn(
-        "min-w-0",
-        floatingActions && "max-sm:[&_button]:max-w-full max-sm:[&_h1]:truncate max-[360px]:[&_button]:gap-0 max-[360px]:[&_button]:px-0.5",
-      )}
+      className="min-w-0"
     >
       <ol className="flex flex-wrap items-center gap-x-1.5 text-sm">
         <li className={cn(compact && "max-sm:hidden")}>
@@ -92,10 +85,7 @@ export const PageTitleBar = ({
         {trail.map((crumb, i) => (
           <li
             key={crumb.path}
-            className={cn(
-              "flex min-w-0 items-center gap-x-1.5",
-              floatingActions && i < trail.length - 1 && "max-sm:sr-only",
-            )}
+            className="flex min-w-0 items-center gap-x-1.5"
           >
             <span aria-hidden className={cn("text-stone select-none", compact && "max-sm:hidden")}>
               /
@@ -141,10 +131,7 @@ export const PageTitleBar = ({
       </span>
       {actions && (
         <div
-          className={cn(
-            "flex items-center gap-1 min-[360px]:gap-1.5",
-            floatingActions && "md:fixed md:right-3 md:top-[calc(env(safe-area-inset-top)+0.75rem)] md:flex-col md:gap-2",
-          )}
+          className="flex items-center gap-1 min-[360px]:gap-1.5"
         >
           {actions}
         </div>

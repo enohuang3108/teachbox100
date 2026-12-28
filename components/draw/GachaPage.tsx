@@ -3,7 +3,7 @@
 import { pages, type PageWithKey } from "@/app/pages.config";
 import { DrawControls } from "./DrawControls";
 import { DrawStage, SETUP_FRAME } from "./DrawStage";
-import { useSetupRound } from "./useSetupRound";
+import { useKeepRound, useSetupRound } from "./useSetupRound";
 import type { DrawVersion, GachaPhase } from "./types";
 import { SetupPanel } from "@/components/gacha/SetupPanel";
 import { useGacha } from "@/components/gacha/useGacha";
@@ -32,16 +32,18 @@ export function GachaPage({ Scene, before, linkOf }: DrawVersion) {
   useEffect(() => setHydrated(true), []);
 
   const { text, putBack, sound, setSound } = useGachaStore();
-  const { open, show, started, round, changed, resume, panel } = useSetupRound({ text, putBack }, useGachaStore.setState, () => {
+  const setup = useSetupRound({ text, putBack }, useGachaStore.setState, () => {
     if (sound) loadSounds("gacha-drop", "gacha-open");
     gacha.restoreAll();
   });
+  const { open, show, started, round, changed, resume, panel } = setup;
   useSharedSetup("gacha", (setup) => {
     useGachaStore.setState(setup);
     show();
   });
   const entries = useMemo(() => parseEntries(round.text), [round.text]);
   const gacha = useGacha(entries, round.putBack, sound);
+  useKeepRound("gacha", setup, gacha.picked, gacha.load);
   const { phase, label } = gacha;
 
   const draft = parseEntries(text).length;
@@ -58,11 +60,24 @@ export function GachaPage({ Scene, before, linkOf }: DrawVersion) {
     <PageTemplate
       page={pageInfo}
       linkOf={linkOf}
-      setup={{ open: hydrated && open, started, panel: <SetupPanel {...panel} />, onClose: resume }}
-      actions={{
-        onSettings: () => show(),
-        sound: { on: sound, onToggle: setSound },
-        reset: { label: "全部放回", onClick: gacha.restoreAll },
+      setup={{
+        open: hydrated && open,
+        started,
+        panel: <SetupPanel {...panel} />,
+        onClose: resume,
+        play: {
+          phoneRow: true,
+          onSettings: show,
+          sound,
+          onSound: setSound,
+          onRestart: gacha.restoreAll,
+          restart: { title: "要全部放回嗎？", description: "抽過的扭蛋都放回機器，抽籤紀錄清空。", cancel: "繼續抽", confirm: "全部放回" },
+          onExit: () => {
+            gacha.restoreAll();
+            setup.leave();
+          },
+          leave: { title: "要離開扭蛋機嗎？", description: "抽籤紀錄會清空，名單會留著。", cancel: "繼續抽" },
+        },
       }}
     >
       {!hydrated ? before : (
@@ -72,7 +87,7 @@ export function GachaPage({ Scene, before, linkOf }: DrawVersion) {
           started={started}
           gacha={view}
           frame={
-            started ? "inset-x-0 top-2 bottom-32 md:top-20 md:bottom-2 [#game-stage:fullscreen_&]:top-2" : SETUP_FRAME
+            started ? "inset-x-0 top-16 bottom-32 md:top-4 md:bottom-2" : SETUP_FRAME
           }
           // 點機器就轉；掉出來之後點畫面任何地方都算打開、繼續抽
           onTap={(key) => (key === "gacha" || phase !== "ready") && advance()}

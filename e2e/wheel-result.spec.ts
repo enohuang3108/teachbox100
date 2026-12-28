@@ -37,7 +37,7 @@ test("抽籤轉盤轉完會顯示名單中的結果；中途看設定再繼續�
   await page.getByRole("button", { name: "設定", exact: true }).click();
   await expect(names).toHaveValue("小明\n小華");
   await names.fill("小美\n小強");
-  await page.getByRole("button", { name: "重新開始", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "重新開始", exact: true }).click();
   await expect(await showRecord(page)).toHaveCount(0);
 });
 

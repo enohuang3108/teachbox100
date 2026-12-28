@@ -1,6 +1,7 @@
 "use client";
 
 import { pages, type PageWithKey } from "@/app/pages.config";
+import { readRound, saveRound } from "./useSetupRound";
 import { DrawStage, SETUP_FRAME } from "./DrawStage";
 import type { DrawVersion, IchibanView } from "./types";
 import { IchibanPrizeList } from "@/components/ichiban/IchibanPrizeList";
@@ -29,9 +30,16 @@ function moveFocus(event: KeyboardEvent<HTMLUListElement>) {
 
 export function IchibanPage({ Scene, before, linkOf }: DrawVersion) {
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
   const [started, setStarted] = useState(false);
   const [open, setOpen] = useState(true);
+  useEffect(() => {
+    setHydrated(true);
+    // 剩哪些籤本來就存著；重整時直接回到攤子前
+    if (readRound("ichiban")) {
+      setStarted(true);
+      setOpen(false);
+    }
+  }, []);
   useSharedSetup("ichiban", ({ prizes }) => {
     useIchibanStore.getState().setPrizes(prizes);
     setOpen(true);
@@ -76,14 +84,23 @@ export function IchibanPage({ Scene, before, linkOf }: DrawVersion) {
     <PageTemplate
       page={pageInfo}
       linkOf={linkOf}
-      actions={{
-        onSettings: () => setOpen(true),
-        sound: { on: sound, onToggle: setSound },
-      }}
       setup={{
         open: hydrated && open,
         started,
         onClose: () => setOpen(false),
+        play: {
+          phoneRow: true,
+          onSettings: () => setOpen(true),
+          sound,
+          onSound: setSound,
+          onExit: () => {
+            putBack();
+            setStarted(false);
+            setOpen(true);
+            saveRound("ichiban", null);
+          },
+          leave: { title: "要離開一番賞嗎？", description: "下次按開始會換一套新的籤，獎項的設定會留著。", cancel: "繼續抽" },
+        },
         panel: (
           // 分享連結會在設定卡打開後才把獎項寫進來，換 key 讓草稿重讀
           <IchibanSettings
@@ -96,6 +113,7 @@ export function IchibanPage({ Scene, before, linkOf }: DrawVersion) {
               putBack();
               setOpen(false);
               setStarted(true);
+              saveRound("ichiban", true);
             }}
           />
         ),
@@ -112,7 +130,7 @@ export function IchibanPage({ Scene, before, linkOf }: DrawVersion) {
           onTicket={started && chosen === null && !open ? choose : undefined}
           frame={
             started
-              ? "inset-x-2 top-16 bottom-6 md:inset-x-0 md:top-32 xl:top-24 [#game-stage:fullscreen_&]:top-16 xl:[#game-stage:fullscreen_&]:top-6"
+              ? "inset-x-2 top-28 bottom-6 md:inset-x-16 md:top-20 xl:top-6"
               : SETUP_FRAME
           }
         >
@@ -120,7 +138,7 @@ export function IchibanPage({ Scene, before, linkOf }: DrawVersion) {
             started && (
               <>
                 <IchibanPrizeList />
-                <h1 className="sr-only">{prize ? "一番賞：沿著封條撕開" : "一番賞：挑一張籤"}</h1>
+                <p className="sr-only">{prize ? "一番賞：沿著封條撕開" : "一番賞：挑一張籤"}</p>
                 {/* 3D 攤子上的籤用滑鼠點；這一排給鍵盤與讀螢幕器，畫不出 3D 時直接看得到 */}
                 {chosen === null && pool.length > 0 && (
                   <ul
