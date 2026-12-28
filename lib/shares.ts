@@ -27,9 +27,16 @@ export async function createShare(unit: ShareUnit, hash: string): Promise<{ id: 
   const mark = digest(`${unit}#${hash}`);
   // 正式站留一年；本機與 preview 的測試連結 30 天就好
   const days = process.env.VERCEL_ENV === "production" ? 365 : 30;
-  await db().query("delete from shares where expires_at < now()");
+  // 過期的偶爾清一次就好，不用每次分享都多寫一次
+  if (Math.random() < 0.02) await db().query("delete from shares where expires_at < now()");
   // 前 8 碼撞到別份內容（機率極低）就退回隨機 id
   for (const id of [toId(mark), toId(randomBytes(8)), toId(randomBytes(8))]) {
+    // 期限才剛算過就不再寫一次：連按分享不佔寫入
+    const known = await db().query<{ expires_at: Date }>(
+      "select expires_at from shares where id = $1 and digest = $2 and expires_at > now() + make_interval(days => $3)",
+      [id, mark, days - 1],
+    );
+    if (known.rows[0]) return { id, expiresAt: known.rows[0].expires_at.getTime() };
     const { rows } = await db().query<{ expires_at: Date }>(
       `insert into shares (id, unit, digest, payload, expires_at)
        values ($1, $2, $3, $4, now() + make_interval(days => $5))

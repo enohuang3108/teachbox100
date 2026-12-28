@@ -42,6 +42,8 @@ specs_for() {
     app/monopoly/*|components/monopoly/*|components/monopoly-lite/*|lib/monopoly/*) echo lite-units monopoly-island setup-and-start question-reading ;;
     lib/questions/*|components/organisms/BankEditor.tsx|components/organisms/QuestionBankStep.tsx) echo question-library question-reading shared-bank-selection ;;
     lib/rosters/*|lib/backup.ts|components/organisms/RosterPicker.tsx|components/organisms/BackupButton.tsx) echo class-roster ;;
+    app/my/*|components/my/*) echo my-library ;;
+    components/organisms/useBankTools.ts) echo question-library my-library ;;
     lib/load-watch.ts|components/atoms/AppStarted.tsx) echo load-watch ;;
     lib/share/*|lib/shares.ts|lib/db.ts|lib/crypt.ts|lib/short-link.ts|app/api/share/*|app/s/*) echo open-share-link memory-photo-share ;;
     app/draw/wheel/*|components/wheel/*|lib/wheel/*) echo class-roster wheel-result ;;

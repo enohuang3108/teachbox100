@@ -21,6 +21,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": ".factory/bin/slot playwright test",
     "db:migrate": "node scripts/db-migrate.mjs",
+    "share:migrate": "node --conditions=react-server --env-file-if-exists=.env.local scripts/migrate-short-links.mjs",
     "audit:fix": "pnpm audit || pnpm audit --fix=override; pnpm install --lockfile-only && (git diff --quiet pnpm-workspace.yaml pnpm-lock.yaml || (git add pnpm-workspace.yaml pnpm-lock.yaml && git commit -m 'chore(deps): apply pnpm audit override fixes'))"
   },
   "dependencies": {
@@ -87,6 +88,7 @@
     "react-hook-form": "^7.87.0",
     "react-resizable-panels": "^2.1.9",
     "recharts": "2.15.0",
+    "server-only": "^0.0.1",
     "sonner": "^1.7.4",
     "tailwind-merge": "^2.6.1",
     "tailwindcss-animate": "^1.0.7",

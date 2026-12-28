@@ -37,6 +37,14 @@ export const useQuestionLibrary = create<QuestionLibrary>()(
   ),
 );
 
+/** 複製一份時的名稱：「自然（副本）」「自然（副本 2）」。同名會被當成同一份蓋掉 */
+export function copyTitle(title: string, banks: Pick<SavedBank, "title">[]) {
+  const taken = new Set(banks.map((b) => b.title));
+  let name = `${title}（副本）`;
+  for (let n = 2; taken.has(name); n++) name = `${title}（副本 ${n}）`;
+  return name;
+}
+
 /** 勾選要出的題目 */
 export const activeQuestions = (bank: Pick<SavedBank, "questions" | "off">) =>
   bank.questions.filter((q) => !bank.off.includes(q.id));

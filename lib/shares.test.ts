@@ -7,7 +7,8 @@ import { createShare, readShare } from "./shares";
 vi.mock("server-only", () => ({}));
 
 const pg = new PGlite();
-const query = vi.fn((sql: string, params?: unknown[]) => pg.query(sql, params));
+const run = (sql: string, params?: unknown[]) => pg.query(sql, params);
+const query = vi.fn(run);
 vi.mock("@/lib/db", () => ({ db: () => ({ query }) }));
 
 const peekShortLink = vi.fn();
@@ -34,7 +35,7 @@ beforeEach(async () => {
   vi.stubEnv("VERCEL_ENV", "production");
   await pg.exec("delete from shares");
   cache.clear();
-  query.mockClear();
+  query.mockReset().mockImplementation(run);
   peekShortLink.mockReset().mockResolvedValue(null);
 });
 
@@ -69,6 +70,13 @@ describe("分享連結", () => {
     expect(daysLeft((await readShare(id))!.expiresAt)).toBe(365);
   });
 
+  it("剛分享過又按一次，只讀不寫", async () => {
+    const first = await createShare("wheel", "setup=AAA");
+    query.mockClear();
+    expect(await createShare("wheel", "setup=AAA")).toEqual(first);
+    expect(query.mock.calls.every(([sql]) => sql.startsWith("select"))).toBe(true);
+  });
+
   it("代碼被別份內容佔走時換一個，不覆蓋對方", async () => {
     const { id } = await createShare("wheel", "setup=AAA");
     await pg.query("update shares set digest = $1", [randomBytes(32)]);
@@ -83,7 +91,9 @@ describe("分享連結", () => {
     cache.clear();
     expect(await readShare(id)).toBeNull();
     expect(await readShare(id)).toBeNull();
+    vi.spyOn(Math, "random").mockReturnValue(0);
     await createShare("wheel", "setup=BBB");
+    vi.restoreAllMocks();
     expect((await pg.query("select 1 from shares")).rows).toHaveLength(1);
   });
 

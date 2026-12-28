@@ -30,15 +30,23 @@ export async function extendShortLink(id: string, expiresAt: number) {
   if (expiresAt < Date.now() + OPEN_GRACE * 1000) await redis.expire(`share:${id}`, OPEN_GRACE, "GT");
 }
 
-/** 每個 IP 每分鐘最多建 5 個，免費空間不被灌爆（學校共用對外 IP 時是全校共用這 5 次） */
-export const RATE_LIMIT = 5;
-export async function allowCreate(ip: string): Promise<boolean> {
-  const key = `share-rate:${ip}`;
-  // 同一個請求送出：分成兩次的話，INCR 成功、EXPIRE 失敗會讓這個 IP 永遠被擋
-  const [count] = await redis
-    .pipeline()
-    .incr(key)
-    .expire(key, 60, "NX")
-    .exec<[number, number]>();
-  return count <= RATE_LIMIT;
+/** 每個 IP 每分鐘最多建 5 個（學校共用對外 IP 時是全校共用這 5 次） */
+export const PER_MINUTE = 5;
+/** 每個 IP 一天寫進資料庫的量；一般一份約 2 KB，放滿照片的翻牌約 230 KB */
+export const IP_BYTES_PER_DAY = 3_000_000;
+/** 全站一天的量。免費空間 1 GB，被灌也要一個月才會滿 */
+export const BYTES_PER_DAY = 30_000_000;
+
+/** 計數並回傳現在的數字。同一個請求送出：分開的話，加完數字卻沒設到期限會永遠擋住 */
+async function count(key: string, by: number, seconds: number) {
+  const [now] = await redis.pipeline().incrby(key, by).expire(key, seconds, "NX").exec<[number, number]>();
+  return now;
+}
+
+/** 一關一關來：被 IP 那關擋下的不算進全站的量，一個人狂送才不會讓大家都不能分享 */
+export async function allowCreate(ip: string, bytes: number): Promise<"ok" | "minute" | "day"> {
+  if ((await count(`share-rate:${ip}`, 1, 60)) > PER_MINUTE) return "minute";
+  const day = new Date().toISOString().slice(0, 10);
+  if ((await count(`share-bytes:${day}:${ip}`, bytes, DAY)) > IP_BYTES_PER_DAY) return "day";
+  return (await count(`share-bytes:${day}`, bytes, DAY)) > BYTES_PER_DAY ? "day" : "ok";
 }

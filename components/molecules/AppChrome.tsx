@@ -6,6 +6,7 @@ import { FindToolsLink } from "@/components/home/FindToolsLink";
 import { ThemeSwitch } from "@/components/home/ThemeSwitch";
 import { STAGE_COLORS } from "@/components/home/stage";
 import { OpenShareLinkButton } from "@/components/molecules/OpenShareLinkButton";
+import { FolderOpen } from "lucide-react";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -50,6 +51,14 @@ const UseLabel = ({ children }: { children: string }) => (
   </>
 );
 
+/** 手機頂列放不下字，只留圖示 */
+const MyLink = ({ className }: { className: string }) => (
+  <Link href="/my/banks" prefetch={false} aria-label="我的教材" className={`${SOFT_PILL} ${className} inline-flex items-center justify-center`}>
+    <FolderOpen className="size-5 shrink-0 md:hidden" aria-hidden />
+    <span className="max-md:hidden">我的教材</span>
+  </Link>
+);
+
 /** 首頁：整列浮在場景上，不佔位。捲到最下面的目錄就收起「找教具」這一顆 */
 const HomeChrome = () => {
   const [atCatalog, setAtCatalog] = useState(false);
@@ -74,14 +83,15 @@ const HomeChrome = () => {
       className="pointer-events-none fixed inset-x-0 top-0 z-(--z-overlay) flex items-center justify-between px-3 pt-[calc(env(safe-area-inset-top)+0.375rem)] pb-1.5 transition-colors duration-200 md:px-4 md:pt-3"
       style={atCatalog ? { backgroundColor: STAGE_COLORS[5] } : undefined}
     >
-      <div className="pointer-events-auto [&_img]:size-11 md:[&_img]:size-16">
+      <div className="pointer-events-auto shrink-0 [&_img]:size-9 min-[420px]:[&_img]:size-11 md:[&_img]:size-16">
         <Logo size={64} />
       </div>
-      <div className="pointer-events-auto flex items-center gap-1 min-[380px]:gap-1.5 md:gap-2">
+      <div className="pointer-events-auto flex items-center gap-1 min-[420px]:gap-1.5 md:gap-2">
         <OpenShareLinkButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>分享連結</UseLabel>} />
         <FeedbackButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>回饋</UseLabel>} />
-        {/* 比 360 還窄的手機放不下 */}
-        <Link href="/sponsor" prefetch={false} className={`${SOFT_PILL} ${pill} max-[359px]:hidden`}>
+        <MyLink className={pill} />
+        {/* 比 390 還窄的手機放不下 */}
+        <Link href="/sponsor" prefetch={false} className={`${SOFT_PILL} ${pill} max-[389px]:hidden`}>
           支持專案
         </Link>
         {!atCatalog && (
@@ -108,6 +118,7 @@ export const AppChrome = () => {
         <div className="flex items-center justify-between px-3 py-1.5">
           <Logo size={44} />
           <div className="flex items-center gap-2">
+            <MyLink className="px-2 py-2" />
             <OpenShareLinkButton className={`${SOFT_PILL} px-3.5 py-2 text-[13px]`} label="使用分享連結" />
             <FeedbackButton className={`${PILL} px-3.5 py-2 text-[13px]`} />
           </div>
@@ -119,6 +130,7 @@ export const AppChrome = () => {
         <Logo size={64} />
       </div>
       <div className="fixed top-4 right-4 z-(--z-overlay) hidden items-center gap-2 md:flex">
+        <MyLink className="px-4 py-2.5 text-sm" />
         <OpenShareLinkButton className={`${SOFT_PILL} px-4 py-2.5 text-sm`} label="使用分享連結" />
         <FeedbackButton className={`${PILL} px-4 py-2.5 text-sm`} />
       </div>

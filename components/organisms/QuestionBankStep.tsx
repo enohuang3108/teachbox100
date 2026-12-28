@@ -7,21 +7,14 @@ import { Button } from "@/components/atoms/shadcn/button";
 import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-group";
 import { OptionPills } from "@/components/molecules/OptionPills";
 import { BankEditor } from "@/components/organisms/BankEditor";
+import { saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
 import { AnswerLengthNotice, DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
-import { aiQuestionPrompt, buildTemplateBlob, parseQuestions, rowsFromFile } from "@/lib/questions/excel";
 import { activeQuestions, findBank, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import { DIFFICULTIES, DIFFICULTY_LABEL, difficultyOf, type Question } from "@/lib/questions/types";
-import { track } from "@/lib/track";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 
 const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
-
-/** 在瀏覽器出題時先放範本的兩題，老師看得出格式再改 */
-const templateQuestions = (): Question[] => [
-  { id: crypto.randomUUID(), type: "choice", text: "台灣最高的山是？", options: ["玉山", "雪山", "合歡山", "阿里山"], answer: "玉山", difficulty: "easy" },
-  { id: crypto.randomUUID(), type: "boolean", text: "台北是台灣的首都", answer: "是", difficulty: "normal" },
-];
 
 const updated = (ms: number) =>
   new Date(ms).toLocaleString("zh-TW", { dateStyle: "short", timeStyle: "short" });
@@ -52,55 +45,25 @@ export function QuestionBankStep({
   ordered?: boolean;
   onOrderedChange?: (ordered: boolean) => void;
 }) {
-  const { banks, saveBank: store, removeBank } = useQuestionLibrary();
-  const saveBank = (draft: BankDraft) => {
-    track("save-bank", { questions: draft.questions.length });
-    return store(draft);
-  };
-  const [errors, setErrors] = useState<string[]>([]);
+  const { banks, removeBank } = useQuestionLibrary();
   const [skipped, setSkipped] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [editing, setEditing] = useState<BankDraft | null>(null);
   const saved = findBank(banks, bankId);
   const active = saved ? activeQuestions(saved) : builtIn;
-
-  async function readFile(file: File | undefined) {
-    if (!file) return;
-    setErrors([]);
-    setSkipped(0);
-    try {
-      const result = parseQuestions(await rowsFromFile(file));
-      if (!result.ok) {
-        setErrors(result.errors.map((er) => `第 ${er.row} 列：${er.message}`));
-        return;
-      }
+  const { errors, importFile, copied, downloadTemplate } = useBankTools({
+    allowShort,
+    templateName,
+    onImported: (id, questions) => {
       // 題庫各遊戲共用，簡答題照存；這個遊戲出不了的講清楚，老師很可能直接拿大富翁的檔過來
-      setSkipped(result.questions.length - playable(result.questions).length);
-      // 檔名就是題庫名稱；同名再匯入一次是更新那份
-      onSelect(saveBank({ title: file.name.replace(/\.xlsx?$/i, "") || "自訂題庫", questions: result.questions, off: [] }));
-    } catch {
-      setErrors(["檔案讀取失敗，請確認為 .xlsx 格式"]);
-    }
-  }
-
-  async function downloadTemplate() {
-    const opts = { allowShort };
-    // 先複製：剪貼簿要在點擊的當下寫，等 SheetJS 下載完才寫可能被瀏覽器擋
-    navigator.clipboard
-      .writeText(aiQuestionPrompt(opts))
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
-    const url = URL.createObjectURL(await buildTemplateBlob(opts));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = templateName;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
+      setSkipped(questions.length - playable(questions).length);
+      onSelect(id);
+    },
+  });
+  const readFile = (file: File | undefined) => {
+    setSkipped(0);
+    void importFile(file);
+  };
 
   const rows = [
     { id: "default", title: "內建題庫", questions: playable(builtIn), off: 0, time: "" },

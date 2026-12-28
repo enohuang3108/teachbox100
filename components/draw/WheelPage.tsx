@@ -9,6 +9,7 @@ import { PageTemplate } from "@/components/templates/PageTemplate";
 import { SetupPanel } from "@/components/wheel/SetupPanel";
 import { useWheel } from "@/components/wheel/useWheel";
 import { Wheel } from "@/components/wheel/Wheel";
+import { useSettledText } from "@/lib/hooks/useSettledText";
 import { loadSounds } from "@/lib/hooks/useSound";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { cn } from "@/lib/utils";
@@ -33,7 +34,9 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
     useWheelStore.setState(setup);
     show();
   });
-  const draft = useMemo(() => parseEntries(text), [text]);
+  // 每打一個字就重畫盤面會一直跳，停下來才換
+  const settled = useSettledText(text, 800);
+  const draft = useMemo(() => parseEntries(settled), [settled]);
   const entries = useMemo(() => parseEntries(round.text), [round.text]);
   const wheel = useWheel(entries, sound, round.removeOnPick);
   useKeepRound("wheel", setup, wheel.progress, wheel.load);
@@ -42,7 +45,7 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
   // 剩一格時轉盤停用，最後那個人等於自動抽中，一起列進紀錄
   const records = exhausted && wheel.active[0] ? [...wheel.history, wheel.active[0].label] : wheel.history;
   const playing = wheel.active.map((e) => e.label).join("\n");
-  // 打字時盤面跟著變；沒改就維持這一輪的樣子
+  // 改名單時盤面跟著變；沒改就維持這一輪的樣子
   const view = useMemo(
     () => ({ labels: changed ? draft : playing.split("\n").filter(Boolean), rotation: wheel.rotation, spinMs: wheel.spinMs }),
     [changed, draft, playing, wheel.rotation, wheel.spinMs],

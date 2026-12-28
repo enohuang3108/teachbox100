@@ -31,7 +31,7 @@ const post = (body: unknown) =>
   );
 
 beforeEach(() => {
-  allowCreate.mockReset().mockResolvedValue(true);
+  allowCreate.mockReset().mockResolvedValue("ok");
   createShare
     .mockReset()
     .mockResolvedValue({ id: "abcdEFGH", expiresAt: 1 });
@@ -42,7 +42,7 @@ describe("POST /api/share", () => {
     const res = await post({ unit: "monopoly", hash: validHash });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ id: "abcdEFGH", expiresAt: 1 });
-    expect(allowCreate).toHaveBeenCalledWith("1.2.3.4");
+    expect(allowCreate).toHaveBeenCalledWith("1.2.3.4", validHash.length);
   });
 
   // 表格在收集測試時就建好，那時 validHash 還沒算出來，所以每列給函式、跑的時候才取值
@@ -66,7 +66,7 @@ describe("POST /api/share", () => {
   });
 
   it("超過次數回 429，不建立", async () => {
-    allowCreate.mockResolvedValue(false);
+    allowCreate.mockResolvedValue("minute");
     expect((await post({ unit: "monopoly", hash: validHash })).status).toBe(
       429,
     );

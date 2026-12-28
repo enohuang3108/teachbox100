@@ -4,7 +4,9 @@ import {
   allowCreate,
   extendShortLink,
   peekShortLink,
-  RATE_LIMIT,
+  BYTES_PER_DAY,
+  IP_BYTES_PER_DAY,
+  PER_MINUTE,
 } from "./short-link";
 
 vi.mock("server-only", () => ({}));
@@ -15,9 +17,9 @@ vi.mock("@upstash/redis", () => {
   const ops = {
     get: (k: string) => store.get(k)?.value ?? null,
     ttl: (k: string) => store.get(k)?.ttl ?? -2,
-    incr: (k: string) => {
+    incrby: (k: string, by: number) => {
       const e = store.get(k) ?? { value: 0, ttl: -1 };
-      e.value = Number(e.value) + 1;
+      e.value = Number(e.value) + by;
       store.set(k, e);
       return e.value;
     },
@@ -39,7 +41,7 @@ vi.mock("@upstash/redis", () => {
       const p = {
         get: (k: string) => (queue.push(() => ops.get(k)), p),
         ttl: (k: string) => (queue.push(() => ops.ttl(k)), p),
-        incr: (k: string) => (queue.push(() => ops.incr(k)), p),
+        incrby: (k: string, by: number) => (queue.push(() => ops.incrby(k, by)), p),
         expire: (k: string, s: number, o?: string) => (
           queue.push(() => ops.expire(k, s, o)),
           p
@@ -80,13 +82,26 @@ describe("2026-12 以前的短連結", () => {
   });
 });
 
-describe("每分鐘建立次數", () => {
-  it(`第 ${RATE_LIMIT + 1} 次起擋下，計數器 60 秒後清掉`, async () => {
+describe("建立次數與寫入量", () => {
+  it(`一分鐘第 ${PER_MINUTE + 1} 次起擋下，別的 IP 不受影響，計數器都會過期`, async () => {
     const results = [];
-    for (let i = 0; i <= RATE_LIMIT; i++)
-      results.push(await allowCreate("1.2.3.4"));
-    expect(results).toEqual([...Array(RATE_LIMIT).fill(true), false]);
-    expect(store.get("share-rate:1.2.3.4")?.ttl).toBe(60);
-    expect(await allowCreate("5.6.7.8")).toBe(true);
+    for (let i = 0; i <= PER_MINUTE; i++) results.push(await allowCreate("1.2.3.4", 100));
+    expect(results).toEqual([...Array(PER_MINUTE).fill("ok"), "minute"]);
+    expect(await allowCreate("5.6.7.8", 100)).toBe("ok");
+    expect([...store.values()].every((e) => e.ttl > 0)).toBe(true);
+  });
+
+  it("一個 IP 一天的量用完就擋到明天，而且不會用掉別人的", async () => {
+    expect(await allowCreate("1.2.3.4", IP_BYTES_PER_DAY)).toBe("ok");
+    for (let i = 0; i < 3; i++) expect(await allowCreate("1.2.3.4", BYTES_PER_DAY)).toBe("day");
+    for (let i = 0; i < 9; i++) await allowCreate("1.2.3.4", BYTES_PER_DAY);
+    expect(await allowCreate("5.6.7.8", 100)).toBe("ok");
+  });
+
+  it("全站一天的量用完，誰都不能再建", async () => {
+    for (let i = 0; i < BYTES_PER_DAY / IP_BYTES_PER_DAY; i++) {
+      expect(await allowCreate(`10.0.0.${i}`, IP_BYTES_PER_DAY)).toBe("ok");
+    }
+    expect(await allowCreate("5.6.7.8", 1)).toBe("day");
   });
 });

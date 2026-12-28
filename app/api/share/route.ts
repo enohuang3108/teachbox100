@@ -24,8 +24,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
   try {
-    if (!(await allowCreate(ip))) {
-      return NextResponse.json({ error: "rate limited" }, { status: 429 });
+    const allowed = await allowCreate(ip, hash.length);
+    if (allowed !== "ok") {
+      return NextResponse.json({ error: allowed }, { status: 429 });
     }
     // 重新編碼成伺服器的版本，同一份設定才會得到同一個 id
     return NextResponse.json(

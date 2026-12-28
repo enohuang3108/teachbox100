@@ -47,7 +47,12 @@ async function createLink({ unit, setup }: ShareConfig): Promise<Link> {
       body: JSON.stringify({ unit, hash }),
     });
     if (res.status === 413) return tooLarge;
-    if (res.status === 429) return { state: "failed", reason: "分享太頻繁，請一分鐘後再試", retry: true };
+    if (res.status === 429) {
+      const { error } = (await res.json()) as { error: string };
+      return error === "day"
+        ? { state: "failed", reason: "今天的分享量用完了，請明天再試", retry: false }
+        : { state: "failed", reason: "分享太頻繁，請一分鐘後再試", retry: true };
+    }
     if (!res.ok) throw new Error(String(res.status));
     const { id, expiresAt } = (await res.json()) as { id: string; expiresAt: number };
     return { state: "ok", url: `${location.origin}/s/${id}`, expiresAt };

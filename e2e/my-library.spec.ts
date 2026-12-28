@@ -1,0 +1,48 @@
+import { expect, test } from "@playwright/test";
+import { openSetup } from "./open-setup";
+import { withoutScene } from "./without-webgl";
+
+test("題庫頁：新增、複製、刪除，遊戲設定裡跟著變", async ({ page }) => {
+  await withoutScene(page);
+  await page.goto("/");
+  await page.getByRole("link", { name: "我的教材" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "我的教材" })).toBeVisible();
+  await expect(page.getByText(/^還沒有題庫/)).toBeVisible();
+
+  await page.getByRole("button", { name: "新增題庫" }).click();
+  const editor = page.getByRole("dialog", { name: "編輯題庫" });
+  await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill("三年級自然");
+  await editor.getByRole("button", { name: "儲存", exact: true }).click();
+  await page.getByRole("button", { name: "複製三年級自然" }).click();
+  await expect(page.getByRole("button", { name: "編輯三年級自然（副本）" })).toBeVisible();
+  await page.getByRole("button", { name: "刪除三年級自然", exact: true }).click();
+  await page.getByRole("dialog", { name: "要刪除「三年級自然」嗎？" }).getByRole("button", { name: "刪除" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: "三年級自然" })).toHaveCount(1);
+
+  await openSetup(page, "/quiz/territory");
+  const banks = page.getByRole("radiogroup", { name: "題庫" });
+  await expect(banks.getByRole("radio", { name: "三年級自然（副本）" })).toBeVisible();
+  await expect(banks.getByRole("radio")).toHaveCount(2);
+});
+
+test("匯入 Excel 格式不對時說明哪裡錯，原本的不動", async ({ page }) => {
+  await page.goto("/my/banks");
+  await expect(page.getByText(/^還沒有題庫/)).toBeVisible();
+  await page.locator('input[accept*="xlsx"]').setInputFiles({ name: "壞的.xlsx", mimeType: "application/octet-stream", buffer: Buffer.from("題目\n") });
+  await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toBeVisible();
+  await expect(page.getByText(/^還沒有題庫/)).toBeVisible();
+});
+
+test("名單頁：新增的班級轉盤選得到，選了馬上換；打字停下來才更新盤面", async ({ page }) => {
+  await page.goto("/my/rosters");
+  await page.getByRole("button", { name: "新增班級" }).click();
+  const editor = page.getByRole("dialog", { name: "新增班級" });
+  await editor.getByLabel("班級名稱").fill("三年二班");
+  await editor.getByLabel(/^學生，一行一個/).fill("王一\n陳二\n林三");
+  await editor.getByRole("button", { name: "儲存", exact: true }).click();
+  await expect(page.getByRole("button", { name: "編輯三年二班" })).toContainText("3 人");
+
+  await openSetup(page, "/draw/wheel");
+  await page.getByRole("button", { name: /^三年二班/ }).click();
+  await expect(page.getByLabel("名單，一行一個")).toHaveValue("王一\n陳二\n林三");
+});

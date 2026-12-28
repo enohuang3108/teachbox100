@@ -94,7 +94,7 @@ export function RosterPicker({ text, starter, onPick }: {
   );
 }
 
-function RosterEditor({ initial, others, onSave, onDelete, onClose }: {
+export function RosterEditor({ initial, others, onSave, onDelete, onClose }: {
   initial: RosterDraft;
   others: string[];
   onSave: (draft: RosterDraft) => void;
