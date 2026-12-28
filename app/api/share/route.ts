@@ -19,18 +19,19 @@ export async function POST(req: Request) {
   if (hash.length > SHARE_MAX_HASH) {
     return NextResponse.json({ error: "too large" }, { status: 413 });
   }
-  const setup = await decodeFor(unit, hash);
-  if (!setup) {
-    return NextResponse.json({ error: "invalid" }, { status: 400 });
-  }
-  // 重新編碼成伺服器的版本，同一份設定才會得到同一個 id；大小也以這份為準
-  const clean = await encodeFor(unit, setup);
-  if (clean.length > SHARE_MAX_HASH) {
-    return NextResponse.json({ error: "too large" }, { status: 413 });
-  }
   try {
+    // 解壓與編碼都花 CPU，先算次數再做
     if (!(await allowRequest(ip))) {
       return NextResponse.json({ error: "minute" }, { status: 429 });
+    }
+    const setup = await decodeFor(unit, hash);
+    if (!setup) {
+      return NextResponse.json({ error: "invalid" }, { status: 400 });
+    }
+    // 重新編碼成伺服器的版本，同一份設定才會得到同一個 id；大小也以這份為準
+    const clean = await encodeFor(unit, setup);
+    if (clean.length > SHARE_MAX_HASH) {
+      return NextResponse.json({ error: "too large" }, { status: 413 });
     }
     const known = await findShare(unit, clean);
     if (known) return NextResponse.json(known);

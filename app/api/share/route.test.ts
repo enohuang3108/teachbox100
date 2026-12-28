@@ -60,7 +60,7 @@ describe("POST /api/share", () => {
     ["壞掉的 payload", () => ({ unit: "monopoly", hash: "setup=AAAA" })],
   ])("%s 回 400，不碰資料庫", async (_, body) => {
     expect((await post(body())).status).toBe(400);
-    expect(allowRequest).not.toHaveBeenCalled();
+    expect(findShare).not.toHaveBeenCalled();
   });
 
   it("超過 256KB 回 413，不碰資料庫", async () => {
@@ -78,6 +78,13 @@ describe("POST /api/share", () => {
       429,
     );
     expect(createShare).not.toHaveBeenCalled();
+  });
+
+  it("超過次數時連內容都不解，壞資料也算次數", async () => {
+    await post({ unit: "monopoly", hash: "setup=AAAA" });
+    expect(allowRequest).toHaveBeenCalledTimes(1);
+    allowRequest.mockResolvedValue(false);
+    expect((await post({ unit: "monopoly", hash: "setup=AAAA" })).status).toBe(429);
   });
 
   it("寫入量用完回 429 並說是今天的，不建立；分享過的同一份不扣量", async () => {
