@@ -268,6 +268,22 @@ it("J1 J2 J3 J4 加入的人", async () => {
   expect(await joined()).toBe("跟著更新");
 });
 
+it.each([
+  ["設成只有自己", () => setOpen("u1", "a", false)],
+  ["刪除題庫", () => sync("u1", [gone("a", ++at)])],
+  ["刪除帳號", () => deleteUser("u1")],
+])("J5 放行 B → 改成 A 被下架 → 改回 B 再%s：手上是 A 的人照樣要移除", async (_, act) => {
+  await save("B");
+  await review("restore", await now());
+  await save("A");
+  await review("remove", A);
+  await save("B");
+  expect(await status()).toBe("共享中");
+  expect(await joined()).toBe("跟著更新"); // B 會取代手上的 A
+  await act();
+  expect(await joined()).toBe("removed");
+});
+
 describe("管理者看得到什麼", () => {
   const shown = async () => (await list()).map((v) => [v.state, v.payload !== null, v.name]);
 

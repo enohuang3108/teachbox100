@@ -113,8 +113,12 @@ create function bank_verdict(joined text, version bytea, questions bytea) return
   end
 $$;
 
--- 別人加入的那一份要不要移除：這份題庫有版本被下架，而且現在這一版沒有被放行
+-- 別人加入的那一份要不要移除：這份題庫有版本被下架，除非現在有放行過的版本正在共享、會取代對方手上那份
 create function bank_taken_down(joined text) returns boolean language sql stable as $$
   select exists (select 1 from flagged_versions f join reviewed_versions r on r.seen = f.seen where f.joined_id = joined and r.state = 'removed')
-    and not exists (select 1 from bank_shares s join reviewed_versions r on r.seen = s.seen where s.joined_id = joined and r.state = 'approved')
+    and not exists (
+      select 1 from bank_shares s join reviewed_versions r on r.seen = s.seen
+      join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id and l.payload is not null
+      where s.joined_id = joined and s.open and r.state = 'approved'
+    )
 $$;
