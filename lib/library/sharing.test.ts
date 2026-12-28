@@ -210,23 +210,23 @@ describe("管理者下架", () => {
     const code = await share();
     await admin("remove", code);
     const { sharing, items } = await sync("u1", [bank("自然", T + 1, { title: "改名" })]);
-    expect(sharing.banks["自然"]).toMatchObject({ open: false, reason: "removed", state: "removed" });
+    expect(sharing.banks["自然"]).toMatchObject({ open: false, reason: "hidden", state: "hidden" }); // 新的一版：要管理者再看
     expect(items).toEqual([]);
     await setOpen("u1", "自然", true);
     await sync("u1", [bank("自然", T + 2, { questions: [6, 7, 8, 9, 10].map((n) => q(String(n))) })]);
-    expect(await state()).toEqual({ 自然: "removed" });
+    expect(await state()).toEqual({ 自然: "hidden" });
     await deleteUser("u1");
     expect(await readBank(code)).toBe("removed");
   });
 
-  it("另存的副本留著，但同樣的內容不能共享：換順序、加空白標點、改名也認得", async () => {
+  it("另存的副本留著，但同樣的內容要管理者看過才能共享：換順序、加空白標點、改名也認得", async () => {
     const got = await read(await share());
     await admin("remove", got.code);
     const same = got.questions.toReversed().map((x, i) => ({ ...x, id: `new${i}`, text: `${x.text} ？` }));
     await sync("u2", [bank("副本", T, { questions: same }), bank("別的")]);
-    expect(await state("u2")).toEqual({ 副本: "removed", 別的: true });
+    expect(await state("u2")).toEqual({ 副本: "hidden", 別的: true });
     await setOpen("u2", "副本", true);
-    expect(await state("u2")).toEqual({ 副本: "removed", 別的: true });
+    expect(await state("u2")).toEqual({ 副本: "hidden", 別的: true });
   });
 
   it("恢復之後，作者下次同步就能再共享；被移除的不會自己回來", async () => {

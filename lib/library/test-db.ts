@@ -3,7 +3,8 @@ import { PGlite } from "@electric-sql/pglite";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { vi } from "vitest";
-import { plays, resetCache } from "./cache-mock";
+import { remove, restore } from "@/scripts/review-banks.mjs";
+import { noteChanged, plays, resetCache } from "./cache-mock";
 import type { Change, DevicePlays } from "./items";
 
 export const pg = new PGlite();
@@ -46,19 +47,11 @@ export async function sync(user: string, changes: Change[] = [], { cursor = 0, s
   await forgetShared(settled.codes);
   return { ...synced, takenDown: settled.dropped, sharing: await readSharing(user) };
 }
-/** scripts/public-banks.mjs 對資料庫做的事 */
-export async function admin(action: "remove" | "restore", code: string) {
-  const { rows } = await pg.query<{ user_id: string; bank_id: string; joined_id: string; content: Uint8Array; seen: Uint8Array }>("select * from bank_shares where code = $1", [code]);
-  const { user_id, bank_id, joined_id, content, seen } = rows[0];
-  await pg.query("update bank_reports set handled = true where user_id = $1 and bank_id = $2", [user_id, bank_id]);
-  if (action === "remove") {
-    await pg.query("insert into blocked_banks (joined_id, content, state) values ($1, $2, 'removed') on conflict (joined_id, content) do update set state = 'removed'", [joined_id, content]);
-    await pg.query("delete from public_banks p using bank_shares s where p.user_id = s.user_id and p.bank_id = s.bank_id and (s.joined_id = $1 or s.content = $2)", [joined_id, content]);
-    await pg.query("update bank_shares set open = false, reason = 'removed' where joined_id = $1 or content = $2", [joined_id, content]);
-  } else {
-    await pg.query("insert into approved_banks (seen) values ($1) on conflict do nothing", [seen]);
-    await pg.query("delete from blocked_banks where joined_id = $1 or (state = 'hidden' and content = $2)", [joined_id, content]);
-    await pg.query("update bank_shares s set open = true, reason = null from public_banks p where p.user_id = s.user_id and p.bank_id = s.bank_id and s.reason = 'hidden' and not exists (select 1 from blocked_banks b where b.joined_id = s.joined_id or b.content = s.content)");
-  }
-  resetCache();
+export const hashOf = async (code: string) => (await pg.query<{ hash: string }>("select encode(seen, 'hex') as hash from bank_shares where code = $1", [code])).rows[0].hash;
+/** 管理者對某一版下指令，跟 scripts/public-banks.mjs 用同一份規則 */
+export async function review(action: "remove" | "restore", hash: string, options: { old?: boolean } = {}) {
+  const done = (await pg.transaction((tx) => (action === "remove" ? remove : restore)((sql: string, params?: unknown[]) => tx.query(sql, params), hash, options))) as { changed: string[]; others?: string[] };
+  await noteChanged(["public-banks", ...done.changed]);
+  return done;
 }
+export const admin = async (action: "remove" | "restore", code: string) => review(action, await hashOf(code));

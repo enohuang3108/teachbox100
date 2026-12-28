@@ -44,36 +44,33 @@ export async function searchPublic({ query, grade, subject, after, sort }: Publi
 }
 
 /**
- * 檢舉共享題庫裡的一份。同一人再檢舉一次不多算；滿 3 個不同的人就先隱藏，同樣內容的別份一起。
- * 管理者放行過的那一版不再計算；改過之後，以前檢舉過的人可以再檢舉。
+ * 檢舉共享題庫裡的一份。同一人同一版只記一次；滿 3 個不同的人就先隱藏，題目相同的別份一起等管理者看。
+ * 管理者放行過的版本照樣記下來給他看，但不會自動隱藏。
  */
 export async function report(reporterId: string, code: string, reason: Reason): Promise<"ok" | "missing" | "own"> {
   const { result, hidden } = await transaction<{ result: "ok" | "missing" | "own"; hidden: string[] }>(async (query) => {
-    const { rows } = await query<{ user_id: string; bank_id: string; joined_id: string; content: Uint8Array; approved: boolean }>(
-      `select s.user_id, s.bank_id, s.joined_id, s.content, exists (select 1 from approved_banks a where a.seen = s.seen) as approved
+    const { rows } = await query<{ user_id: string; bank_id: string; joined_id: string; seen: Uint8Array; content: Uint8Array; approved: boolean }>(
+      `select s.user_id, s.bank_id, s.joined_id, s.seen, s.content, exists (select 1 from approved_banks a where a.seen = s.seen) as approved
        from bank_shares s where s.code = $1 and s.open for update of s`,
       [code],
     );
     if (!rows[0]) return { result: "missing", hidden: [] };
-    const { user_id, bank_id, joined_id, content, approved } = rows[0];
+    const { user_id, bank_id, joined_id, seen, content, approved } = rows[0];
     if (user_id === reporterId) return { result: "own", hidden: [] };
+    await query(
+      `insert into bank_reports (user_id, bank_id, reporter_id, reason, seen, content) values ($1, $2, $3, $4, $5, $6)
+       on conflict (user_id, bank_id, reporter_id, seen) do update set reason = excluded.reason, created_at = now(), handled = false where bank_reports.handled`,
+      [user_id, bank_id, reporterId, reason, seen, content],
+    );
     if (approved) return { result: "ok", hidden: [] };
-    await query(
-      `insert into bank_reports (user_id, bank_id, reporter_id, reason, content) values ($1, $2, $3, $4, $5)
-       on conflict (user_id, bank_id, reporter_id) do update set reason = excluded.reason, content = excluded.content, created_at = now(), handled = false where bank_reports.handled`,
-      [user_id, bank_id, reporterId, reason, content],
-    );
-    const open = await query<{ n: number }>("select count(*)::int as n from bank_reports where user_id = $1 and bank_id = $2 and not handled", [user_id, bank_id]);
+    const waiting = "from bank_reports r where r.user_id = $1 and r.bank_id = $2 and not r.handled and not exists (select 1 from approved_banks a where a.seen = r.seen)";
+    const open = await query<{ n: number }>(`select count(distinct reporter_id)::int as n ${waiting}`, [user_id, bank_id]);
     if (open.rows[0].n < HIDE_AT) return { result: "ok", hidden: [] };
-    // 作者中途改過的話，被檢舉的每一版都擋
-    await query(
-      `insert into blocked_banks (joined_id, content, state)
-       select $3, content, 'hidden' from (select content from bank_reports where user_id = $1 and bank_id = $2 and not handled union select $4::bytea) as versions (content) on conflict do nothing`,
-      [user_id, bank_id, joined_id, content],
-    );
+    // 作者中途改過的話，被檢舉的每一版都要管理者看
+    await query(`insert into blocked_banks (joined_id, seen, content, state) select distinct $3, r.seen, r.content, 'hidden' ${waiting} on conflict do nothing`, [user_id, bank_id, joined_id]);
     const held = await query<{ joined_id: string }>(
       `update bank_shares s set open = false, reason = 'hidden'
-       where s.open and (s.joined_id = $1 or (s.content in (select content from blocked_banks where joined_id = $1) and not exists (select 1 from approved_banks a where a.seen = s.seen))) returning s.joined_id`,
+       where s.open and (s.joined_id = $1 or s.content in (select content from blocked_banks where joined_id = $1)) and bank_verdict(s.joined_id, s.seen, s.content) = 'hidden' returning s.joined_id`,
       [joined_id],
     );
     return { result: "ok", hidden: held.rows.map((row) => row.joined_id) };

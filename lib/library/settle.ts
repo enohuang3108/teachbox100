@@ -50,18 +50,18 @@ export function contentMark(bank: Pick<SavedBank, "questions" | "off">) {
   const lines = sharedQuestions(bank).map((q) => [q.type, squeeze(q.text), ...(q.options ?? []).map(squeeze).sort(), squeeze(q.answer)].join("|"));
   return digest(`content:${lines.sort().join("\n")}`);
 }
-/** 別人看得到的全部：放行之後只改名稱或解析也算改過 */
-const seenMark = (bank: SavedBank) => digest(`seen:${JSON.stringify([bank.title, sharedQuestions(bank).map((q) => [q.type, q.text, q.options ?? [], q.answer, q.explanation ?? ""])])}`);
+/** 這一版的雜湊：別人看得到的全部。改任何一項，之前的放行就不算 */
+const seenMark = (bank: SavedBank, author: string) =>
+  digest(`seen:${JSON.stringify([bank.title, author, bank.grade ?? null, bank.subject ?? null, sharedQuestions(bank).map((q) => [q.type, q.text, q.options ?? [], q.answer, q.explanation ?? "", difficultyOf(q)])])}`);
 
-/** 讀的時候再查一次擋下清單（s 是 bank_shares）：open 是先算好的，剛好同時擋下的那一瞬間可能還沒更新到 */
-export const NOT_BLOCKED = `not exists (select 1 from blocked_banks b where b.joined_id = s.joined_id)
-  and (not exists (select 1 from blocked_banks b where b.content = s.content) or exists (select 1 from approved_banks a where a.seen = s.seen))`;
+/** 讀的時候再判斷一次（s 是 bank_shares）：open 是先算好的，剛好同時擋下的那一瞬間可能還沒更新到 */
+export const NOT_BLOCKED = "bank_verdict(s.joined_id, s.seen, s.content) is null";
 
 /** 管理者下架的，這位老師加入過的那份改成刪除紀錄：每台裝置都會拿掉，也不會被別台又帶回來。回傳題庫 id */
 export async function dropRemoved(query: Query, userId: string) {
   const { rows } = await query<{ id: string }>(
     `update library set payload = null, updated_at = greatest(updated_at + 1, $2), rev = nextval('library_rev')
-     where user_id = $1 and kind = 'bank' and payload is not null and id in (select joined_id from blocked_banks where state = 'removed') returning id`,
+     where user_id = $1 and kind = 'bank' and payload is not null and id in (select joined_id from blocked_banks where state = 'removed') and bank_taken_down(id) returning id`,
     [userId, Date.now()],
   );
   return rows.map((row) => row.id);
@@ -99,7 +99,8 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
   const rosters = await query<{ id: string }>("select id from library where user_id = $1 and kind = 'roster' and payload is not null", [userId]);
   const names: string[] = [];
   for (const { id } of rosters.rows) names.push(...(await read<Roster>("roster", id)).names);
-  const byDefault = (await query<{ by_default: boolean | null }>("select by_default from authors where user_id = $1", [userId])).rows[0]?.by_default ?? null;
+  const profile = (await query<{ name: string; by_default: boolean | null }>("select name, by_default from authors where user_id = $1", [userId])).rows[0];
+  const byDefault = profile?.by_default ?? null;
 
   for (const row of todo) {
     for (let tries = 0; !row.code; tries++) {
@@ -113,13 +114,8 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
     const unknown = namesIn(bank, names).filter((name) => !row.allowed?.includes(nameMark(userId, name)));
     // 先鎖這一列再看有沒有被擋：同時有人檢舉滿了，才不會用剛才的結果把隱藏蓋回共享中
     await query("select 1 from bank_shares where user_id = $1 and bank_id = $2 for update", [userId, row.id]);
-    const [content, seen] = [contentMark(bank), seenMark(bank)];
-    // 這一份自己被擋下，或內容跟擋下的一樣；管理者放行過的這一版不受同內容的別份影響
-    const blocked = await query<{ state: "hidden" | "removed" }>(
-      "select state from blocked_banks where joined_id = $1 or (content = $2 and not exists (select 1 from approved_banks where seen = $3)) order by state desc limit 1",
-      [joinedId(row.code), content, seen],
-    );
-    const state = blocked.rows[0]?.state;
+    const [content, seen] = [contentMark(bank), seenMark(bank, profile?.name ?? "")];
+    const state = (await query<{ state: "hidden" | "removed" | null }>("select bank_verdict($1, $2, $3) as state", [joinedId(row.code), seen, content])).rows[0].state;
     const held = holdReason(bank, unknown, row.choice, byDefault);
     const reason = state ?? held;
     await query("update bank_shares set open = $3, reason = $4, content = $5, seen = $6 where user_id = $1 and bank_id = $2", [userId, row.id, reason === null, reason, content, seen]);

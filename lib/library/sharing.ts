@@ -23,7 +23,7 @@ const forget = (codes: string[]) => changed(codes.map(joinedId));
 export async function readSharing(userId: string): Promise<Sharing> {
   await flushPlays().catch((error) => console.error("[plays] flush failed", error));
   const { rows } = await db().query<{ id: string } & Sharing["banks"][string]>(
-    `select s.bank_id as id, s.code, s.open, s.reason, coalesce((select max(b.state) from blocked_banks b where b.joined_id = s.joined_id), 'ok') as state, s.plays from bank_shares s
+    `select s.bank_id as id, s.code, s.open, s.reason, case when exists (select 1 from blocked_banks b where b.joined_id = s.joined_id) then coalesce(bank_verdict(s.joined_id, s.seen, s.content), 'ok') else 'ok' end as state, s.plays from bank_shares s
      join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id and l.payload is not null
      where s.user_id = $1`,
     [userId],
@@ -81,8 +81,13 @@ const codesOf = async (userId: string) =>
 
 /** 分享時顯示的名字；空字串是不留名字 */
 export async function setAuthor(userId: string, name: string) {
-  await db().query("insert into authors (user_id, name) values ($1, $2) on conflict (user_id) do update set name = excluded.name", [userId, name]);
-  await forgetShared(await codesOf(userId));
+  const codes = await transaction(async (query) => {
+    await lockUser(query, userId);
+    await query("insert into authors (user_id, name) values ($1, $2) on conflict (user_id) do update set name = excluded.name", [userId, name]);
+    // 名字也是別人看得到的：每一份都是新版本
+    return settle(query, userId, null);
+  });
+  await forgetShared(codes);
 }
 
 export async function deleteUser(userId: string) {
@@ -97,8 +102,8 @@ export async function deleteUser(userId: string) {
 /** 快取裡放的是密文。沒有這個代碼、作者收回或刪掉、被檢舉隱藏都是 closed；removed 是管理者下架 */
 const load = (code: string, options: { changed?: number; cachedOnly?: boolean } = {}) =>
   cached({ key: ["bank-code", joinedId(code)], mark: joinedId(code), maxAge: HOUR, ...options }, async () => {
-    const removed = await db().query("select 1 from blocked_banks where joined_id = $1 and state = 'removed' limit 1", [joinedId(code)]);
-    if (removed.rows.length) return { state: "removed" as const };
+    const removed = await db().query<{ gone: boolean }>("select bank_taken_down($1) as gone", [joinedId(code)]);
+    if (removed.rows[0].gone) return { state: "removed" as const };
     const { rows } = await db().query<{ user_id: string; bank_id: string; payload: Uint8Array; rev: string | number; name: string | null }>(
       `select s.user_id, s.bank_id, l.payload, l.rev, a.name from bank_shares s
        join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id

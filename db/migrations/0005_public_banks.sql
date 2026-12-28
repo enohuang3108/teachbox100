@@ -4,10 +4,10 @@ alter table bank_shares
   add column choice text check (choice in ('share', 'private')),
   -- 沒有共享的原因：自己選的、還沒問過、有學生姓名、別人的內容、題目太少、被檢舉在等管理者看、被下架
   add column reason text check (reason in ('private', 'unasked', 'names', 'copied', 'small', 'hidden', 'removed')),
-  -- 給別人的那些題目的雜湊（帶金鑰），用來認出跟擋下的一樣
-  add column content bytea,
-  -- 別人看得到的全部（連名稱、解析）的雜湊：管理者放行的是哪一版
+  -- 這一版的雜湊（帶金鑰）：名稱、作者名稱、分類與公開的題目，改任何一項就是新版本。管理者審的是它
   add column seen bytea,
+  -- 只含題目、忽略標點與順序的雜湊：只用來找題目相同的別份
+  add column content bytea,
   -- 老師看過、確定不是學生的名字（帶金鑰的雜湊）。之後出現別的名字才再收回
   add column allowed text[] not null default '{}',
   -- 大家玩過幾局，不記是誰。收回再共享還在
@@ -54,14 +54,14 @@ create table bank_reports (
   user_id text not null,
   bank_id text not null,
   reporter_id text not null references "user" (id) on delete cascade,
-  reason text not null,
-  -- 檢舉的是哪一版：作者之後改掉，原本那一版也要擋
+  -- 檢舉的是哪一版
+  seen bytea not null,
   content bytea not null,
+  reason text not null,
   created_at timestamptz not null default now(),
-  -- 管理者看過了，不再算進隱藏的門檻
+  -- 管理者審過這一版了
   handled boolean not null default false,
-  -- 同一人同一份只算一次
-  primary key (user_id, bank_id, reporter_id),
+  primary key (user_id, bank_id, reporter_id, seen),
   foreign key (user_id, bank_id) references bank_shares (user_id, bank_id) on delete cascade
 );
 create index bank_reports_reporter on bank_reports (reporter_id);
@@ -82,19 +82,42 @@ create table my_plays (
   foreign key (user_id, kind, bank_id) references library (user_id, kind, id) on delete cascade
 );
 
--- 擋下來的：hidden 是檢舉滿了在等管理者看，removed 是管理者下架。只留雜湊，不留內容與作者，
--- 也不跟著題庫或帳號刪除：刪掉重建、另存、換帳號，同樣的內容還是擋得住
+
+-- 擋下來的版本：hidden 是檢舉滿了在等管理者看，removed 是管理者下架。只留雜湊，不留內容與作者，
+-- 也不跟著題庫或帳號刪除：刪掉重建、換帳號還是認得
 create table blocked_banks (
   joined_id text not null,
+  seen bytea not null,
   content bytea not null,
   state text not null check (state in ('hidden', 'removed')),
   created_at timestamptz not null default now(),
-  primary key (joined_id, content)
+  primary key (joined_id, seen)
 );
+create index blocked_banks_seen on blocked_banks (seen);
 create index blocked_banks_content on blocked_banks (content);
 
--- 管理者看過放行的那一版：沒改就不再因為檢舉隱藏，改了就重新算
+-- 管理者看過放行的版本
 create table approved_banks (
   seen bytea primary key,
   created_at timestamptz not null default now()
 );
+
+-- 一個版本現在能不能共享，只在這裡判斷：下架 > 放行 > 隱藏。null 是沒有被擋。
+-- 隱藏的有兩種：這份題庫有別的版本被擋過（改掉也要管理者看），或題目跟擋下的一樣
+create function bank_verdict(joined text, version bytea, questions bytea) returns text language sql stable as $$
+  select case
+    when exists (select 1 from blocked_banks b where b.seen = version and b.state = 'removed') then 'removed'
+    when exists (select 1 from approved_banks a where a.seen = version) then null
+    when exists (select 1 from blocked_banks b where b.joined_id = joined) then 'hidden'
+    when exists (select 1 from blocked_banks b where b.content = questions) then 'hidden'
+  end
+$$;
+
+-- 別人加入的那一份要不要移除：這份題庫有版本被下架，而且現在這一版沒有被放行
+create function bank_taken_down(joined text) returns boolean language sql stable as $$
+  select exists (select 1 from blocked_banks b where b.joined_id = joined and b.state = 'removed')
+    and not exists (
+      select 1 from bank_shares s join approved_banks a on a.seen = s.seen
+      where s.joined_id = joined and bank_verdict(s.joined_id, s.seen, s.content) is null
+    )
+$$;
