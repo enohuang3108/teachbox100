@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { toast } from "sonner";
 
-// 存過的版本，避免每次開 App 都重抓 20MB。讀寫都可能被瀏覽器擋掉（無痕、關站台資料），
+// 存過的版本，避免每次開 App 都重抓 40MB。讀寫都可能被瀏覽器擋掉（無痕、關站台資料），
 // 所以一律包起來——抓不到就當沒存過，最多多抓一次
 const DONE_KEY = "offline-assets-version";
 const readDone = () => {
@@ -31,6 +31,7 @@ const isStandalone = () =>
  *
  * 素材刻意不放在 service worker 的 precache 裡：那會讓只是來看一眼的訪客
  * 也在背景付掉 20MB。清單由 next.config.js 在建置時產生。
+ * 完整中文字型（約 17 MB）同樣只在這裡抓，切片的網址帶打包時的 hash，從 full-font.ts 拿。
  */
 export const OfflineReadyToast = () => {
   useEffect(() => {
@@ -46,7 +47,8 @@ export const OfflineReadyToast = () => {
 
       const cache = await caches.open("offline-assets");
       // addAll 是全有全無：中途斷線就不寫版本號，下次開 App 會整包重來
-      await cache.addAll(urls);
+      const { SLICES } = await import("@/lib/generated/full-font");
+      await cache.addAll([...urls, ...SLICES.map(([url]) => url)]);
       writeDone(version);
 
       if (alive) toast.success("教材存好了，沒網路也能用");

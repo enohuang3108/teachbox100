@@ -60,3 +60,18 @@ test("手機的圓鈕排成一排時，聲音面板整塊都在畫面裡", async
   await expect(button(page, "關閉背景音樂")).toBeInViewport({ ratio: 1 });
   await expect(button(page, "關閉音效")).toBeInViewport({ ratio: 1 });
 });
+
+test("認識新臺幣的音樂等看得到的那面照片都到了才下載", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  const songs: string[] = [];
+  page.on("request", (request) => { if (request.url().includes("monopoly-bgm")) songs.push(request.url()); });
+  // 只卡最後一張朝外的照片；worker 的請求要從 context 攔
+  await page.context().route("**/images/coins/2000.webp", async (route) => { await held; await route.continue(); });
+  await page.goto("/coin/introduction");
+  await page.waitForFunction(() => (window as unknown as { __engines?: Record<string, { drawn: boolean }> }).__engines?.["coin-intro"]?.drawn);
+  await page.waitForTimeout(2000);
+  expect(songs).toEqual([]);
+  release();
+  await expect.poll(() => songs.length, { timeout: 12_000 }).toBeGreaterThan(0);
+});

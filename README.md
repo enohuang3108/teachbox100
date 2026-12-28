@@ -91,7 +91,7 @@ pnpm dev            # http://localhost:3000
 | 狀態 | Zustand（僅遊戲單元），規則邏輯抽成純函式                                  |
 | 音效 | Howler.js                                                                  |
 | 離線 | `@serwist/next` service worker                                             |
-| 分析 | PostHog、Umami（皆為 public key）                                          |
+| 分析 | Umami、PostHog（目前關閉）（皆為 public key）                                        |
 | 測試 | Vitest                                                                     |
 
 ### 目錄結構

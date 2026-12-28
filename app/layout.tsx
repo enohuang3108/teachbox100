@@ -8,7 +8,6 @@ import { OfflineReadyToast } from "@/components/atoms/OfflineReadyToast";
 import { ServiceWorker } from "@/components/atoms/ServiceWorker";
 import { ZhuyinFontController } from "@/components/atoms/ZhuyinFontController";
 import { WarningIcon } from "@/components/atoms/icons/warning";
-import { PostHogPageView } from "@/components/PostHogPageView";
 import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
@@ -110,7 +109,7 @@ export default function RootLayout({
             </div>
           </div>
           <div className="block noscript:hidden">
-            <PostHogPageView />
+            {/* PostHog 先關掉（2026-12-28）：每頁省約 190 KB。要開回來就在這裡放回 components/PostHogPageView.tsx 的 <PostHogPageView /> */}
             <ZhuyinFontController />
             <BackScrollRestoration />
             <AppChrome />

@@ -26,6 +26,8 @@ export interface IntroSceneProps {
   view: IntroView;
   insets: Insets;
   spots: { key: string; label: string; onPress: () => void; className?: string }[];
+  /** 看得到的那面照片都到齊了 */
+  onReady: () => void;
   /** 畫不出 3D，或顯示卡中途收走 */
   onFail: () => void;
 }
@@ -36,7 +38,7 @@ const nameOf = (value: MoneyValue) => `${value} 元`;
 const valueAt = ({ target }: SyntheticEvent) => VALUES.find((value) => nameOf(value) === (target as Element).closest("button")?.getAttribute("aria-label")) ?? null;
 
 /** 認識新臺幣的舞台：美術館的一面牆鋪滿螢幕，點一枚鏡頭就飛過去，旁邊開說明卡 */
-export function MoneyGallery({ guide, Scene }: { guide?: string; Scene: ComponentType<IntroSceneProps> }) {
+export function MoneyGallery({ guide, Scene, onReady }: { guide?: string; Scene: ComponentType<IntroSceneProps>; onReady: () => void }) {
   const stage = useRef<HTMLDivElement>(null);
   const [zone, insets] = useInsets();
   const [flat, setFlat] = useState(false);
@@ -97,7 +99,11 @@ export function MoneyGallery({ guide, Scene }: { guide?: string; Scene: Componen
           <Scene
             insets={insets}
             view={view}
-            onFail={() => setFlat(true)}
+            onReady={onReady}
+            onFail={() => {
+              setFlat(true);
+              onReady();
+            }}
             spots={VALUES.map((item) => ({ key: String(item), label: nameOf(item), onPress: () => show(item), className: "cursor-pointer touch-manipulation" }))}
           />
         </div>

@@ -11,14 +11,16 @@ import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { coinIntro } from "./unit";
 
 /** 認識新臺幣的 3D 展場（自己的引擎）：畫布在伺服器的 HTML 裡就有，錢上面疊真的按鈕，位置由 worker 算好送來 */
-export default function IntroLite({ view, insets, spots, onFail }: IntroSceneProps) {
+export default function IntroLite({ view, insets, spots, onReady, onFail }: IntroSceneProps) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const state = useLiteEngine(coinIntro, WORKER_SRC, insets, {
-    onStart: ({ worker }) => {
+    onStart: ({ worker, complete }) => {
+      if (complete !== null) onReady(); // React 接上之前就到齊了
       worker.postMessage({ type: "mount", theme: getTheme() });
       void unitFontFaces().then((faces) => worker.postMessage({ type: "fonts", faces }));
     },
     onMessage: (data) => {
+      if (data.type === "complete") onReady();
       if (data.type !== "spots") return;
       const rects = data.rects as number[];
       buttons.current.forEach((button, i) => {

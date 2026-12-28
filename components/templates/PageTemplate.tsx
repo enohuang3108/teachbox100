@@ -37,6 +37,7 @@ export const PageTemplate = ({
   actions,
   setup,
   track,
+  holdMusic = false,
   linkOf = (path) => path,
 }: {
   page: PageWithKey;
@@ -46,6 +47,8 @@ export const PageTemplate = ({
   setup: SetupStageProps;
   /** 現在放哪一首背景音樂；不給就是遊玩那首 */
   track?: Track;
+  /** 先不放也不下載背景音樂：一進來就放音樂的單元，等畫面要用的圖到齊才放 */
+  holdMusic?: boolean;
   /** 頂列的連結換成別的網址：自己引擎的實驗版要連到實驗版的姊妹頁 */
   linkOf?: (path: string) => string;
 }) => {
@@ -88,7 +91,7 @@ export const PageTemplate = ({
   return (
     <>
       <UnitFont />
-      {hasMusic(key) && <UnitMusic unit={key} playing={setup.started} track={track} />}
+      {hasMusic(key) && <UnitMusic unit={key} playing={setup.started && !holdMusic} track={track} />}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
