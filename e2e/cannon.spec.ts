@@ -147,8 +147,11 @@ test("開砲聲在倒數時就先抓好，第一砲不會晚響", async ({ page 
   page.on("request", (request) => { if (request.url().includes("/sounds/")) sounds.push(new URL(request.url()).pathname); });
   await seed(page, 12);
   await tab(page, "開始比賽");
-  await page.locator("#game-stage > header").getByRole("button", { name: /聲音|音效/ }).click();
-  expect(sounds).toEqual([]);
+  await page.locator("#game-stage > header").getByRole("button", { name: "聲音設定", exact: true }).click();
+  await tab(page, "開啟音效");
+  await page.keyboard.press("Escape");
+  // 背景音樂按開始就會抓，這裡只看砲聲
+  expect(sounds.filter((path) => /cannon|castle/.test(path))).toEqual([]);
   await tab(page, "紅隊準備好了");
   await tab(page, "藍隊準備好了");
   await expect.poll(() => sounds).toEqual(expect.arrayContaining(["/sounds/cannon.mp3", "/sounds/castle-hit.mp3"]));
@@ -156,15 +159,28 @@ test("開砲聲在倒數時就先抓好，第一砲不會晚響", async ({ page 
   await expect(page.getByRole("img", { name: "藍隊城堡耐久 8 / 8" })).toBeVisible();
 });
 
-test("滑過連結時引擎沒抓到，點進來照樣有 3D", async ({ page }) => {
-  await page.route("**/launcher/cannon-worker.*", (route) => route.fulfill({ status: 404 }));
-  const failed = page.waitForEvent("console", (message) => message.text().includes("cannon（自己的引擎）沒有啟動"));
-  await page.goto("/");
-  const link = page.locator('a[href="/quiz/cannon"]').first();
-  await expect(async () => {
-    await link.dispatchEvent("pointerover");
-    await Promise.race([failed, new Promise((_, no) => setTimeout(() => no(new Error("還沒預熱")), 1000))]);
-  }).toPass({ timeout: 20_000 });
-  await link.click();
-  await expect.poll(() => page.evaluate(() => (window as { __engines?: Record<string, { drawn: boolean }> }).__engines?.cannon?.drawn ?? false), { timeout: 30_000 }).toBe(true);
-});
+// 引擎檔抓不到有兩種時機：點之前就失敗了、點進來之後才失敗。抽籤頁接畫布的方式不同，各測一頁
+for (const [path, key, late] of [["/quiz/cannon", "cannon", false], ["/quiz/cannon", "cannon", true], ["/draw/gacha", "draw", false], ["/draw/gacha", "draw", true]] as const) {
+  test(`滑過 ${path} 的連結時引擎沒抓到（${late ? "點進來之後才失敗" : "點之前就失敗"}），點進來照樣有 3D`, async ({ page }) => {
+    await page.route(`**/launcher/${key}-worker.*`, async (route) => {
+      if (late) await new Promise((done) => setTimeout(done, 2500));
+      await route.fulfill({ status: 404 });
+    });
+    const failed = page.waitForEvent("console", (message) => message.text().includes(`${key}（自己的引擎）沒有啟動`));
+    const engine = () => page.evaluate((k) => {
+      const state = (window as { __engines?: Record<string, { drawn: boolean; complete: number | null; canvas: HTMLCanvasElement | null }> }).__engines?.[k];
+      return state ? { opened: true, ready: state.drawn && state.complete !== null && !!state.canvas?.isConnected } : { opened: false, ready: false };
+    }, key);
+    await page.goto("/");
+    const link = page.locator(`a[href="${path}"]`).first();
+    await expect(async () => {
+      await link.dispatchEvent("pointerover");
+      expect((await engine()).opened).toBe(true);
+    }).toPass({ timeout: 20_000 });
+    if (!late) await failed;
+    await link.dispatchEvent("click");
+    await page.waitForURL(`**${path}`);
+    await failed;
+    await expect.poll(async () => (await engine()).ready, { timeout: 15_000 }).toBe(true);
+  });
+}

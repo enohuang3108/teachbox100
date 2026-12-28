@@ -2,7 +2,7 @@
 
 import { useState, type HTMLAttributes, type Ref } from "react";
 import { InlineBoot } from "./InlineBoot";
-import { warmCanvas } from "./shell";
+import { engineOf, warmCanvas } from "./shell";
 import type { LiteUnit } from "./lite-unit";
 
 /**
@@ -29,7 +29,8 @@ export function LiteCanvas({
   wrapperRef?: Ref<HTMLDivElement>;
 } & HTMLAttributes<HTMLDivElement>) {
   const [warm] = useState(() => warmCanvas(unit.key));
-  if (typeof window !== "undefined" && !warm) unit.start({ source: workerSrc });
+  // 預熱過也要說一聲：引擎檔要是沒抓到，就用頁面帶來的這份
+  if (typeof window !== "undefined" && (!warm || engineOf(unit.key))) unit.start({ source: workerSrc });
   return (
     <>
       <div aria-hidden ref={wrapperRef} {...wrapper}>

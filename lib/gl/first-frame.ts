@@ -15,12 +15,13 @@ export function canvasPixels(v: { width: number; height: number; dpr: number }, 
 
 /** 收到畫布、清完那一格才交接：引擎程式寫在 HTML 裡時一瞬間就到，先交接的話引擎會自己拿 WebGL2、清一格，慢 0.1 秒以上。
     60 毫秒的上限：主執行緒正忙時 requestAnimationFrame 不會來，不能一起卡住。
-    引擎程式的網址用 {type:"code"} 送進來 */
+    引擎程式的網址用 {type:"code"} 送進來；抓不到就回報 no-code，畫布與收過的訊息都留著，等主執行緒再送一個 code */
 export const FIRST_FRAME = `let q=[],code,busy=0,seen=0;
 const fail=e=>postMessage({type:"fail",error:String(e&&e.stack||e)});
 const go=()=>{if(!code||busy||!seen||!q)return;const a=q;q=null;try{importScripts(code);for(const data of a)onmessage({data})}catch(e){fail(e)}};
 onmessage=({data:d})=>{if(d.type==="code"){if(d.url.startsWith("blob:")){code=d.url;go();return}
-fetch(d.url,{priority:"high"}).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>{code=URL.createObjectURL(new Blob([b],{type:"text/javascript"}));go()}).catch(fail);return}
+fetch(d.url,{priority:"high"}).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>{code=URL.createObjectURL(new Blob([b],{type:"text/javascript"}));go()}).catch(e=>postMessage({type:"no-code",error:String(e)}));return}
+if(d.type==="dispose")return close();
 q.push(d);if(d.type!=="canvas")return;seen=1;if(!d.pixels)return go();
 const c=d.canvas;[c.width,c.height]=d.pixels;const g=c.getContext("webgl2",${JSON.stringify(CONTEXT)});if(!g)return go();
 g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);self.firstFrame=busy=1;postMessage({type:"cleared"});
