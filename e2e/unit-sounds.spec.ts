@@ -83,7 +83,7 @@ test("全線通車：火車真正開動才鳴笛，倒數完還不響，一局�
   test.slow();
   await page.addInitScript(() => Object.defineProperty(window, "speechSynthesis", { value: undefined }));
   await page.clock.install();
-  const heard = await listen(page, "/rail-rush", ["rail-depart", "rail-connect"]);
+  const heard = await listen(page, "/rail-rush", ["rail-depart", "rail-connect", "rail-crash"]);
   const names = async () => (await heard()).map((s) => s.name);
   await page.clock.pauseAt(Date.now() + 60_000);
   const loaded = page.waitForResponse(/\/sounds\/rail-depart\.mp3/);
@@ -106,11 +106,11 @@ test("全線通車：火車真正開動才鳴笛，倒數完還不響，一局�
   await page.clock.fastForward(200);
   await expect.poll(names).toEqual(["rail-depart"]);
 
-  // 沒鋪鐵軌，一路開到出事也不再響
+  // 沒鋪鐵軌，一路開到出事：不再鳴笛，出事那一整段只響一次
   const map = page.getByRole("group", { name: "地圖" });
   await expect(async () => {
     await page.clock.fastForward(3000);
     await expect(map).toBeHidden({ timeout: 500 });
   }).toPass();
-  expect(await names()).toEqual(["rail-depart"]);
+  await expect.poll(names).toEqual(["rail-depart", "rail-crash"]);
 });

@@ -46,6 +46,7 @@ const BASE_VOLUME = {
   "timer-ring": 1,
   "rail-depart": 1,
   "rail-connect": 1,
+  "rail-crash": 1,
   "password-unlock": 1,
 } as const;
 
@@ -166,7 +167,7 @@ export const useSound = () => {
 
   /** 播一個 Sound Studio 選好的音檔；還沒選的用上面那組 uisfx（對照表在 scripts/sounds/README.md） */
   const playFile = useCallback(
-    (name: "press" | "countdown" | "countdown-go" | "territory-victory" | "territory-tie" | "monopoly-bonus" | "monopoly-drum" | "monopoly-victory" | "gacha-drop" | "gacha-open" | "wheel-spin" | "ladder-turn" | "memory-flip" | "morris-place" | "rail-track" | "scoreboard-plus" | "scoreboard-minus" | "timer-ring" | "rail-depart" | "rail-connect" | "password-unlock") => {
+    (name: "press" | "countdown" | "countdown-go" | "territory-victory" | "territory-tie" | "monopoly-bonus" | "monopoly-drum" | "monopoly-victory" | "gacha-drop" | "gacha-open" | "wheel-spin" | "ladder-turn" | "memory-flip" | "morris-place" | "rail-track" | "scoreboard-plus" | "scoreboard-minus" | "timer-ring" | "rail-depart" | "rail-connect" | "rail-crash" | "password-unlock") => {
       const file = howl(name);
       file.volume(BASE_VOLUME[name] * sfxVolume);
       file.play();
