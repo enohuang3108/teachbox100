@@ -1,6 +1,6 @@
 "use client";
 
-import { BackupButton } from "@/components/organisms/BackupButton";
+import { SyncButton } from "@/components/my/Account";
 import { useState } from "react";
 import { Download, Pencil, Plus, Upload } from "lucide-react";
 import { Button } from "@/components/atoms/shadcn/button";
@@ -78,9 +78,9 @@ export function QuestionBankStep({
 
   return (
     <section className="space-y-5">
-      <header className="flex items-center justify-between gap-2">
-        <h3 className="text-h3 text-ink">要用哪份題庫？</h3>
-        <BackupButton />
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-h3 text-ink whitespace-nowrap">要用哪份題庫？</h3>
+        <SyncButton />
       </header>
       {/* 整個清單都收拖進來的 Excel */}
       <div

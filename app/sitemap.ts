@@ -30,6 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.5,
     },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: new Date("2026-12-28"),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
     ...Object.values(hubs).map((hub) => ({
       url: `${SITE_URL}${hub.path}`,
       lastModified: lastModified(hub.path),

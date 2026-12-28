@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { followOtherTabs, noteRemoved } from "@/lib/library/state";
 import type { Question } from "./types";
 
 /** 老師匯入、在瀏覽器出題或從分享連結收到的一份題庫；標題取自 Excel 檔名。各出題遊戲共用 */
@@ -12,7 +13,7 @@ export interface SavedBank {
   updatedAt: number;
 }
 
-/** 老師自己新增的上限，登入後雲端也是這個數。收到分享連結、還原備份不擋：擋了那場遊戲就沒有題目 */
+/** 老師自己新增的上限，登入後雲端也是這個數。收到分享連結不擋：擋了那場遊戲就沒有題目 */
 export const MAX_BANKS = 50;
 
 /** 存這份會不會超過上限；改既有的、同名覆蓋不算新增 */
@@ -38,11 +39,16 @@ export const useQuestionLibrary = create<QuestionLibrary>()(
         set({ banks: [saved, ...get().banks.filter((b) => b.id !== saved.id)] });
         return saved.id;
       },
-      removeBank: (id) => set({ banks: get().banks.filter((b) => b.id !== id) }),
+      removeBank: (id) => {
+        noteRemoved("bank", id);
+        set({ banks: get().banks.filter((b) => b.id !== id) });
+      },
     }),
     { name: "question-banks" },
   ),
 );
+
+followOtherTabs(useQuestionLibrary);
 
 /** 複製一份時的名稱：「自然（副本）」「自然（副本 2）」。同名會被當成同一份蓋掉 */
 export function copyTitle(title: string, banks: Pick<SavedBank, "title">[]) {

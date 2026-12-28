@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Link } from "next-view-transitions";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS = [
@@ -9,18 +9,19 @@ const TABS = [
   { path: "/my/rosters", label: "名單" },
 ];
 
+/** 跟首頁「找教具」的標籤同一套長相。用 next/link 不走整頁淡入淡出：只有清單在換，標題與標籤不該閃 */
 export function MyTabs() {
   const pathname = usePathname();
   return (
-    <nav aria-label="我的教材" className="border-border mt-4 mb-6 flex gap-6 border-b">
+    <nav aria-label="我的教材" className="bg-sand inline-flex rounded-full p-[3px]">
       {TABS.map(({ path, label }) => (
         <Link
           key={path}
           href={path}
           aria-current={pathname === path ? "page" : undefined}
           className={cn(
-            "duration-hover focus-visible:ring-ring -mb-px border-b-2 py-3 text-base font-bold transition-colors outline-none focus-visible:ring-2",
-            pathname === path ? "border-ink text-ink" : "text-muted-foreground hover:text-ink border-transparent",
+            "duration-hover focus-visible:ring-ring flex h-11 items-center rounded-full px-6 text-base font-extrabold transition-[background-color,color,transform] outline-none focus-visible:ring-2 active:scale-[0.97]",
+            pathname === path ? "bg-ink text-paper" : "hover:bg-ink/8",
           )}
         >
           {label}

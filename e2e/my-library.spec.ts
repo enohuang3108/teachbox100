@@ -12,12 +12,20 @@ test("題庫頁：新增、複製、刪除，遊戲設定裡跟著變", async ({
   await page.getByRole("button", { name: "新增題庫" }).click();
   const editor = page.getByRole("dialog", { name: "編輯題庫" });
   await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill("三年級自然");
+  const level = editor.getByRole("radiogroup", { name: "第 1 題難度" });
+  await expect(level.getByRole("radio", { name: "簡單" })).toBeChecked();
+  await level.getByRole("radio", { name: "困難" }).click();
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
+  await expect(page.getByRole("button", { name: "編輯三年級自然" })).toContainText("困難 1");
   await page.getByRole("button", { name: "複製三年級自然" }).click();
   await expect(page.getByRole("button", { name: "編輯三年級自然（副本）" })).toBeVisible();
   await page.getByRole("button", { name: "刪除三年級自然", exact: true }).click();
-  await page.getByRole("dialog", { name: "要刪除「三年級自然」嗎？" }).getByRole("button", { name: "刪除" }).click();
-  await expect(page.getByRole("listitem").filter({ hasText: "三年級自然" })).toHaveCount(1);
+  const original = page.getByRole("button", { name: "編輯三年級自然", exact: true });
+  await expect(original).toHaveCount(0);
+  await page.getByRole("button", { name: "復原" }).click();
+  await expect(original).toBeVisible();
+  await page.getByRole("button", { name: "刪除三年級自然", exact: true }).click();
+  await expect(original).toHaveCount(0);
 
   await openSetup(page, "/quiz/territory");
   const banks = page.getByRole("radiogroup", { name: "題庫" });
@@ -60,6 +68,9 @@ test("題庫滿 50 份、班級滿 10 個就不能再新增，會說明原因", 
   await page.getByRole("button", { name: "新增題庫" }).click();
   await expect(page.getByText(/^題庫最多 50 份/)).toBeVisible();
   await expect(page.getByRole("dialog", { name: "編輯題庫" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^編輯/ })).toHaveCount(50);
+  await page.getByRole("searchbox", { name: "找題庫" }).fill("題庫4");
+  await expect(page.getByRole("button", { name: /^編輯/ })).toHaveCount(11);
   await page.goto("/my/rosters");
   await page.getByRole("button", { name: "新增班級" }).click();
   await expect(page.getByText(/^班級最多 10 個/)).toBeVisible();

@@ -1,5 +1,6 @@
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
 import { HoverPrefetchLink } from "@/components/atoms/HoverPrefetchLink";
+import { AccountMenu } from "@/components/molecules/AccountMenu";
 import { cn } from "@/lib/utils";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
@@ -128,6 +129,7 @@ export const PageTitleBar = ({
           label={FEEDBACK_LABEL}
           className="text-ink-soft hover:text-ink hover:bg-ink/[0.06] h-9 cursor-pointer rounded-full px-3 text-[13px] font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97]"
         />
+        <AccountMenu className="mr-1 size-9" />
       </span>
       {actions && (
         <div

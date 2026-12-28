@@ -2,6 +2,7 @@ import { appInfo } from "@/app/pages.config";
 import { INDEXABLE, SITE_URL } from "@/lib/seo";
 import { loadWatchScript } from "@/lib/load-watch";
 import { AppStarted } from "@/components/atoms/AppStarted";
+import { AccountDialogs } from "@/components/molecules/AccountDialogs";
 import { Background } from "@/components/atoms/Background";
 import { AppChrome } from "@/components/molecules/AppChrome";
 import { BackScrollRestoration } from "@/components/atoms/BackScrollRestoration";
@@ -130,6 +131,7 @@ export default function RootLayout({
             <ZhuyinFontController />
             <BackScrollRestoration />
             <AppChrome />
+            <AccountDialogs />
             <OfflineReadyToast />
             <ServiceWorker />
             <Toaster position="bottom-right" />

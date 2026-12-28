@@ -68,6 +68,14 @@ export function HomePage({ lite = false, scene }: { lite?: boolean; scene?: Reac
                   關於我們
                 </Link>
               </li>
+              <li className={FACT_BADGE}>
+                <Link
+                  href="/privacy"
+                  className="underline decoration-2 underline-offset-4"
+                >
+                  隱私權說明
+                </Link>
+              </li>
             </ul>
           </div>
         </footer>

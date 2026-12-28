@@ -61,3 +61,9 @@ export async function allowWrite(ip: string, bytes: number) {
   if ((await count(`share-bytes:${day}:${clientKey(ip)}`, bytes, DAY)) > IP_BYTES_PER_DAY) return false;
   return (await count(`share-bytes:${day}`, bytes, DAY)) <= BYTES_PER_DAY;
 }
+
+/** 一個帳號每分鐘同步 30 次、一天送 20 MB */
+export async function allowSync(userId: string, bytes: number) {
+  if ((await count(`sync-rate:${userId}`, 1, 60)) > 30) return false;
+  return (await count(`sync-bytes:${new Date().toISOString().slice(0, 10)}:${userId}`, bytes, DAY)) <= 20_000_000;
+}

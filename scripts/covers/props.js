@@ -285,6 +285,29 @@ export const COVERS = {
     block("?", 0, 0.1, 4.2, 0.1, [GOLD, "#ffd970", "#d39c2c"], "#4a3028", 0.86); block("1", -4.2, 0.7, 2.5, 0.22, stone, CREAM, 0.8); block("100", 4.2, 0.7, 2.5, 0.02, stone, CREAM, 0.54);
   },
 
+  /** 題庫（「我的教材」空白時的圖，不是單元）：分好類的題目卡收在盒子裡，抽出一張靠在前面 */
+  "question-bank"({ K, g }) {
+    const { m, mesh, rbox, slab } = K, paper = m(CREAM, { top: "#fffaf0", right: "#dcc9a6" }), blue = m("#3f6fc4", { top: "#6a94dc", right: "#2f559b" });
+    const box = new THREE.Group(); box.position.set(-1.3, 0, -1); box.rotation.y = 0.18; g.add(box);
+    // 盒子：底、左右、背板高，前板矮，看得到裡面的卡片
+    for (const [w, h, d, x, y, z] of [[9.4, 0.5, 6, 0, 0.25, 0], [0.5, 3.6, 6, -4.45, 1.8, 0], [0.5, 3.6, 6, 4.45, 1.8, 0], [9.4, 3.6, 0.5, 0, 1.8, -2.75], [9.4, 2.9, 0.5, 0, 1.45, 2.75]]) rbox(w, h, d, 0.18, "#3f6fc4", box, x, y, z).material = blue;
+    mesh(slab(3.4, 1.3, 0.06, 0.24).rotateX(UP), paper, box, -1.9, 1.5, 3.02).castShadow = false;
+    // 一類一張分隔卡，標籤由左到右錯開
+    [["#5fae8c", "#7cc6a3", "#468a6d"], [GOLD, "#ffd970", "#d39c2c"], [RED, "#f07a5e", "#b8432b"]].forEach(([main, top, right], n) => {
+      const z = -2.1 + n * 1.6, mat = m(main, { top, right }), lean = -0.1;
+      for (const [dz, h] of [[0.55, 3.95], [0.9, 3.75], [1.25, 3.55]]) { const c = new THREE.Group(); c.position.set(0, 0.5, z + dz); c.rotation.x = lean; box.add(c); plate(K, 7.7, h - n * 0.25, 0.14, 0.3, paper, c); }
+      const c = new THREE.Group(); c.position.set(0, 0.5, z + 0.16); c.rotation.x = lean; box.add(c);
+      plate(K, 7.9, 4.5 - n * 0.25, 0.16, 0.3, mat, c); const tab = plate(K, 2, 1.5, 0.16, 0.34, mat, c); tab.position.set(-2.8 + n * 2.1, 4 - n * 0.25, 0);
+    });
+    const card = new THREE.Group(); card.position.set(3.9, 0, 3.5); card.rotation.set(-0.2, 0.1, 0, "YXZ"); g.add(card);
+    plate(K, 4.9, 6.2, 0.32, 0.55, paper, card);
+    const on = (w, h, c, x, y, d = 0.1) => { const o = mesh(slab(w, h, d, Math.min(w, h) * 0.32).rotateX(UP), flat(K, c), card, x, y, 0.36); o.castShadow = false; return o; };
+    on(4.1, 2.9, GOLD, 0, 4.2); const mark = word("?", 2.7, 2.7, { color: "#4a3028", size: 0.9 }); mark.position.set(0, 4.2, 0.5); card.add(mark);
+    on(4.1, 0.95, "#7cc6a3", 0, 1.95); on(4.1, 0.95, "#e9dcc2", 0, 0.8);
+    // 勾勾：答對的那一個選項
+    for (const [w, x, y, r] of [[0.42, -1.5, 1.86, -0.8], [0.74, -1.17, 1.98, 0.8]]) { const o = mesh(new THREE.BoxGeometry(w, 0.17, 0.06), flat(K, "#fffaf0"), card, x, y, 0.52); o.rotation.z = r; o.castShadow = false; }
+  },
+
   /** 金框裡的百元鈔，前面立著 50 元和 10 元 */
   "coin-introduction"({ K, P, g, redraw, picture }) {
     const { m, mesh, rbox, box } = K, mint = moneyMint({ P, picture, redraw }), w = 7.7, h = 4.4, gold = m("#f2b632", { top: "#ffd970", right: "#c98f22" }), deep = m("#d39c2c", { top: "#e6b246", right: "#a87619" });

@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
-import { DIFFICULTIES, DIFFICULTY_LABEL, type Difficulty } from "@/lib/questions/types";
+import { DifficultyTabs } from "@/components/molecules/DifficultyTabs";
 import { blankRow, rowErrors, toBank, toRows, type DraftRow } from "@/lib/questions/bank-draft";
 import type { BankDraft } from "@/lib/questions/library";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,7 @@ const LETTERS = ["A", "B", "C", "D"];
 
 /**
  * 在瀏覽器裡編修一份題庫：改題目、勾選要出的題。open 時才掛載，關掉就丟掉草稿。
- * 題庫各遊戲共用：不收簡答的遊戲不提供新增簡答，但既有的簡答題照樣保留可改。
+ * 每個出題遊戲與「我的教材」都用這一個。題庫各遊戲共用：不收簡答的遊戲不提供新增簡答，但既有的簡答題照樣保留可改。
  */
 export function BankEditor({
   initial,
@@ -108,14 +108,7 @@ export function BankEditor({
                   <option value="boolean">是非</option>
                   {(allowShort || r.type === "short") && <option value="short">簡答</option>}
                 </select>
-                <select
-                  aria-label={`第 ${i + 1} 題難度`}
-                  value={r.difficulty}
-                  onChange={(e) => patch(i, { difficulty: e.target.value as Difficulty })}
-                  className={SELECT}
-                >
-                  {DIFFICULTIES.map((d) => <option key={d} value={d}>{DIFFICULTY_LABEL[d]}</option>)}
-                </select>
+                <DifficultyTabs label={`第 ${i + 1} 題難度`} value={r.difficulty} onChange={(difficulty) => patch(i, { difficulty })} />
                 <Button
                   variant="ghost"
                   size="icon"

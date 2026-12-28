@@ -1,54 +1,62 @@
 "use client";
 
-import { Button } from "@/components/atoms/shadcn/button";
-import { MyList } from "@/components/my/MyList";
+import { pages } from "@/app/pages.config";
+import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
 import { RosterEditor, rosterFull } from "@/components/organisms/RosterPicker";
+import { noteRestored } from "@/lib/library/state";
 import { MAX_ROSTERS, useRosterLibrary, type RosterDraft } from "@/lib/rosters/library";
 import { track } from "@/lib/track";
-import { cn } from "@/lib/utils";
+import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
 import { Plus } from "lucide-react";
 import { useState } from "react";
-
-const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
 
 export function RosterList() {
   const { rosters, saveRoster, removeRoster } = useRosterLibrary();
   const [editing, setEditing] = useState<RosterDraft | null>(null);
   const id = editing?.id;
 
+  const remove = () => {
+    const at = rosters.findIndex((r) => r.id === id);
+    const roster = rosters[at];
+    setEditing(null);
+    removeRoster(roster.id);
+    toastRemoved(roster.title, () => useRosterLibrary.setState((s) => ({ rosters: s.rosters.toSpliced(at, 0, noteRestored("roster", roster)) })));
+  };
+
   return (
     <>
-      <MyList
-        description="轉盤、扭蛋機、爬格子、計分板都能選。"
-        empty="還沒有班級。按「新增班級」，把學生姓名一行一個貼進來。"
+      <MyPage
+        description="抽籤和計分板都能直接選一班。"
         count={rosters.length}
         max={MAX_ROSTERS}
+        unit="班"
+        empty={{ image: getUnitIllustrationSrc(pages.wheel), title: "還沒有班級", text: ["把學生姓名一行一個貼進來，", "抽籤和計分板都選得到。"] }}
         actions={
-          <Button className={cn("rounded-full font-bold", PRESS)} onClick={() => rosterFull() || setEditing({ title: "", names: [] })}>
-            <Plus className="size-4" aria-hidden />
+          <Pill onClick={() => rosterFull() || setEditing({ title: "", names: [] })}>
+            <Plus className="size-5" aria-hidden />
             新增班級
-          </Button>
+          </Pill>
         }
       >
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="space-y-2.5">
           {rosters.map((roster) => (
             <li key={roster.id}>
               <button
                 type="button"
                 aria-label={`編輯${roster.title}`}
                 onClick={() => setEditing(roster)}
-                className={cn("border-border bg-card hover:bg-accent focus-visible:ring-ring flex h-full flex-col w-full cursor-pointer rounded-2xl border px-5 py-4 text-left outline-none focus-visible:ring-2", PRESS)}
+                className="bg-paper ring-ink/10 hover:ring-ink/30 focus-visible:ring-ring duration-hover w-full cursor-pointer rounded-2xl px-5 py-4 text-left ring-1 transition-[box-shadow,transform] outline-none focus-visible:ring-2 active:scale-[0.99] md:px-6"
               >
-                <span className="flex w-full items-baseline justify-between gap-3">
-                  <span className="text-h3 text-ink truncate">{roster.title}</span>
-                  <span className="text-caption text-muted-foreground shrink-0 tabular-nums">{roster.names.length} 人</span>
+                <span className="flex items-baseline justify-between gap-4">
+                  <span className="text-h3 truncate">{roster.title}</span>
+                  <span className="text-caption shrink-0 font-bold tabular-nums">{roster.names.length} 人</span>
                 </span>
-                <span className="text-body text-muted-foreground mt-1 line-clamp-2">{roster.names.join("、")}</span>
+                <span className="text-body text-ink-soft mt-1 line-clamp-2">{roster.names.join("、")}</span>
               </button>
             </li>
           ))}
         </ul>
-      </MyList>
+      </MyPage>
       {editing && (
         <RosterEditor
           initial={editing}
@@ -59,14 +67,7 @@ export function RosterList() {
             saveRoster(draft);
             setEditing(null);
           }}
-          onDelete={
-            id
-              ? () => {
-                  removeRoster(id);
-                  setEditing(null);
-                }
-              : undefined
-          }
+          onDelete={id ? remove : undefined}
         />
       )}
     </>

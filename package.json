@@ -63,6 +63,7 @@
     "@upstash/redis": "^1.38.4",
     "@vercel/functions": "^4.0.8",
     "beanheads": "^0.3.3",
+    "better-auth": "^1.7.32",
     "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

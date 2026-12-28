@@ -5,7 +5,7 @@ import { Pencil, Plus } from "lucide-react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
-import { BackupButton } from "@/components/organisms/BackupButton";
+import { SyncButton } from "@/components/my/Account";
 import { MAX_ROSTER, MAX_ROSTERS, parseNames, rosterError, useRosterLibrary, type RosterDraft } from "@/lib/rosters/library";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -39,7 +39,7 @@ export function RosterPicker({ text, starter, onPick }: {
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
         <p className="text-ink text-sm font-semibold">班級名單</p>
-        <BackupButton />
+        <SyncButton />
       </div>
       <div className="flex flex-wrap gap-2">
         {rosters.map((roster) => {
@@ -120,7 +120,7 @@ export function RosterEditor({ initial, others, onSave, onDelete, onClose }: {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="bg-card max-h-[94dvh] max-w-md overflow-y-auto rounded-2xl">
         <DialogTitle className="text-h3 text-ink">{initial.id ? "編輯班級" : "新增班級"}</DialogTitle>
-        <DialogDescription>轉盤、扭蛋機、爬格子、計分板都能選。只存在這台裝置。</DialogDescription>
+        <DialogDescription>轉盤、扭蛋機、爬格子、計分板都能選。</DialogDescription>
         <label className="flex flex-col gap-1.5">
           <span className="text-ink text-sm font-semibold">班級名稱</span>
           <Input value={title} maxLength={MAX_TITLE} placeholder="例如：三年二班" onChange={(e) => setTitle(e.target.value)} />

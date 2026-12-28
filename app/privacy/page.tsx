@@ -1,0 +1,69 @@
+import { STAGE_COLORS } from "@/components/home/stage";
+import { FeedbackButton } from "@/components/atoms/FeedbackButton";
+import { UnitFont } from "@/components/templates/UnitFont";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "隱私權說明",
+  description: "TeachBox100 存了哪些資料、放在哪裡、怎麼刪除。",
+  alternates: { canonical: "/privacy" },
+};
+
+const SECTIONS: { title: string; items: string[] }[] = [
+  {
+    title: "沒有登入",
+    items: [
+      "題庫、名單和遊戲設定只存在你這台裝置的瀏覽器裡，不會自動傳出去。",
+      "按「分享設定」時，那一份設定、題目與名單會加密存到我們的資料庫，一年後過期。拿到連結的人都看得到內容，有學生姓名時請留意傳給誰。",
+    ],
+  },
+  {
+    title: "用 Google 登入",
+    items: [
+      "我們從 Google 拿到你的姓名、電子郵件和大頭貼網址，只用來認出這是你的帳號。不會讀你的雲端硬碟、信箱或聯絡人，也不保留能存取 Google 的權杖。",
+      "你的題庫與名單會同步到帳號，存進資料庫之前先加密。名單裡有學生姓名，請依學校規定決定要不要放；用座號或暱稱也可以。",
+      "網站的管理者保有解密金鑰，技術上解得開；除了維持服務運作或法律要求，不會去看。",
+    ],
+  },
+  {
+    title: "資料放在哪裡",
+    items: [
+      "網站放在 Vercel，資料庫在 Neon，主機都在美國東部。",
+      "我們用 Umami 看哪些單元有人用，用 Sentry 收錯誤回報。分享代碼與名單會先遮掉才送出。",
+      "不賣資料，也沒有廣告。",
+    ],
+  },
+  {
+    title: "刪除",
+    items: [
+      "按右上角的頭像再按「登出」，會清掉這台裝置上的教材與填過的名字，帳號裡的還在。",
+      "同一個選單裡的「刪除帳號」：帳號、題庫與名單會立刻從資料庫刪除。資料庫的自動備份最多再留幾天。",
+      "已經發出去的分享連結不跟帳號綁在一起，會照原本的期限過期；想提早刪除，請寫給我們。",
+    ],
+  },
+];
+
+export default function PrivacyPage() {
+  return (
+    <main className="text-ink min-h-svh" style={{ backgroundColor: STAGE_COLORS[0] }}>
+      <UnitFont />
+      <article className="mx-auto w-full max-w-3xl px-4 pt-6 pb-20 md:px-8 md:pt-28">
+        <h1 className="text-hero">隱私權說明</h1>
+        <p className="text-body text-ink-soft mt-4">不登入也能使用全部教材。這一頁說明我們存了什麼、放在哪裡、怎麼刪除。</p>
+        {SECTIONS.map(({ title, items }) => (
+          <section key={title} className="mt-10">
+            <h2 className="text-h2">{title}</h2>
+            <ul className="text-body-lg text-ink-soft mt-3 list-disc space-y-2 pl-5">
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p className="text-body text-ink-soft mt-12">
+          有問題、想刪除資料，<FeedbackButton className="text-ink cursor-pointer font-bold underline underline-offset-4" label="寫給我們" />。最後更新：2026 年 12 月 28 日。
+        </p>
+      </article>
+    </main>
+  );
+}

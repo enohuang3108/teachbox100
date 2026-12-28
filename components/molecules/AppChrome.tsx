@@ -2,11 +2,11 @@
 
 import { hubs, pages } from "@/app/pages.config";
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
+import { AccountMenu } from "@/components/molecules/AccountMenu";
 import { FindToolsLink } from "@/components/home/FindToolsLink";
 import { ThemeSwitch } from "@/components/home/ThemeSwitch";
 import { STAGE_COLORS } from "@/components/home/stage";
 import { OpenShareLinkButton } from "@/components/molecules/OpenShareLinkButton";
-import { FolderOpen } from "lucide-react";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -51,11 +51,10 @@ const UseLabel = ({ children }: { children: string }) => (
   </>
 );
 
-/** 手機頂列放不下字，只留圖示 */
+/** 手機頂列放不下，改從頭像選單進去 */
 const MyLink = ({ className }: { className: string }) => (
-  <Link href="/my/banks" prefetch={false} aria-label="我的教材" className={`${SOFT_PILL} ${className} inline-flex items-center justify-center`}>
-    <FolderOpen className="size-5 shrink-0 md:hidden" aria-hidden />
-    <span className="max-md:hidden">我的教材</span>
+  <Link href="/my/banks" prefetch={false} className={`${SOFT_PILL} ${className} max-md:hidden`}>
+    我的教材
   </Link>
 );
 
@@ -89,6 +88,7 @@ const HomeChrome = () => {
       <div className="pointer-events-auto flex items-center gap-1 min-[420px]:gap-1.5 md:gap-2">
         <OpenShareLinkButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>分享連結</UseLabel>} />
         <FeedbackButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>回饋</UseLabel>} />
+        <AccountMenu className="size-[37px] md:size-10" />
         <MyLink className={pill} />
         {/* 比 390 還窄的手機放不下 */}
         <Link href="/sponsor" prefetch={false} className={`${SOFT_PILL} ${pill} max-[389px]:hidden`}>
@@ -111,6 +111,8 @@ export const AppChrome = () => {
   // /three/…：開發時比對用的 three.js 版（app/three）
   if (pathname && (BARE_PATHS.has(pathname) || pathname.startsWith("/three/"))) return null;
 
+  // 「我的教材」頁的實心鈕是「新增」，頂列不跟它搶
+  const feedback = pathname?.startsWith("/my/") ? SOFT_PILL : PILL;
   return (
     <>
       {/* 手機：實心 header 佔位。浮動元素會壓到卡片標題，小螢幕沒有空間可以讓 */}
@@ -118,9 +120,9 @@ export const AppChrome = () => {
         <div className="flex items-center justify-between px-3 py-1.5">
           <Logo size={44} />
           <div className="flex items-center gap-2">
-            <MyLink className="px-2 py-2" />
             <OpenShareLinkButton className={`${SOFT_PILL} px-3.5 py-2 text-[13px]`} label="使用分享連結" />
-            <FeedbackButton className={`${PILL} px-3.5 py-2 text-[13px]`} />
+            <FeedbackButton className={`${feedback} px-3.5 py-2 text-[13px]`} />
+            <AccountMenu className="size-[37px]" />
           </div>
         </div>
       </header>
@@ -132,7 +134,8 @@ export const AppChrome = () => {
       <div className="fixed top-4 right-4 z-(--z-overlay) hidden items-center gap-2 md:flex">
         <MyLink className="px-4 py-2.5 text-sm" />
         <OpenShareLinkButton className={`${SOFT_PILL} px-4 py-2.5 text-sm`} label="使用分享連結" />
-        <FeedbackButton className={`${PILL} px-4 py-2.5 text-sm`} />
+        <FeedbackButton className={`${feedback} px-4 py-2.5 text-sm`} />
+        <AccountMenu className="size-10" />
       </div>
     </>
   );
