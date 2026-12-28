@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
-import { db } from "@/lib/db";
 import { isSyncRequest, MAX_ITEM_BYTES } from "@/lib/library/items";
 import { syncLibrary } from "@/lib/library/server";
+import { banksChanged, deleteUser, readSharing } from "@/lib/library/sharing";
 import { allowSync } from "@/lib/short-link";
 import { NextResponse } from "next/server";
 
@@ -27,19 +27,21 @@ export async function POST(request: Request) {
     if (body.userId !== null && body.userId !== session.user.id) return fail("other account", 409);
     if (body.changes.some((change) => JSON.stringify(change.data).length > MAX_ITEM_BYTES)) return fail("too large", 413);
     const { id, email, name, image = null } = session.user;
-    return NextResponse.json({ user: { id, email, name, image }, ...(await syncLibrary(id, body)) });
+    const synced = await syncLibrary(id, body);
+    await banksChanged(id, body.changes);
+    return NextResponse.json({ user: { id, email, name, image }, ...synced, sharing: await readSharing(id) });
   } catch (error) {
     console.error("[library] sync failed", error);
     return fail("unavailable", 503);
   }
 }
 
-/** 刪除帳號：登入紀錄、題庫、名單跟著一起刪 */
+/** 刪除帳號：登入紀錄、題庫、名單、題庫代碼跟著一起刪 */
 export async function DELETE(request: Request) {
   try {
     const session = await auth().api.getSession({ headers: request.headers });
     if (!session) return fail("signed out", 401);
-    await db().query('delete from "user" where id = $1', [session.user.id]);
+    await deleteUser(session.user.id);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[library] delete account failed", error);

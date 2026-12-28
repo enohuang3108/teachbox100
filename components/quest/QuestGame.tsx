@@ -36,6 +36,7 @@ import { useQuestProgress, useQuestStore } from "@/lib/quest/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { clearReview, logAnswer } from "@/lib/questions/review";
 import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import type { Question } from "@/lib/questions/types";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { cn } from "@/lib/utils";
 
@@ -88,12 +89,14 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
   const draft = { bankId, cap, monsters, hearts };
   // 重新整理時用這一局開始時存下的設定，不然半路改過設定卡就會換題庫
   const [roundSetup, setRoundSetup] = useState(() => useQuestProgress.getState().setup ?? draft);
-  const changed = JSON.stringify(draft) !== JSON.stringify(roundSetup);
-  const roundBank = useSelectedBank(roundSetup.bankId);
-  const pools = useMemo(
-    () => poolsOf(roundBank ? activeQuestions(roundBank) : DEFAULT_QUESTIONS, roundSetup.cap),
-    [roundBank, roundSetup.cap],
+  const picked = useSelectedBank(bankId);
+  const bank = useMemo(() => (picked ? activeQuestions(picked) : DEFAULT_QUESTIONS), [picked]);
+  const roundBank = useQuestProgress((state) => state.bank) ?? bank;
+  const changed = useMemo(
+    () => JSON.stringify([bankId, cap, monsters, hearts, bank]) !== JSON.stringify([roundSetup.bankId, roundSetup.cap, roundSetup.monsters, roundSetup.hearts, roundBank]),
+    [bankId, cap, monsters, hearts, bank, roundSetup, roundBank],
   );
+  const pools = useMemo(() => poolsOf(roundBank, roundSetup.cap), [roundBank, roundSetup.cap]);
   const weapons = weaponsOf(pools);
 
   // 作答先存檔，畫面等到打中再結算，避免招式飛到一半怪物就消失。
@@ -101,7 +104,7 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
   const [pending, setPending] = useState<Run | null>(null);
   const run = pending ?? saved;
   const waiting = started && !saved;
-  const setRun = (next: Run | null) => useQuestProgress.setState(next ? { run: next } : { run: null, setup: null });
+  const setRun = (next: Run | null) => useQuestProgress.setState(next ? { run: next } : { run: null, setup: null, bank: undefined });
   const sfx = useSound();
 
   // 過關先看石像崩塌，再貼結果
@@ -114,17 +117,17 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
   }, [won]);
 
   // 巡覽山谷時只保存設定。此時重新整理仍要等「開始挑戰」，不跳到第一隻怪。
-  const prepare = (setup: typeof draft) => {
+  const prepare = (setup: typeof draft, bank: Question[]) => {
     clearReview("quiz-quest");
     setApproaching(false);
     setPending(null);
     setRoundSetup(setup);
-    useQuestProgress.setState({ run: null, setup });
+    useQuestProgress.setState({ run: null, setup, bank });
     setSetupOpen(false);
     setStarted(true);
   };
-  const begin = () => prepare(draft);
-  const restart = () => prepare(roundSetup);
+  const begin = () => prepare(draft, bank);
+  const restart = () => prepare(roundSetup, roundBank);
   const challenge = () => {
     setApproaching(true);
     setRun(startRun({ monsters: roundSetup.monsters, hearts: roundSetup.hearts }));

@@ -5,7 +5,8 @@ const getSession = vi.fn();
 const syncLibrary = vi.fn();
 const allowSync = vi.fn();
 vi.mock("@/lib/auth", () => ({ auth: () => ({ api: { getSession } }) }));
-vi.mock("@/lib/db", () => ({ db: vi.fn() }));
+const banksChanged = vi.fn();
+vi.mock("@/lib/library/sharing", () => ({ banksChanged: (...a: unknown[]) => banksChanged(...a), readSharing: async () => ({ author: "", banks: {} }), deleteUser: vi.fn() }));
 vi.mock("@/lib/library/server", () => ({ syncLibrary: (...a: unknown[]) => syncLibrary(...a) }));
 vi.mock("@/lib/short-link", () => ({ allowSync: (...a: unknown[]) => allowSync(...a) }));
 
@@ -22,8 +23,10 @@ describe("POST /api/library", () => {
   it("登入的人存自己的", async () => {
     const res = await post({ userId: "u1", cursor: 0, changes: [roster] });
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ user: { id: "u1", image: null }, cursor: 1 });
+    expect(await res.json()).toMatchObject({ user: { id: "u1", image: null }, cursor: 1, sharing: { banks: {} } });
     expect(syncLibrary.mock.calls[0][0]).toBe("u1");
+    // 存好才清快取：先清的話，別人可能把舊的又存回去
+    expect(syncLibrary.mock.invocationCallOrder[0]).toBeLessThan(banksChanged.mock.invocationCallOrder[0]);
   });
 
   it("舊分頁拿著上一位的教材：回 409，一筆都不寫", async () => {

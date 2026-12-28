@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { Sharing } from "./bank-code";
 import type { Kind } from "./items";
 
 export interface SyncUser {
@@ -17,8 +18,10 @@ interface SyncState {
   known: Record<string, number>;
   /** 老師親手刪掉、還沒告訴雲端的。資料單純不見（清快取）不會進來，雲端才不會跟著被清掉 */
   removed: Record<string, number>;
+  /** 自己的題庫各自的代碼，跟著每次同步更新 */
+  sharing: Sharing;
 }
-export const NOBODY: SyncState = { user: null, cursor: 0, known: {}, removed: {} };
+export const NOBODY: SyncState = { user: null, cursor: 0, known: {}, removed: {}, sharing: { author: "", banks: {} } };
 
 export const useSyncState = create<SyncState>()(persist(() => NOBODY, { name: "library-sync" }));
 

@@ -1,0 +1,29 @@
+import { auth } from "@/lib/auth";
+import { isAuthorName } from "@/lib/library/bank-code";
+import { readSharing, setAuthor, setOpen } from "@/lib/library/sharing";
+import { allowAction } from "@/lib/short-link";
+import { NextResponse } from "next/server";
+
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+
+/** 開關一份題庫的分享 `{ bankId, open }`，或改分享時顯示的名字 `{ author }`。回最新的代碼清單 */
+export async function POST(request: Request) {
+  try {
+    const session = await auth().api.getSession({ headers: request.headers });
+    if (!session) return fail("signed out", 401);
+    const me = session.user.id;
+    if (!(await allowAction("sharing", me))) return fail("too many", 429);
+    const body = (await request.json().catch(() => null)) as { userId?: unknown; bankId?: unknown; open?: unknown; author?: unknown } | null;
+    if (!body) return fail("invalid", 400);
+    // 另一個分頁換了帳號：這個分頁按的不是現在這個人的
+    if (body.userId !== me) return fail("other account", 409);
+    if (isAuthorName(body.author)) await setAuthor(me, body.author);
+    else if (typeof body.bankId === "string" && typeof body.open === "boolean") {
+      if (!(await setOpen(me, body.bankId, body.open))) return fail("not found", 404);
+    } else return fail("invalid", 400);
+    return NextResponse.json(await readSharing(me));
+  } catch (error) {
+    console.error("[sharing] save failed", error);
+    return fail("unavailable", 503);
+  }
+}

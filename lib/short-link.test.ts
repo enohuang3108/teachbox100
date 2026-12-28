@@ -1,10 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 // vi.mock 會被提到檔案最上面，這個 import 拿到的是接上假 Redis 的版本
 import {
+  allowAction,
+  allowGuess,
   allowRequest,
   allowWrite,
   extendShortLink,
   peekShortLink,
+  refundGuess,
   BYTES_PER_DAY,
   clientKey,
   IP_BYTES_PER_DAY,
@@ -104,6 +107,24 @@ describe("建立次數與寫入量", () => {
       expect(await allowWrite(`10.0.0.${i}`, IP_BYTES_PER_DAY)).toBe(true);
     }
     expect(await allowWrite("5.6.7.8", 1)).toBe(false);
+  });
+
+  it("猜題庫代碼：查到的還回去，猜錯的一天 300 次就擋", async () => {
+    for (let i = 0; i < 400; i++) {
+      expect(await allowGuess("1.2.3.4")).toBe(true);
+      await refundGuess("1.2.3.4");
+    }
+    for (let i = 0; i < 300; i++) expect(await allowGuess("1.2.3.4")).toBe(true);
+    expect(await allowGuess("1.2.3.4")).toBe(false);
+    expect(await allowGuess("5.6.7.8")).toBe(true);
+  });
+
+  it("一個人狂按只擋自己，不會用掉全站的量", async () => {
+    let ok = 0;
+    for (let i = 0; i < 1_000; i++) if (await allowAction("sharing", "u1")) ok++;
+    expect(ok).toBe(30);
+    expect([...store].find(([key]) => /^sharing-day:[^:]+$/.test(key))?.[1].value).toBe(30);
+    expect(await allowAction("sharing", "u2")).toBe(true);
   });
 
   it("IPv6 同一段算同一個來源", () => {

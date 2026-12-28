@@ -59,7 +59,7 @@ export function merge<T extends { id: string; updatedAt: number }>(mine: T[], ki
   return [...kept, ...[...news.values()].filter((c) => c.data && !ids.has(c.id)).map((c) => c.data as unknown as T)];
 }
 
-function apply(sent: Change[], { items, cursor, rejected }: SyncResponse) {
+function apply(sent: Change[], { items, cursor, rejected, sharing }: SyncResponse) {
   const skip = new Set([...rejected, ...items.map(keyOf)]);
   useSyncState.setState((s) => {
     const known = { ...s.known };
@@ -71,7 +71,7 @@ function apply(sent: Change[], { items, cursor, rejected }: SyncResponse) {
       // 送出去之後又刪了一次的，留著下次再送
       if ((removed[key] ?? 0) <= change.updatedAt) delete removed[key];
     }
-    return { cursor, known, removed };
+    return { cursor, known, removed, sharing: sharing ?? s.sharing };
   });
   useQuestionLibrary.setState((s) => ({ banks: merge<SavedBank>(s.banks, "bank", items).sort((a, b) => b.updatedAt - a.updatedAt) }));
   useRosterLibrary.setState((s) => ({ rosters: merge<Roster>(s.rosters, "roster", items) }));

@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { followOtherTabs, noteRemoved } from "@/lib/library/state";
+import { JOINED, type BankSource, type SharedBank } from "@/lib/library/bank-code";
 import type { Question } from "./types";
 
 /** 老師匯入、在瀏覽器出題或從分享連結收到的一份題庫；標題取自 Excel 檔名。各出題遊戲共用 */
@@ -11,6 +12,8 @@ export interface SavedBank {
   /** 老師在編輯器取消勾選、這次不出的題目 id */
   off: string[];
   updatedAt: number;
+  /** 用代碼加入、別人的題庫才有：跟著作者更新，不能直接改 */
+  from?: BankSource;
 }
 
 /** 老師自己新增的上限，登入後雲端也是這個數。收到分享連結不擋：擋了那場遊戲就沒有題目 */
@@ -18,7 +21,7 @@ export const MAX_BANKS = 50;
 
 /** 存這份會不會超過上限；改既有的、同名覆蓋不算新增 */
 export const bankOverLimit = (banks: SavedBank[], draft: Pick<BankDraft, "id" | "title">) =>
-  banks.length >= MAX_BANKS && !banks.some((b) => b.id === draft.id || b.title === draft.title);
+  banks.length >= MAX_BANKS && !banks.some((b) => b.id === draft.id || (!b.from && b.title === draft.title));
 
 export type BankDraft = Pick<SavedBank, "title" | "questions" | "off"> & { id?: string };
 
@@ -34,7 +37,8 @@ export const useQuestionLibrary = create<QuestionLibrary>()(
     (set, get) => ({
       banks: [],
       saveBank: ({ id, title, questions, off }) => {
-        const same = id ?? get().banks.find((b) => b.title === title)?.id;
+        // 加入的題庫是別人的：同名不能蓋掉它，也不能存成它
+        const same = id?.startsWith(JOINED) ? undefined : (id ?? get().banks.find((b) => !b.from && b.title === title)?.id);
         const saved = { id: same ?? crypto.randomUUID(), title, questions, off, updatedAt: Date.now() };
         set({ banks: [saved, ...get().banks.filter((b) => b.id !== saved.id)] });
         return saved.id;
@@ -56,6 +60,12 @@ export function copyTitle(title: string, banks: Pick<SavedBank, "title">[]) {
   let name = `${title}（副本）`;
   for (let n = 2; taken.has(name); n++) name = `${title}（副本 ${n}）`;
   return name;
+}
+
+/** 加入別人的題庫，或換成作者的新版；加過的在原位更新。份數上限由呼叫的人先擋 */
+export function putJoined({ id, title, questions, code, author, version }: SharedBank) {
+  const saved: SavedBank = { id, title, questions, off: [], updatedAt: Date.now(), from: { code, author, version } };
+  useQuestionLibrary.setState(({ banks }) => ({ banks: banks.some((b) => b.id === id) ? banks.map((b) => (b.id === id ? saved : b)) : [saved, ...banks] }));
 }
 
 /** 勾選要出的題目 */
@@ -97,9 +107,11 @@ const sameQuestions = (a: Question[], b: Question[]) => content(a) === content(b
 export function receiveSharedBank(bank: Question[] | null, title?: string) {
   if (!bank) return null;
   const { banks, saveBank } = useQuestionLibrary.getState();
-  const known = banks.find((b) => sameQuestions(activeQuestions(b), bank));
+  // 分享連結的題目不會變，不能選到會跟著作者更新的那種
+  const own = banks.filter((b) => !b.from);
+  const known = own.find((b) => sameQuestions(activeQuestions(b), bank));
   if (known) return known.id;
-  const whole = banks.find((b) => sameQuestions(b.questions, bank));
+  const whole = own.find((b) => sameQuestions(b.questions, bank));
   if (whole) return saveBank({ ...whole, off: [] });
   const base = title || "分享的題庫";
   const taken = new Set(banks.map((b) => b.title));

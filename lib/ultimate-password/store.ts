@@ -76,6 +76,8 @@ interface UltimatePasswordProgress {
   answerNumber: number | null;
   /** 限時到了還沒猜中 */
   timeUp: boolean;
+  /** 這一局的題目。題庫半路被改掉或換成作者的新版，這一局照舊；舊存檔沒有這欄 */
+  bank?: Question[];
 }
 
 export const useUltimatePasswordProgress = create<UltimatePasswordProgress>()(
@@ -89,6 +91,7 @@ export const useUltimatePasswordProgress = create<UltimatePasswordProgress>()(
       stones: [],
       answerNumber: null,
       timeUp: false,
+      bank: undefined,
     }),
     {
       name: "ultimate-password-progress",

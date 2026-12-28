@@ -1,5 +1,6 @@
 import { MAX_BANKS, type SavedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, type Question } from "@/lib/questions/types";
+import { isBankCode, JOINED, type Sharing } from "./bank-code";
 import type { SyncUser } from "./state";
 import { MAX_ROSTERS, rosterError, type Roster } from "@/lib/rosters/library";
 
@@ -31,6 +32,8 @@ export interface SyncResponse {
   more: boolean;
   /** 超過份數上限、沒收下的 */
   rejected: string[];
+  /** 自己的題庫各自的代碼 */
+  sharing: Sharing;
 }
 export const keyOf = ({ kind, id }: Pick<Change, "kind" | "id">) => `${kind}:${id}`;
 
@@ -47,8 +50,10 @@ function isQuestion(v: unknown): v is Question {
   if (v.type === "choice") return isTexts(v.options) && v.options.includes(v.answer);
   return v.type === "short" || (v.type === "boolean" && (v.answer === "是" || v.answer === "否"));
 }
+const isSource = (v: unknown) => isObject(v) && isBankCode(v.code) && isText(v.author) && v.author.length <= 40 && isTime(v.version) && (v.closed === undefined || typeof v.closed === "boolean");
 export const isBank = (v: unknown): v is SavedBank =>
-  isObject(v) && isText(v.id) && isText(v.title) && isTime(v.updatedAt) && isTexts(v.off) && Array.isArray(v.questions) && v.questions.length > 0 && v.questions.every(isQuestion);
+  isObject(v) && isText(v.id) && isText(v.title) && isTime(v.updatedAt) && isTexts(v.off) && Array.isArray(v.questions) && v.questions.length > 0 && v.questions.every(isQuestion) &&
+  (v.from === undefined || (v.id.startsWith(JOINED) && isSource(v.from)));
 export const isRoster = (v: unknown): v is Roster =>
   isObject(v) && isText(v.id) && isText(v.title) && isTime(v.updatedAt) && isTexts(v.names) && rosterError({ title: v.title, names: v.names }) === null;
 

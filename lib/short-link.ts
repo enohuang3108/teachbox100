@@ -62,6 +62,26 @@ export async function allowWrite(ip: string, bytes: number) {
   return (await count(`share-bytes:${day}`, bytes, DAY)) <= BYTES_PER_DAY;
 }
 
+/** 用題庫代碼讀題庫：全校共用一個對外 IP，要夠一整個學校同時打開設定頁 */
+export const allowCodeRead = async (ip: string) => (await count(`code-read:${clientKey(ip)}`, 1, 60)) <= 120;
+
+const missKey = (ip: string) => `code-miss:${new Date().toISOString().slice(0, 10)}:${clientKey(ip)}`;
+/** 先當成猜錯扣一次，查到了再還：同時送很多個也猜不超過。一天 300 次，對 3.9 億種代碼等於猜不中 */
+export const allowGuess = async (ip: string) => (await count(missKey(ip), 1, DAY)) <= 300;
+export const refundGuess = (ip: string) => count(missKey(ip), -1, DAY);
+
+/** 會寫資料庫的小動作。先過個人這關才算進全站的量，一個人狂按不會讓大家都不能用 */
+const ACTIONS = {
+  sharing: { minute: 30, day: 300, everyone: 20_000 },
+};
+export async function allowAction(action: keyof typeof ACTIONS, userId: string) {
+  const { minute, day, everyone } = ACTIONS[action];
+  const today = new Date().toISOString().slice(0, 10);
+  if ((await count(`${action}-rate:${userId}`, 1, 60)) > minute) return false;
+  if ((await count(`${action}-day:${today}:${userId}`, 1, DAY)) > day) return false;
+  return (await count(`${action}-day:${today}`, 1, DAY)) <= everyone;
+}
+
 /** 一個帳號每分鐘同步 30 次、一天送 20 MB */
 export async function allowSync(userId: string, bytes: number) {
   if ((await count(`sync-rate:${userId}`, 1, 60)) > 30) return false;
