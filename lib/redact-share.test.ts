@@ -6,6 +6,7 @@ it.each([
   ["GET /api/share/abcdEFGH", "GET /api/share/[code]"],
   ["/draw/wheel#share=abcdEFGH", "/draw/wheel#share=[code]"],
   ["/draw/wheel#setup=q1b-_9", "/draw/wheel#setup=[content]"],
+  ['command was: ["expire","share:abcdEFGH",2592000,"GT"]', 'command was: ["expire","share:[code]",2592000,"GT"]'],
   ["/api/share", "/api/share"],
   ["/s/[id]", "/s/[id]"],
   ["/draw/wheel", "/draw/wheel"],

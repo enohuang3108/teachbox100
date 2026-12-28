@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
+import { SHARE_KEY } from "./codec";
 import { shareRefFrom } from "./short-code";
 import { decodeFor, type SetupOf, type ShareUnit } from "./units";
 
@@ -33,7 +34,7 @@ export function useSharedSetup<K extends ShareUnit>(
 ) {
   // 不用 useEffectEvent：Next 15 內建的 React 沒有它，build 過得了、執行時才 500
   const applyRef = useRef(apply);
-  const idRef = useRef<string | null>(null);
+  const hashRef = useRef<string | null>(null);
   useEffect(() => {
     applyRef.current = apply;
   });
@@ -50,11 +51,12 @@ export function useSharedSetup<K extends ShareUnit>(
       });
     };
 
-    // 代碼讀了就從網址拿掉，統計與錄影才不會記到；記在 ref，dev 的 StrictMode 跑第二次時還在
-    idRef.current ??= shareRefFrom(location.hash);
-    const id = idRef.current;
+    // 讀了就從網址拿掉，統計與錄影才不會記到；記在 ref，dev 的 StrictMode 跑第二次時還在
+    hashRef.current ??= location.hash;
+    const hash = hashRef.current;
+    const id = shareRefFrom(hash);
+    if (id || hash.startsWith(`#${SHARE_KEY}`)) clearHash();
     if (id) {
-      clearHash();
       const open = () =>
         void fetchShare(unit, id)
           .then((share) => {
@@ -68,10 +70,8 @@ export function useSharedSetup<K extends ShareUnit>(
           });
       open();
     } else {
-      void decodeFor(unit, location.hash).then((setup) => {
-        if (!alive || !setup) return;
-        loaded(setup);
-        clearHash();
+      void decodeFor(unit, hash).then((setup) => {
+        if (alive && setup) loaded(setup);
       });
     }
     return () => {

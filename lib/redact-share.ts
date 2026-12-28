@@ -1,4 +1,4 @@
-const CODE = /(\/s\/|\/api\/share\/|(?:#|%23)share(?:=|%3D))[A-Za-z0-9]{8}(?![A-Za-z0-9])/g;
+const CODE = /(\/s\/|\/api\/share\/|\bshare(?::|%3A)|(?:#|%23)share(?:=|%3D))[A-Za-z0-9]{8}(?![A-Za-z0-9])/g;
 const CONTENT = /setup=[\w-]+/g;
 
 const clean = (text: string) => text.replace(CODE, "$1[code]").replace(CONTENT, "setup=[content]");
