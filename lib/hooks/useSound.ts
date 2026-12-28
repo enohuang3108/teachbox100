@@ -14,7 +14,7 @@ const url = (name: string) => `/sounds/${name}.mp3?v=${V}`;
 
 // 各音效的基準音量（實際播放時再乘上使用者設定的音效音量）
 const BASE_VOLUME = {
-  dice: 0.6,
+  "dice-land": 0.85,
   money: 0.5,
   jail: 0.5,
   // 以下的響度已經調在音檔裡（峰值壓低，不會突然爆一聲），不用再乘
@@ -101,16 +101,11 @@ export const useSound = () => {
     ui.play("stop", { volume: sfxVolume });
   }, [sfxVolume]);
 
-  // 延後 0.4 秒：對上 3D 骰子拋起後落地翻滾的那一刻，按下當下就響會比畫面早
+  /** 骰子第一下碰到桌面時叫 */
   const playDiceSound = useCallback(() => {
-    // 按下當下就建立，這 0.4 秒剛好拿來抓檔；金錢、監獄在棋子走完後才響，順便先抓
-    const dice = howl("dice");
-    howl("money");
-    howl("jail");
-    window.setTimeout(() => {
-      dice.volume(BASE_VOLUME.dice * sfxVolume);
-      dice.play();
-    }, 400);
+    const dice = howl("dice-land");
+    dice.volume(BASE_VOLUME["dice-land"] * sfxVolume);
+    dice.play();
   }, [sfxVolume]);
 
   // 金錢增加／減少共用同一音效

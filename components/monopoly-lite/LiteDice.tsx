@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { engineOf, type EngineState } from "@/lib/gl/shell";
+import { HEADROOM } from "@/lib/monopoly/dice-throw";
 import { monopoly } from "./unit";
 
 interface Table { id: number; canvas: HTMLCanvasElement; used: boolean }
@@ -26,10 +27,10 @@ function borrow(lite: EngineState): Table {
 }
 
 /** DiceScene（three.js）的替身，props 與 DOM 一樣：骰子在 worker 裡畫（dice.ts） */
-export function LiteDice({ values, onComplete, still = false }: { values: number[]; onComplete?: () => void; still?: boolean }) {
+export function LiteDice({ values, onLand, onComplete, still = false }: { values: number[]; onLand?: () => void; onComplete?: () => void; still?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
-  const complete = useRef(onComplete);
-  useEffect(() => { complete.current = onComplete; }, [onComplete]);
+  const complete = useRef(onComplete), land = useRef(onLand);
+  useEffect(() => { complete.current = onComplete; land.current = onLand; }, [onComplete, onLand]);
   const [failed, setFailed] = useState(false);
   const [settled, setSettled] = useState(false);
   const key = values.join(",");
@@ -37,12 +38,14 @@ export function LiteDice({ values, onComplete, still = false }: { values: number
   useEffect(() => {
     const container = host.current;
     if (!container) return;
-    let finished = false;
+    let finished = false, landed = still;
+    const touch = () => { if (!landed) { landed = true; land.current?.(); } };
     const finish = (broken: boolean) => {
       if (finished) return;
       finished = true;
       clearTimeout(patience);
       if (broken) setFailed(true);
+      touch(); // 沒有動畫時，結果出來就是落地
       setSettled(true);
       complete.current?.();
     };
@@ -62,7 +65,8 @@ export function LiteDice({ values, onComplete, still = false }: { values: number
     };
     const onMessage = ({ data }: MessageEvent) => {
       if (data.table !== table.id || data.seq !== seq) return;
-      if (data.type === "dice-done") { setFailed(false); finish(false); }
+      if (data.type === "dice-land") touch();
+      else if (data.type === "dice-done") { setFailed(false); finish(false); }
       else if (data.type === "dice-fail") {
         // 這張畫布的 WebGL 不能用了，下次擲換一張新的
         const pool = pools.get(lite)!;
@@ -87,7 +91,8 @@ export function LiteDice({ values, onComplete, still = false }: { values: number
   }, [key, still]);
 
   return <div className="relative h-64 w-full" role="img" aria-label={settled ? `擲出 ${values.join("、")} 點` : "骰子拋起、落地翻滾中"}>
-    <div ref={host} className="h-full w-full" aria-hidden="true" />
+    {/* 往上多留一截，骰子拋高時蓋過上面的頭像 */}
+    <div ref={host} className="pointer-events-none absolute inset-x-0 bottom-0 z-(--z-base)" style={{ height: `${HEADROOM * 100}%` }} aria-hidden="true" />
     {failed && <div className="absolute inset-0 flex items-center justify-center gap-5 text-5xl" aria-hidden="true">{values.map((v, i) => <span key={i}>{["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"][v - 1]}</span>)}</div>}
   </div>;
 }
