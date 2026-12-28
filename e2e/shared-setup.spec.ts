@@ -118,28 +118,33 @@ test("2026-12 以前發出去的完整連結照樣打得開", async ({ page }) =
   await expect(page.getByRole("button", { name: "7 的乘法" })).toHaveAttribute("aria-pressed", "true");
 });
 
-test("連結建不出來可以再試；打開時連不上也可以再試", async ({ page }) => {
-  await withoutScene(page);
-  let down = true;
-  await page.route("**/api/share", (route) =>
-    down ? route.fulfill({ status: 503 }) : route.fulfill({ json: { id: "abcdEFGH", expiresAt: Date.now() + 86_400_000 } }));
-  await openSetup(page, "/multiplication");
-  await page.getByRole("button", { name: "分享設定" }).click();
-  await expect(page.getByText("連結沒有產生，請檢查網路再試一次")).toBeVisible();
-  down = false;
-  await page.getByRole("button", { name: "再試一次" }).click();
-  await expect(page.getByRole("textbox", { name: "分享連結" })).toHaveValue(/\/s\/abcdEFGH$/);
+test.describe("分享服務連不上", () => {
+  // 打包版的 service worker 會接手第二次開頁的請求，page.route 攔不到
+  test.use({ serviceWorkers: "block" });
 
-  const hash = await encodeFor("multiplication", { tables: [3, 7], count: 10 });
-  down = true;
-  await page.route("**/api/share/abcdEFGH", (route) =>
-    down ? route.fulfill({ status: 503 }) : route.fulfill({ json: { unit: "multiplication", hash, expiresAt: Date.now() + 86_400_000 } }));
-  await page.goto("about:blank"); // 同一頁只換 hash 不會重新載入
-  await page.goto("/multiplication#share=abcdEFGH");
-  await expect(page.getByText("分享的設定沒有載入")).toBeVisible();
-  expect(new URL(page.url()).hash).toBe("");
-  down = false;
-  await page.getByRole("button", { name: "再試一次" }).click();
-  await expect(page.getByText("已載入分享連結", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "2 的乘法" })).toHaveAttribute("aria-pressed", "false");
+  test("連結建不出來可以再試；打開時連不上也可以再試", async ({ page }) => {
+    await withoutScene(page);
+    let down = true;
+    await page.route("**/api/share", (route) =>
+      down ? route.fulfill({ status: 503 }) : route.fulfill({ json: { id: "abcdEFGH", expiresAt: Date.now() + 86_400_000 } }));
+    await openSetup(page, "/multiplication");
+    await page.getByRole("button", { name: "分享設定" }).click();
+    await expect(page.getByText("連結沒有產生，請檢查網路再試一次")).toBeVisible();
+    down = false;
+    await page.getByRole("button", { name: "再試一次" }).click();
+    await expect(page.getByRole("textbox", { name: "分享連結" })).toHaveValue(/\/s\/abcdEFGH$/);
+
+    const hash = await encodeFor("multiplication", { tables: [3, 7], count: 10 });
+    down = true;
+    await page.route("**/api/share/abcdEFGH", (route) =>
+      down ? route.fulfill({ status: 503 }) : route.fulfill({ json: { unit: "multiplication", hash, expiresAt: Date.now() + 86_400_000 } }));
+    await page.goto("about:blank"); // 同一頁只換 hash 不會重新載入
+    await page.goto("/multiplication#share=abcdEFGH");
+    await expect(page.getByText("分享的設定沒有載入")).toBeVisible();
+    expect(new URL(page.url()).hash).toBe("");
+    down = false;
+    await page.getByRole("button", { name: "再試一次" }).click();
+    await expect(page.getByText("已載入分享連結", { exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "2 的乘法" })).toHaveAttribute("aria-pressed", "false");
+  });
 });
