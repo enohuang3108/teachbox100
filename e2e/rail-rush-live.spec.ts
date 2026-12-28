@@ -55,9 +55,14 @@ test("live: 三台平板一起玩：同一格只有一個人做、別人看得�
   await expect(qr).toBeVisible({ timeout: 20_000 });
   const code = (await qr.getAttribute("alt"))!.match(/房號 (\w{6})$/)![1];
 
+  const scanned = new URL((await qr.getAttribute("data-join-url"))!).hash;
+  expect(scanned).toMatch(new RegExp(`^#${code}\\.[0-9a-f]{32}$`));
+
+  // 小明掃 QR，其他人自己打房號
   const students = await Promise.all(["小明", "小華", "小美"].map(async (name) => {
     const page = await open({ width: 1024, height: 768 });
-    await page.goto(`/rail-rush/join#${code}`);
+    await page.goto(`/rail-rush/join${name === "小明" ? scanned : `#${code}`}`);
+    await expect(page.getByRole("textbox", { name: "房號" })).toHaveValue(code);
     await page.getByRole("textbox", { name: "你的名字" }).fill(name);
     await page.getByRole("button", { name: "加入" }).click();
     await expect(page.getByText(`${name}，已經加入了`)).toBeVisible({ timeout: 30_000 });

@@ -32,6 +32,7 @@ export function RoomInvite({
   what,
   path,
   code,
+  seal,
   relay,
   players,
   raised = NOBODY,
@@ -41,17 +42,21 @@ export function RoomInvite({
   /** 學生加入頁的路徑 */
   path: string;
   code: string;
+  /** 只放進 QR 的驗證碼；下面給人打字的網址不帶，太長 */
+  seal?: string | null;
   relay: RelayStatus;
   players: Member[];
   /** 舉手的人（uid） */
   raised?: string[];
 }) {
   const [qr, setQr] = useState<string | null>(null);
+  const url = `${location.origin}${path}#${code}`;
+  const scanned = seal ? `${url}.${seal}` : url;
   useEffect(() => {
     let alive = true;
     // qrcode 只有開連線才用得到，動態載入不佔首屏
     import("qrcode").then(({ toDataURL }) =>
-      toDataURL(`${location.origin}${path}#${code}`, {
+      toDataURL(scanned, {
         margin: 1,
         width: 640,
         color: { dark: "#2b2622", light: "#ffffff" },
@@ -60,8 +65,7 @@ export function RoomInvite({
     return () => {
       alive = false;
     };
-  }, [path, code]);
-  const url = `${location.origin}${path}#${code}`;
+  }, [scanned]);
 
   return (
     <>
@@ -76,6 +80,7 @@ export function RoomInvite({
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
                 src={qr}
+                data-join-url={scanned}
                 alt={`加入${what}的 QR code，房號 ${code}`}
                 className="animate-in fade-in size-full duration-200 ease-out"
               />

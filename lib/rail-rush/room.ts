@@ -28,6 +28,8 @@ export type Note =
 
 interface RailRoom {
   code: string | null;
+  /** 老師端：放進 QR 的公鑰指紋 */
+  seal: string | null;
   relay: RelayStatus;
   /** 老師端：報到過的人，順序決定工具顏色；斷線還留著，回來認得 */
   players: Member[];
@@ -38,7 +40,7 @@ interface RailRoom {
   player: number;
   snapshot: Snapshot | null;
 }
-const EMPTY: RailRoom = { code: null, relay: "connecting", players: [], online: 0, connected: false, player: -1, snapshot: null };
+const EMPTY: RailRoom = { code: null, seal: null, relay: "connecting", players: [], online: 0, connected: false, player: -1, snapshot: null };
 export const useRailRoom = create<RailRoom>(() => EMPTY);
 const set = useRailRoom.setState, get = useRailRoom.getState;
 
@@ -107,7 +109,7 @@ export async function openRoom() {
   const mine = ++visit;
   const identity = await makeIdentity();
   if (mine !== visit) return;
-  const { code } = identity;
+  const { code, seal } = identity;
   const r = await enter(code, true);
   if (mine !== visit) return void r.leave();
   const act = actionsOf(r), self = r.getSelf();
@@ -143,7 +145,7 @@ export async function openRoom() {
     publish: () => latest && quiet(act.state.send(latest)),
     note: (uid, note) => { const p = get().players.find((one) => one.uid === uid); if (p && online().has(p.id)) quiet(act.note.send(note, { target: p.id })); },
   };
-  set({ code });
+  set({ code, seal });
 }
 
 /** 好幾個人同時動作時併成一次送 */
@@ -175,7 +177,7 @@ export function stayInRoom() {
 }
 
 // ---------- 學生 ----------
-export async function joinRoom(code: string, name: string) {
+export async function joinRoom(code: string, name: string, seal?: string) {
   myName = name;
   if (link) return link.join?.();
   const mine = ++visit;
@@ -197,8 +199,11 @@ export async function joinRoom(code: string, name: string) {
   });
   act.proof.onMessage(async (proof, { peerId }) => {
     const nonce = nonces.get(peerId);
-    if (!nonce || !(await isTeacher(code, proof, nonce, peerId, (await self).peerId))) return;
-    if (nonces.get(peerId) !== nonce) return; // 驗到一半斷線了
+    // 已經有老師、而且還連著，就不換人
+    if (teacher || !nonce) return;
+    nonces.set(peerId, ""); // 一題只驗一次
+    if (!(await isTeacher({ code, seal }, proof, nonce, peerId, (await self).peerId))) return;
+    if (teacher || nonces.get(peerId) !== "") return; // 驗到一半有老師了，或這台斷線了
     teacher = peerId;
     join();
   });
