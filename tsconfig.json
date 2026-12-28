@@ -51,7 +51,8 @@
     ".next-zhuyin/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    "types/**/*.d.ts"
+    "types/**/*.d.ts",
+    ".next-e2e-3177/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

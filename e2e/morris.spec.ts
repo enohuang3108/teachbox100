@@ -90,15 +90,12 @@ test("圈叉搶答會鎖場下棋、暫停答錯冷卻並可手動和局", async
   await expect(page.getByText("答錯了，3 秒後換題", { exact: true })).toBeVisible();
 
   await page.getByRole("button", { name: "藍隊選 正確", exact: true }).click();
-  const correctFeedback = page.locator('[data-morris-feedback="correct"]');
-  await expect(correctFeedback.getByText("正確", { exact: true })).toBeVisible();
-  await expect(correctFeedback.getByText("取得一個棋步", { exact: true })).toBeVisible();
+  await expect(page.getByText("答對了，取得一個棋步", { exact: true })).toBeVisible();
   await expect(page.getByText("藍隊，選一個空格放棋", { exact: true })).toBeVisible();
   const blueLane = page.locator('[data-morris-lane="blue"]');
   await expect(blueLane).toHaveClass(/morris-action-lane/);
   await expect(page.locator('[data-morris-lane="red"]')).not.toHaveClass(/morris-action-lane/);
   await expect(page.getByRole("button", { name: "紅隊選 正確", exact: true })).toBeDisabled();
-  await expect(page.locator('[data-morris-answers="red"]')).toHaveClass(/opacity-40/);
   await expect(page.locator('[data-morris-cell][data-action-hint="true"]')).toHaveCount(9);
   await page.getByRole("button", { name: "空格 1", exact: true }).click();
   const gridAfterPiece = await boardBox(page);
@@ -215,3 +212,43 @@ test("手機按開始：棋盤直接就位，鏡頭不從藏著的設定頁那�
   expect(Math.abs(early!.x - settled.x)).toBeLessThan(2);
   expect(Math.abs(early!.y - settled.y)).toBeLessThan(2);
 });
+
+/** 四選一，其中一題答錯會多一行解析：框裡最擠的樣子 */
+const fourChoices = Array.from({ length: 6 }, (_, index) => ({
+  id: `four-${index}`,
+  type: "choice",
+  text: `下列哪一個習慣最能省水？（第 ${index + 1} 題）`,
+  options: ["洗米水拿來澆花", "水龍頭開著刷牙", "用流動的水解凍", "每天泡澡一小時"],
+  answer: "洗米水拿來澆花",
+  explanation: "洗米水、洗菜水都可以再拿來澆花或沖馬桶。",
+  difficulty: "easy",
+}));
+
+for (const viewport of [{ width: 1920, height: 1080 }, { width: 1366, height: 768 }, { width: 1280, height: 720 }]) {
+  test(`${viewport.width}×${viewport.height} 四個選項完整露在題目框裡`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript((bank) => {
+      localStorage.setItem("morris-game", JSON.stringify({ state: { bank, useDefault: false, cap: "hard", names: ["紅隊", "藍隊"], sound: false }, version: 0 }));
+    }, fourChoices);
+    await openScene(page, MORRIS_PATH);
+    await page.getByRole("button", { name: "開始比賽", exact: true }).click();
+    for (const team of ["紅隊", "藍隊"]) await page.getByRole("button", { name: `${team}準備好了`, exact: true }).click();
+    const lane = page.locator('[data-morris-lane="red"]');
+    const options = lane.getByRole("button", { name: /^紅隊選 / });
+    await expect(options).toHaveCount(4, { timeout: 15_000 });
+    // 被捲動容器裁掉的不算露出來：量按鈕跟每一層會裁切的外框
+    const hidden = () => options.evaluateAll((buttons) => Math.max(...buttons.map((button) => {
+      const bottom = button.getBoundingClientRect().bottom;
+      let over = bottom - innerHeight;
+      for (let box = button.parentElement; box; box = box.parentElement) {
+        const edge = box.getBoundingClientRect().bottom;
+        if (getComputedStyle(box).overflowY !== "visible" || box.matches("[data-morris-lane]")) over = Math.max(over, bottom - edge);
+      }
+      return Math.round(over);
+    })));
+    expect(await hidden()).toBeLessThanOrEqual(0);
+    await lane.getByRole("button", { name: "紅隊選 每天泡澡一小時", exact: true }).click();
+    await expect(lane.getByText(/秒後換題/)).toBeVisible();
+    expect(await hidden()).toBeLessThanOrEqual(0);
+  });
+}

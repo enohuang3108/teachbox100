@@ -5,9 +5,9 @@ import { ReleaseButton } from "@/components/atoms/ReleaseButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import {
   SIDE_BG,
-  SIDE_BORDER,
   SIDE_COLOR,
   TeamMessage,
+  TeamQuestion,
   TeamQuestionCard,
   TeamReady,
 } from "@/components/organisms/TeamQuestionCard";
@@ -20,9 +20,9 @@ import {
   type Lane,
   type Side,
 } from "@/lib/morris/game";
-import { ANSWER_CONTENT, ANSWER_GRID, answerTextClass, REPLAY_BTN } from "@/lib/ui-classes";
+import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
-import { Check, Circle, X } from "lucide-react";
+import { Circle, X } from "lucide-react";
 import type { BoardView } from "./MorrisScene";
 import { MorrisVictory } from "./MorrisVictory";
 import type { MorrisGame } from "./useMorrisGame";
@@ -135,7 +135,7 @@ export function MorrisStage({
       <div
         ref={lanes}
         className={cn(
-          "relative grid gap-3 p-3 transition-[translate,opacity,visibility] delay-150 duration-(--duration-slow) ease-out md:absolute md:inset-x-0 md:bottom-0 md:h-[min(26cqw,37%)] md:grid-cols-2 md:gap-[1.4cqw] md:p-[1.4cqw]",
+          "relative grid gap-3 p-3 transition-[translate,opacity,visibility] delay-150 duration-(--duration-slow) ease-out md:absolute md:inset-x-0 md:bottom-0 md:h-[min(25cqw,44%)] md:grid-cols-2 md:gap-[1.4cqw] md:p-[1.4cqw]",
           !started && "invisible translate-y-1/3 opacity-0 motion-reduce:translate-y-0",
         )}
       >
@@ -307,11 +307,9 @@ function QuestionLane({
   const { state } = game;
   // 兩隊各看各的題目，不朗讀
   const question = lane.current;
-  const disabled = state.phase !== "quiz" || lane.cooldown > 0;
   const answered = lane.feedback;
   const acting = state.phase === "move" && state.movingSide === side;
   const lockedOut = state.phase === "move" && state.movingSide !== side;
-  const options = question ? optionsOf(question) : [];
 
   return (
     <TeamQuestionCard
@@ -328,105 +326,27 @@ function QuestionLane({
       ) : lane.waiting || !question ? (
         <TeamMessage title="等對方換題" body="下一題和對方相同，稍等一下。" />
       ) : (
-        <div className="flex min-h-0 flex-1 flex-col md:overflow-y-auto">
-          <div className="flex flex-1 items-center border-b-2 border-dashed border-border pb-2">
-            <p className="zhuyin-text text-[clamp(1.1rem,1.9cqw,2.2rem)] leading-[1.5] font-bold text-balance text-ink">
-              {question.text}
+        <div data-morris-answers={side} className={cn("relative flex min-h-0 flex-1 flex-col transition-opacity duration-hover", lockedOut && !answered && "[&_button]:opacity-40")}>
+          <TeamQuestion
+            side={side}
+            name={name}
+            question={question}
+            options={optionsOf(question)}
+            disabled={state.phase !== "quiz" || lane.cooldown > 0}
+            feedback={answered}
+            message={answered?.correct ? "答對了，取得一個棋步" : `答錯了，${lane.cooldown} 秒後換題`}
+            onAnswer={(option) => game.answer(side, option)}
+          />
+          {lockedOut && state.movingSide && !answered && (
+            <p className="text-caption pointer-events-none absolute inset-x-0 bottom-[1cqw] grid place-items-center">
+              <span className="rounded-full bg-card px-3 py-1 text-muted-foreground shadow-sm">
+                暫停，等{nameOf(state.movingSide)}下棋
+              </span>
             </p>
-          </div>
-          {/* 回饋夾在題目與選項之間、位置先留好：選項永遠貼在底部，學生站在電子白板前伸手就按得到 */}
-          <div className="min-h-12 md:min-h-[2cqw]">
-            {answered && (
-              <AnswerFeedback
-                correct={answered.correct}
-                cooldown={lane.cooldown}
-                explanation={question.explanation}
-              />
-            )}
-          </div>
-          <div className="relative">
-            <div
-              data-morris-answers={side}
-              className={cn(
-                ANSWER_GRID,
-                "grid-cols-2 gap-[0.8cqw] transition-opacity duration-hover",
-                lockedOut && "opacity-40",
-              )}
-            >
-              {options.map((option, index) => {
-                const isAnswer = option === question.answer;
-                const isPicked = option === answered?.choice;
-                return (
-                  <ReleaseButton
-                    key={`${question.id}-${index}`}
-                    disabled={disabled}
-                    aria-label={`${name}選 ${option}`}
-                    onRelease={() => game.answer(side, option)}
-                    className={cn(
-                      ANSWER_CONTENT,
-                      answerTextClass(option, "board"),
-                      "min-h-12 rounded-xl border-2 px-3 py-1.5 font-bold shadow-sm md:min-h-[3.6cqw]",
-                      "transition-[transform,background-color,border-color] duration-press ease-out",
-                      !answered && cn(SIDE_BORDER[side], "bg-paper text-ink"),
-                      // 答對、選錯用實心紅綠配白字，投影時後排也看得出來
-                      answered && isAnswer && "border-success bg-success text-paper",
-                      answered && isPicked && !isAnswer && "quiz-shake border-danger bg-danger text-paper",
-                      answered && !isAnswer && !isPicked && "border-border bg-muted text-muted-foreground",
-                      state.phase === "move" && !answered && "border-border bg-muted text-muted-foreground",
-                    )}
-                  >
-                    {option}
-                  </ReleaseButton>
-                );
-              })}
-            </div>
-            {lockedOut && state.movingSide && !answered && (
-              <p className="text-caption pointer-events-none absolute inset-0 grid place-items-center">
-                <span className="rounded-full bg-card px-3 py-1 text-muted-foreground shadow-sm">
-                  暫停，等{nameOf(state.movingSide)}下棋
-                </span>
-              </p>
-            )}
-          </div>
+          )}
         </div>
       )}
     </TeamQuestionCard>
-  );
-}
-
-/** 正解已經由轉綠的選項標出來，這裡只講接下來會怎樣，再補解析 */
-function AnswerFeedback({
-  correct,
-  cooldown,
-  explanation,
-}: {
-  correct: boolean;
-  cooldown: number;
-  explanation?: string;
-}) {
-  return (
-    <div
-      data-morris-feedback={correct ? "correct" : "incorrect"}
-      aria-live="assertive"
-      className="quiz-enter pb-[1cqw]"
-    >
-      <div className="flex items-center gap-2">
-        {correct ? (
-          <Check aria-hidden className="size-5 shrink-0 text-success md:size-[1.8cqw]" strokeWidth={3} />
-        ) : (
-          <X aria-hidden className="size-5 shrink-0 text-danger md:size-[1.8cqw]" strokeWidth={3} />
-        )}
-        <p className={cn("text-[clamp(1rem,1.5cqw,1.6rem)] font-bold", correct ? "text-success-ink" : "text-danger-ink")}>
-          {correct ? "正確" : `答錯了，${cooldown} 秒後換題`}
-        </p>
-        {correct && (
-          <p className="ml-auto text-[clamp(0.85rem,1.2cqw,1.3rem)] text-muted-foreground">取得一個棋步</p>
-        )}
-      </div>
-      {explanation && (
-        <p className="mt-2 text-[clamp(0.85rem,1.2cqw,1.3rem)] text-muted-foreground">{explanation}</p>
-      )}
-    </div>
   );
 }
 
