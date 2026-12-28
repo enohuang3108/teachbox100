@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Diamond, Flame, Heart, Hourglass, Snowflake, Sword, Zap } from "lucide-react";
 import { pages, type PageWithKey } from "@/app/pages.config";
 import { ReleaseButton } from "@/components/atoms/ReleaseButton";
@@ -52,6 +52,8 @@ const ATTACKS = {
   thunder: { name: "落雷擊", icon: Zap, color: "bg-brand-yellow text-primary-foreground" },
 };
 
+const ATTACK_SOUND = { light: "quest-slash", ice: "quest-smash", heavy: "quest-meteor", thunder: "quest-thunder" } as const satisfies Record<Weapon, string>;
+
 /** Scene 是畫 3D 的那一個（three.js 或自己的引擎）；canvas 是自己引擎的畫布，伺服器 HTML 就要有，放在最外層 */
 export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>; canvas?: (started: boolean) => ReactNode }) {
   // persist 要等 client 才有資料；SEO 區塊在 PageTemplate 裡照常 SSR，只擋遊戲本體
@@ -73,7 +75,7 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
 
   const { bankId, cap, monsters, hearts, sound, setSound } = useQuestStore();
   useEffect(() => {
-    if (sound && started) loadSounds("chop", "castle-hit");
+    if (sound && started) loadSounds(...Object.values(ATTACK_SOUND), "quest-hurt-quick", "quest-hurt");
   }, [sound, started]);
   useSharedSetup("quiz-quest", (setup, bankId) => {
     useQuestStore.setState({
@@ -158,21 +160,25 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
   };
 
   const pick = (weapon: Weapon) => run && setRun(chooseWeapon(run, weapon, pools));
+  const attack = useRef<(typeof ATTACK_SOUND)[Weapon] | "quest-hurt" | "quest-hurt-quick" | null>(null);
   const reply = (choice: string) => {
     if (!run || pending) return;
     const after = answer(run, choice);
     if (after === run) return;
     if (sound) (after.feedback?.correct ? sfx.playCorrectSound : sfx.playWrongSound)();
     logAnswer("quiz-quest", run.question!, { choice, correct: !!after.feedback?.correct });
+    // 一個檔就是整招：從出招響到打中，照 route.ts 的 contactTime 對好的
+    if (sound && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      attack.current = after.feedback?.correct ? ATTACK_SOUND[run.weapon!] : isBoss(run) ? "quest-hurt" : "quest-hurt-quick";
+      sfx.playFile(attack.current);
+    }
     setPending(run);
     setRun(after);
   };
   const contact = (animated: boolean) => {
     if (!pending) return;
-    if (animated && sound) {
-      if (saved?.feedback?.correct && pending.weapon === "light") sfx.playChopSound();
-      else sfx.playCastleHit();
-    }
+    // 3D 畫不出來、沒有演出招時不響
+    if (!animated && attack.current) sfx.stopFile(attack.current);
     setPending(null);
   };
 

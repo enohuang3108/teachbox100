@@ -19,7 +19,7 @@ export function useGacha(entries: string[], putBack: boolean, sound: boolean) {
   const [phase, setPhase] = useState<GachaPhase>("ready");
   const [current, setCurrent] = useState<number | null>(null);
   const [picked, setPicked] = useState<number[]>([]);
-  const { playDiceSound, playFile, stopFile } = useSound();
+  const { playFile, stopFile } = useSound();
   const remaining = useMemo(
     () => remainingIds(entries.length, picked, current, putBack),
     [entries.length, picked, current, putBack],
@@ -68,7 +68,7 @@ export function useGacha(entries: string[], putBack: boolean, sound: boolean) {
     if (phase === "ready" && remaining.length) {
       setCurrent(remaining[pickIndex(remaining.length, defaultRng)]);
       setPhase("rolling");
-      if (sound) playDiceSound();
+      if (sound) playFile("gacha-turn");
     } else if (phase === "waiting") setPhase("opening");
     else if (phase === "revealed") {
       setCurrent(null);

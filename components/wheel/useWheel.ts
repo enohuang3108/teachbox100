@@ -27,7 +27,7 @@ export function useWheel(
   const pendingLabel = useRef<string | null>(null);
   /** 這一輪抽過的名字，照順序 */
   const [history, setHistory] = useState<string[]>([]);
-  const { playFile, stopFile, playBonusSound } = useSound();
+  const { playFile, stopFile } = useSound();
 
   const active = entries
     .map((label, index) => ({ label, index }))
@@ -72,11 +72,11 @@ export function useWheel(
       // 抽中當下就記名字，不在 effect deps 放 entries（每次 render 都是新陣列，計時會一直重來）
       const label = pendingLabel.current;
       if (label !== null) setHistory((h) => [...h, label]);
-      if (soundOn) playBonusSound();
+      if (soundOn) playFile("wheel-win");
       realisticEffect();
     }, spinMs + 60);
     return () => window.clearTimeout(t);
-  }, [spinning, spinMs, soundOn, playBonusSound]);
+  }, [spinning, spinMs, soundOn, playFile]);
 
   const restoreAll = () => {
     setRemoved(new Set());

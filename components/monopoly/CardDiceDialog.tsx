@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import type { PendingAction, Player } from "@/lib/monopoly/types";
 import { motion } from "motion/react";
 import { Die, type DiceView } from "./Dice";
@@ -82,7 +82,7 @@ export function CardDiceDialog({
           transition={{ delay: 0.3 }}
           onClick={() => {
             setSettled(false);
-            playDiceSound();
+            loadSounds("dice-land");
             onRoll();
           }}
         >
@@ -90,7 +90,7 @@ export function CardDiceDialog({
         </motion.button>
       ) : (
         <div className="flex flex-col items-center gap-4">
-          <Die DiceScene={DiceScene} value={rolled} onComplete={() => setSettled(true)} />
+          <Die DiceScene={DiceScene} value={rolled} onLand={playDiceSound} onComplete={() => setSettled(true)} />
           {settled && <>
           <motion.div
             key={rolled}
