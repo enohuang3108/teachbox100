@@ -63,8 +63,8 @@ export interface FollowResponse {
   next: number;
 }
 
-/** 沒有共享的原因：自己選的、還沒問過、有學生姓名、別人的內容沒改過、題目太少、內容被管理者下架 */
-export type HoldReason = "private" | "unasked" | "names" | "copied" | "small" | "removed";
+/** 沒有共享的原因：自己選的、還沒問過、有學生姓名、別人的內容沒改過、題目太少；這份或同樣的內容被檢舉在等管理者看、被下架 */
+export type HoldReason = "private" | "unasked" | "names" | "copied" | "small" | "hidden" | "removed";
 
 /** 作者自己的題庫各自的代碼與共享狀態 */
 export interface Sharing {
@@ -82,7 +82,7 @@ export interface Sharing {
       /** 共享中：共享題庫找得到，代碼也能用 */
       open: boolean;
       reason: HoldReason | null;
-      /** hidden：被檢舉，先停用等管理者看；removed：這一份被管理者下架 */
+      /** 這一份自己有沒有被擋下。hidden：被檢舉，先停用等管理者看；removed：被管理者下架 */
       state: "ok" | "hidden" | "removed";
       /** 大家玩過幾局 */
       plays: number;

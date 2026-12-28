@@ -21,7 +21,7 @@ export async function reset() {
   resetCache();
   plays.claimed = false;
   plays.buckets.clear();
-  await pg.exec(`delete from "user"; delete from removed_banks; delete from play_batches;
+  await pg.exec(`delete from "user"; delete from blocked_banks; delete from approved_banks; delete from play_batches;
     insert into "user" (id, name, email, "emailVerified") select 'u' || n, '王大明', n || '@x', true from generate_series(1, 6) n;
     insert into authors (user_id, by_default) select id, true from "user"`);
 }
@@ -46,12 +46,19 @@ export async function sync(user: string, changes: Change[] = [], { cursor = 0, s
   await forgetShared(settled.codes);
   return { ...synced, takenDown: settled.dropped, sharing: await readSharing(user) };
 }
-/** scripts/public-banks.mjs remove 對資料庫做的事 */
-export async function takeDownByAdmin(code: string) {
-  const { rows } = await pg.query<{ joined_id: string; content: Uint8Array }>("select joined_id, content from bank_shares where code = $1", [code]);
-  const both = [rows[0].joined_id, rows[0].content];
-  await pg.query("insert into removed_banks (joined_id, content) values ($1, $2)", both);
-  await pg.query("delete from public_banks p using bank_shares s where p.user_id = s.user_id and p.bank_id = s.bank_id and (s.joined_id = $1 or s.content = $2)", both);
-  await pg.query("update bank_shares set open = false, reason = 'removed' where joined_id = $1 or content = $2", both);
+/** scripts/public-banks.mjs 對資料庫做的事 */
+export async function admin(action: "remove" | "restore", code: string) {
+  const { rows } = await pg.query<{ user_id: string; bank_id: string; joined_id: string; content: Uint8Array; seen: Uint8Array }>("select * from bank_shares where code = $1", [code]);
+  const { user_id, bank_id, joined_id, content, seen } = rows[0];
+  await pg.query("update bank_reports set handled = true where user_id = $1 and bank_id = $2", [user_id, bank_id]);
+  if (action === "remove") {
+    await pg.query("insert into blocked_banks (joined_id, content, state) values ($1, $2, 'removed') on conflict (joined_id, content) do update set state = 'removed'", [joined_id, content]);
+    await pg.query("delete from public_banks p using bank_shares s where p.user_id = s.user_id and p.bank_id = s.bank_id and (s.joined_id = $1 or s.content = $2)", [joined_id, content]);
+    await pg.query("update bank_shares set open = false, reason = 'removed' where joined_id = $1 or content = $2", [joined_id, content]);
+  } else {
+    await pg.query("insert into approved_banks (seen) values ($1) on conflict do nothing", [seen]);
+    await pg.query("delete from blocked_banks where joined_id = $1 or (state = 'hidden' and content = $2)", [joined_id, content]);
+    await pg.query("update bank_shares s set open = true, reason = null from public_banks p where p.user_id = s.user_id and p.bank_id = s.bank_id and s.reason = 'hidden' and not exists (select 1 from blocked_banks b where b.joined_id = s.joined_id or b.content = s.content)");
+  }
   resetCache();
 }

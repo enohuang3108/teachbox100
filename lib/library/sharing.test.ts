@@ -6,7 +6,7 @@ import { NotCached } from "./cached";
 import { isSyncRequest, type Change } from "./items";
 import { joinedId } from "./joined-id";
 import { deleteUser, followBanks, readBank, readSharing, setAuthor, setDefault, setOpen } from "./sharing";
-import { bank, gone, migrate, pg, q, query, reset, roster, sync, T, takeDownByAdmin } from "./test-db";
+import { admin, bank, gone, migrate, pg, q, query, reset, roster, sync, T } from "./test-db";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db", () => import("./test-db"));
@@ -147,6 +147,18 @@ describe("要不要自動共享", () => {
     expect(await state()).toEqual({ 自然: "names" });
   });
 
+  it("全部停用時給別人的是全部題目，姓名也照全部檢查", async () => {
+    const questions = [...[1, 2, 3, 4, 5].map((n) => q(String(n))), { ...q("6"), text: "王小明有幾顆蘋果" }];
+    await sync("u1", [roster(["王小明"]), bank("全停", T, { questions, off: questions.map((x) => x.id) }), bank("停一題", T, { questions, off: ["6"] })]);
+    expect(await state()).toEqual({ 全停: "names", 停一題: true });
+    expect((await read((await readSharing("u1")).banks["停一題"].code)).questions).toHaveLength(5);
+  });
+
+  it.each(["王\u200b小明", "王・小明", "王-小-明", "王\u2060小\ufe0f明", "王\u3000小明", "王★小⭐明"])("姓名中間塞東西（%j）也認得", async (title) => {
+    await sync("u1", [roster(["王小明"]), bank("自然", T, { title })]);
+    expect(await state()).toEqual({ 自然: "names" });
+  });
+
   it("座號、單字、別的英文字裡的一段不算姓名", async () => {
     await sync("u1", [roster(["12", "3號", "明", "Al"]), bank("自然", T, { title: "12 個 3號 明天 also" })]);
     expect(await state()).toEqual({ 自然: true });
@@ -181,7 +193,7 @@ describe("管理者下架", () => {
   it("代碼說得出是下架；別的老師加入的那份從帳號拿掉，另一台裝置也帶不回來", async () => {
     const got = await read(await share());
     const { cursor } = await sync("u2", [joined(got)]);
-    await takeDownByAdmin(got.code);
+    await admin("remove", got.code);
     expect(await readBank(got.code)).toBe("removed");
     expect(await follow(got)).toEqual({ id: got.id, state: "removed" });
     // 第一台同步：就算剛好帶著同一份，也會收到刪除
@@ -196,7 +208,7 @@ describe("管理者下架", () => {
 
   it("作者的原稿還在但不能再共享，改了內容也一樣；刪掉帳號之後別人那份照樣算下架", async () => {
     const code = await share();
-    await takeDownByAdmin(code);
+    await admin("remove", code);
     const { sharing, items } = await sync("u1", [bank("自然", T + 1, { title: "改名" })]);
     expect(sharing.banks["自然"]).toMatchObject({ open: false, reason: "removed", state: "removed" });
     expect(items).toEqual([]);
@@ -209,7 +221,7 @@ describe("管理者下架", () => {
 
   it("另存的副本留著，但同樣的內容不能共享：換順序、加空白標點、改名也認得", async () => {
     const got = await read(await share());
-    await takeDownByAdmin(got.code);
+    await admin("remove", got.code);
     const same = got.questions.toReversed().map((x, i) => ({ ...x, id: `new${i}`, text: `${x.text} ？` }));
     await sync("u2", [bank("副本", T, { questions: same }), bank("別的")]);
     expect(await state("u2")).toEqual({ 副本: "removed", 別的: true });
@@ -220,9 +232,9 @@ describe("管理者下架", () => {
   it("恢復之後，作者下次同步就能再共享；被移除的不會自己回來", async () => {
     const got = await read(await share());
     await sync("u2", [joined(got)]);
-    await takeDownByAdmin(got.code);
+    await admin("remove", got.code);
     await sync("u2");
-    await pg.exec("delete from removed_banks");
+    await admin("restore", got.code);
     expect((await sync("u1")).sharing.banks["自然"]).toMatchObject({ open: true, state: "ok" });
     expect(await read(got.code)).toBeTruthy();
     expect((await sync("u2")).items.filter((i) => i.data)).toEqual([]);

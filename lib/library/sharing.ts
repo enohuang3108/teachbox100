@@ -1,7 +1,7 @@
 import "server-only";
 import { unseal } from "@/lib/crypt";
 import { db, transaction, type Query } from "@/lib/db";
-import { activeQuestions, type SavedBank } from "@/lib/questions/library";
+import { sharedQuestions, type SavedBank } from "@/lib/questions/library";
 import { changedAt } from "@/lib/short-link";
 import { JOINED, NO_NAME, type FollowRequest, type FollowResponse, type SharedBank, type Sharing } from "./bank-code";
 import { cached, changed } from "./cached";
@@ -9,7 +9,7 @@ import type { Change } from "./items";
 import { joinedId } from "./joined-id";
 import { flushPlays, forgetMine, myPlays, playerPass } from "./plays";
 import { forgetPublic } from "./public-server";
-import { dropRemoved, lockUser, nameMark, settle } from "./settle";
+import { dropRemoved, lockUser, nameMark, NOT_BLOCKED, settle } from "./settle";
 
 /** 一次回應最多放多少：平台的回應上限是 4.5 MB */
 const PAGE_BYTES = 2_000_000;
@@ -23,7 +23,7 @@ const forget = (codes: string[]) => changed(codes.map(joinedId));
 export async function readSharing(userId: string): Promise<Sharing> {
   await flushPlays().catch((error) => console.error("[plays] flush failed", error));
   const { rows } = await db().query<{ id: string } & Sharing["banks"][string]>(
-    `select s.bank_id as id, s.code, s.open, s.reason, case when exists (select 1 from removed_banks r where r.joined_id = s.joined_id) then 'removed' else s.public_state end as state, s.plays from bank_shares s
+    `select s.bank_id as id, s.code, s.open, s.reason, coalesce((select max(b.state) from blocked_banks b where b.joined_id = s.joined_id), 'ok') as state, s.plays from bank_shares s
      join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id and l.payload is not null
      where s.user_id = $1`,
     [userId],
@@ -97,13 +97,13 @@ export async function deleteUser(userId: string) {
 /** 快取裡放的是密文。沒有這個代碼、作者收回或刪掉、被檢舉隱藏都是 closed；removed 是管理者下架 */
 const load = (code: string, options: { changed?: number; cachedOnly?: boolean } = {}) =>
   cached({ key: ["bank-code", joinedId(code)], mark: joinedId(code), maxAge: HOUR, ...options }, async () => {
-    const removed = await db().query("select 1 from removed_banks where joined_id = $1", [joinedId(code)]);
+    const removed = await db().query("select 1 from blocked_banks where joined_id = $1 and state = 'removed' limit 1", [joinedId(code)]);
     if (removed.rows.length) return { state: "removed" as const };
     const { rows } = await db().query<{ user_id: string; bank_id: string; payload: Uint8Array; rev: string | number; name: string | null }>(
       `select s.user_id, s.bank_id, l.payload, l.rev, a.name from bank_shares s
        join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id
        left join authors a on a.user_id = s.user_id
-       where s.code = $1 and s.open and s.public_state = 'ok' and l.payload is not null`,
+       where s.code = $1 and s.open and ${NOT_BLOCKED} and l.payload is not null`,
       [code],
     );
     const row = rows[0];
@@ -114,9 +114,7 @@ const load = (code: string, options: { changed?: number; cachedOnly?: boolean } 
 type Loaded = Extract<Awaited<ReturnType<typeof load>>, { state: "ok" }>;
 function open(code: string, { box, payload, version, author }: Loaded): SharedBank {
   const bank = JSON.parse(unseal(Buffer.from(payload, "base64"), box)) as SavedBank;
-  // 作者停用的題目不給，跟分享連結一樣；全部停用就當成沒停用
-  const active = activeQuestions(bank);
-  return { id: joinedId(code), code, version, author, title: bank.title, grade: bank.grade, subject: bank.subject, questions: active.length ? active : bank.questions };
+  return { id: joinedId(code), code, version, author, title: bank.title, grade: bank.grade, subject: bank.subject, questions: sharedQuestions(bank) };
 }
 
 /** 這個代碼現在能不能用 */

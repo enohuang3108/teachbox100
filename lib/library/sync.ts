@@ -18,9 +18,10 @@ const GUEST = "library-guest";
  */
 const KEEP = new Set([GUEST, "library-sync", "question-banks", "class-rosters", "question-speech", "noise-meter", "practiceSound", "home-theme", "offline-assets-version", "buzz-uid"]);
 
-const local = (): Change[] => [
-  ...useQuestionLibrary.getState().banks.map((data) => ({ kind: "bank" as const, id: data.id, updatedAt: data.updatedAt, data })),
+/** 名單排前面：分好幾包送時，伺服器要先有名單，才認得出題庫裡的學生姓名、不會先共享出去 */
+export const local = (): Change[] => [
   ...useRosterLibrary.getState().rosters.map((data) => ({ kind: "roster" as const, id: data.id, updatedAt: data.updatedAt, data })),
+  ...useQuestionLibrary.getState().banks.map((data) => ({ kind: "bank" as const, id: data.id, updatedAt: data.updatedAt, data })),
 ];
 
 /** 還沒告訴雲端的改動 */

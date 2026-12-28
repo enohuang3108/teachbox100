@@ -1,11 +1,11 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { plays } from "./cache-mock";
+import { plays, resetCache } from "./cache-mock";
 import { joinedId } from "./joined-id";
 import { flushPlays, playerFrom, playerPass } from "./plays";
 import { isPublicSearch, NO_GRADE, placeLabel, queryTerms, titleTerms, UNSORTED, type Cursor, type PublicSearch } from "./public";
 import { report, searchPublic } from "./public-server";
 import { deleteUser, readBank, readSharing, setAuthor, setOpen } from "./sharing";
-import { bank, gone, migrate, pg, q, reset, sync, T } from "./test-db";
+import { admin, bank, gone, migrate, pg, q, reset, roster, sync, T } from "./test-db";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db", () => import("./test-db"));
@@ -102,7 +102,7 @@ describe("檢舉", () => {
     expect(await report("u4", code, "privacy")).toBe("ok");
     expect(await titles()).toEqual([]);
     expect(await readBank(code)).toBe("closed");
-    expect((await readSharing("u1")).banks.a).toMatchObject({ open: true, state: "hidden" });
+    expect((await readSharing("u1")).banks.a).toMatchObject({ open: false, reason: "hidden", state: "hidden" });
     expect(await report("u5", code, "privacy")).toBe("missing");
   });
 
@@ -119,6 +119,103 @@ describe("檢舉", () => {
     await flip();
     expect(await titles()).toEqual([]);
     expect(await readBank(code)).toBe("closed");
+  });
+
+  const hide = async (code: string) => {
+    for (const who of ["u2", "u3", "u4"]) await report(who, code, "copyright");
+  };
+  const reasonOf = async (id: string, user: string) => (await readSharing(user)).banks[id]?.reason;
+  const copy = (id: string, from = "a") => bank(id, T, { title: `${id}的名稱`, questions: [5, 3, 1, 2, 4].map((n) => ({ ...q(`${from}${n}`), id: `new${n}`, text: `題 目${from}${n}？\u200b` })) });
+
+  it("同內容的別份一起隱藏；另存、刪掉重建、換帳號都不能再放出來", async () => {
+    await sync("u1", [bank("a")]);
+    await sync("u5", [copy("早就共享的")]);
+    expect(await titles()).toHaveLength(2);
+    const [code, other] = [await codeOf("a"), await codeOf("早就共享的", "u5")];
+    await hide(code);
+    expect(await titles()).toEqual([]);
+    expect(await readBank(other)).toBe("closed");
+    // 同帳號另存
+    await sync("u1", [copy("另存")]);
+    expect(await reasonOf("另存", "u1")).toBe("hidden");
+    // 作者刪掉帳號，待處理的雜湊還在；裡面沒有內容與作者
+    await deleteUser("u1");
+    expect((await pg.query("select joined_id, state from blocked_banks")).rows).toEqual([{ joined_id: joinedId(code), state: "hidden" }]);
+    await sync("u6", [copy("換帳號重建")]);
+    await setOpen("u6", "換帳號重建", true);
+    expect(await reasonOf("換帳號重建", "u6")).toBe("hidden");
+    expect(await titles()).toEqual([]);
+  });
+
+  it("open 還沒更新到的那一瞬間，擋下的也讀不到", async () => {
+    await sync("u1", [bank("a")]);
+    const code = await codeOf("a");
+    await hide(code);
+    await pg.exec("update bank_shares set open = true, reason = null");
+    resetCache();
+    expect(await titles()).toEqual([]);
+    expect(await readBank(code)).toBe("closed");
+  });
+
+  it("檢舉到一半作者改內容：檢舉過的每一版都擋", async () => {
+    await sync("u1", [bank("a")]);
+    const code = await codeOf("a");
+    await report("u2", code, "copyright");
+    await report("u3", code, "copyright");
+    await sync("u1", [bank("a", T + 1, { questions: [1, 2, 3, 4, 5].map((n) => q(`改${n}`)) })]);
+    await report("u4", code, "copyright");
+    await sync("u5", [copy("舊版"), copy("新版", "改")]);
+    expect([await reasonOf("舊版", "u5"), await reasonOf("新版", "u5")]).toEqual(["hidden", "hidden"]);
+  });
+
+  it("管理者放行：馬上恢復；沒改過的再檢舉不算，改了名稱或解析，以前檢舉的人可以再檢舉", async () => {
+    await sync("u1", [bank("a")]);
+    const code = await codeOf("a");
+    await hide(code);
+    await admin("restore", code);
+    expect(await titles()).toEqual(["a"]);
+    await hide(code);
+    await report("u5", code, "privacy");
+    expect(await titles()).toEqual(["a"]);
+    // 拿同樣內容的副本去檢舉，也不能連帶把放行的那份弄下來
+    await sync("u6", [copy("副本")]);
+    for (const who of ["u2", "u3", "u4"]) await report(who, await codeOf("副本", "u6"), "copyright");
+    expect(await titles()).toEqual(["a"]);
+    await sync("u1", [bank("a", T + 1)]);
+    expect(await titles()).toEqual(["a"]);
+    await sync("u1", [bank("a", T + 2, { title: "改成難聽的名稱" })]);
+    expect(await reasonOf("a", "u1")).toBe("hidden"); // 改過就不是放行的那一版，內容又跟被擋的副本一樣
+  });
+
+  it("放行之後改了內容，同樣三個人再檢舉就重新隱藏", async () => {
+    await sync("u1", [bank("a")]);
+    const code = await codeOf("a");
+    await hide(code);
+    await admin("restore", code);
+    await sync("u1", [bank("a", T + 1, { title: "改名" })]);
+    await report("u2", code, "unfit");
+    await report("u3", code, "unfit");
+    expect(await titles()).toEqual(["改名"]);
+    await report("u4", code, "unfit");
+    expect(await titles()).toEqual([]);
+  });
+
+  it("隱藏時出現學生姓名，放行也不會放出去", async () => {
+    await sync("u1", [bank("a", T, { title: "陳小華的題庫" })]);
+    const code = await codeOf("a");
+    await hide(code);
+    await sync("u1", [roster(["陳小華"])]);
+    await admin("restore", code);
+    expect(await titles()).toEqual([]);
+    await sync("u1");
+    expect(await reasonOf("a", "u1")).toBe("names");
+  });
+
+  it("控制字元與左右翻轉的字不會進共享題庫", async () => {
+    await sync("u1", [bank("a", T, { title: "正常\u001b[2J\u202e題庫\n假的一行", questions: [1, 2, 3, 4, 5].map((n) => ({ ...q(String(n)), text: `\u0007題目\u2066${n}` })) })]);
+    const { rows } = await pg.query<{ all: string }>("select title || sample::text as all from public_banks");
+    expect(rows[0].all).not.toMatch(/[\p{C}]|\\u00|\\u20/u);
+    expect(await titles()).toEqual(["正常 [2J題庫 假的一行"]);
   });
 
   it("只有自己的不能檢舉；檢舉的人刪帳號，紀錄一起刪掉", async () => {

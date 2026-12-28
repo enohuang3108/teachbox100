@@ -2,16 +2,17 @@
 alter table bank_shares
   -- open 是現在有沒有共享，由伺服器算；choice 是老師自己按的，沒按過是 null
   add column choice text check (choice in ('share', 'private')),
-  -- 沒有共享的原因：自己選的、還沒問過、有學生姓名、別人的內容、題目太少、內容被下架
-  add column reason text check (reason in ('private', 'unasked', 'names', 'copied', 'small', 'removed')),
-  -- 給別人的那些題目的雜湊（帶金鑰），用來認出跟下架的一樣
+  -- 沒有共享的原因：自己選的、還沒問過、有學生姓名、別人的內容、題目太少、被檢舉在等管理者看、被下架
+  add column reason text check (reason in ('private', 'unasked', 'names', 'copied', 'small', 'hidden', 'removed')),
+  -- 給別人的那些題目的雜湊（帶金鑰），用來認出跟擋下的一樣
   add column content bytea,
+  -- 別人看得到的全部（連名稱、解析）的雜湊：管理者放行的是哪一版
+  add column seen bytea,
   -- 老師看過、確定不是學生的名字（帶金鑰的雜湊）。之後出現別的名字才再收回
   add column allowed text[] not null default '{}',
-  -- 被檢舉先隱藏，等管理者看。自己關掉再打開洗不掉
-  add column public_state text not null default 'ok' check (public_state in ('ok', 'hidden')),
   -- 大家玩過幾局，不記是誰。收回再共享還在
   add column plays int not null default 0;
+create index bank_shares_content on bank_shares (content);
 alter table bank_shares alter column open set default false;
 update bank_shares set open = false, reason = 'unasked';
 
@@ -19,7 +20,8 @@ update bank_shares set open = false, reason = 'unasked';
 alter table authors add column by_default boolean;
 alter table authors alter column name set default '';
 
--- 為了搜尋不加密，所以只放清單與預覽要的；完整題目還是用代碼去讀 library。只有自己的題庫不會有這一列
+-- 為了搜尋不加密，所以只放清單與預覽要的；完整題目還是用代碼去讀 library。只有自己的題庫不會有這一列；
+-- 被檢舉隱藏的還留著給管理者看，搜尋時用 bank_shares.open 擋掉
 create table public_banks (
   user_id text not null,
   bank_id text not null,
@@ -53,6 +55,8 @@ create table bank_reports (
   bank_id text not null,
   reporter_id text not null references "user" (id) on delete cascade,
   reason text not null,
+  -- 檢舉的是哪一版：作者之後改掉，原本那一版也要擋
+  content bytea not null,
   created_at timestamptz not null default now(),
   -- 管理者看過了，不再算進隱藏的門檻
   handled boolean not null default false,
@@ -78,10 +82,19 @@ create table my_plays (
   foreign key (user_id, kind, bank_id) references library (user_id, kind, id) on delete cascade
 );
 
--- 管理者下架的。不跟著題庫或帳號刪除：作者刪掉帳號，別人手上那份照樣要移除，同樣的內容也不能再共享
-create table removed_banks (
-  joined_id text primary key,
+-- 擋下來的：hidden 是檢舉滿了在等管理者看，removed 是管理者下架。只留雜湊，不留內容與作者，
+-- 也不跟著題庫或帳號刪除：刪掉重建、另存、換帳號，同樣的內容還是擋得住
+create table blocked_banks (
+  joined_id text not null,
   content bytea not null,
-  removed_at timestamptz not null default now()
+  state text not null check (state in ('hidden', 'removed')),
+  created_at timestamptz not null default now(),
+  primary key (joined_id, content)
 );
-create index removed_banks_content on removed_banks (content);
+create index blocked_banks_content on blocked_banks (content);
+
+-- 管理者看過放行的那一版：沒改就不再因為檢舉隱藏，改了就重新算
+create table approved_banks (
+  seen bytea primary key,
+  created_at timestamptz not null default now()
+);

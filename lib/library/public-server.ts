@@ -5,6 +5,7 @@ import { NO_NAME } from "./bank-code";
 import { cached, changed } from "./cached";
 import { joinedId } from "./joined-id";
 import { flushPlays } from "./plays";
+import { NOT_BLOCKED } from "./settle";
 import { queryTerms, type PublicPage, type PublicSearch, type Reason } from "./public";
 
 const PAGE = 20;
@@ -28,7 +29,7 @@ export async function searchPublic({ query, grade, subject, after, sort }: Publi
     const byPlays = sort === "plays";
     const { rows } = await db().query<Row>(
       `select s.code, p.title, p.grade, p.subject, p.easy, p.normal, p.hard, p.plays, p.sample, p.seq, a.name from public_banks p
-       join bank_shares s on s.user_id = p.user_id and s.bank_id = p.bank_id and s.public_state = 'ok' and s.open
+       join bank_shares s on s.user_id = p.user_id and s.bank_id = p.bank_id and s.open and ${NOT_BLOCKED}
        left join authors a on a.user_id = p.user_id
        where ($1::text[] = '{}' or p.terms @> $1) and ($2::int is null or p.grade = $2) and ($3::text is null or p.subject = $3) and ($4::bigint is null or ${byPlays ? "(p.plays, p.seq) < ($5::int, $4)" : "p.seq < $4 and $5::int is not null"})
        order by ${byPlays ? "p.plays desc, " : ""}p.seq desc limit $6`,
@@ -42,25 +43,42 @@ export async function searchPublic({ query, grade, subject, after, sort }: Publi
   });
 }
 
-/** 檢舉共享題庫裡的一份。同一人再檢舉一次不多算；滿 3 個不同的人就先隱藏 */
+/**
+ * 檢舉共享題庫裡的一份。同一人再檢舉一次不多算；滿 3 個不同的人就先隱藏，同樣內容的別份一起。
+ * 管理者放行過的那一版不再計算；改過之後，以前檢舉過的人可以再檢舉。
+ */
 export async function report(reporterId: string, code: string, reason: Reason): Promise<"ok" | "missing" | "own"> {
-  let hidden = false; // 等管理者看過之前，代碼也先停
-  const result = await transaction<"ok" | "missing" | "own">(async (query) => {
-    const { rows } = await query<{ user_id: string; bank_id: string }>(
-      "select user_id, bank_id from bank_shares where code = $1 and open and public_state = 'ok' for update",
+  const { result, hidden } = await transaction<{ result: "ok" | "missing" | "own"; hidden: string[] }>(async (query) => {
+    const { rows } = await query<{ user_id: string; bank_id: string; joined_id: string; content: Uint8Array; approved: boolean }>(
+      `select s.user_id, s.bank_id, s.joined_id, s.content, exists (select 1 from approved_banks a where a.seen = s.seen) as approved
+       from bank_shares s where s.code = $1 and s.open for update of s`,
       [code],
     );
-    if (!rows[0]) return "missing";
-    const { user_id, bank_id } = rows[0];
-    if (user_id === reporterId) return "own";
-    await query("insert into bank_reports (user_id, bank_id, reporter_id, reason) values ($1, $2, $3, $4) on conflict do nothing", [user_id, bank_id, reporterId, reason]);
+    if (!rows[0]) return { result: "missing", hidden: [] };
+    const { user_id, bank_id, joined_id, content, approved } = rows[0];
+    if (user_id === reporterId) return { result: "own", hidden: [] };
+    if (approved) return { result: "ok", hidden: [] };
+    await query(
+      `insert into bank_reports (user_id, bank_id, reporter_id, reason, content) values ($1, $2, $3, $4, $5)
+       on conflict (user_id, bank_id, reporter_id) do update set reason = excluded.reason, content = excluded.content, created_at = now(), handled = false where bank_reports.handled`,
+      [user_id, bank_id, reporterId, reason, content],
+    );
     const open = await query<{ n: number }>("select count(*)::int as n from bank_reports where user_id = $1 and bank_id = $2 and not handled", [user_id, bank_id]);
-    if (open.rows[0].n >= HIDE_AT) {
-      await query("update bank_shares set public_state = 'hidden' where user_id = $1 and bank_id = $2", [user_id, bank_id]);
-      hidden = true;
-    }
-    return "ok";
+    if (open.rows[0].n < HIDE_AT) return { result: "ok", hidden: [] };
+    // 作者中途改過的話，被檢舉的每一版都擋
+    await query(
+      `insert into blocked_banks (joined_id, content, state)
+       select $3, content, 'hidden' from (select content from bank_reports where user_id = $1 and bank_id = $2 and not handled union select $4::bytea) as versions (content) on conflict do nothing`,
+      [user_id, bank_id, joined_id, content],
+    );
+    const held = await query<{ joined_id: string }>(
+      `update bank_shares s set open = false, reason = 'hidden'
+       where s.open and (s.joined_id = $1 or (s.content in (select content from blocked_banks where joined_id = $1) and not exists (select 1 from approved_banks a where a.seen = s.seen))) returning s.joined_id`,
+      [joined_id],
+    );
+    return { result: "ok", hidden: held.rows.map((row) => row.joined_id) };
   });
-  if (hidden) await Promise.all([changed([joinedId(code)]), forgetPublic()]);
+  // 等管理者看過之前，代碼也先停
+  if (hidden.length) await changed([...hidden, TAG]);
   return result;
 }

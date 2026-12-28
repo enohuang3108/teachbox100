@@ -1,13 +1,14 @@
 import "server-only";
 import { digest, unseal } from "@/lib/crypt";
 import type { Query } from "@/lib/db";
-import { activeQuestions, fingerprint, type SavedBank } from "@/lib/questions/library";
+import { fingerprint, sharedQuestions, type SavedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, difficultyOf, type Question } from "@/lib/questions/types";
 import type { Roster } from "@/lib/rosters/library";
 import { randomInt } from "node:crypto";
 import { CODE_CHARS, JOINED, type HoldReason } from "./bank-code";
 import { joinedId } from "./joined-id";
 import { namesIn } from "./names";
+import { printable, squeeze } from "./text";
 import { NO_GRADE, titleTerms, UNSORTED } from "./public";
 
 /** 少於這個題數不自動共享：多半是試做，或只有範本那兩題 */
@@ -19,7 +20,10 @@ const newCode = () => Array.from({ length: 6 }, () => CODE_CHARS[randomInt(CODE_
 export const lockUser = (query: Query, userId: string) => query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [userId]);
 export const nameMark = (userId: string, name: string) => digest(`name:${userId}:${name}`).toString("base64").slice(0, 16);
 
-const cut = (text: string, max: number) => (text.length > max ? `${text.slice(0, max)}…` : text);
+const cut = (raw: string, max: number) => {
+  const text = Array.from(printable(raw));
+  return text.length > max ? `${text.slice(0, max).join("")}…` : text.join("");
+};
 /** 預覽的題目：太長的截掉，不讓一份塞滿整頁 */
 const brief = (q: Question, i: number): Question => ({
   id: String(i),
@@ -30,31 +34,34 @@ const brief = (q: Question, i: number): Question => ({
   difficulty: difficultyOf(q),
 });
 
-/** 這一份現在要不要共享；不要的話是為什麼 */
-function holdReason(bank: SavedBank, removed: boolean, unknownNames: string[], choice: string | null, byDefault: boolean | null): HoldReason | null {
-  if (removed) return "removed"; // 只有管理者能恢復
+/** 沒有被擋下的話，這一份要不要共享；不要的話是為什麼 */
+function holdReason(bank: SavedBank, unknownNames: string[], choice: string | null, byDefault: boolean | null): HoldReason | null {
   if (choice === "private") return "private";
   if (unknownNames.length) return "names"; // 按過共享也一樣：那時候還沒有這個名字
   if (choice === "share") return null;
   if (byDefault === null) return "unasked";
   if (!byDefault) return "private";
   if (bank.copied !== undefined && bank.copied === fingerprint(bank.questions)) return "copied";
-  return activeQuestions(bank).length < MIN_SHARED ? "small" : null;
+  return sharedQuestions(bank).length < MIN_SHARED ? "small" : null;
 }
 
-/** 題目內容的雜湊：順序、空白、標點、大小寫、選項排列、難度不同都算同一份 */
+/** 題目內容的雜湊：順序、空白、標點、大小寫、選項排列、難度、解析不同都算同一份 */
 export function contentMark(bank: Pick<SavedBank, "questions" | "off">) {
-  const plain = (text: string) => text.normalize("NFKC").toLowerCase().replace(/[\s\p{P}]/gu, "");
-  const active = activeQuestions(bank);
-  const lines = (active.length ? active : bank.questions).map((q) => [q.type, plain(q.text), ...(q.options ?? []).map(plain).sort(), plain(q.answer)].join("|"));
+  const lines = sharedQuestions(bank).map((q) => [q.type, squeeze(q.text), ...(q.options ?? []).map(squeeze).sort(), squeeze(q.answer)].join("|"));
   return digest(`content:${lines.sort().join("\n")}`);
 }
+/** 別人看得到的全部：放行之後只改名稱或解析也算改過 */
+const seenMark = (bank: SavedBank) => digest(`seen:${JSON.stringify([bank.title, sharedQuestions(bank).map((q) => [q.type, q.text, q.options ?? [], q.answer, q.explanation ?? ""])])}`);
+
+/** 讀的時候再查一次擋下清單（s 是 bank_shares）：open 是先算好的，剛好同時擋下的那一瞬間可能還沒更新到 */
+export const NOT_BLOCKED = `not exists (select 1 from blocked_banks b where b.joined_id = s.joined_id)
+  and (not exists (select 1 from blocked_banks b where b.content = s.content) or exists (select 1 from approved_banks a where a.seen = s.seen))`;
 
 /** 管理者下架的，這位老師加入過的那份改成刪除紀錄：每台裝置都會拿掉，也不會被別台又帶回來。回傳題庫 id */
 export async function dropRemoved(query: Query, userId: string) {
   const { rows } = await query<{ id: string }>(
     `update library set payload = null, updated_at = greatest(updated_at + 1, $2), rev = nextval('library_rev')
-     where user_id = $1 and kind = 'bank' and payload is not null and id in (select joined_id from removed_banks) returning id`,
+     where user_id = $1 and kind = 'bank' and payload is not null and id in (select joined_id from blocked_banks where state = 'removed') returning id`,
     [userId, Date.now()],
   );
   return rows.map((row) => row.id);
@@ -73,8 +80,8 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
      where l.user_id = $1 and l.kind = 'bank' and l.payload is not null and l.id not like $2`,
     [userId, `${JOINED}%`],
   );
-  // 還沒有代碼的也要：帳號裡原本就有的題庫。下架的每次都看，管理者恢復了才知道
-  const todo = rows.filter((row) => !ids || !row.code || row.reason === "removed" || ids.includes(row.id));
+  // 還沒有代碼的也要：帳號裡原本就有的題庫。被擋下的每次都看，管理者處理了才知道
+  const todo = rows.filter((row) => !ids || !row.code || row.reason === "removed" || row.reason === "hidden" || ids.includes(row.id));
   const live = new Set(rows.map((row) => row.id));
   const gone = ids?.filter((id) => !live.has(id)) ?? [];
   const codes: string[] = [];
@@ -104,16 +111,24 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
     codes.push(row.code);
     const bank = await read<SavedBank>("bank", row.id);
     const unknown = namesIn(bank, names).filter((name) => !row.allowed?.includes(nameMark(userId, name)));
-    const content = contentMark(bank);
-    const gone = await query("select 1 from removed_banks where joined_id = $1 or content = $2 limit 1", [joinedId(row.code), content]);
-    const reason = holdReason(bank, gone.rows.length > 0, unknown, row.choice, byDefault);
-    await query("update bank_shares set open = $3, reason = $4, content = $5 where user_id = $1 and bank_id = $2", [userId, row.id, reason === null, reason, content]);
-    if (reason !== null) {
+    // 先鎖這一列再看有沒有被擋：同時有人檢舉滿了，才不會用剛才的結果把隱藏蓋回共享中
+    await query("select 1 from bank_shares where user_id = $1 and bank_id = $2 for update", [userId, row.id]);
+    const [content, seen] = [contentMark(bank), seenMark(bank)];
+    // 這一份自己被擋下，或內容跟擋下的一樣；管理者放行過的這一版不受同內容的別份影響
+    const blocked = await query<{ state: "hidden" | "removed" }>(
+      "select state from blocked_banks where joined_id = $1 or (content = $2 and not exists (select 1 from approved_banks where seen = $3)) order by state desc limit 1",
+      [joinedId(row.code), content, seen],
+    );
+    const state = blocked.rows[0]?.state;
+    const held = holdReason(bank, unknown, row.choice, byDefault);
+    const reason = state ?? held;
+    await query("update bank_shares set open = $3, reason = $4, content = $5, seen = $6 where user_id = $1 and bank_id = $2", [userId, row.id, reason === null, reason, content, seen]);
+    // 等管理者看的留著那一列：他看得到內容，放行也能馬上恢復
+    if (held !== null || state === "removed") {
       await query("delete from public_banks where user_id = $1 and bank_id = $2", [userId, row.id]);
       continue;
     }
-    const active = activeQuestions(bank);
-    const questions = active.length ? active : bank.questions;
+    const questions = sharedQuestions(bank);
     const title = cut(bank.title, 60);
     await query(
       `insert into public_banks (user_id, bank_id, title, grade, subject, easy, normal, hard, sample, terms, plays)

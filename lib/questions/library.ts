@@ -79,6 +79,12 @@ export function putJoined({ id, title, questions, grade, subject, code, author, 
 export const activeQuestions = (bank: Pick<SavedBank, "questions" | "off">) =>
   bank.questions.filter((q) => !bank.off.includes(q.id));
 
+/** 共享時會給別人的題目：作者勾選要出的，全部停用就是全部。檢查姓名、比對內容、公開、用代碼打開都要用這一份 */
+export function sharedQuestions(bank: Pick<SavedBank, "questions" | "off">) {
+  const active = activeQuestions(bank);
+  return active.length ? active : bank.questions;
+}
+
 /** 單元選用的題庫；被刪掉或不存在就回到內建 */
 export const findBank = (banks: SavedBank[], id: string | null) =>
   banks.find((b) => b.id === id) ?? null;
