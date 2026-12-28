@@ -43,6 +43,7 @@ import { WORKER_URL as PASSWORD_WORKER } from "@/components/ultimate-password-li
 import paths from "./lite-units.json";
 import { pathsOf, type LiteName, type LiteUnit } from "./lite-unit";
 import { warmOnIntent } from "./shell";
+import { noteWarm } from "./stall-report";
 
 export const UNITS: Record<LiteName, LiteUnit> = { cannon, "coin-intro": coinIntro, "coin-hub": coinHub, clock, "coin-buy": coinBuy, "coin-change": coinChange, "coin-equivalent": coinEquivalent, "coin-value": coinValue, multiplication, noise, scoreboard, "coin-pay": coinPay, draw, home, monopoly, morris, quest, "rail-rush": railRush, territory, "ultimate-password": password };
 const WORKERS: Record<LiteName, string> = {
@@ -58,7 +59,7 @@ export const isLitePath = (pathname: string) => Object.values(paths).some((u) =>
 export function warmAll() {
   const stops = (Object.keys(UNITS) as LiteName[]).flatMap((name) => {
     const unit = UNITS[name], url = WORKERS[name];
-    return unit.paths.map((path) => warmOnIntent(path, unit.key, (canvas, search) => unit.start({ url }, canvas, search, path), WARM_CLASS[name] ?? "size-full"));
+    return unit.paths.map((path) => warmOnIntent(path, unit.key, (canvas, search) => { const state = unit.start({ url }, canvas, search, path); noteWarm(state, path); return state; }, WARM_CLASS[name] ?? "size-full"));
   });
   return () => stops.forEach((stop) => stop());
 }

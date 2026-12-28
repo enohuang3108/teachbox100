@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { settle } from "@/lib/page-settled";
 import { UNMEASURED, type Insets } from "@/lib/hooks/useInsets";
 import { stopEngine, type EngineState } from "./shell";
+import { watchStall } from "./stall-report";
 import type { LiteUnit } from "./lite-unit";
 
 // 離開頁面才收掉 worker；StrictMode 在開發時會先卸載再掛上，畫布只能交出去一次，所以晚一拍、掛回來就取消
@@ -41,7 +42,9 @@ export function useLiteEngine(
       else latest.current.onMessage?.(data, lite);
     };
     lite.worker.addEventListener("message", onMessage);
+    const unwatch = lite.failed ? undefined : watchStall(lite, unit.key);
     return () => {
+      unwatch?.();
       lite.worker.removeEventListener("message", onMessage);
       leaving.set(unit.key, setTimeout(() => stopEngine(unit.key, lite), grace));
     };
