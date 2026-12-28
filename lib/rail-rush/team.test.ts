@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COLS, MAX_STAGES, RULES, placeableCells, railable, railsLeft, stepMs, tap, type Cell, type Game } from "./game";
-import { JOB_SECONDS, age, canClaim, createTeamGame, packGame, unpackGame, type Job, type Snapshot } from "./team";
+import { MAX_PLAYERS, type Member } from "@/lib/live-room";
+import { JOB_SECONDS, age, canClaim, createTeamGame, packGame, takeSeat, unpackGame, type Job, type Snapshot } from "./team";
 
 const question = { id: "q", type: "boolean" as const, text: "", answer: "是" };
 const job = (id: number, uid: string, left = JOB_SECONDS): Job => ({ id, uid, question, left });
@@ -8,6 +9,22 @@ const wire = (part: ReturnType<typeof packGame>): Snapshot =>
   JSON.parse(JSON.stringify({ ...part, scene: "play", countdown: 0, hold: 0, stepMs: 1, paused: false, ended: false, jobs: [], zhuyin: false }));
 
 describe("全線通車多人", () => {
+  it("名單滿了，新的人接離線的人的位子，其他人的順序（工具顏色）不變；全都在線才進不來", () => {
+    const full: Member[] = Array.from({ length: MAX_PLAYERS }, (_, i) => ({ id: `p${i}`, uid: `u${i}`, name: `${i}` }));
+    const everyone = new Set(full.map((p) => p.id));
+    const some = new Set([...everyone].filter((id) => id !== "p5"));
+    const newcomer = { uid: "new", name: "新" };
+    const next = takeSeat(full, "n", newcomer, some);
+    expect(next[5]).toEqual({ id: "n", uid: "new", name: "新" });
+    expect(next.filter((_, i) => i !== 5)).toEqual(full.filter((_, i) => i !== 5));
+    expect(takeSeat(full, "n", newcomer, everyone)).toBe(full);
+    // 已經有位子的連線換身分、拿別人在線的身分，都佔不到第二個
+    expect(takeSeat(full, "p1", newcomer, some)).toBe(full);
+    expect(takeSeat(full, "n", { uid: "u1", name: "x" }, some)).toBe(full);
+    // 還沒滿就排在後面，離線的人位子留著
+    expect(takeSeat(full.slice(0, 10), "n", newcomer, some)).toHaveLength(11);
+  });
+
   it("別人正在做的格子不能再接，自己手上有題目也不能接第二格", () => {
     const jobs = [job(3, "a")];
     expect(canClaim(jobs, "b", 3)).toBe(false);

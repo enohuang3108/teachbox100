@@ -29,7 +29,8 @@ const serwist = new Serwist({
     {
       matcher: ({ sameOrigin, url }) =>
         sameOrigin &&
-        /^\/(images|3d_model|sounds|lottie|icons|fonts)\//.test(url.pathname),
+        // 後面那段是完整中文字型的切片（檔名帶 hash）。交給 defaultCache 的話字型只留 4 個，用過的片很快被丟掉
+        /^\/((images|3d_model|sounds|lottie|icons|fonts)\/|_next\/static\/media\/chiron-goround-tc-)/.test(url.pathname),
       handler: new CacheFirst({ cacheName: "offline-assets" }),
     },
     ...defaultCache,

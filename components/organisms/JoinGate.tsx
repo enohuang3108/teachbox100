@@ -4,6 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
 import { claimDevice, type RelayStatus } from "@/lib/live-room";
 
+/** 網址 # 後面：房號，QR 掃的還有「.驗證碼」 */
+const scannedRoom = () => location.hash.slice(1).toUpperCase().split(".") as [string, string?];
+
 /**
  * 學生加入房間的那一頁：填房號與名字、一台裝置只准一個分頁、重新整理自動回來。
  * 加入之後畫 children。計分板搶答與全線通車多人共用。
@@ -17,7 +20,8 @@ export function JoinGate({
   title: string;
   /** 先下載連線模組 */
   warm: () => void;
-  onJoin: (code: string, name: string) => Promise<void>;
+  /** seal：QR 網址裡跟在房號後面的驗證碼，自己打房號的沒有 */
+  onJoin: (code: string, name: string, seal?: string) => Promise<void>;
   children: (name: string, code: string) => ReactNode;
 }) {
   // 房號走 hash 不走 query：不必包 Suspense，也不會被當成兩個不同網址收錄
@@ -66,7 +70,8 @@ export function JoinGate({
       return;
     }
     localStorage.setItem("buzz-name", who);
-    await onJoin(room, who).finally(() => setBusy(false));
+    const [scanned, seal] = scannedRoom();
+    await onJoin(room, who, scanned === room ? seal : undefined).finally(() => setBusy(false));
     setJoined(true);
   };
 
@@ -75,7 +80,7 @@ export function JoinGate({
     warm();
     // 平板慢時，學生會在這段程式載好之前就先打字，不能蓋掉他打的
     const typedCode = codeInput.current?.value.toUpperCase(), typedName = nameInput.current?.value;
-    const c = typedCode || location.hash.slice(1).toUpperCase();
+    const c = typedCode || scannedRoom()[0];
     const n = typedName || (localStorage.getItem("buzz-name") ?? "");
     setCode(c);
     setName(n);

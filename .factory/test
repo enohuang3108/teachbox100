@@ -30,7 +30,7 @@ specs_for() {
     e2e/visual.spec.ts|e2e/scoreboard-live.spec.ts|e2e/scoreboard-relay-outage.spec.ts) ;;
     e2e/*.spec.ts) basename "$1" .spec.ts ;;
     *.test.ts|*.test.tsx|*.stories.tsx|*.md) ;;
-    lib/gl/*|scripts/launcher/*|public/launcher/*) echo cannon draw-lite home-lite lite-units morris ;;
+    lib/gl/*|scripts/launcher/*|public/launcher/*) echo cannon draw-lite engine-stall home-lite lite-units morris ;;
     app/three/*) ;; # dev only
     app/home-lite/*|components/home-lite/*) echo home-lite home ;;
     app/quiz/cannon/*|components/cannon/*|components/cannon-lite/*|lib/cannon/*) echo cannon lite-units ;;

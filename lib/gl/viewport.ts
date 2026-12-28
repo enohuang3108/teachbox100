@@ -1,8 +1,9 @@
-// worker 裡的畫布大小與畫質：每個單元共用，跟 lib/three-quality.ts 的 createQuality 同一套規則。
-// 記憶體小的裝置一開始就限畫布像素；跑起來平均每格超過 SLOW_MS 再降一階、不升回來，降階時陰影貼圖縮到 SHADOW_LOW。
+// worker 裡的畫布大小與畫質：每個單元共用，每一階多少像素照 lib/three-quality.ts。
+// 記憶體小的裝置一開始就限畫布像素；跑起來不順再降，降了沒變順就升回來（pace.ts），降階時陰影貼圖縮到 SHADOW_LOW。
 // 效能好的裝置不受影響。
-import { LOWEST, SHADOW_LOW, SLOW_MS, startLevel } from "@/lib/three-quality";
+import { SHADOW_LOW, startLevel } from "@/lib/three-quality";
 import { canvasPixels } from "./first-frame";
+import { createPace } from "./pace";
 import type { Renderer } from "./renderer";
 
 export interface Size { width: number; height: number; dpr: number }
@@ -11,7 +12,7 @@ export function createViewport() {
   let cap = 1, level = 0, fullShadow = 0, canvas: OffscreenCanvas | null = null, renderer: Renderer | null = null;
   let current: Size | null = null;
   let version = 0;
-  let warm = 0, spent = 0, counted = 0, lastFrame = 0;
+  let pace = createPace(0);
   const apply = () => {
     if (!canvas || !current) return;
     version++;
@@ -24,7 +25,7 @@ export function createViewport() {
   };
   return {
     /** init 訊息帶的 navigator.deviceMemory 與像素密度上限（單元的 unit.ts） */
-    start(m: { deviceMemory?: number; cap: number }) { level = startLevel(m.deviceMemory); cap = m.cap; },
+    start(m: { deviceMemory?: number; cap: number }) { level = startLevel(m.deviceMemory); pace = createPace(level); cap = m.cap; },
     attach(c: OffscreenCanvas, r: Renderer | null) { canvas = c; renderer = r; apply(); },
     /** 場景檔的陰影貼圖大小（降階時縮小用） */
     shadow(size: number) { fullShadow = size; apply(); },
@@ -34,17 +35,10 @@ export function createViewport() {
     get version() { return version; },
     /** 每一格呼叫 */
     watch(now: number) {
-      if (level >= LOWEST || !current) return;
-      const ms = lastFrame ? now - lastFrame : 0;
-      lastFrame = now;
-      if (!ms) return;
-      if (warm < 1200) { warm += ms; return; }
-      spent += ms; counted++;
-      if (spent < 1500) return;
-      const average = spent / counted;
-      spent = 0; counted = 0;
-      if (average <= SLOW_MS) return;
-      level++; warm = 0;
+      if (!current) return;
+      const next = pace.step(now);
+      if (next === null) return;
+      level = next;
       apply();
     },
   };

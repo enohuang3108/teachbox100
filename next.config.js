@@ -30,6 +30,9 @@ const publicAssets = readdirSync("public", { recursive: true })
 // version 用全部檔案的 hash 再 hash 一次：素材沒動就不會叫裝置重抓一次 20MB
 const assetsVersion = createHash("md5")
   .update(publicAssets.map((u) => readFileSync(`public${u}`)).join(""))
+  // 完整字型也由裝成 App 的裝置抓（OfflineReadyToast），套件升級要重抓
+  .update(readFileSync("lib/generated/full-font.ts"))
+  .update(readFileSync("node_modules/@fontsource-variable/chiron-goround-tc/package.json"))
   .digest("hex")
   .slice(0, 12);
 
@@ -51,7 +54,7 @@ const withSerwist = withSerwistInit({
   swSrc: "app/sw.ts",
   swDest: "public/sw.js",
   disable: isDev,
-  // 裝好就會抓 17 MB 的完整字型，不能跟首頁搶頻寬：什麼時候註冊見 components/atoms/ServiceWorker.tsx
+  // 裝好就會抓全部頁面與程式，約 6 MB，不能跟首頁搶頻寬：什麼時候註冊見 components/atoms/ServiceWorker.tsx
   register: false,
   // 全站頁面 + 離線 fallback 頁一起 precache。revision 每次 build 換一次，
   // 部署後 service worker 會重抓，不會卡在舊 HTML。
@@ -61,6 +64,11 @@ const withSerwist = withSerwistInit({
     ...pageUrls.map((url) => ({ url, revision: randomUUID() })),
     // 首頁開場的字型在 public/，網址自己帶版本
     { url: homeFont, revision: null },
+  ],
+  // 完整中文字型的 118 片約 17 MB，只有老師自己打的罕見字才用得到：不替每個訪客抓，
+  // 用到哪片抓哪片（app/sw.ts），裝成 App 的裝置才一次抓齊（OfflineReadyToast）
+  manifestTransforms: [
+    (entries) => ({ manifest: entries.filter((e) => !e.url.includes("/chiron-goround-tc-")), warnings: [] }),
   ],
 });
 

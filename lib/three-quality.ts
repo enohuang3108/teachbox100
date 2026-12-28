@@ -8,6 +8,7 @@ import type { DirectionalLight, Object3D, Scene, WebGLRenderer } from "three";
  * - 跑起來之後平均每格超過 SLOW_MS，往下降一階，降了不再升回來（升降來回會一直閃）
  * 降階時投影子的光源，陰影貼圖也縮到 SHADOW_LOW（2048² 的深度貼圖約 16 MB）。
  *
+ * 自己的引擎（lib/gl/）只用這裡的階數與像素，什麼時候降看 lib/gl/pace.ts。
  * 首頁有自己的一套（components/home/islands/scene.js），這份給單元頁的引擎用。
  */
 

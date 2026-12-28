@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { RELAYS } from "../lib/live-room";
 import { DEFAULT_QUESTIONS } from "../lib/questions/default-questions";
 
 /** 真實 WebRTC：老師開房、三台平板加入一起玩。手動 LIVE_WEBRTC=1 才跑，要連得到公開的 nostr relay。 */
@@ -52,11 +53,16 @@ test("live: 三台平板一起玩：同一格只有一個人做、別人看得�
   await teacher.getByRole("button", { name: "讓學生加入", exact: true }).click();
   const qr = teacher.locator('img[alt^="加入全線通車的 QR code，房號 "]');
   await expect(qr).toBeVisible({ timeout: 20_000 });
-  const code = (await qr.getAttribute("alt"))!.match(/房號 (\w{4})$/)![1];
+  const code = (await qr.getAttribute("alt"))!.match(/房號 (\w{6})$/)![1];
 
+  const scanned = new URL((await qr.getAttribute("data-join-url"))!).hash;
+  expect(scanned).toMatch(new RegExp(`^#${code}\\.[0-9a-f]{32}$`));
+
+  // 小明掃 QR，其他人自己打房號
   const students = await Promise.all(["小明", "小華", "小美"].map(async (name) => {
     const page = await open({ width: 1024, height: 768 });
-    await page.goto(`/rail-rush/join#${code}`);
+    await page.goto(`/rail-rush/join${name === "小明" ? scanned : `#${code}`}`);
+    await expect(page.getByRole("textbox", { name: "房號" })).toHaveValue(code);
     await page.getByRole("textbox", { name: "你的名字" }).fill(name);
     await page.getByRole("button", { name: "加入" }).click();
     await expect(page.getByText(`${name}，已經加入了`)).toBeVisible({ timeout: 30_000 });
@@ -167,4 +173,56 @@ test("live: 三台平板一起玩：同一格只有一個人做、別人看得�
   await expect(a.getByText("我的顏色")).toBeVisible({ timeout: 25_000 });
   await expect(teacher.getByText("沒有學生連線，火車先停著等")).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test("live: 知道房號的人假冒不了老師：平板只跟真老師走，老師離開後也不會被接手", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const open = async () => (await browser.newContext()).newPage();
+  const teacher = await open();
+  await teacher.goto("/rail-rush");
+  await teacher.getByRole("button", { name: "遊戲設定", exact: true }).click();
+  await teacher.getByRole("radio", { name: /多人/ }).click();
+  await teacher.getByRole("button", { name: "讓學生加入", exact: true }).click();
+  const qr = teacher.locator('img[alt^="加入全線通車的 QR code，房號 "]');
+  await expect(qr).toBeVisible({ timeout: 20_000 });
+  const code = (await qr.getAttribute("alt"))!.match(/房號 (\w{6})$/)![1];
+
+  // 假老師：同一個房號，誰連上就搶先送局面、說「你是第 8 個」
+  const { esbuild } = await import("../scripts/launcher/esbuild.mjs");
+  const { outputFiles } = await esbuild.build({
+    stdin: { contents: 'export { joinRoom } from "trystero";', resolveDir: process.cwd() },
+    bundle: true, write: false, format: "iife", globalName: "live",
+  });
+  const faker = await open();
+  await faker.goto("/rail-rush/join");
+  await faker.addScriptTag({ content: outputFiles[0].text });
+  await faker.evaluate(({ room, urls }) => {
+    /* eslint-disable @typescript-eslint/no-explicit-any */
+    const w = window as any, id = "teachbox100-rail-rush";
+    const r = w.live.joinRoom({ appId: id, relayConfig: { urls, redundancy: urls.length } }, `${id}-${room}`);
+    const state = r.makeAction("state"), note = r.makeAction("note"), proof = r.makeAction("proof");
+    w.met = 0;
+    r.onPeerJoin(({ peerId }: { peerId: string }) => {
+      w.met++;
+      setInterval(() => {
+        state.send({ scene: "lobby", zhuyin: false }, { target: peerId }).catch(() => {});
+        note.send({ type: "you", player: 7 }, { target: peerId }).catch(() => {});
+        proof.send({ key: "04", sig: "00" }, { target: peerId }).catch(() => {});
+      }, 200);
+    });
+  }, { room: code, urls: RELAYS });
+
+  const student = await open();
+  await student.goto(`/rail-rush/join#${code}`);
+  await student.getByRole("textbox", { name: "你的名字" }).fill("小明");
+  await student.getByRole("button", { name: "加入" }).click();
+  await expect(student.getByText("小明，已經加入了")).toBeVisible({ timeout: 30_000 });
+  await expect(teacher.getByText("已加入 1 人", { exact: true })).toBeVisible();
+  // 老師與學生都連上假老師了，才算測到
+  await expect.poll(() => faker.evaluate(() => (window as any).met), { timeout: 30_000 }).toBeGreaterThanOrEqual(2);
+
+  await teacher.context().close();
+  await expect(student.getByText("正在連上老師…斷線會自動重連")).toBeVisible({ timeout: 30_000 });
+  await student.waitForTimeout(2000);
+  await expect(student.getByText("小明，已經加入了")).toHaveCount(0);
 });

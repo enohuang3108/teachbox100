@@ -53,7 +53,10 @@ Sentry.init({
 if (process.env.NODE_ENV === "production")
   pageSettled
     .then(() => import("@/lib/sentry-replay"))
-    .then(({ replayIntegration }) => Sentry.addIntegration(replayIntegration()))
+    .then(({ replayIntegration }) => Sentry.addIntegration(replayIntegration({
+      // 重新整理的線索（lib/gl/stall-report.ts）量可能很多，不為它錄影
+      beforeErrorSampling: (event) => event.tags?.phase !== "quick-reload",
+    })))
     .catch(() => {});
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

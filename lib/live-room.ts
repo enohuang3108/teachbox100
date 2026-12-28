@@ -19,7 +19,7 @@ export interface Member {
 }
 
 // 去掉容易看錯的 0/O/1/I，老師要口述代號時才不會念錯
-const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+export const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export const makeCode = () =>
   Array.from(
     { length: 4 },
