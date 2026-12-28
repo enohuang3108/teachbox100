@@ -5,6 +5,7 @@ import { NO_NAME } from "./bank-code";
 import { cached, changed } from "./cached";
 import { joinedId } from "./joined-id";
 import { flushPlays } from "./plays";
+import { hold } from "./review.mjs";
 import { NOT_BLOCKED } from "./settle";
 import { queryTerms, type PublicPage, type PublicSearch, type Reason } from "./public";
 
@@ -50,7 +51,7 @@ export async function searchPublic({ query, grade, subject, after, sort }: Publi
 export async function report(reporterId: string, code: string, reason: Reason): Promise<"ok" | "missing" | "own"> {
   const { result, hidden } = await transaction<{ result: "ok" | "missing" | "own"; hidden: string[] }>(async (query) => {
     const { rows } = await query<{ user_id: string; bank_id: string; joined_id: string; seen: Uint8Array; content: Uint8Array; approved: boolean }>(
-      `select s.user_id, s.bank_id, s.joined_id, s.seen, s.content, exists (select 1 from approved_banks a where a.seen = s.seen) as approved
+      `select s.user_id, s.bank_id, s.joined_id, s.seen, s.content, exists (select 1 from reviewed_versions v where v.seen = s.seen and v.state = 'approved') as approved
        from bank_shares s where s.code = $1 and s.open for update of s`,
       [code],
     );
@@ -63,17 +64,12 @@ export async function report(reporterId: string, code: string, reason: Reason): 
       [user_id, bank_id, reporterId, reason, seen, content],
     );
     if (approved) return { result: "ok", hidden: [] };
-    const waiting = "from bank_reports r where r.user_id = $1 and r.bank_id = $2 and not r.handled and not exists (select 1 from approved_banks a where a.seen = r.seen)";
+    const waiting = "from bank_reports r where r.user_id = $1 and r.bank_id = $2 and not r.handled and not exists (select 1 from reviewed_versions v where v.seen = r.seen)";
     const open = await query<{ n: number }>(`select count(distinct reporter_id)::int as n ${waiting}`, [user_id, bank_id]);
     if (open.rows[0].n < HIDE_AT) return { result: "ok", hidden: [] };
-    // 作者中途改過的話，被檢舉的每一版都要管理者看
-    await query(`insert into blocked_banks (joined_id, seen, content, state) select distinct $3, r.seen, r.content, 'hidden' ${waiting} on conflict do nothing`, [user_id, bank_id, joined_id]);
-    const held = await query<{ joined_id: string }>(
-      `update bank_shares s set open = false, reason = 'hidden'
-       where s.open and (s.joined_id = $1 or s.content in (select content from blocked_banks where joined_id = $1)) and bank_verdict(s.joined_id, s.seen, s.content) = 'hidden' returning s.joined_id`,
-      [joined_id],
-    );
-    return { result: "ok", hidden: held.rows.map((row) => row.joined_id) };
+    // 作者中途改過的話，被檢舉的每一版都標記
+    const flagged = await query<{ content: Uint8Array }>(`insert into flagged_versions (joined_id, seen, content) select distinct $3, r.seen, r.content ${waiting} on conflict do nothing returning content`, [user_id, bank_id, joined_id]);
+    return { result: "ok", hidden: await hold(query, [joined_id], [content, ...flagged.rows.map((row) => row.content)]) };
   });
   // 等管理者看過之前，代碼也先停
   if (hidden.length) await changed([...hidden, TAG]);

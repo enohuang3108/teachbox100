@@ -1,23 +1,24 @@
 #!/usr/bin/env node
 /**
  * 審核共享題庫。讀 .env.local 的 DATABASE_URL、DATA_KEY 與 Redis；要看別的資料庫就在前面加 DATABASE_URL=…
- *   node scripts/public-banks.mjs                 列出要看的每個版本：雜湊、狀態、檢舉原因、別人看得到的全部內容
+ *   node scripts/public-banks.mjs                 列出要看的每個版本：雜湊、狀態、檢舉原因、別人看得到的全部內容。
+ *                                                 老師設成只有自己、或有學生姓名沒公開的，只列雜湊與狀態
  *   node scripts/public-banks.mjs restore <雜湊>    沒問題：放行這一版，之後不會因為檢舉自動隱藏；作者改過就是新版本，重新算
  *   node scripts/public-banks.mjs remove <雜湊>     有問題：下架這一版
  *   加 --dry-run 只看會動到什麼；沒有終端機可以回答確認時加 --yes
  *   內容已經改掉或刪掉、只剩雜湊的版本，要加 --old 才能處理
  *
- * 只對雜湊那一版生效：看完之後作者又改過，會停下來請你重看（規則在 scripts/review-banks.mjs）。
+ * 只對雜湊那一版生效：看完之後作者又改過，會停下來請你重看（規則在 docs/shared-bank-review.md）。
  * 下架：共享題庫與代碼都停用，別的老師加入的那份在他們下次連上時移除；作者的原稿還在他的帳號裡，改過要再審。
  *       題目相同的別份先隱藏並列出來，要另外看。
- * 下架後恢復：作者下次同步就能再共享，新的人可以加入；已經被移除的不會自動回來。
+ * 下架後恢復：新的人可以加入；已經被移除的不會自動回來。
  */
 import { Redis } from "@upstash/redis";
 import { createDecipheriv, hkdfSync } from "node:crypto";
 import { existsSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import pg from "pg";
-import { remove, restore, versions } from "./review-banks.mjs";
+import { remove, restore, versions } from "../lib/library/review.mjs";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 for (const name of ["DATABASE_URL", "DATA_KEY"])
@@ -46,7 +47,8 @@ function unseal(payload, context) {
 function print(v) {
   const state = v.state === "removed" ? "已下架" : v.state === "hidden" ? "已隱藏" : v.approved ? "共享中（放行過）" : "共享中";
   console.log(`\n${v.hash}\n  ${state}  檢舉：${v.reasons.map((r) => REASONS[r] ?? safe(r)).join("、") || "無"}`);
-  if (v.gone) return console.log("  這一版已經改掉或刪掉，只剩雜湊（處理要加 --old）");
+  if (v.gone) return console.log("  這一版已經改掉或刪掉，只剩雜湊（作者還有別的版本時，處理要加 --old）");
+  if (!v.payload) return console.log("  現在沒有要公開，內容不顯示");
   const bank = unseal(v.payload, `library:${v.user_id}:bank:${v.bank_id}`);
   const active = bank.questions.filter((q) => !bank.off.includes(q.id));
   console.log(`  ${safe(bank.title)}  作者：${safe(v.name) || "（沒留名字）"}  ${GRADES[bank.grade] ?? "未分類"}・${safe(bank.subject ?? "未分類")}  代碼 ${v.code}  玩過 ${v.plays} 局`);
@@ -80,14 +82,14 @@ async function act() {
   await query("begin");
   const down = action === "remove";
   const { changed, others = [] } = await (down ? remove : restore)(query, hash, { old: flag("--old") });
-  if (others.length) console.log(`題目相同的別份會先隱藏，要另外看：\n${others.map((o) => `  ${o}`).join("\n")}`);
+  if (others.length) console.log(`這幾版會先隱藏，要另外看：\n${others.map((o) => `  ${o}`).join("\n")}`);
   const go = !flag("--dry-run") && (await confirmed(down ? "下架這一版，別的老師加入的那份會一起移除，恢復也不會自動回來。確定？" : "放行這一版？"));
   if (!go) {
     await query("rollback");
     return console.log("沒有動");
   }
   await query("commit");
-  console.log(down ? "已下架" : "已恢復；如果之前是下架，作者下次打開網站才會重新共享");
+  console.log(down ? "已下架" : "已恢復");
   await tellCaches(changed);
 }
 

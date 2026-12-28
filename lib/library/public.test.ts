@@ -102,7 +102,7 @@ describe("檢舉", () => {
     expect(await report("u4", code, "privacy")).toBe("ok");
     expect(await titles()).toEqual([]);
     expect(await readBank(code)).toBe("closed");
-    expect((await readSharing("u1")).banks.a).toMatchObject({ open: false, reason: "hidden", state: "hidden" });
+    expect((await readSharing("u1")).banks.a).toMatchObject({ open: false, reason: "hidden" });
     expect(await report("u5", code, "privacy")).toBe("missing");
   });
 
@@ -140,7 +140,7 @@ describe("檢舉", () => {
     expect(await reasonOf("另存", "u1")).toBe("hidden");
     // 作者刪掉帳號，待處理的雜湊還在；裡面沒有內容與作者
     await deleteUser("u1");
-    expect((await pg.query("select joined_id, state from blocked_banks")).rows).toEqual([{ joined_id: joinedId(code), state: "hidden" }]);
+    expect((await pg.query("select joined_id from flagged_versions where joined_id = $1", [joinedId(code)])).rows).toHaveLength(1);
     await sync("u6", [copy("換帳號重建")]);
     await setOpen("u6", "換帳號重建", true);
     expect(await reasonOf("換帳號重建", "u6")).toBe("hidden");

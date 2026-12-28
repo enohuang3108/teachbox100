@@ -74,7 +74,7 @@ it("只有明白說下架才拿掉；收回、404、503、斷線都留著", asyn
 
 describe("開始一局", () => {
   const own = (id: string) => ({ id, title: id, questions: [], off: [], updatedAt: 1 });
-  const share = (open: boolean) => ({ code: "K7M3QP", open, reason: null, state: "ok" as const, plays: 0 });
+  const share = (open: boolean) => ({ code: "K7M3QP", open, reason: null, plays: 0 });
   const sent = () => fetched.mock.calls.map(([url, { body }]) => [url, JSON.parse(body)]);
   beforeEach(() => void fetched.mockResolvedValue(new Response(null, { status: 204 })));
 

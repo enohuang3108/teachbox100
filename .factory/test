@@ -42,7 +42,7 @@ specs_for() {
     app/monopoly/*|components/monopoly/*|components/monopoly-lite/*|lib/monopoly/*) echo lite-units monopoly-island setup-and-start question-reading ;;
     lib/questions/*|components/organisms/BankEditor.tsx|components/organisms/QuestionBankStep.tsx) echo bank-codes question-library question-reading shared-bank-selection ;;
     lib/rosters/*|components/organisms/RosterPicker.tsx) echo class-roster my-library ;;
-    lib/library/public*.ts|app/api/public-banks/*|app/banks/*|components/banks/*|components/molecules/BankFacts.tsx|components/molecules/PlayCount.tsx|components/molecules/GradeSubject.tsx) echo public-banks bank-codes my-library ;;
+    lib/library/public*.ts|lib/library/review.mjs|app/api/public-banks/*|app/banks/*|components/banks/*|components/molecules/BankFacts.tsx|components/molecules/PlayCount.tsx|components/molecules/GradeSubject.tsx) echo public-banks bank-codes my-library ;;
     lib/library/follow.ts|lib/library/my-plays.ts|lib/library/settle.ts|lib/library/cached.ts|lib/library/sharing.ts|lib/library/bank-code.ts|app/api/bank-codes/*|app/b/*|components/my/Shar*.tsx|components/molecules/BankPreview.tsx|components/organisms/BankViewer.tsx|components/organisms/Join*.tsx|components/organisms/useFreshBank.ts) echo bank-codes public-banks open-share-link my-library ;;
     lib/auth.ts|lib/library/*|app/api/library/*|app/api/auth/*|components/my/Account.tsx|components/molecules/Account*.tsx) echo account bank-codes my-library class-roster ;;
     app/my/*|components/my/*) echo my-library account bank-codes ;;

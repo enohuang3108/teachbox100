@@ -3,7 +3,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { vi } from "vitest";
-import { remove, restore } from "@/scripts/review-banks.mjs";
+import { remove, restore } from "./review.mjs";
 import { noteChanged, plays, resetCache } from "./cache-mock";
 import type { Change, DevicePlays } from "./items";
 
@@ -22,7 +22,7 @@ export async function reset() {
   resetCache();
   plays.claimed = false;
   plays.buckets.clear();
-  await pg.exec(`delete from "user"; delete from blocked_banks; delete from approved_banks; delete from play_batches;
+  await pg.exec(`delete from "user"; delete from flagged_versions; delete from reviewed_versions; delete from play_batches;
     insert into "user" (id, name, email, "emailVerified") select 'u' || n, '王大明', n || '@x', true from generate_series(1, 6) n;
     insert into authors (user_id, by_default) select id, true from "user"`);
 }

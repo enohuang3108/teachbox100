@@ -210,7 +210,7 @@ describe("管理者下架", () => {
     const code = await share();
     await admin("remove", code);
     const { sharing, items } = await sync("u1", [bank("自然", T + 1, { title: "改名" })]);
-    expect(sharing.banks["自然"]).toMatchObject({ open: false, reason: "hidden", state: "hidden" }); // 新的一版：要管理者再看
+    expect(sharing.banks["自然"]).toMatchObject({ open: false, reason: "hidden" }); // 新的一版：要管理者再看
     expect(items).toEqual([]);
     await setOpen("u1", "自然", true);
     await sync("u1", [bank("自然", T + 2, { questions: [6, 7, 8, 9, 10].map((n) => q(String(n))) })]);
@@ -235,7 +235,7 @@ describe("管理者下架", () => {
     await admin("remove", got.code);
     await sync("u2");
     await admin("restore", got.code);
-    expect((await sync("u1")).sharing.banks["自然"]).toMatchObject({ open: true, state: "ok" });
+    expect((await sync("u1")).sharing.banks["自然"]).toMatchObject({ open: true });
     expect(await read(got.code)).toBeTruthy();
     expect((await sync("u2")).items.filter((i) => i.data)).toEqual([]);
   });

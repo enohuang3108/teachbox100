@@ -23,7 +23,7 @@ const forget = (codes: string[]) => changed(codes.map(joinedId));
 export async function readSharing(userId: string): Promise<Sharing> {
   await flushPlays().catch((error) => console.error("[plays] flush failed", error));
   const { rows } = await db().query<{ id: string } & Sharing["banks"][string]>(
-    `select s.bank_id as id, s.code, s.open, s.reason, case when exists (select 1 from blocked_banks b where b.joined_id = s.joined_id) then coalesce(bank_verdict(s.joined_id, s.seen, s.content), 'ok') else 'ok' end as state, s.plays from bank_shares s
+    `select s.bank_id as id, s.code, s.open, s.reason, s.plays from bank_shares s
      join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id and l.payload is not null
      where s.user_id = $1`,
     [userId],

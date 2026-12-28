@@ -61,8 +61,8 @@ export const NOT_BLOCKED = "bank_verdict(s.joined_id, s.seen, s.content) is null
 export async function dropRemoved(query: Query, userId: string) {
   const { rows } = await query<{ id: string }>(
     `update library set payload = null, updated_at = greatest(updated_at + 1, $2), rev = nextval('library_rev')
-     where user_id = $1 and kind = 'bank' and payload is not null and id in (select joined_id from blocked_banks where state = 'removed') and bank_taken_down(id) returning id`,
-    [userId, Date.now()],
+     where user_id = $1 and kind = 'bank' and payload is not null and id like $3 and bank_taken_down(id) returning id`,
+    [userId, Date.now(), `${JOINED}%`],
   );
   return rows.map((row) => row.id);
 }
@@ -117,10 +117,17 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
     const [content, seen] = [contentMark(bank), seenMark(bank, profile?.name ?? "")];
     const state = (await query<{ state: "hidden" | "removed" | null }>("select bank_verdict($1, $2, $3) as state", [joinedId(row.code), seen, content])).rows[0].state;
     const held = holdReason(bank, unknown, row.choice, byDefault);
-    const reason = state ?? held;
+    // 被擋的這一版也標記起來：隱藏中的題庫怎麼改都要管理者看過現在這一版。從來沒要公開、只是題目剛好一樣的不算
+    const flagged = await query(
+      `insert into flagged_versions (joined_id, seen, content) select $1, $2, $3
+       where $4::boolean and ($5::boolean or exists (select 1 from flagged_versions f left join reviewed_versions r on r.seen = f.seen where f.joined_id = $1 and r.state is distinct from 'approved'))
+       on conflict (joined_id, seen) do update set content = excluded.content returning 1`,
+      [joinedId(row.code), seen, content, state !== null, held === null],
+    );
+    const reason = flagged.rows.length ? state : held;
     await query("update bank_shares set open = $3, reason = $4, content = $5, seen = $6 where user_id = $1 and bank_id = $2", [userId, row.id, reason === null, reason, content, seen]);
-    // 等管理者看的留著那一列：他看得到內容，放行也能馬上恢復
-    if (held !== null || state === "removed") {
+    // 只差管理者審核的留著那一列：他才看得到內容，放行也能馬上恢復
+    if (held !== null) {
       await query("delete from public_banks where user_id = $1 and bank_id = $2", [userId, row.id]);
       continue;
     }

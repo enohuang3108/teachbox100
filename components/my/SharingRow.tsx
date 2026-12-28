@@ -15,17 +15,17 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 /** 系統沒有自動共享的原因；自己選的不用解釋 */
-const WHY: Partial<Record<HoldReason, string>> = { names: "有學生姓名", copied: "跟原本的一樣", small: "不到 5 題", hidden: "同樣內容被檢舉，等管理者看過", removed: "內容被管理者下架" };
+const WHY: Partial<Record<HoldReason, string>> = { names: "有學生姓名", copied: "跟原本的一樣", small: "不到 5 題", hidden: "有人檢舉，等管理者看過", removed: "內容有問題，不能共享" };
 
 /** 清單上每一份的共享開關：共享中，或只有自己 */
 export function SharingRow({ bank, share, onCode }: { bank: SavedBank; share: Sharing["banks"][string]; onCode: () => void }) {
   const [saving, setSaving] = useState(false);
   const [names, setNames] = useState<string[]>([]);
-  const removed = share.state === "removed";
-  const hidden = share.state === "hidden";
-  /** 自己打不開的：這一份或同樣的內容被檢舉、下架 */
-  const locked = removed || hidden || share.reason === "hidden" || share.reason === "removed";
-  const why = removed ? "內容有問題，不能共享" : hidden ? "有人檢舉，等管理者看過" : !share.open && share.reason ? WHY[share.reason] : undefined;
+  const removed = share.reason === "removed";
+  const hidden = share.reason === "hidden";
+  /** 要等管理者，自己打不開 */
+  const locked = removed || hidden;
+  const why = !share.open && share.reason ? WHY[share.reason] : undefined;
 
   const change = async (open: boolean, seen?: string[]) => {
     setNames([]);

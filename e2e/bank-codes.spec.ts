@@ -136,7 +136,7 @@ test("連不上時用上次那份開始", async ({ page }) => {
   await expect(page.getByRole("button", { name: "藍隊準備好了", exact: true })).toBeVisible();
 });
 
-const own = { code: CODE, open: true, reason: null as string | null, state: "ok", plays: 12_345 };
+const own = { code: CODE, open: true, reason: null as string | null, plays: 12_345 };
 async function fakeAccount(page: Page, banks: { id: string; title: string }[], sharing: { author: string; byDefault: boolean | null; player: string; mine: object; banks: Record<string, typeof own> }) {
   const sent: { userId: string; open?: boolean; names?: string[]; author?: string; byDefault?: boolean }[] = [];
   const items = banks.map(({ id, title }) => ({ kind: "bank", id, updatedAt: 1, data: { id, title, questions: [question(1, "題目")], off: [], updatedAt: 1 } }));

@@ -21,7 +21,7 @@ alter table authors add column by_default boolean;
 alter table authors alter column name set default '';
 
 -- 為了搜尋不加密，所以只放清單與預覽要的；完整題目還是用代碼去讀 library。只有自己的題庫不會有這一列；
--- 被檢舉隱藏的還留著給管理者看，搜尋時用 bank_shares.open 擋掉
+-- 被隱藏、下架的還留著，搜尋時用 bank_shares.open 擋掉。有這一列的管理者才能看內容
 create table public_banks (
   user_id text not null,
   bank_id text not null,
@@ -82,42 +82,39 @@ create table my_plays (
   foreign key (user_id, kind, bank_id) references library (user_id, kind, id) on delete cascade
 );
 
-
--- 擋下來的版本：hidden 是檢舉滿了在等管理者看，removed 是管理者下架。只留雜湊，不留內容與作者，
--- 也不跟著題庫或帳號刪除：刪掉重建、換帳號還是認得
-create table blocked_banks (
+-- 審核（規則與狀態表在 docs/shared-bank-review.md）。只留雜湊，不留內容與作者，也不跟著題庫或帳號刪除。
+-- 被標記的：哪份題庫的哪一版。題庫隱藏期間改的每一版都會標記，所以待審跟著題庫走
+create table flagged_versions (
   joined_id text not null,
   seen bytea not null,
   content bytea not null,
-  state text not null check (state in ('hidden', 'removed')),
   created_at timestamptz not null default now(),
   primary key (joined_id, seen)
 );
-create index blocked_banks_seen on blocked_banks (seen);
-create index blocked_banks_content on blocked_banks (content);
+create index flagged_versions_seen on flagged_versions (seen);
+create index flagged_versions_content on flagged_versions (content);
 
--- 管理者看過放行的版本
-create table approved_banks (
+-- 管理者審過的版本：放行或下架，一版只有一個結果
+create table reviewed_versions (
   seen bytea primary key,
+  state text not null check (state in ('approved', 'removed')),
   created_at timestamptz not null default now()
 );
 
--- 一個版本現在能不能共享，只在這裡判斷：下架 > 放行 > 隱藏。null 是沒有被擋。
--- 隱藏的有兩種：這份題庫有別的版本被擋過（改掉也要管理者看），或題目跟擋下的一樣
+-- 一個版本能不能共享，只在這裡判斷。null 是沒有被擋
 create function bank_verdict(joined text, version bytea, questions bytea) returns text language sql stable as $$
-  select case
-    when exists (select 1 from blocked_banks b where b.seen = version and b.state = 'removed') then 'removed'
-    when exists (select 1 from approved_banks a where a.seen = version) then null
-    when exists (select 1 from blocked_banks b where b.joined_id = joined) then 'hidden'
-    when exists (select 1 from blocked_banks b where b.content = questions) then 'hidden'
+  select case (select state from reviewed_versions where seen = version)
+    when 'removed' then 'removed'
+    when 'approved' then null
+    else (
+      select 'hidden' from flagged_versions f left join reviewed_versions r on r.seen = f.seen
+      where (f.joined_id = joined or f.content = questions) and r.state is distinct from 'approved' limit 1
+    )
   end
 $$;
 
 -- 別人加入的那一份要不要移除：這份題庫有版本被下架，而且現在這一版沒有被放行
 create function bank_taken_down(joined text) returns boolean language sql stable as $$
-  select exists (select 1 from blocked_banks b where b.joined_id = joined and b.state = 'removed')
-    and not exists (
-      select 1 from bank_shares s join approved_banks a on a.seen = s.seen
-      where s.joined_id = joined and bank_verdict(s.joined_id, s.seen, s.content) is null
-    )
+  select exists (select 1 from flagged_versions f join reviewed_versions r on r.seen = f.seen where f.joined_id = joined and r.state = 'removed')
+    and not exists (select 1 from bank_shares s join reviewed_versions r on r.seen = s.seen where s.joined_id = joined and r.state = 'approved')
 $$;
