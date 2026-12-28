@@ -46,3 +46,21 @@ test("名單頁：新增的班級轉盤選得到，選了馬上換；打字停�
   await page.getByRole("button", { name: /^三年二班/ }).click();
   await expect(page.getByLabel("名單，一行一個")).toHaveValue("王一\n陳二\n林三");
 });
+
+test("題庫滿 50 份、班級滿 10 個就不能再新增，會說明原因", async ({ page }) => {
+  await page.addInitScript(() => {
+    const at = { updatedAt: 1 };
+    const banks = Array.from({ length: 50 }, (_, i) => ({ id: `b${i}`, title: `題庫${i}`, questions: [{ id: "q", type: "boolean", text: "題目", answer: "是" }], off: [], ...at }));
+    const rosters = Array.from({ length: 10 }, (_, i) => ({ id: `r${i}`, title: `${i} 班`, names: ["甲"], ...at }));
+    localStorage.setItem("question-banks", JSON.stringify({ state: { banks }, version: 0 }));
+    localStorage.setItem("class-rosters", JSON.stringify({ state: { rosters }, version: 0 }));
+  });
+  await page.goto("/my/banks");
+  await expect(page.getByText("50／50 份")).toBeVisible();
+  await page.getByRole("button", { name: "新增題庫" }).click();
+  await expect(page.getByText(/^題庫最多 50 份/)).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "編輯題庫" })).toHaveCount(0);
+  await page.goto("/my/rosters");
+  await page.getByRole("button", { name: "新增班級" }).click();
+  await expect(page.getByText(/^班級最多 10 個/)).toBeVisible();
+});

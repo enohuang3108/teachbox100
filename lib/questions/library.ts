@@ -12,6 +12,13 @@ export interface SavedBank {
   updatedAt: number;
 }
 
+/** 老師自己新增的上限，登入後雲端也是這個數。收到分享連結、還原備份不擋：擋了那場遊戲就沒有題目 */
+export const MAX_BANKS = 50;
+
+/** 存這份會不會超過上限；改既有的、同名覆蓋不算新增 */
+export const bankOverLimit = (banks: SavedBank[], draft: Pick<BankDraft, "id" | "title">) =>
+  banks.length >= MAX_BANKS && !banks.some((b) => b.id === draft.id || b.title === draft.title);
+
 export type BankDraft = Pick<SavedBank, "title" | "questions" | "off"> & { id?: string };
 
 interface QuestionLibrary {

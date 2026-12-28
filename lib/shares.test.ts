@@ -2,7 +2,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { createShare, readShare } from "./shares";
+import { createShare, findShare, readShare } from "./shares";
 
 vi.mock("server-only", () => ({}));
 
@@ -70,11 +70,13 @@ describe("分享連結", () => {
     expect(daysLeft((await readShare(id))!.expiresAt)).toBe(365);
   });
 
-  it("剛分享過又按一次，只讀不寫", async () => {
+  it("一天內分享過的同一份找得到，不用再寫；期限變舊就要重寫", async () => {
+    expect(await findShare("wheel", "setup=AAA")).toBeNull();
     const first = await createShare("wheel", "setup=AAA");
-    query.mockClear();
-    expect(await createShare("wheel", "setup=AAA")).toEqual(first);
-    expect(query.mock.calls.every(([sql]) => sql.startsWith("select"))).toBe(true);
+    expect(await findShare("wheel", "setup=AAA")).toEqual(first);
+    expect(await findShare("gacha", "setup=AAA")).toBeNull();
+    await pg.query("update shares set expires_at = now() + interval '300 days'");
+    expect(await findShare("wheel", "setup=AAA")).toBeNull();
   });
 
   it("代碼被別份內容佔走時換一個，不覆蓋對方", async () => {

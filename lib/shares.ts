@@ -19,31 +19,36 @@ export interface Share {
   expiresAt: number;
 }
 
+// 正式站留一年；本機與 preview 的測試連結 30 天就好
+const keepDays = () => (process.env.VERCEL_ENV === "production" ? 365 : 30);
+
+/** 一天內分享過的同一份：直接給那個連結，不用再寫一次。hash 的要求同 createShare */
+export async function findShare(unit: ShareUnit, hash: string) {
+  const mark = digest(`${unit}#${hash}`);
+  const { rows } = await db().query<{ id: string; expires_at: Date }>(
+    "select id, expires_at from shares where id = $1 and digest = $2 and expires_at > now() + make_interval(days => $3)",
+    [toId(mark), mark, keepDays() - 1],
+  );
+  return rows[0] ? { id: rows[0].id, expiresAt: rows[0].expires_at.getTime() } : null;
+}
+
 /**
  * 同一份設定再分享一次拿到同一個連結，期限重新算。
  * hash 要先由伺服器重新編碼過，不同瀏覽器的 deflate 輸出可能不一樣。
  */
 export async function createShare(unit: ShareUnit, hash: string): Promise<{ id: string; expiresAt: number }> {
   const mark = digest(`${unit}#${hash}`);
-  // 正式站留一年；本機與 preview 的測試連結 30 天就好
-  const days = process.env.VERCEL_ENV === "production" ? 365 : 30;
   // 過期的偶爾清一次就好，不用每次分享都多寫一次
   if (Math.random() < 0.02) await db().query("delete from shares where expires_at < now()");
   // 前 8 碼撞到別份內容（機率極低）就退回隨機 id
   for (const id of [toId(mark), toId(randomBytes(8)), toId(randomBytes(8))]) {
-    // 期限才剛算過就不再寫一次：連按分享不佔寫入
-    const known = await db().query<{ expires_at: Date }>(
-      "select expires_at from shares where id = $1 and digest = $2 and expires_at > now() + make_interval(days => $3)",
-      [id, mark, days - 1],
-    );
-    if (known.rows[0]) return { id, expiresAt: known.rows[0].expires_at.getTime() };
     const { rows } = await db().query<{ expires_at: Date }>(
       `insert into shares (id, unit, digest, payload, expires_at)
        values ($1, $2, $3, $4, now() + make_interval(days => $5))
        on conflict (id) do update set expires_at = greatest(shares.expires_at, excluded.expires_at)
        where shares.digest = excluded.digest
        returning expires_at`,
-      [id, unit, mark, seal(hash, id), days],
+      [id, unit, mark, seal(hash, id), keepDays()],
     );
     if (rows[0]) {
       revalidateTag(tag(id));

@@ -43,10 +43,21 @@ async function count(key: string, by: number, seconds: number) {
   return now;
 }
 
-/** 一關一關來：被 IP 那關擋下的不算進全站的量，一個人狂送才不會讓大家都不能分享 */
-export async function allowCreate(ip: string, bytes: number): Promise<"ok" | "minute" | "day"> {
-  if ((await count(`share-rate:${ip}`, 1, 60)) > PER_MINUTE) return "minute";
+/** IPv6 一個用戶分到一整段（/64），換後半段就是新位址，所以只看前半段 */
+export function clientKey(ip: string) {
+  if (!ip.includes(":")) return ip;
+  const [head, tail] = ip.split("::");
+  const left = head.split(":").filter(Boolean);
+  const right = tail?.split(":").filter(Boolean) ?? [];
+  const groups = tail === undefined ? left : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
+  return groups.slice(0, 4).map((g) => g.toLowerCase().replace(/^0+(?=.)/, "")).join(":");
+}
+
+export const allowRequest = async (ip: string) => (await count(`share-rate:${clientKey(ip)}`, 1, 60)) <= PER_MINUTE;
+
+/** 真的要寫進資料庫才扣。先過 IP 這關才算進全站的量，一個人狂送才不會讓大家都不能分享 */
+export async function allowWrite(ip: string, bytes: number) {
   const day = new Date().toISOString().slice(0, 10);
-  if ((await count(`share-bytes:${day}:${ip}`, bytes, DAY)) > IP_BYTES_PER_DAY) return "day";
-  return (await count(`share-bytes:${day}`, bytes, DAY)) > BYTES_PER_DAY ? "day" : "ok";
+  if ((await count(`share-bytes:${day}:${clientKey(ip)}`, bytes, DAY)) > IP_BYTES_PER_DAY) return false;
+  return (await count(`share-bytes:${day}`, bytes, DAY)) <= BYTES_PER_DAY;
 }

@@ -9,6 +9,9 @@ export interface Roster {
   updatedAt: number;
 }
 
+/** 老師自己新增的班級上限，登入後雲端也是這個數 */
+export const MAX_ROSTERS = 10;
+/** 一班的人數上限 */
 export const MAX_ROSTER = 60;
 export const MAX_NAME = 20;
 

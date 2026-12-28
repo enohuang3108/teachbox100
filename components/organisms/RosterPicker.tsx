@@ -6,9 +6,17 @@ import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
 import { BackupButton } from "@/components/organisms/BackupButton";
-import { MAX_ROSTER, parseNames, rosterError, useRosterLibrary, type RosterDraft } from "@/lib/rosters/library";
+import { MAX_ROSTER, MAX_ROSTERS, parseNames, rosterError, useRosterLibrary, type RosterDraft } from "@/lib/rosters/library";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+
+/** 班級滿了就說明並回 true */
+export function rosterFull() {
+  const full = useRosterLibrary.getState().rosters.length >= MAX_ROSTERS;
+  if (full) toast.error(`班級最多 ${MAX_ROSTERS} 個，先刪掉用不到的再新增`);
+  return full;
+}
 
 const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
 
@@ -63,7 +71,7 @@ export function RosterPicker({ text, starter, onPick }: {
         <Button
           variant="outline"
           className={cn("h-10 rounded-full border-dashed", PRESS)}
-          onClick={() => setEditing({ title: "", names: current === parseNames(starter).join("\n") ? [] : parseNames(text) })}
+          onClick={() => rosterFull() || setEditing({ title: "", names: current === parseNames(starter).join("\n") ? [] : parseNames(text) })}
         >
           <Plus className="size-4" aria-hidden />
           新增班級

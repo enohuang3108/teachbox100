@@ -7,7 +7,7 @@ import { Button } from "@/components/atoms/shadcn/button";
 import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-group";
 import { OptionPills } from "@/components/molecules/OptionPills";
 import { BankEditor } from "@/components/organisms/BankEditor";
-import { saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
+import { bankFull, saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
 import { AnswerLengthNotice, DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
 import { activeQuestions, findBank, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import { DIFFICULTIES, DIFFICULTY_LABEL, difficultyOf, type Question } from "@/lib/questions/types";
@@ -175,7 +175,7 @@ export function QuestionBankStep({
             variant="outline"
             size="sm"
             className={cn("rounded-full", PRESS)}
-            onClick={() => setEditing({ title: "", questions: templateQuestions(), off: [] })}
+            onClick={() => bankFull() || setEditing({ title: "", questions: templateQuestions(), off: [] })}
           >
             <Plus className="size-4" aria-hidden />
             在瀏覽器出題
@@ -223,7 +223,9 @@ export function QuestionBankStep({
           allowShort={allowShort}
           onClose={() => setEditing(null)}
           onSave={(draft) => {
-            onSelect(saveBank(draft));
+            const id = saveBank(draft);
+            if (!id) return;
+            onSelect(id);
             setEditing(null);
           }}
           onDelete={

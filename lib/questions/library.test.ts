@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { migrateTerritory } from "@/lib/territory/store";
 import { useSpeechStore } from "./speech";
-import { activeQuestions, adoptLegacyBank, copyTitle, findBank, receiveSharedBank, useQuestionLibrary } from "./library";
+import { activeQuestions, adoptLegacyBank, bankOverLimit, copyTitle, findBank, MAX_BANKS, receiveSharedBank, useQuestionLibrary } from "./library";
 import type { Question } from "./types";
 
 const q = (text: string): Question => ({ id: text, type: "boolean", text, answer: "是", difficulty: "easy" });
@@ -75,4 +75,12 @@ describe("共用題庫清單", () => {
 it("複製題庫的名稱不會撞到既有的", () => {
   expect(copyTitle("自然", [{ title: "自然" }])).toBe("自然（副本）");
   expect(copyTitle("自然", [{ title: "自然（副本）" }, { title: "自然（副本 2）" }])).toBe("自然（副本 3）");
+});
+
+it("題庫滿了不能再新增，改既有的與同名覆蓋可以", () => {
+  const banks = Array.from({ length: MAX_BANKS }, (_, i) => ({ id: `b${i}`, title: `第 ${i} 份`, questions: [q("a")], off: [], updatedAt: 1 }));
+  expect(bankOverLimit(banks, { title: "新的" })).toBe(true);
+  expect(bankOverLimit(banks, { id: "b0", title: "改名" })).toBe(false);
+  expect(bankOverLimit(banks, { title: "第 3 份" })).toBe(false);
+  expect(bankOverLimit(banks.slice(1), { title: "新的" })).toBe(false);
 });

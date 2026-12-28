@@ -5,8 +5,8 @@ import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { MyList } from "@/components/my/MyList";
 import { BankEditor } from "@/components/organisms/BankEditor";
 import { DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
-import { saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
-import { copyTitle, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
+import { bankFull, saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
+import { copyTitle, MAX_BANKS, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, DIFFICULTY_LABEL, difficultyOf } from "@/lib/questions/types";
 import { cn } from "@/lib/utils";
 import { Copy, Download, Plus, Trash2, Upload } from "lucide-react";
@@ -27,6 +27,7 @@ export function BankList() {
       description="所有出題遊戲共用，改一次每個遊戲都會更新。"
       empty="還沒有題庫。按「新增題庫」在這裡出題，或匯入 Excel。"
       count={banks.length}
+      max={MAX_BANKS}
       actions={
         <>
           <Button asChild variant="outline" className={cn("focus-within:ring-ring cursor-pointer rounded-full focus-within:ring-2", PRESS)}>
@@ -44,7 +45,7 @@ export function BankList() {
               />
             </label>
           </Button>
-          <Button className={cn("rounded-full font-bold", PRESS)} onClick={() => setEditing({ title: "", questions: templateQuestions(), off: [] })}>
+          <Button className={cn("rounded-full font-bold", PRESS)} onClick={() => bankFull() || setEditing({ title: "", questions: templateQuestions(), off: [] })}>
             <Plus className="size-4" aria-hidden />
             新增題庫
           </Button>
@@ -113,8 +114,7 @@ export function BankList() {
         allowShort
         onClose={() => setEditing(null)}
         onSave={(draft) => {
-          saveBank(draft);
-          setEditing(null);
+          if (saveBank(draft)) setEditing(null);
         }}
       />
     )}

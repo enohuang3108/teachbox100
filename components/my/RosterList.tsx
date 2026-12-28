@@ -2,8 +2,8 @@
 
 import { Button } from "@/components/atoms/shadcn/button";
 import { MyList } from "@/components/my/MyList";
-import { RosterEditor } from "@/components/organisms/RosterPicker";
-import { useRosterLibrary, type RosterDraft } from "@/lib/rosters/library";
+import { RosterEditor, rosterFull } from "@/components/organisms/RosterPicker";
+import { MAX_ROSTERS, useRosterLibrary, type RosterDraft } from "@/lib/rosters/library";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { Plus } from "lucide-react";
@@ -22,8 +22,9 @@ export function RosterList() {
         description="轉盤、扭蛋機、爬格子、計分板都能選。"
         empty="還沒有班級。按「新增班級」，把學生姓名一行一個貼進來。"
         count={rosters.length}
+        max={MAX_ROSTERS}
         actions={
-          <Button className={cn("rounded-full font-bold", PRESS)} onClick={() => setEditing({ title: "", names: [] })}>
+          <Button className={cn("rounded-full font-bold", PRESS)} onClick={() => rosterFull() || setEditing({ title: "", names: [] })}>
             <Plus className="size-4" aria-hidden />
             新增班級
           </Button>

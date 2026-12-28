@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 // vi.mock 會被提到檔案最上面，這個 import 拿到的是接上假 Redis 的版本
 import {
-  allowCreate,
+  allowRequest,
+  allowWrite,
   extendShortLink,
   peekShortLink,
   BYTES_PER_DAY,
+  clientKey,
   IP_BYTES_PER_DAY,
   PER_MINUTE,
 } from "./short-link";
@@ -83,25 +85,32 @@ describe("2026-12 以前的短連結", () => {
 });
 
 describe("建立次數與寫入量", () => {
-  it(`一分鐘第 ${PER_MINUTE + 1} 次起擋下，別的 IP 不受影響，計數器都會過期`, async () => {
+  it(`一分鐘第 ${PER_MINUTE + 1} 次起擋下，別的 IP 不受影響，計數器會過期`, async () => {
     const results = [];
-    for (let i = 0; i <= PER_MINUTE; i++) results.push(await allowCreate("1.2.3.4", 100));
-    expect(results).toEqual([...Array(PER_MINUTE).fill("ok"), "minute"]);
-    expect(await allowCreate("5.6.7.8", 100)).toBe("ok");
-    expect([...store.values()].every((e) => e.ttl > 0)).toBe(true);
+    for (let i = 0; i <= PER_MINUTE; i++) results.push(await allowRequest("1.2.3.4"));
+    expect(results).toEqual([...Array(PER_MINUTE).fill(true), false]);
+    expect(await allowRequest("5.6.7.8")).toBe(true);
+    expect([...store.values()].every((e) => e.ttl === 60)).toBe(true);
   });
 
   it("一個 IP 一天的量用完就擋到明天，而且不會用掉別人的", async () => {
-    expect(await allowCreate("1.2.3.4", IP_BYTES_PER_DAY)).toBe("ok");
-    for (let i = 0; i < 3; i++) expect(await allowCreate("1.2.3.4", BYTES_PER_DAY)).toBe("day");
-    for (let i = 0; i < 9; i++) await allowCreate("1.2.3.4", BYTES_PER_DAY);
-    expect(await allowCreate("5.6.7.8", 100)).toBe("ok");
+    expect(await allowWrite("1.2.3.4", IP_BYTES_PER_DAY)).toBe(true);
+    for (let i = 0; i < 12; i++) expect(await allowWrite("1.2.3.4", BYTES_PER_DAY)).toBe(false);
+    expect(await allowWrite("5.6.7.8", 100)).toBe(true);
   });
 
   it("全站一天的量用完，誰都不能再建", async () => {
     for (let i = 0; i < BYTES_PER_DAY / IP_BYTES_PER_DAY; i++) {
-      expect(await allowCreate(`10.0.0.${i}`, IP_BYTES_PER_DAY)).toBe("ok");
+      expect(await allowWrite(`10.0.0.${i}`, IP_BYTES_PER_DAY)).toBe(true);
     }
-    expect(await allowCreate("5.6.7.8", 1)).toBe("day");
+    expect(await allowWrite("5.6.7.8", 1)).toBe(false);
+  });
+
+  it("IPv6 同一段算同一個來源", () => {
+    const key = clientKey("2001:db8:1:2:aaaa:bbbb:cccc:dddd");
+    expect(clientKey("2001:0DB8:1:2::1")).toBe(key);
+    expect(clientKey("2001:db8:1:3::1")).not.toBe(key);
+    expect(clientKey("2001:db8::1")).toBe("2001:db8:0:0");
+    expect(clientKey("1.2.3.4")).toBe("1.2.3.4");
   });
 });
