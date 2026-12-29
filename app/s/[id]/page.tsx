@@ -1,3 +1,4 @@
+import { NoticePage } from "@/components/templates/NoticePage";
 import { pages } from "@/app/pages.config";
 import { previewMetadata, wantsPreview } from "@/lib/link-preview";
 import { decodeFor, isShareUnit, questionsIn, sharePath } from "@/lib/share/units";
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 const UNAVAILABLE = "unavailable";
+const CLOSED = "closed";
 
 export default async function ShortLinkPage({
   params,
@@ -32,7 +34,8 @@ export default async function ShortLinkPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  if (id === UNAVAILABLE) return <Unavailable />;
+  if (id === UNAVAILABLE) return <NoticePage image="/images/covers/cutout/lesson-plan.webp" title="分享連結暫時打不開">連結沒有壞，請過幾分鐘再打開一次。</NoticePage>;
+  if (id === CLOSED) return <NoticePage image="/images/covers/cutout/lesson-plan.webp" title="這個連結已經不能用了">對方停止分享，或是連結過期了。請對方再給你一個新的。</NoticePage>;
   if (!/^[A-Za-z0-9]{8}$/.test(id)) notFound();
   // 隨機亂試代碼每次都會叫醒資料庫
   if (!(await allowShareRead((await headers()).get("x-forwarded-for")?.split(",")[0].trim() ?? "local"))) redirect(`/s/${UNAVAILABLE}`);
@@ -45,25 +48,15 @@ export default async function ShortLinkPage({
     // 換到沒有代碼的網址再顯示，統計與錄影才不會記到代碼
     redirect(`/s/${UNAVAILABLE}`);
   }
-  if (!share || !isShareUnit(share.unit)) notFound();
+  // 停止分享、過期、打錯都會到這裡。換到沒有代碼的網址，也別說成網站的頁面搬家
+  if (!share || !isShareUnit(share.unit)) redirect(`/s/${CLOSED}`);
   if (await wantsPreview())
     return (
       <main>
         <a href={sharePath(share.unit)}>{pages[share.unit].title}</a>
       </main>
     );
-  await extendShortLink(id, share.expiresAt).catch((error) => console.error("[share] extend failed", error));
+  if (share.expiresAt !== null) await extendShortLink(id, share.expiresAt).catch((error) => console.error("[share] extend failed", error));
   // 代碼放 # 後面：拿到它就看得到名單，不能跟著網址送進流量統計
   redirect(`${sharePath(share.unit)}#${SHARE_REF}${id}`);
-}
-
-function Unavailable() {
-  return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center gap-4 px-5 text-center">
-      <h1 className="text-h1 text-ink">分享連結暫時打不開</h1>
-      <p className="text-body-lg text-muted-foreground">
-        連結沒有壞，請過幾分鐘再打開一次。
-      </p>
-    </main>
-  );
 }

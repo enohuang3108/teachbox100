@@ -1,4 +1,4 @@
-// 開場方塊的開關與收尾。方塊本身在 islands/cube-intro.js（要 three，等用到才載）
+// 開場方塊的開關與收尾。方塊停進的字還是舊名 TeachBox100，要重開得先改成教學箱子。方塊本身在 islands/cube-intro.js（要 three，等用到才載）
 
 /** 第一次造訪要不要播開場方塊。2026-12-19 先關掉（至少要等 1.44 秒才能操作），程式都留著，改回 true 就會播 */
 export const CUBE_INTRO: boolean = false;

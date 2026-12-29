@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { hubs, pages } from "../app/pages.config";
@@ -25,6 +26,20 @@ describe("每頁都有 SEO 文案", () => {
 
   it("pageSeo 沒有指向不存在頁面的條目", () => {
     expect(seoKeys.filter((key) => !routableKeys.has(key))).toEqual([]);
+  });
+});
+
+describe("分享縮圖", () => {
+  // 圖上印著單元名稱與標語。紅了就跑 node scripts/og-image.mjs <key>
+  it("每頁都有，而且名稱與標語是現在的", () => {
+    const stale = Object.entries({ ...pages, ...hubs })
+      .filter(([, { path, title, slogan }]) => {
+        const file = `app${path}/opengraph-image`;
+        return !existsSync(`${file}.jpg`) || !existsSync(`${file}.alt.txt`) || readFileSync(`${file}.alt.txt`, "utf8") !== `${title}：${slogan}`;
+      })
+      .map(([key]) => key);
+
+    expect(stale).toEqual([]);
   });
 });
 
@@ -56,8 +71,7 @@ describe("標題與描述", () => {
     ).toEqual([]);
   });
 
-  // 漂移防線，不是 SEO 最佳值：站名後綴「 | TeachBox100 台灣互動學習平台」
-  // 本身就吃掉 31 半形當量，現有標題加上它已經超過 Google 桌機的截斷寬度。
+  // 漂移防線，不是 SEO 最佳值：後面還會接站名「 | 教學箱子」（11 半形當量）。
   // 這裡只擋「貼進一整段文字」這種量級的走鐘。
   it("title 與 description 的長度在合理範圍", () => {
     const outOfRange = seoKeys.filter((key) => {

@@ -6,15 +6,24 @@ import { engineOf, stopEngine } from "@/lib/gl/shell";
 import { LiteCanvas } from "@/lib/gl/LiteCanvas";
 import { SCENE_SETTLE_MAX_MS, settle } from "@/lib/page-settled";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { BOOT_SRC, WORKER_SRC } from "./generated/worker-src";
 import { connectStage } from "./stage";
 import { home } from "./unit";
+
+/** 這次造訪離開過首頁 */
+let left = false;
+/** 從站內別頁來的，不是直接開首頁 */
+const arrived = () => left || new URL(performance.getEntriesByType("navigation")[0]?.name ?? location.href).pathname !== "/";
 
 /** 首頁自己引擎的畫布（lib/gl/LiteCanvas.tsx），接上捲動舞台（stage.ts） */
 export function HomeLiteCanvas() {
   const mount = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  // 換頁那一格就先藏四站的文字，接上之後照捲動的位置出現（home.css）
+  useLayoutEffect(() => {
+    if (arrived()) mount.current?.closest(".home")?.setAttribute("data-arriving", "");
+  }, []);
   useEffect(() => {
     const root = mount.current?.closest<HTMLElement>(".home"), state = engineOf(home.key);
     // 首頁自己的東西都到齊了（或確定不跑 3D），才預載四站的單元頁、統計、完整字型與離線檔案
@@ -27,8 +36,9 @@ export function HomeLiteCanvas() {
       settle();
     };
     const tooLong = setTimeout(done, SCENE_SETTLE_MAX_MS);
+    root?.removeAttribute("data-arriving");
     if (!root || !state) { done(); return; }
-    const disconnect = connectStage(root, state);
+    const disconnect = connectStage(root, state, arrived());
     // 3D 起不來、太慢或顯示卡被收走：版面退回靜態圖那一套（圖由 home.css 的 data-home-still 放），worker 收掉
     const giveUp = () => {
       disconnect();
@@ -50,6 +60,7 @@ export function HomeLiteCanvas() {
       clearTimeout(tooLong);
       state.worker.removeEventListener("message", onMessage);
       disconnect();
+      left = true;
       // 離開首頁就收掉 worker 與畫布；dev 的 StrictMode 會拆了馬上重掛，畫布還在頁面上就留著
       setTimeout(() => stopEngine(home.key, state));
     };

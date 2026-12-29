@@ -1,6 +1,6 @@
 ---
 name: unit-page
-description: TeachBox100 單元頁的組裝規則 —— 註冊點順序、頁面骨架、breadcrumb、設定→開始、分享連結、圓鈕、全螢幕、store，以及使用者看得到的產品約定。新增一個教材頁或分類頁、改任何單元頁的結構之前讀。Read before adding or restructuring any unit or hub page in this repo.
+description: 教學箱子單元頁的組裝規則 —— 註冊點順序、頁面骨架、breadcrumb、設定→開始、分享連結、圓鈕、全螢幕、store，以及使用者看得到的產品約定。新增一個教材頁或分類頁、改任何單元頁的結構之前讀。Read before adding or restructuring any unit or hub page in this repo.
 ---
 
 # 單元頁
@@ -18,9 +18,9 @@ description: TeachBox100 單元頁的組裝規則 —— 註冊點順序、頁�
    漏了 `buildMetadata` 直接 throw，而且 `app/llms.txt/route.ts` 對每個 key 無條件取 `seo.faq`，整條 route 500。
 3. **`app/<route>/layout.tsx`**：`export const metadata = buildMetadata("<key>")`。
    page 是 `"use client"`，不能自己 export metadata，這層一定要有。
-4. **`app/<route>/opengraph-image.tsx`**：三行樣板，所有路由一模一樣，照抄改 `pageKey`。
-5. **封面圖** 有兩張：`public/images/covers/warm/<key>.webp` 給分享預覽與結構化資料；選單、首頁目錄、「?」說明用 `covers/cutout/` 同名檔，`lib/unit-illustration.ts` 會自動換路徑。
-   cutout 是 3D 道具拍的：在 `scripts/covers/props.js` 用單元場景裡的模型擺一件主角（不放阿黃、不放整個場景，縮到 52px 還認得出來），跑 `node scripts/covers/shoot.mjs <key>`。角度、光、去背由 `studio.js` 統一。漏拍 `lib/unit-illustration.test.ts` 會紅。拍完跑 `node scripts/covers/og.mjs <key>` 產生貼到 LINE、FB 的預覽圖（`public/images/og/`），漏了 `lib/link-preview.test.ts` 會紅。
+4. **分享縮圖**：去背封面好了之後跑 `node scripts/og-image.mjs <key>`，產生 `app/<route>/opengraph-image.jpg` 與 `.alt.txt`。改單元名稱、標語或封面也要重跑。
+5. **封面圖** 有兩張：`public/images/covers/warm/<key>.webp` 給結構化資料；選單、首頁目錄、「?」說明、分享縮圖用 `covers/cutout/` 同名檔，`lib/unit-illustration.ts` 會自動換路徑。
+   cutout 是 3D 道具拍的：在 `scripts/covers/props.js` 用單元場景裡的模型擺一件主角（不放阿黃、不放整個場景，縮到 52px 還認得出來），跑 `node scripts/covers/shoot.mjs <key>`。角度、光、去背由 `studio.js` 統一。漏拍 `lib/unit-illustration.test.ts` 會紅。
 6. **`docs/testing.md`** 加一列：CI 保護的行為、需要真機驗收的部分。
 
 sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.ts` 的 `LAST_MODIFIED` 是手動日期常數，內容真的變了才動它。

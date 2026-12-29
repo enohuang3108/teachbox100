@@ -44,7 +44,10 @@ function cloth(K, { w, d, z }) {
 /** 撲滿：粉紅小豬，背上有投錢的縫，兩側各畫一朵花。臉朝 +z */
 export function piggy(K) {
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-  const { mesh, m, cyl, box } = K, pink = m(PINK), deep = m(PINK, { top: PINK }), dark = m("#4a3028", { top: "#4a3028" });
+  // 圓的身體不收影子：自己的影子落在暗面上，邊緣會沿著球面變成鋸齒，看起來像補丁
+  const { mesh } = K, m = (c, o) => K.m(c, { ...o, noShade: true });
+  const cyl = (a, b, h, c, p, x, y, z, seg) => mesh(new THREE.CylinderGeometry(a, b, h, seg), m(c), p, x, y, z), box = (w, h, d, c, p, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), m(c), p, x, y, z);
+  const pink = m(PINK), deep = m(PINK, { top: PINK }), dark = m("#4a3028", { top: "#4a3028" });
   const ball = (r, mat, x, y, z, sx = 1, sy = 1, sz = 1, to = body, seg = 28) => mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.7)).scale(sx, sy, sz), mat, to, x, y, z);
   ball(2.25, pink, 0, 2.75, 0, 1, 0.92, 1.16);
   for (const x of [-1.1, 1.1]) for (const z of [-1.35, 1.25]) { cyl(0.56, 0.48, 1.3, PINK, body, x, 0.68, z, 16); cyl(0.5, 0.5, 0.2, "#4a3028", body, x, 0.1, z, 16); }

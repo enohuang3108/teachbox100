@@ -35,6 +35,7 @@ function mockGame(count: number, bonuses: boolean): GameState {
   });
   return {
     phase: "gameover",
+    timeUp: bonuses,
     settings: {
       ...DEFAULT_SETTINGS,
       playerCount: count,

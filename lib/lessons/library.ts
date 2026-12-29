@@ -1,4 +1,4 @@
-import { followOtherTabs, noteRemoved } from "@/lib/library/state";
+import { followOtherTabs, newer, noteRemoved } from "@/lib/library/state";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -29,6 +29,20 @@ export const lessonIdFrom = (hash: string) => (hash.startsWith(`#${LESSON_REF}`)
 export const lessonFull = (lessons: Lesson[]) => lessons.length >= MAX_LESSONS;
 /** 同一個單元裡同名的那一堂課 */
 export const sameNamed = (lessons: Lesson[], unit: string, title: string) => lessons.find((g) => g.unit === unit && g.title === title.trim());
+
+/** 設定與題庫都一樣的那一堂；有好幾堂時先挑剛打開的 */
+export const sameContent = (lessons: Lesson[], draft: LessonDraft, openedId?: string) => {
+  const same = lessons.filter((g) => g.unit === draft.unit && g.setup === draft.setup && g.bank?.id === draft.bank?.id);
+  return same.find((g) => g.id === openedId) ?? same[0];
+};
+/** 自動取的名字：「城堡戰 12/29」，同一天再存一堂就加號碼 */
+export function freeTitle(lessons: Lesson[], unit: string, name: string, now: Date) {
+  const base = `${name} ${now.getMonth() + 1}/${now.getDate()}`;
+  for (let n = 1; ; n++) {
+    const title = n === 1 ? base : `${base}（${n}）`;
+    if (!sameNamed(lessons, unit, title)) return title;
+  }
+}
 
 /** 留給其他設定的空間：塞到滿，之後連改一份名單都會存不進去 */
 const SPARE = 200_000;
@@ -66,7 +80,7 @@ export const useLessonLibrary = create<LessonLibrary>()(
       opened: {},
       saveLesson: ({ id = crypto.randomUUID(), title, unit, setup, bank }) => {
         const { lessons, opened } = get();
-        const saved: Lesson = { v: 1, id, title: title.trim(), unit, setup, bank, updatedAt: Date.now() };
+        const saved: Lesson = { v: 1, id, title: title.trim(), unit, setup, bank, updatedAt: newer(lessons.find((l) => l.id === id)?.updatedAt) };
         if (!storeLessons([saved, ...lessons.filter((l) => l.id !== id)])) return false;
         set({ opened: { ...opened, [unit]: id } });
         return true;

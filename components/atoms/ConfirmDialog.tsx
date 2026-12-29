@@ -13,6 +13,7 @@ export function ConfirmDialog({
   cancel,
   confirm,
   onCancel,
+  onDismiss = onCancel,
   onConfirm,
   extra,
   danger = false,
@@ -25,6 +26,8 @@ export function ConfirmDialog({
   cancel: string;
   confirm: string;
   onCancel: () => void;
+  /** 按 Esc、點外面；沒給就跟取消一樣。取消鈕會做別的事時才要分開 */
+  onDismiss?: () => void;
   onConfirm: () => void;
   /** 說明下面要勾選的東西 */
   extra?: ReactNode;
@@ -46,11 +49,11 @@ export function ConfirmDialog({
       aria-label={title}
       onCancel={(event) => {
         event.preventDefault();
-        onCancel();
+        onDismiss();
       }}
       // 後面有設定卡時，Esc 會先被它攔下來，原生的 cancel 就不會來
-      onKeyDown={(event) => event.key === "Escape" && event.defaultPrevented && onCancel()}
-      onClick={(event) => event.target === event.currentTarget && onCancel()}
+      onKeyDown={(event) => event.key === "Escape" && event.defaultPrevented && onDismiss()}
+      onClick={(event) => event.target === event.currentTarget && onDismiss()}
       className="bg-card text-foreground backdrop:bg-ink/40 m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-2xl"
     >
       <div className="p-6">
@@ -70,3 +73,8 @@ export function ConfirmDialog({
     </dialog>
   );
 }
+
+/** 編輯到一半要關掉：題庫與班級名單的視窗共用 */
+export const DiscardDialog = ({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) => (
+  <ConfirmDialog open title="還沒儲存，要放棄嗎？" description="剛才改的內容不會留下來。" danger cancel="繼續編輯" confirm="放棄" onCancel={onStay} onConfirm={onLeave} />
+);

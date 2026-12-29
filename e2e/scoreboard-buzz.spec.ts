@@ -33,7 +33,7 @@ test("live: 學生按鈴會顯示在老師端", async ({ browser }) => {
     await expect(teacher.getByText("已加入 1 人", { exact: true })).toBeVisible({ timeout: 20_000 });
 
     // 關掉 QR 對話框，再走完設定流程進計分板，才點得到搶答控制列
-    await teacher.locator('[role="dialog"] button:has-text("Close")').last().click();
+    await teacher.locator('[role="dialog"] button:has-text("關閉")').last().click();
     await teacher.getByRole("button", { name: "開始計分" }).click();
     await expect(teacher.locator('[role="dialog"]')).toHaveCount(0, { timeout: 5_000 });
     const start = teacher.getByRole("button", { name: "開始搶答" });
@@ -82,7 +82,7 @@ test("live: 同名的兩個學生各佔一格，先加入的按鈴也顯示", as
     }
     await expect(teacher.getByText("已加入 2 人", { exact: true })).toBeVisible({ timeout: 25_000 });
 
-    await teacher.locator('[role="dialog"] button:has-text("Close")').last().click();
+    await teacher.locator('[role="dialog"] button:has-text("關閉")').last().click();
     await teacher.getByRole("button", { name: "開始計分" }).click();
     await teacher.getByRole("button", { name: "開始搶答" }).click();
 
@@ -167,7 +167,7 @@ test("live: 老師關閉再重開連線後，兩支手機會重新加入並能�
 
     await teacher
       .getByRole("dialog", { name: "掃描加入搶答" })
-      .getByRole("button", { name: "Close" })
+      .getByRole("button", { name: "關閉" })
       .click();
     await expect(qr).not.toBeVisible();
     await linkSwitch.click();
@@ -215,7 +215,7 @@ test("live: 一支學生端離線再連回，原有搶答名次仍保留", async
     }));
     await expect(teacher.getByText("已加入 2 人", { exact: true })).toBeVisible({ timeout: 25_000 });
     await teacher.getByRole("dialog", { name: "掃描加入搶答" })
-      .getByRole("button", { name: "Close" }).click();
+      .getByRole("button", { name: "關閉" }).click();
     await teacher.getByRole("button", { name: "開始計分" }).click();
     await teacher.getByRole("button", { name: "開始搶答" }).click();
     await expect(students[0].getByRole("button", { name: "搶答" })).toBeEnabled({ timeout: 15_000 });
@@ -254,7 +254,7 @@ test("live: 老師更換房號後舊學生看到斷線提示，新房號能重�
     await expect(student.getByText("已經加入了，等老師出題。可以先按按看，老師那邊會看到你舉手")).toBeVisible();
 
     await teacher.getByRole("dialog", { name: "掃描加入搶答" })
-      .getByRole("button", { name: "Close" }).click();
+      .getByRole("button", { name: "關閉" }).click();
     await teacher.getByRole("button", { name: "重新建立房間" }).click();
     await expect(qr).toBeVisible({ timeout: 20_000 });
     const newCode = (await qr.getAttribute("alt"))!.match(/房號 (\w{4})$/)![1];

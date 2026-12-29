@@ -55,6 +55,17 @@ export function clientKey(ip: string) {
 
 export const allowRequest = async (ip: string) => (await count(`share-rate:${clientKey(ip)}`, 1, 60)) <= PER_MINUTE;
 
+/** 這一分鐘的次數還要幾秒才歸零；沒超過是 0。只是給倒數用的，查不到就當一分鐘，不能讓「太頻繁」變成錯誤 */
+async function secondsLeft(key: string, limit: number) {
+  try {
+    const [now, ttl] = await redis.pipeline().get(key).ttl(key).exec<[number | null, number]>();
+    return Number(now ?? 0) > limit ? Math.max(1, ttl) : 0;
+  } catch {
+    return 60;
+  }
+}
+export const requestWait = async (ip: string) => Math.max(1, await secondsLeft(`share-rate:${clientKey(ip)}`, PER_MINUTE));
+
 /** 真的要寫進資料庫才扣。先過 IP 這關才算進全站的量，一個人狂送才不會讓大家都不能分享 */
 export async function allowWrite(ip: string, bytes: number) {
   const day = new Date().toISOString().slice(0, 10);
@@ -115,6 +126,9 @@ export async function allowAction(action: keyof typeof ACTIONS, userId: string) 
   if ((await count(`${action}-day:${today}:${userId}`, 1, DAY)) > day) return false;
   return (await count(`${action}-day:${today}`, 1, DAY)) <= everyone;
 }
+
+/** 被 allowAction 擋下時：幾秒後可以再試；0 是今天的量用完了 */
+export const actionWait = (action: keyof typeof ACTIONS, userId: string) => secondsLeft(`${action}-rate:${userId}`, ACTIONS[action].minute);
 
 /** 同一個來源對同一份，這麼久以內重複開始只算一局 */
 const PLAY_GAP = 5 * 60;

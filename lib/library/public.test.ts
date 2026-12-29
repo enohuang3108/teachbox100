@@ -64,6 +64,23 @@ describe("共享題庫", () => {
     expect(await titles({ grade: NO_GRADE, query: "月亮" })).toEqual(["太空與月亮"]);
   });
 
+  it.each([
+    ["三年級數學", ["分數加減", "108 課綱 3 年級數學"]],
+    ["3年級數學", ["分數加減", "108 課綱 3 年級數學"]],
+    ["小三 分數", ["分數加減"]],
+    ["國語文", ["生字練習"]],
+    ["國文", ["生字練習"]],
+    ["英文", ["ABC 單字"]],
+    ["健體", ["打擊與投球"]],
+    ["國一", ["打擊與投球"]],
+    ["三年級國語", []],
+    ["數學", ["分數加減", "108 課綱 3 年級數學"]],
+  ])("搜「%s」：清單上看得到的年級、科目也找得到", async (query, found) => {
+    const make = (id: string, title: string, grade: number, subject: string) => bank(id, T, { title, grade, subject });
+    await sync("u1", [make("a", "分數加減", 3, "數學"), make("b", "108 課綱 3 年級數學", 3, "數學"), make("c", "生字練習", 2, "國語文"), make("d", "ABC 單字", 4, "英語"), make("e", "打擊與投球", 7, "健體")]);
+    expect((await titles({ query })).toSorted()).toEqual(found.toSorted());
+  });
+
   it("官方題庫在 108 課綱分類，超過 50 份也放得進去；重跑只更新有改的，代碼不變", async () => {
     const official = Array.from({ length: 52 }, (_, i) => ({ ...(bank(`g${i}`, T, { grade: (i % 9) + 1, subject: "數學" }).data as SavedBank) }));
     await sync("u1", [bank("老師的", T, { grade: 1 })]);

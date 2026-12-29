@@ -72,7 +72,10 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
   // 還沒有代碼的也要：帳號裡原本就有的題庫。被擋下的每次都看，管理者處理了才知道
   const todo = rows.filter((row) => !ids || !row.code || row.reason === "removed" || row.reason === "hidden" || ids.includes(row.id));
   const live = new Set(rows.map((row) => row.id));
-  const gone = ids?.filter((id) => !live.has(id)) ?? [];
+  // 全部重算時（改了名單）也要找：同一次同步裡刪掉的題庫不會列在 ids，漏了就一直公開列著
+  const gone = ids
+    ? ids.filter((id) => !live.has(id))
+    : (await query<{ bank_id: string }>("select bank_id from public_banks where user_id = $1 union select bank_id from bank_shares where user_id = $1 and open", [userId])).rows.map((row) => row.bank_id).filter((id) => !live.has(id));
   const codes: string[] = [];
   if (gone.length) {
     await query("delete from public_banks where user_id = $1 and bank_id = any($2)", [userId, gone]);

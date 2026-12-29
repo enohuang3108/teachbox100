@@ -1,6 +1,6 @@
 ---
 name: whiteboard-perf
-description: TeachBox100 頁面在學校電子白板上的效能 —— 載入目標、量法、three.js 單元頁已做的優化，把單元搬到自己的 WebGL 引擎（lib/gl、components/*-lite）的步驟與坑，以及從零做一個 3D 單元的步驟與範本。動載入速度、記憶體、字型、3D 載入或 worker，把一個單元搬到自己的引擎、或新做一個有 3D 的單元之前讀。
+description: 教學箱子頁面在學校電子白板上的效能 —— 載入目標、量法、three.js 單元頁已做的優化，把單元搬到自己的 WebGL 引擎（lib/gl、components/*-lite）的步驟與坑，以及從零做一個 3D 單元的步驟與範本。動載入速度、記憶體、字型、3D 載入或 worker，把一個單元搬到自己的引擎、或新做一個有 3D 的單元之前讀。
 ---
 
 # 白板效能

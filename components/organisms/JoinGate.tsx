@@ -1,11 +1,37 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
+import { STAGE_COLORS } from "@/components/home/stage";
 import { claimDevice, type RelayStatus } from "@/lib/live-room";
 
 /** 網址 # 後面：房號，QR 掃的還有「.驗證碼」 */
 const scannedRoom = () => location.hash.slice(1).toUpperCase().split(".") as [string, string?];
+
+const FIELD = "border-ink/25 bg-paper text-ink focus-visible:border-ink focus-visible:ring-ink/20 h-14 w-full rounded-2xl border px-4 text-xl font-bold outline-none transition-[border-color,box-shadow] duration-150 ease-out focus-visible:ring-4";
+const SUBMIT = "bg-ink text-paper hover:bg-ink/85 mt-2 h-14 w-full cursor-pointer rounded-full text-lg font-extrabold transition-[background-color,opacity,transform] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40";
+
+/** 學生打開的第一個畫面：左上角站名、單元的圖、一張表單。直的上下排，橫的（平板）左圖右表單，鍵盤彈出來才放得下 */
+function Frame({ image, title, children }: { image: string; title: string; children: ReactNode }) {
+  return (
+    <main data-beige className="min-h-dvh" style={{ backgroundColor: STAGE_COLORS[0] }}>
+      <div className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-6 p-6 landscape:max-w-4xl landscape:flex-row landscape:items-center landscape:gap-12">
+        <p className="text-ink absolute top-4 left-4 flex items-center gap-2 text-base font-extrabold md:top-6 md:left-6">
+          <Image src="/icons/box.svg" alt="" width={28} height={28} unoptimized />
+          教學箱子
+        </p>
+        <div className="flex flex-col items-center landscape:flex-1">
+          <Image src={image} alt="" width={640} height={480} unoptimized priority className="h-auto w-52 landscape:w-full landscape:max-w-80" />
+        </div>
+        <div className="flex flex-col gap-4 landscape:flex-1">
+          <h1 className="text-h1 text-ink text-center landscape:text-left">{title}</h1>
+          {children}
+        </div>
+      </div>
+    </main>
+  );
+}
 
 /**
  * 學生加入房間的那一頁：填房號與名字、一台裝置只准一個分頁、重新整理自動回來。
@@ -13,11 +39,14 @@ const scannedRoom = () => location.hash.slice(1).toUpperCase().split(".") as [st
  */
 export function JoinGate({
   title,
+  image,
   warm,
   onJoin,
   children,
 }: {
   title: string;
+  /** 單元的去背封面 */
+  image: string;
   /** 先下載連線模組 */
   warm: () => void;
   /** seal：QR 網址裡跟在房號後面的驗證碼，自己打房號的沒有 */
@@ -91,33 +120,33 @@ export function JoinGate({
 
   if (taken) {
     return (
-      <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-4 p-6 text-center">
-        <h1 className="text-ink text-2xl font-bold">已經在另一個分頁加入了</h1>
-        <p className="text-ink-soft text-base leading-[1.75]">
+      <Frame image={image} title="已經在另一個分頁加入了">
+        <p className="text-body-lg text-ink-soft text-center landscape:text-left">
           一台裝置只能加入一個人。請回到原本那個分頁，或把它關掉再重新加入。
         </p>
-        <Button variant="outline" onClick={() => location.reload()}>
+        <button type="button" onClick={() => location.reload()} className={SUBMIT}>
           重新加入
-        </Button>
-      </main>
+        </button>
+      </Frame>
     );
   }
 
   if (!joined) {
     return (
-      <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-4 p-6">
-        <h1 className="text-ink text-2xl font-bold">{title}</h1>
-        <label className="text-ink-soft flex flex-col gap-1 text-sm">
+      <Frame image={image} title={title}>
+        <label className="text-ink flex flex-col gap-1.5 text-base font-bold">
           房號
           <input
             ref={codeInput}
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             autoCapitalize="characters"
-            className="border-ink/10 bg-paper-warm text-ink focus:border-ink/25 rounded-lg border p-3 text-xl tracking-[0.2em] outline-none transition-colors duration-150 ease-out"
+            autoComplete="off"
+            spellCheck={false}
+            className={`${FIELD} tracking-[0.2em]`}
           />
         </label>
-        <label className="text-ink-soft flex flex-col gap-1 text-sm">
+        <label className="text-ink flex flex-col gap-1.5 text-base font-bold">
           你的名字
           <input
             ref={nameInput}
@@ -125,17 +154,14 @@ export function JoinGate({
             onChange={(e) => setName(e.target.value)}
             maxLength={12}
             enterKeyHint="go"
-            onKeyDown={(e) => e.key === "Enter" && join()}
-            className="border-ink/10 bg-paper-warm text-ink focus:border-ink/25 rounded-lg border p-3 text-xl outline-none transition-colors duration-150 ease-out"
+            onKeyDown={(e) => e.key === "Enter" && !e.nativeEvent.isComposing && join()}
+            className={FIELD}
           />
         </label>
-        <Button
-          onClick={() => join()}
-          disabled={busy || !code.trim() || !name.trim()}
-        >
+        <button type="button" onClick={() => join()} disabled={busy || !code.trim() || !name.trim()} className={SUBMIT}>
           {busy ? "連線中…" : "加入"}
-        </Button>
-      </main>
+        </button>
+      </Frame>
     );
   }
 

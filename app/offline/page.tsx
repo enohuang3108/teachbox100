@@ -1,73 +1,50 @@
-"use client"
-import { useEffect, useState } from "react"
+"use client";
 
-import { Button } from "@/components/atoms/shadcn/button"
+import { NOTICE_PRIMARY, NOTICE_SECONDARY, NoticePage } from "@/components/templates/NoticePage";
+import { useEffect, useState } from "react";
+
+/** 平常是 service worker 拿這一頁頂替打不開的頁，網址還是原本那個，重新載入就會打開它；直接開 /offline 的回首頁 */
+const open = () => (location.pathname === "/offline" ? location.assign("/") : location.reload());
 
 export default function OfflinePage() {
-  const [isOnline, setIsOnline] = useState(false)
-  const [retryCount, setRetryCount] = useState(0)
+  const [trying, setTrying] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    // 監聽網路狀態
-    const handleOnline = () => setIsOnline(true)
-    const handleOffline = () => setIsOnline(false)
+    window.addEventListener("online", open);
+    return () => window.removeEventListener("online", open);
+  }, []);
 
-    window.addEventListener("online", handleOnline)
-    window.addEventListener("offline", handleOffline)
-
-    // 初始檢查
-    setIsOnline(navigator.onLine)
-
-    return () => {
-      window.removeEventListener("online", handleOnline)
-      window.removeEventListener("offline", handleOffline)
-    }
-  }, [])
-
-  const handleRetry = async () => {
-    setRetryCount(prev => prev + 1)
-
+  const retry = async () => {
+    setTrying(true);
+    setFailed(false);
     try {
-      // 嘗試重新連線
-      const response = await fetch("/", { method: "HEAD" })
-      if (response.ok) {
-        window.location.reload()
-      }
+      // 先問一聲：還是不通就留在這裡，不要整頁閃一下又回來
+      await fetch("/", { method: "HEAD", cache: "no-store", signal: AbortSignal.timeout(8000) });
+      open();
     } catch {
-      console.log("仍然離線")
+      setFailed(true);
+      setTrying(false);
     }
-  }
+  };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br">
-      <div className="text-center p-8 max-w-md">
-        <div className={`w-4 h-4 rounded-full mx-auto mb-4 ${isOnline ? "bg-success" : "bg-danger"}`}></div>
-
-        <h1 className="text-3xl font-bold text-foreground mb-4">
-          {isOnline ? "連線正常" : "目前離線"}
-        </h1>
-
-        <p className="text-muted-foreground mb-6">
-          {isOnline
-            ? "網路回來了，按下面的按鈕回首頁。"
-            : "現在連不上網路，檢查一下 Wi-Fi 或行動網路。"
-          }
-        </p>
-
-        {isOnline ? (
-          <Button className="mb-4" onClick={() => (window.location.href = "/")}>
-            返回首頁
-          </Button>
-        ) : (
-          <Button className="mb-4" onClick={handleRetry}>
-            重試 {retryCount > 0 && `(${retryCount})`}
-          </Button>
-        )}
-        <div className="text-sm text-muted-foreground mt-8">
-          <p>看到的內容可能是之前存下來的</p>
-          <p>網路恢復後會自動更新</p>
-        </div>
-      </div>
-    </div>
-  )
+    <NoticePage
+      image="/images/covers/cutout/offline.webp"
+      title="目前沒有網路"
+      actions={
+        <>
+          <button type="button" onClick={retry} disabled={trying} className={`${NOTICE_PRIMARY} disabled:opacity-60`}>
+            {trying ? "連線中…" : "再試一次"}
+          </button>
+          {/* 不用 Link：換頁的資料離線時拿不到，整頁載入才有存好的首頁 */}
+          <a href="/" className={NOTICE_SECONDARY}>
+            回首頁
+          </a>
+        </>
+      }
+    >
+      <span aria-live="polite">{failed ? "還是連不上，檢查一下 Wi-Fi 或行動網路。" : "檢查一下 Wi-Fi 或行動網路，連上後會自動打開。"}</span>
+    </NoticePage>
+  );
 }

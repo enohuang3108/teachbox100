@@ -7,6 +7,8 @@ import {
 } from "@/lib/questions/share";
 import {
   BONUS_KEYS,
+  DEFAULT_SETTINGS,
+  fixedRules,
   type BonusSettings,
   type EndCondition,
   type GameSettings,
@@ -28,7 +30,6 @@ const VERSION = "1";
 const END_CODE: Record<EndCondition["type"], string> = {
   time: "t",
   moneyGoal: "m",
-  lastOneStanding: "l",
   laps: "p",
 };
 
@@ -96,6 +97,8 @@ const fromCode = <K extends string>(codes: Record<K, string>, c: string) =>
   (Object.keys(codes) as K[]).find((k) => codes[k] === c) ?? fail();
 
 function parseEnd(code: string, value: string): EndCondition {
+  // 已拿掉的「最後存活者」，舊連結還在別人手上
+  if (code === "l") return DEFAULT_SETTINGS.endCondition;
   switch (fromCode(END_CODE, code)) {
     case "time":
       return { type: "time", minutes: num(value) };
@@ -103,8 +106,6 @@ function parseEnd(code: string, value: string): EndCondition {
       return { type: "moneyGoal", amount: num(value) };
     case "laps":
       return { type: "laps", count: num(value) };
-    case "lastOneStanding":
-      return { type: "lastOneStanding" };
   }
 }
 
@@ -114,7 +115,8 @@ function parse(text: string): SharedSetup {
   if (h[0] !== VERSION) fail();
   const diceCount = num(h[3]);
   if (diceCount !== 1 && diceCount !== 2) fail();
-  const settings: GameSettings = {
+  // 舊連結的金額是老師自己填的，一律換成現在固定的
+  const settings: GameSettings = fixedRules({
     playerCount: num(h[1]),
     startingMoney: num(h[2]),
     diceCount,
@@ -125,7 +127,7 @@ function parse(text: string): SharedSetup {
     endCondition: parseEnd(h[8], h[9]),
     bonuses: readBonus(h[13]),
     ordered: h[14] === undefined ? undefined : h[14] === "1" ? true : fail(),
-  };
+  });
   // undefined 的欄位直接拿掉，跟老師本機 persist 的形狀一致
   for (const k of Object.keys(settings) as (keyof GameSettings)[]) {
     if (settings[k] === undefined) delete settings[k];

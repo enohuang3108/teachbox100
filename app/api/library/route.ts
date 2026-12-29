@@ -15,7 +15,8 @@ const MAX_BODY = 2_000_000;
 /** 同步題庫、名單與課程。用 POST：service worker 會把 /api 的 GET 存起來，登出後名單還會留在裝置上 */
 export async function POST(request: Request) {
   try {
-    const session = await auth().api.getSession({ headers: request.headers });
+    // 延長登入的 cookie 在 headers 裡，要自己帶回去；不帶的話天天用也會過期
+    const { response: session, headers: renewed } = await auth().api.getSession({ headers: request.headers, returnHeaders: true });
     if (!session) return fail("signed out", 401);
     const text = await request.text();
     if (text.length > MAX_BODY) return fail("too large", 413);
@@ -45,7 +46,9 @@ export async function POST(request: Request) {
       return takenDown.map((bank) => ({ kind: "bank" as const, id: bank }));
     });
     await forgetShared(codes);
-    return NextResponse.json({ user: { id, email, name, image }, ...synced, takenDown, sharing: await readSharing(id), links: await readLinks(id), ...(await syncPrefs(id, body)) });
+    const res = NextResponse.json({ user: { id, email, name, image }, ...synced, takenDown, sharing: await readSharing(id), links: await readLinks(id), ...(await syncPrefs(id, body)) });
+    for (const cookie of renewed?.getSetCookie() ?? []) res.headers.append("set-cookie", cookie);
+    return res;
   } catch (error) {
     console.error("[library] sync failed", error);
     return fail("unavailable", 503);

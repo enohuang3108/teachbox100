@@ -286,6 +286,13 @@ function people({ K, root }, back = false) {
 /** 小人身上的一點在畫面的哪裡 */
 const onMan = (x, y, z, turn = TURN) => screen(new THREE.Vector3(x, y, z).multiplyScalar(1.36 * SIZE).applyAxisAngle(new THREE.Vector3(0, 1, 0), turn));
 
+const BENCH_TURN = -0.2;
+function benchOn(K, bench) {
+  bench.rotation.y = BENCH_TURN;
+  for (const z of [-0.5, 0, 0.5]) K.rbox(5, 0.2, 0.4, 0.06, WOOD, bench, 0, 1.3, z); for (const y of [1.95, 2.5]) K.rbox(5, 0.42, 0.18, 0.06, WOOD, bench, 0, y, -0.85);
+  for (const x of [-1.9, 1.9]) { K.box(0.24, 1.3, 1.2, IRON, bench, x, 0.65, 0); K.box(0.2, 1.7, 0.2, IRON, bench, x, 1.95, -0.98); }
+}
+
 /** 廣場的擺設，一格一樣 */
 const PROP = { l: -4.6, r: 5.4, b: -2, t: 8 }, PROPS = ["pine", "tree", "bush", "rock", "bench", "table", "graze", "sheep"];
 function props({ K, root }) {
@@ -294,9 +301,7 @@ function props({ K, root }) {
   const tree = (i, x, s) => { const g = at(i), t = K.pine(g, x, 0, s); t.position.set(0, 0, 0); };
   tree(0, 0, 2.3); tree(1, 0.6, 2.3); tree(2, 2.4, 2);
   const stones = at(3); K.rock(stones, 0, 0, 1.6); K.rock(stones, 2.1, 0.8, 0.8);
-  const bench = at(4); bench.rotation.y = -0.2;
-  for (const z of [-0.5, 0, 0.5]) K.rbox(5, 0.2, 0.4, 0.06, WOOD, bench, 0, 1.3, z); for (const y of [1.95, 2.5]) K.rbox(5, 0.42, 0.18, 0.06, WOOD, bench, 0, y, -0.85);
-  for (const x of [-1.9, 1.9]) { K.box(0.24, 1.3, 1.2, IRON, bench, x, 0.65, 0); K.box(0.2, 1.7, 0.2, IRON, bench, x, 1.95, -0.98); }
+  benchOn(K, at(4));
   const table = at(5); K.cyl(0.9, 1.1, 0.2, IRON, table, 0, 0.1, 0, 24); K.cyl(0.13, 0.13, 5.6, TIMBER, table, 0, 2.8, 0, 10); K.cyl(1.9, 1.9, 0.24, CREAM, table, 0, 2, 0, 32);
   const N = 10; for (let i = 0; i < N; i++) K.mesh(new THREE.ConeGeometry(3.3, 1.5, 3, 1, false, (i / N) * Math.PI * 2, (Math.PI * 2) / N), K.m(i % 2 ? CREAM : RED), table, 0, 5.6, 0);
   K.mesh(new THREE.SphereGeometry(0.24, 14, 10), K.m(GOLD), table, 0, 6.45, 0);
@@ -306,6 +311,30 @@ function props({ K, root }) {
   actors.forEach((a, i) => { a.neck.rotation.set(0, i ? -0.3 : 0, i ? 0 : -0.95); a.neck.position.y = i ? 1.92 : 1.37; });
   stage.updateMatrixWorld(true); for (const { im, list } of sets) { list.forEach((n, i) => im.setMatrixAt(i, n.o.matrixWorld)); im.instanceMatrix.needsUpdate = true; }
   return { l: PROP.l, r: PROP.l + w * PROPS.length, b: PROP.b, t: PROP.t };
+}
+
+/** 坐在長椅上、筆電放在腿上寫程式的作者，4 格輪流打字。換掉草地上第一張空的長椅，所以格子跟擺設一樣大 */
+const TYPING = 4;
+function author({ K, root }) {
+  const w = PROP.r - PROP.l, turn = -Math.PI / 2 + BENCH_TURN + 0.5, F = folk(K, root), list = [], sock = K.m("#3f2e28", { top: "#3f2e28", right: "#3f2e28", noShade: true });
+  for (let i = 0; i < TYPING; i++) {
+    const at = spot(i * w, 0), bench = new THREE.Group(), lap = new THREE.Group(); bench.position.copy(at); lap.position.copy(at); lap.rotation.y = turn; root.add(bench, lap); benchOn(K, bench);
+    // 小腿、腿上的筆電；正面朝 +x
+    for (const z of [-0.36, 0.36]) K.mesh(new THREE.CapsuleGeometry(0.17, 1.35, 8, 14), sock, lap, 1.36, 0.86, z);
+    K.rbox(1.05, 0.12, 1.75, 0.05, IRON, lap, 1.1, 2, 0); const lid = new THREE.Group(); lid.position.set(1.6, 2.04, 0); lid.rotation.z = -0.32; lap.add(lid);
+    K.rbox(0.1, 1.15, 1.75, 0.04, IRON, lid, 0, 0.58, 0); K.mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.03, 24).rotateZ(Math.PI / 2), K.m(CREAM), lid, 0.06, 0.6, 0);
+    list.push(F.person(at.toArray(), turn, { ...LOOKS[1], size: SIZE }));
+  }
+  const { stage, sets } = F.build();
+  list.forEach((a, i) => {
+    const beat = [0, 1, 0, -1][i];
+    a.root.rotation.y = turn; a.body.position.set(0, 0.3, 0); a.top.rotation.set(beat * 0.025, 0, 0); a.neck.rotation.set(0, -0.3, -0.08 - Math.abs(beat) * 0.05);
+    a.legs.forEach((leg) => { leg.rotation.z = Math.PI / 2; });
+    a.arms.forEach((arm, k) => arm.rotation.set((k ? 1 : -1) * 0.05, 0, 0.86 + (k ? 1 : -1) * beat * 0.1));
+  });
+  stage.updateMatrixWorld(true);
+  for (const { im, list: nodes } of sets) { nodes.forEach((n, i) => im.setMatrixAt(i, n.o.matrixWorld)); im.instanceMatrix.needsUpdate = true; }
+  return { ...PROP, r: PROP.l + w * TYPING };
 }
 
 /** 瀑布底下的池塘。原點是瀑布落水的地方 */
@@ -333,6 +362,7 @@ window.sponsor = {
     if (kind === "pond") { pond(W); return snap(W, POND, 640, { catcher: true }); }
     if (kind === "puff") { W.K.mesh(new THREE.SphereGeometry(1, 40, 28), W.K.m("#f6eee1", { top: "#ffffff", right: "#d9d3de", noShade: true }), W.root); return snap(W, { l: -1.02, r: 1.02, b: -1.02, t: 1.02 }, 96, { quality: 0.9 }); }
     if (kind === "people-back") return snap(W, people(W, true), 1344, { catcher: true });
+    if (kind === "author") return snap(W, author(W), 1200, { catcher: true });
     if (kind === "people") return snap(W, people(W), 1792, { catcher: true });
     cup(W); return snap(W, CUP_BOX, 150, { quality: 0.9 });
   },

@@ -11,7 +11,7 @@ import { sameAssist, type Assist } from "./assist";
 import { bytesOf, keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type DevicePlays, type Kind, type SyncRequest, type SyncResponse } from "./items";
 import { landed, resetPlays, takePlays, useBankPlays } from "./my-plays";
 import { forgetKept } from "./public-client";
-import { NOBODY, useSync, useSyncState } from "./state";
+import { type SyncState, newer, NOBODY, useSync, useSyncState } from "./state";
 
 /** 一次送多少；伺服器一包收 2 MB */
 const BATCH_BYTES = 500_000;
@@ -81,7 +81,7 @@ export function merge<T extends { id: string; updatedAt: number }>(mine: T[], ki
   return [...kept, ...[...news.values()].filter((c) => c.data && !ids.has(c.id)).map((c) => c.data as unknown as T)];
 }
 
-function apply(sent: Change[], { items, cursor, rejected, sharing, links, takenDown }: SyncResponse) {
+function apply(sent: Change[], linksThen: SyncState["links"], { items, cursor, rejected, sharing, links, takenDown }: SyncResponse) {
   // 先拿掉再併：併進來的刪除紀錄沒有原因，老師只會看到它不見了
   if (takenDown?.length) takeDown(takenDown);
   tellPulled(useSyncState.getState().sharing, sharing);
@@ -97,7 +97,9 @@ function apply(sent: Change[], { items, cursor, rejected, sharing, links, takenD
       // 送出去之後又刪了一次的，留著下次再送
       if ((removed[key] ?? 0) <= change.updatedAt) delete removed[key];
     }
-    return { cursor, known, removed, sharing: sharing ?? s.sharing, links: links ?? s.links };
+    return { cursor, known, removed, sharing: sharing ?? s.sharing, // 等回應的時候打開或停止了分享：這份是之前的，不能蓋回去
+      links: s.links === linksThen ? (links ?? s.links) : s.links,
+    };
   });
   useQuestionLibrary.setState((s) => ({ banks: merge<SavedBank>(s.banks, "bank", items).sort((a, b) => b.updatedAt - a.updatedAt) }));
   useRosterLibrary.setState((s) => ({ rosters: merge<Roster>(s.rosters, "roster", items) }));
@@ -167,10 +169,11 @@ async function round() {
   for (const changes of batches(sendable(changed(), known))) {
     let sent = changes;
     for (;;) {
+      const linksThen = useSyncState.getState().links;
       const answer = await call(user.id, useSyncState.getState().cursor, sent, plays, prefs);
       // 等回應的時候別的分頁登出或換了帳號：這份不是給現在這些資料的
       if (useSyncState.getState().user?.id !== user.id) return;
-      apply(sent, answer);
+      apply(sent, linksThen, answer);
       applyPrefs(prefs, answer);
       prefs = newPrefs();
       landed(plays, answer.sharing?.mine);
@@ -183,6 +186,8 @@ async function round() {
   useSync.setState({ over: left.length - sendable(left, useSyncState.getState().known).length });
 }
 
+/** 剛登入時選的要不要共享，還沒送到 */
+let choosing: Promise<void> | null = null;
 let running: Promise<void> | null = null;
 /** 同時只跑一個；跑的時候又改了，跑完由下一次 debounce 接手 */
 export function sync(): Promise<void> {
@@ -190,6 +195,7 @@ export function sync(): Promise<void> {
   return (running ??= (async () => {
     useSync.setState({ status: "syncing" });
     try {
+      await choosing;
       // 記得雲端有、這台卻不見了，又不是老師刪的：從頭再拿一次
       const here = new Set(local().map(keyOf));
       const { known, removed, skipped } = useSyncState.getState();
@@ -199,10 +205,12 @@ export function sync(): Promise<void> {
       // 只忘掉不見的那幾份，其他的不用重送
       if (lost.length || freed) useSyncState.setState({ cursor: 0, known: Object.fromEntries(Object.entries(known).filter(([key]) => !lost.includes(key))) });
       await round();
-      useSync.setState({ status: "idle" });
+      sessionStorage.removeItem(OFFLINE_OK);
+      useSync.setState({ status: "idle", expired: null });
     } catch (error) {
       if (error instanceof OtherAccount) return void arrive();
-      useSync.setState({ status: error instanceof SignedOut ? "expired" : "failed" });
+      if (error instanceof SignedOut) expire();
+      else useSync.setState({ status: "failed" });
     } finally {
       running = null;
       // 送的時候又改了：再排一次。超過份數上限的一直都在，不算
@@ -265,6 +273,22 @@ export async function signIn() {
   location.assign(url);
 }
 
+const OFFLINE_OK = "sync-paused";
+/** 登入過期：請老師重新登入，或先不同步繼續用。選過繼續用的，這次開著分頁就不再問，看頭像上那一圈 */
+function expire() {
+  useSync.setState({ status: "expired", ...(!sessionStorage.getItem(OFFLINE_OK) && { expired: { left: unsynced() } }) });
+}
+export function keepOffline() {
+  sessionStorage.setItem(OFFLINE_OK, "1");
+  useSync.setState({ expired: null });
+}
+
+/** 換成另一個帳號：把上一位的從這台清掉，重新載入再當成剛登入 */
+export async function switchAccount() {
+  await wipe(NOTHING);
+  location.replace(`${location.pathname}?signed-in=1`);
+}
+
 /** 剛從 Google 回來。user 還沒寫進去之前，這台的東西一筆都不會送出去 */
 async function arrive() {
   useSync.setState({ status: "syncing" });
@@ -275,10 +299,11 @@ async function arrive() {
       useSync.setState({ status: "idle" });
       return void sync();
     }
-    // 上一位老師沒登出就換人：先把他的東西清乾淨，重新載入再當成剛登入
+    // 上一位老師沒登出就換人。他還有沒同步的改動（例如登入過期後繼續改）就先問，清掉就沒了
     if (before) {
-      await wipe(NOTHING);
-      return location.replace(`${location.pathname}?signed-in=1`);
+      const left = unsynced();
+      if (!left) return void (await switchAccount());
+      return useSync.setState({ status: "expired", switching: { from: before.email, to: user.email, left } });
     }
     useSync.setState({ status: "idle" });
     const { lessons, banks, rosters } = localShelf();
@@ -287,7 +312,8 @@ async function arrive() {
     if (lessons.length || banks.length || rosters.length || sharing?.byDefault === null) useSync.setState({ asking: { lessons: lessons.length, banks: banks.length, rosters: rosters.length, byDefault: sharing?.byDefault ?? true } });
     else join(true);
   } catch (error) {
-    useSync.setState({ status: error instanceof SignedOut ? "expired" : "failed" });
+    if (error instanceof SignedOut) expire();
+    else useSync.setState({ status: "failed" });
   }
 }
 let arrived: { user: SyncResponse["user"]; theme: ThemeKey | null; assist: Assist | null } | null = null;
@@ -329,8 +355,11 @@ export function join(add: boolean, byDefault?: boolean) {
   arrived = null;
   // 還沒送出去之前不能寫「已同步」
   useSync.setState({ asking: null, status: "syncing" });
-  // 先存選擇再送題庫。沒存成的話伺服器當作還沒問過，不會公開，「我的教材」會再問一次
-  void (byDefault === undefined ? Promise.resolve() : changeSharing({ byDefault }).catch(() => {})).then(sync);
+  // 先存選擇再送題庫。帳號還沒問過的，沒存成也不會公開；以前選過共享、這次不要的，就把這台帶進去的標成只有自己
+  const keepPrivate = () => byDefault === false && useQuestionLibrary.setState((s) => ({ banks: s.banks.map((b) => (b.from ? b : { ...b, private: true as const, updatedAt: newer(b.updatedAt) })) }));
+  // 選擇還在送的時候，別的動作觸發的同步也要等它：不然題庫會搶先公開
+  if (byDefault !== undefined) choosing = changeSharing({ byDefault }).then(() => {}, () => void keepPrivate()).finally(() => (choosing = null));
+  void sync();
 }
 
 /** 把這位老師的東西從這台清掉。記憶體裡還有一份，呼叫完要馬上重新載入 */

@@ -164,7 +164,8 @@ export function QuestionBankStep({
           })}
           </IconTips>
         </RadioGroup>
-        <label className="flex cursor-pointer items-center gap-3 border-t border-dashed border-border px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors duration-hover hover:bg-muted/60">
+        {/* relative：看不見的檔案欄位要關在這裡，不然它拿到焦點時整張設定卡會被往上推 */}
+        <label className="relative flex cursor-pointer items-center gap-3 border-t border-dashed border-border px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors duration-hover hover:bg-muted/60">
           <Upload className="size-4" aria-hidden />
           匯入 .xlsx（點這裡選檔，或拖進清單）
           <input
@@ -251,9 +252,10 @@ export function QuestionBankStep({
           onClose={() => setEditing(null)}
           onSave={(draft) => {
             const id = saveBank(draft);
-            if (!id) return;
+            if (!id) return null;
             onSelect(id);
             setEditing(null);
+            return id;
           }}
           onDelete={
             editing.id

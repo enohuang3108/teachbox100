@@ -22,7 +22,7 @@ async function fetchShare<K extends ShareUnit>(unit: K, id: string) {
   const res = await fetch(`/api/share/${id}`);
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(String(res.status));
-  const share = (await res.json()) as { unit: string; hash: string; expiresAt: number };
+  const share = (await res.json()) as { unit: string; hash: string; expiresAt: number | null };
   const setup = share.unit === unit ? await decodeFor(unit, share.hash) : null;
   return setup && { setup, expiresAt: share.expiresAt };
 }
@@ -58,13 +58,15 @@ export function useSharedSetup<K extends ShareUnit>(
   useEffect(() => {
     let alive = true;
     const clearHash = () => history.replaceState(null, "", location.pathname);
-    const loaded = (setup: SetupOf<K>, expiresAt?: number) => {
+    const loaded = (setup: SetupOf<K>, expiresAt?: number | null) => {
       const quiz = questionsIn(setup as object);
       applyRef.current(setup, quiz && receiveSharedBank(quiz.questions, quiz.title), false);
       toast.success("已載入分享連結", {
+        // 右下角是開始鈕
+        position: "top-center",
         // 預設 4 秒；設定視窗同時打開，老師視線不在提示上，留久一點
         duration: 6_000,
-        description: expiresAt && `這個連結會在 ${dateLabel(expiresAt)} 過期`,
+        description: !!expiresAt && `這個連結會在 ${dateLabel(expiresAt)} 過期`,
       });
     };
 
@@ -98,11 +100,11 @@ export function useSharedSetup<K extends ShareUnit>(
           .then((share) => {
             if (!alive) return;
             if (share) loaded(share.setup, share.expiresAt);
-            else toast.error("找不到這個分享連結，可能已過期");
+            else toast.error("這個連結已經停止分享或過期了", { position: "top-center" });
           })
           .catch(() => {
             if (alive)
-              toast.error("分享的設定沒有載入", { duration: Infinity, action: { label: "再試一次", onClick: open } });
+              toast.error("分享的設定沒有載入", { position: "top-center", duration: Infinity, action: { label: "再試一次", onClick: open } });
           });
       open();
     } else {

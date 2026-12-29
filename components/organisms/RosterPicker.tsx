@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Pencil, Plus } from "lucide-react";
+import { DiscardDialog } from "@/components/atoms/ConfirmDialog";
 import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
@@ -110,14 +111,17 @@ export function RosterEditor({ initial, others, onSave, onDelete, onClose }: {
   const [text, setText] = useState(initial.names.join("\n"));
   const [tried, setTried] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const close = () => (title === initial.title && text === initial.names.join("\n") ? onClose() : setLeaving(true));
   const draft = { id: initial.id, title, names: parseNames(text) };
   const error = rosterError(draft, others);
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && !leaving && close()}>
       <DialogContent className="bg-card max-h-[94dvh] max-w-md overflow-y-auto rounded-2xl">
         <DialogTitle className="text-h3 text-ink">{initial.id ? "編輯班級" : "新增班級"}</DialogTitle>
         <DialogDescription className="sr-only">班級名稱與學生姓名</DialogDescription>
+        {leaving && <DiscardDialog onStay={() => setLeaving(false)} onLeave={onClose} />}
         <label className="flex flex-col gap-1.5">
           <span className="text-ink text-sm font-semibold">班級名稱</span>
           <Input value={title} maxLength={MAX_TITLE} placeholder="例如：三年二班" onChange={(e) => setTitle(e.target.value)} />

@@ -1,8 +1,7 @@
 import { existsSync } from "node:fs";
 import { expect, it } from "vitest";
 import { hubs, pages } from "@/app/pages.config";
-import { isCrawler } from "./link-preview";
-import { ogImagePath } from "./og-image";
+import { isCrawler, ogImagePath } from "./link-preview";
 
 it.each([
   "facebookexternalhit/1.1;line-poker/1.0",
@@ -22,6 +21,7 @@ it.each([
   null,
 ])("是人，照常轉到單元：%s", (agent) => expect(isCrawler(agent)).toBe(false));
 
-it("每個單元、分類頁、首頁與題庫連結都有預覽圖（scripts/covers/og.mjs）", () => {
-  expect([...Object.keys(pages), ...Object.keys(hubs), "home", "bank"].filter((key) => !existsSync(`public${ogImagePath(key)}`))).toEqual([]);
+it("每個單元、分類頁與題庫連結都有預覽圖（scripts/og-image.mjs）", () => {
+  expect([...Object.keys(pages), ...Object.keys(hubs)].filter((key) => !existsSync(`app${ogImagePath(key)}`))).toEqual([]);
+  expect(existsSync(`public${ogImagePath("bank")}`)).toBe(true);
 });

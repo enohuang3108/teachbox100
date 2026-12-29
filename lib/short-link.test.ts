@@ -23,6 +23,8 @@ import {
   noteChanged,
   IP_BYTES_PER_DAY,
   PER_MINUTE,
+  actionWait,
+  requestWait,
 } from "./short-link";
 
 vi.mock("server-only", () => ({}));
@@ -126,6 +128,17 @@ describe("建立次數與寫入量", () => {
     expect(results).toEqual([...Array(PER_MINUTE).fill(true), false]);
     expect(await allowRequest("5.6.7.8")).toBe(true);
     expect([...store.values()].every((e) => e.ttl === 60)).toBe(true);
+  });
+
+  it("被擋下時說得出還要幾秒；課程的連結是今天用完了就回 0", async () => {
+    for (let i = 0; i <= PER_MINUTE; i++) await allowRequest("1.2.3.4");
+    store.get("share-rate:1.2.3.4")!.ttl = 37;
+    expect(await requestWait("1.2.3.4")).toBe(37);
+    for (let i = 0; i <= 20; i++) await allowAction("link", "u1");
+    store.get("link-rate:u1")!.ttl = 12;
+    expect(await actionWait("link", "u1")).toBe(12);
+    store.delete("link-rate:u1");
+    expect(await actionWait("link", "u1")).toBe(0);
   });
 
   it("一個 IP 一天的量用完就擋到明天，而且不會用掉別人的", async () => {

@@ -5,7 +5,8 @@ import { Input } from "@/components/atoms/shadcn/input";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { IconButton } from "@/components/atoms/IconButton";
 import { LessonLink } from "@/components/my/LessonLink";
-import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
+import { MyPage, toastRemoved } from "@/components/my/MyPage";
+import { Pill } from "@/components/my/Pill";
 import { RenameLessonDialog } from "@/components/organisms/SaveLessonDialog";
 import { ShareDialog } from "@/components/organisms/ShareDialog";
 import { LESSON_REF, MAX_LESSONS, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
@@ -117,7 +118,7 @@ export function LessonList() {
                   </IconButton>
                 </span>
                 </div>
-                {signedIn && <LessonLink lesson={lesson} unit={unit} unitTitle={unitTitle} link={links[lesson.id]} />}
+                {signedIn && <LessonLink lesson={lesson} unit={unit} />}
               </li>
             );
           })}

@@ -93,6 +93,17 @@
   height: 100%;
 }
 
+/* 坐在長椅上打字的作者：一張圖 4 格輪流播 */
+.plaza-author {
+  background-size: 400% 100%;
+  animation: author-type 0.64s steps(4, jump-none) infinite;
+}
+@keyframes author-type {
+  to {
+    background-position-x: 100%;
+  }
+}
+
 /* 走路、轉身、喝咖啡的時間表每個人不同，在 Stroller.tsx 排 */
 .plaza-walk {
   --wide: calc(100cqw - var(--u) * 6.4);
@@ -364,6 +375,10 @@
   }
 }
 @media (max-width: 767px) {
+  /* 排在右邊那欄時，長椅不要被畫面邊緣切到 */
+  .plaza-author {
+    left: 50%;
+  }
   .plaza {
     --cols: 2;
     --row: 8.6;
@@ -375,6 +390,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .plaza-author,
   .person-stack,
   .plaza-crowd li[data-mine] :is(.person-frame, .person-stack),
   .newcomer .person[data-sip] :is(.person-stand, .person-stack img),

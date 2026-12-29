@@ -6,7 +6,7 @@ const getSession = vi.fn();
 const allowAction = vi.fn();
 const [saveLink, closeLink] = [vi.fn(), vi.fn()];
 vi.mock("@/lib/auth", () => ({ auth: () => ({ api: { getSession } }) }));
-vi.mock("@/lib/short-link", () => ({ allowAction: (...a: unknown[]) => allowAction(...a) }));
+vi.mock("@/lib/short-link", () => ({ allowAction: (...a: unknown[]) => allowAction(...a), actionWait: async () => 37 }));
 vi.mock("@/lib/library/links", () => ({ readLinks: async () => ({}), saveLink: (...a: unknown[]) => saveLink(...a), closeLink: (...a: unknown[]) => closeLink(...a) }));
 
 let hash = "";

@@ -14,7 +14,6 @@ export const home = defineLiteUnit({
   scene: { url: HOME_SCENE, size: HOME_SCENE_SIZE },
   // 排版用的高是 100svh、畫布是 100lvh（scene.js 的 H 與 CH）：還沒排版就先用視窗大小，排好版後 stage.ts 會重送
   view: () => { const { width, height } = screenSize(); return { width, height, canvasHeight: height, dpr: devicePixelRatio || 1 }; },
-  fixedQuality: true,
   // __keepScene：沒有顯示卡的自動化測試用，再慢也不收掉 3D
   init: () => ({ keep: "__keepScene" in window, theme: savedTheme(), rest: { url: new URL(HOME_REST, location.href).href, size: HOME_REST_SIZE }, field: new URL(HOME_FIELD, location.href).href }),
   onFail: showStill,

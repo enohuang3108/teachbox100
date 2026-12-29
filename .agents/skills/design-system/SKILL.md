@@ -1,9 +1,9 @@
 ---
 name: design-system
-description: TeachBox100 的紙感設計語言 —— 色彩、字級、層級、動效的 token 與挑選規則。寫或改任何 UI 之前讀：新元件、改版型、調顏色、加動畫、開新頁。Read before writing or changing any UI in this repo.
+description: 教學箱子的紙感設計語言 —— 色彩、字級、層級、動效的 token 與挑選規則。寫或改任何 UI 之前讀：新元件、改版型、調顏色、加動畫、開新頁。Read before writing or changing any UI in this repo.
 ---
 
-# TeachBox100 design system
+# 教學箱子 design system
 
 **Token 的值住在 `styles/globals.css`，這份只講怎麼挑。** 值寫兩份就會有兩個版本。
 
@@ -25,7 +25,7 @@ description: TeachBox100 的紙感設計語言 —— 色彩、字級、層級�
 
 | 要表達的 | 用 |
 |---|---|
-| 頁面底、卡片底 | `bg-paper`（頁）、`bg-card`（卡）、`bg-muted`（凹下去的區塊） |
+| 頁面底、卡片底 | 單元以外的頁一律用首頁的米白 `STAGE_COLORS[0]`（`components/home/stage.ts`，2026-12-29 定案）；單元頁 `bg-paper`；`bg-card`（卡）、`bg-muted`（凹下去的區塊） |
 | 次級底、選取態 | `bg-secondary` / `bg-accent`（hover） |
 | 主要文字 / 次要文字 | `text-foreground`、`text-muted-foreground` |
 | 分隔線 / 較實的邊 | `border-border`、`border-stone`、`border-ink` |
@@ -45,7 +45,7 @@ DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，改 token 時才會
 
 | 角色 | class |
 |---|---|
-| 品牌名 | `text-display`；首頁的 TeachBox100 另用 Bungee（`home.css`，字型檔只有那幾個字元，不能拿去寫別的字） |
+| 品牌名 | `text-display`；頂列的名字跟著 logo（`AppChrome` 的 `Logo`） |
 | 分類頁標題 | `text-hero` |
 | 頁面副標 | `text-h1` |
 | 區塊標題 | `text-h2` |
@@ -91,7 +91,7 @@ DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，改 token 時才會
 
 鍵盤觸發的動作不做動畫 —— 一天按上百次的東西，動畫只會讓它變慢。
 
-換頁全站都是 view transition 淡入淡出 0.2s（`styles/globals.css` 的 `::view-transition-*`），別在元件裡另寫時長。3D 還沒畫好時不要拿東西蓋著等。
+換頁全站都是 view transition，舊頁先淡掉、新頁再淡入，共 0.2s，頂列不動（`styles/globals.css` 的 `::view-transition-*`），別在元件裡另寫時長。3D 還沒畫好時不要拿東西蓋著等。
 
 Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
 
@@ -126,7 +126,7 @@ Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
 | `bg-white` / `bg-black` | `bg-card` / `bg-paper` / `bg-ink` |
 | `transition-all duration-300` | 列舉屬性 + `duration-hover` |
 | `hover:scale-105` | `hover:-translate-y-[3px]` |
-| `bg-gradient-to-br from-background via-muted/30` | `bg-paper` + 格線（`Background.tsx`） |
+| `bg-gradient-to-br from-background via-muted/30` | `bg-paper`，不加格線（`Background.tsx`） |
 | `backdrop-blur` 卡片、`blur-xl` 光暈 | 實色 `bg-card`（紙感語言不用玻璃） |
 | 常駐 `animate-pulse` 狀態點 | 刪掉 |
 | 每個選項一個色相的 RadioGroup | `SELECTED_OPTION`（`lib/ui-classes.ts`） |

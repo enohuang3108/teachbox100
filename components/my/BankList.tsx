@@ -2,7 +2,8 @@
 
 import { Input } from "@/components/atoms/shadcn/input";
 import { IconButton } from "@/components/atoms/IconButton";
-import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
+import { MyPage, toastRemoved } from "@/components/my/MyPage";
+import { Pill } from "@/components/my/Pill";
 import { ShareBankDialog } from "@/components/my/ShareBankDialog";
 import { SharingRow } from "@/components/my/SharingRow";
 import { AskShare } from "@/components/my/AskShare";
@@ -39,7 +40,7 @@ export function BankList() {
   const signedIn = useSyncState((s) => s.user !== null);
   const [query, setQuery] = useState("");
   const [dragging, setDragging] = useState(false);
-  const { errors, importFile, copied, downloadTemplate } = useBankTools({ allowShort: true, templateName: "TeachBox100 題庫範本.xlsx" });
+  const { errors, importFile, copied, downloadTemplate } = useBankTools({ allowShort: true, templateName: "教學箱子 題庫範本.xlsx" });
   const word = banks.length > SEARCH_FROM ? query.trim().toLowerCase() : "";
   const shown = banks.filter((b) => b.title.toLowerCase().includes(word));
 
@@ -100,7 +101,7 @@ export function BankList() {
               新增題庫
             </Pill>
             <Pill asChild soft className="focus-within:ring-ring cursor-pointer focus-within:ring-2">
-              <label>
+              <label className="relative">
                 <Upload className="size-5" aria-hidden />
                 匯入 Excel
                 <input
@@ -203,7 +204,9 @@ export function BankList() {
           allowShort
           onClose={() => setEditing(null)}
           onSave={(draft) => {
-            if (saveBank(draft)) setEditing(null);
+            const id = saveBank(draft);
+            if (id) setEditing(null);
+            return id;
           }}
         />
       )}

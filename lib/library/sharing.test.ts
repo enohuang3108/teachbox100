@@ -131,6 +131,19 @@ describe("要不要自動共享", () => {
     expect(await state()).toEqual({ a: "private", b: true });
   });
 
+  it("同一次同步裡改名單又刪題庫：刪掉的馬上找不到、代碼停用；以前漏掉的下次也會清掉", async () => {
+    await sync("u1", [bank("自然"), bank("數學")]);
+    const code = (await readSharing("u1")).banks.自然.code;
+    await sync("u1", [roster(["王小明"]), gone("自然", T + 1)]);
+    const listed = async () => (await pg.query<{ bank_id: string }>("select bank_id from public_banks")).rows.map((r) => r.bank_id);
+    expect(await listed()).toEqual(["數學"]);
+    await expect(read(code)).rejects.toThrow("closed");
+    // 修好之前留下來的
+    await pg.query("insert into public_banks (user_id, bank_id, title, grade, subject, easy, normal, hard, plays, terms) values ('u1', '自然', '自然', 1, '自然', 5, 0, 0, 0, '{}')");
+    await sync("u1", [roster(["陳小華"], T + 2)]);
+    expect(await listed()).toEqual(["數學"]);
+  });
+
   it("改成不共享時清快取失敗，再按一次就真的讀不到", async () => {
     const code = await share();
     later(2 * 60_000); // 剛變動的那一分鐘不用快取

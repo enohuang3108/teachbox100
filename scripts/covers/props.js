@@ -431,6 +431,66 @@ export const COVERS = {
     for (let x = 0; x < 3; x++) for (let z = 0; z < 3; z++) { mesh(slab(C - 0.5, C - 0.5, 0.14, 0.8), m("#a5dbbd", { top: "#a5dbbd" }), g, (x - 1) * C, 0.9, (z - 1) * C).castShadow = false; herd.sheep([(x - 1) * C, 1.04, (z - 1) * C], -1.05, { size: 1.05 }); }
     herd.build();
   },
+
+  /** 沒有網路：前面的鐵軌缺一段，火車停下來等 */
+  offline({ K, g }) {
+    const o = new THREE.Group(); g.add(o); o.rotation.y = -0.3;
+    const track = (from, n) => {
+      for (let i = 0; i < n; i++) K.rbox(0.13, 0.07, 0.84, 0.03, TIMBER, o, from + 0.125 + i * 0.25, 0.235, 0);
+      for (const z of [-0.3, 0.3]) K.rbox(n * 0.25, 0.07, 0.08, 0.02, IRON, o, from + n * 0.125, 0.305, z);
+    };
+    // 兩塊地，中間斷開
+    for (const [x, w] of [[-0.95, 2.3], [1.72, 1.2]]) K.mesh(K.slab(w, 1.7, 0.2, 0.32), K.m(GRASS, { top: GRASS_TOP }), o, x, 0, 0);
+    track(-2.08, 9); track(1.13, 4);
+    const [engine, car] = toyTrain(K, o).map((c, i) => (i > 1 ? c.removeFromParent() : c)); engine.position.set(-0.55, 0.2, 0); car.position.set(-1.53, 0.2, 0);
+    K.rbox(0.08, 0.1, 0.1, 0.02, IRON, o, -1.06, 0.62, 0);
+  },
+
+  /** 頁面沒有載入完整：拼圖少一片，那一片掉在前面 */
+  "broken-page"({ K, g }) {
+    const { m, mesh } = K, S = 2.6, R = 0.42;
+    // 一片：四邊依序是下、右、上、左，1 凸、-1 凹、0 平
+    const piece = (sides, c, parent) => {
+      const s = new THREE.Shape(), at = (k, u, v) => { const [a, b] = [u - S / 2, -S / 2 - v], r = (k * Math.PI) / 2; return [a * Math.cos(r) - b * Math.sin(r), a * Math.sin(r) + b * Math.cos(r)]; };
+      s.moveTo(...at(0, 0, 0));
+      sides.forEach((way, k) => {
+        if (way) for (let i = 0; i <= 24; i++) { const t = -0.25 * Math.PI + (i / 24) * 1.5 * Math.PI; s.lineTo(...at(k, S / 2 - Math.cos(t) * R, way * (Math.sin(t) * R + R * 0.68))); }
+        s.lineTo(...at(k, S, 0));
+      });
+      return mesh(new THREE.ExtrudeGeometry(s, { depth: 0.6, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.08, bevelSegments: 3, curveSegments: 12 }), m(c), parent);
+    };
+    const board = new THREE.Group(); board.rotation.x = -0.16; board.position.set(-0.8, 0.05, -0.8); g.add(board);
+    piece([0, 1, 1, 0], "#3f6fc4", board).position.set(-S / 2, S / 2, 0);
+    piece([0, 0, -1, -1], GOLD, board).position.set(S / 2, S / 2, 0);
+    piece([-1, 1, 0, 0], RED, board).position.set(-S / 2, S * 1.5, 0);
+    // 缺的那一片躺在右前方
+    const lost = piece([1, 0, 0, -1], GRASS, g); lost.rotation.set(-UP, 0, 0.35); lost.position.set(3.4, 0.1, 2.2);
+  },
+
+  /** 找不到這一頁：岔路口的路牌，迷路的羊 */
+  "not-found"({ K, g }) {
+    const { m, mesh, slab, cyl } = K, herd = folk(K, g);
+    mesh(slab(12.4, 7.4, 0.8, 2.6), m(GRASS, { top: GRASS_TOP }), g, 0, 0, 0);
+    cyl(0.34, 0.38, 10.4, TIMBER, g, -1.4, 6, -0.6, 24); mesh(new THREE.SphereGeometry(0.52, 24, 16), m(GOLD), g, -1.4, 11.3, -0.6);
+    // 兩塊箭頭牌，一左一右
+    const arrow = (y, way, c, text, turn) => {
+      const o = new THREE.Group(), s = new THREE.Shape(), w = 2.9, h = 1.06; o.position.set(-1.4, y, 0); o.rotation.set(0, turn, way * 0.05); g.add(o);
+      s.moveTo(-way * w, -h); s.lineTo(way * (w - 0.5), -h); s.lineTo(way * (w + 0.8), 0); s.lineTo(way * (w - 0.5), h); s.lineTo(-way * w, h); s.closePath();
+      mesh(new THREE.ExtrudeGeometry(s, { depth: 0.4, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.1, bevelSegments: 3 }), m(c), o);
+      const t = word(text, 2, 1.7, { color: "#fffaf0", size: 0.95 }); t.position.z = 0.53; o.add(t);
+    };
+    arrow(9.2, 1, RED, "?", -0.06); arrow(6.4, -1, "#3f6fc4", "?", 0.1);
+    herd.sheep([3.1, 0.8, 1.3], -1.05, { size: 1.5 }); herd.build();
+  },
+
+  /** 抽籤分類頁：三種抽法擺在一起，道具就是各單元封面那幾件 */
+  draw({ K, g }) {
+    const put = (x, z, s) => { const o = new THREE.Group(); o.position.set(x, 0, z); o.scale.setScalar(s); g.add(o); return o; };
+    COVERS.wheel({ K, g: put(-4.6, -0.6, 1.15) });
+    const M = COVERS.gacha({ K, g: put(3.4, -1, 0.56) });
+    dieAt(K, g, { top: 5, front: 1, x: -0.9, z: 4.4, s: 2.3, turn: -0.12 });
+    return M;
+  },
 };
 
 /** 大富翁的圖拼在首頁那一張裡，順序照 components/home/islands/models.js 的 ATLAS */

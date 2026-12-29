@@ -1,6 +1,7 @@
 "use client";
 
-import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
+import { MyPage, toastRemoved } from "@/components/my/MyPage";
+import { Pill } from "@/components/my/Pill";
 import { RosterEditor, rosterFull } from "@/components/organisms/RosterPicker";
 import { noteRestored } from "@/lib/library/state";
 import { MAX_ROSTERS, useRosterLibrary, type RosterDraft } from "@/lib/rosters/library";

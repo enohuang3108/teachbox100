@@ -5,6 +5,7 @@ import { createSlowWatch } from "@/lib/gl/slow-watch";
 import type { Draw, Renderer } from "@/lib/gl/renderer";
 import { identity, lookAt, perspective, type V3 } from "@/lib/gl/math";
 import type { Node } from "@/lib/gl/node";
+import { LOWEST, startLevel } from "@/lib/three-quality";
 import { runWorker, type BaseInit } from "@/lib/gl/worker-shell";
 import { canvasPixels } from "@/lib/gl/first-frame";
 import { createGame } from "@/components/cannon-lite/game";
@@ -22,6 +23,7 @@ import { quatFromEuler, quatAxisAngle, quatMul, type Quat } from "@/lib/gl/quat"
 import { streamScene, type Built, type HomeFile, type Pose } from "./scene";
 
 type Init = BaseInit & { keep: boolean;
+  deviceMemory?: number;
   size: number;
   /** 其餘的世界：開場畫完才抓 */
   rest: { url: string; size: number };
@@ -108,7 +110,7 @@ function timeline(y: number, H: number, aspect: number) {
 }
 // 影子範圍跟著鏡頭的焦點，位置對齊陰影圖的格子（scene.js 的 light）
 const SUN: V3 = (() => { const l = Math.hypot(-22, 40, 20); return [-22 / l, 40 / l, 20 / l]; })();
-let lightAt = "";
+let lightAt = "", shadowAge = 0;
 function sunAt(focus: V3, reach: number) {
   const r = lookAt(identity(), SUN, [0, 0, 0]); // 欄是太陽座標的 x、y、z 軸
   const ax: V3 = [r[0], r[1], r[2]], ay: V3 = [r[4], r[5], r[6]], az: V3 = [r[8], r[9], r[10]];
@@ -117,9 +119,10 @@ function sunAt(focus: V3, reach: number) {
   const qx = Math.round(dot(focus, ax) / texel) * texel, qy = Math.round(dot(focus, ay) / texel) * texel, qz = dot(focus, az);
   const target = [0, 1, 2].map((i) => ax[i] * qx + ay[i] * qy + az[i] * qz) as V3;
   const key = `${qx}|${qy}|${qz.toFixed(3)}`;
-  if (key === lightAt) return; // 影子範圍沒動：陰影圖不用重畫
+  if (key === lightAt) return false; // 影子範圍沒動：陰影圖不用重畫
   lightAt = key;
   renderer!.setLight({ ...file!.light!, target, position: target.map((v, i) => v + SUN[i] * 200) as V3, camera: { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 420 } });
+  return true;
 }
 
 // ---------- 火車與鋪軌：world.js 的 train、railZone.tick ----------
@@ -134,7 +137,7 @@ function lineAt(d: number) {
 let lastHead: number | null = null, shown = 0, shadowMoved = false, toot = 0, steam = 0;
 /** 車頭煙囪口：車頭座標 (0.29, 1.3, 0) 換到世界座標（world.js 的 localToWorld） */
 const chimney = (car: Node): V3 => { const m = car.matrixWorld, x = 0.29, y = 1.3; return [m[0] * x + m[4] * y + m[12], m[1] * x + m[5] * y + m[13], m[2] * x + m[6] * y + m[14]]; };
-function animate(t: number, dt: number, head: number) {
+function animate(t: number, dt: number, head: number, real: number) {
   const C = file!.consts!;
   if (toot > 0) { toot = Math.max(0, toot - dt * 1.4); shadowMoved = true; }
   if (line) {
@@ -163,11 +166,11 @@ function animate(t: number, dt: number, head: number) {
   // 車頭前面先鋪好兩節多
   if (laid.length) {
     const want = (head + 2.4 * C.CELL - C.from) / C.CELL, before = shown;
-    shown += (want - shown) * (1 - Math.exp(-dt * 14));
+    shown += (want - shown) * (1 - Math.exp(-real * 14));
     if (Math.abs(shown - before) > 1e-4) shadowMoved = true;
     laid.forEach((r, i) => { const k = clamp(shown - i + 0.02); r.node.visible = k > 0.02; r.node.position.y = r.rest + (1 - outBack(k)) * 5; r.node.scale.setScalar(0.4 + 0.6 * k); });
     for (const b of blocks) {
-      const gone = shown > b.i - 0.4, k = b.k + ((gone ? 0 : 1) - b.k) * (1 - Math.exp(-dt * 12));
+      const gone = shown > b.i - 0.4, k = b.k + ((gone ? 0 : 1) - b.k) * (1 - Math.exp(-real * 12));
       // 鋪到這裡、樹石被清掉：冒一陣煙
       if (gone && !b.gone && game) {
         const m = b.node.matrixWorld;
@@ -302,20 +305,26 @@ function act(hit: ReturnType<typeof pick>) {
   else if (hit.i === 3) toys?.drawCapsule();
 }
 
-// ---------- 太慢時的退路（跟 three.js 版同一套門檻） ----------
-const speed = createSlowWatch({ slow: 30, tooSlow: 45 });
-let low = false, stopped = false, warming = false, keep = false;
+// ---------- 太慢時的退路：先降像素，再降像素並關陰影，還是很慢就放棄 3D；順了會升回來 ----------
+let speed = createSlowWatch({ tooSlow: 45 });
+let level = 0, stopped = false, warming = false, keep = false;
+/** 關陰影時記下原本會投影子的，升回來才還得回去 */
+const dimmed = new Set<Draw>();
 function watchSpeed(now: number) {
   const act = speed.step(now);
-  if (act === "low") { low = true; shadowMoved = true; place(); }
-  else if (act === "stop") { stopped = true; shell.fail("這台裝置跑不順，改放靜態圖"); }
+  if (act === null) return;
+  if (act === "stop") { stopped = true; shell.fail("這台裝置跑不順，改放靜態圖"); return; }
+  level = act;
+  if (level < LOWEST) { for (const d of dimmed) d.cast = true; dimmed.clear(); }
+  shadowMoved = true;
+  place();
 }
 
 // ---------- 畫面大小 ----------
 function place() {
   if (!view || !canvas) return;
   const { width: W, canvasHeight: CH, dpr } = view;
-  const [w, h] = canvasPixels({ width: W, height: CH, dpr: low ? Math.min(dpr, 1) : dpr }, cap, 0);
+  const [w, h] = canvasPixels({ width: W, height: CH, dpr }, cap, level);
   // 大小沒變就不要設：設了會清空畫布，第一格要重新等主執行緒掛上
   if (canvas.width !== w) canvas.width = w;
   if (canvas.height !== h) canvas.height = h;
@@ -348,6 +357,8 @@ async function init(m: Init) {
   warming = !!m.warm;
   keep = m.keep;
   cap = m.cap;
+  level = startLevel(m.deviceMemory);
+  speed = createSlowWatch({ tooSlow: 45, start: level });
   rest = m.rest;
   fieldUrl = m.field;
   palette = createPalette(m.theme, (shadowColor) => renderer?.setLook({ sideRight: file!.sideRight!, shadowColor }));
@@ -400,21 +411,28 @@ function setup() {
 }
 
 // ---------- 每一格 ----------
-let scrollTarget = 0, y = 0, last = 0;
+let scrollTarget = 0, y = 0, last = 0, asleep = false;
+/** 主執行緒要知道這個捲動位置畫好了沒（一次跳很遠、回到首頁）：畫完回報一次 */
+let jump = 0;
 function frame(now: number, r: Renderer) {
   if (stopped || !file || !view || !draws.length) return false;
   // 滑過 logo 的預熱：人還在別頁（可能正在玩），畫好一格就停，進到首頁（stage.ts 送來版面）才繼續
   if (warming && !layout && firstSeen === firstTotal && shell.marks.drawn) return false;
-  if (layout && !keep) watchSpeed(now);
+  // 目錄蓋滿畫面：清空一次之後就整段不跑，看目錄時不佔 CPU 與顯示卡
+  const covered = !!layout && scrollTarget >= layout.catalogTop - 2;
+  if (covered && asleep) { last = now; return; }
+  asleep = covered && restDone && !!game;
+  if (covered) speed.restart();
+  else if (layout && !keep) watchSpeed(now);
   if (stopped) return false;
-  const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 0.001;
+  const real = last ? clamp((now - last) / 1000, 0.001, 0.25) : 0.001, dt = Math.min(real, 0.05);
   last = now;
   // 捲動位置由主執行緒平滑好傳來（跟標題、四站文字的淡入淡出用同一個數字）
   y = scrollTarget;
   const { width: W, height: H, canvasHeight: CH } = view, aspect = W / H;
   const { head, pose: P, p, stage } = timeline(y, H, aspect);
   palette?.step(dt);
-  animate(now / 1000, dt, head);
+  animate(now / 1000, dt, head, real);
   stepDeskDie(dt);
   castles(dt, head);
   // 人與羊一直在動：照 folk.js 每格寫回，陰影跟著重畫（three.js 版的陰影本來就每格重畫）
@@ -444,12 +462,18 @@ function frame(now: number, r: Renderer) {
   if (flock) {
     flock.drift(now / 1000, dt, { W, H, pose: P, stage, y, over, camera: camWorld }, dom);
   }
-  sunAt(P.f, 64);
   syncPools();
-  if (shadowMoved) { r.invalidateShadow(); shadowMoved = false; }
+  // 捲動時火車與光每格都在動，陰影圖隔一格（降過畫質隔兩格）才重畫：影子慢 1/60 秒看不出來，繪製少三成。
+  // 光跟陰影圖要一起換，不然影子會錯位
+  const due = ++shadowAge > (level ? 2 : 1) || jump > 0 || firstSeen < firstTotal || !layout;
+  if (due) {
+    if (sunAt(P.f, 64)) shadowMoved = true;
+    if (shadowMoved) { r.invalidateShadow(); shadowMoved = false; shadowAge = 0; }
+  }
   const list = over < H - 2 ? (game ? game.draws(draws.slice()) : draws) : [];
-  if (low) for (const d of list) d.cast = false; // 降畫質：不畫陰影
+  if (level >= LOWEST) for (const d of list) if (d.cast) { dimmed.add(d); d.cast = false; }
   r.render(list);
+  if (jump) { shell.ctx.postMessage({ type: "placed", jump }); jump = 0; }
   if (firstSeen === firstTotal && (layout || !warming)) {
     shell.complete({ drawCalls: r.drawCalls.last });
     void loadRest().catch((error) => shell.fail(error));
@@ -472,7 +496,7 @@ const shell = runWorker<Init>({
   message(data) {
     if (data.type === "resize") { view = data as unknown as View; place(); }
     else if (data.type === "layout") layout = data as unknown as Layout;
-    else if (data.type === "frame") { scrollTarget = data.y as number; dom = { texts: data.texts as Dom["texts"] }; }
+    else if (data.type === "frame") { scrollTarget = data.y as number; if (data.jump) { jump = data.jump as number; asleep = false; } dom = { texts: data.texts as Dom["texts"] }; }
     // 點擊或滑過去：打中什麼（滑過去只回報有沒有，讓主執行緒換游標）
     else if (data.type === "pick") { const hit = pick(data.x as number, data.y as number); if (data.hover) shell.ctx.postMessage({ type: "hover", hit: !!hit }); else act(hit); }
     // 四站的動作按鈕（data-play）：城堡戰放隕石、全線通車鳴笛（大富翁、抽籤之後補）

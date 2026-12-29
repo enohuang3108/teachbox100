@@ -6,7 +6,7 @@ import { joinedId } from "./joined-id";
 import { flushPlays } from "./plays";
 import { NOT_BLOCKED } from "./settle";
 import { tellAdmin } from "./tell-admin";
-import { queryTerms, SUBJECTS, type PublicPage, type PublicSearch, type Reason } from "./public";
+import { SUBJECTS, wantedFrom, type PublicPage, type PublicSearch, type Reason } from "./public";
 
 const PAGE = 20;
 /** 官方題庫一共就幾十份，照年級排時不分頁，才能一眼往下找 */
@@ -23,10 +23,14 @@ export const forgetPublic = () => changed([TAG]);
 type Row = { code: string; title: string; name: string | null; grade: number; subject: string; easy: number; normal: number; hard: number; plays: number; seq: string | number };
 
 export async function searchPublic({ query, grade, subject, official, after, sort }: PublicSearch): Promise<PublicPage> {
-  const terms = queryTerms(query).sort();
+  const wanted = wantedFrom(query);
+  // 一般的字用索引找；講到年級或科目的，名稱裡有或分類就是它都算
+  const isPlace = (w: (typeof wanted)[number]) => w.grade !== undefined || w.subject !== undefined;
+  const terms = [...new Set(wanted.filter((w) => !isPlace(w)).flatMap((w) => w.terms))].sort();
+  const places = wanted.filter(isPlace);
   // 打了字卻沒有一個能找的（只有標點）：什麼都不符合，不是全部列出來
-  if (query.trim() && !terms.length) return { banks: [], next: null };
-  return cached({ key: [TAG, JSON.stringify([terms, grade, subject, official, after, sort])], mark: TAG, maxAge: HALF_HOUR }, async () => {
+  if (query.trim() && !wanted.length) return { banks: [], next: null };
+  return cached({ key: [TAG, JSON.stringify([terms, places, grade, subject, official, after, sort])], mark: TAG, maxAge: HALF_HOUR }, async () => {
     // 反正要連資料庫了，順便把累積的局數寫回來
     await flushPlays().catch((error) => console.error("[plays] flush failed", error));
     const byPlays = sort === "plays";
@@ -36,9 +40,10 @@ export async function searchPublic({ query, grade, subject, official, after, sor
       `select s.code, p.title, p.grade, p.subject, p.easy, p.normal, p.hard, p.plays, p.seq, a.name from public_banks p
        join bank_shares s on s.user_id = p.user_id and s.bank_id = p.bank_id and s.open and ${NOT_BLOCKED}
        left join authors a on a.user_id = p.user_id
-       where ($1::text[] = '{}' or p.terms @> $1) and ($2::int is null or p.grade = $2) and ($3::text is null or p.subject = $3) and ($4::bigint is null or ${byPlays ? "(p.plays, p.seq) < ($5::int, $4)" : "p.seq < $4 and $5::int is not null"}) and ($7::text is null or p.user_id = $7)
-       order by ${byPlays ? "p.plays desc, " : byGrade ? "p.grade, array_position($8::text[], p.subject), p.title, " : ""}p.seq desc limit $6`,
-      [terms, grade, subject, after?.[1] ?? null, after?.[0] ?? null, size + 1, official ? OFFICIAL_USER : null, ...(byGrade ? [SUBJECTS] : [])],
+       where ($1::text[] = '{}' or p.terms @> $1) and not exists (select 1 from jsonb_array_elements($8::jsonb) w where
+           (p.terms @> array(select jsonb_array_elements_text(w->'terms')) or p.grade = (w->>'grade')::int or p.subject = w->>'subject') is not true) and ($2::int is null or p.grade = $2) and ($3::text is null or p.subject = $3) and ($4::bigint is null or ${byPlays ? "(p.plays, p.seq) < ($5::int, $4)" : "p.seq < $4 and $5::int is not null"}) and ($7::text is null or p.user_id = $7)
+       order by ${byPlays ? "p.plays desc, " : byGrade ? "p.grade, array_position($9::text[], p.subject), p.title, " : ""}p.seq desc limit $6`,
+      [terms, grade, subject, after?.[1] ?? null, after?.[0] ?? null, size + 1, official ? OFFICIAL_USER : null, JSON.stringify(places), ...(byGrade ? [SUBJECTS] : [])],
     );
     const page = rows.slice(0, size);
     return {

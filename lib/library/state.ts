@@ -14,7 +14,7 @@ export interface SyncUser {
 }
 
 /** 這台裝置同步到哪裡。登入過才有 user */
-interface SyncState {
+export interface SyncState {
   user: SyncUser | null;
   cursor: number;
   /** 雲端已經有的那一版：`bank:<id>` → updatedAt */
@@ -43,23 +43,32 @@ interface SyncView {
   /** 剛登入，這台原本就有東西：等老師決定要不要加進帳號、題庫要不要共享。都是 0 就只問共享 */
   asking: { lessons: number; banks: number; rosters: number; byDefault: boolean } | null;
   /** 正在確認登出或刪除帳號；left 是還沒同步的改動數，user 是問的當下畫面上那一位 */
+  /** 剛發現登入過期，等老師選重新登入或先不同步；left 是還沒同步的改動數 */
+  expired: { left: number } | null;
+  /** 登入成另一個帳號，但上一位還有沒同步的改動：等他決定 */
+  switching: { from: string; to: string; left: number } | null;
   leaving: { act: "out" | "delete"; left: number; user: SyncState["user"] } | null;
 }
 /** 畫面要的狀態，不存起來。頂列每頁都有，所以放在這個輕的檔，同步引擎（sync.ts）用到才載 */
-export const useSync = create<SyncView>()(() => ({ status: "idle", over: 0, asking: null, leaving: null }));
+export const useSync = create<SyncView>()(() => ({ status: "idle", over: 0, asking: null, expired: null, switching: null, leaving: null }));
+
+/**
+ * 這一份現在的時間，一定比原本的新。雲端用它比哪一份較新，但學校的電腦時鐘常常慢：
+ * 直接用這台的時間，剛存的會被當成比較舊，過幾秒又變回去
+ */
+export const newer = (...than: (number | undefined)[]) => Math.max(Date.now(), ...than.map((at) => (at ?? 0) + 1));
 
 export function noteRemoved(kind: Kind, id: string) {
   if (!useSyncState.getState().user) return;
-  useSyncState.setState((s) => ({ removed: { ...s.removed, [`${kind}:${id}`]: Date.now() } }));
+  useSyncState.setState((s) => ({ removed: { ...s.removed, [`${kind}:${id}`]: newer(s.known[`${kind}:${id}`]) } }));
 }
 
 /** 復原刪除：當成剛改過，比雲端的刪除紀錄新 */
 export function noteRestored<T extends { id: string; updatedAt: number }>(kind: Kind, item: T): T {
-  useSyncState.setState((s) => {
-    const { [`${kind}:${item.id}`]: _, ...removed } = s.removed;
-    return { removed };
-  });
-  return { ...item, updatedAt: Date.now() };
+  const key = `${kind}:${item.id}`;
+  const { known, removed: { [key]: gone, ...removed } } = useSyncState.getState();
+  useSyncState.setState({ removed });
+  return { ...item, updatedAt: newer(item.updatedAt, gone, known[key]) };
 }
 
 /** 別的分頁改了就跟上；不跟的話，這個分頁下次存檔會蓋掉那邊新增的 */

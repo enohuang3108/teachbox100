@@ -1,4 +1,4 @@
-import { followOtherTabs, noteRemoved } from "@/lib/library/state";
+import { followOtherTabs, newer, noteRemoved } from "@/lib/library/state";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -48,7 +48,7 @@ export const useRosterLibrary = create<RosterLibrary>()(
       rosters: [],
       saveRoster: ({ id = crypto.randomUUID(), title, names }) =>
         set(({ rosters }) => {
-          const saved = { id, title: title.trim(), names, updatedAt: Date.now() };
+          const saved = { id, title: title.trim(), names, updatedAt: newer(rosters.find((r) => r.id === id)?.updatedAt) };
           // 順序不動，老師才記得哪一班在哪裡
           return { rosters: rosters.some((r) => r.id === id) ? rosters.map((r) => (r.id === id ? saved : r)) : [...rosters, saved] };
         }),

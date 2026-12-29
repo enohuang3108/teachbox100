@@ -20,6 +20,13 @@ test("瀏覽器建立題庫後七個遊戲共用，取消編輯與取消刪除�
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   await expect(editor.getByRole("alert")).toHaveText("題目還沒填");
   await fillFirst(editor);
+  // 按到視窗外、Esc、取消都先問，不會一碰就全部不見
+  const discard = page.getByRole("dialog", { name: "還沒儲存，要放棄嗎？" });
+  for (const leave of [() => page.mouse.click(5, 5), () => page.keyboard.press("Escape"), () => editor.getByRole("button", { name: "取消", exact: true }).click()]) {
+    await leave();
+    await discard.getByRole("button", { name: "繼續編輯" }).click();
+    await expect(editor.getByRole("textbox", { name: "第 1 題題目", exact: true })).toHaveValue("臺灣最高的山是？");
+  }
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   const library = page.getByRole("radiogroup", { name: "題庫", exact: true });
   await expect(library.getByRole("radio", { name: title })).toBeChecked();
@@ -33,6 +40,7 @@ test("瀏覽器建立題庫後七個遊戲共用，取消編輯與取消刪除�
     await editor.getByRole("button", { name: "刪除這份題庫", exact: true }).click();
     await expect(editor.getByRole("button", { name: "再按一次確定刪除", exact: true })).toBeVisible();
     await editor.getByRole("button", { name: "取消", exact: true }).click();
+    await discard.getByRole("button", { name: "放棄" }).click();
     await page.getByRole("button", { name: `編輯${title}`, exact: true }).click();
     await expect(editor.getByRole("textbox", { name: "第 1 題題目", exact: true })).toHaveValue("臺灣最高的山是？");
     await editor.getByRole("button", { name: "取消", exact: true }).click();
@@ -68,4 +76,20 @@ test("題庫編輯器擋空名稱、全不選及空題目；不執行輸入的 H
   await expect(page.locator("#game-stage").getByText(payload)).toHaveCount(2); // 同一題兩隊的框都顯示，照原文
   await expect(page.locator('#game-stage img[src="x"]')).toHaveCount(0);
   expect(await page.evaluate(() => (window as Window & { __qaXss?: number }).__qaXss)).toBeUndefined();
+});
+
+test("題庫很多時按匯入，設定卡不會被往上推、分頁還在", async ({ page }) => {
+  await page.addInitScript(() => {
+    const banks = Array.from({ length: 10 }, (_, i) => ({ id: `b${i}`, title: `題庫${i}`, questions: [{ id: "q", type: "boolean", text: "題目", answer: "是" }], off: [], updatedAt: 1 }));
+    localStorage.setItem("question-banks", JSON.stringify({ state: { banks }, version: 0 }));
+  });
+  await openBank(page, "/quiz/territory");
+  const tab = page.getByRole("button", { name: "題庫", exact: true });
+  const before = (await tab.boundingBox())!.y;
+  // 直接對輸入框 focus() 不會捲動，要像老師一樣用 Tab 走到才重現得出來。
+  await page.getByRole("button", { name: "編輯題庫9", exact: true }).focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator('input[type="file"]')).toBeFocused();
+  await page.waitForTimeout(300);
+  expect((await tab.boundingBox())!.y).toBe(before);
 });

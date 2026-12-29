@@ -4,7 +4,7 @@ import { bankFull } from "@/lib/library/full";
 import { putJoined, useQuestionLibrary } from "@/lib/questions/library";
 import type { BankPage, FollowRequest, FollowResponse, PlayRequest, SharedBank, Sharing } from "./bank-code";
 import { notePlay } from "./my-plays";
-import { useSyncState } from "./state";
+import { newer, useSyncState } from "./state";
 
 const post = (path: string, body: object, signal: AbortSignal = AbortSignal.timeout(10_000)) =>
   fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
@@ -123,7 +123,7 @@ export async function changeSharing(change: { bankId: string; open: boolean; nam
   const sharing = (await res.json()) as Sharing;
   forgetKept();
   // 存的時候選過只有自己，現在改成共享：不拿掉的話，下次改題目又會變回去
-  if ("bankId" in change && change.open) useQuestionLibrary.setState((s) => ({ banks: s.banks.map((b) => (b.id === change.bankId && b.private ? { ...b, private: undefined } : b)) }));
+  if ("bankId" in change && change.open) useQuestionLibrary.setState((s) => ({ banks: s.banks.map((b) => (b.id === change.bankId && b.private ? { ...b, private: undefined, updatedAt: newer(b.updatedAt) } : b)) }));
   useSyncState.setState({ sharing });
   return sharing;
 }
