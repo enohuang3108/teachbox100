@@ -9,7 +9,7 @@ import { usePause } from "@/components/molecules/PlayBar";
 import { PageTemplate } from "@/components/templates/PageTemplate";
 import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { useMorrisStore } from "@/lib/morris/store";
-import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 
@@ -32,9 +32,9 @@ export function MorrisPage({ Scene, canvas }: { Scene: ComponentType<MorrisScene
 
   const { bankId, cap, names, sound, setSound } = useMorrisStore();
   const saved = useSelectedBank(bankId);
-  useSharedSetup("quiz-morris", (setup) => {
+  useSharedSetup("quiz-morris", (setup, bankId) => {
     useMorrisStore.setState({
-      bankId: receiveSharedBank(setup.bank, setup.title),
+      bankId,
       cap: setup.cap,
       names: setup.names,
     });

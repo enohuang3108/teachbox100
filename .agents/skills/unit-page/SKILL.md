@@ -57,6 +57,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 - 場景一直都在，設定卡浮在右邊；按開始卡片退場、鏡頭接進遊戲。沒有介紹頁、不能捲；說明與 FAQ 由 `UnitHelp` 收進頂列「?」，文字仍在 SSR 的 HTML 裡。
 - 舞台高度自己給（桌機 `h-svh`、手機扣頂列 5rem），頂列浮在上面。設定頁的鏡頭避開設定卡與標題：用 `useInsets` 量一塊讓位的框，右邊讓 `--setup-w`。手機還沒開始時場景 `max-md:hidden`。
 - 面板用 `StepSetup` 的 `tabs`，開始鈕一直都在。
+- 用題庫的單元把 `useFreshBank` 的結果展開給 `StepSetup`：按開始前拿別人題庫的最新版，也算玩過一局。這一局的題目在開始時留一份，之後不讀活的題庫。
 - 一局開始時把題庫與規則存成 `round`，設定卡改的是 store。遊戲中打開設定就暫停：內容跟 `round` 一樣給「繼續」，不一樣給「重新開始」與「不改了，繼續」（把 store 改回 `round`）。輔助、隊名、音效不放進 `round`。
 - 大富翁的棋盤在首頁那座 3D 島上（`components/monopoly/island.js`），玩家資訊與骰子是疊在棋盤中央的 DOM；開始後鏡頭在正上方往下看、不傾斜（使用者 2026-12-19 定案），棋子躺平成圓牌；設定頁的繞島運鏡維持傾斜；畫不出 3D 就用平面棋盤 `Board`＋`BoardCamera`。改格子、房子、棋子的呈現兩邊都要改；局面存在 store，重整接著玩，`started` 看 store 有沒有局。
 - 運鏡一路等速、只變遠近與位置，不停頓也不切鏡頭；減少動態時停在全景。
@@ -107,14 +108,17 @@ payload 的壓縮與編碼在 `lib/share/codec.ts`；各單元只寫「設定 �
 
 1. `lib/<game>/share.ts`：`defineCodec(serialize, parse, prepare?)`，只放要分享的欄位 —— 音效開關、進行中的進度、分數不放。會變大的內容（翻牌照片）在 `prepare` 裡縮到預算內：它只在瀏覽器端、分享那一刻跑，老師本機存的不動。在 `lib/share/units.test.ts` 的 `samples` 補一份。
 2. `lib/share/units.ts` 的 `SHARE_CODECS` 加一行，key 用 `pages.config` 的 key（連結靠它導回 `pages[key].path`；有連結在外面之後不能改名）。API 與 `/s/[id]` 自動吃到。
-3. 設定面板給 `StepSetup` 傳 `share={{ unit, setup }}`。setup 取**面板正在編輯的草稿**（一番賞的 `draft`、計分板框裡的名單），不是 store 裡上次存的。按鈕一直在開始鈕左邊，有 `blocker` 時不能按。
-4. 頁面呼叫 `useSharedSetup(unit, (setup) => { 寫進 store; 打開設定 Dialog })`。toast、到期日、清掉網址都在 hook 裡。
+3. 設定面板給 `StepSetup` 傳 `share={{ unit, setup }}`，出題的單元多傳 `bankId`（選了哪份題庫，內建是 `null`）。「存成課程」與「分享設定」都吃這一份。setup 取**面板正在編輯的草稿**（一番賞的 `draft`、計分板框裡的名單），不是 store 裡上次存的。按鈕一直在開始鈕左邊，有 `blocker` 時不能按。
+4. 頁面呼叫 `useSharedSetup(unit, (setup, bankId) => { 寫進 store; 打開設定 Dialog })`。出題的單元把 `bankId` 寫進 store，不自己收題庫。分享連結與「課程」（`#lesson=<id>`）都從這裡進來。toast、到期日、清掉網址都在 hook 裡。
 5. `lib/seo-content.ts` 該單元的 FAQ 補一題怎麼分享。
 
 **完成條件：** 本機把設定改成跟預設不同 → 分享 → 用乾淨的瀏覽器 context 打開分享連結，該單元 localStorage 的設定跟送出的一致、設定 Dialog 開著、右下角 toast 有到期日；`pnpm test` 的 `units.test.ts` 綠。
 
+**課程**（`lib/lessons/`）跟分享連結用同一套 codec，照上面做完就有。題目不存進去，只記題庫 id，打開時才拿那份現在的題目；題庫不見了改用內建並說明。重整後會接著玩、或分數會留著的單元，`useSharedSetup` 多傳第三個參數 `{ losing, leave }`：`losing` 講打開會弄丟什麼（沒有就 `null`），有的話先問老師；`leave` 離開那一局。`apply` 的第三個參數 `own` 是 `true` 表示老師自己的課程，計分板靠它留住同一班的分數。
+
 **陷阱：**
 
+- **伺服器會把每一堂課解開檢查，一堂讀不出來就整包不收**，那位老師的題庫與名單也跟著不能同步。codec 改嚴之前，先確定以前存的都還讀得出來。
 - **id 是內容帶金鑰的雜湊**（HMAC 前 8 碼），同內容同 id。伺服器先 decode 再自己 encode 才算雜湊 —— 不同瀏覽器的 deflate 輸出不一樣。撞到不同內容才退回隨機 id。
 - env 要 `DATABASE_URL`、`DATA_KEY` 與 `KV_REST_API_*`（見 `.example.env.local`），沒填時分享視窗會說連結沒有產生。`DATA_KEY` 換掉，之前的連結全部解不開。
 - `/api/share` 每 IP 每分鐘 5 次（本機驗證多個單元會撞到，隔一分鐘再測）、payload 上限 256KB（`SHARE_MAX_HASH`；翻牌照片先壓到 `SHARE_IMAGE_BUDGET`，最低一級還放不下就提示圖片過大）。

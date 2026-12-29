@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Pencil, Plus } from "lucide-react";
+import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
@@ -42,6 +43,7 @@ export function RosterPicker({ text, starter, onPick }: {
         <SyncButton />
       </div>
       <div className="flex flex-wrap gap-2">
+        <IconTips>
         {rosters.map((roster) => {
           const names = roster.names.join("\n");
           const active = names === current;
@@ -56,18 +58,13 @@ export function RosterPicker({ text, starter, onPick }: {
                 <span className="text-ink truncate font-bold">{roster.title}</span>
                 <span className="text-muted-foreground shrink-0 tabular-nums">{roster.names.length} 人</span>
               </button>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={`編輯${roster.title}`}
-                onClick={() => setEditing(roster)}
-                className={cn("text-muted-foreground size-10 shrink-0 rounded-full", PRESS)}
-              >
+              <IconButton tip="編輯" label={`編輯${roster.title}`} onClick={() => setEditing(roster)}>
                 <Pencil className="size-4" aria-hidden />
-              </Button>
+              </IconButton>
             </span>
           );
         })}
+        </IconTips>
         <Button
           variant="outline"
           className={cn("h-10 rounded-full border-dashed", PRESS)}
@@ -120,7 +117,7 @@ export function RosterEditor({ initial, others, onSave, onDelete, onClose }: {
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="bg-card max-h-[94dvh] max-w-md overflow-y-auto rounded-2xl">
         <DialogTitle className="text-h3 text-ink">{initial.id ? "編輯班級" : "新增班級"}</DialogTitle>
-        <DialogDescription>轉盤、扭蛋機、爬格子、計分板都能選。</DialogDescription>
+        <DialogDescription className="sr-only">班級名稱與學生姓名</DialogDescription>
         <label className="flex flex-col gap-1.5">
           <span className="text-ink text-sm font-semibold">班級名稱</span>
           <Input value={title} maxLength={MAX_TITLE} placeholder="例如：三年二班" onChange={(e) => setTitle(e.target.value)} />

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/atoms/shadcn/button";
+import { IconTips } from "@/components/atoms/IconButton";
 import { MyTabs } from "@/components/my/MyTabs";
 import { Account } from "@/components/my/Account";
 import { cn } from "@/lib/utils";
@@ -28,22 +29,14 @@ export const toastRemoved = (title: string, undo: () => void) =>
   toast(`已刪除「${title}」`, { duration: 8_000, action: { label: "復原", onClick: undo } });
 
 /** 「我的教材」每一頁的骨架：左欄標題、切換與動作（捲動時留在原地），右欄清單；手機由上往下排 */
-export function MyPage({ description, actions, more, count, max, unit, empty, children }: {
-  description: string;
+export function MyShell({ actions, foot, children }: {
   actions: ReactNode;
   /** 左欄最下面的補充，手機排在清單後面 */
-  more?: ReactNode;
-  count: number;
-  max: number;
-  /** 份、班 */
-  unit: string;
-  /** 一份都沒有時的插圖與說明 */
-  empty: { image: string; title: string; text: string[] };
+  foot?: ReactNode;
   children: ReactNode;
 }) {
-  const hydrated = useHydrated();
   return (
-    <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
+    <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[21rem_minmax(0,1fr)]">
       {/* 手機把這一層攤平，補充才排得到清單後面 */}
       <div className="contents lg:sticky lg:top-28 lg:block lg:self-start">
         <div>
@@ -51,34 +44,48 @@ export function MyPage({ description, actions, more, count, max, unit, empty, ch
           <div className="mt-5">
             <MyTabs />
           </div>
-          <p className="text-body text-ink-soft mt-5 text-pretty">{description}</p>
-          <div className="mt-5 flex gap-2 lg:flex-col">{actions}</div>
+          <div className="mt-5">{actions}</div>
         </div>
-        <div className="text-muted-foreground order-last space-y-5 text-sm leading-[1.75] lg:mt-10">
-          {more}
-          <Account count={`${hydrated ? count : 0}／${max} ${unit}`} />
-        </div>
+        {foot && <div className="text-muted-foreground order-last space-y-5 text-sm leading-[1.75] lg:mt-10">{foot}</div>}
       </div>
       <div className="min-w-0">
-        {!hydrated ? (
-          <div className="min-h-64" aria-busy />
-        ) : count === 0 ? (
-          <div className="flex flex-col items-center px-4 py-6 text-center lg:min-h-[60svh] lg:justify-center">
-            <Image src={empty.image} alt="" width={320} height={240} priority className="h-auto w-56 md:w-72" />
-            <p className="text-h2 mt-4">{empty.title}</p>
-            <p className="text-body text-ink-soft mt-2">
-              {/* 一句一塊：放不下就整句換行，不會只掉一兩個字 */}
-              {empty.text.map((line) => (
-                <span key={line} className="inline-block">
-                  {line}
-                </span>
-              ))}
-            </p>
-          </div>
-        ) : (
-          children
-        )}
+        <IconTips>{children}</IconTips>
       </div>
     </div>
+  );
+}
+
+/** 清單空的：一張圖、一句現在的狀況。怎麼開始由旁邊的按鈕說，不另外寫 */
+export const Empty = ({ image, title }: { image: string; title: string }) => (
+  <div className="flex flex-col items-center px-4 py-6 text-center lg:min-h-[60svh] lg:justify-center">
+    <Image src={image} alt="" width={320} height={240} priority className="h-auto w-56 md:w-72" />
+    <p className="text-h2 mt-4">{title}</p>
+  </div>
+);
+
+/** 自己的清單：課程、題庫、名單共用 */
+export function MyPage({ actions, more, count, max, unit, empty, children }: {
+  actions: ReactNode;
+  more?: ReactNode;
+  count: number;
+  max: number;
+  /** 份、班 */
+  unit: string;
+  empty: { image: string; title: string };
+  children: ReactNode;
+}) {
+  const hydrated = useHydrated();
+  return (
+    <MyShell
+      actions={<div className="flex gap-2 lg:flex-col">{actions}</div>}
+      foot={
+        <>
+          {more}
+          <Account count={`${hydrated ? count : 0}／${max} ${unit}`} />
+        </>
+      }
+    >
+      {!hydrated ? <div className="min-h-64" aria-busy /> : count === 0 ? <Empty {...empty} /> : children}
+    </MyShell>
   );
 }

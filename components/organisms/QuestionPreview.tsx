@@ -88,7 +88,7 @@ export function AnswerLengthNotice({ questions, className }: { questions: Questi
   if (warnings.length === 0) return null;
   return (
     <div role="status" className={cn("rounded-xl bg-warning-soft px-4 py-3 text-caption text-warning-ink", className)}>
-      <p>有 {warnings.length} 個選項或答案超過 {ANSWER_LENGTH_LIMIT} 個字，仍可使用。建議縮短文字，方便全班閱讀。</p>
+      <p>有 {warnings.length} 個選項或答案超過 {ANSWER_LENGTH_LIMIT} 個字（英文 {ANSWER_LENGTH_LIMIT * 2} 個字母），仍可使用。建議縮短文字，方便全班閱讀。</p>
       <ul className="mt-2 max-h-32 space-y-1 overflow-y-auto break-words">
         {warnings.map((warning) => (
           <li key={`${warning.questionNumber}-${warning.label}`}>

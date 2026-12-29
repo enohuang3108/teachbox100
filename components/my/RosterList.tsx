@@ -26,11 +26,10 @@ export function RosterList() {
   return (
     <>
       <MyPage
-        description="抽籤和計分板都能直接選一班。"
         count={rosters.length}
         max={MAX_ROSTERS}
         unit="班"
-        empty={{ image: getUnitIllustrationSrc(pages.wheel), title: "還沒有班級", text: ["把學生姓名一行一個貼進來，", "抽籤和計分板都選得到。"] }}
+        empty={{ image: getUnitIllustrationSrc(pages.wheel), title: "還沒有班級" }}
         actions={
           <Pill onClick={() => rosterFull() || setEditing({ title: "", names: [] })}>
             <Plus className="size-5" aria-hidden />

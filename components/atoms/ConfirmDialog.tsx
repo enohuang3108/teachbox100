@@ -14,6 +14,7 @@ export function ConfirmDialog({
   confirm,
   onCancel,
   onConfirm,
+  extra,
   children,
 }: {
   open: boolean;
@@ -23,6 +24,8 @@ export function ConfirmDialog({
   confirm: string;
   onCancel: () => void;
   onConfirm: () => void;
+  /** 說明下面要勾選的東西 */
+  extra?: ReactNode;
   /** 第三個選項的按鈕，排在取消與確認中間 */
   children?: ReactNode;
 }) {
@@ -39,12 +42,15 @@ export function ConfirmDialog({
         event.preventDefault();
         onCancel();
       }}
+      // 後面有設定卡時，Esc 會先被它攔下來，原生的 cancel 就不會來
+      onKeyDown={(event) => event.key === "Escape" && event.defaultPrevented && onCancel()}
       onClick={(event) => event.target === event.currentTarget && onCancel()}
       className="bg-card text-foreground backdrop:bg-ink/40 m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-2xl"
     >
       <div className="p-6">
         <p className="text-h3 text-ink">{title}</p>
         <p className="text-body text-ink-soft mt-2">{description}</p>
+        {extra}
         <div className="mt-6 flex justify-end gap-2 max-sm:[&>button]:flex-1 max-sm:[&>button]:px-3">
           <Button variant="outline" size="lg" onClick={onCancel}>
             {cancel}

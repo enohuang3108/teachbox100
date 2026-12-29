@@ -53,7 +53,7 @@ const UseLabel = ({ children }: { children: string }) => (
 
 /** 手機頂列放不下，改從頭像選單進去 */
 const MyLink = ({ className }: { className: string }) => (
-  <Link href="/my/banks" prefetch={false} className={`${SOFT_PILL} ${className} max-md:hidden`}>
+  <Link href="/my/lessons" prefetch={false} className={`${SOFT_PILL} ${className} max-md:hidden`}>
     我的教材
   </Link>
 );
@@ -111,7 +111,7 @@ export const AppChrome = () => {
   // /three/…：開發時比對用的 three.js 版（app/three）
   if (pathname && (BARE_PATHS.has(pathname) || pathname.startsWith("/three/"))) return null;
 
-  // 「我的教材」頁的實心鈕是「新增」，頂列不跟它搶
+  // 「我的教材」與共享題庫的實心鈕在頁面裡，頂列不跟它搶
   const feedback = pathname?.startsWith("/my/") ? SOFT_PILL : PILL;
   return (
     <>

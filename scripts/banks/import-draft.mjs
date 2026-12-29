@@ -57,6 +57,7 @@ readFileSync(draft, "utf8").split("\n").forEach((line, i) => {
 });
 
 const write = (path, data) => writeFileSync(join(root, path), `${JSON.stringify(data, null, 1)}\n`);
-write(`${id}.json`, { id, title: entry.title, questions, off: [], updatedAt: Date.UTC(2026, 11, 28) });
+const SHARED = {"國語": "國語文", "國文": "國語文", "生物": "自然", "理化": "自然", "地球科學": "自然", "歷史": "社會", "地理": "社會", "公民": "社會", "健康與體育": "健體", "綜合活動": "綜合"};
+write(`${id}.json`, { id, title: entry.title, grade: entry.grade, subject: SHARED[entry.subject] ?? entry.subject, questions, off: [], updatedAt: Date.UTC(2026, 11, 28) });
 write(`meta/${id}.json`, { questions: meta });
 console.log(`${id}：${questions.length} 題`);

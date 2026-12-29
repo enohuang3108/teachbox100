@@ -3,7 +3,8 @@ import { STARTER_DECK } from "@/lib/memory/game";
 import { defaultIchibanPrizes } from "@/lib/ichiban/prizes";
 import { DEFAULT_SETTINGS } from "@/lib/monopoly/types";
 import { defineCodec, RS, SHARE_MAX_HASH, US } from "./codec";
-import { decodeFor, encodeFor, type SetupOf, type ShareUnit } from "./units";
+import { lessonDraft, isReadable, openLesson } from "@/lib/lessons/setup";
+import { decodeFor, encodeFor, withQuestions, type SetupOf, type ShareConfig, type ShareUnit } from "./units";
 
 const samples: { [K in ShareUnit]: SetupOf<K> } = {
   monopoly: {
@@ -135,6 +136,13 @@ describe.each(Object.keys(samples) as ShareUnit[])("%s 分享連結", (unit) => 
   it("來回編碼不變", async () => {
     const hash = await encodeFor(unit, samples[unit] as never);
     expect(await decodeFor(unit, "#" + hash)).toEqual(samples[unit]);
+  });
+
+  it("存成課程伺服器收得下，打開設定一樣，只少了題目", async () => {
+    const draft = await lessonDraft({ unit, setup: samples[unit], bankId: null } as ShareConfig, "一堂課");
+    expect(await isReadable(draft!)).toBe(true);
+    const opened = await openLesson(unit, { ...draft!, v: 1, id: "g", updatedAt: 1 }, []);
+    expect(opened!.setup).toEqual(withQuestions(samples[unit], null));
   });
 
   it("壞掉或別的格式回 null", async () => {

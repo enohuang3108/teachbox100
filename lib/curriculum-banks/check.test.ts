@@ -8,24 +8,28 @@ import { bankTitle, checkAcross, checkBank, checkCatalog, tooSimilar, wordingPro
 const DIR = join(import.meta.dirname, "../../content/banks");
 const read = <T>(path: string) => JSON.parse(readFileSync(join(DIR, path), "utf8")) as T;
 const catalog = read<{ sources: Record<string, unknown>; banks: CatalogBank[] }>("catalog.json");
-const done = catalog.banks.filter((b) => b.status === "done");
+// 只查自己那幾份：BANKS=g2-math,g3-math pnpm vitest run lib/curriculum-banks
+const only = process.env.BANKS?.split(",");
+const done = catalog.banks.filter((b) => (only ? only.includes(b.id) || existsSync(join(DIR, `meta/${b.id}.json`)) : b.status === "done"));
+const mine = only ? done.filter((b) => only.includes(b.id)) : done;
 
 describe("content/banks 的官方題庫", () => {
   it("catalog 合規格", () => expect(checkCatalog(catalog.banks, catalog.sources)).toEqual([]));
 
-  it("檔案與 catalog 一一對應", () => {
+  it.skipIf(!!only)("檔案與 catalog 一一對應", () => {
     const ids = done.map((b) => `${b.id}.json`).sort();
     expect(readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "catalog.json").sort()).toEqual(ids);
     expect(readdirSync(join(DIR, "meta")).sort()).toEqual(ids);
   });
 
-  it.each(done.map((b) => [b.title, b] as const))("%s", (_, entry) => {
+  it.each(mine.map((b) => [b.title, b] as const))("%s", (_, entry) => {
     expect(checkBank(read(`${entry.id}.json`), entry, read<BankMeta>(`meta/${entry.id}.json`))).toEqual([]);
   });
 
   it("不同題庫之間沒有重複的題目", () => {
     const banks = done.filter((b) => existsSync(join(DIR, `${b.id}.json`))).map((b) => read<SavedBank>(`${b.id}.json`));
-    expect(checkAcross(banks)).toEqual([]);
+    const all = checkAcross(banks);
+    expect(only ? all.filter((line) => only.some((id) => line.includes(id))) : all).toEqual([]);
   });
 });
 
@@ -44,7 +48,7 @@ function sample() {
     id: "g5-math", title: "108 課綱 5 年級數學", grade: 5, subject: "數學", batch: 1, status: "done",
     basis: "依據", sources: ["s"], topics: [{ name: "全部", codes: ["N-5-1"], count: 100 }],
   };
-  const bank: SavedBank = { id: entry.id, title: entry.title, questions, off: [], updatedAt: 1 };
+  const bank: SavedBank = { id: entry.id, title: entry.title, grade: 5, subject: "數學", questions, off: [], updatedAt: 1 };
   const meta: BankMeta = { questions: Object.fromEntries(questions.map((q) => [q.id, { topic: "全部" }])) };
   return { bank, entry, meta };
 }

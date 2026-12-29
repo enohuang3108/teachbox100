@@ -61,7 +61,7 @@ export function AccountMenu({ className }: { className: string }) {
               <span className="text-muted-foreground block truncate text-sm">{user.email}</span>
             </p>
           ) : (
-            <p className="text-ink-soft px-3 pt-2 pb-2.5 text-sm leading-[1.7]">登入後，題庫和名單換電腦也在。</p>
+            <p className="text-ink-soft px-3 pt-2 pb-2.5 text-sm leading-[1.7]">題庫會放進共享題庫，可以改成只有自己。</p>
           )}
           {(!user || expired) && (
             <Menu.Item onSelect={() => void signIn()} className={ITEM}>
@@ -70,7 +70,7 @@ export function AccountMenu({ className }: { className: string }) {
             </Menu.Item>
           )}
           <Menu.Item asChild className={ITEM}>
-            <Link href="/my/banks" prefetch={false}>
+            <Link href="/my/lessons" prefetch={false}>
               <FolderOpen aria-hidden />
               我的教材
             </Link>

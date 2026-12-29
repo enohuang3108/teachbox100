@@ -62,8 +62,86 @@ export async function allowWrite(ip: string, bytes: number) {
   return (await count(`share-bytes:${day}`, bytes, DAY)) <= BYTES_PER_DAY;
 }
 
-/** 一個帳號每分鐘同步 30 次、一天送 20 MB */
+/** 用題庫代碼讀題庫：全校共用一個對外 IP，要夠一整個學校同時打開設定頁 */
+export const allowCodeRead = async (ip: string) => (await count(`code-read:${clientKey(ip)}`, 1, 60)) <= 120;
+
+/** 找共享題庫 */
+export const allowSearch = async (ip: string) => (await count(`public-search:${clientKey(ip)}`, 1, 60)) <= 60;
+
+const missKey = (ip: string) => `code-miss:${new Date().toISOString().slice(0, 10)}:${clientKey(ip)}`;
+/** 全站一起算、每小時歸零：分散在很多 IP 的亂猜也擋得到，擋到正常老師時最多等一小時 */
+const allMissKey = () => `code-miss-all:${new Date().toISOString().slice(0, 13)}`;
+export const MISSES_PER_IP = 300;
+export const MISSES_PER_HOUR = 1_000;
+/**
+ * 猜代碼之前先當成猜錯扣一次，查到了再還：同時送很多個也猜不超過。
+ * 一個 IP 用完就擋（no），而且不會再算進全站的量；全站用完只回快取裡已經有的代碼（cached）。
+ */
+export async function allowGuess(ip: string): Promise<"yes" | "cached" | "no"> {
+  if ((await count(missKey(ip), 1, DAY)) > MISSES_PER_IP) return "no";
+  return (await count(allMissKey(), 1, 60 * 60)) > MISSES_PER_HOUR ? "cached" : "yes";
+}
+export async function refundGuess(ip: string) {
+  await count(missKey(ip), -1, DAY);
+  await count(allMissKey(), -1, 60 * 60);
+}
+
+const changeKey = (mark: string) => `changed:${mark}`;
+/** 題庫幾點變動過（lib/library/cached.ts）。留一天，比任何一筆快取都久 */
+export async function noteChanged(marks: string[]) {
+  const pipeline = redis.pipeline();
+  for (const mark of marks) pipeline.set(changeKey(mark), Date.now(), { ex: DAY });
+  await pipeline.exec();
+}
+/** 沒變動過的是 0 */
+export const changedAt = async (marks: string[]) => (marks.length ? (await redis.mget<(number | null)[]>(...marks.map(changeKey))).map((at) => at ?? 0) : []);
+
+/** 會寫資料庫的小動作。先過個人這關才算進全站的量，一個人狂按不會讓大家都不能用 */
+const ACTIONS = {
+  sharing: { minute: 30, day: 300, everyone: 20_000 },
+  report: { minute: 5, day: 20, everyone: 2_000 },
+};
+export async function allowAction(action: keyof typeof ACTIONS, userId: string) {
+  const { minute, day, everyone } = ACTIONS[action];
+  const today = new Date().toISOString().slice(0, 10);
+  if ((await count(`${action}-rate:${userId}`, 1, 60)) > minute) return false;
+  if ((await count(`${action}-day:${today}:${userId}`, 1, DAY)) > day) return false;
+  return (await count(`${action}-day:${today}`, 1, DAY)) <= everyone;
+}
+
+/** 同一個來源對同一份，這麼久以內重複開始只算一局 */
+const PLAY_GAP = 5 * 60;
+export const PLAYS_PER_SOURCE = 200;
+export const PLAYS_PER_DAY = 20_000;
+/** source 是雜湊過的帳號或 IP */
+export const firstPlay = async (source: string, id: string) => (await redis.set(`play:${source}:${id}`, 1, { nx: true, ex: PLAY_GAP })) !== null;
+export async function allowPlay(source: string) {
+  const day = new Date().toISOString().slice(0, 10);
+  if ((await count(`play-day:${day}:${source}`, 1, DAY)) > PLAYS_PER_SOURCE) return false;
+  return (await count(`play-day:${day}`, 1, DAY)) <= PLAYS_PER_DAY;
+}
+/** 哪幾個小時有東西還沒寫回資料庫。這兩種 key 不設期限，沒寫回去就一直留著 */
+const PLAY_HOURS = "play-hours";
+const playsKey = (hour: string) => `plays:${hour}`;
+export async function addPlay(id: string) {
+  const hour = new Date().toISOString().slice(0, 13);
+  await redis.pipeline().hincrby(playsKey(hour), id, 1).sadd(PLAY_HOURS, hour).exec();
+}
+/** 一小時最多讓一個請求去寫回 */
+export const claimFlush = async () => (await redis.set("play-flush", 1, { nx: true, ex: 60 * 60 })) !== null;
+/** 已經結束的那幾個小時：多等 5 分鐘，正在加的都加完了，之後不會再變 */
+export const closedHours = async () => (await redis.smembers(PLAY_HOURS)).filter((hour) => Date.parse(`${hour}:00:00Z`) + 65 * 60_000 < Date.now());
+export const playsOf = async (hour: string) => (await redis.hgetall<Record<string, number>>(playsKey(hour))) ?? {};
+export async function dropHour(hour: string) {
+  await redis.pipeline().srem(PLAY_HOURS, hour).expire(playsKey(hour), 60).exec();
+}
+
+/** 全站一天的同步量；一般一位老師一天幾十 KB */
+export const SYNC_BYTES_PER_DAY = 500_000_000;
+/** 一個帳號每分鐘同步 30 次、一天送 20 MB。個人用完的不算進全站 */
 export async function allowSync(userId: string, bytes: number) {
   if ((await count(`sync-rate:${userId}`, 1, 60)) > 30) return false;
-  return (await count(`sync-bytes:${new Date().toISOString().slice(0, 10)}:${userId}`, bytes, DAY)) <= 20_000_000;
+  const day = new Date().toISOString().slice(0, 10);
+  if ((await count(`sync-bytes:${day}:${userId}`, bytes, DAY)) > 20_000_000) return false;
+  return (await count(`sync-bytes:${day}`, bytes, DAY)) <= SYNC_BYTES_PER_DAY;
 }

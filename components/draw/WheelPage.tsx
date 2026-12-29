@@ -4,7 +4,7 @@ import { pages, type PageWithKey } from "@/app/pages.config";
 import { DrawControls } from "./DrawControls";
 import { DrawStage, SETUP_FRAME } from "./DrawStage";
 import type { DrawVersion } from "./types";
-import { useKeepRound, useSetupRound } from "./useSetupRound";
+import { readRound, useKeepRound, useSetupRound } from "./useSetupRound";
 import { PageTemplate } from "@/components/templates/PageTemplate";
 import { SetupPanel } from "@/components/wheel/SetupPanel";
 import { useWheel } from "@/components/wheel/useWheel";
@@ -26,13 +26,16 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
 
   const { text, removeOnPick, sound, setSound } = useWheelStore();
   const setup = useSetupRound({ text, removeOnPick }, useWheelStore.setState, () => {
-    if (sound) loadSounds("wheel-spin");
+    if (sound) loadSounds("wheel-spin", "wheel-win");
     wheel.restoreAll();
   });
   const { open, show, started, round, changed, resume, panel } = setup;
   useSharedSetup("wheel", (setup) => {
     useWheelStore.setState(setup);
     show();
+  }, {
+    losing: () => (readRound<{ progress: { history: unknown[] } }>("wheel")?.progress.history.length ? "抽過的紀錄" : null),
+    leave: setup.leave,
   });
   // 每打一個字就重畫盤面會一直跳，停下來才換
   const settled = useSettledText(text, 800);

@@ -1,0 +1,96 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// 誰找得到、幾個人檢舉才隱藏、局數怎麼算由單元測試保護；這裡用假的伺服器，只驗畫面接得起來
+test.use({ serviceWorkers: "block" }); // 打包版的 service worker 會接手請求，page.route 攔不到
+
+const question = (n: number) => ({ id: `q${n}`, type: "boolean", text: `第 ${n} 題`, answer: "是", difficulty: "easy" });
+const bank = (n: number, title: string, more = {}) => ({ id: `from-${n}`, code: `AAAAA${n}`, title, author: "阿明老師", grade: 3, subject: "自然", counts: { easy: 6, normal: 0, hard: 2 }, plays: 0, ...more });
+const SUN = bank(2, "三年級自然", { plays: 120 });
+const MOON = bank(3, "月亮", { grade: -1, subject: "未分類" });
+
+async function fakeLibrary(page: Page) {
+  const seen = { searches: [] as { query: string; grade: number | null; subject: string | null; sort: string; after: unknown }[], down: false, reports: [] as object[] };
+  await page.route("**/api/public-banks", async (route) => {
+    if (seen.down) return route.fulfill({ status: 503, json: {} });
+    const search = route.request().postDataJSON() as (typeof seen.searches)[number];
+    seen.searches.push(search);
+    const banks = search.query === "沒有" ? [] : search.after ? [SUN, bank(4, "第二頁")] : [SUN, MOON];
+    await route.fulfill({ json: { banks, next: search.query || search.after ? null : [0, 9] } });
+  });
+  await page.route("**/api/bank-codes", async (route) => {
+    const body = route.request().postDataJSON() as { code?: string; banks?: { id: string }[] };
+    if (!body.code) return route.fulfill({ json: { banks: body.banks!.map(({ id }) => ({ id, state: "same", author: "阿明老師" })), next: body.banks!.length } });
+    await route.fulfill({ json: { id: "from-2", code: body.code, version: 1, title: "三年級自然", author: "阿明老師", questions: Array.from({ length: 8 }, (_, i) => question(i + 1)) } });
+  });
+  await page.route("**/api/public-banks/report", async (route) => {
+    seen.reports.push(route.request().postDataJSON() as object);
+    await route.fulfill({ json: { ok: true } });
+  });
+  return seen;
+}
+const card = (page: Page, title: string) => page.getByRole("main").getByRole("listitem").filter({ hasText: title });
+
+test("從我的教材進共享題庫，預覽後加入；不登入也行，加過的直接去玩", async ({ page }) => {
+  await fakeLibrary(page);
+  await page.goto("/my/banks");
+  await page.getByRole("link", { name: "共享題庫" }).click();
+  await expect(page.getByRole("link", { name: "共享題庫" })).toHaveAttribute("aria-current", "page");
+  await expect(card(page, "三年級自然").getByTitle("共玩過 120 局")).toBeVisible();
+  await expect(card(page, "月亮")).toContainText("未分類");
+  await expect(card(page, "月亮").getByTitle(/共玩過/)).toHaveCount(0);
+
+  await page.getByRole("button", { name: "預覽三年級自然" }).click();
+  const viewer = page.getByRole("dialog", { name: "三年級自然" });
+  await expect(viewer.getByRole("listitem")).toHaveCount(8);
+  await expect(viewer.getByText("第 8 題")).toBeVisible();
+  await viewer.getByRole("button", { name: "把三年級自然加入我的題庫" }).click();
+  await expect(viewer.getByText("已加入")).toBeVisible();
+  await expect(viewer.getByRole("link", { name: "去玩" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(card(page, "三年級自然")).toContainText("已加入");
+  await page.goto("/my/banks");
+  await expect(page.getByRole("button", { name: "查看三年級自然" })).toContainText("來自阿明老師");
+});
+
+test("用關鍵字、年級、科目找，換排序，看更多不重複；找不到與連不上都有說明", async ({ page }) => {
+  const seen = await fakeLibrary(page);
+  await page.goto("/my/shared");
+  await page.getByRole("button", { name: "看更多" }).click();
+  await expect(card(page, "第二頁")).toBeVisible();
+  await expect(card(page, "三年級自然")).toHaveCount(1);
+  await page.getByRole("combobox", { name: "年級" }).selectOption("三年級");
+  await page.getByRole("combobox", { name: "科目" }).selectOption("自然");
+  await page.getByRole("button", { name: "最新" }).click();
+  await expect.poll(() => seen.searches.at(-1)).toEqual({ query: "", grade: 3, subject: "自然", sort: "new", after: null });
+  await page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" }).pressSequentially("沒有");
+  await expect(page.getByText("沒有符合的題庫")).toBeVisible();
+  // 打字停下來才找，不是每個字都找
+  expect(seen.searches.filter((s) => s.query).map((s) => s.query)).toEqual(["沒有"]);
+  seen.down = true;
+  await page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" }).fill("太陽");
+  await expect(page.getByText("現在連不上共享題庫。")).toBeVisible();
+  seen.down = false;
+  await page.getByRole("button", { name: "再試一次" }).click();
+  await expect(card(page, "三年級自然")).toBeVisible();
+});
+
+test("檢舉要登入、選原因才送得出去", async ({ page }) => {
+  const seen = await fakeLibrary(page);
+  await page.goto("/my/shared");
+  const open = async () => {
+    await page.getByRole("button", { name: "預覽三年級自然" }).click();
+    await page.getByRole("button", { name: "檢舉" }).click();
+  };
+  await open();
+  const dialog = page.getByRole("dialog", { name: "檢舉「三年級自然」" });
+  await expect(dialog.getByRole("button", { name: "登入 Google" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(1); // 不能疊兩個視窗
+  await page.evaluate(() => localStorage.setItem("library-sync", JSON.stringify({ state: { user: { id: "u1", email: "a@example.com", name: "甲", image: null } }, version: 0 })));
+  await page.reload();
+  await open();
+  await expect(dialog.getByRole("button", { name: "送出檢舉" })).toBeDisabled();
+  await dialog.getByRole("radio", { name: "出版社或別人的題目" }).click();
+  await dialog.getByRole("button", { name: "送出檢舉" }).click();
+  await expect(page.getByText("收到檢舉了，謝謝")).toBeVisible();
+  expect(seen.reports).toEqual([{ code: "AAAAA2", reason: "copyright" }]);
+});

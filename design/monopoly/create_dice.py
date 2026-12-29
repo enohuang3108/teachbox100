@@ -77,6 +77,6 @@ for frame in range(1,157):
         pos=conversion @ matrix.translation
         quat=conversion @ matrix.to_quaternion() @ conversion.inverted()
         tracks[i].append([*[round(x,6) for x in pos], *[round(x,7) for x in (quat.x,quat.y,quat.z,quat.w)]])
-(OUT/'monopoly-dice-motion.json').write_text(json.dumps({'fps':60,'tracks':tracks},separators=(',',':')))
+# 網頁用的動作改由 throw-dice.mjs 烘，這裡的軌跡只留在 .blend
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'design/monopoly/monopoly-dice.blend'))
 print('Final positions:', [t[-1][:3] for t in tracks])

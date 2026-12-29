@@ -1,4 +1,4 @@
-import { ANSWER_LENGTH_LIMIT } from "@/lib/questions/answer-length";
+import { ANSWER_LENGTH_LIMIT, answerLength } from "@/lib/questions/answer-length";
 import { isBank, MAX_ITEM_BYTES } from "@/lib/library/items";
 import { DIFFICULTIES, type Difficulty, type Question } from "@/lib/questions/types";
 import { evaluate, same, valueOf } from "./expression";
@@ -39,6 +39,10 @@ export const BANK_SIZE = 100;
 /** 差異化教學與勇者大冒險分級抽題，每一級都要有夠多題 */
 export const DIFFICULTY_RANGE: Record<Difficulty, [number, number]> = { easy: [35, 45], normal: [35, 45], hard: [15, 25] };
 export const CHOICE_RANGE: [number, number] = [70, 85];
+/** 課綱的科目 → 共享題庫篩選用的科目（lib/library/public.ts 的 SUBJECTS）。scripts/banks/import-draft.mjs 有同一份 */
+const SHARED: Record<string, string> = { 國語: "國語文", 國文: "國語文", 生物: "自然", 理化: "自然", 地球科學: "自然", 歷史: "社會", 地理: "社會", 公民: "社會", 健康與體育: "健體", 綜合活動: "綜合" };
+export const sharedSubject = (subject: string) => SHARED[subject] ?? subject;
+
 const NEGATIVE_LIMIT = 15;
 const EXPLANATION_LIMIT = 60;
 const TEMPLATE_LIMIT = 4;
@@ -137,7 +141,7 @@ function checkQuestion(q: Question, entry: CatalogBank, meta: QuestionMeta | und
     const allowed = entry.grade <= 2 ? [3, 4] : [4];
     if (!allowed.includes(options.length)) problems.push(`${options.length} 個選項`);
     if (new Set(options.map((o) => o.replace(/\s/g, ""))).size !== options.length) problems.push("選項重複");
-    for (const o of options) if (chars(o) > ANSWER_LENGTH_LIMIT) problems.push(`選項「${o}」超過 ${ANSWER_LENGTH_LIMIT} 字`);
+    for (const o of options) if (answerLength(o) > ANSWER_LENGTH_LIMIT) problems.push(`選項「${o}」超過 ${ANSWER_LENGTH_LIMIT} 字`);
     if (options.some((o) => !o.trim())) problems.push("有空白選項");
     if (options.some((o) => CATCH_ALL.test(o))) problems.push("不能用「以上皆是」這類選項");
   } else if (q.type === "boolean") {
@@ -163,9 +167,10 @@ export function checkBank(bank: unknown, entry: CatalogBank, meta: BankMeta): st
   const { questions } = bank;
 
   if (bank.id !== entry.id) problems.push(`id 是 ${bank.id}，catalog 是 ${entry.id}`);
+  if (bank.grade !== entry.grade || bank.subject !== sharedSubject(entry.subject)) problems.push(`分類要是 ${entry.grade} 年級、${sharedSubject(entry.subject)}`);
   if (bank.title !== entry.title) problems.push(`名稱是「${bank.title}」，catalog 是「${entry.title}」`);
   if (bank.off.length) problems.push("官方題庫不能有停用的題目");
-  if (Object.keys(bank).sort().join() !== "id,off,questions,title,updatedAt") problems.push("題庫檔多了欄位，附帶資料放 meta");
+  if (Object.keys(bank).sort().join() !== "grade,id,off,questions,subject,title,updatedAt") problems.push("題庫檔多了欄位，附帶資料放 meta");
   if (new TextEncoder().encode(JSON.stringify(bank)).length > MAX_ITEM_BYTES) problems.push("超過一份 256 KB 上限");
   if (questions.length !== BANK_SIZE) problems.push(`${questions.length} 題，要剛好 ${BANK_SIZE} 題`);
 

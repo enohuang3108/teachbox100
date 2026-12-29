@@ -13,6 +13,9 @@ interface Events {
   "unit-time": { unit: string; minutes: number; range: string };
   share: { unit: string };
   "save-bank": { questions: number };
+  "save-lesson": { unit: string };
+  /** 用代碼加入別人的題庫；代碼不送 */
+  "join-bank": { questions: number };
   "save-roster": { names: number };
 }
 

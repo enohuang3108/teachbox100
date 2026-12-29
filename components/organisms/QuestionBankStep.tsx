@@ -2,14 +2,18 @@
 
 import { SyncButton } from "@/components/my/Account";
 import { useState } from "react";
-import { Download, Pencil, Plus, Upload } from "lucide-react";
+import { Download, Eye, KeyRound, Pencil, Plus, Upload } from "lucide-react";
+import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-group";
 import { OptionPills } from "@/components/molecules/OptionPills";
 import { BankEditor } from "@/components/organisms/BankEditor";
-import { bankFull, saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
+import { JoinBankDialog } from "@/components/organisms/JoinBankDialog";
+import { JoinedBankViewer } from "@/components/organisms/JoinedBankViewer";
+import { saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
 import { AnswerLengthNotice, DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
-import { activeQuestions, findBank, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
+import { bankFull } from "@/lib/library/full";
+import { activeQuestions, findBank, fingerprint, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import { DIFFICULTIES, DIFFICULTY_LABEL, difficultyOf, type Question } from "@/lib/questions/types";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
@@ -49,6 +53,9 @@ export function QuestionBankStep({
   const [skipped, setSkipped] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [editing, setEditing] = useState<BankDraft | null>(null);
+  const [joining, setJoining] = useState(false);
+  const [viewing, setViewing] = useState<string | null>(null);
+  const viewed = findBank(banks, viewing);
   const saved = findBank(banks, bankId);
   const active = saved ? activeQuestions(saved) : builtIn;
   const { errors, importFile, copied, downloadTemplate } = useBankTools({
@@ -72,7 +79,7 @@ export function QuestionBankStep({
       title: b.title,
       questions: playable(activeQuestions(b)),
       off: b.off.length,
-      time: updated(b.updatedAt),
+      time: b.from ? `來自${b.from.author}` : updated(b.updatedAt),
     })),
   ];
 
@@ -107,6 +114,7 @@ export function QuestionBankStep({
           onValueChange={(v) => onSelect(v === "default" ? null : v)}
           className="gap-0"
         >
+          <IconTips>
           {rows.map((b) => {
             const own = banks.find((x) => x.id === b.id);
             return (
@@ -120,7 +128,7 @@ export function QuestionBankStep({
                 >
                   <RadioGroupItem value={b.id} id={`bank-${b.id}`} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink">{b.title}</span>
+                    <span className="line-clamp-2 text-sm font-semibold text-ink">{b.title}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-caption text-muted-foreground">
                       {DIFFICULTIES.map((d) => (
                         <span key={d} className="flex items-center gap-1.5">
@@ -129,28 +137,32 @@ export function QuestionBankStep({
                         </span>
                       ))}
                       {b.off > 0 && <span>停用 {b.off}</span>}
+                      {/* 手機放不下右邊那一欄：來自誰排到下面，更新時間不顯示，名稱才看得完 */}
+                      {b.time && banks.find((x) => x.id === b.id)?.from && <span className="sm:hidden">{b.time}</span>}
                     </span>
                   </span>
-                  {b.time && <span className="shrink-0 text-caption text-muted-foreground">{b.time}</span>}
+                  {b.time && <span className="max-w-[40%] shrink-0 truncate text-caption text-muted-foreground max-sm:hidden">{b.time}</span>}
                 </label>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className={cn("mx-2 shrink-0 rounded-full text-muted-foreground", PRESS)}
-                  aria-label={`編輯${b.title}`}
+                <IconButton
+                  tip={own?.from ? "查看" : "編輯"}
+                  label={`${own?.from ? "查看" : "編輯"}${b.title}`}
+                  className="mx-2"
                   onClick={() =>
-                    setEditing(
-                      own
-                        ? { id: own.id, title: own.title, questions: own.questions, off: own.off }
-                        : { title: "內建題庫（我的版本）", questions: builtIn, off: [] },
-                    )
+                    own?.from
+                      ? setViewing(own.id)
+                      : setEditing(
+                          own
+                            ? own
+                            : { title: "內建題庫（我的版本）", questions: builtIn, off: [], copied: fingerprint(builtIn) },
+                        )
                   }
                 >
-                  <Pencil className="size-4" aria-hidden />
-                </Button>
+                  {own?.from ? <Eye className="size-4" aria-hidden /> : <Pencil className="size-4" aria-hidden />}
+                </IconButton>
               </div>
             );
           })}
+          </IconTips>
         </RadioGroup>
         <label className="flex cursor-pointer items-center gap-3 border-t border-dashed border-border px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors duration-hover hover:bg-muted/60">
           <Upload className="size-4" aria-hidden />
@@ -166,11 +178,13 @@ export function QuestionBankStep({
           />
         </label>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-caption text-muted-foreground">
-          沒有題庫？下載題庫範本會附一段提示詞，貼給 AI 就能出題；也可以直接在瀏覽器出題。
-        </p>
+      <div>
+        <p className="text-caption text-muted-foreground mb-2">想用 AI 出題？下載範本和提示詞，貼給 AI 就好。</p>
         <div className="flex flex-wrap gap-2">
+          <Button variant="outline" size="sm" className={cn("rounded-full", PRESS)} onClick={() => setJoining(true)}>
+            <KeyRound className="size-4" aria-hidden />
+            用別人的題庫
+          </Button>
           <Button
             variant="outline"
             size="sm"
@@ -184,7 +198,7 @@ export function QuestionBankStep({
             <Download className="size-4" aria-hidden />
             {/* 兩段文字疊在同一格，寬度固定取長的那段，換字不會把按鈕擠到下一行 */}
             <span className="grid">
-              <span className={cn("col-start-1 row-start-1", copied && "invisible")}>下載題庫範本</span>
+              <span className={cn("col-start-1 row-start-1", copied && "invisible")}>下載範本和提示詞</span>
               <span className={cn("col-start-1 row-start-1", !copied && "invisible")}>已複製提示詞</span>
             </span>
           </Button>
@@ -217,6 +231,19 @@ export function QuestionBankStep({
         </div>
       )}
       <AnswerLengthNotice questions={playable(active)} />
+      {joining && <JoinBankDialog onJoined={onSelect} onClose={() => setJoining(false)} />}
+      {viewed && (
+        <JoinedBankViewer
+          bank={viewed}
+          onSavedAsOwn={onSelect}
+          onClose={() => setViewing(null)}
+          onRemove={() => {
+            setViewing(null);
+            removeBank(viewed.id);
+            if (bankId === viewed.id) onSelect(null);
+          }}
+        />
+      )}
       {editing && (
         <BankEditor
           initial={editing}

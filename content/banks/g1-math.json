@@ -1,6 +1,8 @@
 {
  "id": "g1-math",
  "title": "108 課綱 1 年級數學",
+ "grade": 1,
+ "subject": "數學",
  "questions": [
   {
    "id": "g1-math-001",

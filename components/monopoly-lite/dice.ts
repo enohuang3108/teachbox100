@@ -8,12 +8,10 @@ import { DECODE, SHADOW } from "@/lib/gl/shaders";
 import { flatGeo } from "@/lib/gl/shapes";
 import { linear } from "@/lib/gl/toon-color";
 import type { V3 } from "@/lib/gl/math";
-import { facing, samplePose } from "@/lib/monopoly/dice-math";
-import type { Quat } from "@/lib/gl/quat";
+import { createThrow, diceCamera, FRAME_MS, nextThrow, type DiceMotion, type DicePose, type Throw } from "@/lib/monopoly/dice-throw";
 import { pixelRatio, SHADOW_LOW, startLevel } from "@/lib/three-quality";
 
 export interface Glaze { color: V3; roughness: number }
-interface Motion { fps: number; tracks: number[][][] }
 interface Size { width: number; height: number; dpr: number }
 export type DiceMessage =
   | { type: "dice-canvas"; table: number; canvas: OffscreenCanvas }
@@ -22,8 +20,6 @@ export type DiceMessage =
   | ({ type: "dice-size"; table: number } & Size)
   | { type: "dice-stop"; table: number };
 
-// 錄好的動作是 156 格 @60fps（2.6 秒）；2.6 倍剛好 1 秒落定（跟 DiceScene.tsx 一樣）
-const PLAYBACK_SPEED = 2.6;
 const HEAD = `#version 300 es
 precision highp float;`;
 const COLOR = "vec3 sRGB(vec3 c) { return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }";
@@ -71,13 +67,15 @@ function unit(v: V3): V3 { const l = Math.hypot(...v); return [v[0] / l, v[1] / 
 
 interface Table {
   canvas: OffscreenCanvas; renderer: Renderer | null; broken: boolean;
-  dice: { pivot: Node; track: number[][] }[]; draws: Draw[]; pair: boolean;
-  seq: number; start: number; still: boolean; playing: boolean; size: Size;
+  dice: Node[]; draws: Draw[]; toss: Throw | null; kind: number; landed: boolean;
+  /** 骰子最後躺著的樣子，下一次從這裡拋起來 */
+  rest?: DicePose[];
+  seq: number; /** 這次動作演到第幾毫秒 */ ms: number; before: number; still: boolean; playing: boolean; size: Size;
 }
 
 export function createDice(post: (message: Record<string, unknown>) => void) {
   const tables = new Map<number, Table>();
-  let model: Node | null = null, motion: Motion | null = null, broken = false, reduced = false, level = 0, looping = false;
+  let model: Node | null = null, motion: DiceMotion | null = null, broken = false, reduced = false, level = 0, looping = false;
   /** 骰子的形狀與動作檔還沒到：最後一次擲的先記著 */
   const queued = new Map<number, Extract<DiceMessage, { type: "dice-throw" }>>();
   const ground: Draw = { geo: flatGeo([-50, 0, -50, -50, 0, 50, 50, 0, 50, -50, 0, -50, 50, 0, 50, 50, 0, -50]), mat: shade, model: identity(), cast: false, receive: true };
@@ -102,23 +100,26 @@ export function createDice(post: (message: Record<string, unknown>) => void) {
     if (t.canvas.height !== h) t.canvas.height = h;
     t.renderer?.setSize(w, h);
   }
-  function draw(t: Table, now: number) {
+  function draw(id: number, t: Table, now: number) {
     const r = t.renderer, { width, height } = t.size;
-    if (!r || !motion) return true;
-    const last = motion.tracks[0].length - 1, tick = reduced || t.still || !t.playing ? last : ((now - t.start) / 1000) * motion.fps * PLAYBACK_SPEED;
-    for (const { pivot, track } of t.dice) { const p = samplePose(track, tick); pivot.position.set(...p.position); pivot.setQuaternion(p.rotation); pivot.updateWorld(); }
-    if (width < 1 || height < 1) return tick >= last;
-    const x = t.pair ? 0.4 : -1.8, aspect = width / height, span = Math.max(4.8, (t.pair ? 9.4 : 5.8) / aspect);
-    r.setCamera(lookAt(view, [x, 13, 10], [x, 1.3, 0]), ortho(proj, (-span * aspect) / 2, (span * aspect) / 2, span / 2, -span / 2, 0.1, 100));
+    if (!r || !t.toss) return true;
+    const { toss } = t, ms = reduced || t.still || !t.playing ? toss.ms : (t.ms += Math.min(FRAME_MS, Math.max(0, now - t.before))), over = ms >= toss.ms;
+    t.before = now;
+    t.rest = toss.at(ms);
+    t.rest.forEach(({ p, q, scale }, i) => { const die = t.dice[i]; die.position.set(...p); die.setQuaternion(q); die.scale.set(scale, scale, scale); die.updateWorld(); });
+    if (!t.landed && !t.still && ms >= toss.hit) { t.landed = true; post({ type: "dice-land", table: id, seq: t.seq }); }
+    if (width < 1 || height < 1) return over;
+    const c = diceCamera(width, height, t.dice.length > 1);
+    r.setCamera(lookAt(view, [0, 13, 10], [0, 1.3, 0]), ortho(proj, c.left, c.right, c.top, c.bottom, 0.1, 100));
     r.invalidateShadow();
     r.render([...t.draws, ground]);
-    return tick >= last;
+    return over;
   }
   function loop(now: number) {
     looping = false;
     for (const [id, t] of tables) {
       if (!t.playing) continue;
-      try { if (draw(t, now)) { t.playing = false; post({ type: "dice-done", table: id, seq: t.seq }); } }
+      try { if (draw(id, t, now)) { t.playing = false; post({ type: "dice-done", table: id, seq: t.seq }); } }
       catch { t.playing = false; t.broken = true; fail(id, t.seq); }
     }
     if ([...tables.values()].some((t) => t.playing)) run();
@@ -130,17 +131,13 @@ export function createDice(post: (message: Record<string, unknown>) => void) {
     if (!t) return fail(m.table, m.seq);
     if (!model || !motion) { queued.set(m.table, m); if (broken) load(); return; } // 動作檔上次沒抓到：再抓一次
     if (!renderer(m.table, t)) return fail(m.table, m.seq);
-    const { tracks } = motion;
-    t.dice = m.values.map((value, i) => {
-      const track = tracks[i % 2], pivot = new Node(), die = model!.clone();
-      die.position.set(0, 0, 0); die.setQuaternion(facing(value, track[track.length - 1].slice(3, 7) as Quat));
-      pivot.add(die);
-      return { pivot, track };
-    });
-    t.draws = t.dice.flatMap((d) => d.pivot.drawsDeep());
-    t.pair = m.values.length > 1;
-    Object.assign(t, { seq: m.seq, still: m.still, size: { width: m.width, height: m.height, dpr: m.dpr }, start: performance.now(), playing: true });
-    resize(t); draw(t, t.start); run();
+    t.kind = m.still ? 0 : nextThrow(motion, m.values.length, t.kind);
+    t.toss = createThrow(motion, t.kind, m.values, t.rest);
+    t.landed = false;
+    t.dice = m.values.map(() => { const pivot = new Node(), die = model!.clone(); die.position.set(0, 0, 0); pivot.add(die); return pivot; });
+    t.draws = t.dice.flatMap((d) => d.drawsDeep());
+    Object.assign(t, { seq: m.seq, still: m.still, size: { width: m.width, height: m.height, dpr: m.dpr }, ms: 0, before: performance.now(), playing: true });
+    resize(t); draw(m.table, t, t.before); run();
   }
   function flush() {
     if (!broken && (!model || !motion)) return;
@@ -151,8 +148,8 @@ export function createDice(post: (message: Record<string, unknown>) => void) {
   let origin = "";
   function load() {
     broken = false;
-    fetch(`${origin}/3d_model/monopoly-dice-motion.json`).then((r) => { if (!r.ok) throw new Error("Dice motion unavailable"); return r.json(); })
-      .then((data: Motion) => { motion = data; }).catch(() => { broken = true; }).finally(flush);
+    fetch(`${origin}/3d_model/monopoly-dice-throws.json`).then((r) => { if (!r.ok) throw new Error("Dice motion unavailable"); return r.json(); })
+      .then((data: DiceMotion) => { motion = data; }).catch(() => { broken = true; }).finally(flush);
   }
 
   return {
@@ -163,16 +160,16 @@ export function createDice(post: (message: Record<string, unknown>) => void) {
       model = node; flush();
     },
     message(m: DiceMessage) {
-      if (m.type === "dice-canvas") tables.set(m.table, { canvas: m.canvas, renderer: null, broken: false, dice: [], draws: [], pair: false, seq: 0, start: 0, still: true, playing: false, size: { width: 0, height: 0, dpr: 1 } });
+      if (m.type === "dice-canvas") tables.set(m.table, { canvas: m.canvas, renderer: null, broken: false, dice: [], draws: [], toss: null, kind: 0, landed: false, seq: 0, ms: 0, before: 0, still: true, playing: false, size: { width: 0, height: 0, dpr: 1 } });
       else if (m.type === "dice-throw") toss(m);
       else {
         const t = tables.get(m.table);
         if (!t) return;
-        if (m.type === "dice-stop") { queued.delete(m.table); t.playing = false; t.dice = []; t.draws = []; t.renderer?.render([]); return; }
+        if (m.type === "dice-stop") { queued.delete(m.table); t.playing = false; t.dice = []; t.draws = []; t.toss = null; return; } // 畫面留著：下一次就從這裡拋起來
         const q = queued.get(m.table);
         if (q) Object.assign(q, { width: m.width, height: m.height, dpr: m.dpr });
         t.size = { width: m.width, height: m.height, dpr: m.dpr };
-        if (t.dice.length) { resize(t); draw(t, performance.now()); }
+        if (t.dice.length) { resize(t); draw(m.table, t, performance.now()); }
       }
     },
   };

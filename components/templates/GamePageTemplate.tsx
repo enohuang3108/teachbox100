@@ -7,7 +7,7 @@ import {
   TooltipTrigger,
 } from "../atoms/shadcn/tooltip";
 import { StepSetup, type SetupStep } from "../organisms/StepSetup";
-import type { ShareConfig } from "../organisms/ShareDialog";
+import type { ShareConfig } from "@/lib/share/units";
 import { PLAY_BTN } from "@/lib/ui-classes";
 import { PageTemplate } from "./PageTemplate";
 

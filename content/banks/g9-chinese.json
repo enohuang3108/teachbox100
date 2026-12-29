@@ -1,6 +1,8 @@
 {
  "id": "g9-chinese",
  "title": "108 課綱 9 年級國文",
+ "grade": 9,
+ "subject": "國語文",
  "questions": [
   {
    "id": "g9-chinese-001",

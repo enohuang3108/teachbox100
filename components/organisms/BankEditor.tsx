@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
+import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
+import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Checkbox } from "@/components/atoms/shadcn/checkbox";
 import {
@@ -11,7 +13,9 @@ import {
   DialogTitle,
 } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
+import { GradeSubject } from "@/components/molecules/GradeSubject";
 import { DifficultyTabs } from "@/components/molecules/DifficultyTabs";
+import { useEditorSharing } from "@/components/organisms/EditorSharing";
 import { blankRow, rowErrors, toBank, toRows, type DraftRow } from "@/lib/questions/bank-draft";
 import type { BankDraft } from "@/lib/questions/library";
 import { cn } from "@/lib/utils";
@@ -39,6 +43,8 @@ export function BankEditor({
 }) {
   const [title, setTitle] = useState(initial.title);
   const [rows, setRows] = useState<DraftRow[]>(() => toRows(initial.questions, initial.off));
+  const [place, setPlace] = useState({ grade: initial.grade ?? null, subject: initial.subject ?? null });
+  const sharing = useEditorSharing(initial, { title, ...toBank(rows) });
   const [tried, setTried] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const errors = rowErrors(rows);
@@ -49,23 +55,35 @@ export function BankEditor({
   const patch = (i: number, change: Partial<DraftRow>) =>
     setRows((rs) => rs.map((r, j) => (j === i ? { ...r, ...change } : r)));
 
-  function save() {
+  /** 別的老師看得到的有沒有改；沒改就不用問 */
+  const seen = (name: string, at: typeof place, list: DraftRow[]) => JSON.stringify([name.trim(), at.grade, at.subject, toBank(list)]);
+  const [asking, setAsking] = useState(false);
+
+  function save(sure = false) {
     setTried(true);
     if (titleError || errors.some(Boolean) || used === 0) return;
-    onSave({ id: initial.id, title: title.trim(), ...toBank(rows) });
+    if (!sure && sharing.live && seen(title, place, rows) !== seen(initial.title, { grade: initial.grade ?? null, subject: initial.subject ?? null }, toRows(initial.questions, initial.off))) return setAsking(true);
+    onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(initial.copied && { copied: initial.copied }), private: sharing.private, ...toBank(rows) });
+    void sharing.apply();
   }
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex h-[min(860px,94dvh)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
+    <Dialog open onOpenChange={(open) => !open && !sharing.confirm && !asking && onClose()}>
+      <DialogContent className="flex max-h-[min(860px,94dvh)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
         <header className="space-y-3 border-b border-border px-5 py-4 pr-12 md:px-8">
           <DialogTitle className="text-h3 text-ink">編輯題庫</DialogTitle>
           <DialogDescription className="sr-only">修改題目，勾選這次要出的題目</DialogDescription>
-          <label className="flex flex-col gap-1.5">
-            <span className="text-sm font-semibold text-ink">題庫名稱</span>
-            <Input value={title} maxLength={40} onChange={(e) => setTitle(e.target.value)} placeholder="例如：三年級自然・太陽" />
-            {tried && titleError && <span className="text-caption text-danger-ink">{titleError}</span>}
-          </label>
+          <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_18rem]">
+            <label className="flex flex-col gap-1.5">
+              <span className="text-sm font-semibold text-ink">題庫名稱</span>
+              <Input value={title} maxLength={40} onChange={(e) => setTitle(e.target.value)} placeholder="例如：三年級自然・太陽" />
+              {tried && titleError && <span className="text-caption text-danger-ink">{titleError}</span>}
+            </label>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-sm font-semibold text-ink">分類</span>
+              <GradeSubject any={["選年級", "選科目"]} {...place} onChange={setPlace} />
+            </div>
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="flex cursor-pointer items-center gap-2 text-sm text-ink">
               <Checkbox
@@ -76,10 +94,12 @@ export function BankEditor({
               使用 {used} / {rows.length} 題
             </label>
             {tried && used === 0 && <span className="text-caption text-danger-ink">至少勾選一題</span>}
+            {sharing.control}
           </div>
         </header>
 
         <ol className="min-h-0 space-y-3 overflow-y-auto bg-muted/40 px-5 py-4 md:px-8">
+          <IconTips>
           {rows.map((r, i) => (
             <li
               key={r.id}
@@ -109,15 +129,9 @@ export function BankEditor({
                   {(allowShort || r.type === "short") && <option value="short">簡答</option>}
                 </select>
                 <DifficultyTabs label={`第 ${i + 1} 題難度`} value={r.difficulty} onChange={(difficulty) => patch(i, { difficulty })} />
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className={cn("ml-auto rounded-full text-muted-foreground", PRESS)}
-                  aria-label={`刪除第 ${i + 1} 題`}
-                  onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}
-                >
+                <IconButton tip="刪除這題" label={`刪除第 ${i + 1} 題`} className="ml-auto" onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}>
                   <Trash2 className="size-4" aria-hidden />
-                </Button>
+                </IconButton>
               </div>
               <Input
                 aria-label={`第 ${i + 1} 題題目`}
@@ -173,6 +187,7 @@ export function BankEditor({
               {tried && errors[i] && <p role="alert" className="text-caption text-danger-ink">{errors[i]}</p>}
             </li>
           ))}
+          </IconTips>
           <li>
             <Button variant="outline" className={cn("w-full rounded-2xl border-dashed", PRESS)} onClick={() => setRows((rs) => [...rs, blankRow()])}>
               <Plus className="size-4" aria-hidden />
@@ -181,6 +196,18 @@ export function BankEditor({
           </li>
         </ol>
 
+        {sharing.confirm}
+        {asking && (
+          <ConfirmDialog
+            open
+            title="這份題庫正在共享"
+            description="加入的老師下次開始遊戲，會用你改過的題目。"
+            cancel="繼續編輯"
+            confirm="儲存"
+            onCancel={() => setAsking(false)}
+            onConfirm={() => save(true)}
+          />
+        )}
         <footer className="flex flex-wrap items-center gap-2 border-t border-border bg-card px-5 py-3 md:px-8">
           {onDelete && (
             <Button
@@ -193,7 +220,7 @@ export function BankEditor({
           )}
           <div className="ml-auto flex gap-2">
             <Button variant="ghost" className={cn("rounded-full", PRESS)} onClick={onClose}>取消</Button>
-            <Button className={cn("rounded-full px-6 font-bold", PRESS)} onClick={save}>儲存</Button>
+            <Button className={cn("rounded-full px-6 font-bold", PRESS)} onClick={() => save()}>儲存</Button>
           </div>
         </footer>
       </DialogContent>

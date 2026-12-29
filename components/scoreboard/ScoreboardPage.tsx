@@ -6,7 +6,7 @@ import { PageTemplate } from "@/components/templates/PageTemplate";
 import { loadSounds } from "@/lib/hooks/useSound";
 import { clearOrder } from "@/lib/scoreboard/buzz";
 import { MAX_TEAMS } from "@/lib/scoreboard/rules";
-import { useScoreboardStore } from "@/lib/scoreboard/store";
+import { activeTeams, useScoreboardStore, type Mode } from "@/lib/scoreboard/store";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { useEffect, useState } from "react";
 import { FieldStage } from "./FieldStage";
@@ -14,6 +14,9 @@ import { Scoreboard } from "./Scoreboard";
 import { SetupPanel } from "./SetupPanel";
 
 const pageInfo: PageWithKey = { ...pages.scoreboard, key: "scoreboard" };
+
+const teamsOf = (mode: Mode) => activeTeams({ ...useScoreboardStore.getState(), mode });
+const sameTeams = (mode: Mode, names: string[]) => JSON.stringify(teamsOf(mode).map((t) => t.name)) === JSON.stringify(names.slice(0, MAX_TEAMS));
 
 export function ScoreboardPage({ Engine }: { Engine: Engine }) {
   const { mode, resetScores, sound, setSound } = useScoreboardStore();
@@ -24,7 +27,13 @@ export function ScoreboardPage({ Engine }: { Engine: Engine }) {
   const [settings, setSettings] = useState(false);
   /** 打開別人的連結就重掛設定卡，框裡的名單才會換成新的 */
   const [loaded, setLoaded] = useState(0);
-  useSharedSetup("scoreboard", ({ mode, names, step }) => {
+  useSharedSetup("scoreboard", ({ mode, names, step }, _bankId, own) => {
+    // 自己存的同一班：接著計，分數與復原都留著
+    if (own && sameTeams(mode, names)) {
+      useScoreboardStore.getState().setMode(mode);
+      useScoreboardStore.setState({ step });
+      return setLoaded((n) => n + 1);
+    }
     // 分數從 0 開始：拿到連結的是另一個班
     const teams = names.slice(0, MAX_TEAMS).map((name, id) => ({ id, name, score: 0 }));
     useScoreboardStore.setState({
@@ -35,6 +44,8 @@ export function ScoreboardPage({ Engine }: { Engine: Engine }) {
     });
     setLoaded((n) => n + 1);
     setSettings(true);
+  }, {
+    losing: ({ mode, names }) => (!sameTeams(mode, names) && teamsOf(mode).some((t) => t.score !== 0) ? "現在的分數" : null),
   });
 
   return (

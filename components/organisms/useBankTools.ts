@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { aiQuestionPrompt, buildTemplateBlob, parseQuestions, rowsFromFile } from "@/lib/questions/excel";
-import { bankOverLimit, MAX_BANKS, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
+import { FULL } from "@/lib/library/full";
+import { bankOverLimit, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import type { Question } from "@/lib/questions/types";
 import { track } from "@/lib/track";
 import { toast } from "sonner";
@@ -10,15 +11,6 @@ export const templateQuestions = (): Question[] => [
   { id: crypto.randomUUID(), type: "choice", text: "台灣最高的山是？", options: ["玉山", "雪山", "合歡山", "阿里山"], answer: "玉山", difficulty: "easy" },
   { id: crypto.randomUUID(), type: "boolean", text: "台北是台灣的首都", answer: "是", difficulty: "normal" },
 ];
-
-const FULL = `題庫最多 ${MAX_BANKS} 份，先刪掉用不到的再新增`;
-
-/** 已經滿了就說明並回 true：打開編輯器之前先問，老師才不會寫完一整份才發現存不進去 */
-export function bankFull() {
-  const full = useQuestionLibrary.getState().banks.length >= MAX_BANKS;
-  if (full) toast.error(FULL);
-  return full;
-}
 
 /** 存好回傳 id；超過份數上限就說明、不存，回 null */
 export function saveBank(draft: BankDraft) {

@@ -8,6 +8,7 @@ import {
 import { useAssistStep } from "@/components/organisms/AssistStep";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
+import { useFreshBank } from "@/components/organisms/useFreshBank";
 import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import {
   GRID_SIZES,
@@ -198,20 +199,21 @@ export function SetupPanel({
     assist,
   ];
 
+  const start = useFreshBank({ bankId, resuming: playing && !cancel, blocker, startLabel, onStart });
+
   return (
     <StepSetup
       title="終極密碼設定"
       zhuyinStepKey="assist"
       zhuyinPosition="after"
       steps={steps}
-      blocker={blocker}
       tabs
-      startLabel={startLabel}
-      onStart={onStart}
+      {...start}
       cancel={cancel}
       note={note}
       share={playing ? undefined : {
         unit: "ultimate-password",
+        bankId: saved?.id ?? null,
         setup: {
           bank: saved ? activeQuestions(saved) : null,
           title: saved?.title,

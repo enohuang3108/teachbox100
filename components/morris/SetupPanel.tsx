@@ -8,6 +8,7 @@ import {
 } from "@/components/atoms/shadcn/radio-group";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
+import { useFreshBank } from "@/components/organisms/useFreshBank";
 import { playableOf } from "@/lib/morris/game";
 import { DEFAULT_NAMES, useMorrisStore } from "@/lib/morris/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
@@ -133,20 +134,21 @@ export function SetupPanel({
     },
   ];
 
+  const start = useFreshBank({ bankId, resuming: playing && !cancel, blocker, startLabel, onStart });
+
   return (
     <StepSetup
       title="圈叉搶答設定"
       zhuyinStepKey="assist"
       zhuyinPosition="after"
       steps={steps}
-      blocker={blocker}
       tabs
-      startLabel={startLabel}
-      onStart={onStart}
+      {...start}
       cancel={cancel}
       note={note}
       share={playing ? undefined : {
         unit: "quiz-morris",
+        bankId: saved?.id ?? null,
         setup: { bank: saved ? activeQuestions(saved) : null, title: saved?.title, cap, names },
       }}
     />

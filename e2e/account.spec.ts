@@ -14,6 +14,7 @@ async function fakeCloud(page: Page, items: Item[]) {
     cloud.sent.push(...changes);
     await route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, items: cursor ? [] : items, cursor: 1, more: false, rejected: [] } });
   });
+  await page.route("**/api/library/sharing", (route) => route.fulfill({ json: { author: "", byDefault: true, player: "", mine: {}, banks: {} } }));
   await page.route("**/api/auth/sign-out", (route) => route.fulfill({ json: { success: true } }));
   return cloud;
 }
@@ -58,7 +59,7 @@ test("登入回來先問要不要加；不加的登出後放回來，帳號的�
   await page.getByRole("button", { name: "帳號：teacher@example.com" }).click();
   await page.getByRole("menuitem", { name: "登出" }).click();
   await page.getByRole("dialog", { name: "要登出嗎？" }).getByRole("button", { name: "登出" }).click();
-  await expect(page).toHaveURL(/\/my\/banks$/);
+  await expect(page).toHaveURL(/\/my\/lessons$/);
   await page.goto("/my/rosters");
   await expect(page.getByRole("button", { name: "編輯別人的班" })).toBeVisible();
   await expect(page.getByRole("button", { name: "編輯三年二班" })).toHaveCount(0);

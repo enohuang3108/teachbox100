@@ -4,13 +4,13 @@ import type { ComponentType } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
 
 /** 翻滾的骰子：three.js 版 DiceScene.tsx，自己的引擎 components/monopoly-lite/LiteDice.tsx */
-export type DiceView = ComponentType<{ values: number[]; onComplete?: () => void; still?: boolean }>;
+export type DiceView = ComponentType<{ values: number[]; onLand?: () => void; onComplete?: () => void; still?: boolean }>;
 
-export function Die({ DiceScene, value, onComplete }: { DiceScene: DiceView; value: number; onComplete?: () => void }) {
-  return <div className="w-72 max-w-full"><DiceScene values={[value]} onComplete={onComplete} /></div>;
+export function Die({ DiceScene, value, onLand, onComplete }: { DiceScene: DiceView; value: number; onLand?: () => void; onComplete?: () => void }) {
+  return <div className="w-72 max-w-full"><DiceScene values={[value]} onLand={onLand} onComplete={onComplete} /></div>;
 }
 
-export function Dice({ DiceScene, lastRoll, diceCount, rolling, rollSeq, disabled, onRoll, onComplete }: {
+export function Dice({ DiceScene, lastRoll, diceCount, rolling, rollSeq, disabled, onRoll, onLand, onComplete }: {
   DiceScene: DiceView;
   lastRoll: number[] | null;
   diceCount: 1 | 2;
@@ -18,12 +18,14 @@ export function Dice({ DiceScene, lastRoll, diceCount, rolling, rollSeq, disable
   rollSeq: number;
   disabled: boolean;
   onRoll: () => void;
+  /** 第一顆碰到桌面 */
+  onLand: () => void;
   onComplete: () => void;
 }) {
   return (
     <div className="flex w-full flex-col items-center gap-3">
       <div className="flex min-h-[5rem] w-full items-center justify-center">
-        {lastRoll?.length ? <DiceScene key={rollSeq} values={lastRoll} onComplete={onComplete} /> :
+        {lastRoll?.length ? <DiceScene key={rollSeq} values={lastRoll} onLand={onLand} onComplete={onComplete} /> :
           <DiceScene still values={diceCount === 2 ? [5, 6] : [6]} />}
       </div>
       {/* 固定在棋盤中央區右下角（Board 的中央區是 relative），不跟骰子搶中間的位置；中央區窄（直拿手機）就排在骰子下面 */}

@@ -1,6 +1,8 @@
 {
  "id": "g5-science",
  "title": "108 課綱 5 年級自然",
+ "grade": 5,
+ "subject": "自然",
  "questions": [
   {
    "id": "g5-science-001",

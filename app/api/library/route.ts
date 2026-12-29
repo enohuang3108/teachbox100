@@ -1,14 +1,17 @@
 import { auth } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { isReadable } from "@/lib/lessons/setup";
+import type { Lesson } from "@/lib/lessons/library";
 import { isSyncRequest, MAX_ITEM_BYTES } from "@/lib/library/items";
+import { addMine } from "@/lib/library/plays";
 import { syncLibrary } from "@/lib/library/server";
+import { deleteUser, forgetShared, readSharing, settleChanges } from "@/lib/library/sharing";
 import { allowSync } from "@/lib/short-link";
 import { NextResponse } from "next/server";
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 const MAX_BODY = 2_000_000;
 
-/** 同步題庫與名單。用 POST：service worker 會把 /api 的 GET 存起來，登出後名單還會留在裝置上 */
+/** 同步題庫、名單與課程。用 POST：service worker 會把 /api 的 GET 存起來，登出後名單還會留在裝置上 */
 export async function POST(request: Request) {
   try {
     const session = await auth().api.getSession({ headers: request.headers });
@@ -26,20 +29,32 @@ export async function POST(request: Request) {
     // 另一個分頁換了帳號、這個分頁還拿著上一位的教材：一筆都不能寫進來
     if (body.userId !== null && body.userId !== session.user.id) return fail("other account", 409);
     if (body.changes.some((change) => JSON.stringify(change.data).length > MAX_ITEM_BYTES)) return fail("too large", 413);
+    for (const { kind, data } of body.changes) if (kind === "lesson" && data && !(await isReadable(data as Lesson))) return fail("invalid", 400);
     const { id, email, name, image = null } = session.user;
-    return NextResponse.json({ user: { id, email, name, image }, ...(await syncLibrary(id, body)) });
+    let codes: string[] = [];
+    let takenDown: string[] = [];
+    const synced = await syncLibrary(id, body, async (query) => {
+      // 只問「現在是誰」的那一次不算：這時老師還沒回答要不要共享
+      if (!body.userId) return [];
+      const settled = await settleChanges(query, id, body.changes);
+      ({ codes, dropped: takenDown } = settled);
+      if (body.plays) await addMine(query, id, body.plays);
+      return takenDown.map((bank) => ({ kind: "bank" as const, id: bank }));
+    });
+    await forgetShared(codes);
+    return NextResponse.json({ user: { id, email, name, image }, ...synced, takenDown, sharing: await readSharing(id) });
   } catch (error) {
     console.error("[library] sync failed", error);
     return fail("unavailable", 503);
   }
 }
 
-/** 刪除帳號：登入紀錄、題庫、名單跟著一起刪 */
+/** 刪除帳號：登入紀錄、題庫、名單、課程、題庫代碼跟著一起刪 */
 export async function DELETE(request: Request) {
   try {
     const session = await auth().api.getSession({ headers: request.headers });
     if (!session) return fail("signed out", 401);
-    await db().query('delete from "user" where id = $1', [session.user.id]);
+    await deleteUser(session.user.id);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[library] delete account failed", error);
