@@ -4,7 +4,8 @@ import type { EngineState } from "@/lib/gl/shell";
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
-export function connectStage(root: HTMLElement, state: EngineState) {
+/** arrived：從站內別頁來的，3D 淡入；直接開網址的一出現就要看得到 */
+export function connectStage(root: HTMLElement, state: EngineState, arrived = false) {
   const abort = new AbortController(), on = { signal: abort.signal, passive: true };
   const all = (name: string) => [...root.querySelectorAll<HTMLElement>(`[data-home="${name}"]`)];
   const [mount] = all("canvas"), [opening] = all("open"), [hero] = all("hero");
@@ -59,11 +60,20 @@ export function connectStage(root: HTMLElement, state: EngineState) {
     const texts4 = texts.map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
     state.worker.postMessage({ type: "frame", y, texts: texts4, jump: waiting });
   }
+  const appear = () => void mount.animate({ opacity: [0, 1] }, { duration: 200, easing: "ease-out" });
+  /** 3D 還沒接上之前，文字也照捲動的位置淡入淡出：不然從別頁回來會先閃過整份靜態版的文字與按鈕 */
+  const early = () => {
+    H = opening.offsetHeight || innerHeight;
+    y = scrollY;
+    stepText();
+  };
   function start() {
+    removeEventListener("scroll", early);
     // 跟 three.js 版的 ready 一樣：畫布固定在畫面上、標題跟著捲動淡掉、四站的靜態圖讓位
     // 從別頁回來、捲在下面：畫布還是開場那一格，先藏著，等 worker 畫到這個位置才出現
     y = scrollY;
     if (y > innerHeight / 2) { waiting = ++jump; mount.style.visibility = "hidden"; }
+    else if (arrived) appear();
     root.dataset.scene = "ready";
     requestAnimationFrame(() => {
       measure();
@@ -73,7 +83,7 @@ export function connectStage(root: HTMLElement, state: EngineState) {
     state.worker.addEventListener("message", ({ data }) => {
       if (data.type === "stats" && data.frames) workerPace = 1000 / data.frames;
       // 再等一格：worker 送出的畫面要到下一格才會換上
-      else if (data.type === "placed" && data.jump === waiting) requestAnimationFrame(() => { if (data.jump === waiting) waiting = 0; });
+      else if (data.type === "placed" && data.jump === waiting) requestAnimationFrame(() => { if (data.jump !== waiting) return; waiting = 0; if (y < catalogTop) appear(); });
     }, { signal: abort.signal });
     // 扭蛋的紙籤：worker 抽好號碼，字在這裡寫（主執行緒才有首頁的字型），寫好傳回去
     state.worker.addEventListener("message", (e) => {
@@ -111,6 +121,8 @@ export function connectStage(root: HTMLElement, state: EngineState) {
   }
   if (state.drawn) start();
   else {
+    early();
+    addEventListener("scroll", early, on);
     const ready = (e: MessageEvent) => { if (e.data.type === "drawn") { state.worker.removeEventListener("message", ready); start(); } };
     state.worker.addEventListener("message", ready, { signal: abort.signal });
   }

@@ -669,8 +669,10 @@ html:has(.site-chrome, [data-beige]) {
 }
 
 /* 單元以外每一頁的頂列（AppChrome）：logo 跟首頁開場的字對齊同一條左線 */
+/* 自己一個 view-transition-name：換頁時內容淡掉，它留在原地。只能給 fixed 或 sticky 的（docs/superpowers/specs/2026-09-02-page-transitions.md） */
 .site-chrome {
   padding-inline: var(--home-side);
+  view-transition-name: site-chrome;
 }
 @media (max-width: 767px) {
   .site-chrome {
@@ -678,11 +680,32 @@ html:has(.site-chrome, [data-beige]) {
   }
 }
 
-/* 換頁的淡入淡出，瀏覽器預設 0.25 秒。全站進出都用這個 */
+/* 換頁：舊的先淡掉、新的再淡入，總共 0.2 秒，兩頁的字才不會疊在一起像殘影。全站進出都用這個 */
+::view-transition {
+  background-color: var(--page);
+}
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
   animation-duration: 0.2s;
+}
+::view-transition-old(root) {
+  animation: page-out 0.08s linear both;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: page-in 0.12s 0.08s linear both;
+  mix-blend-mode: normal;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* 關掉動態效果時就別讓 logo 飛，直接跟著頁面換掉 */

@@ -137,3 +137,30 @@ test("捲在找教具時進單元再按上一頁：3D 不會在卡片後面閃�
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await expect(page.locator(".home-canvas")).toBeVisible();
 });
+
+test("捲在找教具附近時進別頁再按上一頁：3D 接上之前不會閃過靜態版的文字與按鈕", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('.home[data-scene="ready"]')).toBeVisible({ timeout: 30_000 });
+  await page.evaluate(() => scrollTo(0, document.querySelector("#games")!.getBoundingClientRect().top + scrollY - innerHeight * 0.6));
+  await page.waitForTimeout(300);
+  await page.locator('a[href="/privacy"]').last().evaluate((a: HTMLElement) => a.click());
+  await expect(page).toHaveURL(/\/privacy$/);
+  await page.waitForTimeout(400);
+  await page.evaluate(() => {
+    const seen: number[] = [];
+    Object.assign(window, { seen });
+    // 每一格記下最後一站的文字看得到多少；rAF 裡讀到的就是這一格要畫的
+    const look = () => {
+      const copy = [...document.querySelectorAll<HTMLElement>(".home-copy")].at(-1);
+      if (copy && copy.getBoundingClientRect().bottom > 0) seen.push(Number(getComputedStyle(copy).opacity));
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await page.goBack();
+  await expect(page.locator('.home[data-scene="ready"]')).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(300);
+  const seen = await page.evaluate(() => (window as unknown as { seen: number[] }).seen);
+  expect(seen.length).toBeGreaterThan(3);
+  expect(Math.max(...seen)).toBeLessThan(0.05);
+});

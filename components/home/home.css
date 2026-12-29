@@ -184,6 +184,9 @@ html[data-home-still] .home .home-stop:nth-of-type(even) .home-pin::before {
 }
 
 /* ---------- 四站 ---------- */
+.home[data-arriving] .home-copy {
+  opacity: 0;
+}
 .home-stop {
   position: relative;
   height: var(--tall);

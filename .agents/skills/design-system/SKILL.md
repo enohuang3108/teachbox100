@@ -91,7 +91,7 @@ DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，改 token 時才會
 
 鍵盤觸發的動作不做動畫 —— 一天按上百次的東西，動畫只會讓它變慢。
 
-換頁全站都是 view transition 淡入淡出 0.2s（`styles/globals.css` 的 `::view-transition-*`），別在元件裡另寫時長。3D 還沒畫好時不要拿東西蓋著等。
+換頁全站都是 view transition，舊頁先淡掉、新頁再淡入，共 0.2s，頂列不動（`styles/globals.css` 的 `::view-transition-*`），別在元件裡另寫時長。3D 還沒畫好時不要拿東西蓋著等。
 
 Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
 
