@@ -184,7 +184,12 @@ test("第一次登入先問要不要共享；回答之前什麼都不送", async
   expect(sent).toEqual([]);
   await ask.getByRole("button", { name: "先不要" }).click();
   await expect.poll(() => sent).toEqual([{ userId: "u1", byDefault: false }]);
-  await expect(page.getByRole("switch", { name: "自動放進共享題庫" })).not.toBeChecked();
+  // 不用先有共享的題庫，左欄就能設定名字
+  const name = page.getByLabel("對方看到的名字");
+  await name.fill("阿明老師");
+  await page.getByRole("button", { name: "儲存" }).click();
+  await expect.poll(() => sent.at(-1)).toEqual({ userId: "u1", author: "阿明老師" });
+  await expect(page.getByRole("button", { name: "已存好" })).toBeVisible();
 });
 
 test("清單上一下就能切換共享；有學生姓名要再確認一次；分享視窗拿代碼、改名字", async ({ page }) => {

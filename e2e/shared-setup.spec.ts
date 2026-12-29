@@ -41,6 +41,8 @@ for (const unit of units) {
     await expect(share).toBeEnabled();
     await share.click();
     const shareLink = await shared(unit.path);
+    // QR 掃到的就是這條連結
+    await expect(page.getByRole("img", { name: "課程的 QR code" })).toHaveAttribute("data-join-url", /\/s\/\w{8}$/);
 
     const recipientContext = await browser.newContext();
     try {

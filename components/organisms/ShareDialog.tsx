@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@/lib/track";
+import { QrCode } from "@/components/atoms/QrCode";
 import { Button } from "@/components/atoms/shadcn/button";
 import {
   Dialog,
@@ -101,13 +102,18 @@ export function ShareDialog({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-lg">
+      <DialogContent className="max-h-[94dvh] max-w-lg overflow-y-auto">
         <DialogHeader>
           <DialogTitle>分享課程</DialogTitle>
           <DialogDescription className="sr-only">
             打開連結會帶入現在的設定，對方確認後就能開始。
           </DialogDescription>
         </DialogHeader>
+        {link.state !== "failed" && (
+          <div className="mx-auto w-full max-w-[min(50dvh,20rem)]">
+            <QrCode text={link.state === "ok" ? link.url : null} alt="課程的 QR code" />
+          </div>
+        )}
         <div className="space-y-1.5">
           <div className="flex gap-2">
             <input

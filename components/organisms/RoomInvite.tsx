@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { QrCode } from "@/components/atoms/QrCode";
 import type { Member, RelayStatus } from "@/lib/live-room";
 
 /**
@@ -49,23 +49,8 @@ export function RoomInvite({
   /** 舉手的人（uid） */
   raised?: string[];
 }) {
-  const [qr, setQr] = useState<string | null>(null);
   const url = `${location.origin}${path}#${code}`;
   const scanned = seal ? `${url}.${seal}` : url;
-  useEffect(() => {
-    let alive = true;
-    // qrcode 只有開連線才用得到，動態載入不佔首屏
-    import("qrcode").then(({ toDataURL }) =>
-      toDataURL(scanned, {
-        margin: 1,
-        width: 640,
-        color: { dark: "#2b2622", light: "#ffffff" },
-      }).then((d) => alive && setQr(d)),
-    );
-    return () => {
-      alive = false;
-    };
-  }, [scanned]);
 
   return (
     <>
@@ -74,17 +59,8 @@ export function RoomInvite({
           手機或窄視窗堆疊成一欄，QR 仍然在最上面。 */}
       <div className="flex flex-col gap-6 sm:flex-row sm:gap-8">
         <div className="flex shrink-0 flex-col items-center gap-1 sm:flex-1">
-          {/* 先佔滿位子，QR 生好再淡入，對話框不會先小後大跳一下 */}
-          <div className="bg-ink/[0.04] mb-3 aspect-square w-full max-w-[min(60vh,22rem)] overflow-hidden rounded-2xl">
-            {qr && (
-              /* eslint-disable-next-line @next/next/no-img-element */
-              <img
-                src={qr}
-                data-join-url={scanned}
-                alt={`加入${what}的 QR code，房號 ${code}`}
-                className="animate-in fade-in size-full duration-200 ease-out"
-              />
-            )}
+          <div className="mb-3 w-full max-w-[min(60vh,22rem)]">
+            <QrCode text={scanned} alt={`加入${what}的 QR code，房號 ${code}`} />
           </div>
           <span className="text-ink-soft text-sm">
             掃不到就直接開網址、輸入房號

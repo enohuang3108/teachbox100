@@ -5,7 +5,8 @@ import { IconButton } from "@/components/atoms/IconButton";
 import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
 import { ShareBankDialog } from "@/components/my/ShareBankDialog";
 import { SharingRow } from "@/components/my/SharingRow";
-import { AskShare, ShareDefault } from "@/components/my/ShareDefault";
+import { AskShare } from "@/components/my/AskShare";
+import { AuthorName } from "@/components/my/AuthorName";
 import { BankFacts } from "@/components/molecules/BankFacts";
 import { BankEditor } from "@/components/organisms/BankEditor";
 import { JoinBankDialog } from "@/components/organisms/JoinBankDialog";
@@ -34,6 +35,7 @@ export function BankList() {
   const [sharingId, setSharingId] = useState<string | null>(null);
   const [joining, setJoining] = useState<string | null>(null);
   const shares = useSyncState((s) => s.sharing.banks);
+  const signedIn = useSyncState((s) => s.user !== null);
   const [query, setQuery] = useState("");
   const [dragging, setDragging] = useState(false);
   const { errors, importFile, copied, downloadTemplate } = useBankTools({ allowShort: true, templateName: "TeachBox100 題庫範本.xlsx" });
@@ -103,7 +105,7 @@ export function BankList() {
         }
         more={
           <>
-            <ShareDefault />
+            {signedIn && <AuthorName />}
             <p>
               想用 AI 出題？
               <button type="button" onClick={downloadTemplate} className={MORE_LINK}>
