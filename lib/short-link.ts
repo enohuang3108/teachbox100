@@ -105,6 +105,7 @@ export const changedAt = async (marks: string[]) => (marks.length ? (await redis
 /** 會寫資料庫的小動作。先過個人這關才算進全站的量，一個人狂按不會讓大家都不能用 */
 const ACTIONS = {
   sharing: { minute: 30, day: 300, everyone: 20_000 },
+  link: { minute: 20, day: 200, everyone: 10_000 },
   report: { minute: 5, day: 20, everyone: 2_000 },
 };
 export async function allowAction(action: keyof typeof ACTIONS, userId: string) {

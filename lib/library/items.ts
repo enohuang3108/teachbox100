@@ -43,6 +43,8 @@ export interface DevicePlays {
   device: string;
   counts: Record<string, number>;
 }
+/** 課程 id → 分享連結。basis 是分享那一刻的課程與題庫，跟現在不同就可以更新 */
+export type LessonLinks = Record<string, { id: string; expiresAt: number; basis: string }>;
 export interface SyncResponse {
   user: SyncUser;
   items: Change[];
@@ -55,6 +57,8 @@ export interface SyncResponse {
   takenDown?: string[];
   /** 自己的題庫各自的代碼 */
   sharing: Sharing;
+  /** 自己的課程各自的分享連結 */
+  links?: LessonLinks;
   /** 帳號記得的場景配色；沒選過是 null */
   theme?: ThemeKey | null;
   /** 帳號記得的預設輔助設定；沒設過是 null */

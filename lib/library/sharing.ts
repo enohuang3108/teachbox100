@@ -9,6 +9,7 @@ import { JOINED, NO_NAME, type FollowRequest, type FollowResponse, type SharedBa
 import { cached, changed } from "./cached";
 import type { Change } from "./items";
 import { joinedId } from "./joined-id";
+import { dropLinks } from "./links";
 import { flushPlays, forgetMine, myPlays, playerPass } from "./plays";
 import { forgetPublic } from "./public-server";
 import { dropRemoved, lockUser, nameMark, NOT_BLOCKED, settle } from "./settle";
@@ -116,6 +117,7 @@ export async function deleteUser(userId: string) {
   // 刪完那一刻 Redis 剛好斷線也不能重試，靠這一次照樣失效（變動後 60 秒內開始的讀取都不留用）
   const codes = await codesOf(userId);
   await forgetShared(codes);
+  await transaction((query) => dropLinks(query, userId, null));
   await db().query('delete from "user" where id = $1', [userId]);
   await forgetShared(codes).catch((error) => console.error("[sharing] forget after delete failed", error));
 }

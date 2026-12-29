@@ -71,7 +71,7 @@ export function AccountDialogs() {
         title={deleting ? "要刪除帳號嗎？" : "要登出嗎？"}
         description={
           deleting
-            ? `${leaving?.user?.email} 裡的課程、題庫和名單會全部刪除，救不回來。共享中的題庫也會收回，已經加入的老師會留著最後一版。發出去的分享連結不受影響。`
+            ? `${leaving?.user?.email} 裡的課程、題庫和名單會全部刪除，救不回來。共享中的題庫也會收回，已經加入的老師會留著最後一版。課程清單上的分享連結也會失效。`
             : `${leaving?.left ? `有 ${leaving.left} 個改動還沒同步，登出就沒了。` : "教材都存在帳號裡，下次登入就回來。"}這台裝置上的教材，和各個遊戲裡填過的內容會清掉。`
         }
         extra={

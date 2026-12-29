@@ -110,19 +110,19 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
     // 被檢舉後改乾淨、管理者放行了那一版，再改回被檢舉的這一版：他沒看過這一版，先停下來
     if (held === null)
       await query(
-        `insert into flagged_versions (joined_id, seen, content) select $1, $2, $2
-         where exists (select 1 from bank_reports where user_id = $3 and bank_id = $4 and seen = $2 and handled) and not exists (select 1 from reviewed_versions where seen = $2)
+        `insert into flagged_versions (joined_id, seen, content, real_content) select $1, $2, $2, $3
+         where exists (select 1 from bank_reports where user_id = $4 and bank_id = $5 and seen = $2 and handled) and not exists (select 1 from reviewed_versions where seen = $2)
          on conflict do nothing`,
-        [joinedId(row.code), seen, userId, row.id],
+        [joinedId(row.code), seen, content, userId, row.id],
       );
     const state = (await query<{ state: "hidden" | "removed" | null }>("select bank_verdict($1, $2, $3) as state", [joinedId(row.code), seen, content])).rows[0].state;
-    // 系統自動標記的，題目雜湊填版本雜湊：對不到任何人的題目，抄別人的再弄到自己被停用也連累不到對方。管理者下指令的才連帶（review.mjs）
+    // 系統自動標記的，content 填版本雜湊（真的放 real_content）：對不到任何人的題目，抄別人的再弄到自己被停用也連累不到對方。管理者下指令的才連帶（review.mjs）
     // 被擋的這一版也標記起來：隱藏中的題庫怎麼改都要管理者看過現在這一版。從來沒要公開、只是題目剛好一樣的不算
     const flagged = await query(
-      `insert into flagged_versions (joined_id, seen, content) select $1, $2, $2
-       where $3::boolean and ($4::boolean or exists (select 1 from flagged_versions f left join reviewed_versions r on r.seen = f.seen where f.joined_id = $1 and r.state is distinct from 'approved'))
+      `insert into flagged_versions (joined_id, seen, content, real_content) select $1, $2, $2, $3
+       where $4::boolean and ($5::boolean or exists (select 1 from flagged_versions f left join reviewed_versions r on r.seen = f.seen where f.joined_id = $1 and r.state is distinct from 'approved'))
        on conflict (joined_id, seen) do update set content = flagged_versions.content returning 1`,
-      [joinedId(row.code), seen, state !== null, held === null],
+      [joinedId(row.code), seen, content, state !== null, held === null],
     );
     const reason = flagged.rows.length ? state : held;
     await query("update bank_shares set open = $3, reason = $4, content = $5, seen = $6, choice = case when $7 then null else choice end where user_id = $1 and bank_id = $2", [userId, row.id, reason === null, reason, content, seen, reset]);

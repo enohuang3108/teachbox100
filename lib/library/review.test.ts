@@ -239,6 +239,19 @@ describe("題目相同的別人那份", () => {
     expect(await status("u5", "twin")).toBe("已隱藏");
   });
 
+  it("G2 自動停用後作者改掉或刪掉：下架那一版，題目相同的別份照樣連帶停用", async () => {
+    await twin();
+    await pause();
+    await review("restore", await hashOf(await codeOf("u5", "twin"))); // 只為了讓 u5 先不受影響
+    await save("D"); // 停用中改的：自動標記
+    const D = await now();
+    await sync("u1", [gone("a", ++at)]);
+    await sync("u6", [bank("copy", ++at, { title: "別人", questions: [1, 2, 3, 4, 5].map((n) => q(`D${n}`)) })]);
+    expect(await status("u6", "copy")).toBe("共享中");
+    await review("remove", D, old);
+    expect(await status("u6", "copy")).toBe("已隱藏");
+  });
+
   it("F2 下架時別人那份只隱藏、列出來等審，加入的人不移除；審過就只放那一份", async () => {
     await twin();
     const other = await codeOf("u5", "twin");

@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { isReadable } from "@/lib/lessons/setup";
 import type { Lesson } from "@/lib/lessons/library";
 import { bytesOf, isSyncRequest, MAX_ITEM_BYTES } from "@/lib/library/items";
+import { dropLinks, readLinks } from "@/lib/library/links";
 import { addMine } from "@/lib/library/plays";
 import { syncLibrary } from "@/lib/library/server";
 import { deleteUser, forgetShared, readSharing, settleChanges, syncPrefs } from "@/lib/library/sharing";
@@ -36,13 +37,15 @@ export async function POST(request: Request) {
     const synced = await syncLibrary(id, body, async (query) => {
       // 只問「現在是誰」的那一次不算：這時老師還沒回答要不要共享
       if (!body.userId) return [];
+      // 刪掉的課程，連結跟著收回
+      await dropLinks(query, id, body.changes.filter((c) => c.kind === "lesson" && !c.data).map((c) => c.id));
       const settled = await settleChanges(query, id, body.changes);
       ({ codes, dropped: takenDown } = settled);
       if (body.plays) await addMine(query, id, body.plays);
       return takenDown.map((bank) => ({ kind: "bank" as const, id: bank }));
     });
     await forgetShared(codes);
-    return NextResponse.json({ user: { id, email, name, image }, ...synced, takenDown, sharing: await readSharing(id), ...(await syncPrefs(id, body)) });
+    return NextResponse.json({ user: { id, email, name, image }, ...synced, takenDown, sharing: await readSharing(id), links: await readLinks(id), ...(await syncPrefs(id, body)) });
   } catch (error) {
     console.error("[library] sync failed", error);
     return fail("unavailable", 503);

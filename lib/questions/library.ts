@@ -1,3 +1,4 @@
+import { mark } from "@/lib/text-mark";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { followOtherTabs, noteRemoved } from "@/lib/library/state";
@@ -112,13 +113,7 @@ export function adoptLegacyBank(id: string, title: string, questions: Question[]
 /** 題目內容的指紋：只看出題的內容，id、沒填的難度這些不算 */
 export function fingerprint(questions: Question[]) {
   const text = JSON.stringify(questions.map((q) => [q.type, q.text.trim(), (q.options ?? []).map((o) => o.trim()), q.answer.trim(), q.difficulty ?? "normal", q.explanation ?? ""]));
-  // 兩條 FNV-1a 併成 64 位元：只用來看有沒有改過，不是防偽造
-  let [a, b] = [0x811c9dc5, 0x1000193];
-  for (let i = 0; i < text.length; i++) {
-    a = Math.imul(a ^ text.charCodeAt(i), 0x01000193) >>> 0;
-    b = Math.imul(b ^ text.charCodeAt(i), 0x85ebca6b) >>> 0;
-  }
-  return a.toString(36) + b.toString(36);
+  return mark(text);
 }
 
 // 分享連結解碼時題目 id 會重編，比內容不比 id
