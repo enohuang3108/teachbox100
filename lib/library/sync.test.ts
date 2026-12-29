@@ -294,3 +294,23 @@ describe("這台的時鐘比較慢", () => {
     expect(noteRestored("bank", bank).updatedAt).toBeGreaterThan(gone);
   });
 });
+
+describe("同步途中打開或停止了分享", () => {
+  it("之前送出去的那一趟回來，不蓋掉剛打開的連結", async () => {
+    vi.resetModules();
+    const [{ sync }, { useSyncState, NOBODY }] = await Promise.all([import("./sync"), import("./state")]);
+    const user = { id: "u1", email: "a@example.com", name: "甲", image: null };
+    const link = { l1: { id: "abcdEFGH", basis: "b" } };
+    useSyncState.setState({ ...NOBODY, user });
+    let answer: (() => void) | undefined;
+    vi.stubGlobal("sessionStorage", { removeItem() {}, getItem: () => null, setItem() {} });
+    vi.stubGlobal("fetch", () => new Promise((done) => { answer = () => done(Response.json({ user, items: [], cursor: 1, more: false, rejected: [], links: {} })); }));
+    const running = sync();
+    await vi.waitFor(() => expect(answer).toBeDefined());
+    useSyncState.setState({ links: link });
+    answer!();
+    await running;
+    expect(useSyncState.getState().links).toEqual(link);
+    vi.unstubAllGlobals();
+  });
+});

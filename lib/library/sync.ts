@@ -11,7 +11,7 @@ import { sameAssist, type Assist } from "./assist";
 import { bytesOf, keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type DevicePlays, type Kind, type SyncRequest, type SyncResponse } from "./items";
 import { landed, resetPlays, takePlays, useBankPlays } from "./my-plays";
 import { forgetKept } from "./public-client";
-import { newer, NOBODY, useSync, useSyncState } from "./state";
+import { type SyncState, newer, NOBODY, useSync, useSyncState } from "./state";
 
 /** 一次送多少；伺服器一包收 2 MB */
 const BATCH_BYTES = 500_000;
@@ -81,7 +81,7 @@ export function merge<T extends { id: string; updatedAt: number }>(mine: T[], ki
   return [...kept, ...[...news.values()].filter((c) => c.data && !ids.has(c.id)).map((c) => c.data as unknown as T)];
 }
 
-function apply(sent: Change[], { items, cursor, rejected, sharing, links, takenDown }: SyncResponse) {
+function apply(sent: Change[], linksThen: SyncState["links"], { items, cursor, rejected, sharing, links, takenDown }: SyncResponse) {
   // 先拿掉再併：併進來的刪除紀錄沒有原因，老師只會看到它不見了
   if (takenDown?.length) takeDown(takenDown);
   tellPulled(useSyncState.getState().sharing, sharing);
@@ -97,7 +97,9 @@ function apply(sent: Change[], { items, cursor, rejected, sharing, links, takenD
       // 送出去之後又刪了一次的，留著下次再送
       if ((removed[key] ?? 0) <= change.updatedAt) delete removed[key];
     }
-    return { cursor, known, removed, sharing: sharing ?? s.sharing, links: links ?? s.links };
+    return { cursor, known, removed, sharing: sharing ?? s.sharing, // 等回應的時候打開或停止了分享：這份是之前的，不能蓋回去
+      links: s.links === linksThen ? (links ?? s.links) : s.links,
+    };
   });
   useQuestionLibrary.setState((s) => ({ banks: merge<SavedBank>(s.banks, "bank", items).sort((a, b) => b.updatedAt - a.updatedAt) }));
   useRosterLibrary.setState((s) => ({ rosters: merge<Roster>(s.rosters, "roster", items) }));
@@ -167,10 +169,11 @@ async function round() {
   for (const changes of batches(sendable(changed(), known))) {
     let sent = changes;
     for (;;) {
+      const linksThen = useSyncState.getState().links;
       const answer = await call(user.id, useSyncState.getState().cursor, sent, plays, prefs);
       // 等回應的時候別的分頁登出或換了帳號：這份不是給現在這些資料的
       if (useSyncState.getState().user?.id !== user.id) return;
-      apply(sent, answer);
+      apply(sent, linksThen, answer);
       applyPrefs(prefs, answer);
       prefs = newPrefs();
       landed(plays, answer.sharing?.mine);

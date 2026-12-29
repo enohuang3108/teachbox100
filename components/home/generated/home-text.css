@@ -10,7 +10,7 @@
 }
 @font-face {
   font-family: "TeachBox Text";
-  src: url("/fonts/home/open.woff2?v=0f31f449") format("woff2-variations");
+  src: url("/fonts/home/open.woff2?v=138dd053") format("woff2-variations");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
@@ -18,7 +18,7 @@
 }
 @font-face {
   font-family: "TeachBox Text";
-  src: url("/fonts/home/hero.woff2?v=58384ef5") format("woff2-variations");
+  src: url("/fonts/home/hero.woff2?v=2ce65035") format("woff2-variations");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
@@ -27,7 +27,7 @@
 /* 給 3D 貼圖用：document.fonts.load 會把同名字型裡範圍有重疊的檔全部抓下來，所以要另外取名 */
 @font-face {
   font-family: "TeachBox Home";
-  src: url("/fonts/home/open.woff2?v=0f31f449") format("woff2-variations");
+  src: url("/fonts/home/open.woff2?v=138dd053") format("woff2-variations");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
@@ -35,7 +35,7 @@
 }
 @font-face {
   font-family: "TeachBox Home";
-  src: url("/fonts/home/hero.woff2?v=58384ef5") format("woff2-variations");
+  src: url("/fonts/home/hero.woff2?v=2ce65035") format("woff2-variations");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;

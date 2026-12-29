@@ -2,6 +2,8 @@
 
 import { pages } from "@/app/pages.config";
 import { LinkCard, type LinkState } from "@/components/organisms/LinkCard";
+import { ShareAsLesson } from "@/components/organisms/LessonShare";
+import { useSync, useSyncState } from "@/lib/library/state";
 import { track } from "@/lib/track";
 import { SHARE_MAX_HASH } from "@/lib/share/codec";
 import {
@@ -11,11 +13,13 @@ import {
   type ShareConfig,
   type ShareUnit,
 } from "@/lib/share/units";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 // 會超過上限的只有翻牌照片（已先壓到最小一級），講具體原因老師才知道要改什麼
 const tooLargeReason = (unit: ShareUnit) =>
   unit === "memory" ? "圖片過大，請減少照片再分享" : "內容過大，請減少題目再分享";
+
+const dayOf = (ms: number) => new Date(ms).toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric" });
 
 async function createLink({ unit, setup }: ShareConfig): Promise<LinkState> {
   const tooLarge: LinkState = { state: "failed", reason: tooLargeReason(unit), retry: false };
@@ -43,11 +47,20 @@ async function createLink({ unit, setup }: ShareConfig): Promise<LinkState> {
   }
 }
 
+/** 設定卡與課程清單的「分享課程」。登入後是那堂課自己的連結，收得回來 */
+export function ShareDialog(props: { share: ShareConfig; title?: string; onClose: () => void }) {
+  // 視窗開著時登入狀態變了也不換，免得同一次分享做兩遍
+  const [own, setOwn] = useState(() => useSyncState.getState().user !== null && useSync.getState().status !== "expired");
+  const copy = useCallback(() => setOwn(false), []);
+  return own ? <ShareAsLesson share={props.share} onCopy={copy} onClose={props.onClose} /> : <ShareCopy {...props} />;
+}
+
 /**
+ * 沒登入：連結傳出去就收不回來，一年後失效。
  * 按分享才掛載（`{open && <ShareDialog />}`）：掛載時編碼、建連結，
  * 每次打開都是新的狀態，沒按分享就不佔資料庫。
  */
-export function ShareDialog({
+function ShareCopy({
   share,
   title,
   onClose,
@@ -83,8 +96,9 @@ export function ShareDialog({
   return (
     <LinkCard
       title={title ?? pages[snapshot.unit].title}
-      detail={[title && pages[snapshot.unit].title, bank && `題庫：${bank}`].filter(Boolean).join("・") || "打開連結會帶入現在的設定"}
+      detail={[title && pages[snapshot.unit].title, bank && `題庫：${bank}`].filter(Boolean).join("・")}
       link={link}
+      note={link.state === "ok" && link.expiresAt ? `${dayOf(link.expiresAt)}失效` : undefined}
       onRetry={retry}
       onClose={onClose}
     />

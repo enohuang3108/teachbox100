@@ -56,7 +56,7 @@ export default async function ShortLinkPage({
         <a href={sharePath(share.unit)}>{pages[share.unit].title}</a>
       </main>
     );
-  await extendShortLink(id, share.expiresAt).catch((error) => console.error("[share] extend failed", error));
+  if (share.expiresAt !== null) await extendShortLink(id, share.expiresAt).catch((error) => console.error("[share] extend failed", error));
   // 代碼放 # 後面：拿到它就看得到名單，不能跟著網址送進流量統計
   redirect(`${sharePath(share.unit)}#${SHARE_REF}${id}`);
 }

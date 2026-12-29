@@ -18,7 +18,8 @@ export const shareMark = (id: string) => `share-${digest(`share-mark:${id}`).toS
 export interface Share {
   unit: string;
   hash: string;
-  expiresAt: number;
+  /** null 是沒有期限：登入後分享的課程，老師自己停止才失效 */
+  expiresAt: number | null;
 }
 
 // 正式站留一年；本機與 preview 的測試連結 30 天就好
@@ -66,10 +67,10 @@ class Missing extends Error {}
 export const ownShare = (unit: ShareUnit, hash: string, id = toId(randomBytes(8))) => ({ id, digest: digest(`${unit}#${hash}`), payload: seal(hash, id) });
 
 async function read(id: string) {
-  const { rows } = await db().query<{ unit: string; payload: Buffer; expires_at: Date }>("select unit, payload, expires_at from shares where id = $1", [id]);
+  const { rows } = await db().query<{ unit: string; payload: Buffer; expires_at: Date | null }>("select unit, payload, expires_at from shares where id = $1", [id]);
   // 用丟的，才不會把「找不到」也快取起來
   if (!rows[0]) throw new Missing();
-  return { unit: rows[0].unit, payload: Buffer.from(rows[0].payload).toString("base64"), expiresAt: rows[0].expires_at.getTime() };
+  return { unit: rows[0].unit, payload: Buffer.from(rows[0].payload).toString("base64"), expiresAt: rows[0].expires_at?.getTime() ?? null };
 }
 /** 讀過一次就不再叫醒資料庫；課程的連結更新或收回過就重讀。快取裡放的是密文。Redis 連不上時直接查資料庫，不能拿可能收回了的 */
 async function load(id: string) {
@@ -87,7 +88,7 @@ async function load(id: string) {
 export async function readShare(id: string): Promise<Share | null> {
   try {
     const row = await load(id);
-    if (row.expiresAt < Date.now()) return null;
+    if (row.expiresAt !== null && row.expiresAt < Date.now()) return null;
     return { unit: row.unit, hash: unseal(Buffer.from(row.payload, "base64"), id), expiresAt: row.expiresAt };
   } catch (error) {
     // 2026-12 以前的短連結在 Redis；Neon 出問題時它們照樣要打得開

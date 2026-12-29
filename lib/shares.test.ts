@@ -66,9 +66,9 @@ describe("分享連結", () => {
     const { id } = await createShare("wheel", "setup=AAA");
     await pg.query("update shares set expires_at = now() + interval '3 days'");
     cache.clear();
-    expect(daysLeft((await readShare(id))!.expiresAt)).toBe(3);
+    expect(daysLeft((await readShare(id))!.expiresAt!)).toBe(3);
     await createShare("wheel", "setup=AAA");
-    expect(daysLeft((await readShare(id))!.expiresAt)).toBe(365);
+    expect(daysLeft((await readShare(id))!.expiresAt!)).toBe(365);
   });
 
   it("一天內分享過的同一份找得到，不用再寫；期限變舊就要重寫", async () => {

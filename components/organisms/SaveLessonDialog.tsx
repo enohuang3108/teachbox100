@@ -3,7 +3,7 @@
 import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
-import { lessonFull, MAX_LESSONS, MAX_LESSON_TITLE, sameNamed, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
+import { lessonFull, MAX_LESSONS, MAX_LESSON_TITLE, sameNamed, useLessonLibrary, type Lesson, type LessonDraft } from "@/lib/lessons/library";
 import { lessonDraft } from "@/lib/lessons/setup";
 import { bytesOf, MAX_ITEM_BYTES } from "@/lib/library/items";
 import { useSyncState } from "@/lib/library/state";
@@ -16,6 +16,15 @@ import { toast } from "sonner";
 
 const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
 const NO_ROOM = "這台裝置的空間不夠，這次沒有存。先到「我的教材」刪掉用不到的課程，已經存好的都還在";
+
+/** 伺服器收不下的一份會讓整個帳號都不能同步，存之前先擋；多留的是 id 與時間 */
+export const draftProblem = (draft: LessonDraft) =>
+  bytesOf(draft) + 200 <= MAX_ITEM_BYTES ? null : draft.unit === "memory" ? "圖片過大，請減少照片再存" : "內容過大，請減少一些再存";
+
+/** 骰子、計時器這些頁面沒有題庫與名單，同步還沒開始：存了課程就叫它開始 */
+const keepSynced = () => {
+  if (useSyncState.getState().user) void import("@/lib/library/sync").then((m) => m.watch()).catch(() => {});
+};
 
 /** 課程取名字的視窗：設定卡存一堂課、「我的教材」改名共用。按了才掛載 */
 export function LessonNameDialog({ heading, description, initial, check, submit, onSave, onClose }: {
@@ -100,12 +109,11 @@ export function SaveLessonDialog({ config, onClose }: { config: ShareConfig; onC
     const draft = await lessonDraft(snapshot, title).catch(() => null);
     if (!draft) return "這份設定存不起來，請檢查每一欄再試一次";
     const old = target(title);
-    // 伺服器收不下的一份會讓整個帳號都不能同步，這裡先擋；多留的是 id 與時間
-    if (bytesOf(draft) + 200 > MAX_ITEM_BYTES) return unit === "memory" ? "圖片過大，請減少照片再存" : "內容過大，請減少一些再存";
+    const problem = draftProblem(draft);
+    if (problem) return problem;
     if (!saveLesson({ ...draft, id: old?.id })) return NO_ROOM;
     track("save-lesson", { unit });
-    // 骰子、計時器這些頁面沒有題庫與名單，同步還沒開始
-    if (useSyncState.getState().user) void import("@/lib/library/sync").then((m) => m.watch()).catch(() => {});
+    keepSynced();
     toast.success(old ? `已更新「${title}」` : `已存成「${title}」`, { position: "top-center", duration: 6_000, action: { label: "看課程", onClick: () => router.push("/my/lessons") } });
     onClose();
     return null;
@@ -144,6 +152,7 @@ export function RenameLessonDialog({ lesson, onClose }: { lesson: Lesson; onClos
         // 開著視窗時可能同步到新的內容，拿現在的那份改
         const now = useLessonLibrary.getState().lessons.find((g) => g.id === lesson.id) ?? lesson;
         if (title !== now.title && !saveLesson({ ...now, title })) return NO_ROOM;
+        keepSynced();
         onClose();
         return null;
       }}

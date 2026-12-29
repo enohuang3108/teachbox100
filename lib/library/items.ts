@@ -44,7 +44,7 @@ export interface DevicePlays {
   counts: Record<string, number>;
 }
 /** 課程 id → 分享連結。basis 是分享那一刻的課程與題庫，跟現在不同就可以更新 */
-export type LessonLinks = Record<string, { id: string; expiresAt: number; basis: string }>;
+export type LessonLinks = Record<string, { id: string; basis: string }>;
 export interface SyncResponse {
   user: SyncUser;
   items: Change[];

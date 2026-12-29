@@ -33,8 +33,9 @@ it("一堂課一個連結：更新內容網址不變，讀過的快取也換新�
   later(2 * 60_000);
   expect((await read(id))?.hash).toBe(await hash("王小明"));
   await saveLink("u1", "a", "wheel", await hash("陳小華"), "v2");
-  expect(await readLinks("u1")).toEqual({ a: { id, expiresAt: expect.any(Number), basis: "v2" } });
-  expect((await read(id))?.hash).toBe(await hash("陳小華"));
+  expect(await readLinks("u1")).toEqual({ a: { id, basis: "v2" } });
+  // 沒有期限，只有老師停止才失效
+  expect(await read(id)).toMatchObject({ hash: await hash("陳小華"), expiresAt: null });
   const { rows } = await pg.query<{ payload: Uint8Array }>("select payload from shares");
   expect(Buffer.from(rows[0].payload).includes("陳小華")).toBe(false);
 });

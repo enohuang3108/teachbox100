@@ -117,7 +117,7 @@ export function LessonList() {
                   </IconButton>
                 </span>
                 </div>
-                {signedIn && <LessonLink lesson={lesson} unit={unit} unitTitle={unitTitle} link={links[lesson.id]} />}
+                {signedIn && <LessonLink lesson={lesson} unit={unit} />}
               </li>
             );
           })}

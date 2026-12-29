@@ -14,7 +14,7 @@ export interface SyncUser {
 }
 
 /** 這台裝置同步到哪裡。登入過才有 user */
-interface SyncState {
+export interface SyncState {
   user: SyncUser | null;
   cursor: number;
   /** 雲端已經有的那一版：`bank:<id>` → updatedAt */
