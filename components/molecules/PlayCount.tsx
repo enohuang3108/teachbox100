@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Play } from "lucide-react";
+import { Gamepad2 } from "lucide-react";
 
 /** 上萬寫成「1.2 萬」 */
 export const shortCount = (n: number) => (n < 10_000 ? String(n) : `${Math.floor(n / 1_000) / 10} 萬`);
@@ -10,7 +10,7 @@ export function PlayCount({ n, className }: { n: number; className?: string }) {
   const label = `共玩過 ${n} 局`;
   return (
     <span title={label} className={cn("flex items-center gap-1 tabular-nums", className)}>
-      <Play className="size-3.5" aria-hidden />
+      <Gamepad2 className="size-4.5" aria-hidden />
       <span aria-hidden>{shortCount(n)}</span>
       <span className="sr-only">{label}</span>
     </span>

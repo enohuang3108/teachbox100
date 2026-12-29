@@ -39,6 +39,9 @@ export async function settleChanges(query: Query, userId: string, changes: Chang
 }
 async function settleOwn(query: Query, userId: string, changes: Change[]) {
   await forgetMine(query, userId, changes.filter((c) => c.kind === "bank" && !c.data).map((c) => c.id));
+  // 存的時候說了只有自己的，蓋過之前按過的共享：新增時剛好跟共享中的同名，會存成同一份
+  const hidden = changes.filter((c) => c.kind === "bank" && (c.data as SavedBank | null)?.private).map((c) => c.id);
+  if (hidden.length) await query("update bank_shares set choice = 'private' where user_id = $1 and bank_id = any($2)", [userId, hidden]);
   if (changes.some((c) => c.kind === "roster")) return settle(query, userId, null);
   return settle(query, userId, changes.filter((c) => c.kind === "bank" && !c.id.startsWith(JOINED)).map((c) => c.id));
 }

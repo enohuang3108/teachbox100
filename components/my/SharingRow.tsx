@@ -64,7 +64,7 @@ export function SharingRow({ bank, share, onCode }: { bank: SavedBank; share: Sh
         <ConfirmDialog
           open
           title="題庫裡有學生姓名"
-          description={`${names.slice(0, 5).join("、")}${names.length > 5 ? `等 ${names.length} 人` : ""}也在你的名單上。共享之後，其他老師都看得到。`}
+          description={`${names.join("、")}也在你的名單上。共享之後，其他老師都看得到。`}
           cancel="先不要"
           confirm="還是共享"
           onCancel={() => setNames([])}

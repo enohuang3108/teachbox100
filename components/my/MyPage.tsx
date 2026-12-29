@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/atoms/shadcn/button";
+import { IconTips } from "@/components/atoms/IconButton";
 import { MyTabs } from "@/components/my/MyTabs";
 import { Account } from "@/components/my/Account";
 import { cn } from "@/lib/utils";
@@ -47,7 +48,9 @@ export function MyShell({ actions, foot, children }: {
         </div>
         {foot && <div className="text-muted-foreground order-last space-y-5 text-sm leading-[1.75] lg:mt-10">{foot}</div>}
       </div>
-      <div className="min-w-0">{children}</div>
+      <div className="min-w-0">
+        <IconTips>{children}</IconTips>
+      </div>
     </div>
   );
 }

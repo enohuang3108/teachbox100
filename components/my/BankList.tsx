@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/components/atoms/shadcn/button";
 import { Input } from "@/components/atoms/shadcn/input";
+import { IconButton } from "@/components/atoms/IconButton";
 import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
 import { ShareBankDialog } from "@/components/my/ShareBankDialog";
 import { SharingRow } from "@/components/my/SharingRow";
@@ -19,11 +19,9 @@ import { bankFull } from "@/lib/library/full";
 import { copyTitle, fingerprint, MAX_BANKS, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, difficultyOf, type Difficulty } from "@/lib/questions/types";
 import { cn } from "@/lib/utils";
-import { Copy, KeyRound, Plus, Search, Trash2, Upload } from "lucide-react";
-import { Link } from "next-view-transitions";
+import { Copy, Plus, Trash2, Upload } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const ICON = "text-muted-foreground hover:text-ink hover:bg-sand size-11 shrink-0 rounded-full transition-[background-color,color,transform] duration-hover active:scale-[0.97]";
 const MORE_LINK = "text-ink focus-visible:ring-ring mt-1 flex h-9 cursor-pointer items-center gap-1.5 rounded font-bold underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2";
 /** 超過這個數才需要找 */
 const SEARCH_FROM = 8;
@@ -106,9 +104,12 @@ export function BankList() {
         more={
           <>
             <ShareDefault />
-            <button type="button" onClick={downloadTemplate} className={MORE_LINK}>
-              {copied ? "已複製提示詞" : "下載範本＋AI 提示詞"}
-            </button>
+            <p>
+              想用 AI 出題？
+              <button type="button" onClick={downloadTemplate} className={MORE_LINK}>
+                {copied ? "已複製提示詞" : "下載範本和提示詞"}
+              </button>
+            </p>
           </>
         }
       >
@@ -146,18 +147,17 @@ export function BankList() {
                   )}
                 </span>
               </button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className={ICON}
-                aria-label={bank.from ? `把${bank.title}另存成我的題庫` : `複製${bank.title}`}
+              <IconButton
+                tip={bank.from ? "另存成我的題庫" : "複製"}
+                label={bank.from ? `把${bank.title}另存成我的題庫` : `複製${bank.title}`}
+                className="size-11"
                 onClick={() => (bank.from ? saveAsOwn(bank) : saveBank({ title: copyTitle(bank.title, banks), questions: bank.questions, off: bank.off, grade: bank.grade, subject: bank.subject, copied: fingerprint(bank.questions), private: bank.private || shares[bank.id]?.reason === "private" || undefined }))}
               >
                 <Copy className="size-5" aria-hidden />
-              </Button>
-              <Button variant="ghost" size="icon" className={cn(ICON, "mr-2")} aria-label={`刪除${bank.title}`} onClick={() => remove(bank)}>
+              </IconButton>
+              <IconButton tip="刪除" label={`刪除${bank.title}`} className="mr-2 size-11" onClick={() => remove(bank)}>
                 <Trash2 className="size-5" aria-hidden />
-              </Button>
+              </IconButton>
               {!bank.from && shares[bank.id] && <SharingRow bank={bank} share={shares[bank.id]} onCode={() => setSharingId(bank.id)} />}
             </li>
           ))}

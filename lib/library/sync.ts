@@ -185,6 +185,16 @@ export function sync(): Promise<void> {
   })());
 }
 
+/** 這一份現在的內容確定存進帳號了才回 true。同步正在跑時改的要等下一趟 */
+export async function stored(bankId: string) {
+  for (let tries = 0; tries < 3; tries++) {
+    await sync();
+    const bank = useQuestionLibrary.getState().banks.find((b) => b.id === bankId);
+    if (bank && useSyncState.getState().known[`bank:${bankId}`] === bank.updatedAt) return true;
+  }
+  return false;
+}
+
 const changed = () => {
   const { known, removed, skipped } = useSyncState.getState();
   return pending(local(), known, removed, skipped);

@@ -1,9 +1,11 @@
 "use client";
 
+import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { Switch } from "@/components/atoms/shadcn/switch";
 import { WHY } from "@/components/my/SharingRow";
 import { MIN_SHARED } from "@/lib/library/bank-code";
 import { changeSharing } from "@/lib/library/follow";
+import { stored } from "@/lib/library/sync";
 import { namesIn } from "@/lib/library/names";
 import { useSyncState } from "@/lib/library/state";
 import { fingerprint, type BankDraft, type SavedBank } from "@/lib/questions/library";
@@ -18,6 +20,9 @@ export function useEditorSharing(initial: BankDraft, draft: Pick<SavedBank, "tit
   const { user, sharing } = useSyncState();
   const share = user && initial.id ? sharing.banks[initial.id] : undefined;
   const [picked, setPicked] = useState<boolean | null>(null);
+  /** 老師看過、確定可以放的姓名；之後才打進題目的不算，伺服器會收回並說一聲 */
+  const [agreed, setAgreed] = useState<string[]>([]);
+  const [asking, setAsking] = useState(false);
   const rosters = useRosterLibrary((s) => s.rosters);
   const names = namesIn(draft, rosters.flatMap((r) => r.names));
   const enough = draft.questions.length - draft.off.length >= MIN_SHARED;
@@ -32,13 +37,38 @@ export function useEditorSharing(initial: BankDraft, draft: Pick<SavedBank, "tit
 
   return {
     /** 跟著題庫存的選擇：還沒登入、還沒同步的也記得住 */
-    private: picked === null ? initial.private : picked ? undefined : (true as const),
-    /** 已經有代碼的要另外告訴伺服器；看得到姓名還按儲存，就是同意放那幾個名字 */
-    apply() {
-      if (!initial.id || !share || picked === null || picked === share.open) return;
-      changeSharing({ bankId: initial.id, open: picked, ...(picked && { names }) }).catch(() => toast.error("共享沒有改成，請檢查網路再試一次"));
+    private: picked === null ? (share?.open ? undefined : initial.private) : picked ? undefined : (true as const),
+    /** 已經有代碼的要另外告訴伺服器。打開之前先等這次改的存進去，不然會先公開改之前的樣子 */
+    async apply() {
+      const id = initial.id;
+      if (!id || !share || picked === null || picked === share.open) return;
+      try {
+        if (picked && !(await stored(id))) throw new Error("not stored");
+        await changeSharing({ bankId: id, open: picked, ...(picked && { names: agreed }) });
+      } catch {
+        toast.error("共享沒有改成，請檢查網路再試一次");
+      }
     },
-    control: <EditorSharing on={on} signedIn={!!user} share={share} names={names} few={!share && picked === null && !enough} onChange={setPicked} />,
+    control: <EditorSharing on={on} signedIn={!!user} share={share} names={names} few={!share && picked === null && !enough} onChange={(next) => {
+      setAgreed([]);
+      if (next && names.length) setAsking(true);
+      else setPicked(next);
+    }} />,
+    confirm: asking && (
+      <ConfirmDialog
+        open
+        title="題庫裡有學生姓名"
+        description={`${names.join("、")}也在你的名單上。共享之後，其他老師都看得到。`}
+        cancel="先不要"
+        confirm="還是共享"
+        onCancel={() => setAsking(false)}
+        onConfirm={() => {
+          setAgreed(names);
+          setPicked(true);
+          setAsking(false);
+        }}
+      />
+    ),
   };
 }
 
@@ -53,7 +83,7 @@ function EditorSharing({ on, signedIn, share, names, few, onChange }: {
 }) {
   const [copied, setCopied] = useState(false);
   const locked = share?.reason === "hidden" || share?.reason === "removed";
-  const note = locked ? WHY[share.reason as "hidden" | "removed"] : on && names.length ? `有學生姓名：${names.slice(0, 3).join("、")}` : on && few ? `滿 ${MIN_SHARED} 題開始共享` : !on && share?.reason && share.reason in WHY ? WHY[share.reason as keyof typeof WHY] : null;
+  const note = locked ? WHY[share.reason as "hidden" | "removed"] : on && names.length ? `有學生姓名：${names.slice(0, 3).join("、")}${names.length > 3 ? `等 ${names.length} 人` : ""}` : on && few ? `滿 ${MIN_SHARED} 題開始共享` : !on && share?.reason && share.reason in WHY ? WHY[share.reason as keyof typeof WHY] : null;
   const copy = (code: string) =>
     navigator.clipboard
       .writeText(code)

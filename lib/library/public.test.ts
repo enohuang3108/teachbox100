@@ -39,6 +39,9 @@ describe("共享題庫", () => {
     expect((await readSharing("u1")).banks.a).toMatchObject({ open: false, reason: "private" });
     await setOpen("u1", "a", true);
     expect((await searchPublic(all)).banks).toHaveLength(1);
+    // 新增時選只有自己、剛好跟共享中的同名，會存成同一份：照最後這次的
+    await sync("u1", [bank("a", T + 1, { private: true })]);
+    expect((await searchPublic(all)).banks).toEqual([]);
   });
 
   it("用關鍵字、年級、科目找；每個詞都要符合", async () => {

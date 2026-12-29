@@ -3,6 +3,7 @@
 import { SyncButton } from "@/components/my/Account";
 import { useState } from "react";
 import { Download, Eye, KeyRound, Pencil, Plus, Upload } from "lucide-react";
+import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-group";
 import { OptionPills } from "@/components/molecules/OptionPills";
@@ -113,6 +114,7 @@ export function QuestionBankStep({
           onValueChange={(v) => onSelect(v === "default" ? null : v)}
           className="gap-0"
         >
+          <IconTips>
           {rows.map((b) => {
             const own = banks.find((x) => x.id === b.id);
             return (
@@ -141,11 +143,10 @@ export function QuestionBankStep({
                   </span>
                   {b.time && <span className="max-w-[40%] shrink-0 truncate text-caption text-muted-foreground max-sm:hidden">{b.time}</span>}
                 </label>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className={cn("mx-2 shrink-0 rounded-full text-muted-foreground", PRESS)}
-                  aria-label={`${own?.from ? "查看" : "編輯"}${b.title}`}
+                <IconButton
+                  tip={own?.from ? "查看" : "編輯"}
+                  label={`${own?.from ? "查看" : "編輯"}${b.title}`}
+                  className="mx-2"
                   onClick={() =>
                     own?.from
                       ? setViewing(own.id)
@@ -157,10 +158,11 @@ export function QuestionBankStep({
                   }
                 >
                   {own?.from ? <Eye className="size-4" aria-hidden /> : <Pencil className="size-4" aria-hidden />}
-                </Button>
+                </IconButton>
               </div>
             );
           })}
+          </IconTips>
         </RadioGroup>
         <label className="flex cursor-pointer items-center gap-3 border-t border-dashed border-border px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors duration-hover hover:bg-muted/60">
           <Upload className="size-4" aria-hidden />
@@ -177,6 +179,7 @@ export function QuestionBankStep({
         </label>
       </div>
       <div>
+        <p className="text-caption text-muted-foreground mb-2">想用 AI 出題？下載範本和提示詞，貼給 AI 就好。</p>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" className={cn("rounded-full", PRESS)} onClick={() => setJoining(true)}>
             <KeyRound className="size-4" aria-hidden />
@@ -195,7 +198,7 @@ export function QuestionBankStep({
             <Download className="size-4" aria-hidden />
             {/* 兩段文字疊在同一格，寬度固定取長的那段，換字不會把按鈕擠到下一行 */}
             <span className="grid">
-              <span className={cn("col-start-1 row-start-1", copied && "invisible")}>下載範本＋AI 提示詞</span>
+              <span className={cn("col-start-1 row-start-1", copied && "invisible")}>下載範本和提示詞</span>
               <span className={cn("col-start-1 row-start-1", !copied && "invisible")}>已複製提示詞</span>
             </span>
           </Button>

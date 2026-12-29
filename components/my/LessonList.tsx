@@ -1,8 +1,8 @@
 "use client";
 
 import { pages } from "@/app/pages.config";
-import { Button } from "@/components/atoms/shadcn/button";
 import { Input } from "@/components/atoms/shadcn/input";
+import { IconButton } from "@/components/atoms/IconButton";
 import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
 import { RenameLessonDialog } from "@/components/organisms/SaveLessonDialog";
 import { ShareDialog } from "@/components/organisms/ShareDialog";
@@ -18,7 +18,6 @@ import Image from "next/image";
 import { useState } from "react";
 import { toast } from "sonner";
 
-const ICON = "text-muted-foreground hover:text-ink hover:bg-sand size-11 shrink-0 rounded-full transition-[background-color,color,transform] duration-hover active:scale-[0.97]";
 /** 超過這個數才需要找 */
 const SEARCH_FROM = 8;
 
@@ -96,15 +95,15 @@ export function LessonList() {
                   </span>
                 </Link>
                 <span className="flex justify-end max-sm:px-2 max-sm:pb-1.5">
-                  <Button variant="ghost" size="icon" className={ICON} aria-label={`改名${lesson.title}`} onClick={() => setDialog({ rename: lesson })}>
+                  <IconButton tip="改名" label={`改名${lesson.title}`} className="size-11" onClick={() => setDialog({ rename: lesson })}>
                     <Pencil className="size-5" aria-hidden />
-                  </Button>
-                  <Button variant="ghost" size="icon" className={ICON} aria-label={`分享${lesson.title}`} onClick={() => void share(lesson)}>
+                  </IconButton>
+                  <IconButton tip="分享" label={`分享${lesson.title}`} className="size-11" onClick={() => void share(lesson)}>
                     <Share2 className="size-5" aria-hidden />
-                  </Button>
-                  <Button variant="ghost" size="icon" className={ICON} aria-label={`刪除${lesson.title}`} onClick={() => remove(lesson)}>
+                  </IconButton>
+                  <IconButton tip="刪除" label={`刪除${lesson.title}`} className="size-11" onClick={() => remove(lesson)}>
                     <Trash2 className="size-5" aria-hidden />
-                  </Button>
+                  </IconButton>
                 </span>
               </li>
             );

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
+import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Checkbox } from "@/components/atoms/shadcn/checkbox";
 import {
@@ -57,11 +58,11 @@ export function BankEditor({
     setTried(true);
     if (titleError || errors.some(Boolean) || used === 0) return;
     onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(initial.copied && { copied: initial.copied }), private: sharing.private, ...toBank(rows) });
-    sharing.apply();
+    void sharing.apply();
   }
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && !sharing.confirm && onClose()}>
       <DialogContent className="flex max-h-[min(860px,94dvh)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
         <header className="space-y-3 border-b border-border px-5 py-4 pr-12 md:px-8">
           <DialogTitle className="text-h3 text-ink">編輯題庫</DialogTitle>
@@ -92,6 +93,7 @@ export function BankEditor({
         </header>
 
         <ol className="min-h-0 space-y-3 overflow-y-auto bg-muted/40 px-5 py-4 md:px-8">
+          <IconTips>
           {rows.map((r, i) => (
             <li
               key={r.id}
@@ -121,15 +123,9 @@ export function BankEditor({
                   {(allowShort || r.type === "short") && <option value="short">簡答</option>}
                 </select>
                 <DifficultyTabs label={`第 ${i + 1} 題難度`} value={r.difficulty} onChange={(difficulty) => patch(i, { difficulty })} />
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className={cn("ml-auto rounded-full text-muted-foreground", PRESS)}
-                  aria-label={`刪除第 ${i + 1} 題`}
-                  onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}
-                >
+                <IconButton tip="刪除這題" label={`刪除第 ${i + 1} 題`} className="ml-auto" onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}>
                   <Trash2 className="size-4" aria-hidden />
-                </Button>
+                </IconButton>
               </div>
               <Input
                 aria-label={`第 ${i + 1} 題題目`}
@@ -185,6 +181,7 @@ export function BankEditor({
               {tried && errors[i] && <p role="alert" className="text-caption text-danger-ink">{errors[i]}</p>}
             </li>
           ))}
+          </IconTips>
           <li>
             <Button variant="outline" className={cn("w-full rounded-2xl border-dashed", PRESS)} onClick={() => setRows((rs) => [...rs, blankRow()])}>
               <Plus className="size-4" aria-hidden />
@@ -193,6 +190,7 @@ export function BankEditor({
           </li>
         </ol>
 
+        {sharing.confirm}
         <footer className="flex flex-wrap items-center gap-2 border-t border-border bg-card px-5 py-3 md:px-8">
           {onDelete && (
             <Button
