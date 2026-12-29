@@ -106,6 +106,13 @@ describe("檢查規則會抓到錯", () => {
     expect(wordingProblems("子曰：后羿、皇后、公里、里長、面積、波谷、質量、程序、數據、茶几、干支、水平、范仲淹、划船、夸父、交通網絡、拮据、臺灣")).toEqual([]);
   });
 
+  it("跨題庫抓得到換句話說的同一題；同一份裡的不歸它管", () => {
+    const q = (id: string, text: string): Question => ({ id, type: "choice", text, answer: "根", options: ["根"] });
+    const [a, b, c] = [q("a", "植物用哪個部位吸收水分？"), q("b", "植物是用哪個部位吸收水分？"), q("c", "哪一種動物會飛？")];
+    expect(checkAcross([{ id: "x", questions: [a, c] }, { id: "y", questions: [b] }])).toHaveLength(1);
+    expect(checkAcross([{ id: "x", questions: [a, b, c] }])).toEqual([]);
+  });
+
   it("名稱格式：108、課綱、年級之間各一個半形空格", () => expect(bankTitle(9, "國文")).toBe("108 課綱 9 年級國文"));
 
   it("換了說法還是同一題會抓到，換了數字的計算題不會", () => {
