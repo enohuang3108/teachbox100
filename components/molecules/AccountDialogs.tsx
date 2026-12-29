@@ -3,6 +3,7 @@
 import { Checkbox } from "@/components/atoms/shadcn/checkbox";
 import { Input } from "@/components/atoms/shadcn/input";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
+import { maskEmail } from "@/lib/library/mask-email";
 import { useSync } from "@/lib/library/state";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -12,7 +13,7 @@ const engine = () => import("@/lib/library/sync");
 
 /** 剛登入與登出時問的話。全站只放這一份：同時開兩個 modal 會互相擋住 */
 export function AccountDialogs() {
-  const { asking, leaving } = useSync();
+  const { asking, switching, leaving } = useSync();
   // 從 Google 回來的那一頁不一定用得到題庫，在這裡接
   useEffect(() => {
     if (location.search.includes("signed-in")) void engine().then((m) => m.watch());
@@ -20,7 +21,7 @@ export function AccountDialogs() {
   const what = asking && [asking.lessons && `${asking.lessons} 堂課`, asking.banks && `${asking.banks} 份題庫`, asking.rosters && `${asking.rosters} 班名單`].filter(Boolean).join("、");
   const [share, setShare] = useState<boolean | null>(null);
   const sharing = share ?? asking?.byDefault ?? true;
-  const join = (add: boolean, byDefault = sharing) => void engine().then((m) => m.join(add, byDefault));
+  const join = (add: boolean, byDefault?: boolean) => void engine().then((m) => m.join(add, byDefault));
   const deleting = leaving?.act === "delete";
   /** 刪除前要自己打字，手滑連按兩下不會刪掉 */
   const [typed, setTyped] = useState("");
@@ -44,10 +45,10 @@ export function AccountDialogs() {
     <>
       <ConfirmDialog
         open={asking !== null}
-        title={what ? "把這台的教材加進帳號嗎？" : "讓其他老師也能用你的題庫？"}
+        title={what ? "要把這台裝置的教材加入帳號嗎？" : "讓其他老師也能用你的題庫？"}
         description={
           what
-            ? `這台裝置原本有 ${what}。如果是別的老師留下的，選「不要加」，登出後會放回來。`
+            ? `這台裝置原本有 ${what}。如果是別的老師留下的，請選「不加入」，登出後會放回來。`
             : "你的題庫會放進共享題庫，其他老師搜尋得到。每份都能改成只有自己，名單不會公開。"
         }
         extra={
@@ -61,10 +62,25 @@ export function AccountDialogs() {
             </label>
           )
         }
-        cancel={what ? "不要加" : "先不要"}
-        confirm={what ? "加進我的帳號" : "放進共享題庫"}
+        cancel={what ? "不加入" : "先不要"}
+        confirm={what ? "加入我的帳號" : "放進共享題庫"}
+        // 不加入就不送共享的選擇：勾選框預設打勾，拒絕的人不能因此變成同意。沒回答過的「我的教材」會再問
         onCancel={() => (what ? join(false) : join(true, false))}
-        onConfirm={() => (what ? join(true) : join(true, true))}
+        onConfirm={() => join(true, what ? sharing : true)}
+      />
+      <ConfirmDialog
+        open={switching !== null}
+        title="還有改動沒存進原本的帳號"
+        description={`這台裝置上是 ${maskEmail(switching?.from ?? "")} 的教材，有 ${switching?.left} 個改動還沒同步。換成 ${maskEmail(switching?.to ?? "")} 會清掉這些改動，救不回來。`}
+        danger
+        cancel="登入原本的帳號"
+        confirm="清掉並換帳號"
+        onCancel={() => void engine().then((m) => m.signIn()).catch(() => toast.error("現在連不上登入服務，請稍後再試"))}
+        onDismiss={() => useSync.setState({ switching: null })}
+        onConfirm={() => {
+          useSync.setState({ switching: null });
+          void engine().then((m) => m.switchAccount());
+        }}
       />
       <ConfirmDialog
         open={leaving !== null}

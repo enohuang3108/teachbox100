@@ -202,7 +202,8 @@ export function sync(): Promise<void> {
       useSync.setState({ status: "idle" });
     } catch (error) {
       if (error instanceof OtherAccount) return void arrive();
-      useSync.setState({ status: error instanceof SignedOut ? "expired" : "failed" });
+      if (error instanceof SignedOut) expire();
+      else useSync.setState({ status: "failed" });
     } finally {
       running = null;
       // 送的時候又改了：再排一次。超過份數上限的一直都在，不算
@@ -265,6 +266,26 @@ export async function signIn() {
   location.assign(url);
 }
 
+let told = false;
+/** 登入過期：改動還會存在這台，但不會進帳號，要讓老師知道。一次打開只說一次，上課時不會一直跳；之後看頭像上的點 */
+function expire() {
+  useSync.setState({ status: "expired" });
+  if (told) return;
+  told = true;
+  const left = unsynced();
+  toast.warning("登入過期了", {
+    description: left ? `有 ${left} 個改動先存在這台裝置，重新登入就會存進帳號。` : "之後的改動會先存在這台裝置，重新登入才會同步。",
+    duration: 20_000,
+    action: { label: "重新登入", onClick: () => void signIn().catch(() => toast.error("現在連不上登入服務，請稍後再試")) },
+  });
+}
+
+/** 換成另一個帳號：把上一位的從這台清掉，重新載入再當成剛登入 */
+export async function switchAccount() {
+  await wipe(NOTHING);
+  location.replace(`${location.pathname}?signed-in=1`);
+}
+
 /** 剛從 Google 回來。user 還沒寫進去之前，這台的東西一筆都不會送出去 */
 async function arrive() {
   useSync.setState({ status: "syncing" });
@@ -275,10 +296,11 @@ async function arrive() {
       useSync.setState({ status: "idle" });
       return void sync();
     }
-    // 上一位老師沒登出就換人：先把他的東西清乾淨，重新載入再當成剛登入
+    // 上一位老師沒登出就換人。他還有沒同步的改動（例如登入過期後繼續改）就先問，清掉就沒了
     if (before) {
-      await wipe(NOTHING);
-      return location.replace(`${location.pathname}?signed-in=1`);
+      const left = unsynced();
+      if (!left) return void (await switchAccount());
+      return useSync.setState({ status: "expired", switching: { from: before.email, to: user.email, left } });
     }
     useSync.setState({ status: "idle" });
     const { lessons, banks, rosters } = localShelf();
@@ -287,7 +309,8 @@ async function arrive() {
     if (lessons.length || banks.length || rosters.length || sharing?.byDefault === null) useSync.setState({ asking: { lessons: lessons.length, banks: banks.length, rosters: rosters.length, byDefault: sharing?.byDefault ?? true } });
     else join(true);
   } catch (error) {
-    useSync.setState({ status: error instanceof SignedOut ? "expired" : "failed" });
+    if (error instanceof SignedOut) expire();
+    else useSync.setState({ status: "failed" });
   }
 }
 let arrived: { user: SyncResponse["user"]; theme: ThemeKey | null; assist: Assist | null } | null = null;
@@ -329,8 +352,9 @@ export function join(add: boolean, byDefault?: boolean) {
   arrived = null;
   // 還沒送出去之前不能寫「已同步」
   useSync.setState({ asking: null, status: "syncing" });
-  // 先存選擇再送題庫。沒存成的話伺服器當作還沒問過，不會公開，「我的教材」會再問一次
-  void (byDefault === undefined ? Promise.resolve() : changeSharing({ byDefault }).catch(() => {})).then(sync);
+  // 先存選擇再送題庫。帳號還沒問過的，沒存成也不會公開；以前選過共享、這次不要的，就把這台帶進去的標成只有自己
+  const keepPrivate = () => byDefault === false && useQuestionLibrary.setState((s) => ({ banks: s.banks.map((b) => (b.from ? b : { ...b, private: true as const })) }));
+  void (byDefault === undefined ? Promise.resolve() : changeSharing({ byDefault }).catch(keepPrivate)).then(sync);
 }
 
 /** 把這位老師的東西從這台清掉。記憶體裡還有一份，呼叫完要馬上重新載入 */

@@ -5,7 +5,8 @@ import { DELETE, POST } from "./route";
 const getSession = vi.fn();
 const syncLibrary = vi.fn();
 const allowSync = vi.fn();
-vi.mock("@/lib/auth", () => ({ auth: () => ({ api: { getSession } }) }));
+vi.mock("@/lib/auth", () => ({ auth: () => ({ api: { getSession: async (o: { returnHeaders?: boolean }) => (o.returnHeaders ? { response: await getSession(), headers: renewed } : getSession()) } }) }));
+let renewed = new Headers();
 const forgetShared = vi.fn();
 const settleChanges = vi.fn();
 const deleteUser = vi.fn();
@@ -53,6 +54,14 @@ describe("DELETE /api/library", () => {
 });
 
 describe("POST /api/library", () => {
+  it("登入快到期時，延長的 cookie 跟著回應送回去", async () => {
+    renewed = new Headers([["set-cookie", "session=new; Max-Age=2592000"]]);
+    const res = await post({ userId: "u1", cursor: 0, changes: [] });
+    renewed = new Headers();
+    expect(res.headers.getSetCookie()).toEqual(["session=new; Max-Age=2592000"]);
+    expect((await post({ userId: "u1", cursor: 0, changes: [] })).headers.getSetCookie()).toEqual([]);
+  });
+
   it("登入的人存自己的", async () => {
     const res = await post({ userId: "u1", cursor: 0, changes: [roster] });
     expect(res.status).toBe(200);

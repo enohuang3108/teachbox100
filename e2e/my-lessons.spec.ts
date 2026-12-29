@@ -161,9 +161,9 @@ test("登入後課程跟著帳號走；不加進帳號的登出後放回來", as
   await withoutScene(page);
   await put(page, "my-lessons", { lessons: [lesson("g1", "上一位的", "dice", mine)] });
   await page.goto("/my/lessons?signed-in=1");
-  const ask = page.getByRole("dialog", { name: "把這台的教材加進帳號嗎？" });
+  const ask = page.getByRole("dialog", { name: "要把這台裝置的教材加入帳號嗎？" });
   await expect(ask).toContainText("1 堂課");
-  await ask.getByRole("button", { name: "不要加" }).click();
+  await ask.getByRole("button", { name: "不加入" }).click();
   await expect(page.getByRole("link", { name: "打開帳號裡的" })).toBeVisible();
   await expect(page.getByRole("link", { name: "打開上一位的" })).toHaveCount(0);
 
@@ -280,7 +280,7 @@ test("登入後每堂課有分享開關：開了出 QR code，改過能更新、
     return route.fulfill({ json: links });
   });
   await page.goto("/my/lessons?signed-in=1");
-  await page.getByRole("button", { name: "加進我的帳號" }).click();
+  await page.getByRole("button", { name: "加入我的帳號" }).click();
   const row = page.getByRole("listitem").filter({ hasText: "決賽" });
   await expect(row).toContainText("沒有分享");
   await expect(row.getByRole("button", { name: "分享決賽" })).toHaveCount(0); // 只有一個分享的地方

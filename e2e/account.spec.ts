@@ -7,14 +7,17 @@ type Item = { kind: string; id: string; updatedAt: number; data: unknown };
 const roster = (id: string, title: string): Item => ({ kind: "roster", id, updatedAt: 1, data: { id, title, names: ["王小明"], updatedAt: 1 } });
 
 async function fakeCloud(page: Page, items: Item[]) {
-  const cloud = { sent: [] as Item[], status: 200 };
+  const cloud = { sent: [] as Item[], shared: [] as object[], status: 200 };
   await page.route("**/api/library", async (route) => {
     if (cloud.status !== 200) return route.fulfill({ status: cloud.status, json: {} });
     const { cursor, changes } = route.request().postDataJSON() as { cursor: number; changes: Item[] };
     cloud.sent.push(...changes);
     await route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, items: cursor ? [] : items, cursor: 1, more: false, rejected: [] } });
   });
-  await page.route("**/api/library/sharing", (route) => route.fulfill({ json: { author: "", byDefault: true, player: "", mine: {}, banks: {} } }));
+  await page.route("**/api/library/sharing", (route) => {
+    cloud.shared.push(route.request().postDataJSON() as object);
+    return route.fulfill({ json: { author: "", byDefault: true, player: "", mine: {}, banks: {} } });
+  });
   await page.route("**/api/auth/sign-out", (route) => route.fulfill({ json: { success: true } }));
   return cloud;
 }
@@ -46,11 +49,12 @@ test("登入回來先問要不要加；不加的登出後放回來，帳號的�
   await page.goto("/my/rosters");
   await addRoster(page, "別人的班");
   await page.goto("/my/rosters?signed-in=1");
-  const ask = page.getByRole("dialog", { name: "把這台的教材加進帳號嗎？" });
+  const ask = page.getByRole("dialog", { name: "要把這台裝置的教材加入帳號嗎？" });
   await expect(ask).toContainText("1 班名單");
   expect(cloud.sent).toEqual([]);
-  await ask.getByRole("button", { name: "不要加" }).click();
+  await ask.getByRole("button", { name: "不加入" }).click();
   await expect(page.getByRole("button", { name: "編輯三年二班" })).toBeVisible();
+  expect(cloud.shared).toEqual([]); // 不加入的人沒有同意共享
   await expect(page.getByRole("button", { name: "編輯別人的班" })).toHaveCount(0);
   await expect(page.getByText("名單數量")).toBeVisible();
   // 投影時學生看得到，信箱平常遮著，點一下才看得到全部
@@ -114,7 +118,7 @@ test("加進帳號後改完自動存；連不上時說還沒同步，可以再�
   await page.goto("/my/rosters");
   await addRoster(page, "三年二班");
   await page.goto("/my/rosters?signed-in=1");
-  await page.getByRole("button", { name: "加進我的帳號" }).click();
+  await page.getByRole("button", { name: "加入我的帳號" }).click();
   await expect(page.getByText("已同步帳號")).toBeVisible();
   expect(cloud.sent).toHaveLength(1);
   cloud.status = 503;
@@ -139,7 +143,7 @@ test("首頁與單元頁的頭像都能登入；從首頁登入回來照樣問",
   await page.goto("/");
   await page.getByRole("button", { name: "登入", exact: true }).click();
   await page.getByRole("menuitem", { name: "登入 Google 同步教材" }).click();
-  await page.getByRole("button", { name: "加進我的帳號" }).click();
+  await page.getByRole("button", { name: "加入我的帳號" }).click();
   await expect.poll(() => cloud.sent.length).toBe(1);
   await expect(page.getByRole("button", { name: "帳號：teacher@example.com" })).toBeVisible();
 });
@@ -162,6 +166,14 @@ test("沒登出就換人登入：舊分頁的改動不會送進新帳號，填�
     localStorage.setItem("buzz-name", "王小明");
   });
   await page.goto("/my/rosters");
+  // 甲還有沒同步的改動：先問，不能直接清掉
+  const ask = page.getByRole("dialog", { name: "還有改動沒存進原本的帳號" });
+  await expect(ask).toContainText("有 1 個改動還沒同步");
+  await page.keyboard.press("Escape");
+  await expect(ask).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "編輯甲的班" })).toBeVisible();
+  await page.reload();
+  await ask.getByRole("button", { name: "清掉並換帳號" }).click();
   await expect(page.getByRole("button", { name: "帳號：b@example.com" })).toBeVisible();
   await expect(page.getByRole("button", { name: "編輯甲的班" })).toHaveCount(0);
   expect(seen.filter((r) => r.userId !== "u1").flatMap((r) => r.changes)).toEqual([]);
@@ -197,4 +209,21 @@ test("單元頁的頂列也有我的教材、使用分享連結、使用回饋",
   await expect(header.getByRole("button", { name: "使用回饋" })).toBeVisible();
   await header.getByRole("button", { name: "使用分享連結" }).click();
   await expect(page.getByRole("textbox", { name: "分享代碼" })).toBeVisible();
+});
+
+test("登入過期：說有幾個改動還沒存進帳號，一次打開只說一次，之後看頭像；按了去 Google", async ({ page }) => {
+  const cloud = await fakeCloud(page, []);
+  await page.goto("/my/rosters?signed-in=1");
+  await expect(page.getByText("已同步帳號")).toBeVisible();
+  cloud.status = 401;
+  await addRoster(page, "三年二班");
+  const told = page.getByText("有 1 個改動先存在這台裝置，重新登入就會存進帳號。");
+  await expect(told).toBeVisible({ timeout: 10_000 });
+  await page.getByRole("button", { name: "帳號：teacher@example.com，登入過期" }).click();
+  await expect(page.getByRole("menuitem", { name: "重新登入" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.route("**/api/auth/sign-in/social", (route) => route.fulfill({ json: { url: "https://accounts.google.com/fake", redirect: true } }));
+  await page.route("https://accounts.google.com/**", (route) => route.fulfill({ contentType: "text/html", body: "<h1>Google</h1>" }));
+  await page.getByRole("listitem").filter({ has: told }).getByRole("button", { name: "重新登入" }).click();
+  await expect(page.getByRole("heading", { name: "Google" })).toBeVisible();
 });

@@ -43,10 +43,12 @@ interface SyncView {
   /** 剛登入，這台原本就有東西：等老師決定要不要加進帳號、題庫要不要共享。都是 0 就只問共享 */
   asking: { lessons: number; banks: number; rosters: number; byDefault: boolean } | null;
   /** 正在確認登出或刪除帳號；left 是還沒同步的改動數，user 是問的當下畫面上那一位 */
+  /** 登入成另一個帳號，但上一位還有沒同步的改動：等他決定 */
+  switching: { from: string; to: string; left: number } | null;
   leaving: { act: "out" | "delete"; left: number; user: SyncState["user"] } | null;
 }
 /** 畫面要的狀態，不存起來。頂列每頁都有，所以放在這個輕的檔，同步引擎（sync.ts）用到才載 */
-export const useSync = create<SyncView>()(() => ({ status: "idle", over: 0, asking: null, leaving: null }));
+export const useSync = create<SyncView>()(() => ({ status: "idle", over: 0, asking: null, switching: null, leaving: null }));
 
 export function noteRemoved(kind: Kind, id: string) {
   if (!useSyncState.getState().user) return;
