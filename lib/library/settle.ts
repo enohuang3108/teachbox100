@@ -2,7 +2,7 @@ import "server-only";
 import { digest, unseal } from "@/lib/crypt";
 import type { Query } from "@/lib/db";
 import { fingerprint, sharedQuestions, type SavedBank } from "@/lib/questions/library";
-import { DIFFICULTIES, difficultyOf, type Question } from "@/lib/questions/types";
+import { DIFFICULTIES, difficultyOf } from "@/lib/questions/types";
 import type { Roster } from "@/lib/rosters/library";
 import { randomInt } from "node:crypto";
 import { CODE_CHARS, JOINED, type HoldReason } from "./bank-code";
@@ -13,7 +13,6 @@ import { NO_GRADE, titleTerms, UNSORTED } from "./public";
 
 /** 少於這個題數不自動共享：多半是試做，或只有範本那兩題 */
 export const MIN_SHARED = 5;
-const SAMPLE = 3;
 
 const newCode = () => Array.from({ length: 6 }, () => CODE_CHARS[randomInt(CODE_CHARS.length)]).join("");
 /** 跟 syncLibrary 同一把鎖：同一個人的兩台裝置、同步與按開關都排隊 */
@@ -24,16 +23,6 @@ const cut = (raw: string, max: number) => {
   const text = Array.from(printable(raw));
   return text.length > max ? `${text.slice(0, max).join("")}…` : text.join("");
 };
-/** 預覽的題目：太長的截掉，不讓一份塞滿整頁 */
-const brief = (q: Question, i: number): Question => ({
-  id: String(i),
-  type: q.type,
-  text: cut(q.text, 200),
-  ...(q.options && { options: q.options.slice(0, 6).map((o) => cut(o, 60)) }),
-  answer: cut(q.answer, 60),
-  difficulty: difficultyOf(q),
-});
-
 /** 沒有被擋下的話，這一份要不要共享；不要的話是為什麼 */
 function holdReason(bank: SavedBank, unknownNames: string[], choice: string | null, byDefault: boolean | null): HoldReason | null {
   if (choice === "private") return "private";
@@ -134,11 +123,11 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
     const questions = sharedQuestions(bank);
     const title = cut(bank.title, 60);
     await query(
-      `insert into public_banks (user_id, bank_id, title, grade, subject, easy, normal, hard, sample, terms, plays)
-       select $1, $2, $3, $4::smallint, $5, $6::int, $7::int, $8::int, $9::jsonb, $10::text[], plays from bank_shares where user_id = $1 and bank_id = $2
+      `insert into public_banks (user_id, bank_id, title, grade, subject, easy, normal, hard, terms, plays)
+       select $1, $2, $3, $4::smallint, $5, $6::int, $7::int, $8::int, $9::text[], plays from bank_shares where user_id = $1 and bank_id = $2
        on conflict (user_id, bank_id) do update set title = excluded.title, grade = excluded.grade, subject = excluded.subject,
-         easy = excluded.easy, normal = excluded.normal, hard = excluded.hard, sample = excluded.sample, terms = excluded.terms`,
-      [userId, row.id, title, bank.grade ?? NO_GRADE, bank.subject ?? UNSORTED, ...DIFFICULTIES.map((d) => questions.filter((q) => difficultyOf(q) === d).length), JSON.stringify(questions.slice(0, SAMPLE).map(brief)), titleTerms(title)],
+         easy = excluded.easy, normal = excluded.normal, hard = excluded.hard, terms = excluded.terms`,
+      [userId, row.id, title, bank.grade ?? NO_GRADE, bank.subject ?? UNSORTED, ...DIFFICULTIES.map((d) => questions.filter((q) => difficultyOf(q) === d).length), titleTerms(title)],
     );
   }
   return codes;

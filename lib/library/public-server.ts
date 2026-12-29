@@ -1,6 +1,5 @@
 import "server-only";
 import { transaction, db } from "@/lib/db";
-import type { Question } from "@/lib/questions/types";
 import { NO_NAME } from "./bank-code";
 import { cached, changed } from "./cached";
 import { joinedId } from "./joined-id";
@@ -18,7 +17,7 @@ export const HIDE_AT = 3;
 const TAG = "public-banks";
 export const forgetPublic = () => changed([TAG]);
 
-type Row = { code: string; title: string; name: string | null; grade: number; subject: string; easy: number; normal: number; hard: number; plays: number; sample: Question[]; seq: string | number };
+type Row = { code: string; title: string; name: string | null; grade: number; subject: string; easy: number; normal: number; hard: number; plays: number; seq: string | number };
 
 export async function searchPublic({ query, grade, subject, after, sort }: PublicSearch): Promise<PublicPage> {
   const terms = queryTerms(query).sort();
@@ -29,7 +28,7 @@ export async function searchPublic({ query, grade, subject, after, sort }: Publi
     await flushPlays().catch((error) => console.error("[plays] flush failed", error));
     const byPlays = sort === "plays";
     const { rows } = await db().query<Row>(
-      `select s.code, p.title, p.grade, p.subject, p.easy, p.normal, p.hard, p.plays, p.sample, p.seq, a.name from public_banks p
+      `select s.code, p.title, p.grade, p.subject, p.easy, p.normal, p.hard, p.plays, p.seq, a.name from public_banks p
        join bank_shares s on s.user_id = p.user_id and s.bank_id = p.bank_id and s.open and ${NOT_BLOCKED}
        left join authors a on a.user_id = p.user_id
        where ($1::text[] = '{}' or p.terms @> $1) and ($2::int is null or p.grade = $2) and ($3::text is null or p.subject = $3) and ($4::bigint is null or ${byPlays ? "(p.plays, p.seq) < ($5::int, $4)" : "p.seq < $4 and $5::int is not null"})
@@ -38,7 +37,7 @@ export async function searchPublic({ query, grade, subject, after, sort }: Publi
     );
     const page = rows.slice(0, PAGE);
     return {
-      banks: page.map((row) => ({ id: joinedId(row.code), code: row.code, title: row.title, author: row.name || NO_NAME, grade: row.grade, subject: row.subject, counts: { easy: row.easy, normal: row.normal, hard: row.hard }, plays: row.plays, sample: row.sample })),
+      banks: page.map((row) => ({ id: joinedId(row.code), code: row.code, title: row.title, author: row.name || NO_NAME, grade: row.grade, subject: row.subject, counts: { easy: row.easy, normal: row.normal, hard: row.hard }, plays: row.plays })),
       next: rows.length > PAGE ? [page.at(-1)!.plays, Number(page.at(-1)!.seq)] : null,
     };
   });

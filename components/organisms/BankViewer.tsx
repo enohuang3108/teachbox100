@@ -8,14 +8,13 @@ import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 
 /** 只看不改：別人的題庫。要改就另存成自己的，再用 BankEditor */
-export function BankViewer({ title, description, notice, questions, total = questions.length, actions, onClose }: {
+export function BankViewer({ title, description, notice, questions, actions, onClose }: {
   title: string;
   /** 誰出的 */
   description: string;
   notice?: string;
-  questions: Question[];
-  /** 只給前幾題時，全部有幾題 */
-  total?: number;
+  /** null 是還在拿 */
+  questions: Question[] | null;
   actions: ReactNode;
   onClose: () => void;
 }) {
@@ -27,8 +26,9 @@ export function BankViewer({ title, description, notice, questions, total = ques
           <DialogDescription className="text-caption mt-1">{description}</DialogDescription>
           {notice && <p className="bg-warning-soft text-warning-ink mt-3 rounded-xl px-4 py-2.5 text-sm">{notice}</p>}
         </header>
-        <ol className="bg-muted/40 min-h-0 space-y-2.5 overflow-y-auto px-5 py-4 md:px-8">
-          {questions.map((q, i) => (
+        <ol aria-busy={!questions} className="bg-muted/40 min-h-0 space-y-2.5 overflow-y-auto px-5 py-4 md:px-8">
+          {!questions && [0, 1, 2, 3].map((i) => <li key={i} aria-hidden className="bg-card border-border h-[4.75rem] list-none rounded-2xl border" />)}
+          {questions?.map((q, i) => (
             <li key={q.id} className="border-border bg-card rounded-2xl border px-4 py-3">
               <p className="text-body text-ink break-words">
                 <span className="text-muted-foreground mr-2 tabular-nums">{i + 1}</span>
@@ -48,7 +48,6 @@ export function BankViewer({ title, description, notice, questions, total = ques
               </p>
             </li>
           ))}
-          {total > questions.length && <li className="text-caption text-muted-foreground list-none py-2 text-center">還有 {total - questions.length} 題，加入後看得到全部。</li>}
         </ol>
         <footer className="border-border bg-card flex flex-wrap items-center justify-end gap-2 border-t px-5 py-3 md:px-8">{actions}</footer>
       </DialogContent>

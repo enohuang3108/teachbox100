@@ -20,7 +20,7 @@ update bank_shares set open = false, reason = 'unasked';
 alter table authors add column by_default boolean;
 alter table authors alter column name set default '';
 
--- 為了搜尋不加密，所以只放清單與預覽要的；完整題目還是用代碼去讀 library。只有自己的題庫不會有這一列；
+-- 為了搜尋不加密，所以只放清單要的；題目還是用代碼去讀 library。只有自己的題庫不會有這一列；
 -- 被隱藏、下架的還留著，搜尋時用 bank_shares.open 擋掉。有這一列的管理者才能看內容
 create table public_banks (
   user_id text not null,
@@ -36,8 +36,6 @@ create table public_banks (
   hard int not null,
   -- 跟 bank_shares.plays 一樣，放這裡排序才用得到索引
   plays int not null,
-  -- 前幾題
-  sample jsonb not null,
   -- 名稱拆成單字與相鄰兩字：中文沒有空白可以斷詞，這樣找子字串才用得到索引
   terms text[] not null,
   primary key (user_id, bank_id),

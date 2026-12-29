@@ -1,4 +1,4 @@
-import type { Difficulty, Question } from "@/lib/questions/types";
+import type { Difficulty } from "@/lib/questions/types";
 
 /** 位置就是存的數字；沒填是 UNSORTED */
 export const GRADES = ["不分年級", "一年級", "二年級", "三年級", "四年級", "五年級", "六年級", "七年級", "八年級", "九年級"];
@@ -29,7 +29,6 @@ export interface PublicBank {
   counts: Record<Difficulty, number>;
   /** 大家玩過幾局 */
   plays: number;
-  sample: Question[];
 }
 export type Cursor = [plays: number, seq: number];
 export interface PublicSearch {

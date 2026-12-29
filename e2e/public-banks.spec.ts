@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 test.use({ serviceWorkers: "block" }); // 打包版的 service worker 會接手請求，page.route 攔不到
 
 const question = (n: number) => ({ id: `q${n}`, type: "boolean", text: `第 ${n} 題`, answer: "是", difficulty: "easy" });
-const bank = (n: number, title: string, more = {}) => ({ id: `from-${n}`, code: `AAAAA${n}`, title, author: "阿明老師", grade: 3, subject: "自然", counts: { easy: 6, normal: 0, hard: 2 }, plays: 0, sample: [1, 2, 3].map(question), ...more });
+const bank = (n: number, title: string, more = {}) => ({ id: `from-${n}`, code: `AAAAA${n}`, title, author: "阿明老師", grade: 3, subject: "自然", counts: { easy: 6, normal: 0, hard: 2 }, plays: 0, ...more });
 const SUN = bank(2, "三年級自然", { plays: 120 });
 const MOON = bank(3, "月亮", { grade: -1, subject: "未分類" });
 
@@ -41,8 +41,8 @@ test("從我的教材進共享題庫，預覽後加入；不登入也行，加�
 
   await page.getByRole("button", { name: "預覽三年級自然" }).click();
   const viewer = page.getByRole("dialog", { name: "三年級自然" });
-  await expect(viewer.getByText("第 3 題")).toBeVisible();
-  await expect(viewer.getByText("還有 5 題，加入後看得到全部。")).toBeVisible();
+  await expect(viewer.getByRole("listitem")).toHaveCount(8);
+  await expect(viewer.getByText("第 8 題")).toBeVisible();
   await viewer.getByRole("button", { name: "把三年級自然加入我的題庫" }).click();
   await expect(viewer.getByText("已加入")).toBeVisible();
   await expect(viewer.getByRole("link", { name: "去玩" })).toBeVisible();

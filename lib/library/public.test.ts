@@ -20,17 +20,16 @@ beforeAll(migrate);
 beforeEach(reset);
 
 describe("共享題庫", () => {
-  it("存進帳號就找得到，只放清單與預覽要的；沒填年級科目是未分類", async () => {
+  it("存進帳號就找得到，只放清單要的，題目一題都沒有；沒填年級科目是未分類", async () => {
     await sync("u1", [bank("太陽", T, { questions: [...[1, 2, 3, 4].map((n) => q(String(n))), q("第五題", "hard")] })]);
     const { banks: [got], next } = await searchPublic(all);
     expect(got).toMatchObject({ title: "太陽", author: "一位老師", grade: NO_GRADE, subject: UNSORTED, plays: 0, counts: { easy: 4, normal: 0, hard: 1 } });
-    expect(got.sample).toHaveLength(3);
     expect(next).toBeNull();
     expect(placeLabel(got.grade, got.subject)).toBe("未分類");
-    expect(JSON.stringify(got)).not.toMatch(/王大明|u1|第五題/);
+    expect(JSON.stringify(got)).not.toMatch(/王大明|u1|題目|第五題/);
     // 加入走代碼，id 跟用代碼加入的是同一個
     expect(await readBank(got.code)).toMatchObject({ id: got.id });
-    const { rows } = await pg.query("select title, sample, terms from public_banks");
+    const { rows } = await pg.query("select * from public_banks");
     expect(JSON.stringify(rows)).not.toContain("第五題");
   });
 
@@ -213,8 +212,8 @@ describe("檢舉", () => {
 
   it("控制字元與左右翻轉的字不會進共享題庫", async () => {
     await sync("u1", [bank("a", T, { title: "正常\u001b[2J\u202e題庫\n假的一行", questions: [1, 2, 3, 4, 5].map((n) => ({ ...q(String(n)), text: `\u0007題目\u2066${n}` })) })]);
-    const { rows } = await pg.query<{ all: string }>("select title || sample::text as all from public_banks");
-    expect(rows[0].all).not.toMatch(/[\p{C}]|\\u00|\\u20/u);
+    const { rows } = await pg.query<{ all: string }>("select title as all from public_banks");
+    expect(rows[0].all).not.toMatch(/\p{C}/u);
     expect(await titles()).toEqual(["正常 [2J題庫 假的一行"]);
   });
 

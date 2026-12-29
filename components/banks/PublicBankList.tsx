@@ -13,7 +13,7 @@ import { BankCodeError, joinBank, lookUpBank } from "@/lib/library/follow";
 import { MAX_QUERY, NO_GRADE, placeLabel, UNSORTED, type PublicBank, type PublicPage, type PublicSearch } from "@/lib/library/public";
 import { findPublic } from "@/lib/library/public-client";
 import { useSyncState } from "@/lib/library/state";
-import { useQuestionLibrary } from "@/lib/questions/library";
+import { activeQuestions, useQuestionLibrary } from "@/lib/questions/library";
 import { DIFFICULTIES, difficultyOf } from "@/lib/questions/types";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
@@ -36,7 +36,6 @@ const listed = ({ id, code, title, author, grade, subject, questions }: SharedBa
   subject: subject ?? UNSORTED,
   counts: Object.fromEntries(DIFFICULTIES.map((d) => [d, questions.filter((q) => difficultyOf(q) === d).length])) as PublicBank["counts"],
   plays: 0,
-  sample: questions.slice(0, 3),
 });
 
 /** 共享題庫：左欄找，右欄清單；手機由上往下排 */
@@ -51,6 +50,9 @@ export function PublicBankList() {
   const [attempt, setAttempt] = useState(0);
   const [loading, setLoading] = useState(false);
   const [dialog, setDialog] = useState<{ kind: "view" | "report"; bank: PublicBank } | null>(null);
+  /** 點開預覽才拿的整份題目；關掉再開不用重拿 */
+  const [whole, setWhole] = useState<Record<string, SharedBank>>({});
+  const keep = (bank: SharedBank) => setWhole((w) => ({ ...w, [bank.id]: bank }));
   const [joining, setJoining] = useState<string | null>(null);
   const banks = useQuestionLibrary((s) => s.banks);
   const mine = useSyncState((s) => s.sharing.banks);
@@ -61,7 +63,11 @@ export function PublicBankList() {
     let alive = true;
     const timer = setTimeout(() => {
       lookUpBank(code)
-        .then((bank) => alive && setByCode({ code, bank: listed(bank) }))
+        .then((bank) => {
+          if (!alive) return;
+          keep(bank);
+          setByCode({ code, bank: listed(bank) });
+        })
         .catch((error) => alive && setByCode({ code, error: error instanceof BankCodeError ? error.message : undefined }));
     }, 400);
     return () => {
@@ -110,10 +116,10 @@ export function PublicBankList() {
   const join = async (bank: PublicBank) => {
     setJoining(bank.id);
     try {
-      const whole = await lookUpBank(bank.code);
-      if (joinBank(whole)) {
-        track("join-bank", { questions: whole.questions.length });
-        toast(`已加入「${whole.title}」`);
+      const got = whole[bank.id] ?? (await lookUpBank(bank.code));
+      if (joinBank(got)) {
+        track("join-bank", { questions: got.questions.length });
+        toast(`已加入「${got.title}」`);
       }
     } catch (error) {
       toast.error(error instanceof BankCodeError ? error.message : "沒有加入，請稍後再試");
@@ -123,6 +129,22 @@ export function PublicBankList() {
 
   const isMine = (bank: PublicBank) => Object.values(mine).some((m) => m.code === bank.code);
   const isJoined = (bank: PublicBank) => banks.some((b) => b.id === bank.id);
+
+  /** 自己的那份就在這台，不用跟伺服器拿 */
+  const ownQuestions = (bank: PublicBank) => {
+    const own = banks.find((b) => mine[b.id]?.code === bank.code);
+    return own && activeQuestions(own);
+  };
+  const view = (bank: PublicBank) => {
+    setDialog({ kind: "view", bank });
+    if (whole[bank.id] || ownQuestions(bank)) return;
+    lookUpBank(bank.code)
+      .then(keep)
+      .catch((error) => {
+        setDialog((d) => (d?.kind === "view" && d.bank.id === bank.id ? null : d));
+        toast.error(error instanceof BankCodeError ? error.message : "暫時打不開，請稍後再試");
+      });
+  };
 
   /** 還沒加入是「加入我的題庫」，加過的帶去選遊戲 */
   const action = (bank: PublicBank, long = false) => {
@@ -201,7 +223,7 @@ export function PublicBankList() {
                   <button
                     type="button"
                     aria-label={`預覽${bank.title}`}
-                    onClick={() => setDialog({ kind: "view", bank })}
+                    onClick={() => view(bank)}
                     className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer rounded-2xl py-4 pl-5 text-left outline-none focus-visible:ring-2 md:pl-6"
                   >
                     <span className="text-h3 line-clamp-2">{bank.title}</span>
@@ -235,8 +257,7 @@ export function PublicBankList() {
         <BankViewer
           title={dialog.bank.title}
           description={`${dialog.bank.author}，${placeLabel(dialog.bank.grade, dialog.bank.subject)}`}
-          questions={dialog.bank.sample}
-          total={Object.values(dialog.bank.counts).reduce((a, b) => a + b, 0)}
+          questions={whole[dialog.bank.id]?.questions ?? ownQuestions(dialog.bank) ?? null}
           onClose={() => setDialog(null)}
           actions={
             <>
