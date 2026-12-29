@@ -215,6 +215,30 @@ describe("題目相同的別人那份", () => {
     expect(await status("u5", "twin")).toBe("已隱藏");
   });
 
+  it("抄別人的題目再弄到自己被停用，不會連累對方：改回被檢舉的版本、停用中改成對方的題目，都一樣", async () => {
+    await twin(); // u5 是原作者，u1 抄他的
+    const other = await codeOf("u5", "twin");
+    const fine = async () => {
+      await sync("u5", [roster(["不相干的人"], ++at)]);
+      expect(await status("u5", "twin")).toBe("共享中");
+      expect(await joined(other)).toBe("跟著更新");
+    };
+    await three();
+    await save("B");
+    await review("restore", await now());
+    await save("A");
+    expect(await status()).toBe("已隱藏");
+    await fine();
+    await save("C");
+    await pause();
+    await save("A", { title: "又改名" });
+    expect(await status()).toBe("已隱藏");
+    await fine();
+    // 管理者看過、決定下架，才連帶題目相同的
+    await review("remove", await now());
+    expect(await status("u5", "twin")).toBe("已隱藏");
+  });
+
   it("F2 下架時別人那份只隱藏、列出來等審，加入的人不移除；審過就只放那一份", async () => {
     await twin();
     const other = await codeOf("u5", "twin");
