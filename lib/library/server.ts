@@ -78,23 +78,34 @@ export async function syncLibrary(userId: string, { cursor, changes }: Pick<Sync
       "select kind, id, updated_at, rev, coalesce(octet_length(payload), 0) as size from library where user_id = $1 and (rev > $2 or kind || ':' || id = any($3)) order by rev",
       [userId, cursor, newer],
     );
-    const items: Change[] = [];
+    // 剛收下的就是對方那一份，不用再送回去
+    const page: typeof news.rows = [];
     let bytes = 0;
     let more = false;
     for (const row of news.rows) {
-      // 剛收下的就是對方那一份，不用再送回去
       if (!settled.has(keyOf(row))) {
-        if (items.length && bytes + row.size > PAGE_BYTES) {
+        if (page.length && bytes + row.size > PAGE_BYTES) {
           more = true;
           break;
         }
-        const found = await query<{ payload: Uint8Array | null }>("select payload from library where user_id = $1 and kind = $2 and id = $3", [userId, row.kind, row.id]);
-        const payload = found.rows[0].payload;
-        items.push({ kind: row.kind, id: row.id, updatedAt: Number(row.updated_at), data: payload && JSON.parse(unseal(Buffer.from(payload), box(row))) });
+        page.push(row);
         bytes += row.size;
       }
       cursor = Math.max(cursor, Number(row.rev));
     }
+    // 內容一次拿齊：一份一份查，新裝置第一次同步就要來回幾十趟
+    const found = page.length
+      ? await query<{ kind: Kind; id: string; payload: Uint8Array | null }>(
+          "select l.kind, l.id, l.payload from unnest($2::text[], $3::text[]) as t (kind, id) join library l on l.user_id = $1 and l.kind = t.kind and l.id = t.id",
+          [userId, page.map((row) => row.kind), page.map((row) => row.id)],
+        )
+      : { rows: [] };
+    const payloads = new Map(found.rows.map((row) => [keyOf(row), row.payload]));
+    const items = page.map((row): Change => {
+      const payload = payloads.get(keyOf(row));
+      if (payload === undefined) throw new Error("library row vanished");
+      return { kind: row.kind, id: row.id, updatedAt: Number(row.updated_at), data: payload && JSON.parse(unseal(Buffer.from(payload), box(row))) };
+    });
     return { items, cursor, more, rejected };
   });
 }

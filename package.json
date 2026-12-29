@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "prepare": "git config core.hooksPath .githooks",
-    "build": "next build",
+    "build": "next build && node scripts/dedupe-inline-css.mjs",
     "seo:snapshot": "node scripts/seo-snapshot.mjs",
     "seo:indexnow": "node scripts/indexnow.mjs",
     "seo:rank": "python3 scripts/gsc-rank.py --record",
