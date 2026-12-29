@@ -3,6 +3,7 @@ import { BOARD, BOARD_SIZE } from "./board";
 import { deckOf } from "./cards";
 import { pickIndex, rollOne, type Rng } from "./rng";
 import type {
+  AwardKey,
   BonusKey,
   Card,
   CutsceneEvent,
@@ -19,6 +20,7 @@ import {
   buildCostFor,
   withinCap,
   isProperty,
+  lateStartStep,
   maxBuildLevel,
 } from "./types";
 
@@ -27,8 +29,8 @@ const MAX_CHAIN = 10;
 // 監獄格位置（供「進監獄」卡片直接移動棋子過去）
 const JAIL_INDEX = BOARD.find((t) => t.type === "jail")?.index ?? 0;
 
-// 過起點加碼問答答對的預設金額（老師可在設定改）；答錯則給 passStartBonus
-export const PASS_START_QUIZ_BONUS = 3000;
+// 過起點加碼問答答對的預設金額；答錯則給 passStartBonus
+export const PASS_START_QUIZ_BONUS = 2500;
 
 // === 不可變工具 ===
 function replacePlayer(
@@ -141,8 +143,8 @@ export function ranking(state: GameState): Player[] {
 }
 
 export interface BonusAward {
-  key: BonusKey;
-  amount: number; // 設定的單價（每塊／每棟／最多的人）
+  key: AwardKey;
+  amount: number; // 單價（每塊／每棟／最多的人／每晚一位）
   winners: { playerId: string; count: number; amount: number }[];
 }
 
@@ -188,6 +190,17 @@ export function settle(state: GameState): {
     },
   );
 
+  // 晚出發補償放最後揭曉；破產的人不補
+  const step = state.timeUp ? lateStartStep(state.settings.endCondition, state.players.length) : 0;
+  if (step > 0)
+    awards.push({
+      key: "lateStart",
+      amount: step,
+      winners: state.players.flatMap((p, i) =>
+        i > 0 && !p.bankrupt ? [{ playerId: p.id, count: i, amount: i * step }] : [],
+      ),
+    });
+
   const rows = state.players
     .map((player) => {
       const bonus = awards
@@ -204,22 +217,20 @@ export function settle(state: GameState): {
   return { awards, rows };
 }
 
-function activePlayers(state: GameState): Player[] {
-  return state.players.filter((p) => !p.bankrupt);
-}
+const isTimeUp = (state: GameState, now: number): boolean =>
+  state.settings.endCondition.type === "time" &&
+  state.startedAt !== null &&
+  now - state.startedAt >= state.settings.endCondition.minutes * 60 * 1000;
 
 function isGameOver(state: GameState, now: number): boolean {
+  // 其他人都破產了就沒有對手，不讓剩下的人自己走到結束條件
+  if (state.players.filter((p) => !p.bankrupt).length <= 1) return true;
   const ec = state.settings.endCondition;
   switch (ec.type) {
     case "time":
-      return (
-        state.startedAt !== null &&
-        now - state.startedAt >= ec.minutes * 60 * 1000
-      );
+      return isTimeUp(state, now);
     case "moneyGoal":
       return state.players.some((p) => p.money >= ec.amount);
-    case "lastOneStanding":
-      return activePlayers(state).length <= 1;
     case "laps":
       return Object.values(state.lapsByPlayer).some((l) => l >= ec.count);
     default:
@@ -233,6 +244,7 @@ export function checkEnd(state: GameState, now: number): GameState {
       ...state,
       phase: "gameover",
       pendingAction: null,
+      ...(isTimeUp(state, now) && { timeUp: true }),
     };
   }
   return state;
@@ -553,7 +565,7 @@ export function confirmPurchase(
 
 // === 擲骰移動 ===
 export function takeTurn(state: GameState, rng: Rng, now: number): GameState {
-  // 回合開始先檢查結束條件（如時間到、只剩一位玩家）
+  // 回合開始先檢查結束條件（如時間到）
   const preCheck = checkEnd(state, now);
   if (preCheck.phase === "gameover") return preCheck;
 
