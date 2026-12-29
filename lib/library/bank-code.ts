@@ -28,9 +28,12 @@ export type BankPage = SharedBank & { total: number };
 export const NO_NAME = "穿短褲的姚老師";
 export const MAX_AUTHOR = 20;
 /** 只列能用的：擋掉 email、標籤與程式碼的符號、看不見或會疊字的字元，還有長得像英文的別種字母 */
-const NAME = /^[\p{Script=Han}\p{Script=Bopomofo}\p{Script=Latin}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Nd}\p{Extended_Pictographic}\uFE0F ー々·・．.，、。！!？?～~：（）()'’_-]*$/u;
+const NAME = /^[\p{Script=Han}\p{Script=Bopomofo}A-Za-zＡ-Ｚａ-ｚÀ-ÖØ-öø-žǍ-ǜẠ-ỹ\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Nd}\p{Extended_Pictographic}\uFE0F ー々·・．.，、。！!？?～~：（）()'’_-]*$/u;
+/** 去掉附加符號後還是長得像英文的字 */
+const LOOKS_LIKE: Record<string, string> = { "0": "o", 〇: "o", ø: "o", ŧ: "t", ħ: "h" };
 /** 官方題庫的作者是 TeachBox100，別人不能取一樣的 */
-export const isOfficialName = (name: string) => name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").replaceAll("0", "o").includes("teachbox");
+export const isOfficialName = (name: string) =>
+  name.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").replace(/[0〇øŧħ]/g, (c) => LOOKS_LIKE[c]).includes("teachbox");
 /** 名字會給別人看，伺服器也用這個擋。空字串代表不留名字 */
 export const isAuthorName = (v: unknown): v is string => typeof v === "string" && v === v.trim() && Array.from(v).length <= MAX_AUTHOR && NAME.test(v) && !isOfficialName(v);
 
