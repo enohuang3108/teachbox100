@@ -21,7 +21,9 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # local env files
-.env.local*
+# .env 與 .env.beta 只放公開的值（網址、統計代碼），其他一律不進 git
+.env.*
+!.env.beta
 
 # vercel
 .vercel

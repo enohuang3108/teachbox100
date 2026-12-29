@@ -11,6 +11,8 @@ const settleChanges = vi.fn();
 const deleteUser = vi.fn();
 const addMine = vi.fn();
 vi.mock("@/lib/library/sharing", () => ({ syncPrefs: async (_: string, { theme, assist }: Record<string, unknown>) => ({ theme: theme ?? null, assist: assist ?? null }), forgetShared: (...a: unknown[]) => forgetShared(...a), settleChanges: (...a: unknown[]) => settleChanges(...a), readSharing: async () => ({ author: "", banks: {} }), deleteUser: (...a: unknown[]) => deleteUser(...a) }));
+const dropLinks = vi.fn();
+vi.mock("@/lib/library/links", () => ({ readLinks: async () => ({}), dropLinks: (_: unknown, ...a: unknown[]) => dropLinks(...a) }));
 vi.mock("@/lib/library/plays", () => ({ addMine: (...a: unknown[]) => addMine(...a) }));
 vi.mock("@/lib/library/server", () => ({ syncLibrary: (...a: unknown[]) => syncLibrary(...a) }));
 vi.mock("@/lib/short-link", () => ({ allowSync: (...a: unknown[]) => allowSync(...a) }));

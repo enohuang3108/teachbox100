@@ -3,7 +3,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { vi } from "vitest";
-import { remove, restore } from "./review.mjs";
+import { hide, remove, restore } from "./review.mjs";
 import { noteChanged, plays, resetCache } from "./cache-mock";
 import type { Change, DevicePlays } from "./items";
 
@@ -14,7 +14,7 @@ export const transaction = (run: (query: unknown) => unknown) => pg.transaction(
 
 export async function migrate() {
   // 0003 由別的分支加，這裡不能依賴它
-  for (const name of ["0002_accounts", "0004_bank_codes", "0005_public_banks", "0006_assist"]) await pg.exec(await readFile(`db/migrations/${name}.sql`, "utf8"));
+  for (const name of ["0001_shares", "0002_accounts", "0003_lessons", "0004_bank_codes", "0005_public_banks", "0006_assist", "0007_report_note", "0008_lesson_links", "0009_flag_real_content"]) await pg.exec(await readFile(`db/migrations/${name}.sql`, "utf8"));
 }
 /** 每個人都回答過「題庫預設共享」 */
 export async function reset() {
@@ -48,10 +48,11 @@ export async function sync(user: string, changes: Change[] = [], { cursor = 0, s
   return { ...synced, takenDown: settled.dropped, sharing: await readSharing(user) };
 }
 export const hashOf = async (code: string) => (await pg.query<{ hash: string }>("select encode(seen, 'hex') as hash from bank_shares where code = $1", [code])).rows[0].hash;
+const ACTIONS = { hide, remove, restore };
 /** 管理者對某一版下指令，跟 scripts/public-banks.mjs 用同一份規則 */
-export async function review(action: "remove" | "restore", hash: string, options: { old?: boolean } = {}) {
-  const done = (await pg.transaction((tx) => (action === "remove" ? remove : restore)((sql: string, params?: unknown[]) => tx.query(sql, params), hash, options))) as { changed: string[]; others?: string[] };
+export async function review(action: keyof typeof ACTIONS, hash: string, options: { old?: boolean } = {}) {
+  const done = (await pg.transaction((tx) => ACTIONS[action]((sql: string, params?: unknown[]) => tx.query(sql, params), hash, options))) as { changed: string[]; others?: string[] };
   await noteChanged(["public-banks", ...done.changed]);
   return done;
 }
-export const admin = async (action: "remove" | "restore", code: string) => review(action, await hashOf(code));
+export const admin = async (action: keyof typeof ACTIONS, code: string) => review(action, await hashOf(code));

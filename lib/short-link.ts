@@ -65,6 +65,12 @@ export async function allowWrite(ip: string, bytes: number) {
 /** 用題庫代碼讀題庫：全校共用一個對外 IP，要夠一整個學校同時打開設定頁 */
 export const allowCodeRead = async (ip: string) => (await count(`code-read:${clientKey(ip)}`, 1, 60)) <= 120;
 
+/**
+ * 打開分享連結：隨機亂試代碼每次都會叫醒資料庫，要擋。全校共用一個對外 IP，跟讀代碼一樣多。
+ * Redis 連不上時放行，老師的連結還是要打得開
+ */
+export const allowShareRead = (ip: string) => count(`share-read:${clientKey(ip)}`, 1, 60).then((n) => n <= 120, () => true);
+
 /** 找共享題庫：全校共用一個對外 IP，跟讀代碼一樣多 */
 export const allowSearch = async (ip: string) => (await count(`public-search:${clientKey(ip)}`, 1, 60)) <= 120;
 
@@ -99,6 +105,7 @@ export const changedAt = async (marks: string[]) => (marks.length ? (await redis
 /** 會寫資料庫的小動作。先過個人這關才算進全站的量，一個人狂按不會讓大家都不能用 */
 const ACTIONS = {
   sharing: { minute: 30, day: 300, everyone: 20_000 },
+  link: { minute: 20, day: 200, everyone: 10_000 },
   report: { minute: 5, day: 20, everyone: 2_000 },
 };
 export async function allowAction(action: keyof typeof ACTIONS, userId: string) {

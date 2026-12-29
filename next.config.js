@@ -101,7 +101,22 @@ const nextConfig = {
     // 自己引擎的檔案（scripts/launcher/）與單元頁首屏字型（scripts/unit-fonts.py）網址都帶內容的 hash（?v=），
     // 內容變了網址就變：可以永久快取。首屏字型被兩個字型名稱引用（頁面文字與 3D 畫布），不快取的話第二次會再下載一次
     const forever = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
-    return [{ source: "/launcher/:path*", headers: forever }, { source: "/fonts/unit/:path*", headers: forever }];
+    // 正式站前面的 Cloudflare 也會加，但 beta 與直接連 Vercel 時沒有它，所以自己帶
+    const safe = [
+      // 不讓別的網站把我們框起來騙點擊（刪除帳號、共享開關）
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      // 只告訴別的網站是從哪個網域來的，分享連結的代碼不帶過去。不用 same-origin：送去 PAYUNi 的表單來源會變成 null
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      // 噪音計要麥克風，其他用不到的關掉
+      { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=(self)" },
+    ];
+    return [
+      { source: "/:path*", headers: safe },
+      { source: "/launcher/:path*", headers: forever },
+      { source: "/fonts/unit/:path*", headers: forever },
+    ];
   },
   async redirects() {
     // 抽籤機改版成扭蛋機後換了網址，舊網址在 Google 還有曝光，轉過去承接排名

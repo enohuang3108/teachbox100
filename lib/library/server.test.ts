@@ -2,7 +2,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { randomBytes } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { isSyncRequest, LIMITS, type Change } from "./items";
+import { isSyncRequest, LIMITS, MAX_ACCOUNT_BYTES, type Change } from "./items";
 import { syncLibrary } from "./server";
 
 vi.mock("server-only", () => ({}));
@@ -80,6 +80,15 @@ describe("同步題庫、名單與課程", () => {
     const removed: Change = { kind: "lesson", id: "g0", updatedAt: T + 1, data: null };
     await syncLibrary("u1", { cursor, changes: [removed] });
     expect((await syncLibrary("u1", { cursor, changes: [] })).items).toEqual([removed]);
+  });
+
+  it("一個帳號的總量有上限；變小的照收，騰出空間後又收得下", async () => {
+    // 直接放一列快滿的，不真的加密 20 MB；cursor 給很大，才不會去讀它
+    await pg.query("insert into library (user_id, kind, id, payload, updated_at) values ('u1', 'lesson', 'g0', decode(repeat('00', $1), 'hex'), $2)", [MAX_ACCOUNT_BYTES - 100, T]);
+    const send = async (change: Change) => (await syncLibrary("u1", { cursor: 1e12, changes: [change] })).rejected;
+    expect(await send(lesson("g1"))).toEqual(["lesson:g1"]);
+    expect(await send(lesson("g0", T + 1))).toEqual([]);
+    expect(await send(lesson("g1"))).toEqual([]);
   });
 
   it("時鐘快很多的裝置不會永遠贏", async () => {

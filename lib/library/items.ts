@@ -15,6 +15,10 @@ export type Item = SavedBank | Roster | Lesson;
 export const LIMITS: Record<Kind, number> = { bank: MAX_BANKS, roster: MAX_ROSTERS, lesson: MAX_LESSONS };
 /** 一份的大小上限；100 題約 25 KB */
 export const MAX_ITEM_BYTES = 256_000;
+/** 中文一個字 3 bytes，用字數算會差三倍 */
+export const bytesOf = (data: unknown) => new TextEncoder().encode(JSON.stringify(data)).length;
+/** 一個帳號全部加起來；放滿 50 堂翻牌照片約 12 MB */
+export const MAX_ACCOUNT_BYTES = 20_000_000;
 
 /** data 是 null 代表刪除 */
 export interface Change {
@@ -39,6 +43,8 @@ export interface DevicePlays {
   device: string;
   counts: Record<string, number>;
 }
+/** 課程 id → 分享連結。basis 是分享那一刻的課程與題庫，跟現在不同就可以更新 */
+export type LessonLinks = Record<string, { id: string; expiresAt: number; basis: string }>;
 export interface SyncResponse {
   user: SyncUser;
   items: Change[];
@@ -51,6 +57,8 @@ export interface SyncResponse {
   takenDown?: string[];
   /** 自己的題庫各自的代碼 */
   sharing: Sharing;
+  /** 自己的課程各自的分享連結 */
+  links?: LessonLinks;
   /** 帳號記得的場景配色；沒選過是 null */
   theme?: ThemeKey | null;
   /** 帳號記得的預設輔助設定；沒設過是 null */
@@ -100,6 +108,8 @@ const isPlays = (v: unknown): v is DevicePlays =>
 /** 內容是別人的瀏覽器送來的，一筆不對就整包不收 */
 export const isSyncRequest = (v: unknown): v is SyncRequest =>
   isObject(v) && isTime(v.cursor) && Array.isArray(v.changes) && v.changes.length <= 200 && v.changes.every(isChange) &&
+  // 每一堂伺服器都要解壓縮檢查
+  v.changes.filter((c) => (c as Change).kind === "lesson" && (c as Change).data).length <= MAX_LESSONS &&
   // 同一份重複出現會讓份數算錯
   new Set(v.changes.map(keyOf)).size === v.changes.length &&
   (v.plays === undefined || isPlays(v.plays)) &&

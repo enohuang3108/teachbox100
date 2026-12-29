@@ -3,8 +3,9 @@ import { previewMetadata, wantsPreview } from "@/lib/link-preview";
 import { decodeFor, isShareUnit, questionsIn, sharePath } from "@/lib/share/units";
 import { SHARE_REF } from "@/lib/share/short-code";
 import { readShare } from "@/lib/shares";
-import { extendShortLink } from "@/lib/short-link";
+import { allowShareRead, extendShortLink } from "@/lib/short-link";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
 /** 標題是題庫名稱與單元。名單、隊名不放：預覽會留在別人的聊天室裡 */
@@ -33,6 +34,8 @@ export default async function ShortLinkPage({
   const { id } = await params;
   if (id === UNAVAILABLE) return <Unavailable />;
   if (!/^[A-Za-z0-9]{8}$/.test(id)) notFound();
+  // 隨機亂試代碼每次都會叫醒資料庫
+  if (!(await allowShareRead((await headers()).get("x-forwarded-for")?.split(",")[0].trim() ?? "local"))) redirect(`/s/${UNAVAILABLE}`);
   let share: Awaited<ReturnType<typeof readShare>>;
   try {
     share = await readShare(id);

@@ -11,7 +11,14 @@ export const SHARE_KEY = "setup=";
 /** 一份分享的上限；文字設定都只有幾 KB（大富翁 40 題約 2KB），會碰到的只有翻牌照片 */
 export const SHARE_MAX_HASH = 256_000;
 /** 解壓後的上限：小小一包可以解出上千倍，內容是別人給的，不能讓它吃光記憶體 */
-const MAX_TEXT = 4_000_000;
+const MAX_TEXT = 1_000_000;
+/** 分隔字元的上限：幾 KB 可以解出上百萬個空欄位，切開它們很花 CPU。題庫一題約 10 個，五千題都還夠 */
+const MAX_MARKS = 50_000;
+function tooManyMarks(bytes: Uint8Array) {
+  let marks = 0;
+  for (const b of bytes) if (b >= 0x1d && b <= 0x1f && ++marks > MAX_MARKS) return true;
+  return false;
+}
 export const RS = "\x1e";
 export const US = "\x1f";
 export const GS = "\x1d";
@@ -97,7 +104,7 @@ export function defineCodec<T>(
           .replace(/_/g, "/");
         const packed = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
         const text = await pipe(packed, new DecompressionStream("deflate-raw"));
-        return parse(new TextDecoder().decode(text));
+        return tooManyMarks(text) ? null : parse(new TextDecoder().decode(text));
       } catch {
         return null;
       }

@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import type { Sharing } from "./bank-code";
 import { changeSharing, takeDown } from "./follow";
 import { sameAssist, type Assist } from "./assist";
-import { keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type DevicePlays, type Kind, type SyncRequest, type SyncResponse } from "./items";
+import { bytesOf, keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type DevicePlays, type Kind, type SyncRequest, type SyncResponse } from "./items";
 import { landed, resetPlays, takePlays, useBankPlays } from "./my-plays";
 import { forgetKept } from "./public-client";
 import { NOBODY, useSync, useSyncState } from "./state";
@@ -49,7 +49,7 @@ export function sendable(changes: Change[], known: Record<string, number>): Chan
   const room = { ...LIMITS };
   for (const key of Object.keys(known)) room[kindOf(key)]--;
   for (const change of changes) if (!change.data && keyOf(change) in known) room[change.kind]++;
-  return changes.filter((c) => !c.data || (JSON.stringify(c.data).length <= MAX_ITEM_BYTES && (keyOf(c) in known || room[c.kind]-- > 0)));
+  return changes.filter((c) => !c.data || (bytesOf(c.data) <= MAX_ITEM_BYTES && (keyOf(c) in known || room[c.kind]-- > 0)));
 }
 
 /** 分成幾包；至少一包，沒有改動也要問有沒有新的 */
@@ -81,7 +81,7 @@ export function merge<T extends { id: string; updatedAt: number }>(mine: T[], ki
   return [...kept, ...[...news.values()].filter((c) => c.data && !ids.has(c.id)).map((c) => c.data as unknown as T)];
 }
 
-function apply(sent: Change[], { items, cursor, rejected, sharing, takenDown }: SyncResponse) {
+function apply(sent: Change[], { items, cursor, rejected, sharing, links, takenDown }: SyncResponse) {
   // 先拿掉再併：併進來的刪除紀錄沒有原因，老師只會看到它不見了
   if (takenDown?.length) takeDown(takenDown);
   tellPulled(useSyncState.getState().sharing, sharing);
@@ -97,7 +97,7 @@ function apply(sent: Change[], { items, cursor, rejected, sharing, takenDown }: 
       // 送出去之後又刪了一次的，留著下次再送
       if ((removed[key] ?? 0) <= change.updatedAt) delete removed[key];
     }
-    return { cursor, known, removed, sharing: sharing ?? s.sharing };
+    return { cursor, known, removed, sharing: sharing ?? s.sharing, links: links ?? s.links };
   });
   useQuestionLibrary.setState((s) => ({ banks: merge<SavedBank>(s.banks, "bank", items).sort((a, b) => b.updatedAt - a.updatedAt) }));
   useRosterLibrary.setState((s) => ({ rosters: merge<Roster>(s.rosters, "roster", items) }));
@@ -211,12 +211,12 @@ export function sync(): Promise<void> {
   })());
 }
 
-/** 這一份現在的內容確定存進帳號了才回 true。同步正在跑時改的要等下一趟 */
-export async function stored(bankId: string) {
+/** 這一份題庫或課程現在的內容確定存進帳號了才回 true。同步正在跑時改的要等下一趟 */
+export async function stored(id: string, kind: "bank" | "lesson" = "bank") {
   for (let tries = 0; tries < 3; tries++) {
     await sync();
-    const bank = useQuestionLibrary.getState().banks.find((b) => b.id === bankId);
-    if (bank && useSyncState.getState().known[`bank:${bankId}`] === bank.updatedAt) return true;
+    const item = (kind === "bank" ? useQuestionLibrary.getState().banks : useLessonLibrary.getState().lessons).find((it) => it.id === id);
+    if (item && useSyncState.getState().known[`${kind}:${id}`] === item.updatedAt) return true;
   }
   return false;
 }

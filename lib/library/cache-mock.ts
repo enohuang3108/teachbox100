@@ -17,11 +17,20 @@ export const unstable_cache = (run: () => Promise<unknown>, keys: string[], { ta
 };
 export const revalidateTag = (tag: string) => store.forEach((entry, key) => entry.tags.includes(tag) && store.delete(key));
 
-export const noteChanged = async (names: string[]) => names.forEach((name) => marks.set(name, Date.now()));
+/** 設成 true：下一次記變動時當作 Redis 斷線 */
+export const redis = { failNext: false };
+export const noteChanged = async (names: string[]) => {
+  if (redis.failNext) {
+    redis.failNext = false;
+    throw new Error("redis down");
+  }
+  names.forEach((name) => marks.set(name, Date.now()));
+};
 export const changedAt = async (names: string[]) => names.map((name) => marks.get(name) ?? 0);
 export function resetCache() {
   store.clear();
   marks.clear();
+  redis.failNext = false;
   ahead = 0;
 }
 

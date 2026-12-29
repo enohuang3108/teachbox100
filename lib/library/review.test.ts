@@ -5,6 +5,7 @@ import { deleteUser, readBank, readSharing, setAuthor, setOpen } from "./sharing
 import { bank, gone, hashOf, migrate, pg, q, query, reset, review, roster, sync, T } from "./test-db";
 
 // 編號對照 docs/shared-bank-review.md 的狀態表
+vi.mock("./tell-admin", () => ({ tellAdmin: vi.fn() }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db", () => import("./test-db"));
 vi.mock("@/lib/short-link", () => import("./cache-mock"));
@@ -20,8 +21,9 @@ let A = "";
 const codeOf = async (user: string, id: string) => (await readSharing(user)).banks[id].code;
 const now = () => hashOf(code);
 const three = async (c = code) => {
-  for (const who of ["u2", "u3", "u4"]) await report(who, c, "copyright");
+  for (const who of ["u2", "u3", "u4"]) await report(who, c, "copyright", "照抄課本的");
 };
+const pause = async () => review("hide", await now());
 const status = async (user = "u1", id = "a") => {
   const share = (await readSharing(user)).banks[id];
   return share.open ? "共享中" : ({ hidden: "已隱藏", removed: "已下架" } as Record<string, string>)[share.reason!] ?? "只有自己";
@@ -37,7 +39,7 @@ const list = async () => (await versions(query)) as Version[];
 const TO = {
   只有自己: () => setOpen("u1", "a", false),
   共享中: async () => {},
-  已隱藏: () => three(),
+  已隱藏: () => pause(),
   已下架: () => review("remove", A),
 };
 type State = keyof typeof TO;
@@ -67,9 +69,13 @@ describe.each<[string, State, () => Promise<unknown>, string]>([
   ["B3 關掉再打開", "已隱藏", toggle, "已隱藏"],
   ["B4 關掉再打開", "已下架", toggle, "已下架"],
   ["C1 檢舉", "只有自己", () => three(), "只有自己"],
-  ["C2 檢舉", "共享中", () => three(), "已隱藏"],
+  ["C2 檢舉", "共享中", () => three(), "共享中"],
   ["C3 檢舉", "已隱藏", () => three(), "已隱藏"],
   ["C4 檢舉", "已下架", () => three(), "已下架"],
+  ["L1 先停用這一版", "只有自己", () => pause(), "已隱藏"],
+  ["L2 先停用這一版", "共享中", () => pause(), "已隱藏"],
+  ["L3 先停用這一版", "已隱藏", () => pause(), "已隱藏"],
+  ["L4 先停用這一版", "已下架", () => pause(), "已下架"],
   ["D1 放行這一版", "只有自己", async () => review("restore", await now()), "只有自己"],
   ["D2 放行這一版", "共享中", async () => review("restore", await now()), "共享中"],
   ["D3 放行這一版", "已隱藏", async () => review("restore", await now()), "共享中"],
@@ -94,12 +100,12 @@ describe.each<[string, State, () => Promise<unknown>, string]>([
 
 describe("改掉的舊版本", () => {
   it("K1 看過 A 之後作者改成 B：放行與下架都停下來，什麼都沒變；不管改的是哪一項", async () => {
-    await three();
+    await pause();
     const edits = [() => save("B"), () => save("A", { title: "改名" }), () => save("A", { grade: 3 }), () => save("A", { subject: "自然" }), () => save("A", { questions: [1, 2, 3, 4, 5].map((n) => ({ ...q(`A${n}`), explanation: "新的" })) }), () => setAuthor("u1", "改過的名字")];
     for (const edit of edits) {
       await edit();
       expect(await now()).not.toBe(A);
-      for (const action of ["restore", "remove"] as const) await expect(review(action, A)).rejects.toThrow(Changed);
+      for (const action of ["restore", "remove", "hide"] as const) await expect(review(action, A)).rejects.toThrow(Changed);
       expect(await status()).toBe("已隱藏");
       if (edit !== edits.at(-1)) await save("A");
     }
@@ -112,7 +118,7 @@ describe("改掉的舊版本", () => {
   });
 
   it("E2 G2 共享中：放行舊版不變；下架舊版，現在這一版要審", async () => {
-    for (const who of ["u2", "u3"]) await report(who, code, "wrong"); // 沒滿 3 人，只留下檢舉紀錄
+    for (const who of ["u2", "u3"]) await report(who, code, "wrong", "答案錯了很多題");
     await save("B");
     await review("restore", A, old);
     expect(await status()).toBe("共享中");
@@ -122,7 +128,7 @@ describe("改掉的舊版本", () => {
   });
 
   it("E3 G3 已隱藏：隱藏 A → 改成 B → 放行或下架 A → 同步，B 還是隱藏", async () => {
-    await three();
+    await pause();
     await save("B");
     await review("restore", A, old);
     await save("B");
@@ -138,7 +144,7 @@ describe("改掉的舊版本", () => {
   });
 
   it("E3 隱藏期間關起來再改，也要審過現在這一版", async () => {
-    await three();
+    await pause();
     await setOpen("u1", "a", false);
     await save("B");
     await review("restore", A, old);
@@ -147,7 +153,7 @@ describe("改掉的舊版本", () => {
   });
 
   it("E4 G4 已下架：處理別的舊版本都不變", async () => {
-    await three();
+    await pause();
     await save("B");
     await review("remove", await now());
     await review("restore", A, old);
@@ -158,25 +164,44 @@ describe("改掉的舊版本", () => {
 });
 
 describe("檢舉", () => {
-  it("C2 放行過的版本再被檢舉：記下來給管理者看，不隱藏，也不算到新的一版", async () => {
-    await review("restore", A);
+  it("C2 檢舉再多次也不會自動停用；放行過的照樣記下來，改了內容就算新的一版", async () => {
     await three();
     expect(await status()).toBe("共享中");
-    expect(await list()).toMatchObject([{ hash: A, state: null, reasons: ["copyright", "copyright", "copyright"] }]);
+    expect(await list()).toMatchObject([{ hash: A, state: null, reasons: ["copyright", "copyright", "copyright"], notes: ["照抄課本的", "照抄課本的", "照抄課本的"] }]);
+    await review("restore", A); // 處理完了
+    expect(await list()).toEqual([]);
+    await three();
+    expect(await list()).toMatchObject([{ hash: A, reasons: ["copyright", "copyright", "copyright"] }]);
+    // 改一個字躲不掉：列的是現在這一版，看過就算處理完
     await save("B");
-    await report("u2", code, "unfit");
-    await report("u3", code, "unfit");
+    await report("u2", code, "unfit", "內容不適合");
+    expect(await list()).toMatchObject([{ hash: await now(), edited: true, reasons: ["copyright", "copyright", "copyright", "unfit"] }]);
+    await review("restore", await now());
+    expect(await list()).toEqual([]);
     expect(await status()).toBe("共享中");
-    await report("u4", code, "unfit");
-    expect(await status()).toBe("已隱藏");
   });
 
-  it("A2 C2 檢舉到一半改內容：每一版都標記", async () => {
-    await report("u2", code, "unfit");
+  it("A2 改乾淨讓管理者放行，再改回被檢舉的那一版：先停用等管理者看；改成別的不受影響", async () => {
+    await three();
     await save("B");
-    await report("u3", code, "unfit");
-    await report("u4", code, "unfit");
-    expect((await list()).map((v) => [v.hash, v.gone])).toEqual([[await now(), false], [A, true]]);
+    await review("restore", await now());
+    await save("C");
+    expect(await status()).toBe("共享中");
+    await save("A");
+    expect(await now()).toBe(A);
+    expect(await status()).toBe("已隱藏");
+    expect((await list()).map((v) => v.hash)).toEqual([A]);
+    await review("restore", A);
+    expect(await status()).toBe("共享中");
+  });
+
+  it("L2 放行過的也能再停用；停用時加入的人留著，之後放行就恢復", async () => {
+    await review("restore", A);
+    await pause();
+    expect(await status()).toBe("已隱藏");
+    expect(await joined()).toBe("closed"); // 不是 removed：對方手上那份不移除
+    await review("restore", A);
+    expect(await status()).toBe("共享中");
   });
 });
 
@@ -184,10 +209,47 @@ describe("題目相同的別人那份", () => {
   it("B1 沒有要公開的不受影響，要公開時才隱藏", async () => {
     await twin();
     await setOpen("u5", "twin", false);
-    await three();
+    await pause();
     expect(await status("u5", "twin")).toBe("只有自己");
     await setOpen("u5", "twin", true);
     expect(await status("u5", "twin")).toBe("已隱藏");
+  });
+
+  it("抄別人的題目再弄到自己被停用，不會連累對方：改回被檢舉的版本、停用中改成對方的題目，都一樣", async () => {
+    await twin(); // u5 是原作者，u1 抄他的
+    const other = await codeOf("u5", "twin");
+    const fine = async () => {
+      await sync("u5", [roster(["不相干的人"], ++at)]);
+      expect(await status("u5", "twin")).toBe("共享中");
+      expect(await joined(other)).toBe("跟著更新");
+    };
+    await three();
+    await save("B");
+    await review("restore", await now());
+    await save("A");
+    expect(await status()).toBe("已隱藏");
+    await fine();
+    await save("C");
+    await pause();
+    await save("A", { title: "又改名" });
+    expect(await status()).toBe("已隱藏");
+    await fine();
+    // 管理者看過、決定下架，才連帶題目相同的
+    await review("remove", await now());
+    expect(await status("u5", "twin")).toBe("已隱藏");
+  });
+
+  it("G2 自動停用後作者改掉或刪掉：下架那一版，題目相同的別份照樣連帶停用", async () => {
+    await twin();
+    await pause();
+    await review("restore", await hashOf(await codeOf("u5", "twin"))); // 只為了讓 u5 先不受影響
+    await save("D"); // 停用中改的：自動標記
+    const D = await now();
+    await sync("u1", [gone("a", ++at)]);
+    await sync("u6", [bank("copy", ++at, { title: "別人", questions: [1, 2, 3, 4, 5].map((n) => q(`D${n}`)) })]);
+    expect(await status("u6", "copy")).toBe("共享中");
+    await review("remove", D, old);
+    expect(await status("u6", "copy")).toBe("已隱藏");
   });
 
   it("F2 下架時別人那份只隱藏、列出來等審，加入的人不移除；審過就只放那一份", async () => {
@@ -214,7 +276,7 @@ it("下架跟這個雜湊有關的每一份：現在正是、曾經是又改掉�
   for (const user of ["u5", "u6"]) {
     await save("A", {}, user);
     expect(await hashOf(await codeOf(user, "a"))).toBe(A);
-    await report("u2", await codeOf(user, "a"), "copyright");
+    await report("u2", await codeOf(user, "a"), "copyright", "照抄課本的");
   }
   const [changed, deleted] = [await codeOf("u5", "a"), await codeOf("u6", "a")];
   await save("B", {}, "u5");
@@ -245,7 +307,7 @@ describe("刪掉之後", () => {
   });
 
   it("待審的只剩雜湊還是可以處理；先放行、刪題庫、再下架，也蓋得過去", async () => {
-    await three();
+    await pause();
     await review("restore", A);
     await sync("u1", [gone("a", ++at)]);
     await review("remove", A);
@@ -258,7 +320,7 @@ describe("刪掉之後", () => {
 
 it("J1 J2 J3 J4 加入的人", async () => {
   expect(await joined()).toBe("跟著更新");
-  await three();
+  await pause();
   expect(await joined()).toBe("closed");
   await review("remove", A);
   expect(await joined()).toBe("removed");
@@ -288,14 +350,14 @@ describe("管理者看得到什麼", () => {
   const shown = async () => (await list()).map((v) => [v.state, v.payload !== null, v.name]);
 
   it("公開過的看得到內容", async () => {
-    await three();
+    await pause();
     expect(await shown()).toEqual([["hidden", true, ""]]);
     await review("remove", A);
     expect((await shown())[0].slice(0, 2)).toEqual(["removed", true]);
   });
 
   it("設成只有自己的、有學生姓名沒公開的，只有雜湊與狀態", async () => {
-    await three();
+    await pause();
     await setOpen("u1", "a", false);
     expect(await shown()).toEqual([["hidden", false, null]]);
     await setOpen("u1", "a", true);
@@ -309,7 +371,7 @@ describe("管理者看得到什麼", () => {
   it("從來沒公開、只是題目跟擋下的一樣，連列都不列", async () => {
     await twin();
     await setOpen("u5", "twin", false);
-    await three();
+    await pause();
     expect((await list()).map((v) => v.hash)).toEqual([A]);
   });
 });

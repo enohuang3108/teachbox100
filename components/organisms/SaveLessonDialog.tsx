@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Input } from "@/components/atoms/shadcn/input";
 import { lessonFull, MAX_LESSONS, MAX_LESSON_TITLE, sameNamed, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
 import { lessonDraft } from "@/lib/lessons/setup";
-import { MAX_ITEM_BYTES } from "@/lib/library/items";
+import { bytesOf, MAX_ITEM_BYTES } from "@/lib/library/items";
 import { useSyncState } from "@/lib/library/state";
 import type { ShareConfig } from "@/lib/share/units";
 import { track } from "@/lib/track";
@@ -101,7 +101,7 @@ export function SaveLessonDialog({ config, onClose }: { config: ShareConfig; onC
     if (!draft) return "這份設定存不起來，請檢查每一欄再試一次";
     const old = target(title);
     // 伺服器收不下的一份會讓整個帳號都不能同步，這裡先擋；多留的是 id 與時間
-    if (JSON.stringify(draft).length + 200 > MAX_ITEM_BYTES) return unit === "memory" ? "圖片過大，請減少照片再存" : "內容過大，請減少一些再存";
+    if (bytesOf(draft) + 200 > MAX_ITEM_BYTES) return unit === "memory" ? "圖片過大，請減少照片再存" : "內容過大，請減少一些再存";
     if (!saveLesson({ ...draft, id: old?.id })) return NO_ROOM;
     track("save-lesson", { unit });
     // 骰子、計時器這些頁面沒有題庫與名單，同步還沒開始

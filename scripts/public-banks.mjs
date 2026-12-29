@@ -3,7 +3,9 @@
  * 審核共享題庫。讀 .env.local 的 DATABASE_URL、DATA_KEY 與 Redis；要看別的資料庫就在前面加 DATABASE_URL=…
  *   node scripts/public-banks.mjs                 列出要看的每個版本：雜湊、狀態、檢舉原因、別人看得到的全部內容。
  *                                                 老師設成只有自己、或有學生姓名沒公開的，只列雜湊與狀態
- *   node scripts/public-banks.mjs restore <雜湊>    沒問題：放行這一版，之後不會因為檢舉自動隱藏；作者改過就是新版本，重新算
+ *                                                 有人檢舉時 Sentry 會通知；檢舉不會自動停用，由你決定
+ *   node scripts/public-banks.mjs hide <雜湊>       還在看：先停用這一版，別的老師加入的那份留著，之後用 restore 恢復
+ *   node scripts/public-banks.mjs restore <雜湊>    沒問題：放行這一版，檢舉算處理完；作者改過就是新版本，重新算
  *   node scripts/public-banks.mjs remove <雜湊>     有問題：下架這一版
  *   加 --dry-run 只看會動到什麼；沒有終端機可以回答確認時加 --yes
  *   內容已經改掉或刪掉、只剩雜湊的版本，要加 --old 才能處理
@@ -18,7 +20,7 @@ import { createDecipheriv, hkdfSync } from "node:crypto";
 import { existsSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import pg from "pg";
-import { remove, restore, versions } from "../lib/library/review.mjs";
+import { hide, remove, restore, versions } from "../lib/library/review.mjs";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 for (const name of ["DATABASE_URL", "DATA_KEY"])
@@ -46,7 +48,7 @@ function unseal(payload, context) {
 
 function print(v) {
   const state = v.state === "removed" ? "已下架" : v.state === "hidden" ? "已隱藏" : v.approved ? "共享中（放行過）" : "共享中";
-  console.log(`\n${v.hash}\n  ${state}  檢舉：${v.reasons.map((r) => REASONS[r] ?? safe(r)).join("、") || "無"}`);
+  console.log(`\n${v.hash}\n  ${state}  檢舉：${v.reasons.map((r, i) => `${REASONS[r] ?? safe(r)}${v.notes[i] ? `（${safe(v.notes[i])}）` : ""}`).join("、") || "無"}${v.edited ? "  ⚠ 檢舉之後內容改過" : ""}`);
   if (v.gone) return console.log("  這一版已經改掉或刪掉，只剩雜湊（作者還有別的版本時，處理要加 --old）");
   if (!v.payload) return console.log("  現在沒有要公開，內容不顯示");
   const bank = unseal(v.payload, `library:${v.user_id}:bank:${v.bank_id}`);
@@ -78,18 +80,23 @@ async function confirmed(question) {
   return answer.trim() === "yes";
 }
 
+const ACTIONS = {
+  hide: { run: hide, ask: "先停用這一版？別的老師加入的那份會留著", done: "已停用" },
+  restore: { run: restore, ask: "放行這一版？", done: "已恢復" },
+  remove: { run: remove, ask: "下架這一版，別的老師加入的那份會一起移除，恢復也不會自動回來。確定？", done: "已下架" },
+};
 async function act() {
   await query("begin");
-  const down = action === "remove";
-  const { changed, others = [] } = await (down ? remove : restore)(query, hash, { old: flag("--old") });
+  const { run, ask, done } = ACTIONS[action];
+  const { changed, others = [] } = await run(query, hash, { old: flag("--old") });
   if (others.length) console.log(`這幾版會先隱藏，要另外看：\n${others.map((o) => `  ${o}`).join("\n")}`);
-  const go = !flag("--dry-run") && (await confirmed(down ? "下架這一版，別的老師加入的那份會一起移除，恢復也不會自動回來。確定？" : "放行這一版？"));
+  const go = !flag("--dry-run") && (await confirmed(ask));
   if (!go) {
     await query("rollback");
     return console.log("沒有動");
   }
   await query("commit");
-  console.log(down ? "已下架" : "已恢復");
+  console.log(done);
   await tellCaches(changed);
 }
 
@@ -99,9 +106,9 @@ try {
     const all = await versions(query);
     all.forEach(print);
     console.log(`\n共 ${all.length} 個版本`);
-  } else if ((action === "restore" || action === "remove") && hash) await act();
+  } else if (Object.hasOwn(ACTIONS, action) && hash) await act();
   else {
-    console.error("用法：node scripts/public-banks.mjs [list | restore <雜湊> | remove <雜湊>] [--dry-run] [--yes] [--old]");
+    console.error("用法：node scripts/public-banks.mjs [list | hide <雜湊> | restore <雜湊> | remove <雜湊>] [--dry-run] [--yes] [--old]");
     process.exitCode = 1;
   }
 } catch (error) {

@@ -15,6 +15,10 @@ export type Reason = keyof typeof REASONS;
 
 export const isGrade = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) < GRADES.length;
 export const isSubject = (v: unknown): v is string => SUBJECTS.includes(v as string);
+/** 檢舉要說清楚哪裡有問題，管理者才看得懂 */
+export const MIN_NOTE = 5;
+export const MAX_NOTE = 200;
+export const isNote = (v: unknown): v is string => typeof v === "string" && v === v.trim() && v.length >= MIN_NOTE && v.length <= MAX_NOTE;
 export const isReason = (v: unknown): v is Reason => typeof v === "string" && Object.hasOwn(REASONS, v);
 
 /** 共享題庫清單上的一份 */

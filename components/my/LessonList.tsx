@@ -2,13 +2,16 @@
 
 import { pages } from "@/app/pages.config";
 import { Input } from "@/components/atoms/shadcn/input";
+import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { IconButton } from "@/components/atoms/IconButton";
+import { LessonLink } from "@/components/my/LessonLink";
 import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
 import { RenameLessonDialog } from "@/components/organisms/SaveLessonDialog";
 import { ShareDialog } from "@/components/organisms/ShareDialog";
 import { LESSON_REF, MAX_LESSONS, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
 import { lostNotice, openLesson } from "@/lib/lessons/setup";
-import { noteRestored } from "@/lib/library/state";
+import type { LessonLinks } from "@/lib/library/items";
+import { noteRestored, useSyncState } from "@/lib/library/state";
 import { useQuestionLibrary } from "@/lib/questions/library";
 import { isShareUnit, sharePath, usesBank, type ShareConfig } from "@/lib/share/units";
 import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
@@ -20,13 +23,16 @@ import { toast } from "sonner";
 
 /** 超過這個數才需要找 */
 const SEARCH_FROM = 8;
+const NONE: LessonLinks = {};
 
 export function LessonList() {
   const { lessons, removeLesson } = useLessonLibrary();
   const banks = useQuestionLibrary((s) => s.banks);
   const [query, setQuery] = useState("");
   // 改名與分享放同一個 state：同時只會開一個視窗
-  const [dialog, setDialog] = useState<{ rename: Lesson } | { share: ShareConfig; title: string } | null>(null);
+  const [dialog, setDialog] = useState<{ rename: Lesson } | { share: ShareConfig; title: string } | { remove: Lesson } | null>(null);
+  const signedIn = useSyncState((s) => s.user !== null);
+  const links = useSyncState((s) => s.links) ?? NONE;
   const word = lessons.length > SEARCH_FROM ? query.trim().toLowerCase() : "";
   const shown = lessons.flatMap((lesson) => {
     // 網站更新前的舊分頁可能還不認得新單元
@@ -78,7 +84,8 @@ export function LessonList() {
           {shown.map(({ lesson, unit, unitTitle }) => {
             const bank = banks.find((b) => b.id === lesson.bank?.id);
             return (
-              <li key={lesson.id} className="bg-paper ring-ink/10 has-[a:hover]:ring-ink/30 duration-hover rounded-2xl ring-1 transition-shadow sm:flex sm:items-center sm:pr-2">
+              <li key={lesson.id} className="bg-paper ring-ink/10 has-[a:hover]:ring-ink/30 duration-hover rounded-2xl ring-1 transition-shadow">
+                <div className="sm:flex sm:items-center sm:pr-2">
                 <Link
                   href={`${sharePath(unit)}#${LESSON_REF}${lesson.id}`}
                   prefetch={false}
@@ -99,19 +106,38 @@ export function LessonList() {
                   <IconButton tip="改名" label={`改名${lesson.title}`} className="size-11" onClick={() => setDialog({ rename: lesson })}>
                     <Pencil className="size-5" aria-hidden />
                   </IconButton>
-                  <IconButton tip="分享" label={`分享${lesson.title}`} className="size-11" onClick={() => void share(lesson)}>
-                    <Share2 className="size-5" aria-hidden />
-                  </IconButton>
-                  <IconButton tip="刪除" label={`刪除${lesson.title}`} className="size-11" onClick={() => remove(lesson)}>
+                  {/* 登入後是下面那一列的開關，收得回來 */}
+                  {!signedIn && (
+                    <IconButton tip="分享" label={`分享${lesson.title}`} className="size-11" onClick={() => void share(lesson)}>
+                      <Share2 className="size-5" aria-hidden />
+                    </IconButton>
+                  )}
+                  <IconButton tip="刪除" label={`刪除${lesson.title}`} className="size-11" onClick={() => (links[lesson.id] ? setDialog({ remove: lesson }) : remove(lesson))}>
                     <Trash2 className="size-5" aria-hidden />
                   </IconButton>
                 </span>
+                </div>
+                {signedIn && <LessonLink lesson={lesson} unit={unit} unitTitle={unitTitle} link={links[lesson.id]} />}
               </li>
             );
           })}
         </ul>
       </MyPage>
       {dialog && "rename" in dialog && <RenameLessonDialog lesson={dialog.rename} onClose={() => setDialog(null)} />}
+      {dialog && "remove" in dialog && (
+        <ConfirmDialog
+          open
+          title={`要刪除「${dialog.remove.title}」嗎？`}
+          description="這堂課正在分享，連結會一起失效，拿到的人就打不開了。"
+          cancel="取消"
+          confirm="刪除"
+          onCancel={() => setDialog(null)}
+          onConfirm={() => {
+            setDialog(null);
+            remove(dialog.remove);
+          }}
+        />
+      )}
       {dialog && "share" in dialog && <ShareDialog share={dialog.share} title={dialog.title} onClose={() => setDialog(null)} />}
     </>
   );

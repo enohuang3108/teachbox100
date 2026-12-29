@@ -9,6 +9,7 @@ import { JOINED, NO_NAME, type FollowRequest, type FollowResponse, type SharedBa
 import { cached, changed } from "./cached";
 import type { Change } from "./items";
 import { joinedId } from "./joined-id";
+import { dropLinks } from "./links";
 import { flushPlays, forgetMine, myPlays, playerPass } from "./plays";
 import { forgetPublic } from "./public-server";
 import { dropRemoved, lockUser, nameMark, NOT_BLOCKED, settle } from "./settle";
@@ -88,6 +89,9 @@ export async function syncPrefs(userId: string, { theme, assist }: { theme?: The
 export async function setDefault(userId: string, byDefault: boolean) {
   const codes = await transaction(async (query) => {
     await lockUser(query, userId);
+    // 沒變就不用把每一份題庫重看一次，但代碼照樣回：上次可能存好了、清快取卻失敗，老師再按一次要清得到
+    const { rows } = await query<{ by_default: boolean | null }>("select by_default from authors where user_id = $1", [userId]);
+    if (rows[0]?.by_default === byDefault) return (await query<{ code: string }>("select code from bank_shares where user_id = $1", [userId])).rows.map((row) => row.code);
     await query("insert into authors (user_id, by_default) values ($1, $2) on conflict (user_id) do update set by_default = excluded.by_default", [userId, byDefault]);
     return settle(query, userId, null);
   });
@@ -113,6 +117,7 @@ export async function deleteUser(userId: string) {
   // 刪完那一刻 Redis 剛好斷線也不能重試，靠這一次照樣失效（變動後 60 秒內開始的讀取都不留用）
   const codes = await codesOf(userId);
   await forgetShared(codes);
+  await transaction((query) => dropLinks(query, userId, null));
   await db().query('delete from "user" where id = $1', [userId]);
   await forgetShared(codes).catch((error) => console.error("[sharing] forget after delete failed", error));
 }

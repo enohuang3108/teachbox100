@@ -12,7 +12,8 @@ const query = vi.fn(run);
 vi.mock("@/lib/db", () => ({ db: () => ({ query }) }));
 
 const peekShortLink = vi.fn();
-vi.mock("@/lib/short-link", () => ({ peekShortLink: (id: string) => peekShortLink(id) }));
+const changedAt = vi.fn(async (marks: string[]) => marks.map(() => 0));
+vi.mock("@/lib/short-link", () => ({ peekShortLink: (id: string) => peekShortLink(id), changedAt: (marks: string[]) => changedAt(marks), noteChanged: vi.fn() }));
 
 // 照 Next 的規則：成功的結果留著，丟錯的不留，revalidateTag 清掉
 const cache = new Map<string, unknown>();
