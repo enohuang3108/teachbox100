@@ -168,7 +168,7 @@ test("沒登出就換人登入：舊分頁的改動不會送進新帳號，填�
   await page.goto("/my/rosters");
   // 甲還有沒同步的改動：先問，不能直接清掉
   const ask = page.getByRole("dialog", { name: "還有改動沒存進原本的帳號" });
-  await expect(ask).toContainText("有 1 個改動還沒同步");
+  await expect(ask).toContainText("a@example.com 的教材，有 1 個改動還沒同步。換成 b@example.com");
   await page.keyboard.press("Escape");
   await expect(ask).toHaveCount(0);
   await expect(page.getByRole("button", { name: "編輯甲的班" })).toBeVisible();
@@ -211,19 +211,33 @@ test("單元頁的頂列也有我的教材、使用分享連結、使用回饋",
   await expect(page.getByRole("textbox", { name: "分享代碼" })).toBeVisible();
 });
 
-test("登入過期：說有幾個改動還沒存進帳號，一次打開只說一次，之後看頭像；按了去 Google", async ({ page }) => {
+test("登入過期：請老師重新登入，或先不同步繼續用；選過就不再問，之後看頭像", async ({ page }) => {
   const cloud = await fakeCloud(page, []);
   await page.goto("/my/rosters?signed-in=1");
   await expect(page.getByText("已同步帳號")).toBeVisible();
   cloud.status = 401;
   await addRoster(page, "三年二班");
-  const told = page.getByText("有 1 個改動先存在這台裝置，重新登入就會存進帳號。");
-  await expect(told).toBeVisible({ timeout: 10_000 });
+  const ask = page.getByRole("dialog", { name: "登入過期了" });
+  await expect(ask).toContainText("有 1 個改動還沒存進帳號", { timeout: 10_000 });
+  await ask.getByRole("button", { name: "先不同步，繼續使用" }).click();
+  await expect(ask).toHaveCount(0);
+  // 照樣能改，換頁也不再問
+  await addRoster(page, "三年三班");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "編輯三年三班" })).toBeVisible();
   await page.getByRole("button", { name: "帳號：teacher@example.com，登入過期" }).click();
   await expect(page.getByRole("menuitem", { name: "重新登入" })).toBeVisible();
+  await expect(ask).toHaveCount(0);
   await page.keyboard.press("Escape");
+  // 登入回來：沒同步的都送上去
+  cloud.status = 200;
+  await page.goto("/my/rosters?signed-in=1");
+  await expect.poll(() => cloud.sent.map((item) => item.kind)).toEqual(["roster", "roster"]);
+  // 之後又過期會再問，按重新登入去 Google
+  cloud.status = 401;
+  await addRoster(page, "三年四班");
   await page.route("**/api/auth/sign-in/social", (route) => route.fulfill({ json: { url: "https://accounts.google.com/fake", redirect: true } }));
   await page.route("https://accounts.google.com/**", (route) => route.fulfill({ contentType: "text/html", body: "<h1>Google</h1>" }));
-  await page.getByRole("listitem").filter({ has: told }).getByRole("button", { name: "重新登入" }).click();
+  await ask.getByRole("button", { name: "重新登入" }).click({ timeout: 10_000 });
   await expect(page.getByRole("heading", { name: "Google" })).toBeVisible();
 });

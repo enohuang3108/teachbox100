@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
+import { ConfirmDialog, DiscardDialog } from "@/components/atoms/ConfirmDialog";
 import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Checkbox } from "@/components/atoms/shadcn/checkbox";
@@ -64,6 +64,11 @@ export function BankEditor({
   /** 別的老師看得到的有沒有改；沒改就不用問 */
   const seen = (name: string, at: typeof place, list: DraftRow[]) => JSON.stringify([name.trim(), at.grade, at.subject, toBank(list)]);
   const [asking, setAsking] = useState(false);
+  // 打了字才問：按到視窗外、Esc、取消都一樣，不能一碰就全部不見
+  const now = JSON.stringify([title, place, rows.map((r) => ({ ...r, id: "" }))]);
+  const [start] = useState(now);
+  const [leaving, setLeaving] = useState(false);
+  const close = () => (now === start ? onClose() : setLeaving(true));
 
   function save(sure = false) {
     setTried(true);
@@ -74,7 +79,7 @@ export function BankEditor({
   }
 
   return (
-    <Dialog open onOpenChange={(open) => !open && !sharing.confirm && !asking && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && !sharing.confirm && !asking && !leaving && close()}>
       <DialogContent className="flex max-h-[min(860px,94dvh)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
         <header className="space-y-3 border-b border-border px-5 py-4 pr-12 md:px-8">
           <DialogTitle className="text-h3 text-ink">{initial.id || initial.questions.length ? "編輯題庫" : "新增題庫"}</DialogTitle>
@@ -203,6 +208,7 @@ export function BankEditor({
         </ol>
 
         {sharing.confirm}
+        {leaving && <DiscardDialog onStay={() => setLeaving(false)} onLeave={onClose} />}
         {asking && (
           <ConfirmDialog
             open
@@ -225,7 +231,7 @@ export function BankEditor({
             </Button>
           )}
           <div className="ml-auto flex gap-2">
-            <Button variant="ghost" className={cn("rounded-full", PRESS)} onClick={onClose}>取消</Button>
+            <Button variant="ghost" className={cn("rounded-full", PRESS)} onClick={close}>取消</Button>
             <Button className={cn("rounded-full px-6 font-bold", PRESS)} onClick={() => save()}>儲存</Button>
           </div>
         </footer>

@@ -6,6 +6,8 @@ import { readShare } from "@/lib/shares";
 import { allowShareRead, extendShortLink } from "@/lib/short-link";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 /** 標題是題庫名稱與單元。名單、隊名不放：預覽會留在別人的聊天室裡 */
@@ -25,6 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 const UNAVAILABLE = "unavailable";
+const CLOSED = "closed";
 
 export default async function ShortLinkPage({
   params,
@@ -32,7 +35,8 @@ export default async function ShortLinkPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  if (id === UNAVAILABLE) return <Unavailable />;
+  if (id === UNAVAILABLE) return <Notice title="分享連結暫時打不開">連結沒有壞，請過幾分鐘再打開一次。</Notice>;
+  if (id === CLOSED) return <Notice title="這個連結已經不能用了">對方停止分享，或是連結過期了。請對方再給你一個新的。</Notice>;
   if (!/^[A-Za-z0-9]{8}$/.test(id)) notFound();
   // 隨機亂試代碼每次都會叫醒資料庫
   if (!(await allowShareRead((await headers()).get("x-forwarded-for")?.split(",")[0].trim() ?? "local"))) redirect(`/s/${UNAVAILABLE}`);
@@ -45,7 +49,8 @@ export default async function ShortLinkPage({
     // 換到沒有代碼的網址再顯示，統計與錄影才不會記到代碼
     redirect(`/s/${UNAVAILABLE}`);
   }
-  if (!share || !isShareUnit(share.unit)) notFound();
+  // 停止分享、過期、打錯都會到這裡。換到沒有代碼的網址，也別說成網站的頁面搬家
+  if (!share || !isShareUnit(share.unit)) redirect(`/s/${CLOSED}`);
   if (await wantsPreview())
     return (
       <main>
@@ -57,13 +62,15 @@ export default async function ShortLinkPage({
   redirect(`${sharePath(share.unit)}#${SHARE_REF}${id}`);
 }
 
-function Unavailable() {
+function Notice({ title, children }: { title: string; children: string }) {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col items-center justify-center gap-4 px-5 text-center">
-      <h1 className="text-h1 text-ink">分享連結暫時打不開</h1>
-      <p className="text-body-lg text-muted-foreground">
-        連結沒有壞，請過幾分鐘再打開一次。
-      </p>
+      <Image src="/images/covers/cutout/lesson-plan.webp" alt="" width={320} height={240} priority className="h-auto w-56" />
+      <h1 className="text-h1 text-ink">{title}</h1>
+      <p className="text-body-lg text-muted-foreground">{children}</p>
+      <Link href="/" className="bg-ink text-paper mt-4 inline-flex h-12 items-center rounded-full px-6 text-base font-extrabold">
+        回首頁
+      </Link>
     </main>
   );
 }

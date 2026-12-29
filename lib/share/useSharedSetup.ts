@@ -62,6 +62,8 @@ export function useSharedSetup<K extends ShareUnit>(
       const quiz = questionsIn(setup as object);
       applyRef.current(setup, quiz && receiveSharedBank(quiz.questions, quiz.title), false);
       toast.success("已載入分享連結", {
+        // 右下角是開始鈕
+        position: "top-center",
         // 預設 4 秒；設定視窗同時打開，老師視線不在提示上，留久一點
         duration: 6_000,
         description: expiresAt && `這個連結會在 ${dateLabel(expiresAt)} 過期`,
@@ -98,11 +100,11 @@ export function useSharedSetup<K extends ShareUnit>(
           .then((share) => {
             if (!alive) return;
             if (share) loaded(share.setup, share.expiresAt);
-            else toast.error("找不到這個分享連結，可能已過期");
+            else toast.error("這個連結已經停止分享或過期了", { position: "top-center" });
           })
           .catch(() => {
             if (alive)
-              toast.error("分享的設定沒有載入", { duration: Infinity, action: { label: "再試一次", onClick: open } });
+              toast.error("分享的設定沒有載入", { position: "top-center", duration: Infinity, action: { label: "再試一次", onClick: open } });
           });
       open();
     } else {

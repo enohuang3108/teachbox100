@@ -3,7 +3,6 @@
 import { Checkbox } from "@/components/atoms/shadcn/checkbox";
 import { Input } from "@/components/atoms/shadcn/input";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
-import { maskEmail } from "@/lib/library/mask-email";
 import { useSync } from "@/lib/library/state";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -13,7 +12,7 @@ const engine = () => import("@/lib/library/sync");
 
 /** 剛登入與登出時問的話。全站只放這一份：同時開兩個 modal 會互相擋住 */
 export function AccountDialogs() {
-  const { asking, switching, leaving } = useSync();
+  const { asking, expired, switching, leaving } = useSync();
   // 從 Google 回來的那一頁不一定用得到題庫，在這裡接
   useEffect(() => {
     if (location.search.includes("signed-in")) void engine().then((m) => m.watch());
@@ -22,6 +21,7 @@ export function AccountDialogs() {
   const [share, setShare] = useState<boolean | null>(null);
   const sharing = share ?? asking?.byDefault ?? true;
   const join = (add: boolean, byDefault?: boolean) => void engine().then((m) => m.join(add, byDefault));
+  const signIn = () => void engine().then((m) => m.signIn()).catch(() => toast.error("現在連不上登入服務，請稍後再試"));
   const deleting = leaving?.act === "delete";
   /** 刪除前要自己打字，手滑連按兩下不會刪掉 */
   const [typed, setTyped] = useState("");
@@ -69,13 +69,22 @@ export function AccountDialogs() {
         onConfirm={() => join(true, what ? sharing : true)}
       />
       <ConfirmDialog
+        open={expired !== null && switching === null}
+        title="登入過期了"
+        description={expired?.left ? `有 ${expired.left} 個改動還沒存進帳號，先留在這台裝置。重新登入就會存進去。` : "重新登入才會繼續同步。先不同步的話，之後的改動會留在這台裝置。"}
+        cancel="先不同步，繼續使用"
+        confirm="重新登入"
+        onCancel={() => void engine().then((m) => m.keepOffline())}
+        onConfirm={signIn}
+      />
+      <ConfirmDialog
         open={switching !== null}
         title="還有改動沒存進原本的帳號"
-        description={`這台裝置上是 ${maskEmail(switching?.from ?? "")} 的教材，有 ${switching?.left} 個改動還沒同步。換成 ${maskEmail(switching?.to ?? "")} 會清掉這些改動，救不回來。`}
+        description={`這台裝置上是 ${switching?.from} 的教材，有 ${switching?.left} 個改動還沒同步。換成 ${switching?.to} 會清掉這些改動，救不回來。`}
         danger
         cancel="登入原本的帳號"
         confirm="清掉並換帳號"
-        onCancel={() => void engine().then((m) => m.signIn()).catch(() => toast.error("現在連不上登入服務，請稍後再試"))}
+        onCancel={signIn}
         onDismiss={() => useSync.setState({ switching: null })}
         onConfirm={() => {
           useSync.setState({ switching: null });

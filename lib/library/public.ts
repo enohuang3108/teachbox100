@@ -100,3 +100,35 @@ export const queryTerms = (query: string) =>
     const chars = letters(word);
     return chars.length === 1 ? chars : pairs(chars);
   }))];
+
+/** 老師會怎麼說科目。左邊任何一個都算右邊那一科 */
+const SAID: Record<string, string> = {
+  國語文: "國語文", 國語: "國語文", 國文: "國語文", 語文: "國語文", 數學: "數學", 英語: "英語", 英文: "英語", 自然: "自然", 社會: "社會", 生活: "生活",
+  健康與體育: "健體", 健體: "健體", 體育: "健體", 健康: "健體", 藝術: "藝術", 綜合活動: "綜合", 綜合: "綜合", 科技: "科技", 資訊: "科技", 本土語: "本土語", 臺語: "本土語", 台語: "本土語",
+};
+const NUMBERS = "一二三四五六七八九";
+const PLACE = new RegExp(`(不分年級|[${NUMBERS}1-9]年級|國[一二三]|小[一二三四五六]|${Object.keys(SAID).sort((a, b) => b.length - a.length).join("|")})`);
+/** 國一是七年級；數字跟國字都行 */
+function gradeSaid(text: string) {
+  if (text === "不分年級") return 0;
+  const digit = [...text].map((c) => NUMBERS.indexOf(c) + 1 || Number(c) || 0).find(Boolean) ?? 0;
+  return text.startsWith("國") ? digit + 6 : digit;
+}
+/** 搜尋的一段：名稱裡要有這些字，或者就是這個年級、這一科 */
+export interface Wanted {
+  terms: string[];
+  grade?: number;
+  subject?: string;
+}
+/** 「三年級數學 分數」切成三段，每一段都要符合。清單上看得到年級與科目，老師就會拿來搜 */
+export const wantedFrom = (query: string): Wanted[] =>
+  query
+    .normalize("NFKC")
+    .split(/\s+/)
+    .flatMap((word) => word.split(PLACE))
+    .flatMap((part): Wanted[] => {
+      const terms = queryTerms(part);
+      if (!terms.length) return [];
+      if (SAID[part]) return [{ terms, subject: SAID[part] }];
+      return [PLACE.test(part) ? { terms, grade: gradeSaid(part) } : { terms }];
+    });

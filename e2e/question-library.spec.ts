@@ -20,6 +20,13 @@ test("瀏覽器建立題庫後七個遊戲共用，取消編輯與取消刪除�
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   await expect(editor.getByRole("alert")).toHaveText("題目還沒填");
   await fillFirst(editor);
+  // 按到視窗外、Esc、取消都先問，不會一碰就全部不見
+  const discard = page.getByRole("dialog", { name: "還沒儲存，要放棄嗎？" });
+  for (const leave of [() => page.mouse.click(5, 5), () => page.keyboard.press("Escape"), () => editor.getByRole("button", { name: "取消", exact: true }).click()]) {
+    await leave();
+    await discard.getByRole("button", { name: "繼續編輯" }).click();
+    await expect(editor.getByRole("textbox", { name: "第 1 題題目", exact: true })).toHaveValue("臺灣最高的山是？");
+  }
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   const library = page.getByRole("radiogroup", { name: "題庫", exact: true });
   await expect(library.getByRole("radio", { name: title })).toBeChecked();
@@ -33,6 +40,7 @@ test("瀏覽器建立題庫後七個遊戲共用，取消編輯與取消刪除�
     await editor.getByRole("button", { name: "刪除這份題庫", exact: true }).click();
     await expect(editor.getByRole("button", { name: "再按一次確定刪除", exact: true })).toBeVisible();
     await editor.getByRole("button", { name: "取消", exact: true }).click();
+    await discard.getByRole("button", { name: "放棄" }).click();
     await page.getByRole("button", { name: `編輯${title}`, exact: true }).click();
     await expect(editor.getByRole("textbox", { name: "第 1 題題目", exact: true })).toHaveValue("臺灣最高的山是？");
     await editor.getByRole("button", { name: "取消", exact: true }).click();

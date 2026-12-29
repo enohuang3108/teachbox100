@@ -183,6 +183,8 @@ async function round() {
   useSync.setState({ over: left.length - sendable(left, useSyncState.getState().known).length });
 }
 
+/** 剛登入時選的要不要共享，還沒送到 */
+let choosing: Promise<void> | null = null;
 let running: Promise<void> | null = null;
 /** 同時只跑一個；跑的時候又改了，跑完由下一次 debounce 接手 */
 export function sync(): Promise<void> {
@@ -190,6 +192,7 @@ export function sync(): Promise<void> {
   return (running ??= (async () => {
     useSync.setState({ status: "syncing" });
     try {
+      await choosing;
       // 記得雲端有、這台卻不見了，又不是老師刪的：從頭再拿一次
       const here = new Set(local().map(keyOf));
       const { known, removed, skipped } = useSyncState.getState();
@@ -199,7 +202,8 @@ export function sync(): Promise<void> {
       // 只忘掉不見的那幾份，其他的不用重送
       if (lost.length || freed) useSyncState.setState({ cursor: 0, known: Object.fromEntries(Object.entries(known).filter(([key]) => !lost.includes(key))) });
       await round();
-      useSync.setState({ status: "idle" });
+      sessionStorage.removeItem(OFFLINE_OK);
+      useSync.setState({ status: "idle", expired: null });
     } catch (error) {
       if (error instanceof OtherAccount) return void arrive();
       if (error instanceof SignedOut) expire();
@@ -266,18 +270,14 @@ export async function signIn() {
   location.assign(url);
 }
 
-let told = false;
-/** 登入過期：改動還會存在這台，但不會進帳號，要讓老師知道。一次打開只說一次，上課時不會一直跳；之後看頭像上的點 */
+const OFFLINE_OK = "sync-paused";
+/** 登入過期：請老師重新登入，或先不同步繼續用。選過繼續用的，這次開著分頁就不再問，看頭像上那一圈 */
 function expire() {
-  useSync.setState({ status: "expired" });
-  if (told) return;
-  told = true;
-  const left = unsynced();
-  toast.warning("登入過期了", {
-    description: left ? `有 ${left} 個改動先存在這台裝置，重新登入就會存進帳號。` : "之後的改動會先存在這台裝置，重新登入才會同步。",
-    duration: 20_000,
-    action: { label: "重新登入", onClick: () => void signIn().catch(() => toast.error("現在連不上登入服務，請稍後再試")) },
-  });
+  useSync.setState({ status: "expired", ...(!sessionStorage.getItem(OFFLINE_OK) && { expired: { left: unsynced() } }) });
+}
+export function keepOffline() {
+  sessionStorage.setItem(OFFLINE_OK, "1");
+  useSync.setState({ expired: null });
 }
 
 /** 換成另一個帳號：把上一位的從這台清掉，重新載入再當成剛登入 */
@@ -353,8 +353,10 @@ export function join(add: boolean, byDefault?: boolean) {
   // 還沒送出去之前不能寫「已同步」
   useSync.setState({ asking: null, status: "syncing" });
   // 先存選擇再送題庫。帳號還沒問過的，沒存成也不會公開；以前選過共享、這次不要的，就把這台帶進去的標成只有自己
-  const keepPrivate = () => byDefault === false && useQuestionLibrary.setState((s) => ({ banks: s.banks.map((b) => (b.from ? b : { ...b, private: true as const })) }));
-  void (byDefault === undefined ? Promise.resolve() : changeSharing({ byDefault }).catch(keepPrivate)).then(sync);
+  const keepPrivate = () => byDefault === false && useQuestionLibrary.setState((s) => ({ banks: s.banks.map((b) => (b.from ? b : { ...b, private: true as const, updatedAt: Date.now() })) }));
+  // 選擇還在送的時候，別的動作觸發的同步也要等它：不然題庫會搶先公開
+  if (byDefault !== undefined) choosing = changeSharing({ byDefault }).then(() => {}, () => void keepPrivate()).finally(() => (choosing = null));
+  void sync();
 }
 
 /** 把這位老師的東西從這台清掉。記憶體裡還有一份，呼叫完要馬上重新載入 */
