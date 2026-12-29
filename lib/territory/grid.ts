@@ -22,7 +22,8 @@ export const BOARD_SIZES = {
 export type BoardSize = keyof typeof BOARD_SIZES;
 
 export function boardCells(size: BoardSize, questions: number): number {
-  return BOARD_SIZES[size].cells ?? cellCount(questions);
+  // 題庫常有上百題：自動不會排得比「中」還大，一節課才打得完；想要更大自己選「大」
+  return BOARD_SIZES[size].cells ?? Math.min(cellCount(questions), BOARD_SIZES.medium.cells);
 }
 
 /**

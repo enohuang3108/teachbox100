@@ -4,11 +4,11 @@ import { DEFAULT_QUESTIONS } from "./default-questions";
 import { difficultyOf } from "./types";
 
 describe("內建題庫", () => {
-  it("簡單、普通、困難各 20 題，每個遊戲都出得了", () => {
+  it("簡單、普通、困難各 10 題，每個遊戲都出得了", () => {
     const count = (d: string) => DEFAULT_QUESTIONS.filter((q) => difficultyOf(q) === d).length;
-    expect([count("easy"), count("normal"), count("hard")]).toEqual([20, 20, 20]);
+    expect([count("easy"), count("normal"), count("hard")]).toEqual([10, 10, 10]);
     expect(DEFAULT_QUESTIONS.filter((q) => q.type === "short")).toEqual([]);
-    expect(new Set(DEFAULT_QUESTIONS.map((q) => q.id)).size).toBe(60);
+    expect(new Set(DEFAULT_QUESTIONS.map((q) => q.id)).size).toBe(30);
   });
 
   it("跟官方題庫裡的原題一字不差：那邊改了錯字，這裡也要改", () => {
