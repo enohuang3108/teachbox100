@@ -73,7 +73,11 @@ test("作者收回後留著最後一版，打錯代碼會說明；管理者下�
 
 test("共享題庫的搜尋框直接打代碼或貼連結，找得到那一份並加入", async ({ page }) => {
   await fakeAuthor(page);
-  await page.route("**/api/public-banks?*", (route) => route.fulfill({ json: { banks: [], next: null } }));
+  const urls: string[] = [];
+  await page.route("**/api/public-banks?*", (route) => {
+    urls.push(route.request().url());
+    return route.fulfill({ json: { banks: [], next: null } });
+  });
   await page.goto("/my/shared");
   const find = page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" });
   await find.fill(CODE.toLowerCase());
@@ -83,6 +87,10 @@ test("共享題庫的搜尋框直接打代碼或貼連結，找得到那一份�
   await find.fill(`https://teachbox100.com/b/${CODE}`);
   await page.getByRole("button", { name: "把自然太陽加入我的題庫" }).click();
   await expect(page.getByRole("button", { name: "預覽自然太陽" })).toContainText("已加入");
+  // 能用的代碼不進網址；沒有這個代碼才當一般的字找
+  expect(urls.filter((url) => url.toUpperCase().includes(CODE))).toEqual([]);
+  await find.fill("planet");
+  await expect.poll(() => urls.some((url) => url.includes("query=planet"))).toBe(true);
 });
 
 test("「使用分享連結」也收 6 碼；打 8 碼不會多查一次", async ({ page }) => {

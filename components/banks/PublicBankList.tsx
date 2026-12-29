@@ -55,7 +55,7 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
   /** 結果記著是哪一組條件的：條件一改，舊結果就當成還在找 */
   const [found, setFound] = useState<{ filter: Filter; page: PublicPage | null }>();
   /** 打的字像題庫代碼時查到的那一份，或查不到的原因；記著是哪個代碼的，改了字就不算 */
-  const [byCode, setByCode] = useState<{ code: string; bank?: PublicBank; error?: string }>();
+  const [byCode, setByCode] = useState<{ code: string; bank?: PublicBank; error?: string; missing?: boolean }>();
   const code = bankCodeFrom(typed);
   const [attempt, setAttempt] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -83,7 +83,7 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
   const banks = useQuestionLibrary((s) => s.banks);
   const mine = useSyncState((s) => s.sharing.banks);
 
-  // 六個字母也可能是一般的字，所以照樣找名稱；是代碼就再查那一份
+  // 像代碼的先查那一份。搜尋條件會留在網址與紀錄裡，能用的代碼不能進去；沒有這個代碼才當一般的字去找名稱
   useEffect(() => {
     if (!code) return;
     let alive = true;
@@ -94,20 +94,26 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
           setRead((all) => ({ ...all, [bank.id]: { ...bank, total: bank.questions.length } }));
           setByCode({ code, bank: listed(bank) });
         })
-        .catch((error) => alive && setByCode({ code, error: error instanceof BankCodeError ? error.message : undefined }));
+        .catch((error) => {
+          if (!alive) return;
+          const missing = error instanceof BankCodeError && error.missing;
+          setByCode({ code, missing, error: error instanceof BankCodeError ? error.message : "暫時查不到，請稍後再試" });
+          if (missing) setFilter((f) => ({ ...f, query: typed.trim().slice(0, MAX_QUERY) }));
+        });
     }, 400);
     return () => {
       alive = false;
       clearTimeout(timer);
     };
-  }, [code]);
+  }, [code, typed]);
 
   // 打字停下來才找
   useEffect(() => {
+    if (code) return;
     const query = typed.trim().slice(0, MAX_QUERY);
     const timer = setTimeout(() => setFilter((f) => (f.query === query ? f : { ...f, query })), 400);
     return () => clearTimeout(timer);
-  }, [typed]);
+  }, [typed, code]);
 
   useEffect(() => {
     const kept = keptPage(filter);
@@ -129,7 +135,10 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
   const now = found?.filter === filter ? found : kept ? { filter, page: kept } : null;
   const page = now?.page;
   const coded = byCode?.code === code ? byCode : undefined;
-  const shown = [...(coded?.bank ? [coded.bank] : []), ...(page?.banks.filter((b) => b.id !== coded?.bank?.id) ?? [])];
+  /** 正在看代碼查到的那一份，不是搜尋結果 */
+  const onlyCode = code !== null && !coded?.missing;
+  const shown = onlyCode ? (coded?.bank ? [coded.bank] : []) : (page?.banks ?? []);
+  const waiting = onlyCode ? !coded : !now;
   const searching = filter.query !== "" || filter.grade !== null || filter.subject !== null || filter.official;
 
   const loadMore = async () => {
@@ -257,8 +266,8 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
     </div>
   );
   const list = (
-    <div aria-busy={!now}>
-      {!now ? (
+    <div aria-busy={waiting}>
+      {waiting ? (
         <ul className="space-y-2.5" aria-label="讀取中">
           {[0, 1, 2].map((i) => (
             <li key={i} className="bg-paper/60 ring-ink/5 h-[5.75rem] rounded-2xl ring-1" />
@@ -310,7 +319,7 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
               </li>
             ))}
           </ul>
-          {page?.next && (
+          {!onlyCode && page?.next && (
             <Button variant="outline" disabled={loading} onClick={() => void loadMore()} className={cn("bg-paper mt-5 h-12 w-full rounded-full font-bold", PRESS)}>
               {loading ? "讀取中…" : "看更多"}
             </Button>

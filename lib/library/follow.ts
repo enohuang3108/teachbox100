@@ -10,7 +10,12 @@ const post = (path: string, body: object, signal: AbortSignal = AbortSignal.time
   fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
 
 /** 查不到的原因，直接給老師看 */
-export class BankCodeError extends Error {}
+export class BankCodeError extends Error {
+  /** 沒有這個代碼，不是暫時查不到 */
+  constructor(message: string, readonly missing = false) {
+    super(message);
+  }
+}
 
 /** 用代碼查整份題庫；查不到丟 BankCodeError */
 export const lookUpBank = (code: string) => read<SharedBank>(code);
@@ -21,7 +26,7 @@ async function read<T>(code: string, from?: number): Promise<T> {
   const own = Object.entries(useSyncState.getState().sharing.banks).find(([, bank]) => bank.code === code);
   if (own) throw new BankCodeError("這是你自己的題庫，已經在清單裡了");
   const res = await post("/api/bank-codes", { code, from }).catch(() => null);
-  if (res?.status === 404) throw new BankCodeError("找不到這個代碼，可能打錯了，或作者已經收回");
+  if (res?.status === 404) throw new BankCodeError("找不到這個代碼，可能打錯了，或作者已經收回", true);
   if (res?.status === 410) throw new BankCodeError("這份題庫已下架");
   if (res?.status === 429) throw new BankCodeError("查太多次了，請稍後再試");
   if (!res?.ok) throw new BankCodeError("暫時查不到，請稍後再試");
