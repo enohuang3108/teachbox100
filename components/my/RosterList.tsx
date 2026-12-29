@@ -1,12 +1,10 @@
 "use client";
 
-import { pages } from "@/app/pages.config";
 import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
 import { RosterEditor, rosterFull } from "@/components/organisms/RosterPicker";
 import { noteRestored } from "@/lib/library/state";
 import { MAX_ROSTERS, useRosterLibrary, type RosterDraft } from "@/lib/rosters/library";
 import { track } from "@/lib/track";
-import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 
@@ -29,7 +27,7 @@ export function RosterList() {
         count={rosters.length}
         max={MAX_ROSTERS}
         unit="班"
-        empty={{ image: getUnitIllustrationSrc(pages.wheel), title: "還沒有班級" }}
+        empty={{ image: "/images/covers/cutout/class-roster.webp", title: "還沒有班級" }}
         actions={
           <Pill onClick={() => rosterFull() || setEditing({ title: "", names: [] })}>
             <Plus className="size-5" aria-hidden />

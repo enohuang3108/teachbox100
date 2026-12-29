@@ -74,6 +74,15 @@ describe("共享題庫", () => {
     expect(first.banks[0]).toMatchObject({ grade: 1, author: "TeachBox100" });
     expect(await titles({ official: true, grade: 1 })).not.toContain("老師的");
     expect(await titles({ grade: 1 })).toContain("老師的");
+    // 照年級排，同年級照科目，一次給完
+    const ordered = await searchPublic({ ...all, official: true, sort: "grade" });
+    expect(ordered.banks).toHaveLength(52);
+    expect(ordered.next).toBeNull();
+    expect(ordered.banks.map((b) => b.grade)).toEqual(ordered.banks.map((b) => b.grade).toSorted((a, b) => a - b));
+    expect(isPublicSearch({ ...all, sort: "grade" })).toBe(false);
+    await publishOfficial([{ ...official[9], id: "zh", title: "國語", subject: "國語文" }]);
+    await noteChanged(["public-banks"]);
+    expect((await titles({ official: true, sort: "grade" }))[0]).toBe("國語");
     const code = await codeOf("g0", "teachbox100");
     const again = await publishOfficial(official.map((b) => (b.id === "g0" ? { ...b, title: "改過" } : b)));
     expect(again).toEqual({ written: ["改過"], codes: [code] });

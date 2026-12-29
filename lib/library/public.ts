@@ -39,7 +39,8 @@ export interface PublicSearch {
   official: boolean;
   /** 從哪裡接著看；第一頁是 null */
   after: Cursor | null;
-  sort: "plays" | "new";
+  /** grade 只給官方題庫：由一年級排到九年級，一次全部給 */
+  sort: "plays" | "new" | "grade";
 }
 export interface PublicPage {
   banks: PublicBank[];
@@ -53,7 +54,7 @@ export const isPublicSearch = (v: unknown): v is PublicSearch => {
     (s.grade === null || s.grade === NO_GRADE || isGrade(s.grade)) &&
     (s.subject === null || s.subject === UNSORTED || isSubject(s.subject)) &&
     typeof s.official === "boolean" &&
-    (s.sort === "plays" || s.sort === "new") &&
+    (s.sort === "plays" || s.sort === "new" || (s.sort === "grade" && s.official)) &&
     (s.after === null || (Array.isArray(s.after) && s.after.length === 2 && s.after.every((n) => Number.isSafeInteger(n))))
   );
 };

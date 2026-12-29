@@ -308,6 +308,30 @@ export const COVERS = {
     for (const [w, x, y, r] of [[0.42, -1.5, 1.86, -0.8], [0.74, -1.17, 1.98, 0.8]]) { const o = mesh(new THREE.BoxGeometry(w, 0.17, 0.06), flat(K, "#fffaf0"), card, x, y, 0.52); o.rotation.z = r; o.castShadow = false; }
   },
 
+  /** 名單（「我的教材」空白時的圖，不是單元）：點名板夾著一張名單，前面躺一枝鉛筆 */
+  "class-roster"({ K, g }) {
+    const { m, mesh, slab } = K, paper = m(CREAM, { top: "#fffaf0", right: "#dcc9a6" }), iron = m(IRON, { top: "#5b678a", right: "#262f47" });
+    const board = new THREE.Group(); board.rotation.set(-0.2, 0.12, 0, "YXZ"); g.add(board);
+    plate(K, 7.4, 9, 0.4, 0.6, m("#3f6fc4", { top: "#6a94dc", right: "#2f559b" }), board);
+    const sheet = plate(K, 6.4, 7.6, 0.12, 0.3, paper, board); sheet.position.set(0, 0.45, 0.4);
+    const on = (w, h, r, c, x, y, z = 0.55) => { const o = mesh(slab(w, h, 0.08, r).rotateX(UP), typeof c === "string" ? flat(K, c) : c, board, x, y, z); o.castShadow = false; return o; };
+    // 夾子
+    plate(K, 3.4, 1.1, 0.5, 0.3, iron, board).position.set(0, 7.95, 0.46); plate(K, 1.5, 0.9, 0.4, 0.4, iron, board).position.set(0, 8.75, 0.3);
+    // 一列一位學生：頭像、名字、到了就打勾
+    [["#5fae8c", 2.5, 1], [GOLD, 2, 1], [RED, 2.7, 1], ["#6a94dc", 2.2, 0]].forEach(([c, w, here], n) => {
+      const y = 6.65 - n * 1.6;
+      on(1.24, 1.24, 0.6, c, -2.2, y); on(0.42, 0.42, 0.2, "#fffaf0", -2.2, y + 0.2, 0.62); on(0.78, 0.36, 0.17, "#fffaf0", -2.2, y - 0.24, 0.62);
+      on(w, 0.44, 0.2, "#d8c6a4", -1.2 + w / 2, y);
+      on(1.02, 1.02, 0.28, here ? "#7cc6a3" : "#e9dcc2", 2.35, y);
+      if (here) for (const [l, x, dy, r] of [[0.32, 2.16, -0.07, -0.8], [0.6, 2.42, 0.04, 0.8]]) { const o = mesh(new THREE.BoxGeometry(l, 0.15, 0.06), flat(K, "#fffaf0"), board, x, y + dy, 0.68); o.rotation.z = r; o.castShadow = false; }
+    });
+    // 鉛筆：六角筆身、木頭、筆芯、鐵環、橡皮擦
+    const pencil = new THREE.Group(); pencil.position.set(3.6, 0.42, 2.7); pencil.rotation.set(0, 0.75, UP, "YXZ"); g.add(pencil);
+    const part = (r1, r2, h, y, mat, sides = 6) => mesh(new THREE.CylinderGeometry(r1, r2, h, sides), mat, pencil, 0, y, 0);
+    part(0.42, 0.42, 4.4, 0, m(GOLD, { top: "#ffd970", right: "#d39c2c" })); part(0.14, 0.42, 0.85, 2.62, m("#f3d3a4", { top: "#fbe4c2", right: "#d3ab74" }), 24); part(0.01, 0.14, 0.3, 3.19, iron, 24);
+    part(0.45, 0.45, 0.4, -2.38, m("#c9cfda", { top: "#eef1f6", right: "#98a2b5" }), 24); part(0.42, 0.42, 0.55, -2.84, m(RED, { top: "#f07a5e", right: "#b8432b" }), 24);
+  },
+
   /** 金框裡的百元鈔，前面立著 50 元和 10 元 */
   "coin-introduction"({ K, P, g, redraw, picture }) {
     const { m, mesh, rbox, box } = K, mint = moneyMint({ P, picture, redraw }), w = 7.7, h = 4.4, gold = m("#f2b632", { top: "#ffd970", right: "#c98f22" }), deep = m("#d39c2c", { top: "#e6b246", right: "#a87619" });

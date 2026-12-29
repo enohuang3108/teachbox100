@@ -28,6 +28,8 @@ const SORTS = [
   { value: "plays", label: "最多人玩" },
   { value: "new", label: "最新" },
 ] as const;
+/** 官方題庫是一次放齊的，照先後排沒有意義；老師會先找自己教的年級 */
+const OFFICIAL_SORTS = [{ value: "grade", label: "依年級" }, SORTS[0]] as const;
 const KINDS = [
   { official: false, label: "全部" },
   { official: true, label: "108 課綱" },
@@ -224,7 +226,7 @@ export function PublicBankList({ dialog: inDialog = false, onUse }: { dialog?: b
               key={label}
               type="button"
               aria-pressed={filter.official === official}
-              onClick={() => setFilter((f) => ({ ...f, official }))}
+              onClick={() => setFilter((f) => (f.official === official ? f : { ...f, official, sort: official ? "grade" : "plays" }))}
               className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-extrabold outline-none focus-visible:ring-2", PRESS, filter.official === official ? "bg-ink text-paper" : "hover:bg-ink/8")}
             >
               {label}
@@ -232,7 +234,7 @@ export function PublicBankList({ dialog: inDialog = false, onUse }: { dialog?: b
           ))}
         </div>
         <div role="group" aria-label="排序" className="flex gap-1">
-          {SORTS.map(({ value, label }) => (
+          {(filter.official ? OFFICIAL_SORTS : SORTS).map(({ value, label }) => (
             <button
               key={value}
               type="button"

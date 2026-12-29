@@ -85,6 +85,8 @@ test("108 課綱另外一類；預覽先拿 30 題，看到第 20 題左右才�
   await page.getByRole("button", { name: "108 課綱", exact: true }).click();
   await expect(card(page, "108 課綱 3 年級自然")).toBeVisible();
   await expect(card(page, "月亮")).toHaveCount(0);
+  expect(seen.searches.at(-1)).toMatchObject({ official: true, sort: "grade" });
+  await expect(page.getByRole("button", { name: "依年級" })).toHaveAttribute("aria-pressed", "true");
 
   await page.getByRole("button", { name: "預覽108 課綱 3 年級自然" }).click();
   const viewer = page.getByRole("dialog", { name: "108 課綱 3 年級自然" });

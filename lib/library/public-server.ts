@@ -6,9 +6,11 @@ import { joinedId } from "./joined-id";
 import { flushPlays } from "./plays";
 import { hold } from "./review.mjs";
 import { NOT_BLOCKED } from "./settle";
-import { queryTerms, type PublicPage, type PublicSearch, type Reason } from "./public";
+import { queryTerms, SUBJECTS, type PublicPage, type PublicSearch, type Reason } from "./public";
 
 const PAGE = 20;
+/** 官方題庫一共就幾十份，照年級排時不分頁，才能一眼往下找 */
+const ALL = 200;
 /** 有人共享、收回、被隱藏時馬上失效；管理者的指令碰不到快取，最慢等這麼久 */
 const HALF_HOUR = 30 * 60;
 /** 幾個不同的人檢舉就先隱藏 */
@@ -30,18 +32,20 @@ export async function searchPublic({ query, grade, subject, official, after, sor
     // 反正要連資料庫了，順便把累積的局數寫回來
     await flushPlays().catch((error) => console.error("[plays] flush failed", error));
     const byPlays = sort === "plays";
+    const byGrade = sort === "grade";
+    const size = byGrade ? ALL : PAGE;
     const { rows } = await db().query<Row>(
       `select s.code, p.title, p.grade, p.subject, p.easy, p.normal, p.hard, p.plays, p.seq, a.name from public_banks p
        join bank_shares s on s.user_id = p.user_id and s.bank_id = p.bank_id and s.open and ${NOT_BLOCKED}
        left join authors a on a.user_id = p.user_id
        where ($1::text[] = '{}' or p.terms @> $1) and ($2::int is null or p.grade = $2) and ($3::text is null or p.subject = $3) and ($4::bigint is null or ${byPlays ? "(p.plays, p.seq) < ($5::int, $4)" : "p.seq < $4 and $5::int is not null"}) and ($7::text is null or p.user_id = $7)
-       order by ${byPlays ? "p.plays desc, " : ""}p.seq desc limit $6`,
-      [terms, grade, subject, after?.[1] ?? null, after?.[0] ?? null, PAGE + 1, official ? OFFICIAL_USER : null],
+       order by ${byPlays ? "p.plays desc, " : byGrade ? "p.grade, array_position($8::text[], p.subject), p.title, " : ""}p.seq desc limit $6`,
+      [terms, grade, subject, after?.[1] ?? null, after?.[0] ?? null, size + 1, official ? OFFICIAL_USER : null, ...(byGrade ? [SUBJECTS] : [])],
     );
-    const page = rows.slice(0, PAGE);
+    const page = rows.slice(0, size);
     return {
       banks: page.map((row) => ({ id: joinedId(row.code), code: row.code, title: row.title, author: row.name || NO_NAME, grade: row.grade, subject: row.subject, counts: { easy: row.easy, normal: row.normal, hard: row.hard }, plays: row.plays })),
-      next: rows.length > PAGE ? [page.at(-1)!.plays, Number(page.at(-1)!.seq)] : null,
+      next: rows.length > size ? [page.at(-1)!.plays, Number(page.at(-1)!.seq)] : null,
     };
   });
 }
