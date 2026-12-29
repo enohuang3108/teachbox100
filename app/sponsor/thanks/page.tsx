@@ -5,14 +5,16 @@ import { SponsorScene } from "@/components/sponsor/SponsorScene";
 import { lookOf, type Walker } from "@/lib/sponsor";
 import { findOrder } from "@/lib/sponsor-store";
 import { sponsorWall } from "@/lib/sponsor-wall";
-import type { Metadata } from "next";
+import { plainMetadata } from "@/lib/seo";
 import { Link } from "next-view-transitions";
 import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
+export const metadata = plainMetadata({
   title: "感謝您的支持",
+  description: "教學箱子的教材全部免費，謝謝你請我喝咖啡。",
+  path: "/sponsor/thanks",
   robots: { index: false },
-};
+});
 
 const BUTTON =
   "bg-ink text-paper focus-visible:ring-ring duration-press mt-8 rounded-full px-7 py-3.5 text-[19px] leading-normal font-extrabold whitespace-nowrap transition-transform ease-out focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.97]";

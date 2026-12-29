@@ -3,6 +3,7 @@ import {
   answerCardQuiz,
   answerPassStart,
   answerQuestion,
+  checkEnd,
   confirmPurchase,
   drawAndApplyCard,
   ranking,
@@ -17,6 +18,8 @@ import {
 import { seqRng } from "./rng";
 import {
   DEFAULT_SETTINGS,
+  lateStartStep,
+  lengthBonus,
   type Difficulty,
   type Player,
   type PlayerInput,
@@ -87,12 +90,12 @@ describe("takeTurn 擲骰與移動", () => {
     expect(s.lapsByPlayer["p0"]).toBe(1);
   });
 
-  it("過起點加碼題答對 +3000、答錯 +passStartBonus，作答後續結算落點", () => {
+  it("過起點加碼題答對 +2500、答錯 +passStartBonus，作答後續結算落點", () => {
     let s = game();
     s = { ...s, players: replaceForTest(s.players, 0, { position: 33 }) };
     s = takeTurn(s, seqRng([0.5, 0]), 0); // 繞回 4，pendingAction = passStartQuestion
     const right = answerPassStart(s, true, seqRng([0]), 0);
-    expect(right.players[0].money).toBe(DEFAULT_SETTINGS.startingMoney + 3000);
+    expect(right.players[0].money).toBe(DEFAULT_SETTINGS.startingMoney + 2500);
     const wrong = answerPassStart(s, false, seqRng([0]), 0);
     expect(wrong.players[0].money).toBe(
       DEFAULT_SETTINGS.startingMoney + DEFAULT_SETTINGS.passStartBonus,
@@ -236,7 +239,7 @@ describe("出題難度跟著玩家（差異化教學）", () => {
 
 function landedOnUnowned() {
   let s = game();
-  // tile 32 = 台北101（售價 4000），方便驗證金額
+  // tile 32 = 台北101（售價 2000），方便驗證金額
   s = { ...s, players: replaceForTest(s.players, 0, { position: 32 }) };
   return resolveLanding(s, seqRng([0]), 0); // pendingAction = buyQuestion(tile 32)
 }
@@ -261,7 +264,7 @@ describe("answerQuestion / confirmPurchase 買地", () => {
     let s = answerQuestion(landedOnUnowned(), true, 0);
     s = confirmPurchase(s, true, 0);
     expect(s.players[0].ownedTiles).toEqual([32]);
-    expect(s.players[0].money).toBe(8000 - 4000); // 台北101 售價 4000
+    expect(s.players[0].money).toBe(8000 - 2000); // 台北101 售價 2000
     expect(s.currentPlayerIndex).toBe(1);
   });
 
@@ -285,7 +288,7 @@ describe("answerQuestion / confirmPurchase 買地", () => {
 describe("蓋房", () => {
   function ownAndLand() {
     let s = game();
-    // tile 32 = 台北101（蛋黃地，houseCost 1400 / hotelCost 2200）
+    // tile 32 = 台北101（蛋黃地，houseCost 700 / hotelCost 1100）
     s = {
       ...s,
       players: replaceForTest(s.players, 0, { position: 32, ownedTiles: [32] }),
@@ -300,7 +303,7 @@ describe("蓋房", () => {
     });
     s = confirmPurchase(s, true, 0);
     expect(s.players[0].houses[32]).toBe(1);
-    expect(s.players[0].money).toBe(8000 - 1400); // 台北101(蛋黃地) houseCost = 4000×0.35
+    expect(s.players[0].money).toBe(8000 - 700); // 台北101(蛋黃地) houseCost = 2000×0.35
   });
 
   it("蓋滿房子後再蓋 → 升級旅館（等級 3）、扣 hotelCost", () => {
@@ -319,7 +322,7 @@ describe("蓋房", () => {
     s = answerQuestion(s, true, 0);
     s = confirmPurchase(s, true, 0);
     expect(s.players[0].houses[32]).toBe(3); // 等級 3 = 旅館
-    expect(s.players[0].money).toBe(8000 - 2200); // 台北101 hotelCost = 4000×0.55
+    expect(s.players[0].money).toBe(8000 - 1100); // 台北101 hotelCost = 2000×0.55
   });
 });
 
@@ -436,7 +439,7 @@ describe("互動式卡片", () => {
     let s = drawInteractive("fate", 6, 7); // f8 perPip -300
     s = rollCardDice(s, seqRng([3 / 6 + 0.001])); // 4
     s = resolveCardDice(s, seqRng([0]), 0);
-    expect(s.players[0].money).toBe(8000 - 4 * 300);
+    expect(s.players[0].money).toBe(8000 - 4 * 500);
   });
 
   it("diceBet：雙數賠錢、單數贏錢", () => {
@@ -460,7 +463,7 @@ describe("互動式卡片", () => {
     expect(s.pendingAction).toMatchObject({ kind: "passStartQuestion" });
     expect(s.players[0].money).toBe(8000); // 尚未發獎
     const after = answerPassStart(s, true, seqRng([0]), 0);
-    expect(after.players[0].money).toBe(8000 + 3000);
+    expect(after.players[0].money).toBe(8000 + 2500);
   });
 
   it("quiz 答對：得獎金（機會 c7 +2000）", () => {
@@ -471,10 +474,10 @@ describe("互動式卡片", () => {
     expect(after.currentPlayerIndex).toBe(1);
   });
 
-  it("quiz 答錯 money：罰款（命運 f6 −1000）", () => {
-    const s = drawInteractive("fate", 6, 5); // f6 onWrong money 1000
+  it("quiz 答錯 money：罰款（命運 f6 −1500）", () => {
+    const s = drawInteractive("fate", 6, 5); // f6 onWrong money 1500
     const after = answerCardQuiz(s, false, 0);
-    expect(after.players[0].money).toBe(8000 - 1000);
+    expect(after.players[0].money).toBe(8000 - 1500);
   });
 
   it("quiz 答錯 jail：進監獄並暫停一回合、當下觸發監獄過場（命運 f7）", () => {
@@ -517,17 +520,6 @@ describe("結束條件", () => {
     );
     // 經過 11 分鐘（毫秒）
     s = takeTurn(s, seqRng([0, 0]), 11 * 60 * 1000);
-    expect(s.phase).toBe("gameover");
-  });
-
-  it("lastOneStanding：只剩一位非破產 → 結束", () => {
-    let s = game();
-    s = { ...s, players: replaceForTest(s.players, 1, { bankrupt: true }) };
-    s = {
-      ...s,
-      settings: { ...s.settings, endCondition: { type: "lastOneStanding" } },
-    };
-    s = takeTurn(s, seqRng([0, 0]), 0); // p0 擲 1+1 落 start
     expect(s.phase).toBe("gameover");
   });
 
@@ -690,6 +682,71 @@ describe("結算加分", () => {
     const r = settle(s);
     expect(r.awards).toEqual([]);
     expect(r.rows.map((row) => row.player.id)).toEqual(["p1", "p0"]);
+  });
+});
+
+describe("晚出發補償", () => {
+  const four = [...PLAYERS, ...PLAYERS];
+  const minutes = (m: number) => m * 60 * 1000;
+  const playing = () => startGame({ ...DEFAULT_SETTINGS, playerCount: 4 }, Q, four, 0);
+
+  it("限時局玩到時間到 → 每晚一位多 $600，破產的人不補", () => {
+    let s = playing();
+    s = { ...s, players: replaceForTest(s.players, 2, { bankrupt: true, money: 0 }) };
+    const r = settle(checkEnd(s, minutes(40)));
+    expect(r.awards.at(-1)).toEqual({
+      key: "lateStart",
+      amount: 600,
+      winners: [
+        { playerId: "p1", count: 1, amount: 600 },
+        { playerId: "p3", count: 3, amount: 1800 },
+      ],
+    });
+    expect(r.rows.map((row) => [row.player.id, row.total])).toEqual([
+      ["p3", 9800],
+      ["p1", 8600],
+      ["p0", 8000],
+      ["p2", 0],
+    ]);
+  });
+
+  it("時間還沒到就提前結算 → 不補", () => {
+    expect(settle(endGame(playing())).awards).toEqual([]);
+  });
+
+  it("圈數與金額達標的局 → 不補", () => {
+    for (const endCondition of [{ type: "laps", count: 3 }, { type: "moneyGoal", amount: 20000 }] as const) {
+      let s = playing();
+      s = { ...s, settings: { ...s.settings, endCondition }, lapsByPlayer: { p0: 3 }, players: replaceForTest(s.players, 0, { money: 20000 }) };
+      const ended = checkEnd(s, 0);
+      expect(ended.phase).toBe("gameover");
+      expect(settle(ended).awards).toEqual([]);
+    }
+  });
+
+  it("人越多單價越低，局越長單價越高", () => {
+    const step = (m: number, n: number) => lateStartStep({ type: "time", minutes: m }, n);
+    expect([2, 4, 6, 10, 20].map((n) => step(40, n))).toEqual([600, 600, 400, 300, 200]);
+    expect([20, 30, 40, 60].map((m) => step(m, 20))).toEqual([100, 150, 200, 300]);
+  });
+});
+
+describe("只剩一人", () => {
+  it("對手都破產 → 直接結算，時間沒到不給晚出發補償", () => {
+    let s = startGame(DEFAULT_SETTINGS, Q, PLAYERS, 0);
+    expect(checkEnd(s, 0).phase).toBe("playing");
+    s = { ...s, players: replaceForTest(s.players, 0, { bankrupt: true, money: 0 }) };
+    const ended = checkEnd(s, 0);
+    expect(ended.phase).toBe("gameover");
+    expect(settle(ended).awards).toEqual([]);
+    expect(settle(ended).rows[0].player.id).toBe("p1");
+  });
+});
+
+describe("短局加分", () => {
+  it("2 人 3 圈最短，土地加最多；局越長越少", () => {
+    const land = (count: number, n: number) => lengthBonus({ type: "laps", count }, n).land;
+    expect([land(3, 2), land(5, 2), land(3, 4), land(3, 6), land(5, 4)]).toEqual([1000, 500, 500, 300, undefined]);
   });
 });
 

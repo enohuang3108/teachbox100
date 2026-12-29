@@ -76,7 +76,7 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
     () => game !== null && (rosterChanged || !sameRound(game, draftSettings, draftPlayers, questions)),
     [game, rosterChanged, draftSettings, draftPlayers, questions],
   );
-  // 還沒開局時棋盤照設定擺好：人數、頭像、起始金額改了馬上看得到
+  // 還沒開局時棋盤照設定擺好：人數、頭像改了馬上看得到
   const preview = useMemo(() => startGame(draftSettings, [], draftPlayers, 0), [draftSettings, draftPlayers]);
 
   const start = () => {

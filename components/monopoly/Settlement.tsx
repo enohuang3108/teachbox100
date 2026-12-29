@@ -31,6 +31,8 @@ function countText(a: BonusAward, count: number): string {
       return `機會 ${count} 次`;
     case "mostFate":
       return `命運 ${count} 次`;
+    case "lateStart":
+      return `第 ${count + 1} 個出發`;
   }
 }
 

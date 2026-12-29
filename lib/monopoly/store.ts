@@ -19,6 +19,7 @@ import {
 import { resumeRound } from "./round";
 import {
   DEFAULT_SETTINGS,
+  fixedRules,
   type GameSettings,
   type GameState,
   type PlayerInput,
@@ -64,12 +65,14 @@ interface MonopolyStore {
 
 const now = () => Date.now();
 
-/** v1 起始金額改成可設定；v2 匯入的題庫搬進各遊戲共用的清單，這裡只記選哪份 */
+/** v1 起始金額改成可設定；v2 匯入的題庫搬進各遊戲共用的清單，這裡只記選哪份；v4 金額固定、拿掉「最後存活者」 */
 export function migrateMonopoly(persisted: unknown, version: number) {
   const s = persisted as {
     draftSettings?: GameSettings;
     draftQuestions?: Question[];
     bankId?: string | null;
+    game?: GameState | null;
+    pausedAt?: number | null;
   };
   if (version < 1 && s.draftSettings) {
     s.draftSettings = { ...s.draftSettings, startingMoney: 8000 };
@@ -78,6 +81,18 @@ export function migrateMonopoly(persisted: unknown, version: number) {
     // 舊版有匯入過就是在用自訂題庫
     s.bankId = adoptLegacyBank("legacy-monopoly", "大富翁自訂題庫", s.draftQuestions);
     delete s.draftQuestions;
+  }
+  if (version < 4) {
+    if (s.draftSettings) s.draftSettings = fixedRules(s.draftSettings);
+    if (s.game) {
+      // 玩到一半的「最後存活者」改成限時，從現在開始算，不會一打開就結束
+      const endless = (s.game.settings.endCondition.type as string) === "lastOneStanding";
+      s.game = {
+        ...s.game,
+        settings: fixedRules(s.game.settings),
+        startedAt: endless ? (s.pausedAt ?? now()) : s.game.startedAt,
+      };
+    }
   }
   return s;
 }
@@ -94,12 +109,13 @@ export const useMonopolyStore = create<MonopolyStore>()(
 
       selectBank: (bankId) => set({ bankId }),
       updateSettings: (patch) =>
-        set((s) => ({ draftSettings: { ...s.draftSettings, ...patch } })),
+        // 換結束條件時，土地與房子的加分跟著局長變
+        set((s) => ({ draftSettings: fixedRules({ ...s.draftSettings, ...patch }) })),
       setPlayers: (players) => set({ draftPlayers: players }),
       setRoster: (players) =>
         set((s) => ({
           draftPlayers: players,
-          draftSettings: { ...s.draftSettings, playerCount: players.length },
+          draftSettings: fixedRules({ ...s.draftSettings, playerCount: players.length }),
           rosterChanged: true,
         })),
 
@@ -192,7 +208,7 @@ export const useMonopolyStore = create<MonopolyStore>()(
       name: "monopoly-game",
       // v1：起始金額開放老師設定。v0 時它不能改、畫面一律當 8000，
       // 但 persist 裡可能還留著更早的預設 15000，升級時統一換成 8000
-      version: 2,
+      version: 4,
       migrate: migrateMonopoly as never,
     },
   ),

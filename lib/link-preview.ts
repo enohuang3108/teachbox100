@@ -1,6 +1,10 @@
-import { ogImagePath, OG_SIZE } from "@/lib/og-image";
+import { appInfo, hubs, pages } from "@/app/pages.config";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+
+/** 分享縮圖的網址（scripts/og-image.mjs 產生）：單元與分類頁用自己路由那張，bank 是題庫代碼的連結 */
+export const ogImagePath = (key: string) => (key === "bank" ? "/images/og/bank.jpg" : `${(pages[key] ?? hubs[key]).path}/opengraph-image.jpg`);
+const OG_SIZE = { width: 1200, height: 630 };
 
 /** 替 LINE、FB、Slack 等抓預覽的程式。Cubot 是手機牌子、App 內建瀏覽器只帶 App 名字，都是人 */
 const CRAWLER = /(?<!cu)bot|crawler|spider|facebookexternalhit|line-poker|^whatsapp\/|uripreview|embedly/i;
@@ -19,7 +23,7 @@ export async function previewMetadata({ title, description, image }: { title: st
     title: { absolute: title },
     description,
     // 不寫 url：FB 會改抓那個網址
-    openGraph: { title, description, images, siteName: "TeachBox100", type: "website", locale: "zh_TW" },
+    openGraph: { title, description, images, siteName: appInfo.name, type: "website", locale: "zh_TW" },
     twitter: { card: "summary_large_image", title, description, images },
   };
 }

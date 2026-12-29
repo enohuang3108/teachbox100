@@ -78,13 +78,14 @@ const HomeChrome = () => {
     // 到了目錄要有底色，不然 logo 與按鈕會壓到捲過去的標籤和圖
     <header
       data-home="chrome"
-      className="pointer-events-none fixed inset-x-0 top-0 z-(--z-overlay) flex items-center justify-between px-3 pt-[calc(env(safe-area-inset-top)+0.375rem)] pb-1.5 transition-colors duration-200 md:px-4 md:pt-3"
+      className="home-chrome pointer-events-none fixed inset-x-0 top-0 z-(--z-overlay) flex items-center justify-between pt-[calc(env(safe-area-inset-top)+0.375rem)] pb-1.5 transition-colors duration-200 md:pt-3"
       style={atCatalog ? { backgroundColor: STAGE_COLORS[5] } : undefined}
     >
-      <div className="pointer-events-auto shrink-0 [&_img]:size-9 min-[420px]:[&_img]:size-11 md:[&_img]:size-16">
-        <Logo size={64} />
-      </div>
-      <div className="pointer-events-auto flex items-center gap-1 min-[420px]:gap-1.5 md:gap-2">
+      <Link href="/" prefetch={false} aria-label="教學箱子，回到首頁" className="home-logo pointer-events-auto min-h-11">
+        <Image src="/icons/box.svg" alt="" width={44} height={44} unoptimized priority className="site-logo" />
+        <span aria-hidden>教學箱子</span>
+      </Link>
+      <div className="pointer-events-auto flex items-center gap-1 min-[380px]:gap-1.5 md:gap-2">
         {/* 前三顆的順序每頁都一樣 */}
         <MyLink className={pill} />
         <OpenShareLinkButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>分享連結</UseLabel>} />

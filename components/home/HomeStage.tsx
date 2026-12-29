@@ -33,8 +33,7 @@ export function HomeStage({ children, lite = false, scene }: { children: ReactNo
   const { props: wide } = getImageProps({ ...still, src: CORNER_STILL, width: 1440, height: 900 });
   const { props: tall } = getImageProps({ ...still, src: CORNER_STILL_TALL, width: 780, height: 1688 });
   // 開場看得到的字先載好，文字才不會閃一下換字
-  for (const url of ["/fonts/bungee/wordmark.woff2", HERO_FONT])
-    preload(url, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload(HERO_FONT, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   // lite：自己的引擎，開場的場景檔在 HTML 一到就開始抓（啟動程式的 fetch 會接手這個請求）
   if (lite) preload(HOME_SCENE, { as: "fetch", crossOrigin: "anonymous", fetchPriority: "high" });
   else preload("/3d_model/home-plinth.glb", { as: "fetch", crossOrigin: "anonymous" });
@@ -54,7 +53,7 @@ export function HomeStage({ children, lite = false, scene }: { children: ReactNo
       <section className="home-open" data-home="open">
         <div className="home-hero" data-home="hero">
           <h1>
-            <span className="home-brand">TeachBox100</span>
+            <span className="home-brand">教學箱子</span>
             遊戲開始，
             <br />
             知識留下。

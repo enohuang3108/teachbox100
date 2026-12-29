@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   // template 讓各教材頁只需寫自己的標題，站名後綴集中在這裡維護
   title: {
     default: appInfo.title,
-    template: "%s | TeachBox100 台灣互動學習平台",
+    template: `%s | ${appInfo.name}`,
   },
   description: appInfo.description,
   applicationName: "TeachBox100",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: appInfo.title,
     description: appInfo.description,
     url: "/",
-    siteName: "TeachBox100",
+    siteName: appInfo.name,
     type: "website",
     locale: "zh_TW",
   },

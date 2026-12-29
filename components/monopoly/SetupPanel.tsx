@@ -9,13 +9,20 @@ import { DEFAULT_QUESTIONS } from "@/lib/monopoly/default-questions";
 import { useMonopolyStore } from "@/lib/monopoly/store";
 import {
   BONUS_DEFAULT,
-  BONUS_KEYS,
   BONUS_LABEL,
+  DEFAULT_SETTINGS,
   DIFFICULTIES,
   DIFFICULTY_CAP_LABEL,
   DIFFICULTY_LABEL,
   difficultyOf,
+  END_LAPS,
+  END_MINUTES,
+  FIXED_BONUS_KEYS,
+  GOAL_MONEY,
+  OPTIONAL_BONUS_KEYS,
   PLAYER_COLORS,
+  lateStartStep,
+  type AwardKey,
   type EndCondition,
   type PlayerInput,
   type Question,
@@ -28,12 +35,10 @@ import {
   Repeat,
   SlidersHorizontal,
   Timer,
-  Trophy,
   Users,
   X,
 } from "lucide-react";
 import { useEffect } from "react";
-import { PASS_START_QUIZ_BONUS } from "@/lib/monopoly/rules";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
 import { useFreshBank } from "@/components/organisms/useFreshBank";
 import { DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
@@ -45,6 +50,7 @@ import { ColorPicker } from "./ColorPicker";
 
 const MIN_PLAYERS = 2;
 const MAX_PLAYERS = 20;
+const money = (n: number) => `$${n.toLocaleString()}`;
 const PRESS =
   "transition-transform duration-press ease-out active:scale-[0.97]";
 
@@ -64,13 +70,7 @@ const END_OPTIONS: {
     type: "moneyGoal",
     label: "金額達標",
     icon: Coins,
-    initial: { type: "moneyGoal", amount: 50000 },
-  },
-  {
-    type: "lastOneStanding",
-    label: "最後存活者",
-    icon: Trophy,
-    initial: { type: "lastOneStanding" },
+    initial: { type: "moneyGoal", amount: GOAL_MONEY },
   },
   {
     type: "laps",
@@ -151,8 +151,6 @@ function endSummary(ec: EndCondition) {
       return `${ec.minutes} 分鐘`;
     case "moneyGoal":
       return `$${ec.amount.toLocaleString()} 達標`;
-    case "lastOneStanding":
-      return "最後存活者";
     case "laps":
       return `${ec.count} 圈`;
   }
@@ -238,8 +236,7 @@ export function SetupPanel({
   const differentiated = draftSettings.differentiated ?? false;
   const passStartQuiz = draftSettings.passStartQuiz ?? true;
   const bonuses = draftSettings.bonuses ?? {};
-  const hasBonus = BONUS_KEYS.some((k) => bonuses[k] !== undefined);
-  const quizBonus = draftSettings.passStartQuizBonus ?? PASS_START_QUIZ_BONUS;
+  const lateStep = lateStartStep(ec, draftSettings.playerCount);
   const bankLevels = DIFFICULTIES.filter((d) =>
     questions.some((q) => difficultyOf(q) === d),
   );
@@ -292,6 +289,12 @@ export function SetupPanel({
               {draftPlayers.length}／{MAX_PLAYERS}
             </span>
           </header>
+
+          {draftPlayers.length > CROWD && (
+            <p className="rounded-xl bg-warning-soft px-3 py-2 text-caption text-warning-ink">
+              人多時建議分組，一組當一位玩家，4–6 組最剛好。
+            </p>
+          )}
 
           {/* 差異化教學預設關；打開才出現每位學生的難度，避免第一次來的老師被多一排按鈕嚇到 */}
           <div className="rounded-2xl border border-border bg-background">
@@ -461,7 +464,7 @@ export function SetupPanel({
           <header>
             <h3 className="text-h3 text-ink">怎麼玩、玩多久？</h3>
             <DialogDescription className="mt-1">
-              骰子、起始金額、經過起點、結束條件與結算加分。
+              骰子、經過起點、結束條件與結算加分。
             </DialogDescription>
           </header>
 
@@ -482,22 +485,7 @@ export function SetupPanel({
             </div>
           </div>
 
-          <div>
-            <FieldLabel>起始金額</FieldLabel>
-            <div className="flex flex-wrap items-center gap-2 text-sm text-ink">
-              每人開局拿
-              <NumberField
-                label="元"
-                prefix="$"
-                value={draftSettings.startingMoney}
-                min={1000}
-                step={1000}
-                onChange={(startingMoney) => updateSettings({ startingMoney })}
-              />
-            </div>
-          </div>
-
-          {/* 經過起點：加碼題可關；開著時答對、答錯各一個金額，關掉只剩一個 */}
+          {/* 經過起點：只能選要不要加碼題，金額固定 */}
           <div>
             <FieldLabel>經過起點</FieldLabel>
             <div className="rounded-2xl border border-border bg-background">
@@ -508,8 +496,8 @@ export function SetupPanel({
                   </span>
                   <span className="mt-0.5 block text-caption text-muted-foreground">
                     {passStartQuiz
-                      ? "走過或停在起點時，棋子先停下來答一題，依答對或答錯拿下面的金額。"
-                      : "走過或停在起點時不出題，直接拿下面的金額，遊戲節奏比較快。"}
+                      ? `走過或停在起點時先答一題，答對拿 ${money(DEFAULT_SETTINGS.passStartQuizBonus!)}、答錯拿 ${money(DEFAULT_SETTINGS.passStartBonus)}。`
+                      : `走過或停在起點時不出題，直接拿 ${money(DEFAULT_SETTINGS.passStartBonus)}，節奏比較快。`}
                   </span>
                 </span>
                 <Switch
@@ -518,51 +506,16 @@ export function SetupPanel({
                   className="mt-0.5"
                 />
               </label>
-              {passStartQuiz && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-border px-4 py-3">
-                  <span className="text-sm text-ink">答對加碼</span>
-                  <NumberField
-                    label="元"
-                    prefix="$"
-                    value={quizBonus}
-                    min={0}
-                    step={500}
-                    onChange={(passStartQuizBonus) =>
-                      updateSettings({ passStartQuizBonus })
-                    }
-                  />
-                </div>
-              )}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-border px-4 py-3">
-                <span className="text-sm text-ink">
-                  {passStartQuiz ? "答錯" : "經過起點獎勵"}
-                </span>
-                <NumberField
-                  label="元"
-                  prefix="$"
-                  value={draftSettings.passStartBonus}
-                  min={0}
-                  step={500}
-                  onChange={(passStartBonus) =>
-                    updateSettings({ passStartBonus })
-                  }
-                />
-              </div>
-              {passStartQuiz && draftSettings.passStartBonus > quizBonus && (
-                <p className="border-t border-dashed border-border px-4 py-2.5 text-caption text-warning-ink">
-                  答錯拿的比答對多，學生可能會故意答錯。
-                </p>
-              )}
             </div>
           </div>
 
           <div>
             <FieldLabel>結束條件</FieldLabel>
-            {/* 四張一樣大的卡只負責「選哪種」；數值統一放在下面那一列，選不同卡時版面不跳 */}
+            {/* 三張一樣大的卡只負責「選哪種」；數值統一放在下面那一列，選不同卡時版面不跳 */}
             <div
               role="radiogroup"
               aria-label="結束條件"
-              className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+              className="grid grid-cols-3 gap-2"
             >
               {END_OPTIONS.map((o) => {
                 const on = ec.type === o.type;
@@ -593,114 +546,71 @@ export function SetupPanel({
               {ec.type === "time" && (
                 <>
                   開始後
-                  <NumberField
-                    label="分鐘"
-                    value={ec.minutes}
-                    min={1}
-                    max={180}
-                    onChange={(minutes) =>
-                      updateSettings({
-                        endCondition: { type: "time", minutes },
-                      })
-                    }
+                  <Segmented
+                    label="遊戲時間"
+                    size="sm"
+                    value={String(ec.minutes)}
+                    options={END_MINUTES.map((m) => ({ value: String(m), label: m }))}
+                    onChange={(m) => updateSettings({ endCondition: { type: "time", minutes: Number(m) } })}
                   />
-                  結束，{hasBonus ? "錢加上加分" : "錢"}最多的人獲勝
+                  分鐘結束，總分最高的人獲勝
                 </>
               )}
-              {ec.type === "moneyGoal" && (
-                <>
-                  有人的錢達到
-                  <NumberField
-                    label="元"
-                    prefix="$"
-                    value={ec.amount}
-                    min={1000}
-                    step={1000}
-                    onChange={(amount) =>
-                      updateSettings({
-                        endCondition: { type: "moneyGoal", amount },
-                      })
-                    }
-                  />
-                  就結束
-                </>
-              )}
-              {ec.type === "lastOneStanding" && (
-                <span className="text-muted-foreground">
-                  其他人都破產、只剩一位玩家時結束，不用設定數值
-                </span>
-              )}
+              {ec.type === "moneyGoal" && <>有人的錢達到 {money(ec.amount)} 就結束</>}
               {ec.type === "laps" && (
                 <>
                   有人走完
-                  <NumberField
-                    label="圈"
-                    value={ec.count}
-                    min={1}
-                    max={20}
-                    onChange={(count) =>
-                      updateSettings({
-                        endCondition: { type: "laps", count },
-                      })
-                    }
+                  <Segmented
+                    label="圈數"
+                    size="sm"
+                    value={String(ec.count)}
+                    options={END_LAPS.map((n) => ({ value: String(n), label: n }))}
+                    onChange={(n) => updateSettings({ endCondition: { type: "laps", count: Number(n) } })}
                   />
-                  就結束
+                  圈就結束
                 </>
               )}
             </div>
           </div>
 
-          {/* 結算加分：打勾才算，金額在結束畫面逐項加進每個人的錢 */}
+          {/* 結算加分：短局自動算土地與房子，其他打勾才算；金額固定 */}
           <div>
             <FieldLabel hint="遊戲結束時加進錢裡再排名">加分條件</FieldLabel>
             <div className="divide-y divide-dashed divide-border rounded-2xl border border-border bg-background">
-              {BONUS_KEYS.map((k) => {
-                const on = bonuses[k] !== undefined;
-                return (
-                  <div
-                    key={k}
-                    className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5"
-                  >
-                    <label className="flex cursor-pointer items-center gap-3">
-                      <Checkbox
-                        checked={on}
-                        onCheckedChange={(v) => {
-                          const next = { ...bonuses };
-                          if (v === true) next[k] = BONUS_DEFAULT[k];
-                          else delete next[k];
-                          updateSettings({ bonuses: next });
-                        }}
-                      />
-                      <span className="text-sm font-semibold text-ink">
-                        {BONUS_LABEL[k].title}
-                      </span>
-                    </label>
-                    {on && (
-                      <span className="flex items-center gap-2 text-caption text-muted-foreground animate-in fade-in-0 duration-200">
-                        {BONUS_LABEL[k].unit}
-                        <NumberField
-                          label="元"
-                          prefix="+$"
-                          value={bonuses[k]!}
-                          min={0}
-                          step={100}
-                          onChange={(amount) =>
-                            updateSettings({
-                              bonuses: { ...bonuses, [k]: amount },
-                            })
-                          }
-                        />
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
+              {FIXED_BONUS_KEYS.filter((k) => bonuses[k]).map((k) => (
+                <div key={k} className={BONUS_ROW}>
+                  <span className="text-sm font-semibold text-ink">{fullTitle(k)}</span>
+                  <BonusAmount bonus={k} amount={bonuses[k]!} />
+                </div>
+              ))}
+              {lateStep > 0 && (
+                <div className={BONUS_ROW}>
+                  <span className="text-sm font-semibold text-ink">{fullTitle("lateStart")}</span>
+                  <BonusAmount bonus="lateStart" amount={lateStep} />
+                </div>
+              )}
+              {OPTIONAL_BONUS_KEYS.map((k) => (
+                <label key={k} className={cn(BONUS_ROW, "cursor-pointer")}>
+                  <span className="flex items-center gap-3">
+                    <Checkbox
+                      checked={bonuses[k] !== undefined}
+                      onCheckedChange={(v) => {
+                        const next = { ...bonuses };
+                        if (v === true) next[k] = BONUS_DEFAULT[k];
+                        else delete next[k];
+                        updateSettings({ bonuses: next });
+                      }}
+                    />
+                    <span className="text-sm font-semibold text-ink">{fullTitle(k)}</span>
+                  </span>
+                  <BonusAmount bonus={k} amount={BONUS_DEFAULT[k]} />
+                </label>
+              ))}
             </div>
-            {hasBonus && (
-              <p className="mt-2 text-caption text-muted-foreground">
-                旅館算一棟房子；「最多」同分的人都拿，一次都沒有就沒人拿。
-              </p>
-            )}
+            <p className="mt-2 text-caption text-muted-foreground">
+              {lateStep > 0 ? "先出發的人先搶到地，玩到時間到時，越晚出發補越多；提前結束不補。" : ""}
+              {bonuses.land ? "這局比較短，過路費收不到幾次，所以土地和房子另外加分，旅館算一棟房子。" : ""}「最多」同分的人都拿，一次都沒有就沒人拿。
+            </p>
           </div>
         </section>
       ),
@@ -734,42 +644,20 @@ export function SetupPanel({
   );
 }
 
-function NumberField({
-  label,
-  prefix,
-  value,
-  min,
-  max,
-  step = 1,
-  onChange,
-}: {
-  label: string;
-  prefix?: string;
-  value: number;
-  min: number;
-  max?: number;
-  step?: number;
-  onChange: (v: number) => void;
-}) {
+// 超過這個人數，40 分鐘的局要等三分鐘以上才輪到一次
+const CROWD = 8;
+
+const BONUS_ROW = "flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5";
+
+const fullTitle = (k: AwardKey) => {
+  const { title, note } = BONUS_LABEL[k];
+  return note ? `${title}（${note}）` : title;
+};
+
+function BonusAmount({ bonus, amount }: { bonus: AwardKey; amount: number }) {
   return (
-    <label className="flex h-9 items-center gap-1.5 rounded-xl bg-muted px-3 focus-within:ring-2 focus-within:ring-ring">
-      {prefix && (
-        <span className="text-sm text-muted-foreground">{prefix}</span>
-      )}
-      <input
-        type="number"
-        inputMode="numeric"
-        value={value}
-        min={min}
-        max={max}
-        step={step}
-        onChange={(e) => {
-          const n = Number(e.target.value) || min;
-          onChange(Math.max(min, max ? Math.min(max, n) : n));
-        }}
-        className="w-16 min-w-0 bg-transparent text-sm font-semibold text-ink tabular-nums outline-none"
-      />
-      <span className="text-caption text-muted-foreground">{label}</span>
-    </label>
+    <span className="text-caption text-muted-foreground tabular-nums">
+      {BONUS_LABEL[bonus].unit} +{money(amount)}
+    </span>
   );
 }

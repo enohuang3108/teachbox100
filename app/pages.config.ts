@@ -18,12 +18,13 @@ export interface PageWithKey extends Page {
 
 export const appInfo = {
   path: "/",
-  // 白底圓角磚版本：同時供 favicon、OG 圖與 JSON-LD logo 使用。
-  // 必須是 webp —— app/opengraph-image.tsx 把 Content-Type 寫死了。
+  // JSON-LD 的 logo。分享縮圖是 app/opengraph-image.jpg（scripts/og-image.mjs 拍的）
   imageSrc: "/icons/logo-tile.webp",
-  title: "TeachBox100 | 台灣互動式教學平台",
+  name: "教學箱子",
+  // 貼連結時先看到的字：名字在最前面，聊天室截斷了也讀得懂
+  title: "教學箱子｜全班一起玩的免費課堂遊戲",
   description:
-    "給台灣孩子的互動教材：認識新臺幣、看懂時鐘、算找零，還有老師上課用得到的小工具",
+    "城堡戰、教學大富翁、抽籤轉盤、計時器，投影到教室前面就能玩，不用註冊。也有認識新臺幣、學習讀時鐘的互動教材。",
 };
 
 const pagesConfig = {
@@ -273,7 +274,7 @@ const pagesConfig = {
 
 export type PageKey = keyof typeof pagesConfig;
 
-/** 用 string 查表的地方（jsonld、og-image、seo）走這個；要編譯期擋錯的 key 用 PageKey */
+/** 用 string 查表的地方（jsonld、seo）走這個；要編譯期擋錯的 key 用 PageKey */
 export const pages: { [key: string]: Page } = pagesConfig;
 
 export interface Hub {

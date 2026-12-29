@@ -447,6 +447,15 @@ export const COVERS = {
     arrow(9.2, 1, RED, "?", -0.06); arrow(6.4, -1, "#3f6fc4", "?", 0.1);
     herd.sheep([3.1, 0.8, 1.3], -1.05, { size: 1.5 }); herd.build();
   },
+
+  /** 抽籤分類頁：三種抽法擺在一起，道具就是各單元封面那幾件 */
+  draw({ K, g }) {
+    const put = (x, z, s) => { const o = new THREE.Group(); o.position.set(x, 0, z); o.scale.setScalar(s); g.add(o); return o; };
+    COVERS.wheel({ K, g: put(-4.6, -0.6, 1.15) });
+    const M = COVERS.gacha({ K, g: put(3.4, -1, 0.56) });
+    dieAt(K, g, { top: 5, front: 1, x: -0.9, z: 4.4, s: 2.3, turn: -0.12 });
+    return M;
+  },
 };
 
 /** 大富翁的圖拼在首頁那一張裡，順序照 components/home/islands/models.js 的 ATLAS */
