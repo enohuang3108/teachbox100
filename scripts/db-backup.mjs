@@ -6,10 +6,11 @@
  *
  * 不含登入中的紀錄（拿到檔案的人不能冒用），還原後老師要重新登入。
  * 題庫與名單是加密的，還原後要用同一把 DATA_KEY 才讀得出來；它不在備份裡，另外收好。
+ * 超過 30 天的舊備份會自動刪掉，隱私權說明是這樣寫的；Neon 的手動快照也要自己在 30 天內換掉。
  * 檔案有老師的信箱：放在 repo 外面，只有自己讀得到，不要傳給別人。
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { closeSync, existsSync, mkdirSync, openSync, readSync, renameSync, rmSync, statSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readSync, renameSync, rmSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import pg from "pg";
@@ -23,6 +24,9 @@ if (!["backup", "restore"].includes(action) || (action === "restore" && !file)) 
 if (!process.env.DATABASE_URL) stop("缺 DATABASE_URL");
 if (file && !existsSync(file)) stop(`找不到 ${file}`);
 if (spawnSync("docker", ["info"], { stdio: "ignore" }).status !== 0) stop("Docker 沒有開，先打開 Docker Desktop 再跑一次");
+
+/** 隱私權說明寫備份最多留 30 天（app/privacy/page.tsx），改了兩邊一起改 */
+const KEEP_DAYS = 30;
 
 /** 臨時資料庫的名字，用完就刪 */
 const CHECK = `teachbox100-backup-check-${process.pid}`;
@@ -72,13 +76,25 @@ async function backup() {
     const lost = Object.keys(before).filter((name) => !(name in restored) || (before[name] > 0 && restored[name] === 0 && !SKIPPED.includes(name)));
     if (lost.length) throw new Error(`備份裡少了 ${lost.join("、")}`);
     renameSync(part, path);
+    const old = prune(dir);
     // 筆數可能差一點：備份途中老師還在存東西
     console.table(Object.fromEntries(Object.keys(before).map((name) => [name, { 資料庫: before[name], 備份: SKIPPED.includes(name) ? "不備份" : restored[name] }])));
     console.log(`備份好了，也確認還原得回來：${path}（${Math.ceil(statSync(path).size / 1024)} KB）\nDATA_KEY 不在裡面，確定 1Password 有存。`);
+    if (old.length) console.log(`刪掉超過 ${KEEP_DAYS} 天的舊備份：${old.join("、")}`);
   } catch (error) {
     rmSync(part, { force: true });
     throw error;
   }
+}
+
+/** 只刪這支指令自己存的、檔名日期超過期限的；有新的一份存好才會跑到這裡 */
+function prune(dir) {
+  const old = readdirSync(dir).filter((name) => {
+    const [, day, h, m, s] = name.match(/^(\d{4}-\d{2}-\d{2})-(\d{2})(\d{2})(\d{2})\.dump$/) ?? [];
+    return day && Date.now() - Date.parse(`${day}T${h}:${m}:${s}+08:00`) > KEEP_DAYS * 86_400_000;
+  });
+  for (const name of old) rmSync(join(dir, name));
+  return old;
 }
 
 /** 還原到臨時的資料庫，數每張表幾筆 */
