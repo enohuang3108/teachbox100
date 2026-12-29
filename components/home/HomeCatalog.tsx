@@ -1,7 +1,7 @@
 "use client";
 
 import { homeFilters, homeGroups } from "@/app/home.config";
-import { hubs, pages } from "@/app/pages.config";
+import { pages } from "@/app/pages.config";
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
 import { ANY, canPick, matching, pick, type Picks } from "@/lib/home-filter";
 import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
@@ -156,10 +156,6 @@ export function HomeCatalog() {
       </div>
 
       <div className="home-more">
-        <p>
-          六個金錢單元照順序學：
-          <Link href={hubs.coin.path}>{hubs.coin.title}</Link>
-        </p>
         <p>
           還缺哪一件教具？
           <FeedbackButton className="home-link" label="寫給我們" />

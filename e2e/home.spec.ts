@@ -30,7 +30,6 @@ test("首頁目錄列出全部單元，分類頁列出旗下所有單元", async
   await page.goto("/");
   expect(await unitHrefs(page, '#games a[href^="/"]')).toEqual([
     "/clock/current-time",
-    "/coin",
     "/coin/buy",
     "/coin/change",
     "/coin/equivalent",

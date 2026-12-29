@@ -50,7 +50,6 @@ export function HomePage({ lite = false, scene }: { lite?: boolean; scene?: Reac
                 <p>
                   認識新臺幣、看懂時鐘、算出找零。把生活裡真的用得到的能力，變成孩子玩得下去、能夠學習的小遊戲。
                 </p>
-                <p>如果有人想知道的話，這隻狗狗叫做阿黃。</p>
               </div>
             </div>
 
