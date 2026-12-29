@@ -204,7 +204,6 @@ test("跑不動 3D 時看靜態圖：開場有標題、各站的島都進得去�
   await expect(page.getByRole("button", { name: "放火隕石" })).toBeHidden();
   await page.getByRole("button", { name: "登入", exact: true }).click();
   await expect(page.getByRole("menuitem", { name: "我的教材" })).toBeVisible();
-  await expect(page.getByRole("menuitemradio")).toHaveCount(0);
   await page.keyboard.press("Escape");
 });
 
@@ -220,23 +219,6 @@ test("3D 準備好後換上畫布；捲到一站出現特效按鈕；跳到找�
 
   await page.locator(".home-stop").nth(1).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + 50));
   await page.getByRole("button", { name: "開動火車" }).click();
-
-  // 換配色：停在原位，重新整理還記得
-  const at = await page.evaluate(() => scrollY);
-  await page.getByRole("button", { name: "登入", exact: true }).click();
-  await expect(page.getByRole("menuitemradio")).toHaveCount(6);
-  // 不閃：同一張畫布換顏色，中間不能退回靜態圖
-  const canvas = await page.locator(".home-canvas canvas").elementHandle();
-  await page.getByRole("menuitemradio", { name: "午夜" }).click();
-  await expect(page.getByRole("menuitemradio", { name: "午夜" })).toBeChecked();
-  expect(await canvas!.evaluate((el) => el.isConnected && el.closest<HTMLElement>(".home")!.dataset.scene)).toBe("ready");
-  expect(await page.evaluate(() => scrollY)).toBe(at);
-  await page.keyboard.press("Escape");
-  await page.reload();
-  await expect(page.locator('.home[data-scene="ready"] .home-canvas canvas')).toBeVisible({ timeout: 60_000 });
-  await page.getByRole("button", { name: "登入", exact: true }).click();
-  await expect(page.getByRole("menuitemradio", { name: "午夜" })).toBeChecked();
-  await page.keyboard.press("Escape");
 
   await page.getByRole("banner").getByRole("link", { name: "找教具" }).click();
   await page.getByRole("region", { name: "找教具" }).getByRole("link", { name: "噪音計" }).click();

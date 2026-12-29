@@ -1,6 +1,6 @@
 import { encodeFor } from "@/lib/share/units";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { POST } from "./route";
+import { DELETE, POST } from "./route";
 
 const getSession = vi.fn();
 const syncLibrary = vi.fn();
@@ -8,8 +8,9 @@ const allowSync = vi.fn();
 vi.mock("@/lib/auth", () => ({ auth: () => ({ api: { getSession } }) }));
 const forgetShared = vi.fn();
 const settleChanges = vi.fn();
+const deleteUser = vi.fn();
 const addMine = vi.fn();
-vi.mock("@/lib/library/sharing", () => ({ syncTheme: async (_: string, theme?: string) => theme ?? null, forgetShared: (...a: unknown[]) => forgetShared(...a), settleChanges: (...a: unknown[]) => settleChanges(...a), readSharing: async () => ({ author: "", banks: {} }), deleteUser: vi.fn() }));
+vi.mock("@/lib/library/sharing", () => ({ syncPrefs: async (_: string, { theme, assist }: Record<string, unknown>) => ({ theme: theme ?? null, assist: assist ?? null }), forgetShared: (...a: unknown[]) => forgetShared(...a), settleChanges: (...a: unknown[]) => settleChanges(...a), readSharing: async () => ({ author: "", banks: {} }), deleteUser: (...a: unknown[]) => deleteUser(...a) }));
 vi.mock("@/lib/library/plays", () => ({ addMine: (...a: unknown[]) => addMine(...a) }));
 vi.mock("@/lib/library/server", () => ({ syncLibrary: (...a: unknown[]) => syncLibrary(...a) }));
 vi.mock("@/lib/short-link", () => ({ allowSync: (...a: unknown[]) => allowSync(...a) }));
@@ -29,6 +30,24 @@ beforeEach(() => {
     return { items: again, cursor: 1, more: false, rejected: [] };
   });
   allowSync.mockReset().mockResolvedValue(true);
+});
+
+describe("DELETE /api/library", () => {
+  const remove = async (body: unknown) => (await DELETE(new Request("http://x/api/library", { method: "DELETE", body: JSON.stringify(body) }))).status;
+  beforeEach(() => void deleteUser.mockReset());
+  it("畫面上那一位就是登入的人才刪", async () => {
+    expect(await remove({ userId: "u1" })).toBe(200);
+    expect(deleteUser).toHaveBeenCalledWith("u1");
+  });
+  it.each([
+    ["另一個分頁換了帳號", 409, () => {}, { userId: "u2" }],
+    ["沒說是誰", 409, () => {}, null],
+    ["沒登入", 401, () => getSession.mockResolvedValue(null), { userId: "u1" }],
+  ])("%s：%i，不刪", async (_, status, prepare, body) => {
+    prepare();
+    expect(await remove(body)).toBe(status);
+    expect(deleteUser).not.toHaveBeenCalled();
+  });
 });
 
 describe("POST /api/library", () => {

@@ -1,5 +1,6 @@
 import "server-only";
 import type { ThemeKey } from "@/components/home/theme-key";
+import type { Assist } from "./assist";
 import { unseal } from "@/lib/crypt";
 import { db, transaction, type Query } from "@/lib/db";
 import { sharedQuestions, type SavedBank } from "@/lib/questions/library";
@@ -70,12 +71,17 @@ export async function setOpen(userId: string, bankId: string, open: boolean, nam
   return codes !== null;
 }
 
-/** 場景配色跟著帳號。給了就換成這一套，回傳現在的 */
-export async function syncTheme(userId: string, theme?: ThemeKey) {
-  const { rows } = await (theme
-    ? db().query<{ theme: ThemeKey }>("insert into authors (user_id, theme) values ($1, $2) on conflict (user_id) do update set theme = excluded.theme returning theme", [userId, theme])
-    : db().query<{ theme: ThemeKey | null }>("select theme from authors where user_id = $1", [userId]));
-  return rows[0]?.theme ?? null;
+/** 主題與預設輔助設定跟著帳號。給了哪一項就換哪一項，回傳現在的 */
+export async function syncPrefs(userId: string, { theme, assist }: { theme?: ThemeKey; assist?: Assist }) {
+  type Row = { theme: ThemeKey | null; assist: Assist | null };
+  const { rows } = await (theme || assist
+    ? db().query<Row>(
+        `insert into authors (user_id, theme, assist) values ($1, $2, $3::jsonb) on conflict (user_id)
+         do update set theme = coalesce(excluded.theme, authors.theme), assist = coalesce(excluded.assist, authors.assist) returning theme, assist`,
+        [userId, theme ?? null, assist ? JSON.stringify(assist) : null],
+      )
+    : db().query<Row>("select theme, assist from authors where user_id = $1", [userId]));
+  return { theme: rows[0]?.theme ?? null, assist: rows[0]?.assist ?? null };
 }
 
 /** 題庫預設要不要共享；自己切換過的那幾份不受影響 */

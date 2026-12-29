@@ -26,7 +26,7 @@ try {
   await esbuild.build({
     stdin: {
       contents: `export { publishOfficial } from "@/lib/library/official"; export { isBank, MAX_ITEM_BYTES } from "@/lib/library/items"; export { joinedId } from "@/lib/library/joined-id";
-        export { noteChanged } from "@/lib/short-link"; export { db } from "@/lib/db";`,
+        export { noteChanged } from "@/lib/short-link"; export { db } from "@/lib/db"; export { unseal } from "@/lib/crypt";`,
       resolveDir: ".",
     },
     outfile: bundle, bundle: true, format: "esm", platform: "node", packages: "external", tsconfig: "tsconfig.json", logLevel: "error",
@@ -46,6 +46,16 @@ if (!banks.length || bad.length) {
   process.exit(1);
 }
 try {
+  // 金鑰拿錯的話，寫進去的網站解不開。拿資料庫裡現有的一筆試解，解不開就不寫
+  const { rows } = await site.db().query("select id, payload from shares order by expires_at desc limit 1");
+  if (rows.length)
+    try {
+      site.unseal(Buffer.from(rows[0].payload), rows[0].id);
+    } catch {
+      console.error("DATA_KEY 跟網站用的不一樣，沒有寫任何東西");
+      process.exit(1);
+    }
+  else console.log("資料庫裡沒有分享連結可以比對 DATA_KEY，請自己確認拿對了");
   const { written, codes } = await site.publishOfficial(banks, { dryRun });
   console.log(`${dryRun ? "會寫" : "寫好"} ${written.length} 份，${banks.length - written.length} 份沒變\n${written.map((title) => `  ${title}`).join("\n")}`);
   if (codes.length) {

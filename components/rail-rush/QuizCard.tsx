@@ -4,7 +4,7 @@ import { logAnswer } from "@/lib/questions/review";
 import { useEffect, useRef, useState } from "react";
 import { TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuestionCard";
 import { useSound } from "@/lib/hooks/useSound";
-import { useOptionReading, useQuestionReading } from "@/lib/questions/speech";
+import { useOptionReading, useQuestionReading } from "@/lib/questions/reading";
 import type { Question } from "@/lib/questions/types";
 import type { Obstacle } from "@/lib/rail-rush/game";
 import { optionsOf } from "@/lib/territory/rules";

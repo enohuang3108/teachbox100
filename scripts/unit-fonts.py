@@ -41,6 +41,8 @@ SKIP = ("lib/curriculum-banks", "components/home/", "app/page.tsx", "app/home.co
 def source_text():
     # 官方題庫的名稱列在共享題庫裡
     yield " ".join(bank["title"] for bank in json.loads((ROOT / "content/banks/catalog.json").read_text())["banks"])
+    # 首頁資料夾裡只有主題的名稱會出現在設定頁
+    yield (ROOT / "components/home/theme-key.ts").read_text()
     for pattern in SOURCES:
         for path in sorted(ROOT.glob(pattern)):
             name = str(path.relative_to(ROOT))

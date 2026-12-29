@@ -58,6 +58,30 @@ export const isPublicSearch = (v: unknown): v is PublicSearch => {
     (s.after === null || (Array.isArray(s.after) && s.after.length === 2 && s.after.every((n) => Number.isSafeInteger(n))))
   );
 };
+/** 搜尋條件跟網址互轉；預設值不寫，同一組條件永遠是同一個網址，快取才對得到 */
+export function searchParams({ query, grade, subject, official, after, sort }: PublicSearch) {
+  const params = new URLSearchParams();
+  if (query) params.set("query", query);
+  if (grade !== null) params.set("grade", String(grade));
+  if (subject !== null) params.set("subject", subject);
+  if (official) params.set("official", "1");
+  if (sort !== "plays") params.set("sort", sort);
+  if (after) params.set("after", after.join(","));
+  return params;
+}
+/** 看不懂的條件回 null */
+export function searchFrom(params: URLSearchParams): PublicSearch | null {
+  const grade = params.get("grade");
+  const search = {
+    query: params.get("query") ?? "",
+    grade: grade === null ? null : Number(grade || NaN),
+    subject: params.get("subject"),
+    official: params.get("official") === "1",
+    after: params.get("after")?.split(",").map((n) => Number(n || NaN)) ?? null,
+    sort: params.get("sort") ?? "plays",
+  };
+  return isPublicSearch(search) ? search : null;
+}
 
 const letters = (word: string) => Array.from(word.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""));
 const pairs = (chars: string[]) => chars.slice(1).map((c, i) => chars[i] + c);

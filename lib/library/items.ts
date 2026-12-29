@@ -3,6 +3,7 @@ import { MAX_LESSONS, MAX_LESSON_TITLE, type Lesson } from "@/lib/lessons/librar
 import { MAX_BANKS, type SavedBank } from "@/lib/questions/library";
 import { SHARE_KEY } from "@/lib/share/codec";
 import { DIFFICULTIES, type Question } from "@/lib/questions/types";
+import { isAssist, type Assist } from "./assist";
 import { isBankCode, JOINED, type Sharing } from "./bank-code";
 import { isGrade, isSubject } from "./public";
 import type { SyncUser } from "./state";
@@ -31,6 +32,8 @@ export interface SyncRequest {
   plays?: DevicePlays;
   /** 老師在這台換過、還沒告訴雲端的場景配色 */
   theme?: ThemeKey;
+  /** 老師在這台改過、還沒告訴雲端的預設輔助設定 */
+  assist?: Assist;
 }
 export interface DevicePlays {
   device: string;
@@ -50,6 +53,8 @@ export interface SyncResponse {
   sharing: Sharing;
   /** 帳號記得的場景配色；沒選過是 null */
   theme?: ThemeKey | null;
+  /** 帳號記得的預設輔助設定；沒設過是 null */
+  assist?: Assist | null;
 }
 export const keyOf = ({ kind, id }: Pick<Change, "kind" | "id">) => `${kind}:${id}`;
 
@@ -99,4 +104,5 @@ export const isSyncRequest = (v: unknown): v is SyncRequest =>
   new Set(v.changes.map(keyOf)).size === v.changes.length &&
   (v.plays === undefined || isPlays(v.plays)) &&
   (v.theme === undefined || isTheme(v.theme)) &&
-  (isText(v.userId) || (v.userId === null && v.changes.length === 0 && v.plays === undefined && v.theme === undefined));
+  (v.assist === undefined || isAssist(v.assist)) &&
+  (isText(v.userId) || (v.userId === null && v.changes.length === 0 && v.plays === undefined && v.theme === undefined && v.assist === undefined));

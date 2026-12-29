@@ -21,7 +21,7 @@ import {
 } from "@/lib/questions/types";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
-import { useZhuyinPreferences } from "@/lib/zhuyin";
+import { useZhuyin } from "@/lib/zhuyin";
 import { Accessibility, Library, SlidersHorizontal } from "lucide-react";
 
 const MIN_QUESTIONS = 6;
@@ -43,7 +43,7 @@ export function SetupPanel({
   playing: boolean;
 }) {
   const { bankId, cap, names, selectBank, setCap, setName } = useMorrisStore();
-  const zhuyin = useZhuyinPreferences((state) => state.units["/quiz/morris"] ?? false);
+  const zhuyin = useZhuyin("/quiz/morris");
   const saved = useSelectedBank(bankId);
   const active = saved ? activeQuestions(saved) : DEFAULT_QUESTIONS;
   const playable = playableOf(active, cap);

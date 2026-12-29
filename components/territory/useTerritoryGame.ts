@@ -2,7 +2,8 @@
 
 import { clearReview, logAnswer } from "@/lib/questions/review";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { speakQuestion, useSpeechStore } from "@/lib/questions/speech";
+import { useUnitSpeech } from "@/lib/questions/reading";
+import { speakQuestion } from "@/lib/questions/speech";
 import { defaultRng } from "@/lib/monopoly/rng";
 import type { Difficulty, Question } from "@/lib/questions/types";
 import {
@@ -78,7 +79,7 @@ export function useTerritoryGame(
   sound = true,
   enabled = true,
 ): TerritoryGame {
-  const { reading, speechRate, voiceURI } = useSpeechStore();
+  const { reading, speechRate, voiceURI } = useUnitSpeech();
   const [queue, setQueue] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
   const [board, setBoard] = useState<Board>(() => newBoard(3, 3));

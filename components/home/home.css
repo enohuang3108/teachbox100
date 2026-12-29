@@ -82,13 +82,6 @@ html[data-home-still] .home .home-stop:nth-of-type(even) .home-pin::before {
   transition: none;
 }
 
-
-/* 只剩靜態圖時換不了配色。第一次載入（data-boot）還不知道跑不跑得動，先留著 */
-body:has(.home[data-scene="still"]:not([data-boot])) .home-theme,
-html[data-home-still] .home-theme {
-  display: none;
-}
-
 /* ---------- 開場 ---------- */
 .home-open {
   position: relative;

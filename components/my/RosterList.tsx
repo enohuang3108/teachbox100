@@ -24,6 +24,7 @@ export function RosterList() {
   return (
     <>
       <MyPage
+        what="名單"
         count={rosters.length}
         max={MAX_ROSTERS}
         unit="班"

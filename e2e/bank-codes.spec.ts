@@ -73,7 +73,11 @@ test("作者收回後留著最後一版，打錯代碼會說明；管理者下�
 
 test("共享題庫的搜尋框直接打代碼或貼連結，找得到那一份並加入", async ({ page }) => {
   await fakeAuthor(page);
-  await page.route("**/api/public-banks", (route) => route.fulfill({ json: { banks: [], next: null } }));
+  const urls: string[] = [];
+  await page.route("**/api/public-banks?*", (route) => {
+    urls.push(route.request().url());
+    return route.fulfill({ json: { banks: [], next: null } });
+  });
   await page.goto("/my/shared");
   const find = page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" });
   await find.fill(CODE.toLowerCase());
@@ -83,6 +87,10 @@ test("共享題庫的搜尋框直接打代碼或貼連結，找得到那一份�
   await find.fill(`https://teachbox100.com/b/${CODE}`);
   await page.getByRole("button", { name: "把自然太陽加入我的題庫" }).click();
   await expect(page.getByRole("button", { name: "預覽自然太陽" })).toContainText("已加入");
+  // 能用的代碼不進網址；沒有這個代碼才當一般的字找
+  expect(urls.filter((url) => url.toUpperCase().includes(CODE))).toEqual([]);
+  await find.fill("planet");
+  await expect.poll(() => urls.some((url) => url.includes("query=planet"))).toBe(true);
 });
 
 test("「使用分享連結」也收 6 碼；打 8 碼不會多查一次", async ({ page }) => {
@@ -176,10 +184,20 @@ test("第一次登入先問要不要共享；回答之前什麼都不送", async
   expect(sent).toEqual([]);
   await ask.getByRole("button", { name: "先不要" }).click();
   await expect.poll(() => sent).toEqual([{ userId: "u1", byDefault: false }]);
-  await expect(page.getByRole("switch", { name: "自動放進共享題庫" })).not.toBeChecked();
+  // 不用先有共享的題庫，左欄就能設定作者
+  await page.getByRole("button", { name: "改共享題庫作者，現在是穿短褲的姚老師" }).click();
+  const name = page.getByRole("textbox", { name: "共享題庫作者" });
+  await name.fill("<b>阿明");
+  await expect(page.getByRole("button", { name: "儲存" })).toBeDisabled();
+  await name.fill("TeachBox100");
+  await expect(page.getByText("這是官方題庫的名字，請換一個。")).toBeVisible();
+  await name.fill("阿明老師");
+  await page.getByRole("button", { name: "儲存" }).click();
+  await expect.poll(() => sent.at(-1)).toEqual({ userId: "u1", author: "阿明老師" });
+  await expect(page.getByRole("button", { name: "改共享題庫作者，現在是阿明老師" })).toBeVisible();
 });
 
-test("清單上一下就能切換共享；有學生姓名要再確認一次；分享視窗拿代碼、改名字", async ({ page }) => {
+test("清單上一下就能切換共享；有學生姓名要再確認一次；分享視窗拿代碼", async ({ page }) => {
   const sent = await fakeAccount(page, [{ id: "b1", title: "我的自然" }, { id: "b2", title: "王小明的生字" }], { author: "", byDefault: true, player: "u1.x", mine: { b1: 3 }, banks: { b1: { ...own }, b2: { ...own, open: false, reason: "names", plays: 0 } } });
   await page.goto("/my/banks?signed-in=1");
   const row = page.getByRole("listitem").filter({ hasText: "我的自然" });
@@ -190,11 +208,6 @@ test("清單上一下就能切換共享；有學生姓名要再確認一次；�
   const dialog = page.getByRole("dialog", { name: "分享「我的自然」" });
   await expect(dialog.getByLabel("代碼", { exact: true })).toHaveText(CODE);
   await expect(dialog).not.toContainText("王大明");
-  await dialog.getByLabel("對方看到的名字").fill("a@b.c");
-  await expect(dialog.getByRole("button", { name: "儲存" })).toBeDisabled();
-  await dialog.getByLabel("對方看到的名字").fill("阿明老師");
-  await dialog.getByRole("button", { name: "儲存" }).click();
-  await expect(dialog.getByRole("button", { name: "已存好" })).toBeVisible();
   await page.keyboard.press("Escape");
 
   await row.getByRole("switch", { name: "共享我的自然" }).click();
@@ -206,10 +219,10 @@ test("清單上一下就能切換共享；有學生姓名要再確認一次；�
   await other.getByRole("switch").click();
   const warn = page.getByRole("dialog", { name: "題庫裡有學生姓名" });
   await expect(warn).toContainText("王小明");
-  expect(sent).toHaveLength(2);
+  expect(sent).toHaveLength(1);
   await warn.getByRole("button", { name: "還是共享" }).click();
   await expect(other).toContainText("共享中");
-  expect(sent).toEqual([{ userId: "u1", author: "阿明老師" }, { userId: "u1", bankId: "b1", open: false }, { userId: "u1", bankId: "b2", open: true, names: ["王小明"] }]);
+  expect(sent).toEqual([{ userId: "u1", bankId: "b1", open: false }, { userId: "u1", bankId: "b2", open: true, names: ["王小明"] }]);
 });
 
 test("編輯題庫裡看得到代碼、能切換共享，按儲存才生效；新增的預設共享", async ({ page }) => {

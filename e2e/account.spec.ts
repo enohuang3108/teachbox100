@@ -52,11 +52,18 @@ test("登入回來先問要不要加；不加的登出後放回來，帳號的�
   await ask.getByRole("button", { name: "不要加" }).click();
   await expect(page.getByRole("button", { name: "編輯三年二班" })).toBeVisible();
   await expect(page.getByRole("button", { name: "編輯別人的班" })).toHaveCount(0);
-  // 信箱、登出在右上角的頭像裡，不在左欄
-  await expect(page.getByText("teacher@example.com")).toHaveCount(0);
+  await expect(page.getByText("名單數量")).toBeVisible();
+  // 投影時學生看得到，信箱平常遮著，點一下才看得到全部
+  const email = page.getByRole("main").getByText(/@example\.com$/);
+  await expect(email).toHaveText("tea***@example.com");
+  await email.click();
+  await expect(email).toHaveText("teacher@example.com");
+  await email.click();
+  await expect(email).toHaveText("tea***@example.com");
   await expect(page).toHaveURL(/\/my\/rosters$/);
 
   await page.getByRole("button", { name: "帳號：teacher@example.com" }).click();
+  await expect(page.getByRole("menuitem", { name: "刪除帳號" })).toHaveCount(0);
   await page.getByRole("menuitem", { name: "登出" }).click();
   await page.getByRole("dialog", { name: "要登出嗎？" }).getByRole("button", { name: "登出" }).click();
   await expect(page).toHaveURL(/\/my\/lessons$/);
@@ -66,20 +73,56 @@ test("登入回來先問要不要加；不加的登出後放回來，帳號的�
   expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain("王小明");
 });
 
+test("刪除帳號只在設定頁，沒登入看不到；要自己打字才按得下去", async ({ page }) => {
+  await fakeCloud(page, []);
+  let deleted = 0;
+  await page.goto("/my/settings");
+  await page.getByRole("tab", { name: "帳號" }).click();
+  const open = page.getByRole("main").getByRole("button", { name: "刪除帳號", exact: true });
+  await expect(page.getByRole("button", { name: "登入 Google 同步教材" })).toBeVisible();
+  await expect(open).toHaveCount(0);
+  await page.goto("/my/settings?signed-in=1");
+  await page.getByRole("tab", { name: "帳號" }).click();
+  await expect(page.getByRole("main").getByText("teacher@example.com")).toBeVisible();
+  await page.route("**/api/library", (route) => {
+    if (route.request().method() !== "DELETE") return route.fallback();
+    expect(route.request().postDataJSON()).toEqual({ userId: "u1" });
+    deleted++;
+    return route.fulfill({ json: {} });
+  });
+  await open.click();
+  const ask = page.getByRole("dialog", { name: "要刪除帳號嗎？" });
+  await expect(ask).toContainText("teacher@example.com");
+  const confirm = ask.getByRole("button", { name: "刪除帳號" });
+  await expect(confirm).toBeDisabled();
+  await ask.getByRole("textbox").fill("刪除");
+  await expect(confirm).toBeDisabled();
+  // 取消再打開要重打
+  await ask.getByRole("textbox").fill("刪除帳號");
+  await expect(confirm).toBeEnabled();
+  await ask.getByRole("button", { name: "取消" }).click();
+  await open.click();
+  await expect(confirm).toBeDisabled();
+  expect(deleted).toBe(0);
+  await ask.getByRole("textbox").fill("刪除帳號");
+  await confirm.click();
+  await expect.poll(() => deleted).toBe(1);
+});
+
 test("加進帳號後改完自動存；連不上時說還沒同步，可以再試", async ({ page }) => {
   const cloud = await fakeCloud(page, []);
   await page.goto("/my/rosters");
   await addRoster(page, "三年二班");
   await page.goto("/my/rosters?signed-in=1");
   await page.getByRole("button", { name: "加進我的帳號" }).click();
-  await expect(page.getByText("已同步到帳號")).toBeVisible();
+  await expect(page.getByText("已同步帳號")).toBeVisible();
   expect(cloud.sent).toHaveLength(1);
   cloud.status = 503;
   await addRoster(page, "社團");
-  await expect(page.getByText("還沒同步到帳號")).toBeVisible();
+  await expect(page.getByText("還沒同步", { exact: true })).toBeVisible();
   cloud.status = 200;
   await page.getByRole("button", { name: "再試一次" }).click();
-  await expect(page.getByText("已同步到帳號")).toBeVisible();
+  await expect(page.getByText("已同步帳號")).toBeVisible();
   expect(cloud.sent.map((c) => (c.data as { title: string }).title)).toEqual(["三年二班", "社團"]);
 });
 
@@ -125,7 +168,7 @@ test("沒登出就換人登入：舊分頁的改動不會送進新帳號，填�
   expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain("王小明");
 });
 
-test("頭像在最右邊；在頭像裡換場景配色會存進帳號，換一台登入就是那一套", async ({ page }) => {
+test("頭像在最右邊；在設定裡換主題會存進帳號，換一台登入就是那一套", async ({ page }) => {
   await withoutScene(page);
   let theme: string | null = "canyon";
   await page.route("**/api/library", async (route) => {
@@ -139,10 +182,11 @@ test("頭像在最右邊；在頭像裡換場景配色會存進帳號，換一�
   await expect(avatar).toBeVisible();
   expect((await avatar.boundingBox())!.x).toBeGreaterThan(await right("使用回饋"));
   await avatar.click();
+  await page.getByRole("menuitem", { name: "設定" }).click();
   // 剛登入以帳號記得的為準
-  await expect(page.getByRole("menuitemradio", { name: "峽谷" })).toBeChecked();
-  await page.getByRole("menuitemradio", { name: "午夜" }).click();
-  await expect(page.getByRole("menuitemradio", { name: "午夜" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "峽谷" })).toBeChecked();
+  await page.getByRole("radio", { name: "午夜" }).click();
+  await expect(page.getByRole("radio", { name: "午夜" })).toBeChecked();
   await expect.poll(() => theme, { timeout: 8_000 }).toBe("night");
 });
 

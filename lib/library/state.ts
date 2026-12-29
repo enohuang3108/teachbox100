@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { Assist } from "./assist";
 import type { ThemeKey } from "@/components/home/theme-key";
 import type { Sharing } from "./bank-code";
 import type { Kind } from "./items";
@@ -25,8 +26,10 @@ interface SyncState {
   sharing: Sharing;
   /** 帳號記得的場景配色；這台選的跟它不同，就是還沒告訴雲端 */
   theme: ThemeKey | null;
+  /** 帳號記得的預設輔助設定，用法同上 */
+  assist?: Assist | null;
 }
-export const NOBODY: SyncState = { user: null, cursor: 0, known: {}, removed: {}, skipped: {}, sharing: { author: "", byDefault: null, player: "", mine: {}, banks: {} }, theme: null };
+export const NOBODY: SyncState = { user: null, cursor: 0, known: {}, removed: {}, skipped: {}, sharing: { author: "", byDefault: null, player: "", mine: {}, banks: {} }, theme: null, assist: null };
 
 export const useSyncState = create<SyncState>()(persist(() => NOBODY, { name: "library-sync" }));
 
@@ -36,8 +39,8 @@ interface SyncView {
   over: number;
   /** 剛登入，這台原本就有東西：等老師決定要不要加進帳號、題庫要不要共享。都是 0 就只問共享 */
   asking: { lessons: number; banks: number; rosters: number; byDefault: boolean } | null;
-  /** 正在確認登出或刪除帳號；left 是還沒同步的改動數 */
-  leaving: { act: "out" | "delete"; left: number } | null;
+  /** 正在確認登出或刪除帳號；left 是還沒同步的改動數，user 是問的當下畫面上那一位 */
+  leaving: { act: "out" | "delete"; left: number; user: SyncState["user"] } | null;
 }
 /** 畫面要的狀態，不存起來。頂列每頁都有，所以放在這個輕的檔，同步引擎（sync.ts）用到才載 */
 export const useSync = create<SyncView>()(() => ({ status: "idle", over: 0, asking: null, leaving: null }));

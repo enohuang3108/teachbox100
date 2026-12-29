@@ -5,7 +5,9 @@ import { IconButton } from "@/components/atoms/IconButton";
 import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
 import { ShareBankDialog } from "@/components/my/ShareBankDialog";
 import { SharingRow } from "@/components/my/SharingRow";
-import { AskShare, ShareDefault } from "@/components/my/ShareDefault";
+import { AskShare } from "@/components/my/AskShare";
+import { AuthorName } from "@/components/my/AuthorName";
+import { SIDE_ACTION, SideRow } from "@/components/my/SideRow";
 import { BankFacts } from "@/components/molecules/BankFacts";
 import { BankEditor } from "@/components/organisms/BankEditor";
 import { JoinBankDialog } from "@/components/organisms/JoinBankDialog";
@@ -19,10 +21,9 @@ import { bankFull } from "@/lib/library/full";
 import { copyTitle, fingerprint, MAX_BANKS, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, difficultyOf, type Difficulty } from "@/lib/questions/types";
 import { cn } from "@/lib/utils";
-import { Copy, Plus, Trash2, Upload } from "lucide-react";
+import { Copy, Download, Plus, Trash2, Upload } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const MORE_LINK = "text-ink focus-visible:ring-ring mt-1 flex h-9 cursor-pointer items-center gap-1.5 rounded font-bold underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2";
 /** 超過這個數才需要找 */
 const SEARCH_FROM = 8;
 
@@ -34,6 +35,7 @@ export function BankList() {
   const [sharingId, setSharingId] = useState<string | null>(null);
   const [joining, setJoining] = useState<string | null>(null);
   const shares = useSyncState((s) => s.sharing.banks);
+  const signedIn = useSyncState((s) => s.user !== null);
   const [query, setQuery] = useState("");
   const [dragging, setDragging] = useState(false);
   const { errors, importFile, copied, downloadTemplate } = useBankTools({ allowShort: true, templateName: "TeachBox100 題庫範本.xlsx" });
@@ -74,6 +76,7 @@ export function BankList() {
       className={cn("rounded-3xl outline-offset-[1rem]", dragging && "outline-ink outline-2 outline-dashed")}
     >
       <MyPage
+        what="題庫"
         count={banks.length}
         max={MAX_BANKS}
         unit="份"
@@ -103,13 +106,13 @@ export function BankList() {
         }
         more={
           <>
-            <ShareDefault />
-            <p>
-              想用 AI 出題？
-              <button type="button" onClick={downloadTemplate} className={MORE_LINK}>
+            {signedIn && <AuthorName />}
+            <SideRow label="AI 出題">
+              <button type="button" onClick={downloadTemplate} className={SIDE_ACTION}>
                 {copied ? "已複製提示詞" : "下載範本和提示詞"}
+                <Download aria-hidden />
               </button>
-            </p>
+            </SideRow>
           </>
         }
       >

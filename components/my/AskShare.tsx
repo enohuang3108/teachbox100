@@ -1,13 +1,14 @@
 "use client";
 
 import { Button } from "@/components/atoms/shadcn/button";
-import { Switch } from "@/components/atoms/shadcn/switch";
 import { changeSharing } from "@/lib/library/follow";
 import { useSyncState } from "@/lib/library/state";
 import { useState } from "react";
 import { toast } from "sonner";
 
-function useChangeDefault() {
+/** 登入時沒問到的（之前就登入著、或那次沒存成）：回答之前題庫都只有自己，在清單上面問 */
+export function AskShare() {
+  const { sharing } = useSyncState();
   const [saving, setSaving] = useState(false);
   const change = async (byDefault: boolean) => {
     setSaving(true);
@@ -18,26 +19,6 @@ function useChangeDefault() {
     }
     setSaving(false);
   };
-  return { saving, change };
-}
-
-/** 「我的教材」左欄：題庫預設要不要共享 */
-export function ShareDefault() {
-  const { user, sharing } = useSyncState();
-  const { saving, change } = useChangeDefault();
-  if (!user) return null;
-  return (
-    <label className="flex cursor-pointer items-center justify-between gap-4">
-      <span className="text-ink font-bold">自動放進共享題庫</span>
-      <Switch checked={sharing.byDefault === true} disabled={saving} onCheckedChange={(on) => void change(on)} />
-    </label>
-  );
-}
-
-/** 登入時沒問到的（之前就登入著、或那次沒存成）：回答之前題庫都只有自己，在清單上面問 */
-export function AskShare() {
-  const { sharing } = useSyncState();
-  const { saving, change } = useChangeDefault();
   // 同步過才知道答過沒有；還沒同步時一份代碼都沒有
   if (sharing.byDefault !== null || !Object.keys(sharing.banks).length) return null;
   return (

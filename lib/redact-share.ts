@@ -1,9 +1,11 @@
 const CODE = /(\/s\/|\/api\/share\/|\bshare(?::|%3A)|(?:#|%23)share(?:=|%3D))[A-Za-z0-9]{8}(?![A-Za-z0-9])/g;
 // 題庫代碼 6 碼：/b/、#bank=、快取的 tag、送出的內容，還有資料庫錯誤訊息的 Key (code)=(…)
 const BANK_CODE = /(\/b\/|(?:#|%23)bank(?:=|%3D)|\bbank-code(?::|%3A)|"code\\?":\s*\\?"|\(code\)=\()[A-Za-z0-9]{6}(?![A-Za-z0-9])/g;
+// 信箱：畫面元素的 aria-label、title 會跟著點擊紀錄送出去
+const EMAIL = /[\w.+-]+(?:@|%40)(?:[\w-]+\.)+[a-z]{2,}/gi;
 const CONTENT = /setup=[\w-]+/g;
 
-const clean = (text: string) => text.replace(CODE, "$1[code]").replace(BANK_CODE, "$1[code]").replace(CONTENT, "setup=[content]");
+const clean = (text: string) => text.replace(CODE, "$1[code]").replace(BANK_CODE, "$1[code]").replace(CONTENT, "setup=[content]").replace(EMAIL, "[email]");
 
 /**
  * 拿到分享代碼就看得到裡面的名單、拿到題庫代碼就讀得到題庫，送去 Sentry、PostHog 之前先遮掉。直接改傳進來的物件。

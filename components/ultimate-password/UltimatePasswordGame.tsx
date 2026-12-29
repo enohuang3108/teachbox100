@@ -27,7 +27,7 @@ import { ULTIMATE_PASSWORD_QUESTIONS } from "@/lib/ultimate-password/questions";
 import { useUltimatePasswordProgress, useUltimatePasswordStore } from "@/lib/ultimate-password/store";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
-import { useOptionReading, useQuestionReading } from "@/lib/questions/speech";
+import { useOptionReading, useQuestionReading } from "@/lib/questions/reading";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { clearReview, logAnswer } from "@/lib/questions/review";

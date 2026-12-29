@@ -3,14 +3,15 @@
 import { Accessibility } from "lucide-react";
 import type { SetupStep } from "@/components/organisms/StepSetup";
 import { SpeechSettings } from "@/components/organisms/SpeechSettings";
-import { useSpeechStore } from "@/lib/questions/speech";
+import { useUnitSpeech } from "@/lib/questions/reading";
 
 /**
  * 出題遊戲共用的「輔助」步驟：題目朗讀；顯示注音由 StepSetup 接在後面
- * （zhuyinStepKey="assist"、zhuyinPosition="after"）。
+ * 沒改過的用設定頁的預設，在這裡改只影響這個單元（zhuyinStepKey="assist"、zhuyinPosition="after"）。
  */
 export function useAssistStep(): SetupStep {
-  const { reading, speechRate } = useSpeechStore();
+  const { change, ...speech } = useUnitSpeech();
+  const { reading, speechRate } = speech;
   return {
     key: "assist",
     label: "輔助",
@@ -21,7 +22,7 @@ export function useAssistStep(): SetupStep {
         <header>
           <h3 className="text-h3 text-ink">需要哪些輔助？</h3>
         </header>
-        <SpeechSettings />
+        <SpeechSettings value={speech} onChange={change} />
       </section>
     ),
   };

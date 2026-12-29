@@ -25,7 +25,7 @@ describe("共享題庫", () => {
   it("存進帳號就找得到，只放清單要的，題目一題都沒有；沒填年級科目是未分類", async () => {
     await sync("u1", [bank("太陽", T, { questions: [...[1, 2, 3, 4].map((n) => q(String(n))), q("第五題", "hard")] })]);
     const { banks: [got], next } = await searchPublic(all);
-    expect(got).toMatchObject({ title: "太陽", author: "一位老師", grade: NO_GRADE, subject: UNSORTED, plays: 0, counts: { easy: 4, normal: 0, hard: 1 } });
+    expect(got).toMatchObject({ title: "太陽", author: "穿短褲的姚老師", grade: NO_GRADE, subject: UNSORTED, plays: 0, counts: { easy: 4, normal: 0, hard: 1 } });
     expect(next).toBeNull();
     expect(placeLabel(got.grade, got.subject)).toBe("未分類");
     expect(JSON.stringify(got)).not.toMatch(/王大明|u1|題目|第五題/);

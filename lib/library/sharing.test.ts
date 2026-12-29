@@ -5,7 +5,7 @@ import { later } from "./cache-mock";
 import { NotCached } from "./cached";
 import { isSyncRequest, type Change } from "./items";
 import { joinedId } from "./joined-id";
-import { deleteUser, followBanks, readBank, readSharing, setAuthor, setDefault, setOpen, syncTheme } from "./sharing";
+import { deleteUser, followBanks, readBank, readSharing, setAuthor, setDefault, setOpen, syncPrefs } from "./sharing";
 import { admin, bank, gone, migrate, pg, q, query, reset, roster, sync, T } from "./test-db";
 
 vi.mock("server-only", () => ({}));
@@ -40,13 +40,13 @@ describe("題庫代碼", () => {
   it("拿代碼讀得到題目與中性的稱呼，看不到 Google 的名字與信箱；作者停用的題目不給", async () => {
     const code = await share("自然", { questions: [1, 2, 3, 4, 5, 6].map((n) => q(String(n))), off: ["6"] });
     const got = await read(code);
-    expect(got).toMatchObject({ title: "自然", author: "一位老師" });
+    expect(got).toMatchObject({ title: "自然", author: "穿短褲的姚老師" });
     expect(got.questions).toHaveLength(5);
     expect(JSON.stringify(got)).not.toMatch(/王大明|1@x|u1/);
     await setAuthor("u1", "阿明老師");
     expect((await read(code)).author).toBe("阿明老師");
     await setAuthor("u1", "");
-    expect((await read(code)).author).toBe("一位老師");
+    expect((await read(code)).author).toBe("穿短褲的姚老師");
   });
 
   it("作者改了，加入的人拿到新的；沒改就不重送，也不再查資料庫", async () => {
@@ -55,7 +55,7 @@ describe("題庫代碼", () => {
     await read(mine.code);
     await read(mine.code);
     query.mockClear();
-    expect(await follow(mine)).toEqual({ id: mine.id, state: "same", author: "一位老師" });
+    expect(await follow(mine)).toEqual({ id: mine.id, state: "same", author: "穿短褲的姚老師" });
     expect(query).not.toHaveBeenCalled();
     await sync("u1", [bank("自然", T + 1, { title: "自然二" })]);
     expect(await follow(mine)).toMatchObject({ state: "new", bank: { id: mine.id, title: "自然二" } });
@@ -306,12 +306,22 @@ it("同步時收得下加入的題庫、分類與次數；寫壞的不收", () =
   expect(isSyncRequest({ userId: null, cursor: 0, changes: [], plays })).toBe(false);
 });
 
-it("場景配色各人記各人的，不影響共享的預設；刪帳號一起刪", async () => {
-  expect(await syncTheme("u1")).toBeNull();
-  expect(await syncTheme("u1", "night")).toBe("night");
-  expect(await syncTheme("u1")).toBe("night");
-  expect(await syncTheme("u2")).toBeNull();
+it("主題與預設輔助設定各人記各人的，只換給的那一項，不影響共享的預設；刪帳號一起刪", async () => {
+  const assist = { reading: false, speechRate: 1.2, zhuyin: true };
+  expect(await syncPrefs("u1", {})).toEqual({ theme: null, assist: null });
+  expect(await syncPrefs("u1", { theme: "night" })).toEqual({ theme: "night", assist: null });
+  expect(await syncPrefs("u1", { assist })).toEqual({ theme: "night", assist });
+  expect(await syncPrefs("u1", {})).toEqual({ theme: "night", assist });
+  expect(await syncPrefs("u2", {})).toEqual({ theme: null, assist: null });
   expect((await readSharing("u1")).byDefault).toBe(true);
   await deleteUser("u1");
-  expect(await syncTheme("u1")).toBeNull();
+  expect(await syncPrefs("u1", {})).toEqual({ theme: null, assist: null });
+});
+
+it("預設輔助設定只收認得的欄位與語速", () => {
+  const assist = { reading: true, speechRate: 0.9, zhuyin: false };
+  const request = (value: unknown, userId: string | null = "u1") => isSyncRequest({ userId, cursor: 0, changes: [], assist: value });
+  expect(request(assist)).toBe(true);
+  expect(request(assist, null)).toBe(false);
+  for (const bad of [null, "x", { ...assist, speechRate: 9 }, { ...assist, zhuyin: "是" }, { ...assist, more: "x" }, { reading: true }]) expect(request(bad)).toBe(false);
 });
