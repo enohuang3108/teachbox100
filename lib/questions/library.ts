@@ -1,7 +1,7 @@
 import { mark } from "@/lib/text-mark";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { followOtherTabs, noteRemoved } from "@/lib/library/state";
+import { followOtherTabs, newer, noteRemoved } from "@/lib/library/state";
 import { JOINED, type BankSource, type SharedBank } from "@/lib/library/bank-code";
 import type { Question } from "./types";
 
@@ -48,8 +48,8 @@ export const useQuestionLibrary = create<QuestionLibrary>()(
         // 加入的題庫是別人的：同名不能蓋掉它，也不能存成它
         const same = id?.startsWith(JOINED) ? undefined : (id ?? get().banks.find((b) => !b.from && b.title === title)?.id);
         // 沒提到的（例如重新匯入 Excel）沿用原本那份的年級、科目與來源
-        const { grade, subject, copied, private: hidden } = get().banks.find((b) => b.id === same) ?? {};
-        const saved: SavedBank = { grade, subject, copied, private: hidden, ...more, id: same ?? crypto.randomUUID(), title, questions, off, updatedAt: Date.now() };
+        const { grade, subject, copied, private: hidden, updatedAt } = get().banks.find((b) => b.id === same) ?? {};
+        const saved: SavedBank = { grade, subject, copied, private: hidden, ...more, id: same ?? crypto.randomUUID(), title, questions, off, updatedAt: newer(updatedAt) };
         set({ banks: [saved, ...get().banks.filter((b) => b.id !== saved.id)] });
         return saved.id;
       },
@@ -74,8 +74,10 @@ export function copyTitle(title: string, banks: Pick<SavedBank, "title">[]) {
 
 /** 加入別人的題庫，或換成作者的新版；加過的在原位更新。份數上限由呼叫的人先擋 */
 export function putJoined({ id, title, questions, grade, subject, code, author, version }: SharedBank) {
-  const saved: SavedBank = { id, title, questions, off: [], grade, subject, updatedAt: Date.now(), from: { code, author, version } };
-  useQuestionLibrary.setState(({ banks }) => ({ banks: banks.some((b) => b.id === id) ? banks.map((b) => (b.id === id ? saved : b)) : [saved, ...banks] }));
+  useQuestionLibrary.setState(({ banks }) => {
+    const saved: SavedBank = { id, title, questions, off: [], grade, subject, updatedAt: newer(banks.find((b) => b.id === id)?.updatedAt), from: { code, author, version } };
+    return { banks: banks.some((b) => b.id === id) ? banks.map((b) => (b.id === id ? saved : b)) : [saved, ...banks] };
+  });
 }
 
 /** 勾選要出的題目 */

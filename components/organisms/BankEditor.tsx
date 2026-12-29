@@ -43,7 +43,8 @@ export function BankEditor({
 }: {
   initial: BankDraft;
   allowShort: boolean;
-  onSave: (draft: BankDraft) => void;
+  /** 回存好的 id；沒存成是 null */
+  onSave: (draft: BankDraft) => string | null;
   onDelete?: () => void;
   onClose: () => void;
 }) {
@@ -74,8 +75,8 @@ export function BankEditor({
     setTried(true);
     if (titleError || errors.some(Boolean) || used === 0) return;
     if (!sure && sharing.live && seen(title, place, rows) !== seen(initial.title, { grade: initial.grade ?? null, subject: initial.subject ?? null }, toRows(initial.questions, initial.off))) return setAsking(true);
-    onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(initial.copied && { copied: initial.copied }), private: sharing.private, ...toBank(rows) });
-    void sharing.apply();
+    const id = onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(initial.copied && { copied: initial.copied }), private: sharing.private, ...toBank(rows) });
+    if (id) void sharing.apply(id);
   }
 
   return (

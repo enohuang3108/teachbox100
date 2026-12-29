@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useLessonLibrary } from "@/lib/lessons/library";
 import { useQuestionLibrary } from "@/lib/questions/library";
 import { useRosterLibrary } from "@/lib/rosters/library";
 import { LIMITS, MAX_ITEM_BYTES, type Change, type SyncRequest } from "./items";
+import { noteRestored, useSyncState } from "./state";
 import { batches, local, merge, pending, sendable } from "./sync";
 
 const item = (id: string, updatedAt: number, name = "甲") => ({ id, title: id, names: [name], updatedAt });
@@ -264,5 +266,31 @@ describe("預設輔助設定跟著帳號", () => {
     await app.sync();
     expect(app.chosenAssist()).toEqual({ reading: true, speechRate: 0.7, zhuyin: false });
     expect(sent.slice(3)).toEqual([undefined, undefined]);
+  });
+});
+
+describe("這台的時鐘比較慢", () => {
+  const HOUR = 3_600_000;
+  const cloudAt = 1_800_000_000_000;
+  beforeEach(() => {
+    vi.useFakeTimers({ now: cloudAt - HOUR });
+    useSyncState.setState({ user: { id: "u1", email: "", name: "", image: null }, known: { "bank:b": cloudAt, "roster:r": cloudAt, "lesson:l": cloudAt }, removed: {} });
+  });
+  afterEach(() => void vi.useRealTimers());
+
+  it("改、刪、復原別台剛存過的，時間都比雲端新，不會幾秒後變回去", () => {
+    useQuestionLibrary.setState({ banks: [{ id: "b", title: "自然", questions: [], off: [], updatedAt: cloudAt }] });
+    useRosterLibrary.setState({ rosters: [{ id: "r", title: "三年二班", names: ["甲"], updatedAt: cloudAt }] });
+    useLessonLibrary.setState({ lessons: [{ v: 1, id: "l", title: "課", unit: "wheel", setup: "setup=x", bank: null, updatedAt: cloudAt }] });
+    useQuestionLibrary.getState().saveBank({ id: "b", title: "改過", questions: [], off: [] });
+    useRosterLibrary.getState().saveRoster({ id: "r", title: "改過", names: ["乙"] });
+    useLessonLibrary.getState().saveLesson({ id: "l", title: "改過", unit: "wheel", setup: "setup=x", bank: null });
+    for (const { updatedAt } of local()) expect(updatedAt).toBeGreaterThan(cloudAt);
+    const [bank] = useQuestionLibrary.getState().banks;
+    useSyncState.setState({ known: { "bank:b": bank.updatedAt } });
+    useQuestionLibrary.getState().removeBank("b");
+    const gone = useSyncState.getState().removed["bank:b"];
+    expect(gone).toBeGreaterThan(bank.updatedAt);
+    expect(noteRestored("bank", bank).updatedAt).toBeGreaterThan(gone);
   });
 });

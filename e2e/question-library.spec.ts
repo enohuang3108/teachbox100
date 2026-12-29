@@ -77,3 +77,19 @@ test("題庫編輯器擋空名稱、全不選及空題目；不執行輸入的 H
   await expect(page.locator('#game-stage img[src="x"]')).toHaveCount(0);
   expect(await page.evaluate(() => (window as Window & { __qaXss?: number }).__qaXss)).toBeUndefined();
 });
+
+test("題庫很多時按匯入，設定卡不會被往上推、分頁還在", async ({ page }) => {
+  await page.addInitScript(() => {
+    const banks = Array.from({ length: 10 }, (_, i) => ({ id: `b${i}`, title: `題庫${i}`, questions: [{ id: "q", type: "boolean", text: "題目", answer: "是" }], off: [], updatedAt: 1 }));
+    localStorage.setItem("question-banks", JSON.stringify({ state: { banks }, version: 0 }));
+  });
+  await openBank(page, "/quiz/territory");
+  const tab = page.getByRole("button", { name: "題庫", exact: true });
+  const before = (await tab.boundingBox())!.y;
+  // 直接對輸入框 focus() 不會捲動，要像老師一樣用 Tab 走到才重現得出來。
+  await page.getByRole("button", { name: "編輯題庫9", exact: true }).focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator('input[type="file"]')).toBeFocused();
+  await page.waitForTimeout(300);
+  expect((await tab.boundingBox())!.y).toBe(before);
+});

@@ -11,7 +11,7 @@ import { sameAssist, type Assist } from "./assist";
 import { bytesOf, keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type DevicePlays, type Kind, type SyncRequest, type SyncResponse } from "./items";
 import { landed, resetPlays, takePlays, useBankPlays } from "./my-plays";
 import { forgetKept } from "./public-client";
-import { NOBODY, useSync, useSyncState } from "./state";
+import { newer, NOBODY, useSync, useSyncState } from "./state";
 
 /** 一次送多少；伺服器一包收 2 MB */
 const BATCH_BYTES = 500_000;
@@ -353,7 +353,7 @@ export function join(add: boolean, byDefault?: boolean) {
   // 還沒送出去之前不能寫「已同步」
   useSync.setState({ asking: null, status: "syncing" });
   // 先存選擇再送題庫。帳號還沒問過的，沒存成也不會公開；以前選過共享、這次不要的，就把這台帶進去的標成只有自己
-  const keepPrivate = () => byDefault === false && useQuestionLibrary.setState((s) => ({ banks: s.banks.map((b) => (b.from ? b : { ...b, private: true as const, updatedAt: Date.now() })) }));
+  const keepPrivate = () => byDefault === false && useQuestionLibrary.setState((s) => ({ banks: s.banks.map((b) => (b.from ? b : { ...b, private: true as const, updatedAt: newer(b.updatedAt) })) }));
   // 選擇還在送的時候，別的動作觸發的同步也要等它：不然題庫會搶先公開
   if (byDefault !== undefined) choosing = changeSharing({ byDefault }).then(() => {}, () => void keepPrivate()).finally(() => (choosing = null));
   void sync();

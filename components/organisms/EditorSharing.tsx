@@ -45,9 +45,9 @@ export function useEditorSharing(initial: BankDraft, draft: Pick<SavedBank, "tit
     /** 跟著題庫存的選擇：還沒登入、還沒同步的也記得住 */
     private: picked === null ? (share?.open ? undefined : collides && !wanted ? true : initial.private) : picked ? undefined : (true as const),
     /** 已經有代碼的要另外告訴伺服器。打開之前先等這次改的存進去，不然會先公開改之前的樣子 */
-    async apply() {
-      const id = initial.id;
-      if (!id || !share || picked === null || picked === share.open) return;
+    async apply(id: string) {
+      // 新增的還沒有代碼：選只有自己的跟著題庫走（private），選共享的要另外說，預設不共享的老師才開得起來
+      if (!user || picked === null || (share ? picked === share.open : !picked)) return;
       try {
         if (picked && !(await stored(id))) throw new Error("not stored");
         await changeSharing({ bankId: id, open: picked, ...(picked && { names: agreed }) });

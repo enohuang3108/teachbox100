@@ -52,18 +52,23 @@ interface SyncView {
 /** 畫面要的狀態，不存起來。頂列每頁都有，所以放在這個輕的檔，同步引擎（sync.ts）用到才載 */
 export const useSync = create<SyncView>()(() => ({ status: "idle", over: 0, asking: null, expired: null, switching: null, leaving: null }));
 
+/**
+ * 這一份現在的時間，一定比原本的新。雲端用它比哪一份較新，但學校的電腦時鐘常常慢：
+ * 直接用這台的時間，剛存的會被當成比較舊，過幾秒又變回去
+ */
+export const newer = (...than: (number | undefined)[]) => Math.max(Date.now(), ...than.map((at) => (at ?? 0) + 1));
+
 export function noteRemoved(kind: Kind, id: string) {
   if (!useSyncState.getState().user) return;
-  useSyncState.setState((s) => ({ removed: { ...s.removed, [`${kind}:${id}`]: Date.now() } }));
+  useSyncState.setState((s) => ({ removed: { ...s.removed, [`${kind}:${id}`]: newer(s.known[`${kind}:${id}`]) } }));
 }
 
 /** 復原刪除：當成剛改過，比雲端的刪除紀錄新 */
 export function noteRestored<T extends { id: string; updatedAt: number }>(kind: Kind, item: T): T {
-  useSyncState.setState((s) => {
-    const { [`${kind}:${item.id}`]: _, ...removed } = s.removed;
-    return { removed };
-  });
-  return { ...item, updatedAt: Date.now() };
+  const key = `${kind}:${item.id}`;
+  const { known, removed: { [key]: gone, ...removed } } = useSyncState.getState();
+  useSyncState.setState({ removed });
+  return { ...item, updatedAt: newer(item.updatedAt, gone, known[key]) };
 }
 
 /** 別的分頁改了就跟上；不跟的話，這個分頁下次存檔會蓋掉那邊新增的 */

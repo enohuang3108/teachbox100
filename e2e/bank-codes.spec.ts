@@ -329,3 +329,21 @@ test("改共享中的題庫，儲存前先提醒別的老師會拿到新的；�
   await expect(editor).toHaveCount(0);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("question-banks")!).state.banks[0].questions[0].text)).toBe("改過的題目");
 });
+
+test("預設不共享的老師，新增題庫時打開共享：存完真的共享", async ({ page }) => {
+  const sent = await fakeAccount(page, [], { author: "", byDefault: false, player: "u1.x", mine: {}, banks: {} });
+  await page.goto("/my/banks?signed-in=1");
+  await page.getByRole("button", { name: "新增題庫" }).click();
+  const editor = page.getByRole("dialog", { name: "新增題庫" });
+  await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill("要共享的");
+  await fillFirst(editor);
+  for (let n = 2; n <= 5; n++) {
+    await editor.getByRole("button", { name: "新增題目", exact: true }).click();
+    await editor.getByRole("combobox", { name: `第 ${n} 題題型` }).selectOption("boolean");
+    await editor.getByRole("textbox", { name: `第 ${n} 題題目` }).fill(`題目 ${n}`);
+  }
+  await editor.getByRole("switch", { name: "共享" }).click();
+  await editor.getByRole("button", { name: "儲存" }).click();
+  const id = await page.evaluate(() => JSON.parse(localStorage.getItem("question-banks")!).state.banks[0].id as string);
+  await expect.poll(() => sent).toEqual([{ userId: "u1", bankId: id, open: true, names: [] }]);
+});

@@ -1,4 +1,4 @@
-import { followOtherTabs, noteRemoved } from "@/lib/library/state";
+import { followOtherTabs, newer, noteRemoved } from "@/lib/library/state";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -66,7 +66,7 @@ export const useLessonLibrary = create<LessonLibrary>()(
       opened: {},
       saveLesson: ({ id = crypto.randomUUID(), title, unit, setup, bank }) => {
         const { lessons, opened } = get();
-        const saved: Lesson = { v: 1, id, title: title.trim(), unit, setup, bank, updatedAt: Date.now() };
+        const saved: Lesson = { v: 1, id, title: title.trim(), unit, setup, bank, updatedAt: newer(lessons.find((l) => l.id === id)?.updatedAt) };
         if (!storeLessons([saved, ...lessons.filter((l) => l.id !== id)])) return false;
         set({ opened: { ...opened, [unit]: id } });
         return true;
