@@ -35,6 +35,8 @@ export interface PublicSearch {
   query: string;
   grade: number | null;
   subject: string | null;
+  /** 只看官方的 108 課綱題庫 */
+  official: boolean;
   /** 從哪裡接著看；第一頁是 null */
   after: Cursor | null;
   sort: "plays" | "new";
@@ -50,6 +52,7 @@ export const isPublicSearch = (v: unknown): v is PublicSearch => {
     typeof s?.query === "string" && s.query.length <= MAX_QUERY &&
     (s.grade === null || s.grade === NO_GRADE || isGrade(s.grade)) &&
     (s.subject === null || s.subject === UNSORTED || isSubject(s.subject)) &&
+    typeof s.official === "boolean" &&
     (s.sort === "plays" || s.sort === "new") &&
     (s.after === null || (Array.isArray(s.after) && s.after.length === 2 && s.after.every((n) => Number.isSafeInteger(n))))
   );

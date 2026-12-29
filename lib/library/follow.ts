@@ -1,7 +1,7 @@
 import { toast } from "sonner";
 import { bankFull } from "@/lib/library/full";
 import { putJoined, useQuestionLibrary } from "@/lib/questions/library";
-import type { FollowRequest, FollowResponse, PlayRequest, SharedBank, Sharing } from "./bank-code";
+import type { BankPage, FollowRequest, FollowResponse, PlayRequest, SharedBank, Sharing } from "./bank-code";
 import { notePlay } from "./my-plays";
 import { useSyncState } from "./state";
 
@@ -11,11 +11,15 @@ const post = (path: string, body: object, signal: AbortSignal = AbortSignal.time
 /** 查不到的原因，直接給老師看 */
 export class BankCodeError extends Error {}
 
-/** 用代碼查一份題庫；查不到丟 BankCodeError */
-export async function lookUpBank(code: string): Promise<SharedBank> {
+/** 用代碼查整份題庫；查不到丟 BankCodeError */
+export const lookUpBank = (code: string) => read<SharedBank>(code);
+/** 預覽用：從第幾題開始的一批 */
+export const previewBank = (code: string, from: number) => read<BankPage>(code, from);
+
+async function read<T>(code: string, from?: number): Promise<T> {
   const own = Object.entries(useSyncState.getState().sharing.banks).find(([, bank]) => bank.code === code);
   if (own) throw new BankCodeError("這是你自己的題庫，已經在清單裡了");
-  const res = await post("/api/bank-codes", { code }).catch(() => null);
+  const res = await post("/api/bank-codes", { code, from }).catch(() => null);
   if (res?.status === 404) throw new BankCodeError("找不到這個代碼，可能打錯了，或作者已經收回");
   if (res?.status === 410) throw new BankCodeError("這份題庫已下架");
   if (res?.status === 429) throw new BankCodeError("查太多次了，請稍後再試");

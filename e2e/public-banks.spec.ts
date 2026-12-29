@@ -9,18 +9,22 @@ const SUN = bank(2, "三年級自然", { plays: 120 });
 const MOON = bank(3, "月亮", { grade: -1, subject: "未分類" });
 
 async function fakeLibrary(page: Page) {
-  const seen = { searches: [] as { query: string; grade: number | null; subject: string | null; sort: string; after: unknown }[], down: false, reports: [] as object[] };
+  const seen = { searches: [] as { query: string; grade: number | null; subject: string | null; official: boolean; sort: string; after: unknown }[], down: false, reports: [] as object[], from: [] as (number | undefined)[] };
   await page.route("**/api/public-banks", async (route) => {
     if (seen.down) return route.fulfill({ status: 503, json: {} });
     const search = route.request().postDataJSON() as (typeof seen.searches)[number];
     seen.searches.push(search);
-    const banks = search.query === "沒有" ? [] : search.after ? [SUN, bank(4, "第二頁")] : [SUN, MOON];
+    const banks = search.query === "沒有" ? [] : search.official ? [bank(5, "108 課綱 3 年級自然", { author: "TeachBox100" })] : search.after ? [SUN, bank(4, "第二頁")] : [SUN, MOON];
     await route.fulfill({ json: { banks, next: search.query || search.after ? null : [0, 9] } });
   });
   await page.route("**/api/bank-codes", async (route) => {
-    const body = route.request().postDataJSON() as { code?: string; banks?: { id: string }[] };
+    const body = route.request().postDataJSON() as { code?: string; from?: number; banks?: { id: string }[] };
     if (!body.code) return route.fulfill({ json: { banks: body.banks!.map(({ id }) => ({ id, state: "same", author: "阿明老師" })), next: body.banks!.length } });
-    await route.fulfill({ json: { id: "from-2", code: body.code, version: 1, title: "三年級自然", author: "阿明老師", questions: Array.from({ length: 8 }, (_, i) => question(i + 1)) } });
+    const big = body.code === "AAAAA5";
+    const questions = Array.from({ length: big ? 65 : 8 }, (_, i) => question(i + 1));
+    const whole = { id: big ? "from-5" : "from-2", code: body.code, version: 1, title: big ? "108 課綱 3 年級自然" : "三年級自然", author: big ? "TeachBox100" : "阿明老師", questions };
+    seen.from.push(body.from);
+    await route.fulfill({ json: body.from === undefined ? whole : { ...whole, questions: questions.slice(body.from, body.from + 30), total: questions.length } });
   });
   await page.route("**/api/public-banks/report", async (route) => {
     seen.reports.push(route.request().postDataJSON() as object);
@@ -61,7 +65,7 @@ test("用關鍵字、年級、科目找，換排序，看更多不重複；找�
   await page.getByRole("combobox", { name: "年級" }).selectOption("三年級");
   await page.getByRole("combobox", { name: "科目" }).selectOption("自然");
   await page.getByRole("button", { name: "最新" }).click();
-  await expect.poll(() => seen.searches.at(-1)).toEqual({ query: "", grade: 3, subject: "自然", sort: "new", after: null });
+  await expect.poll(() => seen.searches.at(-1)).toEqual({ query: "", grade: 3, subject: "自然", official: false, sort: "new", after: null });
   await page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" }).pressSequentially("沒有");
   await expect(page.getByText("沒有符合的題庫")).toBeVisible();
   // 打字停下來才找，不是每個字都找
@@ -72,6 +76,32 @@ test("用關鍵字、年級、科目找，換排序，看更多不重複；找�
   seen.down = false;
   await page.getByRole("button", { name: "再試一次" }).click();
   await expect(card(page, "三年級自然")).toBeVisible();
+});
+
+test("108 課綱另外一類；預覽先拿 30 題，看到第 20 題左右才拿下一批，加入的是整份", async ({ page }) => {
+  const seen = await fakeLibrary(page);
+  await page.goto("/my/shared");
+  await page.getByRole("button", { name: "108 課綱", exact: true }).click();
+  await expect(card(page, "108 課綱 3 年級自然")).toBeVisible();
+  await expect(card(page, "月亮")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "預覽108 課綱 3 年級自然" }).click();
+  const viewer = page.getByRole("dialog", { name: "108 課綱 3 年級自然" });
+  await expect(viewer.getByText("第 30 題")).toBeAttached();
+  await viewer.getByText("第 12 題").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300); // 等到確定沒有多拿
+  expect(seen.from).toEqual([0]);
+  await viewer.getByText("第 21 題").scrollIntoViewIfNeeded();
+  await expect(viewer.getByText("第 60 題")).toBeAttached();
+  expect(seen.from).toEqual([0, 30]);
+  await viewer.getByText("第 60 題").scrollIntoViewIfNeeded();
+  await expect(viewer.getByText("第 65 題")).toBeAttached();
+  await expect(viewer.getByRole("listitem")).toHaveCount(65);
+  expect(seen.from).toEqual([0, 30, 60]);
+
+  await viewer.getByRole("button", { name: /加入我的題庫/ }).click();
+  await expect(viewer.getByText("已加入")).toBeVisible();
+  expect(seen.from.at(-1)).toBeUndefined();
 });
 
 test("檢舉要登入、選原因才送得出去", async ({ page }) => {

@@ -14,16 +14,19 @@ const HALF_HOUR = 30 * 60;
 /** 幾個不同的人檢舉就先隱藏 */
 export const HIDE_AT = 3;
 
+/** 官方題庫都在這個帳號底下，沒有人能登入它（lib/library/official.ts）；登入產生的 id 是 32 碼亂數，不會撞到 */
+export const OFFICIAL_USER = "teachbox100";
+
 const TAG = "public-banks";
 export const forgetPublic = () => changed([TAG]);
 
 type Row = { code: string; title: string; name: string | null; grade: number; subject: string; easy: number; normal: number; hard: number; plays: number; seq: string | number };
 
-export async function searchPublic({ query, grade, subject, after, sort }: PublicSearch): Promise<PublicPage> {
+export async function searchPublic({ query, grade, subject, official, after, sort }: PublicSearch): Promise<PublicPage> {
   const terms = queryTerms(query).sort();
   // 打了字卻沒有一個能找的（只有標點）：什麼都不符合，不是全部列出來
   if (query.trim() && !terms.length) return { banks: [], next: null };
-  return cached({ key: [TAG, JSON.stringify([terms, grade, subject, after, sort])], mark: TAG, maxAge: HALF_HOUR }, async () => {
+  return cached({ key: [TAG, JSON.stringify([terms, grade, subject, official, after, sort])], mark: TAG, maxAge: HALF_HOUR }, async () => {
     // 反正要連資料庫了，順便把累積的局數寫回來
     await flushPlays().catch((error) => console.error("[plays] flush failed", error));
     const byPlays = sort === "plays";
@@ -31,9 +34,9 @@ export async function searchPublic({ query, grade, subject, after, sort }: Publi
       `select s.code, p.title, p.grade, p.subject, p.easy, p.normal, p.hard, p.plays, p.seq, a.name from public_banks p
        join bank_shares s on s.user_id = p.user_id and s.bank_id = p.bank_id and s.open and ${NOT_BLOCKED}
        left join authors a on a.user_id = p.user_id
-       where ($1::text[] = '{}' or p.terms @> $1) and ($2::int is null or p.grade = $2) and ($3::text is null or p.subject = $3) and ($4::bigint is null or ${byPlays ? "(p.plays, p.seq) < ($5::int, $4)" : "p.seq < $4 and $5::int is not null"})
+       where ($1::text[] = '{}' or p.terms @> $1) and ($2::int is null or p.grade = $2) and ($3::text is null or p.subject = $3) and ($4::bigint is null or ${byPlays ? "(p.plays, p.seq) < ($5::int, $4)" : "p.seq < $4 and $5::int is not null"}) and ($7::text is null or p.user_id = $7)
        order by ${byPlays ? "p.plays desc, " : ""}p.seq desc limit $6`,
-      [terms, grade, subject, after?.[1] ?? null, after?.[0] ?? null, PAGE + 1],
+      [terms, grade, subject, after?.[1] ?? null, after?.[0] ?? null, PAGE + 1, official ? OFFICIAL_USER : null],
     );
     const page = rows.slice(0, PAGE);
     return {

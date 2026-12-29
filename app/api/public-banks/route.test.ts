@@ -12,7 +12,7 @@ vi.mock("@/lib/short-link", () => ({ allowAction: (...a: unknown[]) => allowActi
 vi.mock("@/lib/library/public-server", () => ({ report: (...a: unknown[]) => report(...a), searchPublic: (...a: unknown[]) => searchPublic(...a) }));
 const send = async (route: (r: Request) => Promise<Response>, body: unknown) => (await route(new Request("http://x", { method: "POST", body: JSON.stringify(body) }))).status;
 const bad = { code: "K7M3QP", reason: "privacy" };
-const all = { query: "", grade: null, subject: null, after: null, sort: "plays" };
+const all = { query: "", grade: null, subject: null, official: false, after: null, sort: "plays" };
 
 beforeEach(() => {
   getSession.mockReset().mockResolvedValue({ user: { id: "u1" } });

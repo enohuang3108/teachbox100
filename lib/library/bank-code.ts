@@ -20,6 +20,10 @@ export function bankCodeFrom(input: string) {
 /** 少於這個題數不自動共享：多半是試做，或只有範本那兩題 */
 export const MIN_SHARED = 5;
 
+/** 預覽一次給幾題；看到倒數第 10 題就拿下一批 */
+export const PREVIEW_PAGE = 30;
+export type BankPage = SharedBank & { total: number };
+
 /** 作者沒填名字時 */
 export const NO_NAME = "一位老師";
 export const MAX_AUTHOR = 20;

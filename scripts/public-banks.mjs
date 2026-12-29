@@ -30,7 +30,7 @@ const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const [action = "list", hash = ""] = args.filter((a) => !a.startsWith("--"));
 const REASONS = { privacy: "個資", copyright: "版權", unfit: "不適合學生", wrong: "錯很多" };
-const GRADES = ["不分年級", "一年級", "二年級", "三年級", "四年級", "五年級", "六年級"];
+const GRADES = ["不分年級", "一年級", "二年級", "三年級", "四年級", "五年級", "六年級", "七年級", "八年級", "九年級"];
 const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
 const query = (sql, params) => db.query(sql, params);
 

@@ -8,8 +8,8 @@ import { GradeSubject } from "@/components/molecules/GradeSubject";
 import { PlayCount } from "@/components/molecules/PlayCount";
 import { Empty, MyShell } from "@/components/my/MyPage";
 import { BankViewer } from "@/components/organisms/BankViewer";
-import { bankCodeFrom, type SharedBank } from "@/lib/library/bank-code";
-import { BankCodeError, joinBank, lookUpBank } from "@/lib/library/follow";
+import { bankCodeFrom, type BankPage, type SharedBank } from "@/lib/library/bank-code";
+import { BankCodeError, joinBank, lookUpBank, previewBank } from "@/lib/library/follow";
 import { MAX_QUERY, NO_GRADE, placeLabel, UNSORTED, type PublicBank, type PublicPage, type PublicSearch } from "@/lib/library/public";
 import { findPublic } from "@/lib/library/public-client";
 import { useSyncState } from "@/lib/library/state";
@@ -19,7 +19,7 @@ import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { Check, Plus } from "lucide-react";
 import { Link } from "next-view-transitions";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 const PRESS = "transition-[background-color,transform] duration-hover ease-out active:scale-[0.97]";
@@ -27,6 +27,10 @@ const SORTS = [
   { value: "plays", label: "最多人玩" },
   { value: "new", label: "最新" },
 ] as const;
+const KINDS = [
+  { official: false, label: "全部" },
+  { official: true, label: "108 課綱" },
+];
 type Filter = Omit<PublicSearch, "after">;
 
 /** 用代碼查到的整份題庫，排成清單上的一列。局數要從清單才拿得到 */
@@ -41,7 +45,7 @@ const listed = ({ id, code, title, author, grade, subject, questions }: SharedBa
 /** 共享題庫：左欄找，右欄清單；手機由上往下排 */
 export function PublicBankList() {
   const [typed, setTyped] = useState("");
-  const [filter, setFilter] = useState<Filter>({ query: "", grade: null, subject: null, sort: "plays" });
+  const [filter, setFilter] = useState<Filter>({ query: "", grade: null, subject: null, official: false, sort: "plays" });
   /** 結果記著是哪一組條件的：條件一改，舊結果就當成還在找 */
   const [found, setFound] = useState<{ filter: Filter; page: PublicPage | null }>();
   /** 打的字像題庫代碼時查到的那一份，或查不到的原因；記著是哪個代碼的，改了字就不算 */
@@ -50,9 +54,25 @@ export function PublicBankList() {
   const [attempt, setAttempt] = useState(0);
   const [loading, setLoading] = useState(false);
   const [dialog, setDialog] = useState<{ kind: "view" | "report"; bank: PublicBank } | null>(null);
-  /** 點開預覽才拿的整份題目；關掉再開不用重拿 */
-  const [whole, setWhole] = useState<Record<string, SharedBank>>({});
-  const keep = (bank: SharedBank) => setWhole((w) => ({ ...w, [bank.id]: bank }));
+  /** 預覽過的題目，一批一批接上去；關掉再開不用重拿 */
+  const [read, setRead] = useState<Record<string, BankPage>>({});
+  const fetching = useRef(new Set<string>());
+  const readMore = useCallback(async (bank: Pick<PublicBank, "id" | "code">, from: number) => {
+    const key = `${bank.id}:${from}`;
+    if (fetching.current.has(key)) return;
+    fetching.current.add(key);
+    try {
+      const got = await previewBank(bank.code, from);
+      setRead((all) => {
+        const have = all[bank.id];
+        // 看到一半作者改了：前後兩批對不起來，從頭來
+        if (from && have?.version !== got.version) return Object.fromEntries(Object.entries(all).filter(([id]) => id !== bank.id));
+        return { ...all, [bank.id]: { ...got, questions: [...(from ? have.questions : []), ...got.questions] } };
+      });
+    } finally {
+      fetching.current.delete(key);
+    }
+  }, []);
   const [joining, setJoining] = useState<string | null>(null);
   const banks = useQuestionLibrary((s) => s.banks);
   const mine = useSyncState((s) => s.sharing.banks);
@@ -65,7 +85,7 @@ export function PublicBankList() {
       lookUpBank(code)
         .then((bank) => {
           if (!alive) return;
-          keep(bank);
+          setRead((all) => ({ ...all, [bank.id]: { ...bank, total: bank.questions.length } }));
           setByCode({ code, bank: listed(bank) });
         })
         .catch((error) => alive && setByCode({ code, error: error instanceof BankCodeError ? error.message : undefined }));
@@ -97,7 +117,7 @@ export function PublicBankList() {
   const page = now?.page;
   const coded = byCode?.code === code ? byCode : undefined;
   const shown = [...(coded?.bank ? [coded.bank] : []), ...(page?.banks.filter((b) => b.id !== coded?.bank?.id) ?? [])];
-  const searching = filter.query !== "" || filter.grade !== null || filter.subject !== null;
+  const searching = filter.query !== "" || filter.grade !== null || filter.subject !== null || filter.official;
 
   const loadMore = async () => {
     if (!now || !page?.next) return;
@@ -116,7 +136,7 @@ export function PublicBankList() {
   const join = async (bank: PublicBank) => {
     setJoining(bank.id);
     try {
-      const got = whole[bank.id] ?? (await lookUpBank(bank.code));
+      const got = await lookUpBank(bank.code);
       if (joinBank(got)) {
         track("join-bank", { questions: got.questions.length });
         toast(`已加入「${got.title}」`);
@@ -135,16 +155,22 @@ export function PublicBankList() {
     const own = banks.find((b) => mine[b.id]?.code === bank.code);
     return own && activeQuestions(own);
   };
-  const view = (bank: PublicBank) => {
-    setDialog({ kind: "view", bank });
-    if (whole[bank.id] || ownQuestions(bank)) return;
-    lookUpBank(bank.code)
-      .then(keep)
-      .catch((error) => {
-        setDialog((d) => (d?.kind === "view" && d.bank.id === bank.id ? null : d));
-        toast.error(error instanceof BankCodeError ? error.message : "暫時打不開，請稍後再試");
-      });
-  };
+  const viewed = dialog?.kind === "view" ? dialog.bank : null;
+  const got = viewed && read[viewed.id];
+  const local = viewed && ownQuestions(viewed);
+  const [viewId, viewCode, have] = [viewed?.id, viewed?.code, got?.questions.length ?? 0];
+  // 點開、或看到一半作者改了要從頭來：拿第一批
+  useEffect(() => {
+    if (!viewId || !viewCode || have || local) return;
+    readMore({ id: viewId, code: viewCode }, 0).catch((error) => {
+      setDialog((d) => (d?.kind === "view" && d.bank.id === viewId ? null : d));
+      toast.error(error instanceof BankCodeError ? error.message : "暫時打不開，請稍後再試");
+    });
+  }, [viewId, viewCode, have, local, readMore]);
+  const total = got?.total ?? 0;
+  const onMore = useCallback(() => {
+    if (viewId && viewCode && have < total) readMore({ id: viewId, code: viewCode }, have).catch(() => toast.error("後面的題目暫時拿不到，請稍後再試"));
+  }, [viewId, viewCode, have, total, readMore]);
 
   /** 還沒加入是「加入我的題庫」，加過的帶去選遊戲 */
   const action = (bank: PublicBank, long = false) => {
@@ -180,18 +206,33 @@ export function PublicBankList() {
       }
     >
       <div aria-busy={!now}>
-        <div role="group" aria-label="排序" className="mb-4 flex gap-1">
-          {SORTS.map(({ value, label }) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={filter.sort === value}
-              onClick={() => setFilter((f) => ({ ...f, sort: value }))}
-              className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-bold outline-none focus-visible:ring-2", PRESS, filter.sort === value ? "bg-sand text-ink" : "text-ink-soft hover:bg-ink/5")}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div role="group" aria-label="分類" className="bg-sand inline-flex rounded-full p-[3px]">
+            {KINDS.map(({ official, label }) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={filter.official === official}
+                onClick={() => setFilter((f) => ({ ...f, official }))}
+                className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-extrabold outline-none focus-visible:ring-2", PRESS, filter.official === official ? "bg-ink text-paper" : "hover:bg-ink/8")}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div role="group" aria-label="排序" className="flex gap-1">
+            {SORTS.map(({ value, label }) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={filter.sort === value}
+                onClick={() => setFilter((f) => ({ ...f, sort: value }))}
+                className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-bold outline-none focus-visible:ring-2", PRESS, filter.sort === value ? "bg-sand text-ink" : "text-ink-soft hover:bg-ink/5")}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
         {!now ? (
           <ul className="space-y-2.5" aria-label="讀取中">
@@ -223,7 +264,7 @@ export function PublicBankList() {
                   <button
                     type="button"
                     aria-label={`預覽${bank.title}`}
-                    onClick={() => view(bank)}
+                    onClick={() => setDialog({ kind: "view", bank })}
                     className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer rounded-2xl py-4 pl-5 text-left outline-none focus-visible:ring-2 md:pl-6"
                   >
                     <span className="text-h3 line-clamp-2">{bank.title}</span>
@@ -257,7 +298,9 @@ export function PublicBankList() {
         <BankViewer
           title={dialog.bank.title}
           description={`${dialog.bank.author}，${placeLabel(dialog.bank.grade, dialog.bank.subject)}`}
-          questions={whole[dialog.bank.id]?.questions ?? ownQuestions(dialog.bank) ?? null}
+          questions={local || got?.questions || null}
+          total={local ? undefined : got?.total}
+          onMore={have < total ? onMore : undefined}
           onClose={() => setDialog(null)}
           actions={
             <>

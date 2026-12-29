@@ -87,7 +87,7 @@ describe.each<[string, State, () => Promise<unknown>, string]>([
     await sync("u1", [roster(["不相干的人"], ++at)]); // 全部重新判斷
     expect(await status()).toBe(to);
     // 找得到、讀得到的只有共享中
-    expect((await searchPublic({ query: "", grade: null, subject: null, after: null, sort: "new" })).banks).toHaveLength(to === "共享中" ? 1 : 0);
+    expect((await searchPublic({ query: "", grade: null, subject: null, official: false, after: null, sort: "new" })).banks).toHaveLength(to === "共享中" ? 1 : 0);
     expect((await joined()) === "跟著更新").toBe(to === "共享中");
   });
 });

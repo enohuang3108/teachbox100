@@ -36,6 +36,14 @@ describe("POST /api/bank-codes", () => {
     expect(refundGuess).not.toHaveBeenCalled();
   });
 
+  it("預覽一次只給 30 題，附總題數；沒說從哪裡開始就給整份", async () => {
+    readBank.mockResolvedValue({ title: "自然", version: 3, questions: Array.from({ length: 65 }, (_, i) => i) });
+    const get = async (from?: number) => (await post({ code: "K7M3QP", from })).json();
+    expect(await get(0)).toMatchObject({ total: 65, version: 3, questions: Array.from({ length: 30 }, (_, i) => i) });
+    expect((await get(60)).questions).toEqual([60, 61, 62, 63, 64]);
+    expect((await get()).questions).toHaveLength(65);
+  });
+
   it("下架跟找不到分得出來，也不算猜錯", async () => {
     readBank.mockResolvedValue("removed");
     expect((await post({ code: "K7M3QP" })).status).toBe(410);
@@ -61,6 +69,7 @@ describe("POST /api/bank-codes", () => {
     ["太頻繁", 429, () => allowCodeRead.mockResolvedValue(false), { code: "K7M3QP" }],
     ["猜太多次", 429, () => allowGuess.mockResolvedValue("no"), { code: "K7M3QP" }],
     ["代碼格式不對", 400, () => {}, { code: "K7M3Q0" }],
+    ["從第幾題開始不是數字", 400, () => {}, { code: "K7M3QP", from: -1 }],
     ["一次問太多份", 400, () => {}, { banks: Array(51).fill({ id: "from-a", code: "K7M3QP", version: 1 }) }],
     ["不是 JSON", 400, () => {}, "{"],
   ])("%s回 %i，不讀題庫", async (_, status, prepare, body) => {

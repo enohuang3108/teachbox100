@@ -1,8 +1,10 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { plays, resetCache } from "./cache-mock";
+import type { SavedBank } from "@/lib/questions/library";
+import { noteChanged, plays, resetCache } from "./cache-mock";
 import { joinedId } from "./joined-id";
 import { flushPlays, playerFrom, playerPass } from "./plays";
 import { isPublicSearch, NO_GRADE, placeLabel, queryTerms, titleTerms, UNSORTED, type Cursor, type PublicSearch } from "./public";
+import { publishOfficial } from "./official";
 import { report, searchPublic } from "./public-server";
 import { deleteUser, readBank, readSharing, setAuthor, setOpen } from "./sharing";
 import { admin, bank, gone, migrate, pg, q, reset, roster, sync, T } from "./test-db";
@@ -12,7 +14,7 @@ vi.mock("@/lib/db", () => import("./test-db"));
 vi.mock("@/lib/short-link", () => import("./cache-mock"));
 vi.mock("next/cache", () => import("./cache-mock"));
 
-const all: PublicSearch = { query: "", grade: null, subject: null, after: null, sort: "new" };
+const all: PublicSearch = { query: "", grade: null, subject: null, official: false, after: null, sort: "new" };
 const titles = async (search: Partial<PublicSearch> = {}) => (await searchPublic({ ...all, ...search })).banks.map((b) => b.title);
 const codeOf = async (id: string, user = "u1") => (await readSharing(user)).banks[id].code;
 
@@ -58,6 +60,25 @@ describe("共享題庫", () => {
     expect(await titles({ subject: "自然" })).toEqual(["太空與月亮", "三年級自然：太陽"]);
     expect(await titles({ grade: 4 })).toEqual(["分數加減 ABC"]);
     expect(await titles({ grade: NO_GRADE, query: "月亮" })).toEqual(["太空與月亮"]);
+  });
+
+  it("官方題庫在 108 課綱分類，超過 50 份也放得進去；重跑只更新有改的，代碼不變", async () => {
+    const official = Array.from({ length: 52 }, (_, i) => ({ ...(bank(`g${i}`, T, { grade: (i % 9) + 1, subject: "數學" }).data as SavedBank) }));
+    await sync("u1", [bank("老師的", T, { grade: 1 })]);
+    expect((await publishOfficial(official, { dryRun: true })).written).toHaveLength(52);
+    expect(await titles({ official: true })).toEqual([]);
+    await publishOfficial(official);
+    const { rows } = await pg.query<{ n: number }>("select count(*)::int as n from public_banks where user_id = 'teachbox100'");
+    expect(rows[0].n).toBe(52);
+    const first = await searchPublic({ ...all, official: true });
+    expect(first.banks[0]).toMatchObject({ grade: 1, author: "TeachBox100" });
+    expect(await titles({ official: true, grade: 1 })).not.toContain("老師的");
+    expect(await titles({ grade: 1 })).toContain("老師的");
+    const code = await codeOf("g0", "teachbox100");
+    const again = await publishOfficial(official.map((b) => (b.id === "g0" ? { ...b, title: "改過" } : b)));
+    expect(again).toEqual({ written: ["改過"], codes: [code] });
+    await noteChanged(["public-banks"]);
+    expect(await titles({ official: true, query: "改過" })).toEqual(["改過"]);
   });
 
   it.each(["new", "plays"] as const)("照 %s 排時分頁不漏也不重複", async (sort) => {
