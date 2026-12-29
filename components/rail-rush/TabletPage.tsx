@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Axe, LocateFixed } from "lucide-react";
 import RailLite, { RailLiteCanvas } from "@/components/rail-rush-lite/RailLite";
 import { setFirstMap } from "@/components/rail-rush-lite/unit";
+import { STAGE_COLORS } from "@/components/home/stage";
 import { ZhuyinFontController } from "@/components/atoms/ZhuyinFontController";
 import { ConnectionNote, JoinGate } from "@/components/organisms/JoinGate";
 import { TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuestionCard";
@@ -54,7 +55,7 @@ function Tablet({ name, code }: { name: string; code: string }) {
       {snapshot && <ZhuyinFontController forced={snapshot.zhuyin} />}
       {!waiting && <TabletStage snapshot={snapshot} game={game} color={colorOf(Math.max(0, player))} live={connected} />}
       {(waiting || !connected) && (
-        <div className={cn("absolute inset-0 z-10 grid place-items-center p-6", waiting ? "bg-paper" : "bg-paper/80")}>
+        <div className={cn("absolute inset-0 z-10 grid place-items-center p-6", !waiting && "bg-paper/80")} style={waiting ? { backgroundColor: STAGE_COLORS[0] } : undefined}>
           <div className="flex max-w-sm flex-col items-center gap-4 text-center">
             {connected && player >= 0 ? (
               <>

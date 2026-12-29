@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
+import { STAGE_COLORS } from "@/components/home/stage";
 import { claimDevice, type RelayStatus } from "@/lib/live-room";
 
 /** 網址 # 後面：房號，QR 掃的還有「.驗證碼」 */
@@ -14,17 +15,19 @@ const SUBMIT = "bg-ink text-paper hover:bg-ink/85 mt-2 h-14 w-full cursor-pointe
 /** 學生打開的第一個畫面：左上角站名、單元的圖、一張表單。直的上下排，橫的（平板）左圖右表單，鍵盤彈出來才放得下 */
 function Frame({ image, title, children }: { image: string; title: string; children: ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-6 p-6 landscape:max-w-4xl landscape:flex-row landscape:items-center landscape:gap-12">
-      <p className="text-ink absolute top-4 left-4 flex items-center gap-2 text-base font-extrabold md:top-6 md:left-6">
-        <Image src="/icons/box.svg" alt="" width={28} height={28} unoptimized />
-        教學箱子
-      </p>
-      <div className="flex flex-col items-center landscape:flex-1">
-        <Image src={image} alt="" width={640} height={480} unoptimized priority className="h-auto w-52 landscape:w-full landscape:max-w-80" />
-      </div>
-      <div className="flex flex-col gap-4 landscape:flex-1">
-        <h1 className="text-h1 text-ink text-center landscape:text-left">{title}</h1>
-        {children}
+    <main className="min-h-dvh" style={{ backgroundColor: STAGE_COLORS[0] }}>
+      <div className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-6 p-6 landscape:max-w-4xl landscape:flex-row landscape:items-center landscape:gap-12">
+        <p className="text-ink absolute top-4 left-4 flex items-center gap-2 text-base font-extrabold md:top-6 md:left-6">
+          <Image src="/icons/box.svg" alt="" width={28} height={28} unoptimized />
+          教學箱子
+        </p>
+        <div className="flex flex-col items-center landscape:flex-1">
+          <Image src={image} alt="" width={640} height={480} unoptimized priority className="h-auto w-52 landscape:w-full landscape:max-w-80" />
+        </div>
+        <div className="flex flex-col gap-4 landscape:flex-1">
+          <h1 className="text-h1 text-ink text-center landscape:text-left">{title}</h1>
+          {children}
+        </div>
       </div>
     </main>
   );

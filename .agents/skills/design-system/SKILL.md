@@ -25,7 +25,7 @@ description: TeachBox100 的紙感設計語言 —— 色彩、字級、層級�
 
 | 要表達的 | 用 |
 |---|---|
-| 頁面底、卡片底 | `bg-paper`（頁）、`bg-card`（卡）、`bg-muted`（凹下去的區塊） |
+| 頁面底、卡片底 | 單元以外的頁一律用首頁的米白 `STAGE_COLORS[0]`（`components/home/stage.ts`，2026-12-29 定案）；單元頁 `bg-paper`；`bg-card`（卡）、`bg-muted`（凹下去的區塊） |
 | 次級底、選取態 | `bg-secondary` / `bg-accent`（hover） |
 | 主要文字 / 次要文字 | `text-foreground`、`text-muted-foreground` |
 | 分隔線 / 較實的邊 | `border-border`、`border-stone`、`border-ink` |

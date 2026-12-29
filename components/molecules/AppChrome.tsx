@@ -112,7 +112,7 @@ export const AppChrome = () => {
   return (
     <>
       {/* 手機：實心 header 佔位。浮動元素會壓到卡片標題，小螢幕沒有空間可以讓 */}
-      <header className="border-ink/8 bg-paper sticky top-0 z-(--z-overlay) border-b pt-[env(safe-area-inset-top)] md:hidden">
+      <header className="border-ink/8 sticky top-0 z-(--z-overlay) border-b pt-[env(safe-area-inset-top)] md:hidden" style={{ backgroundColor: STAGE_COLORS[0] }}>
         <div className="flex items-center justify-between px-3 py-1.5">
           <Logo size={44} />
           <div className="flex items-center gap-2">

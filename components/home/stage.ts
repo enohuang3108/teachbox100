@@ -4,7 +4,7 @@ import { hubs, pages } from "@/app/pages.config";
 export const DRAW_SKY = "#f7ecd2";
 /** 大富翁島的底色：以前跟首頁第三站共用，首頁改成整頁一色之後留在這裡 */
 export const MONOPOLY_SKY = "#ffe1a0";
-/** 首頁的背景：開場、四站、目錄，目前整頁同一色。3D 與靜態圖共用，換上 3D 時底色才不會跳 */
+/** 單元以外每一頁的底色（首頁、我的教材、關於、404、學生加入…），2026-12-29 定案統一。首頁的開場、四站、目錄也整頁同一色。3D 與靜態圖共用，換上 3D 時底色才不會跳 */
 const SKY = "#f8f3e8";
 export const STAGE_COLORS = [SKY, SKY, SKY, SKY, SKY, SKY] as const;
 
