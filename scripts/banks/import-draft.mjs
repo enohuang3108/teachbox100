@@ -35,8 +35,7 @@ const nextSlot = (size) => {
 };
 
 const LEVEL = { E: "easy", N: "normal", H: "hard" };
-const questions = [];
-const meta = {};
+const drafts = [];
 let topic = "";
 readFileSync(draft, "utf8").split("\n").forEach((line, i) => {
   if (!line.trim()) return;
@@ -46,6 +45,13 @@ readFileSync(draft, "utf8").split("\n").forEach((line, i) => {
   }
   const [level, text, answer, wrong = "", explanation = "", check = "", source = ""] = line.split("|").map((s) => s.trim());
   if (!LEVEL[level] || !text || !answer) throw new Error(`第 ${i + 1} 行格式不對：${line}`);
+  drafts.push({ topic, level, text, answer, wrong, explanation, check, source });
+});
+
+// 主題與難度打散：依照題庫順序出題時，才不會前面全是簡單的、同一個主題連著出
+const questions = [];
+const meta = {};
+shuffle(drafts).forEach(({ topic, level, text, answer, wrong, explanation, check, source }) => {
   const qid = `${id}-${String(questions.length + 1).padStart(3, "0")}`;
   const base = { id: qid, difficulty: LEVEL[level] };
   if (wrong) {

@@ -44,6 +44,8 @@ const SHARED: Record<string, string> = { 國語: "國語文", 國文: "國語文
 export const sharedSubject = (subject: string) => SHARED[subject] ?? subject;
 
 const NEGATIVE_LIMIT = 15;
+/** 同一個難度最多連續幾題；打散的 100 題碰巧連到這麼長幾乎不會發生 */
+const RUN_LIMIT = 12;
 const EXPLANATION_LIMIT = 60;
 const TEMPLATE_LIMIT = 4;
 const SIMILAR = 0.8;
@@ -210,6 +212,9 @@ export function checkBank(bank: unknown, entry: CatalogBank, meta: BankMeta): st
   const longest = choices.filter((q) => q.options!.every((o) => o === q.answer || chars(o) < chars(q.answer))).length;
   if (choices.length && longest / choices.length > 0.35) problems.push(`${longest} 題的正確答案是最長的選項，學生會猜到`);
   const negative = choices.filter((q) => /不是|不正確|錯誤|不屬於|不會|不能|不包括|不可以/.test(q.text)).length;
+  let run = 0;
+  const streak = Math.max(...bank.questions.map((q, i) => (run = q.difficulty === bank.questions[i - 1]?.difficulty ? run + 1 : 1)));
+  if (streak > RUN_LIMIT) problems.push(`同一個難度連續 ${streak} 題，順序要打散（最多 ${RUN_LIMIT}）`);
   if (negative > NEGATIVE_LIMIT) problems.push(`反向問法 ${negative} 題，最多 ${NEGATIVE_LIMIT} 題`);
 
   for (const topic of entry.topics) {
