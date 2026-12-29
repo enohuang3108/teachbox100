@@ -1,36 +1,41 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { readFile } from "node:fs/promises";
+import { PGlite } from "@electric-sql/pglite";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createOrder, findOrder, listSponsors, settleOrder } from "./sponsor-store";
 
+const pg = new PGlite();
+const neon = vi.hoisted(() => ({ down: false }));
 // 記憶體版的 Redis，只做用到的幾個指令
 const db = vi.hoisted(() => {
   process.env.KV_REST_API_URL = "https://redis.test"; // 模組一載入就會讀
   return { kv: new Map<string, unknown>(), hash: new Map<string, Map<string, unknown>>() };
 });
 vi.mock("server-only", () => ({}));
+vi.mock("@/lib/db", () => ({
+  db: () => ({ query: async (sql: string, params?: unknown[]) => { if (neon.down) throw new Error("down"); return pg.query(sql, params); } }),
+}));
 vi.mock("@upstash/redis", () => ({
   Redis: class {
     set = async (k: string, v: unknown) => void db.kv.set(k, structuredClone(v));
     get = async (k: string) => db.kv.get(k) ?? null;
     hgetall = async (k: string) => (db.hash.has(k) ? Object.fromEntries(db.hash.get(k)!) : null);
-    multi = () => {
-      const jobs: (() => void)[] = [];
-      return {
-        hsetnx: (k: string, f: string, v: unknown) => jobs.push(() => {
-          const h = db.hash.get(k) ?? new Map();
-          db.hash.set(k, h);
-          if (!h.has(f)) h.set(f, v);
-        }),
-        set: (k: string, v: unknown) => jobs.push(() => db.kv.set(k, v)),
-        expire: () => jobs.push(() => {}),
-        exec: async () => jobs.forEach((job) => job()),
-      };
+    hsetnx = async (k: string, f: string, v: unknown) => {
+      const h = db.hash.get(k) ?? new Map();
+      db.hash.set(k, h);
+      if (!h.has(f)) h.set(f, v);
     };
+    expire = async () => 1;
   },
 }));
 
-beforeEach(() => {
+beforeAll(async () => void (await pg.exec(await readFile("db/migrations/0011_sponsors.sql", "utf8"))));
+beforeEach(async () => {
+  vi.stubEnv("DATABASE_URL", "postgres://test");
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  neon.down = false;
   db.kv.clear();
   db.hash.clear();
+  await pg.exec("delete from sponsors");
 });
 
 describe("贊助訂單", () => {
@@ -60,7 +65,7 @@ describe("贊助訂單", () => {
   });
 
   it("同一個名字是同一個人、杯數加起來；最近請的在前，沒留名字或被藏的一筆一個人", async () => {
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ["Date"] });
     const ids: string[] = [];
     for (const [name, cups] of [["Eno", 1], ["", 3], ["乙", 5], ["", 1], ["eno", 10]] as const) {
       vi.advanceTimersByTime(1000);
@@ -69,8 +74,7 @@ describe("贊助訂單", () => {
       ids.push(id);
     }
     vi.useRealTimers();
-    const wall = [...db.hash.values()][0];
-    wall.set(ids[2], { ...(wall.get(ids[2]) as object), hidden: true });
+    await pg.query("update sponsors set hidden = true where order_id = $1", [ids[2]]);
     expect(await listSponsors()).toEqual({
       total: 4,
       sponsors: [
@@ -82,5 +86,39 @@ describe("贊助訂單", () => {
     });
     const few = await listSponsors(2);
     expect([few.total, few.sponsors.length]).toEqual([4, 2]);
+  });
+
+  it("付款時 Neon 連不上：照樣算付款成功，連上後名字自己補回來", async () => {
+    const { id, amount } = await createOrder(3, "小明老師");
+    neon.down = true;
+    expect(await settleOrder(id, amount)).toBe("ok");
+    expect((await findOrder(id))?.paid).toBe(true);
+    await expect(listSponsors()).rejects.toThrow("down");
+    neon.down = false;
+    const wall = { total: 1, sponsors: [{ ids: [id], name: "小明老師", cups: 3 }] };
+    expect(await listSponsors()).toEqual(wall);
+    expect(await listSponsors()).toEqual(wall);
+  });
+
+  it("以前記在 Redis 的搬過來，時間與藏起來的照舊；之後改藏不藏，不會被舊的蓋回去", async () => {
+    const at = Date.now() - 86_400_000;
+    db.hash.set("sponsor:development:wall", new Map<string, unknown>([["a", { name: "甲", cups: 1, at }], ["b", { name: "乙", cups: 5, at: at + 1, hidden: true }]]));
+    expect((await listSponsors()).sponsors).toEqual([{ ids: ["b"], name: "", cups: 5 }, { ids: ["a"], name: "甲", cups: 1 }]);
+    expect((await pg.query<{ paid_at: Date }>("select paid_at from sponsors where order_id = 'a'")).rows[0].paid_at.getTime()).toBe(at);
+    await pg.exec("update sponsors set hidden = not hidden");
+    expect((await listSponsors()).sponsors).toEqual([{ ids: ["b"], name: "乙", cups: 5 }, { ids: ["a"], name: "", cups: 1 }]);
+  });
+
+  it("別的環境的看不到；測試的留 30 天，正式站的不刪", async () => {
+    await pg.exec(`insert into sponsors values ('live', 'production', '真的', 1, now() - interval '1 year'), ('old', 'development', '舊測試', 1, now() - interval '31 days')`);
+    const { id, amount } = await createOrder(1, "新測試");
+    await settleOrder(id, amount);
+    expect((await listSponsors()).sponsors.map((s) => s.name)).toEqual(["新測試"]);
+    expect((await pg.query("select order_id from sponsors where order_id in ('live', 'old')")).rows).toEqual([{ order_id: "live" }]);
+  });
+
+  it("沒設資料庫時名單是空的，頁面照常打開", async () => {
+    vi.stubEnv("DATABASE_URL", "");
+    expect(await listSponsors()).toEqual({ total: 0, sponsors: [] });
   });
 });
