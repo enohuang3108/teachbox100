@@ -52,7 +52,7 @@ export function LessonList() {
         count={lessons.length}
         max={MAX_LESSONS}
         unit="堂"
-        empty={{ image: getUnitIllustrationSrc(pages.monopoly), title: "還沒有課程" }}
+        empty={{ image: "/images/covers/cutout/lesson-plan.webp", title: "還沒有課程" }}
         actions={
           <Pill asChild>
             <Link href="/#games">

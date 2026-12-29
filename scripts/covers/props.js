@@ -332,6 +332,55 @@ export const COVERS = {
     part(0.45, 0.45, 0.4, -2.38, m("#c9cfda", { top: "#eef1f6", right: "#98a2b5" }), 24); part(0.42, 0.42, 0.55, -2.84, m(RED, { top: "#f07a5e", right: "#b8432b" }), 24);
   },
 
+  /** 課程（「我的教材」空白時的圖，不是單元）：立在木架上的小黑板，粉筆畫了一盤圈圈叉叉，溝槽裡有粉筆和板擦 */
+  "lesson-plan"({ K, g }) {
+    const { m, mesh, rbox } = K, wood = m(WOOD, { top: "#e0a877", right: "#94613d" }), dark = m(TIMBER, { top: "#c58a5f", right: "#7d5335" });
+    // 腳：前面兩支、後面一支撐著
+    const leg = (x0, z0, x1, y1, z1) => { const a = V(x0, 0, z0), b = V(x1, y1, z1), o = mesh(new THREE.BoxGeometry(0.42, a.distanceTo(b), 0.42), dark, g); o.position.copy(a).lerp(b, 0.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); };
+    leg(-4.2, 1.6, -2.4, 9.6, -0.75); leg(4.2, 1.6, 2.4, 9.6, -0.75); leg(0, -4.4, 0, 9.4, -1);
+    const board = new THREE.Group(); board.position.set(0, 1.9, 1.2); board.rotation.x = -0.2; g.add(board);
+    const w = 10.6, h = 7, t = 0.62;
+    mesh(new THREE.BoxGeometry(w - 0.4, h - 0.4, 0.3), flat(K, "#3f7d68"), board, 0, h / 2, 0);
+    for (const y of [t / 2, h - t / 2]) rbox(w, t, 0.7, 0.16, WOOD, board, 0, y, 0.08).material = wood;
+    for (const x of [t / 2 - w / 2, w / 2 - t / 2]) rbox(t, h, 0.7, 0.16, WOOD, board, x, h / 2, 0.08).material = wood;
+    // 粉筆畫：九宮格、三個圈連成一線、兩個叉，右邊兩行字
+    const chalk = (c = "#fff3dc") => flat(K, c), mark = (o) => { o.castShadow = false; return o; };
+    const line = (l, x, y, r, c, thick = 0.16) => { const o = mark(mesh(new THREE.CapsuleGeometry(thick / 2, l, 4, 10), chalk(c), board, x, y, 0.2)); o.rotation.z = r; };
+    const cx = -2.1, cy = 3.5, u = 1.62;
+    for (const d of [-0.5, 0.5]) { line(u * 2.7, cx + d * u, cy, 0); line(u * 2.7, cx, cy + d * u, UP); }
+    for (const n of [-1, 0, 1]) mark(mesh(new THREE.TorusGeometry(0.44, 0.1, 10, 40), chalk("#ffd970"), board, cx + n * u, cy - n * u, 0.2));
+    for (const [a, b] of [[1, 1], [-1, 0]]) for (const r of [0.8, -0.8]) line(0.92, cx + a * u, cy + b * u, r, "#ff9d85", 0.2);
+    line(2.6, 2.75, 4.75, UP, undefined, 0.2); line(1.9, 2.4, 3.9, UP, undefined, 0.2); line(2.3, 2.6, 3.05, UP, undefined, 0.2);
+    // 溝槽、粉筆、板擦
+    rbox(w * 0.96, 0.3, 1.1, 0.12, WOOD, board, 0, 0.12, 0.8).material = wood;
+    for (const [x, c, l] of [[-3.4, "#fffaf0", 1.2], [-1.6, "#ffd970", 0.9]]) mesh(new THREE.CylinderGeometry(0.17, 0.17, l, 20).rotateZ(UP), m(c), board, x, 0.44, 0.85);
+    rbox(1.9, 0.5, 0.72, 0.12, "#3f6fc4", board, 2.9, 0.68, 0.85); rbox(1.9, 0.26, 0.72, 0.08, CREAM, board, 2.9, 0.38, 0.85);
+  },
+
+  /** 候選 B：木箱裡裝好城堡、名單、題目卡 */
+  "lesson-b"({ K, g }) {
+    const { m, mesh, rbox, slab } = K, wood = m(WOOD, { top: "#e0a877", right: "#94613d" });
+    const castle = homeCastle(K, { stoneTop: "#f9e3c3", M: { stonePlain: m("#efd3a3", { top: "#f9e3c3" }), roof: m(RED, { top: "#ef7352" }), flag: m(RED) } });
+    const holder = new THREE.Group(); holder.add(castle); g.add(holder); const size = new THREE.Box3().setFromObject(holder), k = 6.4 / (size.max.x - size.min.x); holder.scale.setScalar(k); holder.position.set(-1.6 - k * (size.min.x + size.max.x) / 2, 1.9, -1.1 - k * (size.min.z + size.max.z) / 2);
+    const roster = new THREE.Group(); COVERS["class-roster"]({ K, g: roster }); roster.children.at(-1).removeFromParent(); roster.scale.setScalar(0.66); roster.position.set(3.9, 2.2, -0.4); roster.rotation.set(0, -0.12, -0.14); g.add(roster);
+    for (const [w, h, d, x, y, z] of [[13, 0.5, 7.4, 0, 0.25, 0], [0.5, 4, 7.4, -6.25, 2, 0], [0.5, 4, 7.4, 6.25, 2, 0], [13, 4, 0.5, 0, 2, -3.45]]) rbox(w, h, d, 0.14, WOOD, g, x, y, z).material = wood;
+    for (const y of [0.68, 2, 3.32]) rbox(13, 1.18, 0.5, 0.14, WOOD, g, 0, y, 3.45).material = wood;
+    const star = new THREE.Shape(); for (let n = 0; n < 10; n++) { const r = n % 2 ? 0.52 : 1.15, t = UP + n * Math.PI / 5; star[n ? "lineTo" : "moveTo"](Math.cos(t) * r, Math.sin(t) * r); } star.closePath();
+    mesh(slab(3.6, 2.9, 0.1, 0.5).rotateX(UP), flat(K, CREAM), g, 0, 2, 3.74).castShadow = false; mesh(new THREE.ExtrudeGeometry(star, { depth: 0.08, bevelEnabled: false }), flat(K, GOLD), g, 0, 1.92, 3.86).castShadow = false;
+  },
+  /** 候選 C：小火車拉著名單和題目卡 */
+  "lesson-c"({ K, g }) {
+    const { m, mesh, rbox, slab } = K, o = new THREE.Group(); g.add(o); o.scale.setScalar(5); 
+    const [engine, ...rest] = toyTrain(K, o); rest.forEach((c) => c.removeFromParent()); engine.position.set(0.95, 0, 0);
+    const car = new THREE.Group(); car.position.set(-4.6, 0, 0); g.add(car); rbox(8.6, 0.7, 4, 0.2, "#3f6fc4", car, 0, 1.3, 0);
+    for (const x of [-2.7, 2.7]) for (const z of [-1.9, 1.9]) mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.4, 28).rotateX(UP), m(IRON), car, x, 0.85, z);
+    rbox(1.6, 0.3, 0.4, 0.1, IRON, g, 0.4, 1.1, 0);
+    const roster = new THREE.Group(); COVERS["class-roster"]({ K, g: roster }); roster.children.at(-1).removeFromParent(); roster.scale.setScalar(0.62); roster.position.set(-2, 1.65, 0); car.add(roster);
+    const card = new THREE.Group(); card.position.set(2.2, 1.65, 0.3); card.rotation.set(-0.18, 0.1, 0, "YXZ"); car.add(card); plate(K, 3.5, 4.6, 0.3, 0.45, m(CREAM, { top: "#fffaf0", right: "#dcc9a6" }), card);
+    mesh(slab(2.8, 2.7, 0.1, 0.6).rotateX(UP), flat(K, GOLD), card, 0, 2.7, 0.34).castShadow = false; const q = word("?", 2.4, 2.4, { color: "#4a3028", size: 0.9 }); q.position.set(0, 2.7, 0.5); card.add(q);
+    mesh(slab(2.8, 0.6, 0.1, 0.2).rotateX(UP), flat(K, "#7cc6a3"), card, 0, 0.8, 0.34).castShadow = false; g.rotation.y = -0.18;
+  },
+
   /** 金框裡的百元鈔，前面立著 50 元和 10 元 */
   "coin-introduction"({ K, P, g, redraw, picture }) {
     const { m, mesh, rbox, box } = K, mint = moneyMint({ P, picture, redraw }), w = 7.7, h = 4.4, gold = m("#f2b632", { top: "#ffd970", right: "#c98f22" }), deep = m("#d39c2c", { top: "#e6b246", right: "#a87619" });
