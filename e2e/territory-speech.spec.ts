@@ -17,6 +17,8 @@ async function begin(page: Page, configure?: (page: Page) => Promise<void>) {
         { id: "speech-2", type: "boolean", text: "地球是圓的", answer: "是", difficulty: "easy" },
       ], cap: "hard", names: ["藍隊", "紅隊"], countdown: 3, size: "large", sound: true, reading: true,
     }, version: 0 }));
+    // 朗讀預設是關的：這裡先當成老師在設定頁打開過
+    localStorage.getItem("question-speech") ?? localStorage.setItem("question-speech", JSON.stringify({ state: { reading: true, speechRate: 0.9, voiceURI: "", units: {}, chosen: true }, version: 1 }));
     const w = window as SpeechWindow;
     w.speechCancels = 0;
     Object.defineProperty(window, "SpeechSynthesisUtterance", { configurable: true, value: class {
@@ -141,7 +143,7 @@ test("關閉題目朗讀時保留音效、直接倒數，選項旁沒有喇叭",
 test("打開別人的領地戰分享連結，不改動自己的朗讀偏好", async ({ page }) => {
   await page.route(/\/(?:ingest|monitoring)(?:\/|$|\?)/, (route) => route.fulfill({ status: 204 }));
   await page.addInitScript(() => {
-    localStorage.setItem("question-speech", JSON.stringify({ state: { reading: true, speechRate: 1.2, voiceURI: "mine" }, version: 0 }));
+    localStorage.setItem("question-speech", JSON.stringify({ state: { reading: true, speechRate: 1.2, voiceURI: "mine", chosen: true }, version: 1 }));
   });
   // 舊連結帶著對方的朗讀設定：關閉朗讀、0.7 倍、對方的聲音
   const hash = await territoryShare.encode({

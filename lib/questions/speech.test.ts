@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { chineseVoices, questionVoice, speakQuestion } from "./speech";
+import { chineseVoices, migrateSpeech, questionVoice, speakQuestion, useSpeechStore } from "./speech";
 
 const voice = (voiceURI: string, lang: string, name = voiceURI): SpeechSynthesisVoice => ({
   voiceURI, lang, name, default: false, localService: true,
@@ -117,5 +117,17 @@ describe("唸一段題目", () => {
     await Promise.resolve();
     expect(spoken).toHaveLength(0);
     expect(cancel).not.toHaveBeenCalled();
+  });
+});
+
+describe("朗讀預設是關的", () => {
+  const old = { reading: true, speechRate: 1.2, voiceURI: "v", units: { "/monopoly": { reading: true } } };
+  it("新的裝置是關的；以前沒動過設定的也改成關，語速與單元裡自己開的留著", () => {
+    expect(useSpeechStore.getInitialState().reading).toBe(false);
+    expect(migrateSpeech(old, 0)).toEqual({ ...old, reading: false });
+  });
+  it("自己選過的、改版之後存的都不動", () => {
+    expect(migrateSpeech({ ...old, chosen: true }, 0)).toMatchObject({ reading: true });
+    expect(migrateSpeech(old, 1)).toMatchObject({ reading: true });
   });
 });

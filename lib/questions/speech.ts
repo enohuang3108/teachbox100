@@ -33,16 +33,22 @@ interface SpeechStore extends SpeechPreferences {
   units: Record<string, Partial<SpeechPreferences>>;
 }
 
+/** 2026-12-29 以前朗讀預設是開的，沒動過設定的人瀏覽器裡也存著「開」：改成關。自己選過的不動 */
+export function migrateSpeech(persisted: unknown, version: number) {
+  const state = persisted as SpeechStore;
+  return version >= 1 || state.chosen ? state : { ...state, reading: false };
+}
+
 /** 朗讀偏好跟著老師與這台裝置走 */
 export const useSpeechStore = create<SpeechStore>()(
   persist(
     (): SpeechStore => ({
-      reading: true,
+      reading: false,
       speechRate: 0.9,
       voiceURI: "",
       units: {},
     }),
-    { name: "question-speech" },
+    { name: "question-speech", version: 1, migrate: migrateSpeech },
   ),
 );
 
