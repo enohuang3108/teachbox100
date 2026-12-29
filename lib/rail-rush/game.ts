@@ -84,7 +84,7 @@ export interface Game {
   head: number;
   wood: number;
   stone: number;
-  /** 終點站軌道的第一格；鐵軌放到它旁邊就自動接上 */
+  /** 終點站軌道的左格；鐵軌放到這格或右邊那格旁邊就自動接上 */
   goal: Cell;
   connected: boolean;
   status: "playing" | "won" | "lost";
@@ -111,6 +111,8 @@ const railable = (game: Pick<Game, "mode" | "stage">, c: Cell) => (game.mode ===
 /** 出發站與終點站的房子（鐵軌後方那一排） */
 export const startStation: Cell[] = [{ x: 1, y: START_ROW - 1 }, { x: 2, y: START_ROW - 1 }];
 export const goalStation = (goal: Cell): Cell[] => [{ x: goal.x, y: goal.y - 1 }, { x: goal.x + 1, y: goal.y - 1 }];
+/** 終點站左邊：火車從這裡直直開進站。空著不放東西，也一定有路走到，老師才看得出要從哪裡接 */
+export const goalEntry = (goal: Cell): Cell[] => [{ x: goal.x - 1, y: goal.y }, { x: goal.x - 2, y: goal.y }];
 /** 站前兩格鐵軌：終點站與中途站一樣 */
 export const goalTrack = (goal: Cell): Cell[] => [goal, { x: goal.x + 1, y: goal.y }];
 const NEAR = [[1, 0], [0, 1], [0, -1], [-1, 0]];
@@ -141,7 +143,8 @@ function route(from: Cell, done: (c: Cell) => boolean, blocked: Set<string>, all
 }
 /** 最少要鋪幾格；有中途站就先到那裡再到終點，不踩到自己鋪過的。找不到路是 null */
 function railsNeeded(from: Cell, goal: Cell, midway: Cell | null, blocked: Set<string>, allowed: (c: Cell) => boolean): number | null {
-  const atGoal = (c: Cell) => adjacent(c, goal);
+  // 算到車站左邊那格，不算從下面繞上來的
+  const [entry] = goalEntry(goal), atGoal = (c: Cell) => same(c, entry);
   if (!midway) return route(from, atGoal, blocked, allowed)?.length ?? null;
   const totals = goalTrack(midway).flatMap((stop) => {
     const there = route(from, (c) => same(c, stop), blocked, allowed);
@@ -176,7 +179,7 @@ function landOf(stage: number, goal: Cell, end: Cell, stations: Cell[], reserved
   const board = (c: Cell) => onBoard(stage, c);
   /** 地形最右到哪一欄：終點站前面空著 */
   const last = goal.x - 3;
-  const solid = stations.map(key), direct = route(end, (c) => adjacent(c, goal), new Set(solid), board)!.length;
+  const solid = stations.map(key), direct = railsNeeded(end, goal, null, new Set(solid), board)!;
   // 第 6 關起補給車、中途站至少一種
   const mixed = stage > 5 ? int(3) : -1;
   const wantSupply = stage === 3 || mixed === 0 || mixed === 2, wantMidway = stage === 5 || mixed === 1 || mixed === 2;
@@ -301,7 +304,7 @@ export function createGame(mode: Mode, rng: () => number = Math.random, stage = 
   // 起步兩格留空，火車不會一開始就被堵住；出發軌道前一排也留空，樹才不會擋住火車
   const taken = new Set(
     [
-      ...path, ...path.map((c) => ({ x: c.x, y: c.y + 1 })), ...startStation, ...goalStation(goal), ...goalTrack(goal),
+      ...path, ...path.map((c) => ({ x: c.x, y: c.y + 1 })), ...startStation, ...goalStation(goal), ...goalTrack(goal), ...goalEntry(goal),
       { x: 4, y: START_ROW }, { x: 5, y: START_ROW },
     ].map(key),
   );
@@ -379,7 +382,9 @@ export function tap(game: Game, cell: Cell): { game: Game; event: TapEvent } {
   const short = shortOf(game, cell);
   if (short) return { game, event: short };
   const path = [...game.path, cell], cost = costOf(game, cell);
-  const connected = adjacent(cell, game.goal) && passed({ midway: game.midway, path });
+  // 碰到站前哪一格都接得上：從左邊來先進左格，從右邊來就反方向開進去
+  const track = goalTrack(game.goal), into = adjacent(cell, track[0]) ? track : adjacent(cell, track[1]) ? track.toReversed() : null;
+  const connected = into !== null && passed({ midway: game.midway, path });
   const found = !game.supplied && !!game.supply && adjacent(cell, game.supply) ? SUPPLY : 0;
   return {
     game: {
@@ -387,7 +392,7 @@ export function tap(game: Game, cell: Cell): { game: Game; event: TapEvent } {
       wood: game.wood - cost.wood + found,
       stone: game.stone - cost.stone + found,
       supplied: game.supplied || found > 0,
-      path: [...path, ...(connected ? goalTrack(game.goal) : [])],
+      path: [...path, ...(connected ? into : [])],
       connected,
     },
     event: "rail",
@@ -413,6 +418,9 @@ export function tick(game: Game): Game {
   if (game.head < game.path.length - 1) return { ...game, head: game.head + 1 };
   return { ...game, status: game.connected ? "won" : "lost" };
 }
+
+/** 上一關剩下的材料帶過來，跟這一關開局給的加在一起 */
+export const bring = (game: Game, left: Cost): Game => ({ ...game, wood: game.wood + left.wood, stone: usesStone(game.stage) ? game.stone + left.stone : 0 });
 
 /** 接上終點後一路開進站 */
 export const arrive = (game: Game): Game => (game.connected ? { ...game, head: game.path.length - 1, status: "won" } : game);

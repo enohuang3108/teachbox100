@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  BRIDGE, BRIDGE_STAGE, COLS, MARGIN_X, MARGIN_Y, ROWS, RULES, SPEEDS, STAGE_OPTIONS, SUPPLY, arrive, boardOf, costOf, createGame, goalTrack, isWater, key,
-  nearestStages, obstacleAt, onBoard, passed, placeableCells, railsLeft, stepMs, tap, tick, undo, type Cell, type Game,
-} from "./game";
+import { BRIDGE, BRIDGE_STAGE, COLS, MARGIN_X, MARGIN_Y, ROWS, RULES, SPEEDS, STAGE_OPTIONS, SUPPLY, arrive, boardOf, costOf, createGame, goalTrack, isWater, key, nearestStages, obstacleAt, onBoard, passed, placeableCells, railsLeft, stepMs, tap, tick, undo, type Cell, type Game, goalEntry, bring } from "./game";
 
 const seeded = (seed: number) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const { start: START, gain: GAIN } = RULES.solo;
@@ -62,6 +59,37 @@ describe("全線通車", () => {
       expect(tap({ ...open, wood: 0 }, right(open.path.at(-1)!)).event).toBe("noWood");
       expect(tap({ ...open, stone: 0 }, right(open.path.at(-1)!)).event).toBe(stage === 1 ? "rail" : "noStone");
     }
+  });
+
+  it("終點站左邊兩格是空的，而且一定有路走到：從左邊直直開進站", () => {
+    for (const mode of ["solo", "team"] as const)
+      for (let seed = 1; seed <= 100; seed++) {
+        const stage = 1 + (seed % LAST), game = createGame(mode, seeded(seed), stage), [entry, before] = goalEntry(game.goal);
+        const stuff = new Set([...game.walls.flatMap((w) => w.cells), ...game.obstacles.map((o) => o.cell), ...(game.supply ? [game.supply] : [])].map(key));
+        expect([entry, before].some((c) => stuff.has(key(c)))).toBe(false);
+        // railsLeft 算的就是到左邊那格
+        expect(railsLeft(game)).not.toBeNull();
+        const there = { ...game, path: [...game.path, ...(game.midway ? [game.midway] : []), before], wood: 9, stone: 9 };
+        expect(tap(there, entry).game.connected).toBe(true);
+      }
+  });
+
+  it("碰到終點站前哪一格都接上：左邊來往右開，右邊來就反方向開進站", () => {
+    const base = bare(createGame("solo", seeded(5), 1)), { x, y } = base.goal, [left, far] = goalTrack(base.goal);
+    const reach = (before: Cell, last: Cell) => tap({ ...base, path: [...base.path, before] }, last).game;
+    for (const game of [reach({ x: x - 2, y }, { x: x - 1, y }), reach({ x, y: y + 2 }, { x, y: y + 1 })]) {
+      expect(game.connected).toBe(true);
+      expect(game.path.slice(-2)).toEqual([left, far]);
+    }
+    for (const game of [reach({ x: x + 3, y }, { x: x + 2, y }), reach({ x: x + 1, y: y + 2 }, { x: x + 1, y: y + 1 })]) {
+      expect(game.connected).toBe(true);
+      expect(game.path.slice(-2)).toEqual([far, left]);
+    }
+  });
+
+  it("上一關剩的材料加到下一關；第 1 關用不到石頭", () => {
+    expect(bring(createGame("solo", seeded(1), 2), { wood: 5, stone: 7 })).toMatchObject({ wood: START + 5, stone: START + 7 });
+    expect(bring(createGame("solo", seeded(1), 1), { wood: 5, stone: 7 })).toMatchObject({ wood: START + 5, stone: 0 });
   });
 
   it("每張地圖都有水、高山、房子擋著：一定要繞路，但一定到得了；樹石不會種在上面", () => {

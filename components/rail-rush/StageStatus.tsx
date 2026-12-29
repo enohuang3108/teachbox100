@@ -17,7 +17,7 @@ function Material({ kind, game }: { kind: keyof typeof MATERIAL_NAMES; game: Gam
   useEffect(() => {
     const { count: old, goal, supplied } = before.current;
     before.current = { count, goal: game.goal, supplied: game.supplied };
-    // 換地圖時材料重算，不是花掉的
+    // 換地圖時會補上開局那幾份，不是撿到的，不跳數字
     if (goal !== game.goal || old === count) return;
     // 鋪到補給車旁邊：花掉的一份不寫，只寫拿到多少
     const by = game.supplied && !supplied ? SUPPLY : count - old;

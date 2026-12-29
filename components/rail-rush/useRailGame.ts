@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EASE_AFTER, HOLD_MS, arrive, createGame, stepMs, tap, tick, undo, type Cell, type Game, type Mode, type Speed, type TapEvent } from "@/lib/rail-rush/game";
+import { EASE_AFTER, HOLD_MS, arrive, bring, createGame, stepMs, tap, tick, undo, type Cell, type Cost, type Game, type Mode, type Speed, type TapEvent } from "@/lib/rail-rush/game";
 import { clearReview } from "@/lib/questions/review";
 import { createTeamGame, newSeed } from "@/lib/rail-rush/team";
 import { ARRIVED_HOLD_MS, CRASH_MS, arriveMs, type Scene } from "./view";
 
 const COUNT = 3;
+const NONE: Cost = { wood: 0, stone: 0 };
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -24,13 +25,17 @@ export function useRailGame(mode: Mode, speed: Speed, stages: number, paused: bo
   const [ended, setEnded] = useState(false);
   const [countdown, setCountdown] = useState(COUNT);
   const [hold, setHold] = useState(HOLD_MS / 1000);
+  /** 這一關開始時從上一關帶來多少：失敗重來照樣給這些 */
+  const [brought, setBrought] = useState<Cost>(NONE);
   /** 這一關連續失敗幾次：卡住時火車慢一級 */
   const [fails, setFails] = useState(0);
 
   /** after 是剛過關的那一局：接著開下一關；不給就從第 1 關開始 */
-  const loadMap = useCallback((next: Mode, wait: boolean, stage = 1, after?: Game, failed = 0) => {
+  const loadMap = useCallback((next: Mode, wait: boolean, stage = 1, after?: Game, failed = 0, left: Cost = after ?? NONE) => {
     if (stage === 1) clearReview("rail-rush"); // 從頭開始的一局；過關接下一關、從失敗那關再來都接著記
-    setGame(next === "team" ? createTeamGame({ seed: newSeed(), stage, avoid: after?.theme ?? null }) : createGame(next, Math.random, stage, after?.theme));
+    const map = next === "team" ? createTeamGame({ seed: newSeed(), stage, avoid: after?.theme ?? null }) : createGame(next, Math.random, stage, after?.theme);
+    setGame(bring(map, left));
+    setBrought({ wood: left.wood, stone: left.stone });
     setReady(wait);
     setFails(failed);
     setEnded(false);
@@ -39,8 +44,8 @@ export function useRailGame(mode: Mode, speed: Speed, stages: number, paused: bo
   }, []);
 
   const restart = useCallback(
-    (next: Mode = mode, wait = true, stage = 1, failed = 0) => {
-      loadMap(next, wait, stage, undefined, failed);
+    (next: Mode = mode, wait = true, stage = 1, failed = 0, left?: Cost) => {
+      loadMap(next, wait, stage, undefined, failed, left);
       setRound((r) => r + 1);
     },
     [mode, loadMap],
@@ -123,7 +128,7 @@ export function useRailGame(mode: Mode, speed: Speed, stages: number, paused: bo
 
   return { game, pace, round, scene, ended, countdown, hold, tappable, press, pull, start, restart, reset,
     /** 失敗從那一關再來（換新地圖），過關從第 1 關再玩一次 */
-    again: () => (game.status === "lost" ? restart(mode, true, game.stage, fails + 1) : restart()),
+    again: () => (game.status === "lost" ? restart(mode, true, game.stage, fails + 1, brought) : restart()),
     begin: () => setReady(false) };
 }
 
