@@ -54,6 +54,9 @@ export async function DELETE(request: Request) {
   try {
     const session = await auth().api.getSession({ headers: request.headers });
     if (!session) return fail("signed out", 401);
+    const body = (await request.json().catch(() => null)) as { userId?: unknown } | null;
+    // 另一個分頁換了帳號：畫面上問的是上一位，不能刪掉現在這一位
+    if (body?.userId !== session.user.id) return fail("other account", 409);
     await deleteUser(session.user.id);
     return NextResponse.json({ ok: true });
   } catch (error) {

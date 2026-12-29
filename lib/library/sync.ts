@@ -350,7 +350,7 @@ async function leave() {
 /** 登出前先把還沒存的送上去，再問一次 */
 export async function askLeave(act: "out" | "delete") {
   if (act === "out") await sync();
-  useSync.setState({ leaving: { act, left: unsynced() } });
+  useSync.setState({ leaving: { act, left: unsynced(), user: useSyncState.getState().user } });
 }
 
 export async function signOut() {
@@ -359,8 +359,13 @@ export async function signOut() {
   await leave();
 }
 
-export async function deleteAccount() {
-  const res = await fetch("/api/library", { method: "DELETE" });
+/** userId 是確認視窗上寫的那一位；伺服器發現登入的是別人就不刪 */
+export async function deleteAccount(userId: string) {
+  const res = await fetch("/api/library", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId }) });
+  if (res.status === 409) {
+    toast.error("這個瀏覽器已經換成別的帳號，沒有刪除");
+    return void sync();
+  }
   if (!res.ok) throw new Error(String(res.status));
   await leave();
 }

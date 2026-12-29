@@ -76,11 +76,13 @@ test("刪除帳號在隱私權說明裡，沒登入看不到；要自己打字�
   await page.goto("/privacy?signed-in=1");
   await page.route("**/api/library", (route) => {
     if (route.request().method() !== "DELETE") return route.fallback();
+    expect(route.request().postDataJSON()).toEqual({ userId: "u1" });
     deleted++;
     return route.fulfill({ json: {} });
   });
   await open.click();
   const ask = page.getByRole("dialog", { name: "要刪除帳號嗎？" });
+  await expect(ask).toContainText("teacher@example.com");
   const confirm = ask.getByRole("button", { name: "刪除帳號" });
   await expect(confirm).toBeDisabled();
   await ask.getByRole("textbox").fill("刪除");
