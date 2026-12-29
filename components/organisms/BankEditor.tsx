@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
+import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Checkbox } from "@/components/atoms/shadcn/checkbox";
@@ -54,15 +55,20 @@ export function BankEditor({
   const patch = (i: number, change: Partial<DraftRow>) =>
     setRows((rs) => rs.map((r, j) => (j === i ? { ...r, ...change } : r)));
 
-  function save() {
+  /** 別的老師看得到的有沒有改；沒改就不用問 */
+  const seen = (name: string, at: typeof place, list: DraftRow[]) => JSON.stringify([name.trim(), at.grade, at.subject, toBank(list)]);
+  const [asking, setAsking] = useState(false);
+
+  function save(sure = false) {
     setTried(true);
     if (titleError || errors.some(Boolean) || used === 0) return;
+    if (!sure && sharing.live && seen(title, place, rows) !== seen(initial.title, { grade: initial.grade ?? null, subject: initial.subject ?? null }, toRows(initial.questions, initial.off))) return setAsking(true);
     onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(initial.copied && { copied: initial.copied }), private: sharing.private, ...toBank(rows) });
     void sharing.apply();
   }
 
   return (
-    <Dialog open onOpenChange={(open) => !open && !sharing.confirm && onClose()}>
+    <Dialog open onOpenChange={(open) => !open && !sharing.confirm && !asking && onClose()}>
       <DialogContent className="flex max-h-[min(860px,94dvh)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
         <header className="space-y-3 border-b border-border px-5 py-4 pr-12 md:px-8">
           <DialogTitle className="text-h3 text-ink">編輯題庫</DialogTitle>
@@ -191,6 +197,17 @@ export function BankEditor({
         </ol>
 
         {sharing.confirm}
+        {asking && (
+          <ConfirmDialog
+            open
+            title="這份題庫正在共享"
+            description="加入的老師下次開始遊戲，會用你改過的題目。"
+            cancel="繼續編輯"
+            confirm="儲存"
+            onCancel={() => setAsking(false)}
+            onConfirm={() => save(true)}
+          />
+        )}
         <footer className="flex flex-wrap items-center gap-2 border-t border-border bg-card px-5 py-3 md:px-8">
           {onDelete && (
             <Button
@@ -203,7 +220,7 @@ export function BankEditor({
           )}
           <div className="ml-auto flex gap-2">
             <Button variant="ghost" className={cn("rounded-full", PRESS)} onClick={onClose}>取消</Button>
-            <Button className={cn("rounded-full px-6 font-bold", PRESS)} onClick={save}>儲存</Button>
+            <Button className={cn("rounded-full px-6 font-bold", PRESS)} onClick={() => save()}>儲存</Button>
           </div>
         </footer>
       </DialogContent>

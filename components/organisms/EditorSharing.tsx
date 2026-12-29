@@ -38,6 +38,8 @@ export function useEditorSharing(initial: BankDraft, draft: Pick<SavedBank, "tit
   const collides = useQuestionLibrary((s) => !initial.id && s.banks.some((b) => !b.from && b.title === draft.title.trim()));
 
   return {
+    /** 現在就在共享，存下去也還是：別的老師會跟著拿到新的 */
+    live: !!share?.open && on,
     /** 跟著題庫存的選擇：還沒登入、還沒同步的也記得住 */
     private: picked === null ? (share?.open ? undefined : collides && !on ? true : initial.private) : picked ? undefined : (true as const),
     /** 已經有代碼的要另外告訴伺服器。打開之前先等這次改的存進去，不然會先公開改之前的樣子 */
