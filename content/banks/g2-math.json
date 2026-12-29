@@ -1,0 +1,1272 @@
+{
+ "id": "g2-math",
+ "title": "108 課綱 2 年級數學",
+ "grade": 2,
+ "subject": "數學",
+ "questions": [
+  {
+   "id": "g2-math-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "果園有 280 顆梨，賣掉 150 顆，還剩幾顆？",
+   "options": [
+    "30 顆",
+    "120 顆",
+    "430 顆",
+    "130 顆"
+   ],
+   "answer": "130 顆",
+   "explanation": "賣掉要用減法，280－150＝130。"
+  },
+  {
+   "id": "g2-math-002",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "4 月有 31 天嗎？",
+   "answer": "否",
+   "explanation": "4 月是小月，只有 30 天。"
+  },
+  {
+   "id": "g2-math-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一串珠子有 10 顆，7 串共有幾顆？",
+   "options": [
+    "107 顆",
+    "17 顆",
+    "70 顆",
+    "80 顆"
+   ],
+   "answer": "70 顆",
+   "explanation": "7 個十是 70，10×7＝70。"
+  },
+  {
+   "id": "g2-math-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長方形紙對摺再對摺，打開後一格是全部的多少？",
+   "options": [
+    "1/8",
+    "1/4",
+    "1/2",
+    "1/3"
+   ],
+   "answer": "1/4",
+   "explanation": "對摺兩次會平分成 4 格，一格是四分之一。"
+  },
+  {
+   "id": "g2-math-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "7 的 8 倍，比 7 的 7 倍多多少？",
+   "options": [
+    "7",
+    "15",
+    "1",
+    "8"
+   ],
+   "answer": "7",
+   "explanation": "8 個 7 比 7 個 7 多 1 個 7，所以多 7。"
+  },
+  {
+   "id": "g2-math-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "370、380、390，再來是多少？",
+   "options": [
+    "400",
+    "490",
+    "300",
+    "391"
+   ],
+   "answer": "400",
+   "explanation": "這是十個一數，390 再多 10 就是 400。"
+  },
+  {
+   "id": "g2-math-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用同樣的積木秤重，蘋果要 9 個，梨要 13 個，哪個重？",
+   "options": [
+    "梨",
+    "一樣重",
+    "蘋果"
+   ],
+   "answer": "梨",
+   "explanation": "積木都一樣，13 個比 9 個重，所以梨比較重。"
+  },
+  {
+   "id": "g2-math-008",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "3 時 50 分的時候，短針比較靠近 4 嗎？",
+   "answer": "是",
+   "explanation": "再過 10 分鐘就是 4 時，所以短針很靠近 4。"
+  },
+  {
+   "id": "g2-math-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安跳繩 156 下，比小美少 38 下，小美跳幾下？",
+   "options": [
+    "118 下",
+    "184 下",
+    "122 下",
+    "194 下"
+   ],
+   "answer": "194 下",
+   "explanation": "小安比較少，小美比較多，156＋38＝194。"
+  },
+  {
+   "id": "g2-math-010",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "20 枝筆，每 5 枝綁一束，剛好可以綁成 4 束嗎？",
+   "answer": "是",
+   "explanation": "4 個 5 枝是 20 枝，剛好 4 束。"
+  },
+  {
+   "id": "g2-math-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "車上有 35 人，下車 12 人，又上車 9 人，現在有幾人？",
+   "options": [
+    "23 人",
+    "32 人",
+    "14 人",
+    "56 人"
+   ],
+   "answer": "32 人",
+   "explanation": "35－12＝23，23＋9＝32。"
+  },
+  {
+   "id": "g2-math-012",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "蛋糕平分成 4 塊，每塊會比分成 8 塊時大嗎？",
+   "answer": "是",
+   "explanation": "分成越多塊，每塊越小，所以 4 塊的比較大。"
+  },
+  {
+   "id": "g2-math-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "100 元換成 1 個 50 元，還要幾個 10 元？",
+   "options": [
+    "6 個",
+    "10 個",
+    "5 個",
+    "4 個"
+   ],
+   "answer": "5 個",
+   "explanation": "100－50＝50，50 元要用 5 個 10 元。"
+  },
+  {
+   "id": "g2-math-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「2×9」的意思是哪一個？",
+   "options": [
+    "9 和 2 相加",
+    "9 個 2 相加",
+    "2 個 2 相加",
+    "9 個 9 相加"
+   ],
+   "answer": "9 個 2 相加",
+   "explanation": "2×9 是 2 的 9 倍，也就是 9 個 2 相加。"
+  },
+  {
+   "id": "g2-math-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一包餅乾有 5 片，4 包共有幾片？",
+   "options": [
+    "25 片",
+    "9 片",
+    "20 片",
+    "15 片"
+   ],
+   "answer": "20 片",
+   "explanation": "4 個 5 片合起來，5×4＝20。"
+  },
+  {
+   "id": "g2-math-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "8×7 等於多少？",
+   "options": [
+    "63",
+    "54",
+    "15",
+    "56"
+   ],
+   "answer": "56",
+   "explanation": "8 的 7 倍是 56。"
+  },
+  {
+   "id": "g2-math-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小安有 125 張卡片，又買了 40 張，共有幾張？",
+   "options": [
+    "165 張",
+    "129 張",
+    "85 張",
+    "525 張"
+   ],
+   "answer": "165 張",
+   "explanation": "40 是 4 個十，要加在十位，125＋40＝165。"
+  },
+  {
+   "id": "g2-math-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "正方體有幾個面？",
+   "options": [
+    "12 個",
+    "8 個",
+    "6 個",
+    "4 個"
+   ],
+   "answer": "6 個",
+   "explanation": "上下、前後、左右，共有 6 個面。"
+  },
+  {
+   "id": "g2-math-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "5 人平分一些糖，每人剛好 6 顆，糖共有幾顆？",
+   "options": [
+    "11 顆",
+    "30 顆",
+    "25 顆",
+    "1 顆"
+   ],
+   "answer": "30 顆",
+   "explanation": "5 人每人 6 顆，6×5＝30。"
+  },
+  {
+   "id": "g2-math-020",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "細杯的水面比粗杯高，細杯的水一定比較多嗎？",
+   "answer": "否",
+   "explanation": "杯子粗細不同，只看水面高低不能知道水多水少。"
+  },
+  {
+   "id": "g2-math-021",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "28 顆草莓平分給 7 人，每人會有 5 顆嗎？",
+   "answer": "否",
+   "explanation": "7 人每人 4 顆，剛好是 28 顆。"
+  },
+  {
+   "id": "g2-math-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有 45 個釦子，其中 18 個是圓的，不是圓的有幾個？",
+   "options": [
+    "27 個",
+    "63 個",
+    "37 個",
+    "33 個"
+   ],
+   "answer": "27 個",
+   "explanation": "釦子分成圓的和不是圓的，45－18＝27。"
+  },
+  {
+   "id": "g2-math-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安有 6 元，小美的錢是小安的 5 倍，小美有幾元？",
+   "options": [
+    "25 元",
+    "35 元",
+    "11 元",
+    "30 元"
+   ],
+   "answer": "30 元",
+   "explanation": "6 的 5 倍是 6×5＝30。"
+  },
+  {
+   "id": "g2-math-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "棒子從尺的 3 公分到 11 公分，長幾公分？",
+   "options": [
+    "11 公分",
+    "9 公分",
+    "8 公分",
+    "14 公分"
+   ],
+   "answer": "8 公分",
+   "explanation": "從 3 到 11，要算 11－3＝8。"
+  },
+  {
+   "id": "g2-math-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1 年有幾個月？",
+   "options": [
+    "7 個月",
+    "10 個月",
+    "30 個月",
+    "12 個月"
+   ],
+   "answer": "12 個月",
+   "explanation": "從 1 月到 12 月，共有 12 個月。"
+  },
+  {
+   "id": "g2-math-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蛋糕平分成 8 塊，小安吃 1 塊，吃了多少個蛋糕？",
+   "options": [
+    "8 個",
+    "1/8 個",
+    "1/7 個",
+    "1 個"
+   ],
+   "answer": "1/8 個",
+   "explanation": "平分成 8 塊，其中 1 塊是八分之一個。"
+  },
+  {
+   "id": "g2-math-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "每排坐 8 人，坐滿 5 排後又坐滿 1 排，共坐幾人？",
+   "options": [
+    "48 人",
+    "14 人",
+    "40 人",
+    "41 人"
+   ],
+   "answer": "48 人",
+   "explanation": "5 排再加 1 排是 6 排，8×6＝48。"
+  },
+  {
+   "id": "g2-math-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "4 個百、2 個十和 7 個一，合起來是多少？",
+   "options": [
+    "472",
+    "4207",
+    "427",
+    "13"
+   ],
+   "answer": "427",
+   "explanation": "4 個百是 400，2 個十是 20，再加 7 就是 427。"
+  },
+  {
+   "id": "g2-math-029",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "9×4 和 6×6 的答案一樣嗎？",
+   "answer": "是",
+   "explanation": "9×4＝36，6×6＝36，答案一樣。"
+  },
+  {
+   "id": "g2-math-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩杯水倒進同樣的瓶子，甲的水面比乙高，哪杯水多？",
+   "options": [
+    "一樣多",
+    "甲杯",
+    "乙杯"
+   ],
+   "answer": "甲杯",
+   "explanation": "瓶子一樣時，水面越高，水就越多。"
+  },
+  {
+   "id": "g2-math-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2 個星期又 3 天，共有幾天？",
+   "options": [
+    "14 天",
+    "5 天",
+    "23 天",
+    "17 天"
+   ],
+   "answer": "17 天",
+   "explanation": "1 個星期有 7 天，2 個星期是 14 天，再加 3 天是 17 天。"
+  },
+  {
+   "id": "g2-math-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "正方形有幾個角？",
+   "options": [
+    "4 個",
+    "5 個",
+    "3 個",
+    "6 個"
+   ],
+   "answer": "4 個",
+   "explanation": "正方形有 4 條邊，也有 4 個角。"
+  },
+  {
+   "id": "g2-math-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用 3、0、8 各一次排成三位數，最大是多少？",
+   "options": [
+    "803",
+    "830",
+    "308",
+    "380"
+   ],
+   "answer": "830",
+   "explanation": "最大的數字放百位，第二大的放十位，就是 830。"
+  },
+  {
+   "id": "g2-math-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "264＋135 等於多少？",
+   "options": [
+    "389",
+    "499",
+    "129",
+    "399"
+   ],
+   "answer": "399",
+   "explanation": "個位 9、十位 9、百位 3，答案是 399。"
+  },
+  {
+   "id": "g2-math-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "8 的 3 倍是多少？",
+   "options": [
+    "24",
+    "83",
+    "11",
+    "21"
+   ],
+   "answer": "24",
+   "explanation": "3 個 8 合起來，8×3＝24。"
+  },
+  {
+   "id": "g2-math-036",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "3 個 50 元加 6 個 10 元，超過 200 元嗎？",
+   "answer": "是",
+   "explanation": "150 元加 60 元是 210 元，比 200 元多。"
+  },
+  {
+   "id": "g2-math-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "589、598、895、859，哪個數最大？",
+   "options": [
+    "859",
+    "598",
+    "895",
+    "589"
+   ],
+   "answer": "895",
+   "explanation": "先比百位，8 比 5 大；再比十位，9 比 5 大，895 最大。"
+  },
+  {
+   "id": "g2-math-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "582－347 等於多少？",
+   "options": [
+    "245",
+    "235",
+    "225",
+    "929"
+   ],
+   "answer": "235",
+   "explanation": "個位 2 不夠減 7，向十位借 1，答案是 235。"
+  },
+  {
+   "id": "g2-math-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "每個盤子都沒有蘋果，5 個盤子共有幾顆蘋果？",
+   "options": [
+    "10 顆",
+    "0 顆",
+    "1 顆",
+    "5 顆"
+   ],
+   "answer": "0 顆",
+   "explanation": "5 個 0 合起來還是 0，0×5＝0。"
+  },
+  {
+   "id": "g2-math-040",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "456－123 的答案是 333 嗎？",
+   "answer": "是",
+   "explanation": "個位、十位、百位分別相減，都是 3。"
+  },
+  {
+   "id": "g2-math-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "長針從 12 走到 5，走了幾分鐘？",
+   "options": [
+    "5 分鐘",
+    "12 分鐘",
+    "25 分鐘",
+    "20 分鐘"
+   ],
+   "answer": "25 分鐘",
+   "explanation": "長針走一個大格是 5 分鐘，5 個大格是 25 分鐘。"
+  },
+  {
+   "id": "g2-math-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "5 個 8 和 2 個 8 合起來，是幾個 8？",
+   "options": [
+    "8 個",
+    "3 個",
+    "10 個",
+    "7 個"
+   ],
+   "answer": "7 個",
+   "explanation": "都是 8，5 個加 2 個就是 7 個 8。"
+  },
+  {
+   "id": "g2-math-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "9×□＝63，□ 裡的數是多少？",
+   "options": [
+    "7",
+    "8",
+    "6",
+    "54"
+   ],
+   "answer": "7",
+   "explanation": "9×7＝63，所以是 7。"
+  },
+  {
+   "id": "g2-math-044",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "327＋56 和 56＋327 的答案一樣嗎？",
+   "answer": "是",
+   "explanation": "兩個數相加，前後交換，答案不變。"
+  },
+  {
+   "id": "g2-math-045",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "999 再多 1，就是 1000 嗎？",
+   "answer": "是",
+   "explanation": "999 再多 1，每一位都滿十，變成 1000。"
+  },
+  {
+   "id": "g2-math-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有 32 張紙，每人發 4 張，可以發給幾人？",
+   "options": [
+    "36 人",
+    "28 人",
+    "7 人",
+    "8 人"
+   ],
+   "answer": "8 人",
+   "explanation": "8 個 4 張是 32 張，可以發給 8 人。"
+  },
+  {
+   "id": "g2-math-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2 公尺 45 公分等於幾公分？",
+   "options": [
+    "47 公分",
+    "245 公分",
+    "65 公分",
+    "445 公分"
+   ],
+   "answer": "245 公分",
+   "explanation": "2 公尺是 200 公分，再加 45 公分是 245 公分。"
+  },
+  {
+   "id": "g2-math-048",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "帶 500 元，夠買 289 元和 195 元的玩具嗎？",
+   "answer": "是",
+   "explanation": "289＋195＝484，比 500 少，所以夠買。"
+  },
+  {
+   "id": "g2-math-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "襪子 198 元，帽子 304 元，兩樣大約要幾百元？",
+   "options": [
+    "500 元",
+    "400 元",
+    "600 元",
+    "300 元"
+   ],
+   "answer": "500 元",
+   "explanation": "198 接近 200，304 接近 300，合起來大約 500 元。"
+  },
+  {
+   "id": "g2-math-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "699 的下一個數是多少？",
+   "options": [
+    "690",
+    "600",
+    "700",
+    "800"
+   ],
+   "answer": "700",
+   "explanation": "699 再多 1，個位和十位都滿十，變成 700。"
+  },
+  {
+   "id": "g2-math-051",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "2 張 500 元可以換成 1 張 1000 元嗎？",
+   "answer": "是",
+   "explanation": "500＋500＝1000，所以可以換。"
+  },
+  {
+   "id": "g2-math-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1 隻狗有 4 條腿，8 隻狗共有幾條腿？",
+   "options": [
+    "32 條",
+    "12 條",
+    "28 條",
+    "36 條"
+   ],
+   "answer": "32 條",
+   "explanation": "8 個 4 條合起來，4×8＝32。"
+  },
+  {
+   "id": "g2-math-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "4×9、5×8、6×6、7×5，哪個答案最大？",
+   "options": [
+    "4×9",
+    "6×6",
+    "5×8",
+    "7×5"
+   ],
+   "answer": "5×8",
+   "explanation": "5×8＝40，其他是 36、36、35。"
+  },
+  {
+   "id": "g2-math-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "短針在 4 和 5 之間，長針指著 3，是幾時幾分？",
+   "options": [
+    "5 時 15 分",
+    "3 時 20 分",
+    "4 時 3 分",
+    "4 時 15 分"
+   ],
+   "answer": "4 時 15 分",
+   "explanation": "短針過了 4，是 4 時多；長針指著 3，是 15 分。"
+  },
+  {
+   "id": "g2-math-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "605－243 等於多少？",
+   "options": [
+    "848",
+    "362",
+    "462",
+    "442"
+   ],
+   "answer": "362",
+   "explanation": "十位 0 不夠減 4，向百位借 1，答案是 362。"
+  },
+  {
+   "id": "g2-math-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3 公尺等於幾公分？",
+   "options": [
+    "300 公分",
+    "103 公分",
+    "3 公分",
+    "30 公分"
+   ],
+   "answer": "300 公分",
+   "explanation": "1 公尺是 100 公分，3 公尺是 300 公分。"
+  },
+  {
+   "id": "g2-math-057",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "700－150 和 750－100 的答案一樣嗎？",
+   "answer": "否",
+   "explanation": "700－150＝550，750－100＝650，不一樣。"
+  },
+  {
+   "id": "g2-math-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "開走 35 輛車後，還剩 128 輛，原來有幾輛？",
+   "options": [
+    "93 輛",
+    "163 輛",
+    "153 輛",
+    "478 輛"
+   ],
+   "answer": "163 輛",
+   "explanation": "把開走的加回去，128＋35＝163。"
+  },
+  {
+   "id": "g2-math-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2 張 100 元和 3 個 50 元，合起來是多少元？",
+   "options": [
+    "250 元",
+    "500 元",
+    "230 元",
+    "350 元"
+   ],
+   "answer": "350 元",
+   "explanation": "2 張 100 元是 200 元，3 個 50 元是 150 元，合起來 350 元。"
+  },
+  {
+   "id": "g2-math-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把圓形紙平分成 2 份，1 份是全部的多少？",
+   "options": [
+    "1/8",
+    "2",
+    "1/2",
+    "1/4"
+   ],
+   "answer": "1/2",
+   "explanation": "平分成 2 份，其中 1 份就是二分之一。"
+  },
+  {
+   "id": "g2-math-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "要檢查 463－128＝335，可以算哪一個？",
+   "options": [
+    "335＋128",
+    "128＋128",
+    "463＋335",
+    "463＋128"
+   ],
+   "answer": "335＋128",
+   "explanation": "答案加回減掉的數，335＋128＝463，就對了。"
+  },
+  {
+   "id": "g2-math-062",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "正方形的四條邊都一樣長嗎？",
+   "answer": "是",
+   "explanation": "正方形的 4 條邊都一樣長。"
+  },
+  {
+   "id": "g2-math-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一盒有 6 顆蛋，5 盒再加 4 顆，共有幾顆？",
+   "options": [
+    "54 顆",
+    "30 顆",
+    "15 顆",
+    "34 顆"
+   ],
+   "answer": "34 顆",
+   "explanation": "5 盒是 30 顆，再加 4 顆是 34 顆。"
+  },
+  {
+   "id": "g2-math-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個算式的答案是 36？",
+   "options": [
+    "3×9",
+    "5×8",
+    "4×9",
+    "6×7"
+   ],
+   "answer": "4×9",
+   "explanation": "4×9＝36，其他三個是 42、27、40。"
+  },
+  {
+   "id": "g2-math-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "買 320 元的書，付 4 張 100 元，要找回幾元？",
+   "options": [
+    "720 元",
+    "80 元",
+    "180 元",
+    "120 元"
+   ],
+   "answer": "80 元",
+   "explanation": "4 張 100 元是 400 元，400－320＝80。"
+  },
+  {
+   "id": "g2-math-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "46 個十合起來是多少？",
+   "options": [
+    "56",
+    "460",
+    "406",
+    "46"
+   ],
+   "answer": "460",
+   "explanation": "40 個十是 400，6 個十是 60，合起來是 460。"
+  },
+  {
+   "id": "g2-math-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "長方形面對面的兩條邊，長度怎麼樣？",
+   "options": [
+    "一長一短",
+    "差 1 公分",
+    "一樣長"
+   ],
+   "answer": "一樣長",
+   "explanation": "長方形的對邊一樣長。"
+  },
+  {
+   "id": "g2-math-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "天平的左邊往下沉，表示什麼？",
+   "options": [
+    "左邊比較重",
+    "右邊比較重",
+    "兩邊一樣重"
+   ],
+   "answer": "左邊比較重",
+   "explanation": "天平會往比較重的那一邊下沉。"
+  },
+  {
+   "id": "g2-math-069",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「809＞890」這樣寫對嗎？",
+   "answer": "否",
+   "explanation": "百位一樣，十位 0 比 9 小，所以 809＜890。"
+  },
+  {
+   "id": "g2-math-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "12 顆糖，每 3 顆裝一包，可以裝幾包？",
+   "options": [
+    "4 包",
+    "15 包",
+    "9 包",
+    "3 包"
+   ],
+   "answer": "4 包",
+   "explanation": "4 個 3 是 12，所以可以裝 4 包。"
+  },
+  {
+   "id": "g2-math-071",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一個餅切成 4 塊，大小都不同，每塊都是 1/4 個嗎？",
+   "answer": "否",
+   "explanation": "要平分成一樣大的 4 塊，每塊才是四分之一個。"
+  },
+  {
+   "id": "g2-math-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "每盒有 6 枝筆，9 盒共有幾枝？",
+   "options": [
+    "48 枝",
+    "45 枝",
+    "15 枝",
+    "54 枝"
+   ],
+   "answer": "54 枝",
+   "explanation": "9 個 6 枝合起來，6×9＝54。"
+  },
+  {
+   "id": "g2-math-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "3×8 和 8×3 的答案一樣嗎？",
+   "answer": "是",
+   "explanation": "兩個數相乘，前後交換，答案都是 24。"
+  },
+  {
+   "id": "g2-math-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "正方形的一邊長 5 公分，周長是幾公分？",
+   "options": [
+    "10 公分",
+    "15 公分",
+    "20 公分",
+    "25 公分"
+   ],
+   "answer": "20 公分",
+   "explanation": "正方形 4 條邊一樣長，5×4＝20。"
+  },
+  {
+   "id": "g2-math-075",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "教室的門大約只有 2 公分高嗎？",
+   "answer": "否",
+   "explanation": "2 公分大約是一個指頭寬，門大約有 2 公尺高。"
+  },
+  {
+   "id": "g2-math-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "5 個百和 13 個十，合起來是多少？",
+   "options": [
+    "530",
+    "180",
+    "513",
+    "630"
+   ],
+   "answer": "630",
+   "explanation": "13 個十是 130，500 再加 130 是 630。"
+  },
+  {
+   "id": "g2-math-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有 50 元，買 3 枝 8 元的筆，還剩幾元？",
+   "options": [
+    "26 元",
+    "74 元",
+    "24 元",
+    "39 元"
+   ],
+   "answer": "26 元",
+   "explanation": "3 枝筆是 24 元，50－24＝26。"
+  },
+  {
+   "id": "g2-math-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "7 月和 8 月合起來，共有幾天？",
+   "options": [
+    "31 天",
+    "62 天",
+    "61 天",
+    "60 天"
+   ],
+   "answer": "62 天",
+   "explanation": "7 月和 8 月都是大月，31＋31＝62。"
+  },
+  {
+   "id": "g2-math-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "376＋248 等於多少？",
+   "options": [
+    "614",
+    "514",
+    "624",
+    "524"
+   ],
+   "answer": "624",
+   "explanation": "個位和十位都滿十，都要進 1，答案是 624。"
+  },
+  {
+   "id": "g2-math-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "18 塊餅乾平分給 6 人，每人有幾塊？",
+   "options": [
+    "4 塊",
+    "24 塊",
+    "12 塊",
+    "3 塊"
+   ],
+   "answer": "3 塊",
+   "explanation": "6 人每人 3 塊，剛好是 18 塊。"
+  },
+  {
+   "id": "g2-math-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "290 再多 1 個十是多少？",
+   "options": [
+    "280",
+    "390",
+    "300",
+    "291"
+   ],
+   "answer": "300",
+   "explanation": "29 個十再多 1 個十，是 30 個十，就是 300。"
+  },
+  {
+   "id": "g2-math-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "直式計算 347＋28，8 要對齊哪個數字？",
+   "options": [
+    "4",
+    "3",
+    "7"
+   ],
+   "answer": "7",
+   "explanation": "8 在個位，要和 347 個位的 7 對齊。"
+  },
+  {
+   "id": "g2-math-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "6×7 等於多少？",
+   "options": [
+    "42",
+    "48",
+    "36",
+    "13"
+   ],
+   "answer": "42",
+   "explanation": "6 的 7 倍是 42。"
+  },
+  {
+   "id": "g2-math-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1 張 500 元可以換成幾張 100 元？",
+   "options": [
+    "50 張",
+    "5 張",
+    "1 張",
+    "10 張"
+   ],
+   "answer": "5 張",
+   "explanation": "5 個一百是 500，所以可以換 5 張。"
+  },
+  {
+   "id": "g2-math-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "□－120＝260，□ 裡的數是多少？",
+   "options": [
+    "140",
+    "480",
+    "380",
+    "360"
+   ],
+   "answer": "380",
+   "explanation": "減掉 120 剩 260，加回去是 260＋120＝380。"
+  },
+  {
+   "id": "g2-math-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "方格一樣大，甲 15 格，乙 3 排，每排 6 格，哪個面積大？",
+   "options": [
+    "一樣大",
+    "乙",
+    "甲"
+   ],
+   "answer": "乙",
+   "explanation": "乙有 6×3＝18 格，比 15 格多，所以乙比較大。"
+  },
+  {
+   "id": "g2-math-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「六百零五」寫成數字是哪一個？",
+   "options": [
+    "650",
+    "605",
+    "6005",
+    "65"
+   ],
+   "answer": "605",
+   "explanation": "百位是 6，十位沒有要寫 0，個位是 5。"
+  },
+  {
+   "id": "g2-math-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「1/4」怎麼讀？",
+   "options": [
+    "四分之一",
+    "一分之四",
+    "四分之四",
+    "四又一"
+   ],
+   "answer": "四分之一",
+   "explanation": "平分成 4 份中的 1 份，讀作四分之一。"
+  },
+  {
+   "id": "g2-math-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安有 20 顆糖，小美有 3 包，每包 8 顆，小美多幾顆？",
+   "options": [
+    "9 顆",
+    "44 顆",
+    "24 顆",
+    "4 顆"
+   ],
+   "answer": "4 顆",
+   "explanation": "小美有 8×3＝24 顆，24－20＝4。"
+  },
+  {
+   "id": "g2-math-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "10 個一百合起來是多少？",
+   "options": [
+    "100",
+    "110",
+    "1000",
+    "900"
+   ],
+   "answer": "1000",
+   "explanation": "10 個一百就是一千。"
+  },
+  {
+   "id": "g2-math-091",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "120 公分比 2 公尺長嗎？",
+   "answer": "否",
+   "explanation": "2 公尺是 200 公分，比 120 公分長。"
+  },
+  {
+   "id": "g2-math-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一個數加 180 是 450，這個數是多少？",
+   "options": [
+    "630",
+    "270",
+    "370",
+    "330"
+   ],
+   "answer": "270",
+   "explanation": "用減法找原來的數，450－180＝270。"
+  },
+  {
+   "id": "g2-math-093",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "百位是 5，十位和個位都是 4，是哪個數？",
+   "options": [
+    "644",
+    "445",
+    "454",
+    "544"
+   ],
+   "answer": "544",
+   "explanation": "5 個百、4 個十、4 個一，合起來是 544。"
+  },
+  {
+   "id": "g2-math-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鐘面是 8 時 55 分，長針指著哪個數字？",
+   "options": [
+    "11",
+    "9",
+    "8",
+    "10"
+   ],
+   "answer": "11",
+   "explanation": "長針指一個數字是 5 分鐘，55 分是 11 個 5 分鐘。"
+  },
+  {
+   "id": "g2-math-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "4＋4＋4＋4＋4 可以寫成哪個算式？",
+   "options": [
+    "4×4",
+    "5＋4",
+    "4×5",
+    "4×6"
+   ],
+   "answer": "4×5",
+   "explanation": "有 5 個 4 相加，就是 4×5。"
+  },
+  {
+   "id": "g2-math-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "三角形的三邊都是 8 公分，周長是幾公分？",
+   "options": [
+    "24 公分",
+    "16 公分",
+    "11 公分",
+    "32 公分"
+   ],
+   "answer": "24 公分",
+   "explanation": "三條邊合起來，8×3＝24。"
+  },
+  {
+   "id": "g2-math-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小美有 500 元，買書後剩下 260 元，書是幾元？",
+   "options": [
+    "760 元",
+    "240 元",
+    "340 元",
+    "260 元"
+   ],
+   "answer": "240 元",
+   "explanation": "原來的錢減掉剩下的錢，500－260＝240。"
+  },
+  {
+   "id": "g2-math-098",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "7×6 等於 48 嗎？",
+   "answer": "否",
+   "explanation": "7×6＝42，6×8 才是 48。"
+  },
+  {
+   "id": "g2-math-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "358 的 5 表示多少？",
+   "options": [
+    "5",
+    "58",
+    "500",
+    "50"
+   ],
+   "answer": "50",
+   "explanation": "5 在十位，表示 5 個十，就是 50。"
+  },
+  {
+   "id": "g2-math-100",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "三角形和圓形各有紅、藍兩色，分好形狀還能照顏色分嗎？",
+   "answer": "是",
+   "explanation": "分好的每一類裡面，還可以用別的特徵再分。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

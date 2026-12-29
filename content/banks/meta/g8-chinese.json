@@ -1,0 +1,383 @@
+{
+ "questions": {
+  "g8-chinese-001": {
+   "topic": "古文與古典小說",
+   "source": "重編本「西遊記」"
+  },
+  "g8-chinese-002": {
+   "topic": "文化常識",
+   "source": "重編本「令堂」"
+  },
+  "g8-chinese-003": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/賣油翁"
+  },
+  "g8-chinese-004": {
+   "topic": "詞語與成語",
+   "source": "成語典「門可羅雀」「目無全牛」；簡編本「首當其衝」"
+  },
+  "g8-chinese-005": {
+   "topic": "詞語與成語",
+   "source": "簡編本「罪魁禍首」"
+  },
+  "g8-chinese-006": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-007": {
+   "topic": "字形字音與字義",
+   "source": "重編本「韜光養晦」「韜」"
+  },
+  "g8-chinese-008": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「茁壯」"
+  },
+  "g8-chinese-009": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/五柳先生傳"
+  },
+  "g8-chinese-010": {
+   "topic": "詞語與成語",
+   "source": "成語典「買櫝還珠」"
+  },
+  "g8-chinese-011": {
+   "topic": "古體詩與樂府詩",
+   "source": "https://zh.wikisource.org/wiki/長歌行_(青青園中葵)"
+  },
+  "g8-chinese-012": {
+   "topic": "詞語與成語",
+   "source": "成語典「一諾千金」"
+  },
+  "g8-chinese-013": {
+   "topic": "書信與便條",
+   "source": "重編本「鈞啟」"
+  },
+  "g8-chinese-014": {
+   "topic": "修辭與表述手法"
+  },
+  "g8-chinese-015": {
+   "topic": "書信與便條"
+  },
+  "g8-chinese-016": {
+   "topic": "古體詩與樂府詩",
+   "source": "重編本「古體詩」"
+  },
+  "g8-chinese-017": {
+   "topic": "修辭與表述手法"
+  },
+  "g8-chinese-018": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-019": {
+   "topic": "詞語與成語",
+   "source": "成語典「初出茅廬」"
+  },
+  "g8-chinese-020": {
+   "topic": "古體詩與樂府詩",
+   "source": "https://zh.wikisource.org/wiki/迢迢牽牛星"
+  },
+  "g8-chinese-021": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「鎩羽而歸」"
+  },
+  "g8-chinese-022": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/為學一首示子姪"
+  },
+  "g8-chinese-023": {
+   "topic": "古體詩與樂府詩",
+   "source": "https://zh.wikisource.org/wiki/迢迢牽牛星"
+  },
+  "g8-chinese-024": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「阻撓」「不屈不撓」"
+  },
+  "g8-chinese-025": {
+   "topic": "詞語與成語",
+   "source": "成語典「洛陽紙貴」"
+  },
+  "g8-chinese-026": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/陋室銘"
+  },
+  "g8-chinese-027": {
+   "topic": "書信與便條"
+  },
+  "g8-chinese-028": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/記承天夜遊"
+  },
+  "g8-chinese-029": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「遏止」「謁見」"
+  },
+  "g8-chinese-030": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「殲滅」"
+  },
+  "g8-chinese-031": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-032": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「附和」"
+  },
+  "g8-chinese-033": {
+   "topic": "修辭與表述手法"
+  },
+  "g8-chinese-034": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-035": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/賣油翁"
+  },
+  "g8-chinese-036": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「咄咄逼人」"
+  },
+  "g8-chinese-037": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「攪和」「附和」「和平」「溫和」"
+  },
+  "g8-chinese-038": {
+   "topic": "古文與古典小說",
+   "source": "https://zh.wikisource.org/wiki/五柳先生傳"
+  },
+  "g8-chinese-039": {
+   "topic": "書信與便條",
+   "source": "簡編本「敬啟者」"
+  },
+  "g8-chinese-040": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/陋室銘"
+  },
+  "g8-chinese-041": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「掣肘」"
+  },
+  "g8-chinese-042": {
+   "topic": "古文與古典小說",
+   "source": "https://zh.wikisource.org/wiki/世說新語/雅量"
+  },
+  "g8-chinese-043": {
+   "topic": "書信與便條"
+  },
+  "g8-chinese-044": {
+   "topic": "修辭與表述手法",
+   "source": "https://zh.wikisource.org/wiki/記承天夜遊"
+  },
+  "g8-chinese-045": {
+   "topic": "修辭與表述手法",
+   "source": "https://zh.wikisource.org/wiki/陋室銘"
+  },
+  "g8-chinese-046": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-047": {
+   "topic": "書信與便條",
+   "source": "簡編本「膝下」"
+  },
+  "g8-chinese-048": {
+   "topic": "古文與古典小說",
+   "source": "https://zh.wikisource.org/wiki/黔之驢"
+  },
+  "g8-chinese-049": {
+   "topic": "修辭與表述手法",
+   "source": "https://zh.wikisource.org/wiki/老殘遊記/第02回"
+  },
+  "g8-chinese-050": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「惴惴不安」"
+  },
+  "g8-chinese-051": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-052": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/賣油翁"
+  },
+  "g8-chinese-053": {
+   "topic": "詞語與成語",
+   "source": "重編本「鑿壁偷光」"
+  },
+  "g8-chinese-054": {
+   "topic": "文化常識",
+   "source": "重編本「花甲」"
+  },
+  "g8-chinese-055": {
+   "topic": "古體詩與樂府詩",
+   "source": "https://zh.wikisource.org/wiki/木蘭詩"
+  },
+  "g8-chinese-056": {
+   "topic": "詞語與成語",
+   "source": "成語典「家徒四壁」"
+  },
+  "g8-chinese-057": {
+   "topic": "詞語與成語",
+   "source": "簡編本「束手無策」「一籌莫展」「袖手旁觀」"
+  },
+  "g8-chinese-058": {
+   "topic": "修辭與表述手法",
+   "source": "https://zh.wikisource.org/wiki/木蘭詩"
+  },
+  "g8-chinese-059": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-060": {
+   "topic": "修辭與表述手法",
+   "source": "https://zh.wikisource.org/wiki/紅樓夢/第040回"
+  },
+  "g8-chinese-061": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/賣油翁"
+  },
+  "g8-chinese-062": {
+   "topic": "古文與古典小說",
+   "source": "重編本「章回小說」"
+  },
+  "g8-chinese-063": {
+   "topic": "文化常識",
+   "source": "重編本「文房四寶」"
+  },
+  "g8-chinese-064": {
+   "topic": "修辭與表述手法"
+  },
+  "g8-chinese-065": {
+   "topic": "書信與便條",
+   "source": "簡編本「緘」"
+  },
+  "g8-chinese-066": {
+   "topic": "古體詩與樂府詩",
+   "source": "https://zh.wikisource.org/wiki/慈烏夜啼"
+  },
+  "g8-chinese-067": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「另闢蹊徑」"
+  },
+  "g8-chinese-068": {
+   "topic": "詞語與成語",
+   "source": "重編本「餘音繞梁」"
+  },
+  "g8-chinese-069": {
+   "topic": "詞類與句型",
+   "source": "https://zh.wikisource.org/wiki/庭中有奇樹"
+  },
+  "g8-chinese-070": {
+   "topic": "古文與古典小說",
+   "source": "https://zh.wikisource.org/wiki/為學一首示子姪"
+  },
+  "g8-chinese-071": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/五柳先生傳"
+  },
+  "g8-chinese-072": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-073": {
+   "topic": "古體詩與樂府詩",
+   "source": "https://zh.wikisource.org/wiki/敕勒歌"
+  },
+  "g8-chinese-074": {
+   "topic": "詞語與成語",
+   "source": "重編本「茅塞頓開」"
+  },
+  "g8-chinese-075": {
+   "topic": "詞語與成語",
+   "source": "簡編本「有條不紊」"
+  },
+  "g8-chinese-076": {
+   "topic": "文化常識",
+   "source": "重編本「四書」"
+  },
+  "g8-chinese-077": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「修葺」"
+  },
+  "g8-chinese-078": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-079": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/五柳先生傳"
+  },
+  "g8-chinese-080": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-081": {
+   "topic": "詞語與成語"
+  },
+  "g8-chinese-082": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「編輯」「通緝」"
+  },
+  "g8-chinese-083": {
+   "topic": "修辭與表述手法"
+  },
+  "g8-chinese-084": {
+   "topic": "詞類與句型",
+   "source": "https://zh.wikisource.org/wiki/泊船瓜洲"
+  },
+  "g8-chinese-085": {
+   "topic": "詞類與句型"
+  },
+  "g8-chinese-086": {
+   "topic": "書信與便條"
+  },
+  "g8-chinese-087": {
+   "topic": "詞語與成語",
+   "source": "簡編本「肝膽相照」「貌合神離」「素昧平生」"
+  },
+  "g8-chinese-088": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「斐然」"
+  },
+  "g8-chinese-089": {
+   "topic": "古體詩與樂府詩",
+   "source": "重編本「樂府」"
+  },
+  "g8-chinese-090": {
+   "topic": "修辭與表述手法",
+   "source": "https://zh.wikisource.org/wiki/木蘭詩"
+  },
+  "g8-chinese-091": {
+   "topic": "修辭與表述手法",
+   "source": "https://zh.wikisource.org/wiki/木蘭詩"
+  },
+  "g8-chinese-092": {
+   "topic": "古文與古典小說",
+   "source": "https://zh.wikisource.org/wiki/三國演義/第095回"
+  },
+  "g8-chinese-093": {
+   "topic": "文言字詞與虛字",
+   "source": "https://zh.wikisource.org/wiki/為學一首示子姪"
+  },
+  "g8-chinese-094": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「窒息」"
+  },
+  "g8-chinese-095": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「嗤之以鼻」"
+  },
+  "g8-chinese-096": {
+   "topic": "詞語與成語",
+   "source": "重編本「庖丁解牛」"
+  },
+  "g8-chinese-097": {
+   "topic": "古文與古典小說",
+   "source": "https://zh.wikisource.org/wiki/賣油翁"
+  },
+  "g8-chinese-098": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「熨斗」「熨貼」"
+  },
+  "g8-chinese-099": {
+   "topic": "詞語與成語",
+   "source": "簡編本「大公無私」「自私自利」"
+  },
+  "g8-chinese-100": {
+   "topic": "詞類與句型",
+   "source": "重編本「花」"
+  }
+ }
+}

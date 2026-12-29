@@ -74,28 +74,40 @@ const chars = (text: string) => Array.from(text).length;
 const plain = (text: string) => text.replace(/[\s，。、；：？！「」『』（）《》〈〉…—]/g, "");
 const numbers = (text: string) => (text.match(/\d+(?:[./]\d+)?/g) ?? []).join(",");
 
-function bigrams(text: string) {
+/** 每題都要跟其他幾千題比，拆過的留著 */
+const once = <T>(make: (text: string) => T) => {
+  const made = new Map<string, T>();
+  return (text: string) => {
+    if (!made.has(text)) made.set(text, make(text));
+    return made.get(text)!;
+  };
+};
+const bigrams = once((text) => {
   const letters = Array.from(plain(text));
   return new Set(letters.slice(1).map((c, i) => letters[i] + c));
-}
+});
 /** 0–1，兩段文字共用的相鄰兩字比例 */
 export function similarity(a: string, b: string) {
   const [x, y] = [bigrams(a), bigrams(b)];
   if (x.size + y.size === 0) return plain(a) === plain(b) ? 1 : 0;
-  return (2 * [...x].filter((g) => y.has(g)).length) / (x.size + y.size);
+  let shared = 0;
+  for (const g of x) if (y.has(g)) shared++;
+  return (2 * shared) / (x.size + y.size);
 }
 
+const letters = once(plain);
+const digits = once(numbers);
 /** 換了數字的計算題不算重複，由樣板數量限制；其餘看題幹與答案 */
 export function tooSimilar(a: Question, b: Question) {
-  if (plain(a.text) === plain(b.text)) return true;
-  if (numbers(a.text) !== numbers(b.text)) return false;
+  if (letters(a.text) === letters(b.text)) return true;
+  if (digits(a.text) !== digits(b.text)) return false;
   const score = similarity(a.text, b.text);
   return score >= SIMILAR && (a.answer === b.answer || score >= 0.92);
 }
 
 function wording(text: string): string[] {
   const found: string[] = [];
-  const simplified = Array.from(text).filter((c) => SIMPLIFIED.has(c));
+  const simplified = Array.from(text.replaceAll("拮据", "")).filter((c) => SIMPLIFIED.has(c));
   if (simplified.length) found.push(`簡體字「${simplified.join("")}」`);
   const term = text.match(CHINA_TERMS);
   if (term) found.push(`中國用語「${term[0]}」`);

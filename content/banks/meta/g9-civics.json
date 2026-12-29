@@ -1,0 +1,315 @@
+{
+ "questions": {
+  "g9-civics-001": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-002": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-003": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-004": {
+   "topic": "全球化與國際參與"
+  },
+  "g9-civics-005": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-006": {
+   "topic": "全球化與國際參與"
+  },
+  "g9-civics-007": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-008": {
+   "topic": "全球化與國際參與"
+  },
+  "g9-civics-009": {
+   "topic": "科技發展"
+  },
+  "g9-civics-010": {
+   "topic": "科技發展",
+   "source": "個人資料保護法第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=2"
+  },
+  "g9-civics-011": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-012": {
+   "topic": "市場與競爭",
+   "source": "公平交易法第 21 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0150002&flno=21"
+  },
+  "g9-civics-013": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-014": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-015": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-016": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-017": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-018": {
+   "topic": "全球化與國際參與"
+  },
+  "g9-civics-019": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-020": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-021": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-022": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-023": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-024": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-025": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-026": {
+   "topic": "全球化與國際參與"
+  },
+  "g9-civics-027": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-028": {
+   "topic": "全球化與國際參與"
+  },
+  "g9-civics-029": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-030": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-031": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-032": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-033": {
+   "topic": "科技發展"
+  },
+  "g9-civics-034": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-035": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-036": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-037": {
+   "topic": "科技發展"
+  },
+  "g9-civics-038": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-039": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-040": {
+   "topic": "科技發展"
+  },
+  "g9-civics-041": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-042": {
+   "topic": "全球化與國際參與"
+  },
+  "g9-civics-043": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-044": {
+   "topic": "全球化與國際參與",
+   "source": "社會領域課綱 公Dd-Ⅳ-3 https://www.naer.edu.tw/PageSyllabus?fid=52"
+  },
+  "g9-civics-045": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-046": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-047": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-048": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-049": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-050": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-051": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-052": {
+   "topic": "勞動與家務"
+  },
+  "g9-civics-053": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-054": {
+   "topic": "科技發展"
+  },
+  "g9-civics-055": {
+   "topic": "勞動與家務",
+   "source": "最低工資法第 5 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030028&flno=5"
+  },
+  "g9-civics-056": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-057": {
+   "topic": "選擇與消費",
+   "source": "消費者保護法第 43 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0170001&flno=43"
+  },
+  "g9-civics-058": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-059": {
+   "topic": "勞動與家務"
+  },
+  "g9-civics-060": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-061": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-062": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-063": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-064": {
+   "topic": "全球化與國際參與"
+  },
+  "g9-civics-065": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-066": {
+   "topic": "勞動與家務"
+  },
+  "g9-civics-067": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-068": {
+   "topic": "勞動與家務"
+  },
+  "g9-civics-069": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-070": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-071": {
+   "topic": "選擇與消費",
+   "source": "消費者保護法第 19 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0170001&flno=19"
+  },
+  "g9-civics-072": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-073": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-074": {
+   "topic": "科技發展"
+  },
+  "g9-civics-075": {
+   "topic": "勞動與家務"
+  },
+  "g9-civics-076": {
+   "topic": "勞動與家務",
+   "source": "勞動基準法第 1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030001&flno=1"
+  },
+  "g9-civics-077": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-078": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-079": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-080": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-081": {
+   "topic": "科技發展"
+  },
+  "g9-civics-082": {
+   "topic": "勞動與家務",
+   "source": "性別平等工作法第 10 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030014&flno=10"
+  },
+  "g9-civics-083": {
+   "topic": "全球化與國際參與",
+   "source": "https://www.fairtrade.net/en/why-fairtrade/what-we-do/what-is-fairtrade.html"
+  },
+  "g9-civics-084": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-085": {
+   "topic": "科技發展"
+  },
+  "g9-civics-086": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-087": {
+   "topic": "科技發展"
+  },
+  "g9-civics-088": {
+   "topic": "勞動與家務",
+   "source": "性別平等工作法第 11 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030014&flno=11"
+  },
+  "g9-civics-089": {
+   "topic": "全球化與國際參與",
+   "source": "https://www.msf.org/who-we-are"
+  },
+  "g9-civics-090": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-091": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-092": {
+   "topic": "勞動與家務"
+  },
+  "g9-civics-093": {
+   "topic": "貨幣與交易"
+  },
+  "g9-civics-094": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-095": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-096": {
+   "topic": "全球化與國際參與"
+  },
+  "g9-civics-097": {
+   "topic": "選擇與消費"
+  },
+  "g9-civics-098": {
+   "topic": "生產與資源"
+  },
+  "g9-civics-099": {
+   "topic": "市場與競爭"
+  },
+  "g9-civics-100": {
+   "topic": "市場與競爭"
+  }
+ }
+}

@@ -1,0 +1,1296 @@
+{
+ "id": "g9-physchem",
+ "title": "108 課綱 9 年級理化",
+ "grade": 9,
+ "subject": "自然",
+ "questions": [
+  {
+   "id": "g9-physchem-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣一般家庭牆上插座供應的電，是哪一種電？",
+   "options": [
+    "靜電",
+    "交流電",
+    "直流電",
+    "雷電"
+   ],
+   "answer": "交流電",
+   "explanation": "臺灣家用電是 110 伏特、60 赫的交流電，電流方向會不斷改變。"
+  },
+  {
+   "id": "g9-physchem-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "光滑水平面上，質量 2 公斤的物體受到 10 牛頓的水平力，加速度是多少公尺／秒平方？",
+   "options": [
+    "12",
+    "0.2",
+    "5",
+    "20"
+   ],
+   "answer": "5",
+   "explanation": "加速度＝合力÷質量＝10÷2＝5。"
+  },
+  {
+   "id": "g9-physchem-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "不計空氣阻力，物體從靜止自由落下，重力加速度取 10 公尺／秒平方，3 秒末的速率是多少？",
+   "options": [
+    "90 公尺／秒",
+    "10 公尺／秒",
+    "45 公尺／秒",
+    "30 公尺／秒"
+   ],
+   "answer": "30 公尺／秒",
+   "explanation": "每秒速率增加 10 公尺／秒，3 秒後是 10×3＝30。"
+  },
+  {
+   "id": "g9-physchem-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鉛蓄電池充電時，電能主要轉換成哪一種能量儲存起來？",
+   "options": [
+    "化學能",
+    "位能",
+    "光能",
+    "動能"
+   ],
+   "answer": "化學能",
+   "explanation": "充電把電能變成化學能儲存，放電時再把化學能變成電能。"
+  },
+  {
+   "id": "g9-physchem-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "力臂 0.5 公尺，施力 10 牛頓，力矩的大小是多少牛頓．公尺？",
+   "options": [
+    "20",
+    "5",
+    "50",
+    "10.5"
+   ],
+   "answer": "5",
+   "explanation": "力矩＝力×力臂＝10×0.5＝5 牛頓．公尺。"
+  },
+  {
+   "id": "g9-physchem-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "手搖發電機能產生電流，主要是利用什麼原理？",
+   "options": [
+    "電流熱效應",
+    "靜電感應",
+    "摩擦起電",
+    "電磁感應"
+   ],
+   "answer": "電磁感應",
+   "explanation": "線圈和磁鐵相對轉動，使通過線圈的磁場改變，就產生感應電流。"
+  },
+  {
+   "id": "g9-physchem-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在同一地點，擺動角度很小時，單擺來回擺動一次的時間主要由什麼決定？",
+   "options": [
+    "擺長",
+    "擺錘的材質",
+    "擺錘的質量",
+    "擺錘的顏色"
+   ],
+   "answer": "擺長",
+   "explanation": "擺角很小時，同一地點的單擺週期只和擺長有關，擺長越長週期越長。"
+  },
+  {
+   "id": "g9-physchem-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "電阻器兩端的電壓是 6 伏特，通過的電流是 2 安培，電阻是多少？",
+   "options": [
+    "4 歐姆",
+    "12 歐姆",
+    "3 歐姆",
+    "8 歐姆"
+   ],
+   "answer": "3 歐姆",
+   "explanation": "電阻＝電壓÷電流＝6÷2＝3 歐姆。"
+  },
+  {
+   "id": "g9-physchem-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "綁著繩子的球在光滑水平桌面上做圓周運動，繩子突然斷掉，球會往哪個方向運動？",
+   "options": [
+    "由圓心向外",
+    "繼續沿圓周",
+    "沿切線方向",
+    "指向圓心"
+   ],
+   "answer": "沿切線方向",
+   "explanation": "繩子斷掉後沒有向心力，球會依當時的速度方向，也就是切線方向直線前進。"
+  },
+  {
+   "id": "g9-physchem-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "行駛中的公車突然煞車，乘客的身體會往前傾，主要是因為什麼？",
+   "options": [
+    "大氣壓力",
+    "慣性",
+    "離心力",
+    "反作用力"
+   ],
+   "answer": "慣性",
+   "explanation": "乘客的身體有保持原來運動狀態的性質，所以會往前傾。"
+  },
+  {
+   "id": "g9-physchem-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "速率 36 公里／小時，等於多少公尺／秒？",
+   "options": [
+    "3.6",
+    "36",
+    "600",
+    "10"
+   ],
+   "answer": "10",
+   "explanation": "36 公里是 36000 公尺，1 小時是 3600 秒，36000÷3600＝10。"
+  },
+  {
+   "id": "g9-physchem-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "不計滑輪、繩重和摩擦，用一個動滑輪等速吊起 100 牛頓的重物，兩側繩子鉛直，施力是多少？",
+   "options": [
+    "50 牛頓",
+    "200 牛頓",
+    "100 牛頓",
+    "25 牛頓"
+   ],
+   "answer": "50 牛頓",
+   "explanation": "兩段繩子一起支撐重物，每段只要 100÷2＝50 牛頓。"
+  },
+  {
+   "id": "g9-physchem-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用 10 牛頓的水平力推箱子，箱子沿力的方向移動 3 公尺，這個力作了多少功？",
+   "options": [
+    "30 焦耳",
+    "13 焦耳",
+    "7 焦耳",
+    "0 焦耳"
+   ],
+   "answer": "30 焦耳",
+   "explanation": "功＝力×沿力方向的位移＝10×3＝30 焦耳。"
+  },
+  {
+   "id": "g9-physchem-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "書靜置在水平桌面上，書受到地球的重力，這個力的反作用力作用在哪裡？",
+   "options": [
+    "桌子",
+    "書",
+    "地球",
+    "空氣"
+   ],
+   "answer": "地球",
+   "explanation": "地球吸引書，書也吸引地球；桌面的支撐力不是重力的反作用力。"
+  },
+  {
+   "id": "g9-physchem-015",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "汽車沿直線向東行駛時煞車，速度越來越慢，這時加速度的方向向東嗎？",
+   "answer": "否",
+   "explanation": "物體變慢時，加速度方向和速度方向相反，所以是向西。"
+  },
+  {
+   "id": "g9-physchem-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在直線運動的速度對時間關係圖上，圖線水平且速度大於零，物體正在做什麼？",
+   "options": [
+    "靜止不動",
+    "自由落體運動",
+    "越跑越快",
+    "等速度運動"
+   ],
+   "answer": "等速度運動",
+   "explanation": "速度一直不變而且不是零，所以是等速度運動。"
+  },
+  {
+   "id": "g9-physchem-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "電動機（馬達）運轉時，主要把電能轉換成什麼？",
+   "options": [
+    "重力位能",
+    "動能",
+    "化學能",
+    "光能"
+   ],
+   "answer": "動能",
+   "explanation": "通電線圈在磁場中受力轉動，把電能轉換成動能。"
+  },
+  {
+   "id": "g9-physchem-018",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "家裡的電器彼此並聯，拔掉其中一個，其他電器就會停止運作嗎？",
+   "answer": "否",
+   "explanation": "並聯電路有多條路徑，一條斷開，其他路徑仍然能通電。"
+  },
+  {
+   "id": "g9-physchem-019",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "兩個電阻不同的燈泡串聯在電路中，通過兩個燈泡的電流大小相同嗎？",
+   "answer": "是",
+   "explanation": "串聯電路只有一條路徑，各處的電流都相同。"
+  },
+  {
+   "id": "g9-physchem-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把磁棒插入封閉線圈時，怎麼做能讓感應電流變大？",
+   "options": [
+    "插入得更慢",
+    "減少線圈匝數",
+    "停在線圈中央",
+    "插入得更快"
+   ],
+   "answer": "插入得更快",
+   "explanation": "線圈內的磁場改變得越快，產生的感應電流越大。"
+  },
+  {
+   "id": "g9-physchem-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "汽車在水平路面上只靠煞車片摩擦停下來，減少的動能主要轉換成什麼？",
+   "options": [
+    "熱能",
+    "化學能",
+    "光能",
+    "重力位能"
+   ],
+   "answer": "熱能",
+   "explanation": "煞車片等處的摩擦使動能轉換成熱能，所以煞車片會發燙。"
+  },
+  {
+   "id": "g9-physchem-022",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "質量 2 公斤的物體以 3 公尺／秒的速率運動，動能是多少？",
+   "options": [
+    "3 焦耳",
+    "18 焦耳",
+    "9 焦耳",
+    "6 焦耳"
+   ],
+   "answer": "9 焦耳",
+   "explanation": "動能＝1/2×質量×速率的平方＝1/2×2×9＝9 焦耳。"
+  },
+  {
+   "id": "g9-physchem-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "標示 110V、1100W 的吹風機，接在 110 伏特的電源正常使用，電流是多少？",
+   "options": [
+    "0.1 安培",
+    "10 安培",
+    "100 安培",
+    "11 安培"
+   ],
+   "answer": "10 安培",
+   "explanation": "電流＝功率÷電壓＝1100÷110＝10 安培。"
+  },
+  {
+   "id": "g9-physchem-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩個燈泡並聯後接在 3 伏特的電源兩端，不計導線電阻，每個燈泡兩端的電壓是多少？",
+   "options": [
+    "0 伏特",
+    "3 伏特",
+    "6 伏特",
+    "1.5 伏特"
+   ],
+   "answer": "3 伏特",
+   "explanation": "並聯時各燈泡兩端的電壓都等於電源電壓，所以都是 3 伏特。"
+  },
+  {
+   "id": "g9-physchem-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "拉滿的弓把箭射出去，箭的動能主要由弓的什麼能轉換而來？",
+   "options": [
+    "電能",
+    "熱能",
+    "彈力位能",
+    "重力位能"
+   ],
+   "answer": "彈力位能",
+   "explanation": "弓被拉彎時儲存彈力位能，放手後轉換成箭的動能。"
+  },
+  {
+   "id": "g9-physchem-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩個物體摩擦起電時，在兩物體之間轉移的主要是什麼？",
+   "options": [
+    "電子",
+    "原子核",
+    "中子",
+    "質子"
+   ],
+   "answer": "電子",
+   "explanation": "質子固定在原子核內，摩擦時轉移的是帶負電的電子。"
+  },
+  {
+   "id": "g9-physchem-027",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "旗桿頂端的定滑輪，主要的功能是什麼？",
+   "options": [
+    "減少作的功",
+    "省一半的力",
+    "讓國旗變輕",
+    "改變施力方向"
+   ],
+   "answer": "改變施力方向",
+   "explanation": "定滑輪不能省力，但往下拉繩就能讓旗子往上升，比較方便。"
+  },
+  {
+   "id": "g9-physchem-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "手提書包沿水平路面等速度前進，手向上的提力對書包作的功如何？",
+   "options": [
+    "小於零",
+    "和距離成正比",
+    "大於零",
+    "等於零"
+   ],
+   "answer": "等於零",
+   "explanation": "提力向上、位移水平，沿力的方向沒有位移，所以提力不作功。"
+  },
+  {
+   "id": "g9-physchem-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "使用槓桿時，施力臂比抗力臂長，有什麼效果？",
+   "options": [
+    "省力但費時",
+    "省力又省時",
+    "費力又費時",
+    "省時但費力"
+   ],
+   "answer": "省力但費時",
+   "explanation": "施力臂較長可以用較小的力，但施力端要移動較長的距離。"
+  },
+  {
+   "id": "g9-physchem-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "符合歐姆定律的電阻器，溫度不變，兩端電壓變成 2 倍，電流變成幾倍？",
+   "options": [
+    "1/2 倍",
+    "4 倍",
+    "2 倍",
+    "1 倍"
+   ],
+   "answer": "2 倍",
+   "explanation": "電阻不變時，電流和電壓成正比，所以電流也變成 2 倍。"
+  },
+  {
+   "id": "g9-physchem-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩個帶電小球靠近時互相排斥，它們的電性如何？",
+   "options": [
+    "一定都帶負電",
+    "一定相同",
+    "一定不同",
+    "一定都帶正電"
+   ],
+   "answer": "一定相同",
+   "explanation": "同性電相斥、異性電相吸，可能都帶正電，也可能都帶負電。"
+  },
+  {
+   "id": "g9-physchem-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩地相距 60 公里，去程花 1 小時，沿原路回程花 2 小時，來回的平均速率是多少公里／小時？",
+   "options": [
+    "30",
+    "45",
+    "60",
+    "40"
+   ],
+   "answer": "40",
+   "explanation": "平均速率＝總路徑長÷總時間＝120÷3＝40，不是把兩個速率平均。"
+  },
+  {
+   "id": "g9-physchem-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鉛直導線的電流由下往上，從上方往下俯視，導線周圍的磁場是什麼方向？",
+   "options": [
+    "順時針方向",
+    "逆時針方向",
+    "都指向導線",
+    "都遠離導線"
+   ],
+   "answer": "逆時針方向",
+   "explanation": "右手大拇指朝上，四指由上往下看是逆時針環繞。"
+  },
+  {
+   "id": "g9-physchem-034",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "測量通過燈泡的電流時，安培計應該和燈泡串聯嗎？",
+   "answer": "是",
+   "explanation": "串聯時通過安培計和燈泡的電流相同，才量得到燈泡的電流。"
+  },
+  {
+   "id": "g9-physchem-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用安培右手定則判斷直導線周圍的磁場時，彎曲的四指代表什麼方向？",
+   "options": [
+    "磁場方向",
+    "電流方向",
+    "電子移動方向",
+    "導線受力方向"
+   ],
+   "answer": "磁場方向",
+   "explanation": "大拇指指向電流方向，彎曲的四指就是磁場環繞的方向。"
+  },
+  {
+   "id": "g9-physchem-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩物體的質量不變，距離變成原來的 2 倍，它們之間的萬有引力變成幾倍？",
+   "options": [
+    "2 倍",
+    "1/2 倍",
+    "1/4 倍",
+    "4 倍"
+   ],
+   "answer": "1/4 倍",
+   "explanation": "萬有引力和距離的平方成反比，距離 2 倍，引力變成 1/4 倍。"
+  },
+  {
+   "id": "g9-physchem-037",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鋅銅電池放電時，哪一個電極的質量會逐漸減少？",
+   "options": [
+    "兩片都不變",
+    "鋅片",
+    "銅片",
+    "兩片都會減少"
+   ],
+   "answer": "鋅片",
+   "explanation": "鋅片失去電子變成鋅離子溶進溶液，所以質量逐漸減少。"
+  },
+  {
+   "id": "g9-physchem-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安沿直線向東走 8 公尺，再向西走 3 公尺，位移的大小是多少？",
+   "options": [
+    "5 公尺",
+    "3 公尺",
+    "8 公尺",
+    "11 公尺"
+   ],
+   "answer": "5 公尺",
+   "explanation": "位移是起點到終點的直線距離與方向：8－3＝5 公尺，方向向東。"
+  },
+  {
+   "id": "g9-physchem-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "10 秒內有 20 庫侖的電量通過導線的截面，電流是多少？",
+   "options": [
+    "200 安培",
+    "10 安培",
+    "2 安培",
+    "0.5 安培"
+   ],
+   "answer": "2 安培",
+   "explanation": "電流＝電量÷時間＝20÷10＝2 安培。"
+  },
+  {
+   "id": "g9-physchem-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "機器在 5 秒內作功 200 焦耳，平均功率是多少？",
+   "options": [
+    "1000 瓦",
+    "25 瓦",
+    "205 瓦",
+    "40 瓦"
+   ],
+   "answer": "40 瓦",
+   "explanation": "功率＝功÷時間＝200÷5＝40 瓦。"
+  },
+  {
+   "id": "g9-physchem-041",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "沿直線做等速度運動的物體，加速度是零嗎？",
+   "answer": "是",
+   "explanation": "等速度運動的速度大小和方向都不變，所以加速度是零。"
+  },
+  {
+   "id": "g9-physchem-042",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "帶負電的塑膠尺，能吸起不帶電的小紙片嗎？",
+   "answer": "是",
+   "explanation": "紙片靠近尺的一端會感應出正電，吸引力大於排斥力，所以被吸起。"
+  },
+  {
+   "id": "g9-physchem-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鋅銅電池放電時，電子在外電路的導線中怎麼移動？",
+   "options": [
+    "由銅片到鋅片",
+    "由鋅片到銅片",
+    "不會移動",
+    "在兩片間來回"
+   ],
+   "answer": "由鋅片到銅片",
+   "explanation": "鋅比銅容易失去電子，電子由負極鋅片經導線流到正極銅片。"
+  },
+  {
+   "id": "g9-physchem-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "蹺蹺板靜止不動，除了所受的合力為零，還有哪一個量必定為零？",
+   "options": [
+    "合力矩",
+    "支點的支撐力",
+    "重力",
+    "質量"
+   ],
+   "answer": "合力矩",
+   "explanation": "靜止平衡的物體不移動也不轉動，所以合力與合力矩都是零。"
+  },
+  {
+   "id": "g9-physchem-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "原本不帶電的玻璃棒和絲絹摩擦後帶正電，是因為玻璃棒發生了什麼事？",
+   "options": [
+    "得到質子",
+    "失去質子",
+    "失去電子",
+    "得到電子"
+   ],
+   "answer": "失去電子",
+   "explanation": "玻璃棒失去電子後，正電荷比負電荷多，所以帶正電。"
+  },
+  {
+   "id": "g9-physchem-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "划船時槳把水往後推，使人、槳和船整體前進的外力是哪一個？",
+   "options": [
+    "人對槳的力",
+    "槳對水的力",
+    "船對人的力",
+    "水對槳的力"
+   ],
+   "answer": "水對槳的力",
+   "explanation": "槳對水施力向後，水同時對槳施加向前的反作用力，使整體前進。"
+  },
+  {
+   "id": "g9-physchem-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "不計摩擦與空氣阻力，滑車沿軌道從高處滑下，動能與重力位能的總和如何變化？",
+   "options": [
+    "越來越小",
+    "保持不變",
+    "先變大再變小",
+    "越來越大"
+   ],
+   "answer": "保持不變",
+   "explanation": "減少的重力位能等於增加的動能，力學能守恆。"
+  },
+  {
+   "id": "g9-physchem-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一位科學家發現通電的導線能使旁邊的磁針偏轉？",
+   "options": [
+    "厄斯特",
+    "法拉第",
+    "牛頓",
+    "伏打"
+   ],
+   "answer": "厄斯特",
+   "explanation": "厄斯特在 1820 年發表電流能產生磁場的發現，稱為電流磁效應。"
+  },
+  {
+   "id": "g9-physchem-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "要測量燈泡兩端的電壓，伏特計應該怎麼接？",
+   "options": [
+    "接在電池一端",
+    "和燈泡串聯",
+    "和燈泡並聯",
+    "取代燈泡位置"
+   ],
+   "answer": "和燈泡並聯",
+   "explanation": "伏特計和待測的燈泡並聯，才能量到燈泡兩端的電壓。"
+  },
+  {
+   "id": "g9-physchem-050",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "把同一重物抬到相同高度，使用省力的機械可以少作功嗎？",
+   "answer": "否",
+   "explanation": "省力就要拉或推較長的距離，再好的機械也不能省功。"
+  },
+  {
+   "id": "g9-physchem-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "物體在地球表面重 60 公斤重，月球表面的重力約是地球的 1/6，物體在月球表面約重多少？",
+   "options": [
+    "60 公斤重",
+    "360 公斤重",
+    "54 公斤重",
+    "10 公斤重"
+   ],
+   "answer": "10 公斤重",
+   "explanation": "60×1/6＝10 公斤重。"
+  },
+  {
+   "id": "g9-physchem-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三孔插頭比兩孔多一支接地插腳，主要的功能是什麼？",
+   "options": [
+    "提高電壓",
+    "增加電流",
+    "減少觸電危險",
+    "節省電費"
+   ],
+   "answer": "減少觸電危險",
+   "explanation": "電器漏電時，電流能經接地線流走，減少人觸電的危險。"
+  },
+  {
+   "id": "g9-physchem-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在磁鐵外部，磁力線的方向是怎麼走的？",
+   "options": [
+    "由外面指向兩極",
+    "由兩極向外散開",
+    "由 S 極到 N 極",
+    "由 N 極到 S 極"
+   ],
+   "answer": "由 N 極到 S 極",
+   "explanation": "磁力線在磁鐵外部由 N 極到 S 極，在內部由 S 極回到 N 極。"
+  },
+  {
+   "id": "g9-physchem-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "單擺來回擺動，不計空氣阻力與摩擦，擺錘在哪個位置動能最大？",
+   "options": [
+    "最低點",
+    "左邊最高點",
+    "每個位置都一樣",
+    "右邊最高點"
+   ],
+   "answer": "最低點",
+   "explanation": "擺到最低點時，減少的重力位能都變成動能，速率最快。"
+  },
+  {
+   "id": "g9-physchem-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一個物體的慣性最大？",
+   "options": [
+    "飛行中的棒球",
+    "靜止的大貨車",
+    "行駛中的機車",
+    "行駛中的腳踏車"
+   ],
+   "answer": "靜止的大貨車",
+   "explanation": "質量越大，慣性越大，和物體有沒有在動無關；大貨車質量最大。"
+  },
+  {
+   "id": "g9-physchem-056",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "磁棒靜止停在封閉線圈裡，線圈會持續產生感應電流嗎？",
+   "answer": "否",
+   "explanation": "線圈內的磁場要改變才會產生感應電流，磁棒靜止時磁場不變。"
+  },
+  {
+   "id": "g9-physchem-057",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "把一根磁棒從中間折成兩段，每一段都有 N 極和 S 極嗎？",
+   "answer": "是",
+   "explanation": "磁鐵的 N 極和 S 極一定成對出現，折斷後每一段仍有兩極。"
+  },
+  {
+   "id": "g9-physchem-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "水力發電時，水從高處沖下推動發電機，能量主要的轉換順序是什麼？",
+   "options": [
+    "電能→動能→位能",
+    "熱能→動能→電能",
+    "位能→動能→電能",
+    "動能→位能→電能"
+   ],
+   "answer": "位能→動能→電能",
+   "explanation": "高處的水有重力位能，沖下時變成動能，再推動發電機產生電能。"
+  },
+  {
+   "id": "g9-physchem-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "通電直導線的方向和均勻磁場的方向平行時，導線受到的磁力如何？",
+   "options": [
+    "達到最大",
+    "和電流同方向",
+    "和磁場同方向",
+    "等於零"
+   ],
+   "answer": "等於零",
+   "explanation": "導線和磁場垂直時受力最大，兩者平行時不受磁力。"
+  },
+  {
+   "id": "g9-physchem-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把物體從地球帶到月球，哪一個量維持不變？",
+   "options": [
+    "重量",
+    "質量",
+    "彈簧秤的讀數",
+    "重力加速度"
+   ],
+   "answer": "質量",
+   "explanation": "質量不隨地點改變；重量是星體的引力，在月球上會變小。"
+  },
+  {
+   "id": "g9-physchem-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "物體所受的合力為零時，可能做哪一種運動？",
+   "options": [
+    "等速度運動",
+    "等速率圓周運動",
+    "自由落體運動",
+    "速率漸增的運動"
+   ],
+   "answer": "等速度運動",
+   "explanation": "合力為零時，靜止的保持靜止，運動的保持等速度運動。"
+  },
+  {
+   "id": "g9-physchem-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "螺絲起子的握柄較粗，轉螺絲時比較省力，主要是因為哪一項較大？",
+   "options": [
+    "抗力臂",
+    "螺絲的阻力",
+    "螺絲的重量",
+    "施力臂"
+   ],
+   "answer": "施力臂",
+   "explanation": "握柄是輪、起子桿是軸，施力在輪上，輪半徑越大施力臂越長，越省力。"
+  },
+  {
+   "id": "g9-physchem-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "電熨斗通電後會發熱，主要是利用什麼原理？",
+   "options": [
+    "靜電感應",
+    "電流磁效應",
+    "電流熱效應",
+    "電磁感應"
+   ],
+   "answer": "電流熱效應",
+   "explanation": "電流通過有電阻的物體時，電能會轉換成熱能。"
+  },
+  {
+   "id": "g9-physchem-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "汽車在 2 小時內行駛 150 公里，平均速率是多少？",
+   "options": [
+    "75 公里／小時",
+    "148 公里／小時",
+    "150 公里／小時",
+    "300 公里／小時"
+   ],
+   "answer": "75 公里／小時",
+   "explanation": "平均速率＝路徑長÷時間＝150÷2＝75。"
+  },
+  {
+   "id": "g9-physchem-065",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "同一輛車的質量不變，車速越快，慣性就越大嗎？",
+   "answer": "否",
+   "explanation": "慣性大小由質量決定，質量不變，慣性就不變，和速度無關。"
+  },
+  {
+   "id": "g9-physchem-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3 個 1.5 伏特的電池，正極接負極依序串聯，總電壓是多少？",
+   "options": [
+    "1.5 伏特",
+    "4.5 伏特",
+    "0.5 伏特",
+    "3 伏特"
+   ],
+   "answer": "4.5 伏特",
+   "explanation": "電池串聯時電壓相加：1.5×3＝4.5 伏特。"
+  },
+  {
+   "id": "g9-physchem-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "功率 1000 瓦的電器使用 2 小時，用電量是幾度？",
+   "options": [
+    "2000 度",
+    "0.5 度",
+    "2 度",
+    "500 度"
+   ],
+   "answer": "2 度",
+   "explanation": "1 度是 1000 瓦的電器使用 1 小時的用電量，所以是 1×2＝2 度。"
+  },
+  {
+   "id": "g9-physchem-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "不計空氣阻力，鐵球和乒乓球從同一高度同時由靜止放下，哪一個先落地？",
+   "options": [
+    "鐵球先落地",
+    "同時落地",
+    "體積大的先落地",
+    "乒乓球先落地"
+   ],
+   "answer": "同時落地",
+   "explanation": "只受重力時，所有物體的加速度都相同，所以同時落地。"
+  },
+  {
+   "id": "g9-physchem-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用右手開掌定則時，拇指指向電流、伸直的四指指向磁場，掌心朝向代表什麼？",
+   "options": [
+    "電子移動方向",
+    "磁力線的方向",
+    "感應電流方向",
+    "導線受力方向"
+   ],
+   "answer": "導線受力方向",
+   "explanation": "掌心推出去的方向，就是通電導線在磁場中受力的方向。"
+  },
+  {
+   "id": "g9-physchem-070",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "球從高處落下，彈起後的高度變低，表示有能量憑空消失了嗎？",
+   "answer": "否",
+   "explanation": "部分力學能轉換成熱能和聲能等，總能量不變，能量守恆。"
+  },
+  {
+   "id": "g9-physchem-071",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "螺線管的電流方向相反時，兩端的 N 極和 S 極會互換嗎？",
+   "answer": "是",
+   "explanation": "螺線管的磁場方向由電流方向決定，電流反向，磁極就互換。"
+  },
+  {
+   "id": "g9-physchem-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "金屬導線中，電子移動的方向和電流的方向有什麼關係？",
+   "options": [
+    "相反",
+    "沒有關係",
+    "互相垂直",
+    "相同"
+   ],
+   "answer": "相反",
+   "explanation": "電流方向規定為正電荷移動的方向，電子帶負電，所以方向相反。"
+  },
+  {
+   "id": "g9-physchem-073",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "做等速率圓周運動的物體，速度的方向一直在改變嗎？",
+   "answer": "是",
+   "explanation": "速度方向沿著圓的切線，位置改變方向就改變，所以是加速度運動。"
+  },
+  {
+   "id": "g9-physchem-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "磁力線分布得越密的地方，代表什麼？",
+   "options": [
+    "溫度越高",
+    "磁場越強",
+    "電流越小",
+    "磁場越弱"
+   ],
+   "answer": "磁場越強",
+   "explanation": "磁力線的疏密表示磁場的強弱，磁鐵兩極附近最密、磁場最強。"
+  },
+  {
+   "id": "g9-physchem-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "材質、長度和溫度都相同的導線，哪一條的電阻最小？",
+   "options": [
+    "最細的",
+    "中等粗細的",
+    "最粗的",
+    "電阻都相同"
+   ],
+   "answer": "最粗的",
+   "explanation": "導線越粗，電子越容易通過，電阻越小。"
+  },
+  {
+   "id": "g9-physchem-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在直線運動的速度對時間關係圖上，圖線的斜率代表什麼？",
+   "options": [
+    "加速度",
+    "路徑長",
+    "位移",
+    "平均速率"
+   ],
+   "answer": "加速度",
+   "explanation": "斜率是速度變化除以時間變化，也就是加速度。"
+  },
+  {
+   "id": "g9-physchem-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "物體從靜止開始沿直線等加速前進，4 秒後速度是 12 公尺／秒，加速度是多少公尺／秒平方？",
+   "options": [
+    "8",
+    "16",
+    "48",
+    "3"
+   ],
+   "answer": "3",
+   "explanation": "加速度＝速度變化÷時間＝(12－0)÷4＝3。"
+  },
+  {
+   "id": "g9-physchem-078",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "質量相同的兩輛車，速率較快的那一輛動能較大嗎？",
+   "answer": "是",
+   "explanation": "質量相同時，速率越快，動能越大。"
+  },
+  {
+   "id": "g9-physchem-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電流大小不變，怎麼做能讓電磁鐵的磁力變強？",
+   "options": [
+    "讓電流反向",
+    "把鐵芯抽出來",
+    "線圈繞得更密",
+    "改用木頭當芯"
+   ],
+   "answer": "線圈繞得更密",
+   "explanation": "線圈繞得越密，單位長度的匝數越多，磁場越強。"
+  },
+  {
+   "id": "g9-physchem-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "直線運動的速度對時間關係圖中，圖線都在時間軸上方，它和時間軸之間的面積代表什麼？",
+   "options": [
+    "所受的力",
+    "加速度",
+    "平均速度",
+    "位移"
+   ],
+   "answer": "位移",
+   "explanation": "面積的意義是速度乘以時間，所以代表這段時間的位移。"
+  },
+  {
+   "id": "g9-physchem-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同一條延長線接太多高功率電器，無熔絲開關跳開，主要是因為什麼？",
+   "options": [
+    "電阻過大",
+    "電流過大",
+    "電壓過大",
+    "電流過小"
+   ],
+   "answer": "電流過大",
+   "explanation": "電流過大會使電線過熱、可能起火，無熔絲開關會自動切斷電路。"
+  },
+  {
+   "id": "g9-physchem-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "物體受到 3 牛頓的合力，產生 1.5 公尺／秒平方的加速度，物體的質量是多少？",
+   "options": [
+    "2 公斤",
+    "0.5 公斤",
+    "1.5 公斤",
+    "4.5 公斤"
+   ],
+   "answer": "2 公斤",
+   "explanation": "質量＝合力÷加速度＝3÷1.5＝2 公斤。"
+  },
+  {
+   "id": "g9-physchem-083",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用力推牆壁，牆壁完全沒有移動，推力對牆壁作了功嗎？",
+   "answer": "否",
+   "explanation": "牆壁沒有位移，所以推力作的功是零，雖然人會覺得累。"
+  },
+  {
+   "id": "g9-physchem-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "不計摩擦，沿斜面把同一物體等速推到相同高度，斜面越長，推力會怎樣？",
+   "options": [
+    "越大",
+    "不變",
+    "越小",
+    "先變大再變小"
+   ],
+   "answer": "越小",
+   "explanation": "所需的功相同，斜面越長，移動距離越長，推力就越小。"
+  },
+  {
+   "id": "g9-physchem-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩個帶電小球的電量不變，球心距離變成 3 倍，靜電力的大小變成幾倍？",
+   "options": [
+    "1/3 倍",
+    "3 倍",
+    "9 倍",
+    "1/9 倍"
+   ],
+   "answer": "1/9 倍",
+   "explanation": "靜電力和距離的平方成反比，距離 3 倍，力變成 1/9 倍。"
+  },
+  {
+   "id": "g9-physchem-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "質量 2 公斤的物體升高 3 公尺，重力加速度取 10 公尺／秒平方，重力位能增加多少？",
+   "options": [
+    "60 焦耳",
+    "20 焦耳",
+    "30 焦耳",
+    "6 焦耳"
+   ],
+   "answer": "60 焦耳",
+   "explanation": "重力位能增加量＝質量×重力加速度×高度＝2×10×3＝60。"
+  },
+  {
+   "id": "g9-physchem-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "物體所受的合力不變，質量變成 3 倍，加速度變成原來的幾倍？",
+   "options": [
+    "3 倍",
+    "1/3 倍",
+    "1/9 倍",
+    "1 倍"
+   ],
+   "answer": "1/3 倍",
+   "explanation": "合力相同時，加速度和質量成反比，所以變成 1/3 倍。"
+  },
+  {
+   "id": "g9-physchem-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "航行中的太空船在遠離所有星體的太空關掉引擎，不受外力，接下來會如何運動？",
+   "options": [
+    "立刻停下來",
+    "速度越來越快",
+    "慢慢停下來",
+    "維持等速度前進"
+   ],
+   "answer": "維持等速度前進",
+   "explanation": "不受外力時，運動中的物體會保持原來的速度，這是慣性定律。"
+  },
+  {
+   "id": "g9-physchem-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在位置對時間的關係圖上，圖線是一條水平直線，物體正在做什麼？",
+   "options": [
+    "靜止不動",
+    "速度越來越快",
+    "來回運動",
+    "等速度前進"
+   ],
+   "answer": "靜止不動",
+   "explanation": "時間經過但位置沒有改變，表示物體靜止。"
+  },
+  {
+   "id": "g9-physchem-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "月球繞著地球運行，所需的向心力主要來自什麼？",
+   "options": [
+    "月球本身的慣性",
+    "太陽光的壓力",
+    "地球對它的引力",
+    "地球的磁力"
+   ],
+   "answer": "地球對它的引力",
+   "explanation": "地球對月球的萬有引力就是向心力，使月球不斷改變運動方向。"
+  },
+  {
+   "id": "g9-physchem-091",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "不計空氣阻力，鉛直上拋的球到達最高點的瞬間，加速度是零嗎？",
+   "answer": "否",
+   "explanation": "最高點的速度是零，但仍受重力，加速度還是向下的重力加速度。"
+  },
+  {
+   "id": "g9-physchem-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "汽車的質量不變，速率變成原來的 2 倍，動能變成幾倍？",
+   "options": [
+    "8 倍",
+    "4 倍",
+    "2 倍",
+    "1/2 倍"
+   ],
+   "answer": "4 倍",
+   "explanation": "動能和速率的平方成正比，速率 2 倍，動能變成 4 倍。"
+  },
+  {
+   "id": "g9-physchem-093",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "要在鐵湯匙表面電鍍一層銅，鐵湯匙應該接在電源的正極嗎？",
+   "answer": "否",
+   "explanation": "要鍍的物體接負極，溶液中的銅離子在負極得到電子，變成銅附著上去。"
+  },
+  {
+   "id": "g9-physchem-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電解水時正極產生 5 毫升的氧氣，在同溫同壓下，負極大約產生多少氫氣？",
+   "options": [
+    "5 毫升",
+    "2.5 毫升",
+    "15 毫升",
+    "10 毫升"
+   ],
+   "answer": "10 毫升",
+   "explanation": "電解水產生的氫氣和氧氣體積比約為 2：1，所以是 5×2＝10 毫升。"
+  },
+  {
+   "id": "g9-physchem-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "沿著一圈 200 公尺的操場跑一圈，回到起點，位移的大小是多少？",
+   "options": [
+    "400 公尺",
+    "0 公尺",
+    "100 公尺",
+    "200 公尺"
+   ],
+   "answer": "0 公尺",
+   "explanation": "終點和起點相同，位移是 0；路徑長才是 200 公尺。"
+  },
+  {
+   "id": "g9-physchem-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用手以 20 牛頓的力推牆壁，牆壁給手的反作用力是多少？",
+   "options": [
+    "20 牛頓",
+    "40 牛頓",
+    "0 牛頓",
+    "10 牛頓"
+   ],
+   "answer": "20 牛頓",
+   "explanation": "作用力和反作用力大小相等、方向相反。"
+  },
+  {
+   "id": "g9-physchem-097",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "鑷子的施力點在支點和抗力點之間，使用時是省力的嗎？",
+   "answer": "否",
+   "explanation": "施力臂比抗力臂短，所以費力但省時，夾東西時比較靈活。"
+  },
+  {
+   "id": "g9-physchem-098",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "馬拉車的力和車拉馬的力，會互相抵消嗎？",
+   "answer": "否",
+   "explanation": "這兩個力是作用力與反作用力，分別作用在車和馬上，不能互相抵消。"
+  },
+  {
+   "id": "g9-physchem-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "發電廠用很高的電壓輸送電力，主要的目的是什麼？",
+   "options": [
+    "加快電流速度",
+    "提高家用電壓",
+    "減少電能損耗",
+    "增加發電的量"
+   ],
+   "answer": "減少電能損耗",
+   "explanation": "輸送功率相同時，電壓越高電流越小，電線發熱損失的電能越少。"
+  },
+  {
+   "id": "g9-physchem-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "不計槓桿重量，支點左邊 20 公分處掛 60 公克重，右邊 30 公分處要掛多重，槓桿才會水平平衡？",
+   "options": [
+    "60 公克重",
+    "40 公克重",
+    "50 公克重",
+    "90 公克重"
+   ],
+   "answer": "40 公克重",
+   "explanation": "兩邊力矩大小相等：60×20＝右邊的重量×30，所以是 40 公克重。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

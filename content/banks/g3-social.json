@@ -1,0 +1,1254 @@
+{
+ "id": "g3-social",
+ "title": "108 課綱 3 年級社會",
+ "grade": 3,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g3-social-001",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "如果吃的、穿的、用的全都要自己做，生活會更方便嗎？",
+   "answer": "否",
+   "explanation": "一個人很難什麼都會做，大家分工，生活才方便。"
+  },
+  {
+   "id": "g3-social-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小孩有「表達意見的權利」，是指什麼？",
+   "options": [
+    "可以隨便罵別人",
+    "可以不聽別人說",
+    "可以說出自己想法",
+    "說什麼別人都要聽"
+   ],
+   "answer": "可以說出自己想法",
+   "explanation": "孩子對自己的事可以說出想法，也要尊重別人的意見。"
+  },
+  {
+   "id": "g3-social-003",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "垃圾分類是每一個居民都能做的事嗎？",
+   "answer": "是",
+   "explanation": "每個人把垃圾分好，環境會更乾淨，資源也能再利用。"
+  },
+  {
+   "id": "g3-social-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "餐廳裡負責把菜煮好的人是誰？",
+   "options": [
+    "司機",
+    "廚師",
+    "會計",
+    "店員"
+   ],
+   "answer": "廚師",
+   "explanation": "廚師負責煮菜，店員負責招呼客人和送菜。"
+  },
+  {
+   "id": "g3-social-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "老街的舊房子重新整理後變成商店，這說明什麼？",
+   "options": [
+    "老街不能再住人",
+    "舊房子都該拆掉",
+    "商店都要蓋新的",
+    "舊空間有了新用途"
+   ],
+   "answer": "舊空間有了新用途",
+   "explanation": "舊房子保留下來，換成新的用途，也能繼續利用。"
+  },
+  {
+   "id": "g3-social-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "班級公約有一條「準時進教室」，主要的好處是什麼？",
+   "options": [
+    "上課不會被打斷",
+    "下課時間會變長",
+    "座位會變得更大",
+    "作業會變得更少"
+   ],
+   "answer": "上課不會被打斷",
+   "explanation": "大家準時進教室，老師就能順利上課。"
+  },
+  {
+   "id": "g3-social-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "和家人意見不同時，哪一種做法最好？",
+   "options": [
+    "大聲吼到對方聽",
+    "把東西摔在地上",
+    "躲起來都不說話",
+    "冷靜說出想法"
+   ],
+   "answer": "冷靜說出想法",
+   "explanation": "冷靜地說出想法，也聽家人的想法，比較能解決問題。"
+  },
+  {
+   "id": "g3-social-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "靠近海邊的地方，居民比較可能做哪一種工作？",
+   "options": [
+    "到森林伐木",
+    "在高山種茶",
+    "出海捕魚",
+    "上山採香菇"
+   ],
+   "answer": "出海捕魚",
+   "explanation": "靠海的地方能利用海洋，所以有人捕魚或養殖。"
+  },
+  {
+   "id": "g3-social-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種人的工作是幫忙送信和包裹？",
+   "options": [
+    "郵差",
+    "農夫",
+    "護理師",
+    "廚師"
+   ],
+   "answer": "郵差",
+   "explanation": "郵差會把信件和包裹送到收件的人手中。"
+  },
+  {
+   "id": "g3-social-010",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "分組討論時意見不同，一定會讓報告變差嗎？",
+   "answer": "否",
+   "explanation": "不同意見能讓大家想得更完整，再一起決定怎麼做。"
+  },
+  {
+   "id": "g3-social-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "遇到不會的功課，向同學請教是好方法嗎？",
+   "answer": "是",
+   "explanation": "同學之間可以互相請教，一起進步。"
+  },
+  {
+   "id": "g3-social-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "班上有人聽不清楚，要戴助聽器，怎麼對待他最好？",
+   "options": [
+    "學他說話的樣子",
+    "面對他慢慢說清楚",
+    "分組時都不找他",
+    "拿他的助聽器玩"
+   ],
+   "answer": "面對他慢慢說清楚",
+   "explanation": "看著他、說清楚，他就比較容易參加大家的活動。"
+  },
+  {
+   "id": "g3-social-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安數學退步，發現是題目沒看清楚。他最該改進什麼？",
+   "options": [
+    "改寫別科的作業",
+    "作答前仔細讀題",
+    "作答速度再加快",
+    "買更多枝鉛筆"
+   ],
+   "answer": "作答前仔細讀題",
+   "explanation": "先找出原因，再針對原因改進，才會進步。"
+  },
+  {
+   "id": "g3-social-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "買完東西，為什麼要把發票或收據留好？",
+   "options": [
+    "退換貨時有證明",
+    "證明東西最便宜",
+    "下次買一定打折",
+    "可以拿來當錢用"
+   ],
+   "answer": "退換貨時有證明",
+   "explanation": "發票或收據可以證明在哪裡買、花多少錢。"
+  },
+  {
+   "id": "g3-social-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在路上撿到別人的錢包，交到哪裡最合適？",
+   "options": [
+    "便利商店門口",
+    "消防隊",
+    "警察局",
+    "電影院"
+   ],
+   "answer": "警察局",
+   "explanation": "交給警察，警察會幫忙找到失主。"
+  },
+  {
+   "id": "g3-social-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想看書又不想花錢買，可以去社區附近的哪裡？",
+   "options": [
+    "停車場",
+    "消防隊",
+    "加油站",
+    "公共圖書館"
+   ],
+   "answer": "公共圖書館",
+   "explanation": "公共圖書館有很多書，大家都可以進去看。"
+  },
+  {
+   "id": "g3-social-017",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "居住地方的樣子，會隨著時間改變嗎？",
+   "answer": "是",
+   "explanation": "道路、房子和商店都可能增加或改變。"
+  },
+  {
+   "id": "g3-social-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下雨天要走路上學，下面哪一樣是「需要」？",
+   "options": [
+    "電動玩具",
+    "雨衣",
+    "流行的吊飾",
+    "新的貼紙"
+   ],
+   "answer": "雨衣",
+   "explanation": "下雨要有雨衣才不會淋溼，其他是想要但不急的東西。"
+  },
+  {
+   "id": "g3-social-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安和媽媽、外婆三個人住在一起，哪個說法正確？",
+   "options": [
+    "外婆只能算是客人",
+    "家人一定要同姓",
+    "家庭有不同的樣子",
+    "每家人數都要一樣"
+   ],
+   "answer": "家庭有不同的樣子",
+   "explanation": "每個家庭的成員不一定相同，一樣可以互相關心。"
+  },
+  {
+   "id": "g3-social-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小美常常忘記帶東西，哪個方法最有幫助？",
+   "options": [
+    "寫下來再逐項檢查",
+    "在心裡默念一遍",
+    "到學校再借就好",
+    "請同學幫她準備"
+   ],
+   "answer": "寫下來再逐項檢查",
+   "explanation": "把要帶的東西寫下來，收書包時逐項檢查，就不容易漏掉。"
+  },
+  {
+   "id": "g3-social-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "選擇將來的工作時，哪一項最值得先想一想？",
+   "options": [
+    "哪個工作最有名",
+    "誰的制服最好看",
+    "同學想做什麼工作",
+    "自己的興趣和能力"
+   ],
+   "answer": "自己的興趣和能力",
+   "explanation": "選適合自己興趣和能力的工作，才做得長久又開心。"
+  },
+  {
+   "id": "g3-social-022",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "我有遊戲的權利，所以半夜在家大聲玩也沒關係嗎？",
+   "answer": "否",
+   "explanation": "每個人都有權利，使用自己的權利時也要尊重別人。"
+  },
+  {
+   "id": "g3-social-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "以前在街上叫賣的小販變少，最可能的原因是什麼？",
+   "options": [
+    "買東西的方式變多",
+    "每家都自己種菜",
+    "大家都不吃點心",
+    "街道變得太寬"
+   ],
+   "answer": "買東西的方式變多",
+   "explanation": "超市、便利商店和網路購物變多，大家買東西的習慣變了。"
+  },
+  {
+   "id": "g3-social-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鄰居家裡有人生病要休息，我們怎麼做比較體貼？",
+   "options": [
+    "把音樂開大聲",
+    "一直按他家門鈴",
+    "說話和動作放輕",
+    "在門口拍球"
+   ],
+   "answer": "說話和動作放輕",
+   "explanation": "體貼鄰居，放低音量，讓生病的人好好休息。"
+  },
+  {
+   "id": "g3-social-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "發生火災時，要打哪一支電話求救？",
+   "options": [
+    "104",
+    "119",
+    "110",
+    "165"
+   ],
+   "answer": "119",
+   "explanation": "119 是火災和緊急救護的電話，110 是報警電話。"
+  },
+  {
+   "id": "g3-social-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "知道有小朋友在家裡被打傷，可以打哪一支電話求助？",
+   "options": [
+    "117",
+    "165",
+    "104",
+    "113"
+   ],
+   "answer": "113",
+   "explanation": "113 是保護專線，全天都有人接聽。"
+  },
+  {
+   "id": "g3-social-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "早上在公園運動時，怎麼做才不會打擾附近居民？",
+   "options": [
+    "把音響對著住家",
+    "在樓下大聲喊叫",
+    "改成半夜去運動",
+    "把音樂聲音關小"
+   ],
+   "answer": "把音樂聲音關小",
+   "explanation": "音量放小，自己能運動，附近的人也能休息。"
+  },
+  {
+   "id": "g3-social-028",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "把別人的文章整篇抄下來，可以當成自己寫的報告嗎？",
+   "answer": "否",
+   "explanation": "要用自己的話整理，並寫出資料是從哪裡來的。"
+  },
+  {
+   "id": "g3-social-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "使用公園的遊樂設施時，應該怎麼做？",
+   "options": [
+    "排隊並愛惜設施",
+    "在溜滑梯上畫圖",
+    "從溜滑梯下往上爬",
+    "一直玩不讓別人玩"
+   ],
+   "answer": "排隊並愛惜設施",
+   "explanation": "公共設施是大家的，要輪流使用，也要愛惜。"
+  },
+  {
+   "id": "g3-social-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想了解居住地方以前的樣子，用哪一種資料最合適？",
+   "options": [
+    "今天的天氣預報",
+    "最新的玩具目錄",
+    "當地的老照片",
+    "明年的行事曆"
+   ],
+   "answer": "當地的老照片",
+   "explanation": "老照片留下以前的街道和生活，可以和現在比較。"
+  },
+  {
+   "id": "g3-social-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想知道學校以前的樣子，訪問哪一種人最合適？",
+   "options": [
+    "剛入學的新生",
+    "早年畢業的校友",
+    "剛搬來的鄰居",
+    "校外教學的導遊"
+   ],
+   "answer": "早年畢業的校友",
+   "explanation": "早年畢業的校友在學校生活過，能說出以前的情形。"
+  },
+  {
+   "id": "g3-social-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "家裡的家事，怎麼安排最合適？",
+   "options": [
+    "全部交給媽媽",
+    "家人一起分擔",
+    "全部交給長輩",
+    "全部交給爸爸"
+   ],
+   "answer": "家人一起分擔",
+   "explanation": "家是大家的，每個人做自己能做的事，家人就不會太累。"
+  },
+  {
+   "id": "g3-social-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「女生不能玩足球」這種想法，有什麼問題？",
+   "options": [
+    "用性別限制別人",
+    "足球的規則太難",
+    "操場的空間不夠",
+    "足球太貴了"
+   ],
+   "answer": "用性別限制別人",
+   "explanation": "每個人都可以選擇喜歡的運動，不應該因性別受限制。"
+  },
+  {
+   "id": "g3-social-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種家庭活動最能幫助家人互相了解？",
+   "options": [
+    "各自戴耳機聽歌",
+    "各自滑自己的手機",
+    "晚餐時分享一天",
+    "各自在房間看書"
+   ],
+   "answer": "晚餐時分享一天",
+   "explanation": "一起吃飯、聊聊當天的事，能更了解彼此。"
+  },
+  {
+   "id": "g3-social-035",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "班級公約訂好以後，班長可以不遵守嗎？",
+   "answer": "否",
+   "explanation": "班級公約是全班一起訂的，每個人都要遵守。"
+  },
+  {
+   "id": "g3-social-036",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "自備購物袋去買東西，對環境有幫助嗎？",
+   "answer": "是",
+   "explanation": "少用塑膠袋，可以減少垃圾。"
+  },
+  {
+   "id": "g3-social-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "看到不認識的國字，查哪一種資料最快？",
+   "options": [
+    "學校行事曆",
+    "世界地圖",
+    "班級日誌",
+    "國語字典"
+   ],
+   "answer": "國語字典",
+   "explanation": "國語字典可以查到字的讀音和意思。"
+  },
+  {
+   "id": "g3-social-038",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "班級幹部只有幾個人，其他同學就不用為班上做事嗎？",
+   "answer": "否",
+   "explanation": "班級是大家的，每個人都有自己能幫忙的事。"
+  },
+  {
+   "id": "g3-social-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "公約訂好後，發現有一條大家都很難做到，怎麼辦最好？",
+   "options": [
+    "開班會討論修改",
+    "把公約全部丟掉",
+    "當作沒有這一條",
+    "只要求班長遵守"
+   ],
+   "answer": "開班會討論修改",
+   "explanation": "公約可以經過大家討論再修改，讓它更合適。"
+  },
+  {
+   "id": "g3-social-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "上課聽不懂時，哪一種做法最能解決問題？",
+   "options": [
+    "假裝已經聽懂",
+    "舉手向老師發問",
+    "小聲和同學聊天",
+    "等考完試再說"
+   ],
+   "answer": "舉手向老師發問",
+   "explanation": "當場發問，老師可以馬上再說明一次。"
+  },
+  {
+   "id": "g3-social-041",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "對家人說謝謝、幫忙做家事，能表達關心嗎？",
+   "answer": "是",
+   "explanation": "關心不一定要花錢，說謝謝和幫忙都是好方法。"
+  },
+  {
+   "id": "g3-social-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把用不到的零用錢存起來，這叫做什麼？",
+   "options": [
+    "消費",
+    "借錢",
+    "捐款",
+    "儲蓄"
+   ],
+   "answer": "儲蓄",
+   "explanation": "把錢存起來，留到以後需要時再用，就是儲蓄。"
+  },
+  {
+   "id": "g3-social-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "店家打出「買三送一」，但家裡只需要一個，怎麼想最好？",
+   "options": [
+    "有送就一定要買",
+    "向朋友借錢買",
+    "只買需要的數量",
+    "買了用不到再丟"
+   ],
+   "answer": "只買需要的數量",
+   "explanation": "買太多用不到，反而浪費錢和東西。"
+  },
+  {
+   "id": "g3-social-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "開學時想認識新同學，怎麼做最合適？",
+   "options": [
+    "只跟老同學說話",
+    "幫對方亂取綽號",
+    "打招呼並介紹自己",
+    "等同學先來問我"
+   ],
+   "answer": "打招呼並介紹自己",
+   "explanation": "主動打招呼、介紹自己，新同學更容易認識你。"
+  },
+  {
+   "id": "g3-social-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "消防員除了滅火，還常常做哪一項工作？",
+   "options": [
+    "緊急送病人就醫",
+    "到學校教數學",
+    "替居民收送信件",
+    "清運街上的垃圾"
+   ],
+   "answer": "緊急送病人就醫",
+   "explanation": "消防員也負責救護車和各種救援工作。"
+  },
+  {
+   "id": "g3-social-046",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "不同家庭過節的習慣可以不一樣嗎？",
+   "answer": "是",
+   "explanation": "每個家庭的習慣和想法不同，過節的方式也會不一樣。"
+  },
+  {
+   "id": "g3-social-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "農夫的主要工作是什麼？",
+   "options": [
+    "修理汽車",
+    "種植農作物",
+    "開船載貨",
+    "寫新聞稿"
+   ],
+   "answer": "種植農作物",
+   "explanation": "我們吃的米和蔬菜，很多是農夫種出來的。"
+  },
+  {
+   "id": "g3-social-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "如果清潔隊員好幾天都沒有上班，最可能發生什麼事？",
+   "options": [
+    "路上車子變少",
+    "商店沒東西賣",
+    "信件都沒人送",
+    "街上堆滿垃圾"
+   ],
+   "answer": "街上堆滿垃圾",
+   "explanation": "清潔隊員收運垃圾，讓環境保持乾淨。"
+  },
+  {
+   "id": "g3-social-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "到超市買牛奶，最應該先看包裝上的什麼？",
+   "options": [
+    "有沒有贈品",
+    "廣告明星",
+    "有效日期",
+    "盒子顏色"
+   ],
+   "answer": "有效日期",
+   "explanation": "過了有效日期的食品可能壞掉，不要買。"
+  },
+  {
+   "id": "g3-social-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "媽媽的哥哥或弟弟，我們通常怎麼稱呼？",
+   "options": [
+    "伯伯",
+    "舅舅",
+    "叔叔",
+    "姑丈"
+   ],
+   "answer": "舅舅",
+   "explanation": "媽媽的兄弟叫舅舅，爸爸的弟弟才叫叔叔。"
+  },
+  {
+   "id": "g3-social-051",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用電子票證或手機付錢，就等於不用花錢嗎？",
+   "answer": "否",
+   "explanation": "那也是花自己或家人的錢，一樣要想清楚再買。"
+  },
+  {
+   "id": "g3-social-052",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "爸爸和媽媽都要上班，小安可以怎麼幫忙家裡？",
+   "options": [
+    "自己開瓦斯煮飯",
+    "自己騎機車買菜",
+    "向學校請假顧家",
+    "整理好自己的東西"
+   ],
+   "answer": "整理好自己的東西",
+   "explanation": "做自己能力做得到又安全的家事，就能幫上忙。"
+  },
+  {
+   "id": "g3-social-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "班會的主席，主要負責什麼工作？",
+   "options": [
+    "主持會議的進行",
+    "記下大家的話",
+    "打掃開會的場地",
+    "替大家決定結果"
+   ],
+   "answer": "主持會議的進行",
+   "explanation": "主席負責主持會議，請大家輪流發言和表決。"
+  },
+  {
+   "id": "g3-social-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "訪問別人以前，先做哪一件事最重要？",
+   "options": [
+    "背下對方的回答",
+    "想好要問的問題",
+    "準備很貴的禮物",
+    "先把報告寫完"
+   ],
+   "answer": "想好要問的問題",
+   "explanation": "先想好問題，訪問時才能問到需要的資料。"
+  },
+  {
+   "id": "g3-social-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "記帳對小朋友最大的幫助是什麼？",
+   "options": [
+    "讓東西變便宜",
+    "可以不用付錢",
+    "知道錢花到哪裡",
+    "讓錢自己變多"
+   ],
+   "answer": "知道錢花到哪裡",
+   "explanation": "把收入和支出寫下來，就知道錢用在哪裡。"
+  },
+  {
+   "id": "g3-social-056",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "空地長滿雜草又有垃圾，居民想改善，先怎麼做最好？",
+   "options": [
+    "開會討論怎麼整理",
+    "等垃圾自己消失",
+    "等別的社區來做",
+    "直接放火燒雜草"
+   ],
+   "answer": "開會討論怎麼整理",
+   "explanation": "先一起討論要怎麼做，再分工整理，才容易成功。"
+  },
+  {
+   "id": "g3-social-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "排一張放學後的時間表，最主要的用處是什麼？",
+   "options": [
+    "可以少寫幾樣功課",
+    "知道同學的成績",
+    "讓老師少出作業",
+    "知道何時做什麼事"
+   ],
+   "answer": "知道何時做什麼事",
+   "explanation": "時間表把每件事排好時間，做事比較不會忘記或拖延。"
+  },
+  {
+   "id": "g3-social-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只有媽媽才需要做家事嗎？",
+   "answer": "否",
+   "explanation": "家事不分男女，家人可以一起分擔。"
+  },
+  {
+   "id": "g3-social-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想看同學的日記，怎麼做才是尊重隱私？",
+   "options": [
+    "問過他並得到同意",
+    "請別人念給你聽",
+    "看完再放回原位",
+    "趁他不在時偷看"
+   ],
+   "answer": "問過他並得到同意",
+   "explanation": "日記是私人的東西，沒有得到同意就不能看。"
+  },
+  {
+   "id": "g3-social-060",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "孩子和祖父母住，由祖父母照顧，這算是家庭嗎？",
+   "answer": "是",
+   "explanation": "家庭的成員組成有很多種，互相照顧的家人就是家庭。"
+  },
+  {
+   "id": "g3-social-061",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "選舉班級幹部時，可以逼同學一定要投給某個人嗎？",
+   "answer": "否",
+   "explanation": "每個人都可以照自己的想法投票，別人不能逼迫。"
+  },
+  {
+   "id": "g3-social-062",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只有賺很多錢的工作，才值得尊重嗎？",
+   "answer": "否",
+   "explanation": "每一種正當的工作都對大家有幫助，都值得尊重。"
+  },
+  {
+   "id": "g3-social-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "當值日生時，最應該做到什麼？",
+   "options": [
+    "叫別人幫忙做完",
+    "把負責的工作做好",
+    "只做喜歡的工作",
+    "等老師催了再做"
+   ],
+   "answer": "把負責的工作做好",
+   "explanation": "值日生的工作和全班有關，負責做好大家才方便。"
+  },
+  {
+   "id": "g3-social-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "學校的行事曆可以幫我們查到什麼？",
+   "options": [
+    "每個人的成績",
+    "同學家的電話",
+    "午餐的煮法",
+    "哪一天有運動會"
+   ],
+   "answer": "哪一天有運動會",
+   "explanation": "行事曆會寫出學校各項活動的日期。"
+  },
+  {
+   "id": "g3-social-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "放學後會晚一點回家，應該怎麼做？",
+   "options": [
+    "請同學保守祕密",
+    "回家後再解釋",
+    "先告訴家人",
+    "不說也沒關係"
+   ],
+   "answer": "先告訴家人",
+   "explanation": "先告訴家人去哪裡、幾點回家，家人才不會擔心。"
+  },
+  {
+   "id": "g3-social-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "住家附近舉辦掃街活動，參加的主要意義是什麼？",
+   "options": [
+    "一起維護環境",
+    "比誰跑得更快",
+    "宣傳商店的東西",
+    "拿到免費的禮物"
+   ],
+   "answer": "一起維護環境",
+   "explanation": "大家一起動手，居住的環境會更乾淨。"
+  },
+  {
+   "id": "g3-social-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "選班長時，應該把票投給哪一種人？",
+   "options": [
+    "請我吃糖果的",
+    "願意為班上服務的",
+    "家裡最有錢的",
+    "長得最高的"
+   ],
+   "answer": "願意為班上服務的",
+   "explanation": "班長要為大家服務，選舉時要看他能不能把事情做好。"
+  },
+  {
+   "id": "g3-social-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小美有 100 元，買了故事書就不能買球，這說明什麼？",
+   "options": [
+    "故事書都比球好",
+    "有錢就全部花掉",
+    "錢有限要做選擇",
+    "球都比故事書好"
+   ],
+   "answer": "錢有限要做選擇",
+   "explanation": "錢是有限的，選了一樣，就要放棄另一樣。"
+  },
+  {
+   "id": "g3-social-069",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "到博物館或公園參觀，可以學到新知識嗎？",
+   "answer": "是",
+   "explanation": "學習不限在教室，圖書館、博物館和公園都可以學習。"
+  },
+  {
+   "id": "g3-social-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同學跑步很快，我畫圖畫得好，這表示什麼？",
+   "options": [
+    "我比他聰明",
+    "他比我聰明",
+    "我們不能做朋友",
+    "每個人專長不同"
+   ],
+   "answer": "每個人專長不同",
+   "explanation": "每個人都有不同的專長，可以互相欣賞、互相學習。"
+  },
+  {
+   "id": "g3-social-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "零用錢有限，買東西以前先想什麼最重要？",
+   "options": [
+    "廣告好不好看",
+    "包裝漂不漂亮",
+    "同學有沒有買",
+    "是不是真的需要"
+   ],
+   "answer": "是不是真的需要",
+   "explanation": "先分清楚需要和想要，錢才會用在重要的地方。"
+  },
+  {
+   "id": "g3-social-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一個麵包從種小麥到送到店裡賣，說明了什麼？",
+   "options": [
+    "不需要送貨的人",
+    "只靠麵包師傅",
+    "需要許多人分工",
+    "一個人就能做完"
+   ],
+   "answer": "需要許多人分工",
+   "explanation": "有人種小麥、有人磨麵粉、有人烤和賣，大家分工合作。"
+  },
+  {
+   "id": "g3-social-073",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "班上有人常常沒做打掃工作，大家先怎麼處理最好？",
+   "options": [
+    "在教室大聲罵他",
+    "了解原因再想辦法",
+    "請他離開這個班",
+    "全班都不要打掃"
+   ],
+   "answer": "了解原因再想辦法",
+   "explanation": "先了解他遇到什麼困難，再一起討論解決的方法。"
+  },
+  {
+   "id": "g3-social-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "班會表決時，常用哪一種方法做決定？",
+   "options": [
+    "少數服從多數",
+    "聽最大聲的人",
+    "聽年紀最大的",
+    "多數服從少數"
+   ],
+   "answer": "少數服從多數",
+   "explanation": "大家充分討論後表決，照多數人的意見做，也要尊重少數人。"
+  },
+  {
+   "id": "g3-social-075",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "家裡的東西放不下，可以堆在樓梯間嗎？",
+   "answer": "否",
+   "explanation": "樓梯間是逃生的路，堆東西會擋住大家。"
+  },
+  {
+   "id": "g3-social-076",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "表決後照多數人的意見做，還是要尊重少數人的想法嗎？",
+   "answer": "是",
+   "explanation": "少數人的意見也可能有道理，要讓他們說，也要尊重。"
+  },
+  {
+   "id": "g3-social-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想借故事書回家看，要到學校的哪裡辦理？",
+   "options": [
+    "健康中心",
+    "圖書館",
+    "電腦教室",
+    "學務處"
+   ],
+   "answer": "圖書館",
+   "explanation": "學校圖書館有很多書，照規定辦手續就能借回家。"
+  },
+  {
+   "id": "g3-social-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "村子附近蓋了新車站，最可能帶來什麼改變？",
+   "options": [
+    "來往的人變多",
+    "氣溫馬上變低",
+    "商店全部關門",
+    "來往的人變少"
+   ],
+   "answer": "來往的人變多",
+   "explanation": "交通變方便，來往的人和商店通常會增加。"
+  },
+  {
+   "id": "g3-social-079",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "過馬路時可以一邊走一邊看手機嗎？",
+   "answer": "否",
+   "explanation": "看手機會沒注意到車子，過馬路要專心看左右來車。"
+  },
+  {
+   "id": "g3-social-080",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "公園是大家的，所以可以把裡面的花摘回家種嗎？",
+   "answer": "否",
+   "explanation": "公共的東西要留給大家一起欣賞，不能拿回家。"
+  },
+  {
+   "id": "g3-social-081",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "男生也可以當護理師嗎？",
+   "answer": "是",
+   "explanation": "工作不分性別，看的是興趣和能力。"
+  },
+  {
+   "id": "g3-social-082",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "家人對週末要去哪裡意見不同，哪個方法最公平？",
+   "options": [
+    "偷偷自己先決定",
+    "都聽年紀最小的",
+    "都聽哭最大聲的",
+    "討論後輪流決定"
+   ],
+   "answer": "討論後輪流決定",
+   "explanation": "讓每個人都說出想法，再輪流決定，大家都有機會。"
+  },
+  {
+   "id": "g3-social-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "爸爸的媽媽，我們通常怎麼稱呼？",
+   "options": [
+    "阿姨",
+    "姑姑",
+    "奶奶",
+    "外婆"
+   ],
+   "answer": "奶奶",
+   "explanation": "爸爸的媽媽是奶奶，也有人叫阿嬤。"
+  },
+  {
+   "id": "g3-social-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "住在平原的人較多，最主要是因為平原有什麼好處？",
+   "options": [
+    "冬天不會變冷",
+    "地下有很多金子",
+    "完全沒有颱風",
+    "地面平坦好利用"
+   ],
+   "answer": "地面平坦好利用",
+   "explanation": "平坦的地方容易蓋房子、開路和種田，住的人就多。"
+  },
+  {
+   "id": "g3-social-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安擅長畫圖，小美擅長說話。做小組報告，怎麼分工最好？",
+   "options": [
+    "小安畫圖，小美上臺說",
+    "兩人都負責畫圖",
+    "小安一個人做完",
+    "小美一個人做完"
+   ],
+   "answer": "小安畫圖，小美上臺說",
+   "explanation": "依照每個人的專長分工，報告會做得又快又好。"
+  },
+  {
+   "id": "g3-social-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在學校跌倒流血，可以到哪裡擦藥？",
+   "options": [
+    "圖書館",
+    "健康中心",
+    "教務處",
+    "電腦教室"
+   ],
+   "answer": "健康中心",
+   "explanation": "健康中心有護理師，會幫忙處理傷口。"
+  },
+  {
+   "id": "g3-social-087",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "開玩笑取綽號，對方已經說不喜歡，還可以繼續叫嗎？",
+   "answer": "否",
+   "explanation": "對方覺得不舒服就要停止，並且向他道歉。"
+  },
+  {
+   "id": "g3-social-088",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "買東西以前，先比較不同商店的價錢，是好習慣嗎？",
+   "answer": "是",
+   "explanation": "同樣的東西價錢可能不同，比較後再買比較划算。"
+  },
+  {
+   "id": "g3-social-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小美家重視節省，小安家重視運動，這說明什麼？",
+   "options": [
+    "節省的家比較好",
+    "運動的家比較好",
+    "各家重視的事不同",
+    "兩家要變得一樣"
+   ],
+   "answer": "各家重視的事不同",
+   "explanation": "每個家庭重視的事情不一定相同，都值得尊重。"
+  },
+  {
+   "id": "g3-social-090",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同學一直被大家故意排擠，你看到了，怎麼做最好？",
+   "options": [
+    "拍影片傳給別人",
+    "關心他並告訴老師",
+    "跟著大家一起做",
+    "假裝沒有看到"
+   ],
+   "answer": "關心他並告訴老師",
+   "explanation": "故意排擠別人是霸凌，要關心同學並請大人幫忙。"
+  },
+  {
+   "id": "g3-social-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "開班會時，想發表意見要先怎麼做？",
+   "options": [
+    "舉手並等主席同意",
+    "直接大聲說出來",
+    "請同學一起喊",
+    "走到臺上拿麥克風"
+   ],
+   "answer": "舉手並等主席同意",
+   "explanation": "先舉手，主席請你發言時再說，會議才有秩序。"
+  },
+  {
+   "id": "g3-social-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "訂定班級公約時，用哪一種方式最好？",
+   "options": [
+    "抽籤選一個人訂",
+    "班長一個人決定",
+    "全班一起討論決定",
+    "由家長投票決定"
+   ],
+   "answer": "全班一起討論決定",
+   "explanation": "班級公約是大家要遵守的，由全班一起討論最合適。"
+  },
+  {
+   "id": "g3-social-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有人亂摸你的身體，讓你不舒服，應該怎麼做？",
+   "options": [
+    "答應替他保密",
+    "忍耐不要說出來",
+    "覺得是自己的錯",
+    "拒絕並告訴信任的人"
+   ],
+   "answer": "拒絕並告訴信任的人",
+   "explanation": "身體是自己的，別人不能亂碰，要告訴信任的大人。"
+  },
+  {
+   "id": "g3-social-094",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "同學說話的口音和我不同，可以學他來取笑嗎？",
+   "answer": "否",
+   "explanation": "每個人的口音可能不同，都應該受到尊重。"
+  },
+  {
+   "id": "g3-social-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "自己支持的意見在表決時沒有通過，怎麼做最好？",
+   "options": [
+    "尊重表決的結果",
+    "不跟別人說話",
+    "不參加這個活動",
+    "叫大家重新投票"
+   ],
+   "answer": "尊重表決的結果",
+   "explanation": "表決是大家一起決定的，結果出來後要尊重並配合。"
+  },
+  {
+   "id": "g3-social-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "陌生人說要帶你去買玩具，怎麼做最安全？",
+   "options": [
+    "跟他去看一下",
+    "拒絕並快點離開",
+    "先上車再打電話",
+    "告訴他家裡地址"
+   ],
+   "answer": "拒絕並快點離開",
+   "explanation": "不跟陌生人走，快到人多的地方，並告訴大人。"
+  },
+  {
+   "id": "g3-social-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩個網站對同一件事說法不同，做報告時該怎麼辦？",
+   "options": [
+    "選字數比較多的",
+    "選最先找到的",
+    "兩種說法輪流寫",
+    "再找可靠資料比對"
+   ],
+   "answer": "再找可靠資料比對",
+   "explanation": "網路資料可能有錯，要再查書本或可靠的網站來確認。"
+  },
+  {
+   "id": "g3-social-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把同學的照片放到網路上以前，應該先做什麼？",
+   "options": [
+    "先傳給很多朋友",
+    "換成好笑的背景",
+    "得到同學的同意",
+    "把照片修得漂亮"
+   ],
+   "answer": "得到同學的同意",
+   "explanation": "照片和個人隱私有關，要先得到對方的同意。"
+  },
+  {
+   "id": "g3-social-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "現在很多人在網路上買東西，哪一種工作因此更忙？",
+   "options": [
+    "加油站的加油員",
+    "街上叫賣的小販",
+    "送包裹的物流人員",
+    "戲院賣票的人員"
+   ],
+   "answer": "送包裹的物流人員",
+   "explanation": "網路購物要把商品送到家，所以送貨的工作增加了。"
+  },
+  {
+   "id": "g3-social-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安每週有 50 元，想買 200 元的書，哪個方法最好？",
+   "options": [
+    "每週存一些慢慢買",
+    "要同學替他付",
+    "不吃早餐存一天",
+    "偷拿家人的錢"
+   ],
+   "answer": "每週存一些慢慢買",
+   "explanation": "有計畫地存錢，就能買到想要的東西。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

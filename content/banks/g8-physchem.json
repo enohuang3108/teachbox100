@@ -1,0 +1,1308 @@
+{
+ "id": "g8-physchem",
+ "title": "108 課綱 8 年級理化",
+ "grade": 8,
+ "subject": "自然",
+ "questions": [
+  {
+   "id": "g8-physchem-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一個是純物質？",
+   "options": [
+    "蒸餾水",
+    "牛奶",
+    "食鹽水",
+    "空氣"
+   ],
+   "answer": "蒸餾水",
+   "explanation": "蒸餾水只含水這一種物質；其他三個都由多種物質混合而成。"
+  },
+  {
+   "id": "g8-physchem-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "某個電中性的原子有 11 個質子和 12 個中子，它有幾個電子？",
+   "options": [
+    "23 個",
+    "12 個",
+    "1 個",
+    "11 個"
+   ],
+   "answer": "11 個",
+   "explanation": "電中性原子的電子數等於質子數，所以是 11 個。"
+  },
+  {
+   "id": "g8-physchem-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "20 公克食鹽完全溶在 80 公克水中，食鹽水的重量百分濃度是多少？",
+   "options": [
+    "16%",
+    "20%",
+    "80%",
+    "25%"
+   ],
+   "answer": "20%",
+   "explanation": "溶液共 100 公克，20÷(20＋80)×100%＝20%。"
+  },
+  {
+   "id": "g8-physchem-004",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "光照在粗糙的牆面發生漫射時，每一條光線仍然遵守反射定律嗎？",
+   "answer": "是",
+   "explanation": "牆面凹凸不平，各處法線方向不同，但每條光線的反射角仍等於入射角。"
+  },
+  {
+   "id": "g8-physchem-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "體重 60 公斤重的人站在水平地面，兩腳底總面積 300 平方公分，壓力是多少公斤重／平方公分？",
+   "options": [
+    "5",
+    "0.5",
+    "0.2",
+    "2"
+   ],
+   "answer": "0.2",
+   "explanation": "壓力＝垂直作用力÷受力面積＝60÷300＝0.2。"
+  },
+  {
+   "id": "g8-physchem-006",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "大理石碰到稀鹽酸冒出的氣泡，主要是氧氣嗎？",
+   "answer": "否",
+   "explanation": "大理石的主要成分是碳酸鈣，和酸反應會產生二氧化碳。"
+  },
+  {
+   "id": "g8-physchem-007",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "1 大氣壓下，冰水混合物持續吸熱，在冰全部熔化之前，溫度會一直上升嗎？",
+   "answer": "否",
+   "explanation": "熔化過程中吸收的熱用來改變狀態，溫度維持在 0°C。"
+  },
+  {
+   "id": "g8-physchem-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲、乙兩物體質量相同，甲的體積是乙的 2 倍，甲的密度是乙的幾倍？",
+   "options": [
+    "2 倍",
+    "1 倍",
+    "1/2 倍",
+    "4 倍"
+   ],
+   "answer": "1/2 倍",
+   "explanation": "質量相同時，密度和體積成反比，體積 2 倍，密度就是 1/2 倍。"
+  },
+  {
+   "id": "g8-physchem-009",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "密閉容器中的可逆反應達到平衡時，正反應和逆反應都停止了嗎？",
+   "answer": "否",
+   "explanation": "平衡時正、逆反應仍在進行，只是速率相等，看不出變化。"
+  },
+  {
+   "id": "g8-physchem-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "從 200 公克、濃度 10% 的均勻糖水中倒出 50 公克，倒出來的糖水濃度是多少？",
+   "options": [
+    "5%",
+    "10%",
+    "40%",
+    "2.5%"
+   ],
+   "answer": "10%",
+   "explanation": "均勻溶液的每一部分濃度都相同，倒出多少都是 10%。"
+  },
+  {
+   "id": "g8-physchem-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "等質量的大理石分別和等量、同濃度、同溫度的稀鹽酸反應，大理石先怎麼處理，反應會最快？",
+   "options": [
+    "敲成小碎塊",
+    "保持整塊",
+    "敲成兩半",
+    "磨成粉末"
+   ],
+   "answer": "磨成粉末",
+   "explanation": "顆粒越小，總表面積越大，和鹽酸接觸的機會越多，反應越快。"
+  },
+  {
+   "id": "g8-physchem-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "反應式 2H2＋O2→2H2O 中，反應前後哪一個一定相同？",
+   "options": [
+    "各種原子的數目",
+    "分子的種類",
+    "分子的總數目",
+    "物質的狀態"
+   ],
+   "answer": "各種原子的數目",
+   "explanation": "化學反應是原子重新排列，原子的種類和數目都不變。"
+  },
+  {
+   "id": "g8-physchem-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "光從空氣斜射入水中，折射光線會怎麼偏？",
+   "options": [
+    "偏離法線",
+    "偏向法線",
+    "沿著水面前進",
+    "沿原方向前進"
+   ],
+   "answer": "偏向法線",
+   "explanation": "光在水中速率較慢，由空氣斜射入水中會偏向法線。"
+  },
+  {
+   "id": "g8-physchem-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "食醋的酸味主要來自哪一種物質？",
+   "options": [
+    "硫酸",
+    "鹽酸",
+    "乙酸",
+    "甲酸"
+   ],
+   "answer": "乙酸",
+   "explanation": "食醋含有乙酸，所以乙酸又稱為醋酸。"
+  },
+  {
+   "id": "g8-physchem-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1 個葡萄糖分子 C6H12O6 中，共有幾個原子？",
+   "options": [
+    "12 個",
+    "18 個",
+    "3 個",
+    "24 個"
+   ],
+   "answer": "24 個",
+   "explanation": "6 個碳、12 個氫、6 個氧，共 24 個原子。"
+  },
+  {
+   "id": "g8-physchem-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "顆粒大小相近的鎂、鋅、銅在空氣中加熱，和氧反應的劇烈程度不同，哪一個對氧的活性最大？",
+   "options": [
+    "鎂",
+    "三個都相同",
+    "銅",
+    "鋅"
+   ],
+   "answer": "鎂",
+   "explanation": "鎂反應最劇烈，鋅其次，銅只有表面變黑，活性是鎂＞鋅＞銅。"
+  },
+  {
+   "id": "g8-physchem-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用吸管喝飲料時，把飲料推進吸管往上升的主要是什麼？",
+   "options": [
+    "吸管的彈力",
+    "大氣壓力",
+    "飲料的浮力",
+    "摩擦力"
+   ],
+   "answer": "大氣壓力",
+   "explanation": "吸氣使吸管內壓力變小，外面的大氣壓力就把飲料壓上來。"
+  },
+  {
+   "id": "g8-physchem-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "彈簧掛 10 公克重的物體伸長 2 公分，在彈性限度內改掛 30 公克重，會伸長多少？",
+   "options": [
+    "6 公分",
+    "2 公分",
+    "15 公分",
+    "60 公分"
+   ],
+   "answer": "6 公分",
+   "explanation": "彈性限度內，伸長量和所受的力成正比：2×3＝6 公分。"
+  },
+  {
+   "id": "g8-physchem-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "冷氣機的出風口常裝在房間高處，主要是利用哪一種熱傳播方式？",
+   "options": [
+    "輻射",
+    "蒸發",
+    "對流",
+    "傳導"
+   ],
+   "answer": "對流",
+   "explanation": "冷空氣密度較大會下沉，熱空氣上升，形成對流使整個房間變涼。"
+  },
+  {
+   "id": "g8-physchem-020",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "鎂帶能在二氧化碳中燃燒，生成氧化鎂和碳，這表示鎂對氧的活性比碳大嗎？",
+   "answer": "是",
+   "explanation": "鎂能把二氧化碳裡的氧搶過來，表示鎂比碳更容易和氧結合。"
+  },
+  {
+   "id": "g8-physchem-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "直尺的最小刻度是 1 毫米，測量長度時應估計到哪一位？",
+   "options": [
+    "1 毫米",
+    "1 公分",
+    "0.01 毫米",
+    "0.1 毫米"
+   ],
+   "answer": "0.1 毫米",
+   "explanation": "測量值要在最小刻度的下一位估計一位，所以估計到 0.1 毫米。"
+  },
+  {
+   "id": "g8-physchem-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用更大的力敲同一支音叉，主要會讓聲波的什麼變大？",
+   "options": [
+    "波速",
+    "頻率",
+    "振幅",
+    "波長"
+   ],
+   "answer": "振幅",
+   "explanation": "敲得越用力，振幅越大，聲音越響；音叉的頻率不變。"
+  },
+  {
+   "id": "g8-physchem-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "物體在空氣中秤得 50 公克重，完全沉入水中秤得 30 公克重，在水中受到的浮力是多少？",
+   "options": [
+    "20 公克重",
+    "80 公克重",
+    "30 公克重",
+    "50 公克重"
+   ],
+   "answer": "20 公克重",
+   "explanation": "浮力等於物體在水中減輕的重量：50－30＝20 公克重。"
+  },
+  {
+   "id": "g8-physchem-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "密閉液壓機的小、大活塞面積是 10 和 200 平方公分，不計摩擦，小活塞受力 5 公斤重，大活塞得到多大的推力？",
+   "options": [
+    "1000 公斤重",
+    "100 公斤重",
+    "20 公斤重",
+    "5 公斤重"
+   ],
+   "answer": "100 公斤重",
+   "explanation": "帕斯卡原理：增加的壓力大小不變地傳到各處，5÷10×200＝100。"
+  },
+  {
+   "id": "g8-physchem-025",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "把等臂天平和砝碼帶到月球，測同一個物體的質量，結果和在地球上相同嗎？",
+   "answer": "是",
+   "explanation": "質量不隨地點改變；物體和砝碼的重量變小的比例相同，天平一樣平衡。"
+  },
+  {
+   "id": "g8-physchem-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "白光通過三稜鏡後，分成紅、橙、黃、綠等各種色光，稱為什麼？",
+   "options": [
+    "直進",
+    "反射",
+    "漫射",
+    "色散"
+   ],
+   "answer": "色散",
+   "explanation": "不同色光通過三稜鏡時偏折的程度不同，所以分開來。"
+  },
+  {
+   "id": "g8-physchem-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吉他弦的長度和粗細不變，把弦拉得更緊再撥動，聲音會怎麼變？",
+   "options": [
+    "聲速變慢",
+    "音調變低",
+    "音調變高",
+    "音調不變"
+   ],
+   "answer": "音調變高",
+   "explanation": "弦越緊，振動頻率越高，音調就越高。"
+  },
+  {
+   "id": "g8-physchem-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用 5 牛頓的水平力推水平地面上的箱子，箱子靜止不動，箱子受到的摩擦力是多少？",
+   "options": [
+    "2.5 牛頓",
+    "10 牛頓",
+    "0 牛頓",
+    "5 牛頓"
+   ],
+   "answer": "5 牛頓",
+   "explanation": "箱子靜止，水平方向合力為零，靜摩擦力和推力大小相等。"
+  },
+  {
+   "id": "g8-physchem-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用同一把尺測量同一段長度好幾次再取平均，主要的目的是什麼？",
+   "options": [
+    "減少測量誤差",
+    "省略估計步驟",
+    "消除所有誤差",
+    "增加最小刻度"
+   ],
+   "answer": "減少測量誤差",
+   "explanation": "每次估計都可能偏大或偏小，多次平均能減少誤差，但無法完全消除。"
+  },
+  {
+   "id": "g8-physchem-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "湯姆森研究陰極射線，發現了哪一種帶負電的粒子？",
+   "options": [
+    "質子",
+    "電子",
+    "原子核",
+    "中子"
+   ],
+   "answer": "電子",
+   "explanation": "湯姆森發現陰極射線由帶負電的粒子組成，也就是電子。"
+  },
+  {
+   "id": "g8-physchem-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "聲波從空氣傳入水中，哪一個量維持不變？",
+   "options": [
+    "波長",
+    "頻率",
+    "波速",
+    "振幅"
+   ],
+   "answer": "頻率",
+   "explanation": "頻率由發聲體決定，換了介質也不變；波速和波長會改變。"
+  },
+  {
+   "id": "g8-physchem-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "近視的人看遠處時，像會落在視網膜前方，應配戴哪種透鏡矯正？",
+   "options": [
+    "凹透鏡",
+    "三稜鏡",
+    "凸透鏡",
+    "平面玻璃"
+   ],
+   "answer": "凹透鏡",
+   "explanation": "凹透鏡能使光線先發散，讓像往後落在視網膜上。"
+  },
+  {
+   "id": "g8-physchem-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "光射到平面鏡，入射光線和鏡面的夾角是 30 度，反射角是多少？",
+   "options": [
+    "30 度",
+    "120 度",
+    "60 度",
+    "90 度"
+   ],
+   "answer": "60 度",
+   "explanation": "入射角是光線和法線的夾角：90－30＝60，反射角等於入射角。"
+  },
+  {
+   "id": "g8-physchem-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在 25°C、1 大氣壓下，聲音在哪一種物質中傳得最快？",
+   "options": [
+    "空氣",
+    "酒精",
+    "水",
+    "鋼鐵"
+   ],
+   "answer": "鋼鐵",
+   "explanation": "一般來說，聲速在固體最快、液體其次、氣體最慢。"
+  },
+  {
+   "id": "g8-physchem-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "密閉容器中，10 公克的甲和 4 公克的乙完全反應，只生成丙，丙的質量是多少？",
+   "options": [
+    "40 公克",
+    "10 公克",
+    "6 公克",
+    "14 公克"
+   ],
+   "answer": "14 公克",
+   "explanation": "化學反應前後總質量不變：10＋4＝14 公克。"
+  },
+  {
+   "id": "g8-physchem-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "空瓶 50 公克，裝滿水共 250 公克，改裝滿某液體共 210 公克。這種液體的密度是水的幾倍？",
+   "options": [
+    "0.64 倍",
+    "0.8 倍",
+    "0.84 倍",
+    "1.25 倍"
+   ],
+   "answer": "0.8 倍",
+   "explanation": "體積相同，液體 160 公克、水 200 公克，密度比是 160÷200＝0.8。"
+  },
+  {
+   "id": "g8-physchem-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "針孔成像在紙屏上形成的像，和物體相比有什麼特徵？",
+   "options": [
+    "上下左右都相反",
+    "大小一定相同",
+    "只有左右相反",
+    "是正立的虛像"
+   ],
+   "answer": "上下左右都相反",
+   "explanation": "光直進通過針孔，上方的光射到下方、左方的光射到右方。"
+  },
+  {
+   "id": "g8-physchem-038",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "空氣溫度升高時，聲音在空氣中傳播的速率會變快嗎？",
+   "answer": "是",
+   "explanation": "空氣溫度越高，聲速越快，每升高 1°C 大約每秒快 0.6 公尺。"
+  },
+  {
+   "id": "g8-physchem-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "熱鐵塊放進冷水裡，不計其他熱量散失，鐵塊和水的什麼相同時，兩者之間不再傳熱？",
+   "options": [
+    "質量",
+    "比熱",
+    "溫度",
+    "體積"
+   ],
+   "answer": "溫度",
+   "explanation": "熱會從溫度高的物體傳到溫度低的物體，直到兩者溫度相同。"
+  },
+  {
+   "id": "g8-physchem-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "金屬塊的質量是 54 公克、體積是 20 立方公分，密度是多少公克／立方公分？",
+   "options": [
+    "27",
+    "0.37",
+    "2.7",
+    "1080"
+   ],
+   "answer": "2.7",
+   "explanation": "密度＝質量÷體積＝54÷20＝2.7。"
+  },
+  {
+   "id": "g8-physchem-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鋼絲絨在空氣中燃燒後，固體的質量增加，主要因為鐵和哪種氣體結合？",
+   "options": [
+    "氮氣",
+    "水蒸氣",
+    "二氧化碳",
+    "氧氣"
+   ],
+   "answer": "氧氣",
+   "explanation": "鐵和空氣中的氧結合成氧化鐵，多出來的就是氧的質量。"
+  },
+  {
+   "id": "g8-physchem-042",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "聲波在空氣中傳播時，空氣振動的方向和波前進的方向平行嗎？",
+   "answer": "是",
+   "explanation": "聲波是縱波，介質振動方向和波前進方向平行。"
+  },
+  {
+   "id": "g8-physchem-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1 標準大氣壓能支持大約多高的水銀柱？",
+   "options": [
+    "76 公分",
+    "7.6 公分",
+    "1033 公分",
+    "760 公分"
+   ],
+   "answer": "76 公分",
+   "explanation": "托里切利實驗中，海平面的大氣壓力約可支持 76 公分高的水銀柱。"
+  },
+  {
+   "id": "g8-physchem-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鐵的元素符號是哪一個？",
+   "options": [
+    "F",
+    "Fe",
+    "Ir",
+    "In"
+   ],
+   "answer": "Fe",
+   "explanation": "鐵的元素符號是 Fe；F 是氟，Ir 是銥，In 是銦。"
+  },
+  {
+   "id": "g8-physchem-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一組是光的三原色？",
+   "options": [
+    "紅、橙、黃",
+    "紅、綠、藍",
+    "紅、黃、藍",
+    "黃、綠、紫"
+   ],
+   "answer": "紅、綠、藍",
+   "explanation": "紅、綠、藍三種色光以不同比例混合，可以產生各種顏色的光。"
+  },
+  {
+   "id": "g8-physchem-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "聲速是每秒 340 公尺。對著山壁大喊，2 秒後聽到回聲，人和山壁相距多遠？",
+   "options": [
+    "680 公尺",
+    "1360 公尺",
+    "340 公尺",
+    "170 公尺"
+   ],
+   "answer": "340 公尺",
+   "explanation": "2 秒是聲音來回的時間，單程 1 秒，所以距離是 340 公尺。"
+  },
+  {
+   "id": "g8-physchem-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "依得到或失去氧的定義，氧化銅失去氧變成銅，氧化銅發生了什麼反應？",
+   "options": [
+    "還原反應",
+    "皂化反應",
+    "氧化反應",
+    "中和反應"
+   ],
+   "answer": "還原反應",
+   "explanation": "物質失去氧稱為還原，得到氧稱為氧化。"
+  },
+  {
+   "id": "g8-physchem-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "氯化鈉溶在水中，會解離出什麼？",
+   "options": [
+    "鈉原子與氯原子",
+    "鈉金屬與氯氣",
+    "只有氯離子",
+    "鈉離子與氯離子"
+   ],
+   "answer": "鈉離子與氯離子",
+   "explanation": "氯化鈉是電解質，溶於水後解離成帶正電的鈉離子和帶負電的氯離子。"
+  },
+  {
+   "id": "g8-physchem-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "拉塞福用帶正電的粒子撞擊金箔，發現少數粒子大角度反彈，因此提出原子內有什麼？",
+   "options": [
+    "離子",
+    "分子",
+    "原子核",
+    "電子"
+   ],
+   "answer": "原子核",
+   "explanation": "少數粒子被彈回，表示原子中心有很小、帶正電又集中質量的原子核。"
+  },
+  {
+   "id": "g8-physchem-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "水溶液呈鹼性時，氫離子濃度和氫氧根離子濃度相比如何？",
+   "options": [
+    "氫離子較小",
+    "氫離子較大",
+    "完全沒有氫離子",
+    "兩者相等"
+   ],
+   "answer": "氫離子較小",
+   "explanation": "鹼性溶液中氫氧根離子濃度較大，但仍有少量的氫離子。"
+  },
+  {
+   "id": "g8-physchem-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一個是化學變化？",
+   "options": [
+    "冰塊熔化",
+    "鐵釘生鏽",
+    "玻璃破碎",
+    "蔗糖溶於水"
+   ],
+   "answer": "鐵釘生鏽",
+   "explanation": "鐵生鏽會產生新物質，是化學變化；其他三個沒有產生新物質。"
+  },
+  {
+   "id": "g8-physchem-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在開口燒杯中，大理石和稀鹽酸反應後，總質量變小，主要的原因是什麼？",
+   "options": [
+    "大理石溶解了",
+    "原子變輕了",
+    "部分原子消失",
+    "生成的氣體散失"
+   ],
+   "answer": "生成的氣體散失",
+   "explanation": "反應產生二氧化碳散到空氣中，把氣體算進去，總質量其實不變。"
+  },
+  {
+   "id": "g8-physchem-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "要用化學符號表示「3 個氧分子」，正確的寫法是哪一個？",
+   "options": [
+    "O6",
+    "6O",
+    "3O2",
+    "2O3"
+   ],
+   "answer": "3O2",
+   "explanation": "一個氧分子是 O2，前面的係數 3 表示有 3 個分子。"
+  },
+  {
+   "id": "g8-physchem-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "圖釘的尖端做得很細，主要是為了什麼？",
+   "options": [
+    "增加重量",
+    "減少壓力",
+    "減少重量",
+    "增加壓力"
+   ],
+   "answer": "增加壓力",
+   "explanation": "用力相同時，受力面積越小，壓力越大，越容易刺進去。"
+  },
+  {
+   "id": "g8-physchem-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "頻率 25000 赫的聲音，一般人耳聽不到，稱為什麼？",
+   "options": [
+    "超聲波",
+    "噪音",
+    "電磁波",
+    "回聲"
+   ],
+   "answer": "超聲波",
+   "explanation": "人耳大約能聽到 20 到 20000 赫，頻率更高的稱為超聲波。"
+  },
+  {
+   "id": "g8-physchem-056",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1 公斤的水溶液中含有 3 毫克的溶質，以重量計算，濃度是多少 ppm？",
+   "options": [
+    "30 ppm",
+    "3 ppm",
+    "3000 ppm",
+    "0.3 ppm"
+   ],
+   "answer": "3 ppm",
+   "explanation": "1 公斤＝100 萬毫克，每 100 萬份中有 3 份，就是 3 ppm。"
+  },
+  {
+   "id": "g8-physchem-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把一塊均勻的鋁塊切成相等的兩半，每一半的密度和原來相比如何？",
+   "options": [
+    "不變",
+    "變成兩倍",
+    "變成一半",
+    "變成四分之一"
+   ],
+   "answer": "不變",
+   "explanation": "質量和體積都變成一半，相除之後密度不變。"
+  },
+  {
+   "id": "g8-physchem-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "同一種元素的原子，原子核內的質子數都相同嗎？",
+   "answer": "是",
+   "explanation": "元素的種類由質子數（原子序）決定，同種元素的質子數一定相同。"
+  },
+  {
+   "id": "g8-physchem-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在暗室中只用純綠光照射一張純紅色的紙，紙看起來是什麼顏色？",
+   "options": [
+    "紅色",
+    "綠色",
+    "黑色",
+    "黃色"
+   ],
+   "answer": "黑色",
+   "explanation": "純紅色的紙只反射紅光，會吸收綠光，沒有光反射出來就呈黑色。"
+  },
+  {
+   "id": "g8-physchem-060",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "轉角路口裝設凸面鏡，能讓駕駛看到比同樣大小的平面鏡更大的範圍嗎？",
+   "answer": "是",
+   "explanation": "凸面鏡形成縮小正立的虛像，同樣大小的鏡面能看見較大的範圍。"
+  },
+  {
+   "id": "g8-physchem-061",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "杯底有未溶解的糖，糖水已經飽和。溫度和水量不變時繼續攪拌，糖水會變更濃嗎？",
+   "answer": "否",
+   "explanation": "飽和溶液在這個溫度下已經溶到最多，攪拌不會讓濃度再增加。"
+  },
+  {
+   "id": "g8-physchem-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1 大氣壓下，100 公克 0°C 的冰全部熔化成 0°C 的水，質量和體積如何變化？",
+   "options": [
+    "質量變大，體積變小",
+    "質量不變，體積變小",
+    "質量變小，體積不變",
+    "質量不變，體積變大"
+   ],
+   "answer": "質量不變，體積變小",
+   "explanation": "狀態改變時質量不變；水的密度比冰大，所以體積變小。"
+  },
+  {
+   "id": "g8-physchem-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1 奈米是 1 公尺的多少？",
+   "options": [
+    "1000 分之 1",
+    "100 萬分之 1",
+    "1 億分之 1",
+    "10 億分之 1"
+   ],
+   "answer": "10 億分之 1",
+   "explanation": "1 公尺＝10 億奈米，也就是 1 奈米＝0.000000001 公尺。"
+  },
+  {
+   "id": "g8-physchem-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把點燃的線香放進裝滿氧氣的瓶子，會發生什麼現象？",
+   "options": [
+    "燃燒變慢",
+    "燒得更旺",
+    "沒有變化",
+    "立刻熄滅"
+   ],
+   "answer": "燒得更旺",
+   "explanation": "氧氣能幫助燃燒，濃度越高，線香燒得越旺。"
+  },
+  {
+   "id": "g8-physchem-065",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "質量相同、狀態不變的兩物質，要上升相同的溫度，比熱較大的要吸收較多熱量嗎？",
+   "answer": "是",
+   "explanation": "熱量＝質量×比熱×溫度變化，質量和溫度變化相同時，比熱越大需要的熱量越多。"
+  },
+  {
+   "id": "g8-physchem-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用二氧化錳使雙氧水加快產生氧氣，反應結束後，二氧化錳的質量會如何？",
+   "options": [
+    "變成零",
+    "增加",
+    "減少",
+    "不變"
+   ],
+   "answer": "不變",
+   "explanation": "二氧化錳是催化劑，能加快反應，反應前後質量不變。"
+  },
+  {
+   "id": "g8-physchem-067",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "不計風和水流，水波通過時，浮在水面的葉子會一直隨著波前進到岸邊嗎？",
+   "answer": "否",
+   "explanation": "波傳送能量，不傳送介質，葉子大致在原處附近振動。"
+  },
+  {
+   "id": "g8-physchem-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用相同的裝置測試導電性，哪一種水溶液能讓燈泡明顯發亮？",
+   "options": [
+    "蔗糖水",
+    "酒精水溶液",
+    "食鹽水",
+    "葡萄糖水"
+   ],
+   "answer": "食鹽水",
+   "explanation": "食鹽是電解質，溶於水會解離出離子，所以能導電。"
+  },
+  {
+   "id": "g8-physchem-069",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "光在真空中的速率，比在水中快嗎？",
+   "answer": "是",
+   "explanation": "光在真空中最快，每秒約 30 萬公里，進入水中會變慢。"
+  },
+  {
+   "id": "g8-physchem-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鑽石和石墨都只由碳組成，性質卻差很多，主要是因為什麼不同？",
+   "options": [
+    "原子排列方式",
+    "顏色的深淺",
+    "原子的質子數",
+    "所含元素種類"
+   ],
+   "answer": "原子排列方式",
+   "explanation": "碳原子的排列方式不同，所以硬度、導電性等性質也不同。"
+  },
+  {
+   "id": "g8-physchem-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "酒精溫度計放進熱水後，液柱上升主要是因為酒精怎麼了？",
+   "options": [
+    "密度變大",
+    "質量增加",
+    "受熱膨脹",
+    "受熱蒸發"
+   ],
+   "answer": "受熱膨脹",
+   "explanation": "酒精受熱體積膨脹，而且膨脹得比玻璃多，液柱就上升。"
+  },
+  {
+   "id": "g8-physchem-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "家用桶裝瓦斯（液化石油氣）的主要成分是什麼？",
+   "options": [
+    "氫氣與氧氣",
+    "丙烷與丁烷",
+    "甲酸與乙酸",
+    "甲醇與乙醇"
+   ],
+   "answer": "丙烷與丁烷",
+   "explanation": "丙烷和丁烷加壓後容易變成液體，方便裝在鋼瓶裡。"
+  },
+  {
+   "id": "g8-physchem-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "25°C 時，下列哪一種水溶液的酸性最強？",
+   "options": [
+    "pH 12",
+    "pH 7",
+    "pH 5",
+    "pH 2"
+   ],
+   "answer": "pH 2",
+   "explanation": "pH 值越小，酸性越強；25°C 時 pH 7 是中性，大於 7 是鹼性。"
+  },
+  {
+   "id": "g8-physchem-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "每公克的水升高 1°C 要吸收 1 卡，200 公克的水從 20°C 加熱到 50°C，要吸收多少熱量？",
+   "options": [
+    "6000 卡",
+    "10000 卡",
+    "600 卡",
+    "4000 卡"
+   ],
+   "answer": "6000 卡",
+   "explanation": "熱量＝質量×比熱×溫度變化＝200×1×(50－20)＝6000 卡。"
+  },
+  {
+   "id": "g8-physchem-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "乙醇和乙酸用濃硫酸當催化劑加熱，會生成哪種有香味的物質？",
+   "options": [
+    "乙酸乙酯",
+    "氫氧化鈉",
+    "甲醇",
+    "乙酸鈉"
+   ],
+   "answer": "乙酸乙酯",
+   "explanation": "酸和醇反應生成酯和水，稱為酯化反應，乙酸乙酯有水果香味。"
+  },
+  {
+   "id": "g8-physchem-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鋰、鈉、鉀的化學性質相似，它們在週期表中有什麼關係？",
+   "options": [
+    "位在同一週期",
+    "位在同一族",
+    "質量數相同",
+    "原子序相同"
+   ],
+   "answer": "位在同一族",
+   "explanation": "週期表同一縱行稱為同一族，同族元素的化學性質相似。"
+  },
+  {
+   "id": "g8-physchem-077",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "乙醇的化學式 C2H5OH 含有 OH，所以乙醇水溶液呈鹼性嗎？",
+   "answer": "否",
+   "explanation": "乙醇是非電解質，溶於水不會解離出氫氧根離子，水溶液是中性。"
+  },
+  {
+   "id": "g8-physchem-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種元素燃燒後的產物溶於水，水溶液呈鹼性？",
+   "options": [
+    "磷",
+    "硫",
+    "鎂",
+    "碳"
+   ],
+   "answer": "鎂",
+   "explanation": "金屬鎂的氧化物溶於水呈鹼性；非金屬硫、碳、磷的氧化物溶於水呈酸性。"
+  },
+  {
+   "id": "g8-physchem-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "量筒內有 30 毫升的水，石塊完全沉沒後水面升到 45 毫升，石塊的體積是多少？",
+   "options": [
+    "45 立方公分",
+    "30 立方公分",
+    "75 立方公分",
+    "15 立方公分"
+   ],
+   "answer": "15 立方公分",
+   "explanation": "石塊排開的水等於自己的體積：45－30＝15，1 毫升＝1 立方公分。"
+  },
+  {
+   "id": "g8-physchem-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "某原子有 17 個質子、18 個中子和 17 個電子，它的質量數是多少？",
+   "options": [
+    "34",
+    "17",
+    "35",
+    "52"
+   ],
+   "answer": "35",
+   "explanation": "質量數＝質子數＋中子數＝17＋18＝35。"
+  },
+  {
+   "id": "g8-physchem-081",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用手封住針筒口再把活塞往內壓，溫度不變時，筒內空氣的壓力會變大嗎？",
+   "answer": "是",
+   "explanation": "定溫下，密閉容器內一定量的氣體，體積越小，壓力越大。"
+  },
+  {
+   "id": "g8-physchem-082",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "物體放在凸透鏡的焦點以內，從另一側透過透鏡會看到什麼像？",
+   "options": [
+    "縮小正立虛像",
+    "放大正立虛像",
+    "放大倒立實像",
+    "縮小倒立實像"
+   ],
+   "answer": "放大正立虛像",
+   "explanation": "物體在焦點以內時，凸透鏡形成放大正立的虛像，就是放大鏡的用法。"
+  },
+  {
+   "id": "g8-physchem-083",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "稀釋濃硫酸時，可以把水直接倒進濃硫酸裡嗎？",
+   "answer": "否",
+   "explanation": "會放出大量的熱使酸液噴濺；要把濃硫酸沿玻棒慢慢加入水中並攪拌。"
+  },
+  {
+   "id": "g8-physchem-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "氫的原子量是 1、氧的原子量是 16，水（H2O）的分子量是多少？",
+   "options": [
+    "18",
+    "17",
+    "34",
+    "33"
+   ],
+   "answer": "18",
+   "explanation": "一個水分子有 2 個氫和 1 個氧：1×2＋16＝18。"
+  },
+  {
+   "id": "g8-physchem-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鎂帶放進稀鹽酸中，會產生哪一種氣體？",
+   "options": [
+    "氧氣",
+    "氯氣",
+    "二氧化碳",
+    "氫氣"
+   ],
+   "answer": "氫氣",
+   "explanation": "鎂和稀鹽酸反應，產生可燃的氫氣。"
+  },
+  {
+   "id": "g8-physchem-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "金屬湯匙放在熱湯裡，一會兒後握柄也變燙，熱主要是靠什麼方式傳到握柄？",
+   "options": [
+    "傳導",
+    "蒸發",
+    "對流",
+    "輻射"
+   ],
+   "answer": "傳導",
+   "explanation": "熱沿著金屬由高溫處傳到低溫處，稱為傳導，金屬是熱的良導體。"
+  },
+  {
+   "id": "g8-physchem-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吸收相同的熱量，乾沙比等質量的水升溫多，是因為沙的什麼比較小？",
+   "options": [
+    "顆粒",
+    "熔點",
+    "密度",
+    "比熱"
+   ],
+   "answer": "比熱",
+   "explanation": "沙的比熱比水小，吸收相同熱量時溫度上升較多。"
+  },
+  {
+   "id": "g8-physchem-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "要把水性黑筆墨水中的不同色素分開，最適合用哪一種方法？",
+   "options": [
+    "靜置沉澱",
+    "用漏斗過濾",
+    "濾紙色層分析",
+    "用磁鐵吸引"
+   ],
+   "answer": "濾紙色層分析",
+   "explanation": "不同色素隨水在濾紙上移動的快慢不同，就會分開。"
+  },
+  {
+   "id": "g8-physchem-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "依反應式 2H2＋O2→2H2O，2 個氧分子最多能和幾個氫分子完全反應？",
+   "options": [
+    "8 個",
+    "4 個",
+    "2 個",
+    "1 個"
+   ],
+   "answer": "4 個",
+   "explanation": "1 個氧分子和 2 個氫分子反應，2 個氧分子就需要 4 個氫分子。"
+  },
+  {
+   "id": "g8-physchem-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "含次氯酸鈉的漂白水能讓有色衣物褪色，主要是利用它的什麼性質？",
+   "options": [
+    "導電性好",
+    "酸性很強",
+    "氧化能力強",
+    "沸點很高"
+   ],
+   "answer": "氧化能力強",
+   "explanation": "次氯酸鈉是強氧化劑，會和色素反應，使顏色消失。"
+  },
+  {
+   "id": "g8-physchem-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "油脂和哪一種溶液一起加熱反應，可以製造肥皂？",
+   "options": [
+    "稀鹽酸",
+    "氫氧化鈉溶液",
+    "蔗糖水溶液",
+    "食醋"
+   ],
+   "answer": "氫氧化鈉溶液",
+   "explanation": "油脂和氫氧化鈉等強鹼反應，會生成肥皂和甘油，稱為皂化反應。"
+  },
+  {
+   "id": "g8-physchem-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "重 80 公克重的木塊浮在水面靜止不動，一半露出水面，浮力是多少？",
+   "options": [
+    "80 公克重",
+    "0 公克重",
+    "40 公克重",
+    "160 公克重"
+   ],
+   "answer": "80 公克重",
+   "explanation": "木塊靜止浮著，浮力和重量互相平衡，大小相等。"
+  },
+  {
+   "id": "g8-physchem-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下列哪一個過程會放出熱量？",
+   "options": [
+    "乾冰昇華",
+    "酒精蒸發",
+    "冰塊受熱熔化",
+    "水蒸氣凝結"
+   ],
+   "answer": "水蒸氣凝結",
+   "explanation": "氣體凝結成液體會放熱；熔化、蒸發和昇華都要吸熱。"
+  },
+  {
+   "id": "g8-physchem-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把麵粉、糖粉和食鹽分別放在蒸發皿中，用強火加熱一段時間，哪一種仍然是白色？",
+   "options": [
+    "食鹽",
+    "三種都是白色",
+    "糖粉",
+    "麵粉"
+   ],
+   "answer": "食鹽",
+   "explanation": "麵粉和糖是有機化合物，會燒焦變黑；食鹽是無機化合物，不會燒焦。"
+  },
+  {
+   "id": "g8-physchem-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "頻率 170 赫的聲波，在聲速每秒 340 公尺的空氣中，波長是多少？",
+   "options": [
+    "170 公尺",
+    "0.5 公尺",
+    "510 公尺",
+    "2 公尺"
+   ],
+   "answer": "2 公尺",
+   "explanation": "波速＝頻率×波長，波長＝340÷170＝2 公尺。"
+  },
+  {
+   "id": "g8-physchem-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "100 公克 80°C 的水和 300 公克 20°C 的水混合，不計熱量散失，最後溫度是多少？",
+   "options": [
+    "65°C",
+    "35°C",
+    "50°C",
+    "40°C"
+   ],
+   "answer": "35°C",
+   "explanation": "熱水放熱等於冷水吸熱：(100×80＋300×20)÷400＝35。"
+  },
+  {
+   "id": "g8-physchem-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安站在平面鏡前 2 公尺，小安和自己的像相距多遠？",
+   "options": [
+    "8 公尺",
+    "2 公尺",
+    "4 公尺",
+    "1 公尺"
+   ],
+   "answer": "4 公尺",
+   "explanation": "像和鏡面的距離等於人和鏡面的距離，所以相距 2＋2＝4 公尺。"
+  },
+  {
+   "id": "g8-physchem-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "切開的蘋果放一陣子會變褐色，主要和空氣中的哪種氣體有關？",
+   "options": [
+    "氧氣",
+    "二氧化碳",
+    "氬氣",
+    "氮氣"
+   ],
+   "answer": "氧氣",
+   "explanation": "蘋果裡的物質和氧氣發生氧化反應，產生褐色物質。"
+  },
+  {
+   "id": "g8-physchem-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在 25°C、1 大氣壓下，哪一種金屬是液態？",
+   "options": [
+    "鋁",
+    "鈉",
+    "汞",
+    "鋅"
+   ],
+   "answer": "汞",
+   "explanation": "汞俗稱水銀，熔點約零下 39°C，常溫下是液態。"
+  },
+  {
+   "id": "g8-physchem-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鹽酸和氫氧化鈉水溶液中和，會生成食鹽和什麼？",
+   "options": [
+    "氧氣",
+    "氯氣",
+    "氫氣",
+    "水"
+   ],
+   "answer": "水",
+   "explanation": "酸中的氫離子和鹼中的氫氧根離子結合成水，並放出熱量。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

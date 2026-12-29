@@ -1,0 +1,1314 @@
+{
+ "id": "g5-math",
+ "title": "108 課綱 5 年級數學",
+ "grade": 5,
+ "subject": "數學",
+ "questions": [
+  {
+   "id": "g5-math-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1 公頃等於幾平方公尺？",
+   "options": [
+    "100 平方公尺",
+    "1000 平方公尺",
+    "10000 平方公尺",
+    "100000 平方公尺"
+   ],
+   "answer": "10000 平方公尺",
+   "explanation": "邊長 100 公尺的正方形是 1 公頃，100×100＝10000。"
+  },
+  {
+   "id": "g5-math-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "2 又 1/4 減 1 又 2/3 等於多少？",
+   "options": [
+    "1 又 5/12",
+    "7/12",
+    "5/12",
+    "1 又 7/12"
+   ],
+   "answer": "7/12",
+   "explanation": "通分後是 27/12－20/12，答案是 7/12。"
+  },
+  {
+   "id": "g5-math-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "三角形的兩邊長 3 公分和 5 公分，第三邊可能是幾公分？",
+   "options": [
+    "6 公分",
+    "2 公分",
+    "9 公分",
+    "8 公分"
+   ],
+   "answer": "6 公分",
+   "explanation": "任意兩邊相加要大於第三邊，只有 6 公分可以。"
+  },
+  {
+   "id": "g5-math-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3/4－1/6 等於多少？",
+   "options": [
+    "2/10",
+    "8/12",
+    "5/12",
+    "7/12"
+   ],
+   "answer": "7/12",
+   "explanation": "通分成 9/12－2/12，答案是 7/12。"
+  },
+  {
+   "id": "g5-math-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1 又 1/2 乘以 2/3 等於多少？",
+   "options": [
+    "1",
+    "2",
+    "1 又 1/3",
+    "2/3"
+   ],
+   "answer": "1",
+   "explanation": "1 又 1/2 是 3/2，3/2×2/3＝1。"
+  },
+  {
+   "id": "g5-math-006",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "任何四邊形的四個內角合起來都是 360 度嗎？",
+   "answer": "是",
+   "explanation": "四邊形可以切成 2 個三角形，180×2＝360。"
+  },
+  {
+   "id": "g5-math-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "25％ 用小數表示是多少？",
+   "options": [
+    "0.025",
+    "2.5",
+    "25",
+    "0.25"
+   ],
+   "answer": "0.25",
+   "explanation": "25％ 是一百份裡的 25 份，25÷100＝0.25。"
+  },
+  {
+   "id": "g5-math-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個數是 18 的因數？",
+   "options": [
+    "4",
+    "6",
+    "12",
+    "36"
+   ],
+   "answer": "6",
+   "explanation": "18÷6＝3 可以整除，所以 6 是 18 的因數。"
+  },
+  {
+   "id": "g5-math-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "水缸底面積 200 平方公分，石頭沉入後水面上升 3 公分，水沒溢出，石頭體積多少？",
+   "options": [
+    "203 立方公分",
+    "300 立方公分",
+    "600 立方公分",
+    "197 立方公分"
+   ],
+   "answer": "600 立方公分",
+   "explanation": "上升的水的體積就是石頭體積，200×3＝600。"
+  },
+  {
+   "id": "g5-math-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "0.06 的 0.5 倍是多少？",
+   "options": [
+    "0.3",
+    "0.003",
+    "0.03",
+    "0.56"
+   ],
+   "answer": "0.03",
+   "explanation": "6×5＝30，補上三位小數是 0.030，就是 0.03。"
+  },
+  {
+   "id": "g5-math-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "長方體長 6、寬 4、高 3 公分，體積是幾立方公分？",
+   "options": [
+    "24 立方公分",
+    "72 立方公分",
+    "108 立方公分",
+    "13 立方公分"
+   ],
+   "answer": "72 立方公分",
+   "explanation": "體積是長×寬×高，6×4×3＝72。"
+  },
+  {
+   "id": "g5-math-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "17 公尺的繩子平分成 5 段，每段長幾公尺？",
+   "options": [
+    "5/17 公尺",
+    "3 公尺",
+    "3 又 1/5 公尺",
+    "3 又 2/5 公尺"
+   ],
+   "answer": "3 又 2/5 公尺",
+   "explanation": "17÷5＝17/5，換成帶分數是 3 又 2/5。"
+  },
+  {
+   "id": "g5-math-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1200÷25÷4 等於多少？",
+   "options": [
+    "12",
+    "48",
+    "120",
+    "192"
+   ],
+   "answer": "12",
+   "explanation": "連續除以 25 和 4，等於除以 100，答案是 12。"
+  },
+  {
+   "id": "g5-math-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1.5×2.4 等於多少？",
+   "options": [
+    "3.6",
+    "2.2",
+    "36",
+    "0.36"
+   ],
+   "answer": "3.6",
+   "explanation": "15×24＝360，補上兩位小數是 3.60，就是 3.6。"
+  },
+  {
+   "id": "g5-math-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2.345 的 5 在哪一位？",
+   "options": [
+    "百分位",
+    "個位",
+    "十分位",
+    "千分位"
+   ],
+   "answer": "千分位",
+   "explanation": "小數點後依序是十分位、百分位、千分位。"
+  },
+  {
+   "id": "g5-math-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "水缸內部長 20、寬 10、高 15 公分，裝滿水是幾公升？",
+   "options": [
+    "30 公升",
+    "3 公升",
+    "300 公升",
+    "45 公升"
+   ],
+   "answer": "3 公升",
+   "explanation": "20×10×15＝3000 立方公分，就是 3 公升。"
+  },
+  {
+   "id": "g5-math-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小美三次測驗得到 82、90、95 分，平均是幾分？",
+   "options": [
+    "88 分",
+    "267 分",
+    "89 分",
+    "90 分"
+   ],
+   "answer": "89 分",
+   "explanation": "(82＋90＋95)÷3＝267÷3＝89。"
+  },
+  {
+   "id": "g5-math-018",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "4/6 和 6/9 一樣大嗎？",
+   "answer": "是",
+   "explanation": "兩個分數約分後都是 2/3，一樣大。"
+  },
+  {
+   "id": "g5-math-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1/4 小時是幾分鐘？",
+   "options": [
+    "25 分鐘",
+    "15 分鐘",
+    "40 分鐘",
+    "4 分鐘"
+   ],
+   "answer": "15 分鐘",
+   "explanation": "1 小時是 60 分鐘，60×1/4＝15。"
+  },
+  {
+   "id": "g5-math-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "班上有 40 人，女生占 55％，男生有幾人？",
+   "options": [
+    "22 人",
+    "15 人",
+    "45 人",
+    "18 人"
+   ],
+   "answer": "18 人",
+   "explanation": "女生 40×0.55＝22 人，男生 40－22＝18 人。"
+  },
+  {
+   "id": "g5-math-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1.5 小時是幾分鐘？",
+   "options": [
+    "15 分鐘",
+    "105 分鐘",
+    "90 分鐘",
+    "150 分鐘"
+   ],
+   "answer": "90 分鐘",
+   "explanation": "1 小時是 60 分鐘，60×1.5＝90。"
+  },
+  {
+   "id": "g5-math-022",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "20 最大的因數，是 20 自己嗎？",
+   "answer": "是",
+   "explanation": "20÷20＝1 可以整除，而且因數不會比 20 大。"
+  },
+  {
+   "id": "g5-math-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "果汁有 5/6 公升，先喝 1/4 公升，再喝 1/3 公升，還剩幾公升？",
+   "options": [
+    "1/4 公升",
+    "1/12 公升",
+    "1/3 公升",
+    "7/12 公升"
+   ],
+   "answer": "1/4 公升",
+   "explanation": "通分成 10/12－3/12－4/12＝3/12，約分是 1/4。"
+  },
+  {
+   "id": "g5-math-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個數是 7 的倍數？",
+   "options": [
+    "27",
+    "47",
+    "42",
+    "1"
+   ],
+   "answer": "42",
+   "explanation": "7×6＝42，所以 42 是 7 的倍數。"
+  },
+  {
+   "id": "g5-math-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "做一個杯墊要 2 分 30 秒，連續做 6 個要幾分鐘？",
+   "options": [
+    "12 分鐘",
+    "18 分鐘",
+    "13 分鐘",
+    "15 分鐘"
+   ],
+   "answer": "15 分鐘",
+   "explanation": "2 分 30 秒是 2.5 分，2.5×6＝15。"
+  },
+  {
+   "id": "g5-math-026",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "15 億 3000 萬等於幾萬？",
+   "options": [
+    "18000 萬",
+    "153000 萬",
+    "15300 萬",
+    "1530 萬"
+   ],
+   "answer": "153000 萬",
+   "explanation": "1 億是 10000 萬，15 億是 150000 萬，再加 3000 萬。"
+  },
+  {
+   "id": "g5-math-027",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "8×3/4 的答案比 8 大嗎？",
+   "answer": "否",
+   "explanation": "乘以比 1 小的數，答案會比 8 小，8×3/4＝6。"
+  },
+  {
+   "id": "g5-math-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "平行四邊形的底 8 公分、高 5 公分，面積是幾平方公分？",
+   "options": [
+    "40 平方公分",
+    "20 平方公分",
+    "13 平方公分",
+    "26 平方公分"
+   ],
+   "answer": "40 平方公分",
+   "explanation": "平行四邊形面積是底乘以高，8×5＝40。"
+  },
+  {
+   "id": "g5-math-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "正方體的邊長是 4 公分，表面積是幾平方公分？",
+   "options": [
+    "80 平方公分",
+    "16 平方公分",
+    "96 平方公分",
+    "64 平方公分"
+   ],
+   "answer": "96 平方公分",
+   "explanation": "一面是 4×4＝16，6 個面是 96。"
+  },
+  {
+   "id": "g5-math-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "二位數 3□ 是 2 的倍數，也是 5 的倍數，□ 是多少？",
+   "options": [
+    "8",
+    "0",
+    "2",
+    "5"
+   ],
+   "answer": "0",
+   "explanation": "同時是 2 和 5 的倍數，就是 10 的倍數，個位是 0。"
+  },
+  {
+   "id": "g5-math-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "從 1 到 50 的整數裡，8 和 12 的公倍數有幾個？",
+   "options": [
+    "2 個",
+    "4 個",
+    "1 個",
+    "3 個"
+   ],
+   "answer": "2 個",
+   "explanation": "最小公倍數是 24，50 以內有 24 和 48，共 2 個。"
+  },
+  {
+   "id": "g5-math-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "三角形的兩個角是 50 度和 60 度，第三個角是幾度？",
+   "options": [
+    "250 度",
+    "80 度",
+    "110 度",
+    "70 度"
+   ],
+   "answer": "70 度",
+   "explanation": "三角形三個角合起來是 180 度，180－50－60＝70。"
+  },
+  {
+   "id": "g5-math-033",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "已知 36×25＝900，那麼 3.6×0.25 等於 9 嗎？",
+   "answer": "否",
+   "explanation": "兩個乘數共有三位小數，答案是 0.9。"
+  },
+  {
+   "id": "g5-math-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "0.4×0.2 等於多少？",
+   "options": [
+    "0.8",
+    "8",
+    "0.6",
+    "0.08"
+   ],
+   "answer": "0.08",
+   "explanation": "4×2＝8，兩個乘數共有兩位小數，是 0.08。"
+  },
+  {
+   "id": "g5-math-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "緞帶長 5/6 公尺，用掉全長的 3/5，用掉了幾公尺？",
+   "options": [
+    "1/2 公尺",
+    "1/3 公尺",
+    "2/5 公尺",
+    "7/30 公尺"
+   ],
+   "answer": "1/2 公尺",
+   "explanation": "用掉的是全長的 3/5，5/6×3/5＝1/2。"
+  },
+  {
+   "id": "g5-math-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一兆是幾個一億？",
+   "options": [
+    "100 個",
+    "100000 個",
+    "10000 個",
+    "1000 個"
+   ],
+   "answer": "10000 個",
+   "explanation": "每四位換一個大單位，10000 個一億是一兆。"
+  },
+  {
+   "id": "g5-math-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "6 公畝等於幾平方公尺？",
+   "options": [
+    "60000 平方公尺",
+    "600 平方公尺",
+    "60 平方公尺",
+    "6000 平方公尺"
+   ],
+   "answer": "600 平方公尺",
+   "explanation": "1 公畝是 100 平方公尺，6 公畝是 600 平方公尺。"
+  },
+  {
+   "id": "g5-math-038",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "5×7/6 的答案比 5 大嗎？",
+   "answer": "是",
+   "explanation": "7/6 比 1 大，所以乘出來會比 5 大。"
+  },
+  {
+   "id": "g5-math-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3/4 擴分成分母是 20 的分數，分子是多少？",
+   "options": [
+    "4",
+    "12",
+    "15",
+    "19"
+   ],
+   "answer": "15",
+   "explanation": "分子和分母同時乘以 5，3/4＝15/20。"
+  },
+  {
+   "id": "g5-math-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "要畫一天的氣溫變化折線圖，橫軸通常用來表示什麼？",
+   "options": [
+    "時間",
+    "氣溫",
+    "雨量",
+    "地點"
+   ],
+   "answer": "時間",
+   "explanation": "橫軸依序寫時間，縱軸寫氣溫，才看得出氣溫隨時間的變化。"
+  },
+  {
+   "id": "g5-math-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "12/18 約分成分母是 3 的分數，分子是多少？",
+   "options": [
+    "6",
+    "1",
+    "4",
+    "2"
+   ],
+   "answer": "2",
+   "explanation": "分子和分母同時除以 6，12/18＝2/3。"
+  },
+  {
+   "id": "g5-math-042",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "3/7÷2 和 3/7×1/2 的答案一樣嗎？",
+   "answer": "是",
+   "explanation": "平分成 2 份，就是取它的一半，答案一樣。"
+  },
+  {
+   "id": "g5-math-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1/6 圓的扇形，圓心角是幾度？",
+   "options": [
+    "90 度",
+    "60 度",
+    "30 度",
+    "6 度"
+   ],
+   "answer": "60 度",
+   "explanation": "整個圓是 360 度，360÷6＝60。"
+  },
+  {
+   "id": "g5-math-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "24 枝筆和 36 本簿子分別平分給同一群人，都剛好分完，最多可以分給幾人？",
+   "options": [
+    "12 人",
+    "6 人",
+    "72 人",
+    "4 人"
+   ],
+   "answer": "12 人",
+   "explanation": "求 24 和 36 的最大公因數，是 12。"
+  },
+  {
+   "id": "g5-math-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1/8 用小數表示是多少？",
+   "options": [
+    "0.18",
+    "1.8",
+    "0.8",
+    "0.125"
+   ],
+   "answer": "0.125",
+   "explanation": "1÷8＝0.125。"
+  },
+  {
+   "id": "g5-math-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1 平方公里等於幾公頃？",
+   "options": [
+    "10 公頃",
+    "100 公頃",
+    "10000 公頃",
+    "1000 公頃"
+   ],
+   "answer": "100 公頃",
+   "explanation": "1 平方公里是 1000000 平方公尺，除以 10000 是 100。"
+  },
+  {
+   "id": "g5-math-047",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "1 毫升的水，體積是 1 立方公分嗎？",
+   "answer": "是",
+   "explanation": "1 毫升和 1 立方公分一樣大。"
+  },
+  {
+   "id": "g5-math-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "長 20 公分、寬 16 公分的紙，剪成一樣大的正方形不剩下，邊長最大是幾公分？",
+   "options": [
+    "80 公分",
+    "8 公分",
+    "4 公分",
+    "2 公分"
+   ],
+   "answer": "4 公分",
+   "explanation": "求 20 和 16 的最大公因數，是 4。"
+  },
+  {
+   "id": "g5-math-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "3 小時 20 分平分成 4 段，每段是幾分鐘？",
+   "options": [
+    "80 分鐘",
+    "40 分鐘",
+    "50 分鐘",
+    "55 分鐘"
+   ],
+   "answer": "50 分鐘",
+   "explanation": "3 小時 20 分是 200 分鐘，200÷4＝50。"
+  },
+  {
+   "id": "g5-math-050",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "1 是 9 的因數，也是 10 的因數嗎？",
+   "answer": "是",
+   "explanation": "任何整數除以 1 都能整除，所以 1 是它們的公因數。"
+  },
+  {
+   "id": "g5-math-051",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "5/12＋1/18 等於多少？",
+   "options": [
+    "6/36",
+    "17/36",
+    "16/36",
+    "6/30"
+   ],
+   "answer": "17/36",
+   "explanation": "通分成 15/36＋2/36，答案是 17/36。"
+  },
+  {
+   "id": "g5-math-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2.46 的 100 倍是多少？",
+   "options": [
+    "246",
+    "24.6",
+    "2460",
+    "0.0246"
+   ],
+   "answer": "246",
+   "explanation": "乘以 100，小數點向右移兩位，是 246。"
+  },
+  {
+   "id": "g5-math-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "600000÷4000 等於多少？",
+   "options": [
+    "15",
+    "105",
+    "1500",
+    "150"
+   ],
+   "answer": "150",
+   "explanation": "兩邊同時去掉 3 個 0，600÷4＝150。"
+  },
+  {
+   "id": "g5-math-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3.6÷4 等於多少？",
+   "options": [
+    "9",
+    "0.09",
+    "0.9",
+    "0.8"
+   ],
+   "answer": "0.9",
+   "explanation": "36 個 0.1 平分成 4 份，每份 9 個 0.1，是 0.9。"
+  },
+  {
+   "id": "g5-math-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "4 和 6 的最小公倍數是多少？",
+   "options": [
+    "12",
+    "24",
+    "2",
+    "10"
+   ],
+   "answer": "12",
+   "explanation": "4 的倍數有 4、8、12，其中 12 最先也是 6 的倍數。"
+  },
+  {
+   "id": "g5-math-056",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "帶 500 元，買 6 枝 12 元的筆和 3 本 25 元的簿子，還剩幾元？",
+   "options": [
+    "463 元",
+    "353 元",
+    "425 元",
+    "428 元"
+   ],
+   "answer": "353 元",
+   "explanation": "12×6＝72，25×3＝75，500－72－75＝353。"
+  },
+  {
+   "id": "g5-math-057",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "0.309 比 0.31 大嗎？",
+   "answer": "否",
+   "explanation": "十分位都是 3，百分位 0 比 1 小，所以 0.309 比較小。"
+  },
+  {
+   "id": "g5-math-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1/2＋1/3 等於多少？",
+   "options": [
+    "2/6",
+    "1/6",
+    "2/5",
+    "5/6"
+   ],
+   "answer": "5/6",
+   "explanation": "通分成 3/6＋2/6，答案是 5/6。"
+  },
+  {
+   "id": "g5-math-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "正方體的邊長是 5 公分，體積是幾立方公分？",
+   "options": [
+    "25 立方公分",
+    "15 立方公分",
+    "125 立方公分",
+    "150 立方公分"
+   ],
+   "answer": "125 立方公分",
+   "explanation": "邊長乘三次，5×5×5＝125。"
+  },
+  {
+   "id": "g5-math-060",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "3/7 比 1/2 大嗎？",
+   "answer": "否",
+   "explanation": "1/2 是 7/14，3/7 是 6/14，所以 3/7 比較小。"
+  },
+  {
+   "id": "g5-math-061",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "45 是 5 和 7 的公倍數嗎？",
+   "answer": "否",
+   "explanation": "45÷5＝9 可以整除，但 45÷7 有餘數。"
+  },
+  {
+   "id": "g5-math-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1 又 1/2 加 2 又 2/5 等於多少？",
+   "options": [
+    "3 又 4/5",
+    "3 又 9/10",
+    "3 又 3/7",
+    "3 又 7/10"
+   ],
+   "answer": "3 又 9/10",
+   "explanation": "整數部分是 3，1/2＋2/5＝5/10＋4/10＝9/10。"
+  },
+  {
+   "id": "g5-math-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三角形的底 10 公分、高 6 公分，面積是幾平方公分？",
+   "options": [
+    "30 平方公分",
+    "32 平方公分",
+    "16 平方公分",
+    "60 平方公分"
+   ],
+   "answer": "30 平方公分",
+   "explanation": "三角形面積是底乘以高除以 2，10×6÷2＝30。"
+  },
+  {
+   "id": "g5-math-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "20÷3 的商，用四捨五入法取到小數第二位是多少？",
+   "options": [
+    "6.76",
+    "6.7",
+    "6.66",
+    "6.67"
+   ],
+   "answer": "6.67",
+   "explanation": "20÷3＝6.666…，看第三位的 6 要進 1，是 6.67。"
+  },
+  {
+   "id": "g5-math-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "15 片一樣的木板疊起來厚 6.3 公分，每片厚幾公分？",
+   "options": [
+    "0.24 公分",
+    "0.42 公分",
+    "4.2 公分",
+    "0.042 公分"
+   ],
+   "answer": "0.42 公分",
+   "explanation": "6 不夠除以 15，商的個位寫 0，6.3÷15＝0.42。"
+  },
+  {
+   "id": "g5-math-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想看出一天氣溫隨時間的變化，最適合畫哪一種圖？",
+   "options": [
+    "路線圖",
+    "展開圖",
+    "折線圖",
+    "長條圖"
+   ],
+   "answer": "折線圖",
+   "explanation": "折線圖用線連起各點，看得出上升或下降。"
+  },
+  {
+   "id": "g5-math-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "梯形上底 3 公分、下底 7 公分、高 4 公分，面積是幾平方公分？",
+   "options": [
+    "20 平方公分",
+    "40 平方公分",
+    "14 平方公分",
+    "84 平方公分"
+   ],
+   "answer": "20 平方公分",
+   "explanation": "上底加下底，乘以高再除以 2，(3＋7)×4÷2＝20。"
+  },
+  {
+   "id": "g5-math-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2/3×4/5 等於多少？",
+   "options": [
+    "6/15",
+    "6/8",
+    "10/12",
+    "8/15"
+   ],
+   "answer": "8/15",
+   "explanation": "分子乘分子、分母乘分母，2×4＝8，3×5＝15。"
+  },
+  {
+   "id": "g5-math-069",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "5 的倍數有無限多個嗎？",
+   "answer": "是",
+   "explanation": "5 乘以 1、2、3……一直乘下去，倍數寫不完。"
+  },
+  {
+   "id": "g5-math-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2 公升的水平分給 5 人，每人得到幾公升？",
+   "options": [
+    "1/5 公升",
+    "5/2 公升",
+    "1/10 公升",
+    "2/5 公升"
+   ],
+   "answer": "2/5 公升",
+   "explanation": "2÷5＝2/5，每人得到五分之二公升。"
+  },
+  {
+   "id": "g5-math-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3.476 用四捨五入法取概數到小數第一位，是多少？",
+   "options": [
+    "3.5",
+    "3.48",
+    "4",
+    "3.4"
+   ],
+   "answer": "3.5",
+   "explanation": "看百分位的 7，比 5 大要進 1，是 3.5。"
+  },
+  {
+   "id": "g5-math-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長方體的體積是 120 立方公分，長 6 公分、寬 5 公分，高是幾公分？",
+   "options": [
+    "20 公分",
+    "9 公分",
+    "4 公分",
+    "24 公分"
+   ],
+   "answer": "4 公分",
+   "explanation": "120÷(6×5)＝4，所以高是 4 公分。"
+  },
+  {
+   "id": "g5-math-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安投籃 20 次，投進 12 次，投進的次數占全部的百分之幾？",
+   "options": [
+    "40％",
+    "60％",
+    "32％",
+    "12％"
+   ],
+   "answer": "60％",
+   "explanation": "12÷20＝0.6，就是 60％。"
+  },
+  {
+   "id": "g5-math-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲車每 10 分鐘、乙車每 15 分鐘開一班，現在同時開出，最快幾分鐘後會再同時開出？",
+   "options": [
+    "25 分鐘",
+    "150 分鐘",
+    "30 分鐘",
+    "5 分鐘"
+   ],
+   "answer": "30 分鐘",
+   "explanation": "求 10 和 15 的最小公倍數，是 30。"
+  },
+  {
+   "id": "g5-math-075",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一個三角形可以有兩個鈍角嗎？",
+   "answer": "否",
+   "explanation": "兩個鈍角相加就超過 180 度，三角形的內角和是 180 度。"
+  },
+  {
+   "id": "g5-math-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2/3、3/5、1/2、7/12，哪個分數最大？",
+   "options": [
+    "7/12",
+    "2/3",
+    "1/2",
+    "3/5"
+   ],
+   "answer": "2/3",
+   "explanation": "2/3 是 8/12，比 7/12 和 1/2 大；和 3/5 比是 10/15 大於 9/15。"
+  },
+  {
+   "id": "g5-math-077",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "長方體長 5、寬 4、高 3 公分，表面積是幾平方公分？",
+   "options": [
+    "94 平方公分",
+    "60 平方公分",
+    "74 平方公分",
+    "47 平方公分"
+   ],
+   "answer": "94 平方公分",
+   "explanation": "(5×4＋5×3＋4×3)×2＝94。"
+  },
+  {
+   "id": "g5-math-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3.7 乘以 0.1 是多少？",
+   "options": [
+    "3.6",
+    "37",
+    "0.037",
+    "0.37"
+   ],
+   "answer": "0.37",
+   "explanation": "乘以 0.1，小數點向左移一位，是 0.37。"
+  },
+  {
+   "id": "g5-math-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2/3 公升的果汁平分成 4 杯，每杯幾公升？",
+   "options": [
+    "1/6 公升",
+    "1/12 公升",
+    "8/3 公升",
+    "2/7 公升"
+   ],
+   "answer": "1/6 公升",
+   "explanation": "2/3÷4＝2/3×1/4＝2/12，約分是 1/6。"
+  },
+  {
+   "id": "g5-math-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "7 公尺的繩子平分成 4 段，每段長幾公尺？",
+   "options": [
+    "17.5 公尺",
+    "1.7 公尺",
+    "1.75 公尺",
+    "1.3 公尺"
+   ],
+   "answer": "1.75 公尺",
+   "explanation": "7÷4 除到小數第二位剛好除盡，是 1.75。"
+  },
+  {
+   "id": "g5-math-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "12 和 18 的最大公因數是多少？",
+   "options": [
+    "3",
+    "2",
+    "36",
+    "6"
+   ],
+   "answer": "6",
+   "explanation": "公因數有 1、2、3、6，最大的是 6。"
+  },
+  {
+   "id": "g5-math-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一件 500 元的衣服打八折，要付多少元？",
+   "options": [
+    "100 元",
+    "400 元",
+    "492 元",
+    "420 元"
+   ],
+   "answer": "400 元",
+   "explanation": "八折是原價的 80％，500×0.8＝400。"
+  },
+  {
+   "id": "g5-math-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "5/8×4/15 先約分再相乘，答案是多少？",
+   "options": [
+    "1/10",
+    "1/3",
+    "1/6",
+    "9/23"
+   ],
+   "answer": "1/6",
+   "explanation": "5 和 15 約成 1 和 3，4 和 8 約成 1 和 2，得到 1/6。"
+  },
+  {
+   "id": "g5-math-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鐵絲 1 公尺重 12 公克，0.25 公尺重幾公克？",
+   "options": [
+    "3 公克",
+    "30 公克",
+    "0.3 公克",
+    "48 公克"
+   ],
+   "answer": "3 公克",
+   "explanation": "12×0.25＝3，所以是 3 公克。"
+  },
+  {
+   "id": "g5-math-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "300×1200 等於多少？",
+   "options": [
+    "3600000",
+    "360000",
+    "36000",
+    "3600"
+   ],
+   "answer": "360000",
+   "explanation": "3×12＝36，後面共有 4 個 0，是 360000。"
+  },
+  {
+   "id": "g5-math-086",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "正方體的邊長變成 2 倍，體積也會變成 2 倍嗎？",
+   "answer": "否",
+   "explanation": "長、寬、高都變 2 倍，體積變成 2×2×2＝8 倍。"
+  },
+  {
+   "id": "g5-math-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "圓心角 90 度的扇形，是幾分之幾圓？",
+   "options": [
+    "1/2 圓",
+    "1/9 圓",
+    "1/3 圓",
+    "1/4 圓"
+   ],
+   "answer": "1/4 圓",
+   "explanation": "整個圓是 360 度，90÷360＝1/4。"
+  },
+  {
+   "id": "g5-math-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一袋米重 20 公斤，3/4 袋重幾公斤？",
+   "options": [
+    "5 公斤",
+    "15 公斤",
+    "60 公斤",
+    "16 公斤"
+   ],
+   "answer": "15 公斤",
+   "explanation": "20×3/4＝15，所以是 15 公斤。"
+  },
+  {
+   "id": "g5-math-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3.5 公噸等於幾公斤？",
+   "options": [
+    "3500 公斤",
+    "35 公斤",
+    "35000 公斤",
+    "350 公斤"
+   ],
+   "answer": "3500 公斤",
+   "explanation": "1 公噸是 1000 公斤，3.5×1000＝3500。"
+  },
+  {
+   "id": "g5-math-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把 1/6 和 3/8 通分，最小的公分母是多少？",
+   "options": [
+    "48",
+    "14",
+    "12",
+    "24"
+   ],
+   "answer": "24",
+   "explanation": "求 6 和 8 的最小公倍數，是 24。"
+  },
+  {
+   "id": "g5-math-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "緞帶 1 公尺賣 24.5 元，買 0.8 公尺要多少元？",
+   "options": [
+    "25.3 元",
+    "196 元",
+    "19.6 元",
+    "1.96 元"
+   ],
+   "answer": "19.6 元",
+   "explanation": "24.5×0.8＝19.6，不到 1 公尺，所以比 24.5 元少。"
+  },
+  {
+   "id": "g5-math-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "6 的 2/3 倍是多少？",
+   "options": [
+    "12",
+    "3",
+    "9",
+    "4"
+   ],
+   "answer": "4",
+   "explanation": "6 平分成 3 份，取 2 份，6×2/3＝4。"
+  },
+  {
+   "id": "g5-math-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "5÷8 等於多少？",
+   "options": [
+    "0.625",
+    "6.25",
+    "1.6",
+    "0.58"
+   ],
+   "answer": "0.625",
+   "explanation": "5 不夠除以 8，商的個位寫 0，再往下除得到 0.625。"
+  },
+  {
+   "id": "g5-math-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1000 立方公分的水是幾公升？",
+   "options": [
+    "1000 公升",
+    "1 公升",
+    "10 公升",
+    "100 公升"
+   ],
+   "answer": "1 公升",
+   "explanation": "1000 立方公分等於 1000 毫升，就是 1 公升。"
+  },
+  {
+   "id": "g5-math-095",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "36×98 和哪一個算式的答案一樣？",
+   "options": [
+    "36×90－36×8",
+    "36×100－2",
+    "36×100－36×2",
+    "36×100＋36×2"
+   ],
+   "answer": "36×100－36×2",
+   "explanation": "98 是 100－2，所以少了 2 個 36。"
+  },
+  {
+   "id": "g5-math-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3÷4 的商用分數表示是多少？",
+   "options": [
+    "3/7",
+    "4/3",
+    "1/4",
+    "3/4"
+   ],
+   "answer": "3/4",
+   "explanation": "被除數當分子，除數當分母，3÷4＝3/4。"
+  },
+  {
+   "id": "g5-math-097",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "6×0.9 的答案比 6 小嗎？",
+   "answer": "是",
+   "explanation": "0.9 比 1 小，乘出來會比 6 小，答案是 5.4。"
+  },
+  {
+   "id": "g5-math-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "12 的因數共有幾個？",
+   "options": [
+    "6 個",
+    "5 個",
+    "4 個",
+    "12 個"
+   ],
+   "answer": "6 個",
+   "explanation": "12 的因數有 1、2、3、4、6、12，共 6 個。"
+  },
+  {
+   "id": "g5-math-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "4/5÷2 等於多少？",
+   "options": [
+    "2/10",
+    "8/5",
+    "2/5",
+    "4/7"
+   ],
+   "answer": "2/5",
+   "explanation": "4 個五分之一平分成 2 份，每份 2 個，是 2/5。"
+  },
+  {
+   "id": "g5-math-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "平行四邊形的一個角是 70 度，它的對角是幾度？",
+   "options": [
+    "20 度",
+    "70 度",
+    "290 度",
+    "110 度"
+   ],
+   "answer": "70 度",
+   "explanation": "平行四邊形的對角一樣大，所以也是 70 度。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

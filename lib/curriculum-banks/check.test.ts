@@ -103,7 +103,7 @@ describe("檢查規則會抓到錯", () => {
   ])("%s", (_, expected, breakIt) => expect(problems(breakIt)).toContain(expected));
 
   it("繁體也有的字與正常用語不誤判", () => {
-    expect(wordingProblems("子曰：后羿、皇后、公里、里長、面積、波谷、質量、程序、數據、茶几、干支、水平、范仲淹、划船、夸父、交通網絡、臺灣")).toEqual([]);
+    expect(wordingProblems("子曰：后羿、皇后、公里、里長、面積、波谷、質量、程序、數據、茶几、干支、水平、范仲淹、划船、夸父、交通網絡、拮据、臺灣")).toEqual([]);
   });
 
   it("名稱格式：108、課綱、年級之間各一個半形空格", () => expect(bankTitle(9, "國文")).toBe("108 課綱 9 年級國文"));

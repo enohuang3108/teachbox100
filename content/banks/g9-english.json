@@ -1,0 +1,1278 @@
+{
+ "id": "g9-english",
+ "title": "108 課綱 9 年級英語",
+ "grade": 9,
+ "subject": "英語",
+ "questions": [
+  {
+   "id": "g9-english-001",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Never mind.」是「請小心」的意思嗎？",
+   "answer": "否",
+   "explanation": "Never mind. 是「沒關係、不用在意」。"
+  },
+  {
+   "id": "g9-english-002",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I have seen her yesterday.」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "yesterday 是過去時間，要用過去式 saw。"
+  },
+  {
+   "id": "g9-english-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「經驗」的英文是哪一個？",
+   "options": [
+    "exercise",
+    "example",
+    "excuse",
+    "experience"
+   ],
+   "answer": "experience",
+   "explanation": "experience 是經驗，example 是例子。"
+  },
+  {
+   "id": "g9-english-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The room ____ by Mr. Lee every day.",
+   "options": [
+    "is cleaning",
+    "cleans",
+    "is cleaned",
+    "cleaned"
+   ],
+   "answer": "is cleaned",
+   "explanation": "房間是被打掃，every day 用現在式被動。"
+  },
+  {
+   "id": "g9-english-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "The man ____ car is red is our teacher.",
+   "options": [
+    "whose",
+    "that",
+    "which",
+    "who"
+   ],
+   "answer": "whose",
+   "explanation": "表示「那個人的」車，用 whose。"
+  },
+  {
+   "id": "g9-english-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "She can swim, ____?",
+   "options": [
+    "does she",
+    "can't she",
+    "doesn't she",
+    "isn't she"
+   ],
+   "answer": "can't she",
+   "explanation": "前面用 can，附加問句用 can't she。"
+  },
+  {
+   "id": "g9-english-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Do you know how much ____?",
+   "options": [
+    "it costs",
+    "does it cost",
+    "is it cost",
+    "costs it"
+   ],
+   "answer": "it costs",
+   "explanation": "間接問句不用 does，直接說 it costs。"
+  },
+  {
+   "id": "g9-english-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "I don't know where ____.",
+   "options": [
+    "lives he",
+    "does he live",
+    "is he live",
+    "he lives"
+   ],
+   "answer": "he lives",
+   "explanation": "間接問句用主詞＋動詞的順序。"
+  },
+  {
+   "id": "g9-english-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Lisa ____ her key last night. She can't find it now.",
+   "options": [
+    "losing",
+    "lost",
+    "loses",
+    "has lost"
+   ],
+   "answer": "lost",
+   "explanation": "有 last night 這種過去時間，要用過去式。"
+  },
+  {
+   "id": "g9-english-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: How do you like the pizza?  B: ____",
+   "options": [
+    "By bus.",
+    "With my mom.",
+    "It's delicious.",
+    "I ate it at noon."
+   ],
+   "answer": "It's delicious.",
+   "explanation": "How do you like 是問「覺得怎麼樣」。"
+  },
+  {
+   "id": "g9-english-011",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Do you know the girl ____ Tom is talking to?",
+   "options": [
+    "which",
+    "what",
+    "that",
+    "whose"
+   ],
+   "answer": "that",
+   "explanation": "先行詞是人，當受詞可以用 that、who 或 whom。"
+  },
+  {
+   "id": "g9-english-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "He didn't call you, ____?",
+   "options": [
+    "didn't he",
+    "did he",
+    "was he",
+    "does he"
+   ],
+   "answer": "did he",
+   "explanation": "前面否定，附加問句用肯定 did he。"
+  },
+  {
+   "id": "g9-english-013",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Only Tim passed the test.」表示其他人都沒通過嗎？",
+   "answer": "是",
+   "explanation": "only 是「只有」，只有 Tim 通過。"
+  },
+  {
+   "id": "g9-english-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「The shop is closed on Mondays.」星期日的隔天去會怎樣？",
+   "options": [
+    "店沒有開",
+    "店提早開",
+    "只開下午",
+    "會有特價"
+   ],
+   "answer": "店沒有開",
+   "explanation": "星期日的隔天是星期一，那天公休。"
+  },
+  {
+   "id": "g9-english-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "We read the ____ before we order food.",
+   "options": [
+    "map",
+    "ticket",
+    "stamp",
+    "menu"
+   ],
+   "answer": "menu",
+   "explanation": "點餐前先看菜單 menu。"
+  },
+  {
+   "id": "g9-english-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "The bus has just ____.",
+   "options": [
+    "left",
+    "leave",
+    "leaving",
+    "leaves"
+   ],
+   "answer": "left",
+   "explanation": "has 後面接過去分詞，leave 的過去分詞是 left。"
+  },
+  {
+   "id": "g9-english-017",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「The movie was not bad.」說話的人覺得電影怎麼樣？",
+   "options": [
+    "太長了",
+    "很難看",
+    "還不錯",
+    "看不懂"
+   ],
+   "answer": "還不錯",
+   "explanation": "not bad 是「還不錯」。"
+  },
+  {
+   "id": "g9-english-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "The ____ was so strong that many houses fell down.",
+   "options": [
+    "season",
+    "cloud",
+    "rainbow",
+    "earthquake"
+   ],
+   "answer": "earthquake",
+   "explanation": "房子倒塌，是因為強烈的地震。"
+  },
+  {
+   "id": "g9-english-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Be ____ with that glass. It breaks easily.",
+   "options": [
+    "careless",
+    "careful",
+    "helpful",
+    "successful"
+   ],
+   "answer": "careful",
+   "explanation": "杯子容易破，要小心，用 careful。"
+  },
+  {
+   "id": "g9-english-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "A: Do you have the time?  B: ____",
+   "options": [
+    "For two hours.",
+    "Yes, I'm free.",
+    "I have two.",
+    "It's two o'clock."
+   ],
+   "answer": "It's two o'clock.",
+   "explanation": "Do you have the time? 是問「現在幾點」。"
+  },
+  {
+   "id": "g9-english-021",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「Not all the students like math.」表示沒有人喜歡數學嗎？",
+   "answer": "否",
+   "explanation": "not all 是「不是全部」，還是有人喜歡。"
+  },
+  {
+   "id": "g9-english-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Tom is always the last to leave the office.」他怎麼樣？",
+   "options": [
+    "常常遲到",
+    "最晚下班",
+    "最早下班",
+    "最早上班"
+   ],
+   "answer": "最晚下班",
+   "explanation": "the last to leave 是最後一個離開。"
+  },
+  {
+   "id": "g9-english-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "There's a store next to my house. It's very ____.",
+   "options": [
+    "convenient",
+    "serious",
+    "lonely",
+    "honest"
+   ],
+   "answer": "convenient",
+   "explanation": "商店就在隔壁很方便，用 convenient。"
+  },
+  {
+   "id": "g9-english-024",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Do you know who is she?」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "間接問句要用主詞＋動詞，應該是 who she is。"
+  },
+  {
+   "id": "g9-english-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "This is the book ____ I bought yesterday.",
+   "options": [
+    "who",
+    "what",
+    "which",
+    "whose"
+   ],
+   "answer": "which",
+   "explanation": "先行詞是物，關係代名詞用 which。"
+  },
+  {
+   "id": "g9-english-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Please ____ your shoes before you come in.",
+   "options": [
+    "turn off",
+    "turn on",
+    "take off",
+    "look for"
+   ],
+   "answer": "take off",
+   "explanation": "進門前脫鞋用 take off，turn off 是關掉電器。"
+  },
+  {
+   "id": "g9-english-027",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "English ____ in many countries.",
+   "options": [
+    "is spoken",
+    "spoke",
+    "is speaking",
+    "speaks"
+   ],
+   "answer": "is spoken",
+   "explanation": "英語是「被說」，用被動 is spoken。"
+  },
+  {
+   "id": "g9-english-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "They have been married ____ ten years.",
+   "options": [
+    "ago",
+    "for",
+    "at",
+    "since"
+   ],
+   "answer": "for",
+   "explanation": "for 接一段時間，since 接開始的時間點。"
+  },
+  {
+   "id": "g9-english-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "There is a dog outside, ____?",
+   "options": [
+    "isn't it",
+    "isn't he",
+    "aren't there",
+    "isn't there"
+   ],
+   "answer": "isn't there",
+   "explanation": "There is 開頭的句子，附加問句用 isn't there。"
+  },
+  {
+   "id": "g9-english-030",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「It's up to you.」是「由我決定」的意思嗎？",
+   "answer": "否",
+   "explanation": "up to you 是「由你決定」。"
+  },
+  {
+   "id": "g9-english-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The boy is so ____ that he can't talk to strangers.",
+   "options": [
+    "tall",
+    "shy",
+    "friendly",
+    "brave"
+   ],
+   "answer": "shy",
+   "explanation": "不敢和陌生人說話，是害羞 shy。"
+  },
+  {
+   "id": "g9-english-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Long time no see!」是什麼時候說的？",
+   "options": [
+    "很久沒見面時",
+    "要去睡覺時",
+    "看不清楚時",
+    "東西不見時"
+   ],
+   "answer": "很久沒見面時",
+   "explanation": "這句話是「好久不見」。"
+  },
+  {
+   "id": "g9-english-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "This cake was made ____ my sister.",
+   "options": [
+    "in",
+    "from",
+    "by",
+    "of"
+   ],
+   "answer": "by",
+   "explanation": "被動句用 by 帶出做動作的人。"
+  },
+  {
+   "id": "g9-english-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "This is the best book I have ____ read.",
+   "options": [
+    "never",
+    "ago",
+    "since",
+    "ever"
+   ],
+   "answer": "ever",
+   "explanation": "最高級＋I have ever read，是「我讀過最……的」。"
+  },
+  {
+   "id": "g9-english-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A ____ is someone from another country.",
+   "options": [
+    "foreigner",
+    "relative",
+    "member",
+    "neighbor"
+   ],
+   "answer": "foreigner",
+   "explanation": "來自別的國家的人是外國人 foreigner。"
+  },
+  {
+   "id": "g9-english-036",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I have a friend which can cook.」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "先行詞 a friend 是人，要用 who 或 that。"
+  },
+  {
+   "id": "g9-english-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "I have ____ the letter, but I haven't sent it.",
+   "options": [
+    "write",
+    "written",
+    "wrote",
+    "writes"
+   ],
+   "answer": "written",
+   "explanation": "write 的過去分詞是 written，wrote 是過去式。"
+  },
+  {
+   "id": "g9-english-038",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「modern」是「古老的」的意思嗎？",
+   "answer": "否",
+   "explanation": "modern 是現代的，古老的可以用 old。"
+  },
+  {
+   "id": "g9-english-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "I love the cookies ____ by Grandma.",
+   "options": [
+    "make",
+    "were made",
+    "making",
+    "made"
+   ],
+   "answer": "made",
+   "explanation": "餅乾是被做的，用過去分詞 made 修飾。"
+  },
+  {
+   "id": "g9-english-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "I've ____ seen snow. I really want to see it.",
+   "options": [
+    "always",
+    "ever",
+    "never",
+    "yet"
+   ],
+   "answer": "never",
+   "explanation": "想看雪是因為從來沒看過，用 never。"
+  },
+  {
+   "id": "g9-english-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "A new school ____ here next year.",
+   "options": [
+    "builds",
+    "will be built",
+    "was built",
+    "will build"
+   ],
+   "answer": "will be built",
+   "explanation": "學校是被蓋，next year 是未來，用 will be built。"
+  },
+  {
+   "id": "g9-english-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Nobody believes Tom because he often tells ____.",
+   "options": [
+    "dates",
+    "facts",
+    "reasons",
+    "lies"
+   ],
+   "answer": "lies",
+   "explanation": "沒有人相信他，因為他常說謊，tell lies 是說謊。"
+  },
+  {
+   "id": "g9-english-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "You're a student, ____?",
+   "options": [
+    "aren't you",
+    "do you",
+    "don't you",
+    "isn't it"
+   ],
+   "answer": "aren't you",
+   "explanation": "前面肯定，附加問句用否定 aren't you。"
+  },
+  {
+   "id": "g9-english-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "商店牌子寫「20% off」，是打幾折？",
+   "options": [
+    "二折",
+    "七折",
+    "八折",
+    "九折"
+   ],
+   "answer": "八折",
+   "explanation": "20% off 是減去兩成，付原價的八成。"
+  },
+  {
+   "id": "g9-english-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Ken isn't here. He has ____ to the store.",
+   "options": [
+    "been",
+    "went",
+    "go",
+    "gone"
+   ],
+   "answer": "gone",
+   "explanation": "人去了還沒回來用 gone，been 是去過已回來。"
+  },
+  {
+   "id": "g9-english-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Today is Friday. The test is the day after tomorrow.」哪天考試？",
+   "options": [
+    "Sunday",
+    "Saturday",
+    "Monday",
+    "Thursday"
+   ],
+   "answer": "Sunday",
+   "explanation": "the day after tomorrow 是後天，也就是星期日。"
+  },
+  {
+   "id": "g9-english-047",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "別人找你看電影，你說「I'd love to, but I have a test.」是什麼意思？",
+   "options": [
+    "不喜歡電影",
+    "馬上出發",
+    "這次不去",
+    "已經看過"
+   ],
+   "answer": "這次不去",
+   "explanation": "but 後面說明原因，是委婉拒絕。"
+  },
+  {
+   "id": "g9-english-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "The story is so ____ that I want to sleep.",
+   "options": [
+    "interested",
+    "boring",
+    "interesting",
+    "bored"
+   ],
+   "answer": "boring",
+   "explanation": "故事本身很無聊，用 boring。"
+  },
+  {
+   "id": "g9-english-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A: I don't feel well.  B: ____",
+   "options": [
+    "That's great.",
+    "You're welcome.",
+    "Good job!",
+    "That's too bad."
+   ],
+   "answer": "That's too bad.",
+   "explanation": "對方不舒服，用 That's too bad. 表示關心。"
+  },
+  {
+   "id": "g9-english-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "____ you ever been to Japan?",
+   "options": [
+    "Have",
+    "Did",
+    "Has",
+    "Are"
+   ],
+   "answer": "Have",
+   "explanation": "問去過沒有，用 Have you ever been to。"
+  },
+  {
+   "id": "g9-english-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "I like movies ____ are funny.",
+   "options": [
+    "whose",
+    "that",
+    "who",
+    "what"
+   ],
+   "answer": "that",
+   "explanation": "先行詞是物，關係代名詞可以用 that 或 which。"
+  },
+  {
+   "id": "g9-english-052",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「She has been to Japan.」表示她去過日本嗎？",
+   "answer": "是",
+   "explanation": "have been to 表示曾經去過。"
+  },
+  {
+   "id": "g9-english-053",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「the girl reading a book」是正在看書的女孩嗎？",
+   "answer": "是",
+   "explanation": "現在分詞 reading 表示正在做這件事。"
+  },
+  {
+   "id": "g9-english-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "I have already ____ my homework.",
+   "options": [
+    "finishes",
+    "finish",
+    "finished",
+    "finishing"
+   ],
+   "answer": "finished",
+   "explanation": "have 後面接過去分詞 finished。"
+  },
+  {
+   "id": "g9-english-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Amy got up at five. Her train left at six.」她為什麼早起？",
+   "options": [
+    "要做早餐",
+    "要開車上班",
+    "要去運動",
+    "要搭火車"
+   ],
+   "answer": "要搭火車",
+   "explanation": "her train 六點開，所以五點就要起床。"
+  },
+  {
+   "id": "g9-english-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "We have known each other ____ 2015.",
+   "options": [
+    "at",
+    "for",
+    "since",
+    "in"
+   ],
+   "answer": "since",
+   "explanation": "since 接開始的時間點，for 接一段時間。"
+  },
+  {
+   "id": "g9-english-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Can you tell me what time ____?",
+   "options": [
+    "does it",
+    "it is",
+    "is it",
+    "it does"
+   ],
+   "answer": "it is",
+   "explanation": "間接問句的主詞放在動詞前面。"
+  },
+  {
+   "id": "g9-english-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「invite」是「邀請」的意思嗎？",
+   "answer": "是",
+   "explanation": "例如 I invited her to my party."
+  },
+  {
+   "id": "g9-english-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Amy wrote this song.」等於「This song ____ by Amy.」",
+   "options": [
+    "was written",
+    "was wrote",
+    "wrote",
+    "is written"
+   ],
+   "answer": "was written",
+   "explanation": "wrote 是過去式，被動用 was＋過去分詞 written。"
+  },
+  {
+   "id": "g9-english-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Can you ____ my dog when I'm away?",
+   "options": [
+    "look like",
+    "take care of",
+    "run into",
+    "get on"
+   ],
+   "answer": "take care of",
+   "explanation": "take care of 是照顧。"
+  },
+  {
+   "id": "g9-english-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "The letter must ____ today.",
+   "options": [
+    "be sent",
+    "sending",
+    "send",
+    "is sent"
+   ],
+   "answer": "be sent",
+   "explanation": "助動詞後面的被動是 be＋過去分詞。"
+  },
+  {
+   "id": "g9-english-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Cheese is made ____ milk.",
+   "options": [
+    "for",
+    "by",
+    "at",
+    "from"
+   ],
+   "answer": "from",
+   "explanation": "成品看不出原料時，用 be made from。"
+  },
+  {
+   "id": "g9-english-063",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「The book is wrote by him.」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "被動要用過去分詞 written。"
+  },
+  {
+   "id": "g9-english-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Ben can't sing at all.」Ben 唱歌怎麼樣？",
+   "options": [
+    "喜歡獨唱",
+    "唱得很好",
+    "完全不會",
+    "只會一首"
+   ],
+   "answer": "完全不會",
+   "explanation": "not … at all 是「一點也不」。"
+  },
+  {
+   "id": "g9-english-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "A: How long have you been here?  B: ____",
+   "options": [
+    "Before noon.",
+    "Since noon.",
+    "An hour ago.",
+    "At noon."
+   ],
+   "answer": "Since noon.",
+   "explanation": "How long 問多久，用 since 或 for 回答。"
+  },
+  {
+   "id": "g9-english-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "All these bags are nice. I can't ____ which to buy.",
+   "options": [
+    "decide",
+    "repeat",
+    "save",
+    "practice"
+   ],
+   "answer": "decide",
+   "explanation": "不知道要買哪一個，是無法決定，用 decide。"
+  },
+  {
+   "id": "g9-english-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Everyone was ____ at the news.",
+   "options": [
+    "surprise",
+    "surprising",
+    "surprises",
+    "surprised"
+   ],
+   "answer": "surprised",
+   "explanation": "人感到驚訝用 surprised。"
+  },
+  {
+   "id": "g9-english-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The mountain is covered ____ snow.",
+   "options": [
+    "at",
+    "from",
+    "with",
+    "to"
+   ],
+   "answer": "with",
+   "explanation": "be covered with 是被……覆蓋。"
+  },
+  {
+   "id": "g9-english-069",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Few people came.」表示來的人很少嗎？",
+   "answer": "是",
+   "explanation": "few 表示很少、幾乎沒有。"
+  },
+  {
+   "id": "g9-english-070",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「twice」是「兩次」的意思嗎？",
+   "answer": "是",
+   "explanation": "twice 是兩次，一次是 once。"
+  },
+  {
+   "id": "g9-english-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "He left Taiwan last year to study ____.",
+   "options": [
+    "above",
+    "across",
+    "ahead",
+    "abroad"
+   ],
+   "answer": "abroad",
+   "explanation": "study abroad 是出國讀書。"
+  },
+  {
+   "id": "g9-english-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The store is having a ____. All shoes are half price.",
+   "options": [
+    "game",
+    "sale",
+    "lesson",
+    "sail"
+   ],
+   "answer": "sale",
+   "explanation": "所有鞋子半價，是在特賣 sale。sail 是航行。"
+  },
+  {
+   "id": "g9-english-073",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "The game was put ____ because of rain. It's next week now.",
+   "options": [
+    "off",
+    "on",
+    "in",
+    "up"
+   ],
+   "answer": "off",
+   "explanation": "put off 是延期。"
+  },
+  {
+   "id": "g9-english-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "She ____ lived here for ten years.",
+   "options": [
+    "was",
+    "is",
+    "has",
+    "have"
+   ],
+   "answer": "has",
+   "explanation": "主詞是 She，完成式用 has＋過去分詞。"
+  },
+  {
+   "id": "g9-english-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Taiwan is famous ____ its fruit.",
+   "options": [
+    "to",
+    "with",
+    "at",
+    "for"
+   ],
+   "answer": "for",
+   "explanation": "be famous for 是因為某事物而有名。"
+  },
+  {
+   "id": "g9-english-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "I'm moving to Japan. Let's ____ in touch.",
+   "options": [
+    "keep",
+    "give",
+    "take",
+    "make"
+   ],
+   "answer": "keep",
+   "explanation": "keep in touch 是保持聯絡。"
+  },
+  {
+   "id": "g9-english-077",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "I'm not sure ____ he will come or not.",
+   "options": [
+    "what",
+    "whether",
+    "that",
+    "who"
+   ],
+   "answer": "whether",
+   "explanation": "whether … or not 是「是否」。"
+  },
+  {
+   "id": "g9-english-078",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "想說「我覺得很無聊」，可以說「I am boring.」嗎？",
+   "answer": "否",
+   "explanation": "要說 I am bored. boring 是說自己很無趣。"
+  },
+  {
+   "id": "g9-english-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "路邊牌子寫「No Parking」，這裡不能做什麼？",
+   "options": [
+    "游泳",
+    "拍照",
+    "停車",
+    "散步"
+   ],
+   "answer": "停車",
+   "explanation": "park 當動詞是停車，No Parking 是禁止停車。"
+  },
+  {
+   "id": "g9-english-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "What ____ to your arm? It's red.",
+   "options": [
+    "happened",
+    "is happened",
+    "happening",
+    "was happened"
+   ],
+   "answer": "happened",
+   "explanation": "happen 沒有被動用法，直接用過去式。"
+  },
+  {
+   "id": "g9-english-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "The game was ____. We all had fun.",
+   "options": [
+    "excited",
+    "excites",
+    "exciting",
+    "excite"
+   ],
+   "answer": "exciting",
+   "explanation": "比賽令人興奮，形容事物用 exciting。"
+  },
+  {
+   "id": "g9-english-082",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「Take it easy.」是叫人放輕鬆嗎？",
+   "answer": "是",
+   "explanation": "Take it easy. 是「放輕鬆、別緊張」。"
+  },
+  {
+   "id": "g9-english-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Don't ____ up. Try again. You can do it!",
+   "options": [
+    "pick",
+    "stand",
+    "wake",
+    "give"
+   ],
+   "answer": "give",
+   "explanation": "give up 是放棄。"
+  },
+  {
+   "id": "g9-english-084",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Mia will be ten next week.」表示她現在九歲嗎？",
+   "answer": "是",
+   "explanation": "下週滿十歲，所以現在是九歲。"
+  },
+  {
+   "id": "g9-english-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The students who ____ late have to wait outside.",
+   "options": [
+    "be",
+    "are",
+    "is",
+    "was"
+   ],
+   "answer": "are",
+   "explanation": "who 代替 The students，是複數，動詞用 are。"
+  },
+  {
+   "id": "g9-english-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "I have two brothers. ____ of them are doctors.",
+   "options": [
+    "Both",
+    "Either",
+    "Every",
+    "Each"
+   ],
+   "answer": "Both",
+   "explanation": "兩個都是用 both of them，後面接複數動詞。"
+  },
+  {
+   "id": "g9-english-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "The boy ____ is singing is my brother.",
+   "options": [
+    "whose",
+    "what",
+    "who",
+    "which"
+   ],
+   "answer": "who",
+   "explanation": "先行詞是人，關係代名詞當主詞用 who。"
+  },
+  {
+   "id": "g9-english-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "We ran out ____ milk. Can you buy some?",
+   "options": [
+    "from",
+    "to",
+    "with",
+    "of"
+   ],
+   "answer": "of",
+   "explanation": "run out of 是用完。"
+  },
+  {
+   "id": "g9-english-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "The window was ____ by Tom.",
+   "options": [
+    "broke",
+    "broken",
+    "break",
+    "breaking"
+   ],
+   "answer": "broken",
+   "explanation": "被動是 be 動詞＋過去分詞，break 變成 broken。"
+  },
+  {
+   "id": "g9-english-090",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「Tim was hit by Ben.」打人的是 Tim 嗎？",
+   "answer": "否",
+   "explanation": "was hit by Ben 是被 Ben 打，打人的是 Ben。"
+  },
+  {
+   "id": "g9-english-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "These photos ____ in 1990.",
+   "options": [
+    "took",
+    "were taken",
+    "was taken",
+    "are taken"
+   ],
+   "answer": "were taken",
+   "explanation": "照片是被拍，複數又是過去，用 were taken。"
+  },
+  {
+   "id": "g9-english-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "I haven't had lunch ____. I'm so hungry.",
+   "options": [
+    "already",
+    "since",
+    "just",
+    "yet"
+   ],
+   "answer": "yet",
+   "explanation": "否定句「還沒」用 yet，放在句尾。"
+  },
+  {
+   "id": "g9-english-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "I ____ with you. That's a great idea!",
+   "options": [
+    "agree",
+    "worry",
+    "fight",
+    "cheat"
+   ],
+   "answer": "agree",
+   "explanation": "agree with 是同意某人。"
+  },
+  {
+   "id": "g9-english-094",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「He used to live here.」表示他現在還住這裡嗎？",
+   "answer": "否",
+   "explanation": "used to 是「以前……」，現在已經不住了。"
+  },
+  {
+   "id": "g9-english-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "點餐時店員問「For here or to go?」，是在問什麼？",
+   "options": [
+    "付現或刷卡",
+    "大杯或小杯",
+    "內用或外帶",
+    "冷的或熱的"
+   ],
+   "answer": "內用或外帶",
+   "explanation": "for here 是在店裡吃，to go 是帶走。"
+  },
+  {
+   "id": "g9-english-096",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「gone」是「go」的過去分詞嗎？",
+   "answer": "是",
+   "explanation": "go 的三態是 go、went、gone。"
+  },
+  {
+   "id": "g9-english-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: Would you like to join us?  B: ____",
+   "options": [
+    "Yes, I did.",
+    "Sure, I'd love to.",
+    "You're right.",
+    "No, I didn't."
+   ],
+   "answer": "Sure, I'd love to.",
+   "explanation": "對方邀請，答應時說 Sure, I'd love to."
+  },
+  {
+   "id": "g9-english-098",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "被動語態要用「be 動詞＋過去分詞」嗎？",
+   "answer": "是",
+   "explanation": "例如 The cup was broken. 杯子被打破了。"
+  },
+  {
+   "id": "g9-english-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The girl ____ by the window is Amy.",
+   "options": [
+    "sits",
+    "is sitting",
+    "she sits",
+    "sitting"
+   ],
+   "answer": "sitting",
+   "explanation": "句子已有動詞 is，用 sitting 修飾 the girl。"
+  },
+  {
+   "id": "g9-english-100",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「It's cold, isn't it?」可以用「Yes, it is.」回答嗎？",
+   "answer": "是",
+   "explanation": "覺得冷就回答 Yes, it is."
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

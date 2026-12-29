@@ -1,0 +1,1269 @@
+{
+ "id": "g1-life",
+ "title": "108 課綱 1 年級生活",
+ "grade": 1,
+ "subject": "生活",
+ "questions": [
+  {
+   "id": "g1-life-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "放風箏時，去哪裡比較安全？",
+   "options": [
+    "空曠的草地",
+    "電線下面",
+    "樓頂上",
+    "馬路旁邊"
+   ],
+   "answer": "空曠的草地",
+   "explanation": "草地空曠又沒有電線和車子，比較安全。"
+  },
+  {
+   "id": "g1-life-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用手輕輕碰含羞草的葉子，葉子會怎麼樣？",
+   "options": [
+    "變得更大",
+    "變成紅色",
+    "合起來",
+    "開出花"
+   ],
+   "answer": "合起來",
+   "explanation": "含羞草被碰到，葉子會合起來，過一會兒又張開。"
+  },
+  {
+   "id": "g1-life-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "救護車的聲音聽起來越來越大聲，表示它怎麼樣？",
+   "options": [
+    "越來越近",
+    "越來越遠",
+    "停著沒有動"
+   ],
+   "answer": "越來越近",
+   "explanation": "聲音越來越大，通常表示車子正往這邊開過來。"
+  },
+  {
+   "id": "g1-life-004",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "同學還在說話時，可以一直插嘴嗎？",
+   "answer": "否",
+   "explanation": "先聽別人說完，再說自己的想法。"
+  },
+  {
+   "id": "g1-life-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "過年吃魚說「年年有餘」，因為魚和哪個字讀音一樣？",
+   "options": [
+    "年",
+    "餘",
+    "吃",
+    "有"
+   ],
+   "answer": "餘",
+   "explanation": "魚和餘的讀音一樣，表示東西多到有剩下。"
+  },
+  {
+   "id": "g1-life-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "蜘蛛有幾隻腳？",
+   "options": [
+    "6 隻",
+    "10 隻",
+    "4 隻",
+    "8 隻"
+   ],
+   "answer": "8 隻",
+   "explanation": "蜘蛛有八隻腳，比螞蟻多兩隻。"
+  },
+  {
+   "id": "g1-life-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "學校裡，誰在校門口看守大家的安全？",
+   "options": [
+    "廚師",
+    "護理師",
+    "圖書館老師",
+    "警衛"
+   ],
+   "answer": "警衛",
+   "explanation": "警衛會注意進出校門的人，保護大家。"
+  },
+  {
+   "id": "g1-life-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看到房子失火，要打哪一支電話？",
+   "options": [
+    "165",
+    "110",
+    "119",
+    "113"
+   ],
+   "answer": "119",
+   "explanation": "打 119 可以找消防隊，要說清楚失火的地方。"
+  },
+  {
+   "id": "g1-life-009",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "晚上大家都睡了，適合大聲唱歌嗎？",
+   "answer": "否",
+   "explanation": "晚上太吵，會讓別人睡不著。"
+  },
+  {
+   "id": "g1-life-010",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "水龍頭沒關緊，一整天都在滴水，會浪費水嗎？",
+   "answer": "是",
+   "explanation": "每一滴很小，但是滴了一整天就會變很多。"
+  },
+  {
+   "id": "g1-life-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "洗手五步驟是溼、搓、沖、捧，最後一步是什麼？",
+   "options": [
+    "吹",
+    "擦",
+    "甩",
+    "跑"
+   ],
+   "answer": "擦",
+   "explanation": "手洗乾淨以後，要用乾淨的毛巾或紙巾擦乾。"
+  },
+  {
+   "id": "g1-life-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "挖開潮溼的泥土，比較可能看到哪一種動物？",
+   "options": [
+    "蚯蚓",
+    "蜻蜓",
+    "金魚",
+    "小鳥"
+   ],
+   "answer": "蚯蚓",
+   "explanation": "蚯蚓喜歡住在潮溼的泥土裡。"
+  },
+  {
+   "id": "g1-life-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "農曆一月一日的前一天晚上，全家一起吃什麼？",
+   "options": [
+    "野餐",
+    "喜酒",
+    "年夜飯",
+    "生日蛋糕"
+   ],
+   "answer": "年夜飯",
+   "explanation": "那天晚上是除夕，家人會團圓吃年夜飯。"
+  },
+  {
+   "id": "g1-life-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "盆栽的土都乾了，要給植物什麼？",
+   "options": [
+    "水",
+    "牛奶",
+    "糖果",
+    "汽水"
+   ],
+   "answer": "水",
+   "explanation": "植物要有水才活得下去。"
+  },
+  {
+   "id": "g1-life-015",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "坐在汽車後座，也要繫安全帶嗎？",
+   "answer": "是",
+   "explanation": "坐在後座也要繫安全帶，小小孩要坐安全座椅。"
+  },
+  {
+   "id": "g1-life-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "溼衣服晒太陽以後乾了，衣服上的水去哪裡了？",
+   "options": [
+    "變成灰塵",
+    "跑到空氣裡",
+    "流回水龍頭",
+    "跑進衣架裡"
+   ],
+   "answer": "跑到空氣裡",
+   "explanation": "水變成看不見的水氣，跑到空氣裡了。"
+  },
+  {
+   "id": "g1-life-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "上課時想說出自己的想法，要先做什麼？",
+   "options": [
+    "敲桌子",
+    "走出教室",
+    "站到椅子上",
+    "舉手"
+   ],
+   "answer": "舉手",
+   "explanation": "先舉手，等老師請你說，大家才聽得清楚。"
+  },
+  {
+   "id": "g1-life-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「汪汪」是哪一種動物的叫聲？",
+   "options": [
+    "貓",
+    "狗",
+    "牛",
+    "公雞"
+   ],
+   "answer": "狗",
+   "explanation": "狗的叫聲是汪汪，貓的叫聲是喵喵。"
+  },
+  {
+   "id": "g1-life-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把植物放進黑黑的櫃子裡很多天，葉子會怎麼樣？",
+   "options": [
+    "變成花",
+    "長得更厚",
+    "變黃沒精神",
+    "變得更綠"
+   ],
+   "answer": "變黃沒精神",
+   "explanation": "大部分的植物要晒太陽，才會長得好。"
+  },
+  {
+   "id": "g1-life-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "溼衣服晾在哪裡，乾得最快？",
+   "options": [
+    "溼溼的浴室裡",
+    "關著的衣櫃裡",
+    "塑膠袋裡",
+    "有風有太陽處"
+   ],
+   "answer": "有風有太陽處",
+   "explanation": "風和太陽都能幫助衣服上的水變乾。"
+  },
+  {
+   "id": "g1-life-021",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "睡覺以前把牙齒刷乾淨，可以預防蛀牙嗎？",
+   "answer": "是",
+   "explanation": "睡前刷牙，可以清掉牙齒上的食物。"
+  },
+  {
+   "id": "g1-life-022",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "大卡車要轉彎時，為什麼要離它遠一點？",
+   "options": [
+    "司機可能沒看到你",
+    "車子開得很快",
+    "車子的喇叭壞了",
+    "車子的燈會太亮"
+   ],
+   "answer": "司機可能沒看到你",
+   "explanation": "大車有司機看不到的地方，要離遠一點。"
+  },
+  {
+   "id": "g1-life-023",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "耳機的聲音一直開很大，會讓耳朵受傷嗎？",
+   "answer": "是",
+   "explanation": "聲音太大會傷害耳朵，要把聲音關小一點。"
+  },
+  {
+   "id": "g1-life-024",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "每年的農曆新年，都在國曆的同一天嗎？",
+   "answer": "否",
+   "explanation": "農曆和國曆的算法不同，每年的日期都不一樣。"
+  },
+  {
+   "id": "g1-life-025",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "同學不在座位上，可以先拿走他的彩色筆來用嗎？",
+   "answer": "否",
+   "explanation": "東西是別人的，要先問過他，他答應才能借。"
+  },
+  {
+   "id": "g1-life-026",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "洗澡時，抹肥皂的時候可以先把水關掉嗎？",
+   "answer": "是",
+   "explanation": "抹肥皂時不用沖水，關掉可以省下很多水。"
+  },
+  {
+   "id": "g1-life-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "打噴嚏時，用什麼遮住口鼻比較好？",
+   "options": [
+    "別人的衣服",
+    "手掌",
+    "衛生紙",
+    "課本"
+   ],
+   "answer": "衛生紙",
+   "explanation": "用衛生紙遮住，口水才不會噴到別人，用完丟垃圾桶。"
+  },
+  {
+   "id": "g1-life-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "端午節時，有人會在門口掛哪一種植物？",
+   "options": [
+    "玫瑰花",
+    "艾草",
+    "仙人掌",
+    "向日葵"
+   ],
+   "answer": "艾草",
+   "explanation": "艾草有特別的味道，以前的人用它趕蚊蟲、求平安。"
+  },
+  {
+   "id": "g1-life-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "瓶子裝豆子搖一搖有聲音，聲音怎麼來的？",
+   "options": [
+    "豆子撞到瓶子",
+    "瓶蓋在轉動",
+    "豆子在長大",
+    "瓶子變大了"
+   ],
+   "answer": "豆子撞到瓶子",
+   "explanation": "豆子和瓶子互相碰撞，就發出聲音。"
+  },
+  {
+   "id": "g1-life-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想讓拍手的聲音變小，可以怎麼做？",
+   "options": [
+    "用力拍",
+    "站著拍",
+    "跳著拍",
+    "輕輕拍"
+   ],
+   "answer": "輕輕拍",
+   "explanation": "拍得越輕，聲音就越小。"
+  },
+  {
+   "id": "g1-life-031",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "兩個人都想玩同一輛玩具車，可以輪流玩嗎？",
+   "answer": "是",
+   "explanation": "輪流玩，兩個人都可以玩到。"
+  },
+  {
+   "id": "g1-life-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吃東西以前，要先做什麼？",
+   "options": [
+    "洗手",
+    "跑步",
+    "唱歌",
+    "睡覺"
+   ],
+   "answer": "洗手",
+   "explanation": "手上可能有細菌，吃東西以前要用肥皂洗手。"
+  },
+  {
+   "id": "g1-life-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用手搓竹蜻蜓再放開，它會怎麼樣？",
+   "options": [
+    "越變越長",
+    "鑽進土裡",
+    "轉著飛起來",
+    "停在手上"
+   ],
+   "answer": "轉著飛起來",
+   "explanation": "竹蜻蜓轉得很快，就能飛到空中。"
+  },
+  {
+   "id": "g1-life-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "遠方有閃電又打雷，我們通常先發現哪一個？",
+   "options": [
+    "兩個一起",
+    "聽到雷聲",
+    "看到閃電"
+   ],
+   "answer": "看到閃電",
+   "explanation": "光跑得比聲音快，所以先看到閃電。"
+  },
+  {
+   "id": "g1-life-035",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "戴香包是中秋節的習俗嗎？",
+   "answer": "否",
+   "explanation": "戴香包是端午節的習俗。"
+  },
+  {
+   "id": "g1-life-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "過年時，長輩給小朋友裝著錢的袋子叫什麼？",
+   "options": [
+    "麵包",
+    "紅包",
+    "書包",
+    "香包"
+   ],
+   "answer": "紅包",
+   "explanation": "長輩給紅包，祝小朋友平安長大。"
+  },
+  {
+   "id": "g1-life-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "洗完手以後，水龍頭要怎麼樣？",
+   "options": [
+    "不用管它",
+    "開小一點",
+    "開大一點",
+    "關緊"
+   ],
+   "answer": "關緊",
+   "explanation": "水龍頭關緊，水才不會一直流掉。"
+  },
+  {
+   "id": "g1-life-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "不小心撞到同學，先說哪一句話？",
+   "options": [
+    "對不起",
+    "再見",
+    "早安",
+    "恭喜你"
+   ],
+   "answer": "對不起",
+   "explanation": "做錯事先道歉，再看看同學有沒有受傷。"
+  },
+  {
+   "id": "g1-life-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種天氣，比較容易看到蝸牛出來爬？",
+   "options": [
+    "大太陽",
+    "下過雨",
+    "颳大風沙",
+    "又乾又熱"
+   ],
+   "answer": "下過雨",
+   "explanation": "蝸牛怕乾，喜歡在溼溼的時候出來。"
+  },
+  {
+   "id": "g1-life-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在教室撿到不知道是誰的鉛筆，怎麼做最好？",
+   "options": [
+    "藏在抽屜裡",
+    "丟進垃圾桶",
+    "自己留著用",
+    "交給老師"
+   ],
+   "answer": "交給老師",
+   "explanation": "交給老師，老師可以幫忙找到鉛筆的主人。"
+  },
+  {
+   "id": "g1-life-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "教室在三樓，要去一樓的健康中心，怎麼走？",
+   "options": [
+    "往下走一層",
+    "往上走一層",
+    "往下走兩層",
+    "往上走兩層"
+   ],
+   "answer": "往下走兩層",
+   "explanation": "從三樓到二樓，再到一樓，一共往下兩層。"
+  },
+  {
+   "id": "g1-life-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道今天要上哪些課，可以看什麼？",
+   "options": [
+    "電話簿",
+    "菜單",
+    "課表",
+    "地圖"
+   ],
+   "answer": "課表",
+   "explanation": "課表會寫出每天每一節要上的課。"
+  },
+  {
+   "id": "g1-life-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "端午節很多人會吃哪一種食物？",
+   "options": [
+    "月餅",
+    "粽子",
+    "年糕",
+    "元宵"
+   ],
+   "answer": "粽子",
+   "explanation": "端午節吃粽子，月餅是中秋節吃的。"
+  },
+  {
+   "id": "g1-life-044",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在圖書館看書時，可以大聲聊天嗎？",
+   "answer": "否",
+   "explanation": "圖書館裡有人在看書，要保持安靜。"
+  },
+  {
+   "id": "g1-life-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "要過馬路時，紅燈亮著，應該怎麼做？",
+   "options": [
+    "停下來等",
+    "趕快跑過去",
+    "慢慢走過去",
+    "跟著別人走"
+   ],
+   "answer": "停下來等",
+   "explanation": "紅燈要等，綠燈亮了，看清楚左右再走。"
+  },
+  {
+   "id": "g1-life-046",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "可以隨便拔學校花園裡的花嗎？",
+   "answer": "否",
+   "explanation": "花是給大家看的，拔下來很快就會枯掉。"
+  },
+  {
+   "id": "g1-life-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種動物會採花蜜，生氣時還會螫人？",
+   "options": [
+    "蜻蜓",
+    "螞蟻",
+    "蝴蝶",
+    "蜜蜂"
+   ],
+   "answer": "蜜蜂",
+   "explanation": "蜜蜂會採花蜜，看到牠不要用手揮打。"
+  },
+  {
+   "id": "g1-life-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想用葉子做勞作，怎麼拿葉子最好？",
+   "options": [
+    "撿地上的落葉",
+    "摘剛長的嫩葉",
+    "拔光一棵小草",
+    "折斷小樹枝"
+   ],
+   "answer": "撿地上的落葉",
+   "explanation": "撿落葉來用，不會讓植物受傷。"
+  },
+  {
+   "id": "g1-life-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "被熱湯燙到手，第一步要怎麼做？",
+   "options": [
+    "塗牙膏",
+    "用冷水沖",
+    "擦醬油",
+    "用力搓"
+   ],
+   "answer": "用冷水沖",
+   "explanation": "先用乾淨的冷水沖，再請大人幫忙。"
+  },
+  {
+   "id": "g1-life-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在學校看到水管一直漏水，先怎麼做？",
+   "options": [
+    "把水潑出去",
+    "假裝沒看到",
+    "走過去踩水",
+    "告訴老師"
+   ],
+   "answer": "告訴老師",
+   "explanation": "早點告訴老師，請人來修理，才不會浪費水。"
+  },
+  {
+   "id": "g1-life-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下課想上廁所，廁所前有人在排隊，應該怎麼做？",
+   "options": [
+    "擠到最前面",
+    "叫別人讓開",
+    "排在最後面",
+    "推前面的人"
+   ],
+   "answer": "排在最後面",
+   "explanation": "照順序排隊，大家都能輪到，也比較安全。"
+  },
+  {
+   "id": "g1-life-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "放在地上輕輕推，哪一個玩具最會滾？",
+   "options": [
+    "布娃娃",
+    "皮球",
+    "拼圖",
+    "積木"
+   ],
+   "answer": "皮球",
+   "explanation": "皮球是圓的，一推就會滾。"
+  },
+  {
+   "id": "g1-life-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在學校跌倒受傷，要去哪裡擦藥？",
+   "options": [
+    "健康中心",
+    "音樂教室",
+    "圖書館",
+    "校門口"
+   ],
+   "answer": "健康中心",
+   "explanation": "健康中心有護理師，可以幫忙清洗傷口和擦藥。"
+  },
+  {
+   "id": "g1-life-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "洗過米的水，還可以拿來做什麼？",
+   "options": [
+    "泡牛奶",
+    "刷牙",
+    "加進果汁",
+    "澆花"
+   ],
+   "answer": "澆花",
+   "explanation": "洗米水可以用來澆花，水就能再用一次。"
+  },
+  {
+   "id": "g1-life-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種玩具轉得快時，能用尖尖的腳站著？",
+   "options": [
+    "風箏",
+    "沙包",
+    "陀螺",
+    "毽子"
+   ],
+   "answer": "陀螺",
+   "explanation": "陀螺轉得快時不會倒，慢下來就倒了。"
+  },
+  {
+   "id": "g1-life-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下課想跑步、玩球，去哪裡最適合？",
+   "options": [
+    "教室",
+    "操場",
+    "走廊",
+    "圖書館"
+   ],
+   "answer": "操場",
+   "explanation": "操場很寬，跑步和玩球比較安全。"
+  },
+  {
+   "id": "g1-life-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "看書 30 分鐘以後，眼睛最少要休息多久？",
+   "options": [
+    "1 分鐘",
+    "2 分鐘",
+    "5 分鐘",
+    "10 分鐘"
+   ],
+   "answer": "10 分鐘",
+   "explanation": "看 30 分鐘、休息 10 分鐘，可以看看遠方。"
+  },
+  {
+   "id": "g1-life-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "拿剪刀給別人時，可以用刀尖對著他嗎？",
+   "answer": "否",
+   "explanation": "刀尖會刺傷人，要把剪刀合起來，把握把那一邊給別人。"
+  },
+  {
+   "id": "g1-life-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個是植物？",
+   "options": [
+    "小狗",
+    "小鳥",
+    "小草",
+    "石頭"
+   ],
+   "answer": "小草",
+   "explanation": "小草會長大，也有根和葉，是植物。"
+  },
+  {
+   "id": "g1-life-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想從紙上取下一個圓形，用哪一種工具最整齊？",
+   "options": [
+    "剪刀",
+    "尺",
+    "膠水",
+    "鉛筆"
+   ],
+   "answer": "剪刀",
+   "explanation": "剪刀可以沿著線剪下圓形，用的時候要小心手指。"
+  },
+  {
+   "id": "g1-life-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "我們用身體的哪裡聽聲音？",
+   "options": [
+    "鼻子",
+    "耳朵",
+    "眼睛",
+    "舌頭"
+   ],
+   "answer": "耳朵",
+   "explanation": "耳朵可以聽到各種聲音，要好好保護。"
+  },
+  {
+   "id": "g1-life-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "農曆一月十五日，很多地方看花燈，這天是什麼節？",
+   "options": [
+    "元宵節",
+    "清明節",
+    "中秋節",
+    "端午節"
+   ],
+   "answer": "元宵節",
+   "explanation": "元宵節可以看花燈、猜燈謎、吃元宵。"
+  },
+  {
+   "id": "g1-life-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "看到什麼，就知道外面正在吹風？",
+   "options": [
+    "太陽很大",
+    "地上有影子",
+    "石頭在地上",
+    "旗子飄起來"
+   ],
+   "answer": "旗子飄起來",
+   "explanation": "風看不見，但是會把旗子吹得飄起來。"
+  },
+  {
+   "id": "g1-life-064",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "不認識的人說要帶你去找媽媽，可以跟他走嗎？",
+   "answer": "否",
+   "explanation": "不可以跟陌生人走，要馬上找老師或警察幫忙。"
+  },
+  {
+   "id": "g1-life-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "大樹的根，大部分長在哪裡？",
+   "options": [
+    "樹枝上",
+    "葉子上",
+    "土裡",
+    "花裡面"
+   ],
+   "answer": "土裡",
+   "explanation": "根長在土裡，幫大樹站得穩，也會吸水。"
+  },
+  {
+   "id": "g1-life-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "風從左邊吹過來，旗子會往哪一邊飄？",
+   "options": [
+    "左邊",
+    "右邊",
+    "不會動"
+   ],
+   "answer": "右邊",
+   "explanation": "風把旗子往前吹，所以往風吹去的那一邊飄。"
+  },
+  {
+   "id": "g1-life-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在學校上課時肚子很痛，要先告訴誰？",
+   "options": [
+    "老師",
+    "路過的人",
+    "隔壁班同學",
+    "家裡的弟弟"
+   ],
+   "answer": "老師",
+   "explanation": "老師會帶你去健康中心，也會通知家人。"
+  },
+  {
+   "id": "g1-life-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "風變大時，風車會怎麼樣？",
+   "options": [
+    "變得更重",
+    "轉得更快",
+    "轉得更慢",
+    "換了顏色"
+   ],
+   "answer": "轉得更快",
+   "explanation": "風越大，風車就被吹得越快。"
+  },
+  {
+   "id": "g1-life-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種樂器要用嘴巴吹，才會發出聲音？",
+   "options": [
+    "三角鐵",
+    "鈴鼓",
+    "響板",
+    "直笛"
+   ],
+   "answer": "直笛",
+   "explanation": "直笛要用吹的，其他三種用敲的或拍的。"
+  },
+  {
+   "id": "g1-life-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在大賣場找不到爸爸媽媽，可以找誰幫忙？",
+   "options": [
+    "門外的路人",
+    "剛走進來的客人",
+    "服務臺的人員",
+    "停車場的司機"
+   ],
+   "answer": "服務臺的人員",
+   "explanation": "找服務臺的人員，他可以用廣播幫忙找家人。"
+  },
+  {
+   "id": "g1-life-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "面向黑板時，窗戶在左邊。轉身背對黑板，窗戶在你的哪邊？",
+   "options": [
+    "後面",
+    "前面",
+    "左邊",
+    "右邊"
+   ],
+   "answer": "右邊",
+   "explanation": "轉身以後左右會相反，窗戶就到了右邊。"
+  },
+  {
+   "id": "g1-life-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "過年時貼在大門旁邊，寫著吉祥話的紅紙叫什麼？",
+   "options": [
+    "課表",
+    "車票",
+    "春聯",
+    "獎狀"
+   ],
+   "answer": "春聯",
+   "explanation": "貼春聯是過年的習俗，希望新的一年平安。"
+  },
+  {
+   "id": "g1-life-073",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "三個一樣的盒子，裝哪一種東西搖起來最小聲？",
+   "options": [
+    "鈕扣",
+    "棉花",
+    "小石頭",
+    "彈珠"
+   ],
+   "answer": "棉花",
+   "explanation": "棉花很軟，碰到盒子不太會有聲音。"
+  },
+  {
+   "id": "g1-life-074",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "每個人長得不一樣，喜歡的東西也可能不同嗎？",
+   "answer": "是",
+   "explanation": "每個人都是特別的，要互相尊重。"
+  },
+  {
+   "id": "g1-life-075",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "冬天時有的樹葉子掉光了，這棵樹一定死了嗎？",
+   "answer": "否",
+   "explanation": "有些樹冬天會落葉，春天又長出新葉子。"
+  },
+  {
+   "id": "g1-life-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蝸牛的背上背著什麼？",
+   "options": [
+    "殼",
+    "翅膀",
+    "羽毛",
+    "尖刺"
+   ],
+   "answer": "殼",
+   "explanation": "蝸牛遇到危險時，會把身體縮進殼裡。"
+  },
+  {
+   "id": "g1-life-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "端午節是農曆的哪一天？",
+   "options": [
+    "一月一日",
+    "五月五日",
+    "八月十五日",
+    "七月七日"
+   ],
+   "answer": "五月五日",
+   "explanation": "端午節在農曆五月五日，所以也叫五月節。"
+  },
+  {
+   "id": "g1-life-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種動物有翅膀，會在天空飛？",
+   "options": [
+    "蚯蚓",
+    "蝸牛",
+    "蝴蝶",
+    "青蛙"
+   ],
+   "answer": "蝴蝶",
+   "explanation": "蝴蝶有翅膀，可以在花園裡飛來飛去。"
+  },
+  {
+   "id": "g1-life-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "坐機車時，頭上一定要戴什麼？",
+   "options": [
+    "安全帽",
+    "草帽",
+    "泳帽",
+    "毛線帽"
+   ],
+   "answer": "安全帽",
+   "explanation": "安全帽能保護頭，還要把扣帶扣好。"
+  },
+  {
+   "id": "g1-life-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "拉長橡皮筋，再輕輕放開，它會怎麼樣？",
+   "options": [
+    "變成兩條",
+    "變成硬的",
+    "一直那麼長",
+    "變回原來的樣子"
+   ],
+   "answer": "變回原來的樣子",
+   "explanation": "橡皮筋有彈性，放開就會縮回去。"
+  },
+  {
+   "id": "g1-life-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "玩具玩完以後，應該怎麼做？",
+   "options": [
+    "放回原來的位子",
+    "留在地上",
+    "塞進別人書包",
+    "丟到窗外"
+   ],
+   "answer": "放回原來的位子",
+   "explanation": "收好玩具，下次才找得到，也不會害人跌倒。"
+  },
+  {
+   "id": "g1-life-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "端午節在河上常舉辦什麼比賽？",
+   "options": [
+    "拔河",
+    "猜燈謎",
+    "划龍舟",
+    "堆雪人"
+   ],
+   "answer": "划龍舟",
+   "explanation": "划龍舟是端午節有名的活動。"
+  },
+  {
+   "id": "g1-life-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "摸過小動物以後，要馬上做什麼？",
+   "options": [
+    "用手揉眼睛",
+    "拿餅乾吃",
+    "去寫功課",
+    "把手洗乾淨"
+   ],
+   "answer": "把手洗乾淨",
+   "explanation": "動物身上可能有細菌，摸完要用肥皂洗手。"
+  },
+  {
+   "id": "g1-life-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "過馬路時，走在哪裡比較安全？",
+   "options": [
+    "快車道上",
+    "斑馬線上",
+    "車子中間",
+    "停車場出口"
+   ],
+   "answer": "斑馬線上",
+   "explanation": "斑馬線是給行人走的，走之前還要看左右有沒有來車。"
+  },
+  {
+   "id": "g1-life-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在學校想借故事書回家看，要去哪裡？",
+   "options": [
+    "健康中心",
+    "廚房",
+    "操場",
+    "圖書館"
+   ],
+   "answer": "圖書館",
+   "explanation": "圖書館有很多書，照規定就可以借回家看。"
+  },
+  {
+   "id": "g1-life-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用紙杯和棉線做電話，線要怎麼樣才聽得清楚？",
+   "options": [
+    "泡在水裡",
+    "放得鬆鬆的",
+    "拉直拉緊",
+    "打很多結"
+   ],
+   "answer": "拉直拉緊",
+   "explanation": "棉線拉緊了，聲音才能傳到另一個紙杯。"
+  },
+  {
+   "id": "g1-life-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "紙的背面還是空白的，丟掉以前可以怎麼用？",
+   "options": [
+    "用來畫圖",
+    "揉成一團",
+    "撕得碎碎的",
+    "丟到水裡"
+   ],
+   "answer": "用來畫圖",
+   "explanation": "紙的兩面都用完再回收，就不會浪費。"
+  },
+  {
+   "id": "g1-life-088",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "閉著眼睛，有時也能聽出是誰在說話嗎？",
+   "answer": "是",
+   "explanation": "每個人的聲音不太一樣，仔細聽就能分出來。"
+  },
+  {
+   "id": "g1-life-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "聽到上課鐘聲響了，應該做什麼？",
+   "options": [
+    "留在廁所玩水",
+    "回教室坐好",
+    "去外面買東西",
+    "去操場玩"
+   ],
+   "answer": "回教室坐好",
+   "explanation": "上課鐘響就要回教室，準備上課。"
+  },
+  {
+   "id": "g1-life-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想做一艘會浮在水上的小船，用什麼做比較好？",
+   "options": [
+    "鐵釘",
+    "玻璃珠",
+    "鐵湯匙",
+    "空的寶特瓶"
+   ],
+   "answer": "空的寶特瓶",
+   "explanation": "蓋緊的空寶特瓶會浮在水上，其他三種會沉下去。"
+  },
+  {
+   "id": "g1-life-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "天氣好熱，用哪個東西可以搧出風？",
+   "options": [
+    "鉛筆",
+    "扇子",
+    "杯子",
+    "橡皮擦"
+   ],
+   "answer": "扇子",
+   "explanation": "搖動扇子，空氣就會流動，變成風。"
+  },
+  {
+   "id": "g1-life-092",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "風很大的時候，可以在招牌下面玩嗎？",
+   "answer": "否",
+   "explanation": "大風可能把招牌吹下來，要離遠一點。"
+  },
+  {
+   "id": "g1-life-093",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "過年見到親友，可以說「新年快樂」嗎？",
+   "answer": "是",
+   "explanation": "過年說吉祥的話，表示祝福。"
+  },
+  {
+   "id": "g1-life-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想讓新同學知道怎麼叫你，要告訴他什麼？",
+   "options": [
+    "我的名字",
+    "我的生日",
+    "我的早餐",
+    "我的鞋子大小"
+   ],
+   "answer": "我的名字",
+   "explanation": "自我介紹時先說名字，別人才知道怎麼叫你。"
+  },
+  {
+   "id": "g1-life-095",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "把水從杯子倒進碗裡，水的形狀會改變嗎？",
+   "answer": "是",
+   "explanation": "水沒有固定的形狀，裝在哪裡就變成那個樣子。"
+  },
+  {
+   "id": "g1-life-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "夏天想去玩水，去哪裡比較安全？",
+   "options": [
+    "大水溝",
+    "很深的池塘",
+    "有救生員的泳池",
+    "沒有人的溪邊"
+   ],
+   "answer": "有救生員的泳池",
+   "explanation": "玩水要有大人陪，也要去有救生員的地方。"
+  },
+  {
+   "id": "g1-life-097",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "螞蟻有六隻腳嗎？",
+   "answer": "是",
+   "explanation": "仔細看，螞蟻左邊三隻腳，右邊三隻腳。"
+  },
+  {
+   "id": "g1-life-098",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "所有樹的葉子，形狀都一樣嗎？",
+   "answer": "否",
+   "explanation": "葉子有圓的、長的，還有像手掌的。"
+  },
+  {
+   "id": "g1-life-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "路上遇到不認識的狗，怎麼做比較安全？",
+   "options": [
+    "對牠大叫",
+    "拿東西丟牠",
+    "摸牠的頭",
+    "不要去碰牠"
+   ],
+   "answer": "不要去碰牠",
+   "explanation": "不認識的狗可能會咬人，慢慢走開就好。"
+  },
+  {
+   "id": "g1-life-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種東西放進水裡，會沉下去？",
+   "options": [
+    "石頭",
+    "保麗龍",
+    "乾樹葉",
+    "軟木塞"
+   ],
+   "answer": "石頭",
+   "explanation": "石頭會沉到水底，其他三種會浮在水上。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

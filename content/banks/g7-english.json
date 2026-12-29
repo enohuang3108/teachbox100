@@ -1,0 +1,1278 @@
+{
+ "id": "g7-english",
+ "title": "108 課綱 7 年級英語",
+ "grade": 7,
+ "subject": "英語",
+ "questions": [
+  {
+   "id": "g7-english-001",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "聽到「What's your name?」，回答「I'm fine.」合適嗎？",
+   "answer": "否",
+   "explanation": "對方問名字，要回答自己叫什麼。"
+  },
+  {
+   "id": "g7-english-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: ____ are they doing?  B: They're playing cards.",
+   "options": [
+    "Where",
+    "What",
+    "When",
+    "How"
+   ],
+   "answer": "What",
+   "explanation": "問正在做什麼事，用 What。"
+  },
+  {
+   "id": "g7-english-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Ben is talking to Amy and ____.",
+   "options": [
+    "my",
+    "I",
+    "mine",
+    "me"
+   ],
+   "answer": "me",
+   "explanation": "介系詞 to 後面用受格 me。"
+  },
+  {
+   "id": "g7-english-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "It's 9:30. The store opens at ten, so we have to ____.",
+   "options": [
+    "enter",
+    "sell",
+    "wait",
+    "pay"
+   ],
+   "answer": "wait",
+   "explanation": "十點才開門，九點半到要等待，用 wait。"
+  },
+  {
+   "id": "g7-english-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Please be ____. The baby is sleeping.",
+   "options": [
+    "quiet",
+    "loud",
+    "quit",
+    "quite"
+   ],
+   "answer": "quiet",
+   "explanation": "quiet 是安靜的，quite 是「相當」，拼字不同。"
+  },
+  {
+   "id": "g7-english-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "There are four ____ in the yard.",
+   "options": [
+    "child",
+    "children",
+    "childrens",
+    "childs"
+   ],
+   "answer": "children",
+   "explanation": "child 的複數是不規則變化 children。"
+  },
+  {
+   "id": "g7-english-007",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「seldom」表示的次數比「usually」多嗎？",
+   "answer": "否",
+   "explanation": "seldom 是很少，usually 是通常。"
+  },
+  {
+   "id": "g7-english-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "My birthday is ____ October 10.",
+   "options": [
+    "at",
+    "to",
+    "on",
+    "in"
+   ],
+   "answer": "on",
+   "explanation": "有明確日期用 on，只有月份才用 in。"
+  },
+  {
+   "id": "g7-english-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "heavy 的相反詞是哪一個？",
+   "options": [
+    "light",
+    "thick",
+    "strong",
+    "high"
+   ],
+   "answer": "light",
+   "explanation": "heavy 是重的，light 是輕的。"
+  },
+  {
+   "id": "g7-english-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "My sisters ____ at home now.",
+   "options": [
+    "be",
+    "am",
+    "is",
+    "are"
+   ],
+   "answer": "are",
+   "explanation": "My sisters 是複數，be 動詞用 are。"
+  },
+  {
+   "id": "g7-english-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "____ you watch the game last night?",
+   "options": [
+    "Were",
+    "Do",
+    "Did",
+    "Are"
+   ],
+   "answer": "Did",
+   "explanation": "過去式的一般動詞疑問句用 Did 開頭。"
+  },
+  {
+   "id": "g7-english-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "June 的前一個月是哪一個月？",
+   "options": [
+    "July",
+    "April",
+    "March",
+    "May"
+   ],
+   "answer": "May",
+   "explanation": "June 是六月，前一個月是五月 May。"
+  },
+  {
+   "id": "g7-english-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "There are five ____ in the kitchen drawer.",
+   "options": [
+    "knifes",
+    "knives",
+    "knifs",
+    "knife"
+   ],
+   "answer": "knives",
+   "explanation": "knife 的複數要把 fe 變成 ves。"
+  },
+  {
+   "id": "g7-english-014",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「twelve」比「twenty」小嗎？",
+   "answer": "是",
+   "explanation": "twelve 是 12，twenty 是 20。"
+  },
+  {
+   "id": "g7-english-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: ____ is that boy?  B: He's my cousin.",
+   "options": [
+    "Who",
+    "Whose",
+    "When",
+    "Where"
+   ],
+   "answer": "Who",
+   "explanation": "回答是在說那個人是誰，用 Who 問。"
+  },
+  {
+   "id": "g7-english-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「My watch is ten minutes fast. It says 8:10.」現在幾點？",
+   "options": [
+    "7:50",
+    "8:20",
+    "8:10",
+    "8:00"
+   ],
+   "answer": "8:00",
+   "explanation": "手錶快 10 分鐘，實際時間要往前減 10 分鐘。"
+  },
+  {
+   "id": "g7-english-017",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Tina ____ her arm two days ago. It still hurts.",
+   "options": [
+    "is breaking",
+    "broke",
+    "breaks",
+    "breaked"
+   ],
+   "answer": "broke",
+   "explanation": "two days ago 是過去，break 的過去式是 broke。"
+  },
+  {
+   "id": "g7-english-018",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「a dozen eggs」是 12 顆蛋嗎？",
+   "answer": "是",
+   "explanation": "a dozen 是一打，也就是 12 個。"
+  },
+  {
+   "id": "g7-english-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「banana、guava、lemon」再加哪個字，四個還是同一類？",
+   "options": [
+    "cookie",
+    "noodle",
+    "grape",
+    "butter"
+   ],
+   "answer": "grape",
+   "explanation": "三個都是水果，grape 葡萄也是水果。"
+  },
+  {
+   "id": "g7-english-020",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「Do you have a pen?」可以回答「Yes, I do.」嗎？",
+   "answer": "是",
+   "explanation": "用 Do you 問，就用 do 或 don't 簡答。"
+  },
+  {
+   "id": "g7-english-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "My father's brother is my ____.",
+   "options": [
+    "uncle",
+    "cousin",
+    "son",
+    "aunt"
+   ],
+   "answer": "uncle",
+   "explanation": "爸爸的兄弟是伯父或叔叔，英文是 uncle。"
+  },
+  {
+   "id": "g7-english-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「便宜的」英文是哪一個？",
+   "options": [
+    "clean",
+    "cheap",
+    "cheer",
+    "expensive"
+   ],
+   "answer": "cheap",
+   "explanation": "cheap 是便宜的，expensive 是昂貴的。"
+  },
+  {
+   "id": "g7-english-023",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "現在進行式要用「be 動詞＋V-ing」嗎？",
+   "answer": "是",
+   "explanation": "例如 I am reading. 表示我正在閱讀。"
+  },
+  {
+   "id": "g7-english-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "She ____ to school by bus every day.",
+   "options": [
+    "to go",
+    "go",
+    "going",
+    "goes"
+   ],
+   "answer": "goes",
+   "explanation": "every day 表示習慣，主詞 She 要用 goes。"
+  },
+  {
+   "id": "g7-english-025",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「August」是一年的第七個月嗎？",
+   "answer": "否",
+   "explanation": "August 是八月，七月是 July。"
+  },
+  {
+   "id": "g7-english-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Mr. Lin helps sick people in the hospital. He is a ____.",
+   "options": [
+    "lawyer",
+    "clerk",
+    "doctor",
+    "farmer"
+   ],
+   "answer": "doctor",
+   "explanation": "在醫院幫助病人的是醫生 doctor。"
+  },
+  {
+   "id": "g7-english-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "We ____ Grandma every Sunday and eat at her house.",
+   "options": [
+    "visit",
+    "open",
+    "write",
+    "learn"
+   ],
+   "answer": "visit",
+   "explanation": "去奶奶家吃飯，是拜訪她，用 visit。"
+  },
+  {
+   "id": "g7-english-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "We don't have ____ eggs. Let's buy some.",
+   "options": [
+    "an",
+    "any",
+    "much",
+    "a"
+   ],
+   "answer": "any",
+   "explanation": "否定句表示「沒有任何」，用 any。"
+  },
+  {
+   "id": "g7-english-029",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「lend」是「向別人借東西」的意思嗎？",
+   "answer": "否",
+   "explanation": "lend 是借給別人，向別人借是 borrow。"
+  },
+  {
+   "id": "g7-english-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Listen! Someone ____ at the door.",
+   "options": [
+    "are knocking",
+    "knock",
+    "is knocking",
+    "knocking"
+   ],
+   "answer": "is knocking",
+   "explanation": "Someone 當單數，Listen! 表示正在發生。"
+  },
+  {
+   "id": "g7-english-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "My bag is blue, and ____ is red.",
+   "options": [
+    "him",
+    "her",
+    "them",
+    "hers"
+   ],
+   "answer": "hers",
+   "explanation": "hers 等於 her bag，後面不用再加名詞。"
+  },
+  {
+   "id": "g7-english-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "I ____ to the zoo yesterday.",
+   "options": [
+    "went",
+    "goes",
+    "go",
+    "going"
+   ],
+   "answer": "went",
+   "explanation": "yesterday 是過去，go 的過去式是 went。"
+  },
+  {
+   "id": "g7-english-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Don't be ____. The dog is very friendly.",
+   "options": [
+    "handsome",
+    "afraid",
+    "hungry",
+    "lucky"
+   ],
+   "answer": "afraid",
+   "explanation": "狗很友善，所以叫對方不要害怕，用 afraid。"
+  },
+  {
+   "id": "g7-english-034",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「Mr. Wang is a cook.」的 Mr. Wang 可以換成 He 嗎？",
+   "answer": "是",
+   "explanation": "Mr. 用來稱呼男性，當主詞時可以換成 He。"
+  },
+  {
+   "id": "g7-english-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: What's the date today?  B: ____",
+   "options": [
+    "It's Sunday.",
+    "It's 8:00.",
+    "It's July 8.",
+    "It's sunny."
+   ],
+   "answer": "It's July 8.",
+   "explanation": "date 是日期，問星期幾要用 What day。"
+  },
+  {
+   "id": "g7-english-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「It's a quarter to six.」是幾點幾分？",
+   "options": [
+    "6:15",
+    "5:15",
+    "6:45",
+    "5:45"
+   ],
+   "answer": "5:45",
+   "explanation": "a quarter 是 15 分鐘，to six 是差 15 分六點。"
+  },
+  {
+   "id": "g7-english-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A: I'm sorry I'm late.  B: ____",
+   "options": [
+    "That's OK.",
+    "Here you are.",
+    "Good idea.",
+    "You're welcome."
+   ],
+   "answer": "That's OK.",
+   "explanation": "對方道歉，可以說 That's OK. 表示沒關係。"
+  },
+  {
+   "id": "g7-english-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Can I ____ your pen? Mine is at home.",
+   "options": [
+    "borrow",
+    "sell",
+    "lend",
+    "write"
+   ],
+   "answer": "borrow",
+   "explanation": "向別人借來用 borrow，借給別人用 lend。"
+  },
+  {
+   "id": "g7-english-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: How often do you swim?  B: ____",
+   "options": [
+    "At six o'clock.",
+    "Twice a week.",
+    "For an hour.",
+    "In the pool."
+   ],
+   "answer": "Twice a week.",
+   "explanation": "How often 問多久一次，回答次數。"
+  },
+  {
+   "id": "g7-english-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "One of my friends ____ from the U.S.A.",
+   "options": [
+    "am",
+    "are",
+    "be",
+    "is"
+   ],
+   "answer": "is",
+   "explanation": "主詞是 One，單數，所以用 is。"
+  },
+  {
+   "id": "g7-english-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The dog is cute. ____ ears are very long.",
+   "options": [
+    "It's",
+    "It",
+    "Its",
+    "They"
+   ],
+   "answer": "Its",
+   "explanation": "「牠的」是 Its，It's 是 It is 的縮寫。"
+  },
+  {
+   "id": "g7-english-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "____ you and Amy in the same class?",
+   "options": [
+    "Are",
+    "Do",
+    "Am",
+    "Is"
+   ],
+   "answer": "Are",
+   "explanation": "you and Amy 是複數，be 動詞用 Are。"
+  },
+  {
+   "id": "g7-english-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "My sister ____ her homework after dinner every day.",
+   "options": [
+    "do",
+    "does",
+    "doing",
+    "to do"
+   ],
+   "answer": "does",
+   "explanation": "主詞是第三人稱單數，動詞 do 變成 does。"
+  },
+  {
+   "id": "g7-english-044",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "別人送你禮物，回答「Thank you.」合適嗎？",
+   "answer": "是",
+   "explanation": "收到禮物要道謝，說 Thank you."
+  },
+  {
+   "id": "g7-english-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "I'd like two ____, please.",
+   "options": [
+    "cups of teas",
+    "cup of tea",
+    "cups of tea",
+    "cup of teas"
+   ],
+   "answer": "cups of tea",
+   "explanation": "tea 不可數，複數加在 cup 上。"
+  },
+  {
+   "id": "g7-english-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "I'm thirsty. I need some ____.",
+   "options": [
+    "paper",
+    "bread",
+    "sugar",
+    "water"
+   ],
+   "answer": "water",
+   "explanation": "thirsty 是口渴，口渴要喝水。"
+  },
+  {
+   "id": "g7-english-047",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Lucy ____ with her friends.",
+   "options": [
+    "usually eat lunch",
+    "eats usually lunch",
+    "usual eats lunch",
+    "usually eats lunch"
+   ],
+   "answer": "usually eats lunch",
+   "explanation": "頻率副詞放在一般動詞前面，動詞要加 s。"
+  },
+  {
+   "id": "g7-english-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "He didn't ____ his homework yesterday.",
+   "options": [
+    "does",
+    "did",
+    "do",
+    "doing"
+   ],
+   "answer": "do",
+   "explanation": "didn't 後面接原形動詞。"
+  },
+  {
+   "id": "g7-english-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The room is too bright. Please ____ the light.",
+   "options": [
+    "turn off",
+    "put on",
+    "turn on",
+    "take off"
+   ],
+   "answer": "turn off",
+   "explanation": "房間太亮要關燈，用 turn off。"
+  },
+  {
+   "id": "g7-english-050",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "A: When did you get up?  B: ____",
+   "options": [
+    "In an hour.",
+    "An hour ago.",
+    "For an hour.",
+    "Every hour."
+   ],
+   "answer": "An hour ago.",
+   "explanation": "問過去的時間點，ago 表示在多久以前。"
+  },
+  {
+   "id": "g7-english-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Joe hates fish, so he ____ eats it.",
+   "options": [
+    "often",
+    "always",
+    "usually",
+    "never"
+   ],
+   "answer": "never",
+   "explanation": "討厭魚，所以從不吃，用 never。"
+  },
+  {
+   "id": "g7-english-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A: What time is it?  B: ____",
+   "options": [
+    "It's nine-thirty.",
+    "It's May 5.",
+    "It's Monday.",
+    "It's cloudy."
+   ],
+   "answer": "It's nine-thirty.",
+   "explanation": "What time 問幾點幾分。"
+  },
+  {
+   "id": "g7-english-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Is your mother a nurse?」正確的回答是哪一個？",
+   "options": [
+    "Yes, she does.",
+    "Yes, she is.",
+    "No, she not.",
+    "Yes, she's."
+   ],
+   "answer": "Yes, she is.",
+   "explanation": "肯定簡答不能縮寫，要說 Yes, she is."
+  },
+  {
+   "id": "g7-english-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "My key is lost. Can you help me look ____ it?",
+   "options": [
+    "at",
+    "like",
+    "for",
+    "after"
+   ],
+   "answer": "for",
+   "explanation": "look for 是尋找。"
+  },
+  {
+   "id": "g7-english-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "My dad ____ a new car last month.",
+   "options": [
+    "buying",
+    "buyed",
+    "buys",
+    "bought"
+   ],
+   "answer": "bought",
+   "explanation": "buy 的過去式是不規則變化 bought。"
+  },
+  {
+   "id": "g7-english-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "This is my brother. ____ name is Ken.",
+   "options": [
+    "Her",
+    "His",
+    "He",
+    "Him"
+   ],
+   "answer": "His",
+   "explanation": "名字屬於哥哥或弟弟，用所有格 His。"
+  },
+  {
+   "id": "g7-english-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "電話裡，A: May I speak to Jim?  B: ____",
+   "options": [
+    "This is he.",
+    "He is fine.",
+    "That's his.",
+    "He's Jim."
+   ],
+   "answer": "This is he.",
+   "explanation": "接電話的就是本人時，說 This is he."
+  },
+  {
+   "id": "g7-english-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Few students can answer this question. It is ____.",
+   "options": [
+    "short",
+    "easy",
+    "difficult",
+    "clear"
+   ],
+   "answer": "difficult",
+   "explanation": "few 表示很少，很少人答得出來，所以題目難。"
+  },
+  {
+   "id": "g7-english-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在哪裡最可能聽到「Can I try it on?」？",
+   "options": [
+    "加油站",
+    "郵局",
+    "服飾店",
+    "圖書館"
+   ],
+   "answer": "服飾店",
+   "explanation": "try on 是試穿，買衣服時會說。"
+  },
+  {
+   "id": "g7-english-060",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Did she went home?」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "Did 後面要用原形動詞 go。"
+  },
+  {
+   "id": "g7-english-061",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「There has a park near my house.」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "表示「有」某物存在用 There is，不用 There has。"
+  },
+  {
+   "id": "g7-english-062",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「bread」是不可數名詞嗎？",
+   "answer": "是",
+   "explanation": "bread 不可數，一片麵包是 a piece of bread。"
+  },
+  {
+   "id": "g7-english-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The bank is ____ the school and the park.",
+   "options": [
+    "between",
+    "during",
+    "into",
+    "across"
+   ],
+   "answer": "between",
+   "explanation": "between A and B 是在兩者之間。"
+  },
+  {
+   "id": "g7-english-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "We ____ at home last night.",
+   "options": [
+    "is",
+    "was",
+    "are",
+    "were"
+   ],
+   "answer": "were",
+   "explanation": "last night 是過去，We 用 were。"
+  },
+  {
+   "id": "g7-english-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Thursday 的前一天是哪一天？",
+   "options": [
+    "Monday",
+    "Wednesday",
+    "Friday",
+    "Tuesday"
+   ],
+   "answer": "Wednesday",
+   "explanation": "Thursday 是星期四，前一天是星期三 Wednesday。"
+  },
+  {
+   "id": "g7-english-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Look! The cat ____ on the sofa.",
+   "options": [
+    "are sleeping",
+    "is sleeping",
+    "sleep",
+    "sleeping"
+   ],
+   "answer": "is sleeping",
+   "explanation": "Look! 表示正在發生，用 is＋V-ing。"
+  },
+  {
+   "id": "g7-english-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "There ____ three books on the desk.",
+   "options": [
+    "have",
+    "is",
+    "are",
+    "has"
+   ],
+   "answer": "are",
+   "explanation": "three books 是複數，用 There are。"
+  },
+  {
+   "id": "g7-english-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A: How much is this cap?  B: ____",
+   "options": [
+    "It's 200 dollars.",
+    "It's blue.",
+    "It's too big.",
+    "It's mine."
+   ],
+   "answer": "It's 200 dollars.",
+   "explanation": "How much 問價錢。"
+  },
+  {
+   "id": "g7-english-069",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "You can borrow books from the ____.",
+   "options": [
+    "restaurant",
+    "hotel",
+    "bank",
+    "library"
+   ],
+   "answer": "library",
+   "explanation": "library 是圖書館，可以借書。"
+  },
+  {
+   "id": "g7-english-070",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "只看「This is my cousin.」，能確定這個人是男生嗎？",
+   "answer": "否",
+   "explanation": "cousin 可以指堂表兄弟，也可以指堂表姊妹。"
+  },
+  {
+   "id": "g7-english-071",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「photo」和「picture」都可以指照片嗎？",
+   "answer": "是",
+   "explanation": "picture 可以指圖畫，也可以指照片。"
+  },
+  {
+   "id": "g7-english-072",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「You is my friend.」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "You 的 be 動詞用 are。"
+  },
+  {
+   "id": "g7-english-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「a piece of paper」是一張紙的意思嗎？",
+   "answer": "是",
+   "explanation": "paper 當紙張時不可數，用 a piece of 計算。"
+  },
+  {
+   "id": "g7-english-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "A: What does your sister do?  B: ____",
+   "options": [
+    "She's reading.",
+    "Yes, she does.",
+    "She's fine.",
+    "She's a clerk."
+   ],
+   "answer": "She's a clerk.",
+   "explanation": "What does she do? 是在問職業。"
+  },
+  {
+   "id": "g7-english-075",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「See you later.」是道別時說的話嗎？",
+   "answer": "是",
+   "explanation": "See you later. 是「待會見、再見」。"
+  },
+  {
+   "id": "g7-english-076",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「saw」是「see」的過去式嗎？",
+   "answer": "是",
+   "explanation": "see 的過去式是不規則變化 saw。"
+  },
+  {
+   "id": "g7-english-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A: Are you from Japan?  B: No, ____.",
+   "options": [
+    "I don't",
+    "I am",
+    "I'm not",
+    "I can't"
+   ],
+   "answer": "I'm not",
+   "explanation": "用 Are you 問，否定回答是 No, I'm not."
+  },
+  {
+   "id": "g7-english-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "I have two ____.",
+   "options": [
+    "boxs",
+    "boxes",
+    "boxies",
+    "box"
+   ],
+   "answer": "boxes",
+   "explanation": "x 結尾的名詞，複數加 es。"
+  },
+  {
+   "id": "g7-english-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: What's wrong?  B: ____",
+   "options": [
+    "I have a headache.",
+    "Yes, that's right.",
+    "I have a dog.",
+    "It's on the desk."
+   ],
+   "answer": "I have a headache.",
+   "explanation": "What's wrong? 是問「怎麼了」。"
+  },
+  {
+   "id": "g7-english-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Tom, Amy, and I ____ good friends.",
+   "options": [
+    "are",
+    "am",
+    "is",
+    "be"
+   ],
+   "answer": "are",
+   "explanation": "三個人是複數，be 動詞用 are。"
+  },
+  {
+   "id": "g7-english-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Ms. Lin is a good teacher. We like ____.",
+   "options": [
+    "hers",
+    "her",
+    "she",
+    "herself"
+   ],
+   "answer": "her",
+   "explanation": "動詞 like 後面用受格 her。"
+  },
+  {
+   "id": "g7-english-082",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「She is study now.」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "進行式要用 V-ing，應該是 She is studying now."
+  },
+  {
+   "id": "g7-english-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Ms. Chen ____ English here ten years ago.",
+   "options": [
+    "teaching",
+    "teaches",
+    "taught",
+    "teached"
+   ],
+   "answer": "taught",
+   "explanation": "teach 的過去式是不規則變化 taught。"
+  },
+  {
+   "id": "g7-english-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: Whose pens are these?  B: They are ____.",
+   "options": [
+    "me",
+    "my",
+    "I",
+    "mine"
+   ],
+   "answer": "mine",
+   "explanation": "mine 等於 my pens，可以單獨使用。"
+  },
+  {
+   "id": "g7-english-085",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「chicken」是廚房的意思嗎？",
+   "answer": "否",
+   "explanation": "chicken 是雞或雞肉，廚房是 kitchen。"
+  },
+  {
+   "id": "g7-english-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "How ____ water do you drink every day?",
+   "options": [
+    "much",
+    "often",
+    "long",
+    "many"
+   ],
+   "answer": "much",
+   "explanation": "water 不可數，問量用 How much。"
+  },
+  {
+   "id": "g7-english-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A: I have a big test today.  B: ____",
+   "options": [
+    "Nice to meet you.",
+    "Good luck!",
+    "You're welcome.",
+    "Happy birthday!"
+   ],
+   "answer": "Good luck!",
+   "explanation": "對方要考試，祝他好運說 Good luck!"
+  },
+  {
+   "id": "g7-english-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "It's raining. Take your ____ with you.",
+   "options": [
+    "eraser",
+    "ruler",
+    "dictionary",
+    "umbrella"
+   ],
+   "answer": "umbrella",
+   "explanation": "下雨要帶雨傘 umbrella。"
+  },
+  {
+   "id": "g7-english-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "My mom ____ TV now. She is cooking.",
+   "options": [
+    "isn't watch",
+    "not watching",
+    "isn't watching",
+    "don't watch"
+   ],
+   "answer": "isn't watching",
+   "explanation": "now 表示現在，否定用 isn't＋V-ing。"
+  },
+  {
+   "id": "g7-english-090",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "She has ____ friends, so she often feels lonely.",
+   "options": [
+    "a little",
+    "few",
+    "a few",
+    "much"
+   ],
+   "answer": "few",
+   "explanation": "few 是幾乎沒有，a few 是有一些。"
+  },
+  {
+   "id": "g7-english-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "I ____ your name. You're Lily.",
+   "options": [
+    "am knowing",
+    "knows",
+    "know",
+    "knowing"
+   ],
+   "answer": "know",
+   "explanation": "know 表示狀態，不用進行式。"
+  },
+  {
+   "id": "g7-english-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A: Thank you for your help.  B: ____",
+   "options": [
+    "You're welcome.",
+    "Excuse me.",
+    "You're right.",
+    "Here you are."
+   ],
+   "answer": "You're welcome.",
+   "explanation": "別人道謝時，回答 You're welcome."
+  },
+  {
+   "id": "g7-english-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "There are ten people in my house. It's a ____ family.",
+   "options": [
+    "short",
+    "low",
+    "slim",
+    "large"
+   ],
+   "answer": "large",
+   "explanation": "家裡有十個人，是大家庭，用 large。"
+  },
+  {
+   "id": "g7-english-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "There ____ some milk in the glass.",
+   "options": [
+    "is",
+    "are",
+    "has",
+    "have"
+   ],
+   "answer": "is",
+   "explanation": "milk 不可數，用 There is。"
+  },
+  {
+   "id": "g7-english-095",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「It's」是「It is」的縮寫嗎？",
+   "answer": "是",
+   "explanation": "It is 可以縮寫成 It's，和所有格 its 不同。"
+  },
+  {
+   "id": "g7-english-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Ken ____ breakfast at home. He eats at school.",
+   "options": [
+    "don't have",
+    "doesn't have",
+    "not has",
+    "isn't have"
+   ],
+   "answer": "doesn't have",
+   "explanation": "第三人稱單數的否定用 doesn't＋原形動詞。"
+  },
+  {
+   "id": "g7-english-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "____ your father work in a bank?",
+   "options": [
+    "Is",
+    "Do",
+    "Are",
+    "Does"
+   ],
+   "answer": "Does",
+   "explanation": "your father 是第三人稱單數，用 Does 問。"
+  },
+  {
+   "id": "g7-english-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: Let's go hiking this Sunday.  B: ____",
+   "options": [
+    "You're welcome.",
+    "It was fun.",
+    "Good idea!",
+    "Yes, you are."
+   ],
+   "answer": "Good idea!",
+   "explanation": "對方提議一起做某事，贊成可以說 Good idea!"
+  },
+  {
+   "id": "g7-english-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "A: What does your uncle look like?  B: ____",
+   "options": [
+    "He's a driver.",
+    "He likes fish.",
+    "He's tall and thin.",
+    "He looks at me."
+   ],
+   "answer": "He's tall and thin.",
+   "explanation": "look like 問外表長相，不是問喜好。"
+  },
+  {
+   "id": "g7-english-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The earth ____ around the sun.",
+   "options": [
+    "moves",
+    "moving",
+    "move",
+    "to move"
+   ],
+   "answer": "moves",
+   "explanation": "不變的事實用現在簡單式，單數主詞加 s。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

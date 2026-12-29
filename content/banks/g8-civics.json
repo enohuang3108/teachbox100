@@ -1,0 +1,1290 @@
+{
+ "id": "g8-civics",
+ "title": "108 課綱 8 年級公民",
+ "grade": 8,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g8-civics-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在民主國家，沒有取得執政權的在野黨，主要扮演什麼角色？",
+   "options": [
+    "核准執政黨的法案",
+    "代替法院審理案件",
+    "負責指揮國家軍隊",
+    "監督執政黨的施政"
+   ],
+   "answer": "監督執政黨的施政",
+   "explanation": "在野黨監督施政、提出不同主張，讓人民有其他選擇。"
+  },
+  {
+   "id": "g8-civics-002",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "依照公民投票法，民眾可以針對「減少租稅」提出公民投票案嗎？",
+   "answer": "否",
+   "explanation": "預算、租稅、薪俸及人事事項，不得作為公民投票的提案。"
+  },
+  {
+   "id": "g8-civics-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "領導人長期掌權，禁止反對黨活動，也不准媒體批評。這最接近哪一種政治？",
+   "options": [
+    "威權政治",
+    "政黨政治",
+    "責任政治",
+    "民主政治"
+   ],
+   "answer": "威權政治",
+   "explanation": "權力缺少監督、人民自由受到壓制，是威權政治的特徵。"
+  },
+  {
+   "id": "g8-civics-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "行政院提出的中央政府總預算案，要由哪一個機關審議？",
+   "options": [
+    "司法院",
+    "立法院",
+    "監察院",
+    "總統府"
+   ],
+   "answer": "立法院",
+   "explanation": "立法院有議決預算案的權力，可以監督政府怎麼花錢。"
+  },
+  {
+   "id": "g8-civics-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "司法院大法官由總統提名後，還要經過哪一個機關同意才能任命？",
+   "options": [
+    "監察院",
+    "考試院",
+    "立法院",
+    "行政院"
+   ],
+   "answer": "立法院",
+   "explanation": "憲法增修條文規定，大法官經立法院同意後任命。"
+  },
+  {
+   "id": "g8-civics-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "為了公共利益必須限制人民的自由權利時，憲法要求政府要有什麼依據？",
+   "options": [
+    "法律",
+    "多數媒體的報導",
+    "民意調查結果",
+    "首長的口頭指示"
+   ],
+   "answer": "法律",
+   "explanation": "憲法第 23 條規定，要在必要範圍內，以法律加以限制。"
+  },
+  {
+   "id": "g8-civics-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "騎機車沒有戴安全帽，被警察開單處以罰鍰。這屬於哪一種法律責任？",
+   "options": [
+    "民事責任",
+    "行政責任",
+    "契約責任",
+    "刑事責任"
+   ],
+   "answer": "行政責任",
+   "explanation": "違反行政法上的義務，由行政機關處以罰鍰，屬於行政責任。"
+  },
+  {
+   "id": "g8-civics-008",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "在投票所圈選完後，可以把選票的圈選內容拿給朋友看嗎？",
+   "answer": "否",
+   "explanation": "選罷法規定，圈選後不得將圈選內容出示他人。"
+  },
+  {
+   "id": "g8-civics-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "市政府提出的年度預算，要交給哪一個機關審議？",
+   "options": [
+    "監察院",
+    "立法院",
+    "區公所",
+    "市議會"
+   ],
+   "answer": "市議會",
+   "explanation": "市議會是市的立法機關，負責審議市預算並監督市政府。"
+  },
+  {
+   "id": "g8-civics-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "偵查犯罪，並代表國家向法院提起公訴的是誰？",
+   "options": [
+    "調解委員",
+    "律師",
+    "檢察官",
+    "法官"
+   ],
+   "answer": "檢察官",
+   "explanation": "檢察官依偵查所得的證據，認為有犯罪嫌疑時應提起公訴。"
+  },
+  {
+   "id": "g8-civics-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "家長要孩子整天在店裡工作，不讓他去上國中。這最直接妨礙孩子的什麼機會？",
+   "options": [
+    "擔任公職",
+    "參加選舉",
+    "出國旅遊",
+    "受國民教育"
+   ],
+   "answer": "受國民教育",
+   "explanation": "法律禁止剝奪或妨礙兒童及少年接受國民教育的機會。"
+  },
+  {
+   "id": "g8-civics-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "和其他解決民事糾紛的方式相比，直接向法院提起訴訟通常有什麼缺點？",
+   "options": [
+    "花費較多時間與費用",
+    "不能提出證據",
+    "結果沒有強制力",
+    "沒有公正第三人"
+   ],
+   "answer": "花費較多時間與費用",
+   "explanation": "訴訟判決有強制力，但程序較嚴謹，通常要花較多時間和費用。"
+  },
+  {
+   "id": "g8-civics-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鄉鎮市調解委員會調解成立的民事調解書，經法院核定後，效力如何？",
+   "options": [
+    "只能當作參考",
+    "與確定判決相同",
+    "必須每年重簽",
+    "隨時可以反悔"
+   ],
+   "answer": "與確定判決相同",
+   "explanation": "經法院核定的民事調解，與民事確定判決有同一效力。"
+  },
+  {
+   "id": "g8-civics-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "行政院認為立法院通過的法律案難以執行，經總統核可後可以怎麼做？",
+   "options": [
+    "直接宣布廢止",
+    "請監察院審判",
+    "請立法院覆議",
+    "自行修改條文"
+   ],
+   "answer": "請立法院覆議",
+   "explanation": "行政院可以在期限內移請立法院覆議，重新表決。"
+  },
+  {
+   "id": "g8-civics-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "教育部和外交部，都隸屬於中央政府的哪一個院？",
+   "options": [
+    "立法院",
+    "行政院",
+    "監察院",
+    "考試院"
+   ],
+   "answer": "行政院",
+   "explanation": "各部是行政院所屬機關，負責執行各方面的政策。"
+  },
+  {
+   "id": "g8-civics-016",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "憲法條文沒有直接寫出名稱的權利，就一定不受憲法保障嗎？",
+   "answer": "否",
+   "explanation": "憲法第 22 條規定，不妨害社會秩序與公共利益的其他自由權利也受保障。"
+  },
+  {
+   "id": "g8-civics-017",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在民主國家，人民可以公開批評政府的政策嗎？",
+   "answer": "是",
+   "explanation": "人民有言論自由，批評與討論能監督政府施政。"
+  },
+  {
+   "id": "g8-civics-018",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "國二的小美沒告訴爸媽，就用積蓄買了一臺昂貴的相機。這份契約的效力如何？",
+   "options": [
+    "老闆同意就生效",
+    "付清款項就生效",
+    "交貨之後就生效",
+    "爸媽承認後才生效"
+   ],
+   "answer": "爸媽承認後才生效",
+   "explanation": "限制行為能力人未得允許訂的契約，要經法定代理人承認才生效。"
+  },
+  {
+   "id": "g8-civics-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "憲法被稱為「人民權利的保障書」，最主要的原因是什麼？",
+   "options": [
+    "明文保障人民權利",
+    "只規定人民的義務",
+    "由法官負責撰寫",
+    "內容完全不能修改"
+   ],
+   "answer": "明文保障人民權利",
+   "explanation": "憲法列出人民的權利，並限制政府任意侵害。"
+  },
+  {
+   "id": "g8-civics-020",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "看到有人正在搶劫，一般民眾也可以依法逮捕這名現行犯嗎？",
+   "answer": "是",
+   "explanation": "現行犯不問何人都可以逮捕，並立即送交警察；遇到危險時應先顧安全並報警。"
+  },
+  {
+   "id": "g8-civics-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "人民非經法定程序不得被逮捕拘禁，這是在保障什麼？",
+   "options": [
+    "參政權",
+    "財產權",
+    "人身自由",
+    "集會自由"
+   ],
+   "answer": "人身自由",
+   "explanation": "憲法第 8 條詳細規定對人民身體自由的保障。"
+  },
+  {
+   "id": "g8-civics-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "行政機關發布的命令和法律互相牴觸時，這項命令的效力如何？",
+   "options": [
+    "優先適用",
+    "無效",
+    "與法律並行",
+    "效力高於法律"
+   ],
+   "answer": "無效",
+   "explanation": "位階低的法規不得牴觸位階高的法規，牴觸者無效。"
+  },
+  {
+   "id": "g8-civics-023",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "總統可以命令法官，把某個案件的被告改判有罪嗎？",
+   "answer": "否",
+   "explanation": "法官依據法律獨立審判，不受任何干涉。"
+  },
+  {
+   "id": "g8-civics-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把政府的職權和行使方式寫進憲法，最主要的目的是什麼？",
+   "options": [
+    "限制政府的權力",
+    "方便政府任意行事",
+    "增加人民的義務",
+    "讓政府不受監督"
+   ],
+   "answer": "限制政府的權力",
+   "explanation": "憲法規範政府能做什麼、怎麼做，避免侵害人民的權利。"
+  },
+  {
+   "id": "g8-civics-025",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "總統提名考試委員後，要經過監察院同意才能任命嗎？",
+   "answer": "否",
+   "explanation": "依憲法增修條文，考試委員由總統提名，經立法院同意任命。"
+  },
+  {
+   "id": "g8-civics-026",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在民主國家，勝選的人可以自行宣布以後不再舉行選舉嗎？",
+   "answer": "否",
+   "explanation": "定期選舉是民主的基本條件，勝選者也要遵守憲法和任期。"
+  },
+  {
+   "id": "g8-civics-027",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "我國總統是由人民直接投票選出的嗎？",
+   "answer": "是",
+   "explanation": "總統、副總統由人民直接選舉，並且是同一組候選人。"
+  },
+  {
+   "id": "g8-civics-028",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "依照我國憲法，依法律納稅是人民的義務嗎？",
+   "answer": "是",
+   "explanation": "憲法第 19 條規定，人民有依法律納稅的義務。"
+  },
+  {
+   "id": "g8-civics-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "執政者的施政表現不佳，人民在下次選舉改選別人。這最能說明什麼？",
+   "options": [
+    "執政者由法院決定",
+    "執政者可以終身任職",
+    "執政者要對人民負責",
+    "執政者不受選舉影響"
+   ],
+   "answer": "執政者要對人民負責",
+   "explanation": "人民透過選舉決定執政者的去留，這就是責任政治。"
+  },
+  {
+   "id": "g8-civics-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "立法院三讀通過法律案後，由誰公布？",
+   "options": [
+    "考試院院長",
+    "司法院院長",
+    "立法院院長",
+    "總統"
+   ],
+   "answer": "總統",
+   "explanation": "法律應經立法院通過，由總統公布。"
+  },
+  {
+   "id": "g8-civics-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "少年觸犯刑罰法律時，原則上先由哪一個機關處理？",
+   "options": [
+    "少年法院",
+    "行政法院",
+    "憲法法庭",
+    "監察院"
+   ],
+   "answer": "少年法院",
+   "explanation": "少年事件由少年法院或地方法院的少年法庭依法處理。"
+  },
+  {
+   "id": "g8-civics-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "依照刑法，褫奪公權屬於哪一類刑罰？",
+   "options": [
+    "主刑",
+    "從刑",
+    "保安處分",
+    "行政罰"
+   ],
+   "answer": "從刑",
+   "explanation": "我國刑罰分成主刑和從刑，從刑為褫奪公權。"
+  },
+  {
+   "id": "g8-civics-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "國家對內有最高權力、對外獨立自主，這種權力稱為什麼？",
+   "options": [
+    "司法權",
+    "自治權",
+    "主權",
+    "參政權"
+   ],
+   "answer": "主權",
+   "explanation": "主權對內最高、對外獨立，是國家的重要特徵。"
+  },
+  {
+   "id": "g8-civics-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "國家的根本大法，效力高於法律和命令的是什麼？",
+   "options": [
+    "刑法",
+    "民法",
+    "行政規則",
+    "憲法"
+   ],
+   "answer": "憲法",
+   "explanation": "憲法位階最高，法律和命令都不能牴觸它。"
+  },
+  {
+   "id": "g8-civics-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有識別能力的國中生打傷別人，被害人依民法請求賠償時，爸媽原則上要負什麼責任？",
+   "options": [
+    "完全不必負責",
+    "代替孩子坐牢",
+    "和孩子連帶賠償",
+    "代替孩子退學"
+   ],
+   "answer": "和孩子連帶賠償",
+   "explanation": "未成年人侵權時，法定代理人原則上要負連帶賠償責任。"
+  },
+  {
+   "id": "g8-civics-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "寫報告時，在合理範圍內引用別人已發表的文章，應該怎麼做？",
+   "options": [
+    "說是大家的想法",
+    "刪掉作者的姓名",
+    "改成自己的名字",
+    "清楚註明出處"
+   ],
+   "answer": "清楚註明出處",
+   "explanation": "合理使用他人著作時，仍應明示出處，尊重著作人。"
+  },
+  {
+   "id": "g8-civics-037",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "我國的全國不分區立法委員，主要是怎麼產生的？",
+   "options": [
+    "由總統直接提名",
+    "依政黨得票比率分配",
+    "由各縣市議會推選",
+    "由候選人得票高低決定"
+   ],
+   "answer": "依政黨得票比率分配",
+   "explanation": "選民投政黨票，達到門檻的政黨依得票比率分配席次。"
+  },
+  {
+   "id": "g8-civics-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "檢警要搜索民眾的住家，原則上必須先取得由誰簽名的搜索票？",
+   "options": [
+    "法官",
+    "檢察官",
+    "警察局長",
+    "里長"
+   ],
+   "answer": "法官",
+   "explanation": "搜索票由法官簽名，避免偵查機關任意侵犯人民權利。"
+  },
+  {
+   "id": "g8-civics-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "由人民直接投票，決定是否通過一項重大政策。這種制度稱為什麼？",
+   "options": [
+    "總統大選",
+    "政黨初選",
+    "民意調查",
+    "公民投票"
+   ],
+   "answer": "公民投票",
+   "explanation": "公民投票讓人民直接對法律或重大政策表示意見。"
+  },
+  {
+   "id": "g8-civics-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "構成一個國家的四個要素，除了人民、領土、主權，還有哪一個？",
+   "options": [
+    "首都",
+    "軍隊",
+    "政府",
+    "國旗"
+   ],
+   "answer": "政府",
+   "explanation": "一般認為人民、領土、政府、主權是國家的四個要素。"
+  },
+  {
+   "id": "g8-civics-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "不只人民要守法，國家領導人和政府也要依照法律行事。這種觀念是什麼？",
+   "options": [
+    "專制",
+    "法治",
+    "德治",
+    "人治"
+   ],
+   "answer": "法治",
+   "explanation": "法治重視法律之前人人平等，政府也受法律約束。"
+  },
+  {
+   "id": "g8-civics-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "政府機關行使職權要依據法律，不可任意行事。這稱為什麼？",
+   "options": [
+    "依法行政",
+    "言論自由",
+    "地方自治",
+    "契約自由"
+   ],
+   "answer": "依法行政",
+   "explanation": "依法行政能防止政府濫用權力，保障人民的權益。"
+  },
+  {
+   "id": "g8-civics-043",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "日本有天皇、英國有國王，它們仍然可以是民主國家嗎？",
+   "answer": "是",
+   "explanation": "兩國採君主立憲，元首沒有實際統治權，由民選議會產生的政府施政。"
+  },
+  {
+   "id": "g8-civics-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在我國中央政府中，審議並通過法律案的是哪一個機關？",
+   "options": [
+    "立法院",
+    "司法院",
+    "監察院",
+    "考試院"
+   ],
+   "answer": "立法院",
+   "explanation": "立法院是國家最高立法機關，由立法委員組成。"
+  },
+  {
+   "id": "g8-civics-045",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "便利商店可以把酒賣給國中生嗎？",
+   "answer": "否",
+   "explanation": "任何人都不得販賣、交付或供應菸酒給兒童及少年。"
+  },
+  {
+   "id": "g8-civics-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "教育部依職權發布一項名為「辦法」的規定，它在法規位階上屬於哪一種？",
+   "options": [
+    "自治條例",
+    "命令",
+    "法律",
+    "憲法"
+   ],
+   "answer": "命令",
+   "explanation": "各機關發布的規程、規則、細則、辦法等都是命令。"
+  },
+  {
+   "id": "g8-civics-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有人拿現金給選民，要求投給某位候選人。選民怎麼做最恰當？",
+   "options": [
+    "收下但不投給他",
+    "收下並分給鄰居",
+    "拒收並向檢警檢舉",
+    "收下後捐給學校"
+   ],
+   "answer": "拒收並向檢警檢舉",
+   "explanation": "買票和賣票都違法，拒絕並檢舉才能維護公平的選舉。"
+  },
+  {
+   "id": "g8-civics-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "投票時不必在選票上寫名字，別人無法知道你選誰。這符合哪一項選舉原則？",
+   "options": [
+    "普通",
+    "直接",
+    "平等",
+    "無記名"
+   ],
+   "answer": "無記名",
+   "explanation": "無記名投票能讓選民依自己的意思投票，不怕受到壓力。"
+  },
+  {
+   "id": "g8-civics-049",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "小安看了菜單上的價格，向老闆口頭點了一份蛋餅，老闆說好。買賣契約成立了嗎？",
+   "answer": "是",
+   "explanation": "雙方意思一致，契約就成立，大多數契約不必寫成書面。"
+  },
+  {
+   "id": "g8-civics-050",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "老師在學校發現學生疑似遭受虐待，依法必須通報主管機關嗎？",
+   "answer": "是",
+   "explanation": "教育人員知悉兒少受虐等情形，應立即通報，最晚不超過 24 小時。"
+  },
+  {
+   "id": "g8-civics-051",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "縣議會通過的自治條例和法律互相牴觸時，這項自治條例的效力如何？",
+   "options": [
+    "只在該縣有效",
+    "優先於法律",
+    "效力和法律相同",
+    "無效"
+   ],
+   "answer": "無效",
+   "explanation": "地方制度法規定，自治條例牴觸憲法或法律者無效。"
+  },
+  {
+   "id": "g8-civics-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "人民提起訴願後，仍不服訴願決定，接著可以向法院提起什麼？",
+   "options": [
+    "行政訴訟",
+    "公民投票",
+    "刑事訴訟",
+    "民事調解"
+   ],
+   "answer": "行政訴訟",
+   "explanation": "不服訴願決定，可以向行政法院提起行政訴訟。"
+  },
+  {
+   "id": "g8-civics-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安正遭人持棍攻擊，為了保護自己而推開對方，且沒有過當。這在刑法上稱為什麼？",
+   "options": [
+    "依法令的行為",
+    "正當防衛",
+    "緊急避難",
+    "過失行為"
+   ],
+   "answer": "正當防衛",
+   "explanation": "對現在不法的侵害，為防衛權利所做的適當行為，不罰。"
+  },
+  {
+   "id": "g8-civics-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "年幼的兒童觸犯刑法時，依刑法規定不會被判刑。主要理由是什麼？",
+   "options": [
+    "沒有財產可以繳罰金",
+    "犯錯不會造成損害",
+    "辨別是非能力不足",
+    "行為都由學校負責"
+   ],
+   "answer": "辨別是非能力不足",
+   "explanation": "兒童的身心還沒有成熟，所以用保護與教育來代替刑罰。"
+  },
+  {
+   "id": "g8-civics-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "選舉後換了另一個政黨執政，國家仍然繼續存在。這說明什麼？",
+   "options": [
+    "國家由執政黨所有",
+    "政府換人國家就消滅",
+    "選舉會改變領土",
+    "政府和國家不相同"
+   ],
+   "answer": "政府和國家不相同",
+   "explanation": "政府是代表國家處理事務的機構，可以更替；國家不會因此消失。"
+  },
+  {
+   "id": "g8-civics-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "公務人員違法失職時，哪一個機關可以對他提出彈劾？",
+   "options": [
+    "行政院",
+    "考試院",
+    "監察院",
+    "立法院"
+   ],
+   "answer": "監察院",
+   "explanation": "監察院行使彈劾、糾舉及審計權。"
+  },
+  {
+   "id": "g8-civics-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在民主國家，人民主要透過什麼方式決定由誰來執政？",
+   "options": [
+    "血統世襲",
+    "定期選舉",
+    "考試錄取",
+    "軍隊指派"
+   ],
+   "answer": "定期選舉",
+   "explanation": "定期舉行公平的選舉，人民才能決定由誰執政。"
+  },
+  {
+   "id": "g8-civics-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鄰居因漏水問題爭執，想請公所協助雙方談出結果。可以向哪個單位聲請？",
+   "options": [
+    "調解委員會",
+    "選舉委員會",
+    "訴願委員會",
+    "消防局"
+   ],
+   "answer": "調解委員會",
+   "explanation": "鄉、鎮、市、區公所設有調解委員會，可以處理民事糾紛。"
+  },
+  {
+   "id": "g8-civics-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "未經同意就拆開別人的信件閱讀，最直接侵犯了對方的什麼自由？",
+   "options": [
+    "集會結社自由",
+    "居住遷徙自由",
+    "信仰宗教自由",
+    "秘密通訊自由"
+   ],
+   "answer": "秘密通訊自由",
+   "explanation": "憲法保障人民有秘密通訊的自由。"
+  },
+  {
+   "id": "g8-civics-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "刑事案件起訴後，負責審理並做出判決的是誰？",
+   "options": [
+    "警察",
+    "法官",
+    "律師",
+    "檢察官"
+   ],
+   "answer": "法官",
+   "explanation": "審判由法院的法官負責，部分重大案件還有國民法官一起參與。"
+  },
+  {
+   "id": "g8-civics-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小吃店老闆不服衛生局的罰鍰處分，依法通常應先提起什麼？",
+   "options": [
+    "公訴",
+    "自訴",
+    "訴願",
+    "聲請調解"
+   ],
+   "answer": "訴願",
+   "explanation": "人民認為行政處分違法或不當，可以依法提起訴願。"
+  },
+  {
+   "id": "g8-civics-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "依照我國憲法，國家的主權屬於誰？",
+   "options": [
+    "國民全體",
+    "執政的政黨",
+    "國家元首",
+    "立法院"
+   ],
+   "answer": "國民全體",
+   "explanation": "憲法第 2 條規定，中華民國的主權屬於國民全體。"
+  },
+  {
+   "id": "g8-civics-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "制定法律、執行法律、審理案件，分別由不同機關負責。這是什麼制度？",
+   "options": [
+    "權力分立",
+    "全民公投",
+    "地方自治",
+    "政黨輪替"
+   ],
+   "answer": "權力分立",
+   "explanation": "把國家權力分給不同機關行使，稱為權力分立。"
+  },
+  {
+   "id": "g8-civics-064",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "國中生到文具店買一枝原子筆，也要先得到爸媽允許才有效嗎？",
+   "answer": "否",
+   "explanation": "依年齡及身分屬於日常生活所必需的行為，不必得到允許。"
+  },
+  {
+   "id": "g8-civics-065",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「罰金」和「罰鍰」，都是刑法規定的刑罰嗎？",
+   "answer": "否",
+   "explanation": "罰金是刑罰，由法院判處；罰鍰是行政罰，多由行政機關裁處。"
+  },
+  {
+   "id": "g8-civics-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想成為公務人員要參加國家考試，這類考試由哪一個機關主管？",
+   "options": [
+    "監察院",
+    "考試院",
+    "司法院",
+    "立法院"
+   ],
+   "answer": "考試院",
+   "explanation": "考試院是國家最高考試機關，掌理國家考試。"
+  },
+  {
+   "id": "g8-civics-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "國中生還沒有投票權，但可以用哪一種合法的方式參與公共事務？",
+   "options": [
+    "代替父母投票",
+    "領取公投的選票",
+    "登記參選里長",
+    "向民意代表陳情"
+   ],
+   "answer": "向民意代表陳情",
+   "explanation": "沒有投票權的人，也能透過陳情、投書等方式表達意見。"
+  },
+  {
+   "id": "g8-civics-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "市長上任滿一年後，市民可以依法用什麼方式，讓他在任期結束前去職？",
+   "options": [
+    "彈劾",
+    "質詢",
+    "罷免",
+    "複決"
+   ],
+   "answer": "罷免",
+   "explanation": "公職人員可由原選舉區的選舉人依法提出罷免並投票決定。"
+  },
+  {
+   "id": "g8-civics-069",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "小美寫完一篇小說，一定要向政府登記才享有著作權嗎？",
+   "answer": "否",
+   "explanation": "我國採創作保護，著作完成時就享有著作權。"
+  },
+  {
+   "id": "g8-civics-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安的爸媽買房子，簽約也付了錢。要取得房屋所有權，還必須完成什麼？",
+   "options": [
+    "到公所聲請調解",
+    "所有權移轉登記",
+    "通知附近的鄰居",
+    "在報紙上公告"
+   ],
+   "answer": "所有權移轉登記",
+   "explanation": "不動產物權依法律行為而取得者，沒有登記就不生效力。"
+  },
+  {
+   "id": "g8-civics-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "查核政府各機關的經費使用是否合法、有沒有浪費，是哪一個院透過審計部行使的職權？",
+   "options": [
+    "監察院",
+    "司法院",
+    "考試院",
+    "立法院"
+   ],
+   "answer": "監察院",
+   "explanation": "這是審計權，屬於監察院；立法院負責的是審議預算案。"
+  },
+  {
+   "id": "g8-civics-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "選舉時每個人都有相同票數，每一票的價值也都相同。這符合哪一項選舉原則？",
+   "options": [
+    "直接",
+    "無記名",
+    "普通",
+    "平等"
+   ],
+   "answer": "平等",
+   "explanation": "每一票的價值相等，就是平等原則。"
+  },
+  {
+   "id": "g8-civics-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "賣家收了錢卻故意不交貨，買家依民法可以怎麼主張？",
+   "options": [
+    "要求賣家向國庫繳錢",
+    "要求公所處罰賣家",
+    "請求賠償損害",
+    "自行到賣家拿東西"
+   ],
+   "answer": "請求賠償損害",
+   "explanation": "債務人不履行契約時，債權人可以依法請求損害賠償。"
+  },
+  {
+   "id": "g8-civics-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "立法委員在開會時，當面詢問行政院院長的施政情形。這是在行使什麼權？",
+   "options": [
+    "質詢權",
+    "彈劾權",
+    "審判權",
+    "糾舉權"
+   ],
+   "answer": "質詢權",
+   "explanation": "立法委員有向行政院院長及各部會首長質詢的權力。"
+  },
+  {
+   "id": "g8-civics-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "國家制定刑罰，最主要的目的是什麼？",
+   "options": [
+    "讓被害人報私仇",
+    "預防與制裁犯罪",
+    "增加政府的收入",
+    "減少法院的工作"
+   ],
+   "answer": "預防與制裁犯罪",
+   "explanation": "刑罰制裁犯罪，也希望預防犯罪並讓犯罪的人改過。"
+  },
+  {
+   "id": "g8-civics-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "選舉、罷免、創制、複決，都屬於人民的哪一種權利？",
+   "options": [
+    "財產權",
+    "受教權",
+    "平等權",
+    "參政權"
+   ],
+   "answer": "參政權",
+   "explanation": "人民透過這四種權利參與政治，所以稱為參政權。"
+  },
+  {
+   "id": "g8-civics-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "我國的法規依照位階由高到低排列，下列哪一項正確？",
+   "options": [
+    "命令、法律、憲法",
+    "法律、憲法、命令",
+    "憲法、法律、命令",
+    "憲法、命令、法律"
+   ],
+   "answer": "憲法、法律、命令",
+   "explanation": "法律不得牴觸憲法，命令不得牴觸憲法或法律。"
+  },
+  {
+   "id": "g8-civics-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "行為當時的法律沒有規定要處罰，就不能加以處罰。這是刑法的什麼原則？",
+   "options": [
+    "無罪推定原則",
+    "契約自由原則",
+    "罪刑法定原則",
+    "比例原則"
+   ],
+   "answer": "罪刑法定原則",
+   "explanation": "行為的處罰，以行為時的法律有明文規定者為限。"
+  },
+  {
+   "id": "g8-civics-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小美在公開的座談會上，說出自己對政策的看法。這主要是在行使什麼自由？",
+   "options": [
+    "言論自由",
+    "秘密通訊自由",
+    "信仰宗教自由",
+    "居住遷徙自由"
+   ],
+   "answer": "言論自由",
+   "explanation": "憲法保障人民有言論、講學、著作及出版的自由。"
+  },
+  {
+   "id": "g8-civics-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "立法院提出總統彈劾案後，由哪一個機關審理？",
+   "options": [
+    "最高法院",
+    "憲法法庭",
+    "行政法院",
+    "監察院"
+   ],
+   "answer": "憲法法庭",
+   "explanation": "大法官組成憲法法庭，審理總統、副總統的彈劾案。"
+  },
+  {
+   "id": "g8-civics-081",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "我國的里長，原則上是由里民投票選出的嗎？",
+   "answer": "是",
+   "explanation": "村（里）長由村（里）民依法選舉產生。"
+  },
+  {
+   "id": "g8-civics-082",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "偵查中，檢察官認為必須羈押被告時，應該怎麼做？",
+   "options": [
+    "請監獄長官批准",
+    "請警察局長核准",
+    "自行決定羈押",
+    "向法院聲請羈押"
+   ],
+   "answer": "向法院聲請羈押",
+   "explanation": "羈押嚴重限制人身自由，必須由法官決定。"
+  },
+  {
+   "id": "g8-civics-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "達到法定年齡的國民，不因性別、財產或學歷而被限制投票。這符合哪一項選舉原則？",
+   "options": [
+    "直接",
+    "普通",
+    "平等",
+    "無記名"
+   ],
+   "answer": "普通",
+   "explanation": "普通原則是指只要符合基本資格，就有選舉權。"
+  },
+  {
+   "id": "g8-civics-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "依照憲法增修條文，行政院院長是怎麼產生的？",
+   "options": [
+    "由總統直接任命",
+    "由各部部長推選",
+    "由人民直接選舉",
+    "由立法委員推選"
+   ],
+   "answer": "由總統直接任命",
+   "explanation": "行政院院長由總統任命，不需要經過立法院同意。"
+  },
+  {
+   "id": "g8-civics-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "政黨和一般的公益團體相比，最主要的不同是什麼？",
+   "options": [
+    "成員都是自願加入",
+    "舉辦公開的活動",
+    "向成員收取會費",
+    "推薦候選人參加選舉"
+   ],
+   "answer": "推薦候選人參加選舉",
+   "explanation": "政黨會推薦候選人參選，爭取執政的機會。"
+  },
+  {
+   "id": "g8-civics-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "政府的重大施政應重視人民的意見，這種觀念最符合哪一種政治？",
+   "options": [
+    "神權政治",
+    "貴族政治",
+    "民意政治",
+    "軍人政治"
+   ],
+   "answer": "民意政治",
+   "explanation": "民主政治以民意為基礎，施政要能回應人民的需要。"
+  },
+  {
+   "id": "g8-civics-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "依照我國憲法第 1 條，我國屬於哪一種國家？",
+   "options": [
+    "政教合一國",
+    "民主共和國",
+    "君主立憲國",
+    "君主專制國"
+   ],
+   "answer": "民主共和國",
+   "explanation": "憲法第 1 條寫明，我國是民有、民治、民享的民主共和國。"
+  },
+  {
+   "id": "g8-civics-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小安不小心撞壞別人停在路邊的腳踏車，依民法最可能要負什麼責任？",
+   "options": [
+    "被褫奪公權",
+    "被判處拘役",
+    "賠償損害",
+    "繳交罰鍰給政府"
+   ],
+   "answer": "賠償損害",
+   "explanation": "因過失侵害別人的權利，要負損害賠償責任。"
+  },
+  {
+   "id": "g8-civics-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一個是地方的立法機關？",
+   "options": [
+    "立法院",
+    "縣政府",
+    "鄉公所",
+    "縣議會"
+   ],
+   "answer": "縣議會",
+   "explanation": "縣議會由縣民選出的議員組成，負責審議縣的自治法規與預算。"
+  },
+  {
+   "id": "g8-civics-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "我國最高的司法機關是哪一個？",
+   "options": [
+    "司法院",
+    "監察院",
+    "立法院",
+    "考試院"
+   ],
+   "answer": "司法院",
+   "explanation": "司法院是國家最高司法機關，各級法院負責審理案件。"
+  },
+  {
+   "id": "g8-civics-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "立法院通過對行政院院長的不信任案後，總統依法可以採取哪一種作法？",
+   "options": [
+    "延長自己的任期",
+    "解除大法官職務",
+    "停止憲法效力",
+    "解散立法院"
+   ],
+   "answer": "解散立法院",
+   "explanation": "總統可在期限內諮詢立法院院長後，宣告解散立法院。"
+  },
+  {
+   "id": "g8-civics-092",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "依照我國憲法，接受國民教育是權利，同時也是義務嗎？",
+   "answer": "是",
+   "explanation": "憲法第 21 條規定，人民有受國民教育的權利與義務。"
+  },
+  {
+   "id": "g8-civics-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "我國的縣長是怎麼產生的？",
+   "options": [
+    "由縣民選舉",
+    "由總統任命",
+    "由縣議會推選",
+    "由行政院指派"
+   ],
+   "answer": "由縣民選舉",
+   "explanation": "縣長由縣民依法選舉產生。"
+  },
+  {
+   "id": "g8-civics-094",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一個人被警察逮捕之後，就可以認定他有罪嗎？",
+   "answer": "否",
+   "explanation": "被告在審判證明有罪確定之前，應推定為無罪。"
+  },
+  {
+   "id": "g8-civics-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "各地方依自己的特色和需要來處理地方事務，這是地方自治的哪一個優點？",
+   "options": [
+    "不受監督",
+    "權力集中",
+    "因地制宜",
+    "全國一致"
+   ],
+   "answer": "因地制宜",
+   "explanation": "地方政府較了解當地情況，能做出適合當地的決定。"
+  },
+  {
+   "id": "g8-civics-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "媒體報導少年犯罪事件時，不得公開少年的姓名，主要目的是什麼？",
+   "options": [
+    "讓媒體節省版面",
+    "保護少年的隱私",
+    "讓少年不必受審判",
+    "讓被害人無法求償"
+   ],
+   "answer": "保護少年的隱私",
+   "explanation": "避免少年被貼上標籤，影響以後的成長與發展。"
+  },
+  {
+   "id": "g8-civics-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "市府管理的道路有大坑洞沒有修補，小安騎車經過因此摔傷。他可以依法請求什麼？",
+   "options": [
+    "刑事補償",
+    "失業給付",
+    "國家賠償",
+    "社會救助"
+   ],
+   "answer": "國家賠償",
+   "explanation": "公共設施設置或管理有欠缺而使人民受損害，國家應負賠償責任。"
+  },
+  {
+   "id": "g8-civics-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "法院宣告下列哪一項時，會限制犯罪者的人身自由？",
+   "options": [
+    "沒收財物",
+    "罰金",
+    "褫奪公權",
+    "有期徒刑"
+   ],
+   "answer": "有期徒刑",
+   "explanation": "有期徒刑要入監服刑，人身自由受到限制。"
+  },
+  {
+   "id": "g8-civics-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "民主國家把權力分給不同機關，還讓它們互相制衡，主要目的是什麼？",
+   "options": [
+    "防止權力被濫用",
+    "讓機關數量變多",
+    "減少人民參與政治",
+    "讓元首獨自做決定"
+   ],
+   "answer": "防止權力被濫用",
+   "explanation": "權力集中容易濫用，分立與制衡能保障人民權利。"
+  },
+  {
+   "id": "g8-civics-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "少年事件處理法對少年的處理方式和成年人不同，最重視哪一個目標？",
+   "options": [
+    "讓少年不必負責任",
+    "少年健全的自我成長",
+    "加重對少年的處罰",
+    "讓案件儘快結束"
+   ],
+   "answer": "少年健全的自我成長",
+   "explanation": "這部法律的目的是保障少年健全成長，並調整他的成長環境。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

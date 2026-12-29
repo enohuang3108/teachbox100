@@ -1,0 +1,308 @@
+{
+ "questions": {
+  "g8-english-001": {
+   "topic": "基本字詞"
+  },
+  "g8-english-002": {
+   "topic": "基本字詞"
+  },
+  "g8-english-003": {
+   "topic": "基本字詞"
+  },
+  "g8-english-004": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-005": {
+   "topic": "生活對話與風俗"
+  },
+  "g8-english-006": {
+   "topic": "生活對話與風俗"
+  },
+  "g8-english-007": {
+   "topic": "連接詞與感官動詞"
+  },
+  "g8-english-008": {
+   "topic": "生活對話與風俗",
+   "source": "https://www.law.cornell.edu/uscode/text/5/6103"
+  },
+  "g8-english-009": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-010": {
+   "topic": "連接詞與感官動詞"
+  },
+  "g8-english-011": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-012": {
+   "topic": "基本字詞"
+  },
+  "g8-english-013": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-014": {
+   "topic": "生活對話與風俗",
+   "source": "https://www.taiwan.net.tw/m1.aspx?sNo=0020552"
+  },
+  "g8-english-015": {
+   "topic": "連接詞與感官動詞"
+  },
+  "g8-english-016": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-017": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-018": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-019": {
+   "topic": "生活對話與風俗"
+  },
+  "g8-english-020": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-021": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-022": {
+   "topic": "基本字詞"
+  },
+  "g8-english-023": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-024": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-025": {
+   "topic": "基本字詞"
+  },
+  "g8-english-026": {
+   "topic": "連接詞與感官動詞"
+  },
+  "g8-english-027": {
+   "topic": "基本字詞"
+  },
+  "g8-english-028": {
+   "topic": "基本字詞"
+  },
+  "g8-english-029": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-030": {
+   "topic": "基本字詞"
+  },
+  "g8-english-031": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-032": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-033": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-034": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-035": {
+   "topic": "基本字詞"
+  },
+  "g8-english-036": {
+   "topic": "基本字詞"
+  },
+  "g8-english-037": {
+   "topic": "連接詞與感官動詞"
+  },
+  "g8-english-038": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-039": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-040": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-041": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-042": {
+   "topic": "生活對話與風俗"
+  },
+  "g8-english-043": {
+   "topic": "連接詞與感官動詞"
+  },
+  "g8-english-044": {
+   "topic": "生活對話與風俗",
+   "source": "https://en.wikipedia.org/wiki/Trick-or-treating"
+  },
+  "g8-english-045": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-046": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-047": {
+   "topic": "生活對話與風俗",
+   "source": "https://en.wikipedia.org/wiki/Egg_hunt"
+  },
+  "g8-english-048": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-049": {
+   "topic": "基本字詞"
+  },
+  "g8-english-050": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-051": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-052": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-053": {
+   "topic": "基本字詞"
+  },
+  "g8-english-054": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-055": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-056": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-057": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-058": {
+   "topic": "基本字詞"
+  },
+  "g8-english-059": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-060": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-061": {
+   "topic": "基本字詞"
+  },
+  "g8-english-062": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-063": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-064": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-065": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-066": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-067": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-068": {
+   "topic": "基本字詞"
+  },
+  "g8-english-069": {
+   "topic": "基本字詞"
+  },
+  "g8-english-070": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-071": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-072": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-073": {
+   "topic": "基本字詞"
+  },
+  "g8-english-074": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-075": {
+   "topic": "基本字詞"
+  },
+  "g8-english-076": {
+   "topic": "基本字詞"
+  },
+  "g8-english-077": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-078": {
+   "topic": "過去式與過去進行式"
+  },
+  "g8-english-079": {
+   "topic": "基本字詞"
+  },
+  "g8-english-080": {
+   "topic": "生活對話與風俗"
+  },
+  "g8-english-081": {
+   "topic": "基本字詞"
+  },
+  "g8-english-082": {
+   "topic": "連接詞與感官動詞"
+  },
+  "g8-english-083": {
+   "topic": "基本字詞"
+  },
+  "g8-english-084": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-085": {
+   "topic": "連接詞與感官動詞"
+  },
+  "g8-english-086": {
+   "topic": "基本字詞"
+  },
+  "g8-english-087": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-088": {
+   "topic": "基本字詞"
+  },
+  "g8-english-089": {
+   "topic": "基本字詞"
+  },
+  "g8-english-090": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-091": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-092": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-093": {
+   "topic": "不定詞與動名詞"
+  },
+  "g8-english-094": {
+   "topic": "生活對話與風俗"
+  },
+  "g8-english-095": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-096": {
+   "topic": "未來式與助動詞"
+  },
+  "g8-english-097": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-098": {
+   "topic": "基本字詞"
+  },
+  "g8-english-099": {
+   "topic": "比較級與最高級"
+  },
+  "g8-english-100": {
+   "topic": "基本字詞"
+  }
+ }
+}

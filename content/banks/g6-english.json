@@ -1,0 +1,1302 @@
+{
+ "id": "g6-english",
+ "title": "108 課綱 6 年級英語",
+ "grade": 6,
+ "subject": "英語",
+ "questions": [
+  {
+   "id": "g6-english-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一句的大小寫和標點都正確？",
+   "options": [
+    "How are you?",
+    "how are you?",
+    "How Are You",
+    "How are you."
+   ],
+   "answer": "How are you?",
+   "explanation": "句子開頭要大寫，問句的句尾要用問號。"
+  },
+  {
+   "id": "g6-english-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Long time no see.」是什麼意思？",
+   "options": [
+    "我看不見",
+    "好久不見",
+    "明天見",
+    "沒有時間了"
+   ],
+   "answer": "好久不見",
+   "explanation": "很久沒見面的人碰面時說這句。"
+  },
+  {
+   "id": "g6-english-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「summer」是哪一個季節？",
+   "options": [
+    "冬天",
+    "春天",
+    "夏天",
+    "秋天"
+   ],
+   "answer": "夏天",
+   "explanation": "summer 是夏天。"
+  },
+  {
+   "id": "g6-english-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「Where are you from?」，可以怎麼回答？",
+   "options": [
+    "I'm Canada.",
+    "I'm in the park.",
+    "I go to school.",
+    "I'm from Canada."
+   ],
+   "answer": "I'm from Canada.",
+   "explanation": "用 I'm from 加上國家名稱回答。"
+  },
+  {
+   "id": "g6-english-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "澳洲人過耶誕節時，當地是哪一個季節？",
+   "options": [
+    "fall",
+    "spring",
+    "summer",
+    "winter"
+   ],
+   "answer": "summer",
+   "explanation": "澳洲在南半球，12 月到 2 月是夏天。"
+  },
+  {
+   "id": "g6-english-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「What time ___ she go to bed?」空格填哪一個？",
+   "options": [
+    "does",
+    "do",
+    "are",
+    "is"
+   ],
+   "answer": "does",
+   "explanation": "主詞是 she，後面有動詞 go，問句用 does。"
+  },
+  {
+   "id": "g6-english-007",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "寫英文句子時，第一個字的第一個字母要大寫嗎？",
+   "answer": "是",
+   "explanation": "英文句子的開頭字母都要大寫。"
+  },
+  {
+   "id": "g6-english-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "雪梨歌劇院在哪一個國家？",
+   "options": [
+    "India",
+    "Australia",
+    "Japan",
+    "Canada"
+   ],
+   "answer": "Australia",
+   "explanation": "Australia 是澳洲，雪梨是澳洲的城市。"
+  },
+  {
+   "id": "g6-english-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「bicycle」是哪一種交通工具？",
+   "options": [
+    "公車",
+    "機車",
+    "火車",
+    "腳踏車"
+   ],
+   "answer": "腳踏車",
+   "explanation": "bicycle 是腳踏車，也可以叫 bike。"
+  },
+  {
+   "id": "g6-english-010",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「Canada」在北美洲嗎？",
+   "answer": "是",
+   "explanation": "Canada 是加拿大，在北美洲。"
+  },
+  {
+   "id": "g6-english-011",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「It was rainy yesterday.」是說昨天下雨嗎？",
+   "answer": "是",
+   "explanation": "rainy 是下雨的，yesterday 是昨天。"
+  },
+  {
+   "id": "g6-english-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「How much ___ the pants?」空格填哪一個？",
+   "options": [
+    "do",
+    "is",
+    "are",
+    "am"
+   ],
+   "answer": "are",
+   "explanation": "pants（褲子）當成複數，用 are。"
+  },
+  {
+   "id": "g6-english-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「cheap」的相反是哪一個？",
+   "options": [
+    "long",
+    "expensive",
+    "new",
+    "small"
+   ],
+   "answer": "expensive",
+   "explanation": "cheap 是便宜的，expensive 是貴的。"
+  },
+  {
+   "id": "g6-english-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在日本，最多人說的是哪一種語言？",
+   "options": [
+    "English",
+    "Chinese",
+    "French",
+    "Japanese"
+   ],
+   "answer": "Japanese",
+   "explanation": "Japanese 是日語。"
+  },
+  {
+   "id": "g6-english-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What's your favorite season?」，可以怎麼回答？",
+   "options": [
+    "It's summer.",
+    "It's Monday.",
+    "It's sunny.",
+    "It's English."
+   ],
+   "answer": "It's summer.",
+   "explanation": "season 是季節，要回答一個季節。"
+  },
+  {
+   "id": "g6-english-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「___ are you from?」「I'm from India.」空格填哪一個？",
+   "options": [
+    "What",
+    "Who",
+    "Where",
+    "How"
+   ],
+   "answer": "Where",
+   "explanation": "回答是地方，所以用 Where 問「哪裡」。"
+  },
+  {
+   "id": "g6-english-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「I ___ at home yesterday.」空格填哪一個？",
+   "options": [
+    "am",
+    "was",
+    "were",
+    "is"
+   ],
+   "answer": "was",
+   "explanation": "yesterday 是昨天，主詞是 I，用 was。"
+  },
+  {
+   "id": "g6-english-018",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Korean」是國家的名稱嗎？",
+   "answer": "否",
+   "explanation": "Korean 是韓語或韓國人，國家名稱是 Korea。"
+  },
+  {
+   "id": "g6-english-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「They ___ at the zoo last Sunday.」空格填哪一個？",
+   "options": [
+    "were",
+    "is",
+    "was",
+    "are"
+   ],
+   "answer": "were",
+   "explanation": "last Sunday 是過去的時間，主詞是 they，用 were。"
+  },
+  {
+   "id": "g6-english-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「New Year's Eve」（跨年夜）是哪一天？",
+   "options": [
+    "1 月 1 日",
+    "10 月 31 日",
+    "12 月 25 日",
+    "12 月 31 日"
+   ],
+   "answer": "12 月 31 日",
+   "explanation": "eve 是前一晚，New Year's Eve 是一年的最後一天。"
+  },
+  {
+   "id": "g6-english-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「How much is the skirt?」，可以怎麼回答？",
+   "options": [
+    "It's red.",
+    "It's a skirt.",
+    "It's 300 dollars.",
+    "They're skirts."
+   ],
+   "answer": "It's 300 dollars.",
+   "explanation": "How much 問價錢，要回答多少元。"
+  },
+  {
+   "id": "g6-english-022",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Amy ___ the bus to work.」空格填哪一個？",
+   "options": [
+    "take",
+    "taking",
+    "by",
+    "takes"
+   ],
+   "answer": "takes",
+   "explanation": "主詞是 Amy 一個人，take 要加 s。"
+  },
+  {
+   "id": "g6-english-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "過「Easter」的時候，常看到哪一種東西？",
+   "options": [
+    "粽子",
+    "彩蛋",
+    "月餅",
+    "南瓜燈"
+   ],
+   "answer": "彩蛋",
+   "explanation": "Easter 是復活節，常見彩蛋和兔子。"
+  },
+  {
+   "id": "g6-english-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「I usually go jogging.」的 usually 是什麼意思？",
+   "options": [
+    "通常",
+    "明天",
+    "從不",
+    "剛剛"
+   ],
+   "answer": "通常",
+   "explanation": "usually 是「通常」。"
+  },
+  {
+   "id": "g6-english-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「8:45」的英文要怎麼說？",
+   "options": [
+    "eight forty-five",
+    "eight fourteen",
+    "eight fifty-four",
+    "nine forty-five"
+   ],
+   "answer": "eight forty-five",
+   "explanation": "先說幾點再說幾分，45 是 forty-five。"
+  },
+  {
+   "id": "g6-english-026",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「He visited his uncle ___.」空格填哪一個？",
+   "options": [
+    "next week",
+    "yesterday",
+    "now",
+    "tomorrow"
+   ],
+   "answer": "yesterday",
+   "explanation": "visited 是過去式，要配過去的時間 yesterday。"
+  },
+  {
+   "id": "g6-english-027",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "Ben 說「I never eat breakfast.」，他每天都吃早餐嗎？",
+   "answer": "否",
+   "explanation": "never 是「從來不」，他從來不吃早餐。"
+  },
+  {
+   "id": "g6-english-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種交通工具在天上飛？",
+   "options": [
+    "train",
+    "ship",
+    "airplane",
+    "taxi"
+   ],
+   "answer": "airplane",
+   "explanation": "airplane 是飛機。"
+  },
+  {
+   "id": "g6-english-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「The cap is 150 dollars.」付 200 元，會找回多少？",
+   "options": [
+    "350 dollars",
+    "100 dollars",
+    "150 dollars",
+    "50 dollars"
+   ],
+   "answer": "50 dollars",
+   "explanation": "200－150＝50，找回 50 元。"
+  },
+  {
+   "id": "g6-english-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "要搭飛機，得去哪一個地方？",
+   "options": [
+    "bus stop",
+    "library",
+    "post office",
+    "airport"
+   ],
+   "answer": "airport",
+   "explanation": "airport 是機場。"
+  },
+  {
+   "id": "g6-english-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「I do my homework.」是在做什麼？",
+   "options": [
+    "寫功課",
+    "做運動",
+    "做蛋糕",
+    "做家事"
+   ],
+   "answer": "寫功課",
+   "explanation": "homework 是功課，housework 才是家事。"
+  },
+  {
+   "id": "g6-english-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "過農曆新年時，長輩常給小孩哪一樣東西？",
+   "options": [
+    "pumpkin",
+    "Easter egg",
+    "red envelope",
+    "moon cake"
+   ],
+   "answer": "red envelope",
+   "explanation": "red envelope 是紅包，envelope 是信封。"
+  },
+  {
+   "id": "g6-english-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Japan」是哪一個國家？",
+   "options": [
+    "法國",
+    "日本",
+    "韓國",
+    "印度"
+   ],
+   "answer": "日本",
+   "explanation": "Japan 是日本，韓國是 Korea。"
+  },
+  {
+   "id": "g6-english-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「How do you go to school?」，可以怎麼回答？",
+   "options": [
+    "At seven.",
+    "By bike.",
+    "On Monday.",
+    "To the park."
+   ],
+   "answer": "By bike.",
+   "explanation": "這句問「你怎麼去上學？」，要回答交通方式。"
+  },
+  {
+   "id": "g6-english-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「He's my uncle.」的 He's 是哪兩個字的縮寫？",
+   "options": [
+    "He does",
+    "He has",
+    "He is",
+    "He was"
+   ],
+   "answer": "He is",
+   "explanation": "這句是「他是我的叔叔」，He's 是 He is。"
+  },
+  {
+   "id": "g6-english-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個字表示做某件事的次數最多？",
+   "options": [
+    "always",
+    "never",
+    "sometimes",
+    "often"
+   ],
+   "answer": "always",
+   "explanation": "always 是總是，often 是常常，sometimes 是有時候。"
+  },
+  {
+   "id": "g6-english-037",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「last night」是昨天晚上的意思嗎？",
+   "answer": "是",
+   "explanation": "last 是「上一個」，night 是晚上。"
+  },
+  {
+   "id": "g6-english-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「is」的過去式是哪一個？",
+   "options": [
+    "did",
+    "are",
+    "were",
+    "was"
+   ],
+   "answer": "was",
+   "explanation": "is 和 am 的過去式是 was，are 的過去式是 were。"
+  },
+  {
+   "id": "g6-english-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「He takes a taxi.」他搭的是什麼？",
+   "options": [
+    "捷運",
+    "公車",
+    "火車",
+    "計程車"
+   ],
+   "answer": "計程車",
+   "explanation": "taxi 是計程車。"
+  },
+  {
+   "id": "g6-english-040",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「eat」的過去式是「eated」嗎？",
+   "answer": "否",
+   "explanation": "eat 的過去式是 ate。"
+  },
+  {
+   "id": "g6-english-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Cheer up!」是什麼意思？",
+   "options": [
+    "把手舉高",
+    "打起精神來",
+    "安靜下來",
+    "快點起床"
+   ],
+   "answer": "打起精神來",
+   "explanation": "Cheer up! 用來鼓勵心情不好的人。"
+  },
+  {
+   "id": "g6-english-042",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「Congratulations!」是用來道歉的嗎？",
+   "answer": "否",
+   "explanation": "Congratulations! 是「恭喜」，道歉要說 I'm sorry."
+  },
+  {
+   "id": "g6-english-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「We ___ a movie yesterday.」空格填哪一個？",
+   "options": [
+    "saw",
+    "see",
+    "sees",
+    "seeing"
+   ],
+   "answer": "saw",
+   "explanation": "yesterday 是昨天，see 的過去式是 saw。"
+  },
+  {
+   "id": "g6-english-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「go」的過去式是哪一個？",
+   "options": [
+    "goed",
+    "goes",
+    "went",
+    "going"
+   ],
+   "answer": "went",
+   "explanation": "go 的過去式不加 ed，要寫成 went。"
+  },
+  {
+   "id": "g6-english-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「bus stop」是什麼地方？",
+   "options": [
+    "公車站牌",
+    "火車站",
+    "機場",
+    "停車場"
+   ],
+   "answer": "公車站牌",
+   "explanation": "bus 是公車，stop 是停，bus stop 是公車站牌。"
+  },
+  {
+   "id": "g6-english-046",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「boat」是在水上走的交通工具嗎？",
+   "answer": "是",
+   "explanation": "boat 是船，在水上走。"
+  },
+  {
+   "id": "g6-english-047",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「The shoes ___ 900 dollars.」空格填哪一個？",
+   "options": [
+    "is",
+    "are",
+    "am",
+    "costs"
+   ],
+   "answer": "are",
+   "explanation": "shoes 是複數，用 are；用 cost 的話不加 s。"
+  },
+  {
+   "id": "g6-english-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「I'm」是哪兩個字合起來的？",
+   "options": [
+    "I is",
+    "I can",
+    "I am",
+    "I me"
+   ],
+   "answer": "I am",
+   "explanation": "I'm 是 I am 的縮寫。"
+  },
+  {
+   "id": "g6-english-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「typhoon」是什麼？",
+   "options": [
+    "地震",
+    "閃電",
+    "彩虹",
+    "颱風"
+   ],
+   "answer": "颱風",
+   "explanation": "typhoon 是颱風，臺灣夏天和秋天常有。"
+  },
+  {
+   "id": "g6-english-050",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「the USA」的首都是紐約嗎？",
+   "answer": "否",
+   "explanation": "the USA 是美國，首都是華盛頓，不是紐約。"
+  },
+  {
+   "id": "g6-english-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「I get up ___ six o'clock.」空格填哪一個？",
+   "options": [
+    "in",
+    "of",
+    "at",
+    "on"
+   ],
+   "answer": "at",
+   "explanation": "幾點鐘的前面用 at。"
+  },
+  {
+   "id": "g6-english-052",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「He ___ Japanese.」要說他會說日語，空格填哪一個？",
+   "options": [
+    "speaks",
+    "speak",
+    "is speak",
+    "speaking"
+   ],
+   "answer": "speaks",
+   "explanation": "主詞是 he，speak 要加 s。"
+  },
+  {
+   "id": "g6-english-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "你會說英語，別人問「Do you speak English?」，怎麼回答？",
+   "options": [
+    "Yes, I am.",
+    "Yes, it is.",
+    "No, I don't.",
+    "Yes, I do."
+   ],
+   "answer": "Yes, I do.",
+   "explanation": "問句用 Do you，會的話答 Yes, I do."
+  },
+  {
+   "id": "g6-english-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吃完飯，為了保護牙齒，應該做哪一件事？",
+   "options": [
+    "go to bed",
+    "brush my teeth",
+    "watch TV",
+    "wash my hair"
+   ],
+   "answer": "brush my teeth",
+   "explanation": "brush 是刷，teeth 是牙齒。"
+  },
+  {
+   "id": "g6-english-055",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「spring」是春天嗎？",
+   "answer": "是",
+   "explanation": "spring 是春天。"
+  },
+  {
+   "id": "g6-english-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「go home」是什麼意思？",
+   "options": [
+    "去學校",
+    "蓋房子",
+    "回家",
+    "離開家"
+   ],
+   "answer": "回家",
+   "explanation": "home 是家，go home 是回家。"
+  },
+  {
+   "id": "g6-english-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「I get up at 6:30. Dad gets up at 6:00.」誰比較早起？",
+   "options": [
+    "我",
+    "爸爸",
+    "一樣早",
+    "看不出來"
+   ],
+   "answer": "爸爸",
+   "explanation": "爸爸 6:00 起床，比我的 6:30 早。"
+  },
+  {
+   "id": "g6-english-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「I go to school ___ bus.」空格填哪一個？",
+   "options": [
+    "by",
+    "on",
+    "at",
+    "in"
+   ],
+   "answer": "by",
+   "explanation": "「搭某種交通工具」用 by，中間不加 a 或 the。"
+  },
+  {
+   "id": "g6-english-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一年之中，臺灣最冷的是哪一個季節？",
+   "options": [
+    "fall",
+    "summer",
+    "spring",
+    "winter"
+   ],
+   "answer": "winter",
+   "explanation": "winter 是冬天，天氣最冷。"
+  },
+  {
+   "id": "g6-english-060",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「always」是「從來不」的意思嗎？",
+   "answer": "否",
+   "explanation": "always 是「總是」，never 才是「從來不」。"
+  },
+  {
+   "id": "g6-english-061",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「go to bed」是上床睡覺的意思嗎？",
+   "answer": "是",
+   "explanation": "bed 是床，go to bed 是上床睡覺。"
+  },
+  {
+   "id": "g6-english-062",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I was at school.」是在說現在的事嗎？",
+   "answer": "否",
+   "explanation": "was 是過去式，說的是過去的事。"
+  },
+  {
+   "id": "g6-english-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個是戴在頭上的？",
+   "options": [
+    "shoes",
+    "pants",
+    "hat",
+    "socks"
+   ],
+   "answer": "hat",
+   "explanation": "hat 是帽子。"
+  },
+  {
+   "id": "g6-english-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「He ___ up at seven every day.」空格填哪一個？",
+   "options": [
+    "gets",
+    "get",
+    "to get",
+    "getting"
+   ],
+   "answer": "gets",
+   "explanation": "主詞是 he，說每天的習慣，get 要加 s。"
+  },
+  {
+   "id": "g6-english-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「___ do you go to school?」「By train.」空格填哪一個？",
+   "options": [
+    "When",
+    "How",
+    "What",
+    "Who"
+   ],
+   "answer": "How",
+   "explanation": "回答是「搭火車」，問方式用 How。"
+  },
+  {
+   "id": "g6-english-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「I didn't ___ to the park.」空格填哪一個？",
+   "options": [
+    "going",
+    "went",
+    "goes",
+    "go"
+   ],
+   "answer": "go",
+   "explanation": "didn't 後面的動詞用原形 go。"
+  },
+  {
+   "id": "g6-english-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "天氣很冷，要多穿哪一件來保暖？",
+   "options": [
+    "skirt",
+    "coat",
+    "shorts",
+    "T-shirt"
+   ],
+   "answer": "coat",
+   "explanation": "coat 是大衣、外套。"
+  },
+  {
+   "id": "g6-english-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「It ___ hot in summer.」空格填哪一個？",
+   "options": [
+    "is",
+    "are",
+    "be",
+    "am"
+   ],
+   "answer": "is",
+   "explanation": "主詞是 it，be 動詞用 is。"
+  },
+  {
+   "id": "g6-english-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What did you do last night?」，可以怎麼回答？",
+   "options": [
+    "I'm watching TV.",
+    "I can watch TV.",
+    "I watched TV.",
+    "I watch TV."
+   ],
+   "answer": "I watched TV.",
+   "explanation": "問昨晚做了什麼，動詞要用過去式 watched。"
+  },
+  {
+   "id": "g6-english-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「200」的英文是哪一個？",
+   "options": [
+    "twenty",
+    "twelve",
+    "two thousand",
+    "two hundred"
+   ],
+   "answer": "two hundred",
+   "explanation": "hundred 是「百」，200 是 two hundred。"
+  },
+  {
+   "id": "g6-english-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「我來自臺灣」：「I'm ___ Taiwan.」空格填哪一個？",
+   "options": [
+    "to",
+    "at",
+    "of",
+    "from"
+   ],
+   "answer": "from",
+   "explanation": "「來自」用 from。"
+  },
+  {
+   "id": "g6-english-072",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Did you ___ your homework?」空格填哪一個？",
+   "options": [
+    "did",
+    "doing",
+    "do",
+    "does"
+   ],
+   "answer": "do",
+   "explanation": "前面已經有 Did，後面的動詞用原形 do。"
+  },
+  {
+   "id": "g6-english-073",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「I like the red coat, not the blue one.」他喜歡哪一件？",
+   "options": [
+    "紅色那件",
+    "兩件都喜歡",
+    "藍色那件",
+    "兩件都不喜歡"
+   ],
+   "answer": "紅色那件",
+   "explanation": "not the blue one 是「不是藍色那件」。"
+  },
+  {
+   "id": "g6-english-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What time do you get up?」，可以怎麼回答？",
+   "options": [
+    "On Monday.",
+    "At six thirty.",
+    "By bus.",
+    "In the kitchen."
+   ],
+   "answer": "At six thirty.",
+   "explanation": "問幾點，要用 At 加上時間回答。"
+  },
+  {
+   "id": "g6-english-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「What time do you get up?」是在問什麼？",
+   "options": [
+    "怎麼上學",
+    "幾點睡覺",
+    "住在哪裡",
+    "幾點起床"
+   ],
+   "answer": "幾點起床",
+   "explanation": "What time 問幾點，get up 是起床。"
+  },
+  {
+   "id": "g6-english-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「wash my face」是在做什麼？",
+   "options": [
+    "洗衣服",
+    "洗澡",
+    "洗臉",
+    "洗手"
+   ],
+   "answer": "洗臉",
+   "explanation": "wash 是洗，face 是臉。"
+  },
+  {
+   "id": "g6-english-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種交通工具通常一次能載最多人？",
+   "options": [
+    "bicycle",
+    "train",
+    "motorcycle",
+    "taxi"
+   ],
+   "answer": "train",
+   "explanation": "train 是火車，一次能載幾百人。"
+  },
+  {
+   "id": "g6-english-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「I go to school ___ foot.」空格填哪一個？",
+   "options": [
+    "on",
+    "by",
+    "at",
+    "in"
+   ],
+   "answer": "on",
+   "explanation": "「走路去」是 on foot，和 by bus 不同。"
+  },
+  {
+   "id": "g6-english-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「We go to school ___ the morning.」空格填哪一個？",
+   "options": [
+    "in",
+    "at",
+    "of",
+    "on"
+   ],
+   "answer": "in",
+   "explanation": "「在早上」是 in the morning。"
+  },
+  {
+   "id": "g6-english-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「This shirt is too big.」是說這件襯衫怎麼樣？",
+   "options": [
+    "太小了",
+    "太大了",
+    "太貴了",
+    "太舊了"
+   ],
+   "answer": "太大了",
+   "explanation": "too 是「太」，big 是大的。"
+  },
+  {
+   "id": "g6-english-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「She was in the library.」她那時候在哪裡？",
+   "options": [
+    "教室",
+    "書店",
+    "圖書館",
+    "醫院"
+   ],
+   "answer": "圖書館",
+   "explanation": "library 是圖書館。"
+  },
+  {
+   "id": "g6-english-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "英文問句的句尾，要用哪一個標點符號？",
+   "options": [
+    "驚嘆號 !",
+    "逗號 ,",
+    "句號 .",
+    "問號 ?"
+   ],
+   "answer": "問號 ?",
+   "explanation": "問句的句尾用問號，例如 How are you?"
+  },
+  {
+   "id": "g6-english-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "12 月 25 日是耶誕節，「十二月」是哪一個字？",
+   "options": [
+    "May",
+    "December",
+    "October",
+    "January"
+   ],
+   "answer": "December",
+   "explanation": "December 是十二月，October 是十月。"
+  },
+  {
+   "id": "g6-english-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「autumn」和哪一個字的意思一樣？",
+   "options": [
+    "fall",
+    "winter",
+    "spring",
+    "summer"
+   ],
+   "answer": "fall",
+   "explanation": "autumn 和 fall 都是秋天。"
+  },
+  {
+   "id": "g6-english-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「yesterday」是什麼意思？",
+   "options": [
+    "今天",
+    "現在",
+    "昨天",
+    "明天"
+   ],
+   "answer": "昨天",
+   "explanation": "yesterday 是昨天，tomorrow 是明天。"
+  },
+  {
+   "id": "g6-english-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「play」的過去式是哪一個？",
+   "options": [
+    "plays",
+    "plaied",
+    "playing",
+    "played"
+   ],
+   "answer": "played",
+   "explanation": "play 的過去式直接加 ed。"
+  },
+  {
+   "id": "g6-english-087",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「read」的過去式，拼法和原來一樣嗎？",
+   "answer": "是",
+   "explanation": "read 的過去式拼法一樣，但是唸法和 red 相同。"
+  },
+  {
+   "id": "g6-english-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Where are you from?」是在問什麼？",
+   "options": [
+    "今年幾歲",
+    "叫什麼名字",
+    "要去哪裡",
+    "來自哪裡"
+   ],
+   "answer": "來自哪裡",
+   "explanation": "from 是「從……來」，這句問「你來自哪裡？」"
+  },
+  {
+   "id": "g6-english-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「She ___ from Japan.」空格填哪一個？",
+   "options": [
+    "come",
+    "is",
+    "am",
+    "are"
+   ],
+   "answer": "is",
+   "explanation": "主詞是 she，be 動詞用 is；用 come 的話要寫成 comes。"
+  },
+  {
+   "id": "g6-english-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣的一年通常分成幾個季節？",
+   "options": [
+    "four",
+    "five",
+    "three",
+    "two"
+   ],
+   "answer": "four",
+   "explanation": "spring、summer、fall、winter，一共四季。"
+  },
+  {
+   "id": "g6-english-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「shoes」是哪一種東西？",
+   "options": [
+    "褲子",
+    "襪子",
+    "鞋子",
+    "帽子"
+   ],
+   "answer": "鞋子",
+   "explanation": "shoes 是鞋子，socks 是襪子。"
+  },
+  {
+   "id": "g6-english-092",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Monday」寫在句子中間時，M 要改成小寫嗎？",
+   "answer": "否",
+   "explanation": "星期的名稱不管在哪裡，第一個字母都要大寫。"
+  },
+  {
+   "id": "g6-english-093",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「socks」是襪子嗎？",
+   "answer": "是",
+   "explanation": "socks 是襪子，shoes 是鞋子。"
+  },
+  {
+   "id": "g6-english-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What do you do on weekends?」，可以怎麼回答？",
+   "options": [
+    "It's Sunday.",
+    "I'm twelve.",
+    "I play soccer.",
+    "It's sunny."
+   ],
+   "answer": "I play soccer.",
+   "explanation": "這句問「你週末做什麼？」，要回答活動。"
+  },
+  {
+   "id": "g6-english-095",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「motorcycle」有四個輪子嗎？",
+   "answer": "否",
+   "explanation": "motorcycle 是機車，一般有兩個輪子。"
+  },
+  {
+   "id": "g6-english-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「Where were you yesterday?」，可以怎麼回答？",
+   "options": [
+    "It was Monday.",
+    "I was at home.",
+    "I'm at home.",
+    "I go home."
+   ],
+   "answer": "I was at home.",
+   "explanation": "問昨天在哪裡，用 I was 加上地方回答。"
+  },
+  {
+   "id": "g6-english-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Let's take the train to Tainan.」是在提議什麼？",
+   "options": [
+    "去參觀火車站",
+    "去買玩具火車",
+    "一起開車",
+    "一起搭火車"
+   ],
+   "answer": "一起搭火車",
+   "explanation": "let's 是「我們一起……吧」，take the train 是搭火車。"
+  },
+  {
+   "id": "g6-english-098",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "你昨晚不在家，「Were you at home last night?」怎麼回答？",
+   "options": [
+    "No, I wasn't.",
+    "No, I don't.",
+    "No, I'm not.",
+    "No, I didn't."
+   ],
+   "answer": "No, I wasn't.",
+   "explanation": "問句用 Were you，否定的回答用 No, I wasn't."
+  },
+  {
+   "id": "g6-english-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Tom is from the UK.」他的國家在哪一洲？",
+   "options": [
+    "亞洲",
+    "歐洲",
+    "非洲",
+    "北美洲"
+   ],
+   "answer": "歐洲",
+   "explanation": "the UK 是英國，在歐洲。"
+  },
+  {
+   "id": "g6-english-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "跟朋友道別時說「Take care.」，是什麼意思？",
+   "options": [
+    "好好保重",
+    "拿走這個",
+    "快點離開",
+    "不要客氣"
+   ],
+   "answer": "好好保重",
+   "explanation": "Take care. 是「保重」，道別時常說。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

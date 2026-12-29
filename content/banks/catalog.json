@@ -108,7 +108,7 @@
       "grade": 1,
       "subject": "國語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第一學習階段（1–2 年級）沒有分年級。學校計畫都在 1 年級上學期前十週教完注音，再進入識字與短文；整段的 1,000 字識字量約一半排在 1 年級。",
       "sources": [
         "ce-zh",
@@ -130,7 +130,7 @@
       "grade": 2,
       "subject": "國語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第一學習階段沒有分年級。注音已在 1 年級教完，2 年級以識字、語詞、句型與短文為主。",
       "sources": [
         "ce-zh",
@@ -152,7 +152,7 @@
       "grade": 3,
       "subject": "國語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第二學習階段（3–4 年級）沒有分年級。3 年級先教量詞、詞類、查字辭典與基本複句，倒敘、說明文結構多排在 4 年級。",
       "sources": [
         "ce-zh",
@@ -175,7 +175,7 @@
       "grade": 4,
       "subject": "國語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第二學習階段沒有分年級。4 年級加重多音多義字、成語、複句與記敘、說明文的結構。",
       "sources": [
         "ce-zh",
@@ -198,7 +198,7 @@
       "grade": 5,
       "subject": "國語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第三學習階段（5–6 年級）沒有分年級。5 年級以字詞、複句、修辭與說明、記敘文本為主，古典詩文篇數少。",
       "sources": [
         "ce-zh",
@@ -222,7 +222,7 @@
       "grade": 6,
       "subject": "國語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第三學習階段沒有分年級。學校計畫在 6 年級加入唐詩、論語、文言故事與議論文本，配額比 5 年級高。",
       "sources": [
         "ce-zh",
@@ -246,7 +246,7 @@
       "grade": 7,
       "subject": "國文",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段（7–9 年級）沒有分年級。學校計畫在 7 年級教標點、閱讀策略、文字構造、字體演變，古典詩文以絕句、律詩、論語與短篇古文為主。",
       "sources": [
         "ce-zh",
@@ -272,7 +272,7 @@
       "grade": 8,
       "subject": "國文",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段沒有分年級。學校計畫在 8 年級教詞類與句型、書信便條，古典詩文以古體詩、樂府詩與較長的古文為主。題辭、柬帖在課綱屬第五學習階段，不給配額。",
       "sources": [
         "ce-zh",
@@ -352,7 +352,7 @@
       "grade": 2,
       "subject": "數學",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱數學領域逐年級訂定。",
       "sources": [
         "ce-math",
@@ -378,7 +378,7 @@
       "grade": 3,
       "subject": "數學",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱數學領域逐年級訂定。",
       "sources": [
         "ce-math",
@@ -405,7 +405,7 @@
       "grade": 4,
       "subject": "數學",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱數學領域逐年級訂定。",
       "sources": [
         "ce-math",
@@ -432,7 +432,7 @@
       "grade": 5,
       "subject": "數學",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱數學領域逐年級訂定。常見錯誤選項參考縣市學力檢測五年級施測報告。",
       "sources": [
         "ce-math",
@@ -459,7 +459,7 @@
       "grade": 6,
       "subject": "數學",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱數學領域逐年級訂定。",
       "sources": [
         "ce-math",
@@ -473,9 +473,9 @@
         { "name": "比與比值", "codes": ["N-6-6"], "count": 10 },
         { "name": "速度", "codes": ["N-6-7"], "count": 12 },
         { "name": "基準量與比較量", "codes": ["N-6-8"], "count": 8 },
-        { "name": "圓周長與圓面積", "codes": ["S-6-2", "S-6-3"], "count": 12 },
+        { "name": "圓周長與圓面積", "codes": ["S-6-3"], "count": 12 },
         { "name": "柱體體積與表面積", "codes": ["S-6-4"], "count": 6 },
-        { "name": "縮放與比例尺", "codes": ["S-6-1"], "count": 4 },
+        { "name": "縮放與比例尺", "codes": ["S-6-1", "S-6-2"], "count": 4 },
         { "name": "怎樣解題與數量關係", "codes": ["N-6-9", "R-6-2", "R-6-4"], "count": 6 },
         { "name": "圓形圖與可能性", "codes": ["D-6-1", "D-6-2"], "count": 4 }
       ]
@@ -486,7 +486,7 @@
       "grade": 7,
       "subject": "數學",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱數學領域逐年級訂定。",
       "sources": [
         "ce-math",
@@ -514,7 +514,7 @@
       "grade": 8,
       "subject": "數學",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱數學領域逐年級訂定。",
       "sources": [
         "ce-math",
@@ -541,7 +541,7 @@
       "grade": 9,
       "subject": "數學",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱數學領域逐年級訂定。",
       "sources": [
         "ce-math",
@@ -566,7 +566,7 @@
       "grade": 3,
       "subject": "英語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第二學習階段（3–4 年級）沒有分年級；3 年級起部定每週 1 節。學校計畫先教字母、自然發音、招呼、數字、年齡、顏色與教室用品。",
       "sources": [
         "ce-en",
@@ -589,7 +589,7 @@
       "grade": 4,
       "subject": "英語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第二學習階段沒有分年級。學校計畫在 4 年級教天氣、感覺、食物、時間、動作、房間與位置。",
       "sources": [
         "ce-en",
@@ -611,7 +611,7 @@
       "grade": 5,
       "subject": "英語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第三學習階段（5–6 年級）沒有分年級。學校計畫在 5 年級教星期、科目、場所、數量、身體病症、三餐與所有格。",
       "sources": [
         "ce-en",
@@ -634,7 +634,7 @@
       "grade": 6,
       "subject": "英語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第三學習階段沒有分年級。學校計畫在 6 年級教國家、交通工具、作息、過去式 be 動詞與常見過去式、季節與衣物價格。",
       "sources": [
         "ce-en",
@@ -656,7 +656,7 @@
       "grade": 7,
       "subject": "英語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段（7–9 年級）沒有分年級，字詞以附錄五的基本 1,200 字為限。文法順序照學校計畫：be 動詞、現在進行式、there is／are、現在簡單式、頻率副詞、可數與不可數名詞、過去式。",
       "sources": [
         "ce-en",
@@ -679,7 +679,7 @@
       "grade": 8,
       "subject": "英語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段沒有分年級。學校計畫在 8 年級教過去進行式、不定詞與動名詞、未來式、連接詞、比較級與最高級、感官動詞。",
       "sources": [
         "ce-en",
@@ -703,7 +703,7 @@
       "grade": 9,
       "subject": "英語",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段沒有分年級。學校計畫在 9 年級教現在完成式、被動語態、分詞與關係子句、間接問句。",
       "sources": [
         "ce-en",
@@ -727,7 +727,7 @@
       "grade": 1,
       "subject": "生活",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "生活課程只在 1–2 年級開課，課綱沒有分年級。學校計畫在 1 年級教認識學校、風、聲音、過年、植物、玩具、端午與水。",
       "sources": [
         "ce-life",
@@ -750,7 +750,7 @@
       "grade": 2,
       "subject": "生活",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "生活課程只在 1–2 年級開課，課綱沒有分年級。學校計畫在 2 年級教地震防災、光影、泡泡、社區、米食、減塑、種子、色彩、磁鐵與感謝。",
       "sources": [
         "ce-life",
@@ -774,7 +774,7 @@
       "grade": 3,
       "subject": "自然",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第二學習階段（3–4 年級）沒有分年級。學校計畫在 3 年級教植物、空氣與水、動物、磁鐵、種菜、溫度與物質變化、天氣、溶解。",
       "sources": [
         "ce-sci",
@@ -798,7 +798,7 @@
       "grade": 4,
       "subject": "自然",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第二學習階段沒有分年級。學校計畫在 4 年級教月亮、水生生物、光與能源、電路、力、昆蟲、毛細與虹吸、地表環境與地震。",
       "sources": [
         "ce-sci",
@@ -847,7 +847,7 @@
       "grade": 6,
       "subject": "自然",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第三學習階段沒有分年級。學校計畫在 6 年級教天氣、熱、地表變化、電磁、簡單機械、生態與環境；熱與地層有一套教材排在 5 年級，仍以多數排在 6 年級為準。",
       "sources": [
         "ce-sci",
@@ -870,7 +870,7 @@
       "grade": 7,
       "subject": "生物",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段沒有分年級，國中自然分生物、理化、地球科學。學校計畫都把生物排在 7 年級。",
       "sources": [
         "ce-sci",
@@ -896,7 +896,7 @@
       "grade": 8,
       "subject": "理化",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段沒有分年級。學校計畫都把理化的測量、波、光、熱、元素、化學反應、酸鹼、有機、力與壓力排在 8 年級。",
       "sources": [
         "ce-sci",
@@ -923,7 +923,7 @@
       "grade": 9,
       "subject": "理化",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段沒有分年級。學校計畫都把直線運動、牛頓運動定律、功與能、電與磁排在 9 年級。",
       "sources": [
         "ce-sci",
@@ -947,7 +947,7 @@
       "grade": 9,
       "subject": "地球科學",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段沒有分年級。學校計畫都把地球科學排在 9 年級，和理化並行。",
       "sources": [
         "ce-sci",
@@ -973,7 +973,7 @@
       "grade": 3,
       "subject": "社會",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第二學習階段（3–4 年級）沒有分年級。學校計畫在 3 年級教學習、班級自治、家庭、居住地方、行業、儲蓄與消費。",
       "sources": [
         "ce-soc",
@@ -996,7 +996,7 @@
       "grade": 4,
       "subject": "社會",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第二學習階段沒有分年級。學校計畫在 4 年級教交通與訊息、地圖、景觀、節慶、地形氣候、產業、人口與多元文化。",
       "sources": [
         "ce-soc",
@@ -1018,7 +1018,7 @@
       "grade": 5,
       "subject": "社會",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第三學習階段（5–6 年級）沒有分年級。學校計畫在 5 年級教臺灣的位置、地形氣候、史前到日治時期；其中一套教材把戰後民主也排進 5 年級，另一套排在 6 年級，留給 6 年級。",
       "sources": [
         "ce-soc",
@@ -1041,7 +1041,7 @@
       "grade": 6,
       "subject": "社會",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第三學習階段沒有分年級。學校計畫在 6 年級教民主政治、權利義務、戰後經濟、城鄉、多元文化、科技與國際議題。",
       "sources": [
         "ce-soc",
@@ -1063,7 +1063,7 @@
       "grade": 7,
       "subject": "歷史",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段沒有分年級，但依主題排列；學校計畫都把臺灣史（主題 A–F）排在 7 年級。",
       "sources": [
         "ce-soc",
@@ -1086,7 +1086,7 @@
       "grade": 8,
       "subject": "歷史",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "學校計畫都把東亞史（課綱主題 H–L）排在 8 年級。",
       "sources": [
         "ce-soc",
@@ -1109,7 +1109,7 @@
       "grade": 9,
       "subject": "歷史",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "學校計畫都把世界史（課綱主題 N–Q）排在 9 年級。",
       "sources": [
         "ce-soc",
@@ -1133,7 +1133,7 @@
       "grade": 7,
       "subject": "地理",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段沒有分年級，但依主題排列；學校計畫都把基本概念與臺灣（主題 A）排在 7 年級。",
       "sources": [
         "ce-soc",
@@ -1156,7 +1156,7 @@
       "grade": 8,
       "subject": "地理",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "學校計畫都把中國、東北亞、東南亞、南亞、西亞北非與漠南非洲排在 8 年級。",
       "sources": [
         "ce-soc",
@@ -1166,10 +1166,10 @@
       ],
       "topics": [
         { "name": "中國", "codes": ["地Ba-Ⅳ", "地Bb-Ⅳ"], "count": 28 },
-        { "name": "東北亞", "codes": ["地Bc-Ⅳ"], "count": 16 },
-        { "name": "東南亞與南亞", "codes": ["地Bd-Ⅳ"], "count": 24 },
-        { "name": "西亞與北非", "codes": ["地Be-Ⅳ"], "count": 16 },
-        { "name": "漠南非洲", "codes": ["地Bh-Ⅳ"], "count": 16 }
+        { "name": "東北亞", "codes": ["地Bd-Ⅳ"], "count": 16 },
+        { "name": "東南亞與南亞", "codes": ["地Be-Ⅳ"], "count": 24 },
+        { "name": "西亞與北非", "codes": ["地Bf-Ⅳ"], "count": 16 },
+        { "name": "漠南非洲", "codes": ["地Bg-Ⅳ"], "count": 16 }
       ]
     },
     {
@@ -1178,7 +1178,7 @@
       "grade": 9,
       "subject": "地理",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "學校計畫都把歐洲、美洲、大洋洲與地理議題排在 9 年級。",
       "sources": [
         "ce-soc",
@@ -1188,11 +1188,11 @@
         "plan-tz"
       ],
       "topics": [
-        { "name": "歐洲與俄羅斯", "codes": ["地Bf-Ⅳ"], "count": 28 },
-        { "name": "北美洲與中南美洲", "codes": ["地Bg-Ⅳ"], "count": 26 },
-        { "name": "大洋洲與兩極", "codes": ["地Bi-Ⅳ"], "count": 18 },
+        { "name": "歐洲與俄羅斯", "codes": ["地Bh-Ⅳ"], "count": 28 },
+        { "name": "北美洲與中南美洲", "codes": ["地Bi-Ⅳ"], "count": 26 },
+        { "name": "大洋洲與兩極", "codes": ["地Bc-Ⅳ"], "count": 18 },
         { "name": "地名與食品議題", "codes": ["地Ca-Ⅳ", "地Cb-Ⅳ"], "count": 16 },
-        { "name": "全球環境與海洋議題", "codes": ["地Bi-Ⅳ"], "count": 12 }
+        { "name": "全球環境與海洋議題", "codes": ["地Bc-Ⅳ-2"], "count": 12 }
       ]
     },
     {
@@ -1201,7 +1201,7 @@
       "grade": 7,
       "subject": "公民",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "課綱第四學習階段沒有分年級；學校計畫在 7 年級教人權、性別、家庭、校園、社區、團體、規範與社會福利。",
       "sources": [
         "ce-soc",
@@ -1225,7 +1225,7 @@
       "grade": 8,
       "subject": "公民",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "學校計畫在 8 年級教政治與法律。",
       "sources": [
         "ce-soc",
@@ -1249,7 +1249,7 @@
       "grade": 9,
       "subject": "公民",
       "batch": 1,
-      "status": "todo",
+      "status": "done",
       "basis": "學校計畫在 9 年級教經濟、科技與全球化。",
       "sources": [
         "ce-soc",

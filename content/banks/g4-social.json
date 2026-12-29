@@ -1,0 +1,1296 @@
+{
+ "id": "g4-social",
+ "title": "108 課綱 4 年級社會",
+ "grade": 4,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g4-social-001",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "人們蓋橋、開路，會改變原來的自然景觀嗎？",
+   "answer": "是",
+   "explanation": "人的活動會改變環境，所以建設時要多想對自然的影響。"
+  },
+  {
+   "id": "g4-social-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "冬天時，臺灣北部和南部的雨量，通常有什麼不同？",
+   "options": [
+    "北部比較多雨",
+    "兩地都下大雪",
+    "兩地都不下雨",
+    "南部比較多雨"
+   ],
+   "answer": "北部比較多雨",
+   "explanation": "冬天東北季風帶來水氣，北部常下雨，南部比較乾燥。"
+  },
+  {
+   "id": "g4-social-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有人說「他的家鄉菜味道好怪」，怎麼回應比較尊重？",
+   "options": [
+    "外國菜都不衛生",
+    "叫他改吃我們的菜",
+    "每種食物都有特色",
+    "對，不要跟他吃飯"
+   ],
+   "answer": "每種食物都有特色",
+   "explanation": "不習慣的味道不代表不好，可以先了解再嘗試。"
+  },
+  {
+   "id": "g4-social-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "判斷一則網路消息可不可信，看哪一項最有幫助？",
+   "options": [
+    "圖片漂不漂亮",
+    "按讚的人數",
+    "字體大不大",
+    "消息的來源"
+   ],
+   "answer": "消息的來源",
+   "explanation": "先看是誰說的、有沒有根據，再決定要不要相信。"
+  },
+  {
+   "id": "g4-social-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "班上有同學的媽媽來自越南，哪一種做法最好？",
+   "options": [
+    "不讓他參加活動",
+    "歡迎他分享越南文化",
+    "笑他媽媽的口音",
+    "叫他不要說越南話"
+   ],
+   "answer": "歡迎他分享越南文化",
+   "explanation": "認識不同的文化，能學到新的事物，也是尊重。"
+  },
+  {
+   "id": "g4-social-006",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "地圖上的方向標，可以幫我們分辨東西南北嗎？",
+   "answer": "是",
+   "explanation": "方向標會指出北方，知道北方就能找出其他方向。"
+  },
+  {
+   "id": "g4-social-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道地圖上各種符號代表什麼，要看哪個部分？",
+   "options": [
+    "編號",
+    "圖名",
+    "圖例",
+    "方向標"
+   ],
+   "answer": "圖例",
+   "explanation": "圖例會說明地圖上每種符號和顏色的意思。"
+  },
+  {
+   "id": "g4-social-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "地勢比四周高，頂部卻平坦，像桌子一樣，是哪一種地形？",
+   "options": [
+    "臺地",
+    "盆地",
+    "山地",
+    "平原"
+   ],
+   "answer": "臺地",
+   "explanation": "臺地的頂部平坦，邊緣比較陡，像一張大桌子。"
+  },
+  {
+   "id": "g4-social-009",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "畫社區地圖時，每一棵樹、每一輛車都要畫上去嗎？",
+   "answer": "否",
+   "explanation": "地圖只畫需要的重點，太多東西反而看不清楚。"
+  },
+  {
+   "id": "g4-social-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "理髮師幫客人剪頭髮，屬於哪一類產業？",
+   "options": [
+    "漁業",
+    "製造業",
+    "農業",
+    "服務業"
+   ],
+   "answer": "服務業",
+   "explanation": "用技術或服務滿足客人的需要，是服務業。"
+  },
+  {
+   "id": "g4-social-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把鳳梨做成鳳梨酥，屬於哪一種工作？",
+   "options": [
+    "種植水果",
+    "製造加工",
+    "運送貨物",
+    "販賣商品"
+   ],
+   "answer": "製造加工",
+   "explanation": "把原料做成新的產品，叫做製造或加工。"
+  },
+  {
+   "id": "g4-social-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "面向南方站好，你的左手邊是哪個方向？",
+   "options": [
+    "西方",
+    "北方",
+    "東方",
+    "西南方"
+   ],
+   "answer": "東方",
+   "explanation": "面向南方時，左手邊是東方，右手邊是西方。"
+  },
+  {
+   "id": "g4-social-013",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "想讓年輕人願意留在家鄉，增加工作機會會有幫助嗎？",
+   "answer": "是",
+   "explanation": "在家鄉找得到工作，年輕人就比較願意留下來。"
+  },
+  {
+   "id": "g4-social-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "參觀別人的宗教活動時，哪一種做法最合適？",
+   "options": [
+    "伸手去拿供品",
+    "擠到最前面拍照",
+    "大聲批評不同信仰",
+    "安靜並遵守規定"
+   ],
+   "answer": "安靜並遵守規定",
+   "explanation": "每個人的信仰可能不同，參觀時要保持尊重。"
+  },
+  {
+   "id": "g4-social-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「人口老化」是指哪一種情形？",
+   "options": [
+    "房子變得很舊",
+    "老年人的比例增加",
+    "每個人都長得很老",
+    "出生的嬰兒變多"
+   ],
+   "answer": "老年人的比例增加",
+   "explanation": "老年人在全部人口中占的比例增加，叫做人口老化。"
+  },
+  {
+   "id": "g4-social-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "阿美族最具代表性的年度祭典是哪一個？",
+   "options": [
+    "豐年祭",
+    "射耳祭",
+    "矮靈祭",
+    "飛魚祭"
+   ],
+   "answer": "豐年祭",
+   "explanation": "阿美族在作物收成後舉行豐年祭，感謝神靈。"
+  },
+  {
+   "id": "g4-social-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "除夕晚上，家人聚在一起吃的那頓飯叫做什麼？",
+   "options": [
+    "滿月酒",
+    "尾牙",
+    "下午茶",
+    "年夜飯"
+   ],
+   "answer": "年夜飯",
+   "explanation": "除夕全家團聚吃年夜飯，也叫圍爐。"
+  },
+  {
+   "id": "g4-social-018",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "工廠把廢水直接排進河裡，會影響下游的居民嗎？",
+   "answer": "是",
+   "explanation": "廢水會汙染河水，影響下游的用水、農田和魚類。"
+  },
+  {
+   "id": "g4-social-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "年輕人離開家鄉到外地生活，下面哪一個原因最常見？",
+   "options": [
+    "想照顧家中長輩",
+    "找工作的機會",
+    "想和鄰居多來往",
+    "想回老家種田"
+   ],
+   "answer": "找工作的機會",
+   "explanation": "工作機會多的地方，常吸引年輕人搬過去。"
+  },
+  {
+   "id": "g4-social-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "冬天吹向臺灣、又冷又強的風，主要是哪一種？",
+   "options": [
+    "東北季風",
+    "東南風",
+    "西南季風",
+    "海龍捲"
+   ],
+   "answer": "東北季風",
+   "explanation": "冬天的東北季風從東北方吹來，常讓氣溫下降。"
+  },
+  {
+   "id": "g4-social-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "養殖漁業大量抽取地下水，最可能造成什麼問題？",
+   "options": [
+    "海水變甜",
+    "山路結冰",
+    "地層下陷",
+    "空氣變稀薄"
+   ],
+   "answer": "地層下陷",
+   "explanation": "地下水抽太多，土地會往下沉，容易淹水。"
+  },
+  {
+   "id": "g4-social-022",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "交通變方便後，人們到較遠的地方上班會變得更容易嗎？",
+   "answer": "是",
+   "explanation": "交通方便，花在路上的時間變少，能去的地方就更遠。"
+  },
+  {
+   "id": "g4-social-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "運送又重又多、不急著到的貨物到國外，常選哪一種方式？",
+   "options": [
+    "貨輪",
+    "飛機",
+    "高鐵",
+    "機車"
+   ],
+   "answer": "貨輪",
+   "explanation": "貨輪載得多，運費較便宜，適合運送大量貨物。"
+  },
+  {
+   "id": "g4-social-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "山坡地的樹被砍光來蓋房子，下大雨時最容易發生什麼？",
+   "options": [
+    "海水倒灌",
+    "土石滑落",
+    "地下水變多",
+    "氣溫突然下降"
+   ],
+   "answer": "土石滑落",
+   "explanation": "樹根能抓住土壤，樹少了，大雨容易把土石沖下來。"
+  },
+  {
+   "id": "g4-social-025",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安從家往北走到路口，再往東走到學校。學校在他家的哪個方向？",
+   "options": [
+    "西北方",
+    "西南方",
+    "東北方",
+    "東南方"
+   ],
+   "answer": "東北方",
+   "explanation": "先往北再往東，學校就在家的東北方。"
+  },
+  {
+   "id": "g4-social-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "茶樹常種在山坡地，和哪一項條件最有關係？",
+   "options": [
+    "土地全都積水",
+    "完全沒有雨",
+    "靠近海水",
+    "排水好又常有霧"
+   ],
+   "answer": "排水好又常有霧",
+   "explanation": "山坡地排水好、常有雲霧，適合茶樹生長。"
+  },
+  {
+   "id": "g4-social-027",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "人口多的地方，通常需要更多學校和醫院嗎？",
+   "answer": "是",
+   "explanation": "人多，讀書和看病的需要也多，要有足夠的公共設施。"
+  },
+  {
+   "id": "g4-social-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "布農族有名的「射耳祭」，早期和哪一種生活方式關係最深？",
+   "options": [
+    "打獵",
+    "種植水稻",
+    "養蠶織布",
+    "開船捕鯨"
+   ],
+   "answer": "打獵",
+   "explanation": "布農族長期在山區生活，射耳祭和狩獵有關。"
+  },
+  {
+   "id": "g4-social-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "老工廠停工後，改成可以參觀和體驗的地方，這是什麼做法？",
+   "options": [
+    "讓原料消失",
+    "讓工廠搬家",
+    "讓產業轉型",
+    "讓產品變貴"
+   ],
+   "answer": "讓產業轉型",
+   "explanation": "保留工廠的特色，加入參觀體驗，讓產業有新的發展。"
+  },
+  {
+   "id": "g4-social-030",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "參加原住民族的祭典時，可以不問就走進舞圈拍照嗎？",
+   "answer": "否",
+   "explanation": "祭典有自己的規矩，要先了解並得到同意，才是尊重。"
+  },
+  {
+   "id": "g4-social-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "雅美族（達悟族）會舉行飛魚祭，和哪一種生活方式最有關？",
+   "options": [
+    "在平原種稻",
+    "依靠海洋生活",
+    "在高山打獵",
+    "以養牛為生"
+   ],
+   "answer": "依靠海洋生活",
+   "explanation": "雅美族住在蘭嶼，飛魚是重要的食物，也影響祭典和生活。"
+  },
+  {
+   "id": "g4-social-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個是人文景觀？",
+   "options": [
+    "溪流",
+    "高山",
+    "海邊的沙灘",
+    "古老的廟宇"
+   ],
+   "answer": "古老的廟宇",
+   "explanation": "廟宇是人建造的，屬於人文景觀。"
+  },
+  {
+   "id": "g4-social-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "農曆 5 月 5 日的端午節，常見的活動是什麼？",
+   "options": [
+    "吃月餅",
+    "划龍舟",
+    "提燈籠",
+    "貼春聯"
+   ],
+   "answer": "划龍舟",
+   "explanation": "端午節有划龍舟、吃粽子和掛艾草等習俗。"
+  },
+  {
+   "id": "g4-social-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "村子裡的年輕人大多搬走，村子最可能遇到什麼問題？",
+   "options": [
+    "路上天天塞車",
+    "學校的學生太多",
+    "房子不夠住",
+    "缺少工作的人手"
+   ],
+   "answer": "缺少工作的人手",
+   "explanation": "年輕人少了，種田、照顧長輩等工作就缺少人手。"
+  },
+  {
+   "id": "g4-social-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "社區裡的長輩越來越多，最需要增加哪一種服務？",
+   "options": [
+    "增加托嬰的地方",
+    "增蓋國小的教室",
+    "送餐和陪伴就醫",
+    "舉辦兒童夏令營"
+   ],
+   "answer": "送餐和陪伴就醫",
+   "explanation": "長輩可能行動不便，送餐和陪伴就醫能照顧他們的生活。"
+  },
+  {
+   "id": "g4-social-036",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "颱風只會帶來災害，對臺灣完全沒有好處嗎？",
+   "answer": "否",
+   "explanation": "颱風的雨水能補充水庫的水，但強風大雨也會造成災害。"
+  },
+  {
+   "id": "g4-social-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "重陽節在農曆 9 月 9 日，現在也是提醒大家做什麼的日子？",
+   "options": [
+    "敬愛長輩",
+    "努力儲蓄",
+    "保護動物",
+    "節省用水"
+   ],
+   "answer": "敬愛長輩",
+   "explanation": "重陽節也是敬老的日子，提醒大家關心長輩。"
+  },
+  {
+   "id": "g4-social-038",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "天氣是指一個地方很多年的平均狀況嗎？",
+   "answer": "否",
+   "explanation": "天氣是短時間的變化，長時間的平均狀況叫做氣候。"
+  },
+  {
+   "id": "g4-social-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清明節前後，許多家庭會做哪一件事來懷念祖先？",
+   "options": [
+    "掃墓",
+    "賞月",
+    "守歲",
+    "拜年"
+   ],
+   "answer": "掃墓",
+   "explanation": "清明節前後，家人會整理祖先的墳墓並祭拜。"
+  },
+  {
+   "id": "g4-social-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "和寄信相比，傳電子郵件最大的好處是什麼？",
+   "options": [
+    "完全不用電",
+    "永遠不會寄錯",
+    "內容一定正確",
+    "很快就能收到"
+   ],
+   "answer": "很快就能收到",
+   "explanation": "電子郵件透過網路傳送，很快就能到對方那裡。"
+  },
+  {
+   "id": "g4-social-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "山區公路常常彎彎曲曲，最主要的原因是什麼？",
+   "options": [
+    "為了多種路樹",
+    "為了讓路程變短",
+    "順著山坡地勢修建",
+    "為了讓車開更快"
+   ],
+   "answer": "順著山坡地勢修建",
+   "explanation": "山坡很陡，公路要繞著山修，坡度才不會太陡。"
+  },
+  {
+   "id": "g4-social-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一般地圖上沒有特別標示方向時，上方代表哪個方向？",
+   "options": [
+    "東方",
+    "北方",
+    "西方",
+    "南方"
+   ],
+   "answer": "北方",
+   "explanation": "一般的地圖上方是北方，下方是南方。"
+  },
+  {
+   "id": "g4-social-043",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "每個家庭都一定要信仰同一種宗教嗎？",
+   "answer": "否",
+   "explanation": "每個人可以自由選擇信仰，也可以沒有信仰。"
+  },
+  {
+   "id": "g4-social-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "多雨地方的老街，商店前常有相連的走廊「騎樓」，好處是什麼？",
+   "options": [
+    "方便停放卡車",
+    "可以曬乾稻穀",
+    "遮雨又遮陽",
+    "可以養雞養鴨"
+   ],
+   "answer": "遮雨又遮陽",
+   "explanation": "走在騎樓下，下雨不會淋溼，太陽大時也不會晒到。"
+  },
+  {
+   "id": "g4-social-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "泰雅族傳統衣服上有美麗的花紋，和哪一項有名的工藝最有關？",
+   "options": [
+    "織布",
+    "造船",
+    "做紙傘",
+    "燒玻璃"
+   ],
+   "answer": "織布",
+   "explanation": "泰雅族的織布技術很有名，花紋也有特別的意思。"
+  },
+  {
+   "id": "g4-social-046",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "朋友傳來的消息一定是真的，可以直接相信嗎？",
+   "answer": "否",
+   "explanation": "朋友也可能被騙，要先查證再決定要不要相信。"
+  },
+  {
+   "id": "g4-social-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在八個方位裡，北方和東方的中間是哪一個方向？",
+   "options": [
+    "西北方",
+    "西南方",
+    "東南方",
+    "東北方"
+   ],
+   "answer": "東北方",
+   "explanation": "北方和東方的中間叫做東北方。"
+  },
+  {
+   "id": "g4-social-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "農曆 8 月 15 日的中秋節，家人常一起吃什麼應景食物？",
+   "options": [
+    "年糕",
+    "月餅",
+    "粽子",
+    "潤餅"
+   ],
+   "answer": "月餅",
+   "explanation": "中秋節月亮又圓又亮，家人會團聚、吃月餅和柚子。"
+  },
+  {
+   "id": "g4-social-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "春天時客家庄的山上開滿白花，被叫做「五月雪」，是哪一種花？",
+   "options": [
+    "櫻花",
+    "菊花",
+    "油桐花",
+    "梅花"
+   ],
+   "answer": "油桐花",
+   "explanation": "油桐花開時像下雪，客家委員會每年舉辦桐花祭。"
+  },
+  {
+   "id": "g4-social-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "第一次去動物園，想找到獅子在哪裡，用哪種地圖最合適？",
+   "options": [
+    "園區導覽圖",
+    "天氣圖",
+    "世界地圖",
+    "全臺鐵路圖"
+   ],
+   "answer": "園區導覽圖",
+   "explanation": "園區導覽圖畫出園內各區的位置。"
+  },
+  {
+   "id": "g4-social-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "稻米收成後，把稻殼去掉變成白米，在哪裡進行最合適？",
+   "options": [
+    "漁市場",
+    "碾米廠",
+    "煉油廠",
+    "造紙廠"
+   ],
+   "answer": "碾米廠",
+   "explanation": "碾米廠用機器去掉稻殼和米糠，變成白米。"
+  },
+  {
+   "id": "g4-social-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "收到「轉傳給十個人就送手機」的訊息，先怎麼做最好？",
+   "options": [
+    "問同學誰先收到",
+    "填上自己的電話",
+    "馬上傳給十個人",
+    "先查證不要轉傳"
+   ],
+   "answer": "先查證不要轉傳",
+   "explanation": "這類訊息常是假的，沒查證就轉傳會讓更多人受騙。"
+  },
+  {
+   "id": "g4-social-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "農曆 7 月，許多廟宇和家庭會準備供品「普渡」，和哪個節日有關？",
+   "options": [
+    "中元節",
+    "元宵節",
+    "重陽節",
+    "端午節"
+   ],
+   "answer": "中元節",
+   "explanation": "農曆 7 月 15 日是中元節，民間有普渡的習俗。"
+  },
+  {
+   "id": "g4-social-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "防災地圖最主要能幫我們找到什麼？",
+   "options": [
+    "買票的地方",
+    "避難的地方",
+    "好吃的小吃店",
+    "最高的大樓"
+   ],
+   "answer": "避難的地方",
+   "explanation": "防災地圖會標出避難場所，發生災害時能快點避難。"
+  },
+  {
+   "id": "g4-social-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一種地方，通常人口最密集？",
+   "options": [
+    "高山的森林",
+    "無人的小島",
+    "交通方便的都市",
+    "坡度很陡的山區"
+   ],
+   "answer": "交通方便的都市",
+   "explanation": "交通方便、工作機會多的地方，住的人通常較多。"
+  },
+  {
+   "id": "g4-social-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道一張地圖畫的是什麼地方，先看什麼？",
+   "options": [
+    "方向標",
+    "紙張大小",
+    "圖例",
+    "圖名"
+   ],
+   "answer": "圖名",
+   "explanation": "圖名會寫出這張地圖的主題或地方。"
+  },
+  {
+   "id": "g4-social-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "學校在公園的北邊，那麼公園在學校的哪一邊？",
+   "options": [
+    "北邊",
+    "東邊",
+    "西邊",
+    "南邊"
+   ],
+   "answer": "南邊",
+   "explanation": "方向是相對的，北邊的相反就是南邊。"
+  },
+  {
+   "id": "g4-social-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "新的快速道路通車後，舊路旁的商店客人變少，最可能的原因是什麼？",
+   "options": [
+    "車子改走新的路",
+    "商店延長營業時間",
+    "商店賣的東西變多",
+    "舊路的路燈變亮"
+   ],
+   "answer": "車子改走新的路",
+   "explanation": "車流改走新路，經過舊路的人少了，客人也變少。"
+  },
+  {
+   "id": "g4-social-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種地形有起伏，但是高度比山地低？",
+   "options": [
+    "盆地",
+    "沙灘",
+    "丘陵",
+    "平原"
+   ],
+   "answer": "丘陵",
+   "explanation": "丘陵的地勢有起伏，高度比山地低，坡度也較緩。"
+  },
+  {
+   "id": "g4-social-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "蘭嶼的雅美族（達悟族）傳統主屋蓋在凹下的地裡，主要好處是什麼？",
+   "options": [
+    "方便停放大船",
+    "減少強風吹襲",
+    "離魚群比較近",
+    "可以存放海水"
+   ],
+   "answer": "減少強風吹襲",
+   "explanation": "主屋只露出屋頂，能減少強風和颱風的影響。"
+  },
+  {
+   "id": "g4-social-061",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一個地方的產業，會永遠都不改變嗎？",
+   "answer": "否",
+   "explanation": "環境、技術和人們的需要改變，產業也會跟著改變。"
+  },
+  {
+   "id": "g4-social-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小安全家從鄉下搬到都市居住，對都市來說這是什麼？",
+   "options": [
+    "人口老化",
+    "人口遷入",
+    "人口出生",
+    "人口遷出"
+   ],
+   "answer": "人口遷入",
+   "explanation": "搬進來叫遷入，搬出去叫遷出。"
+  },
+  {
+   "id": "g4-social-063",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "澎湖居民用石頭在菜園四周砌矮牆，主要是為了什麼？",
+   "options": [
+    "讓雨水進來",
+    "防止小偷",
+    "關住牛羊",
+    "擋住強風"
+   ],
+   "answer": "擋住強風",
+   "explanation": "澎湖冬天風很強，矮牆能擋風，保護蔬菜。"
+  },
+  {
+   "id": "g4-social-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從臺灣本島到澎湖，除了坐船，還可以搭什麼？",
+   "options": [
+    "公車",
+    "高鐵",
+    "飛機",
+    "捷運"
+   ],
+   "answer": "飛機",
+   "explanation": "澎湖和本島隔著海，可以搭船或飛機前往。"
+  },
+  {
+   "id": "g4-social-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想知道從車站搭幾站捷運能到博物館，看哪一種圖最快？",
+   "options": [
+    "捷運路線圖",
+    "校園平面圖",
+    "地形圖",
+    "世界地圖"
+   ],
+   "answer": "捷運路線圖",
+   "explanation": "捷運路線圖會標出每條路線和每一站的順序。"
+  },
+  {
+   "id": "g4-social-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "捷運站設置電梯，主要是方便哪一種人？",
+   "options": [
+    "坐輪椅的人",
+    "沒有買票的人",
+    "趕時間跑步的人",
+    "想拍照的人"
+   ],
+   "answer": "坐輪椅的人",
+   "explanation": "電梯讓坐輪椅、推嬰兒車和行動不便的人能順利搭車。"
+  },
+  {
+   "id": "g4-social-067",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "母親節和聖誕節是由外國傳入的節日嗎？",
+   "answer": "是",
+   "explanation": "這兩個節日從外國傳來，現在很多人也會慶祝。"
+  },
+  {
+   "id": "g4-social-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "古代沒有電話，想告訴遠方家人消息，常用哪一種方法？",
+   "options": [
+    "傳真文件",
+    "寄電子郵件",
+    "打公用電話",
+    "請人帶信"
+   ],
+   "answer": "請人帶信",
+   "explanation": "以前的人寫信請人帶去，要很久才能收到。"
+  },
+  {
+   "id": "g4-social-069",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一個地方居住的人的總數，叫做什麼？",
+   "options": [
+    "出生率",
+    "戶口簿",
+    "人口數",
+    "門牌數"
+   ],
+   "answer": "人口數",
+   "explanation": "人口數是指一個地方一共住了多少人。"
+  },
+  {
+   "id": "g4-social-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "元宵節常見的活動是哪一項？",
+   "options": [
+    "登高、敬老",
+    "提燈籠、猜燈謎",
+    "划龍舟、立蛋",
+    "掃墓、吃潤餅"
+   ],
+   "answer": "提燈籠、猜燈謎",
+   "explanation": "農曆 1 月 15 日是元宵節，有賞燈、猜燈謎和吃元宵等習俗。"
+  },
+  {
+   "id": "g4-social-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "越南的河粉、義大利的披薩在臺灣都吃得到，這說明什麼？",
+   "options": [
+    "大家只能吃外國菜",
+    "各地文化互相交流",
+    "外國食物都比較好",
+    "臺灣沒有自己的食物"
+   ],
+   "answer": "各地文化互相交流",
+   "explanation": "不同地方的人來往，會把飲食文化帶到各地。"
+  },
+  {
+   "id": "g4-social-072",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一臺腳踏車的所有零件，一定要由同一家工廠製造嗎？",
+   "answer": "否",
+   "explanation": "輪胎、車架和煞車常由不同工廠生產，再組裝起來。"
+  },
+  {
+   "id": "g4-social-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地勢低平寬廣，四周沒有被山圍住，這是哪一種地形？",
+   "options": [
+    "山地",
+    "盆地",
+    "丘陵",
+    "平原"
+   ],
+   "answer": "平原",
+   "explanation": "平原低平寬廣，交通方便，常有很多人居住。"
+  },
+  {
+   "id": "g4-social-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "地方特產貼上產地和生產者的資料，對買的人有什麼好處？",
+   "options": [
+    "知道東西從哪裡來",
+    "可以不用付錢",
+    "東西一定不會壞",
+    "價錢一定最低"
+   ],
+   "answer": "知道東西從哪裡來",
+   "explanation": "標示清楚，買的人可以了解來源，比較安心。"
+  },
+  {
+   "id": "g4-social-075",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "不同族群的人，可以一起生活、互相學習嗎？",
+   "answer": "是",
+   "explanation": "互相認識和尊重，大家的生活會更豐富。"
+  },
+  {
+   "id": "g4-social-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "農夫把產品放到網路上賣，最大的改變是什麼？",
+   "options": [
+    "不必再照顧作物",
+    "水果會長得更快",
+    "客人可以來自各地",
+    "不需要包裝"
+   ],
+   "answer": "客人可以來自各地",
+   "explanation": "網路能讓遠方的客人直接買到產品。"
+  },
+  {
+   "id": "g4-social-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "搭公車時，應該讓車上的人先下車，再排隊上車嗎？",
+   "answer": "是",
+   "explanation": "先下後上，上下車才會順利又安全。"
+  },
+  {
+   "id": "g4-social-078",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "文化交流時，兩種文化可能合在一起，變成新的東西嗎？",
+   "answer": "是",
+   "explanation": "例如把本地食材加進外國料理，就會變成新的口味。"
+  },
+  {
+   "id": "g4-social-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "公車上用國語、臺語、客語等不同語言廣播，主要的好處是什麼？",
+   "options": [
+    "讓公車開得更快",
+    "讓更多人聽得懂",
+    "讓車票變便宜",
+    "讓乘客不能睡覺"
+   ],
+   "answer": "讓更多人聽得懂",
+   "explanation": "不同乘客熟悉的語言不同，多種語言廣播能服務更多人。"
+  },
+  {
+   "id": "g4-social-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "海邊陽光強、雨水少的地方，以前比較適合發展哪一種產業？",
+   "options": [
+    "伐木",
+    "種茶",
+    "晒鹽",
+    "採香菇"
+   ],
+   "answer": "晒鹽",
+   "explanation": "陽光強、雨水少，海水容易晒乾，就能得到鹽。"
+  },
+  {
+   "id": "g4-social-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一年中，出生和遷入的總人數比死亡和遷出的多，當地人口會怎麼變？",
+   "options": [
+    "增加",
+    "全部變老",
+    "減少",
+    "完全不變"
+   ],
+   "answer": "增加",
+   "explanation": "出生和遷入會讓人口增加，死亡和遷出會讓人口減少。"
+  },
+  {
+   "id": "g4-social-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個是自然景觀？",
+   "options": [
+    "老街",
+    "燈塔",
+    "水庫",
+    "瀑布"
+   ],
+   "answer": "瀑布",
+   "explanation": "瀑布是大自然形成的，水庫、老街和燈塔是人建造的。"
+  },
+  {
+   "id": "g4-social-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣在 5 月到 6 月常連續下雨好幾天，這段時間叫做什麼？",
+   "options": [
+    "梅雨季",
+    "雪季",
+    "颱風季",
+    "乾季"
+   ],
+   "answer": "梅雨季",
+   "explanation": "每年 5 月到 6 月是臺灣的梅雨季。"
+  },
+  {
+   "id": "g4-social-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "種稻、養魚和養雞，屬於哪一類產業？",
+   "options": [
+    "服務業",
+    "運輸業",
+    "農林漁牧業",
+    "製造業"
+   ],
+   "answer": "農林漁牧業",
+   "explanation": "直接從大自然種植、捕撈或飼養，屬於農林漁牧業。"
+  },
+  {
+   "id": "g4-social-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "上班時間路上常塞車，哪個做法最能減少車輛？",
+   "options": [
+    "每人開一輛車",
+    "把車停在路邊",
+    "全部改開大車",
+    "搭大眾運輸工具"
+   ],
+   "answer": "搭大眾運輸工具",
+   "explanation": "很多人一起搭公車或捷運，路上的車子就會變少。"
+  },
+  {
+   "id": "g4-social-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "很多臨海的地方有媽祖廟，和早期居民的哪一種需要最有關係？",
+   "options": [
+    "祈求天氣變冷",
+    "祈求海上平安",
+    "祈求生意興隆",
+    "祈求考試順利"
+   ],
+   "answer": "祈求海上平安",
+   "explanation": "媽祖被視為海上的守護神，早期渡海和捕魚的人會祈求平安。"
+  },
+  {
+   "id": "g4-social-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "颱風來以前，下面哪一件事應該先做？",
+   "options": [
+    "打開全部窗戶",
+    "收好陽臺的花盆",
+    "到海邊看大浪",
+    "去溪邊露營"
+   ],
+   "answer": "收好陽臺的花盆",
+   "explanation": "花盆可能被強風吹落砸到人，要先收進屋裡。"
+  },
+  {
+   "id": "g4-social-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一年之中白天最短、晚上最長，許多家庭會吃湯圓，是哪一天？",
+   "options": [
+    "夏至",
+    "元旦",
+    "除夕",
+    "冬至"
+   ],
+   "answer": "冬至",
+   "explanation": "冬至在國曆 12 月 21 日到 23 日之間，有吃湯圓的習俗。"
+  },
+  {
+   "id": "g4-social-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同一天裡，高山上的氣溫通常比平地怎麼樣？",
+   "options": [
+    "比較低",
+    "完全一樣",
+    "比較高",
+    "有時高有時低"
+   ],
+   "answer": "比較低",
+   "explanation": "地勢越高，氣溫通常越低，所以上高山要多帶衣服。"
+  },
+  {
+   "id": "g4-social-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "排灣族傳統命名，會在個人名字後面加上什麼？",
+   "options": [
+    "喜歡的動物",
+    "出生的月份",
+    "家屋名",
+    "學校的名字"
+   ],
+   "answer": "家屋名",
+   "explanation": "排灣族傳統姓名由個人名和家屋名組成。"
+  },
+  {
+   "id": "g4-social-091",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "大家到風景區玩時，在石頭上刻字會破壞景觀嗎？",
+   "answer": "是",
+   "explanation": "刻字的痕跡很難消失，會讓後來的人看不到原來的樣子。"
+  },
+  {
+   "id": "g4-social-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用手機地圖查路線，又看了路邊的指示牌，這樣做的好處是什麼？",
+   "options": [
+    "手機會更省電",
+    "道路會變得更短",
+    "可以互相確認位置",
+    "不必遵守紅綠燈"
+   ],
+   "answer": "可以互相確認位置",
+   "explanation": "手機地圖可能沒有更新，和路牌對照比較不會走錯。"
+  },
+  {
+   "id": "g4-social-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蔬菜從產地送到市場，最需要哪一種工作的人幫忙？",
+   "options": [
+    "導遊",
+    "理髮師",
+    "攝影師",
+    "貨車司機"
+   ],
+   "answer": "貨車司機",
+   "explanation": "貨車司機把蔬菜從產地送到市場，大家才買得到。"
+  },
+  {
+   "id": "g4-social-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "圖書館在車站的東南方，從圖書館回車站要往哪個方向走？",
+   "options": [
+    "東北方",
+    "西北方",
+    "東南方",
+    "西南方"
+   ],
+   "answer": "西北方",
+   "explanation": "東南方的相反方向是西北方，所以要往西北方走。"
+  },
+  {
+   "id": "g4-social-095",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "雅美族（達悟族）的父母，傳統上在什麼時候會改名字？",
+   "options": [
+    "第一個孩子出生後",
+    "搬新家的時候",
+    "捕到第一條魚時",
+    "每年過生日時"
+   ],
+   "answer": "第一個孩子出生後",
+   "explanation": "依雅美族傳統，長子或長女出生後，父母會改用新的名字。"
+  },
+  {
+   "id": "g4-social-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想在山坡上種茶又要保護土壤，哪一種方法比較好？",
+   "options": [
+    "讓坡面都不長草",
+    "把石頭全部搬走",
+    "整理成階梯狀",
+    "把樹全部砍掉"
+   ],
+   "answer": "整理成階梯狀",
+   "explanation": "一階階的平臺能減慢水流，土壤比較不會流失。"
+  },
+  {
+   "id": "g4-social-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "面向北方站好，你的右手邊是哪個方向？",
+   "options": [
+    "東方",
+    "南方",
+    "西方",
+    "東南方"
+   ],
+   "answer": "東方",
+   "explanation": "面向北方時，右手邊是東方，左手邊是西方。"
+  },
+  {
+   "id": "g4-social-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種是在軌道上行駛的交通工具？",
+   "options": [
+    "機車",
+    "遊覽車",
+    "計程車",
+    "火車"
+   ],
+   "answer": "火車",
+   "explanation": "火車在鐵軌上行駛，計程車和遊覽車在馬路上行駛。"
+  },
+  {
+   "id": "g4-social-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "太陽大約從哪個方向升起？",
+   "options": [
+    "南方",
+    "東方",
+    "北方",
+    "西方"
+   ],
+   "answer": "東方",
+   "explanation": "太陽從東方升起，從西方落下，可以幫忙辨認方向。"
+  },
+  {
+   "id": "g4-social-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "四周被山地或丘陵圍住，中間比較低平，這是哪一種地形？",
+   "options": [
+    "盆地",
+    "山地",
+    "平原",
+    "臺地"
+   ],
+   "answer": "盆地",
+   "explanation": "盆地的形狀像臉盆，四周高、中間低。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

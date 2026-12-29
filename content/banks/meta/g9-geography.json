@@ -1,0 +1,388 @@
+{
+ "questions": {
+  "g9-geography-001": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Romance_languages"
+  },
+  "g9-geography-002": {
+   "topic": "地名與食品議題",
+   "source": "https://zh.wikipedia.org/zh-tw/冷鏈"
+  },
+  "g9-geography-003": {
+   "topic": "地名與食品議題",
+   "source": "https://zh.wikipedia.org/zh-tw/高雄市"
+  },
+  "g9-geography-004": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/埃特納火山"
+  },
+  "g9-geography-005": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Permafrost"
+  },
+  "g9-geography-006": {
+   "topic": "全球環境與海洋議題",
+   "source": "https://zh.wikipedia.org/zh-tw/碳足跡"
+  },
+  "g9-geography-007": {
+   "topic": "大洋洲與兩極",
+   "source": "https://en.wikipedia.org/wiki/Northern_Sea_Route"
+  },
+  "g9-geography-008": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://zh.wikipedia.org/zh-tw/巴拿馬運河"
+  },
+  "g9-geography-009": {
+   "topic": "地名與食品議題"
+  },
+  "g9-geography-010": {
+   "topic": "全球環境與海洋議題",
+   "source": "https://zh.wikipedia.org/zh-tw/蒙特婁議定書"
+  },
+  "g9-geography-011": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Energy_in_Norway"
+  },
+  "g9-geography-012": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/2004_enlargement_of_the_European_Union"
+  },
+  "g9-geography-013": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Religion_in_Russia"
+  },
+  "g9-geography-014": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/申根公約"
+  },
+  "g9-geography-015": {
+   "topic": "地名與食品議題",
+   "source": "https://mohw.gov.tw/cp-2704-20513-1.html"
+  },
+  "g9-geography-016": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/阿爾卑斯山"
+  },
+  "g9-geography-017": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://zh.wikipedia.org/zh-tw/矽谷"
+  },
+  "g9-geography-018": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Olive"
+  },
+  "g9-geography-019": {
+   "topic": "全球環境與海洋議題"
+  },
+  "g9-geography-020": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Energy_in_Russia"
+  },
+  "g9-geography-021": {
+   "topic": "地名與食品議題",
+   "source": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/65816"
+  },
+  "g9-geography-022": {
+   "topic": "大洋洲與兩極",
+   "source": "https://en.wikipedia.org/wiki/Climate_of_Australia"
+  },
+  "g9-geography-023": {
+   "topic": "大洋洲與兩極",
+   "source": "https://www.ats.aq/e/antarctictreaty.html"
+  },
+  "g9-geography-024": {
+   "topic": "大洋洲與兩極",
+   "source": "https://zh.wikipedia.org/zh-tw/大堡礁"
+  },
+  "g9-geography-025": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Offshore_wind_power"
+  },
+  "g9-geography-026": {
+   "topic": "大洋洲與兩極",
+   "source": "https://en.wikipedia.org/wiki/Great_Artesian_Basin"
+  },
+  "g9-geography-027": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/峽灣"
+  },
+  "g9-geography-028": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Oceanic_climate"
+  },
+  "g9-geography-029": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/El_Niño–Southern_Oscillation"
+  },
+  "g9-geography-030": {
+   "topic": "全球環境與海洋議題",
+   "source": "https://zh.wikipedia.org/zh-tw/公海"
+  },
+  "g9-geography-031": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Mississippi_River"
+  },
+  "g9-geography-032": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://zh.wikipedia.org/zh-tw/巴西"
+  },
+  "g9-geography-033": {
+   "topic": "大洋洲與兩極",
+   "source": "https://zh.wikipedia.org/zh-tw/南島語系"
+  },
+  "g9-geography-034": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://zh.wikipedia.org/zh-tw/亞馬遜雨林"
+  },
+  "g9-geography-035": {
+   "topic": "大洋洲與兩極",
+   "source": "https://zh.wikipedia.org/zh-tw/吐瓦魯"
+  },
+  "g9-geography-036": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Pampas"
+  },
+  "g9-geography-037": {
+   "topic": "全球環境與海洋議題",
+   "source": "https://zh.wikipedia.org/zh-tw/微塑膠"
+  },
+  "g9-geography-038": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Tornado_Alley"
+  },
+  "g9-geography-039": {
+   "topic": "北美洲與中南美洲"
+  },
+  "g9-geography-040": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Russia"
+  },
+  "g9-geography-041": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://zh.wikipedia.org/zh-tw/洛磯山脈"
+  },
+  "g9-geography-042": {
+   "topic": "地名與食品議題",
+   "source": "https://zh.wikipedia.org/zh-tw/水圳"
+  },
+  "g9-geography-043": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/烏拉山脈"
+  },
+  "g9-geography-044": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Amazon_rainforest"
+  },
+  "g9-geography-045": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://zh.wikipedia.org/zh-tw/美墨加協定"
+  },
+  "g9-geography-046": {
+   "topic": "地名與食品議題",
+   "source": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/65816"
+  },
+  "g9-geography-047": {
+   "topic": "大洋洲與兩極",
+   "source": "https://en.wikipedia.org/wiki/Fauna_of_Australia"
+  },
+  "g9-geography-048": {
+   "topic": "大洋洲與兩極",
+   "source": "https://en.wikipedia.org/wiki/Arctic_sea_ice_decline"
+  },
+  "g9-geography-049": {
+   "topic": "地名與食品議題",
+   "source": "https://zh.wikipedia.org/zh-tw/新營區"
+  },
+  "g9-geography-050": {
+   "topic": "地名與食品議題",
+   "source": "https://en.wikipedia.org/wiki/Food_miles"
+  },
+  "g9-geography-051": {
+   "topic": "大洋洲與兩極",
+   "source": "https://en.wikipedia.org/wiki/White_Australia_policy"
+  },
+  "g9-geography-052": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/魯爾區"
+  },
+  "g9-geography-053": {
+   "topic": "北美洲與中南美洲"
+  },
+  "g9-geography-054": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Sun_Belt"
+  },
+  "g9-geography-055": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/英國脫離歐盟"
+  },
+  "g9-geography-056": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://zh.wikipedia.org/zh-tw/安地斯山脈"
+  },
+  "g9-geography-057": {
+   "topic": "全球環境與海洋議題"
+  },
+  "g9-geography-058": {
+   "topic": "歐洲與俄羅斯"
+  },
+  "g9-geography-059": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/西伯利亞鐵路"
+  },
+  "g9-geography-060": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/歐元區"
+  },
+  "g9-geography-061": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/North_Atlantic_Current"
+  },
+  "g9-geography-062": {
+   "topic": "全球環境與海洋議題",
+   "source": "https://zh.wikipedia.org/zh-tw/淨零排放"
+  },
+  "g9-geography-063": {
+   "topic": "歐洲與俄羅斯"
+  },
+  "g9-geography-064": {
+   "topic": "地名與食品議題",
+   "source": "https://zh.wikipedia.org/zh-tw/大員"
+  },
+  "g9-geography-065": {
+   "topic": "大洋洲與兩極",
+   "source": "https://en.wikipedia.org/wiki/Great_Dividing_Range"
+  },
+  "g9-geography-066": {
+   "topic": "北美洲與中南美洲"
+  },
+  "g9-geography-067": {
+   "topic": "地名與食品議題",
+   "source": "https://taft.moa.gov.tw/"
+  },
+  "g9-geography-068": {
+   "topic": "全球環境與海洋議題"
+  },
+  "g9-geography-069": {
+   "topic": "地名與食品議題",
+   "source": "https://lawdata.com.tw/tw/detail.aspx?no=520093"
+  },
+  "g9-geography-070": {
+   "topic": "北美洲與中南美洲"
+  },
+  "g9-geography-071": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/冰島"
+  },
+  "g9-geography-072": {
+   "topic": "地名與食品議題"
+  },
+  "g9-geography-073": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Mining_in_Chile"
+  },
+  "g9-geography-074": {
+   "topic": "大洋洲與兩極",
+   "source": "https://en.wikipedia.org/wiki/Iron_ore_in_Australia"
+  },
+  "g9-geography-075": {
+   "topic": "全球環境與海洋議題",
+   "source": "https://oceanservice.noaa.gov/facts/acidification.html"
+  },
+  "g9-geography-076": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Favela"
+  },
+  "g9-geography-077": {
+   "topic": "全球環境與海洋議題",
+   "source": "https://en.wikipedia.org/wiki/Sea_ice"
+  },
+  "g9-geography-078": {
+   "topic": "大洋洲與兩極",
+   "source": "https://en.wikipedia.org/wiki/Geothermal_power_in_New_Zealand"
+  },
+  "g9-geography-079": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Mediterranean_climate"
+  },
+  "g9-geography-080": {
+   "topic": "全球環境與海洋議題",
+   "source": "https://zh.wikipedia.org/zh-tw/巴黎協定"
+  },
+  "g9-geography-081": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://en.wikipedia.org/wiki/Windmills_in_the_Netherlands"
+  },
+  "g9-geography-082": {
+   "topic": "北美洲與中南美洲"
+  },
+  "g9-geography-083": {
+   "topic": "大洋洲與兩極",
+   "source": "https://en.wikipedia.org/wiki/Demographics_of_Australia"
+  },
+  "g9-geography-084": {
+   "topic": "大洋洲與兩極",
+   "source": "https://zh.wikipedia.org/zh-tw/北極熊"
+  },
+  "g9-geography-085": {
+   "topic": "大洋洲與兩極",
+   "source": "https://zh.wikipedia.org/zh-tw/毛利人"
+  },
+  "g9-geography-086": {
+   "topic": "大洋洲與兩極",
+   "source": "https://zh.wikipedia.org/zh-tw/因紐特人"
+  },
+  "g9-geography-087": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Forestry_in_Canada"
+  },
+  "g9-geography-088": {
+   "topic": "歐洲與俄羅斯"
+  },
+  "g9-geography-089": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Great_Lakes"
+  },
+  "g9-geography-090": {
+   "topic": "地名與食品議題"
+  },
+  "g9-geography-091": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://zh.wikipedia.org/zh-tw/魁北克"
+  },
+  "g9-geography-092": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/申根公約"
+  },
+  "g9-geography-093": {
+   "topic": "大洋洲與兩極",
+   "source": "https://zh.wikipedia.org/zh-tw/南極洲"
+  },
+  "g9-geography-094": {
+   "topic": "地名與食品議題"
+  },
+  "g9-geography-095": {
+   "topic": "北美洲與中南美洲"
+  },
+  "g9-geography-096": {
+   "topic": "全球環境與海洋議題",
+   "source": "https://oceanservice.noaa.gov/facts/sealevel.html"
+  },
+  "g9-geography-097": {
+   "topic": "歐洲與俄羅斯",
+   "source": "https://zh.wikipedia.org/zh-tw/鹿特丹港"
+  },
+  "g9-geography-098": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Spanish_language"
+  },
+  "g9-geography-099": {
+   "topic": "北美洲與中南美洲",
+   "source": "https://en.wikipedia.org/wiki/Maquiladora"
+  },
+  "g9-geography-100": {
+   "topic": "地名與食品議題",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0030093"
+  }
+ }
+}
