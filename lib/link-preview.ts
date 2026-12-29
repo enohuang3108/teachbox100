@@ -2,8 +2,8 @@ import { ogImagePath, OG_SIZE } from "@/lib/og-image";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 
-/** 替 LINE、FB、Slack 等抓預覽的程式。Cubot 是手機牌子，不算 */
-const CRAWLER = /(?<!cu)bot|crawler|spider|facebookexternalhit|line-poker|whatsapp|preview|pinterest|embedly/i;
+/** 替 LINE、FB、Slack 等抓預覽的程式。Cubot 是手機牌子、App 內建瀏覽器只帶 App 名字，都是人 */
+const CRAWLER = /(?<!cu)bot|crawler|spider|facebookexternalhit|line-poker|^whatsapp\/|uripreview|embedly/i;
 export const isCrawler = (agent: string | null) => !!agent && CRAWLER.test(agent);
 
 /** 來抓預覽的：給它標題和圖就好，不轉走（轉走只會看到單元自己的介紹）。人一律照常轉到單元 */

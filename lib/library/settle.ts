@@ -25,7 +25,7 @@ const cut = (raw: string, max: number) => {
 function holdReason(bank: SavedBank, unknownNames: string[], choice: string | null, byDefault: boolean | null): HoldReason | null {
   if (choice === "private") return "private";
   if (unknownNames.length) return "names"; // 按過共享也一樣：那時候還沒有這個名字
-  // 太少的一律不共享；按過共享的記著，題數補到了就會開始
+  // 太少的一律不共享
   const few = sharedQuestions(bank).length < MIN_SHARED;
   if (choice === "share") return few ? "small" : null;
   if (byDefault === null) return "unasked";
@@ -105,6 +105,8 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
     await query("select 1 from bank_shares where user_id = $1 and bank_id = $2 for update", [userId, row.id]);
     const [content, seen] = [contentMark(bank), seenMark(bank, profile?.name ?? "")];
     const state = (await query<{ state: "hidden" | "removed" | null }>("select bank_verdict($1, $2, $3) as state", [joinedId(row.code), seen, content])).rows[0].state;
+    // 收回之後畫面顯示的是關著：按過的共享不算數了，補到題數時照預設，不會悄悄又公開
+    const reset = row.choice === "share" && sharedQuestions(bank).length < MIN_SHARED;
     const held = holdReason(bank, unknown, row.choice ?? (bank.private ? "private" : null), byDefault);
     // 被擋的這一版也標記起來：隱藏中的題庫怎麼改都要管理者看過現在這一版。從來沒要公開、只是題目剛好一樣的不算
     const flagged = await query(
@@ -114,7 +116,7 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
       [joinedId(row.code), seen, content, state !== null, held === null],
     );
     const reason = flagged.rows.length ? state : held;
-    await query("update bank_shares set open = $3, reason = $4, content = $5, seen = $6 where user_id = $1 and bank_id = $2", [userId, row.id, reason === null, reason, content, seen]);
+    await query("update bank_shares set open = $3, reason = $4, content = $5, seen = $6, choice = case when $7 then null else choice end where user_id = $1 and bank_id = $2", [userId, row.id, reason === null, reason, content, seen, reset]);
     // 只差管理者審核的留著那一列：他才看得到內容，放行也能馬上恢復
     if (held !== null) {
       await query("delete from public_banks where user_id = $1 and bank_id = $2", [userId, row.id]);

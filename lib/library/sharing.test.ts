@@ -145,6 +145,18 @@ describe("要不要自動共享", () => {
     expect(await state()).toEqual({ 少: "small", 抄: true });
   });
 
+  it("預設不共享時，自己打開的刪到不滿 5 題收回後，補回來也不會悄悄公開", async () => {
+    const questions = [1, 2, 3, 4, 5].map((n) => q(String(n)));
+    await setDefault("u1", false);
+    await sync("u1", [bank("自然", T, { questions })]);
+    await setOpen("u1", "自然", true);
+    expect(await state()).toEqual({ 自然: true });
+    await sync("u1", [bank("自然", T + 1, { questions: questions.slice(0, 4) })]);
+    expect(await state()).toEqual({ 自然: "small" });
+    await sync("u1", [bank("自然", T + 2, { questions })]);
+    expect(await state()).toEqual({ 自然: "private" });
+  });
+
   it.each(["題目", "選項", "答案", "解析", "名稱"])("%s出現名單上的學生姓名就不放", async (where) => {
     const name = "王小明";
     const bad = { ...q("0"), ...(where === "題目" && { text: `王 小明有 3 顆蘋果` }), ...(where === "選項" && { type: "choice", options: [name, "是"] }), ...(where === "答案" && { type: "short", answer: name }), ...(where === "解析" && { explanation: `${name}答對了` }) };
