@@ -56,7 +56,12 @@ try {
       process.exit(1);
     }
   else console.log("資料庫裡沒有分享連結可以比對 DATA_KEY，請自己確認拿對了");
-  const { written, codes } = await site.publishOfficial(banks, { dryRun });
+  const { written, codes } = await site.publishOfficial(banks, {
+    dryRun,
+    // 每份要跟資料庫來回十幾次，全部重寫要好幾分鐘
+    onProgress: (done, total, title) => console.log(`第 ${done}／${total} 份　${title}`),
+  });
+  if (!dryRun && written.length) console.log("全部存進資料庫了");
   console.log(`${dryRun ? "會寫" : "寫好"} ${written.length} 份，${banks.length - written.length} 份沒變\n${written.map((title) => `  ${title}`).join("\n")}`);
   if (codes.length) {
     if (process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL) await site.noteChanged(["public-banks", ...codes.map(site.joinedId)]);

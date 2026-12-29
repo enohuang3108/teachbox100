@@ -9,7 +9,7 @@ import { lockUser, settle } from "./settle";
  * 把 repo 裡的官方題庫放進共享題庫。跟老師的題庫走同一套：代碼、檢舉、審核、局數都一樣，差別只有作者是官方帳號。
  * 可以重跑：內容沒變的不動，代碼永遠是同一個。回傳寫了哪幾份，與 commit 之後要失效的代碼。
  */
-export async function publishOfficial(banks: SavedBank[], { dryRun = false } = {}) {
+export async function publishOfficial(banks: SavedBank[], { dryRun = false, onProgress = () => {} }: { dryRun?: boolean; onProgress?: (done: number, total: number, title: string) => void } = {}) {
   return transaction(async (query) => {
     const box = (id: string) => `library:${OFFICIAL_USER}:bank:${id}`;
     await lockUser(query, OFFICIAL_USER);
@@ -23,7 +23,8 @@ export async function publishOfficial(banks: SavedBank[], { dryRun = false } = {
     await query(`insert into "user" (id, name, email, "emailVerified", "updatedAt") values ($1, 'TeachBox100', 'official@teachbox100.invalid', false, now()) on conflict (id) do nothing`, [OFFICIAL_USER]);
     await query("insert into authors (user_id, name, by_default) values ($1, 'TeachBox100', true) on conflict (user_id) do nothing", [OFFICIAL_USER]);
     const codes: string[] = [];
-    for (const bank of todo) {
+    for (const [i, bank] of todo.entries()) {
+      onProgress(i + 1, todo.length, bank.title);
       await query(
         `insert into library (user_id, kind, id, payload, updated_at) values ($1, 'bank', $2, $3, $4)
          on conflict (user_id, kind, id) do update set payload = excluded.payload, updated_at = excluded.updated_at, rev = nextval('library_rev')`,
