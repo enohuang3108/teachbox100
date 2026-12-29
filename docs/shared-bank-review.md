@@ -3,7 +3,7 @@
 背景與取捨在 [ADR-0002](adr/0002-accounts-and-cloud-data.md)。判斷只寫在資料庫函式 `bank_verdict` 與 `bank_taken_down`（`db/migrations/0005_public_banks.sql`），
 會寫入的規則在 `lib/library/review.mjs`，伺服器、管理者指令、測試共用。改規則先改這張表，再改 `lib/library/review.test.ts`：測試照編號逐格涵蓋。
 
-有人檢舉時送一則到 Sentry（`lib/library/tell-admin.ts`）：題庫名稱、原因、說明、幾個人檢舉、要下的指令，不含檢舉的是誰。檢舉再多次也不會自動停用（2026-12-29 定案，以前是滿 3 人先隱藏：三個帳號串通就能弄掉別人的題庫）。
+有人檢舉時送一則到 Sentry（`lib/library/tell-admin.ts`）：題庫名稱、原因、說明、幾個人檢舉、要下的指令，不含檢舉的是誰；原因是個資時不送名稱與說明，用指令看。檢舉之後作者改過內容的，指令照樣列出現在這一版。官方題庫發佈時就算放行，別人抄去的那份被下架不會連累它。檢舉再多次也不會自動停用（2026-12-29 定案，以前是滿 3 人先隱藏：三個帳號串通就能弄掉別人的題庫）。
 管理者看過內容再決定：`hide` 先停用、`restore` 放行、`remove` 下架。
 
 ## 兩條規則

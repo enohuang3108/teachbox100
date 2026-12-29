@@ -48,7 +48,7 @@ function unseal(payload, context) {
 
 function print(v) {
   const state = v.state === "removed" ? "已下架" : v.state === "hidden" ? "已隱藏" : v.approved ? "共享中（放行過）" : "共享中";
-  console.log(`\n${v.hash}\n  ${state}  檢舉：${v.reasons.map((r, i) => `${REASONS[r] ?? safe(r)}${v.notes[i] ? `（${safe(v.notes[i])}）` : ""}`).join("、") || "無"}`);
+  console.log(`\n${v.hash}\n  ${state}  檢舉：${v.reasons.map((r, i) => `${REASONS[r] ?? safe(r)}${v.notes[i] ? `（${safe(v.notes[i])}）` : ""}`).join("、") || "無"}${v.edited ? "  ⚠ 檢舉之後內容改過" : ""}`);
   if (v.gone) return console.log("  這一版已經改掉或刪掉，只剩雜湊（作者還有別的版本時，處理要加 --old）");
   if (!v.payload) return console.log("  現在沒有要公開，內容不顯示");
   const bank = unseal(v.payload, `library:${v.user_id}:bank:${v.bank_id}`);

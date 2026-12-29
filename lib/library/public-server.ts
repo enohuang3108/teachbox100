@@ -66,7 +66,7 @@ export async function report(reporterId: string, code: string, reason: Reason, n
       [user_id, bank_id, reporterId, reason, note, seen, content],
     );
     if (!added.rows.length) return { result: "ok" };
-    const { rows: people } = await query<{ n: number }>("select count(*)::int as n from bank_reports where user_id = $1 and bank_id = $2 and seen = $3 and not handled", [user_id, bank_id, seen]);
+    const { rows: people } = await query<{ n: number }>("select count(distinct reporter_id)::int as n from bank_reports where user_id = $1 and bank_id = $2 and not handled", [user_id, bank_id]);
     return { result: "ok", news: { title: title ?? "", hash, reason, note, people: people[0].n } };
   });
   if (news) await tellAdmin(news);

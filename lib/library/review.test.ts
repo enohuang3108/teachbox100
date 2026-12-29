@@ -172,9 +172,12 @@ describe("檢舉", () => {
     expect(await list()).toEqual([]);
     await three();
     expect(await list()).toMatchObject([{ hash: A, reasons: ["copyright", "copyright", "copyright"] }]);
+    // 改一個字躲不掉：列的是現在這一版，看過就算處理完
     await save("B");
     await report("u2", code, "unfit", "內容不適合");
-    expect(await list()).toMatchObject([{ hash: await now(), reasons: ["unfit"] }]);
+    expect(await list()).toMatchObject([{ hash: await now(), edited: true, reasons: ["copyright", "copyright", "copyright", "unfit"] }]);
+    await review("restore", await now());
+    expect(await list()).toEqual([]);
     expect(await status()).toBe("共享中");
   });
 

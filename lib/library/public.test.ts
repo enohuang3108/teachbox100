@@ -92,6 +92,18 @@ describe("共享題庫", () => {
     expect(await titles({ official: true, query: "改過" })).toEqual(["改過"]);
   });
 
+  it("別人複製官方題目再放壞內容：下架那一份，官方的不受影響；官方的自己還是停用得掉，重發也不會放出來", async () => {
+    const mine = bank("g0", T, { subject: "數學" }).data as SavedBank;
+    await publishOfficial([mine]);
+    await sync("u1", [bank("抄的", T, { title: "壞名稱", questions: mine.questions })]);
+    await admin("remove", await codeOf("抄的", "u1"));
+    expect(await titles()).toEqual(["g0"]);
+    await admin("hide", await codeOf("g0", "teachbox100"));
+    await publishOfficial([mine]);
+    await noteChanged(["public-banks"]);
+    expect(await titles()).toEqual([]);
+  });
+
   it.each(["new", "plays"] as const)("照 %s 排時分頁不漏也不重複", async (sort) => {
     const ids = Array.from({ length: 45 }, (_, i) => `b${i}`);
     for (const id of ids) await sync("u1", [bank(id)]);
