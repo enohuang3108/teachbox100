@@ -12,7 +12,7 @@ import { BankFacts } from "@/components/molecules/BankFacts";
 import { BankEditor } from "@/components/organisms/BankEditor";
 import { JoinBankDialog } from "@/components/organisms/JoinBankDialog";
 import { JoinedBankViewer, saveAsOwn } from "@/components/organisms/JoinedBankViewer";
-import { saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
+import { saveBank, useBankTools } from "@/components/organisms/useBankTools";
 import { BANK_REF, bankCodeFrom } from "@/lib/library/bank-code";
 import { refreshJoined } from "@/lib/library/follow";
 import { useMyPlays } from "@/lib/library/my-plays";
@@ -21,7 +21,8 @@ import { bankFull } from "@/lib/library/full";
 import { copyTitle, fingerprint, MAX_BANKS, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, difficultyOf, type Difficulty } from "@/lib/questions/types";
 import { cn } from "@/lib/utils";
-import { Copy, Download, Plus, Trash2, Upload } from "lucide-react";
+import { Copy, Download, Plus, Search, Trash2, Upload } from "lucide-react";
+import { Link } from "next-view-transitions";
 import { useEffect, useState } from "react";
 
 /** 超過這個數才需要找 */
@@ -80,10 +81,21 @@ export function BankList() {
         count={banks.length}
         max={MAX_BANKS}
         unit="份"
-        empty={{ image: "/images/covers/cutout/question-bank.webp", title: "還沒有題庫" }}
+        empty={{
+          image: "/images/covers/cutout/question-bank.webp",
+          title: "還沒有題庫",
+          action: (
+            <Pill asChild soft>
+              <Link href="/my/shared">
+                <Search className="size-5" aria-hidden />
+                搜尋共享題庫
+              </Link>
+            </Pill>
+          ),
+        }}
         actions={
           <>
-            <Pill onClick={() => bankFull() || setEditing({ title: "", questions: templateQuestions(), off: [] })}>
+            <Pill onClick={() => bankFull() || setEditing({ title: "", questions: [], off: [] })}>
               <Plus className="size-5" aria-hidden />
               新增題庫
             </Pill>

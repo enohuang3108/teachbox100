@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { fillFirst } from "./new-bank";
 import { openSetup } from "./open-setup";
 
 const title = "QA共用題庫";
@@ -12,8 +13,13 @@ test("瀏覽器建立題庫後七個遊戲共用，取消編輯與取消刪除�
   test.slow();
   await openBank(page, "/quiz/territory");
   await page.getByRole("button", { name: "在瀏覽器出題", exact: true }).click();
-  const editor = page.getByRole("dialog", { name: "編輯題庫" });
+  const editor = page.getByRole("dialog", { name: /^(新增|編輯)題庫$/ });
+  await expect(editor).toHaveAccessibleName("新增題庫");
   await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill(title);
+  // 範例只是灰字，不會被存進去
+  await editor.getByRole("button", { name: "儲存", exact: true }).click();
+  await expect(editor.getByRole("alert")).toHaveText("題目還沒填");
+  await fillFirst(editor);
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   const library = page.getByRole("radiogroup", { name: "題庫", exact: true });
   await expect(library.getByRole("radio", { name: title })).toBeChecked();
@@ -28,7 +34,7 @@ test("瀏覽器建立題庫後七個遊戲共用，取消編輯與取消刪除�
     await expect(editor.getByRole("button", { name: "再按一次確定刪除", exact: true })).toBeVisible();
     await editor.getByRole("button", { name: "取消", exact: true }).click();
     await page.getByRole("button", { name: `編輯${title}`, exact: true }).click();
-    await expect(editor.getByRole("textbox", { name: "第 1 題題目", exact: true })).toHaveValue("台灣最高的山是？");
+    await expect(editor.getByRole("textbox", { name: "第 1 題題目", exact: true })).toHaveValue("臺灣最高的山是？");
     await editor.getByRole("button", { name: "取消", exact: true }).click();
   }
   await openBank(page, "/quiz/territory");
@@ -39,7 +45,7 @@ test("題庫編輯器擋空名稱、全不選及空題目；不執行輸入的 H
   test.slow();
   await openBank(page, "/quiz/territory");
   await page.getByRole("button", { name: "在瀏覽器出題", exact: true }).click();
-  const editor = page.getByRole("dialog", { name: "編輯題庫" });
+  const editor = page.getByRole("dialog", { name: /^(新增|編輯)題庫$/ });
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   await expect(editor.getByText("題庫名稱還沒填", { exact: true })).toBeVisible();
   await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill(title);
@@ -51,8 +57,7 @@ test("題庫編輯器擋空名稱、全不選及空題目；不執行輸入的 H
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   await expect(editor.getByRole("alert")).toHaveText("題目還沒填");
   const payload = '<img src=x onerror="window.__qaXss=1">';
-  await editor.getByRole("textbox", { name: "第 1 題題目", exact: true }).fill(payload);
-  await editor.getByRole("checkbox", { name: "使用第 2 題", exact: true }).click();
+  await fillFirst(editor, payload);
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   await page.getByRole("button", { name: `編輯${title}`, exact: true }).click();
   await expect(editor.getByRole("textbox", { name: "第 1 題題目", exact: true })).toHaveValue(payload);

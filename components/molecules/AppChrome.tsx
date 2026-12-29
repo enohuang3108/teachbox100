@@ -85,9 +85,10 @@ const HomeChrome = () => {
         <Logo size={64} />
       </div>
       <div className="pointer-events-auto flex items-center gap-1 min-[420px]:gap-1.5 md:gap-2">
+        {/* 前三顆的順序每頁都一樣 */}
+        <MyLink className={pill} />
         <OpenShareLinkButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>分享連結</UseLabel>} />
         <FeedbackButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>回饋</UseLabel>} />
-        <MyLink className={pill} />
         {/* 比 390 還窄的手機放不下 */}
         <Link href="/sponsor" prefetch={false} className={`${SOFT_PILL} ${pill} max-[389px]:hidden`}>
           支持專案

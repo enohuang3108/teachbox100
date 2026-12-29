@@ -25,11 +25,13 @@ const cut = (raw: string, max: number) => {
 function holdReason(bank: SavedBank, unknownNames: string[], choice: string | null, byDefault: boolean | null): HoldReason | null {
   if (choice === "private") return "private";
   if (unknownNames.length) return "names"; // 按過共享也一樣：那時候還沒有這個名字
-  if (choice === "share") return null;
+  // 太少的一律不共享；按過共享的記著，題數補到了就會開始
+  const few = sharedQuestions(bank).length < MIN_SHARED;
+  if (choice === "share") return few ? "small" : null;
   if (byDefault === null) return "unasked";
   if (!byDefault) return "private";
   if (bank.copied !== undefined && bank.copied === fingerprint(bank.questions)) return "copied";
-  return sharedQuestions(bank).length < MIN_SHARED ? "small" : null;
+  return few ? "small" : null;
 }
 
 /** 題目內容的雜湊：順序、空白、標點、大小寫、選項排列、難度、解析不同都算同一份 */

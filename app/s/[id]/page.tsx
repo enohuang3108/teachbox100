@@ -1,11 +1,27 @@
-import { isShareUnit, sharePath } from "@/lib/share/units";
+import { pages } from "@/app/pages.config";
+import { previewMetadata, wantsPreview } from "@/lib/link-preview";
+import { decodeFor, isShareUnit, questionsIn, sharePath } from "@/lib/share/units";
 import { SHARE_REF } from "@/lib/share/short-code";
 import { readShare } from "@/lib/shares";
 import { extendShortLink } from "@/lib/short-link";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-export const metadata: Metadata = { robots: { index: false } };
+/** 標題是題庫名稱與單元。名單、隊名不放：預覽會留在別人的聊天室裡 */
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  if (!/^[A-Za-z0-9]{8}$/.test(id) || !(await wantsPreview())) return { robots: { index: false } };
+  const share = await readShare(id).catch(() => null);
+  if (!share || !isShareUnit(share.unit)) return { robots: { index: false } };
+  const setup = (await decodeFor(share.unit, share.hash).catch(() => null)) as object | null;
+  const bank = setup && questionsIn(setup);
+  const unit = pages[share.unit].title;
+  return previewMetadata({
+    title: bank?.questions ? `${bank.title || "自訂題庫"}｜${unit}` : `${unit}｜分享給你的課程`,
+    description: `${bank?.questions ? `${bank.questions.length} 題。` : ""}打開就帶入設定，按開始就能上課。`,
+    image: share.unit,
+  });
+}
 
 const UNAVAILABLE = "unavailable";
 
@@ -27,6 +43,12 @@ export default async function ShortLinkPage({
     redirect(`/s/${UNAVAILABLE}`);
   }
   if (!share || !isShareUnit(share.unit)) notFound();
+  if (await wantsPreview())
+    return (
+      <main>
+        <a href={sharePath(share.unit)}>{pages[share.unit].title}</a>
+      </main>
+    );
   await extendShortLink(id, share.expiresAt).catch((error) => console.error("[share] extend failed", error));
   // 代碼放 # 後面：拿到它就看得到名單，不能跟著網址送進流量統計
   redirect(`${sharePath(share.unit)}#${SHARE_REF}${id}`);

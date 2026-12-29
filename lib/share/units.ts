@@ -55,6 +55,10 @@ export type ShareConfig = {
   [K in ShareUnit]: { unit: K; setup: SetupOf<K> } & (SetupOf<K> extends Quizzed ? { bankId: string | null } : { bankId?: undefined });
 }[ShareUnit];
 
+/** 用題庫出題的單元 */
+const QUIZZED = new Set<ShareUnit>(["monopoly", "quiz-territory", "quiz-morris", "quiz-quest", "quiz-cannon", "rail-rush", "ultimate-password"]);
+export const usesBank = (unit: ShareUnit) => QUIZZED.has(unit);
+
 /** 設定裡的題目與題庫名稱；不出題的單元是 null */
 export function questionsIn(setup: object): { questions: Question[] | null; title?: string } | null {
   const { bank, questions = bank, title } = setup as { bank?: Question[] | null; questions?: Question[] | null; title?: string };

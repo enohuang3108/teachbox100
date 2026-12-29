@@ -56,10 +56,11 @@ export function MyShell({ actions, foot, children }: {
 }
 
 /** 清單空的：一張圖、一句現在的狀況。怎麼開始由旁邊的按鈕說，不另外寫 */
-export const Empty = ({ image, title }: { image: string; title: string }) => (
+export const Empty = ({ image, title, action }: { image: string; title: string; action?: ReactNode }) => (
   <div className="flex flex-col items-center px-4 py-6 text-center lg:min-h-[60svh] lg:justify-center">
     <Image src={image} alt="" width={320} height={240} priority className="h-auto w-56 md:w-72" />
     <p className="text-h2 mt-4">{title}</p>
+    {action && <div className="mt-6">{action}</div>}
   </div>
 );
 
@@ -73,7 +74,7 @@ export function MyPage({ actions, more, what, count, max, unit, empty, children 
   max: number;
   /** 份、班 */
   unit: string;
-  empty: { image: string; title: string };
+  empty: ComponentProps<typeof Empty>;
   children: ReactNode;
 }) {
   const hydrated = useHydrated();

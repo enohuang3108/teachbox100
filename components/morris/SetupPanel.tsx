@@ -79,7 +79,7 @@ export function SetupPanel({
       key: "rules",
       label: "遊戲設定",
       icon: SlidersHorizontal,
-      summary: `${playable.length} 題・紅圈藍叉`,
+      summary: `${DIFFICULTY_CAP_LABEL[cap]}・紅圈藍叉`,
       content: (
         <section className="space-y-6">
           <header>

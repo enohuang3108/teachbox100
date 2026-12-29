@@ -23,6 +23,12 @@ import { cn } from "@/lib/utils";
 const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
 const SELECT = "min-h-10 rounded-xl border border-border bg-card px-3 py-1.5 text-sm text-ink";
 const LETTERS = ["A", "B", "C", "D"];
+/** 第一題的灰字：老師一看就知道要填什麼，但不會被存進去 */
+const EXAMPLE = {
+  choice: { text: "例如：臺灣最高的山是？", options: ["玉山", "雪山", "合歡山", "阿里山"] },
+  boolean: { text: "例如：臺北是臺灣的首都" },
+  short: { text: "例如：臺灣最高的山是？", answer: "玉山" },
+};
 
 /**
  * 在瀏覽器裡編修一份題庫：改題目、勾選要出的題。open 時才掛載，關掉就丟掉草稿。
@@ -42,7 +48,7 @@ export function BankEditor({
   onClose: () => void;
 }) {
   const [title, setTitle] = useState(initial.title);
-  const [rows, setRows] = useState<DraftRow[]>(() => toRows(initial.questions, initial.off));
+  const [rows, setRows] = useState<DraftRow[]>(() => (initial.questions.length ? toRows(initial.questions, initial.off) : [blankRow()]));
   const [place, setPlace] = useState({ grade: initial.grade ?? null, subject: initial.subject ?? null });
   const sharing = useEditorSharing(initial, { title, ...toBank(rows) });
   const [tried, setTried] = useState(false);
@@ -71,7 +77,7 @@ export function BankEditor({
     <Dialog open onOpenChange={(open) => !open && !sharing.confirm && !asking && onClose()}>
       <DialogContent className="flex max-h-[min(860px,94dvh)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
         <header className="space-y-3 border-b border-border px-5 py-4 pr-12 md:px-8">
-          <DialogTitle className="text-h3 text-ink">編輯題庫</DialogTitle>
+          <DialogTitle className="text-h3 text-ink">{initial.id || initial.questions.length ? "編輯題庫" : "新增題庫"}</DialogTitle>
           <DialogDescription className="sr-only">修改題目，勾選這次要出的題目</DialogDescription>
           <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_18rem]">
             <label className="flex flex-col gap-1.5">
@@ -98,7 +104,7 @@ export function BankEditor({
           </div>
         </header>
 
-        <ol className="min-h-0 space-y-3 overflow-y-auto bg-muted/40 px-5 py-4 md:px-8">
+        <ol className="[&_input]:placeholder:text-ink/40 min-h-0 space-y-3 overflow-y-auto bg-muted/40 px-5 py-4 md:px-8">
           <IconTips>
           {rows.map((r, i) => (
             <li
@@ -137,7 +143,7 @@ export function BankEditor({
                 aria-label={`第 ${i + 1} 題題目`}
                 value={r.text}
                 onChange={(e) => patch(i, { text: e.target.value })}
-                placeholder="題目"
+                placeholder={i === 0 ? EXAMPLE[r.type].text : "題目"}
               />
               {r.type === "choice" ? (
                 <div className="grid gap-2 sm:grid-cols-2">
@@ -155,7 +161,7 @@ export function BankEditor({
                         aria-label={`第 ${i + 1} 題選項 ${LETTERS[k]}`}
                         value={o}
                         onChange={(e) => patch(i, { options: r.options.map((x, j) => (j === k ? e.target.value : x)) })}
-                        placeholder={`選項 ${LETTERS[k]}`}
+                        placeholder={i === 0 ? EXAMPLE.choice.options[k] : `選項 ${LETTERS[k]}`}
                       />
                     </label>
                   ))}
@@ -166,7 +172,7 @@ export function BankEditor({
                   aria-label={`第 ${i + 1} 題答案`}
                   value={r.answer}
                   onChange={(e) => patch(i, { answer: e.target.value })}
-                  placeholder="答案"
+                  placeholder={i === 0 ? EXAMPLE.short.answer : "答案"}
                 />
               ) : (
                 <div className="flex gap-4" role="radiogroup" aria-label={`第 ${i + 1} 題正確答案`}>

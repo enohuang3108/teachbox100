@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { fillFirst } from "./new-bank";
 import { openSetup } from "./open-setup";
 import { withoutScene } from "./without-webgl";
 
@@ -12,11 +13,15 @@ test("題庫頁：新增、複製、刪除，遊戲設定裡跟著變", async ({
   await page.getByRole("link", { name: "題庫", exact: true }).click();
   await expect(page.getByText(/^還沒有題庫/)).toBeVisible();
 
+  // 空的時候有路去找別人的
+  await expect(page.getByRole("link", { name: "搜尋共享題庫" })).toHaveAttribute("href", "/my/shared");
+
   await page.getByRole("button", { name: "新增題庫" }).click();
-  const editor = page.getByRole("dialog", { name: "編輯題庫" });
+  const editor = page.getByRole("dialog", { name: "新增題庫" });
   await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill("三年級自然");
   const level = editor.getByRole("radiogroup", { name: "第 1 題難度" });
-  await expect(level.getByRole("radio", { name: "簡單" })).toBeChecked();
+  await expect(level.getByRole("radio", { name: "普通" })).toBeChecked();
+  await fillFirst(editor);
   await level.getByRole("radio", { name: "困難" }).click();
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   await expect(page.getByRole("button", { name: "編輯三年級自然" })).toContainText("困難 1");
@@ -70,7 +75,7 @@ test("題庫滿 50 份、班級滿 10 個就不能再新增，會說明原因", 
   await expect(page.getByText("50／50 份")).toBeVisible();
   await page.getByRole("button", { name: "新增題庫" }).click();
   await expect(page.getByText(/^題庫最多 50 份/)).toBeVisible();
-  await expect(page.getByRole("dialog", { name: "編輯題庫" })).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "新增題庫" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^編輯/ })).toHaveCount(50);
   await page.getByRole("searchbox", { name: "找題庫" }).fill("題庫4");
   await expect(page.getByRole("button", { name: /^編輯/ })).toHaveCount(11);

@@ -6,12 +6,6 @@ import type { Question } from "@/lib/questions/types";
 import { track } from "@/lib/track";
 import { toast } from "sonner";
 
-/** 在瀏覽器出題時先放範本的兩題，老師看得出格式再改 */
-export const templateQuestions = (): Question[] => [
-  { id: crypto.randomUUID(), type: "choice", text: "台灣最高的山是？", options: ["玉山", "雪山", "合歡山", "阿里山"], answer: "玉山", difficulty: "easy" },
-  { id: crypto.randomUUID(), type: "boolean", text: "台北是台灣的首都", answer: "是", difficulty: "normal" },
-];
-
 /** 存好回傳 id；超過份數上限就說明、不存，回 null */
 export function saveBank(draft: BankDraft) {
   if (bankOverLimit(useQuestionLibrary.getState().banks, draft)) {

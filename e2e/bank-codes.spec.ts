@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { fillFirst } from "./new-bank";
 import { openSetup } from "./open-setup";
 import { withoutScene } from "./without-webgl";
 
@@ -161,7 +162,7 @@ test("連不上時用上次那份開始", async ({ page }) => {
 const own = { code: CODE, open: true, reason: null as string | null, plays: 12_345 };
 async function fakeAccount(page: Page, banks: { id: string; title: string }[], sharing: { author: string; byDefault: boolean | null; player: string; mine: object; banks: Record<string, typeof own> }) {
   const sent: { userId: string; open?: boolean; names?: string[]; author?: string; byDefault?: boolean }[] = [];
-  const items = banks.map(({ id, title }) => ({ kind: "bank", id, updatedAt: 1, data: { id, title, questions: [question(1, "題目")], off: [], updatedAt: 1 } }));
+  const items = banks.map(({ id, title }) => ({ kind: "bank", id, updatedAt: 1, data: { id, title, questions: [1, 2, 3, 4, 5].map((n) => question(n, `題目 ${n}`)), off: [], updatedAt: 1 } }));
   const roster = { kind: "roster", id: "r1", updatedAt: 1, data: { id: "r1", title: "三年二班", names: ["王小明"], updatedAt: 1 } };
   await page.route("**/api/library", (route) => route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王大明", image: null }, items: route.request().postDataJSON().cursor ? [] : [...items, roster], cursor: 1, more: false, rejected: [], sharing } }));
   await page.route("**/api/library/sharing", async (route) => {
@@ -244,10 +245,22 @@ test("編輯題庫裡看得到代碼、能切換共享，按儲存才生效；�
   await expect(page.getByRole("listitem").filter({ hasText: "我的自然" })).toContainText("只有自己");
 
   await page.getByRole("button", { name: "新增題庫" }).click();
-  await expect(editor.getByRole("switch", { name: "共享" })).toBeChecked();
-  await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill("不公開的");
-  await editor.getByRole("switch", { name: "共享" }).click();
-  await editor.getByRole("button", { name: "儲存" }).click();
+  const fresh = page.getByRole("dialog", { name: "新增題庫" });
+  await fresh.getByRole("textbox", { name: /^題庫名稱/ }).fill("不公開的");
+  await fillFirst(fresh);
+  // 不到 5 題不能共享，補到 5 題開關才打開、才按得動
+  const toggle = fresh.getByRole("switch", { name: "共享" });
+  await expect(toggle).toBeDisabled();
+  await expect(toggle).not.toBeChecked();
+  await expect(fresh.getByText("滿 5 題才能共享")).toBeVisible();
+  for (let n = 2; n <= 5; n++) {
+    await fresh.getByRole("button", { name: "新增題目", exact: true }).click();
+    await fresh.getByRole("combobox", { name: `第 ${n} 題題型` }).selectOption("boolean");
+    await fresh.getByRole("textbox", { name: `第 ${n} 題題目` }).fill(`題目 ${n}`);
+  }
+  await expect(toggle).toBeChecked();
+  await toggle.click();
+  await fresh.getByRole("button", { name: "儲存" }).click();
   // 上傳之前就記著只有自己，不會先公開再收回
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("question-banks")!).state.banks.find((b: { title: string }) => b.title === "不公開的").private)).toBe(true);
 });
@@ -287,9 +300,10 @@ test("預設不共享時，新增一份跟共享中同名的：照畫面顯示�
   await page.goto("/my/banks?signed-in=1");
   await expect(page.getByRole("button", { name: "編輯我的自然" })).toBeVisible();
   await page.getByRole("button", { name: "新增題庫" }).click();
-  const editor = page.getByRole("dialog", { name: "編輯題庫" });
+  const editor = page.getByRole("dialog", { name: "新增題庫" });
   await expect(editor.getByRole("switch", { name: "共享" })).not.toBeChecked();
   await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill("我的自然");
+  await fillFirst(editor);
   await editor.getByRole("button", { name: "儲存" }).click();
   await expect(editor).toHaveCount(0);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("question-banks")!).state.banks.map((b: { id: string; private?: boolean }) => [b.id, b.private]))).toEqual([["b1", true]]);
