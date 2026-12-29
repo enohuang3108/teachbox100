@@ -431,6 +431,22 @@ export const COVERS = {
     for (let x = 0; x < 3; x++) for (let z = 0; z < 3; z++) { mesh(slab(C - 0.5, C - 0.5, 0.14, 0.8), m("#a5dbbd", { top: "#a5dbbd" }), g, (x - 1) * C, 0.9, (z - 1) * C).castShadow = false; herd.sheep([(x - 1) * C, 1.04, (z - 1) * C], -1.05, { size: 1.05 }); }
     herd.build();
   },
+
+  /** 找不到這一頁：岔路口的路牌，迷路的羊 */
+  "not-found"({ K, g }) {
+    const { m, mesh, slab, cyl } = K, herd = folk(K, g);
+    mesh(slab(12.4, 7.4, 0.8, 2.6), m(GRASS, { top: GRASS_TOP }), g, 0, 0, 0);
+    cyl(0.34, 0.38, 10.4, TIMBER, g, -1.4, 6, -0.6, 24); mesh(new THREE.SphereGeometry(0.52, 24, 16), m(GOLD), g, -1.4, 11.3, -0.6);
+    // 兩塊箭頭牌，一左一右
+    const arrow = (y, way, c, text, turn) => {
+      const o = new THREE.Group(), s = new THREE.Shape(), w = 2.9, h = 1.06; o.position.set(-1.4, y, 0); o.rotation.set(0, turn, way * 0.05); g.add(o);
+      s.moveTo(-way * w, -h); s.lineTo(way * (w - 0.5), -h); s.lineTo(way * (w + 0.8), 0); s.lineTo(way * (w - 0.5), h); s.lineTo(-way * w, h); s.closePath();
+      mesh(new THREE.ExtrudeGeometry(s, { depth: 0.4, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.1, bevelSegments: 3 }), m(c), o);
+      const t = word(text, 2, 1.7, { color: "#fffaf0", size: 0.95 }); t.position.z = 0.53; o.add(t);
+    };
+    arrow(9.2, 1, RED, "?", -0.06); arrow(6.4, -1, "#3f6fc4", "?", 0.1);
+    herd.sheep([3.1, 0.8, 1.3], -1.05, { size: 1.5 }); herd.build();
+  },
 };
 
 /** 大富翁的圖拼在首頁那一張裡，順序照 components/home/islands/models.js 的 ATLAS */

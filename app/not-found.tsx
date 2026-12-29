@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <NoticePage image="/images/covers/cutout/memory.webp" title="找不到這一頁" findTools>
-      網址可能打錯了，或這個頁面已經拿掉。
+    <NoticePage image="/images/covers/cutout/not-found.webp" title="找不到這一頁" findTools>
+      網址可能打錯了，或是連結已經被移除。
     </NoticePage>
   );
 }
