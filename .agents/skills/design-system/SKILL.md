@@ -1,9 +1,9 @@
 ---
 name: design-system
-description: TeachBox100 的紙感設計語言 —— 色彩、字級、層級、動效的 token 與挑選規則。寫或改任何 UI 之前讀：新元件、改版型、調顏色、加動畫、開新頁。Read before writing or changing any UI in this repo.
+description: 教學箱子的紙感設計語言 —— 色彩、字級、層級、動效的 token 與挑選規則。寫或改任何 UI 之前讀：新元件、改版型、調顏色、加動畫、開新頁。Read before writing or changing any UI in this repo.
 ---
 
-# TeachBox100 design system
+# 教學箱子 design system
 
 **Token 的值住在 `styles/globals.css`，這份只講怎麼挑。** 值寫兩份就會有兩個版本。
 
@@ -45,7 +45,7 @@ DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，改 token 時才會
 
 | 角色 | class |
 |---|---|
-| 品牌名 | `text-display`；首頁的 TeachBox100 另用 Bungee（`home.css`，字型檔只有那幾個字元，不能拿去寫別的字） |
+| 品牌名 | `text-display`；頂列的名字跟著 logo（`AppChrome` 的 `Logo`） |
 | 分類頁標題 | `text-hero` |
 | 頁面副標 | `text-h1` |
 | 區塊標題 | `text-h2` |

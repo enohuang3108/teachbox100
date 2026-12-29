@@ -1,5 +1,5 @@
 /**
- * JSON-LD schema utilities for TeachBox100
+ * JSON-LD schema utilities
  */
 
 import { appInfo, hubOf, hubs, pages } from "@/app/pages.config";
@@ -46,7 +46,7 @@ export function getWebsiteSchema(): JsonLdSchema {
     "audience": COMMON_AUDIENCE,
     "mainEntityOfPage": {
       "@type": "EducationalOrganization",
-      "name": "TeachBox100",
+      "name": appInfo.name,
       "description": "台灣互動式教學平台",
       "audience": COMMON_AUDIENCE
     }
@@ -60,7 +60,7 @@ export function getOrganizationSchema(): JsonLdSchema {
   return {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "name": "TeachBox100",
+    "name": appInfo.name,
     "description": appInfo.description,
     "url": BASE_URL,
     "logo": `${BASE_URL}${appInfo.imageSrc}`,
@@ -103,7 +103,7 @@ export function getLearningResourceSchema(pageKey: string): JsonLdSchema {
       "targetDescription": CURRICULUM[code],
     })),
     "audience": COMMON_AUDIENCE,
-    "publisher": { "@type": "EducationalOrganization", "name": "TeachBox100", "url": BASE_URL },
+    "publisher": { "@type": "EducationalOrganization", "name": appInfo.name, "url": BASE_URL },
     "isPartOf": {
       "@type": "WebSite",
       "name": appInfo.name,

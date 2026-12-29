@@ -58,8 +58,9 @@ export const PageTitleBar = ({
       className="shrink-0 transition-transform duration-150 ease-out active:scale-[0.97]"
     >
       <Image
-        src="/icons/logo-192.webp"
-        alt="TeachBox100"
+        src="/icons/box.svg"
+        alt="教學箱子"
+        unoptimized
         width={36}
         height={36}
         className="site-logo"

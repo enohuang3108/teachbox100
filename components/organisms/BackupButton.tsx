@@ -22,14 +22,14 @@ export function BackupButton() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(makeBackup())], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `TeachBox100 備份 ${today()}.json`;
+    a.download = `教學箱子備份 ${today()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
   const upload = async (file: File | undefined) => {
     if (!file) return;
     const backup = parseBackup(await file.text().catch(() => ""));
-    if (!backup) return setResult({ ok: false, text: "這不是 TeachBox100 的備份檔，或檔案壞了。原本的資料沒有動。" });
+    if (!backup) return setResult({ ok: false, text: "這不是教學箱子的備份檔，或檔案壞了。原本的資料沒有動。" });
     restoreBackup(backup);
     setResult({ ok: true, text: `匯入 ${backup.rosters.length} 份名單、${backup.banks.length} 份題庫。` });
   };

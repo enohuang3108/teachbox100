@@ -12,7 +12,7 @@ export const metadata = plainMetadata({
 });
 
 const PARAGRAPHS = [
-  "TeachBox100 是一套放在瀏覽器裡的免費教材。老師或家長打開網頁就能用，不需要註冊帳號，也不需要安裝任何東西。加入主畫面之後，就算教室網路不穩也能離線使用。",
+  "教學箱子是一套放在瀏覽器裡的免費教材。老師或家長打開網頁就能用，不需要註冊帳號，也不需要安裝任何東西。加入主畫面之後，就算教室網路不穩也能離線使用。",
   "內容集中在國小低年級最貼近生活的兩件事：認識新臺幣與看懂時鐘。這兩個單元在課本裡篇幅不多，但要真的學會，得反覆操作很多次。所以每個單元都做成可以一直出新題的小遊戲，不計時、不計分，孩子照自己的步調練。",
   "特教班也常拿這套教材上生活數學和生活自理課。按鈕刻意做得大、回饋做得清楚，金額上限和難度老師都能調。",
   "除了教材，也有翻牌配對、抽籤轉盤、教學大富翁這類讓老師帶入自己題目的課堂工具，同一套遊戲可以用在任何科目的複習。",
@@ -46,7 +46,7 @@ export default function AboutPage() {
           </nav>
 
           <h1 className="font-display text-ink mt-8 text-4xl font-black tracking-[-0.02em]">
-            關於 TeachBox100
+            關於教學箱子
           </h1>
 
           <div className="text-muted-foreground mt-6 flex flex-col gap-5 text-lg leading-[1.9]">

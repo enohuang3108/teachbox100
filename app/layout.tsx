@@ -31,10 +31,10 @@ export const metadata: Metadata = {
   // 分頁列用白底圓角磚：透明背景的 icon 在深色瀏覽器介面上會整個消失
   icons: {
     icon: [
-      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/favicon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icons/favicon-32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/icons/favicon-512.png?v=2", sizes: "512x512", type: "image/png" },
     ],
-    apple: "/icons/favicon-180.png",
+    apple: "/icons/favicon-180.png?v=2",
   },
   // template 讓各教材頁只需寫自己的標題，站名後綴集中在這裡維護
   title: {
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     template: `%s | ${appInfo.name}`,
   },
   description: appInfo.description,
-  applicationName: "TeachBox100",
+  applicationName: appInfo.name,
   alternates: {
     canonical: "/",
   },
