@@ -8,6 +8,10 @@
   font-display: swap;
 }
 
+:root {
+  /* 首頁左右留白：頂列、開場、四站共用，跟著螢幕寬度放大，寬螢幕才不會只有文字縮在中間 */
+  --home-side: max(28px, 4.2vw);
+}
 .home {
   position: relative;
   isolation: isolate;
@@ -105,7 +109,6 @@ html[data-home-still] .home-theme {
 }
 /* 左邊一欄字，右下角留給 3D 檯面（畫布或 .home-corner 靜態圖），其餘留白 */
 .home-hero {
-  --side: max(56px, (100vw - 1320px) / 2);
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -113,36 +116,72 @@ html[data-home-still] .home-theme {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 12svh var(--side) 0;
+  padding: 6svh var(--home-side) 0;
   pointer-events: none;
 }
 .home-hero h1 {
-  font-size: clamp(42px, min(5vw, 8.6svh), 80px);
+  /* 跟 3D 一樣照螢幕比例放大 */
+  font-size: clamp(34px, min(3.75vw, 6.8svh), 104px);
   font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 1.16;
+  letter-spacing: -0.01em;
+  line-height: 1.28;
 }
-.home-brand {
-  display: block;
-  margin-bottom: 22px;
-  color: var(--brand-red);
-  font-family: "TeachBox Wordmark", var(--font-display);
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: 0.06em;
+/* 頂列：logo 跟開場的字對齊同一條左線 */
+.home-chrome {
+  padding-inline: var(--home-side);
+}
+.home-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  font-size: clamp(20px, 1.45vw, 26px);
+  font-weight: 900;
   line-height: 1;
-  text-transform: uppercase;
+}
+.home-logo img {
+  width: 1.7em;
+  height: 1.7em;
+}
+/* 名字平常在頂列；手機頂列放不下，改放標題上面 */
+.home-brand {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+@media (max-width: 767px) {
+  .home-chrome {
+    padding-inline: 24px 12px;
+  }
+  .home-logo span {
+    display: none;
+  }
+  .home-brand {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin-bottom: 12px;
+    clip-path: none;
+    color: var(--brand-red);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
 }
 .home-hero p {
-  margin-top: 22px;
+  margin-top: 1.05em;
   color: var(--ink-soft);
-  font-size: clamp(16px, 1.3vw, 19px);
+  font-size: clamp(16px, min(1.18vw, 2.1svh), 32px);
   font-weight: 500;
-  line-height: 1.8;
+  line-height: 1.75;
 }
 .home-hero .home-go {
   align-self: flex-start;
-  margin-top: 30px;
+  margin-top: 1.75em;
+  padding: 0.75em 1.5em;
+  font-size: clamp(16px, min(1.12vw, 2svh), 30px);
   pointer-events: auto;
 }
 .home-corner {
@@ -188,7 +227,7 @@ html[data-home-still] .home-theme {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(1320px, 100% - 112px);
+  width: calc(100% - 2 * var(--home-side));
   height: 100svh;
   margin: auto;
   pointer-events: none;
@@ -269,7 +308,8 @@ html[data-home-still] .home-theme {
 
 /* ---------- 目錄 ---------- */
 .home-wrap {
-  width: min(1320px, 100% - 112px);
+  /* 寬螢幕跟頂列對齊；螢幕扁的時候收窄，四排才放得進一屏 */
+  width: min(100% - 2 * var(--home-side), max(1320px, 170svh));
   margin: auto;
 }
 .home-catalog {
@@ -316,7 +356,6 @@ html[data-home-still] .home-theme {
 }
 
 @media (max-width: 1000px) {
-  .home-pin,
   .home-wrap {
     width: calc(100% - 56px);
   }
@@ -336,19 +375,15 @@ html[data-home-still] .home-theme {
 
 @media (max-aspect-ratio: 4/5) {
   .home-hero {
-    --side: 24px;
+    padding-inline: max(24px, 4.2vw);
   }
   .home-hero h1 {
-    font-size: min(10.5vw, 6svh);
-  }
-  .home-brand {
-    margin-bottom: 16px;
-    font-size: 13px;
+    font-size: min(9vw, 5.2svh);
   }
   .home-hero p {
-    margin-top: 14px;
+    margin-top: 12px;
     /* 320px 寬的手機縮一點，才不會多折一行、把按鈕擠到城堡上 */
-    font-size: min(15px, 4.4vw);
+    font-size: clamp(min(15px, 4.4vw), 2vw, 24px);
   }
   .home-hero .home-go {
     margin-top: 20px;
@@ -402,7 +437,7 @@ html[data-home-still] .home-theme {
     padding-top: 40px;
   }
   .home-brand {
-    margin-bottom: 10px;
+    margin-bottom: 4px;
   }
   .home-hero p {
     margin-top: 0.3em;

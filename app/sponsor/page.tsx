@@ -2,14 +2,14 @@ import { STAGE_COLORS } from "@/components/home/stage";
 import { Plaza } from "@/components/sponsor/Plaza";
 import { SponsorPage } from "@/components/sponsor/SponsorPage";
 import { sponsorWall } from "@/lib/sponsor-wall";
-import type { Metadata } from "next";
+import { plainMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = plainMetadata({
   title: "買杯咖啡支持專案",
-  description: "TeachBox100 的教材全部免費。如果它幫上了你的課堂，歡迎請我喝杯咖啡。",
-  alternates: { canonical: "/sponsor" },
+  description: "教學箱子的教材全部免費。如果它幫上了你的課堂，歡迎請我喝杯咖啡。",
+  path: "/sponsor",
   robots: { index: false },
-};
+});
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ status?: string; me?: string }> }) {
   const { status, me } = await searchParams;

@@ -359,6 +359,15 @@ export const COVERS = {
     for (let x = 0; x < 3; x++) for (let z = 0; z < 3; z++) { mesh(slab(C - 0.5, C - 0.5, 0.14, 0.8), m("#a5dbbd", { top: "#a5dbbd" }), g, (x - 1) * C, 0.9, (z - 1) * C).castShadow = false; herd.sheep([(x - 1) * C, 1.04, (z - 1) * C], -1.05, { size: 1.05 }); }
     herd.build();
   },
+
+  /** 抽籤分類頁：三種抽法擺在一起，道具就是各單元封面那幾件 */
+  draw({ K, g }) {
+    const put = (x, z, s) => { const o = new THREE.Group(); o.position.set(x, 0, z); o.scale.setScalar(s); g.add(o); return o; };
+    COVERS.wheel({ K, g: put(-4.6, -0.6, 1.15) });
+    const M = COVERS.gacha({ K, g: put(3.4, -1, 0.56) });
+    dieAt(K, g, { top: 5, front: 1, x: -0.9, z: 4.4, s: 2.3, turn: -0.12 });
+    return M;
+  },
 };
 
 /** 大富翁的圖拼在首頁那一張裡，順序照 components/home/islands/models.js 的 ATLAS */

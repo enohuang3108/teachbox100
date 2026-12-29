@@ -1,22 +1,15 @@
 import { PageDecor } from "@/components/atoms/PageDecor";
 import { AUTHOR, REPO_URL, getOrganizationSchema } from "@/lib/jsonld";
-import type { Metadata } from "next";
+import { plainMetadata } from "@/lib/seo";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 
-export const metadata: Metadata = {
+export const metadata = plainMetadata({
   title: "關於我們",
   description:
-    "TeachBox100 是由 Eno Huang 獨立開發的免費國小生活技能互動教材，2025 年上線，涵蓋新臺幣、時鐘與課堂遊戲工具，不需註冊、可離線使用，原始碼公開。",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "關於我們",
-    url: "/about",
-    siteName: "TeachBox100",
-    type: "website",
-    locale: "zh_TW",
-  },
-};
+    "教學箱子是由 Eno Huang 獨立開發的免費國小生活技能互動教材，2025 年上線，涵蓋新臺幣、時鐘與課堂遊戲工具，不需註冊、可離線使用，原始碼公開。",
+  path: "/about",
+});
 
 const PARAGRAPHS = [
   "TeachBox100 是一套放在瀏覽器裡的免費教材。老師或家長打開網頁就能用，不需要註冊帳號，也不需要安裝任何東西。加入主畫面之後，就算教室網路不穩也能離線使用。",

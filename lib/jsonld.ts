@@ -37,7 +37,9 @@ export function getWebsiteSchema(): JsonLdSchema {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": appInfo.title,
+    // Google 搜尋結果上方的網站名稱讀這裡，只放名字
+    "name": appInfo.name,
+    "alternateName": "TeachBox100",
     "description": appInfo.description,
     "url": BASE_URL,
     "inLanguage": "zh-TW",
@@ -104,7 +106,7 @@ export function getLearningResourceSchema(pageKey: string): JsonLdSchema {
     "publisher": { "@type": "EducationalOrganization", "name": "TeachBox100", "url": BASE_URL },
     "isPartOf": {
       "@type": "WebSite",
-      "name": appInfo.title,
+      "name": appInfo.name,
       "url": BASE_URL
     }
   };
@@ -168,7 +170,7 @@ export function getHubSchema(hubKey: string): JsonLdSchema {
     "audience": COMMON_AUDIENCE,
     "isPartOf": {
       "@type": "WebSite",
-      "name": appInfo.title,
+      "name": appInfo.name,
       "url": BASE_URL,
     },
     "mainEntity": {
