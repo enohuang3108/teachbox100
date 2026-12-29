@@ -39,7 +39,7 @@ interface OwnLesson<T> {
  * 再跳 toast、清掉網址上的 hash（重新整理不會又蓋掉一次）。
  * bankId 是要選的題庫：連結帶來的先存進清單，課程直接選那一份；內建與不出題的單元是 null。
  * `#lesson=<id>` 是「課程」點過來的，內容在這台裝置。上次的還沒結束就先問（own.losing），own 在 apply 裡是 true；
- * `#share=<代碼>` 是 /s/<代碼> 導過來的；`#setup=` 是 2026-12 以前的完整連結，內容就在網址裡、沒有期限。
+ * `#share=<代碼>` 是 /s/<代碼> 導過來的。`#setup=` 是 2026-12 以前內容全在網址裡的完整連結，不再支援，只說明原因。
  */
 export function useSharedSetup<K extends ShareUnit>(
   unit: K,
@@ -75,7 +75,9 @@ export function useSharedSetup<K extends ShareUnit>(
     const hash = hashRef.current;
     const id = shareRefFrom(hash);
     const lessonId = lessonIdFrom(hash);
-    if (id || lessonId || hash.startsWith(`#${SHARE_KEY}`)) clearHash();
+    const old = hash.startsWith(`#${SHARE_KEY}`);
+    if (id || lessonId || old) clearHash();
+    if (old) toast.error("這種舊的分享連結不能用了", { id: "old-link", position: "top-center", duration: 8_000, description: "請對方重新分享一次，給你新的連結。" });
     if (lessonId) {
       const lesson = useLessonLibrary.getState().lessons.find((g) => g.id === lessonId);
       void (lesson ? openLesson(unit, lesson, useQuestionLibrary.getState().banks) : Promise.resolve(null)).then((opened) => {
@@ -107,10 +109,6 @@ export function useSharedSetup<K extends ShareUnit>(
               toast.error("分享的設定沒有載入", { position: "top-center", duration: Infinity, action: { label: "再試一次", onClick: open } });
           });
       open();
-    } else {
-      void decodeFor(unit, hash).then((setup) => {
-        if (alive && setup) loaded(setup);
-      });
     }
     return () => {
       alive = false;

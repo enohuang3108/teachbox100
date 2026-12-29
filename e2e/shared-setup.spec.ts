@@ -111,13 +111,13 @@ test("大富翁的非預設玩家與骰子規則會傳到新瀏覽器", async ({
   }
 });
 
-test("2026-12 以前發出去的完整連結照樣打得開", async ({ page }) => {
+test("2026-12 以前內容全在網址裡的完整連結不再支援：說明原因、不動這台的設定、網址清掉", async ({ page }) => {
   await withoutScene(page);
   const hash = await encodeFor("multiplication", { tables: [3, 7], count: 10 });
   await page.goto(`/multiplication#${hash}`, { waitUntil: "domcontentloaded" });
-  await expect(page.getByText("已載入分享連結", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "2 的乘法" })).toHaveAttribute("aria-pressed", "false");
-  await expect(page.getByRole("button", { name: "7 的乘法" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("這種舊的分享連結不能用了")).toBeVisible();
+  await expect(page.getByRole("button", { name: "2 的乘法" })).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => page.url()).not.toContain("#");
 });
 
 test.describe("分享服務連不上", () => {
