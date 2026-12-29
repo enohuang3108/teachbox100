@@ -104,10 +104,18 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
     // 先鎖這一列再看有沒有被擋：同時有人檢舉滿了，才不會用剛才的結果把隱藏蓋回共享中
     await query("select 1 from bank_shares where user_id = $1 and bank_id = $2 for update", [userId, row.id]);
     const [content, seen] = [contentMark(bank), seenMark(bank, profile?.name ?? "")];
-    const state = (await query<{ state: "hidden" | "removed" | null }>("select bank_verdict($1, $2, $3) as state", [joinedId(row.code), seen, content])).rows[0].state;
     // 收回之後畫面顯示的是關著：按過的共享不算數了，補到題數時照預設，不會悄悄又公開
     const reset = row.choice === "share" && sharedQuestions(bank).length < MIN_SHARED;
     const held = holdReason(bank, unknown, row.choice ?? (bank.private ? "private" : null), byDefault);
+    // 被檢舉後改乾淨、管理者放行了那一版，再改回被檢舉的這一版：他沒看過這一版，先停下來
+    if (held === null)
+      await query(
+        `insert into flagged_versions (joined_id, seen, content) select $1, $2, $3
+         where exists (select 1 from bank_reports where user_id = $4 and bank_id = $5 and seen = $2 and handled) and not exists (select 1 from reviewed_versions where seen = $2)
+         on conflict do nothing`,
+        [joinedId(row.code), seen, content, userId, row.id],
+      );
+    const state = (await query<{ state: "hidden" | "removed" | null }>("select bank_verdict($1, $2, $3) as state", [joinedId(row.code), seen, content])).rows[0].state;
     // 被擋的這一版也標記起來：隱藏中的題庫怎麼改都要管理者看過現在這一版。從來沒要公開、只是題目剛好一樣的不算
     const flagged = await query(
       `insert into flagged_versions (joined_id, seen, content) select $1, $2, $3

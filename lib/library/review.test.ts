@@ -181,6 +181,20 @@ describe("檢舉", () => {
     expect(await status()).toBe("共享中");
   });
 
+  it("A2 改乾淨讓管理者放行，再改回被檢舉的那一版：先停用等管理者看；改成別的不受影響", async () => {
+    await three();
+    await save("B");
+    await review("restore", await now());
+    await save("C");
+    expect(await status()).toBe("共享中");
+    await save("A");
+    expect(await now()).toBe(A);
+    expect(await status()).toBe("已隱藏");
+    expect((await list()).map((v) => v.hash)).toEqual([A]);
+    await review("restore", A);
+    expect(await status()).toBe("共享中");
+  });
+
   it("L2 放行過的也能再停用；停用時加入的人留著，之後放行就恢復", async () => {
     await review("restore", A);
     await pause();
