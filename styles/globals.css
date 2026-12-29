@@ -659,6 +659,15 @@ html[data-engine-hold] body {
   }
 }
 
+/* 滾過頭時露出來的底色。單元以外的頁是米白，跟 components/home/stage.ts 的 SKY 同一個 */
+html {
+  --page: var(--paper);
+  background-color: var(--page);
+}
+html:has(.site-chrome, [data-beige]) {
+  --page: #f8f3e8;
+}
+
 /* 單元以外每一頁的頂列（AppChrome）：logo 跟首頁開場的字對齊同一條左線 */
 .site-chrome {
   padding-inline: var(--home-side);
@@ -1284,7 +1293,6 @@ html[data-engine-hold] body {
 /* 「我的教材」各分頁長短不一：捲軸的位置一直留著，切換時版面才不會左右跳。留白的顏色跟頁面底一樣（STAGE_COLORS） */
 html:has([data-my]) {
   scrollbar-gutter: stable;
-  background-color: #f8f3e8;
 }
 /* 打開視窗時 Radix 會補上捲軸的寬度；位置已經留著，再補一次反而會跳 */
 html:has([data-my]) body[data-scroll-locked] {

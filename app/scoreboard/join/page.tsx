@@ -19,7 +19,7 @@ function Buzzer({ name, code }: { name: string; code: string }) {
   const rank = myRank(order);
 
   return (
-    <main className="min-h-dvh" style={{ backgroundColor: STAGE_COLORS[0] }}>
+    <main data-beige className="min-h-dvh" style={{ backgroundColor: STAGE_COLORS[0] }}>
       <div className="mx-auto flex min-h-dvh w-full max-w-sm flex-col gap-6 p-6">
         <div className="flex items-baseline justify-between">
           <span className="text-ink flex items-center gap-2 text-xl font-bold">

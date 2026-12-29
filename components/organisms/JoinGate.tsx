@@ -15,7 +15,7 @@ const SUBMIT = "bg-ink text-paper hover:bg-ink/85 mt-2 h-14 w-full cursor-pointe
 /** 學生打開的第一個畫面：左上角站名、單元的圖、一張表單。直的上下排，橫的（平板）左圖右表單，鍵盤彈出來才放得下 */
 function Frame({ image, title, children }: { image: string; title: string; children: ReactNode }) {
   return (
-    <main className="min-h-dvh" style={{ backgroundColor: STAGE_COLORS[0] }}>
+    <main data-beige className="min-h-dvh" style={{ backgroundColor: STAGE_COLORS[0] }}>
       <div className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-6 p-6 landscape:max-w-4xl landscape:flex-row landscape:items-center landscape:gap-12">
         <p className="text-ink absolute top-4 left-4 flex items-center gap-2 text-base font-extrabold md:top-6 md:left-6">
           <Image src="/icons/box.svg" alt="" width={28} height={28} unoptimized />

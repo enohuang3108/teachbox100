@@ -255,3 +255,14 @@ test("桌機：首頁與其他頁的頂列，logo 與每顆按鈕的位置都一
   expect(home).toHaveLength(7);
   for (const path of ["/about", "/privacy", "/sponsor"]) expect(await layout(path), path).toEqual(home);
 });
+
+test("滾過頭露出來的底色跟頁面一樣：單元以外是米白，單元頁是暖白", async ({ page }) => {
+  await withoutScene(page);
+  const under = () => page.evaluate(() => [getComputedStyle(document.documentElement).backgroundColor, getComputedStyle(document.querySelector("div.fixed.-z-20")!).backgroundColor]);
+  for (const path of ["/", "/about", "/sponsor", "/my/lessons", "/my/shared", "/no-such-page", "/scoreboard/join"]) {
+    await page.goto(path);
+    await expect.poll(under, path).toEqual(["rgb(248, 243, 232)", "rgb(248, 243, 232)"]);
+  }
+  await page.goto("/timer");
+  await expect.poll(under).toEqual(["rgb(253, 252, 248)", "rgb(253, 252, 248)"]);
+});
