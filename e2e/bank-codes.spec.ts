@@ -268,3 +268,16 @@ test("編輯時打開共享：有學生姓名先問，等改的內容存進帳�
   await expect.poll(() => sent).toEqual([{ userId: "u1", bankId: "b2", open: true, names: ["王小明"] }]);
   expect(order).toEqual(["內容", "共享"]);
 });
+
+test("預設不共享時，新增一份跟共享中同名的：照畫面顯示的不共享", async ({ page }) => {
+  await fakeAccount(page, [{ id: "b1", title: "我的自然" }], { author: "", byDefault: false, player: "u1.x", mine: {}, banks: { b1: { ...own } } });
+  await page.goto("/my/banks?signed-in=1");
+  await expect(page.getByRole("button", { name: "編輯我的自然" })).toBeVisible();
+  await page.getByRole("button", { name: "新增題庫" }).click();
+  const editor = page.getByRole("dialog", { name: "編輯題庫" });
+  await expect(editor.getByRole("switch", { name: "共享" })).not.toBeChecked();
+  await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill("我的自然");
+  await editor.getByRole("button", { name: "儲存" }).click();
+  await expect(editor).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("question-banks")!).state.banks.map((b: { id: string; private?: boolean }) => [b.id, b.private]))).toEqual([["b1", true]]);
+});

@@ -8,7 +8,7 @@ import { changeSharing } from "@/lib/library/follow";
 import { stored } from "@/lib/library/sync";
 import { namesIn } from "@/lib/library/names";
 import { useSyncState } from "@/lib/library/state";
-import { fingerprint, type BankDraft, type SavedBank } from "@/lib/questions/library";
+import { fingerprint, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
 import { useRosterLibrary } from "@/lib/rosters/library";
 import { cn } from "@/lib/utils";
 import { Check, Copy } from "lucide-react";
@@ -34,10 +34,12 @@ export function useEditorSharing(initial: BankDraft, draft: Pick<SavedBank, "tit
     return !initial.private && sharing.byDefault === true && enough && names.length === 0 && initial.copied !== fingerprint(draft.questions);
   };
   const on = picked ?? untouched();
+  /** 新增的跟自己的另一份同名，會存成那一份：那份可能正在共享，要照這裡顯示的為準 */
+  const collides = useQuestionLibrary((s) => !initial.id && s.banks.some((b) => !b.from && b.title === draft.title.trim()));
 
   return {
     /** 跟著題庫存的選擇：還沒登入、還沒同步的也記得住 */
-    private: picked === null ? (share?.open ? undefined : initial.private) : picked ? undefined : (true as const),
+    private: picked === null ? (share?.open ? undefined : collides && !on ? true : initial.private) : picked ? undefined : (true as const),
     /** 已經有代碼的要另外告訴伺服器。打開之前先等這次改的存進去，不然會先公開改之前的樣子 */
     async apply() {
       const id = initial.id;
