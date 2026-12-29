@@ -46,7 +46,7 @@ export function MyShell({ actions, foot, children }: {
           </div>
           <div className="mt-5">{actions}</div>
         </div>
-        {foot && <div className="text-muted-foreground order-last space-y-5 text-sm leading-[1.75] lg:mt-10">{foot}</div>}
+        {foot && <div className="text-muted-foreground order-last text-sm leading-[1.75] lg:mt-8">{foot}</div>}
       </div>
       <div className="min-w-0">
         <IconTips>{children}</IconTips>
@@ -78,12 +78,7 @@ export function MyPage({ actions, more, count, max, unit, empty, children }: {
   return (
     <MyShell
       actions={<div className="flex gap-2 lg:flex-col">{actions}</div>}
-      foot={
-        <>
-          {more}
-          <Account count={`${hydrated ? count : 0}／${max} ${unit}`} />
-        </>
-      }
+      foot={<Account count={`${hydrated ? count : 0}／${max} ${unit}`}>{more}</Account>}
     >
       {!hydrated ? <div className="min-h-64" aria-busy /> : count === 0 ? <Empty {...empty} /> : children}
     </MyShell>

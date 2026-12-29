@@ -7,6 +7,7 @@ import { ShareBankDialog } from "@/components/my/ShareBankDialog";
 import { SharingRow } from "@/components/my/SharingRow";
 import { AskShare } from "@/components/my/AskShare";
 import { AuthorName } from "@/components/my/AuthorName";
+import { SIDE_ACTION, SideRow } from "@/components/my/SideRow";
 import { BankFacts } from "@/components/molecules/BankFacts";
 import { BankEditor } from "@/components/organisms/BankEditor";
 import { JoinBankDialog } from "@/components/organisms/JoinBankDialog";
@@ -20,10 +21,9 @@ import { bankFull } from "@/lib/library/full";
 import { copyTitle, fingerprint, MAX_BANKS, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, difficultyOf, type Difficulty } from "@/lib/questions/types";
 import { cn } from "@/lib/utils";
-import { Copy, Plus, Trash2, Upload } from "lucide-react";
+import { Copy, Download, Plus, Trash2, Upload } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const MORE_LINK = "text-ink focus-visible:ring-ring mt-1 flex h-9 cursor-pointer items-center gap-1.5 rounded font-bold underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2";
 /** 超過這個數才需要找 */
 const SEARCH_FROM = 8;
 
@@ -106,12 +106,12 @@ export function BankList() {
         more={
           <>
             {signedIn && <AuthorName />}
-            <p>
-              想用 AI 出題？
-              <button type="button" onClick={downloadTemplate} className={MORE_LINK}>
+            <SideRow label="AI 出題">
+              <button type="button" onClick={downloadTemplate} className={SIDE_ACTION}>
                 {copied ? "已複製提示詞" : "下載範本和提示詞"}
+                <Download aria-hidden />
               </button>
-            </p>
+            </SideRow>
           </>
         }
       >

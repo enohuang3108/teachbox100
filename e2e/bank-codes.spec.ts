@@ -184,14 +184,17 @@ test("第一次登入先問要不要共享；回答之前什麼都不送", async
   expect(sent).toEqual([]);
   await ask.getByRole("button", { name: "先不要" }).click();
   await expect.poll(() => sent).toEqual([{ userId: "u1", byDefault: false }]);
-  // 不用先有共享的題庫，左欄就能設定名字
-  const name = page.getByLabel("對方看到的名字");
-  await name.fill("a@b.c");
+  // 不用先有共享的題庫，左欄就能設定作者
+  await page.getByRole("button", { name: "改題庫作者，現在是穿短褲的姚老師" }).click();
+  const name = page.getByRole("textbox", { name: "題庫作者" });
+  await name.fill("<b>阿明");
   await expect(page.getByRole("button", { name: "儲存" })).toBeDisabled();
+  await name.fill("TeachBox100");
+  await expect(page.getByText("這是官方題庫的名字，請換一個。")).toBeVisible();
   await name.fill("阿明老師");
   await page.getByRole("button", { name: "儲存" }).click();
   await expect.poll(() => sent.at(-1)).toEqual({ userId: "u1", author: "阿明老師" });
-  await expect(page.getByRole("button", { name: "已存好" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "改題庫作者，現在是阿明老師" })).toBeVisible();
 });
 
 test("清單上一下就能切換共享；有學生姓名要再確認一次；分享視窗拿代碼", async ({ page }) => {

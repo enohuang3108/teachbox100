@@ -2,25 +2,35 @@
 
 import { Button } from "@/components/atoms/shadcn/button";
 import { Input } from "@/components/atoms/shadcn/input";
-import { isAuthorName, MAX_AUTHOR, NO_NAME } from "@/lib/library/bank-code";
+import { SIDE_ACTION, SideRow } from "@/components/my/SideRow";
+import { isAuthorName, isOfficialName, MAX_AUTHOR, NO_NAME } from "@/lib/library/bank-code";
 import { changeSharing } from "@/lib/library/follow";
 import { useSyncState } from "@/lib/library/state";
-import { cn } from "@/lib/utils";
-import { useId, useState } from "react";
+import { Pencil } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 
-/** 共享的題庫上顯示的名字，每份都用同一個。在「我的教材」的題庫左欄 */
+/** 共享的題庫上顯示的作者，每份都用同一個。平常是一行字，按了才變成輸入框 */
 export function AuthorName() {
-  const id = useId();
   const author = useSyncState((s) => s.sharing.author);
   const [saving, setSaving] = useState(false);
-  /** 沒動過就是 null，別台改了會跟著變 */
+  /** 正在改的字；null 是沒在改 */
   const [typed, setTyped] = useState<string | null>(null);
-  const name = typed ?? author;
-  const clean = name.trim();
-  const bad = !isAuthorName(clean);
 
+  if (typed === null)
+    return (
+      <SideRow label="題庫作者">
+        <button type="button" aria-label={`改題庫作者，現在是${author || NO_NAME}`} onClick={() => setTyped(author)} className={SIDE_ACTION}>
+          <span className="truncate">{author || NO_NAME}</span>
+          <Pencil aria-hidden />
+        </button>
+      </SideRow>
+    );
+
+  const clean = typed.trim();
+  const bad = !isAuthorName(clean);
   const save = async () => {
+    if (clean === author) return setTyped(null);
     setSaving(true);
     try {
       await changeSharing({ author: clean });
@@ -30,25 +40,36 @@ export function AuthorName() {
     }
     setSaving(false);
   };
-
   return (
     <form
-      className="space-y-1.5"
+      className="p-2"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!bad && clean !== author) void save();
+        if (!bad) void save();
       }}
     >
-      <label htmlFor={id} className="text-ink block text-sm font-bold">
-        對方看到的名字
-      </label>
       <div className="flex gap-2">
-        <Input id={id} value={name} maxLength={MAX_AUTHOR} onChange={(e) => setTyped(e.target.value)} placeholder={NO_NAME} autoComplete="off" className="bg-paper h-10 min-w-0 rounded-xl" />
-        <Button type="submit" variant="outline" disabled={saving || bad || clean === author} className="duration-press h-10 shrink-0 rounded-full px-5 transition-transform ease-out active:scale-[0.97]">
-          {clean === author && clean ? "已存好" : "儲存"}
+        <Input
+          autoFocus
+          aria-label="題庫作者"
+          aria-invalid={bad}
+          value={typed}
+          maxLength={MAX_AUTHOR}
+          placeholder={NO_NAME}
+          autoComplete="off"
+          onChange={(e) => setTyped(e.target.value)}
+          onKeyDown={(e) => e.key === "Escape" && setTyped(null)}
+          className="h-10 min-w-0 rounded-xl"
+        />
+        <Button type="submit" disabled={saving || bad} className="bg-ink text-paper hover:bg-ink/85 duration-press h-10 shrink-0 rounded-full px-5 font-bold transition-transform ease-out active:scale-[0.97]">
+          儲存
         </Button>
       </div>
-      <p className={cn("text-caption", bad ? "text-danger-ink" : "text-muted-foreground")}>{bad ? "名字不能放電子郵件。" : "每份題庫都用這個名字，不會顯示你的 Google 姓名和信箱。"}</p>
+      {bad && (
+        <p role="alert" className="text-caption text-danger-ink px-3 pt-1.5">
+          {isOfficialName(clean) ? "這是官方題庫的名字，請換一個。" : "只能用文字、數字和常見標點。"}
+        </p>
+      )}
     </form>
   );
 }
