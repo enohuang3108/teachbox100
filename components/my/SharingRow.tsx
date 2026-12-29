@@ -15,7 +15,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 /** 系統沒有自動共享的原因；自己選的不用解釋 */
-const WHY: Partial<Record<HoldReason, string>> = { names: "有學生姓名", copied: "跟原本的一樣", small: "不到 5 題", hidden: "有人檢舉，等管理者看過", removed: "內容有問題，不能共享" };
+export const WHY = { names: "有學生姓名", copied: "跟原本的一樣", small: "不到 5 題", hidden: "有人檢舉，等管理者看過", removed: "內容有問題，不能共享" } satisfies Partial<Record<HoldReason, string>>;
 
 /** 清單上每一份的共享開關：共享中，或只有自己 */
 export function SharingRow({ bank, share, onCode }: { bank: SavedBank; share: Sharing["banks"][string]; onCode: () => void }) {
@@ -25,7 +25,7 @@ export function SharingRow({ bank, share, onCode }: { bank: SavedBank; share: Sh
   const hidden = share.reason === "hidden";
   /** 要等管理者，自己打不開 */
   const locked = removed || hidden;
-  const why = !share.open && share.reason ? WHY[share.reason] : undefined;
+  const why = !share.open && share.reason ? (WHY as Partial<Record<HoldReason, string>>)[share.reason] : undefined;
 
   const change = async (open: boolean, seen?: string[]) => {
     setNames([]);
@@ -55,9 +55,9 @@ export function SharingRow({ bank, share, onCode }: { bank: SavedBank; share: Sh
       {share.open && <PlayCount n={share.plays} className="text-ink-soft font-bold" />}
       {why && <span className={cn(share.reason === "names" || locked ? "text-warning-ink" : "text-muted-foreground")}>{why}</span>}
       {share.open && (
-        <Button variant="ghost" onClick={onCode} aria-label={`分享${bank.title}`} className="text-ink hover:bg-sand ml-auto h-9 rounded-full px-3 font-bold transition-[background-color,transform] active:scale-[0.97]">
+        <Button variant="ghost" onClick={onCode} aria-label={`分享${bank.title}，代碼 ${share.code}`} className="text-ink hover:bg-sand ml-auto h-9 rounded-full px-3 font-bold transition-[background-color,transform] active:scale-[0.97]">
           <Share2 className="size-4" aria-hidden />
-          代碼
+          <span className="font-mono text-base tracking-widest">{share.code}</span>
         </Button>
       )}
       {names.length > 0 && (

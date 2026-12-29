@@ -33,6 +33,14 @@ describe("共享題庫", () => {
     expect(JSON.stringify(rows)).not.toContain("第五題");
   });
 
+  it("存之前就選只有自己的，一刻都沒有公開；之後在清單上打開以清單為準", async () => {
+    await sync("u1", [bank("a", T, { private: true })]);
+    expect((await searchPublic(all)).banks).toEqual([]);
+    expect((await readSharing("u1")).banks.a).toMatchObject({ open: false, reason: "private" });
+    await setOpen("u1", "a", true);
+    expect((await searchPublic(all)).banks).toHaveLength(1);
+  });
+
   it("用關鍵字、年級、科目找；每個詞都要符合", async () => {
     await sync("u1", [bank("三年級自然：太陽", T, { grade: 3, subject: "自然" })]);
     await sync("u1", [bank("分數加減 ABC", T, { grade: 4, subject: "數學" })]);

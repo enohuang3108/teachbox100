@@ -151,7 +151,7 @@ export function BankList() {
                 size="icon"
                 className={ICON}
                 aria-label={bank.from ? `把${bank.title}另存成我的題庫` : `複製${bank.title}`}
-                onClick={() => (bank.from ? saveAsOwn(bank) : saveBank({ title: copyTitle(bank.title, banks), questions: bank.questions, off: bank.off, grade: bank.grade, subject: bank.subject, copied: fingerprint(bank.questions) }))}
+                onClick={() => (bank.from ? saveAsOwn(bank) : saveBank({ title: copyTitle(bank.title, banks), questions: bank.questions, off: bank.off, grade: bank.grade, subject: bank.subject, copied: fingerprint(bank.questions), private: bank.private || shares[bank.id]?.reason === "private" || undefined }))}
               >
                 <Copy className="size-5" aria-hidden />
               </Button>

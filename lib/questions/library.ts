@@ -19,6 +19,8 @@ export interface SavedBank {
   subject?: string;
   /** 內容不是自己出的（分享連結、另存、複製、內建題庫）：原本內容的指紋。改過內容就對不上，才會放進共享題庫 */
   copied?: string;
+  /** 編輯時選了只有自己。上傳前就要記著，不然會先公開再收回；之後在清單上切換的以伺服器為準 */
+  private?: true;
 }
 
 /** 老師自己新增的上限，登入後雲端也是這個數。收到分享連結不擋：擋了那場遊戲就沒有題目 */
@@ -28,7 +30,7 @@ export const MAX_BANKS = 50;
 export const bankOverLimit = (banks: SavedBank[], draft: Pick<BankDraft, "id" | "title">) =>
   banks.length >= MAX_BANKS && !banks.some((b) => b.id === draft.id || (!b.from && b.title === draft.title));
 
-export type BankDraft = Pick<SavedBank, "title" | "questions" | "off" | "grade" | "subject" | "copied"> & { id?: string };
+export type BankDraft = Pick<SavedBank, "title" | "questions" | "off" | "grade" | "subject" | "copied" | "private"> & { id?: string };
 
 interface QuestionLibrary {
   banks: SavedBank[];
@@ -45,8 +47,8 @@ export const useQuestionLibrary = create<QuestionLibrary>()(
         // 加入的題庫是別人的：同名不能蓋掉它，也不能存成它
         const same = id?.startsWith(JOINED) ? undefined : (id ?? get().banks.find((b) => !b.from && b.title === title)?.id);
         // 沒提到的（例如重新匯入 Excel）沿用原本那份的年級、科目與來源
-        const { grade, subject, copied } = get().banks.find((b) => b.id === same) ?? {};
-        const saved: SavedBank = { grade, subject, copied, ...more, id: same ?? crypto.randomUUID(), title, questions, off, updatedAt: Date.now() };
+        const { grade, subject, copied, private: hidden } = get().banks.find((b) => b.id === same) ?? {};
+        const saved: SavedBank = { grade, subject, copied, private: hidden, ...more, id: same ?? crypto.randomUUID(), title, questions, off, updatedAt: Date.now() };
         set({ banks: [saved, ...get().banks.filter((b) => b.id !== saved.id)] });
         return saved.id;
       },

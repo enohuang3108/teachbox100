@@ -17,6 +17,9 @@ export function bankCodeFrom(input: string) {
   return isBankCode(code) ? code : null;
 }
 
+/** 少於這個題數不自動共享：多半是試做，或只有範本那兩題 */
+export const MIN_SHARED = 5;
+
 /** 作者沒填名字時 */
 export const NO_NAME = "一位老師";
 export const MAX_AUTHOR = 20;

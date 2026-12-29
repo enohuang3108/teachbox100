@@ -5,14 +5,12 @@ import { fingerprint, sharedQuestions, type SavedBank } from "@/lib/questions/li
 import { DIFFICULTIES, difficultyOf } from "@/lib/questions/types";
 import type { Roster } from "@/lib/rosters/library";
 import { randomInt } from "node:crypto";
-import { CODE_CHARS, JOINED, type HoldReason } from "./bank-code";
+import { CODE_CHARS, JOINED, MIN_SHARED, type HoldReason } from "./bank-code";
 import { joinedId } from "./joined-id";
 import { namesIn } from "./names";
 import { printable, squeeze } from "./text";
 import { NO_GRADE, titleTerms, UNSORTED } from "./public";
 
-/** 少於這個題數不自動共享：多半是試做，或只有範本那兩題 */
-export const MIN_SHARED = 5;
 
 const newCode = () => Array.from({ length: 6 }, () => CODE_CHARS[randomInt(CODE_CHARS.length)]).join("");
 /** 跟 syncLibrary 同一把鎖：同一個人的兩台裝置、同步與按開關都排隊 */
@@ -105,7 +103,7 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
     await query("select 1 from bank_shares where user_id = $1 and bank_id = $2 for update", [userId, row.id]);
     const [content, seen] = [contentMark(bank), seenMark(bank, profile?.name ?? "")];
     const state = (await query<{ state: "hidden" | "removed" | null }>("select bank_verdict($1, $2, $3) as state", [joinedId(row.code), seen, content])).rows[0].state;
-    const held = holdReason(bank, unknown, row.choice, byDefault);
+    const held = holdReason(bank, unknown, row.choice ?? (bank.private ? "private" : null), byDefault);
     // 被擋的這一版也標記起來：隱藏中的題庫怎麼改都要管理者看過現在這一版。從來沒要公開、只是題目剛好一樣的不算
     const flagged = await query(
       `insert into flagged_versions (joined_id, seen, content) select $1, $2, $3

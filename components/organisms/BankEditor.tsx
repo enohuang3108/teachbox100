@@ -13,7 +13,7 @@ import {
 import { Input } from "@/components/atoms/shadcn/input";
 import { GradeSubject } from "@/components/molecules/GradeSubject";
 import { DifficultyTabs } from "@/components/molecules/DifficultyTabs";
-import { useSyncState } from "@/lib/library/state";
+import { useEditorSharing } from "@/components/organisms/EditorSharing";
 import { blankRow, rowErrors, toBank, toRows, type DraftRow } from "@/lib/questions/bank-draft";
 import type { BankDraft } from "@/lib/questions/library";
 import { cn } from "@/lib/utils";
@@ -42,10 +42,7 @@ export function BankEditor({
   const [title, setTitle] = useState(initial.title);
   const [rows, setRows] = useState<DraftRow[]>(() => toRows(initial.questions, initial.off));
   const [place, setPlace] = useState({ grade: initial.grade ?? null, subject: initial.subject ?? null });
-  const { user, sharing } = useSyncState();
-  const share = initial.id ? sharing.banks[initial.id] : undefined;
-  /** 存好之後別的老師會不會看到 */
-  const goesPublic = user && (share ? share.open : sharing.byDefault);
+  const sharing = useEditorSharing(initial, { title, ...toBank(rows) });
   const [tried, setTried] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const errors = rowErrors(rows);
@@ -59,7 +56,8 @@ export function BankEditor({
   function save() {
     setTried(true);
     if (titleError || errors.some(Boolean) || used === 0) return;
-    onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(initial.copied && { copied: initial.copied }), ...toBank(rows) });
+    onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(initial.copied && { copied: initial.copied }), private: sharing.private, ...toBank(rows) });
+    sharing.apply();
   }
 
   return (
@@ -88,8 +86,8 @@ export function BankEditor({
               />
               使用 {used} / {rows.length} 題
             </label>
-            {goesPublic && <span className="text-caption text-muted-foreground">共享題庫看得到這份，別放學生姓名。</span>}
             {tried && used === 0 && <span className="text-caption text-danger-ink">至少勾選一題</span>}
+            {sharing.control}
           </div>
         </header>
 

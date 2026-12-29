@@ -1337,3 +1337,7 @@ html:has([data-my]) {
 html:has([data-my]) body[data-scroll-locked] {
   margin-right: 0 !important;
 }
+/* 視窗的暗幕蓋不到留給捲軸的那一條，跟著變成同樣的顏色才不會剩一道亮邊 */
+html:has([data-my]):has(body[data-scroll-locked]) {
+  background-color: color-mix(in srgb, black 80%, #f8f3e8);
+}
