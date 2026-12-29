@@ -16,7 +16,7 @@ test("題庫清單：匯入用檔名、鉛筆編輯與勾選、分享後對方�
   const shared = await interceptShare(page);
   await openSetup(page, "/quiz/territory");
   const list = page.getByRole("radiogroup", { name: "題庫" });
-  await expect(list.getByRole("radio", { name: "內建題庫" })).toBeChecked();
+  await expect(list.getByRole("radio", { name: "示範題庫" })).toBeChecked();
 
   await page.locator('input[type="file"]').setInputFiles({ name: "三年級自然.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer });
   await expect(list.getByRole("radio", { name: "三年級自然" })).toBeChecked();

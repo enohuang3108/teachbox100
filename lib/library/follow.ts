@@ -57,7 +57,7 @@ function apply(answers: FollowResponse["banks"]) {
   }
 }
 
-/** 管理者下架的從清單拿掉並說一次。選了它的遊戲會改用內建題庫 */
+/** 管理者下架的從清單拿掉並說一次。選了它的遊戲會改用示範題庫 */
 export function takeDown(ids: string[]) {
   const { banks, removeBank } = useQuestionLibrary.getState();
   for (const { id, title } of banks) {

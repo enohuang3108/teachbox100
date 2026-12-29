@@ -90,7 +90,7 @@ export function LessonList() {
                     <span className="text-caption text-ink-soft mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
                       <span className="text-ink font-bold">{unitTitle}</span>
                       {bank && <span className="line-clamp-1">題庫：{bank.title}</span>}
-                      {lesson.bank && !bank && <span className="text-warning-ink">題庫不見了，會用內建題庫</span>}
+                      {lesson.bank && !bank && <span className="text-warning-ink">題庫不見了，會用示範題庫</span>}
                     </span>
                   </span>
                 </Link>

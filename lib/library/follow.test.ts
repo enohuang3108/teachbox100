@@ -88,7 +88,7 @@ describe("開始一局", () => {
     expect(useQuestionLibrary.getState().banks).toBe(before);
   });
 
-  it("自己的：共享中兩邊都算，只有自己的只記自己用過；內建題庫不記", () => {
+  it("自己的：共享中兩邊都算，只有自己的只記自己用過；示範題庫不記", () => {
     useQuestionLibrary.setState({ banks: [own("開"), own("關")] });
     useSyncState.setState({ sharing: { ...NOBODY.sharing, player: "u1.x", banks: { 開: share(true), 關: share(false) } } });
     for (const id of ["開", "關", null]) countPlay(id);

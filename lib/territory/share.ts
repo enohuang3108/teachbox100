@@ -5,7 +5,7 @@ import { clean, defineCodec, fail, RS, US } from "@/lib/share/codec";
 import { BOARD_SIZES, type BoardSize } from "./rules";
 import { COUNTDOWNS, type Countdown } from "./store";
 
-/** bank 為 null 代表用內建題庫，連結就不用塞整份題目 */
+/** bank 為 null 代表用示範題庫，連結就不用塞整份題目 */
 export interface TerritorySetup {
   bank: Question[] | null;
   cap: Difficulty;

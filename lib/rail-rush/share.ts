@@ -3,7 +3,7 @@ import { DIFFICULTIES, type Difficulty, type Question } from "@/lib/questions/ty
 import { clean, defineCodec, fail, RS, US } from "@/lib/share/codec";
 import { SPEEDS, STAGE_OPTIONS, nearestStages, type Mode, type Speed } from "./game";
 
-/** bank 為 null 代表用內建題庫，連結不用塞整份題目 */
+/** bank 為 null 代表用示範題庫，連結不用塞整份題目 */
 export interface RailSetup {
   /** 沒寫就是單人 */
   mode?: Mode;

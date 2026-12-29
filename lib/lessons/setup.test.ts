@@ -24,7 +24,7 @@ describe("存成課程", () => {
     expect(opened).toMatchObject({ lost: "自然", config: { bankId: null, setup: { bank: null, names: ["紅", "藍"] } } });
   });
 
-  it("用內建題庫、不出題的單元都不會說題庫不見", async () => {
+  it("用示範題庫、不出題的單元都不會說題庫不見", async () => {
     const own = await openLesson("quiz-territory", await saved({ ...territory, bankId: null, setup: { ...territory.setup, bank: null, title: undefined } }), []);
     expect(own).toMatchObject({ lost: null, config: { bankId: null } });
     const wheel = await openLesson("wheel", await saved({ unit: "wheel", setup: { text: "王小明\n陳小華", removeOnPick: true } }), []);

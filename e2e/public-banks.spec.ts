@@ -123,7 +123,7 @@ test("遊戲設定裡直接找共享題庫：不離開設定頁，預覽關掉�
   await expect(finder).toHaveCount(0);
   await expect(page).toHaveURL(/\/ultimate-password$/);
   await expect(page.getByRole("radio", { name: /三年級自然/ })).toBeChecked();
-  await page.getByRole("radio", { name: /內建題庫/ }).click();
+  await page.getByRole("radio", { name: /示範題庫/ }).click();
   await open();
   await finder.getByRole("button", { name: "使用三年級自然" }).click();
   await expect(page.getByRole("radio", { name: /三年級自然/ })).toBeChecked();

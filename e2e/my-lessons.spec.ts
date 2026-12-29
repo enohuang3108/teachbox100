@@ -42,7 +42,7 @@ test("設定卡存一堂課，從我的教材打開：設定與題庫都在、�
   expect((await stored(page, "my-lessons")).lessons).toMatchObject([{ title: "三年二班自然", unit: "quiz-territory", bank: { id: "b1", title: "自然" } }]);
 
   // 之後這個單元改玩別的，題庫也改了名字
-  await page.getByRole("radio", { name: "內建題庫" }).click();
+  await page.getByRole("radio", { name: "示範題庫" }).click();
   await page.goto("/my/banks");
   await page.getByRole("button", { name: "編輯自然", exact: true }).click();
   const editor = page.getByRole("dialog", { name: "編輯題庫" });
@@ -61,10 +61,10 @@ test("設定卡存一堂課，從我的教材打開：設定與題庫都在、�
   await page.goto("/my/banks");
   await page.getByRole("button", { name: "刪除自然期末", exact: true }).click();
   await page.getByRole("link", { name: "課程" }).click();
-  await expect(open).toContainText("會用內建題庫");
+  await expect(open).toContainText("會用示範題庫");
   await open.click();
-  await expect(page.getByText("找不到題庫「自然」，先改用內建題庫")).toBeVisible();
-  await expect(page.getByRole("radio", { name: "內建題庫" })).toBeChecked();
+  await expect(page.getByText("找不到題庫「自然」，先改用示範題庫")).toBeVisible();
+  await expect(page.getByRole("radio", { name: "示範題庫" })).toBeChecked();
   await expect(page.getByRole("button", { name: "開始比賽" })).toBeEnabled();
 });
 

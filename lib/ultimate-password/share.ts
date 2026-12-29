@@ -4,7 +4,7 @@ import { DIFFICULTIES } from "@/lib/questions/types";
 import { clean, defineCodec, fail, RS, US } from "@/lib/share/codec";
 import { DEFAULT_BOUNDS, gridBounds, TIME_LIMITS, type TimeLimit } from "./game";
 
-/** bank 為 null 代表用內建題庫，連結就不用塞整份題目 */
+/** bank 為 null 代表用示範題庫，連結就不用塞整份題目 */
 export interface UltimatePasswordSetup {
   bank: Question[] | null;
   cap: Difficulty;

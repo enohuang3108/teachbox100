@@ -24,7 +24,7 @@ const updated = (ms: number) =>
   new Date(ms).toLocaleString("zh-TW", { dateStyle: "short", timeStyle: "short" });
 
 /**
- * 出題遊戲共用的「題庫」步驟：內建題庫在最上面，下面是存在這個瀏覽器、各遊戲共用的題庫。
+ * 出題遊戲共用的「題庫」步驟：示範題庫在最上面，下面是存在這個瀏覽器、各遊戲共用的題庫。
  * 清單單選、整個清單都能拖 Excel 進來、鉛筆開編輯器。遊戲只決定自己選哪份、能出哪些題。
  */
 export function QuestionBankStep({
@@ -73,7 +73,7 @@ export function QuestionBankStep({
   };
 
   const rows = [
-    { id: "default", title: "內建題庫", questions: playable(builtIn), off: 0, time: "" },
+    { id: "default", title: "示範題庫", questions: playable(builtIn), off: 0, time: "" },
     ...banks.map((b) => ({
       id: b.id,
       title: b.title,
@@ -153,7 +153,7 @@ export function QuestionBankStep({
                       : setEditing(
                           own
                             ? own
-                            : { title: "內建題庫（我的版本）", questions: builtIn, off: [], copied: fingerprint(builtIn) },
+                            : { title: "示範題庫（我的版本）", questions: builtIn, off: [], copied: fingerprint(builtIn) },
                         )
                   }
                 >

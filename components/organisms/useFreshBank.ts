@@ -31,7 +31,7 @@ export function useFreshBank({ bankId, resuming, startsLater = false, blocker, s
     setStep("idle");
     // 新版可能題數不夠，這時留在設定卡上說明原因
     if (blocker != null) return;
-    // 等的時候才知道這份下架了：先讓老師看到換成內建題庫，不要直接開始
+    // 等的時候才知道這份下架了：先讓老師看到換成示範題庫，不要直接開始
     if (bankId?.startsWith(JOINED) && !useQuestionLibrary.getState().banks.some((b) => b.id === bankId)) return;
     onStart();
     if (!startsLater) countPlay(bankId);

@@ -29,7 +29,7 @@ describe("打怪闖關分享設定", () => {
     expect(await questShare.decode(await questShare.encode(setup))).toEqual(setup);
   });
 
-  it("內建題庫不塞進連結", async () => {
+  it("示範題庫不塞進連結", async () => {
     const builtIn = { ...setup, bank: null, title: undefined };
     const decoded = await questShare.decode(await questShare.encode(builtIn));
     expect(decoded).toEqual({ ...builtIn, title: undefined });

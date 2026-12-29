@@ -62,7 +62,7 @@ export function SetupPanel({
       key: "bank",
       label: "題庫",
       icon: Library,
-      summary: `${saved ? saved.title : "內建題庫"} ${playableAll(active).length} 題`,
+      summary: `${saved ? saved.title : "示範題庫"} ${playableAll(active).length} 題`,
       done: playable.length >= MIN_QUESTIONS,
       content: (
         <QuestionBankStep

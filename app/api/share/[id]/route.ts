@@ -26,7 +26,7 @@ export async function GET(
   const setup = await decodeFor(unit, hash);
   if (!setup) return NextResponse.json({ error: "not found" }, { status: 404 });
 
-  // 出題遊戲的題目放在 bank（大富翁叫 questions），null 代表內建題庫
+  // 出題遊戲的題目放在 bank（大富翁叫 questions），null 代表示範題庫
   const s = setup as { bank?: unknown; questions?: unknown; title?: string };
   const hasBank = "bank" in s || "questions" in s;
   const custom = s.bank ?? s.questions;
@@ -35,6 +35,6 @@ export async function GET(
     hash,
     expiresAt,
     game: pages[unit].title,
-    ...(hasBank && { bank: custom ? s.title || "自訂題庫" : "內建題庫" }),
+    ...(hasBank && { bank: custom ? s.title || "自訂題庫" : "示範題庫" }),
   });
 }

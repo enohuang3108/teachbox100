@@ -12,7 +12,7 @@ export interface Lesson {
   unit: string;
   /** 跟分享連結同一種編碼，題目拿掉 */
   setup: string;
-  /** 選了哪份題庫。只記是哪一份，題庫改了這堂課跟著用新的；名稱給題庫不見時說明用。null 是內建題庫或不出題的單元 */
+  /** 選了哪份題庫。只記是哪一份，題庫改了這堂課跟著用新的；名稱給題庫不見時說明用。null 是示範題庫或不出題的單元 */
   bank: { id: string; title: string } | null;
   updatedAt: number;
 }

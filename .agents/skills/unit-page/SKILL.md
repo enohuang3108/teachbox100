@@ -161,7 +161,7 @@ payload 的壓縮與編碼在 `lib/share/codec.ts`；各單元只寫「設定 �
 
 出題的單元共用一份瀏覽器題庫，第一站一律放 `QuestionBankStep`（`components/organisms/QuestionBankStep.tsx`）：匯入、編輯、下載範本、錯誤清單都在裡面，單元不另做「內建／自訂」分頁。新單元照 `components/territory/SetupPanel.tsx` 接：
 
-- 傳 `builtIn`（內建題庫）、`playable`（函式，篩出這個遊戲出得了的題目）、`bankId`、`onSelect`、`allowShort`、`templateName`；各遊戲只記自己選哪份。
+- 傳 `builtIn`（示範題庫）、`playable`（函式，篩出這個遊戲出得了的題目）、`bankId`、`onSelect`、`allowShort`、`templateName`；各遊戲只記自己選哪份。
 - 出題順序（`ordered`、`onOrderedChange`）只給全班看同一題的單元；兩隊搶答的不傳，就不顯示。
 - 題型不合的題目不退件，照存進題庫，這個遊戲出題時略過；元件會講略過幾題。
 - blocker：題庫或難度上限抽不到題時講原因。

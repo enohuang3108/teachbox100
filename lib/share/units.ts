@@ -50,7 +50,7 @@ export type SetupOf<K extends ShareUnit> =
 /** 出題的單元，題目放在設定的哪一欄 */
 type Quizzed = { bank: Question[] | null; title?: string } | { questions: Question[] | null; title?: string };
 
-/** 設定卡交出來的一份：分享、存成課程都用它。出題的單元要說選了哪份題庫（內建是 null） */
+/** 設定卡交出來的一份：分享、存成課程都用它。出題的單元要說選了哪份題庫（示範題庫是 null） */
 export type ShareConfig = {
   [K in ShareUnit]: { unit: K; setup: SetupOf<K> } & (SetupOf<K> extends Quizzed ? { bankId: string | null } : { bankId?: undefined });
 }[ShareUnit];

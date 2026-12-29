@@ -33,4 +33,4 @@ export async function openLesson<K extends ShareUnit>(unit: K, lesson: Lesson, b
     lost: lesson.bank && !bank ? lesson.bank.title : null,
   };
 }
-export const lostNotice = (title: string) => `找不到題庫「${title}」，先改用內建題庫`;
+export const lostNotice = (title: string) => `找不到題庫「${title}」，先改用示範題庫`;

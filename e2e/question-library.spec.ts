@@ -21,7 +21,7 @@ test("瀏覽器建立題庫後七個遊戲共用，取消編輯與取消刪除�
   for (const path of ["/quiz/morris", "/quiz/quest", "/quiz/cannon", "/ultimate-password", "/monopoly", "/rail-rush"]) {
     await openBank(page, path);
     await expect(library.getByRole("radio", { name: title })).toBeVisible();
-    await expect(library.getByRole("radio", { name: "內建題庫" })).toBeChecked();
+    await expect(library.getByRole("radio", { name: "示範題庫" })).toBeChecked();
     await page.getByRole("button", { name: `編輯${title}`, exact: true }).click();
     await editor.getByRole("textbox", { name: "第 1 題題目", exact: true }).fill("取消後不可留下這句");
     await editor.getByRole("button", { name: "刪除這份題庫", exact: true }).click();
