@@ -1,7 +1,7 @@
 // 連線字串只能在伺服器用
 import "server-only";
 import { attachDatabasePool } from "@vercel/functions";
-import { Pool } from "pg";
+import { Pool, type QueryResultRow } from "pg";
 
 let pool: Pool | undefined;
 
@@ -16,4 +16,24 @@ export function db() {
     attachDatabasePool(pool);
   }
   return pool;
+}
+
+export type Query = <T extends QueryResultRow>(sql: string, params?: unknown[]) => Promise<{ rows: T[] }>;
+
+/** 整段一起成功或一起取消 */
+export async function transaction<T>(run: (query: Query) => Promise<T>): Promise<T> {
+  const client = await db().connect();
+  let broken: Error | undefined;
+  try {
+    await client.query("begin");
+    const result = await run((sql, params) => client.query(sql, params));
+    await client.query("commit");
+    return result;
+  } catch (error) {
+    // 連 rollback 都失敗的連線不能放回去給別人用
+    await client.query("rollback").catch((e: Error) => (broken = e));
+    throw error;
+  } finally {
+    client.release(broken);
+  }
 }

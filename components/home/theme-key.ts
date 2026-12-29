@@ -17,13 +17,18 @@ export const seasonOf = (month: number): ThemeKey =>
 
 export const THEME_STORAGE = "home-theme";
 
-/** 選過的記在這台裝置上；沒選過、存的值不認得、讀寫被瀏覽器擋掉都跟著月份 */
-export function savedTheme(): ThemeKey {
+export const isTheme = (v: unknown): v is ThemeKey => THEME_LIST.some((t) => t.key === v);
+
+/** 老師自己選過的，記在這台裝置上（登入後也跟著帳號）；沒選過、值不認得、瀏覽器不給讀是 null */
+export function chosenTheme(): ThemeKey | null {
   let saved: string | null = null;
   try {
     saved = localStorage.getItem(THEME_STORAGE);
   } catch {
-    /* 讀不到就跟著月份 */
+    /* 當作沒選過 */
   }
-  return THEME_LIST.find((t) => t.key === saved)?.key ?? seasonOf(new Date().getMonth() + 1);
+  return isTheme(saved) ? saved : null;
 }
+
+/** 沒選過就跟著月份 */
+export const savedTheme = (): ThemeKey => chosenTheme() ?? seasonOf(new Date().getMonth() + 1);

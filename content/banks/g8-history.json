@@ -1,0 +1,1314 @@
+{
+ "id": "g8-history",
+ "title": "108 課綱 8 年級歷史",
+ "grade": 8,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g8-history-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "商代人刻在龜甲和獸骨上的文字叫什麼？",
+   "options": [
+    "甲骨文",
+    "小篆",
+    "楔形文字",
+    "隸書"
+   ],
+   "answer": "甲骨文",
+   "explanation": "甲骨文多用來記錄占卜的內容，是研究商代的重要史料。"
+  },
+  {
+   "id": "g8-history-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "東漢的蔡倫改良了哪一項技術，使書寫材料更容易取得？",
+   "options": [
+    "指南針",
+    "印刷術",
+    "製瓷術",
+    "造紙術"
+   ],
+   "answer": "造紙術",
+   "explanation": "他用樹皮、破布等便宜的原料造紙，讓紙更適合普及。"
+  },
+  {
+   "id": "g8-history-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "戰後主導盟軍占領日本，推動民主化改革的主要是哪一國？",
+   "options": [
+    "荷蘭",
+    "美國",
+    "澳洲",
+    "法國"
+   ],
+   "answer": "美國",
+   "explanation": "盟軍總部由麥克阿瑟領導，推動制定新憲法等改革。"
+  },
+  {
+   "id": "g8-history-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1926 年，國民革命軍從廣東出兵北伐，主要想結束什麼局面？",
+   "options": [
+    "日本占領東北",
+    "八國聯軍侵華",
+    "軍閥割據",
+    "國共內戰"
+   ],
+   "answer": "軍閥割據",
+   "explanation": "國民革命軍陸續打敗各地軍閥，1928 年完成形式上的統一。"
+  },
+  {
+   "id": "g8-history-005",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "晚清時，已經有專門招收女學生的新式學堂嗎？",
+   "answer": "是",
+   "explanation": "1898 年上海出現中國人自辦的新式女學堂，讓女性有機會上學。"
+  },
+  {
+   "id": "g8-history-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "北宋與哪一個政權訂立澶淵之盟，每年給對方銀和絹？",
+   "options": [
+    "吐蕃",
+    "西夏",
+    "金",
+    "遼"
+   ],
+   "answer": "遼",
+   "explanation": "宋、遼訂立澶淵之盟後，雙方維持了很長的和平。"
+  },
+  {
+   "id": "g8-history-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "漢武帝採納董仲舒的建議，特別推崇哪一家的學說？",
+   "options": [
+    "法家",
+    "儒家",
+    "道家",
+    "陰陽家"
+   ],
+   "answer": "儒家",
+   "explanation": "漢武帝尊崇儒學並設立太學，儒家成為官方重視的學說。"
+  },
+  {
+   "id": "g8-history-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "16 世紀後，哪些原產美洲的作物傳入中國，有助於人口增加？",
+   "options": [
+    "番薯與玉米",
+    "小麥與大豆",
+    "高粱與甘蔗",
+    "稻米與茶葉"
+   ],
+   "answer": "番薯與玉米",
+   "explanation": "番薯、玉米能種在較貧瘠的山地，增加了糧食供應。"
+  },
+  {
+   "id": "g8-history-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "元代負責傳遞公文、接待使者，把廣大領土連接起來的設施是什麼？",
+   "options": [
+    "市舶司",
+    "書院",
+    "驛站",
+    "茶館"
+   ],
+   "answer": "驛站",
+   "explanation": "元代廣設驛站，使公文、使者與物資往來更快。"
+  },
+  {
+   "id": "g8-history-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "唐太宗被北方與西北各族尊為「天可汗」，最能說明什麼？",
+   "options": [
+    "唐朝向各族稱臣",
+    "唐朝停止對外作戰",
+    "唐朝實行鎖國政策",
+    "唐朝國際影響力大"
+   ],
+   "answer": "唐朝國際影響力大",
+   "explanation": "唐太宗擊敗東突厥後，各族尊他為共同的領袖。"
+  },
+  {
+   "id": "g8-history-011",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "宋代和遼、西夏之間，曾在邊境設立市場互相貿易嗎？",
+   "answer": "是",
+   "explanation": "雙方在邊境設置榷場，交換茶葉、絲織品、馬匹等商品。"
+  },
+  {
+   "id": "g8-history-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1936 年，張學良與楊虎城扣留蔣中正，要求共同抗日，稱為什麼？",
+   "options": [
+    "西安事變",
+    "中原大戰",
+    "皖南事變",
+    "盧溝橋事變"
+   ],
+   "answer": "西安事變",
+   "explanation": "事件和平落幕，國共停止內戰，逐漸合作抗日。"
+  },
+  {
+   "id": "g8-history-013",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "清廷曾因中國禮儀之爭，限制天主教在中國傳教嗎？",
+   "answer": "是",
+   "explanation": "教廷禁止教徒祭祖祭孔，康熙皇帝因此不准傳教士自由傳教。"
+  },
+  {
+   "id": "g8-history-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "韓戰爆發後，美國派哪一支艦隊巡防臺灣海峽？",
+   "options": [
+    "第三艦隊",
+    "第五艦隊",
+    "第七艦隊",
+    "第四艦隊"
+   ],
+   "answer": "第七艦隊",
+   "explanation": "第七艦隊進入臺灣海峽，影響了當時的兩岸局勢。"
+  },
+  {
+   "id": "g8-history-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "對日抗戰期間，國民政府把首都遷到哪一個城市？",
+   "options": [
+    "廣州",
+    "重慶",
+    "成都",
+    "昆明"
+   ],
+   "answer": "重慶",
+   "explanation": "1937 年南京情勢危急，國民政府宣布遷都重慶。"
+  },
+  {
+   "id": "g8-history-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日本派「遣唐使」到中國，並參考唐朝制度進行了哪一項改革？",
+   "options": [
+    "大化革新",
+    "明治維新",
+    "幕府改革",
+    "鎖國政策"
+   ],
+   "answer": "大化革新",
+   "explanation": "大化革新學習唐朝制度，加強以天皇為中心的統治。"
+  },
+  {
+   "id": "g8-history-017",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "1941 年珍珠港事變後，美國才正式對日本宣戰嗎？",
+   "answer": "是",
+   "explanation": "美國參戰後，與中國等同盟國一起對抗日本。"
+  },
+  {
+   "id": "g8-history-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1206 年統一蒙古各部，被尊為成吉思汗的是誰？",
+   "options": [
+    "阿骨打",
+    "拔都",
+    "鐵木真",
+    "忽必烈"
+   ],
+   "answer": "鐵木真",
+   "explanation": "鐵木真統一蒙古各部後建立大蒙古國。"
+  },
+  {
+   "id": "g8-history-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "日本江戶幕府實施鎖國時，仍准許荷蘭人在哪裡貿易？",
+   "options": [
+    "江戶",
+    "京都",
+    "大阪",
+    "長崎"
+   ],
+   "answer": "長崎",
+   "explanation": "荷蘭人與中國商人可在長崎貿易，荷蘭人住在出島。"
+  },
+  {
+   "id": "g8-history-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "南宋的都城臨安，是今日的哪一個城市？",
+   "options": [
+    "北京",
+    "杭州",
+    "開封",
+    "西安"
+   ],
+   "answer": "杭州",
+   "explanation": "宋室南遷後以臨安為行在，城市商業十分繁榮。"
+  },
+  {
+   "id": "g8-history-021",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "蒙古軍隊曾經兩次渡海攻打日本嗎？",
+   "answer": "是",
+   "explanation": "忽必烈在 1274 年與 1281 年派軍攻日，兩次都沒有成功。"
+  },
+  {
+   "id": "g8-history-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "商鞅變法鼓勵人民立下戰功來取得爵位，直接削弱了誰的特權？",
+   "options": [
+    "外國使節",
+    "佃農",
+    "世襲貴族",
+    "商人"
+   ],
+   "answer": "世襲貴族",
+   "explanation": "有軍功才有爵位，貴族不能只靠出身保有特權。"
+  },
+  {
+   "id": "g8-history-023",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "明代的琉球王國，曾派使者到中國朝貢並進行貿易嗎？",
+   "answer": "是",
+   "explanation": "琉球是明朝的朝貢國，也靠轉口貿易連結東亞與東南亞。"
+  },
+  {
+   "id": "g8-history-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1912 年宣布退位，結束清朝統治的皇帝是哪一位？",
+   "options": [
+    "光緒",
+    "宣統",
+    "同治",
+    "道光"
+   ],
+   "answer": "宣統",
+   "explanation": "宣統皇帝溥儀當時年幼，由隆裕太后頒布退位詔書。"
+  },
+  {
+   "id": "g8-history-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1900 年，八國聯軍進入北京，主要因為哪一個事件？",
+   "options": [
+    "戊戌變法",
+    "武昌起義",
+    "太平天國",
+    "義和團事件"
+   ],
+   "answer": "義和團事件",
+   "explanation": "義和團攻擊教堂與使館，各國以保護使館為由出兵。"
+  },
+  {
+   "id": "g8-history-026",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "明成祖派去下西洋的船隊，曾經航行到歐洲各國嗎？",
+   "answer": "否",
+   "explanation": "船隊到達東南亞、印度洋沿岸和非洲東岸，沒有到歐洲。"
+  },
+  {
+   "id": "g8-history-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1592 年，豐臣秀吉派兵攻打朝鮮，明朝採取什麼行動？",
+   "options": [
+    "派兵援助朝鮮",
+    "要求葡萄牙調停",
+    "與日本共同出兵",
+    "宣布放棄朝鮮"
+   ],
+   "answer": "派兵援助朝鮮",
+   "explanation": "明軍與朝鮮軍共同抵抗，日軍最後在 1598 年撤退。"
+  },
+  {
+   "id": "g8-history-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "唐代前往天竺取經，回國後翻譯大量佛經的僧人是誰？",
+   "options": [
+    "玄奘",
+    "法顯",
+    "鑑真",
+    "達摩"
+   ],
+   "answer": "玄奘",
+   "explanation": "玄奘西行求法，回國後在長安主持譯經，著有《大唐西域記》。"
+  },
+  {
+   "id": "g8-history-029",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "隋代開鑿的大運河，向南一直通到廣州嗎？",
+   "answer": "否",
+   "explanation": "大運河以洛陽為中心，北通涿郡，南到餘杭，也就是今日的杭州。"
+  },
+  {
+   "id": "g8-history-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1967 年成立，推動東南亞國家合作的組織是哪一個？",
+   "options": [
+    "亞太經合會",
+    "東協",
+    "聯合國",
+    "世界貿易組織"
+   ],
+   "answer": "東協",
+   "explanation": "東協的全名是東南亞國家協會，創始國有五個。"
+  },
+  {
+   "id": "g8-history-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1911 年 10 月 10 日發生，引發各省響應的革命事件是哪一個？",
+   "options": [
+    "南昌起義",
+    "黃花岡之役",
+    "五四運動",
+    "武昌起義"
+   ],
+   "answer": "武昌起義",
+   "explanation": "武昌起義成功後，許多省份宣布脫離清廷。"
+  },
+  {
+   "id": "g8-history-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "北宋的建立者趙匡胤，用什麼方式解除大將的兵權？",
+   "options": [
+    "玄武門之變",
+    "挾天子令諸侯",
+    "杯酒釋兵權",
+    "焚書坑儒"
+   ],
+   "answer": "杯酒釋兵權",
+   "explanation": "宋太祖在酒宴中勸大將交出兵權，避免武將再度奪位。"
+  },
+  {
+   "id": "g8-history-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1842 年《南京條約》規定，中國把哪裡割讓給英國？",
+   "options": [
+    "九龍半島",
+    "澎湖群島",
+    "遼東半島",
+    "香港島"
+   ],
+   "answer": "香港島",
+   "explanation": "清廷也開放五個港口通商，並賠款給英國。"
+  },
+  {
+   "id": "g8-history-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1997 年，哪一地的主權由英國移交給中華人民共和國？",
+   "options": [
+    "香港",
+    "澳門",
+    "新加坡",
+    "馬來西亞"
+   ],
+   "answer": "香港",
+   "explanation": "英國在 1997 年 7 月 1 日移交香港，澳門則在 1999 年由葡萄牙移交。"
+  },
+  {
+   "id": "g8-history-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1851 年洪秀全領導起事，建立的政權叫什麼？",
+   "options": [
+    "中華民國",
+    "大西",
+    "太平天國",
+    "大順"
+   ],
+   "answer": "太平天國",
+   "explanation": "太平天國曾定都南京，1864 年被清廷平定。"
+  },
+  {
+   "id": "g8-history-036",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "1953 年韓戰停火後，南北韓就統一成一個國家了嗎？",
+   "answer": "否",
+   "explanation": "停戰協定劃定軍事分界線，朝鮮半島仍維持南北分立。"
+  },
+  {
+   "id": "g8-history-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "自強運動主要學習西方的哪一方面？",
+   "options": [
+    "宗教信仰",
+    "武器與工業技術",
+    "民主選舉制度",
+    "婚姻制度"
+   ],
+   "answer": "武器與工業技術",
+   "explanation": "李鴻章等人興建兵工廠、造船廠，希望加強國防。"
+  },
+  {
+   "id": "g8-history-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "袁世凱在 1915 年宣布恢復哪一種制度，引發護國軍反對？",
+   "options": [
+    "議會制",
+    "科舉制",
+    "封建制",
+    "帝制"
+   ],
+   "answer": "帝制",
+   "explanation": "袁世凱準備稱帝，雲南的蔡鍔等人起兵反對。"
+  },
+  {
+   "id": "g8-history-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1905 年清廷宣布停止哪一項制度，使讀書人的出路改變？",
+   "options": [
+    "行省制度",
+    "朝貢貿易",
+    "科舉考試",
+    "新式學堂"
+   ],
+   "answer": "科舉考試",
+   "explanation": "停止科舉後，新式學堂和留學成為重要的求學途徑。"
+  },
+  {
+   "id": "g8-history-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1928 年底，宣布服從國民政府，使北伐完成的東北領袖是誰？",
+   "options": [
+    "閻錫山",
+    "張學良",
+    "張作霖",
+    "溥儀"
+   ],
+   "answer": "張學良",
+   "explanation": "張學良改掛青天白日滿地紅旗，史稱東北易幟。"
+  },
+  {
+   "id": "g8-history-041",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "五四運動時，商人和工人也用罷市、罷工支持學生嗎？",
+   "answer": "是",
+   "explanation": "上海等地出現罷市、罷工，讓運動從學生擴大到社會各界。"
+  },
+  {
+   "id": "g8-history-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "明末來華，與徐光啟合譯《幾何原本》的耶穌會傳教士是誰？",
+   "options": [
+    "利瑪竇",
+    "馬可．波羅",
+    "郎世寧",
+    "馬偕"
+   ],
+   "answer": "利瑪竇",
+   "explanation": "利瑪竇以介紹西方學術來接近士大夫，藉此傳教。"
+  },
+  {
+   "id": "g8-history-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "宋代政府設立市舶司，主要負責管理什麼？",
+   "options": [
+    "科舉考試",
+    "水利灌溉",
+    "驛站郵務",
+    "海外貿易"
+   ],
+   "answer": "海外貿易",
+   "explanation": "市舶司在廣州、泉州等港口管理商船並徵收關稅。"
+  },
+  {
+   "id": "g8-history-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1872 年在上海創刊，後來影響很大的商業報紙是哪一份？",
+   "options": [
+    "《臺灣民報》",
+    "《新青年》",
+    "《申報》",
+    "《民報》"
+   ],
+   "answer": "《申報》",
+   "explanation": "《申報》刊登新聞、廣告與評論，是近代重要的新式媒體。"
+  },
+  {
+   "id": "g8-history-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "明代嘉靖年間，沿海常遭「倭寇」侵擾，主要和哪項政策有關？",
+   "options": [
+    "嚴格的海禁",
+    "推行一條鞭法",
+    "大量發行紙幣",
+    "遷都北京"
+   ],
+   "answer": "嚴格的海禁",
+   "explanation": "合法貿易受到限制，中、日商人與海盜結合走私、搶掠。"
+  },
+  {
+   "id": "g8-history-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "外國人在中國犯罪，由該國領事依本國法律審理，這是什麼特權？",
+   "options": [
+    "最惠國待遇",
+    "領事裁判權",
+    "關稅自主權",
+    "內河航行權"
+   ],
+   "answer": "領事裁判權",
+   "explanation": "領事裁判權使中國無法用自己的法律審判外國人。"
+  },
+  {
+   "id": "g8-history-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "漢武帝派誰出使西域，使漢朝與中亞的往來增加？",
+   "options": [
+    "鄭和",
+    "蘇武",
+    "玄奘",
+    "張騫"
+   ],
+   "answer": "張騫",
+   "explanation": "張騫原本要聯絡大月氏夾擊匈奴，帶回許多西域的見聞。"
+  },
+  {
+   "id": "g8-history-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1905 年，孫中山等革命人士在東京成立哪一個組織？",
+   "options": [
+    "興中會",
+    "中國同盟會",
+    "強學會",
+    "中國共產黨"
+   ],
+   "answer": "中國同盟會",
+   "explanation": "同盟會整合了多個革命團體；興中會成立得更早。"
+  },
+  {
+   "id": "g8-history-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "隋唐時期開始用考試選拔官員的制度叫什麼？",
+   "options": [
+    "科舉制度",
+    "察舉制度",
+    "九品中正制",
+    "募兵制度"
+   ],
+   "answer": "科舉制度",
+   "explanation": "科舉用考試選才，讓家世不高的人也有機會當官。"
+  },
+  {
+   "id": "g8-history-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1919 年五四運動的直接起因，是巴黎和會把德國在哪裡的權益交給日本？",
+   "options": [
+    "臺灣",
+    "廣東",
+    "山東",
+    "東北"
+   ],
+   "answer": "山東",
+   "explanation": "消息傳回後，北京學生上街抗議，要求拒簽和約。"
+  },
+  {
+   "id": "g8-history-051",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1898 年戊戌變法只推動約一百天就失敗，主要遭到誰反對？",
+   "options": [
+    "光緒皇帝",
+    "孫中山",
+    "慈禧太后",
+    "梁啟超"
+   ],
+   "answer": "慈禧太后",
+   "explanation": "慈禧太后發動政變，囚禁光緒皇帝，康有為等人出逃。"
+  },
+  {
+   "id": "g8-history-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "西周宗法制度中，最優先繼承父親地位的是誰？",
+   "options": [
+    "最年長的女兒",
+    "最有才能的兒子",
+    "年紀最小的兒子",
+    "嫡長子"
+   ],
+   "answer": "嫡長子",
+   "explanation": "宗法制度由正妻所生的長子繼承，用來確定名分與權力。"
+  },
+  {
+   "id": "g8-history-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "明太祖廢除哪一個官職，使皇帝的權力更加集中？",
+   "options": [
+    "宰相",
+    "知縣",
+    "將軍",
+    "太監"
+   ],
+   "answer": "宰相",
+   "explanation": "胡惟庸案後，明太祖不再設宰相，六部直接向皇帝負責。"
+  },
+  {
+   "id": "g8-history-054",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "魏晉南北朝選拔官員的九品中正制，後來主要對誰有利？",
+   "options": [
+    "寒門學子",
+    "世家大族",
+    "外國商人",
+    "一般農民"
+   ],
+   "answer": "世家大族",
+   "explanation": "評定等第的中正官多由大族擔任，家世成為重要的標準。"
+  },
+  {
+   "id": "g8-history-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "秦始皇在全國推行郡縣制，地方官主要如何產生？",
+   "options": [
+    "由父親傳給兒子",
+    "由諸侯推舉",
+    "由居民投票選出",
+    "由皇帝任免"
+   ],
+   "answer": "由皇帝任免",
+   "explanation": "郡縣制的地方官由中央任免，不能世襲，使權力集中。"
+  },
+  {
+   "id": "g8-history-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "商代的統治者常用甲骨占卜，再把結果刻下來，最能反映什麼？",
+   "options": [
+    "以法令治理國家",
+    "重視祭祀與神意",
+    "主張人人平等",
+    "重視海外貿易"
+   ],
+   "answer": "重視祭祀與神意",
+   "explanation": "商王遇到戰爭、收成等大事，常占卜詢問祖先與神靈。"
+  },
+  {
+   "id": "g8-history-057",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "甲午戰爭中，清廷打敗了日本嗎？",
+   "answer": "否",
+   "explanation": "清廷戰敗，1895 年簽訂《馬關條約》，之後改革的呼聲更高。"
+  },
+  {
+   "id": "g8-history-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1958 年開始的大躍進，原本希望達成什麼？",
+   "options": [
+    "快速提高生產",
+    "開放私人經商",
+    "分田給個別農戶",
+    "引進外國資金"
+   ],
+   "answer": "快速提高生產",
+   "explanation": "大躍進推動人民公社與大煉鋼，後來生產混亂並造成饑荒。"
+  },
+  {
+   "id": "g8-history-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1932 年，日本扶植誰擔任滿洲國的執政？",
+   "options": [
+    "汪精衛",
+    "張學良",
+    "溥儀",
+    "袁世凱"
+   ],
+   "answer": "溥儀",
+   "explanation": "溥儀是清朝末代皇帝，兩年後改稱滿洲國皇帝。"
+  },
+  {
+   "id": "g8-history-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "春秋時代主張「有教無類」，被後世尊為至聖先師的是誰？",
+   "options": [
+    "墨子",
+    "韓非",
+    "老子",
+    "孔子"
+   ],
+   "answer": "孔子",
+   "explanation": "孔子廣收不同背景的學生，讓教育不再限於貴族。"
+  },
+  {
+   "id": "g8-history-061",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "越戰在 1975 年結束時，是由美國支持的南越獲勝嗎？",
+   "answer": "否",
+   "explanation": "北越軍隊在 1975 年攻下西貢，隔年南北越統一。"
+  },
+  {
+   "id": "g8-history-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "宋代的航海者利用哪一項發明，在海上辨別方向？",
+   "options": [
+    "火藥",
+    "指南針",
+    "活字版",
+    "渾天儀"
+   ],
+   "answer": "指南針",
+   "explanation": "指南針在陰天也能指示方向，幫助船隻遠洋航行。"
+  },
+  {
+   "id": "g8-history-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "晚清新式知識分子組織團體，反對哪一項傷害女性身體的舊習俗？",
+   "options": [
+    "纏足",
+    "納妾",
+    "童養媳",
+    "守寡"
+   ],
+   "answer": "纏足",
+   "explanation": "改革者認為纏足傷害身體，成立不纏足會，勸人保持天足。"
+  },
+  {
+   "id": "g8-history-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "晚清上海租界出現自來水與煤氣燈等設施，最能說明什麼？",
+   "options": [
+    "鄉村比城市更繁榮",
+    "租界已歸還清廷",
+    "城市生活近代化",
+    "農村人口快速增加"
+   ],
+   "answer": "城市生活近代化",
+   "explanation": "租界引進西方的市政設施，改變了城市的風貌與生活。"
+  },
+  {
+   "id": "g8-history-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "秦始皇統一文字，把哪一種書體定為全國通行的標準？",
+   "options": [
+    "小篆",
+    "草書",
+    "楷書",
+    "甲骨文"
+   ],
+   "answer": "小篆",
+   "explanation": "各國文字原本不同，統一用小篆後，政令比較容易推行。"
+  },
+  {
+   "id": "g8-history-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1793 年英國派馬戛爾尼訪問清朝，主要想要什麼？",
+   "options": [
+    "禁止茶葉出口",
+    "割讓香港",
+    "擴大通商",
+    "共同出兵日本"
+   ],
+   "answer": "擴大通商",
+   "explanation": "英國希望增開港口並派駐使節，但清廷沒有答應。"
+  },
+  {
+   "id": "g8-history-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "元代來到中國，口述東方見聞而寫成遊記的威尼斯商人是誰？",
+   "options": [
+    "湯若望",
+    "哥倫布",
+    "利瑪竇",
+    "馬可．波羅"
+   ],
+   "answer": "馬可．波羅",
+   "explanation": "《馬可．波羅遊記》引起歐洲人對東方的興趣。"
+  },
+  {
+   "id": "g8-history-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "明成祖時，率領大批船隊多次下西洋的是誰？",
+   "options": [
+    "鄭成功",
+    "鄭和",
+    "戚繼光",
+    "徐光啟"
+   ],
+   "answer": "鄭和",
+   "explanation": "鄭和從 1405 年起率船隊航行，最遠到達非洲東岸。"
+  },
+  {
+   "id": "g8-history-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "明代張居正推行一條鞭法，把田賦、力役等合併，主要改用什麼繳納？",
+   "options": [
+    "白銀",
+    "布匹",
+    "鹽",
+    "黃金"
+   ],
+   "answer": "白銀",
+   "explanation": "海外白銀大量流入，使政府能把多種稅役折成銀兩徵收。"
+  },
+  {
+   "id": "g8-history-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1917 年，胡適發表文章提倡用什麼文體寫作？",
+   "options": [
+    "駢文",
+    "八股文",
+    "白話文",
+    "文言文"
+   ],
+   "answer": "白話文",
+   "explanation": "胡適主張用貼近口語的白話寫作，讓文章更容易懂。"
+  },
+  {
+   "id": "g8-history-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1950 年北韓軍隊越過北緯 38 度線南下，引發哪一場戰爭？",
+   "options": [
+    "越戰",
+    "韓戰",
+    "甲午戰爭",
+    "日俄戰爭"
+   ],
+   "answer": "韓戰",
+   "explanation": "聯合國軍支援南韓，中共則派兵援助北韓。"
+  },
+  {
+   "id": "g8-history-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1839 年林則徐在廣東銷毀什麼東西，引發中英衝突？",
+   "options": [
+    "火藥",
+    "瓷器",
+    "絲綢",
+    "鴉片"
+   ],
+   "answer": "鴉片",
+   "explanation": "林則徐在虎門銷毀鴉片，英國隨後出兵。"
+  },
+  {
+   "id": "g8-history-073",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1978 年後，主導中國大陸改革開放政策的主要領導人是誰？",
+   "options": [
+    "劉少奇",
+    "周恩來",
+    "毛澤東",
+    "鄧小平"
+   ],
+   "answer": "鄧小平",
+   "explanation": "鄧小平主張引進市場機制，讓經濟快速成長。"
+  },
+  {
+   "id": "g8-history-074",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "冷戰時期，日本和南韓都屬於蘇聯領導的陣營嗎？",
+   "answer": "否",
+   "explanation": "日本和南韓都與美國訂有安全條約，屬於民主陣營的一方。"
+  },
+  {
+   "id": "g8-history-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1937 年 7 月 7 日，哪一個事件使中日全面戰爭爆發？",
+   "options": [
+    "九一八事變",
+    "盧溝橋事變",
+    "一二八事變",
+    "西安事變"
+   ],
+   "answer": "盧溝橋事變",
+   "explanation": "日軍在北平近郊演習時與中國軍隊衝突，戰事隨後擴大。"
+  },
+  {
+   "id": "g8-history-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1931 年，日本關東軍發動哪一個事件，隨後占領中國東北？",
+   "options": [
+    "九一八事變",
+    "濟南事件",
+    "七七事變",
+    "西安事變"
+   ],
+   "answer": "九一八事變",
+   "explanation": "關東軍炸毀南滿鐵路一段路軌，藉口攻擊中國軍隊。"
+  },
+  {
+   "id": "g8-history-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1966 年開始，學生組成紅衛兵批鬥他人的政治運動是哪一個？",
+   "options": [
+    "五四運動",
+    "改革開放",
+    "文化大革命",
+    "百日維新"
+   ],
+   "answer": "文化大革命",
+   "explanation": "文化大革命持續約十年，教育、文化與社會都受到嚴重破壞。"
+  },
+  {
+   "id": "g8-history-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "清代雍正皇帝設立哪一個機構，使軍政大權更集中於皇帝？",
+   "options": [
+    "行中書省",
+    "軍機處",
+    "御史臺",
+    "市舶司"
+   ],
+   "answer": "軍機處",
+   "explanation": "軍機大臣只能依照皇帝指示擬旨，有助於皇帝專權。"
+  },
+  {
+   "id": "g8-history-079",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1989 年，北京學生在天安門廣場集會，主要要求什麼？",
+   "options": [
+    "恢復計畫經濟",
+    "停止對外貿易",
+    "政治改革與反貪腐",
+    "恢復人民公社"
+   ],
+   "answer": "政治改革與反貪腐",
+   "explanation": "6 月初中共出動軍隊鎮壓，造成許多人傷亡。"
+  },
+  {
+   "id": "g8-history-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "北宋時，畢昇發明了哪一種印刷技術？",
+   "options": [
+    "彩色套印",
+    "雕版印刷",
+    "石版印刷",
+    "活字印刷"
+   ],
+   "answer": "活字印刷",
+   "explanation": "沈括的《夢溪筆談》記載，畢昇用膠泥製作活字。"
+  },
+  {
+   "id": "g8-history-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "新文化運動所說的「德先生」和「賽先生」，指的是什麼？",
+   "options": [
+    "民主與科學",
+    "自由與平等",
+    "道德與宗教",
+    "革命與建設"
+   ],
+   "answer": "民主與科學",
+   "explanation": "兩者來自英文 democracy 與 science 的音譯。"
+  },
+  {
+   "id": "g8-history-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1924 年，中國國民黨創辦黃埔軍校，主要目的是什麼？",
+   "options": [
+    "訓練外交翻譯",
+    "教導農業技術",
+    "培養軍事幹部",
+    "推動白話文運動"
+   ],
+   "answer": "培養軍事幹部",
+   "explanation": "軍校訓練的學生後來成為北伐軍的骨幹。"
+  },
+  {
+   "id": "g8-history-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "西元前 221 年統一六國，建立中國第一個統一帝國的是哪一國？",
+   "options": [
+    "秦國",
+    "齊國",
+    "楚國",
+    "燕國"
+   ],
+   "answer": "秦國",
+   "explanation": "秦王嬴政先後滅六國，統一後改稱皇帝，就是秦始皇。"
+  },
+  {
+   "id": "g8-history-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "清初為了統治漢人，要求男子怎麼改變外表？",
+   "options": [
+    "改戴方巾",
+    "改束髮髻",
+    "改蓄長鬚",
+    "薙髮留辮"
+   ],
+   "answer": "薙髮留辮",
+   "explanation": "清廷下令薙髮，曾引起江南地區激烈的反抗。"
+  },
+  {
+   "id": "g8-history-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "推動遷都洛陽、改穿漢服、改用漢姓的是哪一位皇帝？",
+   "options": [
+    "北周武帝",
+    "北魏孝文帝",
+    "隋文帝",
+    "北魏太武帝"
+   ],
+   "answer": "北魏孝文帝",
+   "explanation": "北魏孝文帝推行漢化政策，促進胡、漢之間的融合。"
+  },
+  {
+   "id": "g8-history-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1127 年攻破北宋都城，俘虜徽宗、欽宗的是哪一個政權？",
+   "options": [
+    "西夏",
+    "金",
+    "遼",
+    "蒙古"
+   ],
+   "answer": "金",
+   "explanation": "女真人建立的金滅北宋，這件事稱為靖康之難。"
+  },
+  {
+   "id": "g8-history-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "戰國時代，哪一派主張以明確的法令和賞罰治理國家？",
+   "options": [
+    "法家",
+    "道家",
+    "儒家",
+    "墨家"
+   ],
+   "answer": "法家",
+   "explanation": "法家重視法令、權勢與賞罰，商鞅、韓非是代表人物。"
+  },
+  {
+   "id": "g8-history-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "明代長期抵抗倭寇，並訓練出一支精銳部隊的將領是誰？",
+   "options": [
+    "袁崇煥",
+    "岳飛",
+    "吳三桂",
+    "戚繼光"
+   ],
+   "answer": "戚繼光",
+   "explanation": "戚繼光招募義烏等地的士兵，組成「戚家軍」。"
+  },
+  {
+   "id": "g8-history-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "北宋在四川出現的「交子」是什麼？",
+   "options": [
+    "兵器",
+    "官職",
+    "紙幣",
+    "茶葉"
+   ],
+   "answer": "紙幣",
+   "explanation": "交子起初由商人發行，後來由官府管理，是很早的紙幣。"
+  },
+  {
+   "id": "g8-history-090",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "自強運動期間，清廷已經設立民選的國會了嗎？",
+   "answer": "否",
+   "explanation": "自強運動以軍事、工業為主，沒有改變君主專制的制度。"
+  },
+  {
+   "id": "g8-history-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下列哪一國是東協的創始會員國？",
+   "options": [
+    "泰國",
+    "越南",
+    "柬埔寨",
+    "緬甸"
+   ],
+   "answer": "泰國",
+   "explanation": "五個創始國是印尼、馬來西亞、菲律賓、新加坡和泰國。"
+  },
+  {
+   "id": "g8-history-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1912 年，中華民國臨時政府成立於哪一個城市？",
+   "options": [
+    "北京",
+    "南京",
+    "武漢",
+    "廣州"
+   ],
+   "answer": "南京",
+   "explanation": "孫中山在南京就任臨時大總統，後來由袁世凱接任。"
+  },
+  {
+   "id": "g8-history-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "日本從 1868 年開始推動，使國家走向近代化的改革是什麼？",
+   "options": [
+    "大化革新",
+    "鎖國政策",
+    "明治維新",
+    "戰後民主改革"
+   ],
+   "answer": "明治維新",
+   "explanation": "日本在政治、教育、工業和軍事上學習西方。"
+  },
+  {
+   "id": "g8-history-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1757 年以後，清廷只准歐洲商船到哪一個港口貿易？",
+   "options": [
+    "天津",
+    "寧波",
+    "上海",
+    "廣州"
+   ],
+   "answer": "廣州",
+   "explanation": "歐洲商人在廣州要透過公行交易，限制很多。"
+  },
+  {
+   "id": "g8-history-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "宋代重文輕武的政策，帶來了哪一項影響？",
+   "options": [
+    "軍隊戰力大增",
+    "文官地位提高",
+    "武將掌握朝政",
+    "藩鎮勢力擴大"
+   ],
+   "answer": "文官地位提高",
+   "explanation": "宋代擴大科舉、重用文官，但邊防上常處於弱勢。"
+  },
+  {
+   "id": "g8-history-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "西周封建制度下，天子把土地和人民分給誰，讓他們建國統治？",
+   "options": [
+    "進士",
+    "宦官",
+    "諸侯",
+    "郡守"
+   ],
+   "answer": "諸侯",
+   "explanation": "西周天子分封親族與功臣為諸侯，鞏固對各地的統治。"
+  },
+  {
+   "id": "g8-history-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "陳獨秀創辦、原名《青年雜誌》，後來推動新文化運動的是哪一份刊物？",
+   "options": [
+    "《新青年》",
+    "《民報》",
+    "《時務報》",
+    "《申報》"
+   ],
+   "answer": "《新青年》",
+   "explanation": "《新青年》提倡民主與科學等新思想，影響許多學生。"
+  },
+  {
+   "id": "g8-history-098",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "唐代的長安城，曾有波斯、日本等地的外國人居住嗎？",
+   "answer": "是",
+   "explanation": "長安是國際性的大都市，有各國使節、商人、學生和僧侶。"
+  },
+  {
+   "id": "g8-history-099",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "武則天曾經正式登基，成為皇帝嗎？",
+   "answer": "是",
+   "explanation": "武則天在 690 年稱帝，改國號為周。"
+  },
+  {
+   "id": "g8-history-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1949 年 10 月，誰在北京宣布中華人民共和國成立？",
+   "options": [
+    "蔣中正",
+    "周恩來",
+    "鄧小平",
+    "毛澤東"
+   ],
+   "answer": "毛澤東",
+   "explanation": "國共內戰後，中國共產黨在大陸地區建立政權。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

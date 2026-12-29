@@ -10,7 +10,7 @@ import { useTerritoryGame } from "@/components/territory/useTerritoryGame";
 import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
-import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import { useTerritoryStore } from "@/lib/territory/store";
 
 const pageInfo: PageWithKey = {
@@ -29,10 +29,9 @@ export function TerritoryPage({ Scene, canvas }: { Scene: ComponentType<ScenePro
 
   const { bankId, cap, names, countdown, size, sound, setSound } = useTerritoryStore();
   const saved = useSelectedBank(bankId);
-  useSharedSetup("quiz-territory", (setup) => {
-    // 收到的題庫存進清單並選它，老師一眼看得到用的是哪份
+  useSharedSetup("quiz-territory", (setup, bankId) => {
     useTerritoryStore.setState({
-      bankId: receiveSharedBank(setup.bank, setup.title),
+      bankId,
       cap: setup.cap,
       names: setup.names,
       countdown: setup.countdown,

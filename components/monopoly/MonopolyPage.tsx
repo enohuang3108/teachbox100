@@ -13,7 +13,7 @@ import { preloadMonopoly } from "@/lib/monopoly/preload";
 import { sameRound } from "@/lib/monopoly/round";
 import { startGame } from "@/lib/monopoly/rules";
 import { useMonopolyStore } from "@/lib/monopoly/store";
-import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { cn } from "@/lib/utils";
 
@@ -42,17 +42,22 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
     preloadMonopoly(preload);
   }, [preload]);
 
-  useSharedSetup("monopoly", (setup) => {
+  useSharedSetup("monopoly", (setup, bankId) => {
     useMonopolyStore.setState({
       game: null,
       pausedAt: null,
       rosterChanged: false,
       draftSettings: setup.settings,
       draftPlayers: setup.players,
-      bankId: receiveSharedBank(setup.questions, setup.title),
+      bankId,
     });
     setSetupOpen(false);
     setRound((n) => n + 1);
+  }, {
+    losing: () => {
+      const { game } = useMonopolyStore.getState();
+      return game && game.phase !== "gameover" ? "玩到一半的進度" : null;
+    },
   });
 
   const started = hydrated && game !== null;

@@ -1,0 +1,1290 @@
+{
+ "id": "g9-earth",
+ "title": "108 課綱 9 年級地球科學",
+ "grade": 9,
+ "subject": "自然",
+ "questions": [
+  {
+   "id": "g9-earth-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同一高度的空氣，水平流動時大致由哪裡流向哪裡？",
+   "options": [
+    "由高壓流向低壓",
+    "由低溫流向高溫",
+    "由南方流向北方",
+    "由低壓流向高壓"
+   ],
+   "answer": "由高壓流向低壓",
+   "explanation": "氣壓差推動空氣由高壓處流向低壓處，就形成了風。"
+  },
+  {
+   "id": "g9-earth-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地球上的水，數量最多的是哪一種？",
+   "options": [
+    "冰川",
+    "海水",
+    "河水",
+    "地下水"
+   ],
+   "answer": "海水",
+   "explanation": "地球上的水約有 97% 是海水，淡水只占一小部分。"
+  },
+  {
+   "id": "g9-earth-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一般認為，推動板塊移動的力量和地球內部的什麼現象有關？",
+   "options": [
+    "潮汐漲退",
+    "地球的公轉",
+    "地核的磁場",
+    "地函的熱對流"
+   ],
+   "answer": "地函的熱對流",
+   "explanation": "地球內部的熱使地函緩慢對流，是板塊移動的重要原因。"
+  },
+  {
+   "id": "g9-earth-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "地震的「規模」，表示的是什麼？",
+   "options": [
+    "震源的深度",
+    "地面搖晃的程度",
+    "釋放的能量多寡",
+    "搖晃的時間長短"
+   ],
+   "answer": "釋放的能量多寡",
+   "explanation": "規模越大，釋放的能量越多；某地搖晃的程度則用震度表示。"
+  },
+  {
+   "id": "g9-earth-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "冬季烏魚洄游到臺灣西南海域，和哪一股由北往南流的海流有關？",
+   "options": [
+    "中國沿岸流",
+    "黑潮",
+    "南海海流",
+    "親潮"
+   ],
+   "answer": "中國沿岸流",
+   "explanation": "冬季東北季風使較冷的中國沿岸流南下，烏魚隨著適合的水溫南游。"
+  },
+  {
+   "id": "g9-earth-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種礦物滴上稀鹽酸後，會明顯冒出氣泡？",
+   "options": [
+    "石英",
+    "雲母",
+    "方解石",
+    "長石"
+   ],
+   "answer": "方解石",
+   "explanation": "方解石的成分是碳酸鈣，和稀鹽酸反應會產生二氧化碳。"
+  },
+  {
+   "id": "g9-earth-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "冬季影響臺灣天氣的，主要是哪一種氣團？",
+   "options": [
+    "太平洋暖氣團",
+    "大陸冷氣團",
+    "赤道暖氣團",
+    "熱帶海洋氣團"
+   ],
+   "answer": "大陸冷氣團",
+   "explanation": "冬季冷氣團由亞洲大陸高緯度地區南下，使臺灣氣溫下降。"
+  },
+  {
+   "id": "g9-earth-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "河流向下侵蝕，最終的侵蝕基準面通常是哪裡？",
+   "options": [
+    "山谷的底部",
+    "水庫的水面",
+    "河流的源頭",
+    "海平面"
+   ],
+   "answer": "海平面",
+   "explanation": "河水流到海平面後，幾乎不再向下侵蝕，所以海平面是最終基準面。"
+  },
+  {
+   "id": "g9-earth-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "固體地球由外到內，依序分成哪三層？",
+   "options": [
+    "地殼、地函、地核",
+    "地函、地殼、地核",
+    "地核、地函、地殼",
+    "地殼、地核、地函"
+   ],
+   "answer": "地殼、地函、地核",
+   "explanation": "最外層是薄薄的地殼，中間是地函，最內部是地核。"
+  },
+  {
+   "id": "g9-earth-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "野柳的女王頭（蕈狀岩），主要是什麼作用形成的？",
+   "options": [
+    "隕石撞擊",
+    "火山噴發",
+    "冰川搬運",
+    "風化與侵蝕"
+   ],
+   "answer": "風化與侵蝕",
+   "explanation": "岩層軟硬不同，受海水侵蝕和風化的程度不同，形成頭大頸細的外形。"
+  },
+  {
+   "id": "g9-earth-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "地球有四季變化，主要是因為地球和太陽的距離改變嗎？",
+   "answer": "否",
+   "explanation": "主要是自轉軸傾斜，使各地陽光照射角度和白天長短隨公轉改變。"
+  },
+  {
+   "id": "g9-earth-012",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "月食可能發生在新月的時候嗎？",
+   "answer": "否",
+   "explanation": "月食時地球在太陽和月球之間，只可能發生在滿月。"
+  },
+  {
+   "id": "g9-earth-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "岩石在高溫、高壓下沒有熔化，卻改變了礦物或組織，稱為什麼作用？",
+   "options": [
+    "沉積作用",
+    "風化作用",
+    "變質作用",
+    "火成作用"
+   ],
+   "answer": "變質作用",
+   "explanation": "岩石保持固態而改變，稱為變質；熔化成岩漿再凝固則是火成。"
+  },
+  {
+   "id": "g9-earth-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "太陽發出的光，大約要多久才會到達地球？",
+   "options": [
+    "8 小時",
+    "8 分鐘",
+    "8 秒鐘",
+    "8 天"
+   ],
+   "answer": "8 分鐘",
+   "explanation": "日地平均距離約 1.5 億公里，光每秒約走 30 萬公里，約需 500 秒。"
+  },
+  {
+   "id": "g9-earth-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "密閉房間的水氣量不變，空氣未達飽和，氣溫下降時，相對溼度會怎麼變？",
+   "options": [
+    "先降低再升高",
+    "不變",
+    "降低",
+    "升高"
+   ],
+   "answer": "升高",
+   "explanation": "氣溫越低，空氣能容納的水氣越少，所以相對溼度升高。"
+  },
+  {
+   "id": "g9-earth-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "河流上游坡度陡、流速快，常形成哪一種地形？",
+   "options": [
+    "沖積平原",
+    "V 形谷",
+    "沙洲",
+    "三角洲"
+   ],
+   "answer": "V 形谷",
+   "explanation": "上游河水向下侵蝕的力量強，常切出又深又窄的 V 形谷。"
+  },
+  {
+   "id": "g9-earth-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "海洋板塊和大陸板塊互相聚合時，哪一個通常會往下隱沒？",
+   "options": [
+    "海洋板塊",
+    "兩個都不會隱沒",
+    "兩個都會隱沒",
+    "大陸板塊"
+   ],
+   "answer": "海洋板塊",
+   "explanation": "海洋板塊的密度較大，會隱沒到大陸板塊下方，形成海溝。"
+  },
+  {
+   "id": "g9-earth-018",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "從中洋脊往兩側走，離得越遠的海洋地殼年齡越老嗎？",
+   "answer": "是",
+   "explanation": "新的海洋地殼在中洋脊形成，再逐漸向兩側移動，所以越遠越老。"
+  },
+  {
+   "id": "g9-earth-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "礫岩、砂岩和頁岩，主要是依照什麼來區分？",
+   "options": [
+    "岩石的顏色",
+    "形成的年代",
+    "顆粒的大小",
+    "岩石的重量"
+   ],
+   "answer": "顆粒的大小",
+   "explanation": "三種都是沉積岩，礫岩的顆粒最大，砂岩其次，頁岩最細。"
+  },
+  {
+   "id": "g9-earth-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下列哪一種氣體是溫室氣體？",
+   "options": [
+    "氧氣",
+    "氮氣",
+    "甲烷",
+    "氬氣"
+   ],
+   "answer": "甲烷",
+   "explanation": "水氣、二氧化碳、甲烷等能吸收地表放出的紅外線，是溫室氣體。"
+  },
+  {
+   "id": "g9-earth-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大理岩是由哪一種岩石變質形成的？",
+   "options": [
+    "花岡岩",
+    "石灰岩",
+    "砂岩",
+    "玄武岩"
+   ],
+   "answer": "石灰岩",
+   "explanation": "石灰岩受高溫、高壓變質後形成大理岩，主要礦物都是方解石。"
+  },
+  {
+   "id": "g9-earth-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地球自轉的方向是什麼？",
+   "options": [
+    "由西向東",
+    "由北向南",
+    "由南向北",
+    "由東向西"
+   ],
+   "answer": "由西向東",
+   "explanation": "地球由西向東自轉，所以看到太陽從東方升起、西方落下。"
+  },
+  {
+   "id": "g9-earth-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "能吸收大部分紫外線的臭氧層，主要位在大氣的哪一層？",
+   "options": [
+    "中氣層",
+    "增溫層",
+    "對流層",
+    "平流層"
+   ],
+   "answer": "平流層",
+   "explanation": "臭氧多集中在平流層，吸收紫外線使這一層越高越暖。"
+  },
+  {
+   "id": "g9-earth-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "玄武岩的礦物顆粒很細，主要是因為岩漿發生了什麼事？",
+   "options": [
+    "混入許多泥沙",
+    "受到高壓擠壓",
+    "冷卻得很慢",
+    "冷卻得很快"
+   ],
+   "answer": "冷卻得很快",
+   "explanation": "岩漿在地表或近地表快速冷卻，礦物來不及長大，所以顆粒很細。"
+  },
+  {
+   "id": "g9-earth-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "農曆初七、初八左右，看到的月相是什麼？",
+   "options": [
+    "滿月",
+    "新月",
+    "上弦月",
+    "下弦月"
+   ],
+   "answer": "上弦月",
+   "explanation": "農曆初一是新月，約七天後是上弦月，十五前後是滿月。"
+  },
+  {
+   "id": "g9-earth-026",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "連續豪雨使坡地的土石含水量增加，會提高山崩發生的機會嗎？",
+   "answer": "是",
+   "explanation": "雨水使土石變重，也減少岩層和土石之間的摩擦，坡地容易滑動。"
+  },
+  {
+   "id": "g9-earth-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲、乙兩層依序沉積，岩漿侵入並切過甲、乙，經侵蝕後丙層才沉積在上面。最晚形成的是哪一個？",
+   "options": [
+    "乙",
+    "丙",
+    "甲",
+    "侵入的岩體"
+   ],
+   "answer": "丙",
+   "explanation": "依序是甲、乙、岩漿侵入、侵蝕、丙，所以丙最年輕。"
+  },
+  {
+   "id": "g9-earth-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "組成宇宙的基本單位，由許多恆星、氣體和塵埃組成的是什麼？",
+   "options": [
+    "星系",
+    "行星",
+    "衛星",
+    "彗星"
+   ],
+   "answer": "星系",
+   "explanation": "宇宙由許多星系組成，太陽系所在的星系是銀河系。"
+  },
+  {
+   "id": "g9-earth-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣是夏季的時候，位在南半球的澳洲是什麼季節？",
+   "options": [
+    "夏季",
+    "冬季",
+    "春季",
+    "秋季"
+   ],
+   "answer": "冬季",
+   "explanation": "太陽直射北半球時，南半球受到的陽光較斜、白天較短，是冬季。"
+  },
+  {
+   "id": "g9-earth-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣位在歐亞板塊和哪一個板塊的交界附近？",
+   "options": [
+    "菲律賓海板塊",
+    "太平洋板塊",
+    "印澳板塊",
+    "北美洲板塊"
+   ],
+   "answer": "菲律賓海板塊",
+   "explanation": "歐亞板塊和菲律賓海板塊在臺灣附近聚合，所以地震頻繁。"
+  },
+  {
+   "id": "g9-earth-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "北半球夏至這一天的正午，太陽直射在哪裡？",
+   "options": [
+    "北極",
+    "南回歸線",
+    "赤道",
+    "北回歸線"
+   ],
+   "answer": "北回歸線",
+   "explanation": "夏至太陽直射北緯約 23.5 度的北回歸線，冬至直射南回歸線。"
+  },
+  {
+   "id": "g9-earth-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一個月中，滿潮和乾潮的水位差最大，通常出現在哪一種月相前後？",
+   "options": [
+    "和月相無關",
+    "上弦月",
+    "滿月",
+    "下弦月"
+   ],
+   "answer": "滿月",
+   "explanation": "新月和滿月前後，日、月、地接近一直線，引力作用相加，潮差最大。"
+  },
+  {
+   "id": "g9-earth-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "岩漿冷卻凝固後形成的岩石，屬於哪一類？",
+   "options": [
+    "沉積岩",
+    "礦物",
+    "變質岩",
+    "火成岩"
+   ],
+   "answer": "火成岩",
+   "explanation": "岩漿在地下或地表冷卻凝固，形成的都是火成岩。"
+  },
+  {
+   "id": "g9-earth-034",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "如果完全沒有溫室效應，地球表面的平均溫度會比現在低嗎？",
+   "answer": "是",
+   "explanation": "自然的溫室效應使地表保持溫暖，沒有的話平均溫度會低於 0°C。"
+  },
+  {
+   "id": "g9-earth-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "地球上的淡水，大部分以什麼形式存在？",
+   "options": [
+    "湖水",
+    "河水",
+    "冰川與冰層",
+    "地下水"
+   ],
+   "answer": "冰川與冰層",
+   "explanation": "淡水約有三分之二以上凍在冰川與冰層中，其次是地下水。"
+  },
+  {
+   "id": "g9-earth-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "甲礦物能刮傷乙礦物，乙礦物能刮傷丙礦物，哪一個的硬度最大？",
+   "options": [
+    "乙",
+    "甲",
+    "丙",
+    "三個都一樣"
+   ],
+   "answer": "甲",
+   "explanation": "能刮傷別人的硬度比較大，所以硬度是甲＞乙＞丙。"
+  },
+  {
+   "id": "g9-earth-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地震發生時，震源正上方的地表位置稱為什麼？",
+   "options": [
+    "震央",
+    "海溝",
+    "斷層",
+    "板塊邊界"
+   ],
+   "answer": "震央",
+   "explanation": "震源在地下，是地震最先發生的地方；正上方的地表位置就是震央。"
+  },
+  {
+   "id": "g9-earth-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看到一層層明顯傾斜的沉積岩，最合理的推論是什麼？",
+   "options": [
+    "從來沒有受力",
+    "沉積後受過變動",
+    "沉積時就很陡",
+    "由岩漿冷卻形成"
+   ],
+   "answer": "沉積後受過變動",
+   "explanation": "沉積物最初大致水平堆積，後來受力變動才會傾斜。"
+  },
+  {
+   "id": "g9-earth-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "沙岸蓋了突出海中的堤防，在沿岸流的上游側，沙灘通常會怎麼變？",
+   "options": [
+    "變成岩石海岸",
+    "侵蝕變窄",
+    "完全不變",
+    "堆積變寬"
+   ],
+   "answer": "堆積變寬",
+   "explanation": "堤防擋住沿岸流搬運的砂，砂堆在上游側，下游側則因缺砂而侵蝕。"
+  },
+  {
+   "id": "g9-earth-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在一天有兩次滿潮的海岸，相鄰兩次滿潮平均相隔多久？",
+   "options": [
+    "24 小時 50 分",
+    "24 小時整",
+    "12 小時 25 分",
+    "6 小時 13 分"
+   ],
+   "answer": "12 小時 25 分",
+   "explanation": "兩次滿潮約需 24 小時 50 分，一半就是約 12 小時 25 分。"
+  },
+  {
+   "id": "g9-earth-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "岩石在原地受到水、空氣或生物影響而破碎、分解，稱為什麼作用？",
+   "options": [
+    "風化作用",
+    "搬運作用",
+    "沉積作用",
+    "變質作用"
+   ],
+   "answer": "風化作用",
+   "explanation": "風化使岩石在原地變碎或分解，之後才會被流水等力量搬走。"
+  },
+  {
+   "id": "g9-earth-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "岩石圈除了地殼之外，還包含哪個部分？",
+   "options": [
+    "地核的外層",
+    "整個地函",
+    "整個地核",
+    "最上部的地函"
+   ],
+   "answer": "最上部的地函",
+   "explanation": "岩石圈由地殼和最上部的堅硬地函組成，並分裂成許多板塊。"
+  },
+  {
+   "id": "g9-earth-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "澎湖群島常見的柱狀節理，主要出現在哪一種岩石？",
+   "options": [
+    "石灰岩",
+    "大理岩",
+    "玄武岩",
+    "頁岩"
+   ],
+   "answer": "玄武岩",
+   "explanation": "澎湖群島大多由玄武岩構成，岩漿冷卻收縮時裂成柱狀。"
+  },
+  {
+   "id": "g9-earth-044",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在對流層中，通常高度越高，氣溫越低嗎？",
+   "answer": "是",
+   "explanation": "平均每升高 1 公里，氣溫約下降 6.5°C，所以高山比較冷。"
+  },
+  {
+   "id": "g9-earth-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "海水中溶解的鹽類，含量最多的是哪一種？",
+   "options": [
+    "氯化鎂",
+    "氯化鈉",
+    "碳酸鈣",
+    "硫酸鎂"
+   ],
+   "answer": "氯化鈉",
+   "explanation": "海水的鹽類以氯化鈉最多，所以嘗起來是鹹的。"
+  },
+  {
+   "id": "g9-earth-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "太陽系中體積最大的行星是哪一個？",
+   "options": [
+    "木星",
+    "地球",
+    "海王星",
+    "土星"
+   ],
+   "answer": "木星",
+   "explanation": "木星的直徑約是地球的 11 倍，是太陽系最大的行星。"
+  },
+  {
+   "id": "g9-earth-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "冷鋒通過一個地方之後，當地的氣溫通常會怎麼變？",
+   "options": [
+    "上升",
+    "先降再快速升高",
+    "下降",
+    "維持不變"
+   ],
+   "answer": "下降",
+   "explanation": "冷鋒後方是冷空氣，通過後由冷氣團控制，氣溫下降。"
+  },
+  {
+   "id": "g9-earth-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "亞洲東部冬、夏季風風向不同，主要是因為什麼？",
+   "options": [
+    "日地距離改變",
+    "海陸溫度差異",
+    "月球引力變化",
+    "地球自轉變快"
+   ],
+   "answer": "海陸溫度差異",
+   "explanation": "陸地升溫和降溫都比海洋快，冬、夏的高低氣壓位置不同，風向就改變。"
+  },
+  {
+   "id": "g9-earth-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "冬季東北季風盛行時，下列哪一個地區最常下雨？",
+   "options": [
+    "基隆",
+    "臺南",
+    "高雄",
+    "屏東"
+   ],
+   "answer": "基隆",
+   "explanation": "基隆在東北季風的迎風面，冬季多雨；南部在背風面，較為乾燥。"
+  },
+  {
+   "id": "g9-earth-050",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "日照條件相同時，陽光斜射地面，單位面積得到的能量比直射時多嗎？",
+   "answer": "否",
+   "explanation": "斜射時同樣的陽光分散在較大的面積，所以單位面積得到的能量較少。"
+  },
+  {
+   "id": "g9-earth-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一個是類地行星？",
+   "options": [
+    "木星",
+    "土星",
+    "海王星",
+    "火星"
+   ],
+   "answer": "火星",
+   "explanation": "水星、金星、地球和火星都有岩石表面，稱為類地行星。"
+  },
+  {
+   "id": "g9-earth-052",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "大多數的岩石，是由一種或多種礦物組成的嗎？",
+   "answer": "是",
+   "explanation": "例如花岡岩由石英、長石和雲母等礦物組成。"
+  },
+  {
+   "id": "g9-earth-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地球上會有白天和夜晚交替，主要是因為什麼？",
+   "options": [
+    "地球自轉",
+    "地球公轉",
+    "月球繞地球轉",
+    "自轉軸傾斜"
+   ],
+   "answer": "地球自轉",
+   "explanation": "地球自轉使各地輪流面向太陽和背向太陽，形成晝夜。"
+  },
+  {
+   "id": "g9-earth-054",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "臺北在北回歸線以北，一年之中正午的太陽會直射臺北嗎？",
+   "answer": "否",
+   "explanation": "太陽只會直射南、北回歸線之間，臺北的正午太陽不會在頭頂正上方。"
+  },
+  {
+   "id": "g9-earth-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三葉蟲只生活在哪一個地質年代？",
+   "options": [
+    "新生代",
+    "古生代",
+    "從古生代到新生代",
+    "中生代"
+   ],
+   "answer": "古生代",
+   "explanation": "三葉蟲在古生代初期出現，古生代末期完全滅絕。"
+  },
+  {
+   "id": "g9-earth-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "喜馬拉雅山脈是怎麼形成的？",
+   "options": [
+    "河流堆積泥沙",
+    "板塊分離張裂",
+    "火山不斷噴發",
+    "板塊聚合擠壓"
+   ],
+   "answer": "板塊聚合擠壓",
+   "explanation": "印度所在的板塊和歐亞板塊互相聚合，岩層被擠壓抬升成高山。"
+  },
+  {
+   "id": "g9-earth-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一天全球各地的白天和夜晚大約一樣長？",
+   "options": [
+    "夏至",
+    "冬至",
+    "秋分",
+    "立夏"
+   ],
+   "answer": "秋分",
+   "explanation": "春分和秋分時太陽直射赤道，各地晝夜大約等長。"
+  },
+  {
+   "id": "g9-earth-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "全球的火山和地震，大多平均分布在各個地區嗎？",
+   "answer": "否",
+   "explanation": "大多集中在板塊交界附近的帶狀地區，例如環太平洋地區。"
+  },
+  {
+   "id": "g9-earth-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "颱風發展和維持的能量，主要來自什麼？",
+   "options": [
+    "地球內部的熱",
+    "閃電的電能",
+    "水氣凝結放熱",
+    "海浪的動能"
+   ],
+   "answer": "水氣凝結放熱",
+   "explanation": "溫暖海面蒸發的水氣上升凝結，放出大量的熱，提供颱風能量。"
+  },
+  {
+   "id": "g9-earth-060",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在臺灣，冬至這一天的夜晚比白天長嗎？",
+   "answer": "是",
+   "explanation": "冬至太陽直射南回歸線，北半球白天最短、夜晚最長。"
+  },
+  {
+   "id": "g9-earth-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "河流帶著大小不同的泥砂和石頭，流速逐漸變慢時，哪一種通常最先沉積？",
+   "options": [
+    "砂",
+    "黏土",
+    "粉砂",
+    "礫石"
+   ],
+   "answer": "礫石",
+   "explanation": "顆粒越大越重，需要越快的水流才能搬動，所以最先沉積。"
+  },
+  {
+   "id": "g9-earth-062",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "太陽位在銀河系的正中心嗎？",
+   "answer": "否",
+   "explanation": "太陽是銀河系的一顆恆星，距離銀河系中心有 2 萬多光年。"
+  },
+  {
+   "id": "g9-earth-063",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "從一次滿月到下一次滿月，平均大約需要多久？",
+   "options": [
+    "27.3 天",
+    "29.5 天",
+    "31 天",
+    "15 天"
+   ],
+   "answer": "29.5 天",
+   "explanation": "月球公轉一圈約 27.3 天，但地球也在公轉，所以月相循環約 29.5 天。"
+  },
+  {
+   "id": "g9-earth-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "因應海平面上升而加高海堤、調整沿海土地使用，屬於哪一種做法？",
+   "options": [
+    "調適",
+    "減緩",
+    "減碳",
+    "碳中和"
+   ],
+   "answer": "調適",
+   "explanation": "調適是調整生活和環境來適應衝擊；減少溫室氣體排放則是減緩。"
+  },
+  {
+   "id": "g9-earth-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "終年流經臺灣東部海域的暖流是哪一個？",
+   "options": [
+    "黑潮",
+    "親潮",
+    "加利福尼亞洋流",
+    "中國沿岸流"
+   ],
+   "answer": "黑潮",
+   "explanation": "黑潮由低緯度流向高緯度，水溫和鹽度都較高。"
+  },
+  {
+   "id": "g9-earth-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "冰川侵蝕形成的山谷，橫切面通常像哪一種形狀？",
+   "options": [
+    "W 形",
+    "V 形",
+    "T 形",
+    "U 形"
+   ],
+   "answer": "U 形",
+   "explanation": "冰川會同時磨蝕谷底和兩側，形成寬而底部平緩的 U 形谷。"
+  },
+  {
+   "id": "g9-earth-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "化石最常保存在哪一類岩石中？",
+   "options": [
+    "變質岩",
+    "沉積岩",
+    "火成岩",
+    "各類都一樣常見"
+   ],
+   "answer": "沉積岩",
+   "explanation": "生物遺體被泥沙掩埋後，隨沉積物一起形成岩石，才容易保存。"
+  },
+  {
+   "id": "g9-earth-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "從地球北極上方的遠處往下看，太陽系的行星繞太陽公轉的方向是什麼？",
+   "options": [
+    "有些順有些逆",
+    "都是順時針",
+    "都是逆時針",
+    "內外行星相反"
+   ],
+   "answer": "都是逆時針",
+   "explanation": "八顆行星公轉的方向相同，從北極上方看都是逆時針，也就是由西向東。"
+  },
+  {
+   "id": "g9-earth-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "五、六月臺灣的梅雨，主要和哪一種天氣系統有關？",
+   "options": [
+    "東北季風",
+    "暖鋒",
+    "颱風",
+    "滯留鋒"
+   ],
+   "answer": "滯留鋒",
+   "explanation": "冷、暖氣團勢力相當，鋒面在臺灣附近徘徊，帶來長時間的雨。"
+  },
+  {
+   "id": "g9-earth-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "水星的白天很熱、夜晚很冷，溫差很大，主要的原因是什麼？",
+   "options": [
+    "大氣特別濃厚",
+    "大氣極為稀薄",
+    "表面有許多海洋",
+    "自轉軸非常傾斜"
+   ],
+   "answer": "大氣極為稀薄",
+   "explanation": "水星幾乎沒有大氣保溫，自轉又慢，所以日夜溫差很大。"
+  },
+  {
+   "id": "g9-earth-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "金星和火星的大氣中，含量最多的氣體都是什麼？",
+   "options": [
+    "二氧化碳",
+    "氫氣",
+    "氮氣",
+    "氧氣"
+   ],
+   "answer": "二氧化碳",
+   "explanation": "兩顆行星的大氣都以二氧化碳為主，但金星的大氣厚得多。"
+  },
+  {
+   "id": "g9-earth-072",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "河流兩側出現一階一階的平臺（河階），常和哪一種變動有關？",
+   "options": [
+    "氣溫升高",
+    "河水結冰",
+    "地殼抬升",
+    "潮汐變化"
+   ],
+   "answer": "地殼抬升",
+   "explanation": "地殼抬升使河流重新向下侵蝕，原本的河床高出水面，形成河階。"
+  },
+  {
+   "id": "g9-earth-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "目前的科學技術，能準確預測地震發生的日期、地點和規模嗎？",
+   "answer": "否",
+   "explanation": "科學家只能估計某地區未來發生地震的機率，不能準確預測。"
+  },
+  {
+   "id": "g9-earth-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "造成海水漲潮、退潮的最主要原因是什麼？",
+   "options": [
+    "海面的季風",
+    "海底的地震",
+    "月球的引力",
+    "海水的溫差"
+   ],
+   "answer": "月球的引力",
+   "explanation": "月球和太陽的引力都會影響潮汐，月球離地球較近，影響較大。"
+  },
+  {
+   "id": "g9-earth-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "沿海地區長期超抽地下水，最可能造成什麼問題？",
+   "options": [
+    "地下水位上升",
+    "地層下陷",
+    "地殼抬升",
+    "海岸線往外海移"
+   ],
+   "answer": "地層下陷",
+   "explanation": "地下水被大量抽走後，土層被壓密，地面下沉，之後很難恢復。"
+  },
+  {
+   "id": "g9-earth-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "中洋脊位在板塊的什麼地方？",
+   "options": [
+    "聚合型交界",
+    "錯動型交界",
+    "板塊的正中央",
+    "分離型交界"
+   ],
+   "answer": "分離型交界",
+   "explanation": "板塊在中洋脊向兩側分開，岩漿湧出後形成新的海洋地殼。"
+  },
+  {
+   "id": "g9-earth-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "斷層的上盤相對於下盤往上移動，這是哪一種斷層？",
+   "options": [
+    "逆斷層",
+    "三種都有可能",
+    "平移斷層",
+    "正斷層"
+   ],
+   "answer": "逆斷層",
+   "explanation": "岩層受到擠壓時，上盤常往上移動，形成逆斷層。"
+  },
+  {
+   "id": "g9-earth-078",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "光年是時間的單位嗎？",
+   "answer": "否",
+   "explanation": "光年是距離的單位，1 光年是光在真空中走一年的距離。"
+  },
+  {
+   "id": "g9-earth-079",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "同一次地震，離震央越遠的地方，地震規模就越小嗎？",
+   "answer": "否",
+   "explanation": "規模代表這次地震釋放的能量，不隨地點改變；各地不同的是震度。"
+  },
+  {
+   "id": "g9-earth-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "太陽系中表面平均溫度最高的行星是哪一個？",
+   "options": [
+    "火星",
+    "金星",
+    "水星",
+    "木星"
+   ],
+   "answer": "金星",
+   "explanation": "金星有濃厚的二氧化碳大氣，溫室效應很強，表面比水星還熱。"
+  },
+  {
+   "id": "g9-earth-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一種化石最適合用來比對不同地區地層的年代？",
+   "options": [
+    "分布窄、存在期長",
+    "分布廣、存在期長",
+    "分布窄、存在期短",
+    "分布廣、存在期短"
+   ],
+   "answer": "分布廣、存在期短",
+   "explanation": "存在期短能指出較精確的年代，分布廣才能比對不同地區。"
+  },
+  {
+   "id": "g9-earth-082",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "漂浮在海上的冰山熔化，是全球海平面上升的主要原因嗎？",
+   "answer": "否",
+   "explanation": "浮冰熔化後水位幾乎不變；主要原因是陸地冰融化流入海中和海水受熱膨脹。"
+  },
+  {
+   "id": "g9-earth-083",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "晚上用肉眼看到的一顆顆恆星，幾乎都屬於銀河系嗎？",
+   "answer": "是",
+   "explanation": "肉眼能分辨的恆星都離我們較近，幾乎都是銀河系的成員。"
+  },
+  {
+   "id": "g9-earth-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "斷層切過甲、乙兩個岩層，斷層是什麼時候發生的？",
+   "options": [
+    "甲、乙形成之後",
+    "甲之後、乙之前",
+    "甲、乙形成之前",
+    "和甲、乙同時"
+   ],
+   "answer": "甲、乙形成之後",
+   "explanation": "要先有岩層才能被切斷，所以斷層比被它切過的岩層年輕。"
+  },
+  {
+   "id": "g9-earth-085",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "沉積岩層如果沒有上下倒轉，最下面的岩層年代最老嗎？",
+   "answer": "是",
+   "explanation": "沉積物一層一層往上堆，越下面的越早沉積，這是疊置定律。"
+  },
+  {
+   "id": "g9-earth-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "發生日食時，位在中間、擋住陽光的是哪一個？",
+   "options": [
+    "地球",
+    "金星",
+    "月球",
+    "太陽"
+   ],
+   "answer": "月球",
+   "explanation": "日食時月球在太陽和地球之間，影子落在地球上。"
+  },
+  {
+   "id": "g9-earth-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在教室裡遇到地震，剛開始劇烈搖晃時應該先怎麼做？",
+   "options": [
+    "搭電梯到一樓",
+    "趴下、掩護、穩住",
+    "立刻衝下樓梯",
+    "跑到窗戶旁邊"
+   ],
+   "answer": "趴下、掩護、穩住",
+   "explanation": "先壓低身體、躲到桌下保護頭頸並抓穩桌腳，等搖晃停止再疏散。"
+  },
+  {
+   "id": "g9-earth-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "河道彎曲的地方，哪一岸的流速較快、侵蝕較強？",
+   "options": [
+    "凸岸",
+    "兩岸相同",
+    "凹岸",
+    "隨季節改變"
+   ],
+   "answer": "凹岸",
+   "explanation": "水流衝向凹岸，流速較快、侵蝕較強；凸岸流速慢，容易沉積。"
+  },
+  {
+   "id": "g9-earth-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "雲、雨、雷電等天氣現象，主要發生在大氣的哪一層？",
+   "options": [
+    "平流層",
+    "中氣層",
+    "增溫層",
+    "對流層"
+   ],
+   "answer": "對流層",
+   "explanation": "對流層最靠近地面，水氣最多，空氣上下對流旺盛。"
+  },
+  {
+   "id": "g9-earth-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "高山的岩層中發現造礁珊瑚的化石，表示這裡在沉積時是什麼環境？",
+   "options": [
+    "溫暖的淺海",
+    "寒冷的深海",
+    "高山的湖泊",
+    "乾燥的沙漠"
+   ],
+   "answer": "溫暖的淺海",
+   "explanation": "造礁珊瑚生活在溫暖、陽光充足的淺海，後來地殼抬升才變成高山。"
+  },
+  {
+   "id": "g9-earth-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "恐龍主要生活在哪一個地質年代？",
+   "options": [
+    "古生代",
+    "新生代",
+    "前寒武紀",
+    "中生代"
+   ],
+   "answer": "中生代",
+   "explanation": "中生代是恐龍繁盛的時代，在中生代末期大多滅絕。"
+  },
+  {
+   "id": "g9-earth-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "月球繞地球的軌道面，和地球繞太陽的軌道面有夾角，這造成什麼現象？",
+   "options": [
+    "月球同一面朝地球",
+    "月相會有圓缺變化",
+    "不是每月都有日月食",
+    "地球有晝夜交替"
+   ],
+   "answer": "不是每月都有日月食",
+   "explanation": "兩個軌道面夾約 5 度，所以多數新月和滿月時，日、地、月沒有排成一直線。"
+  },
+  {
+   "id": "g9-earth-093",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "花岡岩是岩漿噴出地表後，迅速凝固形成的嗎？",
+   "answer": "否",
+   "explanation": "花岡岩是岩漿在地下深處緩慢冷卻形成的，礦物顆粒大，肉眼就能看見。"
+  },
+  {
+   "id": "g9-earth-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "正斷層通常是岩層受到哪一種力形成的？",
+   "options": [
+    "向中間擠壓的力",
+    "向兩側拉張的力",
+    "水平錯動的力",
+    "垂直向上的浮力"
+   ],
+   "answer": "向兩側拉張的力",
+   "explanation": "岩層受拉張時，上盤相對往下滑，形成正斷層。"
+  },
+  {
+   "id": "g9-earth-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "岩層的傾斜方向和山坡的傾斜方向大致相同，這種山坡稱為什麼？",
+   "options": [
+    "順向坡",
+    "沖積扇",
+    "逆向坡",
+    "斷層崖"
+   ],
+   "answer": "順向坡",
+   "explanation": "順向坡的岩層容易沿著層面往下滑，坡腳被挖除時更危險。"
+  },
+  {
+   "id": "g9-earth-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在北半球的近地面，低氣壓周圍的空氣怎麼流動？",
+   "options": [
+    "順時針向外流",
+    "逆時針向外流",
+    "順時針向內流",
+    "逆時針向內流"
+   ],
+   "answer": "逆時針向內流",
+   "explanation": "空氣流向低壓中心，又受地球自轉影響偏向右方，形成逆時針向內旋轉。"
+  },
+  {
+   "id": "g9-earth-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "太陽系的小行星帶，主要位在哪兩顆行星的軌道之間？",
+   "options": [
+    "木星與土星",
+    "火星與木星",
+    "金星與地球",
+    "地球與火星"
+   ],
+   "answer": "火星與木星",
+   "explanation": "大部分的小行星在火星和木星的軌道之間繞太陽運行。"
+  },
+  {
+   "id": "g9-earth-098",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "颱風眼中的風雨，通常是整個颱風最強的嗎？",
+   "answer": "否",
+   "explanation": "颱風眼內風雨較小，最強的風雨通常在眼外圍的雲牆。"
+  },
+  {
+   "id": "g9-earth-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "被高氣壓中心籠罩的地區，天氣通常如何？",
+   "options": [
+    "風強雨大",
+    "雷雨不斷",
+    "晴朗少雲",
+    "陰雨連綿"
+   ],
+   "answer": "晴朗少雲",
+   "explanation": "高壓中心的空氣下沉，不容易形成雲，天氣多半晴朗。"
+  },
+  {
+   "id": "g9-earth-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "科學家估計，地球的年齡大約是多少？",
+   "options": [
+    "46 億年",
+    "138 億年",
+    "4.6 億年",
+    "4600 萬年"
+   ],
+   "answer": "46 億年",
+   "explanation": "由隕石和古老岩石定年，估計地球約 46 億歲；宇宙約 138 億歲。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

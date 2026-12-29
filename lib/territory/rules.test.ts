@@ -51,7 +51,7 @@ describe("棋盤大小", () => {
 
   it("格子盡量接近正方形，行列都至少 3、格數不少於公式", () => {
     expect(gridFor(20, 16 / 9)).toEqual({ cols: 6, rows: 4 }); // 50 題
-    expect(gridFor(12, 16 / 9)).toEqual({ cols: 5, rows: 3 }); // 內建題庫
+    expect(gridFor(12, 16 / 9)).toEqual({ cols: 5, rows: 3 }); // 示範題庫
     expect(gridFor(10, 16 / 10)).toEqual({ cols: 4, rows: 3 }); // 不排 5×2
     expect(gridFor(7, 16 / 9)).toEqual({ cols: 3, rows: 3 }); // 最小九宮格
     // 直立的手機

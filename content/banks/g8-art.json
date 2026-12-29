@@ -1,0 +1,1320 @@
+{
+ "id": "g8-art",
+ "title": "108 課綱 8 年級藝術",
+ "grade": 8,
+ "subject": "藝術",
+ "questions": [
+  {
+   "id": "g8-art-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "劇本中寫明角色動作、表情或場景變化的文字，叫什麼？",
+   "options": [
+    "旁白",
+    "舞臺指示",
+    "獨白",
+    "對白"
+   ],
+   "answer": "舞臺指示",
+   "explanation": "舞臺指示常放在括號裡，告訴演員和工作人員怎麼呈現。"
+  },
+  {
+   "id": "g8-art-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "為了酬神，臨時搭臺在廟口演出的歌仔戲，屬於哪一種演出形式？",
+   "options": [
+    "外臺戲",
+    "電視戲",
+    "廣播戲",
+    "內臺戲"
+   ],
+   "answer": "外臺戲",
+   "explanation": "外臺戲也叫野臺戲，常在神明生日等廟會時演出。"
+  },
+  {
+   "id": "g8-art-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "戲曲基本功「唱、念、做、打」中的「念」，指的是什麼？",
+   "options": [
+    "武術和翻滾",
+    "按曲調演唱",
+    "表情和身段",
+    "有節奏的說白"
+   ],
+   "answer": "有節奏的說白",
+   "explanation": "念白是有音樂性的說話；做是身段表情，打是武打。"
+  },
+  {
+   "id": "g8-art-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "海頓的《驚愕》交響曲，在第二樂章輕柔的旋律中突然出現什麼？",
+   "options": [
+    "人聲合唱",
+    "小號獨奏",
+    "很強的和弦",
+    "很長的休止"
+   ],
+   "answer": "很強的和弦",
+   "explanation": "安靜的旋律後，樂團突然奏出強音，因此叫「驚愕」。"
+  },
+  {
+   "id": "g8-art-005",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "和楷書相比，草書的筆畫比較常連在一起嗎？",
+   "answer": "是",
+   "explanation": "草書寫得快，筆畫簡省又常相連；楷書則一筆一畫分明。"
+  },
+  {
+   "id": "g8-art-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "京劇臉譜以紅色為主的人物，例如關羽，通常代表什麼性格？",
+   "options": [
+    "忠勇正直",
+    "奸詐多疑",
+    "膽小怕事",
+    "凶猛殘暴"
+   ],
+   "answer": "忠勇正直",
+   "explanation": "紅臉多表示忠義，水白臉則常表示奸詐，例如曹操。"
+  },
+  {
+   "id": "g8-art-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "多色木刻版畫，每種顏色各刻一塊版。疊印時最重要的是什麼？",
+   "options": [
+    "先印最深的顏色",
+    "對準每塊版的位置",
+    "減少版上的油墨",
+    "每次換不同的紙"
+   ],
+   "answer": "對準每塊版的位置",
+   "explanation": "位置沒有對準，顏色就會錯開，圖案變得模糊。"
+  },
+  {
+   "id": "g8-art-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "歌劇中的「宣敘調」，主要有什麼作用？",
+   "options": [
+    "由樂團單獨演奏",
+    "展現華麗高音",
+    "像說話般推進劇情",
+    "讓全體角色合唱"
+   ],
+   "answer": "像說話般推進劇情",
+   "explanation": "宣敘調節奏接近說話，用來對話和交代劇情。"
+  },
+  {
+   "id": "g8-art-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "海頓、莫札特、貝多芬都曾在哪個城市發展，使它成為古典樂派中心？",
+   "options": [
+    "巴黎",
+    "倫敦",
+    "羅馬",
+    "維也納"
+   ],
+   "answer": "維也納",
+   "explanation": "三人合稱維也納古典樂派。"
+  },
+  {
+   "id": "g8-art-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一位作曲家最先使用「交響詩」這個名稱來稱呼自己的作品？",
+   "options": [
+    "舒伯特",
+    "李斯特",
+    "孟德爾頌",
+    "布拉姆斯"
+   ],
+   "answer": "李斯特",
+   "explanation": "李斯特寫了十三首交響詩，用管弦樂描寫詩或故事。"
+  },
+  {
+   "id": "g8-art-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "描繪北宋都城汴京熱鬧景象的《清明上河圖》，作者是誰？",
+   "options": [
+    "李唐",
+    "郭熙",
+    "張擇端",
+    "范寬"
+   ],
+   "answer": "張擇端",
+   "explanation": "張擇端畫出汴河兩岸的街市、橋梁與人物。"
+  },
+  {
+   "id": "g8-art-012",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "把刻好的橡膠版直接壓印在紙上，圖案會和版面左右相反嗎？",
+   "answer": "是",
+   "explanation": "所以刻文字時，要先把字左右反過來畫在版上。"
+  },
+  {
+   "id": "g8-art-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "青銅雕塑《沉思者》是哪一位雕塑家的作品？",
+   "options": [
+    "布朗庫西",
+    "米開朗基羅",
+    "貝尼尼",
+    "羅丹"
+   ],
+   "answer": "羅丹",
+   "explanation": "羅丹是法國雕塑家，《沉思者》原本是《地獄門》的一部分。"
+  },
+  {
+   "id": "g8-art-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "浪漫樂派流行的「標題音樂」，是指哪一種音樂？",
+   "options": [
+    "描寫故事或景物",
+    "有歌詞的合唱曲",
+    "曲名用數字編號",
+    "在教堂使用的音樂"
+   ],
+   "answer": "描寫故事或景物",
+   "explanation": "標題音樂用樂器描寫故事、景物或情感，和純粹音樂相對。"
+  },
+  {
+   "id": "g8-art-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "劇作家莎士比亞是哪一國人？",
+   "options": [
+    "法國",
+    "英國",
+    "義大利",
+    "德國"
+   ],
+   "answer": "英國",
+   "explanation": "莎士比亞生於英格蘭中部的斯特拉福。"
+  },
+  {
+   "id": "g8-art-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「生存還是毀滅，這是個問題」出自莎士比亞的哪一部戲？",
+   "options": [
+    "《威尼斯商人》",
+    "《仲夏夜之夢》",
+    "《哈姆雷特》",
+    "《李爾王》"
+   ],
+   "answer": "《哈姆雷特》",
+   "explanation": "這是丹麥王子哈姆雷特的著名獨白。"
+  },
+  {
+   "id": "g8-art-017",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "空心的青銅雕像，通常是用刀直接在銅塊上刻出來的嗎？",
+   "answer": "否",
+   "explanation": "多半先做模型、翻成模具，再把熔化的銅倒進去鑄造。"
+  },
+  {
+   "id": "g8-art-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「文房四寶」除了筆、墨、紙，還有哪一樣？",
+   "options": [
+    "硯",
+    "筆架",
+    "印",
+    "尺"
+   ],
+   "answer": "硯",
+   "explanation": "硯臺用來磨墨。"
+  },
+  {
+   "id": "g8-art-019",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "典型的交響詩，是只有一個樂章的管弦樂曲嗎？",
+   "answer": "是",
+   "explanation": "交響詩通常一氣呵成，以單一樂章描寫故事、詩或景物。"
+  },
+  {
+   "id": "g8-art-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "廟門上常畫的武將門神，除了秦叔寶還有誰？",
+   "options": [
+    "張飛",
+    "岳飛",
+    "關羽",
+    "尉遲恭"
+   ],
+   "answer": "尉遲恭",
+   "explanation": "兩人是唐太宗的武將，傳說為皇帝守門，後來成為門神。"
+  },
+  {
+   "id": "g8-art-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "相聲裡的「抖包袱」，指的是什麼？",
+   "options": [
+    "當場換上新戲服",
+    "向觀眾鞠躬謝幕",
+    "揭開鋪陳好的笑點",
+    "把道具分給觀眾"
+   ],
+   "answer": "揭開鋪陳好的笑點",
+   "explanation": "先慢慢鋪陳，像把東西包起來，最後一下打開引人發笑。"
+  },
+  {
+   "id": "g8-art-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "南管琵琶的演奏姿勢，和一般國樂琵琶有什麼不同？",
+   "options": [
+    "琴身直立抱",
+    "放在琴架上",
+    "掛在脖子上",
+    "琴身橫著抱"
+   ],
+   "answer": "琴身橫著抱",
+   "explanation": "南管琵琶保留古老的橫抱彈法，國樂琵琶則多直立抱。"
+  },
+  {
+   "id": "g8-art-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "主題 A 多次回來，中間插入不同段落，寫成 A-B-A-C-A 的是什麼曲式？",
+   "options": [
+    "三段體",
+    "輪旋曲式",
+    "二段體",
+    "變奏曲式"
+   ],
+   "answer": "輪旋曲式",
+   "explanation": "輪旋曲式的特色就是主題反覆出現，中間穿插新的段落。"
+  },
+  {
+   "id": "g8-art-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "戲劇依時間、地點或情節的變化，分成幾個大段落，每個大段落稱為什麼？",
+   "options": [
+    "幕",
+    "句",
+    "拍",
+    "行"
+   ],
+   "answer": "幕",
+   "explanation": "一齣戲可以是獨幕劇，也可以有三幕、五幕，每幕又可分成幾場。"
+  },
+  {
+   "id": "g8-art-025",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "南管的音樂風格，通常比北管更細緻、緩慢嗎？",
+   "answer": "是",
+   "explanation": "南管優雅細緻，北管則熱鬧高亢。"
+  },
+  {
+   "id": "g8-art-026",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "希臘雕像把重心放在一隻腳上，讓肩膀和骨盆傾斜，這種姿態叫什麼？",
+   "options": [
+    "黃金分割",
+    "正面律",
+    "放射對稱",
+    "對立式平衡"
+   ],
+   "answer": "對立式平衡",
+   "explanation": "這種站姿讓人體看起來放鬆自然，又保持平衡。"
+  },
+  {
+   "id": "g8-art-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "貝多芬第九號交響曲的最後一個樂章，加入了什麼？",
+   "options": [
+    "管風琴獨奏",
+    "鋼琴獨奏",
+    "人聲演唱",
+    "小提琴獨奏"
+   ],
+   "answer": "人聲演唱",
+   "explanation": "第四樂章加入獨唱與合唱，唱出席勒的〈歡樂頌〉。"
+  },
+  {
+   "id": "g8-art-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "山水畫常用的「散點透視」，是怎麼觀看景物的？",
+   "options": [
+    "只有一個消失點",
+    "觀看位置會移動",
+    "從正上方往下看",
+    "只看物體的正面"
+   ],
+   "answer": "觀看位置會移動",
+   "explanation": "視線可以一邊走一邊看，所以能把長長的山水畫進同一幅。"
+  },
+  {
+   "id": "g8-art-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統的「工尺譜」，主要用什麼來記錄音高？",
+   "options": [
+    "文字",
+    "格線",
+    "數字",
+    "圓點"
+   ],
+   "answer": "文字",
+   "explanation": "工尺譜用上、尺、工、凡等字代表不同的音。"
+  },
+  {
+   "id": "g8-art-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "京劇文場中，主要伴奏唱腔的拉弦樂器是哪一種？",
+   "options": [
+    "京胡",
+    "二胡",
+    "三弦",
+    "板胡"
+   ],
+   "answer": "京胡",
+   "explanation": "京胡音色高亢明亮，緊跟著演員的唱腔。"
+  },
+  {
+   "id": "g8-art-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "水墨畫的「潑墨」技法，通常是怎麼畫的？",
+   "options": [
+    "用印章重複蓋印",
+    "大片落墨再添成景",
+    "先勾輪廓再填色",
+    "用乾筆細細描線"
+   ],
+   "answer": "大片落墨再添成景",
+   "explanation": "先把大量墨汁潑倒或塗抹在紙上，再依墨跡的形狀添畫成山水或雲霧。"
+  },
+  {
+   "id": "g8-art-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "國樂器「笙」屬於「八音」中的哪一類？",
+   "options": [
+    "竹",
+    "金",
+    "匏",
+    "革"
+   ],
+   "answer": "匏",
+   "explanation": "笙的底座傳統上用匏（葫蘆）做成，所以歸在匏類。"
+  },
+  {
+   "id": "g8-art-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "廣告裡簡短好記、傳達產品特色的一句話，叫什麼？",
+   "options": [
+    "版權頁",
+    "圖例",
+    "商標",
+    "標語"
+   ],
+   "answer": "標語",
+   "explanation": "標語（slogan）常重複出現，讓人容易記住品牌。"
+  },
+  {
+   "id": "g8-art-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "石版畫能在平平的石板上印出圖案，主要利用什麼原理？",
+   "options": [
+    "磁力吸住油墨",
+    "油和水互相排斥",
+    "酸液把線條挖深",
+    "石板遇熱膨脹"
+   ],
+   "answer": "油和水互相排斥",
+   "explanation": "畫過的油性部分吸油墨，沾水的部分則排斥油墨。"
+  },
+  {
+   "id": "g8-art-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "印木刻版畫時，最常用什麼工具把油墨均勻塗在版面上？",
+   "options": [
+    "毛筆",
+    "噴槍",
+    "滾筒",
+    "刮刀"
+   ],
+   "answer": "滾筒",
+   "explanation": "滾筒能讓保留下來的版面均勻沾上一層薄薄的油墨。"
+  },
+  {
+   "id": "g8-art-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "角色一個人在臺上說出內心想法，這種臺詞叫什麼？",
+   "options": [
+    "獨白",
+    "合聲",
+    "旁白",
+    "對白"
+   ],
+   "answer": "獨白",
+   "explanation": "獨白讓觀眾直接聽見角色心裡在想什麼。"
+  },
+  {
+   "id": "g8-art-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "莫札特的故鄉薩爾茲堡，位在今天的哪一個國家？",
+   "options": [
+    "德國",
+    "義大利",
+    "瑞士",
+    "奧地利"
+   ],
+   "answer": "奧地利",
+   "explanation": "莫札特 1756 年生於薩爾茲堡，後來在維也納發展。"
+  },
+  {
+   "id": "g8-art-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "歌劇《杜蘭朵公主》用了民歌〈茉莉花〉的旋律，作曲者是誰？",
+   "options": [
+    "比才",
+    "普契尼",
+    "華格納",
+    "莫札特"
+   ],
+   "answer": "普契尼",
+   "explanation": "《杜蘭朵公主》是普契尼最後一部歌劇，沒寫完就過世。"
+  },
+  {
+   "id": "g8-art-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "郭熙的山水畫「三遠」中，從近山遙望遠山，屬於哪一種？",
+   "options": [
+    "平遠",
+    "深遠",
+    "闊遠",
+    "高遠"
+   ],
+   "answer": "平遠",
+   "explanation": "由下仰望山頂是高遠，由山前窺看山後是深遠，近山望遠山是平遠。"
+  },
+  {
+   "id": "g8-art-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "故鄉在嘉義，1926 年以油畫入選日本帝展的臺灣畫家是誰？",
+   "options": [
+    "郭雪湖",
+    "廖繼春",
+    "李梅樹",
+    "陳澄波"
+   ],
+   "answer": "陳澄波",
+   "explanation": "陳澄波以《嘉義街外》入選，常描繪家鄉的街景。"
+  },
+  {
+   "id": "g8-art-041",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "相聲可以由一個人單獨表演嗎？",
+   "answer": "是",
+   "explanation": "一人說的叫單口相聲，兩人是對口，三人以上是群口。"
+  },
+  {
+   "id": "g8-art-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "京劇行當中的「旦」，扮演的是哪一類人物？",
+   "options": [
+    "年老男性",
+    "年輕男性",
+    "女性",
+    "滑稽人物"
+   ],
+   "answer": "女性",
+   "explanation": "旦又分青衣、花旦、武旦、老旦等，都是女性角色。"
+  },
+  {
+   "id": "g8-art-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "裝飾廟牆的「交趾陶」，是怎麼做成的？",
+   "options": [
+    "木頭雕刻後貼金",
+    "陶土上釉後燒製",
+    "灰泥塑形後曬乾",
+    "石塊雕刻後磨光"
+   ],
+   "answer": "陶土上釉後燒製",
+   "explanation": "交趾陶是低溫燒製的彩釉軟陶，顏色鮮豔。"
+  },
+  {
+   "id": "g8-art-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "京劇舞臺只擺一桌二椅，卻能代表山或城樓，表現哪種特色？",
+   "options": [
+    "即興創作",
+    "光影變化",
+    "虛擬象徵",
+    "寫實重現"
+   ],
+   "answer": "虛擬象徵",
+   "explanation": "傳統戲曲不求真實布景，靠演員動作和觀眾想像完成。"
+  },
+  {
+   "id": "g8-art-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "比才的歌劇《卡門》，故事發生在哪一個國家？",
+   "options": [
+    "法國",
+    "奧地利",
+    "義大利",
+    "西班牙"
+   ],
+   "answer": "西班牙",
+   "explanation": "比才是法國人，但《卡門》的故事背景在西班牙塞維亞。"
+  },
+  {
+   "id": "g8-art-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一位作曲家寫了一百多首交響曲，被稱為「交響曲之父」？",
+   "options": [
+    "海頓",
+    "蕭邦",
+    "舒伯特",
+    "李斯特"
+   ],
+   "answer": "海頓",
+   "explanation": "海頓確立了交響曲的樂章安排，對後來的作曲家影響很大。"
+  },
+  {
+   "id": "g8-art-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蕭邦的作品，絕大多數是為哪一種樂器寫的？",
+   "options": [
+    "鋼琴",
+    "大提琴",
+    "小提琴",
+    "長笛"
+   ],
+   "answer": "鋼琴",
+   "explanation": "夜曲、練習曲、圓舞曲等，都是他著名的鋼琴作品。"
+  },
+  {
+   "id": "g8-art-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "貝多芬第六號交響曲的標題是什麼？",
+   "options": [
+    "合唱",
+    "命運",
+    "田園",
+    "英雄"
+   ],
+   "answer": "田園",
+   "explanation": "第六號《田園》描寫溪邊、暴風雨和牧羊人的歌。"
+  },
+  {
+   "id": "g8-art-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蕭邦寫的馬厝卡和波洛奈茲，原本是哪一國的舞曲？",
+   "options": [
+    "匈牙利",
+    "西班牙",
+    "奧地利",
+    "波蘭"
+   ],
+   "answer": "波蘭",
+   "explanation": "蕭邦是波蘭人，把家鄉的舞曲節奏寫進鋼琴作品。"
+  },
+  {
+   "id": "g8-art-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "京劇中，整張臉都畫上臉譜、性格鮮明的人物，多半屬於哪個行當？",
+   "options": [
+    "丑",
+    "淨",
+    "生",
+    "旦"
+   ],
+   "answer": "淨",
+   "explanation": "淨又叫花臉；丑角通常只在鼻梁附近畫一塊白粉。"
+  },
+  {
+   "id": "g8-art-051",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "京劇的「丑」，演的都是壞人嗎？",
+   "answer": "否",
+   "explanation": "丑角有幽默的小人物，也有機智善良的角色，不全是壞人。"
+  },
+  {
+   "id": "g8-art-052",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "傳統歌劇演出時，歌手主要靠麥克風把聲音放大嗎？",
+   "answer": "否",
+   "explanation": "歌劇歌手用美聲唱法與共鳴，讓聲音穿過樂團傳到觀眾席。"
+  },
+  {
+   "id": "g8-art-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "山水畫的「皴法」，主要用來表現什麼？",
+   "options": [
+    "花瓣的顏色",
+    "人物的表情",
+    "水面的倒影",
+    "山石的紋理"
+   ],
+   "answer": "山石的紋理",
+   "explanation": "常見的有披麻皴、斧劈皴，表現不同的山石質感。"
+  },
+  {
+   "id": "g8-art-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "國樂團裡音域比二胡高、常負責高音旋律的拉弦樂器是哪一種？",
+   "options": [
+    "高胡",
+    "馬頭琴",
+    "革胡",
+    "中胡"
+   ],
+   "answer": "高胡",
+   "explanation": "高胡的定弦比二胡高，也是廣東音樂的主要樂器。"
+  },
+  {
+   "id": "g8-art-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想讓墨水在紙上自然暈開，應該選哪一種紙？",
+   "options": [
+    "牛皮紙",
+    "生宣",
+    "描圖紙",
+    "熟宣"
+   ],
+   "answer": "生宣",
+   "explanation": "生宣吸水快容易暈開；熟宣用礬水處理過，不容易暈。"
+  },
+  {
+   "id": "g8-art-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "浮雕名作《水牛群像》的作者，是哪一位臺灣雕塑家？",
+   "options": [
+    "楊英風",
+    "朱銘",
+    "黃土水",
+    "陳夏雨"
+   ],
+   "answer": "黃土水",
+   "explanation": "黃土水是第一位入選日本帝展的臺灣藝術家。"
+  },
+  {
+   "id": "g8-art-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "米開朗基羅的《大衛像》，是用什麼材料做成的？",
+   "options": [
+    "陶土",
+    "大理石",
+    "青銅",
+    "石膏"
+   ],
+   "answer": "大理石",
+   "explanation": "他用一整塊大理石雕出超過五公尺高的《大衛像》。"
+  },
+  {
+   "id": "g8-art-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "貝多芬在聽力嚴重衰退以後，仍然繼續作曲嗎？",
+   "answer": "是",
+   "explanation": "第九號交響曲就是他幾乎完全聽不見時完成的。"
+  },
+  {
+   "id": "g8-art-059",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "舒曼和李斯特，是巴洛克時期的作曲家嗎？",
+   "answer": "否",
+   "explanation": "兩人都是十九世紀浪漫樂派的作曲家。"
+  },
+  {
+   "id": "g8-art-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "琴弓夾在兩條弦中間拉奏的國樂器，是哪一種？",
+   "options": [
+    "琵琶",
+    "古箏",
+    "揚琴",
+    "二胡"
+   ],
+   "answer": "二胡",
+   "explanation": "二胡有兩條弦，弓毛夾在兩弦之間。"
+  },
+  {
+   "id": "g8-art-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "元代名畫《富春山居圖》的作者是誰？",
+   "options": [
+    "黃公望",
+    "王蒙",
+    "趙孟頫",
+    "倪瓚"
+   ],
+   "answer": "黃公望",
+   "explanation": "黃公望晚年描繪富春江一帶的景色，是元代四大家之一。"
+  },
+  {
+   "id": "g8-art-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "常用來印 T 恤圖案的絹印，屬於哪一種版種？",
+   "options": [
+    "凸版",
+    "平版",
+    "孔版",
+    "凹版"
+   ],
+   "answer": "孔版",
+   "explanation": "顏料從網布上沒有被遮住的孔漏下去，所以叫孔版。"
+  },
+  {
+   "id": "g8-art-063",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "廟宇裝飾常見的蝙蝠圖案，是取「福」的諧音嗎？",
+   "answer": "是",
+   "explanation": "「蝠」與「福」同音，所以蝙蝠象徵福氣。"
+  },
+  {
+   "id": "g8-art-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用黏土做大型塑像時，常先用鐵絲做好內部骨架，主要是為了什麼？",
+   "options": [
+    "支撐黏土的重量",
+    "改變黏土的顏色",
+    "讓黏土乾得更快",
+    "讓表面更光滑"
+   ],
+   "answer": "支撐黏土的重量",
+   "explanation": "黏土又重又軟，沒有骨架撐住，手臂等細長的部分容易垮掉。"
+  },
+  {
+   "id": "g8-art-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把刻線填滿油墨、擦淨表面再壓印的銅版畫，屬於哪一種版種？",
+   "options": [
+    "孔版",
+    "凹版",
+    "平版",
+    "凸版"
+   ],
+   "answer": "凹版",
+   "explanation": "銅版畫把油墨留在凹下的線裡，靠壓印機壓到紙上。"
+  },
+  {
+   "id": "g8-art-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "五聲音階「宮商角徵羽」中的「角」，大約相當於哪個唱名？",
+   "options": [
+    "Re",
+    "La",
+    "Sol",
+    "Mi"
+   ],
+   "answer": "Mi",
+   "explanation": "宮商角徵羽大約是 Do、Re、Mi、Sol、La。"
+  },
+  {
+   "id": "g8-art-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "現代舞大師瑪莎．葛蘭姆的技巧，以身體的什麼動作為核心？",
+   "options": [
+    "旋轉與跳躍",
+    "托舉與接抱",
+    "收縮與放鬆",
+    "踢踏與拍手"
+   ],
+   "answer": "收縮與放鬆",
+   "explanation": "葛蘭姆以腹部的收縮和放鬆，表現強烈的情感。"
+  },
+  {
+   "id": "g8-art-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "依照「八音」分類，二胡屬於哪一類？",
+   "options": [
+    "革",
+    "竹",
+    "木",
+    "絲"
+   ],
+   "answer": "絲",
+   "explanation": "傳統琴弦用絲線製成，所以弦樂器歸在絲類。"
+  },
+  {
+   "id": "g8-art-069",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "德文藝術歌曲最典型的演出形式是什麼？",
+   "options": [
+    "合唱與管弦樂",
+    "獨唱與鋼琴",
+    "獨唱與打擊樂",
+    "無伴奏合唱"
+   ],
+   "answer": "獨唱與鋼琴",
+   "explanation": "藝術歌曲中，鋼琴不只伴奏，也和歌聲一起表達詩意。"
+  },
+  {
+   "id": "g8-art-070",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "德國包浩斯學校主張設計要加上華麗繁複的裝飾嗎？",
+   "answer": "否",
+   "explanation": "包浩斯重視功能與簡潔，把藝術、工藝和工業生產結合。"
+  },
+  {
+   "id": "g8-art-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "歌仔戲的「哭調」，最常用在哪一種情節？",
+   "options": [
+    "親人生離死別",
+    "新人拜堂成親",
+    "英雄出征打仗",
+    "神仙下凡賜福"
+   ],
+   "answer": "親人生離死別",
+   "explanation": "哭調旋律哀怨，用來表現悲苦的心情。"
+  },
+  {
+   "id": "g8-art-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "郭雪湖的《南街殷賑》，描繪的是哪裡的熱鬧街景？",
+   "options": [
+    "嘉義市區",
+    "臺南安平",
+    "臺北大稻埕",
+    "彰化鹿港"
+   ],
+   "answer": "臺北大稻埕",
+   "explanation": "畫中是大稻埕迪化街一帶的節慶景象與商店招牌。"
+  },
+  {
+   "id": "g8-art-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "浪漫樂派藝術歌曲的歌詞，大多取自哪一種文學作品？",
+   "options": [
+    "劇本",
+    "詩",
+    "日記",
+    "小說"
+   ],
+   "answer": "詩",
+   "explanation": "作曲家常為詩譜曲，例如舒伯特的〈魔王〉用歌德的詩。"
+  },
+  {
+   "id": "g8-art-074",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "《羅密歐與茱麗葉》是莎士比亞「四大悲劇」之一嗎？",
+   "answer": "否",
+   "explanation": "四大悲劇是《哈姆雷特》《奧賽羅》《李爾王》《馬克白》。"
+  },
+  {
+   "id": "g8-art-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1973 年在臺灣創立雲門舞集的編舞家是誰？",
+   "options": [
+    "蔡瑞月",
+    "賴聲川",
+    "林懷民",
+    "劉鳳學"
+   ],
+   "answer": "林懷民",
+   "explanation": "雲門舞集是臺灣第一個職業現代舞團。"
+  },
+  {
+   "id": "g8-art-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "畫家李梅樹花了多年主持重建哪一座廟，有「東方藝術殿堂」之稱？",
+   "options": [
+    "三峽祖師廟",
+    "艋舺龍山寺",
+    "大甲鎮瀾宮",
+    "北港朝天宮"
+   ],
+   "answer": "三峽祖師廟",
+   "explanation": "三峽清水祖師廟的木雕、石雕與銅雕都很精緻。"
+  },
+  {
+   "id": "g8-art-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只彈鋼琴上的黑鍵，也能彈出五聲音階嗎？",
+   "answer": "是",
+   "explanation": "一個八度裡剛好有五個黑鍵，排列方式就是五聲音階。"
+  },
+  {
+   "id": "g8-art-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "古典樂派常見的「主音音樂」織度，指的是哪一種寫法？",
+   "options": [
+    "只用節奏不用音高",
+    "各聲部互相追逐",
+    "全體唱同一旋律",
+    "一個旋律加伴奏"
+   ],
+   "answer": "一個旋律加伴奏",
+   "explanation": "主音音樂以一個主要旋律搭配和聲伴奏，聽起來清楚明晰。"
+  },
+  {
+   "id": "g8-art-079",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "白遼士《幻想交響曲》裡，代表心上人、反覆出現的旋律叫什麼？",
+   "options": [
+    "裝飾奏",
+    "固定樂思",
+    "數字低音",
+    "頑固低音"
+   ],
+   "answer": "固定樂思",
+   "explanation": "這段旋律在每個樂章以不同面貌出現，代表主角的思念。"
+  },
+  {
+   "id": "g8-art-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統戲曲音樂裡的「鑼鼓經」，是用來做什麼的？",
+   "options": [
+    "說明鑼鼓的做法",
+    "記錄唱腔的歌詞",
+    "念出打擊的節奏",
+    "記錄演員的走位"
+   ],
+   "answer": "念出打擊的節奏",
+   "explanation": "用固定的字代表不同的鑼鼓聲，念熟了就能照著打。"
+  },
+  {
+   "id": "g8-art-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "歌劇中旋律優美、讓角色抒發情感的獨唱曲叫什麼？",
+   "options": [
+    "宣敘調",
+    "進行曲",
+    "重唱曲",
+    "詠嘆調"
+   ],
+   "answer": "詠嘆調",
+   "explanation": "詠嘆調也叫詠唱調，最能展現歌手的歌唱技巧。"
+  },
+  {
+   "id": "g8-art-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "莎士比亞的《仲夏夜之夢》，屬於哪一種戲劇？",
+   "options": [
+    "喜劇",
+    "歷史劇",
+    "默劇",
+    "悲劇"
+   ],
+   "answer": "喜劇",
+   "explanation": "故事裡精靈誤用魔法，引出一連串誤會，最後圓滿結束。"
+  },
+  {
+   "id": "g8-art-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "奏鳴曲式的主體依序是呈示部、發展部，最後是哪一部分？",
+   "options": [
+    "間奏",
+    "裝飾奏",
+    "副歌",
+    "再現部"
+   ],
+   "answer": "再現部",
+   "explanation": "再現部讓開頭的主題再次出現，全曲前後呼應。"
+  },
+  {
+   "id": "g8-art-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "英國雕塑家亨利．摩爾的人體雕塑，最常見的造形特色是什麼？",
+   "options": [
+    "比真人更加寫實",
+    "身體中間有孔洞",
+    "貼滿碎瓷和玻璃",
+    "由鐵絲懸掛轉動"
+   ],
+   "answer": "身體中間有孔洞",
+   "explanation": "他用孔洞讓雕塑內外相連，從不同角度看有不同變化。"
+  },
+  {
+   "id": "g8-art-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "歌劇中兩個以上的角色各唱各的旋律，同時表達心情，叫什麼？",
+   "options": [
+    "重唱",
+    "獨唱",
+    "宣敘調",
+    "齊唱"
+   ],
+   "answer": "重唱",
+   "explanation": "重唱讓觀眾同時聽到不同角色的想法，例如二重唱、四重唱。"
+  },
+  {
+   "id": "g8-art-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "脫掉芭蕾舞鞋、赤腳自由舞動，被稱為「現代舞之母」的是誰？",
+   "options": [
+    "帕芙洛娃",
+    "碧娜．鮑許",
+    "鄧肯",
+    "泰格麗奧尼"
+   ],
+   "answer": "鄧肯",
+   "explanation": "伊莎朵拉．鄧肯反對芭蕾的束縛，主張自然的動作。"
+  },
+  {
+   "id": "g8-art-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "廟頂上色彩鮮豔的「剪黏」，主要是用什麼黏貼成的？",
+   "options": [
+    "貝殼與珊瑚",
+    "染色布料",
+    "瓷片與玻璃片",
+    "彩色紙片"
+   ],
+   "answer": "瓷片與玻璃片",
+   "explanation": "工匠把碗片或玻璃剪成小塊，黏在灰泥做的胚體上。"
+  },
+  {
+   "id": "g8-art-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用簡練的筆墨表現神韻，不細細描繪外形，是哪一種畫法？",
+   "options": [
+    "寫意",
+    "工筆",
+    "界畫",
+    "白描"
+   ],
+   "answer": "寫意",
+   "explanation": "寫意重神韻；工筆則用細密的線條仔細描繪。"
+  },
+  {
+   "id": "g8-art-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "廟會中常聽到鑼鼓與嗩吶齊奏、氣氛熱鬧的傳統音樂是哪一種？",
+   "options": [
+    "古琴音樂",
+    "江南絲竹",
+    "南管",
+    "北管"
+   ],
+   "answer": "北管",
+   "explanation": "北管的鑼鼓與嗩吶聲音宏亮，常用在廟會與陣頭。"
+  },
+  {
+   "id": "g8-art-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "古典樂派的交響曲，最常見的是由幾個樂章組成？",
+   "options": [
+    "一個",
+    "四個",
+    "二個",
+    "六個"
+   ],
+   "answer": "四個",
+   "explanation": "常見的安排是快板、慢板、小步舞曲、快板。"
+  },
+  {
+   "id": "g8-art-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "南管演唱時，唱的人手上會拿哪一種樂器來打拍子？",
+   "options": [
+    "洞簫",
+    "三弦",
+    "拍板",
+    "二弦"
+   ],
+   "answer": "拍板",
+   "explanation": "「絲竹相和，執節者歌」，唱的人手執拍板打拍。"
+  },
+  {
+   "id": "g8-art-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "歌仔戲常用的「七字調」，名稱是怎麼來的？",
+   "options": [
+    "每首有七個小節",
+    "每句唱詞七個字",
+    "由七個人合唱",
+    "只用七種樂器"
+   ],
+   "answer": "每句唱詞七個字",
+   "explanation": "七字調多為四句一段、每句七個字，是歌仔戲代表曲調。"
+  },
+  {
+   "id": "g8-art-093",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "相聲的「貫口」，最主要在展現演員的什麼功夫？",
+   "options": [
+    "流暢背出長段臺詞",
+    "模仿動物的叫聲",
+    "方言和外語能力",
+    "即興編寫新曲調"
+   ],
+   "answer": "流暢背出長段臺詞",
+   "explanation": "貫口是把長長的詞句背熟，又快又清楚地說出來。"
+  },
+  {
+   "id": "g8-art-094",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "水墨畫中沒有上墨的留白，可以用來表現雲霧或水面嗎？",
+   "answer": "是",
+   "explanation": "留白讓觀眾自己想像，是水墨畫重要的表現手法。"
+  },
+  {
+   "id": "g8-art-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "相聲的基本功「說、學、逗、唱」中，「學」指的是什麼？",
+   "options": [
+    "向師父鞠躬",
+    "背熟長篇文章",
+    "學習新的樂器",
+    "模仿各種聲音"
+   ],
+   "answer": "模仿各種聲音",
+   "explanation": "「學」是模仿人物說話、方言、動物或叫賣聲等。"
+  },
+  {
+   "id": "g8-art-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "史丹佛大學提出的設計思考五步驟，第一步是什麼？",
+   "options": [
+    "實際測試",
+    "製作原型",
+    "同理使用者",
+    "發想點子"
+   ],
+   "answer": "同理使用者",
+   "explanation": "先了解使用者的需要，再定義問題、發想、做原型和測試。"
+  },
+  {
+   "id": "g8-art-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "〈蘭亭集序〉有「天下第一行書」的美稱，作者是誰？",
+   "options": [
+    "王羲之",
+    "蘇軾",
+    "顏真卿",
+    "柳公權"
+   ],
+   "answer": "王羲之",
+   "explanation": "東晉的王羲之被後人尊稱為「書聖」。"
+  },
+  {
+   "id": "g8-art-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "秦始皇統一文字時，採用的標準書體是哪一種？",
+   "options": [
+    "行書",
+    "小篆",
+    "隸書",
+    "楷書"
+   ],
+   "answer": "小篆",
+   "explanation": "小篆線條粗細均勻、字形修長。"
+  },
+  {
+   "id": "g8-art-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從整塊大理石慢慢鑿去多餘的部分，屬於哪一種雕塑方式？",
+   "options": [
+    "加法",
+    "翻模",
+    "組合",
+    "減法"
+   ],
+   "answer": "減法",
+   "explanation": "石雕、木雕是減法；用黏土一點一點加上去是加法。"
+  },
+  {
+   "id": "g8-art-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "字形較扁，橫畫常有「蠶頭雁尾」特色的是哪一種書體？",
+   "options": [
+    "隸書",
+    "草書",
+    "小篆",
+    "楷書"
+   ],
+   "answer": "隸書",
+   "explanation": "隸書起筆圓厚、收筆上揚，像蠶頭和雁尾。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

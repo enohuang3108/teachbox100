@@ -1,0 +1,346 @@
+{
+ "questions": {
+  "g7-civics-001": {
+   "topic": "人性尊嚴與人權"
+  },
+  "g7-civics-002": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-003": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-004": {
+   "topic": "人性尊嚴與人權",
+   "source": "世界人權宣言第 2 條 https://www.un.org/zh/about-us/universal-declaration-of-human-rights"
+  },
+  "g7-civics-005": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-006": {
+   "topic": "團體與志願結社"
+  },
+  "g7-civics-007": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-008": {
+   "topic": "社會福利"
+  },
+  "g7-civics-009": {
+   "topic": "人性尊嚴與人權"
+  },
+  "g7-civics-010": {
+   "topic": "部落與多元文化"
+  },
+  "g7-civics-011": {
+   "topic": "社會規範與變遷",
+   "source": "菸害防制法第 18 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070021&flno=18"
+  },
+  "g7-civics-012": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-013": {
+   "topic": "性別平等與家庭"
+  },
+  "g7-civics-014": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-015": {
+   "topic": "社會福利",
+   "source": "全民健康保險法第 1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0060001&flno=1"
+  },
+  "g7-civics-016": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-017": {
+   "topic": "社會福利"
+  },
+  "g7-civics-018": {
+   "topic": "社會福利",
+   "source": "中華民國憲法第 155 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=155"
+  },
+  "g7-civics-019": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-020": {
+   "topic": "人性尊嚴與人權"
+  },
+  "g7-civics-021": {
+   "topic": "團體與志願結社",
+   "source": "志願服務法第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050131&flno=3"
+  },
+  "g7-civics-022": {
+   "topic": "性別平等與家庭",
+   "source": "民法第 1059 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1059"
+  },
+  "g7-civics-023": {
+   "topic": "社會福利",
+   "source": "中華民國憲法第 155 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=155"
+  },
+  "g7-civics-024": {
+   "topic": "性別平等與家庭",
+   "source": "民法第 970 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=970"
+  },
+  "g7-civics-025": {
+   "topic": "性別平等與家庭"
+  },
+  "g7-civics-026": {
+   "topic": "社會福利",
+   "source": "長期照顧服務法第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0070040&flno=3"
+  },
+  "g7-civics-027": {
+   "topic": "部落與多元文化"
+  },
+  "g7-civics-028": {
+   "topic": "團體與志願結社",
+   "source": "中華民國憲法第 14 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=14"
+  },
+  "g7-civics-029": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-030": {
+   "topic": "部落與多元文化"
+  },
+  "g7-civics-031": {
+   "topic": "性別平等與家庭",
+   "source": "民法第 1072 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1072"
+  },
+  "g7-civics-032": {
+   "topic": "社會福利"
+  },
+  "g7-civics-033": {
+   "topic": "團體與志願結社"
+  },
+  "g7-civics-034": {
+   "topic": "團體與志願結社"
+  },
+  "g7-civics-035": {
+   "topic": "團體與志願結社",
+   "source": "人民團體法第 35 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050091&flno=35"
+  },
+  "g7-civics-036": {
+   "topic": "人性尊嚴與人權",
+   "source": "https://www.un.org/zh/about-us/universal-declaration-of-human-rights"
+  },
+  "g7-civics-037": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-038": {
+   "topic": "社會規範與變遷",
+   "source": "中華民國刑法第 1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=1"
+  },
+  "g7-civics-039": {
+   "topic": "人性尊嚴與人權",
+   "source": "世界人權宣言第 1 條 https://www.un.org/zh/about-us/universal-declaration-of-human-rights"
+  },
+  "g7-civics-040": {
+   "topic": "部落與多元文化",
+   "source": "原住民族基本法第 21 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0130003&flno=21"
+  },
+  "g7-civics-041": {
+   "topic": "部落與多元文化"
+  },
+  "g7-civics-042": {
+   "topic": "部落與多元文化",
+   "source": "原住民族基本法第 2-1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0130003&flno=2-1"
+  },
+  "g7-civics-043": {
+   "topic": "部落與多元文化",
+   "source": "國家語言發展法第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0170143&flno=3"
+  },
+  "g7-civics-044": {
+   "topic": "校園與公共參與",
+   "source": "行政程序法第 102 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=102"
+  },
+  "g7-civics-045": {
+   "topic": "部落與多元文化"
+  },
+  "g7-civics-046": {
+   "topic": "人性尊嚴與人權"
+  },
+  "g7-civics-047": {
+   "topic": "部落與多元文化"
+  },
+  "g7-civics-048": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-049": {
+   "topic": "社會福利",
+   "source": "就業保險法第 1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0050021&flno=1"
+  },
+  "g7-civics-050": {
+   "topic": "部落與多元文化"
+  },
+  "g7-civics-051": {
+   "topic": "團體與志願結社",
+   "source": "中華民國憲法第 14 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=14"
+  },
+  "g7-civics-052": {
+   "topic": "人性尊嚴與人權"
+  },
+  "g7-civics-053": {
+   "topic": "性別平等與家庭",
+   "source": "民法第 982 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=982"
+  },
+  "g7-civics-054": {
+   "topic": "人性尊嚴與人權"
+  },
+  "g7-civics-055": {
+   "topic": "性別平等與家庭"
+  },
+  "g7-civics-056": {
+   "topic": "人性尊嚴與人權"
+  },
+  "g7-civics-057": {
+   "topic": "團體與志願結社",
+   "source": "志願服務法第 15 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050131&flno=15"
+  },
+  "g7-civics-058": {
+   "topic": "人性尊嚴與人權",
+   "source": "中華民國憲法第 23 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=23"
+  },
+  "g7-civics-059": {
+   "topic": "性別平等與家庭"
+  },
+  "g7-civics-060": {
+   "topic": "性別平等與家庭"
+  },
+  "g7-civics-061": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-062": {
+   "topic": "團體與志願結社"
+  },
+  "g7-civics-063": {
+   "topic": "社會規範與變遷",
+   "source": "身心障礙者權益保障法第 57 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050046&flno=57"
+  },
+  "g7-civics-064": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-065": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-066": {
+   "topic": "團體與志願結社",
+   "source": "中華民國憲法第 14 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=14"
+  },
+  "g7-civics-067": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-068": {
+   "topic": "校園與公共參與",
+   "source": "中華民國憲法第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=2"
+  },
+  "g7-civics-069": {
+   "topic": "人性尊嚴與人權"
+  },
+  "g7-civics-070": {
+   "topic": "性別平等與家庭",
+   "source": "民法第 968 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=968"
+  },
+  "g7-civics-071": {
+   "topic": "性別平等與家庭"
+  },
+  "g7-civics-072": {
+   "topic": "性別平等與家庭"
+  },
+  "g7-civics-073": {
+   "topic": "團體與志願結社"
+  },
+  "g7-civics-074": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-075": {
+   "topic": "性別平等與家庭",
+   "source": "家庭暴力防治法第 14 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050071&flno=14"
+  },
+  "g7-civics-076": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-077": {
+   "topic": "部落與多元文化"
+  },
+  "g7-civics-078": {
+   "topic": "社會福利"
+  },
+  "g7-civics-079": {
+   "topic": "性別平等與家庭",
+   "source": "家庭暴力防治法第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050071&flno=2"
+  },
+  "g7-civics-080": {
+   "topic": "性別平等與家庭",
+   "source": "衛生福利部 https://www.mohw.gov.tw/cp-16-39774-1.html"
+  },
+  "g7-civics-081": {
+   "topic": "人性尊嚴與人權",
+   "source": "世界人權宣言第 2 條 https://www.un.org/zh/about-us/universal-declaration-of-human-rights"
+  },
+  "g7-civics-082": {
+   "topic": "人性尊嚴與人權"
+  },
+  "g7-civics-083": {
+   "topic": "部落與多元文化",
+   "source": "原住民族基本法第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0130003&flno=2"
+  },
+  "g7-civics-084": {
+   "topic": "性別平等與家庭",
+   "source": "民法第 967 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=967"
+  },
+  "g7-civics-085": {
+   "topic": "人性尊嚴與人權"
+  },
+  "g7-civics-086": {
+   "topic": "社會福利",
+   "source": "社會救助法第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050078&flno=2"
+  },
+  "g7-civics-087": {
+   "topic": "性別平等與家庭"
+  },
+  "g7-civics-088": {
+   "topic": "團體與志願結社"
+  },
+  "g7-civics-089": {
+   "topic": "性別平等與家庭",
+   "source": "性別平等教育法第 15 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0080067&flno=15"
+  },
+  "g7-civics-090": {
+   "topic": "社會福利",
+   "source": "全民健康保險法第 1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0060001&flno=1"
+  },
+  "g7-civics-091": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-092": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-093": {
+   "topic": "人性尊嚴與人權",
+   "source": "兒童權利公約第 3 條 https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=Y0000062"
+  },
+  "g7-civics-094": {
+   "topic": "性別平等與家庭",
+   "source": "民法第 1084 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=1084"
+  },
+  "g7-civics-095": {
+   "topic": "校園與公共參與"
+  },
+  "g7-civics-096": {
+   "topic": "社會福利",
+   "source": "社會救助法第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050078&flno=2"
+  },
+  "g7-civics-097": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-098": {
+   "topic": "性別平等與家庭",
+   "source": "司法院釋字第七四八號解釋施行法第 4 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000008&flno=4"
+  },
+  "g7-civics-099": {
+   "topic": "社會規範與變遷"
+  },
+  "g7-civics-100": {
+   "topic": "校園與公共參與",
+   "source": "國民教育法第 45 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0070001&flno=45"
+  }
+ }
+}

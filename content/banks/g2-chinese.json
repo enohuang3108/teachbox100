@@ -1,0 +1,1320 @@
+{
+ "id": "g2-chinese",
+ "title": "108 課綱 2 年級國語",
+ "grade": 2,
+ "subject": "國語文",
+ "questions": [
+  {
+   "id": "g2-chinese-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「它又圓又亮，每天早上從東邊出來。」它是什麼？",
+   "options": [
+    "皮球",
+    "月亮",
+    "太陽",
+    "時鐘"
+   ],
+   "answer": "太陽",
+   "explanation": "太陽每天早上從東邊升起。"
+  },
+  {
+   "id": "g2-chinese-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把別人說的話寫下來，前後要用哪一個標點？",
+   "options": [
+    "頓號、",
+    "引號「」",
+    "問號？",
+    "冒號："
+   ],
+   "answer": "引號「」",
+   "explanation": "別人說的話，要放在引號「」裡面。"
+  },
+  {
+   "id": "g2-chinese-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「天上飛過兩＿飛機。」填哪個字最好？",
+   "options": [
+    "頭",
+    "本",
+    "輛",
+    "架"
+   ],
+   "answer": "架",
+   "explanation": "飛機可以說「一架」、「兩架」。"
+  },
+  {
+   "id": "g2-chinese-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「去公ㄩㄢˊ玩」的「ㄩㄢˊ」是哪個字？",
+   "options": [
+    "園",
+    "原",
+    "員",
+    "圓"
+   ],
+   "answer": "園",
+   "explanation": "「公園」的「園」，裡面是「袁」；「圓」是圓形。"
+  },
+  {
+   "id": "g2-chinese-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「弟弟跑得像風一樣」，是說他跑得怎麼樣？",
+   "options": [
+    "很慢",
+    "很遠",
+    "很快",
+    "很累"
+   ],
+   "answer": "很快",
+   "explanation": "風吹得很快，用風來說他跑得快。"
+  },
+  {
+   "id": "g2-chinese-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「媽媽去銀行」的「行」，注音是哪一個？",
+   "options": [
+    "ㄏㄤˊ",
+    "ㄏㄤˋ",
+    "ㄒㄧㄥˊ",
+    "ㄒㄧㄥˋ"
+   ],
+   "answer": "ㄏㄤˊ",
+   "explanation": "「銀行」唸ㄏㄤˊ；「行人」才唸ㄒㄧㄥˊ。"
+  },
+  {
+   "id": "g2-chinese-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「氣球飛走了，妹妹的眼睛紅紅的。」妹妹的心情怎麼樣？",
+   "options": [
+    "得意",
+    "難過",
+    "開心",
+    "害羞"
+   ],
+   "answer": "難過",
+   "explanation": "氣球飛走了，妹妹難過得想哭，眼睛才會紅紅的。"
+  },
+  {
+   "id": "g2-chinese-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「漂亮」和哪一個語詞的意思最像？",
+   "options": [
+    "高大",
+    "聰明",
+    "好吃",
+    "美麗"
+   ],
+   "answer": "美麗",
+   "explanation": "「漂亮」和「美麗」都是好看。"
+  },
+  {
+   "id": "g2-chinese-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「馬路上車子很多，走路要＿＿。」填哪個最好？",
+   "options": [
+    "熱心",
+    "小心",
+    "傷心",
+    "開心"
+   ],
+   "answer": "小心",
+   "explanation": "「小心」是注意安全。"
+  },
+  {
+   "id": "g2-chinese-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「天黑了＿我們回家吧。」＿裡要用哪一個標點？",
+   "options": [
+    "逗號，",
+    "頓號、",
+    "問號？",
+    "冒號："
+   ],
+   "answer": "逗號，",
+   "explanation": "話還沒說完，中間停一下，用逗號。"
+  },
+  {
+   "id": "g2-chinese-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「姐姐比我高，哥哥比姐姐高。」我是三個人裡最高的嗎？",
+   "answer": "否",
+   "explanation": "哥哥比姐姐高，姐姐又比我高，所以哥哥最高。"
+  },
+  {
+   "id": "g2-chinese-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個語詞裡的「種」，要唸第四聲？",
+   "options": [
+    "種類",
+    "種子",
+    "一種",
+    "種花"
+   ],
+   "answer": "種花",
+   "explanation": "把種子放進土裡叫「種」，唸ㄓㄨㄥˋ。"
+  },
+  {
+   "id": "g2-chinese-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「你畫得真好！」這句話是在做什麼？",
+   "options": [
+    "向別人道歉",
+    "問別人問題",
+    "稱讚別人",
+    "請別人幫忙"
+   ],
+   "answer": "稱讚別人",
+   "explanation": "「真好」是說別人的優點，是在稱讚。"
+  },
+  {
+   "id": "g2-chinese-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「你要喝水＿＿喝牛奶？」填哪個最好？",
+   "options": [
+    "還是",
+    "所以",
+    "就是",
+    "但是"
+   ],
+   "answer": "還是",
+   "explanation": "兩個選一個，用「還是」來問。"
+  },
+  {
+   "id": "g2-chinese-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「春天、夏天、秋天、＿＿」，接下來是哪一個？",
+   "options": [
+    "昨天",
+    "冬天",
+    "晴天",
+    "今天"
+   ],
+   "answer": "冬天",
+   "explanation": "一年有春、夏、秋、冬四個季節。"
+  },
+  {
+   "id": "g2-chinese-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「溫暖的ㄧㄤˊ光」的「ㄧㄤˊ」是哪個字？",
+   "options": [
+    "楊",
+    "洋",
+    "陽",
+    "揚"
+   ],
+   "answer": "陽",
+   "explanation": "「陽光」是太陽的光，要寫「陽」。"
+  },
+  {
+   "id": "g2-chinese-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字是上面和下面合起來的？",
+   "options": [
+    "時",
+    "跑",
+    "你",
+    "星"
+   ],
+   "answer": "星",
+   "explanation": "「星」的上面是「日」，下面是「生」。"
+  },
+  {
+   "id": "g2-chinese-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "寫日記時，最前面要先寫什麼？",
+   "options": [
+    "自己的地址",
+    "祝福的話",
+    "老師的名字",
+    "日期和天氣"
+   ],
+   "answer": "日期和天氣",
+   "explanation": "日記要記下是哪一天，也會寫天氣。"
+  },
+  {
+   "id": "g2-chinese-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個「打」，和「打球」的「打」意思最像？",
+   "options": [
+    "打電話",
+    "打雷",
+    "打桌球",
+    "打傘"
+   ],
+   "answer": "打桌球",
+   "explanation": "「打球」和「打桌球」都是玩球、做球類運動。"
+  },
+  {
+   "id": "g2-chinese-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「我＿＿把功課寫完了，可以去玩了。」填哪個最好？",
+   "options": [
+    "已經",
+    "不想",
+    "還沒",
+    "明天"
+   ],
+   "answer": "已經",
+   "explanation": "功課寫完了，表示「已經」做好。"
+  },
+  {
+   "id": "g2-chinese-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「雪」、「雲」、「電」的上面都一樣，它們和什麼有關？",
+   "options": [
+    "身體",
+    "天氣",
+    "食物",
+    "房子"
+   ],
+   "answer": "天氣",
+   "explanation": "上面都是「雨」，和天氣有關。"
+  },
+  {
+   "id": "g2-chinese-022",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「天空」和「有空」的「空」，唸法一樣嗎？",
+   "answer": "否",
+   "explanation": "「天空」唸ㄎㄨㄥ，「有空」唸ㄎㄨㄥˋ。"
+  },
+  {
+   "id": "g2-chinese-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「勇敢」和哪一個語詞的意思相反？",
+   "options": [
+    "生氣",
+    "粗心",
+    "懶惰",
+    "膽小"
+   ],
+   "answer": "膽小",
+   "explanation": "「膽小」是很容易害怕，和「勇敢」相反。"
+  },
+  {
+   "id": "g2-chinese-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「打ㄙㄠˇ教室」的「ㄙㄠˇ」是哪個字？",
+   "options": [
+    "嫂",
+    "掃",
+    "少",
+    "早"
+   ],
+   "answer": "掃",
+   "explanation": "打掃要用手，所以「掃」的左邊是「手」。"
+  },
+  {
+   "id": "g2-chinese-025",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「弟弟把蛋糕吃完了」，也可以怎麼說？",
+   "options": [
+    "弟弟被蛋糕吃完了",
+    "蛋糕把弟弟吃完了",
+    "蛋糕被弟弟吃完了",
+    "蛋糕吃完了弟弟"
+   ],
+   "answer": "蛋糕被弟弟吃完了",
+   "explanation": "「把」和「被」換句話說時，人和東西要換位置。"
+  },
+  {
+   "id": "g2-chinese-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「我收到一＿信」，填哪個字最好？",
+   "options": [
+    "封",
+    "輛",
+    "頭",
+    "本"
+   ],
+   "answer": "封",
+   "explanation": "信可以說「一封」。"
+  },
+  {
+   "id": "g2-chinese-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一件事最適合寫進今天的日記？",
+   "options": [
+    "今天難忘的事",
+    "明天的課表",
+    "課文裡的生字",
+    "全班的電話"
+   ],
+   "answer": "今天難忘的事",
+   "explanation": "日記寫的是自己當天做的事和心情。"
+  },
+  {
+   "id": "g2-chinese-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「這顆蘋果＿＿紅＿＿大。」填哪一組最好？",
+   "options": [
+    "雖然…但是",
+    "又…又",
+    "一…就",
+    "因為…所以"
+   ],
+   "answer": "又…又",
+   "explanation": "同時有「紅」和「大」兩個樣子，用「又……又……」。"
+  },
+  {
+   "id": "g2-chinese-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "雨衣、鉛筆、橡皮擦、尺，哪一個不是文具？",
+   "options": [
+    "尺",
+    "橡皮擦",
+    "鉛筆",
+    "雨衣"
+   ],
+   "answer": "雨衣",
+   "explanation": "文具是寫字、畫圖用的東西，雨衣是下雨時穿的。"
+  },
+  {
+   "id": "g2-chinese-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「小螞蟻說：『哇！地上有一座好大的湖！』」湖可能是什麼？",
+   "options": [
+    "大石頭",
+    "大海",
+    "雨後的積水",
+    "小草"
+   ],
+   "answer": "雨後的積水",
+   "explanation": "螞蟻很小，一點點積水看起來也像大湖。"
+  },
+  {
+   "id": "g2-chinese-031",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「這朵花好香啊！」是在問花香不香嗎？",
+   "answer": "否",
+   "explanation": "這句話是在讚美花很香，不是在問問題。"
+  },
+  {
+   "id": "g2-chinese-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「請你ㄅㄤ我拿書包」的「ㄅㄤ」是哪個字？",
+   "options": [
+    "邦",
+    "棒",
+    "綁",
+    "幫"
+   ],
+   "answer": "幫",
+   "explanation": "「幫忙」的「幫」，是出力替別人做事。"
+  },
+  {
+   "id": "g2-chinese-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「他ㄉㄞˋ著雨傘出門」的「ㄉㄞˋ」是哪個字？",
+   "options": [
+    "袋",
+    "戴",
+    "帶",
+    "代"
+   ],
+   "answer": "帶",
+   "explanation": "把東西拿在身邊用「帶」；帽子、眼鏡才用「戴」。"
+  },
+  {
+   "id": "g2-chinese-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個語詞和「常常」的意思最像？",
+   "options": [
+    "剛剛",
+    "時常",
+    "偶爾",
+    "馬上"
+   ],
+   "answer": "時常",
+   "explanation": "「時常」就是「常常」，表示次數很多。"
+  },
+  {
+   "id": "g2-chinese-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「荷花上停著一隻ㄑㄧㄥ蜓」的「ㄑㄧㄥ」是哪個字？",
+   "options": [
+    "蜻",
+    "清",
+    "輕",
+    "青"
+   ],
+   "answer": "蜻",
+   "explanation": "「蜻蜓」是昆蟲，左邊都是「虫」。"
+  },
+  {
+   "id": "g2-chinese-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「家」、「室」、「客」的上面都是「宀」，它和什麼有關？",
+   "options": [
+    "房子",
+    "下雨",
+    "衣服",
+    "食物"
+   ],
+   "answer": "房子",
+   "explanation": "「宀」像屋頂，這些字和房子有關。"
+  },
+  {
+   "id": "g2-chinese-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一句話說的事情已經做完了？",
+   "options": [
+    "我想要寫功課",
+    "我快寫完功課",
+    "我寫完功課了",
+    "我正在寫功課"
+   ],
+   "answer": "我寫完功課了",
+   "explanation": "「寫完了」表示已經做好。"
+  },
+  {
+   "id": "g2-chinese-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個最適合用來說「棉花」？",
+   "options": [
+    "冰冰的",
+    "軟軟的",
+    "硬硬的",
+    "尖尖的"
+   ],
+   "answer": "軟軟的",
+   "explanation": "棉花摸起來很軟。"
+  },
+  {
+   "id": "g2-chinese-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「昨天下大雨，今天出太陽，明天是陰天。」今天是什麼天氣？",
+   "options": [
+    "下雪",
+    "陰天",
+    "雨天",
+    "晴天"
+   ],
+   "answer": "晴天",
+   "explanation": "今天「出太陽」，就是晴天。"
+  },
+  {
+   "id": "g2-chinese-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「雨後的彩ㄏㄨㄥˊ」的「ㄏㄨㄥˊ」是哪個字？",
+   "options": [
+    "紅",
+    "洪",
+    "鴻",
+    "虹"
+   ],
+   "answer": "虹",
+   "explanation": "「彩虹」的「虹」，左邊是「虫」。"
+  },
+  {
+   "id": "g2-chinese-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「言」和「青」合起來，是哪個字？",
+   "options": [
+    "請",
+    "情",
+    "晴",
+    "清"
+   ],
+   "answer": "請",
+   "explanation": "左邊「言」、右邊「青」，就是「請」。"
+  },
+  {
+   "id": "g2-chinese-042",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「你想吃飯還是吃麵」的後面，要用問號嗎？",
+   "answer": "是",
+   "explanation": "這句話在問別人，所以用問號。"
+  },
+  {
+   "id": "g2-chinese-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "部首是「食」的字，多半和什麼有關？",
+   "options": [
+    "說話",
+    "吃東西",
+    "走路",
+    "睡覺"
+   ],
+   "answer": "吃東西",
+   "explanation": "像「飯」、「餅」、「飽」，都和吃有關。"
+  },
+  {
+   "id": "g2-chinese-044",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「全部」和「一些」的意思一樣嗎？",
+   "answer": "否",
+   "explanation": "「全部」是一個也不少，「一些」只有幾個。"
+  },
+  {
+   "id": "g2-chinese-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "今天媽媽要吹蠟燭、切蛋糕，送她的卡片寫哪一句最好？",
+   "options": [
+    "祝您一路平安",
+    "祝您早日康復",
+    "祝您生日快樂",
+    "祝您新年快樂"
+   ],
+   "answer": "祝您生日快樂",
+   "explanation": "吹蠟燭、切蛋糕是過生日，要寫「祝您生日快樂」。"
+  },
+  {
+   "id": "g2-chinese-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字的部首和「河」一樣？",
+   "options": [
+    "洗",
+    "歌",
+    "可",
+    "何"
+   ],
+   "answer": "洗",
+   "explanation": "「河」和「洗」都是「水」部。"
+  },
+  {
+   "id": "g2-chinese-047",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「說」、「話」、「詩」的部首都是「言」嗎？",
+   "answer": "是",
+   "explanation": "這三個字都和說話、語言有關，部首是「言」。"
+  },
+  {
+   "id": "g2-chinese-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「同學受傷了，大家都很＿＿他。」填哪個最好？",
+   "options": [
+    "開心",
+    "關心",
+    "放心",
+    "粗心"
+   ],
+   "answer": "關心",
+   "explanation": "「關心」是把別人的事放在心上。"
+  },
+  {
+   "id": "g2-chinese-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「小河一路唱著歌，跑向大海。」小河的歌聲是什麼？",
+   "options": [
+    "小鳥的叫聲",
+    "風吹的聲音",
+    "流水的聲音",
+    "小孩的歌聲"
+   ],
+   "answer": "流水的聲音",
+   "explanation": "水流動時會有聲音，就像小河在唱歌。"
+  },
+  {
+   "id": "g2-chinese-050",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「烏龜走得慢，可是一直走，最後贏了兔子。」這是要我們怎麼做？",
+   "options": [
+    "走路要很慢",
+    "不要跟人比賽",
+    "多睡一點覺",
+    "做事不放棄"
+   ],
+   "answer": "做事不放棄",
+   "explanation": "烏龜一直努力不放棄，最後才會成功。"
+  },
+  {
+   "id": "g2-chinese-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「風來了，小草向我點點頭。」小草其實怎麼了？",
+   "options": [
+    "長得更高了",
+    "被人踩到了",
+    "被雨淋溼了",
+    "被風吹動了"
+   ],
+   "answer": "被風吹動了",
+   "explanation": "風把小草吹得彎下來，看起來像在點頭。"
+  },
+  {
+   "id": "g2-chinese-052",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「立刻」和「馬上」的意思差不多嗎？",
+   "answer": "是",
+   "explanation": "兩個語詞都是「很快就去做」的意思。"
+  },
+  {
+   "id": "g2-chinese-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個語詞和「乾淨」的意思相反？",
+   "options": [
+    "髒亂",
+    "整齊",
+    "漂亮",
+    "安靜"
+   ],
+   "answer": "髒亂",
+   "explanation": "「髒亂」是又髒又亂，和「乾淨」相反。"
+  },
+  {
+   "id": "g2-chinese-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「我ㄧˇ ㄐㄧㄥ吃飽了」要寫成哪一個語詞？",
+   "options": [
+    "以經",
+    "已睛",
+    "已經",
+    "己經"
+   ],
+   "answer": "已經",
+   "explanation": "「已」的左上方是半開的；「己」是全開的。"
+  },
+  {
+   "id": "g2-chinese-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「他不小心跌倒了」的「倒」，注音是哪一個？",
+   "options": [
+    "ㄉㄠ",
+    "ㄉㄠˇ",
+    "ㄉㄧㄠˋ",
+    "ㄉㄠˋ"
+   ],
+   "answer": "ㄉㄠˇ",
+   "explanation": "「跌倒」唸ㄉㄠˇ；「倒水」才唸ㄉㄠˋ。"
+  },
+  {
+   "id": "g2-chinese-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「針」、「鐘」、「銀」的部首是哪一個？",
+   "options": [
+    "金",
+    "木",
+    "人",
+    "石"
+   ],
+   "answer": "金",
+   "explanation": "這三個字都和金屬有關，部首是「金」。"
+  },
+  {
+   "id": "g2-chinese-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「參加跑步比ㄙㄞˋ」的「ㄙㄞˋ」是哪個字？",
+   "options": [
+    "寒",
+    "塞",
+    "賽",
+    "再"
+   ],
+   "answer": "賽",
+   "explanation": "「比賽」的「賽」，下面是「貝」。"
+  },
+  {
+   "id": "g2-chinese-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "寫信的最後面，要寫上誰的名字？",
+   "options": [
+    "信裡說到的人",
+    "收信的人",
+    "送信的人",
+    "寫信的人"
+   ],
+   "answer": "寫信的人",
+   "explanation": "寫上自己的名字，收信的人才知道是誰寫的。"
+  },
+  {
+   "id": "g2-chinese-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「小安把傘借給小美，自己淋雨回家。」小安是怎樣的人？",
+   "options": [
+    "不喜歡小美",
+    "愛幫助別人",
+    "喜歡玩水",
+    "做事很粗心"
+   ],
+   "answer": "愛幫助別人",
+   "explanation": "小安把傘借給別人，是愛幫助別人的人。"
+  },
+  {
+   "id": "g2-chinese-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個人最「粗心」？",
+   "options": [
+    "愛幫助人",
+    "忘了寫名字",
+    "每天早起",
+    "跑得很快"
+   ],
+   "answer": "忘了寫名字",
+   "explanation": "做事不小心、常忘東忘西，就是「粗心」。"
+  },
+  {
+   "id": "g2-chinese-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「你在做什麼ㄕˋ情」的「ㄕˋ」是哪個字？",
+   "options": [
+    "事",
+    "試",
+    "市",
+    "是"
+   ],
+   "answer": "事",
+   "explanation": "「事情」要寫「事」。"
+  },
+  {
+   "id": "g2-chinese-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「筆」、「筷」、「籃」的上面，都是哪個字變來的？",
+   "options": [
+    "雨",
+    "木",
+    "竹",
+    "草"
+   ],
+   "answer": "竹",
+   "explanation": "以前筆、筷子和籃子常用竹子做。"
+  },
+  {
+   "id": "g2-chinese-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「先把水煮開，再放麵，最後加青菜。」第二步要做什麼？",
+   "options": [
+    "把水煮開",
+    "加青菜",
+    "洗青菜",
+    "放麵"
+   ],
+   "answer": "放麵",
+   "explanation": "「先、再、最後」說出順序，第二步是放麵。"
+  },
+  {
+   "id": "g2-chinese-064",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「冰」和「冷」的左邊都是三點水嗎？",
+   "answer": "否",
+   "explanation": "左邊只有兩點，叫「冰部」，和寒冷有關。"
+  },
+  {
+   "id": "g2-chinese-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「草地上有三＿牛在吃草。」填哪個字最好？",
+   "options": [
+    "張",
+    "件",
+    "匹",
+    "頭"
+   ],
+   "answer": "頭",
+   "explanation": "牛可以說「一頭」，「匹」是用來數馬的。"
+  },
+  {
+   "id": "g2-chinese-066",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「教書」和「教室」的「教」，唸法一樣嗎？",
+   "answer": "否",
+   "explanation": "「教書」唸ㄐㄧㄠ，「教室」唸ㄐㄧㄠˋ。"
+  },
+  {
+   "id": "g2-chinese-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「我要把書還給老師」的「還」，注音是哪一個？",
+   "options": [
+    "ㄏㄞˋ",
+    "ㄏㄞˊ",
+    "ㄏㄨㄢˊ",
+    "ㄏㄨㄢˋ"
+   ],
+   "answer": "ㄏㄨㄢˊ",
+   "explanation": "把東西交回去唸ㄏㄨㄢˊ；「還有」才唸ㄏㄞˊ。"
+  },
+  {
+   "id": "g2-chinese-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「明」、「晚」、「晴」的部首是哪一個？",
+   "options": [
+    "月",
+    "日",
+    "青",
+    "目"
+   ],
+   "answer": "日",
+   "explanation": "這三個字都和太陽、時間有關，部首是「日」。"
+  },
+  {
+   "id": "g2-chinese-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「爺爺種的番茄，從綠色變成紅色了。」番茄怎麼了？",
+   "options": [
+    "成熟了",
+    "開花了",
+    "發芽了",
+    "生病了"
+   ],
+   "answer": "成熟了",
+   "explanation": "番茄成熟的時候，會從綠色變成紅色。"
+  },
+  {
+   "id": "g2-chinese-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「這件衣服好漂亮啊＿」最後要用哪一個標點？",
+   "options": [
+    "問號？",
+    "頓號、",
+    "冒號：",
+    "驚嘆號！"
+   ],
+   "answer": "驚嘆號！",
+   "explanation": "讚美的語氣很強，用驚嘆號。"
+  },
+  {
+   "id": "g2-chinese-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「媽媽說＿『該睡覺了。』」＿裡要用哪一個標點？",
+   "options": [
+    "句號。",
+    "頓號、",
+    "冒號：",
+    "問號？"
+   ],
+   "answer": "冒號：",
+   "explanation": "要寫出別人說的話，「說」的後面用冒號。"
+  },
+  {
+   "id": "g2-chinese-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「我一回到家，＿先洗手。」填哪個字最好？",
+   "options": [
+    "但",
+    "就",
+    "和",
+    "或"
+   ],
+   "answer": "就",
+   "explanation": "「一……就……」表示做完前面的事，馬上做後面的事。"
+  },
+  {
+   "id": "g2-chinese-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「天氣剛變涼，葉子黃了，一片一片飛下來。」最可能是哪個季節？",
+   "options": [
+    "秋天",
+    "春天",
+    "冬天",
+    "夏天"
+   ],
+   "answer": "秋天",
+   "explanation": "夏天過後天氣變涼，很多樹的葉子變黃，是秋天。"
+  },
+  {
+   "id": "g2-chinese-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想跟同學借鉛筆，哪一句最有禮貌？",
+   "options": [
+    "我要用你的鉛筆！",
+    "快把鉛筆拿過來！",
+    "你的鉛筆給我用！",
+    "請借我鉛筆好嗎？"
+   ],
+   "answer": "請借我鉛筆好嗎？",
+   "explanation": "用「請」和「好嗎」，聽起來最有禮貌。"
+  },
+  {
+   "id": "g2-chinese-075",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「大家都在看書，沒有人說話。」這裡很安靜嗎？",
+   "answer": "是",
+   "explanation": "沒有人說話，所以很安靜。"
+  },
+  {
+   "id": "g2-chinese-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「抱」、「跑」、「泡」都有哪一個相同的部分？",
+   "options": [
+    "水",
+    "足",
+    "包",
+    "手"
+   ],
+   "answer": "包",
+   "explanation": "三個字的右邊都是「包」。"
+  },
+  {
+   "id": "g2-chinese-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「長頸鹿」和「長短」的「長」，唸法一樣嗎？",
+   "answer": "是",
+   "explanation": "兩個「長」都是「不短」的意思，都唸ㄔㄤˊ。"
+  },
+  {
+   "id": "g2-chinese-078",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「數一數」和「數字」的「數」，唸法一樣嗎？",
+   "answer": "否",
+   "explanation": "「數一數」唸ㄕㄨˇ，「數字」唸ㄕㄨˋ。"
+  },
+  {
+   "id": "g2-chinese-079",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「＿＿明天下大雨，我們就不去爬山。」填哪個最好？",
+   "options": [
+    "所以",
+    "如果",
+    "但是",
+    "雖然"
+   ],
+   "answer": "如果",
+   "explanation": "明天還沒到，還不知道會不會下雨，用「如果」。"
+  },
+  {
+   "id": "g2-chinese-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「請你小聲一點。」說這句話的人想要什麼？",
+   "options": [
+    "請別人安靜些",
+    "跟別人道謝",
+    "稱讚別人",
+    "問別人問題"
+   ],
+   "answer": "請別人安靜些",
+   "explanation": "用「請」來要別人做一件事，很有禮貌。"
+  },
+  {
+   "id": "g2-chinese-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "左邊是「虫」的字，多半和什麼有關？",
+   "options": [
+    "房子",
+    "小動物",
+    "食物",
+    "花草"
+   ],
+   "answer": "小動物",
+   "explanation": "像「蚊」、「蛙」、「蝶」，都是小動物。"
+  },
+  {
+   "id": "g2-chinese-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「＿＿天氣很冷，他還是去跑步。」填哪個最好？",
+   "options": [
+    "雖然",
+    "因為",
+    "如果",
+    "所以"
+   ],
+   "answer": "雖然",
+   "explanation": "「雖然……還是……」表示前後的意思不一樣。"
+  },
+  {
+   "id": "g2-chinese-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「他騎著一＿白馬」，填哪個字最好？",
+   "options": [
+    "輛",
+    "架",
+    "匹",
+    "位"
+   ],
+   "answer": "匹",
+   "explanation": "馬可以說「一匹」。"
+  },
+  {
+   "id": "g2-chinese-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「心裡七上八下」是說心情怎麼樣？",
+   "options": [
+    "快樂得意",
+    "又氣又恨",
+    "平靜放鬆",
+    "緊張不安"
+   ],
+   "answer": "緊張不安",
+   "explanation": "「七上八下」是心裡很不安定。"
+  },
+  {
+   "id": "g2-chinese-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「把信ㄐㄧˋ給外婆」的「ㄐㄧˋ」是哪個字？",
+   "options": [
+    "計",
+    "季",
+    "寄",
+    "記"
+   ],
+   "answer": "寄",
+   "explanation": "請人把東西送過去，用「寄」。"
+  },
+  {
+   "id": "g2-chinese-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「快要遲到了，他＿＿跑進教室。」填哪個最好？",
+   "options": [
+    "永遠",
+    "急忙",
+    "慢慢",
+    "到處"
+   ],
+   "answer": "急忙",
+   "explanation": "快要遲到了，心裡很急，所以「急忙」跑。"
+  },
+  {
+   "id": "g2-chinese-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同學生病了，寫卡片給他，寫哪一句最好？",
+   "options": [
+    "祝你早日康復",
+    "祝你新年快樂",
+    "祝你生日快樂",
+    "恭喜你得獎了"
+   ],
+   "answer": "祝你早日康復",
+   "explanation": "「早日康復」是希望生病的人快點好起來。"
+  },
+  {
+   "id": "g2-chinese-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「小狗聽到門外有腳步聲，叫個不停。」門外最可能怎麼了？",
+   "options": [
+    "花兒開了",
+    "葉子變黃了",
+    "太陽下山了",
+    "有人走過來"
+   ],
+   "answer": "有人走過來",
+   "explanation": "有腳步聲，表示有人走過來。"
+  },
+  {
+   "id": "g2-chinese-089",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "寫信給長輩時，用「您」比用「你」更有禮貌嗎？",
+   "answer": "是",
+   "explanation": "「您」是有禮貌的說法，用來稱呼長輩。"
+  },
+  {
+   "id": "g2-chinese-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「寫錯了，重寫一次」的「重」，注音是哪一個？",
+   "options": [
+    "ㄓㄨㄥ",
+    "ㄔㄨㄥˊ",
+    "ㄓㄨㄥˋ",
+    "ㄔㄨㄥ"
+   ],
+   "answer": "ㄔㄨㄥˊ",
+   "explanation": "再做一次的「重」唸ㄔㄨㄥˊ；「很重」才唸ㄓㄨㄥˋ。"
+  },
+  {
+   "id": "g2-chinese-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「夏天很ㄖㄜˋ」的「ㄖㄜˋ」是哪個字？",
+   "options": [
+    "熱",
+    "照",
+    "然",
+    "熟"
+   ],
+   "answer": "熱",
+   "explanation": "「熱」唸ㄖㄜˋ，下面四點是「火」變來的。"
+  },
+  {
+   "id": "g2-chinese-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "寫信給外婆，開頭的第一行要寫什麼？",
+   "options": [
+    "祝您身體健康",
+    "今天天氣很好",
+    "愛您的小安",
+    "親愛的外婆"
+   ],
+   "answer": "親愛的外婆",
+   "explanation": "寫信要先寫對收信人的稱呼。"
+  },
+  {
+   "id": "g2-chinese-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「他們全家要ㄅㄢ到臺北」的「ㄅㄢ」是哪個字？",
+   "options": [
+    "拌",
+    "般",
+    "搬",
+    "班"
+   ],
+   "answer": "搬",
+   "explanation": "「搬」是用手移動東西，左邊是「手」。"
+  },
+  {
+   "id": "g2-chinese-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「想」和「怕」的部首都是哪一個？",
+   "options": [
+    "木",
+    "心",
+    "目",
+    "白"
+   ],
+   "answer": "心",
+   "explanation": "「心」放在左邊會變成「忄」，兩個字都和心情有關。"
+  },
+  {
+   "id": "g2-chinese-095",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "日記裡可以寫自己的心情嗎？",
+   "answer": "是",
+   "explanation": "日記可以寫做了什麼事，也可以寫心情。"
+  },
+  {
+   "id": "g2-chinese-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "做事「三心二意」的人，常常怎麼樣？",
+   "options": [
+    "很仔細",
+    "很快樂",
+    "不專心",
+    "很勇敢"
+   ],
+   "answer": "不專心",
+   "explanation": "「三心二意」是一下想做這個，一下想做那個。"
+  },
+  {
+   "id": "g2-chinese-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「我會唱一＿歌」，填哪個字最好？",
+   "options": [
+    "首",
+    "件",
+    "張",
+    "本"
+   ],
+   "answer": "首",
+   "explanation": "歌可以說「一首」。"
+  },
+  {
+   "id": "g2-chinese-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「在」和「再」要分清楚，哪一個語詞寫錯了？",
+   "options": [
+    "現在",
+    "再來",
+    "再三",
+    "在見"
+   ],
+   "answer": "在見",
+   "explanation": "「再見」是希望再一次見面，要用「再」。"
+  },
+  {
+   "id": "g2-chinese-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「上課ㄕˊ間到了」的「ㄕˊ」是哪個字？",
+   "options": [
+    "時",
+    "十",
+    "石",
+    "食"
+   ],
+   "answer": "時",
+   "explanation": "「時間」的「時」，左邊是「日」。"
+  },
+  {
+   "id": "g2-chinese-100",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「傍晚」是太陽快要下山的時候嗎？",
+   "answer": "是",
+   "explanation": "「傍晚」是接近晚上的時候。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

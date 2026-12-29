@@ -1,4 +1,4 @@
-// 骰子落定的方向與錄好的翻滾動作：純數學，不碰 three.js（自己的引擎在 worker 裡用）。three.js 版包在 dice.ts。
+// 骰子落定的方向與錄好的翻滾動作：純數學，不碰 three.js（自己的引擎在 worker 裡用）。大富翁的一次擲骰在 dice-throw.ts。
 import { quatFromUnitVectors, quatSlerp, rotate, type Quat } from "@/lib/gl/quat";
 
 export type Vec = [number, number, number];

@@ -134,9 +134,10 @@ function Pull({ cell, below, onPull }: { cell: Cell; below: boolean; onPull: (ce
       {asking && (
         <div
           ref={bubble}
+          data-pull-ask
           role="group"
           aria-label="要拆掉這段鐵軌嗎？材料不退"
-          className={cn(BUBBLE, "flex gap-2 p-2", below && "translate-y-2 after:-top-1.5 after:bottom-auto after:rounded-none after:rounded-tl")}
+          className={cn(BUBBLE, "flex gap-2 p-2", below && "translate-y-3 after:top-auto after:bottom-full after:mt-0 after:-mb-px after:[clip-path:path('M0,16H24L14.8,2.4Q12,-1.6,9.2,2.4Z')]")}
           style={pointStyle(cell, below ? -0.6 : 0.5)}
         >
           <button type="button" aria-label="拆掉" className={cn(button, "bg-danger text-paper")} onClick={() => { setAsking(false); onPull(cell); }}>

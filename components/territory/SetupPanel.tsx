@@ -9,6 +9,7 @@ import {
 import { useAssistStep } from "@/components/organisms/AssistStep";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
+import { useFreshBank } from "@/components/organisms/useFreshBank";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import {
@@ -93,7 +94,7 @@ export function SetupPanel({
       key: "bank",
       label: "題庫",
       icon: Library,
-      summary: `${saved ? saved.title : "內建題庫"} ${playableAll(active).length} 題`,
+      summary: `${saved ? saved.title : "示範題庫"} ${playableAll(active).length} 題`,
       done: playable.length > 0,
       content: (
         <QuestionBankStep
@@ -173,20 +174,21 @@ export function SetupPanel({
     assist,
   ];
 
+  const start = useFreshBank({ bankId, resuming: playing && !cancel, blocker, startLabel, onStart });
+
   return (
     <StepSetup
       title="領地戰設定"
       zhuyinStepKey="assist"
       zhuyinPosition="after"
       steps={steps}
-      blocker={blocker}
       tabs
-      startLabel={startLabel}
-      onStart={onStart}
+      {...start}
       cancel={cancel}
       note={note}
       share={playing ? undefined : {
         unit: "quiz-territory",
+        bankId: saved?.id ?? null,
         setup: {
           bank: saved ? activeQuestions(saved) : null,
           title: saved?.title,

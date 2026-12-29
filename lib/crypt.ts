@@ -4,7 +4,8 @@ import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } f
 
 const VERSION = 1;
 
-function subkey(use: string) {
+/** 一把主金鑰分出各用途的金鑰，登入的簽章也從這裡來 */
+export function subkey(use: string) {
   const master = Buffer.from(process.env.DATA_KEY ?? "", "base64");
   if (master.length !== 32) throw new Error("DATA_KEY must be 32 bytes in base64");
   return Buffer.from(hkdfSync("sha256", master, "", `teachbox100:${use}`, 32));

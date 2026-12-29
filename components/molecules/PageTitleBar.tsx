@@ -1,5 +1,7 @@
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
 import { HoverPrefetchLink } from "@/components/atoms/HoverPrefetchLink";
+import { AccountMenu } from "@/components/molecules/AccountMenu";
+import { OpenShareLinkButton } from "@/components/molecules/OpenShareLinkButton";
 import { cn } from "@/lib/utils";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
@@ -12,6 +14,9 @@ const FEEDBACK_LABEL = (
     <span className="hidden sm:inline">使用回饋</span>
   </>
 );
+
+const LINK =
+  "text-ink-soft hover:text-ink hover:bg-ink/[0.06] h-9 cursor-pointer rounded-full px-3 text-[13px] font-bold whitespace-nowrap transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97]";
 
 export interface Crumb {
   path: string;
@@ -122,11 +127,18 @@ export const PageTitleBar = ({
     </nav>
 
     <div className="ml-auto flex shrink-0 items-center gap-0.5">
+      {/* 跟一般頁的頂列同樣的入口與順序；手機放不下，「我的教材」在頭像選單裡，分享連結點了就會開 */}
+      <span className={cn("contents", compact ? "max-lg:hidden" : "max-md:hidden")}>
+        <Link href="/my/lessons" prefetch={false} className={cn(LINK, "inline-flex items-center")}>
+          我的教材
+        </Link>
+        <OpenShareLinkButton className={LINK} label="使用分享連結" />
+      </span>
       {/* 手機遊玩時將空間留給單元操作；回饋在進入單元前也能打開。 */}
       <span className={cn("contents", compact && "max-sm:hidden")}>
         <FeedbackButton
           label={FEEDBACK_LABEL}
-          className="text-ink-soft hover:text-ink hover:bg-ink/[0.06] h-9 cursor-pointer rounded-full px-3 text-[13px] font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97]"
+          className={LINK}
         />
       </span>
       {actions && (
@@ -136,6 +148,9 @@ export const PageTitleBar = ({
           {actions}
         </div>
       )}
+      <span className={cn("contents", compact && "max-sm:hidden")}>
+        <AccountMenu className="ml-1 size-9" theme={false} />
+      </span>
     </div>
   </header>
 );

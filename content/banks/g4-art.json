@@ -1,0 +1,1302 @@
+{
+ "id": "g4-art",
+ "title": "108 課綱 4 年級藝術",
+ "grade": 4,
+ "subject": "藝術",
+ "questions": [
+  {
+   "id": "g4-art-001",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在完全沒有光的房間裡，也能看到影子戲的影子嗎？",
+   "answer": "否",
+   "explanation": "影子是光被擋住才形成的，沒有光就看不到影子。"
+  },
+  {
+   "id": "g4-art-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同一種水彩顏料，加白色和加水調淡，最大的差別是什麼？",
+   "options": [
+    "加白色會變更深",
+    "加水會比較不透明",
+    "兩種完全沒差別",
+    "加白色較不透明"
+   ],
+   "answer": "加白色較不透明",
+   "explanation": "白色顏料會遮住紙的顏色；加水的顏料很薄，看得到紙。"
+  },
+  {
+   "id": "g4-art-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把豆子放在扁扁的盒子裡來回慢慢滾動，最像哪一種聲音？",
+   "options": [
+    "海浪聲",
+    "門鈴聲",
+    "火車汽笛聲",
+    "狗叫聲"
+   ],
+   "answer": "海浪聲",
+   "explanation": "很多豆子滾動的沙沙聲，很像海浪一來一往。"
+  },
+  {
+   "id": "g4-art-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "前面的音已經升高了，想讓它回到原來的高度，要用哪一種記號？",
+   "options": [
+    "重音記號",
+    "本位記號",
+    "反復記號",
+    "斷音記號"
+   ],
+   "answer": "本位記號",
+   "explanation": "本位記號可以取消前面的升降，讓音回到原來的高度。"
+  },
+  {
+   "id": "g4-art-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把力度記號由最強排到最弱，哪一組正確？",
+   "options": [
+    "f、mp、mf、p",
+    "p、mp、mf、f",
+    "f、mf、mp、p",
+    "mf、f、p、mp"
+   ],
+   "answer": "f、mf、mp、p",
+   "explanation": "f 是強，mf 是中強，mp 是中弱，p 是弱。"
+  },
+  {
+   "id": "g4-art-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "默劇演員主要靠什麼來說故事？",
+   "options": [
+    "字幕",
+    "肢體和表情",
+    "臺詞",
+    "歌聲"
+   ],
+   "answer": "肢體和表情",
+   "explanation": "默劇演員不說話，用動作和表情讓觀眾看懂故事。"
+  },
+  {
+   "id": "g4-art-007",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "黃色和藍色的顏料混合，可以調出綠色嗎？",
+   "answer": "是",
+   "explanation": "黃色加藍色會變成綠色，兩種顏色的多少會影響綠色的深淺。"
+  },
+  {
+   "id": "g4-art-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把字刻在版上再印到紙上，版上的字要怎麼刻，印出來才正確？",
+   "options": [
+    "縮成一半",
+    "和印出的一樣",
+    "左右相反",
+    "上下拉長"
+   ],
+   "answer": "左右相反",
+   "explanation": "印的時候版面蓋在紙上，左右會相反，所以要刻反字。"
+  },
+  {
+   "id": "g4-art-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「長著翅膀的茶壺」，用的是哪一種創意方法？",
+   "options": [
+    "組合不同的東西",
+    "把圖案重複排列",
+    "把顏色慢慢變淺",
+    "照實物仔細描繪"
+   ],
+   "answer": "組合不同的東西",
+   "explanation": "把兩樣原本無關的東西組合起來，會產生新的趣味。"
+  },
+  {
+   "id": "g4-art-010",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "《胡桃鉗》是一齣主要用唱歌來演出的歌劇嗎？",
+   "answer": "否",
+   "explanation": "《胡桃鉗》是芭蕾舞劇，用舞蹈和音樂來說故事。"
+  },
+  {
+   "id": "g4-art-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在鋼琴上，要彈出升 Do 的音，是按黑鍵嗎？",
+   "answer": "是",
+   "explanation": "升 Do 比 Do 高半音，就是 Do 右邊的那個黑鍵。"
+  },
+  {
+   "id": "g4-art-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩組人唱同一個曲調，第二組晚一點才開始，叫做什麼？",
+   "options": [
+    "獨唱",
+    "齊唱",
+    "清唱",
+    "輪唱"
+   ],
+   "answer": "輪唱",
+   "explanation": "輪唱像互相追趕，先後開始唱同一個曲調。"
+  },
+  {
+   "id": "g4-art-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "畫水彩時，紅色的對比色是哪一種顏色？",
+   "options": [
+    "粉紅色",
+    "紫色",
+    "綠色",
+    "橘色"
+   ],
+   "answer": "綠色",
+   "explanation": "紅色和綠色是一組對比色，放在一起非常醒目。"
+  },
+  {
+   "id": "g4-art-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在視覺藝術裡，「點」移動的痕跡會形成什麼？",
+   "options": [
+    "影子",
+    "面",
+    "顏色",
+    "線"
+   ],
+   "answer": "線",
+   "explanation": "一個點不斷移動，留下的軌跡就是線。"
+  },
+  {
+   "id": "g4-art-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "很多人在同一時間，一起唱相同的曲調，叫做什麼？",
+   "options": [
+    "獨唱",
+    "齊唱",
+    "二重唱",
+    "輪唱"
+   ],
+   "answer": "齊唱",
+   "explanation": "大家一起唱同一個曲調，就是齊唱。"
+  },
+  {
+   "id": "g4-art-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "樂譜上寫著力度記號 f，要怎麼唱或演奏？",
+   "options": [
+    "大聲",
+    "很慢",
+    "小聲",
+    "很快"
+   ],
+   "answer": "大聲",
+   "explanation": "f 是強，表示聲音要大；p 是弱，表示聲音要小。"
+  },
+  {
+   "id": "g4-art-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用許多彩色小磁磚或小石片，拼貼成一幅圖案，叫做什麼？",
+   "options": [
+    "版畫",
+    "水彩畫",
+    "馬賽克",
+    "自畫像"
+   ],
+   "answer": "馬賽克",
+   "explanation": "馬賽克用一小塊一小塊的材料排列出圖案。"
+  },
+  {
+   "id": "g4-art-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "法國號的外形，最大的特色是什麼？",
+   "options": [
+    "有一面圓鼓皮",
+    "管子繞成圓形",
+    "有四條琴弦",
+    "有黑白琴鍵"
+   ],
+   "answer": "管子繞成圓形",
+   "explanation": "法國號把很長的管子繞成圓圈，前端是大大的喇叭口。"
+  },
+  {
+   "id": "g4-art-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "演影子戲時，想讓影子的邊緣更清楚，要把紙偶放在哪裡？",
+   "options": [
+    "靠近布幕",
+    "放在燈的後面",
+    "離布幕遠一點",
+    "靠近光源"
+   ],
+   "answer": "靠近布幕",
+   "explanation": "紙偶越靠近布幕，影子的邊緣就越清楚。"
+  },
+  {
+   "id": "g4-art-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想讓水彩的顏色變淡，又保持透明，最好加入什麼？",
+   "options": [
+    "黑色顏料",
+    "膠水",
+    "白色顏料",
+    "水"
+   ],
+   "answer": "水",
+   "explanation": "加水會讓顏色變淡又透明；加白色也會變淡，但比較不透明。"
+  },
+  {
+   "id": "g4-art-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "手電筒固定不動，把手移近手電筒，牆上的手影會怎麼變？",
+   "options": [
+    "變彩色",
+    "變大",
+    "不變",
+    "變小"
+   ],
+   "answer": "變大",
+   "explanation": "手越靠近光源，擋住的光越多，影子就越大。"
+  },
+  {
+   "id": "g4-art-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "G 大調音階裡，音名是哪一個字母的音要升高半音？",
+   "options": [
+    "B",
+    "G",
+    "C",
+    "F"
+   ],
+   "answer": "F",
+   "explanation": "G 大調的調號有一個升記號，寫在 F，也就是 Fa 的位置。"
+  },
+  {
+   "id": "g4-art-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鋼琴上緊緊相鄰的兩個鍵，不管黑鍵白鍵，音的距離是多少？",
+   "options": [
+    "全音",
+    "一小節",
+    "半音",
+    "一拍"
+   ],
+   "answer": "半音",
+   "explanation": "鍵盤上最靠近的兩個鍵相差半音，兩個半音等於一個全音。"
+  },
+  {
+   "id": "g4-art-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "和直接用筆畫一張圖比起來，版畫最大的特點是什麼？",
+   "options": [
+    "可以印出很多張",
+    "不需要用顏料",
+    "一定要畫人物",
+    "只能使用黑色"
+   ],
+   "answer": "可以印出很多張",
+   "explanation": "版做好以後，可以重複上墨，印出很多張相同的圖。"
+  },
+  {
+   "id": "g4-art-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吹奏小號時，最先振動、讓樂器發出聲音的是什麼？",
+   "options": [
+    "琴弦",
+    "木片",
+    "嘴唇",
+    "鼓皮"
+   ],
+   "answer": "嘴唇",
+   "explanation": "銅管樂器要讓嘴唇在吹嘴上振動，聲音才會產生。"
+  },
+  {
+   "id": "g4-art-026",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "小號和法國號，屬於同一類的樂器嗎？",
+   "answer": "是",
+   "explanation": "小號和法國號都是靠嘴唇振動發聲的銅管樂器。"
+  },
+  {
+   "id": "g4-art-027",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "把水彩筆筆毛朝下泡在水桶裡一整天，是正確的保養方法嗎？",
+   "answer": "否",
+   "explanation": "筆毛會被壓彎變形，應該洗淨、理順筆毛再晾乾。"
+  },
+  {
+   "id": "g4-art-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "相同的玻璃杯裝不同高度的水，用筷子輕敲，聲音會怎麼樣？",
+   "options": [
+    "只有長短不同",
+    "高低不同",
+    "都敲不出聲",
+    "完全相同"
+   ],
+   "answer": "高低不同",
+   "explanation": "裝的水越多，敲出來的音通常越低，所以能排成簡單的音階。"
+  },
+  {
+   "id": "g4-art-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣歌謠〈望春風〉的曲調，是哪一位作曲家寫的？",
+   "options": [
+    "鄧雨賢",
+    "莫札特",
+    "蘇沙",
+    "柴可夫斯基"
+   ],
+   "answer": "鄧雨賢",
+   "explanation": "鄧雨賢是臺灣的客家作曲家，還寫了〈雨夜花〉等歌曲。"
+  },
+  {
+   "id": "g4-art-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用「定格畫面」表演故事時，演員要怎麼做？",
+   "options": [
+    "不停轉圈",
+    "邊走邊唱",
+    "輪流說故事",
+    "停住不動"
+   ],
+   "answer": "停住不動",
+   "explanation": "大家擺好動作停住，像一張照片，讓觀眾看出發生什麼事。"
+  },
+  {
+   "id": "g4-art-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "C 大調音階裡，下面哪兩個音之間是半音？",
+   "options": [
+    "Do 和 Re",
+    "La 和 Si",
+    "Mi 和 Fa",
+    "Fa 和 Sol"
+   ],
+   "answer": "Mi 和 Fa",
+   "explanation": "鍵盤上 Mi 和 Fa 中間沒有黑鍵，所以只差半音，Si 和 Do 也一樣。"
+  },
+  {
+   "id": "g4-art-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "G 大調音階的第一個音，在鋼琴上是哪一個音？",
+   "options": [
+    "La",
+    "Do",
+    "Fa",
+    "Sol"
+   ],
+   "answer": "Sol",
+   "explanation": "G 是音名，在鋼琴上就是 Sol 的位置。"
+  },
+  {
+   "id": "g4-art-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "樂曲不是從小節的第一拍開始，而是從後面的弱拍開始，叫做什麼？",
+   "options": [
+    "弱起",
+    "反復",
+    "終止",
+    "漸弱"
+   ],
+   "answer": "弱起",
+   "explanation": "弱起的曲子，第一小節看起來會不完整。"
+  },
+  {
+   "id": "g4-art-034",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "把紙摺成波浪狀，架在兩疊書中間當橋，會比平平的紙更能撐住東西嗎？",
+   "answer": "是",
+   "explanation": "摺出波浪後，紙比較不容易彎，紙箱裡的瓦楞紙就是這樣。"
+  },
+  {
+   "id": "g4-art-035",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "C 大調音階需要用到升記號嗎？",
+   "answer": "否",
+   "explanation": "C 大調音階在鋼琴上全部用白鍵，沒有升記號也沒有降記號。"
+  },
+  {
+   "id": "g4-art-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "舞獅表演時，最常用哪一組樂器來伴奏？",
+   "options": [
+    "木琴和吉他",
+    "鑼、鼓、鈸",
+    "鋼琴和長笛",
+    "古箏和豎琴"
+   ],
+   "answer": "鑼、鼓、鈸",
+   "explanation": "鑼、鼓、鈸聲音響亮，可以配合獅子的動作，讓氣氛更熱鬧。"
+  },
+  {
+   "id": "g4-art-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "藝術家把小小的晒衣夾，做成比人還高的作品，主要改變了什麼？",
+   "options": [
+    "表面花紋",
+    "大小比例",
+    "顏色深淺",
+    "擺放方向"
+   ],
+   "answer": "大小比例",
+   "explanation": "把平常很小的東西放得很大，會讓人覺得新奇有趣。"
+  },
+  {
+   "id": "g4-art-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統的皮影戲偶，大多用什麼材料做成？",
+   "options": [
+    "牛皮",
+    "陶土",
+    "木頭",
+    "棉布"
+   ],
+   "answer": "牛皮",
+   "explanation": "牛皮經過處理會變薄透光，再刻上花紋、塗上顏色。"
+  },
+  {
+   "id": "g4-art-039",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在白紙上畫黑點，點排得越密，從遠處看會越亮嗎？",
+   "answer": "否",
+   "explanation": "黑點越密，露出的白紙越少，遠看就越暗。"
+  },
+  {
+   "id": "g4-art-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "〈拉德茨基進行曲〉常在哪一場音樂會的最後演奏，觀眾還會跟著拍手？",
+   "options": [
+    "臺灣國慶音樂會",
+    "倫敦夏日音樂會",
+    "維也納新年音樂會",
+    "巴黎耶誕音樂會"
+   ],
+   "answer": "維也納新年音樂會",
+   "explanation": "這首曲子由老約翰．史特勞斯作曲，是維也納新年音樂會的傳統。"
+  },
+  {
+   "id": "g4-art-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用兩種原色顏料混合出來的橘、綠、紫色，叫做什麼？",
+   "options": [
+    "三原色",
+    "對比色",
+    "類似色",
+    "二次色"
+   ],
+   "answer": "二次色",
+   "explanation": "兩種原色混合一次得到的顏色，叫做二次色。"
+  },
+  {
+   "id": "g4-art-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "寫在譜號後面、告訴我們整首曲子哪些音要升降的記號，叫做什麼？",
+   "options": [
+    "力度記號",
+    "拍號",
+    "速度記號",
+    "調號"
+   ],
+   "answer": "調號",
+   "explanation": "調號寫在譜號和拍號之間，用來表示樂曲的調。"
+  },
+  {
+   "id": "g4-art-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想讓兩塊水彩顏色不會互相暈開，應該怎麼做？",
+   "options": [
+    "立刻疊上第二色",
+    "等前一色乾了再畫",
+    "兩色都多加點水",
+    "先把整張紙弄溼"
+   ],
+   "answer": "等前一色乾了再畫",
+   "explanation": "前一塊顏色乾了，再畫旁邊的顏色，邊緣才會清楚。"
+  },
+  {
+   "id": "g4-art-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種打擊樂器有固定的音高，可以敲出歌曲的曲調？",
+   "options": [
+    "三角鐵",
+    "大鼓",
+    "木琴",
+    "響板"
+   ],
+   "answer": "木琴",
+   "explanation": "木琴每一根琴鍵長短不同，音高也不同，能敲出曲調。"
+  },
+  {
+   "id": "g4-art-045",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "很大的圓形旁邊放很小的圓形，也是一種對比嗎？",
+   "answer": "是",
+   "explanation": "大和小、粗和細、直線和曲線，都能產生對比。"
+  },
+  {
+   "id": "g4-art-046",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只有一個人在唱歌，也可以叫做齊唱嗎？",
+   "answer": "否",
+   "explanation": "一個人唱是獨唱，許多人同唱一個曲調才是齊唱。"
+  },
+  {
+   "id": "g4-art-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個景物，最適合用「線」來表現？",
+   "options": [
+    "長長的晒衣繩",
+    "厚厚的石頭",
+    "寬寬的湖面",
+    "圓圓的太陽"
+   ],
+   "answer": "長長的晒衣繩",
+   "explanation": "晒衣繩又細又長，看起來就像一條線。"
+  },
+  {
+   "id": "g4-art-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "樂譜上出現反復記號，表示要怎麼做？",
+   "options": [
+    "越唱越快",
+    "再唱奏一次",
+    "馬上結束",
+    "休息四拍"
+   ],
+   "answer": "再唱奏一次",
+   "explanation": "反復記號之間的段落要重複一次。"
+  },
+  {
+   "id": "g4-art-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "表演皮影戲時，戲偶要放在哪裡，觀眾才看得到影子？",
+   "options": [
+    "燈和布幕之間",
+    "觀眾席中間",
+    "燈的後面",
+    "離燈很遠的地方"
+   ],
+   "answer": "燈和布幕之間",
+   "explanation": "光照到戲偶，被擋住的部分會在布幕上形成影子。"
+  },
+  {
+   "id": "g4-art-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "廣播劇主要靠什麼，讓聽眾想像故事的畫面？",
+   "options": [
+    "布景",
+    "燈光",
+    "聲音",
+    "服裝"
+   ],
+   "answer": "聲音",
+   "explanation": "廣播劇看不到畫面，全靠說話聲、音樂和音效。"
+  },
+  {
+   "id": "g4-art-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "芭蕾舞劇《胡桃鉗》的故事，從哪一個節日的晚上開始？",
+   "options": [
+    "萬聖夜",
+    "中秋夜",
+    "除夕夜",
+    "耶誕夜"
+   ],
+   "answer": "耶誕夜",
+   "explanation": "故事從耶誕夜的聚會開始，女孩收到一個胡桃鉗娃娃。"
+  },
+  {
+   "id": "g4-art-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想畫紫色的葡萄，手邊沒有紫色顏料，可以用哪兩種顏色調出來？",
+   "options": [
+    "紅色和藍色",
+    "黃色和藍色",
+    "黃色和綠色",
+    "紅色和黃色"
+   ],
+   "answer": "紅色和藍色",
+   "explanation": "紅色和藍色顏料混合，可以調出紫色。"
+  },
+  {
+   "id": "g4-art-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "曲調從 Do 到 Re、再到 Mi，像走樓梯一階一階走，叫做什麼？",
+   "options": [
+    "跳進",
+    "同音反覆",
+    "輪唱",
+    "級進"
+   ],
+   "answer": "級進",
+   "explanation": "音到旁邊相鄰的音叫級進，中間隔開其他音叫跳進。"
+  },
+  {
+   "id": "g4-art-054",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "力度記號是用來表示音樂的快慢嗎？",
+   "answer": "否",
+   "explanation": "力度記號表示強弱，快慢要看速度記號。"
+  },
+  {
+   "id": "g4-art-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "芭蕾舞的基本腳位，兩隻腳的腳尖通常朝哪個方向？",
+   "options": [
+    "朝內靠攏",
+    "朝外打開",
+    "都朝正後方",
+    "都朝正前方"
+   ],
+   "answer": "朝外打開",
+   "explanation": "芭蕾舞者會從髖部把腿往外轉，讓腳尖朝向外側。"
+  },
+  {
+   "id": "g4-art-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "進行曲為了配合左右腳踏步，常用下面哪一種拍號？",
+   "options": [
+    "3/8 拍",
+    "5/4 拍",
+    "2/4 拍",
+    "3/4 拍"
+   ],
+   "answer": "2/4 拍",
+   "explanation": "走路是左、右兩步，所以進行曲常用偶數拍子。"
+  },
+  {
+   "id": "g4-art-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統的芭蕾舞劇，主要用什麼方式說故事？",
+   "options": [
+    "對白和旁白",
+    "舞蹈和音樂",
+    "字幕和圖片",
+    "唱歌和說唱"
+   ],
+   "answer": "舞蹈和音樂",
+   "explanation": "芭蕾舞劇的舞者通常不說話，靠舞蹈配合音樂表現劇情。"
+  },
+  {
+   "id": "g4-art-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "芭蕾舞劇《胡桃鉗》的音樂，是哪一位作曲家寫的？",
+   "options": [
+    "柴可夫斯基",
+    "蘇沙",
+    "巴赫",
+    "韋瓦第"
+   ],
+   "answer": "柴可夫斯基",
+   "explanation": "柴可夫斯基是俄國作曲家，《天鵝湖》的音樂也是他寫的。"
+  },
+  {
+   "id": "g4-art-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把同一個短短的節奏一直重複，用來陪襯歌曲，叫做什麼？",
+   "options": [
+    "輪唱",
+    "序曲",
+    "頑固伴奏",
+    "獨奏"
+   ],
+   "answer": "頑固伴奏",
+   "explanation": "頑固伴奏不斷重複同一個節奏或曲調，讓音樂更豐富。"
+  },
+  {
+   "id": "g4-art-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "歌劇或舞劇正式開始以前，樂團先演奏的音樂叫做什麼？",
+   "options": [
+    "搖籃曲",
+    "終曲",
+    "安可曲",
+    "序曲"
+   ],
+   "answer": "序曲",
+   "explanation": "序曲在開演前演奏，讓觀眾先感受作品的氣氛。"
+  },
+  {
+   "id": "g4-art-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "以前山區的人用石板蓋房子，平地的人用竹子和泥土，主要是什麼原因？",
+   "options": [
+    "規定不能用木頭",
+    "就近取得材料",
+    "石板比較好看",
+    "怕和別人一樣"
+   ],
+   "answer": "就近取得材料",
+   "explanation": "以前運送不方便，人們多用住家附近容易取得的材料。"
+  },
+  {
+   "id": "g4-art-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想讓黃色的圖案最搶眼，背景選哪一種顏色，色彩的對比最強？",
+   "options": [
+    "橘色",
+    "淺黃色",
+    "黃綠色",
+    "紫色"
+   ],
+   "answer": "紫色",
+   "explanation": "黃色和紫色是對比色，明暗也差很多，所以最醒目。"
+  },
+  {
+   "id": "g4-art-063",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "藍色和橘色是一組對比色嗎？",
+   "answer": "是",
+   "explanation": "紅和綠、藍和橘、黃和紫，都是常見的對比色。"
+  },
+  {
+   "id": "g4-art-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一位美國作曲家，被稱為「進行曲之王」？",
+   "options": [
+    "柴可夫斯基",
+    "巴赫",
+    "蘇沙",
+    "韋瓦第"
+   ],
+   "answer": "蘇沙",
+   "explanation": "蘇沙寫了〈永遠的星條旗〉等一百多首進行曲。"
+  },
+  {
+   "id": "g4-art-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一首曲子依序是 A 段、B 段，最後又回到 A 段，這是哪一種形式？",
+   "options": [
+    "三段體",
+    "二部輪唱",
+    "兩段體",
+    "一段體"
+   ],
+   "answer": "三段體",
+   "explanation": "A、B、A 共有三個段落，中間的 B 段和前後不同。"
+  },
+  {
+   "id": "g4-art-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "馬戲團的小丑常在臉上畫出誇張的妝，主要是為了什麼？",
+   "options": [
+    "不讓燈光照到臉",
+    "讓觀眾認不出他",
+    "讓表情更明顯",
+    "保護皮膚不晒傷"
+   ],
+   "answer": "讓表情更明顯",
+   "explanation": "誇張的眼睛和嘴巴，能讓遠處的觀眾也看清楚表情。"
+  },
+  {
+   "id": "g4-art-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "音符上方有個記號，半圓形裡面有一個點，看到它要怎麼做？",
+   "options": [
+    "把音延長",
+    "馬上換氣",
+    "把音升高",
+    "從頭再唱"
+   ],
+   "answer": "把音延長",
+   "explanation": "這是延長記號，那個音要比原來更長，長度由演唱者或指揮決定。"
+  },
+  {
+   "id": "g4-art-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "演奏小提琴時，通常用什麼摩擦琴弦？",
+   "options": [
+    "鼓棒",
+    "琴弓",
+    "鈴鐺",
+    "琴槌"
+   ],
+   "answer": "琴弓",
+   "explanation": "琴弓上裝著弓毛，摩擦琴弦就會發出聲音。"
+  },
+  {
+   "id": "g4-art-069",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "芭蕾舞劇主要靠演員大聲說臺詞來演出嗎？",
+   "answer": "否",
+   "explanation": "芭蕾舞劇主要靠舞蹈和音樂說故事，舞者通常不說話。"
+  },
+  {
+   "id": "g4-art-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩個一樣高的音，用連結線連起來，要怎麼唱？",
+   "options": [
+    "在中間換一口氣",
+    "兩個音都重唱",
+    "第二個音唱高",
+    "合成一個長音"
+   ],
+   "answer": "合成一個長音",
+   "explanation": "連結線把兩個同音的長度加起來，第二個音不用重唱。"
+  },
+  {
+   "id": "g4-art-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一個全音，等於幾個半音？",
+   "options": [
+    "1 個",
+    "3 個",
+    "4 個",
+    "2 個"
+   ],
+   "answer": "2 個",
+   "explanation": "從 Do 到 Re 中間隔著一個黑鍵，走了兩個半音，就是一個全音。"
+  },
+  {
+   "id": "g4-art-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在還沒乾的溼紙上點水彩，顏料會怎麼樣？",
+   "options": [
+    "馬上乾掉",
+    "向四周暈開",
+    "縮成小硬塊",
+    "變成粉末"
+   ],
+   "answer": "向四周暈開",
+   "explanation": "水會帶著顏料流動，產生邊緣柔和的暈染效果。"
+  },
+  {
+   "id": "g4-art-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "音符的符頭上方或下方多了一個小圓點，要怎麼演奏？",
+   "options": [
+    "特別大聲",
+    "拉得更長",
+    "短而跳躍",
+    "休息一拍"
+   ],
+   "answer": "短而跳躍",
+   "explanation": "這是斷音記號，音要奏得短短的，和符頭右邊的附點不一樣。"
+  },
+  {
+   "id": "g4-art-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下面哪一種打擊樂器「沒有」固定的音高？",
+   "options": [
+    "小鼓",
+    "定音鼓",
+    "鐵琴",
+    "鐘琴"
+   ],
+   "answer": "小鼓",
+   "explanation": "定音鼓可以調出明確的音高，小鼓只能打出節奏。"
+  },
+  {
+   "id": "g4-art-075",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "布袋戲和皮影戲一樣，觀眾看到的是戲偶的影子嗎？",
+   "answer": "否",
+   "explanation": "看布袋戲時直接看到戲偶，看皮影戲時才是看布幕上的影子。"
+  },
+  {
+   "id": "g4-art-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "畫家看著鏡子畫自己的樣子，這種作品叫做什麼？",
+   "options": [
+    "風景畫",
+    "靜物畫",
+    "自畫像",
+    "四格漫畫"
+   ],
+   "answer": "自畫像",
+   "explanation": "畫家以自己為主角畫的像，就是自畫像。"
+  },
+  {
+   "id": "g4-art-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "很多條線緊緊密密的排在一起，會形成哪一種視覺元素？",
+   "options": [
+    "面",
+    "顏色",
+    "點",
+    "光線"
+   ],
+   "answer": "面",
+   "explanation": "線靠得很密時，看起來就像一片面。"
+  },
+  {
+   "id": "g4-art-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣許多原住民族的傳統歌舞，常看到大家牽著手圍成什麼形狀？",
+   "options": [
+    "三角形",
+    "正方形",
+    "一條直線",
+    "圓圈"
+   ],
+   "answer": "圓圈",
+   "explanation": "許多族的祭典歌舞會牽手圍圈，一邊唱一邊踏步。"
+  },
+  {
+   "id": "g4-art-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "樂譜上像「＜」一樣越張越開的長記號，表示什麼？",
+   "options": [
+    "漸慢",
+    "漸強",
+    "漸快",
+    "漸弱"
+   ],
+   "answer": "漸強",
+   "explanation": "開口越來越大，表示聲音要漸漸變大。"
+  },
+  {
+   "id": "g4-art-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在鋼琴上，從 Mi 往上一個全音，會彈到哪一個鍵？",
+   "options": [
+    "Sol 的白鍵",
+    "降 Mi 的黑鍵",
+    "Fa 的白鍵",
+    "升 Fa 的黑鍵"
+   ],
+   "answer": "升 Fa 的黑鍵",
+   "explanation": "Mi 到 Fa 只有半音，再往上半音是 Fa 右邊的黑鍵，合起來是全音。"
+  },
+  {
+   "id": "g4-art-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "很多警告標誌用黃色底配黑色圖案，主要是為了什麼？",
+   "options": [
+    "讓人容易看見",
+    "讓標誌比較輕",
+    "節省用的顏料",
+    "讓標誌不怕水"
+   ],
+   "answer": "讓人容易看見",
+   "explanation": "黃色亮、黑色暗，差別很大，遠遠的就能看清楚。"
+  },
+  {
+   "id": "g4-art-082",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "大鼓和小鼓都是打擊樂器嗎？",
+   "answer": "是",
+   "explanation": "用敲打、搖動或碰撞來發聲的樂器，都是打擊樂器。"
+  },
+  {
+   "id": "g4-art-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從很遠的地方看草原上的一隻羊，牠在畫面裡最像哪一種元素？",
+   "options": [
+    "面",
+    "點",
+    "線",
+    "立體"
+   ],
+   "answer": "點",
+   "explanation": "東西離得很遠時看起來很小，就像一個點。"
+  },
+  {
+   "id": "g4-art-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "4/4 拍裡，幾個十六分音符合起來是一拍？",
+   "options": [
+    "16 個",
+    "8 個",
+    "4 個",
+    "2 個"
+   ],
+   "answer": "4 個",
+   "explanation": "四分音符是一拍，可以平均分成四個十六分音符。"
+  },
+  {
+   "id": "g4-art-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "吹奏法國號時，右手通常放在哪裡？",
+   "options": [
+    "琴弦上面",
+    "吹嘴裡面",
+    "左邊肩膀上",
+    "喇叭口裡"
+   ],
+   "answer": "喇叭口裡",
+   "explanation": "右手放進喇叭口，可以托住樂器，也能調整聲音。"
+  },
+  {
+   "id": "g4-art-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把紅、黃、藍三種顏料全部混在一起，最接近哪一種顏色？",
+   "options": [
+    "粉紅色",
+    "黑褐色",
+    "白色",
+    "金色"
+   ],
+   "answer": "黑褐色",
+   "explanation": "顏料混得越多種，顏色會越暗、越混濁。"
+  },
+  {
+   "id": "g4-art-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看戲時不能用閃光燈拍照，最主要的原因是什麼？",
+   "options": [
+    "會讓布景馬上褪色",
+    "會讓舞臺燈光熄滅",
+    "會影響演員演出",
+    "會讓音響發出雜音"
+   ],
+   "answer": "會影響演員演出",
+   "explanation": "突然的強光會讓演員分心、看不清楚，也會打擾其他觀眾。"
+  },
+  {
+   "id": "g4-art-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "樂譜上像「#」的記號，叫做什麼？",
+   "options": [
+    "升記號",
+    "降記號",
+    "延長記號",
+    "反復記號"
+   ],
+   "answer": "升記號",
+   "explanation": "升記號寫在音符前面，這個音要升高半音。"
+  },
+  {
+   "id": "g4-art-089",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "同一個紙偶轉個角度，投出來的影子形狀可能會不同嗎？",
+   "answer": "是",
+   "explanation": "紙偶轉到側面時，擋住的光變少，影子會變得比較窄。"
+  },
+  {
+   "id": "g4-art-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "進行曲通常有什麼特色？",
+   "options": [
+    "從頭到尾很小聲",
+    "拍子整齊有力",
+    "拍子忽快忽慢",
+    "完全沒有節奏"
+   ],
+   "answer": "拍子整齊有力",
+   "explanation": "進行曲節拍穩定，適合隊伍踏著步伐前進。"
+  },
+  {
+   "id": "g4-art-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同一張紙，做成哪一種樣子當柱子，最能撐住上面的書？",
+   "options": [
+    "捲成圓筒",
+    "直接立起一張",
+    "平放在桌上",
+    "撕成細紙條"
+   ],
+   "answer": "捲成圓筒",
+   "explanation": "紙捲成圓筒後，重量可以平均分散，比單張紙穩固。"
+  },
+  {
+   "id": "g4-art-092",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "只要是用銅做的管樂器，就一定是銅管樂器嗎？",
+   "answer": "否",
+   "explanation": "薩克斯風也用銅做，但靠簧片發聲，所以是木管樂器。"
+  },
+  {
+   "id": "g4-art-093",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣的皮影戲，主要流傳在哪一個地方？",
+   "options": [
+    "花蓮",
+    "新竹",
+    "宜蘭",
+    "高雄"
+   ],
+   "answer": "高雄",
+   "explanation": "臺灣皮影戲主要在南部流傳，高雄還設有皮影戲館。"
+  },
+  {
+   "id": "g4-art-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "畫水彩時常說的「顏料三原色」，是哪三種顏色？",
+   "options": [
+    "黑、白、灰",
+    "黃、綠、紫",
+    "紅、黃、藍",
+    "紅、綠、藍"
+   ],
+   "answer": "紅、黃、藍",
+   "explanation": "紅、黃、藍三種顏料，可以混出很多其他顏色。"
+  },
+  {
+   "id": "g4-art-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "音符上方有一個小小的「>」，這個音要怎麼演奏？",
+   "options": [
+    "拉長",
+    "變弱",
+    "跳過",
+    "加強"
+   ],
+   "answer": "加強",
+   "explanation": "小小的「>」是重音記號，這個音要比其他音更強。"
+  },
+  {
+   "id": "g4-art-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣原住民族的樂器「口簧琴」，要怎麼演奏？",
+   "options": [
+    "放嘴邊讓簧片振動",
+    "放地上用腳踩",
+    "放在肩上拉弓",
+    "放腿上用槌敲"
+   ],
+   "answer": "放嘴邊讓簧片振動",
+   "explanation": "把口簧琴放在嘴邊，拉繩子或用手撥，讓簧片振動發聲。"
+  },
+  {
+   "id": "g4-art-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "演廣播劇時，快速抖動一大片薄鐵片，最像哪一種聲音？",
+   "options": [
+    "鳥叫聲",
+    "雷聲",
+    "時鐘聲",
+    "貓叫聲"
+   ],
+   "answer": "雷聲",
+   "explanation": "薄鐵片抖動時會發出轟隆隆的聲音，很像打雷。"
+  },
+  {
+   "id": "g4-art-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "水彩用的水桶常分成好幾格，主要是為了什麼？",
+   "options": [
+    "讓水變得更熱",
+    "存放溼的畫紙",
+    "把髒水和清水分開",
+    "讓顏料乾得更快"
+   ],
+   "answer": "把髒水和清水分開",
+   "explanation": "一格洗筆、一格過清水、一格取乾淨的水，顏色才不會混濁。"
+  },
+  {
+   "id": "g4-art-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小提琴有幾條弦？",
+   "options": [
+    "2 條",
+    "6 條",
+    "3 條",
+    "4 條"
+   ],
+   "answer": "4 條",
+   "explanation": "小提琴有四條弦，用琴弓摩擦或用手指撥弦發聲。"
+  },
+  {
+   "id": "g4-art-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "默劇演員雙手在空中摸來摸去，好像前面有一道牆，這是在做什麼？",
+   "options": [
+    "提醒觀眾要安靜",
+    "表現想像的物品",
+    "請觀眾上臺幫忙",
+    "檢查舞臺的布景"
+   ],
+   "answer": "表現想像的物品",
+   "explanation": "默劇常用動作，讓觀眾想像看不見的東西。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

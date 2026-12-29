@@ -1,0 +1,1290 @@
+{
+ "id": "g9-health",
+ "title": "108 課綱 9 年級健康與體育",
+ "grade": 9,
+ "subject": "健體",
+ "questions": [
+  {
+   "id": "g9-health-001",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想提升長跑能力，卻只練仰臥起坐，違反了哪一項訓練原則？",
+   "options": [
+    "漸進原則",
+    "恢復原則",
+    "超負荷原則",
+    "特殊性原則"
+   ],
+   "answer": "特殊性原則",
+   "explanation": "練什麼就進步什麼，訓練內容要符合目標。"
+  },
+  {
+   "id": "g9-health-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "身體在休息狀態下，維持呼吸、心跳所需要的最低熱量稱為什麼？",
+   "options": [
+    "基礎代謝量",
+    "食物熱效應",
+    "活動消耗量",
+    "最大攝氧量"
+   ],
+   "answer": "基礎代謝量",
+   "explanation": "年齡、性別、肌肉量都會影響基礎代謝量。"
+  },
+  {
+   "id": "g9-health-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "做錯事向家人道歉，下面哪一句最有誠意？",
+   "options": [
+    "大家也都這樣",
+    "我錯了，我會改進",
+    "你自己也有錯",
+    "不高興就算了"
+   ],
+   "answer": "我錯了，我會改進",
+   "explanation": "承認自己的錯並說出怎麼改，才是真正的道歉。"
+  },
+  {
+   "id": "g9-health-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "使用禁藥參加比賽，除了傷害健康，也違反了什麼？",
+   "options": [
+    "規律運動",
+    "運動處方",
+    "公平競爭",
+    "專項訓練"
+   ],
+   "answer": "公平競爭",
+   "explanation": "用藥物提高表現對其他選手不公平，會被取消資格。"
+  },
+  {
+   "id": "g9-health-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "胎兒周圍的羊水，主要有什麼功能？",
+   "options": [
+    "製造血液",
+    "消化食物",
+    "分泌乳汁",
+    "緩衝外力保護胎兒"
+   ],
+   "answer": "緩衝外力保護胎兒",
+   "explanation": "羊水能吸收撞擊、維持溫度，讓胎兒有活動空間。"
+  },
+  {
+   "id": "g9-health-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "跑步時可以說話但不能唱歌，這大約是哪一種運動強度？",
+   "options": [
+    "中等費力",
+    "最大強度",
+    "完全不費力",
+    "低強度"
+   ],
+   "answer": "中等費力",
+   "explanation": "這叫談話測試，連說話都困難就是費力的高強度。"
+  },
+  {
+   "id": "g9-health-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "產前檢查發現，胎兒的第 21 對染色體多了一條，這是哪一種疾病？",
+   "options": [
+    "蠶豆症",
+    "白化症",
+    "唐氏症",
+    "血友病"
+   ],
+   "answer": "唐氏症",
+   "explanation": "唐氏症是第 21 對染色體多一條，孕期可以做篩檢。"
+  },
+  {
+   "id": "g9-health-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "運動後心情變好，和大腦分泌哪一種物質增加有關？",
+   "options": [
+    "胃酸",
+    "腦內啡",
+    "胰島素",
+    "尿酸"
+   ],
+   "answer": "腦內啡",
+   "explanation": "腦內啡能帶來愉快的感覺，也能減輕疼痛。"
+  },
+  {
+   "id": "g9-health-009",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "身體質量指數（BMI）相同的兩個人，體脂肪一定相同嗎？",
+   "answer": "否",
+   "explanation": "BMI 只用身高體重計算，看不出肌肉和脂肪的比例。"
+  },
+  {
+   "id": "g9-health-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "運動員遵守規則、尊重對手，贏了不驕傲、輸了不氣餒，稱為什麼？",
+   "options": [
+    "運動強度",
+    "運動處方",
+    "運動家精神",
+    "運動傷害"
+   ],
+   "answer": "運動家精神",
+   "explanation": "運動家精神重視公平競爭和尊重，不是只看輸贏。"
+  },
+  {
+   "id": "g9-health-011",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "父母都帶有同型海洋性貧血的基因，兩人都沒有症狀，孩子可能有重症嗎？",
+   "answer": "是",
+   "explanation": "兩人都把致病基因傳給孩子時就可能發生，所以要做孕前檢查。"
+  },
+  {
+   "id": "g9-health-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "買二手衣或修補舊衣服，主要能減少什麼？",
+   "options": [
+    "紫外線的強度",
+    "洗衣的次數",
+    "衣服的尺寸",
+    "資源消耗和廢棄物"
+   ],
+   "answer": "資源消耗和廢棄物",
+   "explanation": "製作衣服要用大量水和能源，延長使用就能減少浪費。"
+  },
+  {
+   "id": "g9-health-013",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "憂鬱症是因為個性太軟弱造成的嗎？",
+   "answer": "否",
+   "explanation": "憂鬱症和大腦、遺傳、壓力等有關，是需要治療的疾病。"
+  },
+  {
+   "id": "g9-health-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "買東西前先問自己「需要還是想要」，主要是在避免什麼？",
+   "options": [
+    "重複繳稅",
+    "衝動消費",
+    "商品過期",
+    "通貨膨脹"
+   ],
+   "answer": "衝動消費",
+   "explanation": "先分清楚需要和想要，能減少受到廣告刺激的購買。"
+  },
+  {
+   "id": "g9-health-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "性行為後月經沒有來，懷疑懷孕時，應該怎麼做？",
+   "options": [
+    "驗孕並就醫確認",
+    "等半年再檢查",
+    "自己買藥來吃",
+    "吃退燒藥觀察"
+   ],
+   "answer": "驗孕並就醫確認",
+   "explanation": "驗孕棒可以先檢查，再到婦產科確認，並找大人討論。"
+  },
+  {
+   "id": "g9-health-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "心情低落、對原本喜歡的事失去興趣，持續多久以上就該尋求專業協助？",
+   "options": [
+    "一年",
+    "兩週",
+    "一天",
+    "五年"
+   ],
+   "answer": "兩週",
+   "explanation": "持續兩週以上並影響生活，可能是憂鬱症，要就醫評估。"
+  },
+  {
+   "id": "g9-health-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安功課普通，但常幫社團拍照受到肯定，變得更有自信。這說明自信可以來自什麼？",
+   "options": [
+    "發揮自己的長處",
+    "贏過所有的人",
+    "別人送的禮物",
+    "每一科都拿高分"
+   ],
+   "answer": "發揮自己的長處",
+   "explanation": "找到並運用自己的長處，能幫助建立自信。"
+  },
+  {
+   "id": "g9-health-018",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "某網站說「九成使用者都有效」，判斷這句話時，最應該先問什麼？",
+   "options": [
+    "網站有多少廣告",
+    "代言人有多少粉絲",
+    "調查了多少人",
+    "產品賣了多久"
+   ],
+   "answer": "調查了多少人",
+   "explanation": "沒有說明調查方式和人數，數字就沒有參考價值。"
+  },
+  {
+   "id": "g9-health-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "運動後補充醣類和適量蛋白質，主要的目的是什麼？",
+   "options": [
+    "馬上降低體溫",
+    "增加骨頭長度",
+    "避免產生任何汗水",
+    "恢復肝醣和修補肌肉"
+   ],
+   "answer": "恢復肝醣和修補肌肉",
+   "explanation": "醣類補回能量，蛋白質幫助受損的肌肉修復。"
+  },
+  {
+   "id": "g9-health-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "廣告裡的模特兒幾乎都是同一種身材，可能讓人產生哪一種誤解？",
+   "options": [
+    "只有一種美的標準",
+    "運動對健康沒有用",
+    "身高和遺傳無關",
+    "每個人都很健康"
+   ],
+   "answer": "只有一種美的標準",
+   "explanation": "真實的身材本來就很多樣，媒體呈現的只是一小部分。"
+  },
+  {
+   "id": "g9-health-021",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "心情低落時喝酒，可以真正解決煩惱嗎？",
+   "answer": "否",
+   "explanation": "酒精只是暫時麻痺感覺，還可能讓情緒更低落並成癮。"
+  },
+  {
+   "id": "g9-health-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "食品業者聯合起來抬高價格時，消費者團體能做什麼？",
+   "options": [
+    "逮捕負責的業者",
+    "自己制定新法律",
+    "沒收全部的商品",
+    "揭露資訊並申訴"
+   ],
+   "answer": "揭露資訊並申訴",
+   "explanation": "消費者團體能調查、宣導並協助申訴，沒有執法的權力。"
+  },
+  {
+   "id": "g9-health-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "長期處在壓力下，身體會持續分泌哪一種荷爾蒙，影響睡眠和免疫力？",
+   "options": [
+    "雌激素",
+    "胰島素",
+    "皮質醇",
+    "生長激素"
+   ],
+   "answer": "皮質醇",
+   "explanation": "皮質醇又稱壓力荷爾蒙，長期過高會影響健康。"
+  },
+  {
+   "id": "g9-health-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "家人之間說話不當，已經演變成動手打人，應該怎麼做？",
+   "options": [
+    "自己再打回去",
+    "離開現場並求助 113",
+    "等對方打完再說",
+    "忍耐不能說出去"
+   ],
+   "answer": "離開現場並求助 113",
+   "explanation": "家庭暴力不是家務事，要先保護安全並尋求協助。"
+  },
+  {
+   "id": "g9-health-025",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "體重過輕，對健康也可能有不好的影響嗎？",
+   "answer": "是",
+   "explanation": "過輕可能造成免疫力下降、月經不規律和骨質流失。"
+  },
+  {
+   "id": "g9-health-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「每次慢跑 30 分鐘」，屬於運動處方 FITT 的哪一項？",
+   "options": [
+    "類型",
+    "時間",
+    "頻率",
+    "強度"
+   ],
+   "answer": "時間",
+   "explanation": "每次做多久是時間，每週做幾次才是頻率。"
+  },
+  {
+   "id": "g9-health-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "停止訓練一段時間後，體能慢慢退步，這說明運動要注意什麼？",
+   "options": [
+    "只在假日做",
+    "每天換一種",
+    "持續規律",
+    "一次做到最累"
+   ],
+   "answer": "持續規律",
+   "explanation": "訓練效果會消退，規律持續才能維持。"
+  },
+  {
+   "id": "g9-health-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "聽到別人聽不見的聲音，並堅信有人要害自己，可能是哪一種疾病？",
+   "options": [
+    "思覺失調症",
+    "焦慮症",
+    "恐慌症",
+    "強迫症"
+   ],
+   "answer": "思覺失調症",
+   "explanation": "幻覺和妄想是常見症狀，早期治療效果比較好。"
+  },
+  {
+   "id": "g9-health-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "二氧化碳等氣體把熱留在地球表面，使氣溫升高，稱為什麼？",
+   "options": [
+    "酸雨現象",
+    "臭氧層破洞",
+    "聖嬰現象",
+    "溫室效應"
+   ],
+   "answer": "溫室效應",
+   "explanation": "溫室氣體過多會加劇全球暖化，造成極端天氣。"
+  },
+  {
+   "id": "g9-health-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "嬰兒出生後的前幾天，母親分泌的初乳含有豐富的什麼？",
+   "options": [
+    "膽汁",
+    "抗體",
+    "膳食纖維",
+    "抗生素"
+   ],
+   "answer": "抗體",
+   "explanation": "初乳含有免疫成分，能幫助新生兒抵抗感染。"
+  },
+  {
+   "id": "g9-health-031",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "同時吃越多種保健食品，身體就會越健康嗎？",
+   "answer": "否",
+   "explanation": "有些營養素吃過量反而傷身，均衡飲食才是基本。"
+  },
+  {
+   "id": "g9-health-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "家人之間衝突很久都無法溝通，可以找哪一種專業人員協助？",
+   "options": [
+    "營養師",
+    "建築師",
+    "會計師",
+    "諮商心理師"
+   ],
+   "answer": "諮商心理師",
+   "explanation": "心理師可以進行家庭諮商，幫助家人說出想法並找方法。"
+  },
+  {
+   "id": "g9-health-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "過度害怕變胖而嚴格限制飲食，體重過低仍覺得自己胖，可能是哪一種疾病？",
+   "options": [
+    "厭食症",
+    "胃潰瘍",
+    "糖尿病",
+    "貧血"
+   ],
+   "answer": "厭食症",
+   "explanation": "厭食症屬於飲食障礙症，需要身心兩方面的專業治療。"
+  },
+  {
+   "id": "g9-health-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "運動處方 FITT 中的 F 是指什麼？",
+   "options": [
+    "運動類型",
+    "運動時間",
+    "運動頻率",
+    "運動強度"
+   ],
+   "answer": "運動頻率",
+   "explanation": "F 是頻率、I 是強度，兩個 T 是時間和類型。"
+  },
+  {
+   "id": "g9-health-035",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "和輔導老師談話的內容，除了有安全危險或依法要通報，通常都會保密嗎？",
+   "answer": "是",
+   "explanation": "輔導老師有保密的責任，可以先問清楚哪些情形要通報。"
+  },
+  {
+   "id": "g9-health-036",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "體適能訓練應該第一天就做到最大量，才會進步得快嗎？",
+   "answer": "否",
+   "explanation": "突然增加太多容易受傷，要依漸進原則慢慢增加。"
+  },
+  {
+   "id": "g9-health-037",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "孕婦喝酒，會影響胎兒的健康嗎？",
+   "answer": "是",
+   "explanation": "酒精會通過胎盤影響胎兒腦部發育，懷孕時不應喝酒。"
+  },
+  {
+   "id": "g9-health-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大重量、少次數的重量訓練，主要增進哪一項能力？",
+   "options": [
+    "柔軟度",
+    "最大肌力",
+    "反應時間",
+    "心肺耐力"
+   ],
+   "answer": "最大肌力",
+   "explanation": "較輕重量、多次數則偏向訓練肌耐力。"
+  },
+  {
+   "id": "g9-health-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "卵子和精子通常在哪一個部位結合？",
+   "options": [
+    "輸卵管",
+    "子宮頸",
+    "陰道",
+    "卵巢內部"
+   ],
+   "answer": "輸卵管",
+   "explanation": "受精通常在輸卵管發生，再移到子宮著床。"
+  },
+  {
+   "id": "g9-health-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "奧林匹克三個核心價值是卓越、友誼和什麼？",
+   "options": [
+    "勝利",
+    "名氣",
+    "財富",
+    "尊重"
+   ],
+   "answer": "尊重",
+   "explanation": "卓越、友誼、尊重是奧林匹克運動的核心價值。"
+  },
+  {
+   "id": "g9-health-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "懷孕初期感染哪一種疾病，特別容易造成胎兒先天性缺陷？",
+   "options": [
+    "一般感冒",
+    "牙周病",
+    "德國麻疹",
+    "香港腳"
+   ],
+   "answer": "德國麻疹",
+   "explanation": "懷孕前可以先檢查抗體，沒有抗體者先接種疫苗。"
+  },
+  {
+   "id": "g9-health-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一篇健康文章沒有寫作者，也沒有日期，應該怎麼看待？",
+   "options": [
+    "照著做做看",
+    "當作最新的知識",
+    "先查證再決定",
+    "馬上轉傳給家人"
+   ],
+   "answer": "先查證再決定",
+   "explanation": "不知道是誰、什麼時候寫的，內容可能過時或有錯。"
+  },
+  {
+   "id": "g9-health-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "常對人說「都是因為你，我才會這麼痛苦」，這種話主要會讓對方產生什麼？",
+   "options": [
+    "罪惡感",
+    "安全感",
+    "歸屬感",
+    "成就感"
+   ],
+   "answer": "罪惡感",
+   "explanation": "用罪惡感控制別人就是情緒勒索，要分清楚是誰的責任。"
+  },
+  {
+   "id": "g9-health-044",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "空氣、綠地、住宅和人際支持，都會影響居民的健康嗎？",
+   "answer": "是",
+   "explanation": "健康不只和醫院有關，生活環境和社會支持也很重要。"
+  },
+  {
+   "id": "g9-health-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "綠色生活的 5R，除了減量、重複使用、回收和拒絕使用，還有哪一項？",
+   "options": [
+    "囤積",
+    "維修",
+    "掩埋",
+    "焚化"
+   ],
+   "answer": "維修",
+   "explanation": "東西壞了先修理，能延長使用時間、減少垃圾。"
+  },
+  {
+   "id": "g9-health-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "得舒飲食（DASH）主要是為了改善哪一種健康問題？",
+   "options": [
+    "貧血",
+    "近視",
+    "氣喘",
+    "高血壓"
+   ],
+   "answer": "高血壓",
+   "explanation": "得舒飲食多蔬果、低脂乳品和堅果，減少鈉的攝取。"
+  },
+  {
+   "id": "g9-health-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "網路購物後想依法無條件退貨，應該怎麼通知業者才有效？",
+   "options": [
+    "只打電話口頭說",
+    "在社群上發文抱怨",
+    "書面通知或退回商品",
+    "把商品放著不拆封"
+   ],
+   "answer": "書面通知或退回商品",
+   "explanation": "依消保法，要在期限內退回商品或用書面通知業者。"
+  },
+  {
+   "id": "g9-health-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有氧運動主要能增進哪一項體適能？",
+   "options": [
+    "最大肌力",
+    "心肺耐力",
+    "柔軟度",
+    "平衡感"
+   ],
+   "answer": "心肺耐力",
+   "explanation": "慢跑、游泳等持續運動，能讓心臟和肺更有效率。"
+  },
+  {
+   "id": "g9-health-049",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "超級食物這個名稱，代表吃了就能治病嗎？",
+   "answer": "否",
+   "explanation": "超級食物多半是行銷名稱，均衡飲食才是健康的關鍵。"
+  },
+  {
+   "id": "g9-health-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "減肥產品廣告用「使用前、使用後」的照片，最需要注意什麼？",
+   "options": [
+    "照片可能經過處理",
+    "照片一定是同一天",
+    "照片拍得太多張",
+    "照片裡沒有價格"
+   ],
+   "answer": "照片可能經過處理",
+   "explanation": "光線、姿勢和修圖都能造成差別，不能當成科學證據。"
+  },
+  {
+   "id": "g9-health-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "攝取的熱量長期大於消耗的熱量，體重通常會怎樣？",
+   "options": [
+    "減少",
+    "不變",
+    "先減後增",
+    "增加"
+   ],
+   "answer": "增加",
+   "explanation": "多餘的熱量會變成脂肪儲存在身體裡。"
+  },
+  {
+   "id": "g9-health-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "干擾人體內分泌系統的化學物質，像某些塑化劑，稱為什麼？",
+   "options": [
+    "溫室氣體",
+    "抗生素",
+    "環境荷爾蒙",
+    "維生素"
+   ],
+   "answer": "環境荷爾蒙",
+   "explanation": "它會干擾荷爾蒙作用，少用塑膠裝熱食可以減少接觸。"
+  },
+  {
+   "id": "g9-health-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "海洋中的甲基汞，在下面哪一種生物體內的濃度通常最高？",
+   "options": [
+    "小型蝦類",
+    "浮游植物",
+    "海藻",
+    "大型掠食魚類"
+   ],
+   "answer": "大型掠食魚類",
+   "explanation": "甲基汞會沿著食物鏈逐級累積，越高層的生物越多。"
+  },
+  {
+   "id": "g9-health-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "青少女懷孕與成年女性相比，新生兒的哪一項風險比較高？",
+   "options": [
+    "體重過重",
+    "早產和體重過輕",
+    "出生時有牙齒",
+    "超過預產期很久"
+   ],
+   "answer": "早產和體重過輕",
+   "explanation": "身體還在發育，也容易延誤產檢，更需要專業照顧。"
+  },
+  {
+   "id": "g9-health-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "社群照片大多經過修圖。常拿自己和照片比較，最可能造成什麼影響？",
+   "options": [
+    "對自己更不滿意",
+    "視力慢慢變好",
+    "更了解真實體態",
+    "身體變得更健康"
+   ],
+   "answer": "對自己更不滿意",
+   "explanation": "修過的照片不是真實樣子，比較的標準本來就不合理。"
+  },
+  {
+   "id": "g9-health-056",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "標示「可生物分解」的塑膠袋，隨手丟在野外也會很快消失嗎？",
+   "answer": "否",
+   "explanation": "多數要在特定的溫度和濕度下才會分解，丟在野外仍是垃圾。"
+  },
+  {
+   "id": "g9-health-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "體重大致正常，卻反覆在短時間失控地大吃，再用不當方法避免變胖，可能是哪一種疾病？",
+   "options": [
+    "厭食症",
+    "暴食症",
+    "腸胃炎",
+    "食物過敏"
+   ],
+   "answer": "暴食症",
+   "explanation": "暴食症會傷害牙齒、食道和心臟，要盡早尋求專業協助。"
+  },
+  {
+   "id": "g9-health-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下列哪一種購物方式，因為買之前看不到實物，法律特別給消費者解除契約的權利？",
+   "options": [
+    "電視購物",
+    "百貨專櫃購買",
+    "菜市場購買",
+    "便利商店購買"
+   ],
+   "answer": "電視購物",
+   "explanation": "電視、郵購和網路都屬於通訊交易，可在期限內解除契約。"
+  },
+  {
+   "id": "g9-health-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "消費者基本權利中，「了解商品成分和使用方法」屬於哪一種權利？",
+   "options": [
+    "求償的權利",
+    "安全的權利",
+    "選擇的權利",
+    "知的權利"
+   ],
+   "answer": "知的權利",
+   "explanation": "業者應該提供正確而充分的資訊，讓消費者判斷。"
+  },
+  {
+   "id": "g9-health-060",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "嘲笑同學的身材，可能會讓對方產生飲食或情緒上的問題嗎？",
+   "answer": "是",
+   "explanation": "取笑身材會傷害自尊，也可能使人用不健康的方法節食。"
+  },
+  {
+   "id": "g9-health-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同時吃魚油和抗凝血藥，可能增加哪一種風險？",
+   "options": [
+    "骨頭變得脆弱",
+    "血糖突然降低",
+    "不容易止血",
+    "視力突然變好"
+   ],
+   "answer": "不容易止血",
+   "explanation": "有些保健食品會和藥物互相影響，要先問醫師或藥師。"
+  },
+  {
+   "id": "g9-health-062",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "朋友告訴你他很想傷害自己，並要你保密。應該保密嗎？",
+   "answer": "否",
+   "explanation": "生命安全比保密重要，要立刻告訴信任的大人或專業人員。"
+  },
+  {
+   "id": "g9-health-063",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "家人生病或工作改變時，可能讓全家的壓力都增加嗎？",
+   "answer": "是",
+   "explanation": "家人會互相影響，遇到改變時更需要溝通和分工。"
+  },
+  {
+   "id": "g9-health-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "以植物性食物為主，減少肉類，對環境有什麼好處？",
+   "options": [
+    "增加農藥使用量",
+    "使森林面積縮小",
+    "減少溫室氣體排放",
+    "使用水量大增"
+   ],
+   "answer": "減少溫室氣體排放",
+   "explanation": "飼養牛羊會排放甲烷，並使用大量土地和水。"
+  },
+  {
+   "id": "g9-health-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "廠商請名人推薦產品，名人卻沒有真的用過。這種廣告最大的問題是什麼？",
+   "options": [
+    "名人的照片太大",
+    "內容可能不真實",
+    "廣告時間太短",
+    "產品賣得太便宜"
+   ],
+   "answer": "內容可能不真實",
+   "explanation": "推薦要根據真實使用經驗，不實廣告可能違法。"
+  },
+  {
+   "id": "g9-health-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "氣候變暖，使登革熱的流行地區擴大，主要原因是什麼？",
+   "options": [
+    "病媒蚊分布變廣",
+    "病毒變成細菌",
+    "蚊子壽命變短",
+    "人體抗體變少"
+   ],
+   "answer": "病媒蚊分布變廣",
+   "explanation": "氣溫升高讓病媒蚊更容易生存，並延長活動時間。"
+  },
+  {
+   "id": "g9-health-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "晚上睡不好的人，傍晚以後最應該避免哪一種飲料？",
+   "options": [
+    "大麥茶",
+    "溫開水",
+    "溫牛奶",
+    "咖啡"
+   ],
+   "answer": "咖啡",
+   "explanation": "咖啡因會讓人興奮，影響入睡和睡眠品質。"
+  },
+  {
+   "id": "g9-health-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "社區居民最適合先做什麼，找出需要改善的健康問題？",
+   "options": [
+    "觀察並調查環境",
+    "請明星代言",
+    "要求全部搬家",
+    "直接蓋一間醫院"
+   ],
+   "answer": "觀察並調查環境",
+   "explanation": "先收集資料了解需求，才能訂出合適的改善計畫。"
+  },
+  {
+   "id": "g9-health-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "完全不吃東西來減重，停止後為什麼容易復胖？",
+   "options": [
+    "胃的容量變大",
+    "水分喝得太多",
+    "體溫明顯升高",
+    "基礎代謝率下降"
+   ],
+   "answer": "基礎代謝率下降",
+   "explanation": "禁食使肌肉流失、代謝變慢，恢復飲食後容易復胖。"
+  },
+  {
+   "id": "g9-health-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長期住在噪音很大的地方，除了聽力，還可能影響哪一方面？",
+   "options": [
+    "視力和嗅覺",
+    "睡眠和血壓",
+    "血型和膚色",
+    "身高和體重"
+   ],
+   "answer": "睡眠和血壓",
+   "explanation": "長期噪音會干擾睡眠、增加壓力，也和血壓上升有關。"
+  },
+  {
+   "id": "g9-health-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「我知道你很累，我也擔心功課，能不能一起想辦法？」這是哪一種溝通方式？",
+   "options": [
+    "退縮式表達",
+    "命令式表達",
+    "肯定而尊重的表達",
+    "攻擊式表達"
+   ],
+   "answer": "肯定而尊重的表達",
+   "explanation": "說出自己的需要，同時顧及對方的感受。"
+  },
+  {
+   "id": "g9-health-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "更年期女性的月經停止，主要是因為哪一項變化？",
+   "options": [
+    "血液量變少",
+    "子宮停止生長",
+    "鈣質流失",
+    "卵巢功能下降"
+   ],
+   "answer": "卵巢功能下降",
+   "explanation": "卵巢分泌的雌激素減少，可能出現潮熱、失眠等症狀。"
+  },
+  {
+   "id": "g9-health-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "成年初期常見的發展任務是什麼？",
+   "options": [
+    "學習走路說話",
+    "建立親密關係和工作",
+    "適應退休生活",
+    "長出恆牙"
+   ],
+   "answer": "建立親密關係和工作",
+   "explanation": "人生各階段有不同任務，每個人的步調和選擇也不同。"
+  },
+  {
+   "id": "g9-health-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "明知道門已經鎖好，仍反覆檢查好幾十次，影響生活，可能是哪一種疾病？",
+   "options": [
+    "強迫症",
+    "失智症",
+    "厭食症",
+    "恐慌症"
+   ],
+   "answer": "強迫症",
+   "explanation": "強迫症有反覆出現的想法和行為，自己也很難停止。"
+  },
+  {
+   "id": "g9-health-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "健康的體重控制，下面哪一種做法比較合適？",
+   "options": [
+    "服用網購減肥藥",
+    "用三溫暖脫水",
+    "均衡飲食加上運動",
+    "整天只吃水果"
+   ],
+   "answer": "均衡飲食加上運動",
+   "explanation": "飲食和運動並行，慢慢調整才不容易傷身和復胖。"
+  },
+  {
+   "id": "g9-health-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種做法，能幫助自己維持好的情緒？",
+   "options": [
+    "整晚不睡滑手機",
+    "用喝酒助眠",
+    "規律睡眠和運動",
+    "不和任何人說話"
+   ],
+   "answer": "規律睡眠和運動",
+   "explanation": "規律作息和運動能穩定情緒，也有助於減輕焦慮。"
+  },
+  {
+   "id": "g9-health-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "消費者除了享有權利，也有義務嗎？",
+   "answer": "是",
+   "explanation": "例如看清楚標示、正確使用商品和保存購買證明。"
+  },
+  {
+   "id": "g9-health-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "突然心跳很快、喘不過氣、覺得快要死掉，檢查後身體沒有問題，可能是哪一種疾病？",
+   "options": [
+    "強迫症",
+    "憂鬱症",
+    "厭食症",
+    "恐慌症"
+   ],
+   "answer": "恐慌症",
+   "explanation": "恐慌發作常在短時間內達到高峰，可以就醫治療。"
+  },
+  {
+   "id": "g9-health-079",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用塑膠袋裝剛煮好的熱湯，可能讓塑膠中的物質溶出嗎？",
+   "answer": "是",
+   "explanation": "高溫可能使塑膠中的物質溶出，熱食宜用不鏽鋼或玻璃容器。"
+  },
+  {
+   "id": "g9-health-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "看到大狗衝過來，「轉身逃跑」屬於情緒的哪一種反應？",
+   "options": [
+    "行為反應",
+    "生理反應",
+    "心理反應",
+    "語言反應"
+   ],
+   "answer": "行為反應",
+   "explanation": "心跳加快是生理反應，覺得害怕是心理反應，逃跑是行為反應。"
+  },
+  {
+   "id": "g9-health-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "社區要改善路口常發生的車禍，下面哪一項屬於改善環境？",
+   "options": [
+    "貼海報提醒小心",
+    "增加照明和標線",
+    "請家長多叮嚀",
+    "舉辦安全講座"
+   ],
+   "answer": "增加照明和標線",
+   "explanation": "改善道路環境能直接降低風險，其他三項屬於宣導教育。"
+  },
+  {
+   "id": "g9-health-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "公寓的樓梯間堆滿雜物，火災時最可能造成什麼問題？",
+   "options": [
+    "讓電梯變慢",
+    "讓滅火器過期",
+    "讓警報器失靈",
+    "擋住逃生路線"
+   ],
+   "answer": "擋住逃生路線",
+   "explanation": "樓梯間是逃生通道，保持暢通才能快速離開。"
+  },
+  {
+   "id": "g9-health-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "了解自己的興趣、能力和價值觀，並接受自己的樣子，稱為什麼？",
+   "options": [
+    "自我認同",
+    "從眾行為",
+    "社會比較",
+    "自我中心"
+   ],
+   "answer": "自我認同",
+   "explanation": "青少年時期會探索「我是誰」，慢慢建立自我認同。"
+  },
+  {
+   "id": "g9-health-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "快跑等強度較高的運動，肌肉最主要靠哪一種營養素快速供應能量？",
+   "options": [
+    "蛋白質",
+    "醣類",
+    "維生素",
+    "礦物質"
+   ],
+   "answer": "醣類",
+   "explanation": "醣類以肝醣形式儲存在肌肉和肝臟，能快速分解供應能量。"
+  },
+  {
+   "id": "g9-health-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "嬰兒階段最重要的心理發展，是從照顧者身上得到什麼？",
+   "options": [
+    "工作上的成就",
+    "同儕間的地位",
+    "信任和安全感",
+    "獨立生活的能力"
+   ],
+   "answer": "信任和安全感",
+   "explanation": "照顧者穩定回應嬰兒的需要，能幫助他建立信任感。"
+  },
+  {
+   "id": "g9-health-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "地中海飲食的特色，不包括下面哪一項？",
+   "options": [
+    "多用橄欖油",
+    "常吃魚類",
+    "大量加工紅肉",
+    "多吃蔬果和豆類"
+   ],
+   "answer": "大量加工紅肉",
+   "explanation": "地中海飲食重視蔬果、全穀、豆類、魚和橄欖油。"
+  },
+  {
+   "id": "g9-health-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "關心心情低落的朋友，「一問二應三轉介」的「應」是指什麼？",
+   "options": [
+    "傾聽並回應",
+    "告訴全班同學",
+    "馬上給很多建議",
+    "替他做決定"
+   ],
+   "answer": "傾聽並回應",
+   "explanation": "先主動關心，再傾聽回應，最後幫他連結專業資源。"
+  },
+  {
+   "id": "g9-health-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一個人對自己身體外表的想法和感受，稱為什麼？",
+   "options": [
+    "身體自主權",
+    "身體組成",
+    "身體質量指數",
+    "身體意象"
+   ],
+   "answer": "身體意象",
+   "explanation": "身體意象是主觀的感受，會受到媒體和旁人的影響。"
+  },
+  {
+   "id": "g9-health-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "面對壓力時，家人和朋友的關心屬於哪一種資源？",
+   "options": [
+    "基礎代謝",
+    "社會支持",
+    "運動處方",
+    "心肺耐力"
+   ],
+   "answer": "社會支持",
+   "explanation": "有人陪伴和傾聽，能減輕壓力帶來的影響。"
+  },
+  {
+   "id": "g9-health-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從最後一次月經的第一天算起，預產期大約在懷孕第幾週？",
+   "options": [
+    "第 30 週",
+    "第 40 週",
+    "第 50 週",
+    "第 20 週"
+   ],
+   "answer": "第 40 週",
+   "explanation": "懷孕大約 40 週，太早出生的寶寶需要特別照顧。"
+  },
+  {
+   "id": "g9-health-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臭氧層變薄後，地面的哪一種傷害會增加？",
+   "options": [
+    "噪音傷害聽力",
+    "缺氧傷害腦部",
+    "紫外線傷害皮膚眼睛",
+    "重金屬傷害骨骼"
+   ],
+   "answer": "紫外線傷害皮膚眼睛",
+   "explanation": "臭氧層能吸收大部分有害的紫外線，保護生物。"
+  },
+  {
+   "id": "g9-health-092",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只有得了嚴重精神疾病的人，才需要找心理師談話嗎？",
+   "answer": "否",
+   "explanation": "遇到壓力、人際或情緒困擾時，都可以找心理師討論。"
+  },
+  {
+   "id": "g9-health-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "懷孕前就開始補充葉酸，主要是為了預防胎兒哪一方面的缺陷？",
+   "options": [
+    "神經管",
+    "牙齒",
+    "毛髮",
+    "指甲"
+   ],
+   "answer": "神經管",
+   "explanation": "懷孕初期神經管就開始發育，所以要提早補充。"
+  },
+  {
+   "id": "g9-health-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "生活變動後，能慢慢恢復並從困難中學習的能力，稱為什麼？",
+   "options": [
+    "心理防衛",
+    "從眾行為",
+    "同儕壓力",
+    "心理韌性"
+   ],
+   "answer": "心理韌性",
+   "explanation": "心理韌性可以靠支持系統和練習慢慢培養。"
+  },
+  {
+   "id": "g9-health-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "懷疑買到標示不實的食品，可以向哪一個單位檢舉？",
+   "options": [
+    "地方衛生局",
+    "戶政事務所",
+    "監理站",
+    "地政事務所"
+   ],
+   "answer": "地方衛生局",
+   "explanation": "食品由衛生單位管理，檢舉時要保留包裝和購買證明。"
+  },
+  {
+   "id": "g9-health-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "為了讓肌力進步，訓練的負荷要比平常稍高，這是哪一項原則？",
+   "options": [
+    "公平原則",
+    "特殊性原則",
+    "超負荷原則",
+    "恢復原則"
+   ],
+   "answer": "超負荷原則",
+   "explanation": "身體適應較高的負荷後才會進步，但要慢慢增加。"
+  },
+  {
+   "id": "g9-health-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "肌肉量增加，通常會讓基礎代謝率怎樣？",
+   "options": [
+    "降低",
+    "歸零",
+    "完全不變",
+    "提高"
+   ],
+   "answer": "提高",
+   "explanation": "肌肉消耗的熱量比脂肪多，所以重量訓練有助於體重控制。"
+  },
+  {
+   "id": "g9-health-098",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "長期壓力大又睡不夠，會讓人比較容易感冒嗎？",
+   "answer": "是",
+   "explanation": "長期壓力會影響免疫系統，身體比較難抵抗病菌。"
+  },
+  {
+   "id": "g9-health-099",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "標示「無添加糖」的果汁，就代表裡面完全沒有糖嗎？",
+   "answer": "否",
+   "explanation": "水果本身含有糖分，仍要看營養標示的糖含量。"
+  },
+  {
+   "id": "g9-health-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一個人 50 公斤、身高 1.6 公尺，計算 BMI 的算式是哪一個？",
+   "options": [
+    "50×1.6",
+    "50÷(1.6×1.6)",
+    "(1.6×1.6)÷50",
+    "50÷1.6"
+   ],
+   "answer": "50÷(1.6×1.6)",
+   "explanation": "BMI 是體重公斤數除以身高公尺數的平方。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

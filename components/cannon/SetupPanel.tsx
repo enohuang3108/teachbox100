@@ -8,6 +8,7 @@ import {
 } from "@/components/atoms/shadcn/radio-group";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
+import { useFreshBank } from "@/components/organisms/useFreshBank";
 import { DURABILITY_OPTIONS, heartsOf, MIN_QUESTIONS, playableOf } from "@/lib/cannon/game";
 import { DEFAULT_NAMES, useCannonStore } from "@/lib/cannon/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
@@ -64,7 +65,7 @@ export function SetupPanel({
       key: "bank",
       label: "題庫",
       icon: Library,
-      summary: `${saved ? saved.title : "內建題庫"} ${playableAll(active).length} 題`,
+      summary: `${saved ? saved.title : "示範題庫"} ${playableAll(active).length} 題`,
       done: playable.length >= needed,
       content: (
         <QuestionBankStep
@@ -141,20 +142,21 @@ export function SetupPanel({
     },
   ];
 
+  const start = useFreshBank({ bankId, resuming: playing && !cancel, blocker, startLabel, onStart });
+
   return (
     <StepSetup
       title="城堡戰設定"
       zhuyinStepKey="assist"
       zhuyinPosition="after"
       steps={steps}
-      blocker={blocker}
       tabs
-      startLabel={startLabel}
-      onStart={onStart}
+      {...start}
       cancel={cancel}
       note={note}
       share={playing ? undefined : {
         unit: "quiz-cannon",
+        bankId: saved?.id ?? null,
         setup: {
           bank: saved ? activeQuestions(saved) : null,
           title: saved?.title,

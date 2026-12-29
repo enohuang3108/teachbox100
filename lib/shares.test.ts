@@ -2,12 +2,13 @@ import { PGlite } from "@electric-sql/pglite";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { createShare, readShare } from "./shares";
+import { createShare, findShare, readShare } from "./shares";
 
 vi.mock("server-only", () => ({}));
 
 const pg = new PGlite();
-const query = vi.fn((sql: string, params?: unknown[]) => pg.query(sql, params));
+const run = (sql: string, params?: unknown[]) => pg.query(sql, params);
+const query = vi.fn(run);
 vi.mock("@/lib/db", () => ({ db: () => ({ query }) }));
 
 const peekShortLink = vi.fn();
@@ -34,7 +35,7 @@ beforeEach(async () => {
   vi.stubEnv("VERCEL_ENV", "production");
   await pg.exec("delete from shares");
   cache.clear();
-  query.mockClear();
+  query.mockReset().mockImplementation(run);
   peekShortLink.mockReset().mockResolvedValue(null);
 });
 
@@ -69,6 +70,15 @@ describe("分享連結", () => {
     expect(daysLeft((await readShare(id))!.expiresAt)).toBe(365);
   });
 
+  it("一天內分享過的同一份找得到，不用再寫；期限變舊就要重寫", async () => {
+    expect(await findShare("wheel", "setup=AAA")).toBeNull();
+    const first = await createShare("wheel", "setup=AAA");
+    expect(await findShare("wheel", "setup=AAA")).toEqual(first);
+    expect(await findShare("gacha", "setup=AAA")).toBeNull();
+    await pg.query("update shares set expires_at = now() + interval '300 days'");
+    expect(await findShare("wheel", "setup=AAA")).toBeNull();
+  });
+
   it("代碼被別份內容佔走時換一個，不覆蓋對方", async () => {
     const { id } = await createShare("wheel", "setup=AAA");
     await pg.query("update shares set digest = $1", [randomBytes(32)]);
@@ -83,7 +93,9 @@ describe("分享連結", () => {
     cache.clear();
     expect(await readShare(id)).toBeNull();
     expect(await readShare(id)).toBeNull();
+    vi.spyOn(Math, "random").mockReturnValue(0);
     await createShare("wheel", "setup=BBB");
+    vi.restoreAllMocks();
     expect((await pg.query("select 1 from shares")).rows).toHaveLength(1);
   });
 

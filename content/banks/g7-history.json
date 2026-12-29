@@ -1,0 +1,1320 @@
+{
+ "id": "g7-history",
+ "title": "108 課綱 7 年級歷史",
+ "grade": 7,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g7-history-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "清代施世榜出資興建的八堡圳，主要灌溉今日的哪裡？",
+   "options": [
+    "蘭陽平原",
+    "屏東平原",
+    "臺北盆地",
+    "彰化平原"
+   ],
+   "answer": "彰化平原",
+   "explanation": "八堡圳引濁水溪的水，灌溉彰化平原的農田。"
+  },
+  {
+   "id": "g7-history-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "十三行遺址出土了古代中國的錢幣和瓷器，最能推論什麼？",
+   "options": [
+    "居民都來自中國",
+    "居民與島外有往來",
+    "居民會燒製瓷器",
+    "居民已向漢朝繳稅"
+   ],
+   "answer": "居民與島外有往來",
+   "explanation": "外地的錢幣和器物出現在遺址，表示當時和島外有直接或間接的往來。"
+  },
+  {
+   "id": "g7-history-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "為了貿易與取得武器，鄭經和哪一國的東印度公司通商？",
+   "options": [
+    "英國",
+    "瑞典",
+    "法國",
+    "丹麥"
+   ],
+   "answer": "英國",
+   "explanation": "鄭經允許英國東印度公司在臺灣設商館。"
+  },
+  {
+   "id": "g7-history-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在歷史學上，還沒有文字記錄的時代稱為什麼？",
+   "options": [
+    "古典時代",
+    "殖民時代",
+    "史前時代",
+    "信史時代"
+   ],
+   "answer": "史前時代",
+   "explanation": "有文字記錄以前稱為史前時代，有文字以後進入歷史時代。"
+  },
+  {
+   "id": "g7-history-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1796 年起，吳沙帶領漢人移民到臺灣的哪個地方開墾？",
+   "options": [
+    "宜蘭",
+    "屏東",
+    "南投",
+    "花蓮"
+   ],
+   "answer": "宜蘭",
+   "explanation": "吳沙率眾進入噶瑪蘭，也就是今日的宜蘭，影響了噶瑪蘭人的生活空間。"
+  },
+  {
+   "id": "g7-history-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1958 年八二三砲戰的主要戰場在哪裡？",
+   "options": [
+    "綠島",
+    "澎湖",
+    "金門",
+    "蘭嶼"
+   ],
+   "answer": "金門",
+   "explanation": "中共解放軍密集砲擊金門，國軍守住陣地。"
+  },
+  {
+   "id": "g7-history-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "主要是哪些人教新港社人用羅馬字書寫自己的語言？",
+   "options": [
+    "漢人書吏",
+    "荷蘭傳教士",
+    "日本商人",
+    "葡萄牙船員"
+   ],
+   "answer": "荷蘭傳教士",
+   "explanation": "荷蘭傳教士為了傳教，用羅馬字拼寫西拉雅語，留下新港文。"
+  },
+  {
+   "id": "g7-history-008",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "西班牙人統治臺灣北部的時間，比荷蘭人統治臺灣的時間長嗎？",
+   "answer": "否",
+   "explanation": "西班牙人從 1626 到 1642 年，荷蘭人從 1624 到 1662 年。"
+  },
+  {
+   "id": "g7-history-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "卑南遺址的石板棺中，出土了許多哪種材質的精美飾品？",
+   "options": [
+    "黃金",
+    "琉璃",
+    "鐵",
+    "玉"
+   ],
+   "answer": "玉",
+   "explanation": "卑南遺址的石板棺以玉器陪葬，人獸形玉玦很有名。"
+  },
+  {
+   "id": "g7-history-010",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "後藤新平在臺灣任職時，曾推動上下水道的建設嗎？",
+   "answer": "是",
+   "explanation": "當時傳染病很多，總督府興建上下水道來改善公共衛生。"
+  },
+  {
+   "id": "g7-history-011",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "清代臺灣，向墾首承租土地開墾，再轉租給佃農耕作的人，通稱什麼？",
+   "options": [
+    "通事",
+    "大租戶",
+    "鄉勇",
+    "小租戶"
+   ],
+   "answer": "小租戶",
+   "explanation": "他們向佃農收小租，再向大租戶繳大租，所以稱為小租戶。"
+  },
+  {
+   "id": "g7-history-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "考古學家研究臺灣的史前文化，主要依靠什麼？",
+   "options": [
+    "當時人寫的史書",
+    "荷蘭人的日記",
+    "出土的遺跡與遺物",
+    "官府的戶口名冊"
+   ],
+   "answer": "出土的遺跡與遺物",
+   "explanation": "史前時代沒有文字，要靠地下出土的遺跡與遺物推測生活。"
+  },
+  {
+   "id": "g7-history-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "南島語族分布最東到哪一個島？",
+   "options": [
+    "復活節島",
+    "蘭嶼",
+    "爪哇島",
+    "馬達加斯加島"
+   ],
+   "answer": "復活節島",
+   "explanation": "南島語族西到馬達加斯加，東到南美洲外海的復活節島。"
+  },
+  {
+   "id": "g7-history-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日治時期的臺灣流行歌曲〈望春風〉，作曲者是誰？",
+   "options": [
+    "江文也",
+    "鄧雨賢",
+    "黃土水",
+    "李臨秋"
+   ],
+   "answer": "鄧雨賢",
+   "explanation": "〈望春風〉由鄧雨賢作曲、李臨秋作詞，1933 年推出。"
+  },
+  {
+   "id": "g7-history-015",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "臺灣原住民族的語言和菲律賓的他加祿語，屬於同一個語系嗎？",
+   "answer": "是",
+   "explanation": "兩者都屬於南島語系，顯示這些族群有密切的關係。"
+  },
+  {
+   "id": "g7-history-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鄭成功在 1661 年進攻臺灣，主要想取得什麼？",
+   "options": [
+    "日本的銀礦",
+    "荷蘭人的火藥配方",
+    "對美洲的航線",
+    "抗清的根據地"
+   ],
+   "answer": "抗清的根據地",
+   "explanation": "鄭成功在南京之役失敗後，需要新的基地繼續對抗清朝。"
+  },
+  {
+   "id": "g7-history-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清代臺灣從事海上貿易的商人，組成的同業團體叫什麼？",
+   "options": [
+    "保甲",
+    "社學",
+    "郊",
+    "書院"
+   ],
+   "answer": "郊",
+   "explanation": "從事兩岸貿易的商人依地區或貨品組成郊，也稱行郊。"
+  },
+  {
+   "id": "g7-history-018",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "牡丹社事件發生以前，清廷已經完全解除來臺的限制了嗎？",
+   "answer": "否",
+   "explanation": "牡丹社事件後，沈葆楨在 1875 年上奏，清廷才全面解除限制。"
+  },
+  {
+   "id": "g7-history-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1865 年來到臺灣，在南部傳教並行醫的英國傳教士是誰？",
+   "options": [
+    "利瑪竇",
+    "馬雅各",
+    "馬偕",
+    "甘為霖"
+   ],
+   "answer": "馬雅各",
+   "explanation": "馬雅各在府城等地行醫傳教；馬偕則在北部活動。"
+  },
+  {
+   "id": "g7-history-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1895 年成立的臺灣民主國，由誰擔任第一任總統？",
+   "options": [
+    "唐景崧",
+    "蔣渭水",
+    "劉銘傳",
+    "沈葆楨"
+   ],
+   "answer": "唐景崧",
+   "explanation": "原任臺灣巡撫的唐景崧被推為總統，但不久就離開臺灣。"
+  },
+  {
+   "id": "g7-history-021",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "日治時期，樟腦和鴉片都列入總督府的專賣項目嗎？",
+   "answer": "是",
+   "explanation": "總督府陸續把鴉片、食鹽、樟腦、菸、酒列入專賣，增加收入。"
+  },
+  {
+   "id": "g7-history-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清廷依條約開放臺灣港口，下列哪一個是當時的通商口岸？",
+   "options": [
+    "鹿港",
+    "布袋",
+    "花蓮",
+    "淡水"
+   ],
+   "answer": "淡水",
+   "explanation": "《天津條約》等條約訂定後，臺灣陸續開放淡水、雞籠、安平與打狗。"
+  },
+  {
+   "id": "g7-history-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "達悟族的語言和文化，與哪個地方的居民關係最密切？",
+   "options": [
+    "美國夏威夷群島",
+    "菲律賓巴丹群島",
+    "中國海南島",
+    "日本琉球群島"
+   ],
+   "answer": "菲律賓巴丹群島",
+   "explanation": "達悟族與菲律賓北部的巴丹群島居民語言相近，也有往來的傳說。"
+  },
+  {
+   "id": "g7-history-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1920 年代，誰發表文章批評舊文學、提倡白話文學？",
+   "options": [
+    "林獻堂",
+    "丘逢甲",
+    "張我軍",
+    "連橫"
+   ],
+   "answer": "張我軍",
+   "explanation": "張我軍在《臺灣民報》發表文章，引起新舊文學論戰。"
+  },
+  {
+   "id": "g7-history-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "17 世紀來到臺灣的荷蘭東印度公司，是什麼樣的組織？",
+   "options": [
+    "有特許權的貿易公司",
+    "天主教的傳教團",
+    "各國合組的海軍",
+    "專門探險的學會"
+   ],
+   "answer": "有特許權的貿易公司",
+   "explanation": "荷蘭政府授權它在亞洲貿易，還能擁有軍隊、和外國訂約。"
+  },
+  {
+   "id": "g7-history-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "明代後期，中、日商人常到臺灣私下交易，主要與明朝哪項政策有關？",
+   "options": [
+    "科舉",
+    "屯田",
+    "賦役",
+    "海禁"
+   ],
+   "answer": "海禁",
+   "explanation": "明朝限制民間出海，也不准與日本通商，臺灣成為走私會船的地點。"
+  },
+  {
+   "id": "g7-history-027",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "長濱文化的遺址出土了大量陶器嗎？",
+   "answer": "否",
+   "explanation": "長濱文化屬於舊石器時代，以打製石器為主，沒有發現陶器。"
+  },
+  {
+   "id": "g7-history-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清代臺灣漳州人與泉州人為土地、水源打鬥，屬於哪一類衝突？",
+   "options": [
+    "分類械鬥",
+    "對外戰爭",
+    "工人罷工",
+    "宗教戰爭"
+   ],
+   "answer": "分類械鬥",
+   "explanation": "移民依祖籍等身分結合成群，互相爭鬥，稱為分類械鬥。"
+  },
+  {
+   "id": "g7-history-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清廷因為哪一場戰爭失敗，把臺灣和澎湖割讓給日本？",
+   "options": [
+    "鴉片戰爭",
+    "日俄戰爭",
+    "甲午戰爭",
+    "中法戰爭"
+   ],
+   "answer": "甲午戰爭",
+   "explanation": "1894 年甲午戰爭爆發，清廷戰敗，次年簽訂《馬關條約》。"
+  },
+  {
+   "id": "g7-history-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1990 年，學生在中正紀念堂要求解散國民大會，這場運動叫什麼？",
+   "options": [
+    "保釣運動",
+    "野百合學運",
+    "太陽花學運",
+    "還我土地運動"
+   ],
+   "answer": "野百合學運",
+   "explanation": "學生提出解散國民大會、召開國是會議等訴求。"
+  },
+  {
+   "id": "g7-history-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1935 年，總督府為展示統治成果，舉辦了哪項大型活動？",
+   "options": [
+    "萬國博覽會",
+    "臺灣博覽會",
+    "東亞運動會",
+    "臺灣省運動會"
+   ],
+   "answer": "臺灣博覽會",
+   "explanation": "這場博覽會紀念統治臺灣四十年，展出產業與建設成果。"
+  },
+  {
+   "id": "g7-history-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統阿美族社會中，男子按年齡分組負擔部落公共事務，這個制度叫什麼？",
+   "options": [
+    "年齡階級",
+    "種姓制度",
+    "保甲制度",
+    "氏族公審"
+   ],
+   "answer": "年齡階級",
+   "explanation": "阿美族男子依年齡編成不同階級，分別負責不同的部落工作。"
+  },
+  {
+   "id": "g7-history-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三七五減租與公地放領之後，政府在 1953 年推動哪項土地改革？",
+   "options": [
+    "集體農場",
+    "土地國有化",
+    "耕者有其田",
+    "一田二主"
+   ],
+   "answer": "耕者有其田",
+   "explanation": "政府徵收地主超額的耕地，再放領給佃農。"
+  },
+  {
+   "id": "g7-history-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日治時期興建嘉南大圳時，配合修築了哪一座水庫？",
+   "options": [
+    "石門水庫",
+    "曾文水庫",
+    "翡翠水庫",
+    "烏山頭水庫"
+   ],
+   "answer": "烏山頭水庫",
+   "explanation": "八田與一設計烏山頭水庫蓄水，供應嘉南大圳灌溉。"
+  },
+  {
+   "id": "g7-history-035",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "美國對臺灣的經濟援助，一直到 1990 年代才停止嗎？",
+   "answer": "否",
+   "explanation": "美援從 1951 年到 1965 年，協助穩定物價、興建基礎建設。"
+  },
+  {
+   "id": "g7-history-036",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "1932 年開業的菊元百貨，位在當時的臺北市嗎？",
+   "answer": "是",
+   "explanation": "菊元百貨在臺北榮町，是日治時期著名的百貨公司。"
+  },
+  {
+   "id": "g7-history-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日治初期，後藤新平進行土地與戶口調查，主要用來做什麼？",
+   "options": [
+    "作為施政的依據",
+    "讓日本移民免稅",
+    "把土地分給佃農",
+    "準備設立民選議會"
+   ],
+   "answer": "作為施政的依據",
+   "explanation": "掌握土地、人口與風俗資料，才能課稅並訂定統治政策。"
+  },
+  {
+   "id": "g7-history-038",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "清代林爽文事件中，有民眾組成義民協助官軍嗎？",
+   "answer": "是",
+   "explanation": "部分客家與泉州籍等居民組成義民，幫助官軍守城作戰。"
+  },
+  {
+   "id": "g7-history-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪項規定在 1948 年訂定，擴大總統權力，到 1991 年才廢止？",
+   "options": [
+    "臺灣關係法",
+    "國家安全法",
+    "懲治叛亂條例",
+    "動員戡亂臨時條款"
+   ],
+   "answer": "動員戡亂臨時條款",
+   "explanation": "臨時條款優先於憲法部分條文，讓總統可以連選連任。"
+  },
+  {
+   "id": "g7-history-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "清代駐守臺灣的士兵從福建各營調來，並定期輪替，這是什麼制度？",
+   "options": [
+    "隘勇制度",
+    "班兵制度",
+    "徵兵制度",
+    "軍屯制度"
+   ],
+   "answer": "班兵制度",
+   "explanation": "清廷不在臺灣就地募兵，改由福建各營抽調士兵來臺輪流駐守。"
+  },
+  {
+   "id": "g7-history-041",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "清朝把沿海居民往內地遷移，是為了切斷人民對鄭氏的接濟嗎？",
+   "answer": "是",
+   "explanation": "清朝實施遷界令，讓鄭氏難以從沿海取得人力與物資。"
+  },
+  {
+   "id": "g7-history-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1934 年日月潭水力發電工程完工，為臺灣哪方面的發展提供動力？",
+   "options": [
+    "林業",
+    "漁業",
+    "工業",
+    "畜牧業"
+   ],
+   "answer": "工業",
+   "explanation": "充足的電力有助於 1930 年代的工業化。"
+  },
+  {
+   "id": "g7-history-043",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "臺灣在新石器時代已經出現農業嗎？",
+   "answer": "是",
+   "explanation": "新石器時代的人已會種植作物，也會製作陶器、磨製石器。"
+  },
+  {
+   "id": "g7-history-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "蓬萊米外銷旺盛後，稻米和甘蔗爭用耕地的問題叫什麼？",
+   "options": [
+    "進口替代",
+    "工農分家",
+    "農業改革",
+    "米糖相剋"
+   ],
+   "answer": "米糖相剋",
+   "explanation": "米價好時蔗農改種稻米，糖廠的原料就可能不足。"
+  },
+  {
+   "id": "g7-history-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "劉銘傳推動興建以基隆為起點的鐵路，到 1893 年通到哪裡為止？",
+   "options": [
+    "臺中",
+    "高雄",
+    "新竹",
+    "臺南"
+   ],
+   "answer": "新竹",
+   "explanation": "劉銘傳離任後，繼任者因經費等問題，鐵路只修到新竹。"
+  },
+  {
+   "id": "g7-history-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1652 年的郭懷一事件，主要是誰起來對抗荷蘭人？",
+   "options": [
+    "日本商人",
+    "漢人農民",
+    "西班牙士兵",
+    "新港社人"
+   ],
+   "answer": "漢人農民",
+   "explanation": "漢人不滿荷蘭人的重稅與管制，由郭懷一帶領起事。"
+  },
+  {
+   "id": "g7-history-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1874 年日本以哪裡的人民在臺灣遇害為理由，出兵臺灣南部？",
+   "options": [
+    "琉球",
+    "荷蘭",
+    "朝鮮",
+    "菲律賓"
+   ],
+   "answer": "琉球",
+   "explanation": "琉球人漂流到臺灣南部遇害，日本以此為由出兵，稱牡丹社事件。"
+  },
+  {
+   "id": "g7-history-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "日治時期，哪一份報刊常為臺灣人發聲，並報導社會運動？",
+   "options": [
+    "《臺灣民報》",
+    "《臺灣府城教會報》",
+    "《臺灣新報》",
+    "《臺灣日日新報》"
+   ],
+   "answer": "《臺灣民報》",
+   "explanation": "《臺灣民報》由臺灣人創辦，被稱為臺灣人唯一的言論機關。"
+  },
+  {
+   "id": "g7-history-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "荷蘭時期，臺灣中部有個原住民跨村社組織，後人稱它什麼？",
+   "options": [
+    "東寧王國",
+    "琉球王國",
+    "大肚王國",
+    "蘭芳共和國"
+   ],
+   "answer": "大肚王國",
+   "explanation": "大肚王國由中部數個村社組成，領袖被稱為大肚王。"
+  },
+  {
+   "id": "g7-history-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣本島從 1949 年開始的戒嚴，在哪一年解除？",
+   "options": [
+    "1975 年",
+    "1996 年",
+    "1979 年",
+    "1987 年"
+   ],
+   "answer": "1987 年",
+   "explanation": "1987 年 7 月 15 日解嚴，人民的集會、結社等自由逐步恢復。"
+  },
+  {
+   "id": "g7-history-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣文化協會想讓不識字的人也能得到新知，常用哪種方式？",
+   "options": [
+    "出版古典詩集",
+    "演講和放映電影",
+    "開辦大學課程",
+    "推行保甲制度"
+   ],
+   "answer": "演講和放映電影",
+   "explanation": "文化協會到各地演講、放映影片，也設讀報社，推動文化啟蒙。"
+  },
+  {
+   "id": "g7-history-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "皇民化運動時期，總督府鼓勵臺灣人做哪一件事？",
+   "options": [
+    "使用羅馬字寫信",
+    "改用日式姓名",
+    "擴建傳統廟宇",
+    "學習漢文經典"
+   ],
+   "answer": "改用日式姓名",
+   "explanation": "皇民化運動推動改姓名、說日語、參拜神社等，要人民效忠天皇。"
+  },
+  {
+   "id": "g7-history-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "總督府利用保甲制度，協助哪個單位維持地方秩序？",
+   "options": [
+    "議會",
+    "法院",
+    "警察",
+    "書房"
+   ],
+   "answer": "警察",
+   "explanation": "保甲要居民互相監督，並由警察指揮，協助維持治安。"
+  },
+  {
+   "id": "g7-history-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清廷在 1684 年設立的臺灣府，隸屬於哪一省？",
+   "options": [
+    "江蘇省",
+    "浙江省",
+    "廣東省",
+    "福建省"
+   ],
+   "answer": "福建省",
+   "explanation": "臺灣府下設三縣，隸屬福建省，直到清末才單獨建省。"
+  },
+  {
+   "id": "g7-history-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "表面有粗繩紋的陶器，是臺灣哪一個史前文化的代表器物？",
+   "options": [
+    "大坌坑文化",
+    "網形文化",
+    "十三行文化",
+    "長濱文化"
+   ],
+   "answer": "大坌坑文化",
+   "explanation": "大坌坑文化的陶器常有粗繩紋，所以也叫粗繩紋陶文化。"
+  },
+  {
+   "id": "g7-history-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1979 年美國與中華民國斷交後，美國國會制定了哪項法律？",
+   "options": [
+    "《馬關條約》",
+    "《中美共同防禦條約》",
+    "《開羅宣言》",
+    "《臺灣關係法》"
+   ],
+   "answer": "《臺灣關係法》",
+   "explanation": "《臺灣關係法》規範美國與臺灣之間的非官方關係。"
+  },
+  {
+   "id": "g7-history-057",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "日治時期的臺灣留學生，都沒有參與臺灣的文化啟蒙運動嗎？",
+   "answer": "否",
+   "explanation": "東京的臺灣留學生組成新民會等團體、發行刊物，推動啟蒙。"
+  },
+  {
+   "id": "g7-history-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "朱一貴事件後，清廷在 1723 年增設了哪兩個行政區？",
+   "options": [
+    "彰化縣與淡水廳",
+    "噶瑪蘭廳與臺東州",
+    "恆春縣與臺北府",
+    "苗栗縣與雲林縣"
+   ],
+   "answer": "彰化縣與淡水廳",
+   "explanation": "事件後清廷加強對北部的管理，增設彰化縣與淡水廳。"
+  },
+  {
+   "id": "g7-history-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1945 年國民政府在臺灣設立哪個機關，掌管行政大權？",
+   "options": [
+    "臺灣巡撫衙門",
+    "臺灣總督府",
+    "行政長官公署",
+    "原住民族委員會"
+   ],
+   "answer": "行政長官公署",
+   "explanation": "陳儀擔任行政長官，同時掌握行政、立法與司法大權。"
+  },
+  {
+   "id": "g7-history-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一族的傳統社會有貴族與平民的階層制度？",
+   "options": [
+    "達悟族",
+    "排灣族",
+    "布農族",
+    "泰雅族"
+   ],
+   "answer": "排灣族",
+   "explanation": "排灣族有頭目、貴族與平民的分別，泰雅、布農、達悟族沒有世襲貴族。"
+  },
+  {
+   "id": "g7-history-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "西班牙人在 1626 年占領臺灣北部時，在亞洲的主要根據地是哪裡？",
+   "options": [
+    "菲律賓的馬尼拉",
+    "印度的果亞",
+    "爪哇的巴達維亞",
+    "日本的長崎"
+   ],
+   "answer": "菲律賓的馬尼拉",
+   "explanation": "西班牙人以馬尼拉為根據地，再派船隊到臺灣北部。"
+  },
+  {
+   "id": "g7-history-062",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "鄭成功取得臺灣後，在臺灣統治了二十多年嗎？",
+   "answer": "否",
+   "explanation": "鄭成功在 1662 年取得臺灣，同一年就病逝，由鄭經繼位。"
+  },
+  {
+   "id": "g7-history-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1928 年設立的臺北帝國大學，是今日哪一所大學的前身？",
+   "options": [
+    "國立政治大學",
+    "國立臺灣大學",
+    "國立成功大學",
+    "國立臺灣師範大學"
+   ],
+   "answer": "國立臺灣大學",
+   "explanation": "臺北帝國大學是日治時期臺灣唯一的大學，戰後改制為臺灣大學。"
+  },
+  {
+   "id": "g7-history-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鄭氏投降後，哪一位將領上奏主張把臺灣留在清朝版圖？",
+   "options": [
+    "林爽文",
+    "鄭克塽",
+    "左宗棠",
+    "施琅"
+   ],
+   "answer": "施琅",
+   "explanation": "清廷討論臺灣去留時，施琅上奏說明臺灣的海防價值。"
+  },
+  {
+   "id": "g7-history-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鄭成功在臺灣設置承天府，大約位在今日哪個城市？",
+   "options": [
+    "臺中",
+    "高雄",
+    "臺南",
+    "臺北"
+   ],
+   "answer": "臺南",
+   "explanation": "承天府設在原本的普羅民遮城一帶，也就是今日的臺南。"
+  },
+  {
+   "id": "g7-history-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1930 年的霧社事件，發生在今日的哪一個縣？",
+   "options": [
+    "南投縣",
+    "宜蘭縣",
+    "花蓮縣",
+    "屏東縣"
+   ],
+   "answer": "南投縣",
+   "explanation": "賽德克族人不滿勞役與歧視而起事，霧社位在南投縣仁愛鄉。"
+  },
+  {
+   "id": "g7-history-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1970 年代，大學生自己寫歌、唱歌，常用吉他伴奏的風潮叫什麼？",
+   "options": [
+    "布袋戲配樂",
+    "南管音樂",
+    "歌仔戲",
+    "校園民歌"
+   ],
+   "answer": "校園民歌",
+   "explanation": "年輕人唱自己的歌，形成校園民歌的風潮。"
+  },
+  {
+   "id": "g7-history-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1915 年余清芳等人以西來庵為據點，發動哪個抗日事件？",
+   "options": [
+    "二林事件",
+    "霧社事件",
+    "噍吧哖事件",
+    "牡丹社事件"
+   ],
+   "answer": "噍吧哖事件",
+   "explanation": "余清芳以臺南西來庵聯絡信徒起事，稱西來庵或噍吧哖事件。"
+  },
+  {
+   "id": "g7-history-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鄭經時期，誰建議在臺灣興建孔廟、設立學校？",
+   "options": [
+    "沈葆楨",
+    "陳永華",
+    "馬偕",
+    "施琅"
+   ],
+   "answer": "陳永華",
+   "explanation": "陳永華輔佐鄭經，主張建孔廟、辦學校來培養人才。"
+  },
+  {
+   "id": "g7-history-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "清廷因為哪一場戰爭失敗，同意開放臺灣的港口通商？",
+   "options": [
+    "英法聯軍之役",
+    "中法戰爭",
+    "甲午戰爭",
+    "第一次鴉片戰爭"
+   ],
+   "answer": "英法聯軍之役",
+   "explanation": "英法聯軍期間簽訂《天津條約》，臺灣開始對外開港。"
+  },
+  {
+   "id": "g7-history-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "開港後，茶和樟腦外銷興盛，臺灣的經濟重心逐漸移向哪裡？",
+   "options": [
+    "南部",
+    "東部",
+    "離島",
+    "北部"
+   ],
+   "answer": "北部",
+   "explanation": "茶葉與樟腦多產於中北部，帶動淡水、大稻埕等地繁榮。"
+  },
+  {
+   "id": "g7-history-072",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1919 年上任的首位文官總督田健治郎，採取什麼統治方針？",
+   "options": [
+    "皇民化運動",
+    "內地延長主義",
+    "民族自決",
+    "無方針主義"
+   ],
+   "answer": "內地延長主義",
+   "explanation": "他主張把臺灣視為日本本土的延長，推行同化政策。"
+  },
+  {
+   "id": "g7-history-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "1935 年臺灣第一次地方選舉，所有成年人都能投票嗎？",
+   "answer": "否",
+   "explanation": "只有年滿 25 歲、繳稅達一定金額的男子才能投票。"
+  },
+  {
+   "id": "g7-history-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1896 年公布的「六三法」，讓臺灣總督擁有什麼權力？",
+   "options": [
+    "任命日本內閣的權力",
+    "與外國訂約的權力",
+    "發布律令的立法權",
+    "召開民選議會的權力"
+   ],
+   "answer": "發布律令的立法權",
+   "explanation": "總督可以發布與法律效力相同的命令，集行政與立法權於一身。"
+  },
+  {
+   "id": "g7-history-075",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "日治時期林野調查之後，臺灣大部分的山林土地被歸為什麼？",
+   "options": [
+    "寺廟財產",
+    "外國租界",
+    "官有地",
+    "公共墓地"
+   ],
+   "answer": "官有地",
+   "explanation": "原住民族世代使用的山林，也有許多因此被劃為官有。"
+  },
+  {
+   "id": "g7-history-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "清初渡臺規定不准攜帶家眷，使臺灣漢人社會出現什麼現象？",
+   "options": [
+    "女多男少",
+    "老人特別多",
+    "人口快速減少",
+    "男多女少"
+   ],
+   "answer": "男多女少",
+   "explanation": "來臺的多是單身男子，造成男女比例失衡。"
+  },
+  {
+   "id": "g7-history-077",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1950 年代，政府限制進口並扶植國內民生工業，這是什麼政策？",
+   "options": [
+    "進口替代",
+    "自由貿易",
+    "農業統制",
+    "出口擴張"
+   ],
+   "answer": "進口替代",
+   "explanation": "用國產品取代進口品，可以節省外匯並培植工業。"
+  },
+  {
+   "id": "g7-history-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同一處沒有被擾動的遺址裡，越下層的文化通常怎麼樣？",
+   "options": [
+    "人口越多",
+    "年代越早",
+    "年代越晚",
+    "技術越進步"
+   ],
+   "answer": "年代越早",
+   "explanation": "地層由下往上堆積，沒被翻動時，下層比上層早形成。"
+  },
+  {
+   "id": "g7-history-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1874 年日軍出兵臺灣時，清廷派誰來臺加強防務，之後推動「開山撫番」？",
+   "options": [
+    "唐景崧",
+    "沈葆楨",
+    "陳永華",
+    "施琅"
+   ],
+   "answer": "沈葆楨",
+   "explanation": "沈葆楨奉命來臺辦理防務，提出多項積極治理的措施。"
+  },
+  {
+   "id": "g7-history-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "佐久間左馬太總督推動的「五年理蕃計畫」，主要針對哪些人？",
+   "options": [
+    "離島的漁民",
+    "東部的日本移民",
+    "山區的原住民族",
+    "平地的漢人商人"
+   ],
+   "answer": "山區的原住民族",
+   "explanation": "總督府以武力推進隘勇線，迫使山區部落繳出槍枝。"
+  },
+  {
+   "id": "g7-history-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "西班牙人在 1642 年被誰趕出臺灣北部？",
+   "options": [
+    "荷蘭人",
+    "日本人",
+    "清朝軍隊",
+    "鄭成功"
+   ],
+   "answer": "荷蘭人",
+   "explanation": "荷蘭人從南部派兵北上，1642 年攻下雞籠，西班牙人離開。"
+  },
+  {
+   "id": "g7-history-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1971 年，中華民國失去在哪一個國際組織的代表權？",
+   "options": [
+    "世界貿易組織",
+    "亞太經合會",
+    "國際紅十字會",
+    "聯合國"
+   ],
+   "answer": "聯合國",
+   "explanation": "聯合國大會通過第 2758 號決議，中華民國失去代表權。"
+  },
+  {
+   "id": "g7-history-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1947 年二二八事件的導火線，是官員查緝什麼物品？",
+   "options": [
+    "私酒",
+    "私鹽",
+    "走私樟腦",
+    "私菸"
+   ],
+   "answer": "私菸",
+   "explanation": "查緝員在臺北打傷賣私菸的婦人，並有民眾中彈，引發抗議。"
+  },
+  {
+   "id": "g7-history-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長濱文化的人主要用什麼方式取得食物？",
+   "options": [
+    "飼養牛羊",
+    "採集和漁獵",
+    "種植水稻",
+    "燒製陶器交換"
+   ],
+   "answer": "採集和漁獵",
+   "explanation": "長濱文化屬於舊石器時代，還沒有農業，靠採集和漁獵維生。"
+  },
+  {
+   "id": "g7-history-085",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "白色恐怖的受難者，包含本省人、外省人和原住民嗎？",
+   "answer": "是",
+   "explanation": "當時許多不同背景的人因政治案件被捕、判刑或處死。"
+  },
+  {
+   "id": "g7-history-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1979 年的美麗島事件發生在哪一個城市？",
+   "options": [
+    "高雄",
+    "臺中",
+    "臺南",
+    "臺北"
+   ],
+   "answer": "高雄",
+   "explanation": "黨外人士在世界人權日於高雄遊行演講，之後多人被捕。"
+  },
+  {
+   "id": "g7-history-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1993 年海基會與海協會的辜汪會談，在哪裡舉行？",
+   "options": [
+    "臺北",
+    "東京",
+    "新加坡",
+    "香港"
+   ],
+   "answer": "新加坡",
+   "explanation": "海基會辜振甫與海協會汪道涵在新加坡會面。"
+  },
+  {
+   "id": "g7-history-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清代臺灣把沒有家庭、田產的單身男子稱為什麼？",
+   "options": [
+    "頭家",
+    "羅漢腳",
+    "通事",
+    "郊商"
+   ],
+   "answer": "羅漢腳",
+   "explanation": "羅漢腳沒有固定的家與財產，常成為社會不安的因素。"
+  },
+  {
+   "id": "g7-history-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "蔣渭水在〈臨床講義〉一文中，把臺灣比喻成什麼？",
+   "options": [
+    "病人",
+    "農夫",
+    "船員",
+    "學生"
+   ],
+   "answer": "病人",
+   "explanation": "他為名叫臺灣的病人診斷，認為病因是知識的營養不良。"
+  },
+  {
+   "id": "g7-history-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日治時期，帶頭推動臺灣議會設置請願運動的霧峰仕紳是誰？",
+   "options": [
+    "張我軍",
+    "吳沙",
+    "鄭經",
+    "林獻堂"
+   ],
+   "answer": "林獻堂",
+   "explanation": "林獻堂等人從 1921 年起多次向日本帝國議會請願。"
+  },
+  {
+   "id": "g7-history-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "日治時期的天然足運動，想要改變哪一項舊習俗？",
+   "options": [
+    "收養養女",
+    "男子留辮",
+    "女子纏足",
+    "吸食鴉片"
+   ],
+   "answer": "女子纏足",
+   "explanation": "民間人士組成天然足會，勸導女子不要纏足。"
+  },
+  {
+   "id": "g7-history-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大坌坑文化屬於臺灣史前的哪一個時代？",
+   "options": [
+    "新石器時代",
+    "青銅器時代",
+    "鐵器時代",
+    "舊石器時代"
+   ],
+   "answer": "新石器時代",
+   "explanation": "大坌坑文化已會製作陶器和磨製石器，屬於新石器時代早期。"
+  },
+  {
+   "id": "g7-history-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "政府在 1966 年設立高雄加工出口區，主要目的是什麼？",
+   "options": [
+    "限制工廠數量",
+    "安置退役軍人",
+    "吸引投資並外銷",
+    "發展觀光農業"
+   ],
+   "answer": "吸引投資並外銷",
+   "explanation": "加工出口區提供免稅等優惠，利用勞力加工產品外銷。"
+  },
+  {
+   "id": "g7-history-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "荷蘭人在 1624 年退出哪裡，轉往大員建立據點？",
+   "options": [
+    "金門",
+    "澎湖",
+    "澳門",
+    "基隆"
+   ],
+   "answer": "澎湖",
+   "explanation": "明朝派兵要求荷蘭人離開澎湖，荷蘭人於是轉往大員。"
+  },
+  {
+   "id": "g7-history-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1994 年修憲後，憲法增修條文把「山胞」改成什麼稱呼？",
+   "options": [
+    "平地人",
+    "新住民",
+    "少數民族",
+    "原住民"
+   ],
+   "answer": "原住民",
+   "explanation": "原住民族發起正名運動，1994 年修憲時採用原住民一詞。"
+  },
+  {
+   "id": "g7-history-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "圓山遺址的貝塚堆了大量貝殼，最能說明什麼？",
+   "options": [
+    "當時人採食貝類",
+    "當時人用貝殼蓋屋",
+    "當時沒有陸生動物",
+    "當時人不吃植物"
+   ],
+   "answer": "當時人採食貝類",
+   "explanation": "貝塚是人吃完貝類後丟棄的貝殼堆，可看出當時的食物來源。"
+  },
+  {
+   "id": "g7-history-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清廷在哪一場戰爭後，決定讓臺灣單獨建省？",
+   "options": [
+    "甲午戰爭",
+    "中法戰爭",
+    "鴉片戰爭",
+    "日俄戰爭"
+   ],
+   "answer": "中法戰爭",
+   "explanation": "中法戰爭中法軍進攻臺灣，清廷重視海防，1885 年下令建省。"
+  },
+  {
+   "id": "g7-history-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1996 年臺灣第一次舉行哪一種選舉？",
+   "options": [
+    "鄉鎮長選舉",
+    "省議員選舉",
+    "人民直選總統",
+    "縣市長選舉"
+   ],
+   "answer": "人民直選總統",
+   "explanation": "在此之前，總統由國民大會代表選出。"
+  },
+  {
+   "id": "g7-history-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "清代官府立碑、挖溝劃出「番界」，主要想做什麼？",
+   "options": [
+    "劃分福建與廣東",
+    "分開漳州人與泉州人",
+    "標示港口的範圍",
+    "隔開漢人與原住民"
+   ],
+   "answer": "隔開漢人與原住民",
+   "explanation": "官府用界線限制漢人進入原住民族地區，避免衝突。"
+  },
+  {
+   "id": "g7-history-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "荷蘭人定期召集歸附村社的長老，宣示統治權的集會叫什麼？",
+   "options": [
+    "國是會議",
+    "臺灣議會",
+    "保甲會議",
+    "地方會議"
+   ],
+   "answer": "地方會議",
+   "explanation": "荷蘭人透過地方會議授予長老權杖，要村社服從公司。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

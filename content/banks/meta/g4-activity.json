@@ -1,0 +1,314 @@
+{
+ "questions": {
+  "g4-activity-001": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-002": {
+   "topic": "文化活動與生活"
+  },
+  "g4-activity-003": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-004": {
+   "topic": "文化活動與生活",
+   "source": "https://www.thenewslens.com/article/247681"
+  },
+  "g4-activity-005": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-006": {
+   "topic": "文化活動與生活",
+   "source": "https://www.taiping.taichung.gov.tw/media/719993/現代國民生育禮.pdf"
+  },
+  "g4-activity-007": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-008": {
+   "topic": "文化活動與生活",
+   "source": "https://hakkadict.moe.edu.tw/static/resource/禮俗/107_025_尞天穿.pdf"
+  },
+  "g4-activity-009": {
+   "topic": "生活美感與創意"
+  },
+  "g4-activity-010": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-011": {
+   "topic": "服務行動"
+  },
+  "g4-activity-012": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-013": {
+   "topic": "服務行動",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050131"
+  },
+  "g4-activity-014": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-015": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-016": {
+   "topic": "服務行動"
+  },
+  "g4-activity-017": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-018": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-019": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-020": {
+   "topic": "服務行動"
+  },
+  "g4-activity-021": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-022": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-023": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-024": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-025": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-026": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-027": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-028": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-029": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-030": {
+   "topic": "文化活動與生活"
+  },
+  "g4-activity-031": {
+   "topic": "文化活動與生活",
+   "source": "https://www.taiwan.net.tw/m1.aspx?sNo=0001020"
+  },
+  "g4-activity-032": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-033": {
+   "topic": "人際溝通",
+   "source": "https://counseling.sa.ntnu.edu.tw/wp-content/uploads/2022/01/情緒控制不住怎麼辦？試試用我訊息來表達.pdf"
+  },
+  "g4-activity-034": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-035": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-036": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-037": {
+   "topic": "文化活動與生活",
+   "source": "https://news.pts.org.tw/article/411963"
+  },
+  "g4-activity-038": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-039": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-040": {
+   "topic": "服務行動"
+  },
+  "g4-activity-041": {
+   "topic": "文化活動與生活"
+  },
+  "g4-activity-042": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-043": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-044": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-045": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-046": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-047": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-048": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-049": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-050": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-051": {
+   "topic": "服務行動"
+  },
+  "g4-activity-052": {
+   "topic": "服務行動"
+  },
+  "g4-activity-053": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-054": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-055": {
+   "topic": "生活美感與創意"
+  },
+  "g4-activity-056": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-057": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-058": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-059": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-060": {
+   "topic": "服務行動"
+  },
+  "g4-activity-061": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-062": {
+   "topic": "生活美感與創意"
+  },
+  "g4-activity-063": {
+   "topic": "服務行動"
+  },
+  "g4-activity-064": {
+   "topic": "文化活動與生活"
+  },
+  "g4-activity-065": {
+   "topic": "文化活動與生活",
+   "source": "https://udn.com/news/story/120912/8112005"
+  },
+  "g4-activity-066": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-067": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-068": {
+   "topic": "生活美感與創意",
+   "source": "https://www.managertoday.com.tw/articles/view/4554"
+  },
+  "g4-activity-069": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-070": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-071": {
+   "topic": "生活美感與創意"
+  },
+  "g4-activity-072": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-073": {
+   "topic": "文化活動與生活"
+  },
+  "g4-activity-074": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-075": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-076": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-077": {
+   "topic": "文化活動與生活",
+   "source": "https://www.taiping.taichung.gov.tw/media/719993/現代國民生育禮.pdf"
+  },
+  "g4-activity-078": {
+   "topic": "服務行動"
+  },
+  "g4-activity-079": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-080": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-081": {
+   "topic": "文化活動與生活"
+  },
+  "g4-activity-082": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-083": {
+   "topic": "生活美感與創意"
+  },
+  "g4-activity-084": {
+   "topic": "文化活動與生活"
+  },
+  "g4-activity-085": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-086": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-087": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-088": {
+   "topic": "壓力與正向思考"
+  },
+  "g4-activity-089": {
+   "topic": "服務行動"
+  },
+  "g4-activity-090": {
+   "topic": "生活美感與創意"
+  },
+  "g4-activity-091": {
+   "topic": "服務行動"
+  },
+  "g4-activity-092": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-093": {
+   "topic": "生活美感與創意"
+  },
+  "g4-activity-094": {
+   "topic": "文化活動與生活"
+  },
+  "g4-activity-095": {
+   "topic": "團隊合作"
+  },
+  "g4-activity-096": {
+   "topic": "人際溝通"
+  },
+  "g4-activity-097": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-098": {
+   "topic": "文化活動與生活"
+  },
+  "g4-activity-099": {
+   "topic": "工作與職業"
+  },
+  "g4-activity-100": {
+   "topic": "壓力與正向思考"
+  }
+ }
+}

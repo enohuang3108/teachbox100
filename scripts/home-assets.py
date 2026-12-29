@@ -42,6 +42,7 @@ TEXT_SOURCES = [
     "components/home/islands/scene.js",
     "components/home/islands/models.js",
     "components/molecules/AppChrome.tsx",
+    "components/molecules/AccountMenu.tsx",
     "components/molecules/OpenShareLinkButton.tsx",
     "components/atoms/FeedbackButton.tsx",
     "components/atoms/OfflineGuideDialog.tsx",
@@ -49,7 +50,7 @@ TEXT_SOURCES = [
 
 
 # 捲動前看得到的字（HomeStage 的開場、AppChrome 的按鈕）。漏了會晚一點出現
-HERO_TEXT = "遊戲開始，知識留下。城堡戰、全線通車、教學大富翁⋯⋯投影到教室前面，全班一起玩。完全免費。使用分享連結使用回饋回饋春天夏天秋天冬天找教具支持專案"
+HERO_TEXT = "遊戲開始，知識留下。城堡戰、全線通車、教學大富翁⋯⋯投影到教室前面，全班一起玩。完全免費。使用分享連結使用回饋回饋春天夏天秋天冬天找教具支持專案我的教材"
 # 四座島一捲到就看得到的字。漏了也只是改由 home-text.woff2 補上，晚一點出現
 OPEN_TEXT = (
     "遊戲開始，知識留下使用分享連結使用回饋春天夏天秋天冬天峽谷午夜找教具城堡戰全線通車教學大富翁抽籤"

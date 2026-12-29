@@ -1,0 +1,388 @@
+{
+ "questions": {
+  "g9-activity-001": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Couscous"
+  },
+  "g9-activity-002": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Milk_and_meat_in_Jewish_law"
+  },
+  "g9-activity-003": {
+   "topic": "童軍運動與國際交流",
+   "source": "https://en.wikipedia.org/wiki/World_Scout_Emblem"
+  },
+  "g9-activity-004": {
+   "topic": "學制與升學進路",
+   "source": "高級中等教育法第 37 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0060043&flno=37"
+  },
+  "g9-activity-005": {
+   "topic": "家庭資源與消費",
+   "source": "經濟部標準檢驗局 https://www.bsmi.gov.tw"
+  },
+  "g9-activity-006": {
+   "topic": "環境與永續旅行",
+   "source": "https://en.wikipedia.org/wiki/Satoyama"
+  },
+  "g9-activity-007": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Black_tie"
+  },
+  "g9-activity-008": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Hanbok"
+  },
+  "g9-activity-009": {
+   "topic": "服裝與穿著文化"
+  },
+  "g9-activity-010": {
+   "topic": "學制與升學進路",
+   "source": "技專校院招生策略委員會 https://www.sljh.tp.edu.tw/uploads/17757138820983mRxcQDv.pdf"
+  },
+  "g9-activity-011": {
+   "topic": "壓力與生涯決定"
+  },
+  "g9-activity-012": {
+   "topic": "童軍運動與國際交流",
+   "source": "https://en.wikipedia.org/wiki/World_Scout_Emblem"
+  },
+  "g9-activity-013": {
+   "topic": "學制與升學進路",
+   "source": "高級中等教育法第 5 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0060043&flno=5"
+  },
+  "g9-activity-014": {
+   "topic": "學制與升學進路",
+   "source": "國中教育會考 https://cap.rcpet.edu.tw"
+  },
+  "g9-activity-015": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Poncho"
+  },
+  "g9-activity-016": {
+   "topic": "學制與升學進路",
+   "source": "高級中等教育法第 5 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0060043&flno=5"
+  },
+  "g9-activity-017": {
+   "topic": "壓力與生涯決定"
+  },
+  "g9-activity-018": {
+   "topic": "童軍運動與國際交流",
+   "source": "https://en.wikipedia.org/wiki/World_Scout_Jamboree"
+  },
+  "g9-activity-019": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Jeans"
+  },
+  "g9-activity-020": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/%C3%81o_d%C3%A0i"
+  },
+  "g9-activity-021": {
+   "topic": "學制與升學進路",
+   "source": "高級中等教育法第 5 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0060043&flno=5"
+  },
+  "g9-activity-022": {
+   "topic": "家庭資源與消費"
+  },
+  "g9-activity-023": {
+   "topic": "童軍運動與國際交流",
+   "source": "https://en.wikipedia.org/wiki/World_Association_of_Girl_Guides_and_Girl_Scouts"
+  },
+  "g9-activity-024": {
+   "topic": "野外應變",
+   "source": "https://www.nfa.gov.tw/"
+  },
+  "g9-activity-025": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Litsea_cubeba"
+  },
+  "g9-activity-026": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Kilt"
+  },
+  "g9-activity-027": {
+   "topic": "家庭資源與消費"
+  },
+  "g9-activity-028": {
+   "topic": "學制與升學進路",
+   "source": "國教署群科簡介 https://www.ccjh.tp.edu.tw/uploads/17415883332278XafNOQ1.pdf"
+  },
+  "g9-activity-029": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Table_setting"
+  },
+  "g9-activity-030": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Fast_fashion"
+  },
+  "g9-activity-031": {
+   "topic": "壓力與生涯決定",
+   "source": "https://en.wikipedia.org/wiki/Coping"
+  },
+  "g9-activity-032": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Atayal_people"
+  },
+  "g9-activity-033": {
+   "topic": "學制與升學進路",
+   "source": "國教署群科簡介 https://www.ccjh.tp.edu.tw/uploads/17415883332278XafNOQ1.pdf"
+  },
+  "g9-activity-034": {
+   "topic": "童軍運動與國際交流",
+   "source": "中華民國童軍總會幼童軍進程標準 https://www.scout.ptc.edu.tw/storage/board_60766cf03b358.pdf"
+  },
+  "g9-activity-035": {
+   "topic": "學制與升學進路",
+   "source": "技專校院入學測驗中心 https://www.tcte.edu.tw"
+  },
+  "g9-activity-036": {
+   "topic": "野外應變",
+   "source": "https://en.wikipedia.org/wiki/Square_lashing"
+  },
+  "g9-activity-037": {
+   "topic": "野外應變",
+   "source": "https://www.cdc.gov/winter-weather/prevention/index.html"
+  },
+  "g9-activity-038": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Etiquette_of_Indian_dining"
+  },
+  "g9-activity-039": {
+   "topic": "壓力與生涯決定"
+  },
+  "g9-activity-040": {
+   "topic": "家庭資源與消費"
+  },
+  "g9-activity-041": {
+   "topic": "家庭資源與消費"
+  },
+  "g9-activity-042": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Korean_cuisine"
+  },
+  "g9-activity-043": {
+   "topic": "家庭資源與消費"
+  },
+  "g9-activity-044": {
+   "topic": "野外應變",
+   "source": "花壇國中課程計畫 https://www.curriculum.chc.edu.tw/years/115/plans/1479/views/5-9%E7%B6%9C%E5%90%88%E6%B4%BB%E5%8B%95.pdf"
+  },
+  "g9-activity-045": {
+   "topic": "家庭資源與消費"
+  },
+  "g9-activity-046": {
+   "topic": "野外應變",
+   "source": "公視新聞 https://news.pts.org.tw/article/555855"
+  },
+  "g9-activity-047": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Sarong"
+  },
+  "g9-activity-048": {
+   "topic": "野外應變",
+   "source": "https://en.wikipedia.org/wiki/SOS"
+  },
+  "g9-activity-049": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Table_setting"
+  },
+  "g9-activity-050": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Sari"
+  },
+  "g9-activity-051": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Tom_yum"
+  },
+  "g9-activity-052": {
+   "topic": "童軍運動與國際交流",
+   "source": "聯合國 https://www.un.org/en/observances/volunteer-day"
+  },
+  "g9-activity-053": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Chopsticks"
+  },
+  "g9-activity-054": {
+   "topic": "野外應變",
+   "source": "https://www.weather.gov/safety/lightning"
+  },
+  "g9-activity-055": {
+   "topic": "環境與永續旅行"
+  },
+  "g9-activity-056": {
+   "topic": "壓力與生涯決定",
+   "source": "https://en.wikipedia.org/wiki/Yerkes%E2%80%93Dodson_law"
+  },
+  "g9-activity-057": {
+   "topic": "環境與永續旅行",
+   "source": "https://en.wikipedia.org/wiki/Sunscreen"
+  },
+  "g9-activity-058": {
+   "topic": "服裝與穿著文化",
+   "source": "客家委員會 https://www.hakka.gov.tw"
+  },
+  "g9-activity-059": {
+   "topic": "家庭資源與消費"
+  },
+  "g9-activity-060": {
+   "topic": "童軍運動與國際交流",
+   "source": "https://en.wikipedia.org/wiki/Jamboree_on_the_Air"
+  },
+  "g9-activity-061": {
+   "topic": "童軍運動與國際交流",
+   "source": "https://en.wikipedia.org/wiki/Robert_Baden-Powell,_1st_Baron_Baden-Powell"
+  },
+  "g9-activity-062": {
+   "topic": "學制與升學進路",
+   "source": "國教署群科簡介 https://www.ccjh.tp.edu.tw/uploads/17415883332278XafNOQ1.pdf"
+  },
+  "g9-activity-063": {
+   "topic": "學制與升學進路",
+   "source": "高級中等教育法第 5 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=H0060043&flno=5"
+  },
+  "g9-activity-064": {
+   "topic": "家庭資源與消費",
+   "source": "經濟部水利署（標章圖樣規定） https://www.laws.taipei.gov.tw/lawatt/Law/A040100130009600-20230707-2000-001.pdf"
+  },
+  "g9-activity-065": {
+   "topic": "壓力與生涯決定",
+   "source": "https://en.wikipedia.org/wiki/SWOT_analysis"
+  },
+  "g9-activity-066": {
+   "topic": "壓力與生涯決定",
+   "source": "https://en.wikipedia.org/wiki/Donald_E._Super"
+  },
+  "g9-activity-067": {
+   "topic": "環境與永續旅行",
+   "source": "https://www.ramsar.org"
+  },
+  "g9-activity-068": {
+   "topic": "環境與永續旅行",
+   "source": "https://cites.org"
+  },
+  "g9-activity-069": {
+   "topic": "野外應變",
+   "source": "https://www.cdc.gov/ticks/after-a-tick-bite/index.html"
+  },
+  "g9-activity-070": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Table_manners"
+  },
+  "g9-activity-071": {
+   "topic": "野外應變",
+   "source": "衛生福利部 https://www.mohw.gov.tw/cp-16-22245-1.html"
+  },
+  "g9-activity-072": {
+   "topic": "童軍運動與國際交流",
+   "source": "https://en.wikipedia.org/wiki/Wood_Badge"
+  },
+  "g9-activity-073": {
+   "topic": "野外應變",
+   "source": "經濟日報（國家公園署說明） https://money.udn.com/money/story/7307/9775831"
+  },
+  "g9-activity-074": {
+   "topic": "學制與升學進路",
+   "source": "教育部 https://english.moe.gov.tw/dl-4976-03B0B389-597F-4953-820A-679B86BFA2D5.html"
+  },
+  "g9-activity-075": {
+   "topic": "環境與永續旅行",
+   "source": "外交部領事事務局 https://www.boca.gov.tw"
+  },
+  "g9-activity-076": {
+   "topic": "學制與升學進路",
+   "source": "國教署群科簡介 https://www.ccjh.tp.edu.tw/uploads/17415883332278XafNOQ1.pdf"
+  },
+  "g9-activity-077": {
+   "topic": "童軍運動與國際交流",
+   "source": "聯合國兒童基金會 https://www.unicef.org"
+  },
+  "g9-activity-078": {
+   "topic": "家庭資源與消費",
+   "source": "https://en.wikipedia.org/wiki/Sandwich_generation"
+  },
+  "g9-activity-079": {
+   "topic": "童軍運動與國際交流",
+   "source": "https://en.wikipedia.org/wiki/World_Thinking_Day"
+  },
+  "g9-activity-080": {
+   "topic": "野外應變",
+   "source": "https://en.wikipedia.org/wiki/Alpine_distress_signal"
+  },
+  "g9-activity-081": {
+   "topic": "環境與永續旅行",
+   "source": "https://en.wikipedia.org/wiki/Earth_Day"
+  },
+  "g9-activity-082": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Chopsticks"
+  },
+  "g9-activity-083": {
+   "topic": "野外應變",
+   "source": "東海大學衛教 https://pmp.thu.edu.tw/upload/pmp/news_upload/1778485598-不幸遭蛇咬傷後的處置.pdf"
+  },
+  "g9-activity-084": {
+   "topic": "環境與永續旅行",
+   "source": "農業部動植物防疫檢疫署 https://www.aphia.gov.tw"
+  },
+  "g9-activity-085": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Taco"
+  },
+  "g9-activity-086": {
+   "topic": "壓力與生涯決定"
+  },
+  "g9-activity-087": {
+   "topic": "家庭資源與消費"
+  },
+  "g9-activity-088": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Batik"
+  },
+  "g9-activity-089": {
+   "topic": "服裝與穿著文化",
+   "source": "https://en.wikipedia.org/wiki/Wat"
+  },
+  "g9-activity-090": {
+   "topic": "家庭資源與消費"
+  },
+  "g9-activity-091": {
+   "topic": "野外應變",
+   "source": "https://en.wikipedia.org/wiki/Alpine_distress_signal"
+  },
+  "g9-activity-092": {
+   "topic": "環境與永續旅行",
+   "source": "https://en.wikipedia.org/wiki/Overtourism"
+  },
+  "g9-activity-093": {
+   "topic": "環境與永續旅行",
+   "source": "聯合國 https://sdgs.un.org/goals"
+  },
+  "g9-activity-094": {
+   "topic": "學制與升學進路",
+   "source": "技專校院招生策略委員會 https://www.sljh.tp.edu.tw/uploads/17757138820983mRxcQDv.pdf"
+  },
+  "g9-activity-095": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Halal"
+  },
+  "g9-activity-096": {
+   "topic": "野外應變"
+  },
+  "g9-activity-097": {
+   "topic": "童軍運動與國際交流",
+   "source": "https://en.wikipedia.org/wiki/Brownsea_Island_Scout_camp"
+  },
+  "g9-activity-098": {
+   "topic": "家庭資源與消費",
+   "source": "經濟部能源署 https://www.energylabel.org.tw"
+  },
+  "g9-activity-099": {
+   "topic": "家庭資源與消費",
+   "source": "https://en.wikipedia.org/wiki/Empty_nest_syndrome"
+  },
+  "g9-activity-100": {
+   "topic": "飲食文化與餐桌禮儀",
+   "source": "https://en.wikipedia.org/wiki/Table_manners"
+  }
+ }
+}

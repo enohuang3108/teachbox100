@@ -19,7 +19,7 @@
 
 ## 遊戲裡用到哪了
 
-音檔在 `public/sounds/`，由 `lib/hooks/useSound.ts` 播。下表是換好的。聽過後決定沿用原本的，不用換：大富翁的擲骰子、進監獄、金錢進出、結算音樂，城堡戰的開砲、打中城堡、閃電蓄力、城堡倒塌，全線通車的砍樹，計分板的有人搶答。其他單元的聲音還沒選，先用舊的。
+音檔在 `public/sounds/`，由 `lib/hooks/useSound.ts` 播。下表是換好的。聽過後決定沿用原本的，不用換：大富翁的擲骰子、進監獄、金錢進出、結算音樂，城堡戰的開砲、打中城堡、閃電蓄力、城堡倒塌，全線通車的砍樹，計分板的有人搶答。其他聲音先用舊的。
 
 | 音檔 | 原始碼 |
 | --- | --- |
@@ -28,10 +28,16 @@
 | `territory-victory.mp3`、`territory-tie.mp3` | 同名 |
 | `monopoly-bgm.mp3`（循環，由 `components/molecules/UnitMusic.tsx` 播，每個單元共用） | `shared-bgm` |
 | `monopoly-bonus.mp3`、`monopoly-drum.mp3`、`monopoly-victory.mp3` | 同名 |
-| `gacha-drop.mp3`、`gacha-open.mp3`（扭蛋機掉出來、打開） | 同名 |
+| `gacha-turn.mp3`、`gacha-drop.mp3`、`gacha-open.mp3`（扭蛋機轉動、掉出來、打開） | 同名 |
+| `wheel-win.mp3`（轉盤抽中） | 同名 |
 | `wheel-spin.mp3`（轉盤轉動，照 4.2 秒減速做的，改 `SPIN_MS` 要重做） | 同名 |
 | `ladder-turn.mp3`（爬格子輪到下一位）、`memory-flip.mp3`（翻牌）、`morris-place.mp3`（圈叉落棋）、`rail-track.mp3`（放鐵軌） | 同名 |
 | `rail-depart.mp3`、`rail-connect.mp3`（火車開動、鐵路接通） | 同名 |
+| `ladder-load-1.mp3`～`-6.mp3`、`ladder-launch.mp3`（彈珠進管子、發射） | 選的是試聽用的對照音，做法在 Sound Studio 的 `projects/teachbox100/references/ladder-src/`；進管子是把一句六個音切開 |
+| `ladder-finish.mp3`（彈珠到底） | 同名 |
+| `quest-slash.mp3`、`quest-smash.mp3`、`quest-meteor.mp3`、`quest-thunder.mp3`、`quest-hurt.mp3`（勇者大冒險：疾風斬、冰晶槍、火隕石、落雷擊、被打到，從出招響到打中） | 做法在 Sound Studio 的 `projects/teachbox100/references/quest-src/`；小怪出手快 0.27 秒，`quest-hurt-quick.mp3` 是切掉開頭的同一聲 |
+| `rail-crash.mp3`（火車往前衝到倒地，照 `IMPACT_MS` 對好的） | 木琴加現成錄音混的，做法在 Sound Studio 的 `projects/teachbox100/references/rail-crash-src/` |
+| `password-put.mp3`、`password-boom.mp3`（終極密碼石頭落進洞、時間到炸開） | 做法在 Sound Studio 的 `projects/teachbox100/references/password-src/`；從按下、引信開始燒那一刻算起 |
 | `password-unlock.mp3`（終極密碼破解，一個檔就是完整的慶祝） | 同名 |
 | `scoreboard-plus.mp3`、`scoreboard-minus.mp3`（計分板加分、扣分） | 同名 |
 | `timer-ring.mp3`（計時器與考試時間到） | 同名 |

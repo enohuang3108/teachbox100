@@ -1,0 +1,1308 @@
+{
+ "id": "g8-technology",
+ "title": "108 課綱 8 年級科技",
+ "grade": 8,
+ "subject": "科技",
+ "questions": [
+  {
+   "id": "g8-technology-001",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "函數「變換（甲，乙）」會回傳「甲乘以 2，再減乙」。變換（3，4）的結果是多少？",
+   "options": [
+    "2",
+    "1",
+    "5",
+    "10"
+   ],
+   "answer": "2",
+   "explanation": "3 對應甲、4 對應乙，3×2－4＝2。"
+  },
+  {
+   "id": "g8-technology-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "加熱後會變軟、冷卻後變硬，而且可以重複這個過程的塑膠，稱為什麼？",
+   "options": [
+    "天然橡膠",
+    "熱固性塑膠",
+    "熱塑性塑膠",
+    "玻璃纖維"
+   ],
+   "answer": "熱塑性塑膠",
+   "explanation": "熱塑性塑膠可以反覆加熱成形，例如寶特瓶的材料。"
+  },
+  {
+   "id": "g8-technology-003",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "操作鑽床等旋轉的機具時，可以戴著寬鬆的棉紗手套嗎？",
+   "answer": "否",
+   "explanation": "手套容易被旋轉的鑽頭捲入，會把手一起拉進去。"
+  },
+  {
+   "id": "g8-technology-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "操作電動機具時，長頭髮要綁好，最主要是為了防止什麼？",
+   "options": [
+    "產生靜電",
+    "被機器捲入",
+    "遮住燈光",
+    "弄髒材料"
+   ],
+   "answer": "被機器捲入",
+   "explanation": "旋轉的部分可能捲住頭髮、鬆開的衣袖或項鍊。"
+  },
+  {
+   "id": "g8-technology-005",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用循序搜尋從頭找資料，要找的資料剛好在第一筆，比對 1 次就能找到嗎？",
+   "answer": "是",
+   "explanation": "循序搜尋從第一筆開始比，所以第 1 次就會找到。"
+  },
+  {
+   "id": "g8-technology-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "製作電線內部導電的部分，最常使用哪一種材料？",
+   "options": [
+    "橡膠",
+    "塑膠",
+    "木材",
+    "銅"
+   ],
+   "answer": "銅",
+   "explanation": "銅的導電性好又容易拉成細線，外面再包塑膠絕緣。"
+  },
+  {
+   "id": "g8-technology-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "麵包工廠把麵團烤成麵包。「烘烤」屬於科技系統中的哪一部分？",
+   "options": [
+    "回饋",
+    "處理",
+    "輸入",
+    "輸出"
+   ],
+   "answer": "處理",
+   "explanation": "處理是把投入的資源轉變成產品的過程。"
+  },
+  {
+   "id": "g8-technology-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "手持電鑽轉動時鑽頭打滑、跟不上夾頭，最可能是哪裡出了問題？",
+   "options": [
+    "鑽頭太長",
+    "轉速設定太慢",
+    "電線太長",
+    "夾頭沒有鎖緊"
+   ],
+   "answer": "夾頭沒有鎖緊",
+   "explanation": "夾頭沒有夾緊，鑽頭就無法跟著一起旋轉。"
+  },
+  {
+   "id": "g8-technology-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "函數「加倍（數）」會回傳「數乘以 2」。執行「加倍（3）加 1」，結果是多少？",
+   "options": [
+    "6",
+    "8",
+    "7",
+    "5"
+   ],
+   "answer": "7",
+   "explanation": "先算加倍（3）得到 6，再加 1，結果是 7。"
+  },
+  {
+   "id": "g8-technology-010",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "電動車煞車時，可以讓馬達當成發電機，把部分動能轉回電能存起來嗎？",
+   "answer": "是",
+   "explanation": "這稱為動能回收，可以把一部分原本會變成熱的能量收回來。"
+  },
+  {
+   "id": "g8-technology-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把一段有特定功能的程式取個名字，需要時叫它來執行。這段程式稱為什麼？",
+   "options": [
+    "函數",
+    "變數",
+    "陣列",
+    "索引"
+   ],
+   "answer": "函數",
+   "explanation": "函數又稱副程式，寫好後可以在不同地方重複呼叫。"
+  },
+  {
+   "id": "g8-technology-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從第一筆開始，一筆一筆往後比對，直到找到資料。這是哪一種搜尋法？",
+   "options": [
+    "循序搜尋",
+    "二元搜尋",
+    "插入排序",
+    "選擇排序"
+   ],
+   "answer": "循序搜尋",
+   "explanation": "循序搜尋依照排列順序逐筆檢查。"
+  },
+  {
+   "id": "g8-technology-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把一堆分數由低到高排好順序，這類處理稱為什麼？",
+   "options": [
+    "搜尋",
+    "加密",
+    "排序",
+    "複製"
+   ],
+   "answer": "排序",
+   "explanation": "依照某個規則重新排列資料的先後，就是排序。"
+  },
+  {
+   "id": "g8-technology-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "四行程引擎依序是進氣、壓縮、動力和排氣，其中哪一個行程會推動活塞對外作功？",
+   "options": [
+    "進氣",
+    "動力",
+    "排氣",
+    "壓縮"
+   ],
+   "answer": "動力",
+   "explanation": "混合氣燃燒膨脹時推動活塞，是輸出動力的行程。"
+  },
+  {
+   "id": "g8-technology-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "腳踏車的鏈條清潔後，通常要塗上什麼來減少磨損？",
+   "options": [
+    "汽油",
+    "洗碗精",
+    "清水",
+    "鏈條專用潤滑油"
+   ],
+   "answer": "鏈條專用潤滑油",
+   "explanation": "潤滑油可以減少摩擦與磨損，也能減緩生鏽。"
+  },
+  {
+   "id": "g8-technology-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "合板比同樣厚度的單片木板更不容易變形，主要是因為各層薄板怎麼排列？",
+   "options": [
+    "木紋都垂直板面",
+    "各層都沒有木紋",
+    "所有木紋都平行",
+    "相鄰木紋互相垂直"
+   ],
+   "answer": "相鄰木紋互相垂直",
+   "explanation": "各層木紋交錯，互相牽制，就不容易翹曲或裂開。"
+  },
+  {
+   "id": "g8-technology-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "比賽規定「橋的重量不能超過 100 公克」，在設計流程中這屬於什麼？",
+   "options": [
+    "測試結果",
+    "限制條件",
+    "創意發想",
+    "加工方法"
+   ],
+   "answer": "限制條件",
+   "explanation": "限制條件是設計時一定要遵守的規定，例如尺寸、重量與時間。"
+  },
+  {
+   "id": "g8-technology-018",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "高速鐵路縮短城市間的交通時間，也可能改變人們居住和工作的地點選擇嗎？",
+   "answer": "是",
+   "explanation": "交通變快後，有些人可以住在較遠的地方通勤工作。"
+  },
+  {
+   "id": "g8-technology-019",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "同一個函數，在一個程式裡只能呼叫一次嗎？",
+   "answer": "否",
+   "explanation": "函數可以重複呼叫，這正是使用函數的主要好處。"
+  },
+  {
+   "id": "g8-technology-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "戶外的鐵製欄杆塗上油漆，除了美觀，最主要還有什麼功能？",
+   "options": [
+    "隔絕水氣防鏽",
+    "增加導電能力",
+    "提高鐵的熔點",
+    "減輕欄杆重量"
+   ],
+   "answer": "隔絕水氣防鏽",
+   "explanation": "油漆隔開空氣和水，可以減緩鐵生鏽。"
+  },
+  {
+   "id": "g8-technology-021",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "工廠生產時排出的廢氣和廢水，也屬於科技系統的輸出嗎？",
+   "answer": "是",
+   "explanation": "輸出不只有想要的產品，也包含不想要的副產品。"
+  },
+  {
+   "id": "g8-technology-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "因為長時間上網，影響睡眠、課業和人際關係，卻很難控制自己。這可能是什麼問題？",
+   "options": [
+    "網路霸凌",
+    "資料外洩",
+    "網路成癮",
+    "數位落差"
+   ],
+   "answer": "網路成癮",
+   "explanation": "無法控制上網行為並影響生活，可能是網路成癮，可以尋求協助。"
+  },
+  {
+   "id": "g8-technology-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "網友說「先匯保證金就能領大獎」，這是詐騙常用的哪一種手法？",
+   "options": [
+    "利用漏洞入侵電腦",
+    "用利益引誘先付錢",
+    "冒充檢察官恐嚇",
+    "散布病毒破壞檔案"
+   ],
+   "answer": "用利益引誘先付錢",
+   "explanation": "先用大獎吸引人，再要求付款，付了錢通常就拿不回來。"
+  },
+  {
+   "id": "g8-technology-024",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "不當的影片或照片在網路上傳開後，只要原作者刪除，就能保證完全消失嗎？",
+   "answer": "否",
+   "explanation": "別人可能已經下載或轉傳，所以發布前要先想清楚。"
+  },
+  {
+   "id": "g8-technology-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "太陽能電池接收陽光後，直接把光能轉換成什麼？",
+   "options": [
+    "電能",
+    "化學能",
+    "動能",
+    "核能"
+   ],
+   "answer": "電能",
+   "explanation": "太陽能電池利用半導體材料，把光能直接轉成電能。"
+  },
+  {
+   "id": "g8-technology-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "木材表面有一條一條順著樹幹生長方向的線條，稱為什麼？",
+   "options": [
+    "樹皮",
+    "節疤",
+    "木紋",
+    "裂縫"
+   ],
+   "answer": "木紋",
+   "explanation": "木紋顯示木材纖維生長的方向，會影響加工與強度。"
+  },
+  {
+   "id": "g8-technology-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "資料 7、3、9、1 要由小排到大。第一輪找出最小的數，和第一個數交換位置，結果是什麼？",
+   "options": [
+    "1、7、3、9",
+    "3、7、9、1",
+    "1、3、7、9",
+    "1、3、9、7"
+   ],
+   "answer": "1、3、9、7",
+   "explanation": "最小的是 1，和第一個數 7 交換，得到 1、3、9、7。"
+  },
+  {
+   "id": "g8-technology-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用手持電鑽在小木塊上鑽孔時，木塊應該怎麼處理？",
+   "options": [
+    "用夾具固定",
+    "直接放在地上",
+    "用另一隻手拿著",
+    "請同學用手壓著"
+   ],
+   "answer": "用夾具固定",
+   "explanation": "鑽頭可能帶動木塊旋轉，要用夾具固定才安全。"
+  },
+  {
+   "id": "g8-technology-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "依照設計流程解決問題，第一步通常要先做什麼？",
+   "options": [
+    "塗裝美化",
+    "動手製作",
+    "測試修正",
+    "界定問題"
+   ],
+   "answer": "界定問題",
+   "explanation": "先弄清楚要解決什麼、有哪些限制，後面才不會做錯方向。"
+  },
+  {
+   "id": "g8-technology-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "手機充電時，電池主要進行哪一種能量轉換？",
+   "options": [
+    "動能轉成電能",
+    "電能轉成化學能",
+    "化學能轉成電能",
+    "光能轉成化學能"
+   ],
+   "answer": "電能轉成化學能",
+   "explanation": "充電把電能以化學能的形式存起來，使用時再轉回電能。"
+  },
+  {
+   "id": "g8-technology-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "函數「打招呼」會顯示一次「你好」。程式用迴圈重複 3 次，每次呼叫它 2 次，總共顯示幾次？",
+   "options": [
+    "5 次",
+    "2 次",
+    "6 次",
+    "3 次"
+   ],
+   "answer": "6 次",
+   "explanation": "每圈顯示 2 次，重複 3 圈，2×3＝6。"
+  },
+  {
+   "id": "g8-technology-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "液壓千斤頂利用液體傳遞壓力。用小活塞推大活塞時，大活塞得到的力有什麼變化？",
+   "options": [
+    "力變小",
+    "力消失",
+    "力變大",
+    "力不變"
+   ],
+   "answer": "力變大",
+   "explanation": "封閉液體的壓力相同，大活塞面積大，得到的力就比較大。"
+  },
+  {
+   "id": "g8-technology-033",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "冷氣機的濾網積滿灰塵，會讓冷房效果變差又更耗電嗎？",
+   "answer": "是",
+   "explanation": "灰塵擋住空氣流動，冷氣要花更多電才能達到相同效果。"
+  },
+  {
+   "id": "g8-technology-034",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "電動機車行駛時不會從排氣管排出廢氣，所以它從製造到報廢都完全不影響環境嗎？",
+   "answer": "否",
+   "explanation": "製造電池、發電和報廢處理，仍然會對環境造成影響。"
+  },
+  {
+   "id": "g8-technology-035",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "汽油引擎運轉時，汽油的能量有很大一部分會變成熱散失嗎？",
+   "answer": "是",
+   "explanation": "引擎無法把能量全部轉換成動能，所以需要散熱系統。"
+  },
+  {
+   "id": "g8-technology-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "汽車引擎活塞做直線往復運動，靠哪一組零件變成旋轉運動？",
+   "options": [
+    "鏈條與煞車",
+    "凸輪與彈簧",
+    "皮帶與水泵",
+    "連桿與曲軸"
+   ],
+   "answer": "連桿與曲軸",
+   "explanation": "活塞推動連桿，再帶動曲軸旋轉。"
+  },
+  {
+   "id": "g8-technology-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "水力發電時，水從高處流下推動水輪機，再帶動哪一種設備產生電？",
+   "options": [
+    "發電機",
+    "壓縮機",
+    "變壓器",
+    "電動機"
+   ],
+   "answer": "發電機",
+   "explanation": "水輪機帶動發電機旋轉，把動能轉換為電能。"
+  },
+  {
+   "id": "g8-technology-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "洗衣機把髒衣服洗乾淨。「洗乾淨的衣服」屬於這個科技系統的哪一部分？",
+   "options": [
+    "處理",
+    "輸出",
+    "回饋",
+    "輸入"
+   ],
+   "answer": "輸出",
+   "explanation": "系統運作後得到的結果，就是輸出。"
+  },
+  {
+   "id": "g8-technology-039",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "只是把別人造的謠轉貼出去，自己沒有寫任何字，就一定不用負法律責任嗎？",
+   "answer": "否",
+   "explanation": "轉貼也是散布，內容損害他人名譽時，仍可能要負法律責任。"
+  },
+  {
+   "id": "g8-technology-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "太陽能、風力和水力，共同的特點是什麼？",
+   "options": [
+    "都要燃燒燃料",
+    "只能在夜間使用",
+    "屬於再生能源",
+    "使用後就會耗盡"
+   ],
+   "answer": "屬於再生能源",
+   "explanation": "它們來自自然界，可以持續補充，屬於再生能源。"
+  },
+  {
+   "id": "g8-technology-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "評估一項產品對環境的影響時，從取得原料、製造、使用到廢棄全部都算進去。這種方法稱為什麼？",
+   "options": [
+    "外觀品質檢查",
+    "腦力激盪法",
+    "市場占有率調查",
+    "生命週期評估"
+   ],
+   "answer": "生命週期評估",
+   "explanation": "從原料到廢棄整體評估，才不會只看到使用階段。"
+  },
+  {
+   "id": "g8-technology-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用果汁機打果汁，水果、水和電屬於科技系統中的哪一部分？",
+   "options": [
+    "回饋",
+    "輸入",
+    "處理",
+    "輸出"
+   ],
+   "answer": "輸入",
+   "explanation": "投入系統的材料、能源等資源都是輸入。"
+  },
+  {
+   "id": "g8-technology-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想把壓克力板彎成固定的角度，通常先對要彎的地方做什麼處理？",
+   "options": [
+    "加熱",
+    "塗上白膠",
+    "冷凍",
+    "用砂紙磨亮"
+   ],
+   "answer": "加熱",
+   "explanation": "壓克力是熱塑性塑膠，加熱變軟後可以彎折，冷卻後定形。"
+  },
+  {
+   "id": "g8-technology-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把「製作、界定問題、測試修正、發展方案」依設計流程排好順序，哪一步排第三？",
+   "options": [
+    "界定問題",
+    "製作",
+    "發展方案",
+    "測試修正"
+   ],
+   "answer": "製作",
+   "explanation": "順序是界定問題、發展方案、製作、測試修正。"
+  },
+  {
+   "id": "g8-technology-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "陣列依序是 4、8、6、9。最大值先設為第 1 格，再逐格比較，遇到更大的就更新。最大值總共被更新幾次？",
+   "options": [
+    "2 次",
+    "3 次",
+    "4 次",
+    "1 次"
+   ],
+   "answer": "2 次",
+   "explanation": "從 4 更新成 8，6 沒有更大，再更新成 9，共 2 次。"
+  },
+  {
+   "id": "g8-technology-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "陣列依序是 6、2、9。「暫存設為第 1 格，第 1 格設為第 3 格，第 3 格設為暫存」後，內容變成什麼？",
+   "options": [
+    "6、2、9",
+    "9、2、9",
+    "9、2、6",
+    "6、2、6"
+   ],
+   "answer": "9、2、6",
+   "explanation": "先用暫存保留 6，再把 9 放到第 1 格，最後把 6 放到第 3 格。"
+  },
+  {
+   "id": "g8-technology-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想減少過度使用手機，在訂定目標之前，最需要先知道什麼？",
+   "options": [
+    "朋友的使用時間",
+    "手機的儲存容量",
+    "手機的購買價格",
+    "每天的使用時間"
+   ],
+   "answer": "每天的使用時間",
+   "explanation": "先知道花了多少時間、用在哪裡，才能訂出合適的目標。"
+  },
+  {
+   "id": "g8-technology-048",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "作品測試後發現會倒，回頭修改設計再測一次，這是設計流程中合理的做法嗎？",
+   "answer": "是",
+   "explanation": "設計流程可以來回進行，依測試結果修正才能改善作品。"
+  },
+  {
+   "id": "g8-technology-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在社群上反覆用文字羞辱、嘲笑同一個同學，這種行為稱為什麼？",
+   "options": [
+    "網路霸凌",
+    "網路釣魚",
+    "網路直播",
+    "網路購物"
+   ],
+   "answer": "網路霸凌",
+   "explanation": "透過網路重複傷害他人，就是網路霸凌。"
+  },
+  {
+   "id": "g8-technology-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "陣列依序存放 8、3、6、9，第 3 格的資料是多少？（從第 1 格算起）",
+   "options": [
+    "9",
+    "8",
+    "3",
+    "6"
+   ],
+   "answer": "6",
+   "explanation": "第 1 格是 8、第 2 格是 3、第 3 格是 6。"
+  },
+  {
+   "id": "g8-technology-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "電風扇運轉時，主要把電能轉換成哪一種能量？",
+   "options": [
+    "位能",
+    "核能",
+    "動能",
+    "化學能"
+   ],
+   "answer": "動能",
+   "explanation": "電動機帶動扇葉轉動，把電能轉換成動能。"
+  },
+  {
+   "id": "g8-technology-052",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "未經允許刪除別人電腦裡的作業檔案，造成對方損失。最可能涉及哪一類犯罪？",
+   "options": [
+    "誹謗罪",
+    "妨害電腦使用罪",
+    "公共危險罪",
+    "公然侮辱罪"
+   ],
+   "answer": "妨害電腦使用罪",
+   "explanation": "無故刪除或變更他人的電磁紀錄並造成損害，屬於這一類犯罪。"
+  },
+  {
+   "id": "g8-technology-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "要在薄木板的中間鋸出彎曲的圖案，下列哪一種電動機具最合適？",
+   "options": [
+    "線鋸機",
+    "熱風槍",
+    "電鑽",
+    "砂輪機"
+   ],
+   "answer": "線鋸機",
+   "explanation": "線鋸機的鋸條細，可以轉彎鋸出曲線。"
+  },
+  {
+   "id": "g8-technology-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "函數「畫方形（邊長）」每次可以給不同的邊長。括號裡的「邊長」稱為什麼？",
+   "options": [
+    "陣列",
+    "註解",
+    "參數",
+    "迴圈"
+   ],
+   "answer": "參數",
+   "explanation": "參數用來把資料傳進函數，讓同一個函數處理不同情況。"
+  },
+  {
+   "id": "g8-technology-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "函數「面積（長，寬）」會回傳長乘以寬。想知道長 6、寬 4 的長方形面積，應該怎麼呼叫？",
+   "options": [
+    "面積（10）",
+    "面積（6，4）",
+    "長（6，4）",
+    "面積（6＋4）"
+   ],
+   "answer": "面積（6，4）",
+   "explanation": "依序把長和寬兩個資料傳進函數，就會得到 24。"
+  },
+  {
+   "id": "g8-technology-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "汽油引擎讓燃料在哪裡燃燒，產生高溫氣體來推動活塞？",
+   "options": [
+    "油箱內",
+    "排氣管內",
+    "電池內",
+    "汽缸內"
+   ],
+   "answer": "汽缸內",
+   "explanation": "燃料在汽缸內燃燒，所以這種引擎稱為內燃機。"
+  },
+  {
+   "id": "g8-technology-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "幾個人分工寫不同的函數，為了能順利組合，最需要先約定好什麼？",
+   "options": [
+    "傳入與回傳的資料",
+    "每人寫的行數",
+    "執行的先後時間",
+    "註解的字數"
+   ],
+   "answer": "傳入與回傳的資料",
+   "explanation": "知道要傳入什麼、會得到什麼，各部分才能正確銜接。"
+  },
+  {
+   "id": "g8-technology-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想比較兩種橋梁設計哪個比較耐重，測試時應該怎麼做才公平？",
+   "options": [
+    "加重速度各不相同",
+    "各自換不同重物",
+    "用相同方法加重",
+    "各測試不同的次數"
+   ],
+   "answer": "用相同方法加重",
+   "explanation": "除了設計不同，其他測試條件要一樣，結果才能比較。"
+  },
+  {
+   "id": "g8-technology-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清潔電動機具或更換它的零件之前，應該先做什麼？",
+   "options": [
+    "用水沖洗",
+    "關閉並切斷電源",
+    "把轉速調到最快",
+    "塗上潤滑油"
+   ],
+   "answer": "關閉並切斷電源",
+   "explanation": "拔掉插頭或取下電池，才不會因誤觸開關而突然轉動。"
+  },
+  {
+   "id": "g8-technology-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "資料沒有排序，只需要找一次某個數。直接用哪一種方法最合適？",
+   "options": [
+    "選擇排序",
+    "插入排序",
+    "二元搜尋",
+    "循序搜尋"
+   ],
+   "answer": "循序搜尋",
+   "explanation": "沒有排序不能直接用二元搜尋，只找一次用循序搜尋最直接。"
+  },
+  {
+   "id": "g8-technology-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下列哪一種設備會依照偵測到的結果，自動調整自己的運作？",
+   "options": [
+    "手動開罐器",
+    "傳統手電筒",
+    "恆溫電熱水瓶",
+    "按一下就響的門鈴"
+   ],
+   "answer": "恆溫電熱水瓶",
+   "explanation": "它偵測水溫再決定加熱或停止，具有回饋。"
+  },
+  {
+   "id": "g8-technology-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "陣列依序是 3、9、4、7、1。程式計算「大於 3 的資料有幾個」，結果是多少？",
+   "options": [
+    "5",
+    "3",
+    "4",
+    "2"
+   ],
+   "answer": "3",
+   "explanation": "大於 3 的是 9、4、7，共 3 個；3 沒有大於 3。"
+  },
+  {
+   "id": "g8-technology-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "玩撲克牌時，新拿到一張牌，就放到手上已排好的牌中適當的位置。這最像哪一種排序法？",
+   "options": [
+    "選擇排序法",
+    "循序搜尋法",
+    "二元搜尋法",
+    "插入排序法"
+   ],
+   "answer": "插入排序法",
+   "explanation": "插入排序法把新資料放進已排好的部分，維持順序。"
+  },
+  {
+   "id": "g8-technology-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用皮帶連接一大一小兩個輪子，皮帶不打滑時，哪一個輪子轉得比較快？",
+   "options": [
+    "小輪",
+    "兩輪一樣快",
+    "要看皮帶長度",
+    "大輪"
+   ],
+   "answer": "小輪",
+   "explanation": "皮帶在兩輪邊緣走過的距離相同，小輪周長短，轉的圈數多。"
+  },
+  {
+   "id": "g8-technology-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "懷疑自己遇到網路詐騙，可以撥打哪一支反詐騙諮詢專線？",
+   "options": [
+    "113",
+    "1922",
+    "119",
+    "165"
+   ],
+   "answer": "165",
+   "explanation": "165 是警政署的反詐騙諮詢專線。"
+  },
+  {
+   "id": "g8-technology-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "函數「加倍（數）」會回傳「數乘以 2」。執行「加倍（加倍（5））」，結果是多少？",
+   "options": [
+    "20",
+    "50",
+    "10",
+    "25"
+   ],
+   "answer": "20",
+   "explanation": "裡面的加倍（5）得到 10，再加倍一次得到 20。"
+  },
+  {
+   "id": "g8-technology-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "人造衛星壽命結束後，若繼續留在軌道上，最可能造成什麼影響？",
+   "options": [
+    "遮住大部分陽光",
+    "撞上其他衛星",
+    "讓地球轉得更慢",
+    "使海水溫度上升"
+   ],
+   "answer": "撞上其他衛星",
+   "explanation": "失效的衛星與碎片稱為太空垃圾，高速運行時可能撞上其他衛星。"
+  },
+  {
+   "id": "g8-technology-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "每一輪從還沒排好的資料中找出最小的，放到這些資料的最前面。這是哪一種排序法？",
+   "options": [
+    "二元搜尋法",
+    "循序搜尋法",
+    "選擇排序法",
+    "插入排序法"
+   ],
+   "answer": "選擇排序法",
+   "explanation": "選擇排序法每一輪「選」出最小值，放到正確位置。"
+  },
+  {
+   "id": "g8-technology-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "設計產品時讓零件容易拆開、方便更換，對環境最主要的好處是什麼？",
+   "options": [
+    "零件永遠不壞",
+    "製造時不用電",
+    "減少整臺丟棄",
+    "運送時不耗油"
+   ],
+   "answer": "減少整臺丟棄",
+   "explanation": "壞掉只要換零件，不必整個丟棄，可以延長壽命、減少垃圾。"
+  },
+  {
+   "id": "g8-technology-070",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "猜出同學的密碼，沒有經過同意就登入他的帳號看訊息，這可能違反刑法嗎？",
+   "answer": "是",
+   "explanation": "無故輸入他人帳號密碼而入侵電腦設備，可能構成妨害電腦使用罪。"
+  },
+  {
+   "id": "g8-technology-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在群組轉傳消息前，先查看發布日期和原始出處，主要是為了避免什麼？",
+   "options": [
+    "散布不實訊息",
+    "用掉太多流量",
+    "檔案格式不合",
+    "占用手機容量"
+   ],
+   "answer": "散布不實訊息",
+   "explanation": "確認來源與時間，可以避免把錯誤或過時的消息傳出去。"
+  },
+  {
+   "id": "g8-technology-072",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "資料是 2、5、8、11、14、17、20。用二元搜尋每次都和正中間比，找 14 要比對幾次？",
+   "options": [
+    "1 次",
+    "2 次",
+    "5 次",
+    "3 次"
+   ],
+   "answer": "3 次",
+   "explanation": "先比 11，再比後半的正中間 17，最後比到 14，共 3 次。"
+  },
+  {
+   "id": "g8-technology-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用砂磨機磨木頭會產生大量粉塵，應該佩戴哪兩種護具？",
+   "options": [
+    "口罩和圍巾",
+    "護目鏡和口罩",
+    "護目鏡和棉手套",
+    "耳塞和棉手套"
+   ],
+   "answer": "護目鏡和口罩",
+   "explanation": "護目鏡保護眼睛，口罩減少吸入粉塵。"
+  },
+  {
+   "id": "g8-technology-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在木板上鑽一個較大的孔時，常先鑽一個小孔。這樣做主要的好處是什麼？",
+   "options": [
+    "讓木板不必固定",
+    "讓孔的直徑變大",
+    "讓鑽頭不會變熱",
+    "引導鑽頭不偏移"
+   ],
+   "answer": "引導鑽頭不偏移",
+   "explanation": "先鑽的小孔能引導大鑽頭定位，也比較省力。"
+  },
+  {
+   "id": "g8-technology-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "資料依序是 12、5、30、8、21，用循序搜尋從第一筆開始找 8，要比對幾次才會找到？",
+   "options": [
+    "4 次",
+    "1 次",
+    "5 次",
+    "3 次"
+   ],
+   "answer": "4 次",
+   "explanation": "依序比對 12、5、30、8，第 4 次找到。"
+  },
+  {
+   "id": "g8-technology-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "散布不實的具體事情，說某人偷錢，使他名譽受損。最可能觸犯哪一種罪？",
+   "options": [
+    "妨害電腦使用罪",
+    "誹謗罪",
+    "公共危險罪",
+    "竊盜罪"
+   ],
+   "answer": "誹謗罪",
+   "explanation": "指摘或傳述足以毀損他人名譽的具體事情，可能構成誹謗。"
+  },
+  {
+   "id": "g8-technology-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把兩種以上不同的材料結合，讓優點互補，例如玻璃纖維強化塑膠。這類材料稱為什麼？",
+   "options": [
+    "磁性材料",
+    "純金屬",
+    "複合材料",
+    "天然木材"
+   ],
+   "answer": "複合材料",
+   "explanation": "不同材料結合後，可以得到單一材料沒有的優點。"
+  },
+  {
+   "id": "g8-technology-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "遭到網路霸凌時，下列哪一種做法最有助於後續處理？",
+   "options": [
+    "公開對方的住址",
+    "用同樣的話罵回去",
+    "截圖保留證據",
+    "立刻刪除所有訊息"
+   ],
+   "answer": "截圖保留證據",
+   "explanation": "先保存內容、時間與帳號等證據，再告訴師長或家長求助。"
+  },
+  {
+   "id": "g8-technology-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "程式中有五個地方都要計算同樣的折扣。寫成一個函數，最主要的好處是什麼？",
+   "options": [
+    "不用輸入資料",
+    "修改一處就好",
+    "執行一定更快",
+    "不必再測試"
+   ],
+   "answer": "修改一處就好",
+   "explanation": "計算方式改變時，只要改函數，不用逐一修改五個地方。"
+  },
+  {
+   "id": "g8-technology-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "資料是 3、6、9、12、15。用二元搜尋找 6，每次都和正中間比，第一次會和哪個數比？",
+   "options": [
+    "12",
+    "6",
+    "3",
+    "9"
+   ],
+   "answer": "9",
+   "explanation": "共 5 筆，正中間是第 3 筆，也就是 9。"
+  },
+  {
+   "id": "g8-technology-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "陣列依序存放 5、1、8、2。程式把總和設為 0，再依序把每一格加進總和，總和是多少？",
+   "options": [
+    "16",
+    "8",
+    "14",
+    "4"
+   ],
+   "answer": "16",
+   "explanation": "5＋1＋8＋2＝16。"
+  },
+  {
+   "id": "g8-technology-082",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "資料有 1000 筆而且已經排好順序，二元搜尋最多比對的次數會比循序搜尋最多的次數少嗎？",
+   "answer": "是",
+   "explanation": "二元搜尋每次刪去約一半，最多約 10 次；循序搜尋最多要 1000 次。"
+  },
+  {
+   "id": "g8-technology-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "變頻冷氣機把降溫後測得的室溫送回控制器，用來調整壓縮機的轉速。這種做法稱為什麼？",
+   "options": [
+    "送風",
+    "除霜",
+    "回饋",
+    "加壓"
+   ],
+   "answer": "回饋",
+   "explanation": "把運作的結果送回系統作為調整依據，就是回饋。"
+  },
+  {
+   "id": "g8-technology-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "使用二元搜尋法之前，資料必須先符合什麼條件？",
+   "options": [
+    "筆數是單數",
+    "已依大小排序",
+    "沒有任何文字",
+    "全部是偶數"
+   ],
+   "answer": "已依大小排序",
+   "explanation": "二元搜尋靠比大小刪去一半，資料要先排好順序。"
+  },
+  {
+   "id": "g8-technology-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在公開的留言板反覆用髒話辱罵、貶低別人，最可能觸犯刑法的哪一種罪？",
+   "options": [
+    "公然侮辱罪",
+    "妨害電腦使用罪",
+    "詐欺罪",
+    "偽造文書罪"
+   ],
+   "answer": "公然侮辱罪",
+   "explanation": "在不特定人都能看到的地方辱罵他人，情節嚴重時可能成立此罪。"
+  },
+  {
+   "id": "g8-technology-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "科技系統通常包含輸入、處理、輸出，以及哪一個用結果來調整運作的部分？",
+   "options": [
+    "搬運",
+    "儲存",
+    "包裝",
+    "回饋"
+   ],
+   "answer": "回饋",
+   "explanation": "把輸出的結果送回系統作為調整依據，就是回饋。"
+  },
+  {
+   "id": "g8-technology-087",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "程式寫好函數後，如果從頭到尾都沒有呼叫它，函數裡的動作會執行嗎？",
+   "answer": "否",
+   "explanation": "函數要被呼叫才會執行，只寫好定義不會自己執行。"
+  },
+  {
+   "id": "g8-technology-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用來指出要取陣列中哪一格資料的編號，稱為什麼？",
+   "options": [
+    "密碼",
+    "索引",
+    "迴圈",
+    "註解"
+   ],
+   "answer": "索引",
+   "explanation": "索引就像置物櫃的號碼，指出資料放在哪一格。"
+  },
+  {
+   "id": "g8-technology-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電燈不亮，關掉電源後換上確定正常的燈泡再試。這樣做主要是為了什麼？",
+   "options": [
+    "判斷是否燈泡故障",
+    "測量電壓的高低",
+    "檢查電線的長度",
+    "減少使用的電費"
+   ],
+   "answer": "判斷是否燈泡故障",
+   "explanation": "一次檢查一個可能原因，就能慢慢縮小故障範圍。"
+  },
+  {
+   "id": "g8-technology-090",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "程式發生錯誤時，模組化的程式可以先逐一測試各個函數，縮小找錯的範圍嗎？",
+   "answer": "是",
+   "explanation": "每個函數功能單一，可以分開測試，容易找到出錯的部分。"
+  },
+  {
+   "id": "g8-technology-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "朋友的帳號傳訊息向你借錢，最可靠的查證方式是什麼？",
+   "options": [
+    "看訊息的語氣",
+    "用同一個帳號問他",
+    "看大頭照是否相同",
+    "撥他原本的電話"
+   ],
+   "answer": "撥他原本的電話",
+   "explanation": "帳號可能已經被盜，要用另一個原本就知道的管道確認。"
+  },
+  {
+   "id": "g8-technology-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "讓一個已經寫好的函數開始執行，這個動作稱為什麼？",
+   "options": [
+    "註解",
+    "搜尋",
+    "呼叫",
+    "排序"
+   ],
+   "answer": "呼叫",
+   "explanation": "在程式中寫出函數的名稱來執行它，就是呼叫函數。"
+  },
+  {
+   "id": "g8-technology-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把大程式依功能拆成幾個小單元，各自撰寫、再組合起來，這種做法稱為什麼？",
+   "options": [
+    "視覺化",
+    "模組化",
+    "自動化",
+    "數位化"
+   ],
+   "answer": "模組化",
+   "explanation": "模組化讓每個單元負責一件事，比較容易撰寫與維護。"
+  },
+  {
+   "id": "g8-technology-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "腳踏車的煞車握把按到底才有一點效果，下列哪一項最應該先檢查？",
+   "options": [
+    "輪胎的氣壓",
+    "鏈條的鬆緊",
+    "煞車線與煞車塊",
+    "變速器的檔位"
+   ],
+   "answer": "煞車線與煞車塊",
+   "explanation": "煞車線鬆動或煞車塊磨損，都會讓煞車變差。"
+  },
+  {
+   "id": "g8-technology-095",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想在木板正中間鋸出一個大圓洞，又不能鋸斷外緣。把鋸條裝上機器前，要先做什麼？",
+   "options": [
+    "先在圓內鑽一個孔",
+    "先把整塊木板塗漆",
+    "先從外緣鋸到圓邊",
+    "先把圓的邊緣磨光"
+   ],
+   "answer": "先在圓內鑽一個孔",
+   "explanation": "鑽孔後讓鋸條穿過去再裝回機器，就能從裡面開始鋸。"
+  },
+  {
+   "id": "g8-technology-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "公司請資安專家攻擊自家系統來找出漏洞並回報。這和惡意駭客最大的差別是什麼？",
+   "options": [
+    "攻擊的速度較慢",
+    "不需要專業技術",
+    "使用的電腦較新",
+    "事先取得授權"
+   ],
+   "answer": "事先取得授權",
+   "explanation": "有授權、目的是改善安全，和未經同意入侵的行為不同。"
+  },
+  {
+   "id": "g8-technology-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用斧頭劈開木頭時，木頭最容易沿著哪一個方向裂開？",
+   "options": [
+    "各方向都一樣",
+    "斜切木紋",
+    "垂直木紋",
+    "順著木紋"
+   ],
+   "answer": "順著木紋",
+   "explanation": "木材纖維之間的結合較弱，所以容易沿著木紋裂開。"
+  },
+  {
+   "id": "g8-technology-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "要存放全班 30 人的分數，用一個名字加上編號就能存取每一筆資料。這種資料結構稱為什麼？",
+   "options": [
+    "函數",
+    "流程圖",
+    "陣列",
+    "迴圈"
+   ],
+   "answer": "陣列",
+   "explanation": "陣列把同類資料依序放在一起，用編號找到每一筆。"
+  },
+  {
+   "id": "g8-technology-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "陣列依序存放 4、7、2。執行「第 2 格設為第 1 格加第 3 格」後，第 2 格是多少？（從第 1 格算起）",
+   "options": [
+    "6",
+    "7",
+    "11",
+    "9"
+   ],
+   "answer": "6",
+   "explanation": "第 1 格是 4、第 3 格是 2，相加得到 6，取代原來的 7。"
+  },
+  {
+   "id": "g8-technology-100",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "網路上認識的朋友，他說的年齡和職業一定是真的嗎？",
+   "answer": "否",
+   "explanation": "網路上容易隱藏或假造身分，沒有查證前不能完全相信。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

@@ -68,8 +68,9 @@ test("換配色：只換顏色，不重新下載場景；重新整理後記得",
     }, shot);
   };
   const winter = await grass();
-  await page.locator(".home-theme").click();
+  await page.getByRole("button", { name: "登入", exact: true }).click();
   await page.getByRole("menuitemradio", { name: "午夜" }).click();
+  await page.keyboard.press("Escape"); // 選單會蓋到量顏色的那一塊
   await expect.poll(grass, { timeout: 10_000 }).toBeLessThan(winter - 50);
   expect(scenes).toHaveLength(before);
   await page.reload();

@@ -1,0 +1,65 @@
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import type { ThemeKey } from "@/components/home/theme-key";
+import type { Sharing } from "./bank-code";
+import type { Kind } from "./items";
+
+export interface SyncUser {
+  id: string;
+  email: string;
+  name: string;
+  image: string | null;
+}
+
+/** 這台裝置同步到哪裡。登入過才有 user */
+interface SyncState {
+  user: SyncUser | null;
+  cursor: number;
+  /** 雲端已經有的那一版：`bank:<id>` → updatedAt */
+  known: Record<string, number>;
+  /** 老師親手刪掉、還沒告訴雲端的。資料單純不見（清快取）不會進來，雲端才不會跟著被清掉 */
+  removed: Record<string, number>;
+  /** 雲端有、這台放不下的課程：`lesson:<id>` → 雲端那一版。記著才不會每次都當成弄丟了，從頭再抓 */
+  skipped: Record<string, number>;
+  /** 自己的題庫各自的代碼，跟著每次同步更新 */
+  sharing: Sharing;
+  /** 帳號記得的場景配色；這台選的跟它不同，就是還沒告訴雲端 */
+  theme: ThemeKey | null;
+}
+export const NOBODY: SyncState = { user: null, cursor: 0, known: {}, removed: {}, skipped: {}, sharing: { author: "", byDefault: null, player: "", mine: {}, banks: {} }, theme: null };
+
+export const useSyncState = create<SyncState>()(persist(() => NOBODY, { name: "library-sync" }));
+
+interface SyncView {
+  status: "idle" | "syncing" | "failed" | "expired";
+  /** 太大或超過份數上限、只留在這台的 */
+  over: number;
+  /** 剛登入，這台原本就有東西：等老師決定要不要加進帳號、題庫要不要共享。都是 0 就只問共享 */
+  asking: { lessons: number; banks: number; rosters: number; byDefault: boolean } | null;
+  /** 正在確認登出或刪除帳號；left 是還沒同步的改動數 */
+  leaving: { act: "out" | "delete"; left: number } | null;
+}
+/** 畫面要的狀態，不存起來。頂列每頁都有，所以放在這個輕的檔，同步引擎（sync.ts）用到才載 */
+export const useSync = create<SyncView>()(() => ({ status: "idle", over: 0, asking: null, leaving: null }));
+
+export function noteRemoved(kind: Kind, id: string) {
+  if (!useSyncState.getState().user) return;
+  useSyncState.setState((s) => ({ removed: { ...s.removed, [`${kind}:${id}`]: Date.now() } }));
+}
+
+/** 復原刪除：當成剛改過，比雲端的刪除紀錄新 */
+export function noteRestored<T extends { id: string; updatedAt: number }>(kind: Kind, item: T): T {
+  useSyncState.setState((s) => {
+    const { [`${kind}:${item.id}`]: _, ...removed } = s.removed;
+    return { removed };
+  });
+  return { ...item, updatedAt: Date.now() };
+}
+
+/** 別的分頁改了就跟上；不跟的話，這個分頁下次存檔會蓋掉那邊新增的 */
+export function followOtherTabs(store: { persist: { rehydrate: () => unknown; getOptions: () => { name?: string } } }) {
+  globalThis.window?.addEventListener?.("storage", (event) => {
+    if (event.key === store.persist.getOptions().name) void store.persist.rehydrate();
+  });
+}
+followOtherTabs(useSyncState);

@@ -1,0 +1,1215 @@
+{
+ "id": "g1-math",
+ "title": "108 課綱 1 年級數學",
+ "grade": 1,
+ "subject": "數學",
+ "questions": [
+  {
+   "id": "g1-math-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安有 9 張貼紙，小美有 6 張，小安多幾張？",
+   "options": [
+    "15 張",
+    "2 張",
+    "3 張",
+    "4 張"
+   ],
+   "answer": "3 張",
+   "explanation": "比多少用減法，9－6＝3。"
+  },
+  {
+   "id": "g1-math-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3 個十元和 1 個五元，合起來是多少元？",
+   "options": [
+    "35 元",
+    "45 元",
+    "31 元",
+    "8 元"
+   ],
+   "answer": "35 元",
+   "explanation": "3 個十元是 30 元，再加 5 元，是 35 元。"
+  },
+  {
+   "id": "g1-math-003",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "5 個氣球飛走 5 個，還剩 1 個嗎？",
+   "answer": "否",
+   "explanation": "全部飛走就沒有了，5－5＝0。"
+  },
+  {
+   "id": "g1-math-004",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "10 個 10 個數：37、47、57，再來是 67 嗎？",
+   "answer": "是",
+   "explanation": "每次多 1 個十，57 的後面是 67。"
+  },
+  {
+   "id": "g1-math-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鐘面上是 9 點整，長針會指著哪個數字？",
+   "options": [
+    "6",
+    "9",
+    "12",
+    "3"
+   ],
+   "answer": "12",
+   "explanation": "整點的時候，長針都指著 12。"
+  },
+  {
+   "id": "g1-math-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "皮球是什麼形狀？",
+   "options": [
+    "球",
+    "長方體",
+    "正方體"
+   ],
+   "answer": "球",
+   "explanation": "皮球圓圓的，沒有平平的面，是球。"
+  },
+  {
+   "id": "g1-math-007",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "4 點半的時候，短針剛好指著 4 嗎？",
+   "answer": "否",
+   "explanation": "4 點半時，短針走到 4 和 5 的中間。"
+  },
+  {
+   "id": "g1-math-008",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "63 和 36 一樣大嗎？",
+   "answer": "否",
+   "explanation": "63 有 6 個十，36 只有 3 個十，不一樣大。"
+  },
+  {
+   "id": "g1-math-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想知道哪一件事，要用減法算？",
+   "options": [
+    "合起來多少",
+    "送人後剩多少",
+    "再買後有多少"
+   ],
+   "answer": "送人後剩多少",
+   "explanation": "送人後會變少，所以用減法。"
+  },
+  {
+   "id": "g1-math-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "10－3 等於多少？",
+   "options": [
+    "8",
+    "6",
+    "13",
+    "7"
+   ],
+   "answer": "7",
+   "explanation": "10 拿走 3，剩下 7。"
+  },
+  {
+   "id": "g1-math-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "今天過完以後，下一天是明天嗎？",
+   "answer": "是",
+   "explanation": "今天的下一天就是明天。"
+  },
+  {
+   "id": "g1-math-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從 6 開始往後數，6 的下一個數是多少？",
+   "options": [
+    "9",
+    "8",
+    "5",
+    "7"
+   ],
+   "answer": "7",
+   "explanation": "6 再多 1 就是 7。"
+  },
+  {
+   "id": "g1-math-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1 個十元、1 個五元和 1 個一元，合起來是多少元？",
+   "options": [
+    "3 元",
+    "16 元",
+    "61 元",
+    "15 元"
+   ],
+   "answer": "16 元",
+   "explanation": "10＋5＋1＝16，合起來是 16 元。"
+  },
+  {
+   "id": "g1-math-014",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "把骰子放在紙上，沿著它的邊描，會描出圓形嗎？",
+   "answer": "否",
+   "explanation": "骰子的面是正方形，會描出正方形。"
+  },
+  {
+   "id": "g1-math-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "13－5 等於多少？",
+   "options": [
+    "9",
+    "18",
+    "8",
+    "7"
+   ],
+   "answer": "8",
+   "explanation": "13 先減 3 是 10，再減 2，是 8。"
+  },
+  {
+   "id": "g1-math-016",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "兩個人各用自己的手掌量桌子，量出的次數一定一樣嗎？",
+   "answer": "否",
+   "explanation": "每個人的手掌大小不同，量出的次數可能不一樣。"
+  },
+  {
+   "id": "g1-math-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "17－8 等於多少？",
+   "options": [
+    "25",
+    "9",
+    "11",
+    "10"
+   ],
+   "answer": "9",
+   "explanation": "10 減 8 是 2，2 再加 7 是 9。"
+  },
+  {
+   "id": "g1-math-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1 個十元可以換幾個一元？",
+   "options": [
+    "5 個",
+    "100 個",
+    "1 個",
+    "10 個"
+   ],
+   "answer": "10 個",
+   "explanation": "10 個一元合起來是 10 元。"
+  },
+  {
+   "id": "g1-math-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "9＋6 等於多少？",
+   "options": [
+    "15",
+    "16",
+    "13",
+    "14"
+   ],
+   "answer": "15",
+   "explanation": "從 6 拿 1 給 9 湊成 10，再加 5，是 15。"
+  },
+  {
+   "id": "g1-math-020",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "1 個五十元可以換 5 個十元嗎？",
+   "answer": "是",
+   "explanation": "5 個十元合起來就是 50 元。"
+  },
+  {
+   "id": "g1-math-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩枝筆一端對齊，另一端比較突出的是哪一枝？",
+   "options": [
+    "比較短的",
+    "一樣長的",
+    "比較長的"
+   ],
+   "answer": "比較長的",
+   "explanation": "一端對齊後，突出來的那枝比較長。"
+  },
+  {
+   "id": "g1-math-022",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "用 1 個十元買 7 元的糖，會找回 4 元嗎？",
+   "answer": "否",
+   "explanation": "10－7＝3，會找回 3 元。"
+  },
+  {
+   "id": "g1-math-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "今天是 5 月 8 日，明天是幾月幾日？",
+   "options": [
+    "5 月 7 日",
+    "6 月 8 日",
+    "6 月 9 日",
+    "5 月 9 日"
+   ],
+   "answer": "5 月 9 日",
+   "explanation": "日期往後一天，8 的下一個是 9。"
+  },
+  {
+   "id": "g1-math-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "班上養魚的有 4 人，養狗的有 7 人，養哪種的人多？",
+   "options": [
+    "一樣多",
+    "魚",
+    "狗"
+   ],
+   "answer": "狗",
+   "explanation": "7 比 4 多，養狗的人比較多。"
+  },
+  {
+   "id": "g1-math-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "比 60 少 1 的數是多少？",
+   "options": [
+    "59",
+    "50",
+    "69",
+    "61"
+   ],
+   "answer": "59",
+   "explanation": "60 往前數一個是 59。"
+  },
+  {
+   "id": "g1-math-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "8＋7 等於多少？",
+   "options": [
+    "1",
+    "16",
+    "14",
+    "15"
+   ],
+   "answer": "15",
+   "explanation": "8 先加 2 湊成 10，再加 5，是 15。"
+  },
+  {
+   "id": "g1-math-027",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "9－4 和 9－5 的答案一樣嗎？",
+   "answer": "否",
+   "explanation": "9－4＝5，9－5＝4，拿走的不一樣多，答案就不一樣。"
+  },
+  {
+   "id": "g1-math-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "79 的下一個數是多少？",
+   "options": [
+    "78",
+    "89",
+    "80",
+    "70"
+   ],
+   "answer": "80",
+   "explanation": "79 再多 1 個一，剛好湊成 8 個十，是 80。"
+  },
+  {
+   "id": "g1-math-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "彎彎的繩子拉直以後，兩端會離得怎麼樣？",
+   "options": [
+    "一樣遠",
+    "比較遠",
+    "比較近"
+   ],
+   "answer": "比較遠",
+   "explanation": "繩子拉直後，兩端的距離會變遠。"
+  },
+  {
+   "id": "g1-math-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "短針指著 3，長針指著 12，是幾點？",
+   "options": [
+    "3 點",
+    "4 點",
+    "12 點",
+    "3 點半"
+   ],
+   "answer": "3 點",
+   "explanation": "長針指著 12 是整點，看短針是 3 點。"
+  },
+  {
+   "id": "g1-math-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩個一樣的正方形邊對邊拼起來，會變成什麼？",
+   "options": [
+    "圓形",
+    "長方形",
+    "三角形"
+   ],
+   "answer": "長方形",
+   "explanation": "兩個一樣的正方形排在一起，會變成長方形。"
+  },
+  {
+   "id": "g1-math-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個算式的答案是 12？",
+   "options": [
+    "6＋5",
+    "9＋4",
+    "8＋3",
+    "5＋7"
+   ],
+   "answer": "5＋7",
+   "explanation": "5＋7＝12，別的是 11 或 13。"
+  },
+  {
+   "id": "g1-math-033",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "小安有 7 元，小美有 10 元，小美多 17 元嗎？",
+   "answer": "否",
+   "explanation": "比多少用減法，10－7＝3，小美多 3 元。"
+  },
+  {
+   "id": "g1-math-034",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "4＋4 等於 9 嗎？",
+   "answer": "否",
+   "explanation": "4＋4＝8，不是 9。"
+  },
+  {
+   "id": "g1-math-035",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "50 元比 10 元多嗎？",
+   "answer": "是",
+   "explanation": "50 裡面有 5 個十，比 10 多。"
+  },
+  {
+   "id": "g1-math-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "橡皮擦 8 元，付 10 元，要找回多少元？",
+   "options": [
+    "2 元",
+    "3 元",
+    "18 元",
+    "8 元"
+   ],
+   "answer": "2 元",
+   "explanation": "付的錢減掉價錢，10－8＝2。"
+  },
+  {
+   "id": "g1-math-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "公園有 20 個人，又來了 30 個人，現在有幾人？",
+   "options": [
+    "60 人",
+    "23 人",
+    "10 人",
+    "50 人"
+   ],
+   "answer": "50 人",
+   "explanation": "2 個十加 3 個十是 5 個十，就是 50。"
+  },
+  {
+   "id": "g1-math-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "排隊時，小安前面有 4 個人，小安排第幾個？",
+   "options": [
+    "第 4 個",
+    "第 5 個",
+    "第 6 個",
+    "第 3 個"
+   ],
+   "answer": "第 5 個",
+   "explanation": "前面有 4 個人，小安是下一個，排第 5。"
+  },
+  {
+   "id": "g1-math-039",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "80 是 8 個十嗎？",
+   "answer": "是",
+   "explanation": "10 個 10 個數，數 8 次就是 80。"
+  },
+  {
+   "id": "g1-math-040",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "6＋9 和 9＋6 的答案一樣嗎？",
+   "answer": "是",
+   "explanation": "兩個數相加，交換位置，答案都是 15。"
+  },
+  {
+   "id": "g1-math-041",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "一排 10 個人，小美從前面數是第 3，從後面數也是第 3 嗎？",
+   "answer": "否",
+   "explanation": "從後面數，小美後面有 7 個人，是第 8。"
+  },
+  {
+   "id": "g1-math-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2 個十和 14 個一，合起來是多少？",
+   "options": [
+    "16",
+    "214",
+    "34",
+    "24"
+   ],
+   "answer": "34",
+   "explanation": "14 個一是 1 個十和 4 個一，合起來是 34。"
+  },
+  {
+   "id": "g1-math-043",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "兩條繩子兩端都對齊，也都拉直，它們一樣長嗎？",
+   "answer": "是",
+   "explanation": "拉直後兩端都對齊，就是一樣長。"
+  },
+  {
+   "id": "g1-math-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "今天的前一天叫做什麼？",
+   "options": [
+    "後天",
+    "昨天",
+    "明天"
+   ],
+   "answer": "昨天",
+   "explanation": "今天的前一天是昨天，下一天是明天。"
+  },
+  {
+   "id": "g1-math-045",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "18－9 和 3＋6 的答案一樣嗎？",
+   "answer": "是",
+   "explanation": "18－9＝9，3＋6＝9，答案一樣。"
+  },
+  {
+   "id": "g1-math-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "14 可以分成 6 和多少？",
+   "options": [
+    "9",
+    "7",
+    "8",
+    "20"
+   ],
+   "answer": "8",
+   "explanation": "6＋8＝14，所以 14 可以分成 6 和 8。"
+  },
+  {
+   "id": "g1-math-047",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "昨天是 6 月 14 日，明天是幾月幾日？",
+   "options": [
+    "6 月 16 日",
+    "6 月 15 日",
+    "6 月 13 日",
+    "6 月 17 日"
+   ],
+   "answer": "6 月 16 日",
+   "explanation": "昨天是 14 日，今天是 15 日，明天是 16 日。"
+  },
+  {
+   "id": "g1-math-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2＋6 等於多少？",
+   "options": [
+    "8",
+    "9",
+    "4",
+    "7"
+   ],
+   "answer": "8",
+   "explanation": "從 2 往後數 6 個，數到 8。"
+  },
+  {
+   "id": "g1-math-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個算式的答案最大？",
+   "options": [
+    "8＋4",
+    "9＋5",
+    "7＋6",
+    "6＋6"
+   ],
+   "answer": "9＋5",
+   "explanation": "9＋5＝14，比 12 和 13 都大。"
+  },
+  {
+   "id": "g1-math-050",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "99 再多 1 就是 100 嗎？",
+   "answer": "是",
+   "explanation": "99 的下一個數是 100。"
+  },
+  {
+   "id": "g1-math-051",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "停車場有 16 輛車，開走 9 輛，還剩幾輛？",
+   "options": [
+    "8 輛",
+    "25 輛",
+    "7 輛",
+    "13 輛"
+   ],
+   "answer": "7 輛",
+   "explanation": "開走要用減法，16－9＝7。"
+  },
+  {
+   "id": "g1-math-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "紅繩比黃繩長，黃繩比藍繩長，哪條最長？",
+   "options": [
+    "黃繩",
+    "藍繩",
+    "紅繩"
+   ],
+   "answer": "紅繩",
+   "explanation": "紅繩比黃繩長，黃繩又比藍繩長，紅繩最長。"
+  },
+  {
+   "id": "g1-math-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個算式的答案最小？",
+   "options": [
+    "15－9",
+    "13－9",
+    "12－7",
+    "11－8"
+   ],
+   "answer": "11－8",
+   "explanation": "11－8＝3，比 4、5、6 都小。"
+  },
+  {
+   "id": "g1-math-054",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "盒子裡一顆糖都沒有，可以用 0 表示嗎？",
+   "answer": "是",
+   "explanation": "一個都沒有，就用 0 表示。"
+  },
+  {
+   "id": "g1-math-055",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "紅花 4 朵，黃花 3 朵，合起來有 7 朵嗎？",
+   "answer": "是",
+   "explanation": "把兩種花合起來，4＋3＝7。"
+  },
+  {
+   "id": "g1-math-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "車上有 7 人，下車 3 人，要用哪個算式？",
+   "options": [
+    "3＋7",
+    "3－3",
+    "7＋3",
+    "7－3"
+   ],
+   "answer": "7－3",
+   "explanation": "下車是人變少，用減法，7－3。"
+  },
+  {
+   "id": "g1-math-057",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "7＋7 等於 14 嗎？",
+   "answer": "是",
+   "explanation": "兩個 7 合起來是 14。"
+  },
+  {
+   "id": "g1-math-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "三角形有幾條直直的邊？",
+   "options": [
+    "4 條",
+    "5 條",
+    "2 條",
+    "3 條"
+   ],
+   "answer": "3 條",
+   "explanation": "三角形有 3 條邊和 3 個角。"
+  },
+  {
+   "id": "g1-math-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "比兩枝鉛筆的長短，要先怎麼擺？",
+   "options": [
+    "一端對齊",
+    "排成一直線",
+    "疊成十字"
+   ],
+   "answer": "一端對齊",
+   "explanation": "一端先對齊，再看另一端才公平。"
+  },
+  {
+   "id": "g1-math-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2 個五元合起來是多少元？",
+   "options": [
+    "25 元",
+    "7 元",
+    "10 元",
+    "5 元"
+   ],
+   "answer": "10 元",
+   "explanation": "5＋5＝10，2 個五元是 10 元。"
+  },
+  {
+   "id": "g1-math-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "5 和多少合起來是 10？",
+   "options": [
+    "10",
+    "6",
+    "5",
+    "4"
+   ],
+   "answer": "5",
+   "explanation": "10 可以分成 5 和 5。"
+  },
+  {
+   "id": "g1-math-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有 6 顆蘋果，吃掉 2 顆，還剩幾顆？",
+   "options": [
+    "8 顆",
+    "4 顆",
+    "5 顆",
+    "3 顆"
+   ],
+   "answer": "4 顆",
+   "explanation": "吃掉是變少，6－2＝4。"
+  },
+  {
+   "id": "g1-math-063",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "6＋8 比 7＋8 大嗎？",
+   "answer": "否",
+   "explanation": "6 比 7 小，都加 8，所以 6＋8 比較小。"
+  },
+  {
+   "id": "g1-math-064",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "同樣一堆積木，只能用顏色來分類嗎？",
+   "answer": "否",
+   "explanation": "也可以用形狀或大小來分類。"
+  },
+  {
+   "id": "g1-math-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小美有 8 枝筆，小安比小美多 4 枝，小安有幾枝？",
+   "options": [
+    "8 枝",
+    "4 枝",
+    "12 枝",
+    "11 枝"
+   ],
+   "answer": "12 枝",
+   "explanation": "小安比較多，要加上多的 4 枝，8＋4＝12。"
+  },
+  {
+   "id": "g1-math-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個數最大？ 23、32、13",
+   "options": [
+    "23",
+    "13",
+    "32"
+   ],
+   "answer": "32",
+   "explanation": "先比十位，3 個十最多，所以 32 最大。"
+  },
+  {
+   "id": "g1-math-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "早上起床到中午以前，是哪一段時間？",
+   "options": [
+    "下午",
+    "晚上",
+    "上午"
+   ],
+   "answer": "上午",
+   "explanation": "中午以前的白天是上午。"
+  },
+  {
+   "id": "g1-math-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個算式的答案和 16－9 一樣？",
+   "options": [
+    "12－5",
+    "15－9",
+    "14－6",
+    "13－5"
+   ],
+   "answer": "12－5",
+   "explanation": "16－9＝7，12－5 也是 7。"
+  },
+  {
+   "id": "g1-math-069",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "同一天裡，下午 2 點比上午 10 點晚嗎？",
+   "answer": "是",
+   "explanation": "先過上午，再到下午，所以下午 2 點比較晚。"
+  },
+  {
+   "id": "g1-math-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "10、20、30、40，再來是多少？",
+   "options": [
+    "45",
+    "41",
+    "60",
+    "50"
+   ],
+   "answer": "50",
+   "explanation": "每次多 10，40 的後面是 50。"
+  },
+  {
+   "id": "g1-math-071",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "47 比 74 小嗎？",
+   "answer": "是",
+   "explanation": "47 有 4 個十，74 有 7 個十，所以 47 比較小。"
+  },
+  {
+   "id": "g1-math-072",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "9＋8 和 8＋8 比，誰的答案比較大？",
+   "options": [
+    "9＋8",
+    "一樣大",
+    "8＋8"
+   ],
+   "answer": "9＋8",
+   "explanation": "9 比 8 多 1，所以 9＋8 比較大。"
+  },
+  {
+   "id": "g1-math-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長針指著 6，短針在 7 和 8 的中間，是幾點？",
+   "options": [
+    "7 點",
+    "7 點半",
+    "8 點半",
+    "6 點半"
+   ],
+   "answer": "7 點半",
+   "explanation": "長針指著 6 是半點，短針走過 7，是 7 點半。"
+  },
+  {
+   "id": "g1-math-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個數比 45 大，又比 52 小？",
+   "options": [
+    "84",
+    "44",
+    "54",
+    "48"
+   ],
+   "answer": "48",
+   "explanation": "48 在 45 和 52 的中間。"
+  },
+  {
+   "id": "g1-math-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "樹上有 3 隻鳥，又飛來 2 隻，現在有幾隻？",
+   "options": [
+    "1 隻",
+    "5 隻",
+    "6 隻",
+    "4 隻"
+   ],
+   "answer": "5 隻",
+   "explanation": "又飛來是變多，3＋2＝5。"
+  },
+  {
+   "id": "g1-math-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "5 個 5 個數：5、10、15、20，再來是多少？",
+   "options": [
+    "25",
+    "22",
+    "21",
+    "30"
+   ],
+   "answer": "25",
+   "explanation": "每次多 5，20 的後面是 25。"
+  },
+  {
+   "id": "g1-math-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「合起來有多少」要用哪個符號？",
+   "options": [
+    "－",
+    "＋",
+    "＝"
+   ],
+   "answer": "＋",
+   "explanation": "合起來是把兩個數加在一起，用＋。"
+  },
+  {
+   "id": "g1-math-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「二十八」寫成數字是哪一個？",
+   "options": [
+    "82",
+    "28",
+    "18",
+    "208"
+   ],
+   "answer": "28",
+   "explanation": "二十是 2 個十，八是 8 個一，寫成 28。"
+  },
+  {
+   "id": "g1-math-079",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用同樣的色紙量，桌子長 9 張，椅子長 4 張，桌子比較長嗎？",
+   "answer": "是",
+   "explanation": "用一樣的色紙量，9 張比 4 張多，桌子比較長。"
+  },
+  {
+   "id": "g1-math-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「3＋4」裡面的「＋」叫做什麼？",
+   "options": [
+    "加號",
+    "等號",
+    "減號"
+   ],
+   "answer": "加號",
+   "explanation": "「＋」是加號，表示把兩個數合起來。"
+  },
+  {
+   "id": "g1-math-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鉛筆 6 元，尺 9 元，兩樣一起買要多少元？",
+   "options": [
+    "3 元",
+    "14 元",
+    "16 元",
+    "15 元"
+   ],
+   "answer": "15 元",
+   "explanation": "一起買要加起來，6＋9＝15。"
+  },
+  {
+   "id": "g1-math-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "8－8 等於多少？",
+   "options": [
+    "16",
+    "0",
+    "8",
+    "1"
+   ],
+   "answer": "0",
+   "explanation": "自己減自己，什麼都不剩，是 0。"
+  },
+  {
+   "id": "g1-math-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用同樣的積木量，書長 7 塊，盒子長 12 塊，差幾塊？",
+   "options": [
+    "19 塊",
+    "4 塊",
+    "5 塊",
+    "6 塊"
+   ],
+   "answer": "5 塊",
+   "explanation": "比相差多少用減法，12－7＝5。"
+  },
+  {
+   "id": "g1-math-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個算式和 5＋8 的答案一樣？",
+   "options": [
+    "8＋5",
+    "8＋8",
+    "5＋5",
+    "8－5"
+   ],
+   "answer": "8＋5",
+   "explanation": "兩個數相加，前後交換，答案不變。"
+  },
+  {
+   "id": "g1-math-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鉛筆、襪子、尺、橡皮擦，哪一個跟別的不同類？",
+   "options": [
+    "鉛筆",
+    "橡皮擦",
+    "襪子",
+    "尺"
+   ],
+   "answer": "襪子",
+   "explanation": "襪子是穿的，別的都是文具。"
+  },
+  {
+   "id": "g1-math-086",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "11－4 等於 6 嗎？",
+   "answer": "否",
+   "explanation": "11－4＝7，不是 6。"
+  },
+  {
+   "id": "g1-math-087",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "一排有 9 隻鴨子，從左邊數，第 1 隻在最右邊嗎？",
+   "answer": "否",
+   "explanation": "從左邊開始數，第 1 隻在最左邊。"
+  },
+  {
+   "id": "g1-math-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "十位是 7，個位是 2 的數是多少？",
+   "options": [
+    "72",
+    "70",
+    "27",
+    "9"
+   ],
+   "answer": "72",
+   "explanation": "7 個十是 70，再加 2 個一，是 72。"
+  },
+  {
+   "id": "g1-math-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蘋果、香蕉、西瓜，可以分成哪一類？",
+   "options": [
+    "水果",
+    "衣服",
+    "文具"
+   ],
+   "answer": "水果",
+   "explanation": "這三樣都是可以吃的水果。"
+  },
+  {
+   "id": "g1-math-090",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "有 2、5、8 三張數字卡，選兩張排成一個數，最大是多少？",
+   "options": [
+    "82",
+    "52",
+    "85",
+    "58"
+   ],
+   "answer": "85",
+   "explanation": "十位放最大的 8，個位放第二大的 5，是 85。"
+  },
+  {
+   "id": "g1-math-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哥哥 12 歲，妹妹 7 歲，哥哥比妹妹大幾歲？",
+   "options": [
+    "4 歲",
+    "5 歲",
+    "19 歲",
+    "6 歲"
+   ],
+   "answer": "5 歲",
+   "explanation": "比大幾歲用減法，12－7＝5。"
+  },
+  {
+   "id": "g1-math-092",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「－」是減號嗎？",
+   "answer": "是",
+   "explanation": "「－」是減號，表示拿走或比多少。"
+  },
+  {
+   "id": "g1-math-093",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "紅球 15 顆，白球比紅球少 6 顆，白球有幾顆？",
+   "options": [
+    "11 顆",
+    "9 顆",
+    "6 顆",
+    "21 顆"
+   ],
+   "answer": "9 顆",
+   "explanation": "白球比較少，15－6＝9。"
+  },
+  {
+   "id": "g1-math-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "50 裡面有幾個十？",
+   "options": [
+    "1 個",
+    "10 個",
+    "5 個",
+    "50 個"
+   ],
+   "answer": "5 個",
+   "explanation": "10、20、30、40、50，數了 5 個十。"
+  },
+  {
+   "id": "g1-math-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1 張一百元可以換幾個十元？",
+   "options": [
+    "5 個",
+    "10 個",
+    "100 個",
+    "1 個"
+   ],
+   "answer": "10 個",
+   "explanation": "10 個十元合起來是 100 元。"
+  },
+  {
+   "id": "g1-math-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3 個十和 5 個一合起來是多少？",
+   "options": [
+    "35",
+    "8",
+    "53",
+    "30"
+   ],
+   "answer": "35",
+   "explanation": "3 個十是 30，再加 5 個一是 35。"
+  },
+  {
+   "id": "g1-math-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "46 的 4 表示多少？",
+   "options": [
+    "46",
+    "4",
+    "10",
+    "40"
+   ],
+   "answer": "40",
+   "explanation": "4 在十位，表示 4 個十，就是 40。"
+  },
+  {
+   "id": "g1-math-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "碗裡有 8 顆湯圓，再放 0 顆，現在有幾顆？",
+   "options": [
+    "8 顆",
+    "80 顆",
+    "9 顆",
+    "0 顆"
+   ],
+   "answer": "8 顆",
+   "explanation": "放 0 顆就是沒有增加，還是 8 顆。"
+  },
+  {
+   "id": "g1-math-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "7＋3 等於多少？",
+   "options": [
+    "10",
+    "11",
+    "9",
+    "4"
+   ],
+   "answer": "10",
+   "explanation": "7 再往後數 3 個，剛好數到 10。"
+  },
+  {
+   "id": "g1-math-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "10 個一可以換成幾個十？",
+   "options": [
+    "10 個",
+    "1 個",
+    "2 個",
+    "100 個"
+   ],
+   "answer": "1 個",
+   "explanation": "10 個一合起來就是 1 個十。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

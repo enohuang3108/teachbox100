@@ -1,0 +1,350 @@
+{
+ "questions": {
+  "g7-activity-001": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-002": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-003": {
+   "topic": "學習方法與自我管理"
+  },
+  "g7-activity-004": {
+   "topic": "食材選購與廚房衛生",
+   "source": "食藥署 https://www.fda.gov.tw/TC/PublishOtherEpaperContent.aspx?id=1530&tid=4915"
+  },
+  "g7-activity-005": {
+   "topic": "居家清潔與收納"
+  },
+  "g7-activity-006": {
+   "topic": "學習方法與自我管理",
+   "source": "https://en.wikipedia.org/wiki/SQ3R"
+  },
+  "g7-activity-007": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-008": {
+   "topic": "童軍精神與小隊",
+   "source": "塔克曼團體發展階段 https://en.wikipedia.org/wiki/Tuckman%27s_stages_of_group_development"
+  },
+  "g7-activity-009": {
+   "topic": "自我探索與人際"
+  },
+  "g7-activity-010": {
+   "topic": "休閒活動與服務學習"
+  },
+  "g7-activity-011": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-012": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-013": {
+   "topic": "食材選購與廚房衛生",
+   "source": "食藥署 https://www.fda.gov.tw/TC/newsContent.aspx?id=25079"
+  },
+  "g7-activity-014": {
+   "topic": "童軍精神與小隊",
+   "source": "新竹市光華國中童軍知識家 https://www.khjh.hc.edu.tw/uploads/1697118259524rYI8waIB.pdf"
+  },
+  "g7-activity-015": {
+   "topic": "休閒活動與服務學習"
+  },
+  "g7-activity-016": {
+   "topic": "家人溝通與家庭活動"
+  },
+  "g7-activity-017": {
+   "topic": "童軍精神與小隊",
+   "source": "https://blog.scoutingmagazine.org/2016/04/04/scout-handshake-left-hand"
+  },
+  "g7-activity-018": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-019": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-020": {
+   "topic": "學習方法與自我管理",
+   "source": "https://en.wikipedia.org/wiki/Distributed_practice"
+  },
+  "g7-activity-021": {
+   "topic": "家人溝通與家庭活動",
+   "source": "蓋瑞．巧門《愛之語》"
+  },
+  "g7-activity-022": {
+   "topic": "休閒活動與服務學習"
+  },
+  "g7-activity-023": {
+   "topic": "自我探索與人際",
+   "source": "https://en.wikipedia.org/wiki/Maslow%27s_hierarchy_of_needs"
+  },
+  "g7-activity-024": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-025": {
+   "topic": "學習方法與自我管理"
+  },
+  "g7-activity-026": {
+   "topic": "休閒活動與服務學習",
+   "source": "教育部服務學習推動方案 https://www.tlps.tp.edu.tw/30/308/news/19/2014-1/2014-1-29-11-47-26-nf1.doc"
+  },
+  "g7-activity-027": {
+   "topic": "學習方法與自我管理",
+   "source": "https://en.wikipedia.org/wiki/Testing_effect"
+  },
+  "g7-activity-028": {
+   "topic": "休閒活動與服務學習",
+   "source": "https://en.wikipedia.org/wiki/Reflective_practice"
+  },
+  "g7-activity-029": {
+   "topic": "自我探索與人際",
+   "source": "https://en.wikipedia.org/wiki/Maslow%27s_hierarchy_of_needs"
+  },
+  "g7-activity-030": {
+   "topic": "學習方法與自我管理"
+  },
+  "g7-activity-031": {
+   "topic": "學習方法與自我管理",
+   "source": "https://en.wikipedia.org/wiki/Forgetting_curve"
+  },
+  "g7-activity-032": {
+   "topic": "休閒活動與服務學習"
+  },
+  "g7-activity-033": {
+   "topic": "學習方法與自我管理",
+   "source": "https://en.wikipedia.org/wiki/Pomodoro_Technique"
+  },
+  "g7-activity-034": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-035": {
+   "topic": "學習方法與自我管理"
+  },
+  "g7-activity-036": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-037": {
+   "topic": "自我探索與人際",
+   "source": "https://en.wikipedia.org/wiki/Johari_window"
+  },
+  "g7-activity-038": {
+   "topic": "自我探索與人際"
+  },
+  "g7-activity-039": {
+   "topic": "居家清潔與收納"
+  },
+  "g7-activity-040": {
+   "topic": "休閒活動與服務學習",
+   "source": "教育部服務學習推動方案 https://www.tlps.tp.edu.tw/30/308/news/19/2014-1/2014-1-29-11-47-26-nf1.doc"
+  },
+  "g7-activity-041": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-042": {
+   "topic": "家人溝通與家庭活動"
+  },
+  "g7-activity-043": {
+   "topic": "家人溝通與家庭活動",
+   "source": "臺中市家庭教育中心 https://www.family.taichung.gov.tw/media/257184/家庭教育三折dm.pdf"
+  },
+  "g7-activity-044": {
+   "topic": "食材選購與廚房衛生",
+   "source": "食藥署 https://www.fda.gov.tw/TC/PublishOtherEpaperContent.aspx?id=1648&tid=5831"
+  },
+  "g7-activity-045": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-046": {
+   "topic": "童軍精神與小隊",
+   "source": "新竹市光華國中童軍知識家 https://www.khjh.hc.edu.tw/uploads/1697118259524rYI8waIB.pdf"
+  },
+  "g7-activity-047": {
+   "topic": "童軍精神與小隊"
+  },
+  "g7-activity-048": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-049": {
+   "topic": "食材選購與廚房衛生",
+   "source": "食藥署 https://www.fda.gov.tw/TC/newsContent.aspx?id=25079"
+  },
+  "g7-activity-050": {
+   "topic": "居家清潔與收納"
+  },
+  "g7-activity-051": {
+   "topic": "學習方法與自我管理"
+  },
+  "g7-activity-052": {
+   "topic": "童軍精神與小隊",
+   "source": "https://en.wikipedia.org/wiki/Scout_sign_and_salute"
+  },
+  "g7-activity-053": {
+   "topic": "學習方法與自我管理"
+  },
+  "g7-activity-054": {
+   "topic": "自我探索與人際",
+   "source": "https://en.wikipedia.org/wiki/Halo_effect"
+  },
+  "g7-activity-055": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-056": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-057": {
+   "topic": "學習方法與自我管理"
+  },
+  "g7-activity-058": {
+   "topic": "童軍精神與小隊",
+   "source": "新竹市光華國中童軍知識家 https://www.khjh.hc.edu.tw/uploads/1697118259524rYI8waIB.pdf"
+  },
+  "g7-activity-059": {
+   "topic": "居家清潔與收納"
+  },
+  "g7-activity-060": {
+   "topic": "食材選購與廚房衛生",
+   "source": "農業部 https://www.moa.gov.tw/ws.php?id=2515580"
+  },
+  "g7-activity-061": {
+   "topic": "居家清潔與收納"
+  },
+  "g7-activity-062": {
+   "topic": "自我探索與人際",
+   "source": "https://en.wikipedia.org/wiki/Pygmalion_effect"
+  },
+  "g7-activity-063": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-064": {
+   "topic": "童軍精神與小隊",
+   "source": "https://en.wikipedia.org/wiki/Social_loafing"
+  },
+  "g7-activity-065": {
+   "topic": "居家清潔與收納"
+  },
+  "g7-activity-066": {
+   "topic": "休閒活動與服務學習",
+   "source": "美國自行車聯盟 https://bikeleague.org"
+  },
+  "g7-activity-067": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-068": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-069": {
+   "topic": "居家清潔與收納"
+  },
+  "g7-activity-070": {
+   "topic": "居家清潔與收納"
+  },
+  "g7-activity-071": {
+   "topic": "居家清潔與收納"
+  },
+  "g7-activity-072": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-073": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-074": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-075": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-076": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-077": {
+   "topic": "學習方法與自我管理",
+   "source": "https://en.wikipedia.org/wiki/Cornell_Notes"
+  },
+  "g7-activity-078": {
+   "topic": "居家清潔與收納"
+  },
+  "g7-activity-079": {
+   "topic": "家人溝通與家庭活動"
+  },
+  "g7-activity-080": {
+   "topic": "休閒活動與服務學習",
+   "source": "臺北科技大學服務學習手冊 https://slc.ntut.edu.tw/var/file/45/1045/img/2000/103-1manual.pdf"
+  },
+  "g7-activity-081": {
+   "topic": "自我探索與人際",
+   "source": "https://en.wikipedia.org/wiki/Erikson%27s_stages_of_psychosocial_development"
+  },
+  "g7-activity-082": {
+   "topic": "家人溝通與家庭活動",
+   "source": "蓋瑞．巧門《愛之語》"
+  },
+  "g7-activity-083": {
+   "topic": "童軍精神與小隊",
+   "source": "國旗下半旗實施辦法 https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020061"
+  },
+  "g7-activity-084": {
+   "topic": "食材選購與廚房衛生",
+   "source": "食藥署 https://www.fda.gov.tw/TC/PublishOtherEpaperContent.aspx?id=1648&tid=5831"
+  },
+  "g7-activity-085": {
+   "topic": "童軍精神與小隊",
+   "source": "新竹市光華國中童軍知識家 https://www.khjh.hc.edu.tw/uploads/1697118259524rYI8waIB.pdf"
+  },
+  "g7-activity-086": {
+   "topic": "自我探索與人際",
+   "source": "https://en.wikipedia.org/wiki/Bystander_effect"
+  },
+  "g7-activity-087": {
+   "topic": "童軍精神與小隊",
+   "source": "新竹市光華國中童軍知識家 https://www.khjh.hc.edu.tw/uploads/1697118259524rYI8waIB.pdf"
+  },
+  "g7-activity-088": {
+   "topic": "居家清潔與收納",
+   "source": "法務部所屬機關轉載消毒說明 https://www.ulp.moj.gov.tw/312584/312696/312704/312714/436772"
+  },
+  "g7-activity-089": {
+   "topic": "童軍精神與小隊",
+   "source": "新竹市光華國中童軍知識家 https://www.khjh.hc.edu.tw/uploads/1697118259524rYI8waIB.pdf"
+  },
+  "g7-activity-090": {
+   "topic": "自我探索與人際",
+   "source": "https://en.wikipedia.org/wiki/Johari_window"
+  },
+  "g7-activity-091": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-092": {
+   "topic": "童軍精神與小隊",
+   "source": "新竹市光華國中童軍知識家 https://www.khjh.hc.edu.tw/uploads/1697118259524rYI8waIB.pdf"
+  },
+  "g7-activity-093": {
+   "topic": "食材選購與廚房衛生"
+  },
+  "g7-activity-094": {
+   "topic": "學習方法與自我管理",
+   "source": "https://en.wikipedia.org/wiki/Theory_of_multiple_intelligences"
+  },
+  "g7-activity-095": {
+   "topic": "童軍精神與小隊",
+   "source": "塔克曼團體發展階段 https://en.wikipedia.org/wiki/Tuckman%27s_stages_of_group_development"
+  },
+  "g7-activity-096": {
+   "topic": "服裝形象與手縫"
+  },
+  "g7-activity-097": {
+   "topic": "食材選購與廚房衛生",
+   "source": "食藥署 https://www.fda.gov.tw/TC/PublishOtherEpaperContent.aspx?id=1648&tid=5831"
+  },
+  "g7-activity-098": {
+   "topic": "居家清潔與收納",
+   "source": "公視新聞（醫師說明） https://news.pts.org.tw/article/517369"
+  },
+  "g7-activity-099": {
+   "topic": "食材選購與廚房衛生",
+   "source": "食藥署 https://www.fda.gov.tw/TC/PublishOtherEpaperContent.aspx?id=1530&tid=4915"
+  },
+  "g7-activity-100": {
+   "topic": "休閒活動與服務學習"
+  }
+ }
+}

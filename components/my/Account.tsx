@@ -1,0 +1,74 @@
+"use client";
+
+import { GoogleMark } from "@/components/atoms/GoogleMark";
+import { useSync, useSyncState } from "@/lib/library/state";
+import { signIn, sync, watch } from "@/lib/library/sync";
+import { cn } from "@/lib/utils";
+import { Link } from "next-view-transitions";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { toast } from "sonner";
+
+const LINK = "text-ink focus-visible:ring-ring cursor-pointer rounded font-bold underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2";
+
+export function SignInButton({ label, className }: { label: string; className?: string }) {
+  const [going, setGoing] = useState(false);
+  return (
+    <button
+      type="button"
+      disabled={going}
+      onClick={() => {
+        setGoing(true);
+        signIn().catch(() => {
+          setGoing(false);
+          toast.error("現在連不上登入服務，請稍後再試");
+        });
+      }}
+      className={cn(
+        "bg-paper text-ink ring-ink/15 hover:bg-sand duration-hover focus-visible:ring-ring inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full font-extrabold whitespace-nowrap ring-1 transition-[background-color,transform] ease-out outline-none focus-visible:ring-2 active:scale-[0.97] disabled:opacity-60",
+        className,
+      )}
+    >
+      <GoogleMark />
+      {going ? "前往 Google…" : label}
+    </button>
+  );
+}
+
+const useAccount = () => {
+  const user = useSyncState((s) => s.user);
+  const { status, over } = useSync();
+  // 登入狀態存在瀏覽器，server 畫的時候還不知道
+  const ready = useSyncExternalStore(() => () => {}, () => true, () => false);
+  useEffect(watch, []);
+  return { user: ready ? user : null, status, over };
+};
+
+/** 遊戲設定裡題庫、名單標題旁的小按鈕 */
+export function SyncButton() {
+  const { user, status } = useAccount();
+  return user && status !== "expired" ? (
+    <Link href="/my/banks" className="text-caption text-muted-foreground hover:text-ink shrink-0 rounded px-1 py-2">
+      {status === "syncing" ? "同步中…" : status === "failed" ? "還沒同步" : "已同步"}
+    </Link>
+  ) : (
+    <SignInButton label={user ? "重新登入" : "登入 Google 同步教材"} className="h-9 px-3.5 text-[13px]" />
+  );
+}
+
+/** 「我的教材」左欄下面：存在哪裡、同步得怎麼樣。帳號本身（信箱、登出）在右上角的頭像裡 */
+export function Account({ count }: { count: string }) {
+  const { user, status, over } = useAccount();
+  const skipped = useSyncState((s) => Object.keys(s.skipped).length);
+  return (
+    <div className="space-y-3">
+      <p aria-live="polite">
+        <span className="text-ink font-bold tabular-nums">{count}</span>，
+        {!user ? "只存在這台裝置。" : status === "syncing" ? "同步中…" : status === "failed" ? "還沒同步到帳號。" : status === "expired" ? "登入過期了，改動先存在這台。" : "已同步到帳號。"}
+        {user && status === "failed" && <button type="button" onClick={() => void sync()} className={cn(LINK, "ml-1")}>再試一次</button>}
+      </p>
+      {(!user || status === "expired") && <SignInButton label={user ? "重新登入" : "登入 Google 同步教材"} className="h-12 w-full px-5 text-base sm:w-auto lg:w-full" />}
+      {user && over > 0 && <p className="text-warning-ink">有 {over} 份太大或超過數量上限，只留在這台裝置。</p>}
+      {user && skipped > 0 && <p className="text-warning-ink">有 {skipped} 堂課這台裝置放不下，還在帳號裡。刪掉用不到的課程就會補上。</p>}
+    </div>
+  );
+}

@@ -4,8 +4,8 @@ import { boardAspect, gridFor } from "@/lib/territory/grid";
 import { SCENE, SCENE_SIZE } from "./generated/scene";
 
 const KEY = "territory-grid";
-/** 沒開過這頁的裝置：內建題庫、自動大小的格數（lib/territory/grid.test.ts 會檢查還對不對） */
-export const DEFAULT_CELLS = 12;
+/** 沒開過這頁的裝置：示範題庫、自動大小的格數（lib/territory/grid.test.ts 會檢查還對不對） */
+export const DEFAULT_CELLS = 15;
 
 /** 島的大小照題庫與設定變，但那些要等 React 才讀得到：先照上次的格數畫，真的盤面到了不一樣再重蓋 */
 function lastGrid() {

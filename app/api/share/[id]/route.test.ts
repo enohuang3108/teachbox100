@@ -68,10 +68,10 @@ describe("GET /api/share/[id]", () => {
     expect(readShare).toHaveBeenCalledWith("abcdEFGH");
   });
 
-  it("沒帶題目的出題遊戲標內建題庫", async () => {
+  it("沒帶題目的出題遊戲標示範題庫", async () => {
     readShare.mockResolvedValue({ unit: "monopoly", hash: monopolyDefault, expiresAt: 1 });
     expect(await (await get("abcdEFGH")).json()).toMatchObject({
-      bank: "內建題庫",
+      bank: "示範題庫",
     });
   });
 

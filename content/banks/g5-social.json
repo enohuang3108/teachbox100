@@ -1,0 +1,1302 @@
+{
+ "id": "g5-social",
+ "title": "108 課綱 5 年級社會",
+ "grade": 5,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g5-social-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1930 年帶領部分賽德克族人發起霧社事件的是誰？",
+   "options": [
+    "樂信．瓦旦",
+    "拉荷．阿雷",
+    "蔣渭水",
+    "莫那．魯道"
+   ],
+   "answer": "莫那．魯道",
+   "explanation": "部分賽德克族人不滿日本的高壓統治和勞役，起來反抗。"
+  },
+  {
+   "id": "g5-social-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鄭氏時期讓士兵在平時耕種，最主要是為了解決什麼問題？",
+   "options": [
+    "士兵人數太少",
+    "糧食不足",
+    "城堡太大",
+    "船隻太多"
+   ],
+   "answer": "糧食不足",
+   "explanation": "軍隊和移民來到臺灣後，需要很多糧食，所以派軍隊開墾。"
+  },
+  {
+   "id": "g5-social-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大雨過後，山區溪水突然變混濁，還聽見轟隆聲，應該怎麼做？",
+   "options": [
+    "沿著溪谷往下游走",
+    "到溪邊看是什麼聲音",
+    "快離開溪邊往高處走",
+    "留在原地搭帳篷"
+   ],
+   "answer": "快離開溪邊往高處走",
+   "explanation": "這可能是土石流要來了，要快點離開溪谷到安全的地方。"
+  },
+  {
+   "id": "g5-social-004",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "只要是傳統習俗，就算違反法律也能照做嗎？",
+   "answer": "否",
+   "explanation": "習俗值得尊重，但不能違反法律或傷害別人。"
+  },
+  {
+   "id": "g5-social-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1921 年起，林獻堂等人多次向日本帝國議會請願，希望爭取什麼？",
+   "options": [
+    "設立民選的臺灣議會",
+    "取消所有的學校",
+    "由日本增派更多軍隊",
+    "恢復清帝國的統治"
+   ],
+   "answer": "設立民選的臺灣議會",
+   "explanation": "林獻堂等人多次請願，希望臺灣人能參與政治決定。"
+  },
+  {
+   "id": "g5-social-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日治初期興建阿里山鐵路，最主要的目的是什麼？",
+   "options": [
+    "運送木材",
+    "運送海鹽",
+    "運送汽車",
+    "載學生上學"
+   ],
+   "answer": "運送木材",
+   "explanation": "阿里山有珍貴的檜木，鐵路用來把木材運下山。"
+  },
+  {
+   "id": "g5-social-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鄭氏時期在臺南興建、有「全臺首學」之稱的是什麼地方？",
+   "options": [
+    "天后宮",
+    "赤崁樓",
+    "億載金城",
+    "孔廟"
+   ],
+   "answer": "孔廟",
+   "explanation": "臺南孔廟在 1665 年創建，陳永華推動教育。"
+  },
+  {
+   "id": "g5-social-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "工廠把木頭做成桌椅再拿去賣，這種活動叫做什麼？",
+   "options": [
+    "消費",
+    "投資",
+    "生產",
+    "儲蓄"
+   ],
+   "answer": "生產",
+   "explanation": "把原料變成商品或提供服務，都是生產活動。"
+  },
+  {
+   "id": "g5-social-009",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "颱風雨也能為水庫補充用水嗎？",
+   "answer": "是",
+   "explanation": "颱風會帶來災害，但雨水也是臺灣重要的水源。"
+  },
+  {
+   "id": "g5-social-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣原住民族的語言，屬於哪一個語系？",
+   "options": [
+    "印歐語系",
+    "南島語系",
+    "漢藏語系",
+    "阿爾泰語系"
+   ],
+   "answer": "南島語系",
+   "explanation": "臺灣原住民族的語言屬於南島語系。"
+  },
+  {
+   "id": "g5-social-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "生產商品需要土地、資金、勞動力和技術。工人的付出屬於哪一項？",
+   "options": [
+    "土地",
+    "資金",
+    "勞動力",
+    "技術"
+   ],
+   "answer": "勞動力",
+   "explanation": "工人付出體力和腦力，就是勞動力。"
+  },
+  {
+   "id": "g5-social-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "荷蘭人招募漢人來臺灣，種植稻米和哪一種作物來賺取利潤？",
+   "options": [
+    "甘蔗",
+    "咖啡",
+    "小麥",
+    "蘋果"
+   ],
+   "answer": "甘蔗",
+   "explanation": "甘蔗可以製糖，糖是當時重要的外銷商品。"
+  },
+  {
+   "id": "g5-social-013",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "法律保障人民的權利，也限制會傷害別人的行為嗎？",
+   "answer": "是",
+   "explanation": "法律能保護大家，也維持社會秩序。"
+  },
+  {
+   "id": "g5-social-014",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "臺灣是四面環海的島嶼嗎？",
+   "answer": "是",
+   "explanation": "臺灣四周都是海洋，海洋影響氣候、交通和生活。"
+  },
+  {
+   "id": "g5-social-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "排隊買票、不插隊，主要屬於哪一種社會規範？",
+   "options": [
+    "國家的憲法",
+    "道德與禮儀",
+    "宗教的教義",
+    "學校的校規"
+   ],
+   "answer": "道德與禮儀",
+   "explanation": "排隊是大家共同遵守的禮貌，表示尊重別人。"
+  },
+  {
+   "id": "g5-social-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "由八田與一負責設計，完工後灌溉雲林、臺南一帶農田的工程是什麼？",
+   "options": [
+    "八堡圳",
+    "瑠公圳",
+    "日月潭發電廠",
+    "嘉南大圳"
+   ],
+   "answer": "嘉南大圳",
+   "explanation": "嘉南大圳和烏山頭水庫在 1930 年完工。"
+  },
+  {
+   "id": "g5-social-017",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "社會規範會因為時代或地方不同而改變嗎？",
+   "answer": "是",
+   "explanation": "不同時代和地方的生活方式不同，規範也會有差異。"
+  },
+  {
+   "id": "g5-social-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣常常發生地震，主要和什麼有關？",
+   "options": [
+    "位在板塊交界",
+    "夏天氣溫很高",
+    "河川又短又急",
+    "四面都有海"
+   ],
+   "answer": "位在板塊交界",
+   "explanation": "臺灣在歐亞板塊和菲律賓海板塊交界，板塊擠壓容易發生地震。"
+  },
+  {
+   "id": "g5-social-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1908 年全線通車，連接基隆到高雄的交通建設是什麼？",
+   "options": [
+    "國道一號",
+    "高速鐵路",
+    "縱貫鐵路",
+    "阿里山鐵路"
+   ],
+   "answer": "縱貫鐵路",
+   "explanation": "縱貫鐵路讓臺灣西部南北往來更快速。"
+  },
+  {
+   "id": "g5-social-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鄭氏政權和英國東印度公司訂約通商，主要是為了什麼？",
+   "options": [
+    "取得更多耕地",
+    "增加貿易收入",
+    "請英國人來統治",
+    "學習種植水稻"
+   ],
+   "answer": "增加貿易收入",
+   "explanation": "清朝封鎖沿海，鄭氏政權需要靠海外貿易取得物資和收入。"
+  },
+  {
+   "id": "g5-social-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣的河川大多短又急，最主要的原因是什麼？",
+   "options": [
+    "平原面積太大",
+    "整年都不下雨",
+    "河川都流向湖泊",
+    "山高又離海很近"
+   ],
+   "answer": "山高又離海很近",
+   "explanation": "高山離海近，坡度陡，河水很快就流進海裡。"
+  },
+  {
+   "id": "g5-social-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "北回歸線通過臺灣島的哪個部分？",
+   "options": [
+    "中南部",
+    "最北端",
+    "完全沒有通過",
+    "最南端"
+   ],
+   "answer": "中南部",
+   "explanation": "北回歸線通過嘉義、花蓮等地，在臺灣島的中南部。"
+  },
+  {
+   "id": "g5-social-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日治時期推行標準時間和星期制，對人們的生活有什麼影響？",
+   "options": [
+    "不必再工作",
+    "每天日出才能吃飯",
+    "養成守時的習慣",
+    "不再使用時鐘"
+   ],
+   "answer": "養成守時的習慣",
+   "explanation": "學校、工廠和火車都按照時刻運作，人們逐漸重視守時。"
+  },
+  {
+   "id": "g5-social-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣很早就有來自各地的船隻停靠，和哪一項位置特色最有關？",
+   "options": [
+    "海面整年結冰",
+    "位在大陸的中央",
+    "四周都是沙漠",
+    "位在海上交通要道"
+   ],
+   "answer": "位在海上交通要道",
+   "explanation": "臺灣位在東亞海上航線的中途，方便船隻停靠和貿易。"
+  },
+  {
+   "id": "g5-social-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣島和菲律賓之間，隔著哪一個海峽？",
+   "options": [
+    "臺灣海峽",
+    "巴士海峽",
+    "對馬海峽",
+    "朝鮮海峽"
+   ],
+   "answer": "巴士海峽",
+   "explanation": "巴士海峽在臺灣南方，是臺灣和菲律賓間的重要航道。"
+  },
+  {
+   "id": "g5-social-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "劉銘傳在臺灣推動的建設，下面哪一項正確？",
+   "options": [
+    "設立公學校",
+    "興建鐵路",
+    "開闢橫貫公路",
+    "興建嘉南大圳"
+   ],
+   "answer": "興建鐵路",
+   "explanation": "劉銘傳推動鐵路、電報和郵政等建設。"
+  },
+  {
+   "id": "g5-social-027",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "史前時代，人類已經會用石頭做工具嗎？",
+   "answer": "是",
+   "explanation": "人類很早就用石頭做成砍、切、刮等工具。"
+  },
+  {
+   "id": "g5-social-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "芒果盛產、數量突然變很多，但買的人沒有增加，價格通常會怎麼樣？",
+   "options": [
+    "下降",
+    "上升",
+    "完全不變",
+    "變成零元"
+   ],
+   "answer": "下降",
+   "explanation": "數量多、買的人沒有變多，價格通常會下降。"
+  },
+  {
+   "id": "g5-social-029",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "荷蘭人離開臺灣後，西拉雅人還繼續使用新港文字嗎？",
+   "answer": "是",
+   "explanation": "西拉雅人之後仍用羅馬字母寫契約，用了一百多年。"
+  },
+  {
+   "id": "g5-social-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "17 世紀來到臺灣南部，建立熱蘭遮城的是哪一國人？",
+   "options": [
+    "美國人",
+    "葡萄牙人",
+    "英國人",
+    "荷蘭人"
+   ],
+   "answer": "荷蘭人",
+   "explanation": "荷蘭人在 1624 年到臺灣南部，在今天的安平建熱蘭遮城。"
+  },
+  {
+   "id": "g5-social-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安把錢全部投資在同一家公司，最大的風險是什麼？",
+   "options": [
+    "公司會送太多東西",
+    "存錢的利息太高",
+    "可能一次賠掉很多",
+    "朋友會知道他的錢"
+   ],
+   "answer": "可能一次賠掉很多",
+   "explanation": "把錢都放在同一個地方，一旦虧損，就會損失很大。"
+  },
+  {
+   "id": "g5-social-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「一府二鹿三艋舺」中，三個地方當時會繁榮，主要因為什麼？",
+   "options": [
+    "都生產大量石油",
+    "是貨物進出的港口",
+    "都有鐵路經過",
+    "都位在高山上"
+   ],
+   "answer": "是貨物進出的港口",
+   "explanation": "府城、鹿港和艋舺都靠港口貿易發展起來。"
+  },
+  {
+   "id": "g5-social-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清帝國時期，漢人移民大多從哪裡渡海來臺灣？",
+   "options": [
+    "日本和韓國",
+    "越南和泰國",
+    "福建和廣東",
+    "北京和天津"
+   ],
+   "answer": "福建和廣東",
+   "explanation": "當時的漢人移民多數來自中國東南沿海的福建和廣東。"
+  },
+  {
+   "id": "g5-social-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "買東西發生糾紛，可以打哪一支消費者服務專線？",
+   "options": [
+    "117",
+    "119",
+    "104",
+    "1950"
+   ],
+   "answer": "1950",
+   "explanation": "1950 是全國消費者服務專線。"
+  },
+  {
+   "id": "g5-social-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "17 世紀時，哪一國人曾在臺灣北部的基隆和淡水建立城堡？",
+   "options": [
+    "西班牙人",
+    "俄國人",
+    "德國人",
+    "法國人"
+   ],
+   "answer": "西班牙人",
+   "explanation": "西班牙人在 1626 年到臺灣北部，1642 年被荷蘭人趕走。"
+  },
+  {
+   "id": "g5-social-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "日治後期，總督府推動臺灣人說日語、改日本姓名，這叫做什麼？",
+   "options": [
+    "皇民化運動",
+    "開港通商",
+    "臺灣民主國",
+    "新文化運動"
+   ],
+   "answer": "皇民化運動",
+   "explanation": "戰爭時期，日本希望臺灣人在生活和思想上成為日本人。"
+  },
+  {
+   "id": "g5-social-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從山腳到高山頂，看到的樹木種類不同，最主要是因為什麼改變了？",
+   "options": [
+    "海水深度",
+    "氣溫",
+    "晝夜長短",
+    "地球經度"
+   ],
+   "answer": "氣溫",
+   "explanation": "地勢越高氣溫越低，適合生長的植物也不一樣。"
+  },
+  {
+   "id": "g5-social-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蔣渭水等人在 1921 年成立臺灣文化協會，主要是想做什麼？",
+   "options": [
+    "管理全島鐵路",
+    "興建新的糖廠",
+    "訓練日本軍人",
+    "提升民眾的知識"
+   ],
+   "answer": "提升民眾的知識",
+   "explanation": "協會舉辦演講、設置讀報社，推廣文化和新知識。"
+  },
+  {
+   "id": "g5-social-039",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "臺灣原住民族各族的語言、服飾和祭典都一樣嗎？",
+   "answer": "否",
+   "explanation": "每一族都有自己的語言、服飾和祭典，不能一概而論。"
+  },
+  {
+   "id": "g5-social-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣島面積較大的平原，多數分布在哪一邊？",
+   "options": [
+    "高山地區",
+    "島的正中央",
+    "西部",
+    "東部海岸"
+   ],
+   "answer": "西部",
+   "explanation": "西部有嘉南平原等寬廣的平原，人口也較密集。"
+  },
+  {
+   "id": "g5-social-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣的高大山脈，大致朝哪個方向延伸？",
+   "options": [
+    "沒有固定方向",
+    "東西方向",
+    "南北方向",
+    "沿著海岸繞一圈"
+   ],
+   "answer": "南北方向",
+   "explanation": "中央山脈等高山大致南北延伸，像島嶼的屋脊。"
+  },
+  {
+   "id": "g5-social-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "葡萄牙語「Formosa」（福爾摩沙）的意思是什麼？",
+   "options": [
+    "美麗的",
+    "炎熱的",
+    "危險的",
+    "遙遠的"
+   ],
+   "answer": "美麗的",
+   "explanation": "歐洲人用這個名稱稱呼臺灣，意思是美麗的島。"
+  },
+  {
+   "id": "g5-social-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "清帝國時期，不同祖籍的移民常發生衝突，最常見的原因是什麼？",
+   "options": [
+    "爭取做官的機會",
+    "爭奪土地和水源",
+    "爭奪外國的商船",
+    "爭論對日本的看法"
+   ],
+   "answer": "爭奪土地和水源",
+   "explanation": "開墾需要土地和灌溉用水，利益衝突容易引起械鬥。"
+  },
+  {
+   "id": "g5-social-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "買東西前，先看商品的成分和製造日期，是哪一種行為？",
+   "options": [
+    "不相信所有的人",
+    "破壞商品包裝",
+    "浪費店家時間",
+    "保護自己的權益"
+   ],
+   "answer": "保護自己的權益",
+   "explanation": "看清楚標示，才知道商品是否安全、適不適合自己。"
+  },
+  {
+   "id": "g5-social-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1860 年代臺灣開港通商後，哪三樣商品大量賣到世界各地？",
+   "options": [
+    "米、煤、石油",
+    "鹿皮、瓷器、鐘錶",
+    "香蕉、咖啡、棉花",
+    "茶、糖、樟腦"
+   ],
+   "answer": "茶、糖、樟腦",
+   "explanation": "茶、糖和樟腦是當時重要的外銷商品，北部也因此更繁榮。"
+  },
+  {
+   "id": "g5-social-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一項是民俗習慣，不是法律規定？",
+   "options": [
+    "騎機車戴安全帽",
+    "開車繫安全帶",
+    "過年貼春聯",
+    "商品要標示成分"
+   ],
+   "answer": "過年貼春聯",
+   "explanation": "過年貼春聯是流傳下來的習俗，不做也不會受罰。"
+  },
+  {
+   "id": "g5-social-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1895 年日軍來到臺灣接收時，臺灣發生了什麼情形？",
+   "options": [
+    "許多人起來抵抗",
+    "沒有任何戰鬥",
+    "全島都沒有人居住",
+    "荷蘭軍隊出面抵抗"
+   ],
+   "answer": "許多人起來抵抗",
+   "explanation": "臺灣民主國成立，各地也有人民組織起來抵抗。"
+  },
+  {
+   "id": "g5-social-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "日治時期，日本在臺灣設立的最高統治機關是什麼？",
+   "options": [
+    "荷蘭東印度公司",
+    "臺灣總督府",
+    "臺灣省政府",
+    "臺灣巡撫衙門"
+   ],
+   "answer": "臺灣總督府",
+   "explanation": "總督府統治臺灣，總督掌握很大的權力。"
+  },
+  {
+   "id": "g5-social-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣雨量多，卻常常缺水。下面哪一項是主要原因？",
+   "options": [
+    "河水很快流入海",
+    "雨水都是鹹的",
+    "水庫不能存雨水",
+    "雨量每天都相同"
+   ],
+   "answer": "河水很快流入海",
+   "explanation": "雨量集中在某些季節，河川又短又急，雨水不容易留住。"
+  },
+  {
+   "id": "g5-social-050",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同樣是冬天，臺灣西南部的雨比東北部少很多，主要原因是什麼？",
+   "options": [
+    "離海洋太遠",
+    "地面全是沙漠",
+    "氣溫比高山更低",
+    "位在山脈的背風面"
+   ],
+   "answer": "位在山脈的背風面",
+   "explanation": "東北季風先在東北部下雨，越過山脈後變得乾燥。"
+  },
+  {
+   "id": "g5-social-051",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "多買一些很快會壞的特價食物，吃不完就丟，是聰明的消費嗎？",
+   "answer": "否",
+   "explanation": "吃不完丟掉，浪費錢，也浪費資源。"
+  },
+  {
+   "id": "g5-social-052",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩個人對契約內容有爭執，自己無法解決，最合適的做法是什麼？",
+   "options": [
+    "在網路公布對方住址",
+    "請法院或調解會處理",
+    "把對方的東西拿走",
+    "找很多人去嚇對方"
+   ],
+   "answer": "請法院或調解會處理",
+   "explanation": "可以申請調解或向法院提出訴訟，用合法的方式解決。"
+  },
+  {
+   "id": "g5-social-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣最高的山是哪一座？",
+   "options": [
+    "雪山",
+    "合歡山",
+    "玉山",
+    "阿里山"
+   ],
+   "answer": "玉山",
+   "explanation": "玉山主峰高 3952 公尺，是臺灣最高的山。"
+  },
+  {
+   "id": "g5-social-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "住在蘭嶼，以拼板舟和飛魚文化聞名的是哪一族？",
+   "options": [
+    "泰雅族",
+    "布農族",
+    "鄒族",
+    "雅美族（達悟族）"
+   ],
+   "answer": "雅美族（達悟族）",
+   "explanation": "雅美族（達悟族）住在蘭嶼，擅長用木板拼接造船。"
+  },
+  {
+   "id": "g5-social-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一種理財方式，風險通常最低？",
+   "options": [
+    "買一家公司的股票",
+    "借錢去買股票",
+    "把錢存在銀行",
+    "投資不認識的網站"
+   ],
+   "answer": "把錢存在銀行",
+   "explanation": "銀行存款較安全、較穩定，但得到的利息通常也較少。"
+  },
+  {
+   "id": "g5-social-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在我國，法律由哪一個機關制定？",
+   "options": [
+    "行政院",
+    "立法院",
+    "司法院",
+    "監察院"
+   ],
+   "answer": "立法院",
+   "explanation": "立法院負責制定和修改法律。"
+  },
+  {
+   "id": "g5-social-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「史前時代」是指還沒有什麼的時代？",
+   "options": [
+    "文字記錄",
+    "人類",
+    "火",
+    "石頭"
+   ],
+   "answer": "文字記錄",
+   "explanation": "史前時代沒有文字記錄，要靠考古發現來了解。"
+  },
+  {
+   "id": "g5-social-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "史前人類從採集打獵，進步到種植作物，生活最可能出現什麼改變？",
+   "options": [
+    "每天搬到新地方",
+    "不再需要食物",
+    "不再使用工具",
+    "可以長期定居"
+   ],
+   "answer": "可以長期定居",
+   "explanation": "會種植作物後，食物較穩定，人們就能在一個地方住下來。"
+  },
+  {
+   "id": "g5-social-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地震搖晃時，在教室裡應該先做什麼？",
+   "options": [
+    "急著搶先往外跑",
+    "趴下、掩護、穩住",
+    "跑去搭電梯",
+    "衝到窗戶旁邊"
+   ],
+   "answer": "趴下、掩護、穩住",
+   "explanation": "先躲在堅固的桌下保護頭頸，搖晃停止後再依指示離開。"
+  },
+  {
+   "id": "g5-social-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在工地挖到疑似史前陶片，應該怎麼做？",
+   "options": [
+    "快點用土埋起來",
+    "帶回家當收藏",
+    "停工並通知主管機關",
+    "在網路上賣掉"
+   ],
+   "answer": "停工並通知主管機關",
+   "explanation": "依法要停止工程並通報，請專家來處理。"
+  },
+  {
+   "id": "g5-social-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想了解史前人類吃什麼，考古學家最可能研究哪一種東西？",
+   "options": [
+    "貝殼和獸骨",
+    "當時拍的照片",
+    "皇帝寫的日記",
+    "報紙上的廣告"
+   ],
+   "answer": "貝殼和獸骨",
+   "explanation": "史前人類吃剩的貝殼和獸骨，能說明他們的食物。"
+  },
+  {
+   "id": "g5-social-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "冬天時，臺灣東北部常常下雨，最主要受到什麼影響？",
+   "options": [
+    "海流",
+    "西南季風",
+    "東北季風",
+    "地熱"
+   ],
+   "answer": "東北季風",
+   "explanation": "東北季風帶來海上水氣，被山地阻擋後容易下雨。"
+  },
+  {
+   "id": "g5-social-063",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "荷蘭人和西班牙人曾在同一段時期，分別占有臺灣南部和北部嗎？",
+   "answer": "是",
+   "explanation": "1626 年到 1642 年間，兩國各在臺灣的南部和北部活動。"
+  },
+  {
+   "id": "g5-social-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「新港文書」是原住民用哪一種文字寫下的契約？",
+   "options": [
+    "注音符號",
+    "甲骨文",
+    "日文假名",
+    "羅馬字母"
+   ],
+   "answer": "羅馬字母",
+   "explanation": "荷蘭傳教士教新港社人用羅馬字母記錄自己的語言。"
+  },
+  {
+   "id": "g5-social-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種天氣現象在夏、秋兩季常帶來狂風和豪雨？",
+   "options": [
+    "寒流",
+    "颱風",
+    "乾旱",
+    "濃霧"
+   ],
+   "answer": "颱風",
+   "explanation": "颱風在夏、秋較常侵襲臺灣，會帶來強風豪雨。"
+  },
+  {
+   "id": "g5-social-066",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在荷蘭人來到臺灣以前，島上沒有任何人居住嗎？",
+   "answer": "否",
+   "explanation": "原住民族早就在臺灣各地生活，有自己的語言和文化。"
+  },
+  {
+   "id": "g5-social-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "日治時期臺灣兒童和日本兒童大多分開上學，這反映了什麼？",
+   "options": [
+    "受到差別待遇",
+    "臺灣兒童不必識字",
+    "學校數量太多",
+    "兩邊機會完全相同"
+   ],
+   "answer": "受到差別待遇",
+   "explanation": "兩種學校的資源和升學機會不同，反映當時的不平等。"
+  },
+  {
+   "id": "g5-social-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣位在哪一個大洋的西側？",
+   "options": [
+    "大西洋",
+    "太平洋",
+    "印度洋",
+    "北極海"
+   ],
+   "answer": "太平洋",
+   "explanation": "臺灣在亞洲東邊、太平洋的西側，四面都是海。"
+  },
+  {
+   "id": "g5-social-069",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "清帝國派誰率軍打敗鄭氏政權？",
+   "options": [
+    "施琅",
+    "沈葆楨",
+    "劉永福",
+    "劉銘傳"
+   ],
+   "answer": "施琅",
+   "explanation": "施琅在 1683 年攻下澎湖，鄭氏政權隨後投降。"
+  },
+  {
+   "id": "g5-social-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小美在網路上撿到別人的帳號密碼，直接登入使用，這樣做會怎麼樣？",
+   "options": [
+    "因為好玩沒關係",
+    "只是不太禮貌",
+    "沒被發現就合法",
+    "可能違反法律"
+   ],
+   "answer": "可能違反法律",
+   "explanation": "沒有得到同意就登入別人的帳號，可能觸犯刑法。"
+  },
+  {
+   "id": "g5-social-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在臺東的遺址裡，發現花蓮才出產的玉料，最能說明什麼？",
+   "options": [
+    "當時已經有文字",
+    "當時的人不種作物",
+    "當時已有交換往來",
+    "當時的人都住山洞"
+   ],
+   "answer": "當時已有交換往來",
+   "explanation": "玉料從產地傳到別處，表示不同地方的人有交換或往來。"
+  },
+  {
+   "id": "g5-social-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣的梅雨季，大約在每年的什麼時候？",
+   "options": [
+    "5 月到 6 月",
+    "1 月到 2 月",
+    "11 月到 12 月",
+    "8 月到 9 月"
+   ],
+   "answer": "5 月到 6 月",
+   "explanation": "春天和夏天交替時，鋒面常停留在臺灣附近，帶來連續的雨。"
+  },
+  {
+   "id": "g5-social-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1895 年，清帝國在哪一份條約中把臺灣、澎湖割讓給日本？",
+   "options": [
+    "天津條約",
+    "馬關條約",
+    "北京條約",
+    "南京條約"
+   ],
+   "answer": "馬關條約",
+   "explanation": "清帝國在甲午戰爭戰敗後，簽訂馬關條約。"
+  },
+  {
+   "id": "g5-social-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "荷蘭人來到臺灣，最主要的目的是什麼？",
+   "options": [
+    "開採石油",
+    "興建鐵路",
+    "發展貿易",
+    "推廣新的稻米"
+   ],
+   "answer": "發展貿易",
+   "explanation": "荷蘭東印度公司把臺灣當作和中國、日本等地貿易的據點。"
+  },
+  {
+   "id": "g5-social-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺東卑南遺址出土很多用什麼材料做的棺材？",
+   "options": [
+    "木頭",
+    "紅磚",
+    "陶土",
+    "石板"
+   ],
+   "answer": "石板",
+   "explanation": "卑南遺址有大量石板棺和精美的玉器。"
+  },
+  {
+   "id": "g5-social-076",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "選擇對環境友善的商品，能影響企業的生產方式嗎？",
+   "answer": "是",
+   "explanation": "買的人變多，企業就更願意生產對環境友善的商品。"
+  },
+  {
+   "id": "g5-social-077",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "目前的科學技術，能準確預報幾天後會在哪裡發生大地震嗎？",
+   "answer": "否",
+   "explanation": "地震無法準確預報，所以平時就要做好防震準備。"
+  },
+  {
+   "id": "g5-social-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "漢人移民開墾土地，對平埔族群最常造成什麼影響？",
+   "options": [
+    "失去部分土地",
+    "不再與漢人往來",
+    "全部搬到國外",
+    "獲得更多獵場"
+   ],
+   "answer": "失去部分土地",
+   "explanation": "漢人開墾範圍擴大，許多平埔族群的土地和生活空間變少。"
+  },
+  {
+   "id": "g5-social-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "商店宣傳「保證賺錢，絕不賠本」的投資，應該怎麼想？",
+   "options": [
+    "借錢來多買一些",
+    "可能是詐騙先查證",
+    "名額有限快點加入",
+    "介紹同學一起買"
+   ],
+   "answer": "可能是詐騙先查證",
+   "explanation": "投資都有風險，保證賺錢的說法很可能是詐騙。"
+  },
+  {
+   "id": "g5-social-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "清帝國時期，施世榜等人開鑿八堡圳，主要是為了什麼？",
+   "options": [
+    "阻擋敵人的船",
+    "運送木材出海",
+    "養殖大量鹹水魚",
+    "引水灌溉農田"
+   ],
+   "answer": "引水灌溉農田",
+   "explanation": "有了水圳，旱田能變成水田，稻米產量增加。"
+  },
+  {
+   "id": "g5-social-081",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "清帝國從一開始統治臺灣，就鼓勵所有人自由渡海來臺灣嗎？",
+   "answer": "否",
+   "explanation": "清帝國初期對渡海來臺有限制，但仍有許多人偷渡。"
+  },
+  {
+   "id": "g5-social-082",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "網路普及後，政府修改法律來處理網路詐騙，這說明什麼？",
+   "options": [
+    "以前的人不用守法",
+    "有網路就不必有法律",
+    "法律要配合社會改變",
+    "法律每天都會不同"
+   ],
+   "answer": "法律要配合社會改變",
+   "explanation": "社會出現新的問題時，法律也要跟著增加或修改。"
+  },
+  {
+   "id": "g5-social-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "賽夏族的祭典「巴斯達隘」，和族人傳說中的哪一群人有關？",
+   "options": [
+    "北方的商人",
+    "海上的漁夫",
+    "鄰近的矮人",
+    "山上的獵人"
+   ],
+   "answer": "鄰近的矮人",
+   "explanation": "傳說矮人曾教賽夏族農耕和歌舞，族人用祭典紀念他們。"
+  },
+  {
+   "id": "g5-social-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "馬偕來到臺灣後，除了傳教，還做了哪些事？",
+   "options": [
+    "行醫和辦學校",
+    "修築縱貫鐵路",
+    "設立糖廠",
+    "開鑿日月潭"
+   ],
+   "answer": "行醫和辦學校",
+   "explanation": "馬偕在淡水設立醫館、牛津學堂和女學堂。"
+  },
+  {
+   "id": "g5-social-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日治前期，專為臺灣兒童設立的新式初等學校叫做什麼？",
+   "options": [
+    "私塾",
+    "國民小學",
+    "書院",
+    "公學校"
+   ],
+   "answer": "公學校",
+   "explanation": "公學校招收臺灣兒童，日本兒童則讀小學校。"
+  },
+  {
+   "id": "g5-social-086",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "日本對臺灣的統治，一直持續到 1960 年代嗎？",
+   "answer": "否",
+   "explanation": "1945 年日本戰敗投降，結束對臺灣五十年的統治。"
+  },
+  {
+   "id": "g5-social-087",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "夏天時，臺灣北部和南部的氣溫差距，通常比冬天大嗎？",
+   "answer": "否",
+   "explanation": "冬天北部受冷空氣影響較明顯，所以冬天的南北溫差較大。"
+  },
+  {
+   "id": "g5-social-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "早期移民渡海來臺灣，把經過的海域叫做「黑水溝」，常用來形容這段航程怎麼樣？",
+   "options": [
+    "風景很美",
+    "十分危險",
+    "漁獲很多",
+    "路程很短"
+   ],
+   "answer": "十分危險",
+   "explanation": "臺灣海峽的海流和風浪很強，渡海常有危險。"
+  },
+  {
+   "id": "g5-social-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "目前臺灣發現最早的史前文化是哪一個？",
+   "options": [
+    "卑南文化",
+    "十三行文化",
+    "圓山文化",
+    "長濱文化"
+   ],
+   "answer": "長濱文化",
+   "explanation": "長濱文化屬於舊石器時代，代表遺址是臺東的八仙洞。"
+  },
+  {
+   "id": "g5-social-090",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "日治時期，臺灣已經有電燈和自來水等現代設施嗎？",
+   "answer": "是",
+   "explanation": "電燈、自來水等設施在日治時期逐漸增加，但不是每個地方都有。"
+  },
+  {
+   "id": "g5-social-091",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "清帝國時期，漢人和平埔族群之間，曾經有通婚的情形嗎？",
+   "answer": "是",
+   "explanation": "漢人移民和平埔族群往來頻繁，有通婚和文化交流。"
+  },
+  {
+   "id": "g5-social-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "十三行遺址發現了煉鐵的遺跡，表示當時的人會做什麼？",
+   "options": [
+    "製作鐵器",
+    "使用蒸汽機",
+    "印刷書本",
+    "燒製玻璃窗"
+   ],
+   "answer": "製作鐵器",
+   "explanation": "十三行遺址有北臺灣目前知道最早的煉鐵作坊。"
+  },
+  {
+   "id": "g5-social-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從臺灣島往西渡過哪一個海峽，會到達中國大陸東南沿海？",
+   "options": [
+    "巴士海峽",
+    "對馬海峽",
+    "臺灣海峽",
+    "麻六甲海峽"
+   ],
+   "answer": "臺灣海峽",
+   "explanation": "臺灣海峽在臺灣島西邊，澎湖群島就在海峽裡。"
+  },
+  {
+   "id": "g5-social-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "日治時期蔗農的甘蔗，只能賣給指定的糖廠，最可能造成什麼結果？",
+   "options": [
+    "甘蔗可以賣到外國",
+    "價格由糖廠決定",
+    "糖廠都賺不到錢",
+    "蔗農能自己訂價"
+   ],
+   "answer": "價格由糖廠決定",
+   "explanation": "蔗農不能選擇買主，收購價格由糖廠決定，常覺得不公平。"
+  },
+  {
+   "id": "g5-social-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣建省後，第一任巡撫是誰？",
+   "options": [
+    "劉銘傳",
+    "沈葆楨",
+    "鄭經",
+    "施琅"
+   ],
+   "answer": "劉銘傳",
+   "explanation": "清帝國在 1885 年宣布臺灣建省，由劉銘傳擔任首任巡撫。"
+  },
+  {
+   "id": "g5-social-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "布農族的祈禱小米豐收歌（俗稱「八部合音」），屬於哪一種文化資產？",
+   "options": [
+    "考古遺址",
+    "古蹟",
+    "自然景觀",
+    "無形文化資產"
+   ],
+   "answer": "無形文化資產",
+   "explanation": "歌謠、祭典和技藝看不到固定的形體，屬於無形文化資產。"
+  },
+  {
+   "id": "g5-social-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "和道德相比，法律最大的不同是什麼？",
+   "options": [
+    "每個地方都不同",
+    "靠自己良心遵守",
+    "有國家的強制力",
+    "由家裡長輩決定"
+   ],
+   "answer": "有國家的強制力",
+   "explanation": "法律由國家執行，違反時可能要受罰或負責賠償。"
+  },
+  {
+   "id": "g5-social-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "荷蘭時期，臺灣大量運往日本的動物產品是哪一種？",
+   "options": [
+    "鴕鳥蛋",
+    "鹿皮",
+    "象牙",
+    "羊毛"
+   ],
+   "answer": "鹿皮",
+   "explanation": "當時平原上有很多鹿，鹿皮是重要的外銷商品。"
+  },
+  {
+   "id": "g5-social-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1662 年，誰率領軍隊讓荷蘭人離開臺灣？",
+   "options": [
+    "鄭成功",
+    "施琅",
+    "沈葆楨",
+    "劉銘傳"
+   ],
+   "answer": "鄭成功",
+   "explanation": "鄭成功圍攻熱蘭遮城，荷蘭人在 1662 年投降離開。"
+  },
+  {
+   "id": "g5-social-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1874 年牡丹社事件後，清帝國對臺灣的態度有什麼改變？",
+   "options": [
+    "禁止人民種稻",
+    "更加重視防衛與建設",
+    "立刻放棄整個臺灣",
+    "把港口全部關閉"
+   ],
+   "answer": "更加重視防衛與建設",
+   "explanation": "日本出兵後，清帝國派沈葆楨來臺加強海防和建設。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

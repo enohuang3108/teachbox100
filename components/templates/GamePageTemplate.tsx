@@ -7,7 +7,7 @@ import {
   TooltipTrigger,
 } from "../atoms/shadcn/tooltip";
 import { StepSetup, type SetupStep } from "../organisms/StepSetup";
-import type { ShareConfig } from "../organisms/ShareDialog";
+import type { ShareConfig } from "@/lib/share/units";
 import { PLAY_BTN } from "@/lib/ui-classes";
 import { PageTemplate } from "./PageTemplate";
 
@@ -64,7 +64,7 @@ export const GamePageTemplate = ({
   questionKey: string;
   /** preview：設定頁拿來當場景的那一題，可以挑一題好看的 */
   onNewQuestion: (preview: boolean) => void;
-  /** 給了就在設定最後一步放「分享設定」 */
+  /** 給了就在設定最後一步放「分享課程」 */
   share?: ShareConfig;
   children: React.ReactNode;
 }) => {

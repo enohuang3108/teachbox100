@@ -1,0 +1,404 @@
+{
+ "questions": {
+  "g9-art-001": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Shakuhachi"
+  },
+  "g9-art-002": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/Skyscraper"
+  },
+  "g9-art-003": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Prepared_piano"
+  },
+  "g9-art-004": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Piano_tuning"
+  },
+  "g9-art-005": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/MIDI"
+  },
+  "g9-art-006": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Atonality"
+  },
+  "g9-art-007": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Twelve-bar_blues"
+  },
+  "g9-art-008": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/Inbetweening"
+  },
+  "g9-art-009": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://en.wikipedia.org/wiki/Water_puppetry"
+  },
+  "g9-art-010": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Storyboard"
+  },
+  "g9-art-011": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Edvard_Grieg"
+  },
+  "g9-art-012": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Impressionism_in_music"
+  },
+  "g9-art-013": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Auguste_and_Louis_Lumi%C3%A8re"
+  },
+  "g9-art-014": {
+   "topic": "現代與當代藝術",
+   "source": "https://en.wikipedia.org/wiki/The_Persistence_of_Memory"
+  },
+  "g9-art-015": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Rhapsody_in_Blue"
+  },
+  "g9-art-016": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Jazz"
+  },
+  "g9-art-017": {
+   "topic": "現代與當代藝術",
+   "source": "https://www.tate.org.uk/art/art-terms/p/performance-art"
+  },
+  "g9-art-018": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Twelve-tone_technique"
+  },
+  "g9-art-019": {
+   "topic": "現代與當代藝術",
+   "source": "https://www.tate.org.uk/art/art-terms/c/conceptual-art"
+  },
+  "g9-art-020": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Rock_music"
+  },
+  "g9-art-021": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Forum_theatre"
+  },
+  "g9-art-022": {
+   "topic": "民俗工藝與展覽策劃",
+   "source": "https://en.wikipedia.org/wiki/Registrar_(museum)"
+  },
+  "g9-art-023": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Didgeridoo"
+  },
+  "g9-art-024": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://en.wikipedia.org/wiki/Bon_Festival"
+  },
+  "g9-art-025": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://www.tate.org.uk/art/art-terms/o/op-art"
+  },
+  "g9-art-026": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://en.wikipedia.org/wiki/Marionette"
+  },
+  "g9-art-027": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Blue_note"
+  },
+  "g9-art-028": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://en.wikipedia.org/wiki/Bunraku"
+  },
+  "g9-art-029": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/Ascending_and_Descending"
+  },
+  "g9-art-030": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/Entasis"
+  },
+  "g9-art-031": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/Key_frame"
+  },
+  "g9-art-032": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=26"
+  },
+  "g9-art-033": {
+   "topic": "現代與當代藝術",
+   "source": "https://en.wikipedia.org/wiki/Interactive_art"
+  },
+  "g9-art-034": {
+   "topic": "現代與當代藝術",
+   "source": "https://en.wikipedia.org/wiki/Jackson_Pollock"
+  },
+  "g9-art-035": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://en.wikipedia.org/wiki/Irish_stepdance"
+  },
+  "g9-art-036": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Film_score"
+  },
+  "g9-art-037": {
+   "topic": "民俗工藝與展覽策劃",
+   "source": "https://zh.wikipedia.org/wiki/%E8%97%8D%E6%9F%93"
+  },
+  "g9-art-038": {
+   "topic": "民俗工藝與展覽策劃",
+   "source": "https://en.wikipedia.org/wiki/Lacquer"
+  },
+  "g9-art-039": {
+   "topic": "民俗工藝與展覽策劃",
+   "source": "https://zh.wikipedia.org/wiki/%E9%B6%AF%E6%AD%8C%E5%8D%80"
+  },
+  "g9-art-040": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/Fallingwater"
+  },
+  "g9-art-041": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Claude_Debussy"
+  },
+  "g9-art-042": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://zh.wikipedia.org/wiki/%E5%B8%83%E8%A2%8B%E6%88%B2"
+  },
+  "g9-art-043": {
+   "topic": "民俗工藝與展覽策劃",
+   "source": "https://en.wikipedia.org/wiki/Exhibition_design"
+  },
+  "g9-art-044": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Applied_Drama"
+  },
+  "g9-art-045": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Musical_nationalism"
+  },
+  "g9-art-046": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Bol%C3%A9ro"
+  },
+  "g9-art-047": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/180-degree_rule"
+  },
+  "g9-art-048": {
+   "topic": "現代與當代藝術",
+   "source": "https://en.wikipedia.org/wiki/Campbell%27s_Soup_Cans"
+  },
+  "g9-art-049": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+  },
+  "g9-art-050": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/The_Rite_of_Spring"
+  },
+  "g9-art-051": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/4%E2%80%B233%E2%80%B3"
+  },
+  "g9-art-052": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Foreshadowing"
+  },
+  "g9-art-053": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Musique_concr%C3%A8te"
+  },
+  "g9-art-054": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Pansori"
+  },
+  "g9-art-055": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://zh.wikipedia.org/wiki/%E5%B8%83%E8%A2%8B%E6%88%B2"
+  },
+  "g9-art-056": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://en.wikipedia.org/wiki/Indian_classical_dance"
+  },
+  "g9-art-057": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Whole-tone_scale"
+  },
+  "g9-art-058": {
+   "topic": "民俗工藝與展覽策劃",
+   "source": "https://zh.wikipedia.org/wiki/%E4%B8%89%E7%BE%A9%E9%84%89_(%E8%87%BA%E7%81%A3)"
+  },
+  "g9-art-059": {
+   "topic": "現代與當代藝術",
+   "source": "https://en.wikipedia.org/wiki/Guernica_(Picasso)"
+  },
+  "g9-art-060": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/Squash_and_stretch"
+  },
+  "g9-art-061": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Audio_mixing_(recorded_music)"
+  },
+  "g9-art-062": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Panning_(camera)"
+  },
+  "g9-art-063": {
+   "topic": "現代與當代藝術",
+   "source": "https://www.tate.org.uk/art/art-terms/c/collage"
+  },
+  "g9-art-064": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://en.wikipedia.org/wiki/Flamenco"
+  },
+  "g9-art-065": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  },
+  "g9-art-066": {
+   "topic": "現代與當代藝術",
+   "source": "https://www.tate.org.uk/art/art-terms/c/cubism"
+  },
+  "g9-art-067": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Finlandia"
+  },
+  "g9-art-068": {
+   "topic": "現代與當代藝術",
+   "source": "https://www.tate.org.uk/art/art-terms/r/readymade"
+  },
+  "g9-art-069": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://en.wikipedia.org/wiki/Hula"
+  },
+  "g9-art-070": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Phonograph"
+  },
+  "g9-art-071": {
+   "topic": "民俗工藝與展覽策劃",
+   "source": "https://zh.wikipedia.org/wiki/%E6%B3%B0%E9%9B%85%E6%97%8F"
+  },
+  "g9-art-072": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Rock_and_roll"
+  },
+  "g9-art-073": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Gamelan"
+  },
+  "g9-art-074": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Theatre_in_education"
+  },
+  "g9-art-075": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Foley_(sound_design)"
+  },
+  "g9-art-076": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Jazz"
+  },
+  "g9-art-077": {
+   "topic": "現代與當代藝術",
+   "source": "https://en.wikipedia.org/wiki/Nam_June_Paik"
+  },
+  "g9-art-078": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/M%C3%A1_vlast"
+  },
+  "g9-art-079": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://en.wikipedia.org/wiki/Waltz"
+  },
+  "g9-art-080": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/Form_follows_function"
+  },
+  "g9-art-081": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Establishing_shot"
+  },
+  "g9-art-082": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Samba"
+  },
+  "g9-art-083": {
+   "topic": "民俗工藝與展覽策劃",
+   "source": "https://www.tate.org.uk/art/art-terms/m/mixed-media"
+  },
+  "g9-art-084": {
+   "topic": "民俗工藝與展覽策劃",
+   "source": "https://zh.wikipedia.org/wiki/%E6%8E%92%E7%81%A3%E6%97%8F"
+  },
+  "g9-art-085": {
+   "topic": "偶戲與世界舞蹈",
+   "source": "https://en.wikipedia.org/wiki/Tango"
+  },
+  "g9-art-086": {
+   "topic": "國民樂派到現代音樂",
+   "source": "https://en.wikipedia.org/wiki/Pictures_at_an_Exhibition"
+  },
+  "g9-art-087": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Arrangement"
+  },
+  "g9-art-088": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Mbira"
+  },
+  "g9-art-089": {
+   "topic": "民俗工藝與展覽策劃",
+   "source": "https://en.wikipedia.org/wiki/Conservation_and_restoration_of_books,_manuscripts,_documents_and_ephemera"
+  },
+  "g9-art-090": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Soviet_montage_theory"
+  },
+  "g9-art-091": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Sampling_(music)"
+  },
+  "g9-art-092": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Augusto_Boal"
+  },
+  "g9-art-093": {
+   "topic": "現代與當代藝術",
+   "source": "https://en.wikipedia.org/wiki/Pointillism"
+  },
+  "g9-art-094": {
+   "topic": "世界音樂與音樂工作",
+   "source": "https://en.wikipedia.org/wiki/Sitar"
+  },
+  "g9-art-095": {
+   "topic": "動畫、錯視與建築",
+   "source": "https://en.wikipedia.org/wiki/M%C3%BCller-Lyer_illusion"
+  },
+  "g9-art-096": {
+   "topic": "爵士、搖滾與電子音樂",
+   "source": "https://en.wikipedia.org/wiki/Phonograph_record"
+  },
+  "g9-art-097": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Voice-over"
+  },
+  "g9-art-098": {
+   "topic": "編導、電影與應用劇場",
+   "source": "https://en.wikipedia.org/wiki/Playback_Theatre"
+  },
+  "g9-art-099": {
+   "topic": "現代與當代藝術",
+   "source": "https://en.wikipedia.org/wiki/Piet_Mondrian"
+  },
+  "g9-art-100": {
+   "topic": "現代與當代藝術",
+   "source": "https://en.wikipedia.org/wiki/Water_Lilies_(Monet_series)"
+  }
+ }
+}

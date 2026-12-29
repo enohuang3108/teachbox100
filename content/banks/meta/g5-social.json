@@ -1,0 +1,370 @@
+{
+ "questions": {
+  "g5-social-001": {
+   "topic": "日治時期",
+   "source": "https://www.ly.gov.tw/Pages/Detail.aspx?nodeid=4866&pid=9340"
+  },
+  "g5-social-002": {
+   "topic": "大航海時代",
+   "source": "https://tainanstudy.nmth.gov.tw/article/detail/484/read"
+  },
+  "g5-social-003": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://246.ardswc.gov.tw/SelfPreparedness/Guide"
+  },
+  "g5-social-004": {
+   "topic": "社會規範與法律"
+  },
+  "g5-social-005": {
+   "topic": "日治時期",
+   "source": "https://www.taiwannews.com.tw/zh/news/4314630"
+  },
+  "g5-social-006": {
+   "topic": "日治時期",
+   "source": "https://afrch.forest.gov.tw/railway"
+  },
+  "g5-social-007": {
+   "topic": "大航海時代",
+   "source": "https://www.taiwan.net.tw/m1.aspx?id=9638&sNo=0001119"
+  },
+  "g5-social-008": {
+   "topic": "生產與消費理財"
+  },
+  "g5-social-009": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://cwaaidata.cwa.gov.tw/downloads/%E6%B0%A3%E8%B1%A1%E5%B8%B8%E8%AD%98%E5%95%8F%E7%AD%94%E9%9B%86.pdf"
+  },
+  "g5-social-010": {
+   "topic": "史前與原住民族文化",
+   "source": "https://www.cip.gov.tw/"
+  },
+  "g5-social-011": {
+   "topic": "生產與消費理財"
+  },
+  "g5-social-012": {
+   "topic": "大航海時代",
+   "source": "https://the.nmth.gov.tw/Uploads/Resource/Files/98d11ec4-cec9-42b0-9bcc-a3d281ceab7b.pdf"
+  },
+  "g5-social-013": {
+   "topic": "社會規範與法律"
+  },
+  "g5-social-014": {
+   "topic": "臺灣的位置與地形氣候"
+  },
+  "g5-social-015": {
+   "topic": "社會規範與法律"
+  },
+  "g5-social-016": {
+   "topic": "日治時期",
+   "source": "https://www.moa.gov.tw/ws.php?id=2515533"
+  },
+  "g5-social-017": {
+   "topic": "社會規範與法律"
+  },
+  "g5-social-018": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://scweb.cwa.gov.tw/zh-TW/Guidance/FAQdetail/57"
+  },
+  "g5-social-019": {
+   "topic": "日治時期",
+   "source": "https://www.th.gov.tw/Epaper_Content/236/6901/"
+  },
+  "g5-social-020": {
+   "topic": "大航海時代",
+   "source": "https://tainanstudy.nmth.gov.tw/article/detail/326/read"
+  },
+  "g5-social-021": {
+   "topic": "臺灣的位置與地形氣候"
+  },
+  "g5-social-022": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://south.cwa.gov.tw/inner/raMT1572423889ELUy"
+  },
+  "g5-social-023": {
+   "topic": "日治時期",
+   "source": "https://taipeitimes.com/News/feat/archives/2020/06/07/2003737772"
+  },
+  "g5-social-024": {
+   "topic": "臺灣的位置與地形氣候"
+  },
+  "g5-social-025": {
+   "topic": "臺灣的位置與地形氣候"
+  },
+  "g5-social-026": {
+   "topic": "清帝國時期",
+   "source": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_People&id=259191"
+  },
+  "g5-social-027": {
+   "topic": "史前與原住民族文化"
+  },
+  "g5-social-028": {
+   "topic": "生產與消費理財"
+  },
+  "g5-social-029": {
+   "topic": "大航海時代",
+   "source": "https://archives.ith.sinica.edu.tw/collections_list_02.php?no=1"
+  },
+  "g5-social-030": {
+   "topic": "大航海時代",
+   "source": "https://www.moc.gov.tw/EN/News_Content2.aspx?n=502&sms=10732&s=230246"
+  },
+  "g5-social-031": {
+   "topic": "生產與消費理財"
+  },
+  "g5-social-032": {
+   "topic": "清帝國時期",
+   "source": "https://www.archives.gov.tw/opendata/alohas59.pdf"
+  },
+  "g5-social-033": {
+   "topic": "清帝國時期"
+  },
+  "g5-social-034": {
+   "topic": "生產與消費理財",
+   "source": "https://cpc.ey.gov.tw/Page/A1D31DAB12817E9"
+  },
+  "g5-social-035": {
+   "topic": "大航海時代",
+   "source": "https://www.taiwan.gov.tw/content_3.php"
+  },
+  "g5-social-036": {
+   "topic": "日治時期",
+   "source": "https://www.th.gov.tw/Epaper_Content/236/8621/"
+  },
+  "g5-social-037": {
+   "topic": "臺灣的位置與地形氣候"
+  },
+  "g5-social-038": {
+   "topic": "日治時期",
+   "source": "https://www.taiwannews.com.tw/zh/news/4314630"
+  },
+  "g5-social-039": {
+   "topic": "史前與原住民族文化",
+   "source": "https://www.cip.gov.tw/"
+  },
+  "g5-social-040": {
+   "topic": "臺灣的位置與地形氣候"
+  },
+  "g5-social-041": {
+   "topic": "臺灣的位置與地形氣候"
+  },
+  "g5-social-042": {
+   "topic": "大航海時代",
+   "source": "https://archives.ith.sinica.edu.tw/collections_con.php?no=25"
+  },
+  "g5-social-043": {
+   "topic": "清帝國時期",
+   "source": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=233525"
+  },
+  "g5-social-044": {
+   "topic": "生產與消費理財"
+  },
+  "g5-social-045": {
+   "topic": "清帝國時期",
+   "source": "https://the.nmth.gov.tw/nmth/zh-TW/Location/62bb43cd-e9e8-4ea7-9096-3fe47c21b880"
+  },
+  "g5-social-046": {
+   "topic": "社會規範與法律"
+  },
+  "g5-social-047": {
+   "topic": "日治時期",
+   "source": "https://the.nmth.gov.tw/nmth/zh-tw/Item/Detail/71be195c-f6e1-4371-90f5-f080573ab375"
+  },
+  "g5-social-048": {
+   "topic": "日治時期",
+   "source": "https://www.th.gov.tw/new_site/01archives/04introduction/01file/01nihonjidai/01sotofuku.php"
+  },
+  "g5-social-049": {
+   "topic": "臺灣的位置與地形氣候"
+  },
+  "g5-social-050": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://cwaaidata.cwa.gov.tw/downloads/%E6%B0%A3%E8%B1%A1%E5%B8%B8%E8%AD%98%E5%95%8F%E7%AD%94%E9%9B%86.pdf"
+  },
+  "g5-social-051": {
+   "topic": "生產與消費理財"
+  },
+  "g5-social-052": {
+   "topic": "社會規範與法律"
+  },
+  "g5-social-053": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://www.ey.gov.tw/state/4447F4A951A1EC45/094b1d53-de8d-4393-bde6-ab092969cce4"
+  },
+  "g5-social-054": {
+   "topic": "史前與原住民族文化",
+   "source": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/5839F78F6C869EE4D0636733C6861689/info.html"
+  },
+  "g5-social-055": {
+   "topic": "生產與消費理財"
+  },
+  "g5-social-056": {
+   "topic": "社會規範與法律",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001"
+  },
+  "g5-social-057": {
+   "topic": "史前與原住民族文化"
+  },
+  "g5-social-058": {
+   "topic": "史前與原住民族文化"
+  },
+  "g5-social-059": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://www.nfa.gov.tw/"
+  },
+  "g5-social-060": {
+   "topic": "史前與原住民族文化",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170001"
+  },
+  "g5-social-061": {
+   "topic": "史前與原住民族文化",
+   "source": "https://nhsrc.boch.gov.tw/SiteDetail?id=20060501000002"
+  },
+  "g5-social-062": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://cwaaidata.cwa.gov.tw/downloads/%E6%B0%A3%E8%B1%A1%E5%B8%B8%E8%AD%98%E5%95%8F%E7%AD%94%E9%9B%86.pdf"
+  },
+  "g5-social-063": {
+   "topic": "大航海時代",
+   "source": "https://file.moc.gov.tw/001/Upload/528/relfile/13200/234066/8174fb71-7017-43eb-8f86-782096fbc8f7.pdf"
+  },
+  "g5-social-064": {
+   "topic": "大航海時代",
+   "source": "https://archives.ith.sinica.edu.tw/collections_list_02.php?no=1"
+  },
+  "g5-social-065": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://www.cwa.gov.tw/V8/C/K/Encyclopedia/typhoon/index.html"
+  },
+  "g5-social-066": {
+   "topic": "大航海時代"
+  },
+  "g5-social-067": {
+   "topic": "日治時期",
+   "source": "https://www.th.gov.tw/Epaper_Content/236/8543/"
+  },
+  "g5-social-068": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://www.ey.gov.tw/state/4447F4A951A1EC45/094b1d53-de8d-4393-bde6-ab092969cce4"
+  },
+  "g5-social-069": {
+   "topic": "清帝國時期",
+   "source": "https://www.moc.gov.tw/EN/News_Content2.aspx?n=502&sms=10732&s=230246"
+  },
+  "g5-social-070": {
+   "topic": "社會規範與法律",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=358"
+  },
+  "g5-social-071": {
+   "topic": "史前與原住民族文化"
+  },
+  "g5-social-072": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://cwaaidata.cwa.gov.tw/downloads/%E6%B0%A3%E8%B1%A1%E5%B8%B8%E8%AD%98%E5%95%8F%E7%AD%94%E9%9B%86.pdf"
+  },
+  "g5-social-073": {
+   "topic": "日治時期",
+   "source": "https://the.nmth.gov.tw/nmth/zh-tw/Item/Detail/71be195c-f6e1-4371-90f5-f080573ab375"
+  },
+  "g5-social-074": {
+   "topic": "大航海時代",
+   "source": "https://www.taiwan.gov.tw/content_3.php"
+  },
+  "g5-social-075": {
+   "topic": "史前與原住民族文化",
+   "source": "https://nhsrc.boch.gov.tw/SiteDetail?id=20060501000006"
+  },
+  "g5-social-076": {
+   "topic": "生產與消費理財"
+  },
+  "g5-social-077": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://pweb.cwa.gov.tw/PopularScience/ec/ec_13.html"
+  },
+  "g5-social-078": {
+   "topic": "清帝國時期"
+  },
+  "g5-social-079": {
+   "topic": "生產與消費理財",
+   "source": "https://165.npa.gov.tw/"
+  },
+  "g5-social-080": {
+   "topic": "清帝國時期",
+   "source": "https://www.ia.gov.tw/zh-TW/media/StoryContent?a=109&id=449&p=2&listid=109"
+  },
+  "g5-social-081": {
+   "topic": "清帝國時期",
+   "source": "https://the.nmth.gov.tw/nmth/zh-TW/Item/Detail/54e7c0e5-4f6d-4ae2-82ac-1da9cbd7a112"
+  },
+  "g5-social-082": {
+   "topic": "社會規範與法律"
+  },
+  "g5-social-083": {
+   "topic": "史前與原住民族文化",
+   "source": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8DF9561F4FCC6AF4D0636733C6861689/info.html"
+  },
+  "g5-social-084": {
+   "topic": "清帝國時期",
+   "source": "https://www.tshs.ntpc.gov.tw/xmdoc/cont?xsmsid=0K268371586810113165&sid=0K268558044032833587"
+  },
+  "g5-social-085": {
+   "topic": "日治時期",
+   "source": "https://archives.ith.sinica.edu.tw/collections_con.php?no=34"
+  },
+  "g5-social-086": {
+   "topic": "日治時期",
+   "source": "https://file.moc.gov.tw/001/Upload/528/relfile/13200/234066/8174fb71-7017-43eb-8f86-782096fbc8f7.pdf"
+  },
+  "g5-social-087": {
+   "topic": "臺灣的位置與地形氣候",
+   "source": "https://south.cwa.gov.tw/inner/raMT1572423889ELUy"
+  },
+  "g5-social-088": {
+   "topic": "清帝國時期",
+   "source": "https://tainanstudy.nmth.gov.tw/article/detail/129/read"
+  },
+  "g5-social-089": {
+   "topic": "史前與原住民族文化",
+   "source": "https://nhsrc.boch.gov.tw/SiteDetail?id=20060501000007"
+  },
+  "g5-social-090": {
+   "topic": "日治時期"
+  },
+  "g5-social-091": {
+   "topic": "清帝國時期"
+  },
+  "g5-social-092": {
+   "topic": "史前與原住民族文化",
+   "source": "https://nhsrc.boch.gov.tw/SiteDetail?id=20060501000003"
+  },
+  "g5-social-093": {
+   "topic": "臺灣的位置與地形氣候"
+  },
+  "g5-social-094": {
+   "topic": "日治時期",
+   "source": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=200280"
+  },
+  "g5-social-095": {
+   "topic": "清帝國時期",
+   "source": "https://tcmb.culture.tw/zh-tw/detail?indexCode=BOCH_CountryCulture_11&id=20100728000002"
+  },
+  "g5-social-096": {
+   "topic": "史前與原住民族文化",
+   "source": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F39C8394699DD2D6D0636733C6861689/info.html"
+  },
+  "g5-social-097": {
+   "topic": "社會規範與法律"
+  },
+  "g5-social-098": {
+   "topic": "大航海時代",
+   "source": "https://the.nmth.gov.tw/nmth/zh-TW/Item/Detail/93770edc-1cd8-4f01-b6f1-55a5ba9e87ef"
+  },
+  "g5-social-099": {
+   "topic": "大航海時代",
+   "source": "https://www.moc.gov.tw/EN/News_Content2.aspx?n=502&sms=10732&s=230246"
+  },
+  "g5-social-100": {
+   "topic": "清帝國時期",
+   "source": "https://my.stust.edu.tw/sys/read_attach.php?id=1734385"
+  }
+ }
+}

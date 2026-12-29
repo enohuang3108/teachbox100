@@ -6,10 +6,8 @@ import { BRAND } from "@/lib/design-tokens";
 import { originOf, paperBurst } from "@/lib/helpers/confetti-effects";
 import { useSound } from "@/lib/hooks/useSound";
 
-/** 引信燒到這一刻爆炸；改了要一起改 globals.css .password-boom 的 --open */
+/** 引信燒到這一刻爆炸；改了要一起改 globals.css .password-boom 的 --open，也要重做 password-boom.mp3 */
 const BOOM_MS = 700;
-/** 引信的滴答，越來越急 */
-const FUSE_TICKS = [0, 200, 360, 480, 570, 630, 670];
 /** 爆炸碎片：焦黑、火紅、火光黃、灰燼 */
 const DEBRIS = [BRAND.ink, BRAND.red, BRAND.yellow, BRAND.stone, BRAND.inkSoft];
 
@@ -29,16 +27,18 @@ const BLAST_INNER = starburst(10, [64, 52, 60, 48, 66], 34);
  */
 export function TimeUpExplosion({ secret, sound }: { secret: number; sound: boolean }) {
   const seal = useRef<HTMLDivElement>(null);
-  const { playCountdownTick, playWrongSound } = useSound();
+  const { playFile, stopFile } = useSound();
 
   useEffect(() => {
     if (!sound) return;
-    const timers = [
-      ...FUSE_TICKS.map((ms) => setTimeout(playCountdownTick, ms)),
-      setTimeout(playWrongSound, BOOM_MS),
-    ];
-    return () => timers.forEach(clearTimeout);
-    // 只在這一次爆炸排一次，音量變動不重播
+    // 一個檔就是整段：引信滴答、炸開、字出現時的兩下
+    // 延後一拍：開發模式會掛上兩次，第一次的先取消
+    const timer = setTimeout(() => playFile("password-boom"));
+    return () => {
+      clearTimeout(timer);
+      stopFile("password-boom");
+    };
+    // 只在這一次爆炸響一次，音量變動不重播
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sound]);
 

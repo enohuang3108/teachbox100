@@ -1,0 +1,264 @@
+import { expect, test, type Page } from "@playwright/test";
+import { decodeFor, encodeFor, type ShareUnit } from "@/lib/share/units";
+import { DEFAULT_SETTINGS } from "@/lib/monopoly/types";
+import { openSetup } from "./open-setup";
+import { interceptShare } from "./share-link";
+import { withoutScene } from "./without-webgl";
+
+// 同步規則與題庫參照的細節在單元測試；這裡驗老師走得完
+// 打包版的 service worker 會接手請求，page.route 攔不到
+test.use({ serviceWorkers: "block" });
+
+const question = (text: string) => ({ id: "q", type: "boolean", text, answer: "是" });
+const bank = (id: string, title: string, text = "題目") => ({ id, title, questions: [question(text)], off: [], updatedAt: 1 });
+const lesson = (id: string, title: string, unit: ShareUnit, setup: string, from: object | null = null) => ({ v: 1, id, title, unit, setup, bank: from, updatedAt: 1 });
+
+/** 只放一次：之後重新載入不能蓋掉老師改過的 */
+async function put(page: Page, key: string, state: object) {
+  await page.addInitScript(([k, s]) => localStorage.getItem(k) ?? localStorage.setItem(k, s), [key, JSON.stringify({ state, version: 0 })] as const);
+}
+const stored = (page: Page, key: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).state, key);
+
+async function saveAs(page: Page, title: string, button: "儲存" | "更新" = "儲存") {
+  await page.getByRole("button", { name: "存成課程", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "存成課程" });
+  await dialog.getByRole("textbox", { name: "課程名稱" }).fill(title);
+  await dialog.getByRole("button", { name: button, exact: true }).click();
+  return dialog;
+}
+
+test("設定卡存一堂課，從我的教材打開：設定與題庫都在、停在設定頁；題庫改了跟著用新的，刪了改用內建", async ({ page }) => {
+  await withoutScene(page);
+  // 內容一樣的副本排在前面：要選回原本那一份
+  await put(page, "question-banks", { banks: [bank("b0", "自然（副本）"), bank("b1", "自然")] });
+  await page.goto("/my/lessons");
+  await expect(page.getByText("還沒有課程")).toBeVisible();
+  await expect(page.getByRole("link", { name: "課程" })).toHaveAttribute("aria-current", "page");
+
+  await openSetup(page, "/quiz/territory");
+  await page.getByRole("radio", { name: /^自然(?!（)/ }).click();
+  await expect(await saveAs(page, "三年二班自然")).toHaveCount(0);
+  await expect(page.getByText("已存成「三年二班自然」")).toBeVisible();
+  expect((await stored(page, "my-lessons")).lessons).toMatchObject([{ title: "三年二班自然", unit: "quiz-territory", bank: { id: "b1", title: "自然" } }]);
+
+  // 之後這個單元改玩別的，題庫也改了名字
+  await page.getByRole("radio", { name: "示範題庫" }).click();
+  await page.goto("/my/banks");
+  await page.getByRole("button", { name: "編輯自然", exact: true }).click();
+  const editor = page.getByRole("dialog", { name: "編輯題庫" });
+  await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill("自然期末");
+  await editor.getByRole("button", { name: "儲存", exact: true }).click();
+
+  await page.getByRole("link", { name: "課程" }).click();
+  const open = page.getByRole("link", { name: "打開三年二班自然" });
+  await expect(open).toContainText("題庫：自然期末");
+  await open.click();
+  await expect(page.getByText("已打開「三年二班自然」")).toBeVisible();
+  await expect(page.getByRole("radio", { name: "自然期末" })).toBeChecked();
+  await expect(page.getByRole("button", { name: "開始比賽" })).toBeVisible();
+  await expect(page).toHaveURL(/\/quiz\/territory$/);
+
+  await page.goto("/my/banks");
+  await page.getByRole("button", { name: "刪除自然期末", exact: true }).click();
+  await page.getByRole("link", { name: "課程" }).click();
+  await expect(open).toContainText("會用示範題庫");
+  await open.click();
+  await expect(page.getByText("找不到題庫「自然」，先改用示範題庫")).toBeVisible();
+  await expect(page.getByRole("radio", { name: "示範題庫" })).toBeChecked();
+  await expect(page.getByRole("button", { name: "開始比賽" })).toBeEnabled();
+});
+
+test("打開之後改了再存是更新同一堂；換個名字是另一堂", async ({ page }) => {
+  await withoutScene(page);
+  const setup = await encodeFor("wheel", { text: "王一\n陳二", removeOnPick: true });
+  await put(page, "my-lessons", { lessons: [lesson("g1", "三年二班抽籤", "wheel", setup)] });
+  await page.goto("/my/lessons");
+  await page.getByRole("link", { name: "打開三年二班抽籤" }).click();
+  const names = page.getByLabel("名單，一行一個");
+  await expect(names).toHaveValue("王一\n陳二");
+  await names.fill("王一\n陳二\n林三");
+  await page.getByRole("button", { name: "存成課程", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "存成課程" });
+  await expect(dialog.getByRole("textbox", { name: "課程名稱" })).toHaveValue("三年二班抽籤");
+  await dialog.getByRole("button", { name: "更新", exact: true }).click();
+  await expect(page.getByText("已更新「三年二班抽籤」")).toBeVisible();
+  await saveAs(page, "五年一班抽籤");
+  await page.locator("[data-sonner-toast]").filter({ hasText: "已存成「五年一班抽籤」" }).getByRole("button", { name: "看課程" }).click();
+  await expect(page.getByRole("link", { name: /^打開/ })).toHaveCount(2);
+  const { lessons } = await stored(page, "my-lessons");
+  expect(lessons.map((g: { id: string; title: string }) => [g.title, g.id === "g1"])).toEqual([["五年一班抽籤", false], ["三年二班抽籤", true]]);
+  expect(await decodeFor("wheel", lessons[1].setup)).toEqual({ text: "王一\n陳二\n林三", removeOnPick: true });
+});
+
+test("改名、刪除與復原、分享帶著現在的題目", async ({ page }) => {
+  const shared = await interceptShare(page);
+  const quiz = await encodeFor("quiz-cannon", { bank: null, cap: "normal", durability: 5, names: ["獅子", "老鷹"] });
+  await put(page, "question-banks", { banks: [bank("b1", "社會", "台北是首都")] });
+  await put(page, "my-lessons", { lessons: [lesson("g1", "城堡", "quiz-cannon", quiz, { id: "b1", title: "社會" }), lesson("g2", "決賽", "quiz-cannon", quiz)] });
+  await page.goto("/my/lessons");
+
+  await page.getByRole("button", { name: "改名城堡" }).click();
+  const rename = page.getByRole("dialog", { name: "改名" });
+  await rename.getByRole("textbox", { name: "課程名稱" }).fill("決賽");
+  await expect(rename.getByText("已經有「決賽」了")).toBeVisible();
+  await expect(rename.getByRole("button", { name: "儲存" })).toBeDisabled();
+  await rename.getByRole("textbox", { name: "課程名稱" }).fill("初賽");
+  await page.keyboard.press("Enter");
+  await expect(rename).toHaveCount(0);
+  const link = page.getByRole("link", { name: "打開初賽" });
+  await expect(link).toContainText("題庫：社會");
+
+  await page.getByRole("button", { name: "刪除初賽" }).click();
+  await expect(link).toHaveCount(0);
+  await page.getByRole("button", { name: "復原" }).click();
+  await expect(link).toBeVisible();
+
+  await page.getByRole("button", { name: "分享初賽" }).click();
+  const { unit, hash } = await shared("/quiz/cannon");
+  expect(unit).toBe("quiz-cannon");
+  expect(await decodeFor("quiz-cannon", hash)).toMatchObject({ title: "社會", bank: [{ text: "台北是首都" }], names: ["獅子", "老鷹"] });
+});
+
+test("存滿 50 堂不能再存新的，更新可以；瀏覽器空間不夠時說明，原本的不動", async ({ page }) => {
+  await withoutScene(page);
+  const setup = await encodeFor("wheel", { text: "王一\n陳二", removeOnPick: true });
+  await put(page, "my-lessons", { lessons: Array.from({ length: 50 }, (_, i) => lesson(`g${i}`, `第 ${i} 堂`, "wheel", setup)) });
+  await openSetup(page, "/draw/wheel");
+  await page.getByRole("button", { name: "存成課程", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "存成課程" });
+  await dialog.getByRole("textbox", { name: "課程名稱" }).fill("新的");
+  await expect(dialog.getByText("課程最多 50 堂")).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "儲存" })).toBeDisabled();
+  await dialog.getByRole("textbox", { name: "課程名稱" }).fill("第 3 堂");
+  await dialog.getByRole("button", { name: "更新", exact: true }).click();
+  await expect(page.getByText("已更新「第 3 堂」")).toBeVisible();
+
+  // 照片把瀏覽器的空間塞滿
+  await page.evaluate(() => {
+    for (let size = 1 << 20; size >= 1; size >>= 1) for (let i = 0; ; i++) try { localStorage.setItem(`x${size}-${i}`, "x".repeat(size)); } catch { break; }
+  });
+  await page.getByLabel("名單，一行一個").fill(Array.from({ length: 60 }, (_, i) => `學生${i}號${(i * 7919) % 997}`).join("\n"));
+  await saveAs(page, "第 3 堂", "更新");
+  await expect(dialog.getByText(/空間不夠，這次沒有存/)).toBeVisible();
+  const { lessons } = await stored(page, "my-lessons");
+  expect(lessons).toHaveLength(50);
+  expect(lessons[0]).toMatchObject({ id: "g3", title: "第 3 堂" });
+});
+
+test("登入後課程跟著帳號走；不加進帳號的登出後放回來", async ({ page }) => {
+  const mine = await encodeFor("dice", { count: 2, mode: "number", faces: ["1", "2", "3", "4", "5", "6"] });
+  const cloud = { kind: "lesson", id: "c1", updatedAt: 1, data: lesson("c1", "帳號裡的", "dice", mine) };
+  const sent: { kind: string; id: string; data: unknown }[] = [];
+  await page.route("**/api/library", async (route) => {
+    const { cursor, changes } = route.request().postDataJSON() as { cursor: number; changes: typeof sent };
+    sent.push(...changes);
+    await route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, items: cursor ? [] : [cloud], cursor: 1, more: false, rejected: [] } });
+  });
+  await page.route("**/api/auth/sign-out", (route) => route.fulfill({ json: { success: true } }));
+  await withoutScene(page);
+  await put(page, "my-lessons", { lessons: [lesson("g1", "上一位的", "dice", mine)] });
+  await page.goto("/my/lessons?signed-in=1");
+  const ask = page.getByRole("dialog", { name: "把這台的教材加進帳號嗎？" });
+  await expect(ask).toContainText("1 堂課");
+  await ask.getByRole("button", { name: "不要加" }).click();
+  await expect(page.getByRole("link", { name: "打開帳號裡的" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "打開上一位的" })).toHaveCount(0);
+
+  // 骰子頁沒有題庫與名單，存了照樣會同步
+  await openSetup(page, "/draw/dice");
+  await saveAs(page, "擲骰子");
+  await expect.poll(() => sent.map((c) => c.kind)).toEqual(["lesson"]);
+  await page.goto("/my/lessons");
+  await page.getByRole("button", { name: "刪除帳號裡的" }).click();
+  await expect.poll(() => sent.at(-1)).toMatchObject({ kind: "lesson", id: "c1", data: null });
+
+  await page.getByRole("button", { name: "帳號：teacher@example.com" }).click();
+  await page.getByRole("menuitem", { name: "登出" }).click();
+  await page.getByRole("dialog", { name: "要登出嗎？" }).getByRole("button", { name: "登出" }).click();
+  await expect(page).toHaveURL(/\/my\/lessons$/);
+  await expect(page.getByRole("link", { name: "打開上一位的" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^打開/ })).toHaveCount(1);
+});
+
+const wheelProgress = { round: { text: "甲\n乙\n丙", removeOnPick: true }, progress: { removed: [0], history: ["甲"], result: null, rotation: 0 } };
+const inTab = (page: Page, key: string, value: object) => page.addInitScript(([k, v]) => sessionStorage.getItem(k) ?? sessionStorage.setItem(k, v), [key, JSON.stringify(value)] as const);
+
+test("上次的還沒結束，打開課程先問：可以接著玩原本的，也可以開始新的", async ({ page }) => {
+  await withoutScene(page);
+  await inTab(page, "draw-wheel", wheelProgress);
+  await put(page, "my-lessons", { lessons: [lesson("l1", "五年一班抽籤", "wheel", await encodeFor("wheel", { text: "王一\n陳二", removeOnPick: true }))] });
+  const open = async () => {
+    await page.goto("/my/lessons");
+    await page.getByRole("link", { name: "打開五年一班抽籤" }).click();
+    const ask = page.getByRole("dialog", { name: "上次的還沒結束" });
+    await expect(ask).toContainText("抽過的紀錄會清掉");
+    return ask;
+  };
+  await (await open()).getByRole("button", { name: "接著玩原本的" }).click();
+  // 原本那一輪還在，設定卡沒有跳出來
+  await expect(page.getByRole("button", { name: "離開" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "存成課程" })).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("draw-wheel")!).progress.history)).toEqual(["甲"]);
+
+  await (await open()).getByRole("button", { name: "開始新的" }).click();
+  await expect(page.getByLabel("名單，一行一個")).toHaveValue("王一\n陳二");
+  await expect(page.getByRole("button", { name: "開始", exact: true })).toBeVisible();
+  expect(await page.evaluate(() => sessionStorage.getItem("draw-wheel"))).toBeNull();
+});
+
+const quiz = { bank: null, cap: "hard" } as const;
+const halfway = [
+  { name: "大富翁", path: "/monopoly", start: ["開始遊戲"], setup: () => encodeFor("monopoly", { settings: DEFAULT_SETTINGS, players: Array.from({ length: DEFAULT_SETTINGS.playerCount }, (_, i) => ({ name: `第${i}組`, color: "#f43f5e", character: "cat" })), questions: null }), unit: "monopoly" },
+  { name: "勇者大冒險", path: "/quiz/quest", start: ["開始闖關", "開始挑戰"], setup: () => encodeFor("quiz-quest", { ...quiz, monsters: 6, hearts: 3 }), unit: "quiz-quest" },
+  { name: "終極密碼", path: "/ultimate-password", start: ["開始遊戲"], setup: () => encodeFor("ultimate-password", { ...quiz, low: 1, high: 64, minutes: 5 }), unit: "ultimate-password" },
+] as const;
+for (const { name, path, start, setup, unit } of halfway) {
+  test(`${name}玩到一半，接著玩會回到原本那一局，開始新的回到設定頁`, async ({ page }) => {
+    await withoutScene(page);
+    await put(page, "my-lessons", { lessons: [lesson("l1", "數學課", unit, await setup())] });
+    await openSetup(page, path);
+    for (const label of start) await page.getByRole("button", { name: label }).click();
+    const leave = page.getByRole("button", { name: "離開" });
+    await expect(leave).toBeVisible();
+    const ask = page.getByRole("dialog", { name: "上次的還沒結束" });
+    for (const choice of ["接著玩原本的", "開始新的"]) {
+      await page.goto("/my/lessons");
+      await page.getByRole("link", { name: "打開數學課" }).click();
+      await expect(ask).toContainText("玩到一半的進度會清掉");
+      await ask.getByRole("button", { name: choice }).click();
+      await expect(ask).toHaveCount(0);
+      if (choice === "接著玩原本的") await expect(leave).toBeVisible();
+    }
+    await expect(page.getByRole("button", { name: start[0] })).toBeVisible();
+    await expect(leave).toHaveCount(0);
+    await expect(page.getByText("已打開「數學課」")).toBeVisible();
+  });
+}
+
+test("計分板：同一班留著分數；換一班先問，選新的才歸零", async ({ page }) => {
+  await withoutScene(page);
+  const team = (names: string[], step: number) => encodeFor("scoreboard", { mode: "groups", names, step });
+  await put(page, "scoreboard", { mode: "groups", step: 1, sound: true, teams: [{ id: 0, name: "獅子", score: 7 }, { id: 1, name: "老虎", score: 3 }], duel: [{ id: 0, name: "紅隊", score: 0 }, { id: 1, name: "藍隊", score: 0 }] });
+  await put(page, "my-lessons", { lessons: [lesson("l1", "三年二班", "scoreboard", await team(["獅子", "老虎"], 5)), lesson("l2", "五年一班", "scoreboard", await team(["大象", "企鵝"], 2))] });
+  const scores = async () => (await stored(page, "scoreboard")).teams.map((t: { name: string; score: number }) => [t.name, t.score]);
+
+  await page.goto("/my/lessons");
+  await page.getByRole("link", { name: "打開三年二班" }).click();
+  await expect(page.getByText("已打開「三年二班」")).toBeVisible();
+  expect(await scores()).toEqual([["獅子", 7], ["老虎", 3]]);
+  expect((await stored(page, "scoreboard")).step).toBe(5);
+
+  await page.goto("/my/lessons");
+  await page.getByRole("link", { name: "打開五年一班" }).click();
+  const ask = page.getByRole("dialog", { name: "上次的還沒結束" });
+  await expect(ask).toContainText("現在的分數會清掉");
+  await page.keyboard.press("Escape");
+  await expect(ask).toHaveCount(0);
+  expect(await scores()).toEqual([["獅子", 7], ["老虎", 3]]);
+
+  await page.goto("/my/lessons");
+  await page.getByRole("link", { name: "打開五年一班" }).click();
+  await ask.getByRole("button", { name: "開始新的" }).click();
+  await expect(page.getByText("已打開「五年一班」")).toBeVisible();
+  expect(await scores()).toEqual([["大象", 0], ["企鵝", 0]]);
+});

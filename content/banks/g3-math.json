@@ -1,0 +1,1290 @@
+{
+ "id": "g3-math",
+ "title": "108 課綱 3 年級數學",
+ "grade": 3,
+ "subject": "數學",
+ "questions": [
+  {
+   "id": "g3-math-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "7/8－3/8 等於多少？",
+   "options": [
+    "4",
+    "4/8",
+    "10/8",
+    "3/8"
+   ],
+   "answer": "4/8",
+   "explanation": "7 個八分之一減 3 個，剩 4 個八分之一。"
+  },
+  {
+   "id": "g3-math-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "9999 再多 1 是多少？",
+   "options": [
+    "10000",
+    "9000",
+    "1000",
+    "9998"
+   ],
+   "answer": "10000",
+   "explanation": "每一位都滿十進位，變成 10000，也就是一萬。"
+  },
+  {
+   "id": "g3-math-003",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "一顆雞蛋大約重 5 公斤嗎？",
+   "answer": "否",
+   "explanation": "雞蛋很輕，一顆大約幾十公克，不到 1 公斤。"
+  },
+  {
+   "id": "g3-math-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "□－2350＝1875，□ 裡的數是多少？",
+   "options": [
+    "475",
+    "3225",
+    "4225",
+    "4125"
+   ],
+   "answer": "4225",
+   "explanation": "減掉 2350 剩 1875，加回去是 1875＋2350＝4225。"
+  },
+  {
+   "id": "g3-math-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一盒餅乾 198 元，買 4 盒大約要多少元？",
+   "options": [
+    "200 元",
+    "1200 元",
+    "600 元",
+    "800 元"
+   ],
+   "answer": "800 元",
+   "explanation": "198 接近 200，200×4＝800。"
+  },
+  {
+   "id": "g3-math-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「45÷9」要怎麼讀？",
+   "options": [
+    "9 除以 45",
+    "45 除 9",
+    "45 減 9",
+    "45 除以 9"
+   ],
+   "answer": "45 除以 9",
+   "explanation": "÷ 讀作「除以」，被除數在前，所以是 45 除以 9。"
+  },
+  {
+   "id": "g3-math-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用直式算 47×3，十位的 4 乘以 3，其實是在算多少？",
+   "options": [
+    "120",
+    "12",
+    "7",
+    "21"
+   ],
+   "answer": "120",
+   "explanation": "4 在十位，表示 40，40×3＝120。"
+  },
+  {
+   "id": "g3-math-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "504÷8 等於多少？",
+   "options": [
+    "62",
+    "73",
+    "63",
+    "603"
+   ],
+   "answer": "63",
+   "explanation": "50÷8 商 6 餘 2，24÷8＝3，答案是 63。"
+  },
+  {
+   "id": "g3-math-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "5 公升的水喝掉 1.6 公升，還剩幾公升？",
+   "options": [
+    "4.6 公升",
+    "3.4 公升",
+    "1.1 公升",
+    "4.4 公升"
+   ],
+   "answer": "3.4 公升",
+   "explanation": "把 5 看成 5.0 再減，5.0－1.6＝3.4。"
+  },
+  {
+   "id": "g3-math-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3 個千、5 個百和 8 個一合起來是多少？",
+   "options": [
+    "358",
+    "3508",
+    "3580",
+    "3058"
+   ],
+   "answer": "3508",
+   "explanation": "十位沒有數要寫 0，3000＋500＋8＝3508。"
+  },
+  {
+   "id": "g3-math-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "男生 14 人，女生 16 人，每 5 人一組，可以分成幾組？",
+   "options": [
+    "30 組",
+    "25 組",
+    "7 組",
+    "6 組"
+   ],
+   "answer": "6 組",
+   "explanation": "14＋16＝30，30÷5＝6。"
+  },
+  {
+   "id": "g3-math-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用 5、0、9、2 各一次排成四位數，最小是多少？",
+   "options": [
+    "2059",
+    "2095",
+    "2509",
+    "5029"
+   ],
+   "answer": "2059",
+   "explanation": "0 不能放千位，千位放 2，後面由小到大排。"
+  },
+  {
+   "id": "g3-math-013",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "99×5 的答案比 500 小嗎？",
+   "answer": "是",
+   "explanation": "100×5＝500，99 比 100 小，答案是 495。"
+  },
+  {
+   "id": "g3-math-014",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "125×8 的答案比 900 小嗎？",
+   "answer": "否",
+   "explanation": "125×8＝1000，比 900 大。"
+  },
+  {
+   "id": "g3-math-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "7264 的 7 表示多少？",
+   "options": [
+    "700",
+    "70",
+    "7000",
+    "7"
+   ],
+   "answer": "7000",
+   "explanation": "7 在千位，表示 7 個千，就是 7000。"
+  },
+  {
+   "id": "g3-math-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2 公斤 400 公克等於幾公克？",
+   "options": [
+    "2004 公克",
+    "600 公克",
+    "2400 公克",
+    "402 公克"
+   ],
+   "answer": "2400 公克",
+   "explanation": "2 公斤是 2000 公克，再加 400 公克是 2400 公克。"
+  },
+  {
+   "id": "g3-math-017",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "1.9 比 2.1 大嗎？",
+   "answer": "否",
+   "explanation": "先比個位，1 比 2 小，所以 1.9 比較小。"
+  },
+  {
+   "id": "g3-math-018",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "258×4 等於多少？",
+   "options": [
+    "932",
+    "1032",
+    "802",
+    "1022"
+   ],
+   "answer": "1032",
+   "explanation": "200×4＝800，50×4＝200，8×4＝32，合起來 1032。"
+  },
+  {
+   "id": "g3-math-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "304×6 等於多少？",
+   "options": [
+    "1804",
+    "184",
+    "1844",
+    "1824"
+   ],
+   "answer": "1824",
+   "explanation": "4×6＝24 進 2，十位 0×6 再加 2，答案是 1824。"
+  },
+  {
+   "id": "g3-math-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "角的兩條邊張開得越大，這個角會怎麼樣？",
+   "options": [
+    "越大",
+    "越小",
+    "變成圓",
+    "不變"
+   ],
+   "answer": "越大",
+   "explanation": "角的大小看兩邊張開的程度，張得越開角越大。"
+  },
+  {
+   "id": "g3-math-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "每格 1 平方公分，3 個整格加 4 個半格，面積是多少？",
+   "options": [
+    "4 平方公分",
+    "5 平方公分",
+    "7 平方公分",
+    "3 平方公分"
+   ],
+   "answer": "5 平方公分",
+   "explanation": "4 個半格合成 2 格，3＋2＝5。"
+  },
+  {
+   "id": "g3-math-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "劇場上午來了 1250 人，下午來了 1430 人，共有幾人？",
+   "options": [
+    "2780 人",
+    "180 人",
+    "2580 人",
+    "2680 人"
+   ],
+   "answer": "2680 人",
+   "explanation": "合起來用加法，1250＋1430＝2680。"
+  },
+  {
+   "id": "g3-math-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "4096、4906、4609、4960，哪個數最大？",
+   "options": [
+    "4960",
+    "4609",
+    "4906",
+    "4096"
+   ],
+   "answer": "4960",
+   "explanation": "千位都是 4，先比百位，再比十位，4960 最大。"
+  },
+  {
+   "id": "g3-math-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把 1 平分成 10 份，其中 1 份用小數怎麼寫？",
+   "options": [
+    "10",
+    "1.0",
+    "0.1",
+    "1.1"
+   ],
+   "answer": "0.1",
+   "explanation": "十分之一就是 0.1。"
+  },
+  {
+   "id": "g3-math-025",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "205×4 等於 840 嗎？",
+   "answer": "否",
+   "explanation": "5×4＝20 進 2，十位是 0 加 2，答案是 820。"
+  },
+  {
+   "id": "g3-math-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一個蛋糕，吃掉 2/6 個，還剩多少個？",
+   "options": [
+    "4/6 個",
+    "5/6 個",
+    "2/6 個",
+    "1/6 個"
+   ],
+   "answer": "4/6 個",
+   "explanation": "1 就是 6/6，6/6－2/6＝4/6。"
+  },
+  {
+   "id": "g3-math-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3 時 20 分出發，走了 2 小時 15 分，到達時是幾時幾分？",
+   "options": [
+    "5 時 5 分",
+    "5 時 35 分",
+    "6 時 35 分",
+    "1 時 5 分"
+   ],
+   "answer": "5 時 35 分",
+   "explanation": "時和時相加、分和分相加，是 5 時 35 分。"
+  },
+  {
+   "id": "g3-math-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "電影上午 9 時 10 分開始，11 時 40 分結束，演了多久？",
+   "options": [
+    "1 小時 30 分",
+    "2 小時 50 分",
+    "3 小時 30 分",
+    "2 小時 30 分"
+   ],
+   "answer": "2 小時 30 分",
+   "explanation": "結束減開始，11－9＝2，40－10＝30。"
+  },
+  {
+   "id": "g3-math-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2700、2800、2900，照這樣數，再來是多少？",
+   "options": [
+    "2901",
+    "3900",
+    "3000",
+    "2910"
+   ],
+   "answer": "3000",
+   "explanation": "這是一百一數，29 個百再多 1 個百是 3000。"
+  },
+  {
+   "id": "g3-math-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "8 公分 4 毫米等於幾毫米？",
+   "options": [
+    "804 毫米",
+    "840 毫米",
+    "12 毫米",
+    "84 毫米"
+   ],
+   "answer": "84 毫米",
+   "explanation": "8 公分是 80 毫米，再加 4 毫米是 84 毫米。"
+  },
+  {
+   "id": "g3-math-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "什麼數的 4 倍是 72？",
+   "options": [
+    "68",
+    "288",
+    "18",
+    "16"
+   ],
+   "answer": "18",
+   "explanation": "反過來用除法，72÷4＝18。"
+  },
+  {
+   "id": "g3-math-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2 分 15 秒等於幾秒？",
+   "options": [
+    "135 秒",
+    "215 秒",
+    "75 秒",
+    "35 秒"
+   ],
+   "answer": "135 秒",
+   "explanation": "1 分是 60 秒，2 分是 120 秒，再加 15 秒是 135 秒。"
+  },
+  {
+   "id": "g3-math-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "30×4 等於多少？",
+   "options": [
+    "70",
+    "120",
+    "34",
+    "12"
+   ],
+   "answer": "120",
+   "explanation": "3 個十的 4 倍是 12 個十，就是 120。"
+  },
+  {
+   "id": "g3-math-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "長方形的 4 個角都是什麼角？",
+   "options": [
+    "比直角大的角",
+    "大小不同的角",
+    "比直角小的角",
+    "直角"
+   ],
+   "answer": "直角",
+   "explanation": "長方形有 4 個直角，可以用三角板檢查。"
+  },
+  {
+   "id": "g3-math-035",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "同一個圓的直徑，會比半徑短嗎？",
+   "answer": "否",
+   "explanation": "直徑是半徑的 2 倍，所以比半徑長。"
+  },
+  {
+   "id": "g3-math-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "5、8、11、14，照這個規律，下一個數是多少？",
+   "options": [
+    "20",
+    "17",
+    "16",
+    "15"
+   ],
+   "answer": "17",
+   "explanation": "每次多 3，14＋3＝17。"
+  },
+  {
+   "id": "g3-math-037",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1、2、4、7、11，照這個規律，下一個數是多少？",
+   "options": [
+    "14",
+    "15",
+    "16",
+    "22"
+   ],
+   "answer": "16",
+   "explanation": "依序多 1、2、3、4，接著多 5，11＋5＝16。"
+  },
+  {
+   "id": "g3-math-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "5/9、7/9、2/9、8/9，哪個分數最大？",
+   "options": [
+    "8/9",
+    "2/9",
+    "5/9",
+    "7/9"
+   ],
+   "answer": "8/9",
+   "explanation": "分母都是 9，分子越大，分數就越大。"
+  },
+  {
+   "id": "g3-math-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "8/10 公升用小數表示，是幾公升？",
+   "options": [
+    "0.8 公升",
+    "8.1 公升",
+    "8 公升",
+    "1.8 公升"
+   ],
+   "answer": "0.8 公升",
+   "explanation": "8 個十分之一就是 8 個 0.1，是 0.8。"
+  },
+  {
+   "id": "g3-math-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一枝筆 8 元，50 元最多可以買幾枝？",
+   "options": [
+    "5 枝",
+    "6 枝",
+    "2 枝",
+    "7 枝"
+   ],
+   "answer": "6 枝",
+   "explanation": "50÷8＝6…2，剩 2 元不夠再買，最多 6 枝。"
+  },
+  {
+   "id": "g3-math-041",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "4 公斤比 3900 公克重嗎？",
+   "answer": "是",
+   "explanation": "4 公斤是 4000 公克，比 3900 公克重。"
+  },
+  {
+   "id": "g3-math-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "96÷6 等於多少？",
+   "options": [
+    "12",
+    "26",
+    "15",
+    "16"
+   ],
+   "answer": "16",
+   "explanation": "90 分成 6 個 10 剩 36，36÷6＝6，答案是 16。"
+  },
+  {
+   "id": "g3-math-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "38 顆蘋果，每盒最多裝 6 顆，全部裝完至少要幾盒？",
+   "options": [
+    "8 盒",
+    "2 盒",
+    "7 盒",
+    "6 盒"
+   ],
+   "answer": "7 盒",
+   "explanation": "38÷6＝6…2，剩下 2 顆還要 1 盒，共 7 盒。"
+  },
+  {
+   "id": "g3-math-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安存了 3500 元，花掉 1680 元，還剩幾元？",
+   "options": [
+    "1920 元",
+    "1820 元",
+    "2180 元",
+    "5180 元"
+   ],
+   "answer": "1820 元",
+   "explanation": "花掉用減法，3500－1680＝1820。"
+  },
+  {
+   "id": "g3-math-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一箱有 4 盒，每盒有 6 個杯子，3 箱共有幾個杯子？",
+   "options": [
+    "72 個",
+    "30 個",
+    "24 個",
+    "13 個"
+   ],
+   "answer": "72 個",
+   "explanation": "一箱有 6×4＝24 個，3 箱是 24×3＝72 個。"
+  },
+  {
+   "id": "g3-math-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3 公升 80 毫升等於幾毫升？",
+   "options": [
+    "83 毫升",
+    "3800 毫升",
+    "3080 毫升",
+    "380 毫升"
+   ],
+   "answer": "3080 毫升",
+   "explanation": "3 公升是 3000 毫升，再加 80 毫升是 3080 毫升。"
+  },
+  {
+   "id": "g3-math-047",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "把角的兩條邊畫得更長，角就會變大嗎？",
+   "answer": "否",
+   "explanation": "角的大小看兩邊張開的程度，和邊的長短無關。"
+  },
+  {
+   "id": "g3-math-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "5203－1876 等於多少？",
+   "options": [
+    "3337",
+    "4673",
+    "3427",
+    "3327"
+   ],
+   "answer": "3327",
+   "explanation": "十位是 0，要從百位一路退位，答案是 3327。"
+  },
+  {
+   "id": "g3-math-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小美有 90 元，買 6 枝一樣的筆後剩 18 元，一枝筆幾元？",
+   "options": [
+    "18 元",
+    "12 元",
+    "15 元",
+    "72 元"
+   ],
+   "answer": "12 元",
+   "explanation": "買筆花了 90－18＝72 元，72÷6＝12。"
+  },
+  {
+   "id": "g3-math-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "紅繩長 85 公分，藍繩是紅繩的 3 倍，藍繩長幾公分？",
+   "options": [
+    "28 公分",
+    "245 公分",
+    "255 公分",
+    "88 公分"
+   ],
+   "answer": "255 公分",
+   "explanation": "3 倍用乘法，85×3＝255。"
+  },
+  {
+   "id": "g3-math-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "腳踏車 3980 元，安全帽 1050 元，合起來大約多少元？",
+   "options": [
+    "6000 元",
+    "4000 元",
+    "3000 元",
+    "5000 元"
+   ],
+   "answer": "5000 元",
+   "explanation": "大約是 4000 元加 1000 元，合起來 5000 元。"
+  },
+  {
+   "id": "g3-math-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "40 顆蛋每 8 顆裝一盒，裝完後又買 3 盒，共有幾盒？",
+   "options": [
+    "8 盒",
+    "5 盒",
+    "43 盒",
+    "15 盒"
+   ],
+   "answer": "8 盒",
+   "explanation": "40÷8＝5，再加 3 盒是 8 盒。"
+  },
+  {
+   "id": "g3-math-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "每格 1 平方公分，長方形一排 6 格，有 4 排，面積是多少？",
+   "options": [
+    "12 平方公分",
+    "10 平方公分",
+    "24 平方公分",
+    "20 平方公分"
+   ],
+   "answer": "24 平方公分",
+   "explanation": "共有 6×4＝24 格，就是 24 平方公分。"
+  },
+  {
+   "id": "g3-math-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "23 個 0.1 合起來是多少？",
+   "options": [
+    "2.3",
+    "20.3",
+    "0.5",
+    "23"
+   ],
+   "answer": "2.3",
+   "explanation": "10 個 0.1 是 1，23 個 0.1 是 2.3。"
+  },
+  {
+   "id": "g3-math-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一個披薩平分成 8 片，吃了 3 片，是吃了多少個披薩？",
+   "options": [
+    "1/8 個",
+    "3/8 個",
+    "5/8 個",
+    "3/5 個"
+   ],
+   "answer": "3/8 個",
+   "explanation": "平分成 8 片，其中 3 片是八分之三個。"
+  },
+  {
+   "id": "g3-math-056",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "300 秒等於 3 分鐘嗎？",
+   "answer": "否",
+   "explanation": "3 分鐘是 180 秒，300 秒是 5 分鐘。"
+  },
+  {
+   "id": "g3-math-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "圓的半徑是 6 公分，直徑是幾公分？",
+   "options": [
+    "3 公分",
+    "6 公分",
+    "18 公分",
+    "12 公分"
+   ],
+   "answer": "12 公分",
+   "explanation": "直徑是半徑的 2 倍，6×2＝12。"
+  },
+  {
+   "id": "g3-math-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "畫直徑 10 公分的圓，圓規兩腳要張開幾公分？",
+   "options": [
+    "10 公分",
+    "5 公分",
+    "20 公分",
+    "15 公分"
+   ],
+   "answer": "5 公分",
+   "explanation": "圓規張開的是半徑，10÷2＝5。"
+  },
+  {
+   "id": "g3-math-059",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "6/5 比 1 大嗎？",
+   "answer": "是",
+   "explanation": "1 是 5 個五分之一，6/5 有 6 個，比 1 大。"
+  },
+  {
+   "id": "g3-math-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "26×7 等於多少？",
+   "options": [
+    "182",
+    "172",
+    "1442",
+    "142"
+   ],
+   "answer": "182",
+   "explanation": "6×7＝42 要進 4，20×7＝140，合起來是 182。"
+  },
+  {
+   "id": "g3-math-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "17÷4＝4…1，算式裡的 17 叫做什麼？",
+   "options": [
+    "除數",
+    "商",
+    "餘數",
+    "被除數"
+   ],
+   "answer": "被除數",
+   "explanation": "被分的數 17 是被除數，4 是除數。"
+  },
+  {
+   "id": "g3-math-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有 45 顆糖，吃掉 5 顆，剩下的平分給 8 人，每人幾顆？",
+   "options": [
+    "40 顆",
+    "6 顆",
+    "5 顆",
+    "32 顆"
+   ],
+   "answer": "5 顆",
+   "explanation": "45－5＝40，40÷8＝5。"
+  },
+  {
+   "id": "g3-math-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "56÷7 等於多少？",
+   "options": [
+    "49",
+    "8",
+    "9",
+    "7"
+   ],
+   "answer": "8",
+   "explanation": "7×8＝56，所以 56÷7＝8。"
+  },
+  {
+   "id": "g3-math-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "4.3 公尺的繩子，先剪掉 0.8 公尺，再剪掉 1.2 公尺，剩幾公尺？",
+   "options": [
+    "2.7 公尺",
+    "3.5 公尺",
+    "2.3 公尺",
+    "3.1 公尺"
+   ],
+   "answer": "2.3 公尺",
+   "explanation": "4.3－0.8＝3.5，3.5－1.2＝2.3。"
+  },
+  {
+   "id": "g3-math-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一盒鉛筆有 12 枝，4 盒共有幾枝？",
+   "options": [
+    "16 枝",
+    "36 枝",
+    "42 枝",
+    "48 枝"
+   ],
+   "answer": "48 枝",
+   "explanation": "4 個 12 枝合起來，12×4＝48。"
+  },
+  {
+   "id": "g3-math-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3/9＋4/9 等於多少？",
+   "options": [
+    "7/9",
+    "1/9",
+    "7/18",
+    "12/9"
+   ],
+   "answer": "7/9",
+   "explanation": "都是九分之一，3 個加 4 個是 7 個，分母不變。"
+  },
+  {
+   "id": "g3-math-067",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "珠子照紅、黃、藍、紅、黃、藍一直排，第 10 顆是紅色嗎？",
+   "answer": "是",
+   "explanation": "每 3 顆重複一次，10÷3＝3…1，和第 1 顆一樣是紅色。"
+  },
+  {
+   "id": "g3-math-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "60 個百合起來是多少？",
+   "options": [
+    "60000",
+    "600",
+    "6000",
+    "160"
+   ],
+   "answer": "6000",
+   "explanation": "10 個百是 1000，60 個百是 6000。"
+  },
+  {
+   "id": "g3-math-069",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "把一個正方形斜斜的擺，它還是正方形嗎？",
+   "answer": "是",
+   "explanation": "擺的方向不同，邊長和角都沒有變，還是正方形。"
+  },
+  {
+   "id": "g3-math-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "5 公分等於幾毫米？",
+   "options": [
+    "50 毫米",
+    "500 毫米",
+    "5 毫米",
+    "15 毫米"
+   ],
+   "answer": "50 毫米",
+   "explanation": "1 公分是 10 毫米，5 公分是 50 毫米。"
+  },
+  {
+   "id": "g3-math-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "5 個 1/7 合起來是多少？",
+   "options": [
+    "7/5",
+    "5/7",
+    "1/35",
+    "6/7"
+   ],
+   "answer": "5/7",
+   "explanation": "1 個是七分之一，5 個就是七分之五。"
+  },
+  {
+   "id": "g3-math-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一本筆記本有 200 頁，3 本共有幾頁？",
+   "options": [
+    "60 頁",
+    "900 頁",
+    "203 頁",
+    "600 頁"
+   ],
+   "answer": "600 頁",
+   "explanation": "2 個百的 3 倍是 6 個百，就是 600。"
+  },
+  {
+   "id": "g3-math-073",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "一張票 49 元，帶 300 元，夠買 6 張嗎？",
+   "answer": "是",
+   "explanation": "一張不到 50 元，6 張不到 300 元，所以夠。"
+  },
+  {
+   "id": "g3-math-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1 公尺等於幾毫米？",
+   "options": [
+    "10 毫米",
+    "1000 毫米",
+    "10000 毫米",
+    "100 毫米"
+   ],
+   "answer": "1000 毫米",
+   "explanation": "1 公尺是 100 公分，1 公分是 10 毫米，共 1000 毫米。"
+  },
+  {
+   "id": "g3-math-075",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "4000－1258 等於多少？",
+   "options": [
+    "2842",
+    "2752",
+    "2742",
+    "3258"
+   ],
+   "answer": "2742",
+   "explanation": "從千位一路退位到個位，答案是 2742。"
+  },
+  {
+   "id": "g3-math-076",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「8050＜8005」這樣寫對嗎？",
+   "answer": "否",
+   "explanation": "十位 5 比 0 大，所以 8050＞8005。"
+  },
+  {
+   "id": "g3-math-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "24÷6＝4，是說 24 裡面有 4 個 6 嗎？",
+   "answer": "是",
+   "explanation": "6×4＝24，所以 24 裡面剛好有 4 個 6。"
+  },
+  {
+   "id": "g3-math-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1 公尺的緞帶，先用掉 2/5 公尺，又用掉 1/5 公尺，剩幾公尺？",
+   "options": [
+    "1/5 公尺",
+    "3/5 公尺",
+    "4/5 公尺",
+    "2/5 公尺"
+   ],
+   "answer": "2/5 公尺",
+   "explanation": "共用掉 3/5 公尺，5/5－3/5＝2/5。"
+  },
+  {
+   "id": "g3-math-079",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "水壺裡有 2 公升的水，倒掉 650 毫升，還剩幾毫升？",
+   "options": [
+    "1350 毫升",
+    "1450 毫升",
+    "350 毫升",
+    "2650 毫升"
+   ],
+   "answer": "1350 毫升",
+   "explanation": "2 公升是 2000 毫升，2000－650＝1350。"
+  },
+  {
+   "id": "g3-math-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "甲班男 12 人、女 13 人，乙班男 14 人、女 10 人，乙班共幾人？",
+   "options": [
+    "24 人",
+    "23 人",
+    "25 人",
+    "26 人"
+   ],
+   "answer": "24 人",
+   "explanation": "只看乙班的人數，14＋10＝24。"
+  },
+  {
+   "id": "g3-math-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "612÷6 等於多少？",
+   "options": [
+    "12",
+    "112",
+    "102",
+    "120"
+   ],
+   "answer": "102",
+   "explanation": "十位 1 不夠除，商的十位要寫 0，答案是 102。"
+  },
+  {
+   "id": "g3-math-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3 個 1 和 4 個 0.1 合起來是多少？",
+   "options": [
+    "0.7",
+    "3.4",
+    "4.3",
+    "34"
+   ],
+   "answer": "3.4",
+   "explanation": "4 個 0.1 是 0.4，3 加 0.4 是 3.4。"
+  },
+  {
+   "id": "g3-math-083",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用 9×8＋3＝75，可以檢查 75÷9＝8…3 算對了嗎？",
+   "answer": "是",
+   "explanation": "除數乘以商，再加餘數，等於被除數就對了。"
+  },
+  {
+   "id": "g3-math-084",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "一個數除以 7，餘數有可能是 7 嗎？",
+   "answer": "否",
+   "explanation": "餘數要比除數小，剩 7 就還可以再分 1 次。"
+  },
+  {
+   "id": "g3-math-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "水果和籃子共重 2 公斤，籃子重 300 公克，水果重幾公克？",
+   "options": [
+    "2300 公克",
+    "1800 公克",
+    "700 公克",
+    "1700 公克"
+   ],
+   "answer": "1700 公克",
+   "explanation": "2 公斤是 2000 公克，2000－300＝1700。"
+  },
+  {
+   "id": "g3-math-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一日有幾小時？",
+   "options": [
+    "10 小時",
+    "12 小時",
+    "60 小時",
+    "24 小時"
+   ],
+   "answer": "24 小時",
+   "explanation": "上午 12 小時加下午 12 小時，共 24 小時。"
+  },
+  {
+   "id": "g3-math-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一個數除以 6，商是 14，餘數是 5，這個數是多少？",
+   "options": [
+    "89",
+    "25",
+    "79",
+    "84"
+   ],
+   "answer": "89",
+   "explanation": "6×14＝84，再加餘數 5，就是 89。"
+  },
+  {
+   "id": "g3-math-088",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "2/4＋1/4 的答案剛好是 1 嗎？",
+   "answer": "否",
+   "explanation": "2/4＋1/4＝3/4，要 4/4 才是 1。"
+  },
+  {
+   "id": "g3-math-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2.7＋1.5 等於多少？",
+   "options": [
+    "3.12",
+    "4.1",
+    "4.2",
+    "3.2"
+   ],
+   "answer": "4.2",
+   "explanation": "7＋5＝12，十分位滿十要進 1，答案是 4.2。"
+  },
+  {
+   "id": "g3-math-090",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "3 個千和 15 個百合起來是 4500 嗎？",
+   "answer": "是",
+   "explanation": "15 個百是 1500，3000＋1500＝4500。"
+  },
+  {
+   "id": "g3-math-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3 人平分 72 元，每人分到幾元？",
+   "options": [
+    "216 元",
+    "24 元",
+    "69 元",
+    "21 元"
+   ],
+   "answer": "24 元",
+   "explanation": "平分用除法，72÷3＝24。"
+  },
+  {
+   "id": "g3-math-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "圓形正中央的那一點叫做什麼？",
+   "options": [
+    "直徑",
+    "圓周",
+    "圓心",
+    "半徑"
+   ],
+   "answer": "圓心",
+   "explanation": "從圓心到圓周上每一點都一樣遠。"
+  },
+  {
+   "id": "g3-math-093",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一盒餅乾有 12 塊，吃掉 5 塊，還剩下多少盒？",
+   "options": [
+    "7/12 盒",
+    "7/5 盒",
+    "5/12 盒",
+    "7 盒"
+   ],
+   "answer": "7/12 盒",
+   "explanation": "12－5＝7，剩 7 塊，是十二分之七盒。"
+  },
+  {
+   "id": "g3-math-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一張票 175 元，買 5 張要付幾元？",
+   "options": [
+    "555 元",
+    "775 元",
+    "180 元",
+    "875 元"
+   ],
+   "answer": "875 元",
+   "explanation": "每張 175 元，5 張是 175×5＝875。"
+  },
+  {
+   "id": "g3-math-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1 公升等於幾毫升？",
+   "options": [
+    "100 毫升",
+    "1000 毫升",
+    "10 毫升",
+    "60 毫升"
+   ],
+   "answer": "1000 毫升",
+   "explanation": "1 公升是 1000 毫升。"
+  },
+  {
+   "id": "g3-math-096",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "5080 讀作「五千零八十」嗎？",
+   "answer": "是",
+   "explanation": "百位是 0，要讀出「零」，所以讀作五千零八十。"
+  },
+  {
+   "id": "g3-math-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "27 是 3 的幾倍？",
+   "options": [
+    "30 倍",
+    "8 倍",
+    "24 倍",
+    "9 倍"
+   ],
+   "answer": "9 倍",
+   "explanation": "求幾倍用除法，27÷3＝9。"
+  },
+  {
+   "id": "g3-math-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1398＋2746 等於多少？",
+   "options": [
+    "4044",
+    "3034",
+    "4144",
+    "4134"
+   ],
+   "answer": "4144",
+   "explanation": "個位、十位、百位都要進 1，答案是 4144。"
+  },
+  {
+   "id": "g3-math-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1 小時有幾分鐘？",
+   "options": [
+    "24 分鐘",
+    "60 分鐘",
+    "100 分鐘",
+    "12 分鐘"
+   ],
+   "answer": "60 分鐘",
+   "explanation": "1 小時是 60 分鐘。"
+  },
+  {
+   "id": "g3-math-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "43÷5 的餘數是多少？",
+   "options": [
+    "3",
+    "5",
+    "2",
+    "8"
+   ],
+   "answer": "3",
+   "explanation": "5×8＝40，43－40＝3，餘數是 3。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

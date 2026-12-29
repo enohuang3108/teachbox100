@@ -1,0 +1,347 @@
+{
+ "questions": {
+  "g7-health-001": {
+   "topic": "全人健康與生長發育"
+  },
+  "g7-health-002": {
+   "topic": "全人健康與生長發育"
+  },
+  "g7-health-003": {
+   "topic": "傳染病防治"
+  },
+  "g7-health-004": {
+   "topic": "傳染病防治",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/KTA0yM341JAjby0kdpRBjw"
+  },
+  "g7-health-005": {
+   "topic": "傳染病防治",
+   "source": "https://www.cdc.gov.tw/Category/Page/BIxUz7qOvlS9MJ3PH3VAZg"
+  },
+  "g7-health-006": {
+   "topic": "用藥安全與健保"
+  },
+  "g7-health-007": {
+   "topic": "均衡營養與健康外食"
+  },
+  "g7-health-008": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-009": {
+   "topic": "全人健康與生長發育"
+  },
+  "g7-health-010": {
+   "topic": "傳染病防治",
+   "source": "https://www.cdc.gov.tw/Disease/SubIndex/WYbKe3aE7LiY5gb-eA8PBw"
+  },
+  "g7-health-011": {
+   "topic": "事故傷害與水域安全"
+  },
+  "g7-health-012": {
+   "topic": "青春期與性別角色",
+   "source": "https://ge.taichung.gov.tw/df_ufiles/043/%E6%80%A7%E5%B9%B3%E6%95%B8%E4%BD%8D%E6%95%99%E6%9D%9009%E3%80%90%E8%AA%8D%E8%AD%98%E5%A4%9A%E5%85%83%E6%80%A7%E5%88%A5%E3%80%91.pdf"
+  },
+  "g7-health-013": {
+   "topic": "事故傷害與水域安全"
+  },
+  "g7-health-014": {
+   "topic": "青春期與性別角色",
+   "source": "https://health99.hpa.gov.tw/article/136"
+  },
+  "g7-health-015": {
+   "topic": "菸酒檳榔的危害",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=5020&pid=20420"
+  },
+  "g7-health-016": {
+   "topic": "傳染病防治",
+   "source": "https://www.cdc.gov.tw/Uploads/2dc7d22d-eb08-4ac9-bcf1-51f1d0717abd.pdf"
+  },
+  "g7-health-017": {
+   "topic": "全人健康與生長發育"
+  },
+  "g7-health-018": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-019": {
+   "topic": "全人健康與生長發育",
+   "source": "https://www.mohw.gov.tw/dl-80447-ce58557e-e2c7-4b8e-b7f3-c8ea4fc6886b.html"
+  },
+  "g7-health-020": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636694188342319494&type=2&cid=23404"
+  },
+  "g7-health-021": {
+   "topic": "全人健康與生長發育"
+  },
+  "g7-health-022": {
+   "topic": "傳染病防治",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/DQWXG19u2cXMH1jwGKXHug"
+  },
+  "g7-health-023": {
+   "topic": "全人健康與生長發育"
+  },
+  "g7-health-024": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-025": {
+   "topic": "均衡營養與健康外食"
+  },
+  "g7-health-026": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-027": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636694188342319494&type=2&cid=23404"
+  },
+  "g7-health-028": {
+   "topic": "菸酒檳榔的危害",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=14786"
+  },
+  "g7-health-029": {
+   "topic": "傳染病防治",
+   "source": "https://www.cdc.gov.tw/Category/ListContent/FvxG2IiJYoC2Z3fo2z3dWQ?uaid=fakny7gGbtdCso2rKDkn-A"
+  },
+  "g7-health-030": {
+   "topic": "菸酒檳榔的危害"
+  },
+  "g7-health-031": {
+   "topic": "均衡營養與健康外食"
+  },
+  "g7-health-032": {
+   "topic": "均衡營養與健康外食",
+   "source": "https://www.hpa.gov.tw/Pages/List.aspx?nodeid=1211"
+  },
+  "g7-health-033": {
+   "topic": "用藥安全與健保"
+  },
+  "g7-health-034": {
+   "topic": "均衡營養與健康外食"
+  },
+  "g7-health-035": {
+   "topic": "青春期與性別角色"
+  },
+  "g7-health-036": {
+   "topic": "均衡營養與健康外食",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=168&pid=726"
+  },
+  "g7-health-037": {
+   "topic": "全人健康與生長發育"
+  },
+  "g7-health-038": {
+   "topic": "事故傷害與水域安全"
+  },
+  "g7-health-039": {
+   "topic": "青春期與性別角色"
+  },
+  "g7-health-040": {
+   "topic": "全人健康與生長發育"
+  },
+  "g7-health-041": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-042": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-043": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.mohw.gov.tw/cp-2737-8899-1.html"
+  },
+  "g7-health-044": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-045": {
+   "topic": "用藥安全與健保"
+  },
+  "g7-health-046": {
+   "topic": "青春期與性別角色",
+   "source": "https://health99.hpa.gov.tw/article/18166"
+  },
+  "g7-health-047": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-048": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-049": {
+   "topic": "青春期與性別角色"
+  },
+  "g7-health-050": {
+   "topic": "傳染病防治",
+   "source": "https://www.cdc.gov.tw/Category/ListContent/FvxG2IiJYoC2Z3fo2z3dWQ?uaid=fakny7gGbtdCso2rKDkn-A"
+  },
+  "g7-health-051": {
+   "topic": "均衡營養與健康外食",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=168&pid=726"
+  },
+  "g7-health-052": {
+   "topic": "全人健康與生長發育",
+   "source": "https://www.mohw.gov.tw/dl-80447-ce58557e-e2c7-4b8e-b7f3-c8ea4fc6886b.html"
+  },
+  "g7-health-053": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-054": {
+   "topic": "菸酒檳榔的危害",
+   "source": "https://www.mohw.gov.tw/fp-16-22680-1.html"
+  },
+  "g7-health-055": {
+   "topic": "青春期與性別角色",
+   "source": "https://health99.hpa.gov.tw/article/18136"
+  },
+  "g7-health-056": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-057": {
+   "topic": "青春期與性別角色",
+   "source": "https://ge.taichung.gov.tw/df_ufiles/043/%E6%80%A7%E5%B9%B3%E6%95%B8%E4%BD%8D%E6%95%99%E6%9D%9009%E3%80%90%E8%AA%8D%E8%AD%98%E5%A4%9A%E5%85%83%E6%80%A7%E5%88%A5%E3%80%91.pdf"
+  },
+  "g7-health-058": {
+   "topic": "用藥安全與健保",
+   "source": "https://media.nhi.gov.tw/md/dl-51812-8a095d66943d4a169c14f938e4cd1a4c-3.pdf"
+  },
+  "g7-health-059": {
+   "topic": "事故傷害與水域安全",
+   "source": "https://119.tainan.gov.tw/News_Content.aspx?n=25516&s=7694517"
+  },
+  "g7-health-060": {
+   "topic": "事故傷害與水域安全"
+  },
+  "g7-health-061": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-062": {
+   "topic": "菸酒檳榔的危害",
+   "source": "https://www.hpa.gov.tw/Pages/List.aspx?nodeid=443"
+  },
+  "g7-health-063": {
+   "topic": "事故傷害與水域安全",
+   "source": "https://ebook.nfa.gov.tw/1110106/files/basic-html/page96.html"
+  },
+  "g7-health-064": {
+   "topic": "菸酒檳榔的危害",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=14786"
+  },
+  "g7-health-065": {
+   "topic": "均衡營養與健康外食"
+  },
+  "g7-health-066": {
+   "topic": "傳染病防治",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/KTA0yM341JAjby0kdpRBjw"
+  },
+  "g7-health-067": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.fda.gov.tw/TC/newsContent.aspx?id=25688"
+  },
+  "g7-health-068": {
+   "topic": "用藥安全與健保"
+  },
+  "g7-health-069": {
+   "topic": "青春期與性別角色"
+  },
+  "g7-health-070": {
+   "topic": "菸酒檳榔的危害",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4878&pid=19137"
+  },
+  "g7-health-071": {
+   "topic": "傳染病防治"
+  },
+  "g7-health-072": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636694188342319494&type=2&cid=23404"
+  },
+  "g7-health-073": {
+   "topic": "傳染病防治"
+  },
+  "g7-health-074": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-075": {
+   "topic": "均衡營養與健康外食",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=168&pid=726"
+  },
+  "g7-health-076": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-077": {
+   "topic": "全人健康與生長發育"
+  },
+  "g7-health-078": {
+   "topic": "青春期與性別角色"
+  },
+  "g7-health-079": {
+   "topic": "青春期與性別角色"
+  },
+  "g7-health-080": {
+   "topic": "均衡營養與健康外食"
+  },
+  "g7-health-081": {
+   "topic": "傳染病防治",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ"
+  },
+  "g7-health-082": {
+   "topic": "傳染病防治",
+   "source": "https://www.cdc.gov.tw/Disease/SubIndex/WYbKe3aE7LiY5gb-eA8PBw"
+  },
+  "g7-health-083": {
+   "topic": "菸酒檳榔的危害",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&pid=14848"
+  },
+  "g7-health-084": {
+   "topic": "均衡營養與健康外食"
+  },
+  "g7-health-085": {
+   "topic": "用藥安全與健保",
+   "source": "https://media.nhi.gov.tw/md/dl-51812-8a095d66943d4a169c14f938e4cd1a4c-3.pdf"
+  },
+  "g7-health-086": {
+   "topic": "傳染病防治"
+  },
+  "g7-health-087": {
+   "topic": "菸酒檳榔的危害",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4306&pid=14786"
+  },
+  "g7-health-088": {
+   "topic": "事故傷害與水域安全",
+   "source": "https://edu.cwa.gov.tw/PopularScience/ma/ma_6.html"
+  },
+  "g7-health-089": {
+   "topic": "青春期與性別角色"
+  },
+  "g7-health-090": {
+   "topic": "事故傷害與水域安全"
+  },
+  "g7-health-091": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-092": {
+   "topic": "青春期與性別角色",
+   "source": "https://health99.hpa.gov.tw/article/18136"
+  },
+  "g7-health-093": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-094": {
+   "topic": "身體系統與感官保健"
+  },
+  "g7-health-095": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.fda.gov.tw/tc/newsContent.aspx?cid=5049&id=27307"
+  },
+  "g7-health-096": {
+   "topic": "全人健康與生長發育"
+  },
+  "g7-health-097": {
+   "topic": "菸酒檳榔的危害",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4705&pid=16747"
+  },
+  "g7-health-098": {
+   "topic": "青春期與性別角色",
+   "source": "https://health99.hpa.gov.tw/article/18162"
+  },
+  "g7-health-099": {
+   "topic": "均衡營養與健康外食"
+  },
+  "g7-health-100": {
+   "topic": "身體系統與感官保健"
+  }
+ }
+}

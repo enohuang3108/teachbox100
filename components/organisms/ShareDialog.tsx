@@ -13,7 +13,7 @@ import { SHARE_MAX_HASH } from "@/lib/share/codec";
 import {
   encodeFor,
   prepareFor,
-  type SetupOf,
+  type ShareConfig,
   type ShareUnit,
 } from "@/lib/share/units";
 import { cn } from "@/lib/utils";
@@ -31,10 +31,6 @@ type Link =
   | { state: "ok"; url: string; expiresAt: number }
   | { state: "failed"; reason: string; retry: boolean };
 
-export type ShareConfig = {
-  [K in ShareUnit]: { unit: K; setup: SetupOf<K> };
-}[ShareUnit];
-
 async function createLink({ unit, setup }: ShareConfig): Promise<Link> {
   const tooLarge: Link = { state: "failed", reason: tooLargeReason(unit), retry: false };
   try {
@@ -47,7 +43,12 @@ async function createLink({ unit, setup }: ShareConfig): Promise<Link> {
       body: JSON.stringify({ unit, hash }),
     });
     if (res.status === 413) return tooLarge;
-    if (res.status === 429) return { state: "failed", reason: "分享太頻繁，請一分鐘後再試", retry: true };
+    if (res.status === 429) {
+      const { error } = (await res.json()) as { error: string };
+      return error === "day"
+        ? { state: "failed", reason: "今天的分享量用完了，請明天再試", retry: false }
+        : { state: "failed", reason: "分享太頻繁，請一分鐘後再試", retry: true };
+    }
     if (!res.ok) throw new Error(String(res.status));
     const { id, expiresAt } = (await res.json()) as { id: string; expiresAt: number };
     return { state: "ok", url: `${location.origin}/s/${id}`, expiresAt };
@@ -102,8 +103,8 @@ export function ShareDialog({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>分享設定</DialogTitle>
-          <DialogDescription>
+          <DialogTitle>分享課程</DialogTitle>
+          <DialogDescription className="sr-only">
             打開連結會帶入現在的設定，對方確認後就能開始。
           </DialogDescription>
         </DialogHeader>

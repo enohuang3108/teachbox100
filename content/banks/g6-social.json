@@ -1,0 +1,1272 @@
+{
+ "id": "g6-social",
+ "title": "108 課綱 6 年級社會",
+ "grade": 6,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g6-social-001",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "媒體報導犯罪新聞時，特別強調嫌犯的族群，可能造成什麼影響？",
+   "options": [
+    "讓破案變得更快",
+    "讓新聞更加正確",
+    "加深對族群的偏見",
+    "讓族群更加團結"
+   ],
+   "answer": "加深對族群的偏見",
+   "explanation": "個人的行為不能代表整個族群，這樣報導容易造成偏見。"
+  },
+  {
+   "id": "g6-social-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個國際組織主要負責協調全球公共衛生和疾病防治？",
+   "options": [
+    "國際奧會",
+    "世界貿易組織",
+    "聯合國教科文組織",
+    "世界衛生組織"
+   ],
+   "answer": "世界衛生組織",
+   "explanation": "世界衛生組織關心全球的健康和疾病防治。"
+  },
+  {
+   "id": "g6-social-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1960、1970 年代，許多家庭在客廳替工廠做加工，這樣做最主要的好處是什麼？",
+   "options": [
+    "讓孩子不用上學",
+    "增加家庭的收入",
+    "讓家裡更寬敞",
+    "讓商品變得更貴"
+   ],
+   "answer": "增加家庭的收入",
+   "explanation": "當時許多家庭接手工加工貼補家用，也幫助了外銷。"
+  },
+  {
+   "id": "g6-social-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "政府把行政、立法、司法等權力分開，主要是為了什麼？",
+   "options": [
+    "避免權力過度集中",
+    "讓開會時間變長",
+    "讓官員人數變多",
+    "讓人民不用投票"
+   ],
+   "answer": "避免權力過度集中",
+   "explanation": "權力分開、互相監督，可以避免有人濫用權力。"
+  },
+  {
+   "id": "g6-social-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用 AI 產生的圖片做報告時，哪一種做法最合適？",
+   "options": [
+    "假裝是真的新聞",
+    "刪掉所有的說明",
+    "說是自己拍的照片",
+    "註明是 AI 產生的"
+   ],
+   "answer": "註明是 AI 產生的",
+   "explanation": "清楚說明來源，讀的人才能正確判斷。"
+  },
+  {
+   "id": "g6-social-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "家裡沒有網路和電腦的學生，學習機會較少，這種差距叫做什麼？",
+   "options": [
+    "通貨膨脹",
+    "數位落差",
+    "都市更新",
+    "人口老化"
+   ],
+   "answer": "數位落差",
+   "explanation": "使用數位科技的機會不同，會造成數位落差。"
+  },
+  {
+   "id": "g6-social-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "法院審理案件，屬於哪一院的職權範圍？",
+   "options": [
+    "司法院",
+    "考試院",
+    "行政院",
+    "立法院"
+   ],
+   "answer": "司法院",
+   "explanation": "司法院是國家最高司法機關，掌理民事、刑事、行政訴訟的審判。"
+  },
+  {
+   "id": "g6-social-008",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "選舉時，候選人送禮物換取選票，是合法的拉票方式嗎？",
+   "answer": "否",
+   "explanation": "買票、賣票都違法，會破壞選舉的公平。"
+  },
+  {
+   "id": "g6-social-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "原住民可以依法用傳統姓名登記身分證件，主要的意義是什麼？",
+   "options": [
+    "減少戶政的工作",
+    "方便出國買東西",
+    "尊重族群文化",
+    "讓名字變得更短"
+   ],
+   "answer": "尊重族群文化",
+   "explanation": "姓名和文化認同有關，使用傳統姓名是對文化的尊重。"
+  },
+  {
+   "id": "g6-social-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安在網路上公布同學的電話和住址，他說這是言論自由。哪個說法最正確？",
+   "options": [
+    "說真話就不會違法",
+    "網路上不受法律管",
+    "小孩子不用負責",
+    "不能侵害他人隱私"
+   ],
+   "answer": "不能侵害他人隱私",
+   "explanation": "言論自由有界限，公開別人的個人資料可能違法。"
+  },
+  {
+   "id": "g6-social-011",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "傳統藝術加入現代音樂和燈光來表演，最能說明什麼？",
+   "options": [
+    "傳統藝術都不好看",
+    "文化永遠不會變",
+    "文化會不斷創新",
+    "現代音樂比較高級"
+   ],
+   "answer": "文化會不斷創新",
+   "explanation": "傳統文化加入新元素，可以吸引更多人認識。"
+  },
+  {
+   "id": "g6-social-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "戰後來自中國大陸各省的軍民，對臺灣飲食帶來哪一種影響？",
+   "options": [
+    "禁止製作糕餅",
+    "帶來各地家鄉口味",
+    "完全取代本地菜",
+    "從此不吃米飯"
+   ],
+   "answer": "帶來各地家鄉口味",
+   "explanation": "他們把各地口味帶到臺灣，和本地飲食互相融合。"
+  },
+  {
+   "id": "g6-social-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "各國為了減緩全球暖化，共同通過了哪一份文件？",
+   "options": [
+    "巴黎協定",
+    "世界人權宣言",
+    "兒童權利公約",
+    "馬關條約"
+   ],
+   "answer": "巴黎協定",
+   "explanation": "巴黎協定希望各國合作，控制全球氣溫上升的幅度。"
+  },
+  {
+   "id": "g6-social-014",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "都市和鄉村的居民，生活上需要互相依靠嗎？",
+   "answer": "是",
+   "explanation": "鄉村提供農產品和休閒空間，都市提供商品和服務，彼此互相依靠。"
+  },
+  {
+   "id": "g6-social-015",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "投票時，別人可以要求看你投給誰嗎？",
+   "answer": "否",
+   "explanation": "我國選舉採用無記名投票，不讓別人知道自己投給誰。"
+  },
+  {
+   "id": "g6-social-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "我國在 2002 年加入，處理各國貿易規則的國際組織是哪一個？",
+   "options": [
+    "世界衛生組織",
+    "國際紅十字會",
+    "世界貿易組織",
+    "國際奧會"
+   ],
+   "answer": "世界貿易組織",
+   "explanation": "世界貿易組織制定貿易規則，也協助解決貿易糾紛。"
+  },
+  {
+   "id": "g6-social-017",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "到很近的地方也開車去，能減少空氣汙染嗎？",
+   "answer": "否",
+   "explanation": "少開車、少騎機車，就能減少廢氣。"
+  },
+  {
+   "id": "g6-social-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "都市的車子和人口太多，最容易出現哪一種問題？",
+   "options": [
+    "學校沒有學生",
+    "交通擁擠",
+    "野生動物太多",
+    "農田沒人耕種"
+   ],
+   "answer": "交通擁擠",
+   "explanation": "人車太多，容易塞車，空氣和噪音問題也會增加。"
+  },
+  {
+   "id": "g6-social-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下大雨時都市容易積水，下面哪一種做法最能改善？",
+   "options": [
+    "砍掉公園的樹木",
+    "把地面全鋪上水泥",
+    "把水溝都填平",
+    "增加綠地讓水滲入"
+   ],
+   "answer": "增加綠地讓水滲入",
+   "explanation": "綠地和透水鋪面能讓雨水滲進土裡，減少積水。"
+  },
+  {
+   "id": "g6-social-020",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "節省資源、關心弱勢，是小學生能盡的世界公民責任嗎？",
+   "answer": "是",
+   "explanation": "從生活小事做起，也能為全世界的環境和人權盡一分心力。"
+  },
+  {
+   "id": "g6-social-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1970 年代推動十大建設，興建高速公路和港口，對產業最大的幫助是什麼？",
+   "options": [
+    "運送貨物更方便",
+    "工廠不需要工人",
+    "不必再使用電力",
+    "農田全部變多"
+   ],
+   "answer": "運送貨物更方便",
+   "explanation": "便利的交通和基礎設施，讓原料與產品運送更快速。"
+  },
+  {
+   "id": "g6-social-022",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "經濟成長以後，環境問題會跟著自動消失嗎？",
+   "answer": "否",
+   "explanation": "要靠法規、技術和大家的努力，才能改善環境問題。"
+  },
+  {
+   "id": "g6-social-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "戰後初期，臺灣的經濟主要靠哪一種產業？",
+   "options": [
+    "電子業",
+    "金融業",
+    "觀光業",
+    "農業"
+   ],
+   "answer": "農業",
+   "explanation": "戰後初期多數人從事農業，農產品也是重要的外銷商品。"
+  },
+  {
+   "id": "g6-social-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "客家委員會推廣客語、辦理客家活動，主要是為了什麼？",
+   "options": [
+    "讓客家人搬到同區",
+    "保存和發展客家文化",
+    "只讓客家人能參加",
+    "禁止使用其他語言"
+   ],
+   "answer": "保存和發展客家文化",
+   "explanation": "保存語言和文化，能讓下一代認識自己的傳統。"
+  },
+  {
+   "id": "g6-social-025",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "科技進步以後，人類的活動還是會影響環境嗎？",
+   "answer": "是",
+   "explanation": "科技可以幫助環境，也可能帶來電子垃圾等問題。"
+  },
+  {
+   "id": "g6-social-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "山坡地要開發成住宅區，最應該先做什麼？",
+   "options": [
+    "評估對環境的影響",
+    "先不告訴居民",
+    "先把樹都砍掉",
+    "先賣房子再說"
+   ],
+   "answer": "評估對環境的影響",
+   "explanation": "開發前先評估安全和環境的影響，才能減少災害。"
+  },
+  {
+   "id": "g6-social-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "戒嚴時期，人民的哪一項權利受到較多限制？",
+   "options": [
+    "買賣日用品",
+    "上學讀書",
+    "集會和結社",
+    "種植農作物"
+   ],
+   "answer": "集會和結社",
+   "explanation": "戒嚴時期，集會、結社、言論和出版等自由受到限制。"
+  },
+  {
+   "id": "g6-social-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "政府和居民利用地方特色，吸引年輕人回鄉工作，是為了什麼？",
+   "options": [
+    "讓都市人口更多",
+    "讓地方恢復活力",
+    "讓老人搬離家鄉",
+    "讓鄉村沒有商店"
+   ],
+   "answer": "讓地方恢復活力",
+   "explanation": "發展地方特色可以增加工作機會，讓人願意留下來。"
+  },
+  {
+   "id": "g6-social-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "依照憲法，人民有依法繳納什麼的義務？",
+   "options": [
+    "捐款",
+    "房租",
+    "稅金",
+    "班費"
+   ],
+   "answer": "稅金",
+   "explanation": "憲法規定人民有依法律納稅的義務，稅收用來做公共建設。"
+  },
+  {
+   "id": "g6-social-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣本島和澎湖實施很久的戒嚴，在哪一年解除？",
+   "options": [
+    "1945 年",
+    "2000 年",
+    "1971 年",
+    "1987 年"
+   ],
+   "answer": "1987 年",
+   "explanation": "戒嚴從 1949 年開始，臺灣本島和澎湖在 1987 年解除。"
+  },
+  {
+   "id": "g6-social-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "老舊的社區重新整修，改善居住環境，這叫做什麼？",
+   "options": [
+    "都市更新",
+    "填海造陸",
+    "休耕",
+    "人口外流"
+   ],
+   "answer": "都市更新",
+   "explanation": "都市更新可以改善老舊房屋和公共設施的安全。"
+  },
+  {
+   "id": "g6-social-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "聯合國在 1948 年通過，說明人人都有基本權利的文件是什麼？",
+   "options": [
+    "巴黎協定",
+    "世界人權宣言",
+    "京都議定書",
+    "馬關條約"
+   ],
+   "answer": "世界人權宣言",
+   "explanation": "世界人權宣言說明人人生而自由，在尊嚴和權利上平等。"
+  },
+  {
+   "id": "g6-social-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「永續發展」最重要的想法是什麼？",
+   "options": [
+    "也顧到後代的需要",
+    "只追求賺更多的錢",
+    "完全停止使用資源",
+    "先把資源全部用完"
+   ],
+   "answer": "也顧到後代的需要",
+   "explanation": "滿足現在的需要，也不傷害後代子孫的生活。"
+  },
+  {
+   "id": "g6-social-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "某些工廠讓年紀很小的兒童長時間工作，這最違反什麼？",
+   "options": [
+    "交通安全的規定",
+    "自由貿易的規則",
+    "受保護和教育的權利",
+    "投票選舉的權利"
+   ],
+   "answer": "受保護和教育的權利",
+   "explanation": "兒童有受教育和不受剝削的權利，不應該長時間工作。"
+  },
+  {
+   "id": "g6-social-035",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "候選人說的話，選民都應該查證後再決定要不要相信嗎？",
+   "answer": "是",
+   "explanation": "選舉時訊息很多，查證後再判斷，才能選出適合的人。"
+  },
+  {
+   "id": "g6-social-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "住在離都市很遠的地方，看病不方便，哪個做法最能幫助居民？",
+   "options": [
+    "要居民都搬走",
+    "關閉當地衛生所",
+    "減少公車班次",
+    "安排巡迴醫療"
+   ],
+   "answer": "安排巡迴醫療",
+   "explanation": "巡迴醫療和遠距看診，可以縮小城鄉醫療的差距。"
+  },
+  {
+   "id": "g6-social-037",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "只要多數人贊成，就可以剝奪少數人的基本權利嗎？",
+   "answer": "否",
+   "explanation": "民主要服從多數，也要尊重少數，基本權利受憲法保障。"
+  },
+  {
+   "id": "g6-social-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "手機應用程式要求提供個人資料時，應該怎麼做？",
+   "options": [
+    "看清楚用途再決定",
+    "每一項都按同意",
+    "把密碼傳給客服",
+    "填上同學的資料"
+   ],
+   "answer": "看清楚用途再決定",
+   "explanation": "個人資料很重要，要先知道會怎麼被使用。"
+  },
+  {
+   "id": "g6-social-039",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "兒童有對自己的事表達意見的權利嗎？",
+   "answer": "是",
+   "explanation": "兒童也有生存、受教育、表達意見和遊戲等權利。"
+  },
+  {
+   "id": "g6-social-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1960 年代起，許多鄉村的年輕人搬到都市，最主要的原因是什麼？",
+   "options": [
+    "都市的農田較多",
+    "都市不必付房租",
+    "鄉村全都沒有學校",
+    "都市工廠工作多"
+   ],
+   "answer": "都市工廠工作多",
+   "explanation": "工廠大多設在都市附近，吸引鄉村的年輕人去工作。"
+  },
+  {
+   "id": "g6-social-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "縣市議員最主要的工作是什麼？",
+   "options": [
+    "代表國家簽條約",
+    "審判刑事案件",
+    "監督縣市政府",
+    "指揮全國軍隊"
+   ],
+   "answer": "監督縣市政府",
+   "explanation": "議員由居民選出，負責審查預算、監督地方政府。"
+  },
+  {
+   "id": "g6-social-042",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "依《國家語言發展法》，臺灣手語是國家語言嗎？",
+   "answer": "是",
+   "explanation": "國家語言包括臺灣各固有族群使用的自然語言和臺灣手語。"
+  },
+  {
+   "id": "g6-social-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用假影片冒充名人說話來騙錢，這說明科技使用時最需要注意什麼？",
+   "options": [
+    "螢幕要越大越好",
+    "道德與法律的規範",
+    "價格要越貴越好",
+    "速度要越快越好"
+   ],
+   "answer": "道德與法律的規範",
+   "explanation": "科技可能被用來做壞事，需要道德和法律來規範。"
+  },
+  {
+   "id": "g6-social-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "工廠快速增加時，沒有好好處理廢水和廢氣，最可能帶來什麼影響？",
+   "options": [
+    "上班的人數變少",
+    "商品的種類變少",
+    "工廠的訂單變少",
+    "環境和健康受影響"
+   ],
+   "answer": "環境和健康受影響",
+   "explanation": "經濟發展如果忽略環境，會付出健康和生態的代價。"
+  },
+  {
+   "id": "g6-social-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "自動駕駛的車子上路後，政府最可能需要做什麼？",
+   "options": [
+    "停止修理道路",
+    "修訂相關的法規",
+    "禁止騎乘腳踏車",
+    "取消全部的紅綠燈"
+   ],
+   "answer": "修訂相關的法規",
+   "explanation": "新科技會產生新問題，例如事故責任，法令也要跟著調整。"
+  },
+  {
+   "id": "g6-social-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "塑膠垃圾從河流漂到海洋，為什麼需要各國一起解決？",
+   "options": [
+    "海洋屬於一個國家",
+    "塑膠只有一國使用",
+    "海洋彼此相連",
+    "垃圾會自己消失"
+   ],
+   "answer": "海洋彼此相連",
+   "explanation": "海洋相通，垃圾會隨海流漂到別的國家。"
+  },
+  {
+   "id": "g6-social-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有人到廟裡拜拜，有人上教堂，也有人都不去，這是哪一種自由？",
+   "options": [
+    "信仰宗教的自由",
+    "居住遷徙的自由",
+    "集會結社的自由",
+    "秘密通訊的自由"
+   ],
+   "answer": "信仰宗教的自由",
+   "explanation": "憲法保障人民有信仰宗教的自由。"
+  },
+  {
+   "id": "g6-social-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "國防、外交由中央政府統一處理，最主要的原因是什麼？",
+   "options": [
+    "地方政府沒有人員",
+    "地方居民不關心",
+    "這兩件事最簡單",
+    "關係到全國的利益"
+   ],
+   "answer": "關係到全國的利益",
+   "explanation": "國防和外交影響整個國家，需要由中央統一處理。"
+  },
+  {
+   "id": "g6-social-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鄉村人口大量外流，最可能出現哪一種情形？",
+   "options": [
+    "房價快速上漲",
+    "學校學生變少",
+    "停車位不夠用",
+    "捷運太擁擠"
+   ],
+   "answer": "學校學生變少",
+   "explanation": "年輕人離開後，鄉村的孩子變少，有的學校會合併。"
+  },
+  {
+   "id": "g6-social-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "我國總統目前是用哪一種方式產生？",
+   "options": [
+    "由公民直接投票",
+    "由立法委員選出",
+    "由前任總統指定",
+    "由各縣市長推選"
+   ],
+   "answer": "由公民直接投票",
+   "explanation": "憲法增修條文規定，總統、副總統由人民直接選舉。"
+  },
+  {
+   "id": "g6-social-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "由演員用手操作小木偶來演出的傳統戲劇是哪一種？",
+   "options": [
+    "舞龍舞獅",
+    "歌仔戲",
+    "布袋戲",
+    "皮影戲"
+   ],
+   "answer": "布袋戲",
+   "explanation": "布袋戲的演員把手套進戲偶裡，操作戲偶表演。"
+  },
+  {
+   "id": "g6-social-052",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "開發觀光時，遊客越多越好，不必限制人數嗎？",
+   "answer": "否",
+   "explanation": "遊客太多會破壞環境、影響居民生活，需要適當管理。"
+  },
+  {
+   "id": "g6-social-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用臺語演唱，起源於宜蘭的傳統戲曲是哪一種？",
+   "options": [
+    "歌劇",
+    "京劇",
+    "歌舞伎",
+    "歌仔戲"
+   ],
+   "answer": "歌仔戲",
+   "explanation": "歌仔戲在宜蘭發展起來，用臺語演唱。"
+  },
+  {
+   "id": "g6-social-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "教育部、交通部、外交部，都隸屬於哪一個院？",
+   "options": [
+    "立法院",
+    "司法院",
+    "行政院",
+    "監察院"
+   ],
+   "answer": "行政院",
+   "explanation": "行政院是國家最高行政機關，下面設有各部會推動政策。"
+  },
+  {
+   "id": "g6-social-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "公司因為應徵者的性別而拒絕錄用，最可能違反什麼？",
+   "options": [
+    "環境保護的規定",
+    "平等工作的機會",
+    "商品標示的規定",
+    "交通安全的規定"
+   ],
+   "answer": "平等工作的機會",
+   "explanation": "應徵工作時不應因性別受到歧視，法律保障平等機會。"
+  },
+  {
+   "id": "g6-social-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "網路讓人在家就能和遠方的朋友視訊，這改變了生活的哪一方面？",
+   "options": [
+    "溝通的方式",
+    "地形的高低",
+    "季節的變化",
+    "潮汐的時間"
+   ],
+   "answer": "溝通的方式",
+   "explanation": "網路通訊讓人們不用見面也能即時交談。"
+  },
+  {
+   "id": "g6-social-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "觀光工廠讓遊客參觀和動手做，工廠可以得到什麼好處？",
+   "options": [
+    "不用生產任何商品",
+    "不用再付水電費",
+    "不必再注意衛生",
+    "增加收入和知名度"
+   ],
+   "answer": "增加收入和知名度",
+   "explanation": "結合觀光能吸引遊客，也讓更多人認識產品。"
+  },
+  {
+   "id": "g6-social-058",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "遙遠國家的大片森林被砍伐，可能影響全球的氣候嗎？",
+   "answer": "是",
+   "explanation": "森林能吸收二氧化碳，大量消失會影響全球氣候。"
+  },
+  {
+   "id": "g6-social-059",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "看到和自己不同的族群習俗，可以公開取笑嗎？",
+   "answer": "否",
+   "explanation": "不同的習俗沒有高低之分，尊重能讓大家和平相處。"
+  },
+  {
+   "id": "g6-social-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1966 年設立高雄加工出口區，主要是為了做什麼？",
+   "options": [
+    "吸引設廠增加外銷",
+    "興建國家公園",
+    "種植更多的稻米",
+    "保存古老的建築"
+   ],
+   "answer": "吸引設廠增加外銷",
+   "explanation": "加工出口區吸引廠商投資，產品外銷，也增加工作機會。"
+  },
+  {
+   "id": "g6-social-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "政府官員違法失職時，可以提出彈劾的是哪一院？",
+   "options": [
+    "司法院",
+    "考試院",
+    "監察院",
+    "行政院"
+   ],
+   "answer": "監察院",
+   "explanation": "監察院負責監督政府機關與公務人員，可以提出彈劾和糾舉。"
+  },
+  {
+   "id": "g6-social-062",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "舊手機壞了，可以直接丟進一般垃圾桶嗎？",
+   "answer": "否",
+   "explanation": "手機裡有可再利用的金屬，也有會汙染環境的物質，應該回收。"
+  },
+  {
+   "id": "g6-social-063",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "立法院沒有通過某項預算，行政機關就不能動用這筆錢，這說明什麼？",
+   "options": [
+    "行政院不用做事",
+    "政府權力互相制衡",
+    "立法院可以審判",
+    "司法院負責花錢"
+   ],
+   "answer": "政府權力互相制衡",
+   "explanation": "預算要經立法院審查，這是權力制衡的例子。"
+  },
+  {
+   "id": "g6-social-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣的產業從大量用人工，轉向重視技術和研發，最可能的原因是什麼？",
+   "options": [
+    "工廠完全不用電",
+    "工資和土地成本上升",
+    "外國不再買東西",
+    "農田面積越來越多"
+   ],
+   "answer": "工資和土地成本上升",
+   "explanation": "成本提高後，要靠技術和創新才能維持競爭力。"
+  },
+  {
+   "id": "g6-social-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣有各種不同的語言、飲食和信仰，主要和什麼有關？",
+   "options": [
+    "多元族群共同生活",
+    "居民都做同種工作",
+    "各地人口一樣多",
+    "各地的地形都相同"
+   ],
+   "answer": "多元族群共同生活",
+   "explanation": "原住民族和不同時期來到臺灣的人，文化彼此交流融合。"
+  },
+  {
+   "id": "g6-social-066",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "產業改變以後，有些舊工作會減少，也會出現新工作嗎？",
+   "answer": "是",
+   "explanation": "例如機器取代部分人工，也需要維修和寫程式的人。"
+  },
+  {
+   "id": "g6-social-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在憲法裡，哪一項既是人民的權利，也是義務？",
+   "options": [
+    "言論自由",
+    "信仰宗教",
+    "秘密通訊",
+    "受國民教育"
+   ],
+   "answer": "受國民教育",
+   "explanation": "憲法規定人民有受國民教育的權利與義務。"
+  },
+  {
+   "id": "g6-social-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從其他國家來到臺灣結婚、定居的人，現在通常怎麼稱呼？",
+   "options": [
+    "留學生",
+    "觀光客",
+    "新住民",
+    "過境的旅客"
+   ],
+   "answer": "新住民",
+   "explanation": "「新住民」是較尊重的稱呼，他們帶來不同的文化。"
+  },
+  {
+   "id": "g6-social-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣人民第一次直接選舉總統，是在哪一年？",
+   "options": [
+    "2008 年",
+    "1987 年",
+    "1949 年",
+    "1996 年"
+   ],
+   "answer": "1996 年",
+   "explanation": "1996 年舉行第一次總統、副總統直接選舉。"
+  },
+  {
+   "id": "g6-social-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "中央政府中，負責制定法律和審查預算的是哪個機關？",
+   "options": [
+    "考試院",
+    "立法院",
+    "行政院",
+    "監察院"
+   ],
+   "answer": "立法院",
+   "explanation": "立法院由人民選出的立法委員組成，負責制定法律、審查預算。"
+  },
+  {
+   "id": "g6-social-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "人民對政府機關的處分不服，認為自己的權利受損，可以怎麼做？",
+   "options": [
+    "提出訴願或訴訟",
+    "在網路上罵承辦人",
+    "不理會這項處分",
+    "請里長取消處分"
+   ],
+   "answer": "提出訴願或訴訟",
+   "explanation": "憲法保障人民有請願、訴願和訴訟的權利。"
+  },
+  {
+   "id": "g6-social-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "法律不能因為性別、宗教或種族不同，就給人民不同的待遇，這是保障哪種權利？",
+   "options": [
+    "工作權",
+    "財產權",
+    "平等權",
+    "參政權"
+   ],
+   "answer": "平等權",
+   "explanation": "憲法規定人民在法律上一律平等。"
+  },
+  {
+   "id": "g6-social-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個民間組織，主要派醫療人員到戰爭和災難地區救人？",
+   "options": [
+    "綠色和平組織",
+    "國際奧會",
+    "無國界醫生",
+    "世界貿易組織"
+   ],
+   "answer": "無國界醫生",
+   "explanation": "無國界醫生是民間的醫療救援組織。"
+  },
+  {
+   "id": "g6-social-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "人民有遊行的自由，但要遵守時間和路線規定，主要是為了什麼？",
+   "options": [
+    "讓遊行時間更長",
+    "兼顧別人的權利",
+    "禁止人民表達意見",
+    "讓活動沒人知道"
+   ],
+   "answer": "兼顧別人的權利",
+   "explanation": "行使自由時，也要兼顧其他人的權利和公共安全。"
+  },
+  {
+   "id": "g6-social-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "都市居民假日到農村體驗採果，對農村有什麼幫助？",
+   "options": [
+    "讓農民失去土地",
+    "讓農作物都枯掉",
+    "讓農田變成大樓",
+    "增加農民的收入"
+   ],
+   "answer": "增加農民的收入",
+   "explanation": "休閒農業讓城鄉互相交流，也增加農民收入。"
+  },
+  {
+   "id": "g6-social-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想把網路上的歌曲放進自己的公開影片，應該先做什麼？",
+   "options": [
+    "確認有沒有授權",
+    "把音量調小聲",
+    "說自己是小學生",
+    "改成別的歌名"
+   ],
+   "answer": "確認有沒有授權",
+   "explanation": "歌曲受著作權保護，使用前要確認授權。"
+  },
+  {
+   "id": "g6-social-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "因為戰爭而被迫離開自己國家的人，常被稱為什麼？",
+   "options": [
+    "移工",
+    "觀光客",
+    "難民",
+    "留學生"
+   ],
+   "answer": "難民",
+   "explanation": "難民為了躲避戰爭或迫害，必須離開家園。"
+  },
+  {
+   "id": "g6-social-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「耕者有其田」政策，主要希望讓誰擁有自己的土地？",
+   "options": [
+    "外國來的商人",
+    "工廠的老闆",
+    "在城市的學生",
+    "實際耕種的農民"
+   ],
+   "answer": "實際耕種的農民",
+   "explanation": "政府把地主部分土地轉給佃農，讓耕種的人擁有土地。"
+  },
+  {
+   "id": "g6-social-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "無人機噴灑農藥，對農民最大的幫助是什麼？",
+   "options": [
+    "讓蔬菜不必澆水",
+    "節省人力和時間",
+    "讓土地面積變大",
+    "讓天氣變得更好"
+   ],
+   "answer": "節省人力和時間",
+   "explanation": "無人機可以較快完成噴灑，減少人力。"
+  },
+  {
+   "id": "g6-social-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種發電方式，使用的是再生能源？",
+   "options": [
+    "太陽能發電",
+    "燃油發電",
+    "燃煤發電",
+    "天然氣發電"
+   ],
+   "answer": "太陽能發電",
+   "explanation": "陽光可以一直使用，不會用完，屬於再生能源。"
+  },
+  {
+   "id": "g6-social-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "人民繳的稅，主要會用在哪裡？",
+   "options": [
+    "個人的旅遊費用",
+    "私人公司的獎金",
+    "商店的進貨費用",
+    "學校和道路等建設"
+   ],
+   "answer": "學校和道路等建設",
+   "explanation": "稅收用在教育、交通、醫療等公共服務，讓大家共同使用。"
+  },
+  {
+   "id": "g6-social-082",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "不是選舉的時候，人民可以參與公共事務嗎？",
+   "answer": "是",
+   "explanation": "人民平時可以陳情、連署、參加公聽會或公民團體。"
+  },
+  {
+   "id": "g6-social-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "很多人搬到都市居住，都市範圍也變大，這種現象叫做什麼？",
+   "options": [
+    "老年化",
+    "都市化",
+    "自動化",
+    "全球化"
+   ],
+   "answer": "都市化",
+   "explanation": "人口集中到都市，都市範圍擴大，叫做都市化。"
+  },
+  {
+   "id": "g6-social-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "學校提供新住民語文課程，最主要的意義是什麼？",
+   "options": [
+    "讓學生不用考試",
+    "取消所有的國語課",
+    "讓不同文化得到尊重",
+    "減少老師的人數"
+   ],
+   "answer": "讓不同文化得到尊重",
+   "explanation": "學習新住民語文，可以認識家人的文化，也促進互相了解。"
+  },
+  {
+   "id": "g6-social-085",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "住在同一個地方的人，生活習慣可能不同嗎？",
+   "answer": "是",
+   "explanation": "每個人的家庭、族群和信仰不同，生活習慣也可能不同。"
+  },
+  {
+   "id": "g6-social-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪個國際組織主要幫助貧困和戰亂地區的孩子打疫苗、上學？",
+   "options": [
+    "聯合國兒童基金會",
+    "國際奧會",
+    "世界貿易組織",
+    "國際足球總會"
+   ],
+   "answer": "聯合國兒童基金會",
+   "explanation": "聯合國兒童基金會協助各地兒童得到營養、醫療和教育。"
+  },
+  {
+   "id": "g6-social-087",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "搜尋結果排在第一筆，就代表內容正確嗎？",
+   "answer": "否",
+   "explanation": "排在前面不代表正確，要比對來源再使用。"
+  },
+  {
+   "id": "g6-social-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "房東不願意租房子給一位移工，只因為他的國籍，這是什麼情形？",
+   "options": [
+    "自由貿易",
+    "文化交流",
+    "族群融合",
+    "歧視"
+   ],
+   "answer": "歧視",
+   "explanation": "只因為國籍就給不同的待遇，是一種歧視。"
+  },
+  {
+   "id": "g6-social-089",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "憲法沒有寫出來的自由，只要不妨害社會秩序和公共利益，也受保障嗎？",
+   "answer": "是",
+   "explanation": "憲法第 22 條規定，這類自由和權利都受到憲法保障。"
+  },
+  {
+   "id": "g6-social-090",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "二二八事件紀念日的設立，最主要希望提醒大家什麼？",
+   "options": [
+    "紀念戰爭的勝利",
+    "紀念總統首次直選",
+    "記取教訓珍惜人權",
+    "紀念憲法的公布"
+   ],
+   "answer": "記取教訓珍惜人權",
+   "explanation": "認識歷史的傷痛，才能避免再次發生侵害人權的事。"
+  },
+  {
+   "id": "g6-social-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "縣市的道路維護、垃圾清運，主要由哪個機關負責？",
+   "options": [
+    "地方政府",
+    "監察院",
+    "司法院",
+    "考試院"
+   ],
+   "answer": "地方政府",
+   "explanation": "地方政府處理和居民生活最接近的公共事務。"
+  },
+  {
+   "id": "g6-social-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "超市自助結帳、用手機點餐，屬於哪一種改變？",
+   "options": [
+    "節慶改變了飲食",
+    "科技改變消費方式",
+    "地形改變了交通",
+    "農業改變了氣候"
+   ],
+   "answer": "科技改變消費方式",
+   "explanation": "科技進步讓買東西、付錢的方式和以前不同。"
+  },
+  {
+   "id": "g6-social-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "別人沒經過你的同意，就拆看你的信件，這侵害了哪一項權利？",
+   "options": [
+    "居住遷徙的自由",
+    "選舉罷免的權利",
+    "受教育的權利",
+    "秘密通訊的自由"
+   ],
+   "answer": "秘密通訊的自由",
+   "explanation": "憲法保障人民有秘密通訊的自由。"
+  },
+  {
+   "id": "g6-social-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "買有「公平貿易」標章的咖啡，主要是為了支持什麼？",
+   "options": [
+    "讓咖啡變得更甜",
+    "讓生產者得到合理報酬",
+    "讓廠商不用付運費",
+    "讓咖啡豆長得更快"
+   ],
+   "answer": "讓生產者得到合理報酬",
+   "explanation": "公平貿易希望生產者能得到合理的收入和工作環境。"
+  },
+  {
+   "id": "g6-social-095",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "老街的傳統店家在網路上賣商品，可以增加客人的來源嗎？",
+   "answer": "是",
+   "explanation": "網路能讓遠方的客人也買得到，增加銷售的機會。"
+  },
+  {
+   "id": "g6-social-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1980 年設立，帶動臺灣高科技產業發展的是哪個園區？",
+   "options": [
+    "新竹科學園區",
+    "高雄加工出口區",
+    "太魯閣國家公園",
+    "卑南遺址公園"
+   ],
+   "answer": "新竹科學園區",
+   "explanation": "新竹科學園區是臺灣第一個科學園區，聚集許多科技公司。"
+  },
+  {
+   "id": "g6-social-097",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "享有權利的時候，同時也要負起應盡的義務嗎？",
+   "answer": "是",
+   "explanation": "權利和義務是相對的，大家都盡義務，權利才能受到保障。"
+  },
+  {
+   "id": "g6-social-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "我國的國家根本大法是哪一部？",
+   "options": [
+    "地方制度法",
+    "刑法",
+    "中華民國憲法",
+    "民法"
+   ],
+   "answer": "中華民國憲法",
+   "explanation": "憲法規定國家的基本制度和人民的權利義務，其他法律不能違反它。"
+  },
+  {
+   "id": "g6-social-099",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "醫療科技可以改變基因，因此研究時不需要考慮道德問題嗎？",
+   "answer": "否",
+   "explanation": "改變基因會影響人和後代，需要道德和法律來規範。"
+  },
+  {
+   "id": "g6-social-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想成為公務人員，要參加由哪一院辦理的國家考試？",
+   "options": [
+    "監察院",
+    "考試院",
+    "立法院",
+    "司法院"
+   ],
+   "answer": "考試院",
+   "explanation": "考試院是國家最高考試機關，負責辦理公務人員考試。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

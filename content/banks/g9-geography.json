@@ -1,0 +1,1266 @@
+{
+ "id": "g9-geography",
+ "title": "108 課綱 9 年級地理",
+ "grade": 9,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g9-geography-001",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "法語、西班牙語和義大利語，屬於印歐語系中的哪一個語族？",
+   "options": [
+    "斯拉夫語族",
+    "凱爾特語族",
+    "拉丁語族",
+    "日耳曼語族"
+   ],
+   "answer": "拉丁語族",
+   "explanation": "這些語言由古羅馬的拉丁語演變而來，多分布在南歐與西歐。"
+  },
+  {
+   "id": "g9-geography-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "生鮮食品從產地到商店全程保持低溫的運送系統，叫什麼？",
+   "options": [
+    "食物網",
+    "冷鏈",
+    "生產線",
+    "食物鏈"
+   ],
+   "answer": "冷鏈",
+   "explanation": "全程低溫可以減少腐壞和細菌滋生，保障食品安全。"
+  },
+  {
+   "id": "g9-geography-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "日治時期把「打狗」改名，成為今天的哪一個城市？",
+   "options": [
+    "高雄",
+    "臺南",
+    "基隆",
+    "嘉義"
+   ],
+   "answer": "高雄",
+   "explanation": "「打狗」的發音和日語「高雄」相近，1920 年改寫成高雄。"
+  },
+  {
+   "id": "g9-geography-004",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "義大利境內有活火山嗎？",
+   "answer": "是",
+   "explanation": "義大利位在板塊交界附近，維蘇威與埃特納都是著名的火山。"
+  },
+  {
+   "id": "g9-geography-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "西伯利亞有些房屋用柱子架高，不直接貼地，主要為了什麼？",
+   "options": [
+    "避開地面蚊蟲",
+    "防止海水淹入",
+    "收集雨水灌溉",
+    "避免凍土融化"
+   ],
+   "answer": "避免凍土融化",
+   "explanation": "屋內熱氣若傳到永凍土，土層融化會使房屋下陷傾斜。"
+  },
+  {
+   "id": "g9-geography-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "產品從原料、製造、運輸到廢棄，產生的溫室氣體總量叫什麼？",
+   "options": [
+    "碳交易",
+    "食物里程",
+    "水足跡",
+    "碳足跡"
+   ],
+   "answer": "碳足跡",
+   "explanation": "碳足跡越大，代表這項產品對全球暖化的影響越大。"
+  },
+  {
+   "id": "g9-geography-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "北極海冰減少，使北極航道受到重視，主要是因為什麼？",
+   "options": [
+    "海上沒有強風",
+    "縮短亞歐航程",
+    "全年都不會結冰",
+    "沿線港口較多"
+   ],
+   "answer": "縮短亞歐航程",
+   "explanation": "從東亞經北極海到歐洲，比走蘇伊士運河的距離短。"
+  },
+  {
+   "id": "g9-geography-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "連接太平洋和大西洋，讓船不必繞過南美洲的是哪一條運河？",
+   "options": [
+    "基爾運河",
+    "蘇伊士運河",
+    "巴拿馬運河",
+    "京杭大運河"
+   ],
+   "answer": "巴拿馬運河",
+   "explanation": "巴拿馬運河在中美洲，大幅縮短兩大洋之間的航程。"
+  },
+  {
+   "id": "g9-geography-009",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「同安」「泉州厝」這類地名，常和移民的原鄉有關嗎？",
+   "answer": "是",
+   "explanation": "漢人移民常用家鄉的名稱替新居地命名，紀念原鄉。"
+  },
+  {
+   "id": "g9-geography-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "限制使用氟氯碳化物的《蒙特婁議定書》，主要要保護什麼？",
+   "options": [
+    "臭氧層",
+    "熱帶雨林",
+    "珊瑚礁",
+    "永凍土"
+   ],
+   "answer": "臭氧層",
+   "explanation": "氟氯碳化物會破壞臭氧層，使到達地面的紫外線增加。"
+  },
+  {
+   "id": "g9-geography-011",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "挪威山高多雨、河川落差大，適合發展水力發電嗎？",
+   "answer": "是",
+   "explanation": "挪威的電力大部分來自水力，是再生能源的一種。"
+  },
+  {
+   "id": "g9-geography-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "東歐國家加入歐盟後，許多勞工前往西歐工作，主要原因是什麼？",
+   "options": [
+    "東歐缺乏學校",
+    "西歐物價較低",
+    "西歐人口較少",
+    "西歐工資較高"
+   ],
+   "answer": "西歐工資較高",
+   "explanation": "會員國的人民可以自由前往其他會員國工作，工資差距形成拉力。"
+  },
+  {
+   "id": "g9-geography-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "希臘與俄羅斯多數人，信仰哪一種宗教或教派？",
+   "options": [
+    "新教",
+    "東正教",
+    "天主教",
+    "伊斯蘭教"
+   ],
+   "answer": "東正教",
+   "explanation": "南歐多天主教，北歐多新教，東歐和希臘多東正教。"
+  },
+  {
+   "id": "g9-geography-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "申根公約國家之間，原則上取消了哪一項措施？",
+   "options": [
+    "國內交通規則",
+    "外語能力考試",
+    "邊境證件檢查",
+    "食品衛生標準"
+   ],
+   "answer": "邊境證件檢查",
+   "explanation": "在申根區內旅行，過國界時通常不必再逐一檢查護照。"
+  },
+  {
+   "id": "g9-geography-015",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用基因改造黃豆做的包裝豆漿，在臺灣依規定要標示嗎？",
+   "answer": "是",
+   "explanation": "規定要標示「基因改造」等字樣，讓消費者能夠選擇。"
+  },
+  {
+   "id": "g9-geography-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "橫貫瑞士、奧地利等國，有「歐洲屋脊」之稱的是哪一條山脈？",
+   "options": [
+    "阿爾卑斯山脈",
+    "烏拉山脈",
+    "喀爾巴阡山脈",
+    "庇里牛斯山脈"
+   ],
+   "answer": "阿爾卑斯山脈",
+   "explanation": "阿爾卑斯山脈跨越法國、瑞士、義大利、奧地利等國。"
+  },
+  {
+   "id": "g9-geography-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "美國加州的矽谷，以哪一種產業聞名？",
+   "options": [
+    "石化工業",
+    "汽車工業",
+    "紡織業",
+    "資訊科技業"
+   ],
+   "answer": "資訊科技業",
+   "explanation": "矽谷有許多電腦、軟體和網路公司，鄰近史丹佛等大學。"
+  },
+  {
+   "id": "g9-geography-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一種作物，是地中海沿岸最具代表性的農作物？",
+   "options": [
+    "茶",
+    "橄欖",
+    "橡膠",
+    "可可"
+   ],
+   "answer": "橄欖",
+   "explanation": "橄欖樹耐旱，適合地中海沿岸的氣候，可榨成橄欖油。"
+  },
+  {
+   "id": "g9-geography-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "人類活動排放二氧化碳，最主要的來源是什麼？",
+   "options": [
+    "燃燒化石燃料",
+    "海水蒸發",
+    "火山噴發",
+    "人類呼吸"
+   ],
+   "answer": "燃燒化石燃料",
+   "explanation": "煤、石油和天然氣燃燒時，會排放大量二氧化碳。"
+  },
+  {
+   "id": "g9-geography-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "俄羅斯出口到其他國家的重要能源是什麼？",
+   "options": [
+    "風力和水力",
+    "地熱和潮汐",
+    "石油和天然氣",
+    "木材和木炭"
+   ],
+   "answer": "石油和天然氣",
+   "explanation": "俄羅斯的石油和天然氣蘊藏量大，是重要的出口品。"
+  },
+  {
+   "id": "g9-geography-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣糧食自給率偏低，遇到國際戰爭或歉收時最大的風險是什麼？",
+   "options": [
+    "農地面積增加",
+    "國產稻米滯銷",
+    "進口糧食減少",
+    "糧食價格下跌"
+   ],
+   "answer": "進口糧食減少",
+   "explanation": "小麥、玉米和黃豆多靠進口，供應中斷就會短缺或漲價。"
+  },
+  {
+   "id": "g9-geography-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "澳洲內陸的氣候，主要有什麼特色？",
+   "options": [
+    "四季多霧",
+    "全年多雨",
+    "終年積雪",
+    "乾燥少雨"
+   ],
+   "answer": "乾燥少雨",
+   "explanation": "內陸受副熱帶高壓影響，又離海遠，有大片沙漠和草原。"
+  },
+  {
+   "id": "g9-geography-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "依照《南極條約》，南極地區只能用於什麼用途？",
+   "options": [
+    "和平與科學研究",
+    "軍事演習與駐軍",
+    "核子武器試爆",
+    "大規模移民"
+   ],
+   "answer": "和平與科學研究",
+   "explanation": "條約禁止軍事活動和核子試爆，鼓勵各國合作研究。"
+  },
+  {
+   "id": "g9-geography-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大堡礁的珊瑚大規模白化，最主要的原因是什麼？",
+   "options": [
+    "海平面下降",
+    "海水溫度升高",
+    "海水鹽度下降",
+    "海底地震增加"
+   ],
+   "answer": "海水溫度升高",
+   "explanation": "水溫過高時，珊瑚失去共生的藻類，就會變白甚至死亡。"
+  },
+  {
+   "id": "g9-geography-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "北海沿岸國家適合發展離岸風電，主要因為什麼？",
+   "options": [
+    "海水深、無風浪",
+    "火山多、地熱足",
+    "日照長、雨量少",
+    "風力強、海水淺"
+   ],
+   "answer": "風力強、海水淺",
+   "explanation": "北海受西風影響、風力穩定，許多海域水淺，方便立風機。"
+  },
+  {
+   "id": "g9-geography-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "澳洲中東部的牧場，常靠哪一種湧出地面的地下水供牛羊飲用？",
+   "options": [
+    "自流井",
+    "溫泉",
+    "坎兒井",
+    "山泉瀑布"
+   ],
+   "answer": "自流井",
+   "explanation": "地下水受壓力湧出成為自流井，水中含鹽分，多供牲畜飲用。"
+  },
+  {
+   "id": "g9-geography-027",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "挪威海岸狹長又陡峭的峽灣，主要由什麼作用形成？",
+   "options": [
+    "風力堆積",
+    "珊瑚生長",
+    "冰河侵蝕",
+    "河流堆積"
+   ],
+   "answer": "冰河侵蝕",
+   "explanation": "冰河挖出又深又寬的 U 形谷，海水淹入後成為峽灣。"
+  },
+  {
+   "id": "g9-geography-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "溫帶海洋性氣候有什麼特色？",
+   "options": [
+    "冬季嚴寒、溫差大",
+    "全年有雨、溫差小",
+    "全年高溫、多雷雨",
+    "全年乾燥、溫差大"
+   ],
+   "answer": "全年有雨、溫差小",
+   "explanation": "西歐受海洋影響大，冬暖夏涼，各月降雨較平均。"
+  },
+  {
+   "id": "g9-geography-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "聖嬰現象發生時，祕魯沿海的漁獲量通常會怎麼樣？",
+   "options": [
+    "減少",
+    "維持不變",
+    "稍微增加",
+    "大幅增加"
+   ],
+   "answer": "減少",
+   "explanation": "海水變暖，帶來養分的湧升流減弱，浮游生物和魚都變少。"
+  },
+  {
+   "id": "g9-geography-030",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "公海可以被任何一個國家宣布為自己的領土嗎？",
+   "answer": "否",
+   "explanation": "公海不屬於任何國家，各國船隻都可以自由航行。"
+  },
+  {
+   "id": "g9-geography-031",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "密西西比河最後流入太平洋嗎？",
+   "answer": "否",
+   "explanation": "密西西比河由北往南流，注入墨西哥灣。"
+  },
+  {
+   "id": "g9-geography-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "巴西的官方語言是哪一種？",
+   "options": [
+    "西班牙語",
+    "英語",
+    "葡萄牙語",
+    "法語"
+   ],
+   "answer": "葡萄牙語",
+   "explanation": "巴西過去是葡萄牙的殖民地，所以說葡萄牙語。"
+  },
+  {
+   "id": "g9-geography-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣原住民族、毛利人和夏威夷原住民的語言，同屬哪一個語系？",
+   "options": [
+    "印歐語系",
+    "南島語系",
+    "漢藏語系",
+    "阿爾泰語系"
+   ],
+   "answer": "南島語系",
+   "explanation": "南島語系分布很廣，西到馬達加斯加、東到復活節島。"
+  },
+  {
+   "id": "g9-geography-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "南美洲哪一條河的流域，有世界面積最大的熱帶雨林？",
+   "options": [
+    "拉布拉他河",
+    "巴拉那河",
+    "奧利諾科河",
+    "亞馬孫河"
+   ],
+   "answer": "亞馬孫河",
+   "explanation": "亞馬孫雨林大部分在巴西境內，生物種類非常豐富。"
+  },
+  {
+   "id": "g9-geography-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吐瓦魯等低平的太平洋島國，最擔心哪一個氣候變遷問題？",
+   "options": [
+    "火山噴發",
+    "森林面積擴大",
+    "沙塵暴增加",
+    "海平面上升"
+   ],
+   "answer": "海平面上升",
+   "explanation": "海平面上升會淹沒低地，並使地下水變鹹。"
+  },
+  {
+   "id": "g9-geography-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "阿根廷的彭巴草原，最適合發展什麼？",
+   "options": [
+    "種橡膠和油棕",
+    "種小麥和養牛",
+    "種椰棗和養駱駝",
+    "採珊瑚和曬鹽"
+   ],
+   "answer": "種小麥和養牛",
+   "explanation": "彭巴草原地勢平坦、氣候溫和、土壤肥沃，是重要的農牧區。"
+  },
+  {
+   "id": "g9-geography-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "塑膠垃圾在海中碎裂成很小的顆粒，稱為什麼？",
+   "options": [
+    "浮游生物",
+    "生質塑膠",
+    "塑膠微粒",
+    "懸浮微粒"
+   ],
+   "answer": "塑膠微粒",
+   "explanation": "塑膠微粒會被海洋生物吃下，再經由食物鏈影響人類。"
+  },
+  {
+   "id": "g9-geography-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "美國中部平原在春季，常出現哪種呈漏斗狀的強烈旋風？",
+   "options": [
+    "龍捲風",
+    "颱風",
+    "焚風",
+    "沙塵暴"
+   ],
+   "answer": "龍捲風",
+   "explanation": "冷乾空氣和溼熱空氣在平原上交會，容易形成龍捲風。"
+  },
+  {
+   "id": "g9-geography-039",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "拉丁美洲全部都位在南半球嗎？",
+   "answer": "否",
+   "explanation": "墨西哥、中美洲和南美洲北部都在北半球。"
+  },
+  {
+   "id": "g9-geography-040",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "俄羅斯是全世界面積最大的國家嗎？",
+   "answer": "是",
+   "explanation": "俄羅斯橫跨歐、亞兩洲，國土面積居世界第一。"
+  },
+  {
+   "id": "g9-geography-041",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "美國落磯山脈位在國土的東部嗎？",
+   "answer": "否",
+   "explanation": "落磯山脈在美國西部，東部是較低的阿帕拉契山脈。"
+  },
+  {
+   "id": "g9-geography-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「大圳」「圳頭」這類地名的「圳」，和什麼有關？",
+   "options": [
+    "城門城牆",
+    "軍隊營區",
+    "火山溫泉",
+    "灌溉水道"
+   ],
+   "answer": "灌溉水道",
+   "explanation": "圳是引水灌溉的水道，這類地名反映早期的水利開發。"
+  },
+  {
+   "id": "g9-geography-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一條山脈，常被當作歐洲與亞洲的分界？",
+   "options": [
+    "喀爾巴阡山脈",
+    "庇里牛斯山脈",
+    "烏拉山脈",
+    "阿爾卑斯山脈"
+   ],
+   "answer": "烏拉山脈",
+   "explanation": "烏拉山脈南北縱貫俄羅斯，西側是歐洲，東側是亞洲。"
+  },
+  {
+   "id": "g9-geography-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "南美洲的熱帶雨林被大量砍伐，最主要是為了什麼？",
+   "options": [
+    "開闢牧場和農田",
+    "擴建都市",
+    "興建水庫",
+    "開採石油"
+   ],
+   "answer": "開闢牧場和農田",
+   "explanation": "開闢放牧和種植大豆的土地，是雨林減少的主要原因。"
+  },
+  {
+   "id": "g9-geography-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "美國、加拿大和哪一個國家，三國共同簽訂了自由貿易協定？",
+   "options": [
+    "阿根廷",
+    "墨西哥",
+    "巴西",
+    "古巴"
+   ],
+   "answer": "墨西哥",
+   "explanation": "三國原有北美自由貿易協定，2020 年改為美墨加協定。"
+  },
+  {
+   "id": "g9-geography-046",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "臺灣食用的小麥和黃豆，大多是自己種的嗎？",
+   "answer": "否",
+   "explanation": "臺灣的小麥和黃豆絕大多數從國外進口。"
+  },
+  {
+   "id": "g9-geography-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "袋鼠、無尾熊等獨特動物集中在澳洲，主要原因是什麼？",
+   "options": [
+    "全年高溫多雨",
+    "缺少大型河川",
+    "長期與他洲隔離",
+    "人類大量引進"
+   ],
+   "answer": "長期與他洲隔離",
+   "explanation": "澳洲很早就和其他大陸分開，生物獨立演化。"
+  },
+  {
+   "id": "g9-geography-048",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "北極海冰減少，會讓北極沿岸更容易受海浪侵蝕嗎？",
+   "answer": "是",
+   "explanation": "海冰原本能減弱風浪，冰變少，海岸受到的侵蝕就會加劇。"
+  },
+  {
+   "id": "g9-geography-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「新營」「林鳳營」等臺南地名，和哪一段歷史最有關？",
+   "options": [
+    "日治時期製糖",
+    "西班牙人傳教",
+    "清代鐵路興建",
+    "鄭氏時期軍隊屯墾"
+   ],
+   "answer": "鄭氏時期軍隊屯墾",
+   "explanation": "明鄭派軍隊駐紮開墾，營區的名稱後來成為地名。"
+  },
+  {
+   "id": "g9-geography-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "食物從產地運到餐桌所經過的距離，稱為什麼？",
+   "options": [
+    "食物里程",
+    "食物鏈",
+    "生態足跡",
+    "保存期限"
+   ],
+   "answer": "食物里程",
+   "explanation": "食物里程越長，運輸和冷藏通常會用掉更多能源。"
+  },
+  {
+   "id": "g9-geography-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "澳洲過去限制有色人種移入的政策，稱為什麼？",
+   "options": [
+    "種族隔離政策",
+    "白澳政策",
+    "新南向政策",
+    "門戶開放政策"
+   ],
+   "answer": "白澳政策",
+   "explanation": "這項政策在 1970 年代廢除，澳洲後來走向多元文化。"
+  },
+  {
+   "id": "g9-geography-052",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "德國魯爾區早期能發展成重工業區，最主要靠哪一種資源？",
+   "options": [
+    "石油",
+    "鋁土礦",
+    "煤礦",
+    "天然氣"
+   ],
+   "answer": "煤礦",
+   "explanation": "魯爾區煤礦豐富，又有萊茵河航運，發展出鋼鐵工業。"
+  },
+  {
+   "id": "g9-geography-053",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "熱帶雨林減少，會影響全球的氣候和生物多樣性嗎？",
+   "answer": "是",
+   "explanation": "雨林能儲存大量碳，也是許多動植物的棲地。"
+  },
+  {
+   "id": "g9-geography-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "美國南部「陽光地帶」吸引人口和產業移入，氣候上的優勢是什麼？",
+   "options": [
+    "夏季較涼爽",
+    "冬季多雪",
+    "全年多霧",
+    "冬季較溫暖"
+   ],
+   "answer": "冬季較溫暖",
+   "explanation": "南部冬季溫暖、日照充足，加上土地較便宜，吸引人和工廠。"
+  },
+  {
+   "id": "g9-geography-055",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "英國已經退出歐洲聯盟了嗎？",
+   "answer": "是",
+   "explanation": "英國 2016 年公投決定脫歐，2020 年正式退出。"
+  },
+  {
+   "id": "g9-geography-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "縱貫南美洲西側的是哪一條山脈？",
+   "options": [
+    "安地斯山脈",
+    "阿帕拉契山脈",
+    "落磯山脈",
+    "大分水嶺"
+   ],
+   "answer": "安地斯山脈",
+   "explanation": "安地斯山脈是世界最長的陸上山脈，沿太平洋岸延伸。"
+  },
+  {
+   "id": "g9-geography-057",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "太陽能和風力都屬於再生能源嗎？",
+   "answer": "是",
+   "explanation": "太陽能和風力能不斷補充，發電時不會排放二氧化碳。"
+  },
+  {
+   "id": "g9-geography-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "德國、法國、義大利等歐盟國家，共同使用哪一種貨幣？",
+   "options": [
+    "美元",
+    "歐元",
+    "盧布",
+    "英鎊"
+   ],
+   "answer": "歐元",
+   "explanation": "使用共同貨幣可以省去換匯，方便貿易和旅遊。"
+  },
+  {
+   "id": "g9-geography-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從莫斯科往東，一直通到海參崴的鐵路，叫什麼？",
+   "options": [
+    "東方快車",
+    "青藏鐵路",
+    "西伯利亞鐵路",
+    "歐洲之星"
+   ],
+   "answer": "西伯利亞鐵路",
+   "explanation": "西伯利亞鐵路橫貫俄羅斯，是東西往來的重要動脈。"
+  },
+  {
+   "id": "g9-geography-060",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "歐盟的每一個會員國，都使用歐元嗎？",
+   "answer": "否",
+   "explanation": "丹麥、瑞典等會員國仍使用自己的貨幣。"
+  },
+  {
+   "id": "g9-geography-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "西歐冬季比同緯度的內陸溫和，主要受西風和什麼影響？",
+   "options": [
+    "北大西洋暖流",
+    "東澳暖流",
+    "親潮",
+    "祕魯涼流"
+   ],
+   "answer": "北大西洋暖流",
+   "explanation": "西風經過溫暖的洋面，把熱量和水氣帶到西歐。"
+  },
+  {
+   "id": "g9-geography-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「淨零排放」是指什麼？",
+   "options": [
+    "只減少塑膠垃圾",
+    "排放與移除相抵",
+    "完全不使用能源",
+    "禁止所有人開車"
+   ],
+   "answer": "排放與移除相抵",
+   "explanation": "盡量減少溫室氣體排放，剩下的用森林等方式吸收移除。"
+  },
+  {
+   "id": "g9-geography-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "丹麥、荷蘭的氣候涼爽溼潤，最適合發展哪一種農業？",
+   "options": [
+    "綠洲農業",
+    "遷移農業",
+    "熱帶栽培業",
+    "酪農業"
+   ],
+   "answer": "酪農業",
+   "explanation": "涼溼的氣候適合牧草生長，可以飼養乳牛，乳製品很有名。"
+  },
+  {
+   "id": "g9-geography-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「臺灣」這個地名，最初指的範圍大約在今天的哪裡？",
+   "options": [
+    "澎湖馬公一帶",
+    "基隆和平島一帶",
+    "臺南安平一帶",
+    "花東縱谷一帶"
+   ],
+   "answer": "臺南安平一帶",
+   "explanation": "荷蘭時期的「大員」指安平附近，後來才擴大為全島名稱。"
+  },
+  {
+   "id": "g9-geography-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "澳洲東部沿海比內陸多雨，主要因為東南信風遇到什麼地形？",
+   "options": [
+    "西部高原",
+    "大分水嶺",
+    "中央低地",
+    "艾爾湖盆地"
+   ],
+   "answer": "大分水嶺",
+   "explanation": "來自太平洋的溼潤信風受大分水嶺抬升，在東側降雨。"
+  },
+  {
+   "id": "g9-geography-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "北極冷空氣能長驅直入美國中部，和地形的什麼特色有關？",
+   "options": [
+    "缺少東西向高山",
+    "中央有大沙漠",
+    "四周都是高原",
+    "缺少南北向高山"
+   ],
+   "answer": "缺少東西向高山",
+   "explanation": "北美山脈多南北走向，中間是平原，冷空氣容易南下。"
+  },
+  {
+   "id": "g9-geography-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "掃描產銷履歷標章上的 QR Code，主要可以查到什麼？",
+   "options": [
+    "商店的營業時間",
+    "農民的年收入",
+    "消費者的評價",
+    "生產過程與來源"
+   ],
+   "answer": "生產過程與來源",
+   "explanation": "產銷履歷公開生產者、產地和作業紀錄，方便追溯。"
+  },
+  {
+   "id": "g9-geography-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "為了讓魚群有時間繁殖、恢復數量，政府常採取什麼做法？",
+   "options": [
+    "縮小漁網網目",
+    "捕捉更多幼魚",
+    "訂定禁漁期",
+    "擴大捕撈漁船"
+   ],
+   "answer": "訂定禁漁期",
+   "explanation": "在魚類繁殖的季節禁止捕撈，漁業資源才能永續利用。"
+  },
+  {
+   "id": "g9-geography-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "地名中的「崙」，例如崙背、崙尾，原本多指哪一種地形？",
+   "options": [
+    "深水港灣",
+    "小丘或沙丘",
+    "高山湖泊",
+    "河口三角洲"
+   ],
+   "answer": "小丘或沙丘",
+   "explanation": "「崙」指地面隆起的小丘，中南部沿海平原常見。"
+  },
+  {
+   "id": "g9-geography-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "美國中部平原的農場，經營方式有什麼特色？",
+   "options": [
+    "面積大、機械化",
+    "輪流砍燒林地",
+    "逐水草而居",
+    "面積小、靠人力"
+   ],
+   "answer": "面積大、機械化",
+   "explanation": "地廣人稀，使用大型機械耕種，屬於企業化經營。"
+  },
+  {
+   "id": "g9-geography-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "冰島火山活動多，家裡的暖氣最常利用哪一種能源？",
+   "options": [
+    "煤炭",
+    "風力",
+    "太陽能",
+    "地熱"
+   ],
+   "answer": "地熱",
+   "explanation": "冰島位在板塊張裂的地方，地下熱能豐富，可發電和供暖。"
+  },
+  {
+   "id": "g9-geography-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把水果做成果乾、把魚曬成魚乾，最主要的目的是什麼？",
+   "options": [
+    "去除農藥",
+    "增加維生素",
+    "延長保存時間",
+    "保持新鮮原味"
+   ],
+   "answer": "延長保存時間",
+   "explanation": "減少水分可以抑制微生物生長，食物較不容易壞。"
+  },
+  {
+   "id": "g9-geography-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "智利出口的礦產中，最有名的是哪一種？",
+   "options": [
+    "鑽石",
+    "錫",
+    "煤",
+    "銅"
+   ],
+   "answer": "銅",
+   "explanation": "智利是世界重要的產銅國，銅礦多在北部沙漠和山區。"
+  },
+  {
+   "id": "g9-geography-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "澳洲大量出口到臺灣、日本等地，用來煉鋼的是哪一種礦產？",
+   "options": [
+    "鐵礦",
+    "鑽石",
+    "石膏",
+    "磷礦"
+   ],
+   "answer": "鐵礦",
+   "explanation": "澳洲西部鐵礦豐富，是東亞鋼鐵業的重要原料來源。"
+  },
+  {
+   "id": "g9-geography-075",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "海洋吸收大氣中過多的二氧化碳，會使海水發生什麼變化？",
+   "options": [
+    "酸鹼值上升",
+    "酸鹼值下降",
+    "溫度明顯下降",
+    "鹽度大幅上升"
+   ],
+   "answer": "酸鹼值下降",
+   "explanation": "這種現象叫海洋酸化，會使珊瑚和貝類較難形成骨骼與外殼。"
+  },
+  {
+   "id": "g9-geography-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "巴西大城市外圍出現大片貧民窟，主要原因是什麼？",
+   "options": [
+    "都市土地過多",
+    "外國遊客減少",
+    "鄉村工資上漲",
+    "鄉村人口大量湧入"
+   ],
+   "answer": "鄉村人口大量湧入",
+   "explanation": "人口遷入太快，工作和住宅不足，許多人只能住在簡陋的房屋。"
+  },
+  {
+   "id": "g9-geography-077",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "浮在北極海上的海冰融化，是海平面上升的主要原因嗎？",
+   "answer": "否",
+   "explanation": "浮冰已排開海水，融化後影響很小；陸地冰融化和海水膨脹才是主因。"
+  },
+  {
+   "id": "g9-geography-078",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "紐西蘭位在板塊交界附近，有火山和地熱嗎？",
+   "answer": "是",
+   "explanation": "紐西蘭北島火山活動多，地熱用來發電和觀光。"
+  },
+  {
+   "id": "g9-geography-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "地中海型氣候的降雨有什麼特色？",
+   "options": [
+    "夏季少、冬季多",
+    "夏季多、冬季少",
+    "全年都很多",
+    "全年都很少"
+   ],
+   "answer": "夏季少、冬季多",
+   "explanation": "夏季受副熱帶高壓影響而乾燥，冬季受西風影響而多雨。"
+  },
+  {
+   "id": "g9-geography-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "各國在 2015 年通過，以控制全球升溫為目標的是哪一項協定？",
+   "options": [
+    "《華盛頓公約》",
+    "《蒙特婁議定書》",
+    "《巴黎協定》",
+    "《南極條約》"
+   ],
+   "answer": "《巴黎協定》",
+   "explanation": "《巴黎協定》希望把升溫控制在 2 度以內，並努力不超過 1.5 度。"
+  },
+  {
+   "id": "g9-geography-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "荷蘭早期興建許多風車，除了磨穀，還常用來做什麼？",
+   "options": [
+    "淡化海水",
+    "抽水排水",
+    "驅趕野獸",
+    "開採煤礦"
+   ],
+   "answer": "抽水排水",
+   "explanation": "荷蘭有些土地低於海平面，過去用風車把水抽到堤外。"
+  },
+  {
+   "id": "g9-geography-082",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "熱帶雨林砍伐後，土壤很快變貧瘠，主要原因是什麼？",
+   "options": [
+    "土壤鹽分太高",
+    "養分被風吹走",
+    "日照變得太少",
+    "養分被雨水沖走"
+   ],
+   "answer": "養分被雨水沖走",
+   "explanation": "雨林養分多在植物體內，失去植被後，大雨把養分沖刷流失。"
+  },
+  {
+   "id": "g9-geography-083",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "澳洲的人口大多集中在內陸嗎？",
+   "answer": "否",
+   "explanation": "澳洲內陸乾燥，人口多集中在東南部等沿海地區。"
+  },
+  {
+   "id": "g9-geography-084",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "北極熊生活在南極大陸嗎？",
+   "answer": "否",
+   "explanation": "北極熊分布在北極地區，南極則有企鵝。"
+  },
+  {
+   "id": "g9-geography-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "紐西蘭的原住民族是哪一族？",
+   "options": [
+    "阿美族",
+    "馬賽人",
+    "毛利人",
+    "印加人"
+   ],
+   "answer": "毛利人",
+   "explanation": "毛利人較早移居紐西蘭，毛利語也是官方語言之一。"
+  },
+  {
+   "id": "g9-geography-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "世代居住在北極地區，傳統上靠漁獵維生的是哪一族？",
+   "options": [
+    "因紐特人",
+    "馬雅人",
+    "俾格米人",
+    "貝都因人"
+   ],
+   "answer": "因紐特人",
+   "explanation": "因紐特人分布在加拿大、格陵蘭和阿拉斯加等地。"
+  },
+  {
+   "id": "g9-geography-087",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "加拿大有廣大的針葉林，木材和紙漿業發達嗎？",
+   "answer": "是",
+   "explanation": "加拿大緯度高、氣候冷溼，針葉林分布廣，林業發達。"
+  },
+  {
+   "id": "g9-geography-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "歐洲農場同時種植作物又飼養牲畜，這種農業叫什麼？",
+   "options": [
+    "遷移農業",
+    "混合農業",
+    "綠洲農業",
+    "熱帶栽培業"
+   ],
+   "answer": "混合農業",
+   "explanation": "作物可當飼料，牲畜的糞肥可以施在田裡，互相配合。"
+  },
+  {
+   "id": "g9-geography-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "北美五大湖和聖羅倫斯河相連，對沿岸工業最大的好處是什麼？",
+   "options": [
+    "提供天然氣",
+    "帶來颱風雨",
+    "提供海鹽",
+    "方便水運"
+   ],
+   "answer": "方便水運",
+   "explanation": "煤、鐵和產品可用船運送，成本低，沿岸因此發展出工業帶。"
+  },
+  {
+   "id": "g9-geography-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「池上米」「三星蔥」用產地當商品名，主要有什麼好處？",
+   "options": [
+    "建立地方特色",
+    "免除食品檢驗",
+    "縮短栽種時間",
+    "減少運送距離"
+   ],
+   "answer": "建立地方特色",
+   "explanation": "產地的環境和名聲能讓消費者記住，提高商品的價值。"
+  },
+  {
+   "id": "g9-geography-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "加拿大魁北克省，居民主要說哪一種語言？",
+   "options": [
+    "德語",
+    "法語",
+    "西班牙語",
+    "葡萄牙語"
+   ],
+   "answer": "法語",
+   "explanation": "魁北克早期是法國殖民地，保留了法語和法國文化。"
+  },
+  {
+   "id": "g9-geography-092",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "瑞士是歐盟的會員國嗎？",
+   "answer": "否",
+   "explanation": "瑞士沒有加入歐盟，但是有加入申根區。"
+  },
+  {
+   "id": "g9-geography-093",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "南極是一塊被厚厚冰層覆蓋的大陸嗎？",
+   "answer": "是",
+   "explanation": "南極冰層下面是陸地，北極中央則是結冰的海洋。"
+  },
+  {
+   "id": "g9-geography-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "選購離產地近的蔬果，對環境最直接的好處是什麼？",
+   "options": [
+    "增加包裝用量",
+    "減少灌溉用水",
+    "減少運輸排碳",
+    "增加耕地面積"
+   ],
+   "answer": "減少運輸排碳",
+   "explanation": "運送距離短，耗用的燃料較少，排放的二氧化碳也較少。"
+  },
+  {
+   "id": "g9-geography-095",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "熱帶地區的安地斯山區，許多城市設在高原，主要因為氣候怎麼樣？",
+   "options": [
+    "比平地涼爽",
+    "比平地多雨",
+    "比平地潮溼",
+    "比平地炎熱"
+   ],
+   "answer": "比平地涼爽",
+   "explanation": "低緯度的平地溼熱，高原海拔高、氣溫較涼爽宜人。"
+  },
+  {
+   "id": "g9-geography-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "全球暖化除了使陸地冰融化，還會透過什麼作用讓海平面上升？",
+   "options": [
+    "海水鹽度變高",
+    "洋流方向改變",
+    "海底地形隆起",
+    "海水體積膨脹"
+   ],
+   "answer": "海水體積膨脹",
+   "explanation": "水溫升高時海水體積變大，也是海平面上升的重要原因。"
+  },
+  {
+   "id": "g9-geography-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "荷蘭鹿特丹能成為歐洲重要大港，主要因為位在哪條河的出海口？",
+   "options": [
+    "多瑙河",
+    "萊茵河",
+    "塞納河",
+    "窩瓦河"
+   ],
+   "answer": "萊茵河",
+   "explanation": "萊茵河流經多個工業國，貨物可由河運轉到海運。"
+  },
+  {
+   "id": "g9-geography-098",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "墨西哥、阿根廷和智利，主要都使用西班牙語嗎？",
+   "answer": "是",
+   "explanation": "這些國家過去是西班牙殖民地，巴西則說葡萄牙語。"
+  },
+  {
+   "id": "g9-geography-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "許多外國工廠設在墨西哥北部邊境，主要看上什麼條件？",
+   "options": [
+    "人口少、地價高",
+    "雨量多、氣溫低",
+    "工資低、近美國",
+    "礦產多、耕地廣"
+   ],
+   "answer": "工資低、近美國",
+   "explanation": "在墨西哥生產的勞力成本較低，運到美國市場也近。"
+  },
+  {
+   "id": "g9-geography-100",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "有機農產品在栽種時，可以使用化學農藥嗎？",
+   "answer": "否",
+   "explanation": "有機農業不使用化學肥料和化學農藥，重視生態平衡。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

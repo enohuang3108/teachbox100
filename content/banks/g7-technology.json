@@ -1,0 +1,1296 @@
+{
+ "id": "g7-technology",
+ "title": "108 課綱 7 年級科技",
+ "grade": 7,
+ "subject": "科技",
+ "questions": [
+  {
+   "id": "g7-technology-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "某遊樂設施規定年滿 10 歲、身高至少 140 公分，少一項都不能玩。程式判斷時，兩個條件要用什麼連接？",
+   "options": [
+    "且",
+    "或",
+    "非",
+    "加"
+   ],
+   "answer": "且",
+   "explanation": "兩個條件都要成立才可以，所以用「且」。"
+  },
+  {
+   "id": "g7-technology-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "繪製流程圖時，菱形通常代表什麼？",
+   "options": [
+    "輸入或輸出",
+    "判斷條件",
+    "開始或結束",
+    "一般的處理步驟"
+   ],
+   "answer": "判斷條件",
+   "explanation": "菱形裡寫條件，成立與不成立會走不同的箭頭。"
+  },
+  {
+   "id": "g7-technology-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "程式請使用者打字填入姓名，這個動作屬於什麼？",
+   "options": [
+    "輸出",
+    "除錯",
+    "輸入",
+    "編譯"
+   ],
+   "answer": "輸入",
+   "explanation": "資料從使用者傳給程式，是輸入。"
+  },
+  {
+   "id": "g7-technology-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想看出全班同學最喜歡的飲料各占全部的百分之幾，用哪一種圖最清楚？",
+   "options": [
+    "折線圖",
+    "三視圖",
+    "流程圖",
+    "圓餅圖"
+   ],
+   "answer": "圓餅圖",
+   "explanation": "圓餅圖把全部當成一個圓，適合表示各部分占的比例。"
+  },
+  {
+   "id": "g7-technology-005",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "程式：「如果分數大於 60，顯示甲，否則顯示乙。」分數剛好是 60 時，會顯示乙嗎？",
+   "answer": "是",
+   "explanation": "60 沒有大於 60，條件不成立，所以顯示乙。"
+  },
+  {
+   "id": "g7-technology-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想畫出一個半徑固定的圓，最適合使用哪一種工具？",
+   "options": [
+    "圓規",
+    "鋼剪",
+    "量角器",
+    "直尺"
+   ],
+   "answer": "圓規",
+   "explanation": "圓規固定兩腳的距離後旋轉，就能畫出圓。"
+  },
+  {
+   "id": "g7-technology-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "共用雲端文件時，希望同學只能看、不能改內容，應該調整哪一項設定？",
+   "options": [
+    "儲存位置",
+    "存取權限",
+    "檔案名稱",
+    "檔案格式"
+   ],
+   "answer": "存取權限",
+   "explanation": "權限可以分別設定誰能檢視、誰能編輯。"
+  },
+  {
+   "id": "g7-technology-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "要從 500 筆借書紀錄中，只顯示借閱日期在 5 月的資料，最適合用試算表的哪一項功能？",
+   "options": [
+    "合併儲存格",
+    "插入圖片",
+    "篩選",
+    "自動換行"
+   ],
+   "answer": "篩選",
+   "explanation": "篩選可以只顯示符合條件的資料，其他先隱藏起來。"
+  },
+  {
+   "id": "g7-technology-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "程式：「數字設為 1，重複 4 次：數字設為數字乘以 2。」最後數字是多少？",
+   "options": [
+    "8",
+    "4",
+    "32",
+    "16"
+   ],
+   "answer": "16",
+   "explanation": "1 依序變成 2、4、8、16，共乘了 4 次。"
+  },
+  {
+   "id": "g7-technology-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "大家輪流提出想法，先不批評，點子越多越好。這種創意思考方法稱為什麼？",
+   "options": [
+    "心智圖法",
+    "三視圖法",
+    "腦力激盪",
+    "市場調查"
+   ],
+   "answer": "腦力激盪",
+   "explanation": "腦力激盪先求量多、不批評，讓想法互相激發。"
+  },
+  {
+   "id": "g7-technology-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一項是科技產品？",
+   "options": [
+    "河邊的石頭",
+    "鉛筆",
+    "山上的雲霧",
+    "野生的香菇"
+   ],
+   "answer": "鉛筆",
+   "explanation": "鉛筆是人設計製造的產品，不一定要用電才算科技。"
+  },
+  {
+   "id": "g7-technology-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "拱橋把橋面的重量，主要變成哪一種力傳到兩側的橋墩？",
+   "options": [
+    "壓力",
+    "拉力",
+    "磁力",
+    "扭力"
+   ],
+   "answer": "壓力",
+   "explanation": "拱形把重量沿著弧線往兩側推擠，材料主要受壓。"
+  },
+  {
+   "id": "g7-technology-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "早上起床先刷牙、再換衣服、最後出門，步驟依序各做一次。這屬於哪一種流程結構？",
+   "options": [
+    "資料結構",
+    "重複結構",
+    "選擇結構",
+    "循序結構"
+   ],
+   "answer": "循序結構",
+   "explanation": "由上往下依序執行、每步做一次，就是循序結構。"
+  },
+  {
+   "id": "g7-technology-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用積木拼接、不必打很多文字的程式設計工具，稱為哪一類？",
+   "options": [
+    "文書處理",
+    "視覺化程式設計",
+    "試算表",
+    "機器語言"
+   ],
+   "answer": "視覺化程式設計",
+   "explanation": "把指令做成積木圖形來組合，是視覺化程式設計。"
+  },
+  {
+   "id": "g7-technology-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "剪刀和蹺蹺板，主要應用了哪一種簡單機械的原理？",
+   "options": [
+    "槓桿",
+    "齒輪",
+    "滑輪",
+    "斜面"
+   ],
+   "answer": "槓桿",
+   "explanation": "它們都有支點、施力點和抗力點，是槓桿的應用。"
+  },
+  {
+   "id": "g7-technology-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "程式：「總和設為 0，數字從 1 到 5，每次把數字加進總和。」最後總和是多少？",
+   "options": [
+    "10",
+    "5",
+    "6",
+    "15"
+   ],
+   "answer": "15",
+   "explanation": "1＋2＋3＋4＋5＝15。"
+  },
+  {
+   "id": "g7-technology-017",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "程式要判斷整數是不是偶數，最適合檢查哪一項？",
+   "options": [
+    "乘以 2 的積為 0",
+    "除以 2 的商為 0",
+    "除以 2 的餘數為 0",
+    "減去 2 的差為 0"
+   ],
+   "answer": "除以 2 的餘數為 0",
+   "explanation": "偶數除以 2 會整除，餘數是 0。"
+  },
+  {
+   "id": "g7-technology-018",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "蒸汽機改良後，工廠不必再設在河邊。這是因為工廠原本靠什麼帶動機器？",
+   "options": [
+    "太陽能板",
+    "電動機",
+    "水車",
+    "內燃機"
+   ],
+   "answer": "水車",
+   "explanation": "早期工廠用水車帶動機器，蒸汽機讓設廠地點不受河流限制。"
+  },
+  {
+   "id": "g7-technology-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "要轉緊一個六角形的螺帽，用哪一種手工具最合適？",
+   "options": [
+    "手線鋸",
+    "活動扳手",
+    "十字螺絲起子",
+    "鐵鎚"
+   ],
+   "answer": "活動扳手",
+   "explanation": "扳手的開口能夾住螺帽的平行邊，方便施力轉緊。"
+  },
+  {
+   "id": "g7-technology-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "愈來愈多人用手機購物，在家等商品送達。哪一個行業的需求最可能因此增加？",
+   "options": [
+    "宅配物流",
+    "底片沖洗",
+    "實體櫃檯收銀",
+    "電話簿印刷"
+   ],
+   "answer": "宅配物流",
+   "explanation": "線上買的商品需要運送，科技改變購物方式也帶動了物流業。"
+  },
+  {
+   "id": "g7-technology-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "為了解決某個問題，把先後要做的事一步一步列出來，這套做法稱為什麼？",
+   "options": [
+    "程式語言",
+    "資料庫",
+    "作業系統",
+    "演算法"
+   ],
+   "answer": "演算法",
+   "explanation": "演算法是解決問題的明確步驟，照著做就能得到結果。"
+  },
+  {
+   "id": "g7-technology-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "許多搜尋引擎中，把一串關鍵字用雙引號框起來，通常代表什麼意思？",
+   "options": [
+    "翻譯成英文",
+    "完整詞句要相符",
+    "排除這些字",
+    "只找圖片"
+   ],
+   "answer": "完整詞句要相符",
+   "explanation": "加上雙引號是要找完整出現這串字的資料，不會拆開來找。"
+  },
+  {
+   "id": "g7-technology-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "照明用具的發展中，下列哪一個順序由早到晚是正確的？",
+   "options": [
+    "LED 燈、白熾燈、油燈",
+    "油燈、LED 燈、白熾燈",
+    "油燈、白熾燈、LED 燈",
+    "白熾燈、油燈、LED 燈"
+   ],
+   "answer": "油燈、白熾燈、LED 燈",
+   "explanation": "人類先用火與油燈照明，後來有白熾燈，再發展出 LED 燈。"
+  },
+  {
+   "id": "g7-technology-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "程式要記錄「門有沒有關好」，只有成立與不成立兩種情況，最適合用哪一種資料型態？",
+   "options": [
+    "整數",
+    "小數",
+    "字串",
+    "布林值"
+   ],
+   "answer": "布林值",
+   "explanation": "布林值只有真與假兩種，適合記錄是或否。"
+  },
+  {
+   "id": "g7-technology-025",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "同一個問題，可以用不同的演算法來解決嗎？",
+   "answer": "是",
+   "explanation": "同一個問題常有多種解法，步驟多少與速度可能不同。"
+  },
+  {
+   "id": "g7-technology-026",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "依個人資料保護法，當事人可以要求保有自己資料的單位更正錯誤的內容嗎？",
+   "answer": "是",
+   "explanation": "查詢、更正、請求刪除等，都是當事人可以行使的權利。"
+  },
+  {
+   "id": "g7-technology-027",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用美工刀割紙板時，按住紙板的手應該放在哪裡？",
+   "options": [
+    "刀子不會經過的地方",
+    "刀片的正前方",
+    "刀片的正下方",
+    "切割線的上面"
+   ],
+   "answer": "刀子不會經過的地方",
+   "explanation": "刀子可能滑動，手不放在切割的路線上才安全。"
+  },
+  {
+   "id": "g7-technology-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "登入時除了輸入密碼，還要輸入手機收到的驗證碼。這種保護方式稱為什麼？",
+   "options": [
+    "檔案同步",
+    "雙重驗證",
+    "自動登入",
+    "資料加密"
+   ],
+   "answer": "雙重驗證",
+   "explanation": "用兩種不同的方式確認身分，密碼外洩時仍多一層保護。"
+  },
+  {
+   "id": "g7-technology-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "程式先檢查分數滿 60 就顯示丙；不成立再檢查滿 80 就顯示乙；都不成立才顯示丁。90 分會顯示什麼？",
+   "options": [
+    "乙和丙",
+    "丁",
+    "乙",
+    "丙"
+   ],
+   "answer": "丙",
+   "explanation": "先檢查滿 60，90 分已成立，後面的條件就不再檢查。"
+  },
+  {
+   "id": "g7-technology-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "程式依序執行：「甲設為 4」「乙設為甲」「甲設為 9」。最後乙是多少？",
+   "options": [
+    "13",
+    "5",
+    "4",
+    "9"
+   ],
+   "answer": "4",
+   "explanation": "乙得到的是當時甲的數值 4，之後甲改變不會影響乙。"
+  },
+  {
+   "id": "g7-technology-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "某零件用 2：1 的比例畫在圖上，標註的數字寫 30 公釐。零件實際長度是多少？",
+   "options": [
+    "30 公釐",
+    "32 公釐",
+    "60 公釐",
+    "15 公釐"
+   ],
+   "answer": "30 公釐",
+   "explanation": "不管用什麼比例畫，尺度標註都寫實際的尺寸。"
+  },
+  {
+   "id": "g7-technology-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一個底面是正方形的金字塔形積木立在桌上，正對其中一面看，前視圖的外形是什麼？",
+   "options": [
+    "梯形",
+    "正方形",
+    "圓形",
+    "三角形"
+   ],
+   "answer": "三角形",
+   "explanation": "側面往上縮成一點，從正前方看外形是三角形。"
+  },
+  {
+   "id": "g7-technology-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「如果下雨就帶傘，否則戴帽子。」這句話用到哪一種流程結構？",
+   "options": [
+    "選擇結構",
+    "循序結構",
+    "平行結構",
+    "重複結構"
+   ],
+   "answer": "選擇結構",
+   "explanation": "依條件成立與否決定做哪一件事，是選擇結構。"
+  },
+  {
+   "id": "g7-technology-034",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "網路購物節省出門的時間，但也可能讓包裝垃圾變多嗎？",
+   "answer": "是",
+   "explanation": "科技帶來方便的同時，也可能產生新的環境問題。"
+  },
+  {
+   "id": "g7-technology-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "程式：「數字設為 20，當數字大於 5 時，重複執行：數字減 6。」最後數字是多少？",
+   "options": [
+    "0",
+    "8",
+    "2",
+    "5"
+   ],
+   "answer": "2",
+   "explanation": "20 依序變成 14、8、2，2 不大於 5 就停止。"
+  },
+  {
+   "id": "g7-technology-036",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "演算法一定要用程式語言才能表達嗎？",
+   "answer": "否",
+   "explanation": "也可以用文字敘述或流程圖表達。"
+  },
+  {
+   "id": "g7-technology-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "設計圖標示比例 1：10，圖上長 5 公分的桌邊，實際是幾公分？",
+   "options": [
+    "15 公分",
+    "50 公分",
+    "0.5 公分",
+    "5 公分"
+   ],
+   "answer": "50 公分",
+   "explanation": "比例 1：10 表示實物是圖的 10 倍，5×10＝50。"
+  },
+  {
+   "id": "g7-technology-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一組密碼最不容易被猜中？",
+   "options": [
+    "mK7#vQ2!xR9z",
+    "20120505",
+    "password",
+    "12345678"
+   ],
+   "answer": "mK7#vQ2!xR9z",
+   "explanation": "長度夠長，又混合大小寫、數字與符號，也沒有規律，比較難猜。"
+  },
+  {
+   "id": "g7-technology-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把主題寫在紙中央，再向外畫出分支，寫下相關的想法。這種方法稱為什麼？",
+   "options": [
+    "三視圖",
+    "爆炸圖",
+    "流程圖",
+    "心智圖"
+   ],
+   "answer": "心智圖",
+   "explanation": "心智圖從中心主題往外延伸，幫助整理與聯想。"
+  },
+  {
+   "id": "g7-technology-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "10 齒的齒輪帶動 30 齒的齒輪，小齒輪轉 3 圈，大齒輪轉幾圈？",
+   "options": [
+    "3 圈",
+    "6 圈",
+    "1 圈",
+    "9 圈"
+   ],
+   "answer": "1 圈",
+   "explanation": "轉過的齒數相同，10×3＝30，剛好是大齒輪的 1 圈。"
+  },
+  {
+   "id": "g7-technology-041",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "三角形的框架比四邊形的框架更不容易變形嗎？",
+   "answer": "是",
+   "explanation": "三角形三邊長度固定後，形狀就固定了，所以很穩固。"
+  },
+  {
+   "id": "g7-technology-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "設計電動門時留意到輪椅使用者的需要，把門做寬、取消門檻。這說明什麼？",
+   "options": [
+    "技術限制影響設計",
+    "社會需求影響設計",
+    "價格決定所有設計",
+    "流行決定產品造型"
+   ],
+   "answer": "社會需求影響設計",
+   "explanation": "社會重視無障礙，設計就會朝這個方向改變。"
+  },
+  {
+   "id": "g7-technology-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "火災警報器和滅火器，屬於哪一類日常科技產品？",
+   "options": [
+    "安全設備",
+    "交通工具",
+    "通訊設備",
+    "娛樂設備"
+   ],
+   "answer": "安全設備",
+   "explanation": "它們用來偵測或撲滅火災，保護人的安全。"
+  },
+  {
+   "id": "g7-technology-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "人類運用知識、工具和資源，解決問題並滿足需求，這種活動與成果稱為什麼？",
+   "options": [
+    "科學",
+    "藝術",
+    "科技",
+    "貿易"
+   ],
+   "answer": "科技",
+   "explanation": "科技是人類為了解決問題、滿足需求而發展出來的。"
+  },
+  {
+   "id": "g7-technology-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想用一張圖同時看出物體的長、寬、高，最適合畫哪一種圖？",
+   "options": [
+    "流程圖",
+    "等角圖",
+    "俯視圖",
+    "前視圖"
+   ],
+   "answer": "等角圖",
+   "explanation": "等角圖是立體圖，一張圖就能看到三個方向的面。"
+  },
+  {
+   "id": "g7-technology-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "為了防止惡意程式把備份也一起破壞，備份用的外接硬碟平時怎麼處理最好？",
+   "options": [
+    "開放所有人存取",
+    "一直接在電腦上",
+    "和原檔放同一資料夾",
+    "備份完就拔除"
+   ],
+   "answer": "備份完就拔除",
+   "explanation": "沒有連接電腦的硬碟，惡意程式就碰不到裡面的檔案。"
+  },
+  {
+   "id": "g7-technology-047",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "畫同一個物體的三視圖時，前視圖和俯視圖的左右寬度應該一樣嗎？",
+   "answer": "是",
+   "explanation": "兩張圖看到的都是同一個物體的左右寬度，所以要對齊相等。"
+  },
+  {
+   "id": "g7-technology-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在工程圖中，看不見的內部輪廓線，通常用哪一種線表示？",
+   "options": [
+    "粗實線",
+    "雙箭頭線",
+    "波浪線",
+    "虛線"
+   ],
+   "answer": "虛線",
+   "explanation": "看得見的輪廓用粗實線，被擋住的輪廓用虛線。"
+  },
+  {
+   "id": "g7-technology-049",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "網路上找得到的圖片，都可以不經同意直接拿去印成商品販賣嗎？",
+   "answer": "否",
+   "explanation": "圖片通常受著作權保護，公開在網路上不等於同意別人販賣。"
+  },
+  {
+   "id": "g7-technology-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小美每天記錄教室氣溫，想看出一個月裡溫度的升降變化，用哪一種圖最合適？",
+   "options": [
+    "折線圖",
+    "組織圖",
+    "圓餅圖",
+    "流程圖"
+   ],
+   "answer": "折線圖",
+   "explanation": "折線圖把各時間的數值連起來，容易看出變化趨勢。"
+  },
+  {
+   "id": "g7-technology-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "站在物體的正上方往下看，畫出來的是哪一種視圖？",
+   "options": [
+    "前視圖",
+    "俯視圖",
+    "側視圖",
+    "等角圖"
+   ],
+   "answer": "俯視圖",
+   "explanation": "從正上方往下看到的形狀，畫成的就是俯視圖。"
+  },
+  {
+   "id": "g7-technology-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用 LED 燈泡取代白熾燈泡，在亮度相近時，最主要的好處是什麼？",
+   "options": [
+    "亮度一定更高",
+    "發出的熱更多",
+    "比較省電",
+    "不必回收"
+   ],
+   "answer": "比較省電",
+   "explanation": "白熾燈大部分的電變成熱，LED 用較少的電就有相近亮度。"
+  },
+  {
+   "id": "g7-technology-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "規劃園遊會時，先分成採買、布置、宣傳三部分，再逐一處理。這是哪一種解題方法？",
+   "options": [
+    "重複結構",
+    "問題分解",
+    "選擇結構",
+    "資料備份"
+   ],
+   "answer": "問題分解",
+   "explanation": "先拆成小問題，再逐一解決，就是問題分解。"
+  },
+  {
+   "id": "g7-technology-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想在木板上切出彎曲的曲線，下列哪一種手工具最合適？",
+   "options": [
+    "鐵鎚",
+    "活動扳手",
+    "手線鋸",
+    "螺絲起子"
+   ],
+   "answer": "手線鋸",
+   "explanation": "手線鋸的鋸條很細，可以轉彎，適合鋸切曲線。"
+  },
+  {
+   "id": "g7-technology-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安在部落格引用別人文章的一小段來評論，依著作權法還應該做什麼？",
+   "options": [
+    "向政府登記",
+    "附上文章全文",
+    "改用自己的署名",
+    "註明出處"
+   ],
+   "answer": "註明出處",
+   "explanation": "為評論而合理引用已公開的著作，仍要標示出處。"
+  },
+  {
+   "id": "g7-technology-056",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "膠合兩塊木板時，塗上白膠後用夾具夾緊，等膠乾了再放開。這樣做能黏得更牢嗎？",
+   "answer": "是",
+   "explanation": "夾緊能讓接合面貼密，膠乾之前也不會移動。"
+  },
+  {
+   "id": "g7-technology-057",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在搜尋結果中排在最前面的網頁，內容就一定正確嗎？",
+   "answer": "否",
+   "explanation": "排名受許多因素影響，還要看作者、日期並比對其他來源。"
+  },
+  {
+   "id": "g7-technology-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "起重機用鋼索把重物吊在半空中，鋼索內部主要受到哪一種力？",
+   "options": [
+    "拉力",
+    "扭力",
+    "剪力",
+    "壓力"
+   ],
+   "answer": "拉力",
+   "explanation": "重物往下、吊鉤往上，把鋼索往兩端拉長，所以是拉力。"
+  },
+  {
+   "id": "g7-technology-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩臺功能相同的冰箱，甲比較貴但每年省電，乙便宜但耗電。長期使用要比較哪一項才完整？",
+   "options": [
+    "兩臺的購買價格",
+    "兩臺的外觀尺寸",
+    "兩臺的每年電費",
+    "購買價格加多年電費"
+   ],
+   "answer": "購買價格加多年電費",
+   "explanation": "使用成本包含購買價格與長期電費，合起來比才完整。"
+  },
+  {
+   "id": "g7-technology-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用四根木條釘成的四邊形架子容易歪斜，怎麼做最能讓它穩固？",
+   "options": [
+    "加一根對角斜撐",
+    "換成更長的木條",
+    "把木條塗上油漆",
+    "把四個角磨圓"
+   ],
+   "answer": "加一根對角斜撐",
+   "explanation": "斜撐把四邊形分成三角形，三角形不容易變形。"
+  },
+  {
+   "id": "g7-technology-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "抽獎活動只需要通知得獎者，表格卻要求填寫全家人的職業。這最不符合個資蒐集的哪一項原則？",
+   "options": [
+    "資料要定期備份",
+    "檔案要壓縮保存",
+    "不超出必要範圍",
+    "資料要公開透明"
+   ],
+   "answer": "不超出必要範圍",
+   "explanation": "蒐集個資不能超出特定目的的必要範圍，通知得獎不必知道家人職業。"
+  },
+  {
+   "id": "g7-technology-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲是 3、乙是 7，程式依序執行：「甲設為乙」「乙設為甲」。最後甲和乙是多少？",
+   "options": [
+    "甲 3、乙 3",
+    "甲 7、乙 7",
+    "甲 7、乙 3",
+    "甲 3、乙 7"
+   ],
+   "answer": "甲 7、乙 7",
+   "explanation": "第一步後甲已變成 7，原來的 3 不見了，所以乙也是 7。"
+  },
+  {
+   "id": "g7-technology-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「加入適量的糖，攪拌一下子。」這個步驟最不符合演算法的哪一項要求？",
+   "options": [
+    "要依序執行",
+    "要有輸出結果",
+    "步驟要明確",
+    "執行速度要快"
+   ],
+   "answer": "步驟要明確",
+   "explanation": "「適量」和「一下子」每個人想的不一樣，步驟不夠明確。"
+  },
+  {
+   "id": "g7-technology-064",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "吊橋上的主鋼纜，主要承受的是壓力嗎？",
+   "answer": "否",
+   "explanation": "鋼纜懸掛橋面的重量，主要承受拉力。"
+  },
+  {
+   "id": "g7-technology-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "選購延長線時，除了長度，最需要確認哪一項才安全？",
+   "options": [
+    "插座的孔數",
+    "電線的顏色",
+    "插頭的形狀",
+    "可承受的總瓦數"
+   ],
+   "answer": "可承受的總瓦數",
+   "explanation": "用電超過延長線的負荷會過熱，可能引起火災。"
+  },
+  {
+   "id": "g7-technology-066",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "很多網站都用同一組密碼，其中一個網站外洩，其他帳號也會有危險嗎？",
+   "answer": "是",
+   "explanation": "有心人士會拿外洩的密碼去試其他網站，所以密碼不要共用。"
+  },
+  {
+   "id": "g7-technology-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一個圓柱直立放在桌上，它的前視圖和俯視圖分別是什麼形狀？",
+   "options": [
+    "長方形、圓形",
+    "圓形、圓形",
+    "圓形、長方形",
+    "三角形、圓形"
+   ],
+   "answer": "長方形、圓形",
+   "explanation": "從正前方看是長方形，從正上方看是圓形。"
+  },
+  {
+   "id": "g7-technology-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "書架的木板中間放重物而往下彎，木板的上層和下層分別受到什麼力？",
+   "options": [
+    "上下層都受壓",
+    "上層受壓、下層受拉",
+    "上層受拉、下層受壓",
+    "上下層都受拉"
+   ],
+   "answer": "上層受壓、下層受拉",
+   "explanation": "往下彎時，上層被擠短，下層被拉長。"
+  },
+  {
+   "id": "g7-technology-069",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "條件是「是會員」或「消費滿 500 元」就免運費。小安不是會員，買了 600 元，他免運費嗎？",
+   "answer": "是",
+   "explanation": "用「或」連接時，只要其中一個條件成立就可以。"
+  },
+  {
+   "id": "g7-technology-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用標準圖形和箭頭畫出解題步驟的先後順序，這種圖稱為什麼？",
+   "options": [
+    "長條圖",
+    "流程圖",
+    "三視圖",
+    "圓餅圖"
+   ],
+   "answer": "流程圖",
+   "explanation": "流程圖用固定的圖形表示步驟，箭頭表示執行方向。"
+  },
+  {
+   "id": "g7-technology-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "監控並過濾進出網路的連線，把不符合規則的連線擋下來。這是哪一種防護？",
+   "options": [
+    "防火牆",
+    "防毒掃描",
+    "資料備份",
+    "資料加密"
+   ],
+   "answer": "防火牆",
+   "explanation": "防火牆依照規則，決定哪些網路連線可以通過。"
+  },
+  {
+   "id": "g7-technology-072",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用石頭磨成的刀和斧頭，也算是科技的成果嗎？",
+   "answer": "是",
+   "explanation": "古人為了切割與狩獵動手製作工具，就是在運用科技。"
+  },
+  {
+   "id": "g7-technology-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "某程式會把電腦裡的檔案加密，再要求付錢才肯解開。這種惡意程式稱為什麼？",
+   "options": [
+    "瀏覽器",
+    "試用軟體",
+    "勒索軟體",
+    "防毒軟體"
+   ],
+   "answer": "勒索軟體",
+   "explanation": "它把檔案鎖住，藉此向受害者勒索金錢。"
+  },
+  {
+   "id": "g7-technology-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "腳踏車踩踏板後，用什麼把力量傳到後輪？",
+   "options": [
+    "彈簧",
+    "齒條",
+    "凸輪",
+    "鏈條與鏈輪"
+   ],
+   "answer": "鏈條與鏈輪",
+   "explanation": "踏板帶動大鏈輪，鏈條再帶動後輪的鏈輪轉動。"
+  },
+  {
+   "id": "g7-technology-075",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲、乙、丙三個齒輪排成一列依序咬合，甲順時針轉，丙會怎麼轉？",
+   "options": [
+    "逆時針轉",
+    "來回擺動",
+    "停止不動",
+    "順時針轉"
+   ],
+   "answer": "順時針轉",
+   "explanation": "每咬合一次方向相反，經過兩次就和甲相同。"
+  },
+  {
+   "id": "g7-technology-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一項資料，最容易直接認出某一個人？",
+   "options": [
+    "全班平均身高",
+    "全校的總人數",
+    "身分證字號",
+    "學校的地址"
+   ],
+   "answer": "身分證字號",
+   "explanation": "每個人的身分證字號不同，可以直接識別特定的個人。"
+  },
+  {
+   "id": "g7-technology-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩臺容量相近的冰箱，能源效率分級分別是 1 級和 5 級，哪一臺比較省電？",
+   "options": [
+    "5 級的那臺",
+    "1 級的那臺",
+    "要看品牌才知道",
+    "兩臺一樣"
+   ],
+   "answer": "1 級的那臺",
+   "explanation": "我國能源效率分級以 1 級效率最高、5 級最低。"
+  },
+  {
+   "id": "g7-technology-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "手機號碼開頭的 0 不能不見，也不會拿來計算，存進程式時最適合用哪一種資料型態？",
+   "options": [
+    "字串",
+    "布林值",
+    "小數",
+    "整數"
+   ],
+   "answer": "字串",
+   "explanation": "存成數值，開頭的 0 會不見；存成字串就能完整保留。"
+  },
+  {
+   "id": "g7-technology-079",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "科技的發展只會帶來好處，不會產生新的問題嗎？",
+   "answer": "否",
+   "explanation": "例如汽車帶來方便，也造成空氣汙染與交通事故。"
+  },
+  {
+   "id": "g7-technology-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種機構能利用特殊形狀的轉盤，讓靠在上面的桿子上下移動？",
+   "options": [
+    "螺絲",
+    "凸輪",
+    "滑輪",
+    "鏈輪"
+   ],
+   "answer": "凸輪",
+   "explanation": "凸輪邊緣到轉軸的距離不同，轉動時會推動桿子上下。"
+  },
+  {
+   "id": "g7-technology-081",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "網址開頭是「https」，就能保證這個網站不是詐騙網站嗎？",
+   "answer": "否",
+   "explanation": "https 代表傳輸過程有加密，詐騙網站也可以使用。"
+  },
+  {
+   "id": "g7-technology-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "程式依序執行：「分數設為 5」「分數設為分數加 3」。最後分數是多少？",
+   "options": [
+    "8",
+    "53",
+    "3",
+    "5"
+   ],
+   "answer": "8",
+   "explanation": "第二步把原來的 5 加 3，再存回分數，得到 8。"
+  },
+  {
+   "id": "g7-technology-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "水壺甲裝果汁、乙裝茶，想把兩壺的飲料對調又不混在一起，至少還要準備幾個空壺？",
+   "options": [
+    "2 個",
+    "3 個",
+    "1 個",
+    "0 個"
+   ],
+   "answer": "1 個",
+   "explanation": "先把甲倒進空壺，乙倒進甲，再把空壺裡的倒進乙。"
+  },
+  {
+   "id": "g7-technology-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用鐵鎚釘釘子時，手握在鎚柄的哪個位置，敲擊時最省力？",
+   "options": [
+    "靠近鎚頭",
+    "直接握住鎚頭",
+    "柄的正中間",
+    "靠近柄的尾端"
+   ],
+   "answer": "靠近柄的尾端",
+   "explanation": "握在尾端揮動半徑較大，鎚頭速度較快，敲起來比較省力。"
+  },
+  {
+   "id": "g7-technology-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一張圖片採用創用 CC「BY-ND」授權。下列哪一種做法不符合授權？",
+   "options": [
+    "標示作者後放進簡報",
+    "標示作者並改圖發布",
+    "標示作者後原圖轉貼",
+    "標示作者後列印張貼"
+   ],
+   "answer": "標示作者並改圖發布",
+   "explanation": "ND 是禁止改作，不能散布修改過的版本；標示作者後可以使用原圖。"
+  },
+  {
+   "id": "g7-technology-086",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "選購科技產品時，規格越高就一定越適合自己嗎？",
+   "answer": "否",
+   "explanation": "規格高通常比較貴，也可能用不到，應先分析自己的需求。"
+  },
+  {
+   "id": "g7-technology-087",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "使用者的需求和產品的價格，會影響科技產品的演進嗎？",
+   "answer": "是",
+   "explanation": "除了技術，需求、價格、文化與法規等都會影響產品發展。"
+  },
+  {
+   "id": "g7-technology-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "試算表的儲存格寫了計算平均的公式，之後把其中一個來源數值改掉，平均通常會怎樣？",
+   "options": [
+    "自動重新計算",
+    "變成文字",
+    "變成空白",
+    "維持原來的數值"
+   ],
+   "answer": "自動重新計算",
+   "explanation": "公式參照儲存格的內容，來源改變時會跟著重新計算。"
+  },
+  {
+   "id": "g7-technology-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "有個步驟是「從 1 開始一直加 1，永遠不停」。這違反演算法的哪一項特性？",
+   "options": [
+    "循序性",
+    "可讀性",
+    "有限性",
+    "輸入性"
+   ],
+   "answer": "有限性",
+   "explanation": "演算法必須在有限的步驟內結束，不能永遠做下去。"
+  },
+  {
+   "id": "g7-technology-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想把馬達的轉速變慢、讓輸出的轉動更有力，齒輪應該怎麼搭配？",
+   "options": [
+    "大齒輪帶動小齒輪",
+    "一個齒輪單獨轉動",
+    "兩個一樣大的齒輪",
+    "小齒輪帶動大齒輪"
+   ],
+   "answer": "小齒輪帶動大齒輪",
+   "explanation": "小齒輪帶動大齒輪時轉速變慢，扭力會變大。"
+  },
+  {
+   "id": "g7-technology-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "進行腦力激盪時，下列哪一種做法最符合原則？",
+   "options": [
+    "先評分再發言",
+    "只留第一個點子",
+    "由組長一人決定",
+    "接著別人的點子延伸"
+   ],
+   "answer": "接著別人的點子延伸",
+   "explanation": "可以結合、改良別人的想法，評價則留到後面再做。"
+  },
+  {
+   "id": "g7-technology-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "電動車的技術早就有了，後來因電池進步才普及。這說明影響科技發展的是哪一項因素？",
+   "options": [
+    "相關技術的配合",
+    "法規的限制",
+    "使用者的年齡",
+    "產品的外觀造型"
+   ],
+   "answer": "相關技術的配合",
+   "explanation": "電池的容量與成本改善後，電動車才更實用，可見技術會互相影響。"
+  },
+  {
+   "id": "g7-technology-093",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用手線鋸鋸木板時，木板沒有夾緊也沒有按住，這樣安全嗎？",
+   "answer": "否",
+   "explanation": "材料沒有固定會晃動，鋸子容易滑開而割傷人。"
+  },
+  {
+   "id": "g7-technology-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "設計圖上常用公釐標示尺寸，公釐的英文縮寫是哪一個？",
+   "options": [
+    "cm",
+    "m",
+    "mm",
+    "km"
+   ],
+   "answer": "mm",
+   "explanation": "公釐又稱毫米，縮寫是 mm，10 公釐等於 1 公分。"
+  },
+  {
+   "id": "g7-technology-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「一直攪拌麵糊，直到沒有顆粒為止。」這句話用到哪一種流程結構？",
+   "options": [
+    "平行結構",
+    "重複結構",
+    "選擇結構",
+    "循序結構"
+   ],
+   "answer": "重複結構",
+   "explanation": "同一個動作反覆做到條件成立，是重複結構。"
+  },
+  {
+   "id": "g7-technology-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用砂紙把木頭表面磨光，砂紙的號數應該怎麼換？",
+   "options": [
+    "只用最小的號數",
+    "由小號換到大號",
+    "由大號換到小號",
+    "號數和粗細無關"
+   ],
+   "answer": "由小號換到大號",
+   "explanation": "號數越大顆粒越細，先用粗的磨平，再用細的磨光。"
+  },
+  {
+   "id": "g7-technology-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "人類計時的工具，下列哪一種最早出現？",
+   "options": [
+    "日晷",
+    "機械懷錶",
+    "擺鐘",
+    "石英錶"
+   ],
+   "answer": "日晷",
+   "explanation": "日晷利用太陽影子計時，古代就有，遠早於機械鐘與電子錶。"
+  },
+  {
+   "id": "g7-technology-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "創用 CC 授權標示中，「NC」代表使用時要遵守什麼？",
+   "options": [
+    "要付費給作者",
+    "要用相同方式分享",
+    "不能修改作品",
+    "不能用於營利"
+   ],
+   "answer": "不能用於營利",
+   "explanation": "NC 是「非商業性」，不能把作品拿去做商業用途。"
+  },
+  {
+   "id": "g7-technology-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "假冒銀行寄信，騙人點連結到假網站輸入帳號密碼，這種手法稱為什麼？",
+   "options": [
+    "勒索軟體",
+    "網路霸凌",
+    "網路釣魚",
+    "電腦病毒"
+   ],
+   "answer": "網路釣魚",
+   "explanation": "用假訊息當餌，誘騙使用者自己交出帳號密碼。"
+  },
+  {
+   "id": "g7-technology-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "寫程式時，用來存放資料、內容可以改變的東西稱為什麼？",
+   "options": [
+    "變數",
+    "註解",
+    "游標",
+    "函式庫"
+   ],
+   "answer": "變數",
+   "explanation": "變數像貼了名字的盒子，裡面的資料可以更新。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

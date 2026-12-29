@@ -1,2 +1,2 @@
 // scripts/home-assets.py 產生，不要手改
-export const HERO_FONT = "/fonts/home/hero.woff2?v=0dccd503";
+export const HERO_FONT = "/fonts/home/hero.woff2?v=d7391b2d";

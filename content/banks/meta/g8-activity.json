@@ -1,0 +1,354 @@
+{
+ "questions": {
+  "g8-activity-001": {
+   "topic": "食品加工與標示"
+  },
+  "g8-activity-002": {
+   "topic": "野外求生原則",
+   "source": "https://en.wikipedia.org/wiki/Rule_of_threes_(survival)"
+  },
+  "g8-activity-003": {
+   "topic": "衣料與洗標"
+  },
+  "g8-activity-004": {
+   "topic": "野外求生原則",
+   "source": "國家公園署 https://www.taiwan.nps.gov.tw/home/zh-tw/video/32781.html"
+  },
+  "g8-activity-005": {
+   "topic": "野外求生原則",
+   "source": "中央社 https://www.cna.com.tw/news/ahel/202209125004.aspx"
+  },
+  "g8-activity-006": {
+   "topic": "方位與地圖"
+  },
+  "g8-activity-007": {
+   "topic": "溝通與情緒調適"
+  },
+  "g8-activity-008": {
+   "topic": "方位與地圖"
+  },
+  "g8-activity-009": {
+   "topic": "衣料與洗標"
+  },
+  "g8-activity-010": {
+   "topic": "食品加工與標示"
+  },
+  "g8-activity-011": {
+   "topic": "露營、炊事與繩結",
+   "source": "金山區公所防範一氧化碳中毒 https://www.jinshan.ntpc.gov.tw/userfiles/3240800/files/%E4%B8%80%E6%B0%A7%E5%8C%96%E7%A2%B3%E4%B8%AD%E6%AF%92%E9%98%B2%E7%AF%84.pdf"
+  },
+  "g8-activity-012": {
+   "topic": "食品加工與標示",
+   "source": "衛生福利部 https://www.mohw.gov.tw/cp-16-74171-1.html"
+  },
+  "g8-activity-013": {
+   "topic": "飲食消費與減碳"
+  },
+  "g8-activity-014": {
+   "topic": "衣料與洗標"
+  },
+  "g8-activity-015": {
+   "topic": "露營、炊事與繩結",
+   "source": "https://en.wikipedia.org/wiki/Sheet_bend"
+  },
+  "g8-activity-016": {
+   "topic": "方位與地圖"
+  },
+  "g8-activity-017": {
+   "topic": "露營、炊事與繩結",
+   "source": "https://en.wikipedia.org/wiki/Bowline"
+  },
+  "g8-activity-018": {
+   "topic": "食品加工與標示"
+  },
+  "g8-activity-019": {
+   "topic": "衣料與洗標",
+   "source": "ISO 3758 洗標圖案 https://en.wikipedia.org/wiki/Laundry_symbol"
+  },
+  "g8-activity-020": {
+   "topic": "露營、炊事與繩結"
+  },
+  "g8-activity-021": {
+   "topic": "飲食消費與減碳"
+  },
+  "g8-activity-022": {
+   "topic": "方位與地圖"
+  },
+  "g8-activity-023": {
+   "topic": "食品加工與標示"
+  },
+  "g8-activity-024": {
+   "topic": "飲食消費與減碳"
+  },
+  "g8-activity-025": {
+   "topic": "衣料與洗標"
+  },
+  "g8-activity-026": {
+   "topic": "食品加工與標示",
+   "source": "農業部 https://www.moa.gov.tw/ws.php?id=2506649"
+  },
+  "g8-activity-027": {
+   "topic": "溝通與情緒調適",
+   "source": "https://en.wikipedia.org/wiki/Five_stages_of_grief"
+  },
+  "g8-activity-028": {
+   "topic": "溝通與情緒調適"
+  },
+  "g8-activity-029": {
+   "topic": "飲食消費與減碳"
+  },
+  "g8-activity-030": {
+   "topic": "露營、炊事與繩結",
+   "source": "中央社 https://www.cna.com.tw/news/ahel/202209125004.aspx"
+  },
+  "g8-activity-031": {
+   "topic": "露營、炊事與繩結"
+  },
+  "g8-activity-032": {
+   "topic": "野外求生原則",
+   "source": "國家公園署 https://www.taiwan.nps.gov.tw/home/zh-tw/video/32781.html"
+  },
+  "g8-activity-033": {
+   "topic": "衣料與洗標"
+  },
+  "g8-activity-034": {
+   "topic": "露營、炊事與繩結",
+   "source": "林業署無痕山林行動概念 https://recreation.forest.gov.tw/Files/RT/Doc/%E7%84%A1%E7%97%95%E5%B1%B1%E6%9E%97%E8%A1%8C%E5%8B%95%E6%A6%82%E5%BF%B5.pdf"
+  },
+  "g8-activity-035": {
+   "topic": "露營、炊事與繩結",
+   "source": "林業署無痕山林行動概念 https://recreation.forest.gov.tw/Files/RT/Doc/%E7%84%A1%E7%97%95%E5%B1%B1%E6%9E%97%E8%A1%8C%E5%8B%95%E6%A6%82%E5%BF%B5.pdf"
+  },
+  "g8-activity-036": {
+   "topic": "食品加工與標示",
+   "source": "食品安全衛生管理法第 22 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0040001&flno=22"
+  },
+  "g8-activity-037": {
+   "topic": "職業探索",
+   "source": "https://en.wikipedia.org/wiki/Holland_Codes"
+  },
+  "g8-activity-038": {
+   "topic": "溝通與情緒調適"
+  },
+  "g8-activity-039": {
+   "topic": "食品加工與標示"
+  },
+  "g8-activity-040": {
+   "topic": "衣料與洗標"
+  },
+  "g8-activity-041": {
+   "topic": "食品加工與標示",
+   "source": "衛生福利部 https://www.mohw.gov.tw/cp-16-43376-1.html"
+  },
+  "g8-activity-042": {
+   "topic": "溝通與情緒調適"
+  },
+  "g8-activity-043": {
+   "topic": "食品加工與標示"
+  },
+  "g8-activity-044": {
+   "topic": "衣料與洗標",
+   "source": "ISO 3758 洗標圖案 https://en.wikipedia.org/wiki/Laundry_symbol"
+  },
+  "g8-activity-045": {
+   "topic": "露營、炊事與繩結"
+  },
+  "g8-activity-046": {
+   "topic": "衣料與洗標"
+  },
+  "g8-activity-047": {
+   "topic": "野外求生原則",
+   "source": "https://en.wikipedia.org/wiki/Rule_of_threes_(survival)"
+  },
+  "g8-activity-048": {
+   "topic": "露營、炊事與繩結"
+  },
+  "g8-activity-049": {
+   "topic": "方位與地圖",
+   "source": "https://en.wikipedia.org/wiki/Orienteering_map"
+  },
+  "g8-activity-050": {
+   "topic": "溝通與情緒調適",
+   "source": "https://en.wikipedia.org/wiki/Rational_emotive_behavior_therapy"
+  },
+  "g8-activity-051": {
+   "topic": "食品加工與標示",
+   "source": "健康食品管理法第 14 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0040012&flno=14"
+  },
+  "g8-activity-052": {
+   "topic": "職業探索"
+  },
+  "g8-activity-053": {
+   "topic": "露營、炊事與繩結",
+   "source": "林業署無痕山林行動概念 https://recreation.forest.gov.tw/Files/RT/Doc/%E7%84%A1%E7%97%95%E5%B1%B1%E6%9E%97%E8%A1%8C%E5%8B%95%E6%A6%82%E5%BF%B5.pdf"
+  },
+  "g8-activity-054": {
+   "topic": "衣料與洗標"
+  },
+  "g8-activity-055": {
+   "topic": "食品加工與標示",
+   "source": "衛生福利部 https://www.mohw.gov.tw/cp-16-74171-1.html"
+  },
+  "g8-activity-056": {
+   "topic": "食品加工與標示"
+  },
+  "g8-activity-057": {
+   "topic": "職業探索"
+  },
+  "g8-activity-058": {
+   "topic": "食品加工與標示"
+  },
+  "g8-activity-059": {
+   "topic": "方位與地圖",
+   "source": "https://en.wikipedia.org/wiki/Orienteering_map"
+  },
+  "g8-activity-060": {
+   "topic": "露營、炊事與繩結",
+   "source": "Leave No Trace https://lnt.org"
+  },
+  "g8-activity-061": {
+   "topic": "衣料與洗標",
+   "source": "ISO 3758 洗標圖案 https://en.wikipedia.org/wiki/Laundry_symbol"
+  },
+  "g8-activity-062": {
+   "topic": "食品加工與標示",
+   "source": "衛生福利部 https://www.mohw.gov.tw/cp-16-74171-1.html"
+  },
+  "g8-activity-063": {
+   "topic": "露營、炊事與繩結",
+   "source": "新竹市光華國中童軍知識家 https://www.khjh.hc.edu.tw/uploads/1697118259524rYI8waIB.pdf"
+  },
+  "g8-activity-064": {
+   "topic": "露營、炊事與繩結",
+   "source": "新竹市光華國中童軍知識家 https://www.khjh.hc.edu.tw/uploads/1697118259524rYI8waIB.pdf"
+  },
+  "g8-activity-065": {
+   "topic": "職業探索"
+  },
+  "g8-activity-066": {
+   "topic": "溝通與情緒調適"
+  },
+  "g8-activity-067": {
+   "topic": "方位與地圖"
+  },
+  "g8-activity-068": {
+   "topic": "職業探索"
+  },
+  "g8-activity-069": {
+   "topic": "露營、炊事與繩結",
+   "source": "標準檢驗局 https://www.bsmi.gov.tw/wSite/public/Data/f1586423604381.pdf"
+  },
+  "g8-activity-070": {
+   "topic": "衣料與洗標"
+  },
+  "g8-activity-071": {
+   "topic": "露營、炊事與繩結"
+  },
+  "g8-activity-072": {
+   "topic": "衣料與洗標",
+   "source": "ISO 3758 洗標圖案 https://en.wikipedia.org/wiki/Laundry_symbol"
+  },
+  "g8-activity-073": {
+   "topic": "衣料與洗標",
+   "source": "ISO 3758 洗標圖案 https://en.wikipedia.org/wiki/Laundry_symbol"
+  },
+  "g8-activity-074": {
+   "topic": "露營、炊事與繩結"
+  },
+  "g8-activity-075": {
+   "topic": "食品加工與標示",
+   "source": "衛生福利部 https://www.mohw.gov.tw/dl-78107-d363d71f-fd13-42e4-bfcc-5ad5f8ff003f.html"
+  },
+  "g8-activity-076": {
+   "topic": "露營、炊事與繩結",
+   "source": "新竹市光華國中童軍知識家 https://www.khjh.hc.edu.tw/uploads/1697118259524rYI8waIB.pdf"
+  },
+  "g8-activity-077": {
+   "topic": "衣料與洗標",
+   "source": "衛生福利部 https://www.mohw.gov.tw/fp-16-78477-1.html"
+  },
+  "g8-activity-078": {
+   "topic": "野外求生原則",
+   "source": "國家公園署 https://www.taiwan.nps.gov.tw/home/zh-tw/video/32781.html"
+  },
+  "g8-activity-079": {
+   "topic": "食品加工與標示",
+   "source": "食藥署 https://www.fda.gov.tw/TC/PublishOtherEpaperContent.aspx?id=1609&tid=5554"
+  },
+  "g8-activity-080": {
+   "topic": "飲食消費與減碳",
+   "source": "https://ourworldindata.org/food-choice-vs-eating-local"
+  },
+  "g8-activity-081": {
+   "topic": "方位與地圖",
+   "source": "https://en.wikipedia.org/wiki/Naismith%27s_rule"
+  },
+  "g8-activity-082": {
+   "topic": "衣料與洗標",
+   "source": "ISO 3758 洗標圖案 https://en.wikipedia.org/wiki/Laundry_symbol"
+  },
+  "g8-activity-083": {
+   "topic": "飲食消費與減碳",
+   "source": "https://ourworldindata.org/food-choice-vs-eating-local"
+  },
+  "g8-activity-084": {
+   "topic": "野外求生原則"
+  },
+  "g8-activity-085": {
+   "topic": "衣料與洗標",
+   "source": "ISO 3758 洗標圖案 https://en.wikipedia.org/wiki/Laundry_symbol"
+  },
+  "g8-activity-086": {
+   "topic": "食品加工與標示",
+   "source": "食品安全衛生管理法第 15 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0040001&flno=15"
+  },
+  "g8-activity-087": {
+   "topic": "職業探索",
+   "source": "https://en.wikipedia.org/wiki/Holland_Codes"
+  },
+  "g8-activity-088": {
+   "topic": "方位與地圖"
+  },
+  "g8-activity-089": {
+   "topic": "方位與地圖"
+  },
+  "g8-activity-090": {
+   "topic": "方位與地圖"
+  },
+  "g8-activity-091": {
+   "topic": "職業探索",
+   "source": "https://en.wikipedia.org/wiki/Holland_Codes"
+  },
+  "g8-activity-092": {
+   "topic": "方位與地圖"
+  },
+  "g8-activity-093": {
+   "topic": "衣料與洗標",
+   "source": "ISO 3758 洗標圖案 https://en.wikipedia.org/wiki/Laundry_symbol"
+  },
+  "g8-activity-094": {
+   "topic": "溝通與情緒調適",
+   "source": "https://en.wikipedia.org/wiki/Five_stages_of_grief"
+  },
+  "g8-activity-095": {
+   "topic": "衣料與洗標"
+  },
+  "g8-activity-096": {
+   "topic": "職業探索",
+   "source": "https://en.wikipedia.org/wiki/Holland_Codes"
+  },
+  "g8-activity-097": {
+   "topic": "飲食消費與減碳"
+  },
+  "g8-activity-098": {
+   "topic": "野外求生原則"
+  },
+  "g8-activity-099": {
+   "topic": "飲食消費與減碳",
+   "source": "https://en.wikipedia.org/wiki/Carbon_footprint"
+  },
+  "g8-activity-100": {
+   "topic": "衣料與洗標"
+  }
+ }
+}

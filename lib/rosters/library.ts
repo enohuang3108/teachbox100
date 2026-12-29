@@ -1,3 +1,4 @@
+import { followOtherTabs, noteRemoved } from "@/lib/library/state";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -9,6 +10,9 @@ export interface Roster {
   updatedAt: number;
 }
 
+/** 老師自己新增的班級上限，登入後雲端也是這個數 */
+export const MAX_ROSTERS = 10;
+/** 一班的人數上限 */
 export const MAX_ROSTER = 60;
 export const MAX_NAME = 20;
 
@@ -48,8 +52,12 @@ export const useRosterLibrary = create<RosterLibrary>()(
           // 順序不動，老師才記得哪一班在哪裡
           return { rosters: rosters.some((r) => r.id === id) ? rosters.map((r) => (r.id === id ? saved : r)) : [...rosters, saved] };
         }),
-      removeRoster: (id) => set(({ rosters }) => ({ rosters: rosters.filter((r) => r.id !== id) })),
+      removeRoster: (id) => {
+        noteRemoved("roster", id);
+        set(({ rosters }) => ({ rosters: rosters.filter((r) => r.id !== id) }));
+      },
     }),
     { name: "class-rosters" },
   ),
 );
+followOtherTabs(useRosterLibrary);

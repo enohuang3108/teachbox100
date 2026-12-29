@@ -1,0 +1,353 @@
+{
+ "questions": {
+  "g6-social-001": {
+   "topic": "多元文化與族群"
+  },
+  "g6-social-002": {
+   "topic": "國際組織與人權",
+   "source": "https://www.who.int/about"
+  },
+  "g6-social-003": {
+   "topic": "戰後經濟與產業"
+  },
+  "g6-social-004": {
+   "topic": "民主政治與政府"
+  },
+  "g6-social-005": {
+   "topic": "科技與生活"
+  },
+  "g6-social-006": {
+   "topic": "科技與生活"
+  },
+  "g6-social-007": {
+   "topic": "民主政治與政府",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001"
+  },
+  "g6-social-008": {
+   "topic": "民主政治與政府"
+  },
+  "g6-social-009": {
+   "topic": "多元文化與族群",
+   "source": "https://civilinfo.taichung.gov.tw/media/1218744/臺灣原住民族取用傳統姓名指引.pdf"
+  },
+  "g6-social-010": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021"
+  },
+  "g6-social-011": {
+   "topic": "多元文化與族群"
+  },
+  "g6-social-012": {
+   "topic": "多元文化與族群"
+  },
+  "g6-social-013": {
+   "topic": "國際組織與人權",
+   "source": "https://unfccc.int/process-and-meetings/the-paris-agreement"
+  },
+  "g6-social-014": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-015": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=129"
+  },
+  "g6-social-016": {
+   "topic": "國際組織與人權",
+   "source": "https://www.wto.org/english/thewto_e/countries_e/chinese_taipei_e.htm"
+  },
+  "g6-social-017": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-018": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-019": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-020": {
+   "topic": "國際組織與人權"
+  },
+  "g6-social-021": {
+   "topic": "戰後經濟與產業",
+   "source": "https://art.archives.gov.tw/tw/art/1362.html"
+  },
+  "g6-social-022": {
+   "topic": "戰後經濟與產業"
+  },
+  "g6-social-023": {
+   "topic": "戰後經濟與產業",
+   "source": "https://art.archives.gov.tw/tw/art/1213.html"
+  },
+  "g6-social-024": {
+   "topic": "多元文化與族群",
+   "source": "https://www.hakka.gov.tw/"
+  },
+  "g6-social-025": {
+   "topic": "科技與生活"
+  },
+  "g6-social-026": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-027": {
+   "topic": "民主政治與政府",
+   "source": "https://art.archives.gov.tw/tw/art/1586.html"
+  },
+  "g6-social-028": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-029": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=19"
+  },
+  "g6-social-030": {
+   "topic": "民主政治與政府",
+   "source": "https://art.archives.gov.tw/tw/art/1586.html"
+  },
+  "g6-social-031": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-032": {
+   "topic": "國際組織與人權",
+   "source": "https://www.amnesty.org/zh-hant/what-we-do/universal-declaration-of-human-rights/"
+  },
+  "g6-social-033": {
+   "topic": "城鄉與永續發展",
+   "source": "https://ncsd.ndc.gov.tw/"
+  },
+  "g6-social-034": {
+   "topic": "國際組織與人權",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050193"
+  },
+  "g6-social-035": {
+   "topic": "民主政治與政府"
+  },
+  "g6-social-036": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-037": {
+   "topic": "民主政治與政府"
+  },
+  "g6-social-038": {
+   "topic": "科技與生活"
+  },
+  "g6-social-039": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050193"
+  },
+  "g6-social-040": {
+   "topic": "戰後經濟與產業"
+  },
+  "g6-social-041": {
+   "topic": "民主政治與政府",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0040003"
+  },
+  "g6-social-042": {
+   "topic": "多元文化與族群",
+   "source": "https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/b6cf529e-a421-4f8d-9541-b7b0ef63f9cb"
+  },
+  "g6-social-043": {
+   "topic": "科技與生活"
+  },
+  "g6-social-044": {
+   "topic": "戰後經濟與產業"
+  },
+  "g6-social-045": {
+   "topic": "科技與生活"
+  },
+  "g6-social-046": {
+   "topic": "國際組織與人權"
+  },
+  "g6-social-047": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=13"
+  },
+  "g6-social-048": {
+   "topic": "民主政治與政府",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001"
+  },
+  "g6-social-049": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-050": {
+   "topic": "民主政治與政府",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002"
+  },
+  "g6-social-051": {
+   "topic": "多元文化與族群",
+   "source": "https://twh.boch.gov.tw/non_material/intro.aspx?id=745"
+  },
+  "g6-social-052": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-053": {
+   "topic": "多元文化與族群",
+   "source": "https://nchdb.boch.gov.tw/city/ILN/assets/overview/traditionalPerformingart/20120903000002"
+  },
+  "g6-social-054": {
+   "topic": "民主政治與政府",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001"
+  },
+  "g6-social-055": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0030014"
+  },
+  "g6-social-056": {
+   "topic": "科技與生活"
+  },
+  "g6-social-057": {
+   "topic": "戰後經濟與產業"
+  },
+  "g6-social-058": {
+   "topic": "國際組織與人權"
+  },
+  "g6-social-059": {
+   "topic": "多元文化與族群"
+  },
+  "g6-social-060": {
+   "topic": "戰後經濟與產業",
+   "source": "https://art.archives.gov.tw/tw/art/1261.html"
+  },
+  "g6-social-061": {
+   "topic": "民主政治與政府",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001"
+  },
+  "g6-social-062": {
+   "topic": "科技與生活"
+  },
+  "g6-social-063": {
+   "topic": "民主政治與政府"
+  },
+  "g6-social-064": {
+   "topic": "戰後經濟與產業",
+   "source": "https://art.archives.gov.tw/tw/art/1362.html"
+  },
+  "g6-social-065": {
+   "topic": "多元文化與族群"
+  },
+  "g6-social-066": {
+   "topic": "戰後經濟與產業"
+  },
+  "g6-social-067": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=21"
+  },
+  "g6-social-068": {
+   "topic": "多元文化與族群",
+   "source": "https://file.moc.gov.tw/001/Upload/528/relfile/13200/234066/8174fb71-7017-43eb-8f86-782096fbc8f7.pdf"
+  },
+  "g6-social-069": {
+   "topic": "民主政治與政府",
+   "source": "https://www.president.gov.tw/News/39886"
+  },
+  "g6-social-070": {
+   "topic": "民主政治與政府",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001"
+  },
+  "g6-social-071": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=16"
+  },
+  "g6-social-072": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=7"
+  },
+  "g6-social-073": {
+   "topic": "國際組織與人權",
+   "source": "https://www.msf.org.tw/"
+  },
+  "g6-social-074": {
+   "topic": "權利與義務"
+  },
+  "g6-social-075": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-076": {
+   "topic": "科技與生活",
+   "source": "https://www.tipo.gov.tw/"
+  },
+  "g6-social-077": {
+   "topic": "國際組織與人權",
+   "source": "https://www.unhcr.org/"
+  },
+  "g6-social-078": {
+   "topic": "戰後經濟與產業",
+   "source": "https://art.archives.gov.tw/tw/art/1399.html"
+  },
+  "g6-social-079": {
+   "topic": "科技與生活"
+  },
+  "g6-social-080": {
+   "topic": "城鄉與永續發展",
+   "source": "https://www.moeaea.gov.tw/"
+  },
+  "g6-social-081": {
+   "topic": "權利與義務"
+  },
+  "g6-social-082": {
+   "topic": "民主政治與政府"
+  },
+  "g6-social-083": {
+   "topic": "城鄉與永續發展"
+  },
+  "g6-social-084": {
+   "topic": "多元文化與族群"
+  },
+  "g6-social-085": {
+   "topic": "多元文化與族群"
+  },
+  "g6-social-086": {
+   "topic": "國際組織與人權",
+   "source": "https://www.unicef.org/"
+  },
+  "g6-social-087": {
+   "topic": "科技與生活"
+  },
+  "g6-social-088": {
+   "topic": "多元文化與族群"
+  },
+  "g6-social-089": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=22"
+  },
+  "g6-social-090": {
+   "topic": "民主政治與政府",
+   "source": "https://www.228.org.tw/"
+  },
+  "g6-social-091": {
+   "topic": "民主政治與政府",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0040003"
+  },
+  "g6-social-092": {
+   "topic": "戰後經濟與產業"
+  },
+  "g6-social-093": {
+   "topic": "權利與義務",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=12"
+  },
+  "g6-social-094": {
+   "topic": "國際組織與人權",
+   "source": "https://www.fairtrade.net/"
+  },
+  "g6-social-095": {
+   "topic": "戰後經濟與產業"
+  },
+  "g6-social-096": {
+   "topic": "戰後經濟與產業",
+   "source": "https://www.sipa.gov.tw/"
+  },
+  "g6-social-097": {
+   "topic": "權利與義務"
+  },
+  "g6-social-098": {
+   "topic": "民主政治與政府",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001"
+  },
+  "g6-social-099": {
+   "topic": "科技與生活"
+  },
+  "g6-social-100": {
+   "topic": "民主政治與政府",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001"
+  }
+ }
+}

@@ -3,7 +3,7 @@
 import { pages, type PageWithKey } from "@/app/pages.config";
 import { DrawControls } from "./DrawControls";
 import { DrawStage, SETUP_FRAME } from "./DrawStage";
-import { useKeepRound, useSetupRound } from "./useSetupRound";
+import { readRound, useKeepRound, useSetupRound } from "./useSetupRound";
 import type { DrawVersion, GachaPhase } from "./types";
 import { SetupPanel } from "@/components/gacha/SetupPanel";
 import { useGacha } from "@/components/gacha/useGacha";
@@ -33,13 +33,16 @@ export function GachaPage({ Scene, before, linkOf }: DrawVersion) {
 
   const { text, putBack, sound, setSound } = useGachaStore();
   const setup = useSetupRound({ text, putBack }, useGachaStore.setState, () => {
-    if (sound) loadSounds("gacha-drop", "gacha-open");
+    if (sound) loadSounds("gacha-turn", "gacha-drop", "gacha-open");
     gacha.restoreAll();
   });
   const { open, show, started, round, changed, resume, panel } = setup;
   useSharedSetup("gacha", (setup) => {
     useGachaStore.setState(setup);
     show();
+  }, {
+    losing: () => (readRound<{ progress: unknown[] }>("gacha")?.progress.length ? "抽過的紀錄" : null),
+    leave: setup.leave,
   });
   const entries = useMemo(() => parseEntries(round.text), [round.text]);
   const gacha = useGacha(entries, round.putBack, sound);

@@ -1,0 +1,74 @@
+import type { Difficulty } from "@/lib/questions/types";
+
+/** 位置就是存的數字；沒填是 UNSORTED */
+export const GRADES = ["不分年級", "一年級", "二年級", "三年級", "四年級", "五年級", "六年級", "七年級", "八年級", "九年級"];
+export const SUBJECTS = ["國語文", "數學", "英語", "自然", "社會", "生活", "健體", "藝術", "綜合", "科技", "本土語", "其他"];
+/** 老師沒填年級或科目 */
+export const UNSORTED = "未分類";
+export const NO_GRADE = -1;
+export const gradeLabel = (grade: number) => GRADES[grade] ?? UNSORTED;
+/** 「三年級・自然」；兩個都沒填只寫一次未分類 */
+export const placeLabel = (grade: number, subject: string) => [...new Set([gradeLabel(grade), subject])].join("・");
+
+export const REASONS = { privacy: "有學生姓名或個資", copyright: "出版社或別人的題目", unfit: "內容不適合學生", wrong: "題目或答案錯很多" };
+export type Reason = keyof typeof REASONS;
+
+export const isGrade = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) < GRADES.length;
+export const isSubject = (v: unknown): v is string => SUBJECTS.includes(v as string);
+export const isReason = (v: unknown): v is Reason => typeof v === "string" && Object.hasOwn(REASONS, v);
+
+/** 共享題庫清單上的一份 */
+export interface PublicBank {
+  /** 加入之後在自己清單裡的 id */
+  id: string;
+  code: string;
+  title: string;
+  author: string;
+  grade: number;
+  subject: string;
+  counts: Record<Difficulty, number>;
+  /** 大家玩過幾局 */
+  plays: number;
+}
+export type Cursor = [plays: number, seq: number];
+export interface PublicSearch {
+  query: string;
+  grade: number | null;
+  subject: string | null;
+  /** 只看官方的 108 課綱題庫 */
+  official: boolean;
+  /** 從哪裡接著看；第一頁是 null */
+  after: Cursor | null;
+  /** grade 只給官方題庫：由一年級排到九年級，一次全部給 */
+  sort: "plays" | "new" | "grade";
+}
+export interface PublicPage {
+  banks: PublicBank[];
+  next: Cursor | null;
+}
+export const MAX_QUERY = 20;
+export const isPublicSearch = (v: unknown): v is PublicSearch => {
+  const s = v as PublicSearch | null;
+  return (
+    typeof s?.query === "string" && s.query.length <= MAX_QUERY &&
+    (s.grade === null || s.grade === NO_GRADE || isGrade(s.grade)) &&
+    (s.subject === null || s.subject === UNSORTED || isSubject(s.subject)) &&
+    typeof s.official === "boolean" &&
+    (s.sort === "plays" || s.sort === "new" || (s.sort === "grade" && s.official)) &&
+    (s.after === null || (Array.isArray(s.after) && s.after.length === 2 && s.after.every((n) => Number.isSafeInteger(n))))
+  );
+};
+
+const letters = (word: string) => Array.from(word.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, ""));
+const pairs = (chars: string[]) => chars.slice(1).map((c, i) => chars[i] + c);
+/** 名稱存成哪些片段 */
+export function titleTerms(title: string) {
+  const chars = letters(title);
+  return [...new Set([...chars, ...pairs(chars)])];
+}
+/** 找的時候這些片段都要有；空白隔開的每個詞都要符合 */
+export const queryTerms = (query: string) =>
+  [...new Set(query.split(/\s+/).flatMap((word) => {
+    const chars = letters(word);
+    return chars.length === 1 ? chars : pairs(chars);
+  }))];

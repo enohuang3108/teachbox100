@@ -1,0 +1,319 @@
+{
+ "questions": {
+  "g4-science-001": {
+   "topic": "昆蟲"
+  },
+  "g4-science-002": {
+   "topic": "昆蟲"
+  },
+  "g4-science-003": {
+   "topic": "昆蟲"
+  },
+  "g4-science-004": {
+   "topic": "力與浮力"
+  },
+  "g4-science-005": {
+   "topic": "岩石土壤與地震"
+  },
+  "g4-science-006": {
+   "topic": "電路"
+  },
+  "g4-science-007": {
+   "topic": "力與浮力"
+  },
+  "g4-science-008": {
+   "topic": "水生生物"
+  },
+  "g4-science-009": {
+   "topic": "力與浮力"
+  },
+  "g4-science-010": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-011": {
+   "topic": "昆蟲"
+  },
+  "g4-science-012": {
+   "topic": "力與浮力"
+  },
+  "g4-science-013": {
+   "topic": "電路"
+  },
+  "g4-science-014": {
+   "topic": "水生生物"
+  },
+  "g4-science-015": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-016": {
+   "topic": "電路"
+  },
+  "g4-science-017": {
+   "topic": "昆蟲"
+  },
+  "g4-science-018": {
+   "topic": "太陽與月亮",
+   "source": "https://uptogo.com.tw/科學/月亮每天晚幾分鐘？/"
+  },
+  "g4-science-019": {
+   "topic": "岩石土壤與地震",
+   "source": "https://www.cwa.gov.tw/V8/C/P/conference/2020data/course_media2.pdf"
+  },
+  "g4-science-020": {
+   "topic": "水生生物"
+  },
+  "g4-science-021": {
+   "topic": "昆蟲"
+  },
+  "g4-science-022": {
+   "topic": "力與浮力"
+  },
+  "g4-science-023": {
+   "topic": "力與浮力"
+  },
+  "g4-science-024": {
+   "topic": "力與浮力"
+  },
+  "g4-science-025": {
+   "topic": "水生生物"
+  },
+  "g4-science-026": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-027": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-028": {
+   "topic": "太陽與月亮",
+   "source": "https://www-ws.gov.taipei/001/Upload/439/relfile/56698/9536399/34539667-f899-4241-9d92-4bc8406370af.pdf"
+  },
+  "g4-science-029": {
+   "topic": "水生生物"
+  },
+  "g4-science-030": {
+   "topic": "光"
+  },
+  "g4-science-031": {
+   "topic": "昆蟲"
+  },
+  "g4-science-032": {
+   "topic": "毛細與虹吸現象"
+  },
+  "g4-science-033": {
+   "topic": "電路"
+  },
+  "g4-science-034": {
+   "topic": "力與浮力"
+  },
+  "g4-science-035": {
+   "topic": "電路"
+  },
+  "g4-science-036": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-037": {
+   "topic": "太陽與月亮",
+   "source": "https://www-ws.gov.taipei/001/Upload/439/relfile/56698/9536399/34539667-f899-4241-9d92-4bc8406370af.pdf"
+  },
+  "g4-science-038": {
+   "topic": "毛細與虹吸現象"
+  },
+  "g4-science-039": {
+   "topic": "電路"
+  },
+  "g4-science-040": {
+   "topic": "光"
+  },
+  "g4-science-041": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-042": {
+   "topic": "岩石土壤與地震",
+   "source": "https://www.cwa.gov.tw/V8/C/P/conference/2020data/course_media2.pdf"
+  },
+  "g4-science-043": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-044": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-045": {
+   "topic": "岩石土壤與地震",
+   "source": "https://supertaste.tvbs.com.tw/hot/353535"
+  },
+  "g4-science-046": {
+   "topic": "電路"
+  },
+  "g4-science-047": {
+   "topic": "力與浮力"
+  },
+  "g4-science-048": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-049": {
+   "topic": "電路"
+  },
+  "g4-science-050": {
+   "topic": "光"
+  },
+  "g4-science-051": {
+   "topic": "毛細與虹吸現象"
+  },
+  "g4-science-052": {
+   "topic": "毛細與虹吸現象"
+  },
+  "g4-science-053": {
+   "topic": "水生生物"
+  },
+  "g4-science-054": {
+   "topic": "光"
+  },
+  "g4-science-055": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-056": {
+   "topic": "電路",
+   "source": "https://www.economic.taichung.gov.tw/media/1181585/11401-預防電器火災.pdf"
+  },
+  "g4-science-057": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-058": {
+   "topic": "水生生物"
+  },
+  "g4-science-059": {
+   "topic": "毛細與虹吸現象"
+  },
+  "g4-science-060": {
+   "topic": "力與浮力"
+  },
+  "g4-science-061": {
+   "topic": "光"
+  },
+  "g4-science-062": {
+   "topic": "岩石土壤與地震"
+  },
+  "g4-science-063": {
+   "topic": "電路"
+  },
+  "g4-science-064": {
+   "topic": "電路"
+  },
+  "g4-science-065": {
+   "topic": "昆蟲"
+  },
+  "g4-science-066": {
+   "topic": "光"
+  },
+  "g4-science-067": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-068": {
+   "topic": "力與浮力"
+  },
+  "g4-science-069": {
+   "topic": "水生生物",
+   "source": "https://www.nownews.com/news/6460540"
+  },
+  "g4-science-070": {
+   "topic": "岩石土壤與地震",
+   "source": "https://www.heping.taichung.gov.tw/media/171709/63211434571.pdf"
+  },
+  "g4-science-071": {
+   "topic": "毛細與虹吸現象"
+  },
+  "g4-science-072": {
+   "topic": "岩石土壤與地震"
+  },
+  "g4-science-073": {
+   "topic": "昆蟲"
+  },
+  "g4-science-074": {
+   "topic": "水生生物",
+   "source": "https://www.openclass.chc.edu.tw/years/112/plans/63804/reviews/課程資料.pdf"
+  },
+  "g4-science-075": {
+   "topic": "力與浮力"
+  },
+  "g4-science-076": {
+   "topic": "太陽與月亮"
+  },
+  "g4-science-077": {
+   "topic": "岩石土壤與地震"
+  },
+  "g4-science-078": {
+   "topic": "力與浮力"
+  },
+  "g4-science-079": {
+   "topic": "力與浮力"
+  },
+  "g4-science-080": {
+   "topic": "電路"
+  },
+  "g4-science-081": {
+   "topic": "昆蟲"
+  },
+  "g4-science-082": {
+   "topic": "電路"
+  },
+  "g4-science-083": {
+   "topic": "水生生物",
+   "source": "https://www.openclass.chc.edu.tw/years/112/plans/63804/reviews/課程資料.pdf"
+  },
+  "g4-science-084": {
+   "topic": "昆蟲"
+  },
+  "g4-science-085": {
+   "topic": "光"
+  },
+  "g4-science-086": {
+   "topic": "電路",
+   "source": "https://www.economic.taichung.gov.tw/media/1181585/11401-預防電器火災.pdf"
+  },
+  "g4-science-087": {
+   "topic": "電路"
+  },
+  "g4-science-088": {
+   "topic": "電路"
+  },
+  "g4-science-089": {
+   "topic": "光"
+  },
+  "g4-science-090": {
+   "topic": "光"
+  },
+  "g4-science-091": {
+   "topic": "岩石土壤與地震",
+   "source": "https://lges.chc.edu.tw/storage/074639/posts/1181/files/附件2學校地震避難掩護應變參考程序.pdf"
+  },
+  "g4-science-092": {
+   "topic": "光"
+  },
+  "g4-science-093": {
+   "topic": "毛細與虹吸現象"
+  },
+  "g4-science-094": {
+   "topic": "水生生物"
+  },
+  "g4-science-095": {
+   "topic": "毛細與虹吸現象"
+  },
+  "g4-science-096": {
+   "topic": "昆蟲"
+  },
+  "g4-science-097": {
+   "topic": "光"
+  },
+  "g4-science-098": {
+   "topic": "水生生物",
+   "source": "https://www.openclass.chc.edu.tw/years/112/plans/63804/reviews/課程資料.pdf"
+  },
+  "g4-science-099": {
+   "topic": "光"
+  },
+  "g4-science-100": {
+   "topic": "岩石土壤與地震",
+   "source": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/60/relfile/0/77415/6bf794ec-c1f9-4008-8f85-e919e8f5b381.pdf"
+  }
+ }
+}

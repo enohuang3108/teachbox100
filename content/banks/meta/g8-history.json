@@ -1,0 +1,404 @@
+{
+ "questions": {
+  "g8-history-001": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/甲骨文"
+  },
+  "g8-history-002": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/蔡倫"
+  },
+  "g8-history-003": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/同盟國軍事佔領日本"
+  },
+  "g8-history-004": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/國民革命軍北伐"
+  },
+  "g8-history-005": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/經正女學"
+  },
+  "g8-history-006": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/澶淵之盟"
+  },
+  "g8-history-007": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/董仲舒"
+  },
+  "g8-history-008": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/哥倫布大交換"
+  },
+  "g8-history-009": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/元朝"
+  },
+  "g8-history-010": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/天可汗"
+  },
+  "g8-history-011": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/榷場"
+  },
+  "g8-history-012": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/西安事變"
+  },
+  "g8-history-013": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/中國禮儀之爭"
+  },
+  "g8-history-014": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/韓戰"
+  },
+  "g8-history-015": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/國民政府"
+  },
+  "g8-history-016": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/大化革新"
+  },
+  "g8-history-017": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/珍珠港事件"
+  },
+  "g8-history-018": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/成吉思汗"
+  },
+  "g8-history-019": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/鎖國_(日本)"
+  },
+  "g8-history-020": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/臨安府"
+  },
+  "g8-history-021": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/元日戰爭"
+  },
+  "g8-history-022": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/商鞅變法"
+  },
+  "g8-history-023": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/琉球國"
+  },
+  "g8-history-024": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/溥儀"
+  },
+  "g8-history-025": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/八國聯軍"
+  },
+  "g8-history-026": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/鄭和下西洋"
+  },
+  "g8-history-027": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/萬曆朝鮮之役"
+  },
+  "g8-history-028": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/玄奘"
+  },
+  "g8-history-029": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/隋唐大運河"
+  },
+  "g8-history-030": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/東南亞國家聯盟"
+  },
+  "g8-history-031": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/武昌起義"
+  },
+  "g8-history-032": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/杯酒釋兵權"
+  },
+  "g8-history-033": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/南京條約"
+  },
+  "g8-history-034": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/香港回歸"
+  },
+  "g8-history-035": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/太平天國"
+  },
+  "g8-history-036": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/朝鮮停戰協定"
+  },
+  "g8-history-037": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/自強運動"
+  },
+  "g8-history-038": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/護國戰爭"
+  },
+  "g8-history-039": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/科舉"
+  },
+  "g8-history-040": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/東北易幟"
+  },
+  "g8-history-041": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/五四運動"
+  },
+  "g8-history-042": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/利瑪竇"
+  },
+  "g8-history-043": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/市舶司"
+  },
+  "g8-history-044": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/申報"
+  },
+  "g8-history-045": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/倭寇"
+  },
+  "g8-history-046": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/領事裁判權"
+  },
+  "g8-history-047": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/張騫"
+  },
+  "g8-history-048": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/中國同盟會"
+  },
+  "g8-history-049": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/科舉"
+  },
+  "g8-history-050": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/五四運動"
+  },
+  "g8-history-051": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/戊戌變法"
+  },
+  "g8-history-052": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/宗法"
+  },
+  "g8-history-053": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/朱元璋"
+  },
+  "g8-history-054": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/九品中正制"
+  },
+  "g8-history-055": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/郡縣制"
+  },
+  "g8-history-056": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/甲骨文"
+  },
+  "g8-history-057": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/中日甲午戰爭"
+  },
+  "g8-history-058": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/大躍進"
+  },
+  "g8-history-059": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/滿洲國"
+  },
+  "g8-history-060": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/孔子"
+  },
+  "g8-history-061": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/越南戰爭"
+  },
+  "g8-history-062": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/指南針"
+  },
+  "g8-history-063": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/纏足"
+  },
+  "g8-history-064": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/上海租界"
+  },
+  "g8-history-065": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/小篆"
+  },
+  "g8-history-066": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/馬戛爾尼使團"
+  },
+  "g8-history-067": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/馬可·波羅"
+  },
+  "g8-history-068": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/鄭和"
+  },
+  "g8-history-069": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/一條鞭法"
+  },
+  "g8-history-070": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/胡適"
+  },
+  "g8-history-071": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/韓戰"
+  },
+  "g8-history-072": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/林則徐"
+  },
+  "g8-history-073": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/改革開放"
+  },
+  "g8-history-074": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/冷戰"
+  },
+  "g8-history-075": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/七七事變"
+  },
+  "g8-history-076": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/九一八事變"
+  },
+  "g8-history-077": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/文化大革命"
+  },
+  "g8-history-078": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/軍機處"
+  },
+  "g8-history-079": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/六四事件"
+  },
+  "g8-history-080": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/畢昇"
+  },
+  "g8-history-081": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/新文化運動"
+  },
+  "g8-history-082": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/黃埔軍校"
+  },
+  "g8-history-083": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/秦始皇"
+  },
+  "g8-history-084": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/剃髮易服"
+  },
+  "g8-history-085": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/北魏孝文帝"
+  },
+  "g8-history-086": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/靖康之變"
+  },
+  "g8-history-087": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/法家"
+  },
+  "g8-history-088": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/戚繼光"
+  },
+  "g8-history-089": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/交子"
+  },
+  "g8-history-090": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/自強運動"
+  },
+  "g8-history-091": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/東南亞國家聯盟"
+  },
+  "g8-history-092": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/中華民國臨時政府"
+  },
+  "g8-history-093": {
+   "topic": "晚清變革",
+   "source": "https://zh.wikipedia.org/wiki/明治維新"
+  },
+  "g8-history-094": {
+   "topic": "明清時期",
+   "source": "https://zh.wikipedia.org/wiki/一口通商"
+  },
+  "g8-history-095": {
+   "topic": "宋元時期",
+   "source": "https://zh.wikipedia.org/wiki/宋朝"
+  },
+  "g8-history-096": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/封建制度_(中國)"
+  },
+  "g8-history-097": {
+   "topic": "中華民國早期",
+   "source": "https://zh.wikipedia.org/wiki/新青年"
+  },
+  "g8-history-098": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/長安"
+  },
+  "g8-history-099": {
+   "topic": "商周至隋唐",
+   "source": "https://zh.wikipedia.org/wiki/武則天"
+  },
+  "g8-history-100": {
+   "topic": "冷戰後的東亞",
+   "source": "https://zh.wikipedia.org/wiki/中華人民共和國開國大典"
+  }
+ }
+}

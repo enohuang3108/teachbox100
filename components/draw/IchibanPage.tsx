@@ -43,6 +43,12 @@ export function IchibanPage({ Scene, before, linkOf }: DrawVersion) {
   useSharedSetup("ichiban", ({ prizes }) => {
     useIchibanStore.getState().setPrizes(prizes);
     setOpen(true);
+  }, {
+    losing: () => {
+      const { drawn, pool } = useIchibanStore.getState();
+      return readRound("ichiban") && pool.length && drawn.some(Boolean) ? "抽過的籤" : null;
+    },
+    leave: () => exit(),
   });
   const { prizes, pool, slots, sound, setSound, confirmDraw } = useIchibanStore();
 
@@ -80,6 +86,13 @@ export function IchibanPage({ Scene, before, linkOf }: DrawVersion) {
     setChosen(null);
   };
 
+  const exit = () => {
+    putBack();
+    setStarted(false);
+    setOpen(true);
+    saveRound("ichiban", null);
+  };
+
   return (
     <PageTemplate
       page={pageInfo}
@@ -93,12 +106,7 @@ export function IchibanPage({ Scene, before, linkOf }: DrawVersion) {
           onSettings: () => setOpen(true),
           sound,
           onSound: setSound,
-          onExit: () => {
-            putBack();
-            setStarted(false);
-            setOpen(true);
-            saveRound("ichiban", null);
-          },
+          onExit: exit,
           leave: { title: "要離開一番賞嗎？", description: "下次按開始會換一套新的籤，獎項的設定會留著。", cancel: "繼續抽" },
         },
         panel: (

@@ -1,0 +1,308 @@
+{
+ "questions": {
+  "g3-social-001": {
+   "topic": "各行各業"
+  },
+  "g3-social-002": {
+   "topic": "健康安全與尊重",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050193"
+  },
+  "g3-social-003": {
+   "topic": "居住的地方"
+  },
+  "g3-social-004": {
+   "topic": "各行各業"
+  },
+  "g3-social-005": {
+   "topic": "居住的地方"
+  },
+  "g3-social-006": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-007": {
+   "topic": "家庭生活"
+  },
+  "g3-social-008": {
+   "topic": "居住的地方"
+  },
+  "g3-social-009": {
+   "topic": "各行各業"
+  },
+  "g3-social-010": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-011": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-012": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-013": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-014": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-015": {
+   "topic": "居住的地方"
+  },
+  "g3-social-016": {
+   "topic": "居住的地方"
+  },
+  "g3-social-017": {
+   "topic": "居住的地方"
+  },
+  "g3-social-018": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-019": {
+   "topic": "家庭生活"
+  },
+  "g3-social-020": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-021": {
+   "topic": "各行各業"
+  },
+  "g3-social-022": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-023": {
+   "topic": "各行各業"
+  },
+  "g3-social-024": {
+   "topic": "居住的地方"
+  },
+  "g3-social-025": {
+   "topic": "健康安全與尊重",
+   "source": "https://www.nfa.gov.tw/"
+  },
+  "g3-social-026": {
+   "topic": "健康安全與尊重",
+   "source": "https://www.mohw.gov.tw/CSO/cp-23-135-1.html"
+  },
+  "g3-social-027": {
+   "topic": "居住的地方"
+  },
+  "g3-social-028": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-029": {
+   "topic": "居住的地方"
+  },
+  "g3-social-030": {
+   "topic": "居住的地方"
+  },
+  "g3-social-031": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-032": {
+   "topic": "家庭生活"
+  },
+  "g3-social-033": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-034": {
+   "topic": "家庭生活"
+  },
+  "g3-social-035": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-036": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-037": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-038": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-039": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-040": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-041": {
+   "topic": "家庭生活"
+  },
+  "g3-social-042": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-043": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-044": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-045": {
+   "topic": "各行各業",
+   "source": "https://www.nfa.gov.tw/"
+  },
+  "g3-social-046": {
+   "topic": "家庭生活"
+  },
+  "g3-social-047": {
+   "topic": "各行各業"
+  },
+  "g3-social-048": {
+   "topic": "各行各業"
+  },
+  "g3-social-049": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-050": {
+   "topic": "家庭生活"
+  },
+  "g3-social-051": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-052": {
+   "topic": "家庭生活"
+  },
+  "g3-social-053": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-054": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-055": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-056": {
+   "topic": "居住的地方"
+  },
+  "g3-social-057": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-058": {
+   "topic": "家庭生活"
+  },
+  "g3-social-059": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-060": {
+   "topic": "家庭生活"
+  },
+  "g3-social-061": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-062": {
+   "topic": "各行各業"
+  },
+  "g3-social-063": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-064": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-065": {
+   "topic": "家庭生活"
+  },
+  "g3-social-066": {
+   "topic": "居住的地方"
+  },
+  "g3-social-067": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-068": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-069": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-070": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-071": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-072": {
+   "topic": "各行各業"
+  },
+  "g3-social-073": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-074": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-075": {
+   "topic": "居住的地方"
+  },
+  "g3-social-076": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-077": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-078": {
+   "topic": "居住的地方"
+  },
+  "g3-social-079": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-080": {
+   "topic": "居住的地方"
+  },
+  "g3-social-081": {
+   "topic": "各行各業"
+  },
+  "g3-social-082": {
+   "topic": "家庭生活"
+  },
+  "g3-social-083": {
+   "topic": "家庭生活"
+  },
+  "g3-social-084": {
+   "topic": "居住的地方"
+  },
+  "g3-social-085": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-086": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-087": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-088": {
+   "topic": "儲蓄與消費"
+  },
+  "g3-social-089": {
+   "topic": "家庭生活"
+  },
+  "g3-social-090": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-091": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-092": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-093": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-094": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-095": {
+   "topic": "班級自治與規範"
+  },
+  "g3-social-096": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-097": {
+   "topic": "學習與校園生活"
+  },
+  "g3-social-098": {
+   "topic": "健康安全與尊重"
+  },
+  "g3-social-099": {
+   "topic": "各行各業"
+  },
+  "g3-social-100": {
+   "topic": "儲蓄與消費"
+  }
+ }
+}

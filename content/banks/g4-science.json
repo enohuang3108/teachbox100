@@ -1,0 +1,1296 @@
+{
+ "id": "g4-science",
+ "title": "108 課綱 4 年級自然",
+ "grade": 4,
+ "subject": "自然",
+ "questions": [
+  {
+   "id": "g4-science-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "螞蟻頭上的觸角，主要有什麼用處？",
+   "options": [
+    "咬碎食物",
+    "聞味道和探路",
+    "用來飛行",
+    "製造食物"
+   ],
+   "answer": "聞味道和探路",
+   "explanation": "觸角能聞味道、碰觸東西，是重要的感覺器官。"
+  },
+  {
+   "id": "g4-science-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "住在水裡的水蠆，長大後會變成哪一種昆蟲？",
+   "options": [
+    "蜜蜂",
+    "蝴蝶",
+    "蜻蜓",
+    "螞蟻"
+   ],
+   "answer": "蜻蜓",
+   "explanation": "水蠆是蜻蜓的幼蟲，長大後爬出水面羽化。"
+  },
+  {
+   "id": "g4-science-003",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "所有的昆蟲成蟲都有翅膀嗎？",
+   "answer": "否",
+   "explanation": "例如工蟻和跳蚤沒有翅膀，但仍然是昆蟲。"
+  },
+  {
+   "id": "g4-science-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用腳踢一顆靜止的球，球會怎麼樣？",
+   "options": [
+    "變得更輕",
+    "變得更重",
+    "停著不動",
+    "開始滾動"
+   ],
+   "answer": "開始滾動",
+   "explanation": "力可以讓靜止的物體開始運動。"
+  },
+  {
+   "id": "g4-science-005",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "土壤裡有腐爛的落葉，對植物生長有幫助嗎？",
+   "answer": "是",
+   "explanation": "落葉腐爛後能提供養分，讓土壤變得肥沃。"
+  },
+  {
+   "id": "g4-science-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一個燈泡接一顆電池會亮，改成兩顆電池串聯，會怎麼樣？",
+   "options": [
+    "更亮",
+    "更暗",
+    "一樣亮",
+    "不會亮"
+   ],
+   "answer": "更亮",
+   "explanation": "兩顆電池串聯，推動電流的力量變大，燈泡更亮。"
+  },
+  {
+   "id": "g4-science-007",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用手壓海綿，力越大，海綿就壓得越扁嗎？",
+   "answer": "是",
+   "explanation": "力越大，海綿的形狀改變得越多。"
+  },
+  {
+   "id": "g4-science-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種小動物能站在水面上滑行？",
+   "options": [
+    "瓢蟲",
+    "水黽",
+    "蚯蚓",
+    "蝸牛"
+   ],
+   "answer": "水黽",
+   "explanation": "水黽身體很輕，腳上有細毛，能站在水面上。"
+  },
+  {
+   "id": "g4-science-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "木塊能浮在水面上，是因為受到水的什麼力？",
+   "options": [
+    "浮力",
+    "彈力",
+    "摩擦力",
+    "磁力"
+   ],
+   "answer": "浮力",
+   "explanation": "水會給木塊向上的浮力，把它撐在水面上。"
+  },
+  {
+   "id": "g4-science-010",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "月亮和太陽一樣，看起來會東升西落嗎？",
+   "answer": "是",
+   "explanation": "一天當中，月亮在天空的位置也是由東往西移動。"
+  },
+  {
+   "id": "g4-science-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "昆蟲的身體分成頭、胸，還有哪個部分？",
+   "options": [
+    "殼",
+    "尾巴",
+    "腹",
+    "鰭"
+   ],
+   "answer": "腹",
+   "explanation": "昆蟲的身體分成頭、胸、腹三個部分。"
+  },
+  {
+   "id": "g4-science-012",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "用力推牆壁，牆壁沒有動，表示手沒有用力嗎？",
+   "answer": "否",
+   "explanation": "手有出力，只是這個力不夠讓牆壁移動。"
+  },
+  {
+   "id": "g4-science-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電池、電線和燈泡要怎麼接，燈泡才會亮？",
+   "options": [
+    "電線中間留缺口",
+    "只接電池的正極",
+    "只接電池的負極",
+    "接成一圈不中斷"
+   ],
+   "answer": "接成一圈不中斷",
+   "explanation": "電流從電池一端流出，經過燈泡再回到另一端，叫通路。"
+  },
+  {
+   "id": "g4-science-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "水田的稻稈上，一團團粉紅色的卵，是哪一種動物的？",
+   "options": [
+    "青蛙",
+    "蜻蜓",
+    "泥鰍",
+    "福壽螺"
+   ],
+   "answer": "福壽螺",
+   "explanation": "福壽螺會把粉紅色的卵產在水面上方的莖或牆上。"
+  },
+  {
+   "id": "g4-science-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在臺灣，傍晚看南方天空的上弦月，亮的是哪一邊？",
+   "options": [
+    "上半邊",
+    "左半邊",
+    "右半邊",
+    "下半邊"
+   ],
+   "answer": "右半邊",
+   "explanation": "傍晚太陽在西邊，面向南方時西邊在右手邊，所以右邊亮。"
+  },
+  {
+   "id": "g4-science-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "電路中的開關，主要是用來做什麼？",
+   "options": [
+    "讓電線變長",
+    "控制電路通或斷",
+    "讓電池變多",
+    "讓燈泡變色"
+   ],
+   "answer": "控制電路通或斷",
+   "explanation": "按下開關接通電路，燈就亮，斷開燈就熄滅。"
+  },
+  {
+   "id": "g4-science-017",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "蠶寶寶長大的過程中，會蛻皮好幾次嗎？",
+   "answer": "是",
+   "explanation": "蠶的皮不會跟著長大，所以要蛻皮，換上較大的新皮。"
+  },
+  {
+   "id": "g4-science-018",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "連續三天晚上 7 點看月亮，它的位置都一樣嗎？",
+   "answer": "否",
+   "explanation": "月亮每天大約晚 50 分鐘升起，同一時刻的位置會改變。"
+  },
+  {
+   "id": "g4-science-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "氣象署說某地的震度是 4 級，「震度」是指什麼？",
+   "options": [
+    "當地搖晃的程度",
+    "下次地震的大小",
+    "地震發生的時間",
+    "地震的深淺"
+   ],
+   "answer": "當地搖晃的程度",
+   "explanation": "同一個地震，每個地方的震度可能不一樣。"
+  },
+  {
+   "id": "g4-science-020",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "海龜住在海裡，也要浮到水面上換氣嗎？",
+   "answer": "是",
+   "explanation": "海龜是爬蟲類，用肺呼吸，所以要浮上來換氣。"
+  },
+  {
+   "id": "g4-science-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一種昆蟲長大的過程中，不會變成蛹？",
+   "options": [
+    "蚊子",
+    "獨角仙",
+    "蝗蟲",
+    "蝴蝶"
+   ],
+   "answer": "蝗蟲",
+   "explanation": "蝗蟲從卵孵出若蟲，再直接變成成蟲，沒有蛹期。"
+  },
+  {
+   "id": "g4-science-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一種力，不用碰到物體也能產生作用？",
+   "options": [
+    "手推桌子的力",
+    "磁鐵吸鐵的力",
+    "手拉繩子的力",
+    "腳踢球的力"
+   ],
+   "answer": "磁鐵吸鐵的力",
+   "explanation": "磁鐵還沒碰到鐵釘，就能把它吸過來。"
+  },
+  {
+   "id": "g4-science-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "雞蛋在清水中沉下去，水裡加入很多鹽後，最可能怎麼樣？",
+   "options": [
+    "浮起來",
+    "變成熟蛋",
+    "沉得更快",
+    "溶在水裡"
+   ],
+   "answer": "浮起來",
+   "explanation": "鹽水給雞蛋的浮力比清水大，雞蛋就可能浮起來。"
+  },
+  {
+   "id": "g4-science-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一樣東西壓扁後放開手，不會變回原來的樣子？",
+   "options": [
+    "彈簧",
+    "海綿",
+    "皮球",
+    "黏土"
+   ],
+   "answer": "黏土",
+   "explanation": "黏土受力變形後，不能自己恢復原狀。"
+  },
+  {
+   "id": "g4-science-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "退潮時的泥灘地上，最可能看到哪一種動物？",
+   "options": [
+    "招潮蟹",
+    "臺灣黑熊",
+    "獨角仙",
+    "櫻花鉤吻鮭"
+   ],
+   "answer": "招潮蟹",
+   "explanation": "招潮蟹住在泥灘的洞裡，退潮時會出來找食物。"
+  },
+  {
+   "id": "g4-science-026",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "月亮會像太陽一樣，自己發出光嗎？",
+   "answer": "否",
+   "explanation": "月亮不會自己發光，我們看到的是它反射的太陽光。"
+  },
+  {
+   "id": "g4-science-027",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "晚上抬頭看星星，每一顆看起來都一樣亮嗎？",
+   "answer": "否",
+   "explanation": "星星本身的亮度和離我們的遠近不同，看起來有亮有暗。"
+  },
+  {
+   "id": "g4-science-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "農曆十五日傍晚，要往哪個方位找剛升起的月亮？",
+   "options": [
+    "北方",
+    "東方",
+    "南方",
+    "西方"
+   ],
+   "answer": "東方",
+   "explanation": "滿月大約在日落時，從東方升起。"
+  },
+  {
+   "id": "g4-science-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "很多沉水植物的葉子又細又軟，在水中有什麼好處？",
+   "options": [
+    "會發出聲音",
+    "可以晒乾自己",
+    "不容易被沖斷",
+    "能抓住小魚"
+   ],
+   "answer": "不容易被沖斷",
+   "explanation": "細軟的葉子能隨水擺動，比較不容易被水流沖斷。"
+  },
+  {
+   "id": "g4-science-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在空氣中，手電筒的光是怎麼前進的？",
+   "options": [
+    "繞著圈前進",
+    "忽左忽右",
+    "像波浪彎彎的",
+    "直線前進"
+   ],
+   "answer": "直線前進",
+   "explanation": "光在空氣中會沿著直線前進。"
+  },
+  {
+   "id": "g4-science-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蝴蝶的一生依序是卵、幼蟲、什麼，再變成成蟲？",
+   "options": [
+    "若蟲",
+    "蝌蚪",
+    "蛹",
+    "水蠆"
+   ],
+   "answer": "蛹",
+   "explanation": "幼蟲長大後變成蛹，最後羽化成蝴蝶。"
+  },
+  {
+   "id": "g4-science-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "連通管裡的水靜止時，各管的水面會怎麼樣？",
+   "options": [
+    "細的比較低",
+    "粗的比較高",
+    "中間的最高",
+    "一樣高"
+   ],
+   "answer": "一樣高",
+   "explanation": "底部相通的管子，水靜止時水面會在同一個高度。"
+  },
+  {
+   "id": "g4-science-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩個燈泡串聯都亮著，拿掉其中一個，另一個會怎麼樣？",
+   "options": [
+    "一樣亮",
+    "熄滅",
+    "變得更亮",
+    "一閃一閃"
+   ],
+   "answer": "熄滅",
+   "explanation": "串聯只有一條路，拿掉一個就變成斷路。"
+  },
+  {
+   "id": "g4-science-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "推開一扇門，手推在哪裡最省力？",
+   "options": [
+    "離門軸最遠處",
+    "緊靠門軸處",
+    "推哪裡都一樣",
+    "門的正中間"
+   ],
+   "answer": "離門軸最遠處",
+   "explanation": "門把裝在離門軸遠的地方，用較小的力就能推開。"
+  },
+  {
+   "id": "g4-science-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小馬達接上電池通電以後，會怎麼樣？",
+   "options": [
+    "一直不動",
+    "變得更長",
+    "開始轉動",
+    "變得更重"
+   ],
+   "answer": "開始轉動",
+   "explanation": "馬達通電後會轉動，電風扇就是利用馬達。"
+  },
+  {
+   "id": "g4-science-036",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "白天的天空，有時候也看得到月亮嗎？",
+   "answer": "是",
+   "explanation": "像農曆初八前後，下午就能在天空看到月亮。"
+  },
+  {
+   "id": "g4-science-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "農曆哪一天前後，最容易看到圓圓的滿月？",
+   "options": [
+    "十五日",
+    "二十八日",
+    "初一",
+    "初八"
+   ],
+   "answer": "十五日",
+   "explanation": "農曆十五日前後，月亮看起來最圓。"
+  },
+  {
+   "id": "g4-science-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想用虹吸現象引出水桶的水，水管裡要先怎麼樣？",
+   "options": [
+    "塞滿棉花",
+    "裝滿水",
+    "完全擦乾",
+    "吹滿空氣"
+   ],
+   "answer": "裝滿水",
+   "explanation": "水管裡裝滿水、沒有空氣，水才能順利流出來。"
+  },
+  {
+   "id": "g4-science-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電池有電，燈泡也沒壞，但燈不亮，最可能是什麼原因？",
+   "options": [
+    "房間太亮",
+    "電線顏色不對",
+    "燈泡太圓",
+    "電線沒有接好"
+   ],
+   "answer": "電線沒有接好",
+   "explanation": "電線鬆掉會變成斷路，電流流不過去，燈就不亮。"
+  },
+  {
+   "id": "g4-science-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用長紙盒做一個簡單的潛望鏡，通常要裝幾面平面鏡？",
+   "options": [
+    "2 面",
+    "6 面",
+    "5 面",
+    "1 面"
+   ],
+   "answer": "2 面",
+   "explanation": "上面的鏡子把光往下反射，下面的鏡子再把光反射到眼睛。"
+  },
+  {
+   "id": "g4-science-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "手臂伸直，一個拳頭高約 10 度。月亮在 3 個拳頭高，高度角約幾度？",
+   "options": [
+    "60 度",
+    "30 度",
+    "13 度",
+    "3 度"
+   ],
+   "answer": "30 度",
+   "explanation": "一個拳頭約 10 度，3 個拳頭就是 10×3＝30 度。"
+  },
+  {
+   "id": "g4-science-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "我國的地震震度分級，最大是幾級？",
+   "options": [
+    "12 級",
+    "5 級",
+    "10 級",
+    "7 級"
+   ],
+   "answer": "7 級",
+   "explanation": "震度最小是 0 級，最大是 7 級。"
+  },
+  {
+   "id": "g4-science-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從一次滿月到下一次滿月，大約要多久？",
+   "options": [
+    "60 天",
+    "15 天",
+    "30 天",
+    "7 天"
+   ],
+   "answer": "30 天",
+   "explanation": "月亮的圓缺會重複變化，一次大約是 29 天半。"
+  },
+  {
+   "id": "g4-science-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "傍晚時，太陽會從哪個方位落下？",
+   "options": [
+    "南方",
+    "西方",
+    "北方",
+    "東方"
+   ],
+   "answer": "西方",
+   "explanation": "太陽由東邊升起，傍晚在西邊落下。"
+  },
+  {
+   "id": "g4-science-045",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "地震後聞到濃濃的瓦斯味，可以馬上打開電燈查看嗎？",
+   "answer": "否",
+   "explanation": "開關可能產生火花引起爆炸，要關瓦斯、開窗並離開。"
+  },
+  {
+   "id": "g4-science-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩顆電池串聯時，第一顆的正極要接第二顆的什麼？",
+   "options": [
+    "中間",
+    "正極",
+    "負極",
+    "外殼"
+   ],
+   "answer": "負極",
+   "explanation": "電池串聯要把正極和負極一個接一個連起來。"
+  },
+  {
+   "id": "g4-science-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "拉開橡皮筋的彈弓能射出紙團，主要利用哪一種力？",
+   "options": [
+    "彈力",
+    "浮力",
+    "電力",
+    "磁力"
+   ],
+   "answer": "彈力",
+   "explanation": "橡皮筋被拉長後想恢復原狀，會產生彈力。"
+  },
+  {
+   "id": "g4-science-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從農曆初八到十五日，月亮亮的部分會怎麼變化？",
+   "options": [
+    "越來越小",
+    "完全不變",
+    "忽大忽小",
+    "越來越大"
+   ],
+   "answer": "越來越大",
+   "explanation": "這幾天月亮會從半圓慢慢變成圓形。"
+  },
+  {
+   "id": "g4-science-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一顆電池改成兩顆電池並聯，燈泡的亮度會怎麼樣？",
+   "options": [
+    "變暗很多",
+    "變成兩倍亮",
+    "差不多",
+    "不會亮"
+   ],
+   "answer": "差不多",
+   "explanation": "電池並聯時亮度差不多，但是可以用比較久。"
+  },
+  {
+   "id": "g4-science-050",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "平滑的鋁箔紙揉皺再攤開，還能清楚照出臉嗎？",
+   "answer": "否",
+   "explanation": "表面凹凸不平，光會往各個方向反射，影像就不清楚。"
+  },
+  {
+   "id": "g4-science-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "利用虹吸現象，最適合用來做哪一件事？",
+   "options": [
+    "把衣服晒乾",
+    "幫魚缸換水",
+    "把水變成冰",
+    "把水煮開"
+   ],
+   "answer": "幫魚缸換水",
+   "explanation": "用水管就能把魚缸裡的水引到低處的水桶。"
+  },
+  {
+   "id": "g4-science-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "紙巾的一角碰到水，水會沿著紙巾往上爬，這叫什麼？",
+   "options": [
+    "毛細現象",
+    "虹吸現象",
+    "蒸發現象",
+    "反射現象"
+   ],
+   "answer": "毛細現象",
+   "explanation": "水會沿著紙巾裡的細小縫隙移動，叫毛細現象。"
+  },
+  {
+   "id": "g4-science-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在溪邊觀察完撈起來的小魚，應該怎麼做？",
+   "options": [
+    "放進魚缸帶走",
+    "放到別條溪",
+    "丟在石頭上",
+    "放回原來的水中"
+   ],
+   "answer": "放回原來的水中",
+   "explanation": "放回原來的地方，才不會傷害牠和其他生物。"
+  },
+  {
+   "id": "g4-science-054",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用彎成半圓的黑色水管，能直接看到另一端的燈泡嗎？",
+   "answer": "否",
+   "explanation": "光直線前進，在彎曲處被管壁擋住，就看不到燈泡。"
+  },
+  {
+   "id": "g4-science-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道月亮在哪個方位，可以用什麼工具？",
+   "options": [
+    "溫度計",
+    "指北針",
+    "雨量筒",
+    "磅秤"
+   ],
+   "answer": "指北針",
+   "explanation": "用指北針先找出北方，就能說出月亮的方位。"
+  },
+  {
+   "id": "g4-science-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從插座拔下插頭時，手要握住哪裡？",
+   "options": [
+    "電器",
+    "插座",
+    "插頭",
+    "電線"
+   ],
+   "answer": "插頭",
+   "explanation": "拉電線可能會把電線扯壞，要握住插頭再拔。"
+  },
+  {
+   "id": "g4-science-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "農曆初七、初八前後看到的半圓形月亮，叫做什麼？",
+   "options": [
+    "新月",
+    "下弦月",
+    "滿月",
+    "上弦月"
+   ],
+   "answer": "上弦月",
+   "explanation": "上弦月在農曆初七、八，下弦月在二十二、二十三前後。"
+  },
+  {
+   "id": "g4-science-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "剛孵出來不久的蝌蚪，在水裡用什麼呼吸？",
+   "options": [
+    "鰓",
+    "尾巴",
+    "肺",
+    "鼻子"
+   ],
+   "answer": "鰓",
+   "explanation": "蝌蚪用鰓呼吸，長成青蛙後改用肺和皮膚。"
+  },
+  {
+   "id": "g4-science-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用虹吸現象引水，兩個水桶的水面一樣高時，會怎麼樣？",
+   "options": [
+    "水往回倒流",
+    "水流得更快",
+    "水全部流光",
+    "水停止流動"
+   ],
+   "answer": "水停止流動",
+   "explanation": "兩邊水面沒有高低差，水就不再流動。"
+  },
+  {
+   "id": "g4-science-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "黏土球會沉到水底，怎麼做最可能讓它浮在水面上？",
+   "options": [
+    "捏成大碗的形狀",
+    "多加一塊黏土",
+    "捏成細長的棒子",
+    "壓成更小的球"
+   ],
+   "answer": "捏成大碗的形狀",
+   "explanation": "碗形能排開更多水，得到的浮力變大，就能浮起來。"
+  },
+  {
+   "id": "g4-science-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "山路轉彎的地方常裝大面鏡，主要是為了什麼？",
+   "options": [
+    "讓人整理頭髮",
+    "讓路面變亮",
+    "看見轉角來車",
+    "讓車子變大"
+   ],
+   "answer": "看見轉角來車",
+   "explanation": "鏡子把轉角另一邊的光反射過來，就能看見來車。"
+  },
+  {
+   "id": "g4-science-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種土石的顆粒最細小？",
+   "options": [
+    "砂子",
+    "黏土",
+    "小石子",
+    "大石頭"
+   ],
+   "answer": "黏土",
+   "explanation": "黏土的顆粒最小，摸起來細細的，加水會黏黏的。"
+  },
+  {
+   "id": "g4-science-063",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "鉛筆芯可以導電嗎？",
+   "answer": "是",
+   "explanation": "鉛筆芯含有石墨，雖然不是金屬，但是能導電。"
+  },
+  {
+   "id": "g4-science-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一般的三號電池，凸起來的那一端是什麼？",
+   "options": [
+    "N 極",
+    "S 極",
+    "負極",
+    "正極"
+   ],
+   "answer": "正極",
+   "explanation": "凸起的一端是正極，平平的一端是負極。"
+  },
+  {
+   "id": "g4-science-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "養蠶寶寶時，要準備哪一種葉子給牠吃？",
+   "options": [
+    "桑葉",
+    "竹葉",
+    "松針",
+    "榕樹葉"
+   ],
+   "answer": "桑葉",
+   "explanation": "蠶寶寶主要吃桑葉，葉子要新鮮、擦乾。"
+  },
+  {
+   "id": "g4-science-066",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在完全沒有光的房間裡，看得見桌子嗎？",
+   "answer": "否",
+   "explanation": "要有光照到桌子再進入眼睛，我們才看得見。"
+  },
+  {
+   "id": "g4-science-067",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "農曆初一的晚上，看得到明亮的月亮嗎？",
+   "answer": "否",
+   "explanation": "農曆初一前後，月亮亮的那面幾乎背對我們，看不見。"
+  },
+  {
+   "id": "g4-science-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用箭頭表示力的時候，箭頭畫得越長代表什麼？",
+   "options": [
+    "東西越高",
+    "力越大",
+    "速度越慢",
+    "力越小"
+   ],
+   "answer": "力越大",
+   "explanation": "箭頭長短表示力的大小，指的方向表示力的方向。"
+  },
+  {
+   "id": "g4-science-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在溪邊活動時，溪水突然變混濁又變急，先怎麼做？",
+   "options": [
+    "走到溪中間看",
+    "留下來撈魚",
+    "馬上離開到高處",
+    "站在石頭上等"
+   ],
+   "answer": "馬上離開到高處",
+   "explanation": "上游可能下了大雨，溪水很快會暴漲，要馬上離開。"
+  },
+  {
+   "id": "g4-science-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在海邊感覺到很大的地震，應該往哪裡避難？",
+   "options": [
+    "海堤下面",
+    "停在岸邊的船",
+    "沙灘中央",
+    "地勢高的地方"
+   ],
+   "answer": "地勢高的地方",
+   "explanation": "大地震可能引起海嘯，要趕快往高處走。"
+  },
+  {
+   "id": "g4-science-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "水不容易沿著哪一種東西往上爬？",
+   "options": [
+    "紙巾",
+    "棉線",
+    "塑膠袋",
+    "毛巾"
+   ],
+   "answer": "塑膠袋",
+   "explanation": "塑膠袋沒有細小的縫隙，水不容易沿著它往上爬。"
+  },
+  {
+   "id": "g4-science-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蓋房子用的混凝土，除了水泥和水，還要加入什麼？",
+   "options": [
+    "砂和石子",
+    "樹葉",
+    "鹽巴",
+    "糖"
+   ],
+   "answer": "砂和石子",
+   "explanation": "砂和石子是蓋房子、鋪路常用的材料。"
+  },
+  {
+   "id": "g4-science-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "昆蟲的腳長在身體的哪個部分？",
+   "options": [
+    "腹部",
+    "胸部",
+    "頭部",
+    "三個部分都有"
+   ],
+   "answer": "胸部",
+   "explanation": "昆蟲的三對腳都長在胸部，翅膀也是。"
+  },
+  {
+   "id": "g4-science-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "布袋蓮能漂在水面上，主要因為膨大的葉柄裡有什麼？",
+   "options": [
+    "很多泥土",
+    "很多種子",
+    "很多油",
+    "很多空氣"
+   ],
+   "answer": "很多空氣",
+   "explanation": "葉柄裡有許多空氣，像小浮球一樣幫助它漂浮。"
+  },
+  {
+   "id": "g4-science-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "游泳圈能幫助人浮在水上，裡面裝滿了什麼？",
+   "options": [
+    "空氣",
+    "沙子",
+    "鐵片",
+    "石頭"
+   ],
+   "answer": "空氣",
+   "explanation": "裝滿空氣的游泳圈又大又輕，能得到足夠的浮力。"
+  },
+  {
+   "id": "g4-science-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "滿月剛升起，過了三小時，它會在天空的哪裡？",
+   "options": [
+    "回到地平線下",
+    "停在原地",
+    "升得更高",
+    "落到西方"
+   ],
+   "answer": "升得更高",
+   "explanation": "月亮升起後會越來越高，再慢慢往西邊移動。"
+  },
+  {
+   "id": "g4-science-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同樣多的砂土和黏土，倒水以後哪一種排水比較快？",
+   "options": [
+    "黏土",
+    "砂土",
+    "都不會排水",
+    "一樣快"
+   ],
+   "answer": "砂土",
+   "explanation": "砂土顆粒大、縫隙大，水流得比較快。"
+  },
+  {
+   "id": "g4-science-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "描述一個力，要說出大小、方向，還有什麼？",
+   "options": [
+    "時間",
+    "溫度",
+    "作用點",
+    "顏色"
+   ],
+   "answer": "作用點",
+   "explanation": "力作用在物體的哪個位置，效果會不一樣。"
+  },
+  {
+   "id": "g4-science-079",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "沉在水底的石頭，也有受到水的浮力嗎？",
+   "answer": "是",
+   "explanation": "石頭也有受到浮力，只是浮力比石頭的重量小，才會沉。"
+  },
+  {
+   "id": "g4-science-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電線外面包著一層塑膠，主要是為了什麼？",
+   "options": [
+    "讓電線變重",
+    "避免觸電",
+    "讓電流變大",
+    "讓燈更亮"
+   ],
+   "answer": "避免觸電",
+   "explanation": "塑膠不容易導電，包住銅線比較安全。"
+  },
+  {
+   "id": "g4-science-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "昆蟲的成蟲有幾隻腳？",
+   "options": [
+    "6 隻",
+    "8 隻",
+    "4 隻",
+    "10 隻"
+   ],
+   "answer": "6 隻",
+   "explanation": "昆蟲有三對腳，一共六隻。"
+  },
+  {
+   "id": "g4-science-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一樣東西容易導電？",
+   "options": [
+    "塑膠尺",
+    "竹筷",
+    "橡皮擦",
+    "鐵釘"
+   ],
+   "answer": "鐵釘",
+   "explanation": "鐵是金屬，容易導電，其他三種不容易導電。"
+  },
+  {
+   "id": "g4-science-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "水蘊草整株都長在水面下，屬於哪一種水生植物？",
+   "options": [
+    "沉水植物",
+    "漂浮植物",
+    "浮葉植物",
+    "挺水植物"
+   ],
+   "answer": "沉水植物",
+   "explanation": "整株都在水中的，叫做沉水植物。"
+  },
+  {
+   "id": "g4-science-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "菜園裡的紋白蝶幼蟲，最愛吃哪一種葉子？",
+   "options": [
+    "鳳梨葉",
+    "榕樹葉",
+    "稻子的葉",
+    "高麗菜葉"
+   ],
+   "answer": "高麗菜葉",
+   "explanation": "紋白蝶幼蟲吃高麗菜、白菜這類十字花科植物。"
+  },
+  {
+   "id": "g4-science-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "光從左上方斜斜照到平放在桌上的鏡子，會往哪裡反射？",
+   "options": [
+    "左下方",
+    "右下方",
+    "右上方",
+    "正左方"
+   ],
+   "answer": "右上方",
+   "explanation": "光碰到鏡面後，會往另一邊以相同的斜度反射出去。"
+  },
+  {
+   "id": "g4-science-086",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "電線的外皮破了，露出裡面的銅線，可以用手摸嗎？",
+   "answer": "否",
+   "explanation": "銅線會導電，碰到可能觸電，要請大人處理。"
+  },
+  {
+   "id": "g4-science-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把小馬達接的電池正負極對調，馬達會怎麼樣？",
+   "options": [
+    "方向不變",
+    "反方向轉",
+    "停下不轉",
+    "轉得更快"
+   ],
+   "answer": "反方向轉",
+   "explanation": "電流方向相反，馬達轉動的方向也會相反。"
+  },
+  {
+   "id": "g4-science-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩個燈泡並聯都亮著，拿掉其中一個，另一個會怎麼樣？",
+   "options": [
+    "馬上熄滅",
+    "還是會亮",
+    "變成別的顏色",
+    "燒起來"
+   ],
+   "answer": "還是會亮",
+   "explanation": "並聯有兩條路，其中一條斷了，另一條還是通的。"
+  },
+  {
+   "id": "g4-science-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個會自己發光，是光源？",
+   "options": [
+    "月亮",
+    "鏡子",
+    "白紙",
+    "太陽"
+   ],
+   "answer": "太陽",
+   "explanation": "太陽會自己發光，月亮和鏡子只能反射光。"
+  },
+  {
+   "id": "g4-science-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "腳踏車後面裝反光片，晚上有什麼作用？",
+   "options": [
+    "讓車子變快",
+    "自己發光照路",
+    "讓後面的車看見",
+    "讓車子變輕"
+   ],
+   "answer": "讓後面的車看見",
+   "explanation": "車燈照到反光片會反射回去，後面的人就能看見。"
+  },
+  {
+   "id": "g4-science-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "煮飯時發生大地震，瓦斯爐離你很遠，先做什麼？",
+   "options": [
+    "先躲好保護頭",
+    "衝到屋外",
+    "先打電話",
+    "跑過去關火"
+   ],
+   "answer": "先躲好保護頭",
+   "explanation": "先保護自己，等搖晃變小再去關火。"
+  },
+  {
+   "id": "g4-science-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "面對鏡子舉起右手，鏡子裡舉起的手，在你的哪一邊？",
+   "options": [
+    "左邊",
+    "正上方",
+    "右邊",
+    "正下方"
+   ],
+   "answer": "右邊",
+   "explanation": "鏡子裡的影像和你面對面，舉起的手在同一邊。"
+  },
+  {
+   "id": "g4-science-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用虹吸現象把高處水桶的水引出來，水管出口要放在哪裡？",
+   "options": [
+    "比桶裡水面低",
+    "和桶裡水面一樣高",
+    "放哪裡都可以",
+    "比桶裡水面高"
+   ],
+   "answer": "比桶裡水面低",
+   "explanation": "出口比桶裡的水面低，水才會持續流出來。"
+  },
+  {
+   "id": "g4-science-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把垃圾和髒水倒進溪裡，對溪裡的魚有什麼影響？",
+   "options": [
+    "會生更多小魚",
+    "可能生病死亡",
+    "完全沒影響",
+    "會游得更快"
+   ],
+   "answer": "可能生病死亡",
+   "explanation": "髒水會讓魚缺少氧氣或中毒，很難活下去。"
+  },
+  {
+   "id": "g4-science-095",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩片玻璃一邊夾緊，插入紅墨水中，哪裡的水升得最高？",
+   "options": [
+    "到處一樣高",
+    "縫隙最寬處",
+    "正中間",
+    "縫隙最窄處"
+   ],
+   "answer": "縫隙最窄處",
+   "explanation": "縫隙越窄，毛細現象越明顯，水就升得越高。"
+  },
+  {
+   "id": "g4-science-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種動物是昆蟲？",
+   "options": [
+    "瓢蟲",
+    "蝸牛",
+    "蜈蚣",
+    "蜘蛛"
+   ],
+   "answer": "瓢蟲",
+   "explanation": "瓢蟲有六隻腳，身體分成頭、胸、腹，是昆蟲。"
+  },
+  {
+   "id": "g4-science-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "光照到鏡子後改變方向，這是什麼現象？",
+   "options": [
+    "溶解",
+    "蒸發",
+    "毛細現象",
+    "反射"
+   ],
+   "answer": "反射",
+   "explanation": "光碰到光滑的鏡面，會往另一個方向反射。"
+  },
+  {
+   "id": "g4-science-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "荷花的根長在泥裡，葉子高高伸出水面，是哪一種水生植物？",
+   "options": [
+    "沉水植物",
+    "挺水植物",
+    "漂浮植物",
+    "陸生植物"
+   ],
+   "answer": "挺水植物",
+   "explanation": "葉子和花挺出水面的，叫做挺水植物。"
+  },
+  {
+   "id": "g4-science-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三張紙板各打一個小洞，洞怎麼排才能看到燭光？",
+   "options": [
+    "高高低低不對齊",
+    "隨便怎麼排都行",
+    "排成一直線",
+    "排成三角形"
+   ],
+   "answer": "排成一直線",
+   "explanation": "光直線前進，三個洞在同一直線上，光才能通過。"
+  },
+  {
+   "id": "g4-science-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "為了減少地震傷害，家裡高高的書櫃要怎麼做？",
+   "options": [
+    "放在床邊",
+    "上面多放重物",
+    "固定在牆上",
+    "放在門口"
+   ],
+   "answer": "固定在牆上",
+   "explanation": "書櫃固定好，地震時才不會倒下來壓傷人。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

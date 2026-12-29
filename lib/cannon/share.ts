@@ -4,7 +4,7 @@ import { DIFFICULTIES } from "@/lib/questions/types";
 import { clean, defineCodec, fail, RS, US } from "@/lib/share/codec";
 import { DURABILITY_OPTIONS } from "./game";
 
-/** bank 為 null 代表使用內建題庫，分享連結不重複攜帶內建內容 */
+/** bank 為 null 代表使用示範題庫，分享連結不重複攜帶內建內容 */
 export interface CannonSetup {
   bank: Question[] | null;
   cap: Difficulty;

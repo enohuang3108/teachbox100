@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { Difficulty } from "@/lib/questions/types";
+import type { Difficulty, Question } from "@/lib/questions/types";
 import { HEART_OPTIONS, MONSTER_OPTIONS, type Run } from "./game";
 
 /** 選項裡最接近的那個：舊版的 8 隻怪、1 顆心換成現在有的 */
@@ -66,19 +66,22 @@ export interface RoundSetup {
 interface QuestProgress {
   run: Run | null;
   setup: RoundSetup | null;
+  /** 這一局的題目。題庫半路被改掉或換成作者的新版，這一局照舊；舊存檔沒有這欄 */
+  bank?: Question[];
 }
 
 // 舊長路線的木橋沒有綿羊怪。越過木橋的存檔保留原本的對手、血量和題目。
 export function migrateProgress(persisted: unknown): QuestProgress {
-  const { run, setup } = persisted as QuestProgress;
+  const { run, setup, bank } = persisted as QuestProgress;
   return {
+    bank,
     setup: setup?.monsters === 5 ? { ...setup, monsters: 6 } : setup,
     run: run?.monsters === 5 ? { ...run, monsters: 6, stage: run.stage > 0 ? run.stage + 1 : 0 } : run,
   };
 }
 
 export const useQuestProgress = create<QuestProgress>()(
-  persist(() => ({ run: null as Run | null, setup: null as RoundSetup | null }), {
+  persist((): QuestProgress => ({ run: null, setup: null }), {
     name: "quest-progress",
     version: 1,
     migrate: migrateProgress,

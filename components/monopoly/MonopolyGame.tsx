@@ -20,7 +20,7 @@ import { TurnBanner } from "@/components/monopoly/TurnBanner";
 import { BOARD, BOARD_SIZE } from "@/lib/monopoly/board";
 import type { CutsceneEvent, GameState, Player, PropertyTile } from "@/lib/monopoly/types";
 import { buildCostFor, isProperty } from "@/lib/monopoly/types";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { useMonopolyStore } from "@/lib/monopoly/store";
 
 const STEP_MS = 240; // 每走一格的間隔
@@ -193,7 +193,8 @@ export default function MonopolyGame({ preview, onSettings, Island, DiceScene }:
     setWalk({ playerId: moverId, pos: fromPos });
     setRolling(true);
     setRollSeq((s) => s + 1);
-    playDiceSound();
+    // 落地才響；金錢、監獄在棋子走完後才響，順便先抓
+    loadSounds("dice-land", "money", "jail");
     roll();
 
     const next = useMonopolyStore.getState().game;
@@ -336,6 +337,7 @@ export default function MonopolyGame({ preview, onSettings, Island, DiceScene }:
         rollSeq={rollSeq}
         disabled={rollDisabled || busy}
         onRoll={handleRoll}
+        onLand={playDiceSound}
         onComplete={() => {
           const done = rollComplete.current;
           rollComplete.current = null;

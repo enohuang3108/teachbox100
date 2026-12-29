@@ -285,6 +285,78 @@ export const COVERS = {
     block("?", 0, 0.1, 4.2, 0.1, [GOLD, "#ffd970", "#d39c2c"], "#4a3028", 0.86); block("1", -4.2, 0.7, 2.5, 0.22, stone, CREAM, 0.8); block("100", 4.2, 0.7, 2.5, 0.02, stone, CREAM, 0.54);
   },
 
+  /** 題庫（「我的教材」空白時的圖，不是單元）：分好類的題目卡收在盒子裡，抽出一張靠在前面 */
+  "question-bank"({ K, g }) {
+    const { m, mesh, rbox, slab } = K, paper = m(CREAM, { top: "#fffaf0", right: "#dcc9a6" }), blue = m("#3f6fc4", { top: "#6a94dc", right: "#2f559b" });
+    const box = new THREE.Group(); box.position.set(-1.3, 0, -1); box.rotation.y = 0.18; g.add(box);
+    // 盒子：底、左右、背板高，前板矮，看得到裡面的卡片
+    for (const [w, h, d, x, y, z] of [[9.4, 0.5, 6, 0, 0.25, 0], [0.5, 3.6, 6, -4.45, 1.8, 0], [0.5, 3.6, 6, 4.45, 1.8, 0], [9.4, 3.6, 0.5, 0, 1.8, -2.75], [9.4, 2.9, 0.5, 0, 1.45, 2.75]]) rbox(w, h, d, 0.18, "#3f6fc4", box, x, y, z).material = blue;
+    mesh(slab(3.4, 1.3, 0.06, 0.24).rotateX(UP), paper, box, -1.9, 1.5, 3.02).castShadow = false;
+    // 一類一張分隔卡，標籤由左到右錯開
+    [["#5fae8c", "#7cc6a3", "#468a6d"], [GOLD, "#ffd970", "#d39c2c"], [RED, "#f07a5e", "#b8432b"]].forEach(([main, top, right], n) => {
+      const z = -2.1 + n * 1.6, mat = m(main, { top, right }), lean = -0.1;
+      for (const [dz, h] of [[0.55, 3.95], [0.9, 3.75], [1.25, 3.55]]) { const c = new THREE.Group(); c.position.set(0, 0.5, z + dz); c.rotation.x = lean; box.add(c); plate(K, 7.7, h - n * 0.25, 0.14, 0.3, paper, c); }
+      const c = new THREE.Group(); c.position.set(0, 0.5, z + 0.16); c.rotation.x = lean; box.add(c);
+      plate(K, 7.9, 4.5 - n * 0.25, 0.16, 0.3, mat, c); const tab = plate(K, 2, 1.5, 0.16, 0.34, mat, c); tab.position.set(-2.8 + n * 2.1, 4 - n * 0.25, 0);
+    });
+    const card = new THREE.Group(); card.position.set(3.9, 0, 3.5); card.rotation.set(-0.2, 0.1, 0, "YXZ"); g.add(card);
+    plate(K, 4.9, 6.2, 0.32, 0.55, paper, card);
+    const on = (w, h, c, x, y, d = 0.1) => { const o = mesh(slab(w, h, d, Math.min(w, h) * 0.32).rotateX(UP), flat(K, c), card, x, y, 0.36); o.castShadow = false; return o; };
+    on(4.1, 2.9, GOLD, 0, 4.2); const mark = word("?", 2.7, 2.7, { color: "#4a3028", size: 0.9 }); mark.position.set(0, 4.2, 0.5); card.add(mark);
+    on(4.1, 0.95, "#7cc6a3", 0, 1.95); on(4.1, 0.95, "#e9dcc2", 0, 0.8);
+    // 勾勾：答對的那一個選項
+    for (const [w, x, y, r] of [[0.42, -1.5, 1.86, -0.8], [0.74, -1.17, 1.98, 0.8]]) { const o = mesh(new THREE.BoxGeometry(w, 0.17, 0.06), flat(K, "#fffaf0"), card, x, y, 0.52); o.rotation.z = r; o.castShadow = false; }
+  },
+
+  /** 名單（「我的教材」空白時的圖，不是單元）：點名板夾著一張名單，前面躺一枝鉛筆 */
+  "class-roster"({ K, g }) {
+    const { m, mesh, slab } = K, paper = m(CREAM, { top: "#fffaf0", right: "#dcc9a6" }), iron = m(IRON, { top: "#5b678a", right: "#262f47" });
+    const board = new THREE.Group(); board.rotation.set(-0.2, 0.12, 0, "YXZ"); g.add(board);
+    plate(K, 7.4, 9, 0.4, 0.6, m("#3f6fc4", { top: "#6a94dc", right: "#2f559b" }), board);
+    const sheet = plate(K, 6.4, 7.6, 0.12, 0.3, paper, board); sheet.position.set(0, 0.45, 0.4);
+    const on = (w, h, r, c, x, y, z = 0.55) => { const o = mesh(slab(w, h, 0.08, r).rotateX(UP), typeof c === "string" ? flat(K, c) : c, board, x, y, z); o.castShadow = false; return o; };
+    // 夾子
+    plate(K, 3.4, 1.1, 0.5, 0.3, iron, board).position.set(0, 7.95, 0.46); plate(K, 1.5, 0.9, 0.4, 0.4, iron, board).position.set(0, 8.75, 0.3);
+    // 一列一位學生：頭像、名字、到了就打勾
+    [["#5fae8c", 2.5, 1], [GOLD, 2, 1], [RED, 2.7, 1], ["#6a94dc", 2.2, 0]].forEach(([c, w, here], n) => {
+      const y = 6.65 - n * 1.6;
+      on(1.24, 1.24, 0.6, c, -2.2, y); on(0.42, 0.42, 0.2, "#fffaf0", -2.2, y + 0.2, 0.62); on(0.78, 0.36, 0.17, "#fffaf0", -2.2, y - 0.24, 0.62);
+      on(w, 0.44, 0.2, "#d8c6a4", -1.2 + w / 2, y);
+      on(1.02, 1.02, 0.28, here ? "#7cc6a3" : "#e9dcc2", 2.35, y);
+      if (here) for (const [l, x, dy, r] of [[0.32, 2.16, -0.07, -0.8], [0.6, 2.42, 0.04, 0.8]]) { const o = mesh(new THREE.BoxGeometry(l, 0.15, 0.06), flat(K, "#fffaf0"), board, x, y + dy, 0.68); o.rotation.z = r; o.castShadow = false; }
+    });
+    // 鉛筆：六角筆身、木頭、筆芯、鐵環、橡皮擦
+    const pencil = new THREE.Group(); pencil.position.set(3.6, 0.42, 2.7); pencil.rotation.set(0, 0.75, UP, "YXZ"); g.add(pencil);
+    const part = (r1, r2, h, y, mat, sides = 6) => mesh(new THREE.CylinderGeometry(r1, r2, h, sides), mat, pencil, 0, y, 0);
+    part(0.42, 0.42, 4.4, 0, m(GOLD, { top: "#ffd970", right: "#d39c2c" })); part(0.14, 0.42, 0.85, 2.62, m("#f3d3a4", { top: "#fbe4c2", right: "#d3ab74" }), 24); part(0.01, 0.14, 0.3, 3.19, iron, 24);
+    part(0.45, 0.45, 0.4, -2.38, m("#c9cfda", { top: "#eef1f6", right: "#98a2b5" }), 24); part(0.42, 0.42, 0.55, -2.84, m(RED, { top: "#f07a5e", right: "#b8432b" }), 24);
+  },
+
+  /** 課程（「我的教材」空白時的圖，不是單元）：立在木架上的小黑板，粉筆畫了一盤圈圈叉叉，溝槽裡有粉筆和板擦 */
+  "lesson-plan"({ K, g }) {
+    const { m, mesh, rbox } = K, wood = m(WOOD, { top: "#e0a877", right: "#94613d" }), dark = m(TIMBER, { top: "#c58a5f", right: "#7d5335" });
+    // 腳：前面兩支、後面一支撐著
+    const leg = (x0, z0, x1, y1, z1) => { const a = V(x0, 0, z0), b = V(x1, y1, z1), o = mesh(new THREE.BoxGeometry(0.42, a.distanceTo(b), 0.42), dark, g); o.position.copy(a).lerp(b, 0.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); };
+    leg(-4.2, 1.6, -2.4, 9.6, -0.75); leg(4.2, 1.6, 2.4, 9.6, -0.75); leg(0, -4.4, 0, 9.4, -1);
+    const board = new THREE.Group(); board.position.set(0, 1.9, 1.2); board.rotation.x = -0.2; g.add(board);
+    const w = 10.6, h = 7, t = 0.62;
+    mesh(new THREE.BoxGeometry(w - 0.4, h - 0.4, 0.3), flat(K, "#3f7d68"), board, 0, h / 2, 0);
+    for (const y of [t / 2, h - t / 2]) rbox(w, t, 0.7, 0.16, WOOD, board, 0, y, 0.08).material = wood;
+    for (const x of [t / 2 - w / 2, w / 2 - t / 2]) rbox(t, h, 0.7, 0.16, WOOD, board, x, h / 2, 0.08).material = wood;
+    // 粉筆畫：九宮格、三個圈連成一線、兩個叉，右邊兩行字
+    const chalk = (c = "#fff3dc") => flat(K, c), mark = (o) => { o.castShadow = false; return o; };
+    const line = (l, x, y, r, c, thick = 0.16) => { const o = mark(mesh(new THREE.CapsuleGeometry(thick / 2, l, 4, 10), chalk(c), board, x, y, 0.2)); o.rotation.z = r; };
+    const cx = -2.1, cy = 3.5, u = 1.62;
+    for (const d of [-0.5, 0.5]) { line(u * 2.7, cx + d * u, cy, 0); line(u * 2.7, cx, cy + d * u, UP); }
+    for (const n of [-1, 0, 1]) mark(mesh(new THREE.TorusGeometry(0.44, 0.1, 10, 40), chalk("#ffd970"), board, cx + n * u, cy - n * u, 0.2));
+    for (const [a, b] of [[1, 1], [-1, 0]]) for (const r of [0.8, -0.8]) line(0.92, cx + a * u, cy + b * u, r, "#ff9d85", 0.2);
+    line(2.6, 2.75, 4.75, UP, undefined, 0.2); line(1.9, 2.4, 3.9, UP, undefined, 0.2); line(2.3, 2.6, 3.05, UP, undefined, 0.2);
+    // 溝槽、粉筆、板擦
+    rbox(w * 0.96, 0.3, 1.1, 0.12, WOOD, board, 0, 0.12, 0.8).material = wood;
+    for (const [x, c, l] of [[-3.4, "#fffaf0", 1.2], [-1.6, "#ffd970", 0.9]]) mesh(new THREE.CylinderGeometry(0.17, 0.17, l, 20).rotateZ(UP), m(c), board, x, 0.44, 0.85);
+    rbox(1.9, 0.5, 0.72, 0.12, "#3f6fc4", board, 2.9, 0.68, 0.85); rbox(1.9, 0.26, 0.72, 0.08, CREAM, board, 2.9, 0.38, 0.85);
+  },
+
   /** 金框裡的百元鈔，前面立著 50 元和 10 元 */
   "coin-introduction"({ K, P, g, redraw, picture }) {
     const { m, mesh, rbox, box } = K, mint = moneyMint({ P, picture, redraw }), w = 7.7, h = 4.4, gold = m("#f2b632", { top: "#ffd970", right: "#c98f22" }), deep = m("#d39c2c", { top: "#e6b246", right: "#a87619" });

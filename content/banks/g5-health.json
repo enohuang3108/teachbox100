@@ -1,0 +1,1284 @@
+{
+ "id": "g5-health",
+ "title": "108 課綱 5 年級健康與體育",
+ "grade": 5,
+ "subject": "健體",
+ "questions": [
+  {
+   "id": "g5-health-001",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "加了水果口味的電子煙，比較不會讓人上癮嗎？",
+   "answer": "否",
+   "explanation": "口味只是吸引人嘗試，大多仍含有會上癮的尼古丁。"
+  },
+  {
+   "id": "g5-health-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "肌力和肌耐力比較好的人，在日常生活中有什麼好處？",
+   "options": [
+    "搬東西較不費力",
+    "不會再感冒",
+    "牙齒不會蛀",
+    "視力會變好"
+   ],
+   "answer": "搬東西較不費力",
+   "explanation": "肌肉有力，搬重物、爬樓梯都比較輕鬆，也較不容易受傷。"
+  },
+  {
+   "id": "g5-health-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "每日飲食指南建議選擇蛋白質食物時，排在最優先的是哪一種？",
+   "options": [
+    "蛋類",
+    "畜肉",
+    "禽肉",
+    "豆類"
+   ],
+   "answer": "豆類",
+   "explanation": "建議順序是豆類、魚類與海鮮、蛋類、禽肉、畜肉。"
+  },
+  {
+   "id": "g5-health-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小美測完體適能，發現柔軟度較弱。哪一項練習最直接有幫助？",
+   "options": [
+    "短跑衝刺",
+    "舉重物",
+    "伸展操",
+    "投籃練習"
+   ],
+   "answer": "伸展操",
+   "explanation": "規律做伸展，可以增加關節活動的範圍。"
+  },
+  {
+   "id": "g5-health-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "家人都很忙，家事分工最合理的依據是什麼？",
+   "options": [
+    "只看是男生或女生",
+    "每個人的能力和時間",
+    "全部交給媽媽",
+    "年紀最小的全做"
+   ],
+   "answer": "每個人的能力和時間",
+   "explanation": "依能力和時間分工，而且可以隨情況調整。"
+  },
+  {
+   "id": "g5-health-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "連續運動超過一小時、流很多汗，除了水，還要補充什麼？",
+   "options": [
+    "脂肪",
+    "電解質",
+    "蛋白質",
+    "膳食纖維"
+   ],
+   "answer": "電解質",
+   "explanation": "汗水會帶走鈉等電解質，流汗很多時可以適量補充。"
+  },
+  {
+   "id": "g5-health-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "刷牙時牙齦經常流血，最可能是什麼問題？",
+   "options": [
+    "牙齒太硬",
+    "睡眠太多",
+    "近視加深",
+    "牙齦發炎"
+   ],
+   "answer": "牙齦發炎",
+   "explanation": "牙菌斑堆積讓牙齦紅腫發炎，要好好清潔並請牙醫檢查。"
+  },
+  {
+   "id": "g5-health-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "使用衛生棉時，哪一種做法正確？",
+   "options": [
+    "吸滿了才更換",
+    "沖進馬桶裡",
+    "定時更換",
+    "整天只用一片"
+   ],
+   "answer": "定時更換",
+   "explanation": "經血悶太久容易滋生細菌，經量少也要定時更換。"
+  },
+  {
+   "id": "g5-health-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從兒童期轉變到成年期之間，身心變化很大的階段是什麼？",
+   "options": [
+    "青春期",
+    "老年期",
+    "嬰兒期",
+    "幼兒期"
+   ],
+   "answer": "青春期",
+   "explanation": "青春期的身體快速發育，想法和情緒也會改變。"
+  },
+  {
+   "id": "g5-health-010",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "酒類廣告常拍歡樂的聚會，是想讓人覺得喝酒會快樂嗎？",
+   "answer": "是",
+   "explanation": "廣告只呈現美好的一面，很少說明喝酒的壞處。"
+  },
+  {
+   "id": "g5-health-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "尿液是由膀胱製造的嗎？",
+   "answer": "否",
+   "explanation": "尿液由腎臟製造，膀胱只負責暫時儲存。"
+  },
+  {
+   "id": "g5-health-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同樣都是 100 公克，下面哪一種食物的熱量最高？",
+   "options": [
+    "花生",
+    "豆腐",
+    "白飯",
+    "蘋果"
+   ],
+   "answer": "花生",
+   "explanation": "花生的脂肪多，同樣重量的熱量比其他三種高很多。"
+  },
+  {
+   "id": "g5-health-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同樣重量的炸薯條和蒸馬鈴薯，炸薯條的熱量高很多，主要多了什麼？",
+   "options": [
+    "維生素",
+    "脂肪",
+    "水分",
+    "膳食纖維"
+   ],
+   "answer": "脂肪",
+   "explanation": "油炸會吸進很多油，脂肪的熱量比澱粉高。"
+  },
+  {
+   "id": "g5-health-014",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "正在發育的青少年，用不吃晚餐來控制體重，是好方法嗎？",
+   "answer": "否",
+   "explanation": "發育期需要足夠營養，應該均衡飲食並增加活動量。"
+  },
+  {
+   "id": "g5-health-015",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "在搖晃的車上看手機，眼睛會比較容易疲勞嗎？",
+   "answer": "是",
+   "explanation": "畫面一直晃動，眼睛要不斷重新對焦，容易疲勞。"
+  },
+  {
+   "id": "g5-health-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "牙齒表面黏黏的、含有許多細菌的薄膜，稱為什麼？",
+   "options": [
+    "牙髓",
+    "琺瑯質",
+    "牙齦",
+    "牙菌斑"
+   ],
+   "answer": "牙菌斑",
+   "explanation": "牙菌斑會一直形成，所以每天都要刷牙清除。"
+  },
+  {
+   "id": "g5-health-017",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "喝牛奶會拉肚子的人，可以改喝無乳糖的牛奶補充鈣質嗎？",
+   "answer": "是",
+   "explanation": "拉肚子可能是不容易分解乳糖，無乳糖牛奶的鈣質仍然足夠。"
+  },
+  {
+   "id": "g5-health-018",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "只要每天跳繩，其他體適能項目就都會變好嗎？",
+   "answer": "否",
+   "explanation": "跳繩主要提升心肺耐力，柔軟度等要靠其他運動。"
+  },
+  {
+   "id": "g5-health-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "常喝含糖飲料，最可能增加哪些健康問題？",
+   "options": [
+    "感冒和腸病毒",
+    "近視和色盲",
+    "蛀牙和肥胖",
+    "貧血和駝背"
+   ],
+   "answer": "蛀牙和肥胖",
+   "explanation": "含糖飲料的糖和熱量高，容易造成蛀牙和體重過重。"
+  },
+  {
+   "id": "g5-health-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "立定跳遠主要測量哪一項能力？",
+   "options": [
+    "心肺耐力",
+    "平衡感",
+    "瞬發力",
+    "柔軟度"
+   ],
+   "answer": "瞬發力",
+   "explanation": "瞬發力是肌肉在很短時間內用出最大力量的能力。"
+  },
+  {
+   "id": "g5-health-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "男生在青春期變聲以後，聲音通常會怎麼改變？",
+   "options": [
+    "和以前一樣",
+    "變得比較尖細",
+    "完全發不出來",
+    "變得比較低沉"
+   ],
+   "answer": "變得比較低沉",
+   "explanation": "聲帶變長變厚，聲音就會變低，這是正常的發育。"
+  },
+  {
+   "id": "g5-health-022",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "刷牙時照固定的順序刷，主要是為了避免漏刷嗎？",
+   "answer": "是",
+   "explanation": "從同一個位置開始、依序刷完每一面，比較不會漏掉。"
+  },
+  {
+   "id": "g5-health-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "今天練完腿部肌力，腿很痠。隔天腿部肌肉最需要什麼？",
+   "options": [
+    "休息恢復",
+    "完全不吃東西",
+    "加倍訓練",
+    "更大的重量"
+   ],
+   "answer": "休息恢復",
+   "explanation": "肌肉在休息時修補並變強，可以改練別的部位。"
+  },
+  {
+   "id": "g5-health-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "家人生了重病，小安害怕又睡不好。下面哪一種做法最能幫助他？",
+   "options": [
+    "假裝沒有這件事",
+    "和信任的人談談",
+    "不讓任何人知道",
+    "認為都是自己害的"
+   ],
+   "answer": "和信任的人談談",
+   "explanation": "說出擔心並得到支持，比自己一個人承受更好。"
+  },
+  {
+   "id": "g5-health-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "溜直排輪時，除了安全帽，還要戴哪些護具？",
+   "options": [
+    "口罩和圍巾",
+    "護膝、護肘和護腕",
+    "護目鏡和雨衣",
+    "蛙鏡和耳塞"
+   ],
+   "answer": "護膝、護肘和護腕",
+   "explanation": "跌倒時最常用手、手肘和膝蓋著地，所以要保護這些部位。"
+  },
+  {
+   "id": "g5-health-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用手機求救時，除了 110 和 119，還可以撥打哪一個緊急號碼？",
+   "options": [
+    "112",
+    "1950",
+    "105",
+    "1922"
+   ],
+   "answer": "112",
+   "explanation": "112 是行動電話的緊急號碼，可以轉接到 110 或 119。"
+  },
+  {
+   "id": "g5-health-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "糙米比白米多保留了哪些部分，所以營養比較豐富？",
+   "options": [
+    "胚乳和澱粉",
+    "水分和油脂",
+    "稻殼和稻稈",
+    "米糠和胚芽"
+   ],
+   "answer": "米糠和胚芽",
+   "explanation": "糙米只去掉稻殼，留下的米糠和胚芽含有纖維和維生素。"
+  },
+  {
+   "id": "g5-health-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "帶著剪刀在教室裡走動時，怎麼拿比較安全？",
+   "options": [
+    "刀尖朝向前方",
+    "刀尖朝上放口袋",
+    "握住合起的刀刃",
+    "張開來拿在手上"
+   ],
+   "answer": "握住合起的刀刃",
+   "explanation": "手握住合起來的刀刃，跌倒或碰到人時較不會刺傷。"
+  },
+  {
+   "id": "g5-health-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "吸菸時產生的哪一種氣體，會減少血液攜帶氧氣的量？",
+   "options": [
+    "氧氣",
+    "氮氣",
+    "一氧化碳",
+    "水蒸氣"
+   ],
+   "answer": "一氧化碳",
+   "explanation": "一氧化碳會搶著和血紅素結合，讓身體缺氧。"
+  },
+  {
+   "id": "g5-health-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "青春期的身體變化，主要受到什麼影響？",
+   "options": [
+    "牙齒換新",
+    "性激素增加",
+    "視力改變",
+    "肺活量變大"
+   ],
+   "answer": "性激素增加",
+   "explanation": "性激素分泌增加，身體開始出現第二性徵。"
+  },
+  {
+   "id": "g5-health-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "每日飲食指南把食物分成幾大類？",
+   "options": [
+    "六大類",
+    "三大類",
+    "十大類",
+    "四大類"
+   ],
+   "answer": "六大類",
+   "explanation": "分成全穀雜糧、豆魚蛋肉、乳品、蔬菜、水果、油脂與堅果種子。"
+  },
+  {
+   "id": "g5-health-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "高度近視的人，比一般人容易發生哪一種眼睛問題？",
+   "options": [
+    "針眼",
+    "砂眼",
+    "色盲",
+    "視網膜剝離"
+   ],
+   "answer": "視網膜剝離",
+   "explanation": "眼軸拉長會讓視網膜變薄，剝離的風險比較高。"
+  },
+  {
+   "id": "g5-health-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "女生平均比男生早進入青春期，所以在五、六年級時常看到什麼情形？",
+   "options": [
+    "男生都已經變聲",
+    "男女生都不再長高",
+    "女生平均比較高",
+    "女生停止長高"
+   ],
+   "answer": "女生平均比較高",
+   "explanation": "這是平均的情形，每個人的發育快慢還是不一樣。"
+  },
+  {
+   "id": "g5-health-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "已經近視的學童定期到眼科追蹤，最主要是為了什麼？",
+   "options": [
+    "換漂亮的鏡框",
+    "讓近視完全消失",
+    "練習眨眼的動作",
+    "控制度數增加"
+   ],
+   "answer": "控制度數增加",
+   "explanation": "近視無法恢復，但可以控制度數，避免變成高度近視。"
+  },
+  {
+   "id": "g5-health-035",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "感冒發燒的時候，應該暫停激烈運動嗎？",
+   "answer": "是",
+   "explanation": "發燒時運動會增加心臟的負擔，要先休息到恢復。"
+  },
+  {
+   "id": "g5-health-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "長時間盯著螢幕，眨眼次數變少，眼睛最容易出現哪一種不舒服？",
+   "options": [
+    "乾澀",
+    "夜盲",
+    "長針眼",
+    "色盲"
+   ],
+   "answer": "乾澀",
+   "explanation": "眨眼能讓淚水濕潤眼睛，太久不眨眼就會乾澀。"
+  },
+  {
+   "id": "g5-health-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "打完 119 等救護車時，哪一件事最有幫助？",
+   "options": [
+    "大家圍著傷者看",
+    "派人到路口引導",
+    "幫傷者找東西吃",
+    "把燈全部關掉"
+   ],
+   "answer": "派人到路口引導",
+   "explanation": "有人在路口引導，救護人員能更快找到傷者。"
+  },
+  {
+   "id": "g5-health-038",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "停止使用某種物質後，出現焦慮、頭痛、發抖等不舒服，稱為什麼？",
+   "options": [
+    "戒斷症狀",
+    "傳染病",
+    "發育現象",
+    "過敏反應"
+   ],
+   "answer": "戒斷症狀",
+   "explanation": "身體已經依賴這種物質，突然停用就會不舒服。"
+  },
+  {
+   "id": "g5-health-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吸氣時，胸腔下方的哪一塊肌肉會收縮下降，讓肺部擴張？",
+   "options": [
+    "舌肌",
+    "橫膈膜",
+    "小腿肌",
+    "心肌"
+   ],
+   "answer": "橫膈膜",
+   "explanation": "橫膈膜下降時胸腔變大，空氣就進到肺裡。"
+  },
+  {
+   "id": "g5-health-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "肚子有點餓時，下面哪一種點心的含糖量最少？",
+   "options": [
+    "水果軟糖",
+    "雞蛋布丁",
+    "無調味堅果",
+    "牛奶巧克力"
+   ],
+   "answer": "無調味堅果",
+   "explanation": "無調味的堅果沒有另外加糖，但熱量高，適量吃就好。"
+  },
+  {
+   "id": "g5-health-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "手機先設定好緊急聯絡人和醫療資訊，發生意外時有什麼好處？",
+   "options": [
+    "手機不會弄丟",
+    "上網速度變快",
+    "手機比較省電",
+    "救護人員能查看"
+   ],
+   "answer": "救護人員能查看",
+   "explanation": "救護人員不必解鎖，就能查看過敏、疾病和家人的電話。"
+  },
+  {
+   "id": "g5-health-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "恆牙被撞到整顆掉下來，要怎麼保存並趕快看牙醫？",
+   "options": [
+    "泡在酒精裡",
+    "泡在鮮奶裡",
+    "用牙膏刷乾淨",
+    "用衛生紙包乾"
+   ],
+   "answer": "泡在鮮奶裡",
+   "explanation": "牙根表面的細胞要保持濕潤，才有機會把牙齒種回去。"
+  },
+  {
+   "id": "g5-health-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "常吸到二手菸或三手菸的兒童，比較容易出現哪一種健康問題？",
+   "options": [
+    "扭傷",
+    "蛀牙",
+    "近視",
+    "氣喘發作"
+   ],
+   "answer": "氣喘發作",
+   "explanation": "菸煙會刺激兒童的呼吸道，也可能增加中耳炎的風險。"
+  },
+  {
+   "id": "g5-health-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "外婆的視力和平衡感變差，家裡先改善哪一項最能預防跌倒？",
+   "options": [
+    "走道保持明亮淨空",
+    "多放幾張地毯",
+    "把門都鎖起來",
+    "地板打蠟變亮"
+   ],
+   "answer": "走道保持明亮淨空",
+   "explanation": "照明不夠、雜物和會滑動的地毯，都容易讓長輩跌倒。"
+  },
+  {
+   "id": "g5-health-045",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "喝醉以後喝濃茶或咖啡，可以很快把酒精排出體外嗎？",
+   "answer": "否",
+   "explanation": "酒精要靠肝臟慢慢分解，喝茶或咖啡沒有辦法加快。"
+  },
+  {
+   "id": "g5-health-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "青春期汗腺和皮脂腺變得旺盛，運動後怎麼做最能保持清爽？",
+   "options": [
+    "只用乾布擦臉",
+    "噴更多香水",
+    "洗澡並換乾淨衣服",
+    "多穿一件外套"
+   ],
+   "answer": "洗澡並換乾淨衣服",
+   "explanation": "流汗後清洗身體、換下濕衣服，可以減少細菌和異味。"
+  },
+  {
+   "id": "g5-health-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在黑暗的房間裡看手機，眼睛容易疲勞，主要原因是什麼？",
+   "options": [
+    "字會變小",
+    "房間溫度較低",
+    "明暗對比太強",
+    "手機會變重"
+   ],
+   "answer": "明暗對比太強",
+   "explanation": "螢幕很亮、四周很暗，眼睛要一直用力調節。"
+  },
+  {
+   "id": "g5-health-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同樣的一顆糖，慢慢含很久，為什麼比較容易蛀牙？",
+   "options": [
+    "牙齒會變軟脫落",
+    "唾液會完全消失",
+    "糖果會變得更硬",
+    "牙齒接觸酸比較久"
+   ],
+   "answer": "牙齒接觸酸比較久",
+   "explanation": "細菌利用糖產生酸，糖在嘴裡越久，牙齒被酸侵蝕越久。"
+  },
+  {
+   "id": "g5-health-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "進實驗室或美勞教室使用工具，操作前最應該先做什麼？",
+   "options": [
+    "了解使用方法",
+    "先試試看再說",
+    "把護具收起來",
+    "比賽誰最快"
+   ],
+   "answer": "了解使用方法",
+   "explanation": "先弄清楚使用方法和危險的地方，才能避免受傷。"
+  },
+  {
+   "id": "g5-health-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大腸最主要的工作是什麼？",
+   "options": [
+    "過濾血液",
+    "吸收水分、形成糞便",
+    "製造膽汁",
+    "分泌胃酸"
+   ],
+   "answer": "吸收水分、形成糞便",
+   "explanation": "食物殘渣到了大腸，水分被吸收後變成糞便。"
+  },
+  {
+   "id": "g5-health-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "學校和餐廳的室內禁止吸菸，最主要是為了保護誰？",
+   "options": [
+    "不吸菸的人",
+    "清潔的機器",
+    "室內的桌椅",
+    "賣菸的商店"
+   ],
+   "answer": "不吸菸的人",
+   "explanation": "室內菸煙不容易散去，禁菸才能讓大家都不吸到二手菸。"
+  },
+  {
+   "id": "g5-health-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "喝酒後覺得身體暖暖的，其實身體正在怎樣？",
+   "options": [
+    "增加血糖",
+    "儲存能量",
+    "散失熱量",
+    "製造肌肉"
+   ],
+   "answer": "散失熱量",
+   "explanation": "酒精讓皮膚的血管擴張，熱量流失更快，天冷時很危險。"
+  },
+  {
+   "id": "g5-health-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "身體需要碘來製造甲狀腺素。下面哪一種食物含碘最多？",
+   "options": [
+    "白飯",
+    "雞胸肉",
+    "蘋果",
+    "海帶"
+   ],
+   "answer": "海帶",
+   "explanation": "海帶、紫菜等海藻含碘豐富，使用加碘鹽也能補充。"
+  },
+  {
+   "id": "g5-health-054",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "和年長的家人說話，他常常聽不清楚。怎麼說比較有效？",
+   "options": [
+    "站在背後大聲喊",
+    "面對他，放慢說清楚",
+    "說得越快越好",
+    "只用網路用語"
+   ],
+   "answer": "面對他，放慢說清楚",
+   "explanation": "看得到嘴形，加上放慢速度，比一直大喊容易聽懂。"
+  },
+  {
+   "id": "g5-health-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "天氣很熱時打球，同學頭暈、皮膚發燙，還說話不清楚，最可能是什麼？",
+   "options": [
+    "曬傷",
+    "感冒",
+    "抽筋",
+    "中暑"
+   ],
+   "answer": "中暑",
+   "explanation": "要移到陰涼處降溫，意識不清時馬上打 119。"
+  },
+  {
+   "id": "g5-health-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "體育課開始前先巡視場地，最主要是想發現什麼？",
+   "options": [
+    "容易受傷的危險",
+    "今天的天氣",
+    "誰跑得最快",
+    "球場的面積"
+   ],
+   "answer": "容易受傷的危險",
+   "explanation": "先清掉積水、石頭等危險，才能減少運動傷害。"
+  },
+  {
+   "id": "g5-health-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "計算身體質量指數（BMI），需要知道哪兩項資料？",
+   "options": [
+    "年齡和腰圍",
+    "身高和視力",
+    "身高和體重",
+    "體重和心跳"
+   ],
+   "answer": "身高和體重",
+   "explanation": "BMI 是體重（公斤）除以身高（公尺）的平方。"
+  },
+  {
+   "id": "g5-health-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "死亡是所有生物都會經歷的事嗎？",
+   "answer": "是",
+   "explanation": "有生命就會有死亡，這是生命的自然過程。"
+  },
+  {
+   "id": "g5-health-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "這些食物都含有蛋白質，哪一種的飽和脂肪通常最多？",
+   "options": [
+    "去皮雞胸肉",
+    "五花肉",
+    "豆腐",
+    "鱈魚"
+   ],
+   "answer": "五花肉",
+   "explanation": "五花肉的肥肉多，吃太多飽和脂肪對心臟血管不好。"
+  },
+  {
+   "id": "g5-health-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用 3C 產品一段時間後，怎麼做最能讓眼睛休息？",
+   "options": [
+    "看遠處放鬆",
+    "改看漫畫書",
+    "把螢幕調更亮",
+    "換一個小螢幕"
+   ],
+   "answer": "看遠處放鬆",
+   "explanation": "看近處時眼睛肌肉會緊繃，看遠處可以放鬆。"
+  },
+  {
+   "id": "g5-health-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "叔叔戒菸三個月後又吸了一根菸。哪一種看法比較正確？",
+   "options": [
+    "代表永遠戒不掉",
+    "可以再次努力戒菸",
+    "表示菸沒有害處",
+    "改吸電子煙就好"
+   ],
+   "answer": "可以再次努力戒菸",
+   "explanation": "戒菸常要嘗試很多次，找專業協助會更容易成功。"
+  },
+  {
+   "id": "g5-health-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安的爸媽分開住，他覺得是自己造成的。哪一個想法才正確？",
+   "options": [
+    "他變乖就會和好",
+    "不能告訴任何人",
+    "他要讓爸媽和好",
+    "這是大人的決定"
+   ],
+   "answer": "這是大人的決定",
+   "explanation": "大人分開是大人之間的決定，不是孩子造成的。"
+  },
+  {
+   "id": "g5-health-063",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "打 119 時，把事情說完就要馬上掛電話嗎？",
+   "answer": "否",
+   "explanation": "要等對方問清楚、說可以掛斷後再掛，才不會漏掉重要資訊。"
+  },
+  {
+   "id": "g5-health-064",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "長期照顧生病家人的人，自己也需要休息和幫忙嗎？",
+   "answer": "是",
+   "explanation": "照顧的人也會累，全家要一起分擔，也可以找社會資源。"
+  },
+  {
+   "id": "g5-health-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "天氣熱時流汗，除了排出少量廢物，還有什麼重要的功能？",
+   "options": [
+    "增加身高",
+    "幫助消化",
+    "調節體溫",
+    "製造血液"
+   ],
+   "answer": "調節體溫",
+   "explanation": "汗水蒸發時會帶走熱，讓體溫不會太高。"
+  },
+  {
+   "id": "g5-health-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "眼科醫師檢查近視度數前，常會點散瞳劑，主要目的是什麼？",
+   "options": [
+    "把近視治好",
+    "讓眼睛不流淚",
+    "放鬆眼睛的肌肉",
+    "殺死眼睛的細菌"
+   ],
+   "answer": "放鬆眼睛的肌肉",
+   "explanation": "放鬆睫狀肌以後，量到的度數比較準確。"
+  },
+  {
+   "id": "g5-health-067",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "騎自行車戴安全帽時，帽帶沒有扣緊，保護效果一樣好嗎？",
+   "answer": "否",
+   "explanation": "帽帶沒扣緊，跌倒時安全帽會脫落，保護不了頭部。"
+  },
+  {
+   "id": "g5-health-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "能處理有毒物質，還能製造膽汁的是哪一個器官？",
+   "options": [
+    "脾臟",
+    "肝臟",
+    "胰臟",
+    "膽囊"
+   ],
+   "answer": "肝臟",
+   "explanation": "膽汁由肝臟製造，膽囊只負責儲存和濃縮。"
+  },
+  {
+   "id": "g5-health-069",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "父母要負責照顧和保護未成年的孩子嗎？",
+   "answer": "是",
+   "explanation": "照顧、教育和保護未成年子女，是父母的責任。"
+  },
+  {
+   "id": "g5-health-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "不知道怎麼幫傷者急救時，向誰詢問最快又可靠？",
+   "options": [
+    "路過的陌生人",
+    "網路上的網友",
+    "手機遊戲客服",
+    "119 接線人員"
+   ],
+   "answer": "119 接線人員",
+   "explanation": "119 的人員會一邊派救護車，一邊教你怎麼幫忙。"
+  },
+  {
+   "id": "g5-health-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "初經來後的一、兩年內，月經週期不太規律，最可能的原因是什麼？",
+   "options": [
+    "性激素還沒穩定",
+    "運動量太大",
+    "睡前吃太多",
+    "身體缺少水分"
+   ],
+   "answer": "性激素還沒穩定",
+   "explanation": "剛開始月經時，卵巢功能還沒成熟，週期常常不規律。"
+  },
+  {
+   "id": "g5-health-072",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "晚上睡得夠對長高有幫助，和哪一種物質的分泌有關？",
+   "options": [
+    "膽汁",
+    "唾液",
+    "生長激素",
+    "胃酸"
+   ],
+   "answer": "生長激素",
+   "explanation": "熟睡時生長激素分泌較多，有助於骨骼和肌肉生長。"
+  },
+  {
+   "id": "g5-health-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "跑步比較久也不容易喘，代表哪一項體適能比較好？",
+   "options": [
+    "柔軟度",
+    "心肺耐力",
+    "身體組成",
+    "肌力"
+   ],
+   "answer": "心肺耐力",
+   "explanation": "心肺耐力是心臟、肺和血管供應氧氣的能力。"
+  },
+  {
+   "id": "g5-health-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "仰臥起坐或仰臥捲腹，主要測量腹部的哪一項能力？",
+   "options": [
+    "柔軟度",
+    "反應時間",
+    "平衡感",
+    "肌耐力"
+   ],
+   "answer": "肌耐力",
+   "explanation": "能持續重複做很多次，代表肌肉耐力比較好。"
+  },
+  {
+   "id": "g5-health-075",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "吞下的食物從食道往下走，會依照什麼順序經過？",
+   "options": [
+    "胃、小腸、大腸",
+    "胃、大腸、小腸",
+    "小腸、胃、大腸",
+    "大腸、小腸、胃"
+   ],
+   "answer": "胃、小腸、大腸",
+   "explanation": "食物先到胃，再到小腸吸收養分，最後大腸吸收水分。"
+  },
+  {
+   "id": "g5-health-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "遇到突發事故，第一步應該先做什麼？",
+   "options": [
+    "確認現場安全",
+    "圍過去看",
+    "立刻搬動傷者",
+    "拍照上傳"
+   ],
+   "answer": "確認現場安全",
+   "explanation": "先確定自己安全，才不會讓救人的人也受傷。"
+  },
+  {
+   "id": "g5-health-077",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "事故發生後，大家一起找出原因並改善環境，最主要的目的是什麼？",
+   "options": [
+    "比較誰最勇敢",
+    "避免再次發生",
+    "讓大家忘記",
+    "找人來處罰"
+   ],
+   "answer": "避免再次發生",
+   "explanation": "找出原因並改善，才能減少下一次事故。"
+  },
+  {
+   "id": "g5-health-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種食物屬於「未精製」的全穀？",
+   "options": [
+    "米粉",
+    "白吐司",
+    "白麵條",
+    "燕麥"
+   ],
+   "answer": "燕麥",
+   "explanation": "未精製的全穀保留較多纖維和維生素。"
+  },
+  {
+   "id": "g5-health-079",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "運動時鞋帶鬆了，應該先停下來綁好再繼續嗎？",
+   "answer": "是",
+   "explanation": "踩到鬆開的鞋帶容易絆倒，要先停到旁邊綁好。"
+  },
+  {
+   "id": "g5-health-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "傷者可能傷到頸部或背部時，為什麼不要隨便搬動他？",
+   "options": [
+    "會弄髒地板",
+    "會讓血壓變低",
+    "可能傷到脊髓",
+    "會讓他感冒"
+   ],
+   "answer": "可能傷到脊髓",
+   "explanation": "隨意移動可能傷到脊髓，要等救護人員來處理。"
+  },
+  {
+   "id": "g5-health-081",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "家人到陽臺吸菸，菸煙還是可能飄進屋裡影響別人嗎？",
+   "answer": "是",
+   "explanation": "菸煙會隨空氣飄散，戒菸才是保護家人最好的方法。"
+  },
+  {
+   "id": "g5-health-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "食物裡的養分，主要在哪一個器官被吸收？",
+   "options": [
+    "大腸",
+    "食道",
+    "小腸",
+    "胃"
+   ],
+   "answer": "小腸",
+   "explanation": "小腸很長，內壁有許多絨毛，是吸收養分的主要地方。"
+  },
+  {
+   "id": "g5-health-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "嘴裡的唾液對牙齒有什麼保護作用？",
+   "options": [
+    "殺死所有細菌",
+    "沖淡並中和酸",
+    "把牙齒染白",
+    "讓牙齒變長"
+   ],
+   "answer": "沖淡並中和酸",
+   "explanation": "睡覺時唾液變少，牙齒更容易受傷，所以睡前一定要刷牙。"
+  },
+  {
+   "id": "g5-health-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "為了讓同學覺得自己很勇敢，從很高的樓梯跳下來，這屬於哪一種行為？",
+   "options": [
+    "急救行為",
+    "休閒活動",
+    "運動精神",
+    "冒險行為"
+   ],
+   "answer": "冒險行為",
+   "explanation": "明知有危險，為了刺激或面子去做，就是冒險行為。"
+  },
+  {
+   "id": "g5-health-085",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "青春期只有身體會改變，想法和情緒都不會變嗎？",
+   "answer": "否",
+   "explanation": "性激素也會影響情緒，心情起伏變大、想要更獨立都很常見。"
+  },
+  {
+   "id": "g5-health-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "依照「我的餐盤」口訣，每餐的豆魚蛋肉大約要吃多少？",
+   "options": [
+    "一個掌心",
+    "一茶匙",
+    "一個拳頭",
+    "兩個餐盤"
+   ],
+   "answer": "一個掌心",
+   "explanation": "口訣是「豆魚蛋肉一掌心」，用手掌就能估算。"
+  },
+  {
+   "id": "g5-health-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種油在室溫下會凝固，含有較多飽和脂肪？",
+   "options": [
+    "葵花油",
+    "橄欖油",
+    "豬油",
+    "芥花油"
+   ],
+   "answer": "豬油",
+   "explanation": "動物油的飽和脂肪較多，吃太多會影響心臟血管健康。"
+  },
+  {
+   "id": "g5-health-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "身體組成是指體內哪兩個部分的比例？",
+   "options": [
+    "水和食物",
+    "頭部和四肢",
+    "左邊和右邊",
+    "脂肪和非脂肪"
+   ],
+   "answer": "脂肪和非脂肪",
+   "explanation": "身體組成看的是脂肪和肌肉、骨骼等的比例。"
+  },
+  {
+   "id": "g5-health-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安和小美同年，身高、體重也差不多，小美每天練球，小安很少運動。誰需要的熱量通常比較多？",
+   "options": [
+    "小美",
+    "兩人一樣多",
+    "小安",
+    "比較早睡的人"
+   ],
+   "answer": "小美",
+   "explanation": "需要的熱量和活動量有關，活動越多，消耗越多。"
+  },
+  {
+   "id": "g5-health-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "年紀大了，皮膚出現皺紋、頭髮變白，這是什麼現象？",
+   "options": [
+    "感染",
+    "老化",
+    "發燒",
+    "過敏"
+   ],
+   "answer": "老化",
+   "explanation": "老化是自然的過程，每個人都會經歷，速度不一樣。"
+  },
+  {
+   "id": "g5-health-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "要使用學校的單槓時，發現螺絲鬆脫，應該怎麼做？",
+   "options": [
+    "停用並通知師長",
+    "讓別人先試試看",
+    "輕一點繼續玩",
+    "自己拿工具鎖緊"
+   ],
+   "answer": "停用並通知師長",
+   "explanation": "設施有問題就不要使用，通知師長找專業的人來修理。"
+  },
+  {
+   "id": "g5-health-092",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "臉上長青春痘時，用手擠比較快好嗎？",
+   "answer": "否",
+   "explanation": "用手擠容易讓細菌感染，也可能留下疤痕。"
+  },
+  {
+   "id": "g5-health-093",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "看到同學受傷流血，一定要先自己動手處理，再去找大人嗎？",
+   "answer": "否",
+   "explanation": "要先找師長或護理師幫忙，也避免直接碰到別人的血。"
+  },
+  {
+   "id": "g5-health-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個器官像幫浦，負責把血液送到全身？",
+   "options": [
+    "肺臟",
+    "心臟",
+    "腎臟",
+    "肝臟"
+   ],
+   "answer": "心臟",
+   "explanation": "心臟不停收縮和放鬆，推動血液流到全身。"
+  },
+  {
+   "id": "g5-health-095",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "牙醫師在大臼齒的咬合面塗一層保護材料，減少食物和細菌堆積，稱為什麼？",
+   "options": [
+    "矯正牙齒",
+    "洗牙",
+    "根管治療",
+    "窩溝封填"
+   ],
+   "answer": "窩溝封填",
+   "explanation": "窩溝封填能保護臼齒咬合面，減少蛀牙。"
+  },
+  {
+   "id": "g5-health-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "堅硬的頭骨，最主要保護哪一個器官？",
+   "options": [
+    "肺臟",
+    "胃",
+    "腦",
+    "心臟"
+   ],
+   "answer": "腦",
+   "explanation": "堅硬的頭骨包住腦，減少腦部受到撞擊的傷害。"
+  },
+  {
+   "id": "g5-health-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有人遞菸給你，下面哪一種回應是清楚的拒絕？",
+   "options": [
+    "「下次再試吧。」",
+    "「晚一點再說。」",
+    "「我先拿著好了。」",
+    "「不用，我不吸菸。」"
+   ],
+   "answer": "「不用，我不吸菸。」",
+   "explanation": "用堅定的語氣直接說不，並且離開，對方較不會再勸。"
+  },
+  {
+   "id": "g5-health-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「我的餐盤」口訣中，「每天早晚一杯」的是什麼？",
+   "options": [
+    "運動飲料",
+    "奶",
+    "果汁",
+    "茶"
+   ],
+   "answer": "奶",
+   "explanation": "口訣是「每天早晚一杯奶」，提醒大家補充乳品類。"
+  },
+  {
+   "id": "g5-health-099",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "咖啡和能量飲料含有咖啡因，喝太多可能影響睡眠嗎？",
+   "answer": "是",
+   "explanation": "咖啡因會讓人精神興奮，也可能心跳加快、睡不著。"
+  },
+  {
+   "id": "g5-health-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "事先想好「如果有人約我做危險的事，要怎麼回答」，最主要的好處是什麼？",
+   "options": [
+    "當場比較能拒絕",
+    "讓朋友不敢說話",
+    "可以不用再思考",
+    "證明自己最勇敢"
+   ],
+   "answer": "當場比較能拒絕",
+   "explanation": "先練習拒絕的說法，真的遇到時就不會慌張答應。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

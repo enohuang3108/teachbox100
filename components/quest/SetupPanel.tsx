@@ -6,6 +6,7 @@ import {
 } from "@/components/atoms/shadcn/radio-group";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
+import { useFreshBank } from "@/components/organisms/useFreshBank";
 import { HEART_OPTIONS, MONSTER_OPTIONS, poolsOf } from "@/lib/quest/game";
 import { useQuestStore } from "@/lib/quest/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
@@ -57,7 +58,7 @@ export function SetupPanel({
       key: "bank",
       label: "題庫",
       icon: Library,
-      summary: `${saved ? saved.title : "內建題庫"} ${playableAll(active).length} 題`,
+      summary: `${saved ? saved.title : "示範題庫"} ${playableAll(active).length} 題`,
       done: playable > 0,
       content: (
         <QuestionBankStep
@@ -114,20 +115,21 @@ export function SetupPanel({
     },
   ];
 
+  const start = useFreshBank({ bankId, resuming: playing && !cancel, blocker, startLabel, onStart });
+
   return (
     <StepSetup
       title="勇者大冒險設定"
       zhuyinStepKey="assist"
       zhuyinPosition="after"
       steps={steps}
-      blocker={blocker}
       tabs
-      startLabel={startLabel}
-      onStart={onStart}
+      {...start}
       cancel={cancel}
       note={note}
       share={playing ? undefined : {
         unit: "quiz-quest",
+        bankId: saved?.id ?? null,
         setup: {
           bank: saved ? activeQuestions(saved) : null,
           title: saved?.title,

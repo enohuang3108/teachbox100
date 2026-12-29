@@ -1,0 +1,80 @@
+import { expect, test } from "@playwright/test";
+import { openSetup } from "./open-setup";
+import { withoutScene } from "./without-webgl";
+
+test("題庫頁：新增、複製、刪除，遊戲設定裡跟著變", async ({ page }) => {
+  await withoutScene(page);
+  await page.goto("/");
+  await page.getByRole("link", { name: "我的教材" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "我的教材" })).toBeVisible();
+  // 進來先看到課程
+  await expect(page).toHaveURL(/\/my\/lessons$/);
+  await page.getByRole("link", { name: "題庫", exact: true }).click();
+  await expect(page.getByText(/^還沒有題庫/)).toBeVisible();
+
+  await page.getByRole("button", { name: "新增題庫" }).click();
+  const editor = page.getByRole("dialog", { name: "編輯題庫" });
+  await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill("三年級自然");
+  const level = editor.getByRole("radiogroup", { name: "第 1 題難度" });
+  await expect(level.getByRole("radio", { name: "簡單" })).toBeChecked();
+  await level.getByRole("radio", { name: "困難" }).click();
+  await editor.getByRole("button", { name: "儲存", exact: true }).click();
+  await expect(page.getByRole("button", { name: "編輯三年級自然" })).toContainText("困難 1");
+  await page.getByRole("button", { name: "複製三年級自然" }).click();
+  await expect(page.getByRole("button", { name: "編輯三年級自然（副本）" })).toBeVisible();
+  await page.getByRole("button", { name: "刪除三年級自然", exact: true }).click();
+  const original = page.getByRole("button", { name: "編輯三年級自然", exact: true });
+  await expect(original).toHaveCount(0);
+  await page.getByRole("button", { name: "復原" }).click();
+  await expect(original).toBeVisible();
+  await page.getByRole("button", { name: "刪除三年級自然", exact: true }).click();
+  await expect(original).toHaveCount(0);
+
+  await openSetup(page, "/quiz/territory");
+  const banks = page.getByRole("radiogroup", { name: "題庫" });
+  await expect(banks.getByRole("radio", { name: "三年級自然（副本）" })).toBeVisible();
+  await expect(banks.getByRole("radio")).toHaveCount(2);
+});
+
+test("匯入 Excel 格式不對時說明哪裡錯，原本的不動", async ({ page }) => {
+  await page.goto("/my/banks");
+  await expect(page.getByText(/^還沒有題庫/)).toBeVisible();
+  await page.locator('input[accept*="xlsx"]').setInputFiles({ name: "壞的.xlsx", mimeType: "application/octet-stream", buffer: Buffer.from("題目\n") });
+  await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toBeVisible();
+  await expect(page.getByText(/^還沒有題庫/)).toBeVisible();
+});
+
+test("名單頁：新增的班級轉盤選得到，選了馬上換；打字停下來才更新盤面", async ({ page }) => {
+  await page.goto("/my/rosters");
+  await page.getByRole("button", { name: "新增班級" }).click();
+  const editor = page.getByRole("dialog", { name: "新增班級" });
+  await editor.getByLabel("班級名稱").fill("三年二班");
+  await editor.getByLabel(/^學生，一行一個/).fill("王一\n陳二\n林三");
+  await editor.getByRole("button", { name: "儲存", exact: true }).click();
+  await expect(page.getByRole("button", { name: "編輯三年二班" })).toContainText("3 人");
+
+  await openSetup(page, "/draw/wheel");
+  await page.getByRole("button", { name: /^三年二班/ }).click();
+  await expect(page.getByLabel("名單，一行一個")).toHaveValue("王一\n陳二\n林三");
+});
+
+test("題庫滿 50 份、班級滿 10 個就不能再新增，會說明原因", async ({ page }) => {
+  await page.addInitScript(() => {
+    const at = { updatedAt: 1 };
+    const banks = Array.from({ length: 50 }, (_, i) => ({ id: `b${i}`, title: `題庫${i}`, questions: [{ id: "q", type: "boolean", text: "題目", answer: "是" }], off: [], ...at }));
+    const rosters = Array.from({ length: 10 }, (_, i) => ({ id: `r${i}`, title: `${i} 班`, names: ["甲"], ...at }));
+    localStorage.setItem("question-banks", JSON.stringify({ state: { banks }, version: 0 }));
+    localStorage.setItem("class-rosters", JSON.stringify({ state: { rosters }, version: 0 }));
+  });
+  await page.goto("/my/banks");
+  await expect(page.getByText("50／50 份")).toBeVisible();
+  await page.getByRole("button", { name: "新增題庫" }).click();
+  await expect(page.getByText(/^題庫最多 50 份/)).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "編輯題庫" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^編輯/ })).toHaveCount(50);
+  await page.getByRole("searchbox", { name: "找題庫" }).fill("題庫4");
+  await expect(page.getByRole("button", { name: /^編輯/ })).toHaveCount(11);
+  await page.goto("/my/rosters");
+  await page.getByRole("button", { name: "新增班級" }).click();
+  await expect(page.getByText(/^班級最多 10 個/)).toBeVisible();
+});

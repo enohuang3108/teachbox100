@@ -1,0 +1,404 @@
+{
+ "questions": {
+  "g8-art-001": {
+   "topic": "劇本、莎士比亞與現代舞",
+   "source": "https://en.wikipedia.org/wiki/Stage_directions"
+  },
+  "g8-art-002": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E6%AD%8C%E4%BB%94%E6%88%B2"
+  },
+  "g8-art-003": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E4%BA%AC%E5%8A%87"
+  },
+  "g8-art-004": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Symphony_No._94_(Haydn)"
+  },
+  "g8-art-005": {
+   "topic": "水墨與書法",
+   "source": "https://en.wikipedia.org/wiki/Cursive_script_(East_Asia)"
+  },
+  "g8-art-006": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E8%87%89%E8%AD%9C"
+  },
+  "g8-art-007": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Woodcut"
+  },
+  "g8-art-008": {
+   "topic": "歌劇與藝術歌曲",
+   "source": "https://en.wikipedia.org/wiki/Recitative"
+  },
+  "g8-art-009": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/First_Viennese_School"
+  },
+  "g8-art-010": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Symphonic_poem"
+  },
+  "g8-art-011": {
+   "topic": "水墨與書法",
+   "source": "https://en.wikipedia.org/wiki/Along_the_River_During_the_Qingming_Festival"
+  },
+  "g8-art-012": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Woodcut"
+  },
+  "g8-art-013": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/The_Thinker"
+  },
+  "g8-art-014": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Program_music"
+  },
+  "g8-art-015": {
+   "topic": "劇本、莎士比亞與現代舞",
+   "source": "https://en.wikipedia.org/wiki/William_Shakespeare"
+  },
+  "g8-art-016": {
+   "topic": "劇本、莎士比亞與現代舞",
+   "source": "https://en.wikipedia.org/wiki/To_be,_or_not_to_be"
+  },
+  "g8-art-017": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Bronze_sculpture"
+  },
+  "g8-art-018": {
+   "topic": "水墨與書法",
+   "source": "https://en.wikipedia.org/wiki/Four_Treasures_of_the_Study"
+  },
+  "g8-art-019": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Symphonic_poem"
+  },
+  "g8-art-020": {
+   "topic": "臺灣美術與廟宇工藝",
+   "source": "https://zh.wikipedia.org/wiki/%E9%96%80%E7%A5%9E"
+  },
+  "g8-art-021": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E7%9B%B8%E8%81%B2"
+  },
+  "g8-art-022": {
+   "topic": "國樂與南北管",
+   "source": "https://zh.wikipedia.org/wiki/%E5%8D%97%E7%AE%A1"
+  },
+  "g8-art-023": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Rondo"
+  },
+  "g8-art-024": {
+   "topic": "劇本、莎士比亞與現代舞",
+   "source": "https://en.wikipedia.org/wiki/Act_(drama)"
+  },
+  "g8-art-025": {
+   "topic": "國樂與南北管",
+   "source": "https://zh.wikipedia.org/wiki/%E5%8C%97%E7%AE%A1"
+  },
+  "g8-art-026": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Contrapposto"
+  },
+  "g8-art-027": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+  },
+  "g8-art-028": {
+   "topic": "水墨與書法",
+   "source": "https://zh.wikipedia.org/wiki/%E9%80%8F%E8%A6%96%E6%B3%95"
+  },
+  "g8-art-029": {
+   "topic": "國樂與南北管",
+   "source": "https://en.wikipedia.org/wiki/Gongche_notation"
+  },
+  "g8-art-030": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://en.wikipedia.org/wiki/Jinghu_(instrument)"
+  },
+  "g8-art-031": {
+   "topic": "水墨與書法",
+   "source": "https://zh.wikipedia.org/wiki/%E6%BD%91%E5%A2%A8"
+  },
+  "g8-art-032": {
+   "topic": "國樂與南北管",
+   "source": "https://zh.wikipedia.org/wiki/%E5%85%AB%E9%9F%B3"
+  },
+  "g8-art-033": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Advertising_slogan"
+  },
+  "g8-art-034": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://www.tate.org.uk/art/art-terms/l/lithography"
+  },
+  "g8-art-035": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Woodcut"
+  },
+  "g8-art-036": {
+   "topic": "劇本、莎士比亞與現代舞",
+   "source": "https://en.wikipedia.org/wiki/Soliloquy"
+  },
+  "g8-art-037": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart"
+  },
+  "g8-art-038": {
+   "topic": "歌劇與藝術歌曲",
+   "source": "https://en.wikipedia.org/wiki/Turandot"
+  },
+  "g8-art-039": {
+   "topic": "水墨與書法",
+   "source": "https://zh.wikipedia.org/wiki/%E9%83%AD%E7%86%99"
+  },
+  "g8-art-040": {
+   "topic": "臺灣美術與廟宇工藝",
+   "source": "https://zh.wikipedia.org/wiki/%E9%99%B3%E6%BE%84%E6%B3%A2"
+  },
+  "g8-art-041": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E7%9B%B8%E8%81%B2"
+  },
+  "g8-art-042": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E4%BA%AC%E5%8A%87"
+  },
+  "g8-art-043": {
+   "topic": "臺灣美術與廟宇工藝",
+   "source": "https://zh.wikipedia.org/wiki/%E4%BA%A4%E8%B6%BE%E9%99%B6"
+  },
+  "g8-art-044": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E4%BA%AC%E5%8A%87"
+  },
+  "g8-art-045": {
+   "topic": "歌劇與藝術歌曲",
+   "source": "https://en.wikipedia.org/wiki/Carmen"
+  },
+  "g8-art-046": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Joseph_Haydn"
+  },
+  "g8-art-047": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin"
+  },
+  "g8-art-048": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Symphony_No._6_(Beethoven)"
+  },
+  "g8-art-049": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Fr%C3%A9d%C3%A9ric_Chopin"
+  },
+  "g8-art-050": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E4%BA%AC%E5%8A%87"
+  },
+  "g8-art-051": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E4%BA%AC%E5%8A%87"
+  },
+  "g8-art-052": {
+   "topic": "歌劇與藝術歌曲",
+   "source": "https://en.wikipedia.org/wiki/Opera"
+  },
+  "g8-art-053": {
+   "topic": "水墨與書法",
+   "source": "https://en.wikipedia.org/wiki/Li_Tang_(painter)"
+  },
+  "g8-art-054": {
+   "topic": "國樂與南北管",
+   "source": "https://en.wikipedia.org/wiki/Gaohu"
+  },
+  "g8-art-055": {
+   "topic": "水墨與書法",
+   "source": "https://en.wikipedia.org/wiki/Xuan_paper"
+  },
+  "g8-art-056": {
+   "topic": "臺灣美術與廟宇工藝",
+   "source": "https://zh.wikipedia.org/wiki/%E9%BB%83%E5%9C%9F%E6%B0%B4"
+  },
+  "g8-art-057": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/David_(Michelangelo)"
+  },
+  "g8-art-058": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+  },
+  "g8-art-059": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Romantic_music"
+  },
+  "g8-art-060": {
+   "topic": "國樂與南北管",
+   "source": "https://en.wikipedia.org/wiki/Erhu"
+  },
+  "g8-art-061": {
+   "topic": "水墨與書法",
+   "source": "https://en.wikipedia.org/wiki/Dwelling_in_the_Fuchun_Mountains"
+  },
+  "g8-art-062": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://www.tate.org.uk/art/art-terms/s/screenprint"
+  },
+  "g8-art-063": {
+   "topic": "臺灣美術與廟宇工藝",
+   "source": "https://zh.wikipedia.org/wiki/%E8%9D%99%E8%9D%A0"
+  },
+  "g8-art-064": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Armature_(sculpture)"
+  },
+  "g8-art-065": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://www.tate.org.uk/art/art-terms/i/intaglio"
+  },
+  "g8-art-066": {
+   "topic": "國樂與南北管",
+   "source": "https://en.wikipedia.org/wiki/Pentatonic_scale"
+  },
+  "g8-art-067": {
+   "topic": "劇本、莎士比亞與現代舞",
+   "source": "https://en.wikipedia.org/wiki/Graham_technique"
+  },
+  "g8-art-068": {
+   "topic": "國樂與南北管",
+   "source": "https://zh.wikipedia.org/wiki/%E5%85%AB%E9%9F%B3"
+  },
+  "g8-art-069": {
+   "topic": "歌劇與藝術歌曲",
+   "source": "https://en.wikipedia.org/wiki/Lied"
+  },
+  "g8-art-070": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Bauhaus"
+  },
+  "g8-art-071": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E6%AD%8C%E4%BB%94%E6%88%B2"
+  },
+  "g8-art-072": {
+   "topic": "臺灣美術與廟宇工藝",
+   "source": "https://zh.wikipedia.org/wiki/%E5%8D%97%E8%A1%97%E6%AE%B7%E8%B3%91"
+  },
+  "g8-art-073": {
+   "topic": "歌劇與藝術歌曲",
+   "source": "https://en.wikipedia.org/wiki/Lied"
+  },
+  "g8-art-074": {
+   "topic": "劇本、莎士比亞與現代舞",
+   "source": "https://en.wikipedia.org/wiki/Shakespearean_tragedy"
+  },
+  "g8-art-075": {
+   "topic": "劇本、莎士比亞與現代舞",
+   "source": "https://en.wikipedia.org/wiki/Cloud_Gate_Dance_Theater"
+  },
+  "g8-art-076": {
+   "topic": "臺灣美術與廟宇工藝",
+   "source": "https://zh.wikipedia.org/wiki/%E6%9D%8E%E6%A2%85%E6%A8%B9"
+  },
+  "g8-art-077": {
+   "topic": "國樂與南北管",
+   "source": "https://en.wikipedia.org/wiki/Pentatonic_scale"
+  },
+  "g8-art-078": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Homophony"
+  },
+  "g8-art-079": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Symphonie_fantastique"
+  },
+  "g8-art-080": {
+   "topic": "國樂與南北管",
+   "source": "https://zh.wikipedia.org/wiki/%E9%91%BC%E9%BC%93%E7%B6%93"
+  },
+  "g8-art-081": {
+   "topic": "歌劇與藝術歌曲",
+   "source": "https://en.wikipedia.org/wiki/Aria"
+  },
+  "g8-art-082": {
+   "topic": "劇本、莎士比亞與現代舞",
+   "source": "https://en.wikipedia.org/wiki/A_Midsummer_Night%27s_Dream"
+  },
+  "g8-art-083": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Sonata_form"
+  },
+  "g8-art-084": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Henry_Moore"
+  },
+  "g8-art-085": {
+   "topic": "歌劇與藝術歌曲",
+   "source": "https://en.wikipedia.org/wiki/Opera"
+  },
+  "g8-art-086": {
+   "topic": "劇本、莎士比亞與現代舞",
+   "source": "https://en.wikipedia.org/wiki/Isadora_Duncan"
+  },
+  "g8-art-087": {
+   "topic": "臺灣美術與廟宇工藝",
+   "source": "https://zh.wikipedia.org/wiki/%E5%89%AA%E9%BB%8F"
+  },
+  "g8-art-088": {
+   "topic": "水墨與書法",
+   "source": "https://en.wikipedia.org/wiki/Chinese_painting"
+  },
+  "g8-art-089": {
+   "topic": "國樂與南北管",
+   "source": "https://zh.wikipedia.org/wiki/%E5%8C%97%E7%AE%A1"
+  },
+  "g8-art-090": {
+   "topic": "古典與浪漫樂派",
+   "source": "https://en.wikipedia.org/wiki/Symphony"
+  },
+  "g8-art-091": {
+   "topic": "國樂與南北管",
+   "source": "https://zh.wikipedia.org/wiki/%E5%8D%97%E7%AE%A1"
+  },
+  "g8-art-092": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E4%B8%83%E5%AD%97%E8%AA%BF"
+  },
+  "g8-art-093": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E7%9B%B8%E8%81%B2"
+  },
+  "g8-art-094": {
+   "topic": "水墨與書法",
+   "source": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E5%A2%A8%E7%95%AB"
+  },
+  "g8-art-095": {
+   "topic": "歌仔戲、京劇與相聲",
+   "source": "https://zh.wikipedia.org/wiki/%E7%9B%B8%E8%81%B2"
+  },
+  "g8-art-096": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Design_thinking"
+  },
+  "g8-art-097": {
+   "topic": "水墨與書法",
+   "source": "https://en.wikipedia.org/wiki/Lantingji_Xu"
+  },
+  "g8-art-098": {
+   "topic": "水墨與書法",
+   "source": "https://en.wikipedia.org/wiki/Small_seal_script"
+  },
+  "g8-art-099": {
+   "topic": "版畫、雕塑與設計",
+   "source": "https://en.wikipedia.org/wiki/Sculpture"
+  },
+  "g8-art-100": {
+   "topic": "水墨與書法",
+   "source": "https://zh.wikipedia.org/wiki/%E9%9A%B8%E6%9B%B8"
+  }
+ }
+}

@@ -10,12 +10,12 @@ import { SetupPanel } from "@/components/rail-rush/SetupPanel";
 import { TeamLobby } from "@/components/rail-rush/TeamLobby";
 import { useTeamHost } from "@/components/rail-rush/useTeamHost";
 import { useRailGame } from "@/components/rail-rush/useRailGame";
-import { IMPACT_MS } from "@/components/rail-rush/view";
 import { PageTemplate } from "@/components/templates/PageTemplate";
 import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { drawFromDeck, type QuestionDeck } from "@/lib/questions/deck";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
-import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import { countPlay } from "@/lib/library/follow";
+import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import type { Question } from "@/lib/questions/types";
 import { obstacleAt, type Cell, type Game, type Obstacle } from "@/lib/rail-rush/game";
 import { openRoom, stayInRoom, useRailRoom } from "@/lib/rail-rush/room";
@@ -48,12 +48,12 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
   const saved = useSelectedBank(bankId);
   const deck = useRef<QuestionDeck | null>(null);
   const [asked, setAsked] = useState<{ round: number; target: Obstacle; question: Question } | null>(null);
-  useSharedSetup("rail-rush", (setup) => {
+  useSharedSetup("rail-rush", (setup, bankId) => {
     useRailStore.setState({
       mode: setup.mode ?? "solo",
       speed: setup.speed,
       stages: setup.stages,
-      bankId: receiveSharedBank(setup.bank, setup.title),
+      bankId,
       cap: setup.cap,
       ordered: setup.ordered ?? false,
     });
@@ -88,7 +88,7 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
   const sounds = useSound();
   const { countdown, game, scene } = rail;
   useEffect(() => {
-    if (sound && scene === "play") loadSounds("chop", "rail-track", "rail-depart", "rail-connect");
+    if (sound && scene === "play") loadSounds("chop", "rail-track", "rail-depart", "rail-connect", "rail-crash");
   }, [sound, scene]);
 
   useEffect(() => {
@@ -99,9 +99,11 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
   }, [countdown, scene]);
   useEffect(() => {
     if (!sound || scene !== "crash") return;
-    // 對上畫面撞下去的那一刻
-    const id = setTimeout(sounds.playWrongSound, IMPACT_MS);
-    return () => clearTimeout(id);
+    // 減少動態時沒有出事的運鏡，直接響答錯
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return sounds.playWrongSound();
+    // 一個檔就是整段：往前衝、出軌、倒地，照 IMPACT_MS 對好的
+    sounds.stopFile("rail-depart");
+    sounds.playFile("rail-crash");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
   useEffect(() => {
@@ -123,6 +125,7 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
     return () => {
       stopFile("rail-depart");
       stopFile("rail-connect");
+      stopFile("rail-crash");
     };
   }, [sound, rail.round, stopFile]);
 
@@ -157,6 +160,7 @@ export function RailRushPage({ Scene, canvas, firstMap }: RailScene3D) {
     setLobby(false);
     if (changed) deck.current = null;
     setRound(draft);
+    if (draft.mode === "team") countPlay(draft.bankId);
     rail.start(draft.mode);
     setSetupOpen(false);
     setStarted(true);

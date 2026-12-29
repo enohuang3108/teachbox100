@@ -35,6 +35,7 @@ import {
 import { useEffect } from "react";
 import { PASS_START_QUIZ_BONUS } from "@/lib/monopoly/rules";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
+import { useFreshBank } from "@/components/organisms/useFreshBank";
 import { DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
 import { useAssistStep } from "@/components/organisms/AssistStep";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
@@ -257,7 +258,7 @@ export function SetupPanel({
       key: "bank",
       label: "題庫",
       icon: Library,
-      summary: `${saved ? saved.title : "內建題庫"} ${questions.length} 題`,
+      summary: `${saved ? saved.title : "示範題庫"} ${questions.length} 題`,
       done: bankDone,
       content: (
         <QuestionBankStep
@@ -707,20 +708,21 @@ export function SetupPanel({
     assist,
   ];
 
+  const start = useFreshBank({ bankId, resuming: playing && !cancel, blocker, startLabel, onStart });
+
   return (
       <StepSetup
         title="大富翁設定"
         zhuyinStepKey="assist"
         zhuyinPosition="after"
         steps={steps}
-        blocker={blocker}
         tabs
-        startLabel={startLabel}
-        onStart={onStart}
+        {...start}
         cancel={cancel}
         note={note}
         share={playing ? undefined : {
           unit: "monopoly",
+          bankId: saved?.id ?? null,
           setup: {
             settings: draftSettings,
             players: draftPlayers,

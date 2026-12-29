@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Diamond, Flame, Heart, Hourglass, Snowflake, Sword, Zap } from "lucide-react";
 import { pages, type PageWithKey } from "@/app/pages.config";
 import { ReleaseButton } from "@/components/atoms/ReleaseButton";
@@ -35,7 +35,8 @@ import {
 import { useQuestProgress, useQuestStore } from "@/lib/quest/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { clearReview, logAnswer } from "@/lib/questions/review";
-import { activeQuestions, receiveSharedBank, useSelectedBank } from "@/lib/questions/library";
+import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
+import type { Question } from "@/lib/questions/types";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
 import { cn } from "@/lib/utils";
 
@@ -50,6 +51,8 @@ const ATTACKS = {
   heavy: { name: "火隕石", icon: Flame, color: "bg-brand-red text-paper" },
   thunder: { name: "落雷擊", icon: Zap, color: "bg-brand-yellow text-primary-foreground" },
 };
+
+const ATTACK_SOUND = { light: "quest-slash", ice: "quest-smash", heavy: "quest-meteor", thunder: "quest-thunder" } as const satisfies Record<Weapon, string>;
 
 /** Scene 是畫 3D 的那一個（three.js 或自己的引擎）；canvas 是自己引擎的畫布，伺服器 HTML 就要有，放在最外層 */
 export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>; canvas?: (started: boolean) => ReactNode }) {
@@ -72,28 +75,37 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
 
   const { bankId, cap, monsters, hearts, sound, setSound } = useQuestStore();
   useEffect(() => {
-    if (sound && started) loadSounds("chop", "castle-hit");
+    if (sound && started) loadSounds(...Object.values(ATTACK_SOUND), "quest-hurt-quick", "quest-hurt");
   }, [sound, started]);
-  useSharedSetup("quiz-quest", (setup) => {
+  useSharedSetup("quiz-quest", (setup, bankId) => {
     useQuestStore.setState({
-      bankId: receiveSharedBank(setup.bank, setup.title),
+      bankId,
       cap: setup.cap,
       monsters: setup.monsters,
       hearts: setup.hearts,
     });
     setSetupOpen(true);
+  }, {
+    losing: () => {
+      const { run } = useQuestProgress.getState();
+      // 輸了還能從這一隻再挑戰，也算還沒結束
+      return run && run.result !== "win" ? "玩到一半的進度" : null;
+    },
+    leave: () => exit(),
   });
 
   // 設定卡改的是 store；roundSetup 是這一局開始時的設定，不一樣就要重新開始。音效不放進來
   const draft = { bankId, cap, monsters, hearts };
   // 重新整理時用這一局開始時存下的設定，不然半路改過設定卡就會換題庫
   const [roundSetup, setRoundSetup] = useState(() => useQuestProgress.getState().setup ?? draft);
-  const changed = JSON.stringify(draft) !== JSON.stringify(roundSetup);
-  const roundBank = useSelectedBank(roundSetup.bankId);
-  const pools = useMemo(
-    () => poolsOf(roundBank ? activeQuestions(roundBank) : DEFAULT_QUESTIONS, roundSetup.cap),
-    [roundBank, roundSetup.cap],
+  const picked = useSelectedBank(bankId);
+  const bank = useMemo(() => (picked ? activeQuestions(picked) : DEFAULT_QUESTIONS), [picked]);
+  const roundBank = useQuestProgress((state) => state.bank) ?? bank;
+  const changed = useMemo(
+    () => JSON.stringify([bankId, cap, monsters, hearts, bank]) !== JSON.stringify([roundSetup.bankId, roundSetup.cap, roundSetup.monsters, roundSetup.hearts, roundBank]),
+    [bankId, cap, monsters, hearts, bank, roundSetup, roundBank],
   );
+  const pools = useMemo(() => poolsOf(roundBank, roundSetup.cap), [roundBank, roundSetup.cap]);
   const weapons = weaponsOf(pools);
 
   // 作答先存檔，畫面等到打中再結算，避免招式飛到一半怪物就消失。
@@ -101,7 +113,7 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
   const [pending, setPending] = useState<Run | null>(null);
   const run = pending ?? saved;
   const waiting = started && !saved;
-  const setRun = (next: Run | null) => useQuestProgress.setState(next ? { run: next } : { run: null, setup: null });
+  const setRun = (next: Run | null) => useQuestProgress.setState(next ? { run: next } : { run: null, setup: null, bank: undefined });
   const sfx = useSound();
 
   // 過關先看石像崩塌，再貼結果
@@ -114,17 +126,17 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
   }, [won]);
 
   // 巡覽山谷時只保存設定。此時重新整理仍要等「開始挑戰」，不跳到第一隻怪。
-  const prepare = (setup: typeof draft) => {
+  const prepare = (setup: typeof draft, bank: Question[]) => {
     clearReview("quiz-quest");
     setApproaching(false);
     setPending(null);
     setRoundSetup(setup);
-    useQuestProgress.setState({ run: null, setup });
+    useQuestProgress.setState({ run: null, setup, bank });
     setSetupOpen(false);
     setStarted(true);
   };
-  const begin = () => prepare(draft);
-  const restart = () => prepare(roundSetup);
+  const begin = () => prepare(draft, bank);
+  const restart = () => prepare(roundSetup, roundBank);
   const challenge = () => {
     setApproaching(true);
     setRun(startRun({ monsters: roundSetup.monsters, hearts: roundSetup.hearts }));
@@ -148,21 +160,25 @@ export function QuestGame({ Scene, canvas }: { Scene: ComponentType<SceneProps>;
   };
 
   const pick = (weapon: Weapon) => run && setRun(chooseWeapon(run, weapon, pools));
+  const attack = useRef<(typeof ATTACK_SOUND)[Weapon] | "quest-hurt" | "quest-hurt-quick" | null>(null);
   const reply = (choice: string) => {
     if (!run || pending) return;
     const after = answer(run, choice);
     if (after === run) return;
     if (sound) (after.feedback?.correct ? sfx.playCorrectSound : sfx.playWrongSound)();
     logAnswer("quiz-quest", run.question!, { choice, correct: !!after.feedback?.correct });
+    // 一個檔就是整招：從出招響到打中，照 route.ts 的 contactTime 對好的
+    if (sound && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      attack.current = after.feedback?.correct ? ATTACK_SOUND[run.weapon!] : isBoss(run) ? "quest-hurt" : "quest-hurt-quick";
+      sfx.playFile(attack.current);
+    }
     setPending(run);
     setRun(after);
   };
   const contact = (animated: boolean) => {
     if (!pending) return;
-    if (animated && sound) {
-      if (saved?.feedback?.correct && pending.weapon === "light") sfx.playChopSound();
-      else sfx.playCastleHit();
-    }
+    // 3D 畫不出來、沒有演出招時不響
+    if (!animated && attack.current) sfx.stopFile(attack.current);
     setPending(null);
   };
 

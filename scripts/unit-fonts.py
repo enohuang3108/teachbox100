@@ -5,7 +5,7 @@
 """產生單元頁（首頁以外）用的小字型：
 
   public/fonts/unit/first.woff2           每個單元一打開就看得到的字（scripts/fonts/first-view.txt），font-display: block、不 preload
-  components/templates/generated/unit-text.woff2   其餘介面、說明與內建題庫的字
+  components/templates/generated/unit-text.woff2   其餘介面、說明與示範題庫的字
   components/templates/generated/unit-text.css     兩個檔的 @font-face
   components/templates/generated/unit-font.ts      首屏字型的網址
 
@@ -13,13 +13,14 @@
 跟遊戲的程式搶頻寬，字還會先用系統字再跳成圓體。這兩個檔另外取名 TeachBox Text，排在完整字型前面：
 範圍內的字用小檔，老師自訂題目裡的其他字照舊用完整字型。
 
-改了單元頁的介面文字、說明（lib/seo-content.ts）或內建題庫就重跑：
+改了單元頁的介面文字、說明（lib/seo-content.ts）或示範題庫就重跑：
 
   node scripts/fonts/collect-first-view.mjs <dev server 的 port>   # 首屏的字有變才要
   uv run scripts/unit-fonts.py
 """
 import hashlib
 import importlib.util
+import json
 import re
 from pathlib import Path
 
@@ -34,10 +35,12 @@ spec.loader.exec_module(home)
 
 # 單元頁畫面上的字來自這些地方。首頁的檔案、測試、stories、OG 圖、sitemap 不算
 SOURCES = ["app/**/*.ts", "app/**/*.tsx", "components/**/*.ts", "components/**/*.tsx", "components/**/*.js", "lib/**/*.ts"]
-SKIP = ("components/home/", "app/page.tsx", "app/home.config.ts", "opengraph-image", "app/sitemap", "app/llms", "app/sentry", "preview-", "/generated/")
+SKIP = ("lib/curriculum-banks", "components/home/", "app/page.tsx", "app/home.config.ts", "opengraph-image", "app/sitemap", "app/llms", "app/sentry", "preview-", "/generated/")
 
 
 def source_text():
+    # 官方題庫的名稱列在共享題庫裡
+    yield " ".join(bank["title"] for bank in json.loads((ROOT / "content/banks/catalog.json").read_text())["banks"])
     for pattern in SOURCES:
         for path in sorted(ROOT.glob(pattern)):
             name = str(path.relative_to(ROOT))
