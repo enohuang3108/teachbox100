@@ -19,8 +19,8 @@ export function AuthorName() {
 
   if (typed === null)
     return (
-      <SideRow label="題庫作者">
-        <button type="button" aria-label={`改題庫作者，現在是${author || NO_NAME}`} onClick={() => setTyped(author)} className={SIDE_ACTION}>
+      <SideRow label="共享題庫作者">
+        <button type="button" aria-label={`改共享題庫作者，現在是${author || NO_NAME}`} onClick={() => setTyped(author)} className={SIDE_ACTION}>
           <span className="truncate">{author || NO_NAME}</span>
           <Pencil aria-hidden />
         </button>
@@ -51,7 +51,7 @@ export function AuthorName() {
       <div className="flex gap-2">
         <Input
           autoFocus
-          aria-label="題庫作者"
+          aria-label="共享題庫作者"
           aria-invalid={bad}
           value={typed}
           maxLength={MAX_AUTHOR}
