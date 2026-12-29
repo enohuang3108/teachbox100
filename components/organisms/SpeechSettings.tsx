@@ -62,12 +62,12 @@ export function SpeechSettings() {
       </label>
       <p className="text-caption text-muted-foreground">開啟後，出題時先唸題目，唸完才開放作答。頂列靜音（大富翁是把音效調到 0）會一併關閉朗讀。</p>
       {gecko && <p className="text-caption text-warning-ink">這個瀏覽器朗讀結尾可能會有爆音，建議改用 Chrome。</p>}
-      <fieldset disabled={!reading} className="space-y-4 disabled:opacity-50">
+      <fieldset disabled={!reading} className="min-w-0 space-y-4 disabled:opacity-50">
         <label htmlFor={`${id}-rate`} className="flex flex-col gap-2">
           <span className="text-sm font-semibold text-ink">朗讀語速</span>
           <select id={`${id}-rate`} aria-label="朗讀語速" value={speechRate}
             onChange={(event) => { stopPreview(); setSpeechRate(Number(event.target.value)); }}
-            className="min-h-11 rounded-xl border border-border bg-card px-3 py-2 text-body text-ink">
+            className="min-h-11 w-full min-w-0 rounded-xl border border-border bg-card px-3 py-2 text-body text-ink">
             {SPEECH_RATES.map((rate) => <option key={rate} value={rate}>{rate} 倍</option>)}
           </select>
         </label>
@@ -75,9 +75,10 @@ export function SpeechSettings() {
           <span className="text-sm font-semibold text-ink">朗讀聲音</span>
           <select id={`${id}-voice`} aria-label="朗讀聲音" value={voices.some((voice) => voice.voiceURI === voiceURI) ? voiceURI : ""}
             onChange={(event) => { stopPreview(); setVoiceURI(event.target.value); }}
-            className="min-h-11 rounded-xl border border-border bg-card px-3 py-2 text-body text-ink">
+            className="min-h-11 w-full min-w-0 rounded-xl border border-border bg-card px-3 py-2 text-body text-ink">
             <option value="">預設中文聲音</option>
-            {voices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name}（{voice.lang}）</option>)}
+            {/* 名稱是裝置給的，什麼字都有：用系統字，不為它下載完整字型 */}
+            {voices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI} className="[font-family:system-ui]">{voice.name}（{voice.lang}）</option>)}
           </select>
         </label>
         <p className="text-caption text-muted-foreground">男女聲依這台裝置提供的聲音而定，選擇後可按試聽確認。</p>

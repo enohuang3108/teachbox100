@@ -1,11 +1,11 @@
 "use client";
 
-import { ThemePicker } from "@/components/home/ThemePicker";
 import { GoogleMark } from "@/components/atoms/GoogleMark";
 import { useSync, useSyncState } from "@/lib/library/state";
+import { maskEmail } from "@/lib/library/mask-email";
 import { cn } from "@/lib/utils";
 import * as Menu from "@radix-ui/react-dropdown-menu";
-import { FolderOpen, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { FolderOpen, LogOut, Settings, ShieldCheck, UserRound } from "lucide-react";
 import { Link } from "next-view-transitions";
 import { useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
@@ -14,8 +14,8 @@ const ITEM = "data-highlighted:bg-sand flex h-11 cursor-pointer items-center gap
 // 頂列每頁都有，同步引擎按了才載
 const engine = () => import("@/lib/library/sync");
 
-/** 頂列最右邊的頭像：沒登入是登入 Google，登入後是帳號。theme 是放不放場景配色：單元裡的場景開著時換不了，不放 */
-export function AccountMenu({ className, theme = true }: { className: string; theme?: boolean }) {
+/** 頂列最右邊的頭像：沒登入是登入 Google，登入後是帳號 */
+export function AccountMenu({ className }: { className: string }) {
   const saved = useSyncState((s) => s.user);
   const expired = useSync((s) => s.status === "expired");
   // 登入狀態存在瀏覽器，server 畫的時候還不知道
@@ -30,7 +30,7 @@ export function AccountMenu({ className, theme = true }: { className: string; th
   const leave = () => void engine().then((m) => m.askLeave("out"));
 
   return (
-    // 打開時順便同步：配色在別台換過就跟上，在這裡換的也存得到。modal={false} 首頁場景才會繼續動
+    // 打開時順便同步：配色在別台換過就跟上。modal={false} 首頁場景才會繼續動
     <Menu.Root modal={false} onOpenChange={(open) => open && user && void engine().then((m) => m.watch())}>
       <Menu.Trigger
         aria-label={user ? `帳號：${user.email}` : "登入"}
@@ -60,7 +60,7 @@ export function AccountMenu({ className, theme = true }: { className: string; th
           {user ? (
             <p className="px-3 pt-2 pb-2.5">
               <span className="block truncate text-base font-extrabold">{user.name}</span>
-              <span className="text-muted-foreground block truncate text-sm">{user.email}</span>
+              <span className="text-muted-foreground block truncate text-sm">{maskEmail(user.email)}</span>
             </p>
           ) : (
             <p className="text-ink-soft px-3 pt-2 pb-2.5 text-sm leading-[1.7]">題庫會放進共享題庫，可以改成只有自己。</p>
@@ -78,12 +78,17 @@ export function AccountMenu({ className, theme = true }: { className: string; th
             </Link>
           </Menu.Item>
           <Menu.Item asChild className={ITEM}>
+            <Link href="/my/settings" prefetch={false}>
+              <Settings aria-hidden />
+              設定
+            </Link>
+          </Menu.Item>
+          <Menu.Item asChild className={ITEM}>
             <Link href="/privacy" prefetch={false}>
               <ShieldCheck aria-hidden />
               隱私權說明
             </Link>
           </Menu.Item>
-          {theme && <ThemePicker />}
           {user && (
             <>
               <Menu.Separator className="bg-ink/10 mx-3 my-1.5 h-px" />

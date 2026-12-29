@@ -44,16 +44,11 @@ test("畫面停著時，陰影圖不會每一格都重畫", async ({ page }) => 
   await expect.poll(ratio, { timeout: 60_000 }).toBeLessThan(0.6);
 });
 
-test("換配色：只換顏色，不重新下載場景；重新整理後記得", async ({ page }) => {
-  const scenes: string[] = [];
-  page.on("request", (request) => /\/launcher\/home-.*\.bin/.test(request.url()) && scenes.push(request.url()));
+test("在設定換主題，回首頁就是那一套；重新整理後記得", async ({ page }) => {
   await page.addInitScript(() => { if (!localStorage.getItem("home-theme")) localStorage.setItem("home-theme", "winter"); });
   const rest = () => page.waitForFunction(() => (window as Window & { __engines?: Record<string, { drawn: boolean }> }).__engines?.home?.drawn, null, { timeout: 30_000 });
   await page.goto("/");
   await rest();
-  await expect.poll(() => ["home-rest", "home-field"].every((name) => scenes.some((url) => url.includes(name))), { timeout: 20_000 }).toBe(true);
-  await page.waitForLoadState("networkidle");
-  const before = scenes.length;
   // 開場草地的正中央：冬天是雪白，午夜是深藍
   const grass = async () => {
     const shot = (await page.screenshot()).toString("base64");
@@ -69,10 +64,12 @@ test("換配色：只換顏色，不重新下載場景；重新整理後記得",
   };
   const winter = await grass();
   await page.getByRole("button", { name: "登入", exact: true }).click();
-  await page.getByRole("menuitemradio", { name: "午夜" }).click();
-  await page.keyboard.press("Escape"); // 選單會蓋到量顏色的那一塊
+  await page.getByRole("menuitem", { name: "設定" }).click();
+  await page.getByRole("radio", { name: "午夜" }).click();
+  await page.getByRole("link", { name: "回到首頁" }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await rest();
   await expect.poll(grass, { timeout: 10_000 }).toBeLessThan(winter - 50);
-  expect(scenes).toHaveLength(before);
   await page.reload();
   await rest();
   await expect.poll(grass, { timeout: 10_000 }).toBeLessThan(winter - 50);

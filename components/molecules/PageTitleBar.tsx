@@ -149,7 +149,7 @@ export const PageTitleBar = ({
         </div>
       )}
       <span className={cn("contents", compact && "max-sm:hidden")}>
-        <AccountMenu className="ml-1 size-9" theme={false} />
+        <AccountMenu className="ml-1 size-9" />
       </span>
     </div>
   </header>
