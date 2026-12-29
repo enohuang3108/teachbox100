@@ -136,25 +136,37 @@ export function SaveLessonDialog({ config, onClose }: { config: ShareConfig; onC
   );
 }
 
-export function RenameLessonDialog({ lesson, onClose }: { lesson: Lesson; onClose: () => void }) {
+/** 改名的規則：清單的視窗與分享視窗裡的鉛筆共用。沒存成回原因 */
+export function useRename(lesson: Lesson) {
   const { lessons, saveLesson } = useLessonLibrary();
+  return {
+    problem: (title: string) => {
+      const same = sameNamed(lessons, lesson.unit, title);
+      return same && same.id !== lesson.id ? `已經有「${title.trim()}」了，換一個名稱` : null;
+    },
+    rename: (title: string) => {
+      // 開著視窗時可能同步到新的內容，拿現在的那份改
+      const now = useLessonLibrary.getState().lessons.find((g) => g.id === lesson.id) ?? lesson;
+      if (title !== now.title && !saveLesson({ ...now, title })) return NO_ROOM;
+      keepSynced();
+      return null;
+    },
+  };
+}
+
+export function RenameLessonDialog({ lesson, onClose }: { lesson: Lesson; onClose: () => void }) {
+  const { problem, rename } = useRename(lesson);
   return (
     <LessonNameDialog
       heading="改名"
       description="設定和題庫都不變。"
       initial={lesson.title}
       submit={() => "儲存"}
-      check={(title) => {
-        const same = sameNamed(lessons, lesson.unit, title);
-        return same && same.id !== lesson.id ? { error: `已經有「${title.trim()}」了，換一個名稱` } : {};
-      }}
+      check={(title) => ({ error: problem(title) ?? undefined })}
       onSave={async (title) => {
-        // 開著視窗時可能同步到新的內容，拿現在的那份改
-        const now = useLessonLibrary.getState().lessons.find((g) => g.id === lesson.id) ?? lesson;
-        if (title !== now.title && !saveLesson({ ...now, title })) return NO_ROOM;
-        keepSynced();
-        onClose();
-        return null;
+        const failed = rename(title);
+        if (!failed) onClose();
+        return failed;
       }}
       onClose={onClose}
     />

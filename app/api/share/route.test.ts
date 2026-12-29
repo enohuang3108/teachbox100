@@ -10,6 +10,7 @@ const createShare = vi.fn();
 vi.mock("@/lib/short-link", () => ({
   allowRequest: (...a: unknown[]) => allowRequest(...a),
   allowWrite: (...a: unknown[]) => allowWrite(...a),
+  requestWait: async () => 37,
 }));
 vi.mock("@/lib/shares", () => ({
   createShare: (...a: unknown[]) => createShare(...a),
@@ -74,9 +75,9 @@ describe("POST /api/share", () => {
 
   it("超過次數回 429，不建立", async () => {
     allowRequest.mockResolvedValue(false);
-    expect((await post({ unit: "monopoly", hash: validHash })).status).toBe(
-      429,
-    );
+    const res = await post({ unit: "monopoly", hash: validHash });
+    // 視窗照著倒數
+    expect([res.status, await res.json()]).toEqual([429, { error: "minute", wait: 37 }]);
     expect(createShare).not.toHaveBeenCalled();
   });
 

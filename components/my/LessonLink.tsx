@@ -28,7 +28,7 @@ export function LessonLink({ lesson, unit }: { lesson: Lesson; unit: ShareUnit }
         <span className="ml-auto flex gap-1">
           {stale && (
             <Button variant="ghost" disabled={saving} onClick={open} className={cn(PILL, "text-warning-ink")}>
-              更新連結
+              更新內容
             </Button>
           )}
           <Button variant="ghost" aria-label={`${lesson.title}的 QR code 與連結`} onClick={() => setShowing(true)} className={PILL}>

@@ -2,7 +2,8 @@
 
 import { Input } from "@/components/atoms/shadcn/input";
 import { IconButton } from "@/components/atoms/IconButton";
-import { MyPage, Pill, toastRemoved } from "@/components/my/MyPage";
+import { MyPage, toastRemoved } from "@/components/my/MyPage";
+import { Pill } from "@/components/my/Pill";
 import { ShareBankDialog } from "@/components/my/ShareBankDialog";
 import { SharingRow } from "@/components/my/SharingRow";
 import { AskShare } from "@/components/my/AskShare";

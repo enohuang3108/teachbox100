@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { closeLink, readLinks, saveLink } from "@/lib/library/links";
 import { SHARE_MAX_HASH } from "@/lib/share/codec";
 import { decodeFor, encodeFor, isShareUnit } from "@/lib/share/units";
-import { allowAction } from "@/lib/short-link";
+import { actionWait, allowAction } from "@/lib/short-link";
 import { NextResponse } from "next/server";
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
@@ -15,7 +15,7 @@ async function begin(request: Request) {
   const session = await auth().api.getSession({ headers: request.headers });
   if (!session) return fail("signed out", 401);
   const me = session.user.id;
-  if (!(await allowAction("link", me))) return fail("too many", 429);
+  if (!(await allowAction("link", me))) return NextResponse.json({ error: "too many", wait: await actionWait("link", me) }, { status: 429 });
   const body = (await request.json().catch(() => null)) as Body;
   if (!isShort(body?.lessonId)) return fail("invalid", 400);
   // 另一個分頁換了帳號：這個分頁按的不是現在這個人的

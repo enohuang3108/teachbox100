@@ -1,7 +1,7 @@
 "use client";
 
 import { pages } from "@/app/pages.config";
-import { LinkCard, type LinkState } from "@/components/organisms/LinkCard";
+import { LinkCard, SHARED_OUT, tooOften, type LinkState } from "@/components/organisms/LinkCard";
 import { ShareAsLesson } from "@/components/organisms/LessonShare";
 import { useSync, useSyncState } from "@/lib/library/state";
 import { track } from "@/lib/track";
@@ -13,13 +13,11 @@ import {
   type ShareConfig,
   type ShareUnit,
 } from "@/lib/share/units";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 // 會超過上限的只有翻牌照片（已先壓到最小一級），講具體原因老師才知道要改什麼
 const tooLargeReason = (unit: ShareUnit) =>
   unit === "memory" ? "圖片過大，請減少照片再分享" : "內容過大，請減少題目再分享";
-
-const dayOf = (ms: number) => new Date(ms).toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric" });
 
 async function createLink({ unit, setup }: ShareConfig): Promise<LinkState> {
   const tooLarge: LinkState = { state: "failed", reason: tooLargeReason(unit), retry: false };
@@ -34,10 +32,8 @@ async function createLink({ unit, setup }: ShareConfig): Promise<LinkState> {
     });
     if (res.status === 413) return tooLarge;
     if (res.status === 429) {
-      const { error } = (await res.json()) as { error: string };
-      return error === "day"
-        ? { state: "failed", reason: "今天的分享量用完了，請明天再試", retry: false }
-        : { state: "failed", reason: "分享太頻繁，請一分鐘後再試", retry: true };
+      const { error, wait = 60 } = (await res.json()) as { error: string; wait?: number };
+      return error === "day" ? { state: "failed", reason: SHARED_OUT, retry: false } : tooOften(wait);
     }
     if (!res.ok) throw new Error(String(res.status));
     const { id, expiresAt } = (await res.json()) as { id: string; expiresAt: number };
@@ -72,20 +68,19 @@ function ShareCopy({
 }) {
   const [link, setLink] = useState<LinkState>({ state: "loading" });
   const [attempt, setAttempt] = useState(0);
+  const started = useRef(-1);
   // 取打開那一刻的設定；視窗開著時設定不會變
   const [snapshot] = useState(share);
 
   const questions = questionsIn(snapshot.setup);
-  const bank = questions && (questions.questions ? questions.title || "自訂題庫" : "示範題庫");
 
   useEffect(() => track("share", { unit: snapshot.unit }), [snapshot]);
 
   useEffect(() => {
-    let alive = true;
-    void createLink(snapshot).then((next) => alive && setLink(next));
-    return () => {
-      alive = false;
-    };
+    // 開發模式的 effect 會跑兩次：同一次嘗試只送一次，不然一下就把一分鐘的次數用完
+    if (started.current === attempt) return;
+    started.current = attempt;
+    void createLink(snapshot).then(setLink);
   }, [snapshot, attempt]);
 
   function retry() {
@@ -96,9 +91,9 @@ function ShareCopy({
   return (
     <LinkCard
       title={title ?? pages[snapshot.unit].title}
-      detail={[title && pages[snapshot.unit].title, bank && `題庫：${bank}`].filter(Boolean).join("・")}
+      unit={snapshot.unit}
+      bank={questions?.questions ? questions.title || "自訂題庫" : undefined}
       link={link}
-      note={link.state === "ok" && link.expiresAt ? `${dayOf(link.expiresAt)}失效` : undefined}
       onRetry={retry}
       onClose={onClose}
     />

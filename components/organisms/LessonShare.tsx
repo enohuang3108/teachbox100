@@ -2,9 +2,9 @@
 
 import { pages } from "@/app/pages.config";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
-import { LinkCard, type LinkState } from "@/components/organisms/LinkCard";
-import { RenameLessonDialog, draftProblem } from "@/components/organisms/SaveLessonDialog";
-import { basisOf, closeLink, openLink } from "@/lib/lessons/link";
+import { LinkCard, SHARED_OUT, tooOften, type LinkState } from "@/components/organisms/LinkCard";
+import { draftProblem, useRename } from "@/components/organisms/SaveLessonDialog";
+import { LinkError, basisOf, closeLink, openLink } from "@/lib/lessons/link";
 import { freeTitle, lessonFull, sameContent, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
 import { lessonDraft, lostNotice, openLesson } from "@/lib/lessons/setup";
 import { useSync, useSyncState } from "@/lib/library/state";
@@ -20,7 +20,7 @@ const problemOf = (error: unknown, unit: ShareUnit, failed: string) =>
     "413": tooLarge(unit),
     "401": "登入過期了，請重新登入再試一次",
     "409": "這個分頁的帳號換過了，請重新整理再試一次",
-    "429": "分享太頻繁，請一分鐘後再試",
+    "429": error instanceof LinkError && error.wait ? `分享太頻繁，請 ${error.wait} 秒後再試` : SHARED_OUT,
     unreadable: "這堂課讀不出來，沒辦法分享",
   })[(error as Error).message] ?? failed;
 
@@ -77,24 +77,24 @@ export function StopSharing({ onCancel, onConfirm }: { onCancel: () => void; onC
   );
 }
 
-/** 分享中的一堂課：QR code、連結、更新、改名、停止。課程清單與遊戲設定都開這一個 */
+/** 分享中的一堂課：QR code、連結、改名、更新、分享開關。課程清單與遊戲設定都開這一個 */
 export function LessonShareCard({ lesson, unit, onClose }: { lesson: Lesson; unit: ShareUnit; onClose: () => void }) {
   const { link, bank, saving, stale, save, stop } = useLessonLink(lesson, unit);
-  const [view, setView] = useState<"link" | "rename" | "stop">("link");
-  if (view === "rename") return <RenameLessonDialog lesson={lesson} onClose={() => setView("link")} />;
-  if (view === "stop") return <StopSharing onCancel={() => setView("link")} onConfirm={() => void stop().then((ok) => (ok ? onClose() : setView("link")))} />;
+  const rename = useRename(lesson);
+  const [stopping, setStopping] = useState(false);
+  if (stopping) return <StopSharing onCancel={() => setStopping(false)} onConfirm={() => void stop().then((ok) => (ok ? onClose() : setStopping(false)))} />;
   if (!link) return null;
   return (
     <LinkCard
       title={lesson.title}
-      note={stale ? "分享之後改過，連結還是舊的內容。更新後網址不變。" : undefined}
-      detail={[pages[unit].title, lesson.bank && `題庫：${bank?.title ?? lesson.bank.title}`].filter(Boolean).join("・")}
+      note={stale ? "內容改過了，別人看到的還是舊的。" : undefined}
+      unit={unit}
+      bank={bank?.title ?? lesson.bank?.title}
       link={{ state: "ok", url: `${location.origin}/s/${link.id}` }}
-      actions={[
-        ...(stale ? [{ label: "更新連結", busy: saving, onClick: () => void save(), strong: true }] : []),
-        { label: "改名", busy: saving, onClick: () => setView("rename") },
-        { label: "停止分享", busy: saving, onClick: () => setView("stop") },
-      ]}
+      rename={rename}
+      busy={saving}
+      onUpdate={stale ? () => void save() : undefined}
+      onStop={() => setStopping(true)}
       onClose={onClose}
     />
   );
@@ -143,7 +143,7 @@ export function ShareAsLesson({ share, onCopy, onClose }: { share: ShareConfig; 
       } catch (error) {
         if (useSync.getState().status === "expired") return onCopy();
         const reason = problemOf(error, unit, "沒有分享，請檢查網路再試一次");
-        setFailed({ state: "failed", reason, retry: (error as Error).message !== "413" });
+        setFailed(error instanceof LinkError && error.wait ? tooOften(error.wait) : { state: "failed", reason, retry: reason !== SHARED_OUT && (error as Error).message !== "413" });
       }
     })();
   }, [attempt, snapshot, unit, onCopy]);
@@ -152,7 +152,7 @@ export function ShareAsLesson({ share, onCopy, onClose }: { share: ShareConfig; 
   return (
     <LinkCard
       title={lesson?.title ?? pages[unit].title}
-      detail=""
+      unit={unit}
       link={failed ?? { state: "loading" }}
       onRetry={() => {
         setFailed(null);

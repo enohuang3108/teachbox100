@@ -1,7 +1,7 @@
 import { SHARE_MAX_HASH } from "@/lib/share/codec";
 import { decodeFor, encodeFor, isShareUnit } from "@/lib/share/units";
 import { createShare, findShare } from "@/lib/shares";
-import { allowRequest, allowWrite } from "@/lib/short-link";
+import { allowRequest, allowWrite, requestWait } from "@/lib/short-link";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   try {
     // 解壓與編碼都花 CPU，先算次數再做
     if (!(await allowRequest(ip))) {
-      return NextResponse.json({ error: "minute" }, { status: 429 });
+      return NextResponse.json({ error: "minute", wait: await requestWait(ip) }, { status: 429 });
     }
     const setup = await decodeFor(unit, hash);
     if (!setup) {

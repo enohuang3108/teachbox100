@@ -116,7 +116,7 @@ test("改名、刪除與復原、分享帶著現在的題目", async ({ page }) 
   await expect(link).toBeVisible();
 
   await page.getByRole("button", { name: "分享初賽" }).click();
-  await expect(page.getByRole("dialog", { name: "分享「初賽」" })).toContainText("城堡戰・題庫：社會");
+  await expect(page.getByRole("dialog", { name: "分享「初賽」" })).toContainText("題庫社會");
   const { unit, hash } = await shared("/quiz/cannon");
   expect(unit).toBe("quiz-cannon");
   expect(await decodeFor("quiz-cannon", hash)).toMatchObject({ title: "社會", bank: [{ text: "台北是首都" }], names: ["獅子", "老鷹"] });
@@ -288,10 +288,10 @@ test("登入後每堂課有分享開關：開了出 QR code，改過能更新、
   await toggle.click();
   const card = page.getByRole("dialog", { name: "分享「決賽」" });
   await expect(card.getByRole("img", { name: "課程的 QR code" })).toHaveAttribute("data-join-url", /\/s\/abcdEFGH$/);
-  await expect(card).toContainText("城堡戰・題庫：社會");
+  await expect(card).toContainText("題庫社會");
   await page.keyboard.press("Escape");
   await expect(row).toContainText("分享中");
-  await expect(row.getByRole("button", { name: "更新連結" })).toHaveCount(0);
+  await expect(row.getByRole("button", { name: "更新內容" })).toHaveCount(0);
 
   // 題庫改過：連結還是舊的，按了才換
   await page.goto("/my/banks");
@@ -300,10 +300,10 @@ test("登入後每堂課有分享開關：開了出 QR code，改過能更新、
   await editor.getByRole("textbox", { name: "第 1 題題目" }).fill("臺北是首都");
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   await page.getByRole("link", { name: "課程" }).click();
-  await row.getByRole("button", { name: "更新連結" }).click();
+  await row.getByRole("button", { name: "更新內容" }).click();
   await expect(card.getByLabel("分享連結")).toHaveValue(/\/s\/abcdEFGH$/);
   await page.keyboard.press("Escape");
-  await expect(row.getByRole("button", { name: "更新連結" })).toHaveCount(0);
+  await expect(row.getByRole("button", { name: "更新內容" })).toHaveCount(0);
 
   await row.getByRole("button", { name: "刪除決賽" }).click();
   await page.getByRole("dialog", { name: "要刪除「決賽」嗎？" }).getByRole("button", { name: "取消" }).click();
@@ -353,7 +353,12 @@ test("登入後在遊戲設定分享：自動存成一堂課、用那堂課的�
   await share.click();
   await expect(renamed.getByLabel("分享連結")).toHaveValue(/\/s\/abcdEFGH$/);
   expect((await stored(page, "my-lessons")).lessons).toHaveLength(1);
-  await renamed.getByRole("button", { name: "停止分享" }).click();
+  // Esc 只取消改名，視窗還在
+  await renamed.getByRole("button", { name: "改名" }).click();
+  await renamed.getByRole("textbox", { name: "課程名稱" }).fill("不要這個");
+  await page.keyboard.press("Escape");
+  await expect(renamed.getByRole("button", { name: "改名" })).toBeVisible();
+  await renamed.getByRole("switch", { name: "分享中" }).click();
   await page.getByRole("dialog", { name: "要停止分享嗎？" }).getByRole("button", { name: "停止分享" }).click();
   await expect(page.getByRole("dialog", { name: /停止分享|^分享/ })).toHaveCount(0);
   expect(calls.filter((c) => c !== "lesson")).toEqual(["POST", "DELETE"]);
@@ -371,8 +376,37 @@ test("登入後課程已經滿 50 堂：照樣分享得出去，是一年後失�
   await openSetup(page, "/draw/dice");
   await page.getByRole("button", { name: "分享課程", exact: true }).click();
   await shared("/draw/dice");
-  await expect(page.getByRole("dialog", { name: "分享「骰子」" })).toContainText(/20\d\d年\d+月\d+日失效/);
+  await expect(page.getByRole("dialog", { name: "分享「骰子」" })).toContainText(/失效日20\d\d年\d+月\d+日/);
   expect((await stored(page, "my-lessons")).lessons).toHaveLength(50);
+});
+
+test("登入與沒登入，分享視窗寫一樣的資訊：哪個遊戲、用哪份題庫", async ({ page }) => {
+  await withoutScene(page);
+  const shared = await interceptShare(page);
+  let links = {};
+  await page.route("**/api/library", (route) => route.fulfill({ json: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, items: [], cursor: 1, more: false, rejected: [], links } }));
+  await page.route("**/api/library/links", (route) => {
+    const { lessonId, basis } = route.request().postDataJSON() as { lessonId: string; basis: string };
+    links = { [lessonId]: { id: "abcdEFGH", basis } };
+    return route.fulfill({ json: links });
+  });
+  const share = page.getByRole("button", { name: "分享課程", exact: true });
+  const card = page.getByRole("dialog", { name: /^分享「/ });
+  const same = async () => {
+    await expect(card.getByText("遊戲", { exact: true }).locator("..")).toHaveText("遊戲城堡戰");
+    await expect(card.getByText("題庫", { exact: true }).locator("..")).toHaveText("題庫示範題庫");
+  };
+  await openSetup(page, "/quiz/cannon");
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
+  await share.click();
+  await shared("/quiz/cannon");
+  await same();
+  await page.evaluate(() => localStorage.setItem("library-sync", JSON.stringify({ state: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, cursor: 1, known: {}, removed: {}, skipped: {}, links: {} }, version: 0 })));
+  await page.reload();
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
+  await share.click();
+  await expect(page.getByRole("dialog", { name: /^分享「城堡戰 \d+\/\d+」$/ })).toBeVisible();
+  await same();
 });
 
 test("沒登入分享：寫哪一天失效，沒有停止分享", async ({ page }) => {
@@ -382,6 +416,20 @@ test("沒登入分享：寫哪一天失效，沒有停止分享", async ({ page 
   await page.getByRole("button", { name: "分享課程", exact: true }).click();
   await shared("/draw/wheel");
   const card = page.getByRole("dialog", { name: "分享「抽籤轉盤」" });
-  await expect(card).toContainText(/20\d\d年\d+月\d+日失效/);
-  await expect(card.getByRole("button", { name: "停止分享" })).toHaveCount(0);
+  await expect(card).toContainText(/失效日20\d\d年\d+月\d+日/);
+  await expect(card.getByRole("switch")).toHaveCount(0);
+});
+
+test("分享太頻繁：倒數幾秒，數完自動再試", async ({ page }) => {
+  await withoutScene(page);
+  let tries = 0;
+  await page.route("**/api/share", (route) =>
+    ++tries === 1 ? route.fulfill({ status: 429, json: { error: "minute", wait: 3 } }) : route.fulfill({ json: { id: "abcdEFGH", expiresAt: Date.now() + 365 * 864e5 } }));
+  await openSetup(page, "/draw/dice");
+  await page.getByRole("button", { name: "分享課程", exact: true }).click();
+  const card = page.getByRole("dialog", { name: "分享「骰子」" });
+  await expect(card).toContainText("分享太頻繁");
+  await expect(card.getByRole("button", { name: /^[1-3] 秒後自動再試$/ })).toBeDisabled();
+  await expect(card.getByLabel("分享連結")).toHaveValue(/\/s\/abcdEFGH$/, { timeout: 10_000 });
+  expect(tries).toBe(2);
 });
