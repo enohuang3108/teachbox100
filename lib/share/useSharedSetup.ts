@@ -37,8 +37,8 @@ interface OwnLesson<T> {
 /**
  * 網址帶著這個單元的分享設定時，交給 apply 寫進 store 並打開設定視窗，
  * 再跳 toast、清掉網址上的 hash（重新整理不會又蓋掉一次）。
- * bankId 是要選的題庫：連結帶來的先存進清單，我的課程直接選那一份；內建與不出題的單元是 null。
- * `#lesson=<id>` 是「我的課程」點過來的，內容在這台裝置。上次的還沒結束就先問（own.losing），own 在 apply 裡是 true；
+ * bankId 是要選的題庫：連結帶來的先存進清單，課程直接選那一份；內建與不出題的單元是 null。
+ * `#lesson=<id>` 是「課程」點過來的，內容在這台裝置。上次的還沒結束就先問（own.losing），own 在 apply 裡是 true；
  * `#share=<代碼>` 是 /s/<代碼> 導過來的；`#setup=` 是 2026-12 以前的完整連結，內容就在網址裡、沒有期限。
  */
 export function useSharedSetup<K extends ShareUnit>(

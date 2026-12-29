@@ -56,7 +56,7 @@ export function ShareBankDialog({ title, code, onClose }: { title: string; code:
       <DialogContent className="max-h-[94dvh] max-w-md overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="line-clamp-2 pr-6 leading-snug">分享「{title}」</DialogTitle>
-          <DialogDescription>傳給其他老師，不用登入就能加入。之後改成只有自己，他們會留著最後一版。</DialogDescription>
+          <DialogDescription>已經加入的老師，會留著最後一版。</DialogDescription>
         </DialogHeader>
         <output aria-label="代碼" className="bg-muted text-ink block rounded-2xl py-4 text-center font-mono text-4xl font-bold tracking-[0.2em] select-all">
           {code}

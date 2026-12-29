@@ -24,7 +24,7 @@ beforeEach(async () => {
   await pg.exec(`delete from "user"; insert into "user" (id, name, email, "emailVerified") values ('u1', '甲', 'a@x', true), ('u2', '乙', 'b@x', true)`);
 });
 
-describe("同步題庫、名單與我的課程", () => {
+describe("同步題庫、名單與課程", () => {
   it("一台存、另一台拿得到；資料庫裡看不到姓名；別人的帳號看不到", async () => {
     const first = await syncLibrary("u1", { cursor: 0, changes: [roster("三年二班", ["王小明"]), bank("自然")] });
     expect(first).toMatchObject({ items: [], more: false, rejected: [] });
@@ -69,7 +69,7 @@ describe("同步題庫、名單與我的課程", () => {
     expect((await syncLibrary("u1", { cursor, changes: [roster("r1", ["乙"], T + 1), bank("題庫")] })).rejected).toEqual([]);
   });
 
-  it("我的課程同一套規則：另一台拿得到、資料庫裡看不到內容、自己算 50 堂、刪除會傳到別台", async () => {
+  it("課程同一套規則：另一台拿得到、資料庫裡看不到內容、自己算 50 堂、刪除會傳到別台", async () => {
     const full = Array.from({ length: LIMITS.lesson }, (_, i) => lesson(`g${i}`));
     const { cursor, rejected } = await syncLibrary("u1", { cursor: 0, changes: [...full, lesson("多的"), bank("題庫")] });
     expect(rejected).toEqual(["lesson:多的"]);

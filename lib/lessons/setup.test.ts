@@ -10,7 +10,7 @@ const bank = (title: string, questions: Question[], off: string[] = []): SavedBa
 const territory = { unit: "quiz-territory", bankId: "b1", setup: { bank: [question("q0", "舊題目")], title: "自然", cap: "easy", names: ["紅", "藍"], countdown: 5, size: "large" } } satisfies ShareConfig;
 const saved = async (config: ShareConfig): Promise<Lesson> => ({ ...(await lessonDraft(config, " 三年二班 "))!, v: 1, id: "g1", updatedAt: 1 });
 
-describe("存成我的課程", () => {
+describe("存成課程", () => {
   it("只記選了哪份題庫，打開時用那份現在的題目與名稱，設定照舊", async () => {
     const lesson = await saved(territory);
     expect(lesson).toMatchObject({ title: "三年二班", unit: "quiz-territory", bank: { id: "b1", title: "自然" } });

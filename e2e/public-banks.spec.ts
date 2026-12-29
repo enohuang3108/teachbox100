@@ -34,7 +34,7 @@ test("從我的教材進共享題庫，預覽後加入；不登入也行，加�
   await fakeLibrary(page);
   await page.goto("/my/banks");
   await page.getByRole("link", { name: "共享題庫" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "共享題庫" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "共享題庫" })).toHaveAttribute("aria-current", "page");
   await expect(card(page, "三年級自然").getByTitle("共玩過 120 局")).toBeVisible();
   await expect(card(page, "月亮")).toContainText("未分類");
   await expect(card(page, "月亮").getByTitle(/共玩過/)).toHaveCount(0);
@@ -54,7 +54,7 @@ test("從我的教材進共享題庫，預覽後加入；不登入也行，加�
 
 test("用關鍵字、年級、科目找，換排序，看更多不重複；找不到與連不上都有說明", async ({ page }) => {
   const seen = await fakeLibrary(page);
-  await page.goto("/banks");
+  await page.goto("/my/shared");
   await page.getByRole("button", { name: "看更多" }).click();
   await expect(card(page, "第二頁")).toBeVisible();
   await expect(card(page, "三年級自然")).toHaveCount(1);
@@ -76,7 +76,7 @@ test("用關鍵字、年級、科目找，換排序，看更多不重複；找�
 
 test("檢舉要登入、選原因才送得出去", async ({ page }) => {
   const seen = await fakeLibrary(page);
-  await page.goto("/banks");
+  await page.goto("/my/shared");
   const open = async () => {
     await page.getByRole("button", { name: "預覽三年級自然" }).click();
     await page.getByRole("button", { name: "檢舉" }).click();

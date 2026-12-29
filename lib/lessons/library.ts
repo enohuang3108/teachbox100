@@ -2,7 +2,7 @@ import { followOtherTabs, noteRemoved } from "@/lib/library/state";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-/** 我的課程：老師取了名字、上課點一下就能打開的一堂課。編碼與打開在 ./setup（那裡會載入每個單元的格式） */
+/** 課程：老師取了名字、上課點一下就能打開的一堂課。編碼與打開在 ./setup（那裡會載入每個單元的格式） */
 export interface Lesson {
   /** 這層外殼的版本；設定本身的版本在 setup 裡 */
   v: 1;

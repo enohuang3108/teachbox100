@@ -21,18 +21,15 @@ function useChangeDefault() {
   return { saving, change };
 }
 
-/** 「我的教材」左欄：題庫預設要不要共享。沒登入時先說登入之後會怎樣 */
+/** 「我的教材」左欄：題庫預設要不要共享 */
 export function ShareDefault() {
   const { user, sharing } = useSyncState();
   const { saving, change } = useChangeDefault();
-  if (!user) return <p>登入後，題庫會放進共享題庫給其他老師參考，每份都能改成只有自己。</p>;
+  if (!user) return null;
   return (
-    <label className="flex cursor-pointer items-start justify-between gap-4">
-      <span>
-        <span className="text-ink block font-bold">題庫預設共享</span>
-        讓其他老師在共享題庫找得到。
-      </span>
-      <Switch checked={sharing.byDefault === true} disabled={saving} onCheckedChange={(on) => void change(on)} className="mt-0.5" />
+    <label className="flex cursor-pointer items-center justify-between gap-4">
+      <span className="text-ink font-bold">自動放進共享題庫</span>
+      <Switch checked={sharing.byDefault === true} disabled={saving} onCheckedChange={(on) => void change(on)} />
     </label>
   );
 }

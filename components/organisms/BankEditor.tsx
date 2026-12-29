@@ -64,7 +64,7 @@ export function BankEditor({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex h-[min(860px,94dvh)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
+      <DialogContent className="flex max-h-[min(860px,94dvh)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
         <header className="space-y-3 border-b border-border px-5 py-4 pr-12 md:px-8">
           <DialogTitle className="text-h3 text-ink">編輯題庫</DialogTitle>
           <DialogDescription className="sr-only">修改題目，勾選這次要出的題目</DialogDescription>

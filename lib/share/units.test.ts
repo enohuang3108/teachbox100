@@ -138,7 +138,7 @@ describe.each(Object.keys(samples) as ShareUnit[])("%s 分享連結", (unit) => 
     expect(await decodeFor(unit, "#" + hash)).toEqual(samples[unit]);
   });
 
-  it("存成我的課程伺服器收得下，打開設定一樣，只少了題目", async () => {
+  it("存成課程伺服器收得下，打開設定一樣，只少了題目", async () => {
     const draft = await lessonDraft({ unit, setup: samples[unit], bankId: null } as ShareConfig, "一堂課");
     expect(await isReadable(draft!)).toBe(true);
     const opened = await openLesson(unit, { ...draft!, v: 1, id: "g", updatedAt: 1 }, []);

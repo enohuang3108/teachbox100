@@ -50,11 +50,10 @@ export function LessonList() {
   return (
     <>
       <MyPage
-        description="備好的課，上課點一下就打開。"
         count={lessons.length}
         max={MAX_LESSONS}
         unit="堂"
-        empty={{ image: getUnitIllustrationSrc(pages.monopoly), title: "還沒有課程", text: ["挑一個教具，先把這堂課設定好，", "再按「存成我的課程」。"] }}
+        empty={{ image: getUnitIllustrationSrc(pages.monopoly), title: "還沒有課程" }}
         actions={
           <Pill asChild>
             <Link href="/#games">

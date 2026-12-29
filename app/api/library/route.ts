@@ -11,7 +11,7 @@ import { NextResponse } from "next/server";
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 const MAX_BODY = 2_000_000;
 
-/** 同步題庫、名單與我的課程。用 POST：service worker 會把 /api 的 GET 存起來，登出後名單還會留在裝置上 */
+/** 同步題庫、名單與課程。用 POST：service worker 會把 /api 的 GET 存起來，登出後名單還會留在裝置上 */
 export async function POST(request: Request) {
   try {
     const session = await auth().api.getSession({ headers: request.headers });
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   }
 }
 
-/** 刪除帳號：登入紀錄、題庫、名單、我的課程、題庫代碼跟著一起刪 */
+/** 刪除帳號：登入紀錄、題庫、名單、課程、題庫代碼跟著一起刪 */
 export async function DELETE(request: Request) {
   try {
     const session = await auth().api.getSession({ headers: request.headers });

@@ -6,6 +6,8 @@ import { ReportDialog } from "@/components/banks/ReportDialog";
 import { BankFacts } from "@/components/molecules/BankFacts";
 import { GradeSubject } from "@/components/molecules/GradeSubject";
 import { PlayCount } from "@/components/molecules/PlayCount";
+import { Empty, MyShell } from "@/components/my/MyPage";
+import { JoinBankDialog } from "@/components/organisms/JoinBankDialog";
 import { BankViewer } from "@/components/organisms/BankViewer";
 import { BankCodeError, joinBank, lookUpBank } from "@/lib/library/follow";
 import { MAX_QUERY, placeLabel, type PublicBank, type PublicPage, type PublicSearch } from "@/lib/library/public";
@@ -16,12 +18,11 @@ import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { Check, Plus } from "lucide-react";
 import { Link } from "next-view-transitions";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 const PRESS = "transition-[background-color,transform] duration-hover ease-out active:scale-[0.97]";
-const LINK = "text-ink focus-visible:ring-ring rounded font-bold underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2";
+const LINK = "text-ink cursor-pointer focus-visible:ring-ring rounded font-bold underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2";
 const SORTS = [
   { value: "plays", label: "最多人玩" },
   { value: "new", label: "最新" },
@@ -36,7 +37,7 @@ export function PublicBankList() {
   const [found, setFound] = useState<{ filter: Filter; page: PublicPage | null }>();
   const [attempt, setAttempt] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [dialog, setDialog] = useState<{ kind: "view" | "report"; bank: PublicBank } | null>(null);
+  const [dialog, setDialog] = useState<{ kind: "view" | "report"; bank: PublicBank } | { kind: "code" } | null>(null);
   const [joining, setJoining] = useState<string | null>(null);
   const banks = useQuestionLibrary((s) => s.banks);
   const mine = useSyncState((s) => s.sharing.banks);
@@ -110,33 +111,28 @@ export function PublicBankList() {
   };
 
   return (
-    <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
-      {/* 手機把這一層攤平，補充才排得到清單後面 */}
-      <div className="contents lg:sticky lg:top-28 lg:block lg:self-start">
-        <div>
-          <h1 className="text-hero">共享題庫</h1>
-          <p className="text-body text-ink-soft mt-5 text-pretty">老師們出的題庫，加入後每個出題遊戲都能用。</p>
-          <div className="mt-5 space-y-2">
-            <Input
-              type="search"
-              aria-label="找題庫"
-              placeholder="找題庫"
-              value={typed}
-              maxLength={MAX_QUERY}
-              onChange={(e) => setTyped(e.target.value)}
-              className="bg-paper ring-ink/15 h-12 rounded-full border-0 px-5 text-base ring-1 md:text-base"
-            />
-            <GradeSubject any={["全部年級", "全部科目"]} unsorted grade={filter.grade} subject={filter.subject} onChange={(next) => setFilter((f) => ({ ...f, ...next }))} />
-          </div>
+    <MyShell
+      actions={
+        <div className="space-y-2">
+          <Input
+            type="search"
+            aria-label="找題庫"
+            placeholder="找題庫"
+            value={typed}
+            maxLength={MAX_QUERY}
+            onChange={(e) => setTyped(e.target.value)}
+            className="bg-paper ring-ink/15 h-12 rounded-full border-0 px-5 text-base ring-1 md:text-base"
+          />
+          <GradeSubject any={["全部年級", "全部科目"]} unsorted grade={filter.grade} subject={filter.subject} onChange={(next) => setFilter((f) => ({ ...f, ...next }))} />
         </div>
-        <p className="text-muted-foreground order-last text-sm leading-[1.75] lg:mt-10">
-          題目由老師自己出，沒有先審過。看到有問題的，打開那份按檢舉。
-          <Link href="/my/banks" className={cn(LINK, "mt-1 flex h-9 w-fit items-center")}>
-            看我的題庫
-          </Link>
-        </p>
-      </div>
-      <div className="min-w-0" aria-busy={!now}>
+      }
+      foot={
+        <button type="button" onClick={() => setDialog({ kind: "code" })} className={LINK}>
+          輸入題庫代碼
+        </button>
+      }
+    >
+      <div aria-busy={!now}>
         <div role="group" aria-label="排序" className="mb-4 flex gap-1">
           {SORTS.map(({ value, label }) => (
             <button
@@ -171,11 +167,7 @@ export function PublicBankList() {
             </Button>
           </div>
         ) : page.banks.length === 0 ? (
-          <div className="flex flex-col items-center px-4 py-6 text-center lg:min-h-[50svh] lg:justify-center">
-            <Image src="/images/covers/cutout/question-bank.webp" alt="" width={320} height={240} className="h-auto w-56 md:w-72" />
-            <p className="text-h2 mt-4">{searching ? "沒有符合的題庫" : "還沒有共享的題庫"}</p>
-            <p className="text-body text-ink-soft mt-2">{searching ? "換個關鍵字，或放寬年級和科目。" : "登入後出一份，就會出現在這裡。"}</p>
-          </div>
+          <Empty image="/images/covers/cutout/question-bank.webp" title={searching ? "沒有符合的題庫" : "還沒有共享的題庫"} />
         ) : (
           <>
             <ul className="space-y-2.5">
@@ -235,6 +227,7 @@ export function PublicBankList() {
         />
       )}
       {dialog?.kind === "report" && <ReportDialog bank={dialog.bank} onClose={() => setDialog(null)} />}
-    </div>
+      {dialog?.kind === "code" && <JoinBankDialog initial="" onClose={() => setDialog(null)} />}
+    </MyShell>
   );
 }

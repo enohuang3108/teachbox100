@@ -14,7 +14,7 @@ describe("這台有哪些改動要送", () => {
     expect(pending(items, known, { "roster:刪掉": 9 })).toEqual([change("改過", 5), change("新的", 3), { kind: "roster", id: "刪掉", updatedAt: 9, data: null }]);
   });
 
-  it("我的課程跟題庫、名單一起算", () => {
+  it("課程跟題庫、名單一起算", () => {
     expect(pending([], {}, { "lesson:g1": 9 })).toEqual([{ kind: "lesson", id: "g1", updatedAt: 9, data: null }]);
   });
 

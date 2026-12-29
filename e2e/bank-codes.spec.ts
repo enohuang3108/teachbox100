@@ -61,12 +61,13 @@ test("作者收回後留著最後一版，打錯代碼會說明；管理者下�
   await row.click();
   await expect(page.getByRole("dialog").getByText("舊第 1 題")).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "輸入代碼" }).click();
+  await page.getByRole("link", { name: "共享題庫" }).click();
+  await page.getByRole("button", { name: "輸入題庫代碼" }).click();
   await page.getByRole("textbox", { name: "題庫代碼" }).fill("AAAAAA");
   await expect(page.getByText(/^找不到這個代碼/)).toBeVisible();
   await expect(page.getByRole("button", { name: "加入我的題庫" })).toBeDisabled();
   author.removed = true;
-  await page.reload();
+  await page.goto("/my/banks");
   await expect(page.getByText("「自然太陽」已下架，從你的題庫移除了")).toBeVisible();
   await expect(row).toHaveCount(0);
 });
@@ -162,7 +163,7 @@ test("第一次登入先問要不要共享；回答之前什麼都不送", async
   expect(sent).toEqual([]);
   await ask.getByRole("button", { name: "先不要" }).click();
   await expect.poll(() => sent).toEqual([{ userId: "u1", byDefault: false }]);
-  await expect(page.getByRole("switch", { name: /題庫預設共享/ })).not.toBeChecked();
+  await expect(page.getByRole("switch", { name: "自動放進共享題庫" })).not.toBeChecked();
 });
 
 test("清單上一下就能切換共享；有學生姓名要再確認一次；分享視窗拿代碼、改名字", async ({ page }) => {

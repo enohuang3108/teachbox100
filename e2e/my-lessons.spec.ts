@@ -20,8 +20,8 @@ async function put(page: Page, key: string, state: object) {
 const stored = (page: Page, key: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).state, key);
 
 async function saveAs(page: Page, title: string, button: "儲存" | "更新" = "儲存") {
-  await page.getByRole("button", { name: "存成我的課程", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "存成我的課程" });
+  await page.getByRole("button", { name: "存成課程", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "存成課程" });
   await dialog.getByRole("textbox", { name: "課程名稱" }).fill(title);
   await dialog.getByRole("button", { name: button, exact: true }).click();
   return dialog;
@@ -33,7 +33,7 @@ test("設定卡存一堂課，從我的教材打開：設定與題庫都在、�
   await put(page, "question-banks", { banks: [bank("b0", "自然（副本）"), bank("b1", "自然")] });
   await page.goto("/my/lessons");
   await expect(page.getByText("還沒有課程")).toBeVisible();
-  await expect(page.getByRole("link", { name: "我的課程" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("link", { name: "課程" })).toHaveAttribute("aria-current", "page");
 
   await openSetup(page, "/quiz/territory");
   await page.getByRole("radio", { name: /^自然(?!（)/ }).click();
@@ -49,7 +49,7 @@ test("設定卡存一堂課，從我的教材打開：設定與題庫都在、�
   await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill("自然期末");
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
 
-  await page.getByRole("link", { name: "我的課程" }).click();
+  await page.getByRole("link", { name: "課程" }).click();
   const open = page.getByRole("link", { name: "打開三年二班自然" });
   await expect(open).toContainText("題庫：自然期末");
   await open.click();
@@ -60,7 +60,7 @@ test("設定卡存一堂課，從我的教材打開：設定與題庫都在、�
 
   await page.goto("/my/banks");
   await page.getByRole("button", { name: "刪除自然期末", exact: true }).click();
-  await page.getByRole("link", { name: "我的課程" }).click();
+  await page.getByRole("link", { name: "課程" }).click();
   await expect(open).toContainText("會用內建題庫");
   await open.click();
   await expect(page.getByText("找不到題庫「自然」，先改用內建題庫")).toBeVisible();
@@ -77,13 +77,13 @@ test("打開之後改了再存是更新同一堂；換個名字是另一堂", as
   const names = page.getByLabel("名單，一行一個");
   await expect(names).toHaveValue("王一\n陳二");
   await names.fill("王一\n陳二\n林三");
-  await page.getByRole("button", { name: "存成我的課程", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "存成我的課程" });
+  await page.getByRole("button", { name: "存成課程", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "存成課程" });
   await expect(dialog.getByRole("textbox", { name: "課程名稱" })).toHaveValue("三年二班抽籤");
   await dialog.getByRole("button", { name: "更新", exact: true }).click();
   await expect(page.getByText("已更新「三年二班抽籤」")).toBeVisible();
   await saveAs(page, "五年一班抽籤");
-  await page.locator("[data-sonner-toast]").filter({ hasText: "已存成「五年一班抽籤」" }).getByRole("button", { name: "看我的課程" }).click();
+  await page.locator("[data-sonner-toast]").filter({ hasText: "已存成「五年一班抽籤」" }).getByRole("button", { name: "看課程" }).click();
   await expect(page.getByRole("link", { name: /^打開/ })).toHaveCount(2);
   const { lessons } = await stored(page, "my-lessons");
   expect(lessons.map((g: { id: string; title: string }) => [g.title, g.id === "g1"])).toEqual([["五年一班抽籤", false], ["三年二班抽籤", true]]);
@@ -124,10 +124,10 @@ test("存滿 50 堂不能再存新的，更新可以；瀏覽器空間不夠時�
   const setup = await encodeFor("wheel", { text: "王一\n陳二", removeOnPick: true });
   await put(page, "my-lessons", { lessons: Array.from({ length: 50 }, (_, i) => lesson(`g${i}`, `第 ${i} 堂`, "wheel", setup)) });
   await openSetup(page, "/draw/wheel");
-  await page.getByRole("button", { name: "存成我的課程", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "存成我的課程" });
+  await page.getByRole("button", { name: "存成課程", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "存成課程" });
   await dialog.getByRole("textbox", { name: "課程名稱" }).fill("新的");
-  await expect(dialog.getByText("我的課程最多 50 堂")).toBeVisible();
+  await expect(dialog.getByText("課程最多 50 堂")).toBeVisible();
   await expect(dialog.getByRole("button", { name: "儲存" })).toBeDisabled();
   await dialog.getByRole("textbox", { name: "課程名稱" }).fill("第 3 堂");
   await dialog.getByRole("button", { name: "更新", exact: true }).click();
@@ -197,7 +197,7 @@ test("上次的還沒結束，打開課程先問：可以接著玩原本的，�
   await (await open()).getByRole("button", { name: "接著玩原本的" }).click();
   // 原本那一輪還在，設定卡沒有跳出來
   await expect(page.getByRole("button", { name: "離開" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "存成我的課程" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "存成課程" })).toHaveCount(0);
   expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("draw-wheel")!).progress.history)).toEqual(["甲"]);
 
   await (await open()).getByRole("button", { name: "開始新的" }).click();

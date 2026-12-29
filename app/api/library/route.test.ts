@@ -57,7 +57,7 @@ describe("POST /api/library", () => {
     expect(syncLibrary).not.toHaveBeenCalled();
   });
 
-  it("我的課程要讀得出設定才收，有一堂讀不出來就整包不寫", async () => {
+  it("課程要讀得出設定才收，有一堂讀不出來就整包不寫", async () => {
     const good = lesson(await encodeFor("wheel", { text: "王小明", removeOnPick: true }));
     expect((await post({ userId: "u1", cursor: 0, changes: [good] })).status).toBe(200);
     syncLibrary.mockClear();

@@ -108,13 +108,13 @@ payload 的壓縮與編碼在 `lib/share/codec.ts`；各單元只寫「設定 �
 
 1. `lib/<game>/share.ts`：`defineCodec(serialize, parse, prepare?)`，只放要分享的欄位 —— 音效開關、進行中的進度、分數不放。會變大的內容（翻牌照片）在 `prepare` 裡縮到預算內：它只在瀏覽器端、分享那一刻跑，老師本機存的不動。在 `lib/share/units.test.ts` 的 `samples` 補一份。
 2. `lib/share/units.ts` 的 `SHARE_CODECS` 加一行，key 用 `pages.config` 的 key（連結靠它導回 `pages[key].path`；有連結在外面之後不能改名）。API 與 `/s/[id]` 自動吃到。
-3. 設定面板給 `StepSetup` 傳 `share={{ unit, setup }}`，出題的單元多傳 `bankId`（選了哪份題庫，內建是 `null`）。「存成我的課程」與「分享設定」都吃這一份。setup 取**面板正在編輯的草稿**（一番賞的 `draft`、計分板框裡的名單），不是 store 裡上次存的。按鈕一直在開始鈕左邊，有 `blocker` 時不能按。
-4. 頁面呼叫 `useSharedSetup(unit, (setup, bankId) => { 寫進 store; 打開設定 Dialog })`。出題的單元把 `bankId` 寫進 store，不自己收題庫。分享連結與「我的課程」（`#lesson=<id>`）都從這裡進來。toast、到期日、清掉網址都在 hook 裡。
+3. 設定面板給 `StepSetup` 傳 `share={{ unit, setup }}`，出題的單元多傳 `bankId`（選了哪份題庫，內建是 `null`）。「存成課程」與「分享設定」都吃這一份。setup 取**面板正在編輯的草稿**（一番賞的 `draft`、計分板框裡的名單），不是 store 裡上次存的。按鈕一直在開始鈕左邊，有 `blocker` 時不能按。
+4. 頁面呼叫 `useSharedSetup(unit, (setup, bankId) => { 寫進 store; 打開設定 Dialog })`。出題的單元把 `bankId` 寫進 store，不自己收題庫。分享連結與「課程」（`#lesson=<id>`）都從這裡進來。toast、到期日、清掉網址都在 hook 裡。
 5. `lib/seo-content.ts` 該單元的 FAQ 補一題怎麼分享。
 
 **完成條件：** 本機把設定改成跟預設不同 → 分享 → 用乾淨的瀏覽器 context 打開分享連結，該單元 localStorage 的設定跟送出的一致、設定 Dialog 開著、右下角 toast 有到期日；`pnpm test` 的 `units.test.ts` 綠。
 
-**我的課程**（`lib/lessons/`）跟分享連結用同一套 codec，照上面做完就有。題目不存進去，只記題庫 id，打開時才拿那份現在的題目；題庫不見了改用內建並說明。重整後會接著玩、或分數會留著的單元，`useSharedSetup` 多傳第三個參數 `{ losing, leave }`：`losing` 講打開會弄丟什麼（沒有就 `null`），有的話先問老師；`leave` 離開那一局。`apply` 的第三個參數 `own` 是 `true` 表示老師自己的課程，計分板靠它留住同一班的分數。
+**課程**（`lib/lessons/`）跟分享連結用同一套 codec，照上面做完就有。題目不存進去，只記題庫 id，打開時才拿那份現在的題目；題庫不見了改用內建並說明。重整後會接著玩、或分數會留著的單元，`useSharedSetup` 多傳第三個參數 `{ losing, leave }`：`losing` 講打開會弄丟什麼（沒有就 `null`），有的話先問老師；`leave` 離開那一局。`apply` 的第三個參數 `own` 是 `true` 表示老師自己的課程，計分板靠它留住同一班的分數。
 
 **陷阱：**
 

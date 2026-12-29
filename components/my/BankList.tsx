@@ -76,11 +76,10 @@ export function BankList() {
       className={cn("rounded-3xl outline-offset-[1rem]", dragging && "outline-ink outline-2 outline-dashed")}
     >
       <MyPage
-        description="出題遊戲共用這裡的題庫，改一次就好。"
         count={banks.length}
         max={MAX_BANKS}
         unit="份"
-        empty={{ image: "/images/covers/cutout/question-bank.webp", title: "還沒有題庫", text: ["自己出題，或匯入 Excel。", "存好之後，每個出題遊戲都選得到。"] }}
+        empty={{ image: "/images/covers/cutout/question-bank.webp", title: "還沒有題庫" }}
         actions={
           <>
             <Pill onClick={() => bankFull() || setEditing({ title: "", questions: templateQuestions(), off: [] })}>
@@ -107,27 +106,9 @@ export function BankList() {
         more={
           <>
             <ShareDefault />
-            <p>
-              用其他老師出的題庫：
-              <Link href="/banks" className={MORE_LINK}>
-                <Search className="size-4" aria-hidden />
-                共享題庫
-              </Link>
-              <button type="button" onClick={() => setJoining("")} className={MORE_LINK}>
-                <KeyRound className="size-4" aria-hidden />
-                輸入代碼
-              </button>
-            </p>
-            <p>
-              想讓 AI 出題？下載範本時會一起複製提示詞，貼給 AI 就好。
-              <button
-                type="button"
-                onClick={downloadTemplate}
-                className={MORE_LINK}
-              >
-                {copied ? "已複製提示詞" : "下載題庫範本"}
-              </button>
-            </p>
+            <button type="button" onClick={downloadTemplate} className={MORE_LINK}>
+              {copied ? "已複製提示詞" : "下載範本＋AI 提示詞"}
+            </button>
           </>
         }
       >

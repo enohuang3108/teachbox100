@@ -104,7 +104,7 @@ export function ShareDialog({
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>分享設定</DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="sr-only">
             打開連結會帶入現在的設定，對方確認後就能開始。
           </DialogDescription>
         </DialogHeader>

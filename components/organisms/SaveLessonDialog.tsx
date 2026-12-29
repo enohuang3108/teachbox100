@@ -40,7 +40,7 @@ export function LessonNameDialog({ heading, description, initial, check, submit,
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="bg-card max-w-md rounded-2xl">
         <DialogTitle className="text-h3 text-ink">{heading}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
+        <DialogDescription className="sr-only">{description}</DialogDescription>
         <form
           className="space-y-4"
           onSubmit={async (event) => {
@@ -86,7 +86,7 @@ export function LessonNameDialog({ heading, description, initial, check, submit,
   );
 }
 
-/** 設定卡「存成我的課程」。名字跟這個單元存過的一樣就是更新那一堂課 */
+/** 設定卡「存成課程」。名字跟這個單元存過的一樣就是更新那一堂課 */
 export function SaveLessonDialog({ config, onClose }: { config: ShareConfig; onClose: () => void }) {
   const { lessons, opened, saveLesson } = useLessonLibrary();
   const router = useRouter();
@@ -106,20 +106,20 @@ export function SaveLessonDialog({ config, onClose }: { config: ShareConfig; onC
     track("save-lesson", { unit });
     // 骰子、計時器這些頁面沒有題庫與名單，同步還沒開始
     if (useSyncState.getState().user) void import("@/lib/library/sync").then((m) => m.watch()).catch(() => {});
-    toast.success(old ? `已更新「${title}」` : `已存成「${title}」`, { position: "top-center", duration: 6_000, action: { label: "看我的課程", onClick: () => router.push("/my/lessons") } });
+    toast.success(old ? `已更新「${title}」` : `已存成「${title}」`, { position: "top-center", duration: 6_000, action: { label: "看課程", onClick: () => router.push("/my/lessons") } });
     onClose();
     return null;
   };
 
   return (
     <LessonNameDialog
-      heading="存成我的課程"
+      heading="存成課程"
       description="記住現在的設定，上課從「我的教材」打開。"
       initial={last?.title ?? ""}
       submit={(title) => (target(title) ? "更新" : "儲存")}
       check={(title) => {
         if (title.trim() && target(title)) return { note: "這堂課存過了，會換成現在的設定。" };
-        if (lessonFull(lessons)) return { error: `我的課程最多 ${MAX_LESSONS} 堂，先到「我的教材」刪掉用不到的` };
+        if (lessonFull(lessons)) return { error: `課程最多 ${MAX_LESSONS} 堂，先到「我的教材」刪掉用不到的` };
         return { note: snapshot.bankId ? "之後改了題庫，這堂課會用新的題目。" : undefined };
       }}
       onSave={save}

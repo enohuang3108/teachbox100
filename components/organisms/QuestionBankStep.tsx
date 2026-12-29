@@ -176,10 +176,7 @@ export function QuestionBankStep({
           />
         </label>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-caption text-muted-foreground">
-          沒有題庫？下載題庫範本會附一段提示詞，貼給 AI 就能出題；也可以直接在瀏覽器出題。
-        </p>
+      <div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" className={cn("rounded-full", PRESS)} onClick={() => setJoining(true)}>
             <KeyRound className="size-4" aria-hidden />
@@ -198,7 +195,7 @@ export function QuestionBankStep({
             <Download className="size-4" aria-hidden />
             {/* 兩段文字疊在同一格，寬度固定取長的那段，換字不會把按鈕擠到下一行 */}
             <span className="grid">
-              <span className={cn("col-start-1 row-start-1", copied && "invisible")}>下載題庫範本</span>
+              <span className={cn("col-start-1 row-start-1", copied && "invisible")}>下載範本＋AI 提示詞</span>
               <span className={cn("col-start-1 row-start-1", !copied && "invisible")}>已複製提示詞</span>
             </span>
           </Button>
