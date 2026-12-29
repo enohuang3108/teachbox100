@@ -241,3 +241,17 @@ test("登入過期：請老師重新登入，或先不同步繼續用；選過�
   await ask.getByRole("button", { name: "重新登入" }).click({ timeout: 10_000 });
   await expect(page.getByRole("heading", { name: "Google" })).toBeVisible();
 });
+
+test("桌機：首頁與其他頁的頂列，logo 與每顆按鈕的位置都一樣", async ({ page }) => {
+  await withoutScene(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const layout = async (path: string) => {
+    await page.goto(path);
+    const bar = page.getByRole("banner").first();
+    await expect(bar.getByRole("link", { name: "找教具" })).toBeVisible();
+    return bar.locator("a, button").evaluateAll((all) => all.map((el) => { const r = el.getBoundingClientRect(); return [el.textContent, Math.round(r.x), Math.round(r.y), Math.round(r.width)]; }));
+  };
+  const home = await layout("/");
+  expect(home).toHaveLength(7);
+  for (const path of ["/about", "/privacy", "/sponsor"]) expect(await layout(path), path).toEqual(home);
+});

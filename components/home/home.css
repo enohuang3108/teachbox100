@@ -10,7 +10,6 @@
 
 :root {
   /* 首頁左右留白：頂列、開場、四站共用，跟著螢幕寬度放大，寬螢幕才不會只有文字縮在中間 */
-  --home-side: max(28px, 4.2vw);
 }
 .home {
   position: relative;
@@ -119,10 +118,6 @@ html[data-home-still] .home .home-stop:nth-of-type(even) .home-pin::before {
   letter-spacing: -0.01em;
   line-height: 1.28;
 }
-/* 頂列：logo 跟開場的字對齊同一條左線 */
-.home-chrome {
-  padding-inline: var(--home-side);
-}
 /* 名字平常在頂列；手機頂列放不下，改放標題上面 */
 .home-brand {
   position: absolute;
@@ -132,9 +127,6 @@ html[data-home-still] .home .home-stop:nth-of-type(even) .home-pin::before {
   clip-path: inset(50%);
 }
 @media (max-width: 767px) {
-  .home-chrome {
-    padding-inline: 24px 12px;
-  }
   .home-brand {
     position: static;
     display: block;

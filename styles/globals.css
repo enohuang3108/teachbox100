@@ -198,6 +198,8 @@ html[data-zhuyin] .zhuyin-text {
   --paper-warm: #f8f0e3;
   --paper-warm: #f7f4ef;
   --sand: #ede6d8;
+  /* 首頁與頂列的左右留白 */
+  --home-side: max(28px, 4.2vw);
   /* --sand: #ece3da; */
   --stone: #beb9b1;
   --ink: #020d15;
@@ -654,6 +656,16 @@ html[data-engine-hold] body {
 @media (prefers-reduced-motion: reduce) {
   #game-stage:fullscreen > [data-stage-inner] {
     transition: none;
+  }
+}
+
+/* 單元以外每一頁的頂列（AppChrome）：logo 跟首頁開場的字對齊同一條左線 */
+.site-chrome {
+  padding-inline: var(--home-side);
+}
+@media (max-width: 767px) {
+  .site-chrome {
+    padding-inline: 24px 12px;
   }
 }
 
