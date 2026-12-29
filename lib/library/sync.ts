@@ -8,6 +8,7 @@ import type { Sharing } from "./bank-code";
 import { changeSharing, takeDown } from "./follow";
 import { keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type DevicePlays, type Kind, type SyncResponse } from "./items";
 import { landed, resetPlays, takePlays, useBankPlays } from "./my-plays";
+import { forgetKept } from "./public-client";
 import { NOBODY, useSync, useSyncState } from "./state";
 
 /** 一次送多少；伺服器一包收 2 MB */
@@ -82,6 +83,7 @@ function apply(sent: Change[], { items, cursor, rejected, sharing, takenDown }: 
   // 先拿掉再併：併進來的刪除紀錄沒有原因，老師只會看到它不見了
   if (takenDown?.length) takeDown(takenDown);
   tellPulled(useSyncState.getState().sharing, sharing);
+  if (sent.some((c) => c.kind === "bank")) forgetKept();
   const skip = new Set([...rejected, ...items.map(keyOf)]);
   useSyncState.setState((s) => {
     const known = { ...s.known };

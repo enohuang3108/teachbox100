@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { searchFrom } from "../lib/library/public";
 import { openSetup } from "./open-setup";
 
 // 誰找得到、幾個人檢舉才隱藏、局數怎麼算由單元測試保護；這裡用假的伺服器，只驗畫面接得起來
@@ -11,9 +12,9 @@ const MOON = bank(3, "月亮", { grade: -1, subject: "未分類" });
 
 async function fakeLibrary(page: Page) {
   const seen = { searches: [] as { query: string; grade: number | null; subject: string | null; official: boolean; sort: string; after: unknown }[], down: false, reports: [] as object[], from: [] as (number | undefined)[] };
-  await page.route("**/api/public-banks", async (route) => {
+  await page.route("**/api/public-banks?*", async (route) => {
     if (seen.down) return route.fulfill({ status: 503, json: {} });
-    const search = route.request().postDataJSON() as (typeof seen.searches)[number];
+    const search = searchFrom(new URL(route.request().url()).searchParams)!;
     seen.searches.push(search);
     const banks = search.query === "沒有" ? [] : search.official ? [bank(5, "108 課綱 3 年級自然", { author: "TeachBox100" })] : search.after ? [SUN, bank(4, "第二頁")] : [SUN, MOON];
     await route.fulfill({ json: { banks, next: search.query || search.after ? null : [0, 9] } });

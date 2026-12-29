@@ -73,7 +73,7 @@ test("作者收回後留著最後一版，打錯代碼會說明；管理者下�
 
 test("共享題庫的搜尋框直接打代碼或貼連結，找得到那一份並加入", async ({ page }) => {
   await fakeAuthor(page);
-  await page.route("**/api/public-banks", (route) => route.fulfill({ json: { banks: [], next: null } }));
+  await page.route("**/api/public-banks?*", (route) => route.fulfill({ json: { banks: [], next: null } }));
   await page.goto("/my/shared");
   const find = page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" });
   await find.fill(CODE.toLowerCase());
