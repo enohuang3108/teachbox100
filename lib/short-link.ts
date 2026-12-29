@@ -65,8 +65,8 @@ export async function allowWrite(ip: string, bytes: number) {
 /** 用題庫代碼讀題庫：全校共用一個對外 IP，要夠一整個學校同時打開設定頁 */
 export const allowCodeRead = async (ip: string) => (await count(`code-read:${clientKey(ip)}`, 1, 60)) <= 120;
 
-/** 找共享題庫 */
-export const allowSearch = async (ip: string) => (await count(`public-search:${clientKey(ip)}`, 1, 60)) <= 60;
+/** 找共享題庫：全校共用一個對外 IP，跟讀代碼一樣多 */
+export const allowSearch = async (ip: string) => (await count(`public-search:${clientKey(ip)}`, 1, 60)) <= 120;
 
 const missKey = (ip: string) => `code-miss:${new Date().toISOString().slice(0, 10)}:${clientKey(ip)}`;
 /** 全站一起算、每小時歸零：分散在很多 IP 的亂猜也擋得到，擋到正常老師時最多等一小時 */
