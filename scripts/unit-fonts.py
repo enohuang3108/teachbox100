@@ -34,7 +34,7 @@ spec.loader.exec_module(home)
 
 # 單元頁畫面上的字來自這些地方。首頁的檔案、測試、stories、OG 圖、sitemap 不算
 SOURCES = ["app/**/*.ts", "app/**/*.tsx", "components/**/*.ts", "components/**/*.tsx", "components/**/*.js", "lib/**/*.ts"]
-SKIP = ("components/home/", "app/page.tsx", "app/home.config.ts", "opengraph-image", "app/sitemap", "app/llms", "app/sentry", "preview-", "/generated/")
+SKIP = ("lib/curriculum-banks", "components/home/", "app/page.tsx", "app/home.config.ts", "opengraph-image", "app/sitemap", "app/llms", "app/sentry", "preview-", "/generated/")
 
 
 def source_text():
