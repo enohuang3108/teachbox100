@@ -133,6 +133,7 @@ describe("要不要自動共享", () => {
 
   it("改成不共享時清快取失敗，再按一次就真的讀不到", async () => {
     const code = await share();
+    later(2 * 60_000); // 剛變動的那一分鐘不用快取
     await read(code);
     redis.failNext = true;
     await expect(setDefault("u1", false)).rejects.toThrow("redis down");
