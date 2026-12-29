@@ -1,0 +1,385 @@
+{
+ "questions": {
+  "g8-civics-001": {
+   "topic": "國家與民主政治"
+  },
+  "g8-civics-002": {
+   "topic": "地方政府與選舉",
+   "source": "公民投票法第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0020050&flno=2"
+  },
+  "g8-civics-003": {
+   "topic": "國家與民主政治"
+  },
+  "g8-civics-004": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法第 63 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=63"
+  },
+  "g8-civics-005": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 5 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=5"
+  },
+  "g8-civics-006": {
+   "topic": "憲法與人權",
+   "source": "中華民國憲法第 23 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=23"
+  },
+  "g8-civics-007": {
+   "topic": "行政法規與兒少保障",
+   "source": "道路交通管理處罰條例第 31 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0040012&flno=31"
+  },
+  "g8-civics-008": {
+   "topic": "地方政府與選舉",
+   "source": "公職人員選舉罷免法第 63 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0020010&flno=63"
+  },
+  "g8-civics-009": {
+   "topic": "地方政府與選舉",
+   "source": "地方制度法第 35 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0040003&flno=35"
+  },
+  "g8-civics-010": {
+   "topic": "犯罪與刑罰",
+   "source": "刑事訴訟法第 251 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010001&flno=251"
+  },
+  "g8-civics-011": {
+   "topic": "行政法規與兒少保障",
+   "source": "兒童及少年福利與權益保障法第 49 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=49"
+  },
+  "g8-civics-012": {
+   "topic": "民事規範"
+  },
+  "g8-civics-013": {
+   "topic": "民事規範",
+   "source": "鄉鎮市調解條例第 27 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0020003&flno=27"
+  },
+  "g8-civics-014": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=3"
+  },
+  "g8-civics-015": {
+   "topic": "政府組織與權力分立",
+   "source": "行政院組織法第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0010032&flno=3"
+  },
+  "g8-civics-016": {
+   "topic": "憲法與人權",
+   "source": "中華民國憲法第 22 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=22"
+  },
+  "g8-civics-017": {
+   "topic": "國家與民主政治",
+   "source": "中華民國憲法第 11 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=11"
+  },
+  "g8-civics-018": {
+   "topic": "民事規範",
+   "source": "民法第 79 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=79"
+  },
+  "g8-civics-019": {
+   "topic": "憲法與人權"
+  },
+  "g8-civics-020": {
+   "topic": "犯罪與刑罰",
+   "source": "刑事訴訟法第 88 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010001&flno=88"
+  },
+  "g8-civics-021": {
+   "topic": "憲法與人權",
+   "source": "中華民國憲法第 8 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=8"
+  },
+  "g8-civics-022": {
+   "topic": "憲法與人權",
+   "source": "中華民國憲法第 172 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=172"
+  },
+  "g8-civics-023": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法第 80 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=80"
+  },
+  "g8-civics-024": {
+   "topic": "政府組織與權力分立"
+  },
+  "g8-civics-025": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 6 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=6"
+  },
+  "g8-civics-026": {
+   "topic": "國家與民主政治"
+  },
+  "g8-civics-027": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=2"
+  },
+  "g8-civics-028": {
+   "topic": "憲法與人權",
+   "source": "中華民國憲法第 19 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=19"
+  },
+  "g8-civics-029": {
+   "topic": "國家與民主政治"
+  },
+  "g8-civics-030": {
+   "topic": "政府組織與權力分立",
+   "source": "中央法規標準法第 4 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030133&flno=4"
+  },
+  "g8-civics-031": {
+   "topic": "行政法規與兒少保障",
+   "source": "少年事件處理法第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010011&flno=3"
+  },
+  "g8-civics-032": {
+   "topic": "犯罪與刑罰",
+   "source": "中華民國刑法第 36 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=36"
+  },
+  "g8-civics-033": {
+   "topic": "國家與民主政治"
+  },
+  "g8-civics-034": {
+   "topic": "憲法與人權",
+   "source": "中華民國憲法第 171 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=171"
+  },
+  "g8-civics-035": {
+   "topic": "民事規範",
+   "source": "民法第 187 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=187"
+  },
+  "g8-civics-036": {
+   "topic": "民事規範",
+   "source": "著作權法第 64 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=64"
+  },
+  "g8-civics-037": {
+   "topic": "地方政府與選舉",
+   "source": "中華民國憲法增修條文第 4 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=4"
+  },
+  "g8-civics-038": {
+   "topic": "犯罪與刑罰",
+   "source": "刑事訴訟法第 128 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010001&flno=128"
+  },
+  "g8-civics-039": {
+   "topic": "地方政府與選舉",
+   "source": "公民投票法第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0020050&flno=2"
+  },
+  "g8-civics-040": {
+   "topic": "國家與民主政治"
+  },
+  "g8-civics-041": {
+   "topic": "憲法與人權"
+  },
+  "g8-civics-042": {
+   "topic": "行政法規與兒少保障",
+   "source": "行政程序法第 4 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=4"
+  },
+  "g8-civics-043": {
+   "topic": "國家與民主政治",
+   "source": "日本國憲法第 1、4 條 https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/dl-constitution.htm"
+  },
+  "g8-civics-044": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法第 62 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=62"
+  },
+  "g8-civics-045": {
+   "topic": "行政法規與兒少保障",
+   "source": "兒童及少年福利與權益保障法第 43 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=43"
+  },
+  "g8-civics-046": {
+   "topic": "憲法與人權",
+   "source": "中央法規標準法第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030133&flno=3"
+  },
+  "g8-civics-047": {
+   "topic": "地方政府與選舉",
+   "source": "公職人員選舉罷免法第 99 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0020010&flno=99"
+  },
+  "g8-civics-048": {
+   "topic": "地方政府與選舉",
+   "source": "中華民國憲法第 129 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=129"
+  },
+  "g8-civics-049": {
+   "topic": "民事規範",
+   "source": "民法第 153 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=153"
+  },
+  "g8-civics-050": {
+   "topic": "行政法規與兒少保障",
+   "source": "兒童及少年福利與權益保障法第 53 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=53"
+  },
+  "g8-civics-051": {
+   "topic": "地方政府與選舉",
+   "source": "地方制度法第 30 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0040003&flno=30"
+  },
+  "g8-civics-052": {
+   "topic": "行政法規與兒少保障",
+   "source": "行政訴訟法第 4 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030154&flno=4"
+  },
+  "g8-civics-053": {
+   "topic": "犯罪與刑罰",
+   "source": "中華民國刑法第 23 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=23"
+  },
+  "g8-civics-054": {
+   "topic": "犯罪與刑罰",
+   "source": "中華民國刑法第 18 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=18"
+  },
+  "g8-civics-055": {
+   "topic": "國家與民主政治"
+  },
+  "g8-civics-056": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 7 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=7"
+  },
+  "g8-civics-057": {
+   "topic": "國家與民主政治"
+  },
+  "g8-civics-058": {
+   "topic": "民事規範",
+   "source": "鄉鎮市調解條例第 1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0020003&flno=1"
+  },
+  "g8-civics-059": {
+   "topic": "憲法與人權",
+   "source": "中華民國憲法第 12 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=12"
+  },
+  "g8-civics-060": {
+   "topic": "犯罪與刑罰"
+  },
+  "g8-civics-061": {
+   "topic": "行政法規與兒少保障",
+   "source": "訴願法第 1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030020&flno=1"
+  },
+  "g8-civics-062": {
+   "topic": "國家與民主政治",
+   "source": "中華民國憲法第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=2"
+  },
+  "g8-civics-063": {
+   "topic": "政府組織與權力分立"
+  },
+  "g8-civics-064": {
+   "topic": "民事規範",
+   "source": "民法第 77 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=77"
+  },
+  "g8-civics-065": {
+   "topic": "行政法規與兒少保障",
+   "source": "中華民國刑法第 33 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=33"
+  },
+  "g8-civics-066": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 6 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=6"
+  },
+  "g8-civics-067": {
+   "topic": "地方政府與選舉"
+  },
+  "g8-civics-068": {
+   "topic": "地方政府與選舉",
+   "source": "公職人員選舉罷免法第 75 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0020010&flno=75"
+  },
+  "g8-civics-069": {
+   "topic": "民事規範",
+   "source": "著作權法第 10 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=10"
+  },
+  "g8-civics-070": {
+   "topic": "民事規範",
+   "source": "民法第 758 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=758"
+  },
+  "g8-civics-071": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 7 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=7"
+  },
+  "g8-civics-072": {
+   "topic": "地方政府與選舉",
+   "source": "中華民國憲法第 129 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=129"
+  },
+  "g8-civics-073": {
+   "topic": "民事規範",
+   "source": "民法第 231 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=231"
+  },
+  "g8-civics-074": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=3"
+  },
+  "g8-civics-075": {
+   "topic": "犯罪與刑罰"
+  },
+  "g8-civics-076": {
+   "topic": "憲法與人權",
+   "source": "中華民國憲法第 17 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=17"
+  },
+  "g8-civics-077": {
+   "topic": "憲法與人權",
+   "source": "中央法規標準法第 11 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030133&flno=11"
+  },
+  "g8-civics-078": {
+   "topic": "犯罪與刑罰",
+   "source": "中華民國刑法第 1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=1"
+  },
+  "g8-civics-079": {
+   "topic": "憲法與人權",
+   "source": "中華民國憲法第 11 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=11"
+  },
+  "g8-civics-080": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 5 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=5"
+  },
+  "g8-civics-081": {
+   "topic": "地方政府與選舉",
+   "source": "地方制度法第 59 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0040003&flno=59"
+  },
+  "g8-civics-082": {
+   "topic": "犯罪與刑罰",
+   "source": "刑事訴訟法第 93 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010001&flno=93"
+  },
+  "g8-civics-083": {
+   "topic": "地方政府與選舉",
+   "source": "中華民國憲法第 129 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=129"
+  },
+  "g8-civics-084": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=3"
+  },
+  "g8-civics-085": {
+   "topic": "國家與民主政治",
+   "source": "政黨法第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0020078&flno=3"
+  },
+  "g8-civics-086": {
+   "topic": "國家與民主政治"
+  },
+  "g8-civics-087": {
+   "topic": "國家與民主政治",
+   "source": "中華民國憲法第 1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=1"
+  },
+  "g8-civics-088": {
+   "topic": "民事規範",
+   "source": "民法第 184 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=184"
+  },
+  "g8-civics-089": {
+   "topic": "地方政府與選舉",
+   "source": "地方制度法第 5 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0040003&flno=5"
+  },
+  "g8-civics-090": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法第 77 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=77"
+  },
+  "g8-civics-091": {
+   "topic": "政府組織與權力分立",
+   "source": "中華民國憲法增修條文第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000002&flno=2"
+  },
+  "g8-civics-092": {
+   "topic": "憲法與人權",
+   "source": "中華民國憲法第 21 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0000001&flno=21"
+  },
+  "g8-civics-093": {
+   "topic": "地方政府與選舉",
+   "source": "地方制度法第 56 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0040003&flno=56"
+  },
+  "g8-civics-094": {
+   "topic": "犯罪與刑罰",
+   "source": "刑事訴訟法第 154 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010001&flno=154"
+  },
+  "g8-civics-095": {
+   "topic": "地方政府與選舉"
+  },
+  "g8-civics-096": {
+   "topic": "行政法規與兒少保障",
+   "source": "兒童及少年福利與權益保障法第 69 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0050001&flno=69"
+  },
+  "g8-civics-097": {
+   "topic": "行政法規與兒少保障",
+   "source": "國家賠償法第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0020004&flno=3"
+  },
+  "g8-civics-098": {
+   "topic": "犯罪與刑罰",
+   "source": "中華民國刑法第 33 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=33"
+  },
+  "g8-civics-099": {
+   "topic": "政府組織與權力分立"
+  },
+  "g8-civics-100": {
+   "topic": "行政法規與兒少保障",
+   "source": "少年事件處理法第 1 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0010011&flno=1"
+  }
+ }
+}

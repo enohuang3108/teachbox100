@@ -1,0 +1,1296 @@
+{
+ "id": "g6-chinese",
+ "title": "108 課綱 6 年級國語",
+ "grade": 6,
+ "subject": "國語文",
+ "questions": [
+  {
+   "id": "g6-chinese-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「停泊」的「泊」讀音是什麼？",
+   "options": [
+    "ㄆㄛˋ",
+    "ㄅㄞˊ",
+    "ㄅㄛˊ",
+    "ㄅㄛˋ"
+   ],
+   "answer": "ㄅㄛˊ",
+   "explanation": "「停泊」是船隻靠岸停下，「泊」讀ㄅㄛˊ。"
+  },
+  {
+   "id": "g6-chinese-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「先總說、再分說、最後總結」的文章結構叫做什麼？",
+   "options": [
+    "並列",
+    "總分總",
+    "順敘",
+    "倒敘"
+   ],
+   "answer": "總分總",
+   "explanation": "開頭和結尾都是總說，中間分開說明，是「總分總」。"
+  },
+  {
+   "id": "g6-chinese-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「節外生枝」的「節」，原本指什麼？",
+   "options": [
+    "枝幹相連處",
+    "節省金錢",
+    "精彩節目",
+    "傳統節日"
+   ],
+   "answer": "枝幹相連處",
+   "explanation": "「節」是草木枝幹相連的地方。旁邊又長出枝，比喻多出新的問題。"
+  },
+  {
+   "id": "g6-chinese-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「大聲呼ㄩˋ」的「ㄩˋ」，國字是哪一個？",
+   "options": [
+    "遇",
+    "喻",
+    "豫",
+    "籲"
+   ],
+   "answer": "籲",
+   "explanation": "「呼籲」是公開請求大家支持或響應，用「籲」。"
+  },
+  {
+   "id": "g6-chinese-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「我餓得可以吃下一頭牛」用了哪一種修辭？",
+   "options": [
+    "對偶",
+    "設問",
+    "摹聲",
+    "誇飾"
+   ],
+   "answer": "誇飾",
+   "explanation": "人不可能一次吃下一頭牛，故意說得誇張，強調非常餓。"
+  },
+  {
+   "id": "g6-chinese-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「請你把門關上。」是哪一種句子？",
+   "options": [
+    "被動句",
+    "祈使句",
+    "感嘆句",
+    "疑問句"
+   ],
+   "answer": "祈使句",
+   "explanation": "要求別人做事的句子，是祈使句。"
+  },
+  {
+   "id": "g6-chinese-007",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「假如明天放晴，我們就去爬山」，現在已經確定會去爬山嗎？",
+   "answer": "否",
+   "explanation": "「假如」表示還沒確定的假設，要放晴才會去。"
+  },
+  {
+   "id": "g6-chinese-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「時間像小偷，悄悄帶走童年」在感嘆什麼？",
+   "options": [
+    "時光匆匆過去",
+    "童年過得無聊",
+    "東西被人偷走",
+    "朋友不告而別"
+   ],
+   "answer": "時光匆匆過去",
+   "explanation": "把時間比成小偷，感嘆童年不知不覺就過去了。"
+  },
+  {
+   "id": "g6-chinese-009",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「校對文字」的「校」和「校園」的「校」讀音相同嗎？",
+   "answer": "否",
+   "explanation": "「校對」的「校」是比對、改正，讀ㄐㄧㄠˋ；「校園」的「校」讀ㄒㄧㄠˋ。"
+  },
+  {
+   "id": "g6-chinese-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "寫讀書報告時，用了別人寫的句子，應該怎麼做？",
+   "options": [
+    "說是自己想的",
+    "只寫自己名字",
+    "註明出處",
+    "改幾個字就好"
+   ],
+   "answer": "註明出處",
+   "explanation": "引用別人的文字要寫出來源，尊重作者。"
+  },
+  {
+   "id": "g6-chinese-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「己所不欲，勿施於人」的「勿」是什麼意思？",
+   "options": [
+    "一定",
+    "不要",
+    "常常",
+    "已經"
+   ],
+   "answer": "不要",
+   "explanation": "自己不喜歡的事，不要加在別人身上，「勿」是不要。"
+  },
+  {
+   "id": "g6-chinese-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用投影片做簡報，每一頁的文字怎麼寫比較好？",
+   "options": [
+    "簡短列出重點",
+    "只寫標題不說明",
+    "放上完整講稿",
+    "每頁寫滿段落"
+   ],
+   "answer": "簡短列出重點",
+   "explanation": "簡報重點清楚，聽的人才容易看懂。"
+  },
+  {
+   "id": "g6-chinese-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「愛迪生試了很多次才成功，可見堅持很重要。」用了哪一種論證方式？",
+   "options": [
+    "反證",
+    "比喻",
+    "舉例",
+    "引用"
+   ],
+   "answer": "舉例",
+   "explanation": "用愛迪生的事例來支持「堅持很重要」，是舉例。"
+  },
+  {
+   "id": "g6-chinese-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「我們怎麼能忘記他的幫助呢？」真正的意思是什麼？",
+   "options": [
+    "已經忘記",
+    "想問方法",
+    "不需要記得",
+    "不能忘記"
+   ],
+   "answer": "不能忘記",
+   "explanation": "這是反問的語氣，答案就在問題的反面：不能忘記。"
+  },
+  {
+   "id": "g6-chinese-015",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「重創」和「開創」的「創」讀音相同嗎？",
+   "answer": "否",
+   "explanation": "「重創」的「創」是傷害，讀ㄔㄨㄤ；「開創」的「創」是開始做，讀ㄔㄨㄤˋ。"
+  },
+  {
+   "id": "g6-chinese-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "讀書報告裡，寫「這本書讓我學會勇敢」，屬於哪一個部分？",
+   "options": [
+    "內容大意",
+    "作者介紹",
+    "讀後心得",
+    "書籍資料"
+   ],
+   "answer": "讀後心得",
+   "explanation": "寫出自己讀完以後的想法和收穫，是心得。"
+  },
+  {
+   "id": "g6-chinese-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「他對這裡的路＿＿，不用看地圖。」填哪個最恰當？",
+   "options": [
+    "瞭如指掌",
+    "似懂非懂",
+    "半信半疑",
+    "一無所知"
+   ],
+   "answer": "瞭如指掌",
+   "explanation": "「瞭如指掌」形容非常清楚，像看自己的手掌一樣。"
+  },
+  {
+   "id": "g6-chinese-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「真是太壯觀了」表達強烈的讚嘆，句尾最適合用哪一個標點？",
+   "options": [
+    "分號",
+    "冒號",
+    "頓號",
+    "驚嘆號"
+   ],
+   "answer": "驚嘆號",
+   "explanation": "驚嘆號用在語氣強烈的句子後面。"
+  },
+  {
+   "id": "g6-chinese-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "文章裡提到〈靜夜思〉這首詩，用的是哪一種標點？",
+   "options": [
+    "頓號",
+    "書名號",
+    "夾注號",
+    "引號"
+   ],
+   "answer": "書名號",
+   "explanation": "詩歌、文章的名稱用單書名號〈〉，書本用雙書名號《》。"
+  },
+  {
+   "id": "g6-chinese-020",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「有人說看漫畫沒有用，但是漫畫也能學到歷史。」作者認為漫畫沒有用嗎？",
+   "answer": "否",
+   "explanation": "「但是」後面才是作者的看法，他認為漫畫也有用。"
+  },
+  {
+   "id": "g6-chinese-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「老師稱讚小美」，改成「被」字句是哪一句？",
+   "options": [
+    "小美被老師稱讚",
+    "老師被小美稱讚",
+    "小美稱讚了老師",
+    "老師把小美稱讚"
+   ],
+   "answer": "小美被老師稱讚",
+   "explanation": "「被」字句把受到動作影響的人放前面，做動作的人放「被」後面。"
+  },
+  {
+   "id": "g6-chinese-022",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「他說沒關係，卻轉過頭去擦眼淚」，他真正的心情最可能是什麼？",
+   "options": [
+    "無聊",
+    "得意",
+    "難過",
+    "高興"
+   ],
+   "answer": "難過",
+   "explanation": "從轉頭擦眼淚的動作，可以看出他心裡難過。"
+  },
+  {
+   "id": "g6-chinese-023",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「他的演技首屈一指」，表示他的演技排在最前面嗎？",
+   "answer": "是",
+   "explanation": "彎下手指計算時最先彎的是大拇指，所以「首屈一指」表示第一。"
+  },
+  {
+   "id": "g6-chinese-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個成語和「風平浪靜」的意思相反？",
+   "options": [
+    "水平如鏡",
+    "月明星稀",
+    "晴空萬里",
+    "波濤洶湧"
+   ],
+   "answer": "波濤洶湧",
+   "explanation": "「風平浪靜」是沒有風浪，「波濤洶湧」是風浪很大。"
+  },
+  {
+   "id": "g6-chinese-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「誰言寸草心，報得三春暉」把母愛比成春天的什麼？",
+   "options": [
+    "花草",
+    "陽光",
+    "微風",
+    "雨水"
+   ],
+   "answer": "陽光",
+   "explanation": "「暉」是陽光，母愛像春天的陽光，孩子像小草，很難報答完。"
+  },
+  {
+   "id": "g6-chinese-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「小溪唱著歌，跳過一顆顆石頭」把小溪當成什麼來寫？",
+   "options": [
+    "鏡子",
+    "人",
+    "樂器",
+    "道路"
+   ],
+   "answer": "人",
+   "explanation": "小溪會唱歌、會跳，是把小溪當成人來寫的擬人。"
+  },
+  {
+   "id": "g6-chinese-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「溫故而知新」的「故」是什麼意思？",
+   "options": [
+    "學過的東西",
+    "古代的故事",
+    "從前的朋友",
+    "事情的原因"
+   ],
+   "answer": "學過的東西",
+   "explanation": "溫習學過的東西，從中得到新的體會。"
+  },
+  {
+   "id": "g6-chinese-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「美輪美奐」適合用來形容哪一樣東西？",
+   "options": [
+    "山上的風景",
+    "動聽的音樂",
+    "新蓋的大樓",
+    "漂亮的衣服"
+   ],
+   "answer": "新蓋的大樓",
+   "explanation": "「美輪美奐」形容房屋高大華麗，不適合形容風景或人。"
+  },
+  {
+   "id": "g6-chinese-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「聞雞起舞」形容人怎麼樣？",
+   "options": [
+    "容易受驚",
+    "活潑好動",
+    "多才多藝",
+    "勤奮努力"
+   ],
+   "answer": "勤奮努力",
+   "explanation": "祖逖半夜聽到雞叫就起來舞劍，比喻人把握時間、努力不懈。"
+  },
+  {
+   "id": "g6-chinese-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「慈母手中線，遊子身上衣」寫的是哪一種感情？",
+   "options": [
+    "愛國",
+    "友情",
+    "愛情",
+    "母愛"
+   ],
+   "answer": "母愛",
+   "explanation": "母親替要遠行的孩子縫衣服，寫出母親對孩子的愛。"
+  },
+  {
+   "id": "g6-chinese-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "議論文裡，作者最主要的看法叫做什麼？",
+   "options": [
+    "背景",
+    "論點",
+    "例子",
+    "標題"
+   ],
+   "answer": "論點",
+   "explanation": "論點是作者對一件事的主張，全文都在支持它。"
+  },
+  {
+   "id": "g6-chinese-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "看到「全館最低價」的廣告，最好怎麼做？",
+   "options": [
+    "轉傳給所有人",
+    "馬上多買一些",
+    "比較別家價格",
+    "相信一定最便宜"
+   ],
+   "answer": "比較別家價格",
+   "explanation": "廣告是為了吸引人購買，要自己查證、比較再決定。"
+  },
+  {
+   "id": "g6-chinese-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一段文字的第一句是「運動有許多好處」，後面最可能寫什麼？",
+   "options": [
+    "好處有哪些",
+    "運動會的日期",
+    "運動鞋的價錢",
+    "運動員的故鄉"
+   ],
+   "answer": "好處有哪些",
+   "explanation": "第一句是總說，後面會分別說明運動的好處。"
+  },
+  {
+   "id": "g6-chinese-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「自相矛盾」形容一個人怎麼樣？",
+   "options": [
+    "前後說法不合",
+    "做事很有條理",
+    "說話很有道理",
+    "喜歡和人吵架"
+   ],
+   "answer": "前後說法不合",
+   "explanation": "賣矛又賣盾的人說的話互相抵觸，比喻言行前後不合。"
+  },
+  {
+   "id": "g6-chinese-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「東施效顰」比喻什麼？",
+   "options": [
+    "勤學就能成功",
+    "盲目模仿而出醜",
+    "偷偷學會本領",
+    "天生長得漂亮"
+   ],
+   "answer": "盲目模仿而出醜",
+   "explanation": "東施學西施皺眉頭，反而更難看，比喻不看自己條件就亂模仿。"
+  },
+  {
+   "id": "g6-chinese-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「屏息以待」的「屏」讀音是什麼？",
+   "options": [
+    "ㄅㄧㄥˋ",
+    "ㄆㄧㄥˊ",
+    "ㄆㄧㄥˇ",
+    "ㄅㄧㄥˇ"
+   ],
+   "answer": "ㄅㄧㄥˇ",
+   "explanation": "「屏息」是忍住呼吸，「屏」讀ㄅㄧㄥˇ；「屏風」的「屏」讀ㄆㄧㄥˊ。"
+  },
+  {
+   "id": "g6-chinese-037",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「兩個黃鸝鳴翠柳，一行白鷺上青天」用了四個表示顏色的字嗎？",
+   "answer": "是",
+   "explanation": "「黃」、「翠」、「白」、「青」四個字都表示顏色。"
+  },
+  {
+   "id": "g6-chinese-038",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "廣告詞常常寫得簡短好記，是為了讓人留下印象嗎？",
+   "answer": "是",
+   "explanation": "廣告要在短時間內吸引人，所以用簡短好記的句子。"
+  },
+  {
+   "id": "g6-chinese-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「公園裡有榕樹、樟樹、楓樹＿＿，種類很多。」列舉沒說完，填哪個？",
+   "options": [
+    "句號",
+    "分號",
+    "刪節號",
+    "冒號"
+   ],
+   "answer": "刪節號",
+   "explanation": "還有很多沒有列出來，用刪節號表示省略。"
+  },
+  {
+   "id": "g6-chinese-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「他的意見一針見血」，表示他的意見怎麼樣？",
+   "options": [
+    "傷害別人",
+    "難以理解",
+    "太過囉嗦",
+    "說中重點"
+   ],
+   "answer": "說中重點",
+   "explanation": "「一針見血」比喻說話簡短，卻能直接說中要點。"
+  },
+  {
+   "id": "g6-chinese-041",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「蟬聲唧唧，像在歡送夏天」，「唧唧」是用文字寫聲音嗎？",
+   "answer": "是",
+   "explanation": "「唧唧」寫出蟬的叫聲，是摹聲。"
+  },
+  {
+   "id": "g6-chinese-042",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「慰藉」和「狼藉」的「藉」讀音相同嗎？",
+   "answer": "否",
+   "explanation": "「慰藉」的「藉」讀ㄐㄧㄝˋ，「狼藉」的「藉」讀ㄐㄧˊ。"
+  },
+  {
+   "id": "g6-chinese-043",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「只有持續練習，才能學會游泳」，意思是不練習也學得會嗎？",
+   "answer": "否",
+   "explanation": "「只有……才……」表示一定要有這個條件，才會有這個結果。"
+  },
+  {
+   "id": "g6-chinese-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「他一到家，就開始寫功課」，哪一件事先發生？",
+   "options": [
+    "寫功課",
+    "到家",
+    "看不出先後",
+    "同時發生"
+   ],
+   "answer": "到家",
+   "explanation": "「一……就……」表示兩件事接著發生，前面的先發生。"
+  },
+  {
+   "id": "g6-chinese-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個成語用來稱讚人非常謙虛？",
+   "options": [
+    "目中無人",
+    "自命不凡",
+    "虛懷若谷",
+    "孤陋寡聞"
+   ],
+   "answer": "虛懷若谷",
+   "explanation": "「虛懷若谷」形容心胸像山谷一樣寬大，非常謙虛。"
+  },
+  {
+   "id": "g6-chinese-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「白髮蒼蒼」的「蒼蒼」指什麼顏色？",
+   "options": [
+    "灰白色",
+    "金黃色",
+    "翠綠色",
+    "深藍色"
+   ],
+   "answer": "灰白色",
+   "explanation": "「蒼」是多義字，形容頭髮時是灰白色，形容天空時是深青色。"
+  },
+  {
+   "id": "g6-chinese-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「我主張多走路，因為走路能讓身體健康。」哪一部分是理由？",
+   "options": [
+    "沒有寫出理由",
+    "我主張多走路",
+    "能讓身體健康",
+    "多走路"
+   ],
+   "answer": "能讓身體健康",
+   "explanation": "「因為」後面說的是支持主張的理由。"
+  },
+  {
+   "id": "g6-chinese-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「我不知道他什麼時候回來」句尾要用哪一個標點？",
+   "options": [
+    "問號",
+    "句號",
+    "頓號",
+    "冒號"
+   ],
+   "answer": "句號",
+   "explanation": "雖然有「什麼時候」，但整句是在說明一件事，不是發問，用句號。"
+  },
+  {
+   "id": "g6-chinese-049",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「一鼓作氣」是指趁著氣勢把事情一次做完嗎？",
+   "answer": "是",
+   "explanation": "第一次敲戰鼓時士氣最旺盛，比喻做事要趁著開始的勇氣一次完成。"
+  },
+  {
+   "id": "g6-chinese-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「一粥一飯，當思來處不易」提醒人要怎麼做？",
+   "options": [
+    "愛惜食物",
+    "早起煮飯",
+    "少吃一點",
+    "準時吃飯"
+   ],
+   "answer": "愛惜食物",
+   "explanation": "即使是一碗粥、一碗飯，也要想到得來不容易。"
+  },
+  {
+   "id": "g6-chinese-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個成語和「杞人憂天」的意思最接近？",
+   "options": [
+    "胸有成竹",
+    "樂天知命",
+    "未雨綢繆",
+    "庸人自擾"
+   ],
+   "answer": "庸人自擾",
+   "explanation": "兩個成語都指為不必要的事煩惱。"
+  },
+  {
+   "id": "g6-chinese-052",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「知識就是力量，力量來自學習」用了哪一種修辭？",
+   "options": [
+    "對偶",
+    "誇飾",
+    "頂真",
+    "擬人"
+   ],
+   "answer": "頂真",
+   "explanation": "前句最後的「力量」又放在後句開頭，是頂真。"
+  },
+  {
+   "id": "g6-chinese-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「街上飄來烤番薯的香味」是哪一種感官的描寫？",
+   "options": [
+    "視覺",
+    "嗅覺",
+    "觸覺",
+    "聽覺"
+   ],
+   "answer": "嗅覺",
+   "explanation": "香味是用鼻子聞到的，屬於嗅覺的描寫。"
+  },
+  {
+   "id": "g6-chinese-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個語詞的「假」讀ㄐㄧㄚˋ？",
+   "options": [
+    "假期",
+    "假如",
+    "真假",
+    "假裝"
+   ],
+   "answer": "假期",
+   "explanation": "「假期」的「假」是休息的日子，讀第四聲；其他三個都讀第三聲。"
+  },
+  {
+   "id": "g6-chinese-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「他做事總是＿＿，開始很認真，後來就隨便。」填哪個最恰當？",
+   "options": [
+    "持之以恆",
+    "有始有終",
+    "一絲不苟",
+    "虎頭蛇尾"
+   ],
+   "answer": "虎頭蛇尾",
+   "explanation": "開頭大、結尾小，像老虎的頭、蛇的尾巴，比喻做事不能堅持。"
+  },
+  {
+   "id": "g6-chinese-056",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「白日依山盡，黃河入海流」這兩句是對偶嗎？",
+   "answer": "是",
+   "explanation": "兩句字數相同，「白日」對「黃河」、「依山」對「入海」，是對偶。"
+  },
+  {
+   "id": "g6-chinese-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「三人行，必有我師焉」告訴我們什麼？",
+   "options": [
+    "向身邊的人學習",
+    "出門要找同伴",
+    "走路要注意安全",
+    "當老師很辛苦"
+   ],
+   "answer": "向身邊的人學習",
+   "explanation": "意思是幾個人在一起，其中一定有值得我學習的人。"
+  },
+  {
+   "id": "g6-chinese-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「殷紅的血跡」的「殷」讀音是什麼？",
+   "options": [
+    "ㄧㄣˇ",
+    "ㄧㄢ",
+    "ㄧㄢˋ",
+    "ㄧㄣ"
+   ],
+   "answer": "ㄧㄢ",
+   "explanation": "「殷紅」是深紅色，「殷」讀ㄧㄢ；「殷勤」的「殷」讀ㄧㄣ。"
+  },
+  {
+   "id": "g6-chinese-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "演講稿的開頭，通常要先做什麼？",
+   "options": [
+    "列出參考資料",
+    "總結全部重點",
+    "向聽眾問好",
+    "感謝大家聆聽"
+   ],
+   "answer": "向聽眾問好",
+   "explanation": "演講先問候聽眾，再說明主題，最後才總結和道謝。"
+  },
+  {
+   "id": "g6-chinese-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個成語有錯別字？",
+   "options": [
+    "不遺餘力",
+    "理直氣壯",
+    "興高采烈",
+    "迫不急待"
+   ],
+   "answer": "迫不急待",
+   "explanation": "應寫作「迫不及待」，意思是急得來不及等待。"
+  },
+  {
+   "id": "g6-chinese-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「嗚——火車開動了！」破折號在這裡表示什麼？",
+   "options": [
+    "並列的詞",
+    "聲音延長",
+    "書的名稱",
+    "話題轉變"
+   ],
+   "answer": "聲音延長",
+   "explanation": "「嗚」是火車長長的汽笛聲，破折號表示聲音拉長。"
+  },
+  {
+   "id": "g6-chinese-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「刻舟求劍」比喻人怎麼樣？",
+   "options": [
+    "做事很細心",
+    "喜歡跟人比較",
+    "不懂得變通",
+    "說話不算話"
+   ],
+   "answer": "不懂得變通",
+   "explanation": "船已經走了，還照船上的記號找劍，比喻死守方法、不知變通。"
+  },
+  {
+   "id": "g6-chinese-063",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想說服大家節約用水，哪一項資料最有說服力？",
+   "options": [
+    "缺水的調查數據",
+    "描寫海浪的詩",
+    "水上樂園門票價",
+    "自己玩水的照片"
+   ],
+   "answer": "缺水的調查數據",
+   "explanation": "調查數據是具體的事實，能支持節約用水的主張。"
+  },
+  {
+   "id": "g6-chinese-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「小美唱得真好，大家都很＿＿她的歌聲。」填哪個最恰當？",
+   "options": [
+    "懷疑",
+    "感激",
+    "責備",
+    "讚賞"
+   ],
+   "answer": "讚賞",
+   "explanation": "歌唱得好，大家會稱讚、欣賞，用「讚賞」。"
+  },
+  {
+   "id": "g6-chinese-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「揠苗助長」的「揠」是什麼動作？",
+   "options": [
+    "剪斷",
+    "拔起",
+    "澆灌",
+    "踩踏"
+   ],
+   "answer": "拔起",
+   "explanation": "農夫把禾苗拔高，苗反而枯死，比喻做事太急反而有害。"
+  },
+  {
+   "id": "g6-chinese-066",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「居安思危」是提醒人在平安時也要想到危險嗎？",
+   "answer": "是",
+   "explanation": "意思是處在安全的環境，也要想到可能發生的危險，先做準備。"
+  },
+  {
+   "id": "g6-chinese-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「歷歷在目」的「歷歷」是什麼意思？",
+   "options": [
+    "非常高大",
+    "數量很少",
+    "清楚分明",
+    "模糊不清"
+   ],
+   "answer": "清楚分明",
+   "explanation": "「歷歷」是清楚的樣子，全句指事情像在眼前一樣清楚。"
+  },
+  {
+   "id": "g6-chinese-068",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "寓言故事的重點，通常是故事裡動物的外形嗎？",
+   "answer": "否",
+   "explanation": "寓言是借故事說道理，重點在故事要告訴人的道理。"
+  },
+  {
+   "id": "g6-chinese-069",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「全神貫注」的「注」是集中的意思嗎？",
+   "answer": "是",
+   "explanation": "「注」在這裡是集中，指把精神全部集中在一件事上。"
+  },
+  {
+   "id": "g6-chinese-070",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「哥哥一邊聽音樂，一邊整理房間」，兩件事同時進行嗎？",
+   "answer": "是",
+   "explanation": "「一邊……一邊……」表示兩個動作同時進行。"
+  },
+  {
+   "id": "g6-chinese-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「迫在眉睫」形容事情怎麼樣？",
+   "options": [
+    "非常神祕",
+    "非常順利",
+    "非常細小",
+    "非常緊急"
+   ],
+   "answer": "非常緊急",
+   "explanation": "「睫」是眼睫毛，事情近得像在眉毛和睫毛前，形容非常緊急。"
+  },
+  {
+   "id": "g6-chinese-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「皎ㄐㄧㄝˊ的月光」的「ㄐㄧㄝˊ」，國字是哪一個？",
+   "options": [
+    "潔",
+    "結",
+    "捷",
+    "劫"
+   ],
+   "answer": "潔",
+   "explanation": "「皎潔」形容月光明亮潔白，用「潔」。"
+  },
+  {
+   "id": "g6-chinese-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「小安非常高興的唱歌」，「非常」修飾哪一個詞？",
+   "options": [
+    "唱歌",
+    "小安",
+    "高興",
+    "歌"
+   ],
+   "answer": "高興",
+   "explanation": "「非常」是副詞，說明高興的程度。"
+  },
+  {
+   "id": "g6-chinese-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「我們或者搭車，或者走路」，前後是什麼關係？",
+   "options": [
+    "選擇",
+    "因果",
+    "遞進",
+    "轉折"
+   ],
+   "answer": "選擇",
+   "explanation": "「或者……或者……」表示從幾件事中選一件，是選擇關係。"
+  },
+  {
+   "id": "g6-chinese-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「他喜歡戶外活動：爬山、游泳、騎車。」冒號的作用是什麼？",
+   "options": [
+    "表示話沒說完",
+    "引出下文",
+    "隔開並列的詞",
+    "表示驚訝"
+   ],
+   "answer": "引出下文",
+   "explanation": "冒號先提出總說，再引出後面一項一項的內容。"
+  },
+  {
+   "id": "g6-chinese-076",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「削減經費」的「削」讀ㄒㄩㄝˋ嗎？",
+   "answer": "是",
+   "explanation": "「削減」是減少，「削」讀ㄒㄩㄝˋ。"
+  },
+  {
+   "id": "g6-chinese-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "讀一篇文章，把各段重點整理起來，可以幫助了解全文大意嗎？",
+   "answer": "是",
+   "explanation": "先找出每一段的重點，再合起來，就能掌握全文大意。"
+  },
+  {
+   "id": "g6-chinese-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「難以望其項背」表示和對方比起來怎麼樣？",
+   "options": [
+    "已經超過他",
+    "實力差不多",
+    "快要追上了",
+    "遠遠比不上"
+   ],
+   "answer": "遠遠比不上",
+   "explanation": "「項背」是脖子和背部。連背影都看不到，表示遠遠比不上。"
+  },
+  {
+   "id": "g6-chinese-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「大聲喧ㄏㄨㄚˊ」的「ㄏㄨㄚˊ」，國字是哪一個？",
+   "options": [
+    "譁",
+    "劃",
+    "滑",
+    "華"
+   ],
+   "answer": "譁",
+   "explanation": "「喧譁」是大聲吵鬧，和說話有關，用「言」部的「譁」；也有人寫作「嘩」。"
+  },
+  {
+   "id": "g6-chinese-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「同學們＿＿，很快就把教室打掃乾淨。」填哪個最恰當？",
+   "options": [
+    "七嘴八舌",
+    "袖手旁觀",
+    "同心協力",
+    "各自為政"
+   ],
+   "answer": "同心協力",
+   "explanation": "大家一起努力，才會很快打掃完，用「同心協力」。"
+  },
+  {
+   "id": "g6-chinese-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「獨在異鄉為異客，每逢佳節倍思親」表達哪一種心情？",
+   "options": [
+    "歡度節日",
+    "想念家人",
+    "結交朋友",
+    "喜愛旅行"
+   ],
+   "answer": "想念家人",
+   "explanation": "一個人在外地，遇到節日就更加想念親人。"
+  },
+  {
+   "id": "g6-chinese-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "議論文的最後一段，通常做什麼？",
+   "options": [
+    "寫出故事開頭",
+    "描寫四周風景",
+    "介紹新的人物",
+    "再次強調主張"
+   ],
+   "answer": "再次強調主張",
+   "explanation": "結論會總結前面的理由，再次強調作者的主張。"
+  },
+  {
+   "id": "g6-chinese-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「天空是藍的，海洋是藍的，我的心情也是藍的」用了哪一種修辭？",
+   "options": [
+    "誇飾",
+    "設問",
+    "摹聲",
+    "排比"
+   ],
+   "answer": "排比",
+   "explanation": "三個句子的結構相似、接連出現，是排比。"
+  },
+  {
+   "id": "g6-chinese-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "《論語》主要記錄哪一個人和學生的言行？",
+   "options": [
+    "老子",
+    "孔子",
+    "李白",
+    "莊子"
+   ],
+   "answer": "孔子",
+   "explanation": "《論語》記錄孔子和弟子的言語行為。"
+  },
+  {
+   "id": "g6-chinese-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個語詞的「分」讀ㄈㄣ？",
+   "options": [
+    "分配",
+    "充分",
+    "本分",
+    "分量"
+   ],
+   "answer": "分配",
+   "explanation": "「分配」的「分」是分開，讀第一聲；其他三個都讀第四聲。"
+  },
+  {
+   "id": "g6-chinese-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「這場表演太精彩，觀眾看得＿＿。」填哪個最恰當？",
+   "options": [
+    "東張西望",
+    "心不在焉",
+    "目不轉睛",
+    "昏昏欲睡"
+   ],
+   "answer": "目不轉睛",
+   "explanation": "「目不轉睛」是眼睛動也不動的看，形容非常專心。"
+  },
+  {
+   "id": "g6-chinese-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「塞翁失馬」告訴我們什麼道理？",
+   "options": [
+    "朋友要互相幫忙",
+    "東西要收藏好",
+    "說話要算話",
+    "壞事可能變好事"
+   ],
+   "answer": "壞事可能變好事",
+   "explanation": "塞上老人丟了馬，後來馬卻帶回好馬，比喻一時受損可能因此得到好處。"
+  },
+  {
+   "id": "g6-chinese-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「陶ㄧㄝˇ性情」的「ㄧㄝˇ」，國字是哪一個？",
+   "options": [
+    "也",
+    "冶",
+    "治",
+    "野"
+   ],
+   "answer": "冶",
+   "explanation": "「陶冶」是慢慢培養性情，「冶」是冰部，比水部的「治」少一點。"
+  },
+  {
+   "id": "g6-chinese-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「孤舟簑笠翁，獨釣寒江雪」描寫的是哪一個季節？",
+   "options": [
+    "冬天",
+    "春天",
+    "秋天",
+    "夏天"
+   ],
+   "answer": "冬天",
+   "explanation": "「寒江雪」寫出江上下著雪的寒冷景象，是冬天。"
+  },
+  {
+   "id": "g6-chinese-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一句說的是可以查證的事實？",
+   "options": [
+    "貓比狗可愛",
+    "這本書很無聊",
+    "一星期有七天",
+    "夏天最讓人開心"
+   ],
+   "answer": "一星期有七天",
+   "explanation": "一星期有七天可以查證；其他三句是個人的看法，每個人不同。"
+  },
+  {
+   "id": "g6-chinese-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想說明「守時很重要」，寫「不守時會失去別人的信任」，是哪種論證？",
+   "options": [
+    "比喻",
+    "引用",
+    "正證",
+    "反證"
+   ],
+   "answer": "反證",
+   "explanation": "從不守時的壞處來證明守時的重要，是反面論證。"
+  },
+  {
+   "id": "g6-chinese-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「＿＿路途遙遠，他＿＿堅持前往。」填哪組最恰當？",
+   "options": [
+    "由於…因此",
+    "儘管…仍然",
+    "與其…不如",
+    "不但…而且"
+   ],
+   "answer": "儘管…仍然",
+   "explanation": "路遠和堅持前往是轉折關係，用「儘管……仍然……」。"
+  },
+  {
+   "id": "g6-chinese-093",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "他氣得轉過頭說：「好、好，都是你對！」他真心同意對方嗎？",
+   "answer": "否",
+   "explanation": "從生氣、轉過頭可以看出他說的是反話，其實並不同意。"
+  },
+  {
+   "id": "g6-chinese-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「雖然」、「因為」、「而且」是哪一種詞？",
+   "options": [
+    "量詞",
+    "動詞",
+    "連接詞",
+    "名詞"
+   ],
+   "answer": "連接詞",
+   "explanation": "這些詞用來連接語詞或句子，是連接詞。"
+  },
+  {
+   "id": "g6-chinese-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「書是知識的寶庫」這個比喻，想說書怎麼樣？",
+   "options": [
+    "有豐富的知識",
+    "應該鎖起來",
+    "價錢非常昂貴",
+    "外表很漂亮"
+   ],
+   "answer": "有豐富的知識",
+   "explanation": "這句是譬喻，把書比成裝滿寶物的庫房，表示書裡有許多知識。"
+  },
+  {
+   "id": "g6-chinese-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「滴水穿石」鼓勵人要有什麼樣的精神？",
+   "options": [
+    "恆心",
+    "警覺心",
+    "同情心",
+    "好奇心"
+   ],
+   "answer": "恆心",
+   "explanation": "水滴得久了可以穿透石頭，比喻只要有恆心就能成功。"
+  },
+  {
+   "id": "g6-chinese-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「歸咎」是什麼意思？",
+   "options": [
+    "把功勞讓給別人",
+    "把資料分類整理",
+    "把過錯推給人或事",
+    "把東西還給主人"
+   ],
+   "answer": "把過錯推給人或事",
+   "explanation": "「咎」是過錯，「歸咎」是把過錯算在某人或某事上。"
+  },
+  {
+   "id": "g6-chinese-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一句的「計畫」是動詞？",
+   "options": [
+    "寫一份計畫",
+    "計畫很周詳",
+    "這是新計畫",
+    "他計畫去旅行"
+   ],
+   "answer": "他計畫去旅行",
+   "explanation": "「計畫去旅行」的「計畫」是打算，表示動作；其他三個是名詞。"
+  },
+  {
+   "id": "g6-chinese-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「沒有人不喜歡這首歌」的意思是什麼？",
+   "options": [
+    "只有少數人喜歡",
+    "每個人都喜歡",
+    "沒有人喜歡",
+    "有些人不喜歡"
+   ],
+   "answer": "每個人都喜歡",
+   "explanation": "「沒有人不」是雙重否定，意思等於「每個人都」。"
+  },
+  {
+   "id": "g6-chinese-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「不求甚解」的「甚」是什麼意思？",
+   "options": [
+    "錯誤、缺點",
+    "美好、出色",
+    "過分、非常",
+    "什麼、哪個"
+   ],
+   "answer": "過分、非常",
+   "explanation": "「不求甚解」指只求知道大概，不求深入了解，「甚」表示程度深。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

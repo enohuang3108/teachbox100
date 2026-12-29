@@ -1,0 +1,1296 @@
+{
+ "id": "g3-science",
+ "title": "108 課綱 3 年級自然",
+ "grade": 3,
+ "subject": "自然",
+ "questions": [
+  {
+   "id": "g3-science-001",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "漏斗插在瓶口，周圍用黏土封緊，倒水時流不太下去，為什麼？",
+   "options": [
+    "瓶裡有空氣",
+    "黏土會吸水",
+    "漏斗有磁力",
+    "水變得太輕"
+   ],
+   "answer": "瓶裡有空氣",
+   "explanation": "瓶裡的空氣出不來，占著位子，水就不容易進去。"
+  },
+  {
+   "id": "g3-science-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "夏天把打開的鮮奶放在桌上一整天，最可能怎麼樣？",
+   "options": [
+    "變得更好喝",
+    "完全沒有改變",
+    "變酸壞掉",
+    "變得更新鮮"
+   ],
+   "answer": "變酸壞掉",
+   "explanation": "溫度高時鮮奶容易壞掉，不可以再喝。"
+  },
+  {
+   "id": "g3-science-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兔子的眼睛長在頭的兩側，這樣有什麼好處？",
+   "options": [
+    "睡覺不用閉眼",
+    "看到的範圍大",
+    "晚上會自己發光",
+    "可以看得到顏色"
+   ],
+   "answer": "看到的範圍大",
+   "explanation": "眼睛在兩側能看到更廣的範圍，早點發現敵人。"
+  },
+  {
+   "id": "g3-science-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想把葉子上細細的葉脈看清楚，用什麼工具最適合？",
+   "options": [
+    "溫度計",
+    "磅秤",
+    "望遠鏡",
+    "放大鏡"
+   ],
+   "answer": "放大鏡",
+   "explanation": "放大鏡能把近處的小東西放大，適合看葉脈。"
+  },
+  {
+   "id": "g3-science-005",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "鐵迴紋針掉進玻璃杯的水裡，磁鐵貼著杯子外面吸得到嗎？",
+   "answer": "是",
+   "explanation": "磁力可以穿過玻璃和水，迴紋針會被吸過來。"
+  },
+  {
+   "id": "g3-science-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把塑膠袋張開揮一揮再綁緊，袋子鼓鼓的，裡面裝了什麼？",
+   "options": [
+    "什麼都沒有",
+    "空氣",
+    "水",
+    "沙子"
+   ],
+   "answer": "空氣",
+   "explanation": "空氣看不見，但是會占有空間，把袋子撐開。"
+  },
+  {
+   "id": "g3-science-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣黑熊的胸前，有什麼形狀的淺色斑紋？",
+   "options": [
+    "圓形",
+    "方形",
+    "V 字形",
+    "星形"
+   ],
+   "answer": "V 字形",
+   "explanation": "臺灣黑熊全身黑色，胸前有明顯的 V 字形斑紋。"
+  },
+  {
+   "id": "g3-science-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "裝冰水的杯子外面有小水珠，水珠是從哪裡來的？",
+   "options": [
+    "桌子上的水",
+    "杯子裂開漏水",
+    "杯子裡的冰水",
+    "空氣中的水蒸氣"
+   ],
+   "answer": "空氣中的水蒸氣",
+   "explanation": "空氣中的水蒸氣遇到冰冷的杯子，凝結成小水珠。"
+  },
+  {
+   "id": "g3-science-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種動物主要用後腳跳著前進？",
+   "options": [
+    "袋鼠",
+    "蛇",
+    "烏龜",
+    "大象"
+   ],
+   "answer": "袋鼠",
+   "explanation": "袋鼠的後腳粗壯有力，適合跳躍。"
+  },
+  {
+   "id": "g3-science-010",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "天氣預報說會下雨，就一定會下雨嗎？",
+   "answer": "否",
+   "explanation": "預報說的是可能的變化，要隨時注意最新的預報。"
+  },
+  {
+   "id": "g3-science-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "不認識的白色粉末，可以用嘴巴嚐嚐看是什麼嗎？",
+   "answer": "否",
+   "explanation": "不知道的東西可能有毒，不可以放進嘴巴。"
+  },
+  {
+   "id": "g3-science-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "針筒裝滿空氣，堵住出口再往下推，會怎麼樣？",
+   "options": [
+    "一推就推到底",
+    "完全推不動",
+    "可以推下去一些",
+    "空氣會變成水"
+   ],
+   "answer": "可以推下去一些",
+   "explanation": "空氣可以被壓縮，放手後又會彈回來。"
+  },
+  {
+   "id": "g3-science-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "空氣流動時，會形成什麼？",
+   "options": [
+    "影子",
+    "風",
+    "雨",
+    "雲"
+   ],
+   "answer": "風",
+   "explanation": "搧扇子讓空氣流動，就會感覺到風。"
+  },
+  {
+   "id": "g3-science-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一塊長條形磁鐵，哪裡的磁力最強？",
+   "options": [
+    "每個地方一樣",
+    "只有左邊",
+    "正中間",
+    "兩端"
+   ],
+   "answer": "兩端",
+   "explanation": "長條磁鐵的兩端是磁極，能吸住最多迴紋針。"
+  },
+  {
+   "id": "g3-science-015",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只用手摸，就能知道水溫剛好是幾度嗎？",
+   "answer": "否",
+   "explanation": "手的感覺不準確，要用溫度計測量才知道。"
+  },
+  {
+   "id": "g3-science-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想比較兩塊磁鐵的磁力，可以比較什麼？",
+   "options": [
+    "吸起幾個迴紋針",
+    "哪一塊比較亮",
+    "哪一塊比較長",
+    "哪一塊比較重"
+   ],
+   "answer": "吸起幾個迴紋針",
+   "explanation": "用同樣的鐵迴紋針，吸起的數量越多，磁力越強。"
+  },
+  {
+   "id": "g3-science-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "烏龜遇到危險時，常常會怎麼做？",
+   "options": [
+    "噴出墨汁",
+    "飛到樹上",
+    "縮進殼裡",
+    "把殼脫掉"
+   ],
+   "answer": "縮進殼裡",
+   "explanation": "烏龜的殼很硬，頭和腳縮進去可以保護自己。"
+  },
+  {
+   "id": "g3-science-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "魚在水裡游動、保持平衡，主要靠哪個部位？",
+   "options": [
+    "鰭",
+    "鱗片",
+    "鰓",
+    "眼睛"
+   ],
+   "answer": "鰭",
+   "explanation": "魚擺動身體和鰭來游動，鰓是用來呼吸的。"
+  },
+  {
+   "id": "g3-science-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一朵花中，顏色鮮豔、常能吸引昆蟲的是哪個部分？",
+   "options": [
+    "花萼",
+    "花瓣",
+    "雌蕊",
+    "雄蕊"
+   ],
+   "answer": "花瓣",
+   "explanation": "大多數花的花瓣顏色鮮豔，能吸引昆蟲來拜訪。"
+  },
+  {
+   "id": "g3-science-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "針筒改裝滿水，堵住出口再往下推，會怎麼樣？",
+   "options": [
+    "水會馬上結冰",
+    "很容易推到底",
+    "水會變成空氣",
+    "幾乎推不動"
+   ],
+   "answer": "幾乎推不動",
+   "explanation": "水很難被壓縮，所以幾乎推不下去，空氣就可以。"
+  },
+  {
+   "id": "g3-science-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "測量下了多少雨，要用哪一種工具？",
+   "options": [
+    "放大鏡",
+    "雨量筒",
+    "溫度計",
+    "風向計"
+   ],
+   "answer": "雨量筒",
+   "explanation": "雨量筒收集雨水，看水的高度就知道雨量。"
+  },
+  {
+   "id": "g3-science-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣哪個時期最常受到颱風影響？",
+   "options": [
+    "冬春兩季",
+    "只有春天",
+    "只有冬天",
+    "夏秋兩季"
+   ],
+   "answer": "夏秋兩季",
+   "explanation": "影響臺灣的颱風大多出現在 7 月到 9 月。"
+  },
+  {
+   "id": "g3-science-023",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "把熱熱的液體豬油放進冰箱，會變成白白的固體嗎？",
+   "answer": "是",
+   "explanation": "豬油遇冷會凝固，再加熱又會變回液體。"
+  },
+  {
+   "id": "g3-science-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "藍色的蝶豆花茶加進檸檬汁，顏色會怎麼樣？",
+   "options": [
+    "變成綠色",
+    "變成黑色",
+    "變成紫紅色",
+    "完全不變"
+   ],
+   "answer": "變成紫紅色",
+   "explanation": "蝶豆花的汁液遇到酸性的檸檬汁，顏色會改變。"
+  },
+  {
+   "id": "g3-science-025",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "馬鈴薯長在土裡，所以我們吃的部分是根嗎？",
+   "answer": "否",
+   "explanation": "我們吃的馬鈴薯是膨大的莖，上面的芽眼會長出新芽。"
+  },
+  {
+   "id": "g3-science-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "榕樹的枝條上垂下一條條像鬍鬚的東西，是什麼？",
+   "options": [
+    "氣根",
+    "種子",
+    "葉脈",
+    "果實"
+   ],
+   "answer": "氣根",
+   "explanation": "榕樹的氣根從枝條長出來，碰到土後會慢慢變粗。"
+  },
+  {
+   "id": "g3-science-027",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "磁鐵可以吸起木頭做的筷子嗎？",
+   "answer": "否",
+   "explanation": "木頭不含鐵，所以磁鐵吸不起來。"
+  },
+  {
+   "id": "g3-science-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「北風」是指風從哪裡吹過來？",
+   "options": [
+    "南方",
+    "北方",
+    "西方",
+    "東方"
+   ],
+   "answer": "北方",
+   "explanation": "風向是指風吹來的方向，北風就是從北方吹來。"
+  },
+  {
+   "id": "g3-science-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看溫度計的刻度時，眼睛要在什麼位置？",
+   "options": [
+    "比液面高很多",
+    "比液面低很多",
+    "和液面一樣高",
+    "從最上面往下看"
+   ],
+   "answer": "和液面一樣高",
+   "explanation": "眼睛和液面同高，讀到的度數才正確。"
+  },
+  {
+   "id": "g3-science-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "水大約在攝氏幾度，會開始結冰？",
+   "options": [
+    "0 度",
+    "100 度",
+    "10 度",
+    "50 度"
+   ],
+   "answer": "0 度",
+   "explanation": "平常的水在攝氏 0 度左右會開始結冰。"
+  },
+  {
+   "id": "g3-science-031",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "杯底塞緊衛生紙，杯口朝下直直壓進水裡，紙會溼嗎？",
+   "answer": "否",
+   "explanation": "杯子裡有空氣占著位子，水進不到杯底，紙就不會溼。"
+  },
+  {
+   "id": "g3-science-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "菜苗長得太擠，拔掉一些較弱的小苗，叫做什麼？",
+   "options": [
+    "鬆土",
+    "播種",
+    "施肥",
+    "間拔"
+   ],
+   "answer": "間拔",
+   "explanation": "間拔讓留下來的菜有足夠的空間、陽光和養分。"
+  },
+  {
+   "id": "g3-science-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "稻子的葉脈，大多怎麼排列？",
+   "options": [
+    "平行排列",
+    "像星星",
+    "像魚網",
+    "像圓圈"
+   ],
+   "answer": "平行排列",
+   "explanation": "稻子的葉脈一條一條平行，屬於平行脈。"
+  },
+  {
+   "id": "g3-science-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用線水平吊起長條磁鐵，附近沒有別的磁鐵和鐵，停下時兩端會指向哪裡？",
+   "options": [
+    "風吹的方向",
+    "南北方向",
+    "東西方向",
+    "太陽的方向"
+   ],
+   "answer": "南北方向",
+   "explanation": "磁鐵可以自由轉動時，會停在南北方向。"
+  },
+  {
+   "id": "g3-science-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種食物嚐起來酸酸的，而且是酸性的？",
+   "options": [
+    "白飯",
+    "西瓜",
+    "糖果",
+    "檸檬"
+   ],
+   "answer": "檸檬",
+   "explanation": "檸檬汁味道很酸，是酸性的食物。"
+  },
+  {
+   "id": "g3-science-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吹飽的氣球沒有綁，一放手就飛走，是因為什麼？",
+   "options": [
+    "氣球變得很冷",
+    "地面在推它",
+    "空氣往後噴出",
+    "氣球有磁力"
+   ],
+   "answer": "空氣往後噴出",
+   "explanation": "空氣從氣球口噴出來，把氣球往另一邊推。"
+  },
+  {
+   "id": "g3-science-037",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "葉子的邊緣有的平滑、有的像鋸齒，可以用來分辨植物嗎？",
+   "answer": "是",
+   "explanation": "不同植物的葉緣形狀不同，是分辨植物的線索之一。"
+  },
+  {
+   "id": "g3-science-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "天空布滿厚厚的雲，看不到太陽，也沒有下雨，是什麼天氣？",
+   "options": [
+    "雨天",
+    "陰天",
+    "晴天",
+    "颱風天"
+   ],
+   "answer": "陰天",
+   "explanation": "雲很多、遮住太陽的天氣叫做陰天。"
+  },
+  {
+   "id": "g3-science-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鹽溶解在水裡看不見了，怎麼做能再得到鹽？",
+   "options": [
+    "用磁鐵去吸",
+    "把水搖一搖",
+    "讓水都蒸發掉",
+    "用濾紙過濾"
+   ],
+   "answer": "讓水都蒸發掉",
+   "explanation": "水蒸發以後，鹽會留在容器裡，晒鹽就是用這個方法。"
+  },
+  {
+   "id": "g3-science-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "三杯一樣多的水，溫度不同，哪一杯能溶解最多砂糖？",
+   "options": [
+    "80 度的水",
+    "三杯一樣多",
+    "40 度的水",
+    "10 度的水"
+   ],
+   "answer": "80 度的水",
+   "explanation": "水溫越高，能溶解的砂糖越多。"
+  },
+  {
+   "id": "g3-science-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "貓的腳底有軟軟的肉墊，走路時有什麼好處？",
+   "options": [
+    "可以儲存食物",
+    "可以聞到氣味",
+    "可以划水",
+    "聲音很小"
+   ],
+   "answer": "聲音很小",
+   "explanation": "肉墊讓貓走路很安靜，容易靠近獵物。"
+  },
+  {
+   "id": "g3-science-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "啄木鳥的嘴又尖又硬，適合用來做什麼？",
+   "options": [
+    "啄開樹皮找蟲",
+    "吸花朵的蜜",
+    "撈水裡的小魚",
+    "撕開大塊的肉"
+   ],
+   "answer": "啄開樹皮找蟲",
+   "explanation": "尖硬的嘴可以啄開樹皮，找出裡面的蟲來吃。"
+  },
+  {
+   "id": "g3-science-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道明天會不會下雨，查什麼最適合？",
+   "options": [
+    "世界地圖",
+    "火車時刻表",
+    "天氣預報",
+    "月曆"
+   ],
+   "answer": "天氣預報",
+   "explanation": "天氣預報會說明氣溫、降雨機率等資料。"
+  },
+  {
+   "id": "g3-science-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一塊長條形磁鐵，有幾個磁極？",
+   "options": [
+    "3 個",
+    "2 個",
+    "4 個",
+    "1 個"
+   ],
+   "answer": "2 個",
+   "explanation": "長條磁鐵有 N 極和 S 極兩個磁極。"
+  },
+  {
+   "id": "g3-science-045",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "長條磁鐵斷成兩段，每一段會只剩下一個磁極嗎？",
+   "answer": "否",
+   "explanation": "磁鐵斷開後，每一段都還是有 N 極和 S 極。"
+  },
+  {
+   "id": "g3-science-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道菜苗每週長高多少，最好怎麼做？",
+   "options": [
+    "聞聞看味道",
+    "用眼睛猜",
+    "問隔壁同學",
+    "用尺量並記下來"
+   ],
+   "answer": "用尺量並記下來",
+   "explanation": "用尺測量並記錄，才能正確比較每週的變化。"
+  },
+  {
+   "id": "g3-science-047",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "會游泳的動物，身上都一定有鰭嗎？",
+   "answer": "否",
+   "explanation": "鴨子用蹼、青蛙用後腳划水，牠們都沒有鰭。"
+  },
+  {
+   "id": "g3-science-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "菜葉上有小洞，邊緣像被咬過，還有黑色小顆粒，最可能是什麼原因？",
+   "options": [
+    "澆太少水",
+    "開花了",
+    "被蟲吃了",
+    "被風吹破"
+   ],
+   "answer": "被蟲吃了",
+   "explanation": "菜蟲會吃葉子，黑色小顆粒常是牠的大便。"
+  },
+  {
+   "id": "g3-science-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "我們常吃的白花椰菜，主要是吃植物的哪個部位？",
+   "options": [
+    "花",
+    "根",
+    "果實",
+    "種子"
+   ],
+   "answer": "花",
+   "explanation": "白花椰菜是一大團還沒開的花和粗粗的花梗。"
+  },
+  {
+   "id": "g3-science-050",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "種菜時，水澆得越多，菜就一定長得越好嗎？",
+   "answer": "否",
+   "explanation": "水太多，根會泡在水裡得不到空氣，可能會爛掉。"
+  },
+  {
+   "id": "g3-science-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "幫土裡的菜補充養分，這個工作叫做什麼？",
+   "options": [
+    "除草",
+    "施肥",
+    "採收",
+    "鬆土"
+   ],
+   "answer": "施肥",
+   "explanation": "肥料可以補充養分，但是也不能放太多。"
+  },
+  {
+   "id": "g3-science-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蝸牛用身體的哪個部位貼著地面爬行？",
+   "options": [
+    "頭上的觸角",
+    "嘴巴",
+    "背上的殼",
+    "腹部的肉足"
+   ],
+   "answer": "腹部的肉足",
+   "explanation": "蝸牛腹部有寬寬的肉足，靠它慢慢爬行。"
+  },
+  {
+   "id": "g3-science-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "巧克力放在大太陽下，會怎麼樣？",
+   "options": [
+    "完全沒有改變",
+    "變得更硬",
+    "變成粉末",
+    "變軟融化"
+   ],
+   "answer": "變軟融化",
+   "explanation": "巧克力受熱會變軟，慢慢變成液體。"
+  },
+  {
+   "id": "g3-science-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同樣大小的冰塊，放在哪裡最快融化？",
+   "options": [
+    "大太陽下",
+    "冰箱冷藏室",
+    "陰涼的室內",
+    "樹蔭下"
+   ],
+   "answer": "大太陽下",
+   "explanation": "溫度越高，冰塊融化得越快。"
+  },
+  {
+   "id": "g3-science-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "切開成熟的木瓜，中間許多黑色小顆粒是什麼？",
+   "options": [
+    "花瓣",
+    "種子",
+    "葉脈",
+    "雄蕊"
+   ],
+   "answer": "種子",
+   "explanation": "果實裡面有種子，種子可以長成新的植物。"
+  },
+  {
+   "id": "g3-science-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種東西放進水裡攪拌後，會溶解在水中？",
+   "options": [
+    "沙子",
+    "小石頭",
+    "砂糖",
+    "綠豆"
+   ],
+   "answer": "砂糖",
+   "explanation": "砂糖會溶解在水裡，沙子和石頭不會。"
+  },
+  {
+   "id": "g3-science-057",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "番茄是開花後長成的，裡面有種子，它是果實嗎？",
+   "answer": "是",
+   "explanation": "開花後長成、裡面有種子的部分，就是果實。"
+  },
+  {
+   "id": "g3-science-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "窗邊的菜苗，莖都往窗外彎，主要是為了什麼？",
+   "options": [
+    "躲開小蟲",
+    "靠近雨水",
+    "讓根晒太陽",
+    "得到陽光"
+   ],
+   "answer": "得到陽光",
+   "explanation": "植物會朝向有光的方向生長。"
+  },
+  {
+   "id": "g3-science-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鴨子腳趾間的薄膜叫做蹼，有什麼用處？",
+   "options": [
+    "幫忙划水",
+    "抓住樹枝",
+    "分辨氣味",
+    "挖出蟲子"
+   ],
+   "answer": "幫忙划水",
+   "explanation": "蹼張開時面積大，划水更有力。"
+  },
+  {
+   "id": "g3-science-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "有一種鳥的嘴又扁又寬，邊緣像梳子，牠最可能怎麼吃？",
+   "options": [
+    "撕開大塊的肉",
+    "啄開堅硬的樹幹",
+    "從水中濾出食物",
+    "吸花朵的蜜"
+   ],
+   "answer": "從水中濾出食物",
+   "explanation": "像鴨子的扁嘴可以含一口水，把水濾掉留下食物。"
+  },
+  {
+   "id": "g3-science-061",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "不同植物的花，花瓣的數目可能不一樣嗎？",
+   "answer": "是",
+   "explanation": "百合和櫻花的花瓣數目就不同，形狀和顏色也不同。"
+  },
+  {
+   "id": "g3-science-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鳥的身體表面，大部分長著什麼？",
+   "options": [
+    "硬殼",
+    "羽毛",
+    "鱗片",
+    "黏液"
+   ],
+   "answer": "羽毛",
+   "explanation": "羽毛可以保暖，翅膀上的羽毛還能幫助飛行。"
+  },
+  {
+   "id": "g3-science-063",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "空氣有固定的形狀嗎？",
+   "answer": "否",
+   "explanation": "空氣裝在什麼容器裡，就變成什麼形狀。"
+  },
+  {
+   "id": "g3-science-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蔥的根一大把，粗細差不多，沒有特別粗的主根，叫做什麼？",
+   "options": [
+    "鬚根",
+    "氣根",
+    "塊根",
+    "軸根"
+   ],
+   "answer": "鬚根",
+   "explanation": "鬚根沒有明顯的主根，看起來像一把鬍鬚。"
+  },
+  {
+   "id": "g3-science-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "我們吃的胡蘿蔔，主要是植物的哪個部位？",
+   "options": [
+    "種子",
+    "果實",
+    "花",
+    "根"
+   ],
+   "answer": "根",
+   "explanation": "胡蘿蔔是膨大的根，裡面儲存了很多養分。"
+  },
+  {
+   "id": "g3-science-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "水蒸氣遇冷變成小水滴，這種變化叫做什麼？",
+   "options": [
+    "融化",
+    "凝結",
+    "溶解",
+    "蒸發"
+   ],
+   "answer": "凝結",
+   "explanation": "氣體的水蒸氣變成液體的水，叫做凝結。"
+  },
+  {
+   "id": "g3-science-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在一杯水裡一直加鹽並攪拌，最後會怎麼樣？",
+   "options": [
+    "鹽全部變成糖",
+    "水會變成鹽",
+    "有鹽沉在杯底",
+    "鹽會浮在水面上"
+   ],
+   "answer": "有鹽沉在杯底",
+   "explanation": "一杯水能溶解的鹽有限，太多就會沉在杯底。"
+  },
+  {
+   "id": "g3-science-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把食物放在冰箱裡，主要是為了什麼？",
+   "options": [
+    "比較慢壞掉",
+    "讓食物變甜",
+    "讓食物變大",
+    "讓食物變多"
+   ],
+   "answer": "比較慢壞掉",
+   "explanation": "溫度低時，食物變壞的速度比較慢。"
+  },
+  {
+   "id": "g3-science-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "莖的每一節長兩片葉子，左右相對，這種葉序叫什麼？",
+   "options": [
+    "叢生",
+    "互生",
+    "輪生",
+    "對生"
+   ],
+   "answer": "對生",
+   "explanation": "一節長兩片相對的葉子叫對生，一節一片錯開叫互生。"
+  },
+  {
+   "id": "g3-science-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想知道陽光對菜的影響，兩盆菜只有什麼要不一樣？",
+   "options": [
+    "澆水的多少",
+    "土的種類",
+    "晒太陽的時間",
+    "菜的種類"
+   ],
+   "answer": "晒太陽的時間",
+   "explanation": "只改變日照，其他都一樣，才能知道是陽光的影響。"
+  },
+  {
+   "id": "g3-science-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "玻璃瓶裝滿水、蓋緊放進冷凍庫，瓶子可能會破，為什麼？",
+   "options": [
+    "水變得更重",
+    "水結冰體積變大",
+    "水都不見了",
+    "玻璃也變成冰"
+   ],
+   "answer": "水結冰體積變大",
+   "explanation": "水結成冰時體積會變大，可能把瓶子撐破，很危險。"
+  },
+  {
+   "id": "g3-science-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "磁鐵的 N 極靠近另一塊磁鐵的 S 極，會怎麼樣？",
+   "options": [
+    "互相推開",
+    "變成兩個 N 極",
+    "沒有反應",
+    "互相吸引"
+   ],
+   "answer": "互相吸引",
+   "explanation": "不同的磁極會互相吸引。"
+  },
+  {
+   "id": "g3-science-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在臺灣，哪一個季節的天氣最熱？",
+   "options": [
+    "秋天",
+    "夏天",
+    "冬天",
+    "春天"
+   ],
+   "answer": "夏天",
+   "explanation": "臺灣夏天氣溫最高，冬天氣溫比較低。"
+  },
+  {
+   "id": "g3-science-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道一杯水是幾度，要用什麼工具？",
+   "options": [
+    "磅秤",
+    "放大鏡",
+    "溫度計",
+    "直尺"
+   ],
+   "answer": "溫度計",
+   "explanation": "溫度計可以測量冷熱的程度。"
+  },
+  {
+   "id": "g3-science-075",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "水結成冰以後，還可以再變回水嗎？",
+   "answer": "是",
+   "explanation": "冰受熱會融化，又變回液體的水。"
+  },
+  {
+   "id": "g3-science-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一種東西加熱後，就算再放進冷凍庫，也變不回原來的狀態？",
+   "options": [
+    "煮熟的蛋",
+    "融化的豬油",
+    "融化的蠟",
+    "融化的冰"
+   ],
+   "answer": "煮熟的蛋",
+   "explanation": "蛋煮熟後性質改變了，變冷也不會變回生蛋。"
+  },
+  {
+   "id": "g3-science-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "牽牛花的莖細長柔軟，要攀著東西生長，是哪一種莖？",
+   "options": [
+    "塊莖",
+    "藤本莖",
+    "木本莖",
+    "地下莖"
+   ],
+   "answer": "藤本莖",
+   "explanation": "藤本莖不能自己站直，要纏繞或攀附其他東西。"
+  },
+  {
+   "id": "g3-science-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "狗的身體可以分成頭、軀幹，還有哪個部分？",
+   "options": [
+    "翅膀",
+    "鰭",
+    "四肢",
+    "觸角"
+   ],
+   "answer": "四肢",
+   "explanation": "狗有四隻腳，可以走路和奔跑。"
+  },
+  {
+   "id": "g3-science-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣的梅雨季，大約在哪兩個月？",
+   "options": [
+    "5 月和 6 月",
+    "1 月和 2 月",
+    "8 月和 9 月",
+    "11 月和 12 月"
+   ],
+   "answer": "5 月和 6 月",
+   "explanation": "每年 5、6 月臺灣常連續下雨，叫做梅雨季。"
+  },
+  {
+   "id": "g3-science-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "植物的哪個部位能支撐枝葉，也能運送水分？",
+   "options": [
+    "果實",
+    "種子",
+    "花",
+    "莖"
+   ],
+   "answer": "莖",
+   "explanation": "莖把水分和養分送到各部位，也讓枝葉撐得起來。"
+  },
+  {
+   "id": "g3-science-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "葉子在莖上互相錯開生長，有什麼好處？",
+   "options": [
+    "晒到較多陽光",
+    "讓果實變甜",
+    "讓根長得更短",
+    "讓花開得更香"
+   ],
+   "answer": "晒到較多陽光",
+   "explanation": "葉子錯開就不會互相遮住，每片都能晒到陽光。"
+  },
+  {
+   "id": "g3-science-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把水倒在斜斜的板子上，水會往哪裡流？",
+   "options": [
+    "往空中",
+    "停在原地",
+    "往高處",
+    "往低處"
+   ],
+   "answer": "往低處",
+   "explanation": "水會從高的地方往低的地方流。"
+  },
+  {
+   "id": "g3-science-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "玫瑰的莖上有尖尖的刺，對它有什麼好處？",
+   "options": [
+    "會開更多的花",
+    "減少被動物吃",
+    "能吸更多陽光",
+    "可以製造種子"
+   ],
+   "answer": "減少被動物吃",
+   "explanation": "尖刺會刺痛動物，有保護自己的作用。"
+  },
+  {
+   "id": "g3-science-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "盤子裡的水放在太陽下慢慢變少，水變成了什麼？",
+   "options": [
+    "冰塊",
+    "鹽巴",
+    "水蒸氣",
+    "灰塵"
+   ],
+   "answer": "水蒸氣",
+   "explanation": "水蒸發變成看不見的水蒸氣，跑到空氣中。"
+  },
+  {
+   "id": "g3-science-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲磁鐵的一端，被乙磁鐵的 S 極推開，甲的這一端是什麼？",
+   "options": [
+    "N 極",
+    "沒有磁極",
+    "S 極",
+    "兩種都有可能"
+   ],
+   "answer": "S 極",
+   "explanation": "同極才會互相推開，所以這一端也是 S 極。"
+  },
+  {
+   "id": "g3-science-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "老鷹的腳爪又尖又彎，最適合做什麼？",
+   "options": [
+    "挖出地道",
+    "在水中划水",
+    "吸花蜜",
+    "抓住獵物"
+   ],
+   "answer": "抓住獵物",
+   "explanation": "尖銳彎曲的爪子能緊緊抓住小動物。"
+  },
+  {
+   "id": "g3-science-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把兩塊磁鐵的 N 極互相靠近，會怎麼樣？",
+   "options": [
+    "互相吸住",
+    "互相推開",
+    "磁力消失",
+    "沒有反應"
+   ],
+   "answer": "互相推開",
+   "explanation": "同極會互相排斥，所以兩塊磁鐵會推開。"
+  },
+  {
+   "id": "g3-science-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "水煮開時，壺口上方看得見的白煙是什麼？",
+   "options": [
+    "小水滴",
+    "二氧化碳",
+    "灰塵",
+    "水蒸氣"
+   ],
+   "answer": "小水滴",
+   "explanation": "水蒸氣是看不見的，遇冷凝結成小水滴才變成白煙。"
+  },
+  {
+   "id": "g3-science-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想讓方糖在水裡溶解得更快，可以怎麼做？",
+   "options": [
+    "靜靜放著",
+    "把水倒掉一半",
+    "用熱水並攪拌",
+    "加入冰塊"
+   ],
+   "answer": "用熱水並攪拌",
+   "explanation": "水溫高又攪拌，方糖會溶解得比較快。"
+  },
+  {
+   "id": "g3-science-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "冰塊受熱變成水，這種變化叫做什麼？",
+   "options": [
+    "凝結",
+    "融化",
+    "凝固",
+    "蒸發"
+   ],
+   "answer": "融化",
+   "explanation": "固體受熱變成液體，叫做融化。"
+  },
+  {
+   "id": "g3-science-091",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "蚯蚓沒有腳，也能在土裡移動嗎？",
+   "answer": "是",
+   "explanation": "蚯蚓靠身體一伸一縮，就能慢慢往前移動。"
+  },
+  {
+   "id": "g3-science-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "冰箱的門輕輕一靠就關緊，門邊裡面通常裝了什麼？",
+   "options": [
+    "木條",
+    "電池",
+    "彈珠",
+    "磁鐵"
+   ],
+   "answer": "磁鐵",
+   "explanation": "門邊的軟條裡有磁鐵，會吸住鐵做的箱子。"
+  },
+  {
+   "id": "g3-science-093",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "沒有太陽的陰天，桌上的水也會慢慢蒸發嗎？",
+   "answer": "是",
+   "explanation": "水在一般的溫度下也會蒸發，只是溫度高時比較快。"
+  },
+  {
+   "id": "g3-science-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "預報說降雨機率是 90%，出門最好帶什麼？",
+   "options": [
+    "雨具",
+    "泳圈",
+    "棉被",
+    "風箏"
+   ],
+   "answer": "雨具",
+   "explanation": "降雨機率越高，下雨的可能性越大。"
+  },
+  {
+   "id": "g3-science-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "夏天種菜，什麼時候澆水比較適合？",
+   "options": [
+    "下大雨時",
+    "清晨或傍晚",
+    "土還很溼時",
+    "正中午"
+   ],
+   "answer": "清晨或傍晚",
+   "explanation": "中午太熱，水很快就蒸發，清晨或傍晚比較好。"
+  },
+  {
+   "id": "g3-science-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蠟燭受熱變成蠟油，放涼以後會怎麼樣？",
+   "options": [
+    "一直是液體",
+    "變成氣體",
+    "變成水",
+    "變回固體"
+   ],
+   "answer": "變回固體",
+   "explanation": "蠟受熱會融化，溫度降低後又凝固成固體。"
+  },
+  {
+   "id": "g3-science-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "榕樹的莖又粗又硬，屬於哪一種莖？",
+   "options": [
+    "木本莖",
+    "地下莖",
+    "草本莖",
+    "藤本莖"
+   ],
+   "answer": "木本莖",
+   "explanation": "木本莖堅硬粗壯，常見的大樹都是木本莖。"
+  },
+  {
+   "id": "g3-science-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "寒流來的時候，氣溫會怎麼樣？",
+   "options": [
+    "完全不變",
+    "先升高再不變",
+    "明顯下降",
+    "明顯上升"
+   ],
+   "answer": "明顯下降",
+   "explanation": "寒流帶來很冷的空氣，要注意保暖。"
+  },
+  {
+   "id": "g3-science-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "能被磁鐵吸住的迴紋針，裡面含有什麼？",
+   "options": [
+    "金",
+    "銅",
+    "鐵",
+    "塑膠"
+   ],
+   "answer": "鐵",
+   "explanation": "磁鐵會吸引含鐵的物品。"
+  },
+  {
+   "id": "g3-science-100",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "蝙蝠會飛，所以牠是鳥類嗎？",
+   "answer": "否",
+   "explanation": "蝙蝠身上有毛、會餵奶，是哺乳類，翅膀是皮膜。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

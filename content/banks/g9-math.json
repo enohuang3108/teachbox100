@@ -1,0 +1,1302 @@
+{
+ "id": "g9-math",
+ "title": "108 課綱 9 年級數學",
+ "grade": 9,
+ "subject": "數學",
+ "questions": [
+  {
+   "id": "g9-math-001",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "△ABC 中，D、E 分別在 AB、AC 上，DE∥BC，AD：AB＝1：3。△ABC 面積 45，△ADE 面積多少？",
+   "options": [
+    "9",
+    "5",
+    "30",
+    "15"
+   ],
+   "answer": "5",
+   "explanation": "兩個三角形相似，面積比是 1²：3²＝1：9，45÷9＝5。"
+  },
+  {
+   "id": "g9-math-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "袋子裡有 2 顆紅球和 1 顆白球，隨機抽一顆，放回後再抽一顆，兩次都是紅球的機率是多少？",
+   "options": [
+    "1/3",
+    "2/9",
+    "2/3",
+    "4/9"
+   ],
+   "answer": "4/9",
+   "explanation": "兩次共有 3×3＝9 種結果，都是紅球有 2×2＝4 種。"
+  },
+  {
+   "id": "g9-math-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "n 是整數，兩個連續奇數 2n＋1 和 2n＋3 的和，一定是哪個數的倍數？",
+   "options": [
+    "3",
+    "8",
+    "4",
+    "5"
+   ],
+   "answer": "4",
+   "explanation": "(2n＋1)＋(2n＋3)＝4n＋4＝4(n＋1)，是 4 的倍數。"
+  },
+  {
+   "id": "g9-math-004",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "y＝5x² 和 y＝−5x² 的圖形，開口大小一樣嗎？",
+   "answer": "是",
+   "explanation": "係數的絕對值都是 5，開口大小相同，只有方向相反。"
+  },
+  {
+   "id": "g9-math-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩個相似三角形的對應邊長比是 2：3，面積比是多少？",
+   "options": [
+    "4：9",
+    "8：27",
+    "2：3",
+    "9：4"
+   ],
+   "answer": "4：9",
+   "explanation": "面積比是對應邊長的平方比，2²：3²＝4：9。"
+  },
+  {
+   "id": "g9-math-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三條平行線把直線 L 依序截成 4 和 6 兩段，把直線 M 依序截成 6 和 x 兩段，x 是多少？",
+   "options": [
+    "12",
+    "4",
+    "8",
+    "9"
+   ],
+   "answer": "9",
+   "explanation": "平行線截出的線段成比例，4：6＝6：x，x＝9。"
+  },
+  {
+   "id": "g9-math-007",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "全距只由最大值和最小值決定嗎？",
+   "answer": "是",
+   "explanation": "全距＝最大值−最小值，和中間的資料無關。"
+  },
+  {
+   "id": "g9-math-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同一時間，1.5 公尺的竿子影長 2 公尺，一棵樹影長 8 公尺，樹高幾公尺？",
+   "options": [
+    "6 公尺",
+    "7.5 公尺",
+    "12 公尺",
+    "4 公尺"
+   ],
+   "answer": "6 公尺",
+   "explanation": "竿高和影長的比固定，1.5：2＝6：8。"
+  },
+  {
+   "id": "g9-math-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "二次函數 y＝−2x² 的圖形，開口朝哪一個方向？",
+   "options": [
+    "向右",
+    "向下",
+    "向左",
+    "向上"
+   ],
+   "answer": "向下",
+   "explanation": "x² 的係數是負數，開口向下。"
+  },
+  {
+   "id": "g9-math-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "成績的最小值 35、第 1 四分位數 50、中位數 62、第 3 四分位數 74，大約 1/4 的人不超過幾分？",
+   "options": [
+    "35 分",
+    "74 分",
+    "50 分",
+    "62 分"
+   ],
+   "answer": "50 分",
+   "explanation": "第 1 四分位數以下，大約是全部資料的 1/4。"
+  },
+  {
+   "id": "g9-math-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "盒狀圖中，盒子的兩端之間大約包含全部資料的多少？",
+   "options": [
+    "50%",
+    "25%",
+    "100%",
+    "75%"
+   ],
+   "answer": "50%",
+   "explanation": "第 1 到第 3 四分位數之間，大約是中間一半的資料。"
+  },
+  {
+   "id": "g9-math-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "G 是 △ABC 的重心，△ABC 的面積是 30，△GBC 的面積是多少？",
+   "options": [
+    "5",
+    "6",
+    "10",
+    "15"
+   ],
+   "answer": "10",
+   "explanation": "三條中線把面積分成六等份，△GBC 佔 2 份，是 10。"
+  },
+  {
+   "id": "g9-math-013",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "所有的長方形都相似嗎？",
+   "answer": "否",
+   "explanation": "角都相等，但長和寬的比不一定相同，例如 1：2 和 1：3。"
+  },
+  {
+   "id": "g9-math-014",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "三角形的重心一定在三角形的內部嗎？",
+   "answer": "是",
+   "explanation": "三條中線都在三角形內部，所以交點也在內部。"
+  },
+  {
+   "id": "g9-math-015",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "二次函數 y＝x²＋1 的圖形會和 x 軸相交嗎？",
+   "answer": "否",
+   "explanation": "y 的最小值是 1，圖形都在 x 軸上方。"
+  },
+  {
+   "id": "g9-math-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩個相似三角形的對應邊長比是 2：5，小三角形的高是 4，大三角形的對應高是多少？",
+   "options": [
+    "7",
+    "25",
+    "8",
+    "10"
+   ],
+   "answer": "10",
+   "explanation": "對應高的比等於對應邊長的比，4×5/2＝10。"
+  },
+  {
+   "id": "g9-math-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "正四角錐的底面是邊長 6 的正方形，每個側面三角形的高是 5，表面積是多少？",
+   "options": [
+    "156",
+    "96",
+    "66",
+    "60"
+   ],
+   "answer": "96",
+   "explanation": "底面積 36，4 個側面共 4×6×5÷2＝60，合計 96。"
+  },
+  {
+   "id": "g9-math-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把 y＝x² 的圖形向右平移 3 個單位，是哪一個函數的圖形？",
+   "options": [
+    "y＝(x−3)²",
+    "y＝(x＋3)²",
+    "y＝x²＋3",
+    "y＝x²−3"
+   ],
+   "answer": "y＝(x−3)²",
+   "explanation": "頂點從 (0, 0) 移到 (3, 0)，所以是 y＝(x−3)²。"
+  },
+  {
+   "id": "g9-math-019",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "所有的正方形都相似嗎？",
+   "answer": "是",
+   "explanation": "角都是 90 度，四邊等長所以對應邊一定成比例。"
+  },
+  {
+   "id": "g9-math-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "直角三角形的三邊長是 5、12、13，內切圓的半徑是多少？",
+   "options": [
+    "4",
+    "2",
+    "6.5",
+    "3"
+   ],
+   "answer": "2",
+   "explanation": "(兩股和−斜邊)÷2＝(5＋12−13)÷2＝2。"
+  },
+  {
+   "id": "g9-math-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同時丟兩枚公正的銅板，兩枚都是正面的機率是多少？",
+   "options": [
+    "3/4",
+    "1/3",
+    "1/2",
+    "1/4"
+   ],
+   "answer": "1/4",
+   "explanation": "有正正、正反、反正、反反 4 種，兩枚都正面只有 1 種。"
+  },
+  {
+   "id": "g9-math-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "直角三角形的一個內角是 30 度，斜邊長是 10，30 度角的對邊長是多少？",
+   "options": [
+    "5√3",
+    "10√3",
+    "5",
+    "5√2"
+   ],
+   "answer": "5",
+   "explanation": "30、60、90 度的邊長比是 1：√3：2，10÷2＝5。"
+  },
+  {
+   "id": "g9-math-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "等腰直角三角形的一股長是 6，斜邊長是多少？",
+   "options": [
+    "6√3",
+    "6√2",
+    "12",
+    "3√2"
+   ],
+   "answer": "6√2",
+   "explanation": "45、45、90 度的邊長比是 1：1：√2，斜邊是 6√2。"
+  },
+  {
+   "id": "g9-math-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一組資料的第 1 四分位數是 40，第 3 四分位數是 65，四分位距是多少？",
+   "options": [
+    "65",
+    "105",
+    "52.5",
+    "25"
+   ],
+   "answer": "25",
+   "explanation": "四分位距＝第 3 四分位數−第 1 四分位數，65−40＝25。"
+  },
+  {
+   "id": "g9-math-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "n 是整數，哪一個式子代表的數一定是奇數？",
+   "options": [
+    "n＋1",
+    "2n",
+    "2n＋1",
+    "3n"
+   ],
+   "answer": "2n＋1",
+   "explanation": "2n 是偶數，再加 1 就是奇數。"
+  },
+  {
+   "id": "g9-math-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "四邊形 ABCD 的四個頂點都在同一個圓上，∠A 是 75 度，∠C 是幾度？",
+   "options": [
+    "105 度",
+    "150 度",
+    "15 度",
+    "75 度"
+   ],
+   "answer": "105 度",
+   "explanation": "圓內接四邊形的對角互補，180−75＝105。"
+  },
+  {
+   "id": "g9-math-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "直角三角形 ABC 中，∠C 是直角，CD 垂直 AB 於 D，AD＝4、BD＝9，CD 是多少？",
+   "options": [
+    "6.5",
+    "36",
+    "6",
+    "13"
+   ],
+   "answer": "6",
+   "explanation": "△ACD 和 △CBD 相似，AD：CD＝CD：BD，CD²＝36。"
+  },
+  {
+   "id": "g9-math-028",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "空間中的兩條直線如果不相交，就一定平行嗎？",
+   "answer": "否",
+   "explanation": "兩條直線也可能是歪斜線，不在同一個平面上。"
+  },
+  {
+   "id": "g9-math-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "圓 O 的半徑是 6，OP＝10，過 P 作圓的切線，切點是 A，PA 是多少？",
+   "options": [
+    "4",
+    "16",
+    "12",
+    "8"
+   ],
+   "answer": "8",
+   "explanation": "OA 垂直 PA，PA＝√(10²−6²)＝8。"
+  },
+  {
+   "id": "g9-math-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "圓的半徑是 5，圓心到一條弦的距離是 3，這條弦長是多少？",
+   "options": [
+    "10",
+    "8",
+    "6",
+    "4"
+   ],
+   "answer": "8",
+   "explanation": "弦的一半是 √(5²−3²)＝4，弦長是 8。"
+  },
+  {
+   "id": "g9-math-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把 y＝x² 的圖形向上平移 4 個單位，是哪一個函數的圖形？",
+   "options": [
+    "y＝x²＋4",
+    "y＝(x−4)²",
+    "y＝x²−4",
+    "y＝(x＋4)²"
+   ],
+   "answer": "y＝x²＋4",
+   "explanation": "每一點的 y 坐標都加 4，所以是 y＝x²＋4。"
+  },
+  {
+   "id": "g9-math-032",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在同一個圓中，同一段弧所對的圓周角都相等嗎？",
+   "answer": "是",
+   "explanation": "它們都等於這段弧度數的一半。"
+  },
+  {
+   "id": "g9-math-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "二次函數 y＝−(x＋1)²＋5 的最大值是多少？",
+   "options": [
+    "−5",
+    "−1",
+    "1",
+    "5"
+   ],
+   "answer": "5",
+   "explanation": "平方項加負號後最大是 0，所以 y 最大是 5。"
+  },
+  {
+   "id": "g9-math-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "圓的半徑是 6，P 點到圓心的距離是 8，P 點在哪裡？",
+   "options": [
+    "圓外",
+    "圓內",
+    "圓心",
+    "圓上"
+   ],
+   "answer": "圓外",
+   "explanation": "到圓心的距離 8 大於半徑 6，所以在圓外。"
+  },
+  {
+   "id": "g9-math-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "O 是銳角三角形 ABC 的外心，∠A 是 50 度，∠BOC 是幾度？",
+   "options": [
+    "130 度",
+    "115 度",
+    "100 度",
+    "50 度"
+   ],
+   "answer": "100 度",
+   "explanation": "∠A 是圓周角，∠BOC 是同弧所對的圓心角，是 2 倍。"
+  },
+  {
+   "id": "g9-math-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "二次函數 y＝(x−3)²＋2 的圖形，頂點是哪一點？",
+   "options": [
+    "(−3, 2)",
+    "(3, 2)",
+    "(3, −2)",
+    "(2, 3)"
+   ],
+   "answer": "(3, 2)",
+   "explanation": "x＝3 時平方項是 0，y＝2，頂點是 (3, 2)。"
+  },
+  {
+   "id": "g9-math-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "丟一顆公正的骰子，出現偶數點的機率是多少？",
+   "options": [
+    "2/3",
+    "1/3",
+    "1/6",
+    "1/2"
+   ],
+   "answer": "1/2",
+   "explanation": "偶數有 2、4、6 三種，3/6＝1/2。"
+  },
+  {
+   "id": "g9-math-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩個三角形有兩組內角對應相等，可以用哪個性質判定相似？",
+   "options": [
+    "RHS",
+    "SSS",
+    "AA",
+    "SAS"
+   ],
+   "answer": "AA",
+   "explanation": "A 是角，兩組角對應相等，就是 AA 相似性質。"
+  },
+  {
+   "id": "g9-math-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "△ABC 中，D、E 分別是 AB、AC 的中點，BC＝14，DE 是多少？",
+   "options": [
+    "7",
+    "28",
+    "3.5",
+    "14"
+   ],
+   "answer": "7",
+   "explanation": "兩邊中點的連線長，是第三邊的一半，14÷2＝7。"
+  },
+  {
+   "id": "g9-math-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "長方體有 12 條邊，和其中一條邊互為歪斜線的邊有幾條？",
+   "options": [
+    "3 條",
+    "4 條",
+    "8 條",
+    "2 條"
+   ],
+   "answer": "4 條",
+   "explanation": "扣掉自己、3 條平行的、4 條相交的，剩 4 條。"
+  },
+  {
+   "id": "g9-math-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "x：y＝2：3 且 y：z＝4：5，x：y：z 是多少？",
+   "options": [
+    "2：3：5",
+    "2：12：5",
+    "8：12：15",
+    "8：7：15"
+   ],
+   "answer": "8：12：15",
+   "explanation": "把 y 都化成 12，x：y＝8：12，y：z＝12：15。"
+  },
+  {
+   "id": "g9-math-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "直圓錐的展開圖中，側面是什麼形狀？",
+   "options": [
+    "扇形",
+    "長方形",
+    "三角形",
+    "圓形"
+   ],
+   "answer": "扇形",
+   "explanation": "沿著頂點到底面圓周的直線剪開，側面攤平是扇形。"
+  },
+  {
+   "id": "g9-math-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "圓的半徑是 13，一條弦長是 24，圓心到這條弦的距離是多少？",
+   "options": [
+    "10",
+    "5",
+    "11",
+    "12"
+   ],
+   "answer": "5",
+   "explanation": "弦心距平分弦，√(13²−12²)＝5。"
+  },
+  {
+   "id": "g9-math-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "邊長是 3、4、5 的三角形，和哪一組邊長的三角形相似？",
+   "options": [
+    "5、12、13",
+    "4、5、6",
+    "6、8、12",
+    "9、12、15"
+   ],
+   "answer": "9、12、15",
+   "explanation": "3：4：5＝9：12：15，三邊成比例就相似。"
+  },
+  {
+   "id": "g9-math-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "二次函數 y＝ax² 的圖形通過點 (2, 12)，a 是多少？",
+   "options": [
+    "6",
+    "3",
+    "48",
+    "4"
+   ],
+   "answer": "3",
+   "explanation": "代入得 4a＝12，a＝3。"
+  },
+  {
+   "id": "g9-math-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "△ABC 中，D、E 分別在 AB、AC 上，DE∥BC。AD＝3、DB＝2、BC＝10，DE 是多少？",
+   "options": [
+    "6",
+    "15",
+    "4",
+    "8"
+   ],
+   "answer": "6",
+   "explanation": "DE：BC＝AD：AB＝3：5，10×3/5＝6。"
+  },
+  {
+   "id": "g9-math-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從一副 52 張的撲克牌（沒有鬼牌）隨機抽一張，抽到紅心的機率是多少？",
+   "options": [
+    "1/13",
+    "1/2",
+    "1/4",
+    "1/52"
+   ],
+   "answer": "1/4",
+   "explanation": "紅心有 13 張，13/52＝1/4。"
+  },
+  {
+   "id": "g9-math-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "直角三角形的兩股長是 6 和 8，外接圓的半徑是多少？",
+   "options": [
+    "4",
+    "2",
+    "10",
+    "5"
+   ],
+   "answer": "5",
+   "explanation": "斜邊是 10，外心是斜邊中點，半徑是斜邊的一半。"
+  },
+  {
+   "id": "g9-math-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "半徑 6、圓心角 120 度的扇形，面積是多少？",
+   "options": [
+    "24π",
+    "36π",
+    "12π",
+    "4π"
+   ],
+   "answer": "12π",
+   "explanation": "圓面積是 36π，120 度是 1/3 圈，面積是 12π。"
+  },
+  {
+   "id": "g9-math-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一個函數的圖形，開口最小？",
+   "options": [
+    "y＝x²/2",
+    "y＝3x²",
+    "y＝x²",
+    "y＝−2x²"
+   ],
+   "answer": "y＝3x²",
+   "explanation": "x² 係數的絕對值愈大，開口愈小；3 是最大的。"
+  },
+  {
+   "id": "g9-math-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長方體有 12 條邊，和其中一條邊平行的其他邊有幾條？",
+   "options": [
+    "3 條",
+    "1 條",
+    "8 條",
+    "4 條"
+   ],
+   "answer": "3 條",
+   "explanation": "長方體的邊分成 3 個方向，每個方向 4 條，扣掉自己有 3 條。"
+  },
+  {
+   "id": "g9-math-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "甲、乙、丙依 2：3：5 分 6000 元，丙比甲多分到幾元？",
+   "options": [
+    "1200 元",
+    "3000 元",
+    "600 元",
+    "1800 元"
+   ],
+   "answer": "1800 元",
+   "explanation": "1 份是 600 元，丙比甲多 3 份，是 1800 元。"
+  },
+  {
+   "id": "g9-math-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "半圓所對的圓周角是幾度？",
+   "options": [
+    "180 度",
+    "90 度",
+    "45 度",
+    "60 度"
+   ],
+   "answer": "90 度",
+   "explanation": "半圓的弧是 180 度，圓周角是弧度數的一半，是 90 度。"
+  },
+  {
+   "id": "g9-math-054",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "x：y：z＝1：2：3，x、y、z 一定是 1、2、3 嗎？",
+   "answer": "否",
+   "explanation": "例如 2、4、6 的連比也是 1：2：3。"
+  },
+  {
+   "id": "g9-math-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "圓的半徑是 5，圓心到直線 L 的距離也是 5，直線 L 和圓的關係是哪一個？",
+   "options": [
+    "不相交",
+    "交於兩點",
+    "相切",
+    "通過圓心"
+   ],
+   "answer": "相切",
+   "explanation": "圓心到直線的距離等於半徑時，直線和圓相切。"
+  },
+  {
+   "id": "g9-math-056",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "I 是 △ABC 的內心，∠A 是 80 度，∠BIC 是幾度？",
+   "options": [
+    "100 度",
+    "50 度",
+    "160 度",
+    "130 度"
+   ],
+   "answer": "130 度",
+   "explanation": "∠B＋∠C＝100，它們的一半是 50，180−50＝130。"
+  },
+  {
+   "id": "g9-math-057",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "要證明一個性質永遠成立，只舉一個成立的例子就夠了嗎？",
+   "answer": "否",
+   "explanation": "一個例子不能代表所有情況，要用已知性質一步一步推理。"
+  },
+  {
+   "id": "g9-math-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一張長方形照片的長和寬都放大成 3 倍，面積會變成原來的幾倍？",
+   "options": [
+    "9 倍",
+    "3 倍",
+    "6 倍",
+    "27 倍"
+   ],
+   "answer": "9 倍",
+   "explanation": "面積比是邊長比的平方，3²＝9。"
+  },
+  {
+   "id": "g9-math-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A 是圓 O 上一點，過 A 的切線和半徑 OA 的夾角是幾度？",
+   "options": [
+    "45 度",
+    "90 度",
+    "60 度",
+    "30 度"
+   ],
+   "answer": "90 度",
+   "explanation": "圓心和切點的連線垂直於切線。"
+  },
+  {
+   "id": "g9-math-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "3x＝4y＝6z，而且都不是 0，x：y：z 是多少？",
+   "options": [
+    "3：4：6",
+    "6：4：3",
+    "4：3：2",
+    "2：3：4"
+   ],
+   "answer": "4：3：2",
+   "explanation": "設 3x＝4y＝6z＝12，x＝4、y＝3、z＝2。"
+  },
+  {
+   "id": "g9-math-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "P 在圓外，PA、PB 分別和圓相切於 A、B 兩點，PA＝8，PB 是多少？",
+   "options": [
+    "64",
+    "4",
+    "16",
+    "8"
+   ],
+   "answer": "8",
+   "explanation": "圓外一點到圓的兩條切線段等長。"
+  },
+  {
+   "id": "g9-math-062",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "鈍角三角形的外心在三角形的內部嗎？",
+   "answer": "否",
+   "explanation": "鈍角三角形的外心在三角形的外部。"
+  },
+  {
+   "id": "g9-math-063",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "y＝3x−1 是二次函數嗎？",
+   "answer": "否",
+   "explanation": "x 的最高次數是 1，所以是一次函數。"
+  },
+  {
+   "id": "g9-math-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "P 在圓 O 外，PA、PB 分別和圓相切於 A、B。∠APB 是 50 度，∠AOB 是幾度？",
+   "options": [
+    "130 度",
+    "100 度",
+    "40 度",
+    "50 度"
+   ],
+   "answer": "130 度",
+   "explanation": "半徑和切線垂直，四邊形內角和 360−90−90−50＝130。"
+  },
+  {
+   "id": "g9-math-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "x：y：z＝2：3：4，而且 x＋y＋z＝36，z 是多少？",
+   "options": [
+    "9",
+    "16",
+    "12",
+    "8"
+   ],
+   "answer": "16",
+   "explanation": "全部是 9 份，1 份是 4，z 有 4 份，是 16。"
+  },
+  {
+   "id": "g9-math-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三角形的內心是哪三條線的交點？",
+   "options": [
+    "內角平分線",
+    "三邊上的高",
+    "三邊中垂線",
+    "三邊的中線"
+   ],
+   "answer": "內角平分線",
+   "explanation": "內角平分線上的點到角的兩邊等距，交點就是內心。"
+  },
+  {
+   "id": "g9-math-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "二次函數的圖形以 x＝3 為對稱軸，並通過點 (1, 5)，它也一定通過哪一點？",
+   "options": [
+    "(−1, 5)",
+    "(4, 5)",
+    "(1, −5)",
+    "(5, 5)"
+   ],
+   "answer": "(5, 5)",
+   "explanation": "(1, 5) 在對稱軸左邊 2 單位，對稱點在右邊 2 單位，是 (5, 5)。"
+  },
+  {
+   "id": "g9-math-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同一段弧所對的圓周角是 35 度，所對的圓心角是幾度？",
+   "options": [
+    "17.5 度",
+    "145 度",
+    "70 度",
+    "35 度"
+   ],
+   "answer": "70 度",
+   "explanation": "同弧所對的圓心角是圓周角的 2 倍。"
+  },
+  {
+   "id": "g9-math-069",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "三邊長是 2、3、4 和 4、6、9 的兩個三角形，相似嗎？",
+   "answer": "否",
+   "explanation": "2：4＝3：6，但 4：9 不一樣，三邊沒有成比例。"
+  },
+  {
+   "id": "g9-math-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "x/2＝y/3＝z/4，而且 x＋y＝25，z 是多少？",
+   "options": [
+    "20",
+    "5",
+    "25",
+    "15"
+   ],
+   "answer": "20",
+   "explanation": "設 x＝2k、y＝3k、z＝4k，5k＝25，k＝5，z＝20。"
+  },
+  {
+   "id": "g9-math-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "盒狀圖中，盒子裡面的那條線代表什麼？",
+   "options": [
+    "眾數",
+    "全距",
+    "中位數",
+    "平均數"
+   ],
+   "answer": "中位數",
+   "explanation": "盒子兩端是第 1 和第 3 四分位數，中間的線是中位數。"
+  },
+  {
+   "id": "g9-math-072",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "公正的銅板連續丟 3 次都是正面，第 4 次出現反面的機率會大於 1/2 嗎？",
+   "answer": "否",
+   "explanation": "每次丟的結果不受前面影響，第 4 次反面的機率還是 1/2。"
+  },
+  {
+   "id": "g9-math-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "△ABC 和 △DEF 相似，A、B、C 依序對應 D、E、F。AB＝4、DE＝6、BC＝8，EF 是多少？",
+   "options": [
+    "10",
+    "12",
+    "6",
+    "16"
+   ],
+   "answer": "12",
+   "explanation": "對應邊成比例，4：6＝8：EF，EF＝12。"
+  },
+  {
+   "id": "g9-math-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "半徑 6、圓心角 60 度的扇形，弧長是多少？",
+   "options": [
+    "π",
+    "6π",
+    "12π",
+    "2π"
+   ],
+   "answer": "2π",
+   "explanation": "圓周長是 12π，60 度是 1/6 圈，弧長是 2π。"
+  },
+  {
+   "id": "g9-math-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "x：y＝2：3 且 y：z＝3：5，x：y：z 是多少？",
+   "options": [
+    "2：5：3",
+    "2：3：5",
+    "6：9：5",
+    "2：6：5"
+   ],
+   "answer": "2：3：5",
+   "explanation": "兩個比裡的 y 都是 3，可以直接連起來，是 2：3：5。"
+  },
+  {
+   "id": "g9-math-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "G 是 △ABC 的重心，AD 是中線，AD＝12，AG 是多少？",
+   "options": [
+    "9",
+    "4",
+    "8",
+    "6"
+   ],
+   "answer": "8",
+   "explanation": "重心到頂點的距離是中線長的 2/3，12×2/3＝8。"
+  },
+  {
+   "id": "g9-math-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "袋子裡有大小相同的 3 顆紅球和 5 顆白球，隨機抽一顆，抽到紅球的機率是多少？",
+   "options": [
+    "3/5",
+    "5/8",
+    "1/3",
+    "3/8"
+   ],
+   "answer": "3/8",
+   "explanation": "全部有 8 顆球，紅球有 3 顆，機率是 3/8。"
+  },
+  {
+   "id": "g9-math-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一段弧的度數是 100 度，它所對的圓周角是幾度？",
+   "options": [
+    "50 度",
+    "80 度",
+    "100 度",
+    "200 度"
+   ],
+   "answer": "50 度",
+   "explanation": "圓周角的度數是所對弧度數的一半。"
+  },
+  {
+   "id": "g9-math-079",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "半徑 4、圓心角 90 度的扇形，去掉兩半徑與弦圍成的三角形，剩下的弓形面積是多少？",
+   "options": [
+    "4π−4",
+    "16π−8",
+    "8π−8",
+    "4π−8"
+   ],
+   "answer": "4π−8",
+   "explanation": "扇形面積是 4π，直角三角形面積是 4×4÷2＝8。"
+  },
+  {
+   "id": "g9-math-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "直圓錐的底面半徑是 3，側面展開後是半徑 5 的扇形，表面積是多少？",
+   "options": [
+    "39π",
+    "34π",
+    "24π",
+    "15π"
+   ],
+   "answer": "24π",
+   "explanation": "側面積是 π×3×5＝15π，底面積是 9π，合計 24π。"
+  },
+  {
+   "id": "g9-math-081",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "圓的每一條弦都通過圓心嗎？",
+   "answer": "否",
+   "explanation": "只有直徑才通過圓心，其他的弦不通過。"
+  },
+  {
+   "id": "g9-math-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "二次函數 y＝2x²，當 x＝−3 時，y 是多少？",
+   "options": [
+    "36",
+    "18",
+    "−18",
+    "12"
+   ],
+   "answer": "18",
+   "explanation": "先平方再乘以 2，(−3)²＝9，2×9＝18。"
+  },
+  {
+   "id": "g9-math-083",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "圓心到直線的距離比半徑小，直線和圓會交於兩點嗎？",
+   "answer": "是",
+   "explanation": "距離小於半徑，直線穿過圓的內部，有兩個交點。"
+  },
+  {
+   "id": "g9-math-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同時丟兩顆公正的骰子，點數和是 7 的機率是多少？",
+   "options": [
+    "1/6",
+    "7/36",
+    "1/11",
+    "1/12"
+   ],
+   "answer": "1/6",
+   "explanation": "36 種結果中，和是 7 的有 6 種，6/36＝1/6。"
+  },
+  {
+   "id": "g9-math-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "直角三角形的一個內角是 60 度，它的對邊長是 6，斜邊長是多少？",
+   "options": [
+    "4√3",
+    "12",
+    "2√3",
+    "6√3"
+   ],
+   "answer": "4√3",
+   "explanation": "邊長比是 1：√3：2，最短邊是 6÷√3＝2√3，斜邊是 4√3。"
+  },
+  {
+   "id": "g9-math-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "二次函數 y＝(x−1)²−4 的圖形和 x 軸交於兩點，x 坐標分別是多少？",
+   "options": [
+    "1 和 −3",
+    "5 和 −3",
+    "2 和 −2",
+    "−1 和 3"
+   ],
+   "answer": "−1 和 3",
+   "explanation": "y＝0 時 (x−1)²＝4，x−1 是 2 或 −2，x 是 3 或 −1。"
+  },
+  {
+   "id": "g9-math-087",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "△ABC 中，D、E 分別在 AB、AC 上，AD＝6、AB＝10、AE＝9、AC＝15，DE 和 BC 平行嗎？",
+   "answer": "是",
+   "explanation": "6：10＝9：15＝3：5，截出的線段成比例，所以平行。"
+  },
+  {
+   "id": "g9-math-088",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "一定會發生的事件，機率是 1 嗎？",
+   "answer": "是",
+   "explanation": "一定會發生表示所有可能的結果都符合，機率是 1。"
+  },
+  {
+   "id": "g9-math-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "二次函數 y＝(x−2)²＋k 的圖形通過點 (0, 7)，k 是多少？",
+   "options": [
+    "−3",
+    "3",
+    "7",
+    "11"
+   ],
+   "answer": "3",
+   "explanation": "代入得 (0−2)²＋k＝7，4＋k＝7，k＝3。"
+  },
+  {
+   "id": "g9-math-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "二次函數 y＝3(x＋2)²−1 的圖形，對稱軸是哪一條直線？",
+   "options": [
+    "y＝−1",
+    "x＝−1",
+    "x＝−2",
+    "x＝2"
+   ],
+   "answer": "x＝−2",
+   "explanation": "對稱軸是通過頂點 (−2, −1) 的鉛垂線 x＝−2。"
+  },
+  {
+   "id": "g9-math-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "三角形三個內角的度數比是 1：2：3，最大的內角是幾度？",
+   "options": [
+    "90 度",
+    "120 度",
+    "30 度",
+    "60 度"
+   ],
+   "answer": "90 度",
+   "explanation": "180÷6＝30，最大的角有 3 份，是 90 度。"
+  },
+  {
+   "id": "g9-math-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3、9、12、5、20 這組資料的全距是多少？",
+   "options": [
+    "9",
+    "12",
+    "20",
+    "17"
+   ],
+   "answer": "17",
+   "explanation": "全距是最大值減最小值，20−3＝17。"
+  },
+  {
+   "id": "g9-math-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "三角形的外心到哪些地方的距離相等？",
+   "options": [
+    "三條中線",
+    "三個頂點",
+    "三邊的中點",
+    "三個邊"
+   ],
+   "answer": "三個頂點",
+   "explanation": "外心是外接圓的圓心，到三個頂點的距離都是半徑。"
+  },
+  {
+   "id": "g9-math-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同時丟兩枚公正的銅板，剛好一枚正面、一枚反面的機率是多少？",
+   "options": [
+    "1/4",
+    "3/4",
+    "1/2",
+    "1/3"
+   ],
+   "answer": "1/2",
+   "explanation": "4 種結果中，正反和反正都符合，2/4＝1/2。"
+  },
+  {
+   "id": "g9-math-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "二次函數 y＝x² 的圖形，頂點是哪一點？",
+   "options": [
+    "(0, 0)",
+    "(0, 1)",
+    "(1, 1)",
+    "(1, 0)"
+   ],
+   "answer": "(0, 0)",
+   "explanation": "x＝0 時 y＝0 最小，頂點是原點。"
+  },
+  {
+   "id": "g9-math-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "丟一顆公正的骰子，點數大於 4 的機率是多少？",
+   "options": [
+    "2/3",
+    "1/3",
+    "1/2",
+    "1/6"
+   ],
+   "answer": "1/3",
+   "explanation": "大於 4 的有 5 和 6 兩種，2/6＝1/3。"
+  },
+  {
+   "id": "g9-math-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "△ABC 的周長是 30，D、E 分別是 AB、AC 的中點，△ADE 的周長是多少？",
+   "options": [
+    "10",
+    "7.5",
+    "20",
+    "15"
+   ],
+   "answer": "15",
+   "explanation": "△ADE 的三邊都是 △ABC 對應邊的一半，周長也是一半。"
+  },
+  {
+   "id": "g9-math-098",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩個相似三角形的面積比是 25：16，周長比是多少？",
+   "options": [
+    "25：8",
+    "25：16",
+    "5：4",
+    "4：5"
+   ],
+   "answer": "5：4",
+   "explanation": "面積比是邊長的平方比，邊長比是 5：4，周長比也一樣。"
+  },
+  {
+   "id": "g9-math-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三角形的周長是 36，內切圓的半徑是 3，面積是多少？",
+   "options": [
+    "108",
+    "27",
+    "54",
+    "39"
+   ],
+   "answer": "54",
+   "explanation": "三角形面積＝周長×內切圓半徑÷2，36×3÷2＝54。"
+  },
+  {
+   "id": "g9-math-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "△ABC 中，D、E 分別在 AB、AC 上，DE∥BC。AD＝4、DB＝6、AE＝6，EC 是多少？",
+   "options": [
+    "15",
+    "4",
+    "8",
+    "9"
+   ],
+   "answer": "9",
+   "explanation": "DE∥BC，所以 AD：DB＝AE：EC，4：6＝6：9。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

@@ -1,0 +1,404 @@
+{
+ "questions": {
+  "g7-history-001": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/八堡圳"
+  },
+  "g7-history-002": {
+   "topic": "史前文化與原住民族",
+   "source": "https://www.cna.com.tw/news/ahel/202607285002.aspx"
+  },
+  "g7-history-003": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/鄭經"
+  },
+  "g7-history-004": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/史前時代"
+  },
+  "g7-history-005": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/吳沙"
+  },
+  "g7-history-006": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/八二三砲戰"
+  },
+  "g7-history-007": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/新港文書"
+  },
+  "g7-history-008": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/臺灣西班牙統治時期"
+  },
+  "g7-history-009": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/卑南遺址"
+  },
+  "g7-history-010": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/後藤新平"
+  },
+  "g7-history-011": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://homepage.ntu.edu.tw/%7Entut019/te400/bm-T4A-Tatsu.pdf"
+  },
+  "g7-history-012": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/考古學"
+  },
+  "g7-history-013": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/南島語系"
+  },
+  "g7-history-014": {
+   "topic": "日治時期的社會文化",
+   "source": "https://zh.wikipedia.org/wiki/望春風"
+  },
+  "g7-history-015": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/南島語系"
+  },
+  "g7-history-016": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/鄭成功"
+  },
+  "g7-history-017": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/行郊"
+  },
+  "g7-history-018": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/渡臺禁令"
+  },
+  "g7-history-019": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/太平境馬雅各紀念教會"
+  },
+  "g7-history-020": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/臺灣民主國"
+  },
+  "g7-history-021": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/臺灣總督府專賣局"
+  },
+  "g7-history-022": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/天津條約"
+  },
+  "g7-history-023": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/達悟族"
+  },
+  "g7-history-024": {
+   "topic": "日治時期的社會文化",
+   "source": "https://zh.wikipedia.org/wiki/張我軍"
+  },
+  "g7-history-025": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/荷蘭東印度公司"
+  },
+  "g7-history-026": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/海禁"
+  },
+  "g7-history-027": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/長濱文化"
+  },
+  "g7-history-028": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/分類械鬥"
+  },
+  "g7-history-029": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/馬關條約"
+  },
+  "g7-history-030": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/野百合學運"
+  },
+  "g7-history-031": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/始政四十周年記念臺灣博覽會"
+  },
+  "g7-history-032": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/阿美族"
+  },
+  "g7-history-033": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/耕者有其田"
+  },
+  "g7-history-034": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/嘉南大圳"
+  },
+  "g7-history-035": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/美援"
+  },
+  "g7-history-036": {
+   "topic": "日治時期的社會文化",
+   "source": "https://zh.wikipedia.org/wiki/菊元百貨"
+  },
+  "g7-history-037": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/後藤新平"
+  },
+  "g7-history-038": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/林爽文事件"
+  },
+  "g7-history-039": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/動員戡亂時期臨時條款"
+  },
+  "g7-history-040": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikisource.org/zh-hant/臺灣通史/卷13"
+  },
+  "g7-history-041": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/遷界令"
+  },
+  "g7-history-042": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://service.taipower.com.tw/Collection/media/502n1iw5/電力建設與臺灣產業發展圖文包-純文字.pdf"
+  },
+  "g7-history-043": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/臺灣史前時期"
+  },
+  "g7-history-044": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/米糖相剋"
+  },
+  "g7-history-045": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/全臺鐵路商務總局"
+  },
+  "g7-history-046": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/郭懷一事件"
+  },
+  "g7-history-047": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/牡丹社事件"
+  },
+  "g7-history-048": {
+   "topic": "日治時期的社會文化",
+   "source": "https://zh.wikipedia.org/wiki/臺灣民報"
+  },
+  "g7-history-049": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/大肚王國"
+  },
+  "g7-history-050": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/臺灣省戒嚴令"
+  },
+  "g7-history-051": {
+   "topic": "日治時期的社會文化",
+   "source": "https://zh.wikipedia.org/wiki/臺灣文化協會"
+  },
+  "g7-history-052": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/皇民化運動"
+  },
+  "g7-history-053": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/保甲制度"
+  },
+  "g7-history-054": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/臺灣府"
+  },
+  "g7-history-055": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/大坌坑文化"
+  },
+  "g7-history-056": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/臺灣關係法"
+  },
+  "g7-history-057": {
+   "topic": "日治時期的社會文化",
+   "source": "https://zh.wikipedia.org/wiki/新民會_(臺灣)"
+  },
+  "g7-history-058": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/彰化縣_(清朝)"
+  },
+  "g7-history-059": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/臺灣省行政長官公署"
+  },
+  "g7-history-060": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/排灣族"
+  },
+  "g7-history-061": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/臺灣西班牙統治時期"
+  },
+  "g7-history-062": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/鄭成功"
+  },
+  "g7-history-063": {
+   "topic": "日治時期的社會文化",
+   "source": "https://zh.wikipedia.org/wiki/臺北帝國大學"
+  },
+  "g7-history-064": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/施琅"
+  },
+  "g7-history-065": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/承天府_(臺灣)"
+  },
+  "g7-history-066": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/霧社事件"
+  },
+  "g7-history-067": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/校園民歌"
+  },
+  "g7-history-068": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/西來庵事件"
+  },
+  "g7-history-069": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/陳永華_(明鄭)"
+  },
+  "g7-history-070": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/天津條約"
+  },
+  "g7-history-071": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/大稻埕"
+  },
+  "g7-history-072": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/田健治郎"
+  },
+  "g7-history-073": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/1935年臺灣市會及街庄協議會員選舉"
+  },
+  "g7-history-074": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/六三法"
+  },
+  "g7-history-075": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/林野調查"
+  },
+  "g7-history-076": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/渡臺禁令"
+  },
+  "g7-history-077": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/臺灣經濟史"
+  },
+  "g7-history-078": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/地層學"
+  },
+  "g7-history-079": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/沈葆楨"
+  },
+  "g7-history-080": {
+   "topic": "日治時期的統治與建設",
+   "source": "https://zh.wikipedia.org/wiki/佐久間左馬太"
+  },
+  "g7-history-081": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/臺灣西班牙統治時期"
+  },
+  "g7-history-082": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/聯合國大會2758號決議"
+  },
+  "g7-history-083": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/二二八事件"
+  },
+  "g7-history-084": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/長濱文化"
+  },
+  "g7-history-085": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/臺灣白色恐怖時期"
+  },
+  "g7-history-086": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/美麗島事件"
+  },
+  "g7-history-087": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/辜汪會談"
+  },
+  "g7-history-088": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/羅漢腳"
+  },
+  "g7-history-089": {
+   "topic": "日治時期的社會文化",
+   "source": "https://zh.wikipedia.org/wiki/蔣渭水"
+  },
+  "g7-history-090": {
+   "topic": "日治時期的社會文化",
+   "source": "https://zh.wikipedia.org/wiki/臺灣議會設置請願運動"
+  },
+  "g7-history-091": {
+   "topic": "日治時期的社會文化",
+   "source": "https://zh.wikipedia.org/wiki/臺北天然足會"
+  },
+  "g7-history-092": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/大坌坑文化"
+  },
+  "g7-history-093": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/高雄加工出口區"
+  },
+  "g7-history-094": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/臺灣荷蘭統治時期"
+  },
+  "g7-history-095": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/臺灣原住民族正名運動"
+  },
+  "g7-history-096": {
+   "topic": "史前文化與原住民族",
+   "source": "https://zh.wikipedia.org/wiki/貝塚"
+  },
+  "g7-history-097": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/福建臺灣省"
+  },
+  "g7-history-098": {
+   "topic": "戰後臺灣",
+   "source": "https://zh.wikipedia.org/wiki/1996年中華民國總統選舉"
+  },
+  "g7-history-099": {
+   "topic": "清帝國的統治與開發",
+   "source": "https://zh.wikipedia.org/wiki/土牛溝"
+  },
+  "g7-history-100": {
+   "topic": "大航海時代",
+   "source": "https://zh.wikipedia.org/wiki/臺灣荷蘭統治時期"
+  }
+ }
+}

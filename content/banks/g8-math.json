@@ -1,0 +1,1320 @@
+{
+ "id": "g8-math",
+ "title": "108 課綱 8 年級數學",
+ "grade": 8,
+ "subject": "數學",
+ "questions": [
+  {
+   "id": "g8-math-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "因式分解 x²−49，結果是哪一個？",
+   "options": [
+    "(x−7)²",
+    "x(x−49)",
+    "(x＋7)(x−7)",
+    "(x＋7)²"
+   ],
+   "answer": "(x＋7)(x−7)",
+   "explanation": "49＝7²，用平方差公式分解。"
+  },
+  {
+   "id": "g8-math-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長方形的長比寬多 3 公尺，面積是 40 平方公尺，寬是幾公尺？",
+   "options": [
+    "5 公尺",
+    "10 公尺",
+    "8 公尺",
+    "4 公尺"
+   ],
+   "answer": "5 公尺",
+   "explanation": "設寬 x 公尺，x(x＋3)＝40，x＝5，負的解不合。"
+  },
+  {
+   "id": "g8-math-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩條平行線被一直線所截，其中一個角是 65 度，它的同位角是幾度？",
+   "options": [
+    "115 度",
+    "65 度",
+    "25 度",
+    "130 度"
+   ],
+   "answer": "65 度",
+   "explanation": "兩平行線的同位角相等。"
+  },
+  {
+   "id": "g8-math-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2.6²＝6.76，2.7²＝7.29，√7 的值在哪兩個數之間？",
+   "options": [
+    "3.4 和 3.5",
+    "2.7 和 2.8",
+    "2.5 和 2.6",
+    "2.6 和 2.7"
+   ],
+   "answer": "2.6 和 2.7",
+   "explanation": "6.76＜7＜7.29，所以 √7 在 2.6 和 2.7 之間。"
+  },
+  {
+   "id": "g8-math-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "△ABC 中，∠A 是 50 度，∠B 是 65 度，∠C 的外角是幾度？",
+   "options": [
+    "115 度",
+    "65 度",
+    "130 度",
+    "15 度"
+   ],
+   "answer": "115 度",
+   "explanation": "外角等於兩個內對角的和，50＋65＝115。"
+  },
+  {
+   "id": "g8-math-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "坐標平面上，A(1, 2) 和 B(4, 6) 兩點的距離是多少？",
+   "options": [
+    "25",
+    "7",
+    "√7",
+    "5"
+   ],
+   "answer": "5",
+   "explanation": "水平差 3、鉛垂差 4，√(3²＋4²)＝5。"
+  },
+  {
+   "id": "g8-math-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "多項式 3x²−5x＋2 的一次項係數是多少？",
+   "options": [
+    "3",
+    "2",
+    "−5",
+    "5"
+   ],
+   "answer": "−5",
+   "explanation": "一次項是 −5x，係數要連同負號，是 −5。"
+  },
+  {
+   "id": "g8-math-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長方形的長是 15，寬是 8，對角線長是多少？",
+   "options": [
+    "23",
+    "17",
+    "11.5",
+    "√161"
+   ],
+   "answer": "17",
+   "explanation": "15²＋8²＝289，√289＝17。"
+  },
+  {
+   "id": "g8-math-009",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "三邊長是 7、24、25 的三角形，是直角三角形嗎？",
+   "answer": "是",
+   "explanation": "7²＋24²＝49＋576＝625＝25²，所以是直角三角形。"
+  },
+  {
+   "id": "g8-math-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用棋子排實心正方形，第 1 個圖 1 顆，第 2 個 4 顆，第 3 個 9 顆，第 8 個圖幾顆？",
+   "options": [
+    "64 顆",
+    "36 顆",
+    "49 顆",
+    "32 顆"
+   ],
+   "answer": "64 顆",
+   "explanation": "第幾個圖，每邊就有幾顆，8×8＝64。"
+  },
+  {
+   "id": "g8-math-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "△ABC 和 △DEF 全等，A、B、C 依序對應 D、E、F。AB＝5、BC＝7、CA＝8，EF 是多少？",
+   "options": [
+    "8",
+    "7",
+    "5",
+    "20"
+   ],
+   "answer": "7",
+   "explanation": "EF 的對應邊是 BC，對應邊相等，所以是 7。"
+  },
+  {
+   "id": "g8-math-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三角形的兩邊長是 4 和 9，第三邊長可能是多少？",
+   "options": [
+    "4",
+    "13",
+    "5",
+    "7"
+   ],
+   "answer": "7",
+   "explanation": "第三邊要大於 9−4＝5，小於 9＋4＝13。"
+  },
+  {
+   "id": "g8-math-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "方程式 (x−2)(x＋6)＝0 的解是什麼？",
+   "options": [
+    "−2 或 6",
+    "−2 或 −6",
+    "2 或 −6",
+    "2 或 6"
+   ],
+   "answer": "2 或 −6",
+   "explanation": "x−2＝0 或 x＋6＝0，所以 x 是 2 或 −6。"
+  },
+  {
+   "id": "g8-math-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "方程式 x²＝25 的解是什麼？",
+   "options": [
+    "只有 5",
+    "只有 −5",
+    "25 或 −25",
+    "5 或 −5"
+   ],
+   "answer": "5 或 −5",
+   "explanation": "5²＝25，(−5)²＝25，兩個都是解。"
+  },
+  {
+   "id": "g8-math-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "等比數列的首項是 2，公比是 3，第 5 項是多少？",
+   "options": [
+    "162",
+    "486",
+    "54",
+    "30"
+   ],
+   "answer": "162",
+   "explanation": "第 5 項是 2×3⁴＝2×81＝162。"
+  },
+  {
+   "id": "g8-math-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "∠A 和 ∠B 互補，∠A 是 110 度，∠B 是幾度？",
+   "options": [
+    "250 度",
+    "20 度",
+    "70 度",
+    "80 度"
+   ],
+   "answer": "70 度",
+   "explanation": "互補的兩個角相加是 180 度，180−110＝70。"
+  },
+  {
+   "id": "g8-math-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "直角三角形的兩股長是 6 和 8，斜邊長是多少？",
+   "options": [
+    "12",
+    "10",
+    "48",
+    "14"
+   ],
+   "answer": "10",
+   "explanation": "6²＋8²＝100，斜邊長是 √100＝10。"
+  },
+  {
+   "id": "g8-math-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "平行四邊形 ABCD 中，∠A 是 70 度，∠B 是幾度？",
+   "options": [
+    "70 度",
+    "140 度",
+    "20 度",
+    "110 度"
+   ],
+   "answer": "110 度",
+   "explanation": "平行四邊形的鄰角互補，180−70＝110。"
+  },
+  {
+   "id": "g8-math-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "展開 (x＋2)(x²−3x＋1) 後，x² 項的係數是多少？",
+   "options": [
+    "5",
+    "−1",
+    "1",
+    "−3"
+   ],
+   "answer": "−1",
+   "explanation": "x² 項有 −3x² 和 2x²，合併後係數是 −1。"
+  },
+  {
+   "id": "g8-math-020",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "兩條平行線被一直線所截，每一組內錯角都相等嗎？",
+   "answer": "是",
+   "explanation": "兩平行線的內錯角相等，這是平行線的截角性質。"
+  },
+  {
+   "id": "g8-math-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "方程式 x²−4x−1＝0 的解是哪一個？",
+   "options": [
+    "2±√5",
+    "2±√3",
+    "−2±√5",
+    "4±√5"
+   ],
+   "answer": "2±√5",
+   "explanation": "配方得 (x−2)²＝5，所以 x＝2±√5。"
+  },
+  {
+   "id": "g8-math-022",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "不論 a、b 是多少，(a＋b)² 都等於 a²＋b² 嗎？",
+   "answer": "否",
+   "explanation": "(a＋b)²＝a²＋2ab＋b²，還有中間項 2ab。"
+  },
+  {
+   "id": "g8-math-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一組數可以當直角三角形的三邊長？",
+   "options": [
+    "6、7、8",
+    "4、5、6",
+    "5、12、13",
+    "2、3、4"
+   ],
+   "answer": "5、12、13",
+   "explanation": "5²＋12²＝25＋144＝169＝13²，符合畢氏定理。"
+  },
+  {
+   "id": "g8-math-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "滿足 3＜√x＜4 的整數 x 有幾個？",
+   "options": [
+    "1 個",
+    "8 個",
+    "7 個",
+    "6 個"
+   ],
+   "answer": "6 個",
+   "explanation": "平方後是 9＜x＜16，x 是 10 到 15，共 6 個。"
+  },
+  {
+   "id": "g8-math-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "計算 6÷√3，並化成最簡根式，結果是哪一個？",
+   "options": [
+    "2√3",
+    "√2",
+    "6√3",
+    "3√2"
+   ],
+   "answer": "2√3",
+   "explanation": "6÷√3＝6√3÷3＝2√3。"
+  },
+  {
+   "id": "g8-math-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "因式分解 x²−2x−15，結果是哪一個？",
+   "options": [
+    "(x＋1)(x−15)",
+    "(x＋3)(x−5)",
+    "(x−3)(x−5)",
+    "(x−3)(x＋5)"
+   ],
+   "answer": "(x＋3)(x−5)",
+   "explanation": "3×(−5)＝−15，3＋(−5)＝−2。"
+  },
+  {
+   "id": "g8-math-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "x²＋5x＋9 除以 x＋2，餘式是多少？",
+   "options": [
+    "9",
+    "23",
+    "3",
+    "5"
+   ],
+   "answer": "3",
+   "explanation": "x²＋5x＋9＝(x＋2)(x＋3)＋3，餘式是 3。"
+  },
+  {
+   "id": "g8-math-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "正八邊形的每一個內角是幾度？",
+   "options": [
+    "120 度",
+    "108 度",
+    "135 度",
+    "144 度"
+   ],
+   "answer": "135 度",
+   "explanation": "(8−2)×180÷8＝135。"
+  },
+  {
+   "id": "g8-math-029",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "x²＋9 可以因式分解成 (x＋3)² 嗎？",
+   "answer": "否",
+   "explanation": "(x＋3)²＝x²＋6x＋9，多了 6x，和 x²＋9 不同。"
+  },
+  {
+   "id": "g8-math-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "△ABC 中，∠A 是 80 度，∠B 是 60 度，哪一邊最長？",
+   "options": [
+    "三邊一樣長",
+    "BC 邊",
+    "AB 邊",
+    "AC 邊"
+   ],
+   "answer": "BC 邊",
+   "explanation": "∠C 是 40 度，∠A 最大，它的對邊 BC 最長。"
+  },
+  {
+   "id": "g8-math-031",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "5、5、5、5 這個數列是等差數列嗎？",
+   "answer": "是",
+   "explanation": "後一項減前一項都是 0，公差是 0，所以是等差數列。"
+  },
+  {
+   "id": "g8-math-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "方程式 2x²＋3x−1＝0 的判別式 b²−4ac 是多少？",
+   "options": [
+    "25",
+    "8",
+    "1",
+    "17"
+   ],
+   "answer": "17",
+   "explanation": "3²−4×2×(−1)＝9＋8＝17。"
+  },
+  {
+   "id": "g8-math-033",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "不論 x 是多少，x²−2x＋1 都等於 (x−1)² 嗎？",
+   "answer": "是",
+   "explanation": "用 (a−b)²＝a²−2ab＋b² 展開，結果相同。"
+  },
+  {
+   "id": "g8-math-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "全班 40 人，有 10 人的身高在 150 到 160 公分這一組，這組的相對次數是多少？",
+   "options": [
+    "25%",
+    "40%",
+    "4%",
+    "10%"
+   ],
+   "answer": "25%",
+   "explanation": "相對次數是該組次數除以總次數，10÷40＝25%。"
+  },
+  {
+   "id": "g8-math-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "因式分解 2x²＋7x＋3，結果是哪一個？",
+   "options": [
+    "(2x＋3)(x＋1)",
+    "(2x−1)(x−3)",
+    "2(x＋1)(x＋3)",
+    "(2x＋1)(x＋3)"
+   ],
+   "answer": "(2x＋1)(x＋3)",
+   "explanation": "十字交乘，2x×3＋1×x＝7x。"
+  },
+  {
+   "id": "g8-math-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "全班成績由低到高分組，前三組分別是 3 人、5 人、8 人，第三組的累積次數是多少？",
+   "options": [
+    "8 人",
+    "5 人",
+    "16 人",
+    "13 人"
+   ],
+   "answer": "16 人",
+   "explanation": "累積次數是把前面各組的次數加起來，3＋5＋8＝16。"
+  },
+  {
+   "id": "g8-math-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "坐標平面上，y＝−2x＋6 的圖形和 x 軸交於哪一點？",
+   "options": [
+    "(3, 0)",
+    "(0, 6)",
+    "(6, 0)",
+    "(−3, 0)"
+   ],
+   "answer": "(3, 0)",
+   "explanation": "x 軸上 y＝0，−2x＋6＝0，x＝3。"
+  },
+  {
+   "id": "g8-math-038",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "因式分解 6x²−x−2，結果是哪一個？",
+   "options": [
+    "(6x＋1)(x−2)",
+    "(2x＋1)(3x−2)",
+    "(2x−1)(3x＋2)",
+    "(2x−1)(3x−2)"
+   ],
+   "answer": "(2x＋1)(3x−2)",
+   "explanation": "十字交乘，2x×(−2)＋1×3x＝−x。"
+  },
+  {
+   "id": "g8-math-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "計算 (√5＋√2)(√5−√2)，結果是多少？",
+   "options": [
+    "21",
+    "3",
+    "7",
+    "√3"
+   ],
+   "answer": "3",
+   "explanation": "用平方差公式，5−2＝3。"
+  },
+  {
+   "id": "g8-math-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "方程式 x²＝4x 的解是什麼？",
+   "options": [
+    "2 或 −2",
+    "0 或 −4",
+    "只有 4",
+    "0 或 4"
+   ],
+   "answer": "0 或 4",
+   "explanation": "移項得 x(x−4)＝0，不能直接約去 x，0 也是解。"
+  },
+  {
+   "id": "g8-math-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "方程式 x²＋2x＋k＝0 的兩個解相同，k 是多少？",
+   "options": [
+    "1",
+    "2",
+    "4",
+    "−1"
+   ],
+   "answer": "1",
+   "explanation": "重根時判別式是 0，2²−4k＝0，k＝1。"
+  },
+  {
+   "id": "g8-math-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "展開 (2x−1)²，結果是哪一個？",
+   "options": [
+    "2x²−4x＋1",
+    "4x²−1",
+    "4x²−4x＋1",
+    "4x²−2x＋1"
+   ],
+   "answer": "4x²−4x＋1",
+   "explanation": "(2x)²＝4x²，中間項是 −2×2x×1＝−4x，最後加 1。"
+  },
+  {
+   "id": "g8-math-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1＋2＋3＋……＋20 的和是多少？",
+   "options": [
+    "420",
+    "210",
+    "200",
+    "190"
+   ],
+   "answer": "210",
+   "explanation": "(1＋20)×20÷2＝210。"
+  },
+  {
+   "id": "g8-math-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "平行四邊形的周長是 36，相鄰兩邊相差 4，較長的邊是多少？",
+   "options": [
+    "11",
+    "16",
+    "7",
+    "20"
+   ],
+   "answer": "11",
+   "explanation": "相鄰兩邊的和是 18，(18＋4)÷2＝11。"
+  },
+  {
+   "id": "g8-math-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩個三角形有兩邊和它們的夾角對應相等，可以用哪個性質判定全等？",
+   "options": [
+    "AAS",
+    "SSS",
+    "ASA",
+    "SAS"
+   ],
+   "answer": "SAS",
+   "explanation": "S 是邊、A 是角，兩邊夾一角是 SAS。"
+  },
+  {
+   "id": "g8-math-046",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "等腰三角形可能是鈍角三角形嗎？",
+   "answer": "是",
+   "explanation": "例如頂角 100 度、兩底角各 40 度的等腰三角形。"
+  },
+  {
+   "id": "g8-math-047",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "等差數列的首項是 2，公差是 3，前 12 項的和是多少？",
+   "options": [
+    "240",
+    "210",
+    "222",
+    "444"
+   ],
+   "answer": "222",
+   "explanation": "第 12 項是 2＋11×3＝35，(2＋35)×12÷2＝222。"
+  },
+  {
+   "id": "g8-math-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "a＋b＝7 且 ab＝10，a²＋b² 是多少？",
+   "options": [
+    "49",
+    "29",
+    "39",
+    "69"
+   ],
+   "answer": "29",
+   "explanation": "a²＋b²＝(a＋b)²−2ab＝49−20＝29。"
+  },
+  {
+   "id": "g8-math-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "化簡 (3x²−2x＋1)−(x²＋4x−5)，結果是哪一個？",
+   "options": [
+    "2x²＋2x−4",
+    "2x²＋2x＋6",
+    "2x²−6x−4",
+    "2x²−6x＋6"
+   ],
+   "answer": "2x²−6x＋6",
+   "explanation": "去括號時每一項都要變號，−2x−4x＝−6x，1＋5＝6。"
+  },
+  {
+   "id": "g8-math-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "等腰三角形的頂角是 40 度，一個底角是幾度？",
+   "options": [
+    "40 度",
+    "100 度",
+    "70 度",
+    "140 度"
+   ],
+   "answer": "70 度",
+   "explanation": "兩底角相等，(180−40)÷2＝70。"
+  },
+  {
+   "id": "g8-math-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "計算 √8＋√18，結果是哪一個？",
+   "options": [
+    "5√2",
+    "√26",
+    "6√2",
+    "13√2"
+   ],
+   "answer": "5√2",
+   "explanation": "√8＝2√2，√18＝3√2，相加是 5√2。"
+  },
+  {
+   "id": "g8-math-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "水箱有 50 公升的水，每分鐘流出 3 公升，x 分鐘後剩 y 公升，y 和 x 的關係是哪一個？",
+   "options": [
+    "y＝50＋3x",
+    "y＝47x",
+    "y＝3x−50",
+    "y＝50−3x"
+   ],
+   "answer": "y＝50−3x",
+   "explanation": "流掉 3x 公升，剩下 50−3x 公升。"
+  },
+  {
+   "id": "g8-math-053",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "√9＋√16 和 √25 相等嗎？",
+   "answer": "否",
+   "explanation": "√9＋√16＝3＋4＝7，√25＝5，不相等。"
+  },
+  {
+   "id": "g8-math-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "√30 的值在哪兩個連續整數之間？",
+   "options": [
+    "15 和 16",
+    "4 和 5",
+    "5 和 6",
+    "6 和 7"
+   ],
+   "answer": "5 和 6",
+   "explanation": "25＜30＜36，所以 5＜√30＜6。"
+  },
+  {
+   "id": "g8-math-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩個三角形符合哪一個條件，還不能確定全等？",
+   "options": [
+    "兩邊夾角對應相等",
+    "三個角對應相等",
+    "三邊對應相等",
+    "兩角夾邊對應相等"
+   ],
+   "answer": "三個角對應相等",
+   "explanation": "三個角相等只能知道形狀一樣，大小可能不同。"
+  },
+  {
+   "id": "g8-math-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用乘法公式計算 98×102，結果是多少？",
+   "options": [
+    "9996",
+    "9984",
+    "10004",
+    "9604"
+   ],
+   "answer": "9996",
+   "explanation": "(100−2)(100＋2)＝10000−4＝9996。"
+  },
+  {
+   "id": "g8-math-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把 3x²−12 因式分解到不能再分解，結果是哪一個？",
+   "options": [
+    "3(x−2)²",
+    "3(x＋2)(x−2)",
+    "(3x＋2)(x−6)",
+    "3(x＋4)(x−4)"
+   ],
+   "answer": "3(x＋2)(x−2)",
+   "explanation": "先提出 3，得到 3(x²−4)，再用平方差公式。"
+  },
+  {
+   "id": "g8-math-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "2、4、8、16 這個數列是等差數列嗎？",
+   "answer": "否",
+   "explanation": "相鄰兩項的差是 2、4、8，不固定；它是公比 2 的等比數列。"
+  },
+  {
+   "id": "g8-math-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "坐標平面上，(−2, 3) 和 (4, −5) 兩點的距離是多少？",
+   "options": [
+    "14",
+    "100",
+    "2√2",
+    "10"
+   ],
+   "answer": "10",
+   "explanation": "水平差是 6，鉛垂差是 8，√(36＋64)＝10。"
+  },
+  {
+   "id": "g8-math-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩條平行線被一直線所截，一組同側內角中，一個是 70 度，另一個是幾度？",
+   "options": [
+    "110 度",
+    "70 度",
+    "20 度",
+    "160 度"
+   ],
+   "answer": "110 度",
+   "explanation": "兩平行線的同側內角互補，180−70＝110。"
+  },
+  {
+   "id": "g8-math-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "16 的平方根是多少？",
+   "options": [
+    "8",
+    "±8",
+    "±4",
+    "4"
+   ],
+   "answer": "±4",
+   "explanation": "4²＝16，(−4)²＝16，所以平方根有 4 和 −4 兩個。"
+  },
+  {
+   "id": "g8-math-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "等差級數有 10 項，首項是 5，末項是 41，和是多少？",
+   "options": [
+    "460",
+    "205",
+    "410",
+    "230"
+   ],
+   "answer": "230",
+   "explanation": "(首項＋末項)×項數÷2＝46×10÷2＝230。"
+  },
+  {
+   "id": "g8-math-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "展開 (x＋5)(x−5)，結果是哪一個？",
+   "options": [
+    "x²−10",
+    "x²−25",
+    "x²−10x＋25",
+    "x²＋25"
+   ],
+   "answer": "x²−25",
+   "explanation": "用平方差公式 (a＋b)(a−b)＝a²−b²。"
+  },
+  {
+   "id": "g8-math-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "直角三角形的斜邊長是 13，一股長是 5，另一股長是多少？",
+   "options": [
+    "√194",
+    "18",
+    "12",
+    "8"
+   ],
+   "answer": "12",
+   "explanation": "13²−5²＝169−25＝144，√144＝12。"
+  },
+  {
+   "id": "g8-math-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "√49 等於多少？",
+   "options": [
+    "7",
+    "24.5",
+    "−7",
+    "±7"
+   ],
+   "answer": "7",
+   "explanation": "√49 表示 49 的正平方根，是 7。"
+  },
+  {
+   "id": "g8-math-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "a²−b²＝24 且 a−b＝4，a＋b 是多少？",
+   "options": [
+    "96",
+    "20",
+    "6",
+    "28"
+   ],
+   "answer": "6",
+   "explanation": "a²−b²＝(a＋b)(a−b)，24÷4＝6。"
+  },
+  {
+   "id": "g8-math-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "等差數列 20、17、14、……，第 9 項是多少？",
+   "options": [
+    "−4",
+    "44",
+    "−1",
+    "−7"
+   ],
+   "answer": "−4",
+   "explanation": "公差是 −3，20＋8×(−3)＝−4。"
+  },
+  {
+   "id": "g8-math-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "方程式 x²−7x＋10＝0 的解是什麼？",
+   "options": [
+    "−2 或 −5",
+    "1 或 10",
+    "3 或 4",
+    "2 或 5"
+   ],
+   "answer": "2 或 5",
+   "explanation": "分解成 (x−2)(x−5)＝0，x 是 2 或 5。"
+  },
+  {
+   "id": "g8-math-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "正多邊形的每一個內角是 150 度，它有幾個邊？",
+   "options": [
+    "10 個",
+    "12 個",
+    "8 個",
+    "15 個"
+   ],
+   "answer": "12 個",
+   "explanation": "(n−2)×180＝150n，30n＝360，n＝12。"
+  },
+  {
+   "id": "g8-math-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "(6x²＋7x−3)÷(2x＋3) 的商是哪一個？",
+   "options": [
+    "3x−1",
+    "3x＋1",
+    "3x−2",
+    "4x−1"
+   ],
+   "answer": "3x−1",
+   "explanation": "(2x＋3)(3x−1)＝6x²＋7x−3，剛好整除。"
+  },
+  {
+   "id": "g8-math-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "因式分解 x²＋5x，結果是哪一個？",
+   "options": [
+    "5x(x＋1)",
+    "(x＋5)²",
+    "x(x＋5x)",
+    "x(x＋5)"
+   ],
+   "answer": "x(x＋5)",
+   "explanation": "提出公因式 x，得到 x(x＋5)。"
+  },
+  {
+   "id": "g8-math-072",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用牙籤排一列相連的正方形，1 個用 4 根，每多 1 個只要加 3 根，排 10 個共用幾根？",
+   "options": [
+    "34 根",
+    "31 根",
+    "30 根",
+    "40 根"
+   ],
+   "answer": "31 根",
+   "explanation": "第 1 個 4 根，後面 9 個各 3 根，4＋9×3＝31。"
+  },
+  {
+   "id": "g8-math-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把多項式 7−2x＋x³ 按照降冪排列，是哪一個？",
+   "options": [
+    "7−2x＋x³",
+    "−2x＋x³＋7",
+    "x³−2x＋7",
+    "x³＋7−2x"
+   ],
+   "answer": "x³−2x＋7",
+   "explanation": "降冪排列是次數由高到低：三次項、一次項、常數項。"
+  },
+  {
+   "id": "g8-math-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "√((−6)²) 等於多少？",
+   "options": [
+    "−6",
+    "±6",
+    "36",
+    "6"
+   ],
+   "answer": "6",
+   "explanation": "(−6)²＝36，√36＝6。"
+  },
+  {
+   "id": "g8-math-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "x²＋8x 加上哪一個數，會變成完全平方式？",
+   "options": [
+    "16",
+    "64",
+    "4",
+    "8"
+   ],
+   "answer": "16",
+   "explanation": "加上一次項係數一半的平方，(8÷2)²＝16。"
+  },
+  {
+   "id": "g8-math-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "六邊形的內角和是幾度？",
+   "options": [
+    "540 度",
+    "720 度",
+    "900 度",
+    "1080 度"
+   ],
+   "answer": "720 度",
+   "explanation": "n 邊形內角和是 (n−2)×180 度，4×180＝720。"
+  },
+  {
+   "id": "g8-math-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "長度 3、4、8 的三條線段，可以圍成三角形嗎？",
+   "answer": "否",
+   "explanation": "3＋4＝7，比 8 小，兩邊的和要大於第三邊才行。"
+  },
+  {
+   "id": "g8-math-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "因式分解 x²＋7x＋12，結果是哪一個？",
+   "options": [
+    "(x−3)(x−4)",
+    "(x＋1)(x＋12)",
+    "(x＋3)(x＋4)",
+    "(x＋2)(x＋6)"
+   ],
+   "answer": "(x＋3)(x＋4)",
+   "explanation": "3×4＝12，3＋4＝7。"
+  },
+  {
+   "id": "g8-math-079",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "平行四邊形的兩條對角線一定等長嗎？",
+   "answer": "否",
+   "explanation": "對角線會互相平分，但不一定等長；例如不是正方形的菱形。"
+  },
+  {
+   "id": "g8-math-080",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "x＋1 是 x²＋3x＋2 的因式嗎？",
+   "answer": "是",
+   "explanation": "x²＋3x＋2＝(x＋1)(x＋2)，所以 x＋1 是因式。"
+  },
+  {
+   "id": "g8-math-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把 √12 化成最簡根式，是哪一個？",
+   "options": [
+    "3√2",
+    "4√3",
+    "2√3",
+    "6"
+   ],
+   "answer": "2√3",
+   "explanation": "12＝2²×3，所以 √12＝2√3。"
+  },
+  {
+   "id": "g8-math-082",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "2√5 比 √18 大嗎？",
+   "answer": "是",
+   "explanation": "2√5＝√20，20 比 18 大，所以 2√5 比較大。"
+  },
+  {
+   "id": "g8-math-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一個是 x²−x−6 的因式？",
+   "options": [
+    "x＋3",
+    "x−6",
+    "x−2",
+    "x−3"
+   ],
+   "answer": "x−3",
+   "explanation": "x²−x−6＝(x＋2)(x−3)，所以 x−3 是因式。"
+  },
+  {
+   "id": "g8-math-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "劇場第一排有 20 個座位，每往後一排多 2 個，15 排一共有幾個座位？",
+   "options": [
+    "510 個",
+    "48 個",
+    "300 個",
+    "1020 個"
+   ],
+   "answer": "510 個",
+   "explanation": "第 15 排有 20＋14×2＝48 個，(20＋48)×15÷2＝510。"
+  },
+  {
+   "id": "g8-math-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "等差數列 2、5、8、11、……，下一項是多少？",
+   "options": [
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "answer": "14",
+   "explanation": "公差是 3，11＋3＝14。"
+  },
+  {
+   "id": "g8-math-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "平行四邊形 ABCD 的對角線交於 O 點，AC＝12、BD＝10，AO 是多少？",
+   "options": [
+    "24",
+    "12",
+    "6",
+    "5"
+   ],
+   "answer": "6",
+   "explanation": "平行四邊形的對角線互相平分，AO＝12÷2＝6。"
+  },
+  {
+   "id": "g8-math-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "等差數列的首項是 3，公差是 4，第 10 項是多少？",
+   "options": [
+    "40",
+    "36",
+    "43",
+    "39"
+   ],
+   "answer": "39",
+   "explanation": "第 10 項是 3＋(10−1)×4＝39。"
+  },
+  {
+   "id": "g8-math-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "展開 (x＋2)(x−5)，結果是哪一個？",
+   "options": [
+    "x²−3x＋10",
+    "x²−3x−10",
+    "x²＋3x−10",
+    "x²−10"
+   ],
+   "answer": "x²−3x−10",
+   "explanation": "x²−5x＋2x−10＝x²−3x−10。"
+  },
+  {
+   "id": "g8-math-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "函數 y＝2x−3，當 x＝4 時，y 是多少？",
+   "options": [
+    "5",
+    "3",
+    "11",
+    "1"
+   ],
+   "answer": "5",
+   "explanation": "代入得 2×4−3＝5。"
+  },
+  {
+   "id": "g8-math-090",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "x＝−1 是方程式 x²−x−2＝0 的解嗎？",
+   "answer": "是",
+   "explanation": "代入得 1＋1−2＝0，等號成立。"
+  },
+  {
+   "id": "g8-math-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "因式分解 x²−10x＋25，結果是哪一個？",
+   "options": [
+    "(x＋5)²",
+    "(x−1)(x−25)",
+    "(x−5)²",
+    "(x＋5)(x−5)"
+   ],
+   "answer": "(x−5)²",
+   "explanation": "x²−2×5x＋5²，是差的平方。"
+  },
+  {
+   "id": "g8-math-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "因式分解 (x−1)²−4，結果是哪一個？",
+   "options": [
+    "(x＋3)(x−5)",
+    "(x＋1)(x−3)",
+    "(x−1)(x−5)",
+    "(x−1)(x−3)"
+   ],
+   "answer": "(x＋1)(x−3)",
+   "explanation": "用平方差公式，(x−1＋2)(x−1−2)＝(x＋1)(x−3)。"
+  },
+  {
+   "id": "g8-math-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用乘法公式計算 103²，結果是多少？",
+   "options": [
+    "10009",
+    "10069",
+    "10309",
+    "10609"
+   ],
+   "answer": "10609",
+   "explanation": "(100＋3)²＝10000＋600＋9＝10609。"
+  },
+  {
+   "id": "g8-math-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "等比數列 3、6、12、24、……，下一項是多少？",
+   "options": [
+    "48",
+    "30",
+    "36",
+    "72"
+   ],
+   "answer": "48",
+   "explanation": "公比是 2，24×2＝48。"
+  },
+  {
+   "id": "g8-math-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "10 公尺長的梯子靠在垂直的牆上，底端離牆 6 公尺，頂端離地幾公尺？",
+   "options": [
+    "16 公尺",
+    "12 公尺",
+    "4 公尺",
+    "8 公尺"
+   ],
+   "answer": "8 公尺",
+   "explanation": "10²−6²＝64，√64＝8。"
+  },
+  {
+   "id": "g8-math-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個是常數函數？",
+   "options": [
+    "y＝x＋5",
+    "y＝5x",
+    "y＝5",
+    "y＝5−x"
+   ],
+   "answer": "y＝5",
+   "explanation": "不論 x 是多少，y 都是 5，所以是常數函數。"
+  },
+  {
+   "id": "g8-math-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "展開 (x＋3)²，結果是哪一個？",
+   "options": [
+    "x²＋6x＋9",
+    "x²＋9",
+    "x²＋3x＋9",
+    "x²＋6x＋6"
+   ],
+   "answer": "x²＋6x＋9",
+   "explanation": "用 (a＋b)²＝a²＋2ab＋b²，中間項是 2×3x＝6x。"
+  },
+  {
+   "id": "g8-math-098",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "等比數列 81、27、9、……，第 6 項是多少？",
+   "options": [
+    "1",
+    "1/3",
+    "3",
+    "1/9"
+   ],
+   "answer": "1/3",
+   "explanation": "公比是 1/3，依序是 81、27、9、3、1、1/3。"
+  },
+  {
+   "id": "g8-math-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "y 是 x 的一次函數，x＝1 時 y＝5，x＝3 時 y＝11。x＝0 時，y 是多少？",
+   "options": [
+    "−1",
+    "3",
+    "0",
+    "2"
+   ],
+   "answer": "2",
+   "explanation": "x 增加 2，y 增加 6，所以 y＝3x＋2，x＝0 時 y＝2。"
+  },
+  {
+   "id": "g8-math-100",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "如果給一個 x 值，會對應到兩個不同的 y 值，y 是 x 的函數嗎？",
+   "answer": "否",
+   "explanation": "函數要求每一個 x 值只對應到一個 y 值。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

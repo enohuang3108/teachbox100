@@ -1,0 +1,1839 @@
+{
+  "sources": {
+    "ce-general": {
+      "title": "十二年國民基本教育課程綱要總綱（111 學年度實施）",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/288/(111學年度實施)十二年國教課程綱要總綱.pdf"
+    },
+    "ce-zh": {
+      "title": "十二年國民基本教育課程綱要 語文領域─國語文",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/806/十二年國民基本教育課程綱要國民中小學暨普通型高級中等學校(語文領域─國語文).pdf"
+    },
+    "ce-math": {
+      "title": "十二年國民基本教育課程綱要 數學領域",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/815/十二年國民基本教育課程綱要國民中小學暨普通型高級中等學校-數學領域.pdf"
+    },
+    "ce-en": {
+      "title": "十二年國民基本教育課程綱要 語文領域─英語文",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/812/(發布版)國民中小學暨普通型高級中等學校-語文領域-英語文課程綱要.pdf"
+    },
+    "ce-life": {
+      "title": "十二年國民基本教育課程綱要 生活課程",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/813/(發布版)生活課程課程綱要.pdf"
+    },
+    "ce-sci": {
+      "title": "十二年國民基本教育課程綱要 自然科學領域",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/820/十二年國民基本教育課程綱要國民中小學暨普通型高級中等校-自然科學領域.pdf"
+    },
+    "ce-soc": {
+      "title": "十二年國民基本教育課程綱要 社會領域",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/819/十二年國民基本教育課程綱要國民中小學暨普通型高級中等校-社會領域.pdf"
+    },
+    "ce-pe": {
+      "title": "十二年國民基本教育課程綱要 健康與體育領域",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/814/十二年國民基本教育課程綱要國民中小學暨普通型高級中等學校-健康與體育領域.pdf"
+    },
+    "ce-art": {
+      "title": "十二年國民基本教育課程綱要 藝術領域",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/818/十二年國民基本教育課程綱要國民中小學暨普通型高級中等校-藝術領域.pdf"
+    },
+    "ce-comp": {
+      "title": "十二年國民基本教育課程綱要 綜合活動領域",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/817/十二年國民基本教育課程綱要國民中小學暨普通型高級中等校-綜合活動領域.pdf"
+    },
+    "ce-tech": {
+      "title": "十二年國民基本教育課程綱要 科技領域",
+      "url": "https://www.naer.edu.tw/upload/1/16/doc/816/十二年國民基本教育課程綱要國民中學暨普通型高級中等學校-科技領域.pdf"
+    },
+    "plan-nr": {
+      "title": "115 學年度國小課程計畫（1–6 年級全科，基隆市南榮國小）",
+      "url": "https://nrps.kl.edu.tw/images/115學年度南榮國民小學課程計畫確認版.pdf"
+    },
+    "plan-qd": {
+      "title": "115 學年度國小課程計畫（1–6 年級全科，基隆市七堵國小）",
+      "url": "https://king.kl.edu.tw/course/file/292/基隆市115學年度七堵國民小學課程計畫審查版.pdf"
+    },
+    "plan-xl": {
+      "title": "115 學年度 5 年級自然課程計畫（南投縣西嶺國小）",
+      "url": "https://selnps.ntct.edu.tw/var/file/37/1037/img/5687/878111011.pdf"
+    },
+    "plan-pt": {
+      "title": "115 學年度 5 年級自然課程計畫（屏東縣）",
+      "url": "https://www.cp.ptc.edu.tw/storage/130601/130601_115_B-06_5A.pdf"
+    },
+    "plan-zb": {
+      "title": "115 學年度國中課程計畫（7–9 年級全科，基隆市正濱國中）",
+      "url": "https://cbjh.kl.edu.tw/images/基隆市115學年度正濱國民中學課程計畫確認版115年8月25日基府教學參字第1150243321號.pdf"
+    },
+    "plan-zz": {
+      "title": "115 學年度國中課程計畫（7–9 年級全科，基隆市中正國中）",
+      "url": "https://ccjh.kl.edu.tw/images/files/klteacher027/基隆市115學年度中正國民中學課程計畫確認版115年8月25日基府教學參字第1150243321號.pdf"
+    },
+    "plan-tz": {
+      "title": "115 學年度 9 年級課程進度總表（臺中市潭子國中）",
+      "url": "https://ttjhs.tc.edu.tw/var/file/121/1121/img/2245/400474403.pdf"
+    },
+    "plan-dd": {
+      "title": "115 學年度課程進度總表（臺中市大道國中）",
+      "url": "https://ddjhs.tc.edu.tw/var/file/127/1127/img/657/728579070.pdf"
+    },
+    "saa": {
+      "title": "縣市學生學習能力檢測 112 年數學五年級施測結果報告",
+      "url": "https://elem.ntpc.edu.tw/var/file/5/1005/attach/47/pta_14093_8684326_59465.pdf"
+    },
+    "cap-zh": {
+      "title": "國中教育會考 考試內容：國文科",
+      "url": "https://cap.rcpet.edu.tw/test4-2.html"
+    },
+    "cap-en": {
+      "title": "國中教育會考 考試內容：英語科",
+      "url": "https://cap.rcpet.edu.tw/test4-3.html"
+    },
+    "cap-math": {
+      "title": "國中教育會考 考試內容：數學科",
+      "url": "https://cap.rcpet.edu.tw/test4-4.html"
+    },
+    "cap-soc": {
+      "title": "國中教育會考 考試內容：社會科",
+      "url": "https://cap.rcpet.edu.tw/test4-5.html"
+    },
+    "cap-sci": {
+      "title": "國中教育會考 考試內容：自然科",
+      "url": "https://cap.rcpet.edu.tw/test4-6.html"
+    }
+  },
+  "banks": [
+    {
+      "id": "g1-chinese",
+      "title": "108 課綱 1 年級國語",
+      "grade": 1,
+      "subject": "國語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第一學習階段（1–2 年級）沒有分年級。學校計畫都在 1 年級上學期前十週教完注音，再進入識字與短文；整段的 1,000 字識字量約一半排在 1 年級。",
+      "sources": [
+        "ce-zh",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "注音符號與拼讀", "codes": ["Aa-Ⅰ-1", "Aa-Ⅰ-2", "Aa-Ⅰ-3"], "count": 20 },
+        { "name": "常用字的字形字音", "codes": ["Ab-Ⅰ-1"], "count": 22 },
+        { "name": "筆畫部件與部首", "codes": ["Ab-Ⅰ-3", "Ab-Ⅰ-4"], "count": 14 },
+        { "name": "語詞的意思與使用", "codes": ["Ab-Ⅰ-5", "Ab-Ⅰ-6"], "count": 20 },
+        { "name": "標點與基本句型", "codes": ["Ac-Ⅰ-1", "Ac-Ⅰ-2"], "count": 12 },
+        { "name": "短句短文的理解", "codes": ["Ad-Ⅰ-2", "Ad-Ⅰ-3"], "count": 12 }
+      ]
+    },
+    {
+      "id": "g2-chinese",
+      "title": "108 課綱 2 年級國語",
+      "grade": 2,
+      "subject": "國語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第一學習階段沒有分年級。注音已在 1 年級教完，2 年級以識字、語詞、句型與短文為主。",
+      "sources": [
+        "ce-zh",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "常用字的字形字音", "codes": ["Ab-Ⅰ-1", "Ab-Ⅰ-2"], "count": 24 },
+        { "name": "部件與部首", "codes": ["Ab-Ⅰ-3", "Ab-Ⅰ-4"], "count": 14 },
+        { "name": "語詞的意思與使用", "codes": ["Ab-Ⅰ-5", "Ab-Ⅰ-6"], "count": 24 },
+        { "name": "標點句型與語氣", "codes": ["Ac-Ⅰ-1", "Ac-Ⅰ-2", "Ac-Ⅰ-3"], "count": 16 },
+        { "name": "短文童詩的理解", "codes": ["Ad-Ⅰ-2", "Ad-Ⅰ-3"], "count": 14 },
+        { "name": "日記書信與卡片", "codes": ["Be-Ⅰ-1", "Be-Ⅰ-2"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g3-chinese",
+      "title": "108 課綱 3 年級國語",
+      "grade": 3,
+      "subject": "國語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第二學習階段（3–4 年級）沒有分年級。3 年級先教量詞、詞類、查字辭典與基本複句，倒敘、說明文結構多排在 4 年級。",
+      "sources": [
+        "ce-zh",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "字形字音與字義", "codes": ["Ab-Ⅱ-1", "Ab-Ⅱ-4"], "count": 24 },
+        { "name": "部首與查字辭典", "codes": ["Ab-Ⅱ-3", "Ab-Ⅱ-10"], "count": 12 },
+        { "name": "語詞成語與量詞", "codes": ["Ab-Ⅱ-5", "Ab-Ⅱ-9"], "count": 24 },
+        { "name": "標點符號", "codes": ["Ac-Ⅱ-1"], "count": 10 },
+        { "name": "句型與複句", "codes": ["Ac-Ⅱ-2", "Ac-Ⅱ-3"], "count": 14 },
+        { "name": "短文的大意與情感", "codes": ["Ad-Ⅱ-2", "Bb-Ⅱ-1"], "count": 10 },
+        { "name": "便條與日記", "codes": ["Be-Ⅱ-1", "Be-Ⅱ-2"], "count": 6 }
+      ]
+    },
+    {
+      "id": "g4-chinese",
+      "title": "108 課綱 4 年級國語",
+      "grade": 4,
+      "subject": "國語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第二學習階段沒有分年級。4 年級加重多音多義字、成語、複句與記敘、說明文的結構。",
+      "sources": [
+        "ce-zh",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "字形字音與多音多義字", "codes": ["Ab-Ⅱ-1", "Ab-Ⅱ-4"], "count": 24 },
+        { "name": "部件構詞與詞類", "codes": ["Ab-Ⅱ-3", "Ab-Ⅱ-7", "Ab-Ⅱ-8"], "count": 12 },
+        { "name": "語詞與成語", "codes": ["Ab-Ⅱ-5", "Ab-Ⅱ-6"], "count": 24 },
+        { "name": "標點符號", "codes": ["Ac-Ⅱ-1"], "count": 8 },
+        { "name": "複句與語氣", "codes": ["Ac-Ⅱ-3", "Ac-Ⅱ-4"], "count": 14 },
+        { "name": "記敘與說明文本", "codes": ["Ba-Ⅱ-1", "Bc-Ⅱ-2"], "count": 12 },
+        { "name": "書信與啟事", "codes": ["Be-Ⅱ-2"], "count": 6 }
+      ]
+    },
+    {
+      "id": "g5-chinese",
+      "title": "108 課綱 5 年級國語",
+      "grade": 5,
+      "subject": "國語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第三學習階段（5–6 年級）沒有分年級。5 年級以字詞、複句、修辭與說明、記敘文本為主，古典詩文篇數少。",
+      "sources": [
+        "ce-zh",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "字形字音與字義", "codes": ["Ab-Ⅲ-1", "Ab-Ⅲ-4"], "count": 22 },
+        { "name": "語詞與成語", "codes": ["Ab-Ⅲ-5", "Ab-Ⅲ-6"], "count": 24 },
+        { "name": "詞類與句型", "codes": ["Ab-Ⅲ-8", "Ac-Ⅲ-2", "Ac-Ⅲ-3"], "count": 14 },
+        { "name": "標點符號", "codes": ["Ac-Ⅲ-1"], "count": 6 },
+        { "name": "修辭與文句情感", "codes": ["Ac-Ⅲ-4"], "count": 12 },
+        { "name": "篇章與表述方式", "codes": ["Ad-Ⅲ-2", "Ba-Ⅲ-1", "Bc-Ⅲ-2"], "count": 12 },
+        { "name": "古典詩文", "codes": ["Ad-Ⅲ-4"], "count": 4 },
+        { "name": "應用文本", "codes": ["Be-Ⅲ-1", "Be-Ⅲ-2"], "count": 6 }
+      ]
+    },
+    {
+      "id": "g6-chinese",
+      "title": "108 課綱 6 年級國語",
+      "grade": 6,
+      "subject": "國語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第三學習階段沒有分年級。學校計畫在 6 年級加入唐詩、論語、文言故事與議論文本，配額比 5 年級高。",
+      "sources": [
+        "ce-zh",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "字形字音與字義", "codes": ["Ab-Ⅲ-1", "Ab-Ⅲ-4"], "count": 20 },
+        { "name": "語詞與成語", "codes": ["Ab-Ⅲ-5", "Ab-Ⅲ-6"], "count": 22 },
+        { "name": "詞類與句型", "codes": ["Ab-Ⅲ-8", "Ac-Ⅲ-2", "Ac-Ⅲ-3"], "count": 12 },
+        { "name": "標點符號", "codes": ["Ac-Ⅲ-1"], "count": 6 },
+        { "name": "修辭與文句情感", "codes": ["Ac-Ⅲ-4"], "count": 12 },
+        { "name": "篇章與論證方式", "codes": ["Ad-Ⅲ-2", "Bd-Ⅲ-1", "Bd-Ⅲ-2"], "count": 12 },
+        { "name": "古典詩文", "codes": ["Ad-Ⅲ-4"], "count": 10 },
+        { "name": "應用文本", "codes": ["Be-Ⅲ-1", "Be-Ⅲ-3"], "count": 6 }
+      ]
+    },
+    {
+      "id": "g7-chinese",
+      "title": "108 課綱 7 年級國文",
+      "grade": 7,
+      "subject": "國文",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段（7–9 年級）沒有分年級。學校計畫在 7 年級教標點、閱讀策略、文字構造、字體演變，古典詩文以絕句、律詩、論語與短篇古文為主。",
+      "sources": [
+        "ce-zh",
+        "cap-zh",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "字形字音與字義", "codes": ["Ab-Ⅳ-1"], "count": 20 },
+        { "name": "詞語與成語", "codes": ["Ab-Ⅳ-4", "Ab-Ⅳ-5"], "count": 18 },
+        { "name": "造字原則與書體", "codes": ["Ab-Ⅳ-3", "Ab-Ⅳ-8"], "count": 12 },
+        { "name": "標點與句子邏輯", "codes": ["Ac-Ⅳ-1", "Ac-Ⅳ-3"], "count": 10 },
+        { "name": "文言字詞", "codes": ["Ab-Ⅳ-6", "Ab-Ⅳ-7"], "count": 10 },
+        { "name": "修辭與表述手法", "codes": ["Ad-Ⅳ-1", "Ba-Ⅳ-1", "Ba-Ⅳ-2"], "count": 12 },
+        { "name": "近體詩", "codes": ["Ad-Ⅳ-3"], "count": 8 },
+        { "name": "論語與古文寓言", "codes": ["Ad-Ⅳ-4"], "count": 6 },
+        { "name": "文化常識", "codes": ["Cb-Ⅳ-1", "Cc-Ⅳ-1"], "count": 4 }
+      ]
+    },
+    {
+      "id": "g8-chinese",
+      "title": "108 課綱 8 年級國文",
+      "grade": 8,
+      "subject": "國文",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級。學校計畫在 8 年級教詞類與句型、書信便條，古典詩文以古體詩、樂府詩與較長的古文為主。題辭、柬帖在課綱屬第五學習階段，不給配額。",
+      "sources": [
+        "ce-zh",
+        "cap-zh",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "字形字音與字義", "codes": ["Ab-Ⅳ-1"], "count": 18 },
+        { "name": "詞語與成語", "codes": ["Ab-Ⅳ-4", "Ab-Ⅳ-5"], "count": 16 },
+        { "name": "詞類與句型", "codes": ["Ac-Ⅳ-2"], "count": 14 },
+        { "name": "文言字詞與虛字", "codes": ["Ab-Ⅳ-6", "Ab-Ⅳ-7"], "count": 12 },
+        { "name": "修辭與表述手法", "codes": ["Ad-Ⅳ-1", "Ba-Ⅳ-2", "Bb-Ⅳ-5"], "count": 12 },
+        { "name": "古體詩與樂府詩", "codes": ["Ad-Ⅳ-3"], "count": 8 },
+        { "name": "古文與古典小說", "codes": ["Ad-Ⅳ-4"], "count": 8 },
+        { "name": "書信與便條", "codes": ["Be-Ⅳ-2"], "count": 8 },
+        { "name": "文化常識", "codes": ["Cb-Ⅳ-1", "Cc-Ⅳ-1"], "count": 4 }
+      ]
+    },
+    {
+      "id": "g9-chinese",
+      "title": "108 課綱 9 年級國文",
+      "grade": 9,
+      "subject": "國文",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級。四所國中的計畫在 9 年級都有詞選、曲選、〈生於憂患死於安樂〉、〈與宋元思書〉，其中兩所以上另有對聯、〈座右銘〉、〈習慣說〉、《裨海紀遊》選；字詞與語文常識配合會考複習。六書的轉注假借、題辭柬帖在課綱屬第五學習階段，不給配額。",
+      "sources": [
+        "ce-zh",
+        "cap-zh",
+        "plan-zb",
+        "plan-zz",
+        "plan-tz",
+        "plan-dd"
+      ],
+      "topics": [
+        { "name": "字形字音與字義", "codes": ["Ab-Ⅳ-1", "Ab-Ⅳ-2"], "count": 16 },
+        { "name": "詞語與成語", "codes": ["Ab-Ⅳ-4", "Ab-Ⅳ-5"], "count": 14 },
+        { "name": "造字原則與書體", "codes": ["Ab-Ⅳ-3", "Ab-Ⅳ-8"], "count": 8 },
+        { "name": "文言字詞與虛字", "codes": ["Ab-Ⅳ-6", "Ab-Ⅳ-7"], "count": 14 },
+        { "name": "標點句型與句子邏輯", "codes": ["Ac-Ⅳ-1", "Ac-Ⅳ-2", "Ac-Ⅳ-3"], "count": 10 },
+        { "name": "修辭與表述手法", "codes": ["Ad-Ⅳ-1", "Ba-Ⅳ-2", "Bd-Ⅳ-2"], "count": 12 },
+        { "name": "詩詞曲", "codes": ["Ad-Ⅳ-3"], "count": 10 },
+        { "name": "古文與古典小說", "codes": ["Ad-Ⅳ-4"], "count": 8 },
+        { "name": "對聯與書信", "codes": ["Be-Ⅳ-2"], "count": 4 },
+        { "name": "文化常識", "codes": ["Cb-Ⅳ-1", "Cc-Ⅳ-1"], "count": 4 }
+      ]
+    },
+    {
+      "id": "g1-math",
+      "title": "108 課綱 1 年級數學",
+      "grade": 1,
+      "subject": "數學",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱數學領域逐年級訂定。照條目備註出題：不出加數、減數未知的題目，時刻只到整點與半點，長度不用常用單位。",
+      "sources": [
+        "ce-math",
+        "saa",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "一百以內的數", "codes": ["N-1-1"], "count": 24 },
+        { "name": "加法和減法的意義", "codes": ["N-1-2", "R-1-1", "R-1-2"], "count": 20 },
+        { "name": "基本加減法", "codes": ["N-1-3"], "count": 20 },
+        { "name": "錢幣", "codes": ["N-1-4"], "count": 10 },
+        { "name": "長度的比較", "codes": ["N-1-5", "S-1-1"], "count": 8 },
+        { "name": "日常時間用語", "codes": ["N-1-6"], "count": 10 },
+        { "name": "形體", "codes": ["S-1-2"], "count": 4 },
+        { "name": "簡單分類", "codes": ["D-1-1"], "count": 4 }
+      ]
+    },
+    {
+      "id": "g2-math",
+      "title": "108 課綱 2 年級數學",
+      "grade": 2,
+      "subject": "數學",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱數學領域逐年級訂定。",
+      "sources": [
+        "ce-math",
+        "saa",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "一千以內的數", "codes": ["N-2-1"], "count": 14 },
+        { "name": "加減直式計算", "codes": ["N-2-2", "N-2-3", "N-2-4"], "count": 18 },
+        { "name": "錢幣解題", "codes": ["N-2-5"], "count": 6 },
+        { "name": "乘法與十十乘法", "codes": ["N-2-6", "N-2-7"], "count": 20 },
+        { "name": "兩步驟與分裝平分", "codes": ["N-2-8", "N-2-9"], "count": 10 },
+        { "name": "單位分數", "codes": ["N-2-10"], "count": 6 },
+        { "name": "長度容量重量面積", "codes": ["N-2-11", "N-2-12"], "count": 10 },
+        { "name": "時刻與時間", "codes": ["N-2-13", "N-2-14"], "count": 8 },
+        { "name": "圖形與分類", "codes": ["S-2-1", "S-2-2", "D-2-1"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g3-math",
+      "title": "108 課綱 3 年級數學",
+      "grade": 3,
+      "subject": "數學",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱數學領域逐年級訂定。",
+      "sources": [
+        "ce-math",
+        "saa",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "一萬以內的數與加減", "codes": ["N-3-1", "N-3-2"], "count": 16 },
+        { "name": "乘以一位數", "codes": ["N-3-3"], "count": 12 },
+        { "name": "除法", "codes": ["N-3-4", "N-3-5", "R-3-1"], "count": 16 },
+        { "name": "兩步驟解題與估算", "codes": ["N-3-7", "N-3-8"], "count": 8 },
+        { "name": "分數", "codes": ["N-3-9"], "count": 10 },
+        { "name": "一位小數", "codes": ["N-3-10"], "count": 8 },
+        { "name": "長度容量重量", "codes": ["N-3-12", "N-3-15", "N-3-16"], "count": 10 },
+        { "name": "時間", "codes": ["N-3-17"], "count": 6 },
+        { "name": "角面積與圓", "codes": ["N-3-13", "N-3-14", "S-3-2", "S-3-3"], "count": 10 },
+        { "name": "規律與表格", "codes": ["R-3-2", "D-3-1"], "count": 4 }
+      ]
+    },
+    {
+      "id": "g4-math",
+      "title": "108 課綱 4 年級數學",
+      "grade": 4,
+      "subject": "數學",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱數學領域逐年級訂定。",
+      "sources": [
+        "ce-math",
+        "saa",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "一億以內的數與概數", "codes": ["N-4-1", "N-4-4"], "count": 12 },
+        { "name": "較大位數乘除", "codes": ["N-4-2", "N-4-3"], "count": 16 },
+        { "name": "分數", "codes": ["N-4-5", "N-4-6"], "count": 14 },
+        { "name": "小數", "codes": ["N-4-7", "N-4-8"], "count": 12 },
+        { "name": "長度面積體積", "codes": ["N-4-9", "N-4-11", "N-4-12"], "count": 8 },
+        { "name": "時間計算", "codes": ["N-4-13"], "count": 6 },
+        { "name": "角度", "codes": ["S-4-1", "S-4-2"], "count": 8 },
+        { "name": "周長與面積公式", "codes": ["S-4-3"], "count": 8 },
+        { "name": "三角形四邊形與全等", "codes": ["S-4-5", "S-4-6", "S-4-7", "S-4-8"], "count": 8 },
+        { "name": "併式與規律", "codes": ["R-4-1", "R-4-2", "R-4-4"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g5-math",
+      "title": "108 課綱 5 年級數學",
+      "grade": 5,
+      "subject": "數學",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱數學領域逐年級訂定。常見錯誤選項參考縣市學力檢測五年級施測報告。",
+      "sources": [
+        "ce-math",
+        "saa",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "大數多位小數與概數", "codes": ["N-5-1", "N-5-11"], "count": 8 },
+        { "name": "因數與倍數", "codes": ["N-5-3"], "count": 14 },
+        { "name": "異分母分數", "codes": ["N-5-4"], "count": 12 },
+        { "name": "分數的乘除", "codes": ["N-5-5", "N-5-6", "N-5-7"], "count": 14 },
+        { "name": "小數的乘除", "codes": ["N-5-8", "N-5-9"], "count": 14 },
+        { "name": "比率與單位換算", "codes": ["N-5-10", "N-5-12", "N-5-13"], "count": 8 },
+        { "name": "體積與容積", "codes": ["N-5-14", "N-5-15", "S-5-5"], "count": 10 },
+        { "name": "時間的乘除", "codes": ["N-5-16"], "count": 4 },
+        { "name": "三角形四邊形與扇形", "codes": ["S-5-1", "S-5-2", "S-5-3"], "count": 10 },
+        { "name": "四則計算與統計圖", "codes": ["R-5-1", "R-5-2", "D-5-1"], "count": 6 }
+      ]
+    },
+    {
+      "id": "g6-math",
+      "title": "108 課綱 6 年級數學",
+      "grade": 6,
+      "subject": "數學",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱數學領域逐年級訂定。",
+      "sources": [
+        "ce-math",
+        "saa",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "質因數與公因公倍數", "codes": ["N-6-1", "N-6-2"], "count": 14 },
+        { "name": "分數除法", "codes": ["N-6-3"], "count": 12 },
+        { "name": "小數除法", "codes": ["N-6-4"], "count": 12 },
+        { "name": "比與比值", "codes": ["N-6-6"], "count": 10 },
+        { "name": "速度", "codes": ["N-6-7"], "count": 12 },
+        { "name": "基準量與比較量", "codes": ["N-6-8"], "count": 8 },
+        { "name": "圓周長與圓面積", "codes": ["S-6-3"], "count": 12 },
+        { "name": "柱體體積與表面積", "codes": ["S-6-4"], "count": 6 },
+        { "name": "縮放與比例尺", "codes": ["S-6-1", "S-6-2"], "count": 4 },
+        { "name": "怎樣解題與數量關係", "codes": ["N-6-9", "R-6-2", "R-6-4"], "count": 6 },
+        { "name": "圓形圖與可能性", "codes": ["D-6-1", "D-6-2"], "count": 4 }
+      ]
+    },
+    {
+      "id": "g7-math",
+      "title": "108 課綱 7 年級數學",
+      "grade": 7,
+      "subject": "數學",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱數學領域逐年級訂定。",
+      "sources": [
+        "ce-math",
+        "cap-math",
+        "plan-zb",
+        "plan-zz",
+        "plan-dd"
+      ],
+      "topics": [
+        { "name": "正負數與絕對值", "codes": ["N-7-3", "N-7-5"], "count": 16 },
+        { "name": "因數倍數與質因數分解", "codes": ["N-7-1", "N-7-2"], "count": 12 },
+        { "name": "指數與科學記號", "codes": ["N-7-6", "N-7-7", "N-7-8"], "count": 14 },
+        { "name": "一元一次式與方程式", "codes": ["A-7-1", "A-7-2", "A-7-3"], "count": 16 },
+        { "name": "二元一次聯立方程式", "codes": ["A-7-4", "A-7-5"], "count": 10 },
+        { "name": "直角坐標與直線", "codes": ["G-7-1", "A-7-6"], "count": 8 },
+        { "name": "比與比例式", "codes": ["N-7-9"], "count": 10 },
+        { "name": "一元一次不等式", "codes": ["A-7-7", "A-7-8"], "count": 6 },
+        { "name": "統計圖表與數據", "codes": ["D-7-1", "D-7-2"], "count": 4 },
+        { "name": "垂直與線對稱", "codes": ["S-7-3", "S-7-4", "S-7-5"], "count": 4 }
+      ]
+    },
+    {
+      "id": "g8-math",
+      "title": "108 課綱 8 年級數學",
+      "grade": 8,
+      "subject": "數學",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱數學領域逐年級訂定。",
+      "sources": [
+        "ce-math",
+        "cap-math",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "乘法公式與多項式", "codes": ["A-8-1", "A-8-2", "A-8-3"], "count": 16 },
+        { "name": "二次方根", "codes": ["N-8-1", "N-8-2"], "count": 12 },
+        { "name": "畢氏定理", "codes": ["S-8-6", "G-8-1"], "count": 8 },
+        { "name": "因式分解", "codes": ["A-8-4", "A-8-5"], "count": 12 },
+        { "name": "一元二次方程式", "codes": ["A-8-6", "A-8-7"], "count": 10 },
+        { "name": "數列與級數", "codes": ["N-8-3", "N-8-4", "N-8-5", "N-8-6"], "count": 14 },
+        { "name": "一次函數", "codes": ["F-8-1", "F-8-2"], "count": 6 },
+        { "name": "三角形與多邊形的角", "codes": ["S-8-1", "S-8-2", "S-8-8"], "count": 10 },
+        { "name": "全等平行與四邊形", "codes": ["S-8-3", "S-8-5", "S-8-9"], "count": 10 },
+        { "name": "累積次數", "codes": ["D-8-1"], "count": 2 }
+      ]
+    },
+    {
+      "id": "g9-math",
+      "title": "108 課綱 9 年級數學",
+      "grade": 9,
+      "subject": "數學",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱數學領域逐年級訂定。",
+      "sources": [
+        "ce-math",
+        "cap-math",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "連比與比例線段", "codes": ["N-9-1", "S-9-3"], "count": 14 },
+        { "name": "相似形", "codes": ["S-9-1", "S-9-2", "S-9-4"], "count": 16 },
+        { "name": "圓的性質", "codes": ["S-9-5", "S-9-6", "S-9-7"], "count": 18 },
+        { "name": "三角形的心與證明", "codes": ["S-9-8", "S-9-9", "S-9-10", "S-9-11"], "count": 14 },
+        { "name": "二次函數", "codes": ["F-9-1", "F-9-2"], "count": 16 },
+        { "name": "統計數據的分布", "codes": ["D-9-1"], "count": 6 },
+        { "name": "機率", "codes": ["D-9-2", "D-9-3"], "count": 10 },
+        { "name": "立體圖形", "codes": ["S-9-12", "S-9-13"], "count": 6 }
+      ]
+    },
+    {
+      "id": "g3-english",
+      "title": "108 課綱 3 年級英語",
+      "grade": 3,
+      "subject": "英語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第二學習階段（3–4 年級）沒有分年級；3 年級起部定每週 1 節。學校計畫先教字母、自然發音、招呼、數字、年齡、顏色與教室用品。",
+      "sources": [
+        "ce-en",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "字母大小寫", "codes": ["Aa-Ⅱ-1", "Aa-Ⅱ-2"], "count": 20 },
+        { "name": "字母拼讀", "codes": ["Ab-Ⅱ-1", "Ab-Ⅱ-4"], "count": 12 },
+        { "name": "招呼與自我介紹", "codes": ["Ac-Ⅱ-2", "C-Ⅱ-1"], "count": 16 },
+        { "name": "數字與年齡", "codes": ["Ac-Ⅱ-3"], "count": 14 },
+        { "name": "顏色與文具", "codes": ["Ac-Ⅱ-3"], "count": 16 },
+        { "name": "寵物家人與能力", "codes": ["Ac-Ⅱ-3", "B-Ⅱ-1"], "count": 16 },
+        { "name": "教室用語與節慶", "codes": ["Ac-Ⅱ-1", "C-Ⅱ-2"], "count": 6 }
+      ]
+    },
+    {
+      "id": "g4-english",
+      "title": "108 課綱 4 年級英語",
+      "grade": 4,
+      "subject": "英語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第二學習階段沒有分年級。學校計畫在 4 年級教天氣、感覺、食物、時間、動作、房間與位置。",
+      "sources": [
+        "ce-en",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "字母拼讀", "codes": ["Ab-Ⅱ-2", "Ab-Ⅱ-4"], "count": 14 },
+        { "name": "天氣與感覺", "codes": ["Ac-Ⅱ-3"], "count": 18 },
+        { "name": "食物與飲料", "codes": ["Ac-Ⅱ-3"], "count": 18 },
+        { "name": "時間與數字", "codes": ["Ac-Ⅱ-3"], "count": 14 },
+        { "name": "動作與房間", "codes": ["Ac-Ⅱ-3", "B-Ⅱ-1"], "count": 20 },
+        { "name": "生活用語與節慶", "codes": ["Ac-Ⅱ-1", "Ac-Ⅱ-2", "C-Ⅱ-2"], "count": 16 }
+      ]
+    },
+    {
+      "id": "g5-english",
+      "title": "108 課綱 5 年級英語",
+      "grade": 5,
+      "subject": "英語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第三學習階段（5–6 年級）沒有分年級。學校計畫在 5 年級教星期、科目、場所、數量、身體病症、三餐與所有格。",
+      "sources": [
+        "ce-en",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "字母拼讀", "codes": ["Ab-Ⅲ-1", "Ab-Ⅲ-5"], "count": 10 },
+        { "name": "星期與科目", "codes": ["Ac-Ⅲ-4", "B-Ⅲ-2"], "count": 18 },
+        { "name": "場所與方向", "codes": ["Ac-Ⅲ-4"], "count": 16 },
+        { "name": "動物與數量", "codes": ["Ac-Ⅲ-4", "Ad-Ⅲ-2"], "count": 12 },
+        { "name": "身體與病症", "codes": ["Ac-Ⅲ-4"], "count": 14 },
+        { "name": "餐點與購物", "codes": ["Ac-Ⅲ-4", "B-Ⅲ-2"], "count": 16 },
+        { "name": "生活用語與節慶", "codes": ["Ac-Ⅲ-3", "C-Ⅲ-2"], "count": 14 }
+      ]
+    },
+    {
+      "id": "g6-english",
+      "title": "108 課綱 6 年級英語",
+      "grade": 6,
+      "subject": "英語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第三學習階段沒有分年級。學校計畫在 6 年級教國家、交通工具、作息、過去式 be 動詞與常見過去式、季節與衣物價格。",
+      "sources": [
+        "ce-en",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "國家與語言", "codes": ["Ac-Ⅲ-4", "C-Ⅲ-1"], "count": 14 },
+        { "name": "交通工具與地點", "codes": ["Ac-Ⅲ-4"], "count": 14 },
+        { "name": "日常作息與時間", "codes": ["Ac-Ⅲ-4", "Ad-Ⅲ-2"], "count": 18 },
+        { "name": "過去的事", "codes": ["Ad-Ⅲ-2", "B-Ⅲ-2"], "count": 18 },
+        { "name": "衣物與價格", "codes": ["Ac-Ⅲ-4"], "count": 12 },
+        { "name": "季節與天氣", "codes": ["Ac-Ⅲ-4"], "count": 10 },
+        { "name": "標點用語與節慶", "codes": ["Ad-Ⅲ-1", "Ac-Ⅲ-3", "C-Ⅲ-2"], "count": 14 }
+      ]
+    },
+    {
+      "id": "g7-english",
+      "title": "108 課綱 7 年級英語",
+      "grade": 7,
+      "subject": "英語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段（7–9 年級）沒有分年級，字詞以附錄五的基本 1,200 字為限。文法順序照學校計畫：be 動詞、現在進行式、there is／are、現在簡單式、頻率副詞、可數與不可數名詞、過去式。",
+      "sources": [
+        "ce-en",
+        "cap-en",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "基本字詞", "codes": ["Ac-Ⅳ-4"], "count": 30 },
+        { "name": "be 動詞與代名詞", "codes": ["Ad-Ⅳ-1"], "count": 16 },
+        { "name": "現在式與進行式", "codes": ["Ad-Ⅳ-1"], "count": 18 },
+        { "name": "名詞數量與 there be", "codes": ["Ad-Ⅳ-1"], "count": 12 },
+        { "name": "過去式", "codes": ["Ad-Ⅳ-1"], "count": 10 },
+        { "name": "生活對話", "codes": ["Ac-Ⅳ-3", "B-Ⅳ-2"], "count": 14 }
+      ]
+    },
+    {
+      "id": "g8-english",
+      "title": "108 課綱 8 年級英語",
+      "grade": 8,
+      "subject": "英語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級。學校計畫在 8 年級教過去進行式、不定詞與動名詞、未來式、連接詞、比較級與最高級、感官動詞。",
+      "sources": [
+        "ce-en",
+        "cap-en",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "基本字詞", "codes": ["Ac-Ⅳ-4"], "count": 28 },
+        { "name": "過去式與過去進行式", "codes": ["Ad-Ⅳ-1"], "count": 14 },
+        { "name": "未來式與助動詞", "codes": ["Ad-Ⅳ-1"], "count": 12 },
+        { "name": "不定詞與動名詞", "codes": ["Ad-Ⅳ-1"], "count": 14 },
+        { "name": "比較級與最高級", "codes": ["Ad-Ⅳ-1"], "count": 14 },
+        { "name": "連接詞與感官動詞", "codes": ["Ad-Ⅳ-1"], "count": 8 },
+        { "name": "生活對話與風俗", "codes": ["Ac-Ⅳ-3", "C-Ⅳ-1"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g9-english",
+      "title": "108 課綱 9 年級英語",
+      "grade": 9,
+      "subject": "英語",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級。學校計畫在 9 年級教現在完成式、被動語態、分詞與關係子句、間接問句。",
+      "sources": [
+        "ce-en",
+        "cap-en",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "基本字詞", "codes": ["Ac-Ⅳ-4"], "count": 28 },
+        { "name": "現在完成式", "codes": ["Ad-Ⅳ-1"], "count": 16 },
+        { "name": "被動語態", "codes": ["Ad-Ⅳ-1"], "count": 14 },
+        { "name": "關係子句與分詞", "codes": ["Ad-Ⅳ-1"], "count": 14 },
+        { "name": "間接問句與附加問句", "codes": ["Ad-Ⅳ-1"], "count": 10 },
+        { "name": "短句理解與推論", "codes": ["Ae-Ⅳ-8", "D-Ⅳ-4"], "count": 10 },
+        { "name": "生活對話", "codes": ["Ac-Ⅳ-3", "B-Ⅳ-2"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g1-life",
+      "title": "108 課綱 1 年級生活",
+      "grade": 1,
+      "subject": "生活",
+      "batch": 1,
+      "status": "done",
+      "basis": "生活課程只在 1–2 年級開課，課綱沒有分年級。學校計畫在 1 年級教認識學校、風、聲音、過年、植物、玩具、端午與水。",
+      "sources": [
+        "ce-life",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "認識學校與同學", "codes": ["D-Ⅰ-1", "E-Ⅰ-2"], "count": 18 },
+        { "name": "安全與生活習慣", "codes": ["E-Ⅰ-1"], "count": 14 },
+        { "name": "風與聲音", "codes": ["A-Ⅰ-2", "C-Ⅰ-1"], "count": 18 },
+        { "name": "過年與端午", "codes": ["B-Ⅰ-2"], "count": 12 },
+        { "name": "植物與小動物", "codes": ["A-Ⅰ-1", "B-Ⅰ-3"], "count": 18 },
+        { "name": "玩具與動手做", "codes": ["C-Ⅰ-2", "C-Ⅰ-3"], "count": 10 },
+        { "name": "水與珍惜資源", "codes": ["B-Ⅰ-3", "C-Ⅰ-4"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g2-life",
+      "title": "108 課綱 2 年級生活",
+      "grade": 2,
+      "subject": "生活",
+      "batch": 1,
+      "status": "done",
+      "basis": "生活課程只在 1–2 年級開課，課綱沒有分年級。學校計畫在 2 年級教地震防災、光影、泡泡、社區、米食、減塑、種子、色彩、磁鐵與感謝。",
+      "sources": [
+        "ce-life",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "防災與安全", "codes": ["E-Ⅰ-2"], "count": 14 },
+        { "name": "光影與色彩", "codes": ["C-Ⅰ-1", "B-Ⅰ-1"], "count": 18 },
+        { "name": "種子與植物", "codes": ["A-Ⅰ-1"], "count": 14 },
+        { "name": "磁鐵與泡泡", "codes": ["C-Ⅰ-1", "C-Ⅰ-3"], "count": 16 },
+        { "name": "社區與店家", "codes": ["B-Ⅰ-2"], "count": 12 },
+        { "name": "米食與珍惜食物", "codes": ["E-Ⅰ-4", "C-Ⅰ-4"], "count": 10 },
+        { "name": "減塑與愛護環境", "codes": ["B-Ⅰ-3"], "count": 8 },
+        { "name": "情緒與感謝", "codes": ["D-Ⅰ-2", "E-Ⅰ-4"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g3-science",
+      "title": "108 課綱 3 年級自然",
+      "grade": 3,
+      "subject": "自然",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第二學習階段（3–4 年級）沒有分年級。學校計畫在 3 年級教植物、空氣與水、動物、磁鐵、種菜、溫度與物質變化、天氣、溶解。",
+      "sources": [
+        "ce-sci",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "植物的身體", "codes": ["INb-Ⅱ-6", "INd-Ⅱ-7"], "count": 18 },
+        { "name": "動物的身體與運動", "codes": ["INb-Ⅱ-5"], "count": 16 },
+        { "name": "空氣與水", "codes": ["INc-Ⅱ-6", "INd-Ⅱ-4"], "count": 16 },
+        { "name": "磁鐵", "codes": ["INe-Ⅱ-7"], "count": 12 },
+        { "name": "種菜", "codes": ["INb-Ⅱ-7"], "count": 8 },
+        { "name": "溫度與物質變化", "codes": ["INa-Ⅱ-4", "INd-Ⅱ-1"], "count": 12 },
+        { "name": "天氣", "codes": ["INd-Ⅱ-6"], "count": 10 },
+        { "name": "溶解與酸鹼", "codes": ["INe-Ⅱ-2", "INe-Ⅱ-3", "INe-Ⅱ-4"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g4-science",
+      "title": "108 課綱 4 年級自然",
+      "grade": 4,
+      "subject": "自然",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第二學習階段沒有分年級。學校計畫在 4 年級教月亮、水生生物、光與能源、電路、力、昆蟲、毛細與虹吸、地表環境與地震。",
+      "sources": [
+        "ce-sci",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "太陽與月亮", "codes": ["INc-Ⅱ-10"], "count": 16 },
+        { "name": "水生生物", "codes": ["INb-Ⅱ-4", "INe-Ⅱ-11"], "count": 12 },
+        { "name": "光", "codes": ["INe-Ⅱ-6"], "count": 12 },
+        { "name": "電路", "codes": ["INe-Ⅱ-8", "INe-Ⅱ-9"], "count": 16 },
+        { "name": "力與浮力", "codes": ["INc-Ⅱ-3", "INd-Ⅱ-8", "INd-Ⅱ-9"], "count": 14 },
+        { "name": "昆蟲", "codes": ["INb-Ⅱ-5", "INd-Ⅱ-3"], "count": 12 },
+        { "name": "毛細與虹吸現象", "codes": ["INb-Ⅱ-3", "INc-Ⅱ-6"], "count": 8 },
+        { "name": "岩石土壤與地震", "codes": ["INc-Ⅱ-9", "INf-Ⅱ-6"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g5-science",
+      "title": "108 課綱 5 年級自然",
+      "grade": 5,
+      "subject": "自然",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第三學習階段（5–6 年級）沒有分年級。比對三套不同教材的 5 年級計畫：太陽與光、星空、植物、動物、力與運動、空氣與燃燒生鏽三套都有；水溶液、聲音各兩套有，配額減少；熱與地層只有一套排在 5 年級，留給 6 年級。",
+      "sources": [
+        "ce-sci",
+        "plan-nr",
+        "plan-qd",
+        "plan-xl",
+        "plan-pt"
+      ],
+      "topics": [
+        { "name": "太陽與光", "codes": ["INc-Ⅲ-13", "INe-Ⅲ-7", "INe-Ⅲ-8"], "count": 16 },
+        { "name": "星空與太陽系", "codes": ["INc-Ⅲ-14", "INc-Ⅲ-15"], "count": 10 },
+        { "name": "植物", "codes": ["INb-Ⅲ-5", "INd-Ⅲ-6", "INf-Ⅲ-3"], "count": 16 },
+        { "name": "動物", "codes": ["INb-Ⅲ-6", "INe-Ⅲ-11", "INd-Ⅲ-4"], "count": 16 },
+        { "name": "力與運動", "codes": ["INd-Ⅲ-3", "INb-Ⅲ-3", "INc-Ⅲ-6"], "count": 14 },
+        { "name": "空氣燃燒與生鏽", "codes": ["INa-Ⅲ-4", "INe-Ⅲ-2", "INe-Ⅲ-3"], "count": 14 },
+        { "name": "水溶液", "codes": ["INe-Ⅲ-4", "INe-Ⅲ-5"], "count": 8 },
+        { "name": "聲音", "codes": ["INe-Ⅲ-6"], "count": 6 }
+      ]
+    },
+    {
+      "id": "g6-science",
+      "title": "108 課綱 6 年級自然",
+      "grade": 6,
+      "subject": "自然",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第三學習階段沒有分年級。學校計畫在 6 年級教天氣、熱、地表變化、電磁、簡單機械、生態與環境；熱與地層有一套教材排在 5 年級，仍以多數排在 6 年級為準。",
+      "sources": [
+        "ce-sci",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "天氣與颱風", "codes": ["INd-Ⅲ-7", "INd-Ⅲ-12"], "count": 18 },
+        { "name": "熱的作用與傳播", "codes": ["INa-Ⅲ-4", "INa-Ⅲ-8"], "count": 16 },
+        { "name": "流水岩石與化石", "codes": ["INc-Ⅲ-11", "INd-Ⅲ-8", "INd-Ⅲ-10"], "count": 16 },
+        { "name": "指北針與電磁鐵", "codes": ["INe-Ⅲ-9", "INe-Ⅲ-10"], "count": 14 },
+        { "name": "簡單機械", "codes": ["INb-Ⅲ-4"], "count": 16 },
+        { "name": "生態系", "codes": ["INc-Ⅲ-8", "INc-Ⅲ-9", "INe-Ⅲ-13"], "count": 12 },
+        { "name": "環境與能源", "codes": ["INg-Ⅲ-3", "INg-Ⅲ-5", "INf-Ⅲ-5"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g7-biology",
+      "title": "108 課綱 7 年級生物",
+      "grade": 7,
+      "subject": "生物",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級，國中自然分生物、理化、地球科學。學校計畫都把生物排在 7 年級。",
+      "sources": [
+        "ce-sci",
+        "cap-sci",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "生命現象與細胞", "codes": ["Da-Ⅳ", "Bc-Ⅳ"], "count": 16 },
+        { "name": "養分與酵素", "codes": ["Bc-Ⅳ"], "count": 12 },
+        { "name": "運輸與防禦", "codes": ["Db-Ⅳ"], "count": 14 },
+        { "name": "協調作用", "codes": ["Dc-Ⅳ"], "count": 10 },
+        { "name": "恆定性", "codes": ["Dc-Ⅳ"], "count": 8 },
+        { "name": "生殖", "codes": ["Db-Ⅳ", "Ga-Ⅳ"], "count": 10 },
+        { "name": "遺傳", "codes": ["Ga-Ⅳ"], "count": 10 },
+        { "name": "演化與分類", "codes": ["Gb-Ⅳ", "Gc-Ⅳ"], "count": 10 },
+        { "name": "生態系與環境", "codes": ["Fc-Ⅳ", "Lb-Ⅳ", "Bd-Ⅳ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g8-physchem",
+      "title": "108 課綱 8 年級理化",
+      "grade": 8,
+      "subject": "理化",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級。學校計畫都把理化的測量、波、光、熱、元素、化學反應、酸鹼、有機、力與壓力排在 8 年級。",
+      "sources": [
+        "ce-sci",
+        "cap-sci",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "測量與密度", "codes": ["Ea-Ⅳ"], "count": 10 },
+        { "name": "物質與水溶液", "codes": ["Ca-Ⅳ", "Jb-Ⅳ"], "count": 10 },
+        { "name": "聲音", "codes": ["Ka-Ⅳ"], "count": 10 },
+        { "name": "光與顏色", "codes": ["Ka-Ⅳ"], "count": 12 },
+        { "name": "熱", "codes": ["Bb-Ⅳ"], "count": 10 },
+        { "name": "元素與原子", "codes": ["Aa-Ⅳ", "Cb-Ⅳ"], "count": 12 },
+        { "name": "化學反應與氧化還原", "codes": ["Ja-Ⅳ", "Jc-Ⅳ"], "count": 10 },
+        { "name": "酸鹼鹽與反應速率", "codes": ["Jd-Ⅳ", "Je-Ⅳ"], "count": 10 },
+        { "name": "有機化合物", "codes": ["Jf-Ⅳ"], "count": 6 },
+        { "name": "力壓力與浮力", "codes": ["Eb-Ⅳ", "Ec-Ⅳ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g9-physchem",
+      "title": "108 課綱 9 年級理化",
+      "grade": 9,
+      "subject": "理化",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級。學校計畫都把直線運動、牛頓運動定律、功與能、電與磁排在 9 年級。",
+      "sources": [
+        "ce-sci",
+        "cap-sci",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "直線運動", "codes": ["Eb-Ⅳ"], "count": 16 },
+        { "name": "牛頓運動定律", "codes": ["Eb-Ⅳ", "Kb-Ⅳ"], "count": 18 },
+        { "name": "功與能", "codes": ["Ba-Ⅳ"], "count": 14 },
+        { "name": "槓桿與簡單機械", "codes": ["Eb-Ⅳ"], "count": 10 },
+        { "name": "靜電與電路", "codes": ["Kc-Ⅳ"], "count": 16 },
+        { "name": "電的應用與電池", "codes": ["Kc-Ⅳ", "Jc-Ⅳ"], "count": 12 },
+        { "name": "電與磁", "codes": ["Kc-Ⅳ"], "count": 14 }
+      ]
+    },
+    {
+      "id": "g9-earth",
+      "title": "108 課綱 9 年級地球科學",
+      "grade": 9,
+      "subject": "地球科學",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級。學校計畫都把地球科學排在 9 年級，和理化並行。",
+      "sources": [
+        "ce-sci",
+        "cap-sci",
+        "plan-zb",
+        "plan-zz",
+        "plan-tz"
+      ],
+      "topics": [
+        { "name": "水與地貌", "codes": ["Fa-Ⅳ", "Ia-Ⅳ"], "count": 14 },
+        { "name": "岩石與礦物", "codes": ["Fa-Ⅳ"], "count": 10 },
+        { "name": "板塊與地震", "codes": ["Ia-Ⅳ"], "count": 16 },
+        { "name": "地層與地質年代", "codes": ["Hb-Ⅳ"], "count": 10 },
+        { "name": "宇宙與太陽系", "codes": ["Ed-Ⅳ", "Fb-Ⅳ"], "count": 12 },
+        { "name": "晝夜四季與日月", "codes": ["Fb-Ⅳ", "Id-Ⅳ", "Ic-Ⅳ"], "count": 14 },
+        { "name": "大氣與天氣", "codes": ["Ib-Ⅳ", "Fa-Ⅳ"], "count": 14 },
+        { "name": "海洋與氣候變遷", "codes": ["Ic-Ⅳ", "Nb-Ⅳ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g3-social",
+      "title": "108 課綱 3 年級社會",
+      "grade": 3,
+      "subject": "社會",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第二學習階段（3–4 年級）沒有分年級。學校計畫在 3 年級教學習、班級自治、家庭、居住地方、行業、儲蓄與消費。",
+      "sources": [
+        "ce-soc",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "學習與校園生活", "codes": ["Aa-Ⅱ-1", "Dc-Ⅱ-1"], "count": 18 },
+        { "name": "班級自治與規範", "codes": ["Dc-Ⅱ-1"], "count": 14 },
+        { "name": "家庭生活", "codes": ["Bc-Ⅱ-2", "Aa-Ⅱ-1"], "count": 14 },
+        { "name": "健康安全與尊重", "codes": ["Ac-Ⅱ-1", "Aa-Ⅱ-2"], "count": 14 },
+        { "name": "居住的地方", "codes": ["Ab-Ⅱ-1", "Ca-Ⅱ-1"], "count": 16 },
+        { "name": "各行各業", "codes": ["Cc-Ⅱ-1"], "count": 12 },
+        { "name": "儲蓄與消費", "codes": ["Ad-Ⅱ-2", "Da-Ⅱ-1"], "count": 12 }
+      ]
+    },
+    {
+      "id": "g4-social",
+      "title": "108 課綱 4 年級社會",
+      "grade": 4,
+      "subject": "社會",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第二學習階段沒有分年級。學校計畫在 4 年級教交通與訊息、地圖、景觀、節慶、地形氣候、產業、人口與多元文化。",
+      "sources": [
+        "ce-soc",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "交通與訊息", "codes": ["Ab-Ⅱ-2"], "count": 14 },
+        { "name": "地圖", "codes": ["Bb-Ⅱ-1"], "count": 16 },
+        { "name": "景觀與地形氣候", "codes": ["Ab-Ⅱ-2", "Ca-Ⅱ-1"], "count": 20 },
+        { "name": "節慶與信仰", "codes": ["Bc-Ⅱ-1"], "count": 16 },
+        { "name": "產業", "codes": ["Cc-Ⅱ-1"], "count": 14 },
+        { "name": "人口", "codes": ["Ca-Ⅱ-2"], "count": 10 },
+        { "name": "多元文化", "codes": ["Af-Ⅱ-1", "Bc-Ⅱ-1"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g5-social",
+      "title": "108 課綱 5 年級社會",
+      "grade": 5,
+      "subject": "社會",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第三學習階段（5–6 年級）沒有分年級。學校計畫在 5 年級教臺灣的位置、地形氣候、史前到日治時期；其中一套教材把戰後民主也排進 5 年級，另一套排在 6 年級，留給 6 年級。",
+      "sources": [
+        "ce-soc",
+        "plan-nr",
+        "plan-qd"
+      ],
+      "topics": [
+        { "name": "臺灣的位置與地形氣候", "codes": ["Ab-Ⅲ-1", "Ab-Ⅲ-3"], "count": 22 },
+        { "name": "社會規範與法律", "codes": ["Aa-Ⅲ-2", "Ac-Ⅲ-2"], "count": 10 },
+        { "name": "史前與原住民族文化", "codes": ["Cb-Ⅲ-2"], "count": 14 },
+        { "name": "大航海時代", "codes": ["Cb-Ⅲ-1"], "count": 14 },
+        { "name": "清帝國時期", "codes": ["Cb-Ⅲ-1", "Cc-Ⅲ-2"], "count": 14 },
+        { "name": "日治時期", "codes": ["Cb-Ⅲ-1", "Ce-Ⅲ-1"], "count": 16 },
+        { "name": "生產與消費理財", "codes": ["Da-Ⅲ-1", "Db-Ⅲ-1", "Ad-Ⅲ-1"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g6-social",
+      "title": "108 課綱 6 年級社會",
+      "grade": 6,
+      "subject": "社會",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第三學習階段沒有分年級。學校計畫在 6 年級教民主政治、權利義務、戰後經濟、城鄉、多元文化、科技與國際議題。",
+      "sources": [
+        "ce-soc",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "民主政治與政府", "codes": ["Ac-Ⅲ-3", "Cd-Ⅲ-2"], "count": 20 },
+        { "name": "權利與義務", "codes": ["Ac-Ⅲ-1"], "count": 14 },
+        { "name": "戰後經濟與產業", "codes": ["Ce-Ⅲ-1", "Ce-Ⅲ-2"], "count": 14 },
+        { "name": "城鄉與永續發展", "codes": ["Ca-Ⅲ-1", "Ab-Ⅲ-2"], "count": 14 },
+        { "name": "多元文化與族群", "codes": ["Bc-Ⅲ-1", "Cc-Ⅲ-2"], "count": 14 },
+        { "name": "科技與生活", "codes": ["Ae-Ⅲ-1", "Ae-Ⅲ-3"], "count": 12 },
+        { "name": "國際組織與人權", "codes": ["Af-Ⅲ-1", "Af-Ⅲ-3"], "count": 12 }
+      ]
+    },
+    {
+      "id": "g7-history",
+      "title": "108 課綱 7 年級歷史",
+      "grade": 7,
+      "subject": "歷史",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級，但依主題排列；學校計畫都把臺灣史（主題 A–F）排在 7 年級。",
+      "sources": [
+        "ce-soc",
+        "cap-soc",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "史前文化與原住民族", "codes": ["歷Ba-Ⅳ"], "count": 16 },
+        { "name": "大航海時代", "codes": ["歷Bb-Ⅳ"], "count": 16 },
+        { "name": "清帝國的統治與開發", "codes": ["歷Ca-Ⅳ", "歷Cb-Ⅳ"], "count": 22 },
+        { "name": "日治時期的統治與建設", "codes": ["歷Ea-Ⅳ"], "count": 18 },
+        { "name": "日治時期的社會文化", "codes": ["歷Eb-Ⅳ"], "count": 10 },
+        { "name": "戰後臺灣", "codes": ["歷Fa-Ⅳ", "歷Fb-Ⅳ"], "count": 18 }
+      ]
+    },
+    {
+      "id": "g8-history",
+      "title": "108 課綱 8 年級歷史",
+      "grade": 8,
+      "subject": "歷史",
+      "batch": 1,
+      "status": "done",
+      "basis": "學校計畫都把東亞史（課綱主題 H–L）排在 8 年級。",
+      "sources": [
+        "ce-soc",
+        "cap-soc",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "商周至隋唐", "codes": ["歷Ha-Ⅳ"], "count": 22 },
+        { "name": "宋元時期", "codes": ["歷Hb-Ⅳ"], "count": 14 },
+        { "name": "明清時期", "codes": ["歷Ia-Ⅳ"], "count": 16 },
+        { "name": "晚清變革", "codes": ["歷Ib-Ⅳ", "歷Ic-Ⅳ"], "count": 16 },
+        { "name": "中華民國早期", "codes": ["歷Ka-Ⅳ", "歷Kb-Ⅳ"], "count": 18 },
+        { "name": "冷戰後的東亞", "codes": ["歷La-Ⅳ", "歷Lb-Ⅳ"], "count": 14 }
+      ]
+    },
+    {
+      "id": "g9-history",
+      "title": "108 課綱 9 年級歷史",
+      "grade": 9,
+      "subject": "歷史",
+      "batch": 1,
+      "status": "done",
+      "basis": "學校計畫都把世界史（課綱主題 N–Q）排在 9 年級。",
+      "sources": [
+        "ce-soc",
+        "cap-soc",
+        "plan-zb",
+        "plan-zz",
+        "plan-tz"
+      ],
+      "topics": [
+        { "name": "西亞與非洲古文明", "codes": ["歷Na-Ⅳ"], "count": 14 },
+        { "name": "希臘羅馬", "codes": ["歷Na-Ⅳ"], "count": 18 },
+        { "name": "世界宗教", "codes": ["歷Nb-Ⅳ"], "count": 12 },
+        { "name": "近代歐洲的興起", "codes": ["歷Oa-Ⅳ", "歷Ob-Ⅳ"], "count": 18 },
+        { "name": "革命與工業化", "codes": ["歷Qa-Ⅳ"], "count": 16 },
+        { "name": "帝國主義與世界大戰", "codes": ["歷Qb-Ⅳ", "歷Qc-Ⅳ"], "count": 22 }
+      ]
+    },
+    {
+      "id": "g7-geography",
+      "title": "108 課綱 7 年級地理",
+      "grade": 7,
+      "subject": "地理",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級，但依主題排列；學校計畫都把基本概念與臺灣（主題 A）排在 7 年級。",
+      "sources": [
+        "ce-soc",
+        "cap-soc",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "位置與地圖", "codes": ["地Aa-Ⅳ"], "count": 20 },
+        { "name": "地形與海岸", "codes": ["地Ab-Ⅳ"], "count": 18 },
+        { "name": "天氣氣候與水文", "codes": ["地Ac-Ⅳ"], "count": 18 },
+        { "name": "人口與族群", "codes": ["地Ad-Ⅳ"], "count": 14 },
+        { "name": "產業", "codes": ["地Ae-Ⅳ"], "count": 16 },
+        { "name": "聚落交通與區域", "codes": ["地Af-Ⅳ"], "count": 14 }
+      ]
+    },
+    {
+      "id": "g8-geography",
+      "title": "108 課綱 8 年級地理",
+      "grade": 8,
+      "subject": "地理",
+      "batch": 1,
+      "status": "done",
+      "basis": "學校計畫都把中國、東北亞、東南亞、南亞、西亞北非與漠南非洲排在 8 年級。",
+      "sources": [
+        "ce-soc",
+        "cap-soc",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "中國", "codes": ["地Ba-Ⅳ", "地Bb-Ⅳ"], "count": 28 },
+        { "name": "東北亞", "codes": ["地Bd-Ⅳ"], "count": 16 },
+        { "name": "東南亞與南亞", "codes": ["地Be-Ⅳ"], "count": 24 },
+        { "name": "西亞與北非", "codes": ["地Bf-Ⅳ"], "count": 16 },
+        { "name": "漠南非洲", "codes": ["地Bg-Ⅳ"], "count": 16 }
+      ]
+    },
+    {
+      "id": "g9-geography",
+      "title": "108 課綱 9 年級地理",
+      "grade": 9,
+      "subject": "地理",
+      "batch": 1,
+      "status": "done",
+      "basis": "學校計畫都把歐洲、美洲、大洋洲與地理議題排在 9 年級。",
+      "sources": [
+        "ce-soc",
+        "cap-soc",
+        "plan-zb",
+        "plan-zz",
+        "plan-tz"
+      ],
+      "topics": [
+        { "name": "歐洲與俄羅斯", "codes": ["地Bh-Ⅳ"], "count": 28 },
+        { "name": "北美洲與中南美洲", "codes": ["地Bi-Ⅳ"], "count": 26 },
+        { "name": "大洋洲與兩極", "codes": ["地Bc-Ⅳ"], "count": 18 },
+        { "name": "地名與食品議題", "codes": ["地Ca-Ⅳ", "地Cb-Ⅳ"], "count": 16 },
+        { "name": "全球環境與海洋議題", "codes": ["地Bc-Ⅳ-2"], "count": 12 }
+      ]
+    },
+    {
+      "id": "g7-civics",
+      "title": "108 課綱 7 年級公民",
+      "grade": 7,
+      "subject": "公民",
+      "batch": 1,
+      "status": "done",
+      "basis": "課綱第四學習階段沒有分年級；學校計畫在 7 年級教人權、性別、家庭、校園、社區、團體、規範與社會福利。",
+      "sources": [
+        "ce-soc",
+        "cap-soc",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "人性尊嚴與人權", "codes": ["公Ad-Ⅳ", "公Da-Ⅳ"], "count": 16 },
+        { "name": "性別平等與家庭", "codes": ["公Ba-Ⅳ"], "count": 20 },
+        { "name": "部落與多元文化", "codes": ["公Dc-Ⅳ"], "count": 12 },
+        { "name": "校園與公共參與", "codes": ["公Ab-Ⅳ", "公Ca-Ⅳ"], "count": 14 },
+        { "name": "團體與志願結社", "codes": ["公Bb-Ⅳ"], "count": 12 },
+        { "name": "社會規範與變遷", "codes": ["公Bc-Ⅳ"], "count": 14 },
+        { "name": "社會福利", "codes": ["公Db-Ⅳ"], "count": 12 }
+      ]
+    },
+    {
+      "id": "g8-civics",
+      "title": "108 課綱 8 年級公民",
+      "grade": 8,
+      "subject": "公民",
+      "batch": 1,
+      "status": "done",
+      "basis": "學校計畫在 8 年級教政治與法律。",
+      "sources": [
+        "ce-soc",
+        "cap-soc",
+        "plan-zb",
+        "plan-zz"
+      ],
+      "topics": [
+        { "name": "國家與民主政治", "codes": ["公Bd-Ⅳ"], "count": 14 },
+        { "name": "政府組織與權力分立", "codes": ["公Be-Ⅳ"], "count": 20 },
+        { "name": "地方政府與選舉", "codes": ["公Cc-Ⅳ"], "count": 16 },
+        { "name": "憲法與人權", "codes": ["公Bg-Ⅳ", "公Bf-Ⅳ"], "count": 14 },
+        { "name": "民事規範", "codes": ["公Bj-Ⅳ"], "count": 12 },
+        { "name": "犯罪與刑罰", "codes": ["公Bi-Ⅳ"], "count": 12 },
+        { "name": "行政法規與兒少保障", "codes": ["公Bh-Ⅳ", "公Bk-Ⅳ"], "count": 12 }
+      ]
+    },
+    {
+      "id": "g9-civics",
+      "title": "108 課綱 9 年級公民",
+      "grade": 9,
+      "subject": "公民",
+      "batch": 1,
+      "status": "done",
+      "basis": "學校計畫在 9 年級教經濟、科技與全球化。",
+      "sources": [
+        "ce-soc",
+        "cap-soc",
+        "plan-zb",
+        "plan-zz",
+        "plan-tz"
+      ],
+      "topics": [
+        { "name": "選擇與消費", "codes": ["公Bl-Ⅳ", "公Bm-Ⅳ"], "count": 18 },
+        { "name": "生產與資源", "codes": ["公Bn-Ⅳ"], "count": 16 },
+        { "name": "市場與競爭", "codes": ["公Bl-Ⅳ", "公Cf-Ⅳ"], "count": 20 },
+        { "name": "貨幣與交易", "codes": ["公Bp-Ⅳ"], "count": 14 },
+        { "name": "勞動與家務", "codes": ["公Cd-Ⅳ"], "count": 10 },
+        { "name": "科技發展", "codes": ["公De-Ⅳ"], "count": 10 },
+        { "name": "全球化與國際參與", "codes": ["公Dd-Ⅳ"], "count": 12 }
+      ]
+    },
+    {
+      "id": "g1-health",
+      "title": "108 課綱 1 年級健康與體育",
+      "grade": 1,
+      "subject": "健康與體育",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-pe",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "生長發育與身體", "codes": ["Aa-Ⅰ", "Da-Ⅰ"], "count": 16 },
+        { "name": "安全與急救", "codes": ["Ba-Ⅰ"], "count": 18 },
+        { "name": "用藥與成癮物質", "codes": ["Bb-Ⅰ"], "count": 12 },
+        { "name": "飲食與營養", "codes": ["Ea-Ⅰ"], "count": 16 },
+        { "name": "情緒與人際", "codes": ["Fa-Ⅰ"], "count": 10 },
+        { "name": "性別與身體自主", "codes": ["Db-Ⅰ"], "count": 8 },
+        { "name": "疾病預防與環境健康", "codes": ["Fb-Ⅰ", "Ca-Ⅰ"], "count": 10 },
+        { "name": "運動知識與規則", "codes": ["Cb-Ⅰ", "Bc-Ⅰ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g2-health",
+      "title": "108 課綱 2 年級健康與體育",
+      "grade": 2,
+      "subject": "健康與體育",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-pe",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "生長發育與身體", "codes": ["Aa-Ⅰ", "Da-Ⅰ"], "count": 16 },
+        { "name": "安全與急救", "codes": ["Ba-Ⅰ"], "count": 18 },
+        { "name": "用藥與成癮物質", "codes": ["Bb-Ⅰ"], "count": 12 },
+        { "name": "飲食與營養", "codes": ["Ea-Ⅰ"], "count": 16 },
+        { "name": "情緒與人際", "codes": ["Fa-Ⅰ"], "count": 10 },
+        { "name": "性別與身體自主", "codes": ["Db-Ⅰ"], "count": 8 },
+        { "name": "疾病預防與環境健康", "codes": ["Fb-Ⅰ", "Ca-Ⅰ"], "count": 10 },
+        { "name": "運動知識與規則", "codes": ["Cb-Ⅰ", "Bc-Ⅰ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g3-health",
+      "title": "108 課綱 3 年級健康與體育",
+      "grade": 3,
+      "subject": "健康與體育",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-pe",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "生長發育與身體", "codes": ["Aa-Ⅱ", "Da-Ⅱ"], "count": 16 },
+        { "name": "安全與急救", "codes": ["Ba-Ⅱ"], "count": 18 },
+        { "name": "用藥與成癮物質", "codes": ["Bb-Ⅱ"], "count": 12 },
+        { "name": "飲食與營養", "codes": ["Ea-Ⅱ"], "count": 16 },
+        { "name": "情緒與人際", "codes": ["Fa-Ⅱ"], "count": 10 },
+        { "name": "性別與身體自主", "codes": ["Db-Ⅱ"], "count": 8 },
+        { "name": "疾病預防與環境健康", "codes": ["Fb-Ⅱ", "Ca-Ⅱ"], "count": 10 },
+        { "name": "運動知識與規則", "codes": ["Cb-Ⅱ", "Bc-Ⅱ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g4-health",
+      "title": "108 課綱 4 年級健康與體育",
+      "grade": 4,
+      "subject": "健康與體育",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-pe",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "生長發育與身體", "codes": ["Aa-Ⅱ", "Da-Ⅱ"], "count": 16 },
+        { "name": "安全與急救", "codes": ["Ba-Ⅱ"], "count": 18 },
+        { "name": "用藥與成癮物質", "codes": ["Bb-Ⅱ"], "count": 12 },
+        { "name": "飲食與營養", "codes": ["Ea-Ⅱ"], "count": 16 },
+        { "name": "情緒與人際", "codes": ["Fa-Ⅱ"], "count": 10 },
+        { "name": "性別與身體自主", "codes": ["Db-Ⅱ"], "count": 8 },
+        { "name": "疾病預防與環境健康", "codes": ["Fb-Ⅱ", "Ca-Ⅱ"], "count": 10 },
+        { "name": "運動知識與規則", "codes": ["Cb-Ⅱ", "Bc-Ⅱ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g5-health",
+      "title": "108 課綱 5 年級健康與體育",
+      "grade": 5,
+      "subject": "健康與體育",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-pe",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "生長發育與身體", "codes": ["Aa-Ⅲ", "Da-Ⅲ"], "count": 16 },
+        { "name": "安全與急救", "codes": ["Ba-Ⅲ"], "count": 18 },
+        { "name": "用藥與成癮物質", "codes": ["Bb-Ⅲ"], "count": 12 },
+        { "name": "飲食與營養", "codes": ["Ea-Ⅲ"], "count": 16 },
+        { "name": "情緒與人際", "codes": ["Fa-Ⅲ"], "count": 10 },
+        { "name": "性別與身體自主", "codes": ["Db-Ⅲ"], "count": 8 },
+        { "name": "疾病預防與環境健康", "codes": ["Fb-Ⅲ", "Ca-Ⅲ"], "count": 10 },
+        { "name": "運動知識與規則", "codes": ["Cb-Ⅲ", "Bc-Ⅲ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g6-health",
+      "title": "108 課綱 6 年級健康與體育",
+      "grade": 6,
+      "subject": "健康與體育",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-pe",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "生長發育與身體", "codes": ["Aa-Ⅲ", "Da-Ⅲ"], "count": 16 },
+        { "name": "安全與急救", "codes": ["Ba-Ⅲ"], "count": 18 },
+        { "name": "用藥與成癮物質", "codes": ["Bb-Ⅲ"], "count": 12 },
+        { "name": "飲食與營養", "codes": ["Ea-Ⅲ"], "count": 16 },
+        { "name": "情緒與人際", "codes": ["Fa-Ⅲ"], "count": 10 },
+        { "name": "性別與身體自主", "codes": ["Db-Ⅲ"], "count": 8 },
+        { "name": "疾病預防與環境健康", "codes": ["Fb-Ⅲ", "Ca-Ⅲ"], "count": 10 },
+        { "name": "運動知識與規則", "codes": ["Cb-Ⅲ", "Bc-Ⅲ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g7-health",
+      "title": "108 課綱 7 年級健康與體育",
+      "grade": 7,
+      "subject": "健康與體育",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-pe",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "生長發育與身體", "codes": ["Aa-Ⅳ", "Da-Ⅳ"], "count": 16 },
+        { "name": "安全與急救", "codes": ["Ba-Ⅳ"], "count": 18 },
+        { "name": "用藥與成癮物質", "codes": ["Bb-Ⅳ"], "count": 12 },
+        { "name": "飲食與營養", "codes": ["Ea-Ⅳ"], "count": 16 },
+        { "name": "情緒與人際", "codes": ["Fa-Ⅳ"], "count": 10 },
+        { "name": "性別與身體自主", "codes": ["Db-Ⅳ"], "count": 8 },
+        { "name": "疾病預防與環境健康", "codes": ["Fb-Ⅳ", "Ca-Ⅳ"], "count": 10 },
+        { "name": "運動知識與規則", "codes": ["Cb-Ⅳ", "Bc-Ⅳ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g8-health",
+      "title": "108 課綱 8 年級健康與體育",
+      "grade": 8,
+      "subject": "健康與體育",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-pe",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "生長發育與身體", "codes": ["Aa-Ⅳ", "Da-Ⅳ"], "count": 16 },
+        { "name": "安全與急救", "codes": ["Ba-Ⅳ"], "count": 18 },
+        { "name": "用藥與成癮物質", "codes": ["Bb-Ⅳ"], "count": 12 },
+        { "name": "飲食與營養", "codes": ["Ea-Ⅳ"], "count": 16 },
+        { "name": "情緒與人際", "codes": ["Fa-Ⅳ"], "count": 10 },
+        { "name": "性別與身體自主", "codes": ["Db-Ⅳ"], "count": 8 },
+        { "name": "疾病預防與環境健康", "codes": ["Fb-Ⅳ", "Ca-Ⅳ"], "count": 10 },
+        { "name": "運動知識與規則", "codes": ["Cb-Ⅳ", "Bc-Ⅳ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g9-health",
+      "title": "108 課綱 9 年級健康與體育",
+      "grade": 9,
+      "subject": "健康與體育",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-pe",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "生長發育與身體", "codes": ["Aa-Ⅳ", "Da-Ⅳ"], "count": 16 },
+        { "name": "安全與急救", "codes": ["Ba-Ⅳ"], "count": 18 },
+        { "name": "用藥與成癮物質", "codes": ["Bb-Ⅳ"], "count": 12 },
+        { "name": "飲食與營養", "codes": ["Ea-Ⅳ"], "count": 16 },
+        { "name": "情緒與人際", "codes": ["Fa-Ⅳ"], "count": 10 },
+        { "name": "性別與身體自主", "codes": ["Db-Ⅳ"], "count": 8 },
+        { "name": "疾病預防與環境健康", "codes": ["Fb-Ⅳ", "Ca-Ⅳ"], "count": 10 },
+        { "name": "運動知識與規則", "codes": ["Cb-Ⅳ", "Bc-Ⅳ"], "count": 10 }
+      ]
+    },
+    {
+      "id": "g3-art",
+      "title": "108 課綱 3 年級藝術",
+      "grade": 3,
+      "subject": "藝術",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出演唱演奏與創作。",
+      "sources": [
+        "ce-art",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "音樂符號與元素", "codes": ["音E-Ⅱ", "音A-Ⅱ"], "count": 24 },
+        { "name": "樂器與樂曲", "codes": ["音E-Ⅱ", "音A-Ⅱ"], "count": 14 },
+        { "name": "色彩與造形", "codes": ["視E-Ⅱ"], "count": 22 },
+        { "name": "藝術欣賞與民俗", "codes": ["視A-Ⅱ", "視P-Ⅱ"], "count": 16 },
+        { "name": "戲劇與舞蹈", "codes": ["表E-Ⅱ", "表A-Ⅱ"], "count": 16 },
+        { "name": "展演與參觀禮儀", "codes": ["音P-Ⅱ", "表P-Ⅱ"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g4-art",
+      "title": "108 課綱 4 年級藝術",
+      "grade": 4,
+      "subject": "藝術",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出演唱演奏與創作。",
+      "sources": [
+        "ce-art",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "音樂符號與元素", "codes": ["音E-Ⅱ", "音A-Ⅱ"], "count": 24 },
+        { "name": "樂器與樂曲", "codes": ["音E-Ⅱ", "音A-Ⅱ"], "count": 14 },
+        { "name": "色彩與造形", "codes": ["視E-Ⅱ"], "count": 22 },
+        { "name": "藝術欣賞與民俗", "codes": ["視A-Ⅱ", "視P-Ⅱ"], "count": 16 },
+        { "name": "戲劇與舞蹈", "codes": ["表E-Ⅱ", "表A-Ⅱ"], "count": 16 },
+        { "name": "展演與參觀禮儀", "codes": ["音P-Ⅱ", "表P-Ⅱ"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g5-art",
+      "title": "108 課綱 5 年級藝術",
+      "grade": 5,
+      "subject": "藝術",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出演唱演奏與創作。",
+      "sources": [
+        "ce-art",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "音樂符號與元素", "codes": ["音E-Ⅲ", "音A-Ⅲ"], "count": 24 },
+        { "name": "樂器與樂曲", "codes": ["音E-Ⅲ", "音A-Ⅲ"], "count": 14 },
+        { "name": "色彩與造形", "codes": ["視E-Ⅲ"], "count": 22 },
+        { "name": "藝術欣賞與民俗", "codes": ["視A-Ⅲ", "視P-Ⅲ"], "count": 16 },
+        { "name": "戲劇與舞蹈", "codes": ["表E-Ⅲ", "表A-Ⅲ"], "count": 16 },
+        { "name": "展演與參觀禮儀", "codes": ["音P-Ⅲ", "表P-Ⅲ"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g6-art",
+      "title": "108 課綱 6 年級藝術",
+      "grade": 6,
+      "subject": "藝術",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出演唱演奏與創作。",
+      "sources": [
+        "ce-art",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "音樂符號與元素", "codes": ["音E-Ⅲ", "音A-Ⅲ"], "count": 24 },
+        { "name": "樂器與樂曲", "codes": ["音E-Ⅲ", "音A-Ⅲ"], "count": 14 },
+        { "name": "色彩與造形", "codes": ["視E-Ⅲ"], "count": 22 },
+        { "name": "藝術欣賞與民俗", "codes": ["視A-Ⅲ", "視P-Ⅲ"], "count": 16 },
+        { "name": "戲劇與舞蹈", "codes": ["表E-Ⅲ", "表A-Ⅲ"], "count": 16 },
+        { "name": "展演與參觀禮儀", "codes": ["音P-Ⅲ", "表P-Ⅲ"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g7-art",
+      "title": "108 課綱 7 年級藝術",
+      "grade": 7,
+      "subject": "藝術",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出演唱演奏與創作。",
+      "sources": [
+        "ce-art",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "音樂符號與元素", "codes": ["音E-Ⅳ", "音A-Ⅳ"], "count": 24 },
+        { "name": "樂器與樂曲", "codes": ["音E-Ⅳ", "音A-Ⅳ"], "count": 14 },
+        { "name": "色彩與造形", "codes": ["視E-Ⅳ"], "count": 22 },
+        { "name": "藝術欣賞與民俗", "codes": ["視A-Ⅳ", "視P-Ⅳ"], "count": 16 },
+        { "name": "戲劇與舞蹈", "codes": ["表E-Ⅳ", "表A-Ⅳ"], "count": 16 },
+        { "name": "展演與參觀禮儀", "codes": ["音P-Ⅳ", "表P-Ⅳ"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g8-art",
+      "title": "108 課綱 8 年級藝術",
+      "grade": 8,
+      "subject": "藝術",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出演唱演奏與創作。",
+      "sources": [
+        "ce-art",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "音樂符號與元素", "codes": ["音E-Ⅳ", "音A-Ⅳ"], "count": 24 },
+        { "name": "樂器與樂曲", "codes": ["音E-Ⅳ", "音A-Ⅳ"], "count": 14 },
+        { "name": "色彩與造形", "codes": ["視E-Ⅳ"], "count": 22 },
+        { "name": "藝術欣賞與民俗", "codes": ["視A-Ⅳ", "視P-Ⅳ"], "count": 16 },
+        { "name": "戲劇與舞蹈", "codes": ["表E-Ⅳ", "表A-Ⅳ"], "count": 16 },
+        { "name": "展演與參觀禮儀", "codes": ["音P-Ⅳ", "表P-Ⅳ"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g9-art",
+      "title": "108 課綱 9 年級藝術",
+      "grade": 9,
+      "subject": "藝術",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出演唱演奏與創作。",
+      "sources": [
+        "ce-art",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "音樂符號與元素", "codes": ["音E-Ⅳ", "音A-Ⅳ"], "count": 24 },
+        { "name": "樂器與樂曲", "codes": ["音E-Ⅳ", "音A-Ⅳ"], "count": 14 },
+        { "name": "色彩與造形", "codes": ["視E-Ⅳ"], "count": 22 },
+        { "name": "藝術欣賞與民俗", "codes": ["視A-Ⅳ", "視P-Ⅳ"], "count": 16 },
+        { "name": "戲劇與舞蹈", "codes": ["表E-Ⅳ", "表A-Ⅳ"], "count": 16 },
+        { "name": "展演與參觀禮儀", "codes": ["音P-Ⅳ", "表P-Ⅳ"], "count": 8 }
+      ]
+    },
+    {
+      "id": "g3-activity",
+      "title": "108 課綱 3 年級綜合活動",
+      "grade": 3,
+      "subject": "綜合活動",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-comp",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "認識自己與學習", "codes": ["Aa-Ⅱ", "Ab-Ⅱ"], "count": 20 },
+        { "name": "生涯與珍惜生命", "codes": ["Ac-Ⅱ", "Ad-Ⅱ"], "count": 14 },
+        { "name": "人際與團隊", "codes": ["Ba-Ⅱ", "Bb-Ⅱ"], "count": 20 },
+        { "name": "生活資源與創意", "codes": ["Bc-Ⅱ", "Bd-Ⅱ"], "count": 18 },
+        { "name": "危機辨識與服務", "codes": ["Ca-Ⅱ", "Cb-Ⅱ"], "count": 14 },
+        { "name": "文化理解與環境關懷", "codes": ["Cc-Ⅱ", "Cd-Ⅱ"], "count": 14 }
+      ]
+    },
+    {
+      "id": "g4-activity",
+      "title": "108 課綱 4 年級綜合活動",
+      "grade": 4,
+      "subject": "綜合活動",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-comp",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "認識自己與學習", "codes": ["Aa-Ⅱ", "Ab-Ⅱ"], "count": 20 },
+        { "name": "生涯與珍惜生命", "codes": ["Ac-Ⅱ", "Ad-Ⅱ"], "count": 14 },
+        { "name": "人際與團隊", "codes": ["Ba-Ⅱ", "Bb-Ⅱ"], "count": 20 },
+        { "name": "生活資源與創意", "codes": ["Bc-Ⅱ", "Bd-Ⅱ"], "count": 18 },
+        { "name": "危機辨識與服務", "codes": ["Ca-Ⅱ", "Cb-Ⅱ"], "count": 14 },
+        { "name": "文化理解與環境關懷", "codes": ["Cc-Ⅱ", "Cd-Ⅱ"], "count": 14 }
+      ]
+    },
+    {
+      "id": "g5-activity",
+      "title": "108 課綱 5 年級綜合活動",
+      "grade": 5,
+      "subject": "綜合活動",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-comp",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "認識自己與學習", "codes": ["Aa-Ⅲ", "Ab-Ⅲ"], "count": 20 },
+        { "name": "生涯與珍惜生命", "codes": ["Ac-Ⅲ", "Ad-Ⅲ"], "count": 14 },
+        { "name": "人際與團隊", "codes": ["Ba-Ⅲ", "Bb-Ⅲ"], "count": 20 },
+        { "name": "生活資源與創意", "codes": ["Bc-Ⅲ", "Bd-Ⅲ"], "count": 18 },
+        { "name": "危機辨識與服務", "codes": ["Ca-Ⅲ", "Cb-Ⅲ"], "count": 14 },
+        { "name": "文化理解與環境關懷", "codes": ["Cc-Ⅲ", "Cd-Ⅲ"], "count": 14 }
+      ]
+    },
+    {
+      "id": "g6-activity",
+      "title": "108 課綱 6 年級綜合活動",
+      "grade": 6,
+      "subject": "綜合活動",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-comp",
+        "plan-nr"
+      ],
+      "topics": [
+        { "name": "認識自己與學習", "codes": ["Aa-Ⅲ", "Ab-Ⅲ"], "count": 20 },
+        { "name": "生涯與珍惜生命", "codes": ["Ac-Ⅲ", "Ad-Ⅲ"], "count": 14 },
+        { "name": "人際與團隊", "codes": ["Ba-Ⅲ", "Bb-Ⅲ"], "count": 20 },
+        { "name": "生活資源與創意", "codes": ["Bc-Ⅲ", "Bd-Ⅲ"], "count": 18 },
+        { "name": "危機辨識與服務", "codes": ["Ca-Ⅲ", "Cb-Ⅲ"], "count": 14 },
+        { "name": "文化理解與環境關懷", "codes": ["Cc-Ⅲ", "Cd-Ⅲ"], "count": 14 }
+      ]
+    },
+    {
+      "id": "g7-activity",
+      "title": "108 課綱 7 年級綜合活動",
+      "grade": 7,
+      "subject": "綜合活動",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-comp",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "飲食與食品標示", "codes": ["家Aa-Ⅳ", "家Ab-Ⅳ", "家Ac-Ⅳ"], "count": 18 },
+        { "name": "衣物與生活管理", "codes": ["家Ba-Ⅳ", "家Bb-Ⅳ", "家Ca-Ⅳ"], "count": 16 },
+        { "name": "家人關係", "codes": ["家Da-Ⅳ", "家Db-Ⅳ"], "count": 10 },
+        { "name": "童軍與戶外技能", "codes": ["童Aa-Ⅳ", "童Ca-Ⅳ", "童Cb-Ⅳ"], "count": 18 },
+        { "name": "戶外安全與環境", "codes": ["童Cc-Ⅳ", "童Db-Ⅳ"], "count": 10 },
+        { "name": "認識自我與學習", "codes": ["輔Aa-Ⅳ", "輔Bb-Ⅳ"], "count": 12 },
+        { "name": "生涯與人際", "codes": ["輔Cb-Ⅳ", "輔Dc-Ⅳ"], "count": 16 }
+      ]
+    },
+    {
+      "id": "g8-activity",
+      "title": "108 課綱 8 年級綜合活動",
+      "grade": 8,
+      "subject": "綜合活動",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-comp",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "飲食與食品標示", "codes": ["家Aa-Ⅳ", "家Ab-Ⅳ", "家Ac-Ⅳ"], "count": 18 },
+        { "name": "衣物與生活管理", "codes": ["家Ba-Ⅳ", "家Bb-Ⅳ", "家Ca-Ⅳ"], "count": 16 },
+        { "name": "家人關係", "codes": ["家Da-Ⅳ", "家Db-Ⅳ"], "count": 10 },
+        { "name": "童軍與戶外技能", "codes": ["童Aa-Ⅳ", "童Ca-Ⅳ", "童Cb-Ⅳ"], "count": 18 },
+        { "name": "戶外安全與環境", "codes": ["童Cc-Ⅳ", "童Db-Ⅳ"], "count": 10 },
+        { "name": "認識自我與學習", "codes": ["輔Aa-Ⅳ", "輔Bb-Ⅳ"], "count": 12 },
+        { "name": "生涯與人際", "codes": ["輔Cb-Ⅳ", "輔Dc-Ⅳ"], "count": 16 }
+      ]
+    },
+    {
+      "id": "g9-activity",
+      "title": "108 課綱 9 年級綜合活動",
+      "grade": 9,
+      "subject": "綜合活動",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱以學習階段訂定，沒有分年級。同一階段先用相同主題，量產前要再查課程計畫細分到年級。只出文字答得出來的知識與判斷，不出動作技能。",
+      "sources": [
+        "ce-comp",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "飲食與食品標示", "codes": ["家Aa-Ⅳ", "家Ab-Ⅳ", "家Ac-Ⅳ"], "count": 18 },
+        { "name": "衣物與生活管理", "codes": ["家Ba-Ⅳ", "家Bb-Ⅳ", "家Ca-Ⅳ"], "count": 16 },
+        { "name": "家人關係", "codes": ["家Da-Ⅳ", "家Db-Ⅳ"], "count": 10 },
+        { "name": "童軍與戶外技能", "codes": ["童Aa-Ⅳ", "童Ca-Ⅳ", "童Cb-Ⅳ"], "count": 18 },
+        { "name": "戶外安全與環境", "codes": ["童Cc-Ⅳ", "童Db-Ⅳ"], "count": 10 },
+        { "name": "認識自我與學習", "codes": ["輔Aa-Ⅳ", "輔Bb-Ⅳ"], "count": 12 },
+        { "name": "生涯與人際", "codes": ["輔Cb-Ⅳ", "輔Dc-Ⅳ"], "count": 16 }
+      ]
+    },
+    {
+      "id": "g7-technology",
+      "title": "108 課綱 7 年級科技",
+      "grade": 7,
+      "subject": "科技",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱科技領域在學習內容表逐年級訂定；課綱建議資訊科技與生活科技上下學期對開，各給一半配額。",
+      "sources": [
+        "ce-tech",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "演算法基本概念", "codes": ["資A-Ⅳ-1"], "count": 12 },
+        { "name": "程式語言與結構化程式", "codes": ["資P-Ⅳ-1", "資P-Ⅳ-2"], "count": 18 },
+        { "name": "個資保護與資訊安全", "codes": ["資H-Ⅳ-1", "資H-Ⅳ-2", "資H-Ⅳ-3"], "count": 20 },
+        { "name": "科技的起源與社會", "codes": ["生N-Ⅳ-1", "生S-Ⅳ-1"], "count": 14 },
+        { "name": "創意設計圖與手工具", "codes": ["生P-Ⅳ-1", "生P-Ⅳ-2", "生P-Ⅳ-3"], "count": 20 },
+        { "name": "產品選用與結構", "codes": ["生A-Ⅳ-1", "生A-Ⅳ-2"], "count": 16 }
+      ]
+    },
+    {
+      "id": "g8-technology",
+      "title": "108 課綱 8 年級科技",
+      "grade": 8,
+      "subject": "科技",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱科技領域在學習內容表逐年級訂定；課綱建議資訊科技與生活科技上下學期對開，各給一半配額。",
+      "sources": [
+        "ce-tech",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "陣列與基本演算法", "codes": ["資A-Ⅳ-2", "資A-Ⅳ-3"], "count": 20 },
+        { "name": "模組化程式設計", "codes": ["資P-Ⅳ-3", "資P-Ⅳ-4", "資P-Ⅳ-5"], "count": 14 },
+        { "name": "資訊倫理與法律", "codes": ["資H-Ⅳ-4", "資H-Ⅳ-5"], "count": 16 },
+        { "name": "科技的系統", "codes": ["生N-Ⅳ-2"], "count": 10 },
+        { "name": "設計流程與材料加工", "codes": ["生P-Ⅳ-4", "生P-Ⅳ-5", "生P-Ⅳ-6"], "count": 22 },
+        { "name": "保養與能源動力", "codes": ["生A-Ⅳ-3", "生A-Ⅳ-4"], "count": 18 }
+      ]
+    },
+    {
+      "id": "g9-technology",
+      "title": "108 課綱 9 年級科技",
+      "grade": 9,
+      "subject": "科技",
+      "batch": 2,
+      "status": "todo",
+      "basis": "課綱科技領域在學習內容表逐年級訂定；課綱建議資訊科技與生活科技上下學期對開，各給一半配額。",
+      "sources": [
+        "ce-tech",
+        "plan-zb"
+      ],
+      "topics": [
+        { "name": "系統平台與網路", "codes": ["資S-Ⅳ-1", "資S-Ⅳ-2", "資S-Ⅳ-3", "資S-Ⅳ-4"], "count": 22 },
+        { "name": "資料數位化與處理", "codes": ["資D-Ⅳ-1", "資D-Ⅳ-2", "資D-Ⅳ-3"], "count": 18 },
+        { "name": "資訊科技與產業", "codes": ["資H-Ⅳ-6", "資H-Ⅳ-7"], "count": 10 },
+        { "name": "科技與科學", "codes": ["生N-Ⅳ-3"], "count": 10 },
+        { "name": "產品設計與發展", "codes": ["生P-Ⅳ-7"], "count": 14 },
+        { "name": "電與控制和新興科技", "codes": ["生A-Ⅳ-5", "生A-Ⅳ-6"], "count": 26 }
+      ]
+    }
+  ]
+}

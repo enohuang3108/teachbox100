@@ -1,0 +1,1308 @@
+{
+ "id": "g5-english",
+ "title": "108 課綱 5 年級英語",
+ "grade": 5,
+ "subject": "英語",
+ "questions": [
+  {
+   "id": "g5-english-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "早上吃的那一餐是哪一個？",
+   "options": [
+    "dinner",
+    "lunch",
+    "dessert",
+    "breakfast"
+   ],
+   "answer": "breakfast",
+   "explanation": "breakfast 是早餐。"
+  },
+  {
+   "id": "g5-english-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "店員問「What would you like?」，可以怎麼回答？",
+   "options": [
+    "Yes, I would.",
+    "I am soup.",
+    "I'd like soup.",
+    "I'm a cook."
+   ],
+   "answer": "I'd like soup.",
+   "explanation": "這句問「你想要什麼？」，用 I'd like 回答。"
+  },
+  {
+   "id": "g5-english-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What's your favorite subject?」，可以怎麼回答？",
+   "options": [
+    "Yes, it is.",
+    "It's English.",
+    "It's ten.",
+    "It's Monday."
+   ],
+   "answer": "It's English.",
+   "explanation": "subject 是科目，要回答一個科目。"
+  },
+  {
+   "id": "g5-english-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "做實驗、觀察植物，通常是在上哪一堂課？",
+   "options": [
+    "science",
+    "music",
+    "Chinese",
+    "PE"
+   ],
+   "answer": "science",
+   "explanation": "science 是自然科學。"
+  },
+  {
+   "id": "g5-english-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「seventy」減「ten」等於多少？",
+   "options": [
+    "sixteen",
+    "eighty",
+    "seven",
+    "sixty"
+   ],
+   "answer": "sixty",
+   "explanation": "70－10＝60，六十是 sixty。"
+  },
+  {
+   "id": "g5-english-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「Where are you going?」，可以怎麼回答？",
+   "options": [
+    "I'm a student.",
+    "To the park.",
+    "On Sunday.",
+    "It's a park."
+   ],
+   "answer": "To the park.",
+   "explanation": "這句問「你要去哪裡？」，To the park. 是「去公園」。"
+  },
+  {
+   "id": "g5-english-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "客人走進店裡，店員最可能說哪一句？",
+   "options": [
+    "May I help you?",
+    "How old are you?",
+    "What day is today?",
+    "Who are you?"
+   ],
+   "answer": "May I help you?",
+   "explanation": "May I help you? 是「需要幫忙嗎？」"
+  },
+  {
+   "id": "g5-english-008",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「restroom」是吃飯的餐廳嗎？",
+   "answer": "否",
+   "explanation": "restroom 是洗手間，restaurant 才是餐廳。"
+  },
+  {
+   "id": "g5-english-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「What day is today?」是在問什麼？",
+   "options": [
+    "今天天氣",
+    "現在幾點",
+    "今天星期幾",
+    "今天幾月"
+   ],
+   "answer": "今天星期幾",
+   "explanation": "What day 問的是星期幾。"
+  },
+  {
+   "id": "g5-english-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個字開頭的音和 photo 一樣？",
+   "options": [
+    "hat",
+    "pen",
+    "fish",
+    "very"
+   ],
+   "answer": "fish",
+   "explanation": "ph 唸 f 的音，和 fish 開頭一樣。"
+  },
+  {
+   "id": "g5-english-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「monkey」是猴子嗎？",
+   "answer": "是",
+   "explanation": "monkey 是猴子。"
+  },
+  {
+   "id": "g5-english-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「See you tomorrow.」通常在什麼時候說？",
+   "options": [
+    "道別的時候",
+    "吃飯的時候",
+    "道歉的時候",
+    "問路的時候"
+   ],
+   "answer": "道別的時候",
+   "explanation": "這句是「明天見」，道別時說。"
+  },
+  {
+   "id": "g5-english-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「You should see a doctor.」是建議你做什麼？",
+   "options": [
+    "去買東西",
+    "去看醫生",
+    "去當醫生",
+    "去找老師"
+   ],
+   "answer": "去看醫生",
+   "explanation": "see a doctor 是看醫生。"
+  },
+  {
+   "id": "g5-english-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「How many birds are there?」是在問什麼？",
+   "options": [
+    "鳥有多大",
+    "鳥在哪裡",
+    "鳥會不會飛",
+    "鳥有幾隻"
+   ],
+   "answer": "鳥有幾隻",
+   "explanation": "How many 是問數量「有多少」。"
+  },
+  {
+   "id": "g5-english-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Today is Sunday. Tomorrow is ___.」空格填哪一個？",
+   "options": [
+    "Friday",
+    "Saturday",
+    "Monday",
+    "Tuesday"
+   ],
+   "answer": "Monday",
+   "explanation": "tomorrow 是明天，星期日的明天是星期一。"
+  },
+  {
+   "id": "g5-english-016",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「eighty」是 18 嗎？",
+   "answer": "否",
+   "explanation": "eighty 是 80，eighteen 才是 18。"
+  },
+  {
+   "id": "g5-english-017",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「dinner」是早餐嗎？",
+   "answer": "否",
+   "explanation": "dinner 是晚餐，breakfast 才是早餐。"
+  },
+  {
+   "id": "g5-english-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Happy Mother's Day!」是對誰說的？",
+   "options": [
+    "媽媽",
+    "老師",
+    "爸爸",
+    "弟弟"
+   ],
+   "answer": "媽媽",
+   "explanation": "Mother's Day 是母親節。"
+  },
+  {
+   "id": "g5-english-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「How ___ ducks are there?」空格填哪一個？",
+   "options": [
+    "much",
+    "long",
+    "old",
+    "many"
+   ],
+   "answer": "many",
+   "explanation": "問可以數的東西有幾個，用 How many。"
+  },
+  {
+   "id": "g5-english-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "今天有體育課，別人問「Do you have PE today?」，怎麼回答？",
+   "options": [
+    "Yes, I am.",
+    "Yes, I do.",
+    "Yes, I can.",
+    "No, I don't."
+   ],
+   "answer": "Yes, I do.",
+   "explanation": "問句用 Do you，有的話答 Yes, I do."
+  },
+  {
+   "id": "g5-english-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「That is Ben's cap. It's ___ cap.」空格填哪一個？",
+   "options": [
+    "mine",
+    "him",
+    "he",
+    "his"
+   ],
+   "answer": "his",
+   "explanation": "Ben's 可以換成 his（他的），後面接 cap。"
+  },
+  {
+   "id": "g5-english-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有三隻貓，「How many cats are there?」怎麼回答？",
+   "options": [
+    "There is three.",
+    "It's three o'clock.",
+    "There are three.",
+    "They're cats."
+   ],
+   "answer": "There are three.",
+   "explanation": "超過一隻，用 There are。"
+  },
+  {
+   "id": "g5-english-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Go straight and turn right.」要怎麼走？",
+   "options": [
+    "直走再右轉",
+    "右轉再直走",
+    "左轉再直走",
+    "直走再左轉"
+   ],
+   "answer": "直走再右轉",
+   "explanation": "go straight 是直走，turn right 是右轉。"
+  },
+  {
+   "id": "g5-english-024",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Thursday」是星期二嗎？",
+   "answer": "否",
+   "explanation": "Thursday 是星期四，Tuesday 才是星期二。"
+  },
+  {
+   "id": "g5-english-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「How much is the cake?」，可以怎麼回答？",
+   "options": [
+    "It's a cake.",
+    "It's 50 dollars.",
+    "It's 5 o'clock.",
+    "Three cakes."
+   ],
+   "answer": "It's 50 dollars.",
+   "explanation": "How much 問價錢，dollar 是「元」。"
+  },
+  {
+   "id": "g5-english-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用來看東西的身體部位是哪一個？",
+   "options": [
+    "eye",
+    "nose",
+    "ear",
+    "mouth"
+   ],
+   "answer": "eye",
+   "explanation": "eye 是眼睛。"
+  },
+  {
+   "id": "g5-english-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「I ___ a headache.」空格填哪一個？",
+   "options": [
+    "has",
+    "am",
+    "is",
+    "have"
+   ],
+   "answer": "have",
+   "explanation": "「我頭痛」是 I have a headache."
+  },
+  {
+   "id": "g5-english-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個字的開頭是 sh 的音？",
+   "options": [
+    "sea",
+    "chair",
+    "shoe",
+    "school"
+   ],
+   "answer": "shoe",
+   "explanation": "shoe 開頭是 sh；sea 是 s，chair 是 ch。"
+  },
+  {
+   "id": "g5-english-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Dragon Boat Festival」是哪一個節日？",
+   "options": [
+    "中秋節",
+    "端午節",
+    "元宵節",
+    "清明節"
+   ],
+   "answer": "端午節",
+   "explanation": "dragon boat 是龍舟，端午節會划龍舟。"
+  },
+  {
+   "id": "g5-english-030",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「post office」是郵局嗎？",
+   "answer": "是",
+   "explanation": "post office 是郵局，可以寄信。"
+  },
+  {
+   "id": "g5-english-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "生病了要看醫生，可以去哪裡？",
+   "options": [
+    "bookstore",
+    "park",
+    "hospital",
+    "library"
+   ],
+   "answer": "hospital",
+   "explanation": "hospital 是醫院。"
+  },
+  {
+   "id": "g5-english-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字的母音和 boat 一樣？",
+   "options": [
+    "home",
+    "shoe",
+    "box",
+    "hot"
+   ],
+   "answer": "home",
+   "explanation": "oa 和 o_e 都唸長母音 o。"
+  },
+  {
+   "id": "g5-english-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「這是 Amy 的書」：「It's ___ book.」空格填哪一個？",
+   "options": [
+    "she",
+    "Amy",
+    "Amys",
+    "Amy's"
+   ],
+   "answer": "Amy's",
+   "explanation": "名字後面加 's，表示「……的」。"
+  },
+  {
+   "id": "g5-english-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「___ you have science today?」空格填哪一個？",
+   "options": [
+    "Does",
+    "Do",
+    "Are",
+    "Is"
+   ],
+   "answer": "Do",
+   "explanation": "主詞是 you，後面有動詞 have，問句用 Do。"
+  },
+  {
+   "id": "g5-english-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「三隻綿羊」要怎麼寫？",
+   "options": [
+    "sheep three",
+    "three a sheep",
+    "three sheeps",
+    "three sheep"
+   ],
+   "answer": "three sheep",
+   "explanation": "sheep 一隻和很多隻寫法一樣，不加 s。"
+  },
+  {
+   "id": "g5-english-036",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「Wednesday」是星期三嗎？",
+   "answer": "是",
+   "explanation": "Wednesday 是星期三。"
+  },
+  {
+   "id": "g5-english-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "貼春聯、領紅包，是在過哪一個節日？",
+   "options": [
+    "Chinese New Year",
+    "Halloween",
+    "Mother's Day",
+    "Christmas"
+   ],
+   "answer": "Chinese New Year",
+   "explanation": "這些是農曆新年的習俗。"
+  },
+  {
+   "id": "g5-english-038",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "cheese 和 school 的 ch 唸法一樣嗎？",
+   "answer": "否",
+   "explanation": "cheese 的 ch 像「起」的開頭，school 的 ch 唸 k 的音。"
+  },
+  {
+   "id": "g5-english-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「肚子痛」的英文是哪一個？",
+   "options": [
+    "fever",
+    "stomachache",
+    "headache",
+    "toothache"
+   ],
+   "answer": "stomachache",
+   "explanation": "stomach 是胃、肚子，加上 ache 就是肚子痛。"
+  },
+  {
+   "id": "g5-english-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想向路人問路，先說哪一句比較有禮貌？",
+   "options": [
+    "Good night.",
+    "No, thank you.",
+    "Excuse me.",
+    "Here you are."
+   ],
+   "answer": "Excuse me.",
+   "explanation": "Excuse me. 是「不好意思，打擾一下」。"
+  },
+  {
+   "id": "g5-english-041",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Have a nice day!」是叫人早點睡覺嗎？",
+   "answer": "否",
+   "explanation": "這句是「祝你有美好的一天」，道別時常說。"
+  },
+  {
+   "id": "g5-english-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「My leg hurts.」是說哪裡痛？",
+   "options": [
+    "背",
+    "頭",
+    "手臂",
+    "腿"
+   ],
+   "answer": "腿",
+   "explanation": "leg 是腿，hurt 是痛。"
+  },
+  {
+   "id": "g5-english-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字的 th 和 this 的 th 唸法一樣？",
+   "options": [
+    "think",
+    "that",
+    "three",
+    "bath"
+   ],
+   "answer": "that",
+   "explanation": "this、that 的 th 要振動聲帶，另外三個不用。"
+  },
+  {
+   "id": "g5-english-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "唱歌、認識樂器，通常是在上哪一堂課？",
+   "options": [
+    "science",
+    "PE",
+    "music",
+    "math"
+   ],
+   "answer": "music",
+   "explanation": "music 是音樂。"
+  },
+  {
+   "id": "g5-english-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吃牛排時，用來切肉的是哪一個？",
+   "options": [
+    "knife",
+    "cup",
+    "spoon",
+    "bowl"
+   ],
+   "answer": "knife",
+   "explanation": "knife 是刀子，spoon 是湯匙。"
+  },
+  {
+   "id": "g5-english-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Turn left.」是什麼意思？",
+   "options": [
+    "向左轉",
+    "停下來",
+    "直走",
+    "向右轉"
+   ],
+   "answer": "向左轉",
+   "explanation": "turn 是轉，left 是左邊。"
+  },
+  {
+   "id": "g5-english-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字的 ea 和 tea 的 ea 唸法一樣？",
+   "options": [
+    "bread",
+    "head",
+    "eat",
+    "bear"
+   ],
+   "answer": "eat",
+   "explanation": "tea 和 eat 的 ea 唸長母音 e；bread、head 是短母音 e。"
+  },
+  {
+   "id": "g5-english-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「There are five birds. Two fly away.」還剩幾隻？",
+   "options": [
+    "five",
+    "two",
+    "seven",
+    "three"
+   ],
+   "answer": "three",
+   "explanation": "fly away 是飛走，5－2＝3。"
+  },
+  {
+   "id": "g5-english-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「How much is it?」是在問什麼？",
+   "options": [
+    "有幾個",
+    "多少錢",
+    "是誰的",
+    "在哪裡"
+   ],
+   "answer": "多少錢",
+   "explanation": "How much 用來問價錢。"
+  },
+  {
+   "id": "g5-english-050",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在「supermarket」通常買得到牛奶和蔬菜嗎？",
+   "answer": "是",
+   "explanation": "supermarket 是超級市場。"
+  },
+  {
+   "id": "g5-english-051",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一組的兩個字，母音唸法不一樣？",
+   "options": [
+    "food、foot",
+    "rain、cake",
+    "see、tea",
+    "home、coat"
+   ],
+   "answer": "food、foot",
+   "explanation": "food 的 oo 是長音，foot 的 oo 是短音。"
+  },
+  {
+   "id": "g5-english-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Whose bag is this?」是在問什麼？",
+   "options": [
+    "包包多少錢",
+    "包包在哪裡",
+    "這是什麼包包",
+    "這是誰的包包"
+   ],
+   "answer": "這是誰的包包",
+   "explanation": "whose 是「誰的」。"
+  },
+  {
+   "id": "g5-english-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Good luck!」是什麼意思？",
+   "options": [
+    "祝你生日快樂",
+    "小心一點",
+    "祝你好運",
+    "早點休息"
+   ],
+   "answer": "祝你好運",
+   "explanation": "luck 是運氣，這句是「祝你好運」。"
+  },
+  {
+   "id": "g5-english-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「There ___ one lion in the zoo.」空格填哪一個？",
+   "options": [
+    "have",
+    "is",
+    "are",
+    "am"
+   ],
+   "answer": "is",
+   "explanation": "只有一隻獅子，用 There is。"
+  },
+  {
+   "id": "g5-english-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Today is Tuesday.」後天是哪一天？",
+   "options": [
+    "Monday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+   ],
+   "answer": "Thursday",
+   "explanation": "星期二的明天是星期三，後天是星期四 Thursday。"
+  },
+  {
+   "id": "g5-english-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Go straight.」是請你怎麼走？",
+   "options": [
+    "直走",
+    "右轉",
+    "往回走",
+    "左轉"
+   ],
+   "answer": "直走",
+   "explanation": "straight 是直的，這句是「直走」。"
+  },
+  {
+   "id": "g5-english-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「兩隻腳」要怎麼寫？",
+   "options": [
+    "two foots",
+    "two feet",
+    "two feets",
+    "two foot"
+   ],
+   "answer": "two feet",
+   "explanation": "foot 超過一隻時寫成 feet。"
+  },
+  {
+   "id": "g5-english-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「We have art ___ Monday.」空格填哪一個？",
+   "options": [
+    "of",
+    "in",
+    "at",
+    "on"
+   ],
+   "answer": "on",
+   "explanation": "星期幾的前面用 on。"
+  },
+  {
+   "id": "g5-english-059",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "臺灣的「Children's Day」在四月嗎？",
+   "answer": "是",
+   "explanation": "Children's Day 是兒童節，臺灣的兒童節是 4 月 4 日。"
+  },
+  {
+   "id": "g5-english-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "專門賣麵包的店是哪一個？",
+   "options": [
+    "hospital",
+    "library",
+    "bookstore",
+    "bakery"
+   ],
+   "answer": "bakery",
+   "explanation": "bakery 是麵包店。"
+  },
+  {
+   "id": "g5-english-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "你沒發燒，別人問「Do you have a fever?」，怎麼回答？",
+   "options": [
+    "No, I don't.",
+    "No, I can't.",
+    "No, I'm not.",
+    "Yes, I do."
+   ],
+   "answer": "No, I don't.",
+   "explanation": "問句用 Do you，沒有就答 No, I don't."
+  },
+  {
+   "id": "g5-english-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「headache」是哪裡不舒服？",
+   "options": [
+    "牙齒",
+    "頭",
+    "肚子",
+    "喉嚨"
+   ],
+   "answer": "頭",
+   "explanation": "head 是頭，headache 是頭痛。"
+  },
+  {
+   "id": "g5-english-063",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "面向北方站著，右手邊是哪一個方向？",
+   "options": [
+    "north",
+    "west",
+    "east",
+    "south"
+   ],
+   "answer": "east",
+   "explanation": "面向北方時，右邊是東方 east，左邊是西方 west。"
+  },
+  {
+   "id": "g5-english-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「This is my pen. It's ___.」空格填哪一個？",
+   "options": [
+    "I",
+    "me",
+    "mine",
+    "my"
+   ],
+   "answer": "mine",
+   "explanation": "mine 是「我的東西」，後面不用再接名詞。"
+  },
+  {
+   "id": "g5-english-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「elephant」是哪一種動物？",
+   "options": [
+    "獅子",
+    "大象",
+    "猴子",
+    "老虎"
+   ],
+   "answer": "大象",
+   "explanation": "elephant 是大象。"
+  },
+  {
+   "id": "g5-english-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個字的 ow 和 snow 的 ow 唸法一樣？",
+   "options": [
+    "yellow",
+    "cow",
+    "now",
+    "brown"
+   ],
+   "answer": "yellow",
+   "explanation": "snow、yellow 的 ow 唸長母音 o，另外三個像「凹」。"
+  },
+  {
+   "id": "g5-english-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「I have a cold.」是說自己怎麼了？",
+   "options": [
+    "發燒了",
+    "覺得很冷",
+    "肚子痛",
+    "感冒了"
+   ],
+   "answer": "感冒了",
+   "explanation": "have a cold 是感冒；覺得冷是 I'm cold."
+  },
+  {
+   "id": "g5-english-068",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "rain 和 day 的母音唸法一樣嗎？",
+   "answer": "是",
+   "explanation": "ai 和 ay 都唸長母音 a。"
+  },
+  {
+   "id": "g5-english-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「___ is the post office?」「It's over there.」空格填哪一個？",
+   "options": [
+    "What",
+    "When",
+    "Who",
+    "Where"
+   ],
+   "answer": "Where",
+   "explanation": "回答是「在那裡」，所以問的是「哪裡」。"
+  },
+  {
+   "id": "g5-english-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「The bank is next to the park.」銀行在哪裡？",
+   "options": [
+    "公園旁邊",
+    "公園後面",
+    "公園裡面",
+    "公園對面"
+   ],
+   "answer": "公園旁邊",
+   "explanation": "next to 是「在……旁邊」。"
+  },
+  {
+   "id": "g5-english-071",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「There are no tigers.」是說有很多老虎嗎？",
+   "answer": "否",
+   "explanation": "no 是「沒有」，這句是「沒有老虎」。"
+  },
+  {
+   "id": "g5-english-072",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I'd like some tea.」是說自己不想喝茶嗎？",
+   "answer": "否",
+   "explanation": "I'd like 是「我想要」，這句是「我想要喝茶」。"
+  },
+  {
+   "id": "g5-english-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「chopsticks」是筷子嗎？",
+   "answer": "是",
+   "explanation": "chopsticks 是筷子。"
+  },
+  {
+   "id": "g5-english-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「math」是哪一個科目？",
+   "options": [
+    "國語",
+    "音樂",
+    "數學",
+    "美術"
+   ],
+   "answer": "數學",
+   "explanation": "math 是數學。"
+  },
+  {
+   "id": "g5-english-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一天是週末？",
+   "options": [
+    "Friday",
+    "Saturday",
+    "Monday",
+    "Thursday"
+   ],
+   "answer": "Saturday",
+   "explanation": "週末是 Saturday（星期六）和 Sunday（星期日）。"
+  },
+  {
+   "id": "g5-english-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "復活節的英文是哪一個？",
+   "options": [
+    "Christmas",
+    "Halloween",
+    "Easter",
+    "Mother's Day"
+   ],
+   "answer": "Easter",
+   "explanation": "Easter 是復活節，常見的活動有找彩蛋。"
+  },
+  {
+   "id": "g5-english-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "跑步、打球通常是在上哪一堂課？",
+   "options": [
+    "English",
+    "music",
+    "art",
+    "PE"
+   ],
+   "answer": "PE",
+   "explanation": "PE 是體育課。"
+  },
+  {
+   "id": "g5-english-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What's wrong?」，可以怎麼回答？",
+   "options": [
+    "I have a fever.",
+    "I have a dog.",
+    "I'm a doctor.",
+    "It's a pen."
+   ],
+   "answer": "I have a fever.",
+   "explanation": "這句問「你怎麼了？」，要說哪裡不舒服。"
+  },
+  {
+   "id": "g5-english-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What day is today?」，可以怎麼回答？",
+   "options": [
+    "It's five o'clock.",
+    "It's Friday.",
+    "It's ten dollars.",
+    "It's sunny."
+   ],
+   "answer": "It's Friday.",
+   "explanation": "這句問今天星期幾，Friday 是星期五。"
+  },
+  {
+   "id": "g5-english-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Amy ___ math on Monday.」空格填哪一個？",
+   "options": [
+    "has",
+    "are",
+    "is",
+    "have"
+   ],
+   "answer": "has",
+   "explanation": "主詞是 Amy 一個人，have 要改成 has。"
+  },
+  {
+   "id": "g5-english-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Hurry up!」是請你做什麼？",
+   "options": [
+    "往上看",
+    "慢慢來",
+    "停下來",
+    "快一點"
+   ],
+   "answer": "快一點",
+   "explanation": "hurry 是趕快。"
+  },
+  {
+   "id": "g5-english-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "朋友說他生病了，你可以回哪一句？",
+   "options": [
+    "Good job!",
+    "That's too bad.",
+    "Here you are.",
+    "Happy birthday!"
+   ],
+   "answer": "That's too bad.",
+   "explanation": "That's too bad. 是「真糟糕、真可憐」，表示關心。"
+  },
+  {
+   "id": "g5-english-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「salad」是哪一種食物？",
+   "options": [
+    "三明治",
+    "牛排",
+    "沙拉",
+    "湯"
+   ],
+   "answer": "沙拉",
+   "explanation": "salad 是沙拉。"
+  },
+  {
+   "id": "g5-english-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「I'm going ___ the library.」空格填哪一個？",
+   "options": [
+    "on",
+    "at",
+    "to",
+    "of"
+   ],
+   "answer": "to",
+   "explanation": "「去某個地方」用 go to。"
+  },
+  {
+   "id": "g5-english-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Don't worry.」是什麼意思？",
+   "options": [
+    "別說話",
+    "別生氣",
+    "別走開",
+    "別擔心"
+   ],
+   "answer": "別擔心",
+   "explanation": "worry 是擔心。"
+  },
+  {
+   "id": "g5-english-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想借書回家看，可以去哪裡？",
+   "options": [
+    "library",
+    "zoo",
+    "bank",
+    "bakery"
+   ],
+   "answer": "library",
+   "explanation": "library 是圖書館，可以借書。"
+  },
+  {
+   "id": "g5-english-087",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用來聽聲音的身體部位是「ear」嗎？",
+   "answer": "是",
+   "explanation": "ear 是耳朵。"
+  },
+  {
+   "id": "g5-english-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「What would you like ___ lunch?」空格填哪一個？",
+   "options": [
+    "of",
+    "for",
+    "to",
+    "on"
+   ],
+   "answer": "for",
+   "explanation": "「午餐想吃什麼」用 for lunch。"
+  },
+  {
+   "id": "g5-english-089",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「fever」是發燒嗎？",
+   "answer": "是",
+   "explanation": "fever 是發燒。"
+  },
+  {
+   "id": "g5-english-090",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「One pie is 30 dollars.」買兩個要多少錢？",
+   "options": [
+    "90 dollars",
+    "32 dollars",
+    "30 dollars",
+    "60 dollars"
+   ],
+   "answer": "60 dollars",
+   "explanation": "一個 30 元，兩個是 30×2＝60 元。"
+  },
+  {
+   "id": "g5-english-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Take some medicine and rest.」是請你做什麼？",
+   "options": [
+    "買藥和上學",
+    "吃藥和休息",
+    "看醫生和休息",
+    "吃飯和運動"
+   ],
+   "answer": "吃藥和休息",
+   "explanation": "take medicine 是吃藥，rest 是休息。"
+  },
+  {
+   "id": "g5-english-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「100」的英文是哪一個？",
+   "options": [
+    "one hundred",
+    "ten",
+    "ninety",
+    "one thousand"
+   ],
+   "answer": "one hundred",
+   "explanation": "hundred 是「百」，thousand 是「千」。"
+  },
+  {
+   "id": "g5-english-093",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "美國在 11 月第四個星期四過哪一個節日？",
+   "options": [
+    "Halloween",
+    "Easter",
+    "Thanksgiving",
+    "Christmas"
+   ],
+   "answer": "Thanksgiving",
+   "explanation": "Thanksgiving 是感恩節，家人會一起吃大餐。"
+  },
+  {
+   "id": "g5-english-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Monday」的隔天是哪一天？",
+   "options": [
+    "Wednesday",
+    "Sunday",
+    "Tuesday",
+    "Thursday"
+   ],
+   "answer": "Tuesday",
+   "explanation": "Monday 是星期一，隔天是星期二 Tuesday。"
+  },
+  {
+   "id": "g5-english-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同學比賽表現很好，可以對他說哪一句？",
+   "options": [
+    "No, thank you.",
+    "Excuse me.",
+    "I'm sorry.",
+    "Good job!"
+   ],
+   "answer": "Good job!",
+   "explanation": "Good job! 是「做得好」。"
+  },
+  {
+   "id": "g5-english-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「hand」是身體的哪一個部位？",
+   "options": [
+    "頭",
+    "手",
+    "膝蓋",
+    "腳"
+   ],
+   "answer": "手",
+   "explanation": "hand 是手，foot 是腳，head 是頭。"
+  },
+  {
+   "id": "g5-english-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「___air」要拼成「椅子」，空格填哪兩個字母？",
+   "options": [
+    "ch",
+    "wh",
+    "th",
+    "sh"
+   ],
+   "answer": "ch",
+   "explanation": "椅子是 chair。"
+  },
+  {
+   "id": "g5-english-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想看大象、老虎等很多動物，可以去哪裡？",
+   "options": [
+    "bakery",
+    "zoo",
+    "bank",
+    "hospital"
+   ],
+   "answer": "zoo",
+   "explanation": "zoo 是動物園。"
+  },
+  {
+   "id": "g5-english-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "打電話時想說「我是 Ben」，習慣說哪一句？",
+   "options": [
+    "You are Ben.",
+    "He is Ben.",
+    "This is Ben.",
+    "I have Ben."
+   ],
+   "answer": "This is Ben.",
+   "explanation": "電話裡介紹自己，習慣說 This is 加上名字。"
+  },
+  {
+   "id": "g5-english-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「English is my favorite subject.」是什麼意思？",
+   "options": [
+    "我最喜歡英語",
+    "今天有英語課",
+    "英語很難",
+    "我想學英語"
+   ],
+   "answer": "我最喜歡英語",
+   "explanation": "favorite 是最喜歡的，subject 是科目。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

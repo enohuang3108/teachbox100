@@ -1,0 +1,369 @@
+{
+ "questions": {
+  "g8-geography-001": {
+   "topic": "東南亞與南亞",
+   "source": "https://zh.wikipedia.org/zh-tw/喀什米爾"
+  },
+  "g8-geography-002": {
+   "topic": "東北亞",
+   "source": "https://zh.wikipedia.org/zh-tw/日本海側氣候"
+  },
+  "g8-geography-003": {
+   "topic": "東北亞",
+   "source": "https://zh.wikipedia.org/zh-tw/北海道"
+  },
+  "g8-geography-004": {
+   "topic": "東北亞"
+  },
+  "g8-geography-005": {
+   "topic": "東南亞與南亞",
+   "source": "https://en.wikipedia.org/wiki/Pakistan"
+  },
+  "g8-geography-006": {
+   "topic": "東北亞"
+  },
+  "g8-geography-007": {
+   "topic": "中國"
+  },
+  "g8-geography-008": {
+   "topic": "東北亞"
+  },
+  "g8-geography-009": {
+   "topic": "東北亞"
+  },
+  "g8-geography-010": {
+   "topic": "東南亞與南亞",
+   "source": "https://en.wikipedia.org/wiki/Indonesia"
+  },
+  "g8-geography-011": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/一孩政策"
+  },
+  "g8-geography-012": {
+   "topic": "東北亞",
+   "source": "https://zh.wikipedia.org/zh-tw/財閥"
+  },
+  "g8-geography-013": {
+   "topic": "東南亞與南亞"
+  },
+  "g8-geography-014": {
+   "topic": "漠南非洲"
+  },
+  "g8-geography-015": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/坎兒井"
+  },
+  "g8-geography-016": {
+   "topic": "中國"
+  },
+  "g8-geography-017": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/秦嶺－淮河線"
+  },
+  "g8-geography-018": {
+   "topic": "漠南非洲",
+   "source": "https://zh.wikipedia.org/zh-tw/薩赫爾"
+  },
+  "g8-geography-019": {
+   "topic": "東南亞與南亞",
+   "source": "https://zh.wikipedia.org/zh-tw/德干高原"
+  },
+  "g8-geography-020": {
+   "topic": "漠南非洲",
+   "source": "https://en.wikipedia.org/wiki/Cocoa_production_in_Ivory_Coast"
+  },
+  "g8-geography-021": {
+   "topic": "西亞與北非",
+   "source": "https://zh.wikipedia.org/zh-tw/伊朗"
+  },
+  "g8-geography-022": {
+   "topic": "西亞與北非",
+   "source": "https://zh.wikipedia.org/zh-tw/埃及"
+  },
+  "g8-geography-023": {
+   "topic": "西亞與北非",
+   "source": "https://en.wikipedia.org/wiki/Sahara"
+  },
+  "g8-geography-024": {
+   "topic": "漠南非洲",
+   "source": "https://zh.wikipedia.org/zh-tw/公平貿易"
+  },
+  "g8-geography-025": {
+   "topic": "西亞與北非",
+   "source": "https://zh.wikipedia.org/zh-tw/五功"
+  },
+  "g8-geography-026": {
+   "topic": "漠南非洲"
+  },
+  "g8-geography-027": {
+   "topic": "漠南非洲",
+   "source": "https://en.wikipedia.org/wiki/Cobalt"
+  },
+  "g8-geography-028": {
+   "topic": "西亞與北非",
+   "source": "https://zh.wikipedia.org/zh-tw/荷莫茲海峽"
+  },
+  "g8-geography-029": {
+   "topic": "漠南非洲",
+   "source": "https://zh.wikipedia.org/zh-tw/非洲"
+  },
+  "g8-geography-030": {
+   "topic": "東南亞與南亞",
+   "source": "https://en.wikipedia.org/wiki/Laos"
+  },
+  "g8-geography-031": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/南水北調工程"
+  },
+  "g8-geography-032": {
+   "topic": "東南亞與南亞",
+   "source": "https://zh.wikipedia.org/zh-tw/新南向政策"
+  },
+  "g8-geography-033": {
+   "topic": "東北亞",
+   "source": "https://zh.wikipedia.org/zh-tw/韓國泡菜"
+  },
+  "g8-geography-034": {
+   "topic": "西亞與北非",
+   "source": "https://zh.wikipedia.org/zh-tw/石油輸出國組織"
+  },
+  "g8-geography-035": {
+   "topic": "漠南非洲",
+   "source": "https://zh.wikipedia.org/zh-tw/南非種族隔離"
+  },
+  "g8-geography-036": {
+   "topic": "漠南非洲",
+   "source": "https://en.wikipedia.org/wiki/Jazz"
+  },
+  "g8-geography-037": {
+   "topic": "東北亞",
+   "source": "https://zh.wikipedia.org/zh-tw/日本地理"
+  },
+  "g8-geography-038": {
+   "topic": "東北亞"
+  },
+  "g8-geography-039": {
+   "topic": "漠南非洲",
+   "source": "https://zh.wikipedia.org/zh-tw/稀樹草原"
+  },
+  "g8-geography-040": {
+   "topic": "漠南非洲",
+   "source": "https://en.wikipedia.org/wiki/East_African_Rift"
+  },
+  "g8-geography-041": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/改革開放"
+  },
+  "g8-geography-042": {
+   "topic": "東南亞與南亞",
+   "source": "https://en.wikipedia.org/wiki/Bangladesh"
+  },
+  "g8-geography-043": {
+   "topic": "西亞與北非",
+   "source": "https://zh.wikipedia.org/zh-tw/齋戒月"
+  },
+  "g8-geography-044": {
+   "topic": "漠南非洲"
+  },
+  "g8-geography-045": {
+   "topic": "東北亞",
+   "source": "https://zh.wikipedia.org/zh-tw/福島第一核電廠事故"
+  },
+  "g8-geography-046": {
+   "topic": "東北亞"
+  },
+  "g8-geography-047": {
+   "topic": "中國"
+  },
+  "g8-geography-048": {
+   "topic": "中國"
+  },
+  "g8-geography-049": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/西部大開發"
+  },
+  "g8-geography-050": {
+   "topic": "中國"
+  },
+  "g8-geography-051": {
+   "topic": "東南亞與南亞",
+   "source": "https://en.wikipedia.org/wiki/Tropical_rainforest_climate"
+  },
+  "g8-geography-052": {
+   "topic": "東南亞與南亞",
+   "source": "https://zh.wikipedia.org/zh-tw/東南亞國家協會"
+  },
+  "g8-geography-053": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/氂牛"
+  },
+  "g8-geography-054": {
+   "topic": "西亞與北非"
+  },
+  "g8-geography-055": {
+   "topic": "東南亞與南亞",
+   "source": "https://en.wikipedia.org/wiki/Assam_tea"
+  },
+  "g8-geography-056": {
+   "topic": "東南亞與南亞"
+  },
+  "g8-geography-057": {
+   "topic": "中國"
+  },
+  "g8-geography-058": {
+   "topic": "西亞與北非",
+   "source": "https://zh.wikipedia.org/zh-tw/耶路撒冷"
+  },
+  "g8-geography-059": {
+   "topic": "東北亞",
+   "source": "https://zh.wikipedia.org/zh-tw/三八線"
+  },
+  "g8-geography-060": {
+   "topic": "西亞與北非",
+   "source": "https://en.wikipedia.org/wiki/Economy_of_Dubai"
+  },
+  "g8-geography-061": {
+   "topic": "中國"
+  },
+  "g8-geography-062": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/桂林市"
+  },
+  "g8-geography-063": {
+   "topic": "東南亞與南亞"
+  },
+  "g8-geography-064": {
+   "topic": "漠南非洲",
+   "source": "https://en.wikipedia.org/wiki/Sudanian_savanna"
+  },
+  "g8-geography-065": {
+   "topic": "東南亞與南亞",
+   "source": "https://zh.wikipedia.org/zh-tw/麻六甲海峽"
+  },
+  "g8-geography-066": {
+   "topic": "漠南非洲",
+   "source": "https://en.wikipedia.org/wiki/Scramble_for_Africa"
+  },
+  "g8-geography-067": {
+   "topic": "西亞與北非",
+   "source": "https://zh.wikipedia.org/zh-tw/麥加"
+  },
+  "g8-geography-068": {
+   "topic": "中國"
+  },
+  "g8-geography-069": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/深圳經濟特區"
+  },
+  "g8-geography-070": {
+   "topic": "西亞與北非",
+   "source": "https://en.wikipedia.org/wiki/Water_supply_and_sanitation_in_Saudi_Arabia"
+  },
+  "g8-geography-071": {
+   "topic": "東北亞",
+   "source": "https://en.wikipedia.org/wiki/Tokyo_Bay"
+  },
+  "g8-geography-072": {
+   "topic": "東南亞與南亞",
+   "source": "https://en.wikipedia.org/wiki/Caste_system_in_India"
+  },
+  "g8-geography-073": {
+   "topic": "中國"
+  },
+  "g8-geography-074": {
+   "topic": "東南亞與南亞",
+   "source": "https://en.wikipedia.org/wiki/Religion_in_the_Philippines"
+  },
+  "g8-geography-075": {
+   "topic": "西亞與北非"
+  },
+  "g8-geography-076": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/黃河"
+  },
+  "g8-geography-077": {
+   "topic": "東南亞與南亞"
+  },
+  "g8-geography-078": {
+   "topic": "東南亞與南亞",
+   "source": "https://zh.wikipedia.org/zh-tw/喜馬拉雅山脈"
+  },
+  "g8-geography-079": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/窯洞"
+  },
+  "g8-geography-080": {
+   "topic": "東南亞與南亞",
+   "source": "https://en.wikipedia.org/wiki/Thailand"
+  },
+  "g8-geography-081": {
+   "topic": "中國"
+  },
+  "g8-geography-082": {
+   "topic": "東北亞"
+  },
+  "g8-geography-083": {
+   "topic": "中國"
+  },
+  "g8-geography-084": {
+   "topic": "漠南非洲"
+  },
+  "g8-geography-085": {
+   "topic": "中國"
+  },
+  "g8-geography-086": {
+   "topic": "東南亞與南亞"
+  },
+  "g8-geography-087": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/胡煥庸線"
+  },
+  "g8-geography-088": {
+   "topic": "西亞與北非",
+   "source": "https://en.wikipedia.org/wiki/Energy_in_Jordan"
+  },
+  "g8-geography-089": {
+   "topic": "東南亞與南亞"
+  },
+  "g8-geography-090": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/長江"
+  },
+  "g8-geography-091": {
+   "topic": "漠南非洲",
+   "source": "https://en.wikipedia.org/wiki/Serengeti"
+  },
+  "g8-geography-092": {
+   "topic": "東南亞與南亞"
+  },
+  "g8-geography-093": {
+   "topic": "東北亞",
+   "source": "https://en.wikipedia.org/wiki/Energy_in_Japan"
+  },
+  "g8-geography-094": {
+   "topic": "西亞與北非"
+  },
+  "g8-geography-095": {
+   "topic": "中國"
+  },
+  "g8-geography-096": {
+   "topic": "東南亞與南亞",
+   "source": "https://en.wikipedia.org/wiki/Southeast_Asian_haze"
+  },
+  "g8-geography-097": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/塔里木盆地"
+  },
+  "g8-geography-098": {
+   "topic": "中國",
+   "source": "https://zh.wikipedia.org/zh-tw/青藏高原"
+  },
+  "g8-geography-099": {
+   "topic": "東南亞與南亞"
+  },
+  "g8-geography-100": {
+   "topic": "西亞與北非",
+   "source": "https://zh.wikipedia.org/zh-tw/蘇伊士運河"
+  }
+ }
+}

@@ -1,0 +1,385 @@
+{
+ "questions": {
+  "g7-chinese-001": {
+   "topic": "論語與古文寓言",
+   "source": "https://zh.wikisource.org/wiki/論語/述而第七"
+  },
+  "g7-chinese-002": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「杜絕」「杜」"
+  },
+  "g7-chinese-003": {
+   "topic": "標點與句子邏輯"
+  },
+  "g7-chinese-004": {
+   "topic": "文化常識",
+   "source": "重編本「端午」"
+  },
+  "g7-chinese-005": {
+   "topic": "標點與句子邏輯",
+   "source": "教育部《重訂標點符號手冊》「書名號」"
+  },
+  "g7-chinese-006": {
+   "topic": "造字原則與書體",
+   "source": "重編本「本」"
+  },
+  "g7-chinese-007": {
+   "topic": "造字原則與書體",
+   "source": "重編本「隸書」"
+  },
+  "g7-chinese-008": {
+   "topic": "詞語與成語",
+   "source": "成語典「鷸蚌相爭」"
+  },
+  "g7-chinese-009": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「提綱挈領」「挈」"
+  },
+  "g7-chinese-010": {
+   "topic": "文言字詞",
+   "source": "https://zh.wikisource.org/wiki/黃鶴樓送孟浩然之廣陵"
+  },
+  "g7-chinese-011": {
+   "topic": "修辭與表述手法"
+  },
+  "g7-chinese-012": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「消滅」「蔑」"
+  },
+  "g7-chinese-013": {
+   "topic": "詞語與成語",
+   "source": "重編本「不分軒輊」"
+  },
+  "g7-chinese-014": {
+   "topic": "修辭與表述手法"
+  },
+  "g7-chinese-015": {
+   "topic": "文言字詞",
+   "source": "https://zh.wikisource.org/wiki/聞官軍收河南河北"
+  },
+  "g7-chinese-016": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「啜泣」"
+  },
+  "g7-chinese-017": {
+   "topic": "詞語與成語",
+   "source": "簡編本「如履薄冰」"
+  },
+  "g7-chinese-018": {
+   "topic": "詞語與成語",
+   "source": "簡編本「置若罔聞」「耿耿於懷」"
+  },
+  "g7-chinese-019": {
+   "topic": "造字原則與書體",
+   "source": "重編本「形聲」"
+  },
+  "g7-chinese-020": {
+   "topic": "字形字音與字義",
+   "source": "成語典「杯水車薪」"
+  },
+  "g7-chinese-021": {
+   "topic": "論語與古文寓言",
+   "source": "https://zh.wikisource.org/wiki/論語/為政第二"
+  },
+  "g7-chinese-022": {
+   "topic": "造字原則與書體",
+   "source": "重編本「象形」"
+  },
+  "g7-chinese-023": {
+   "topic": "文化常識"
+  },
+  "g7-chinese-024": {
+   "topic": "詞語與成語",
+   "source": "簡編本「涇渭分明」「水乳交融」「魚目混珠」"
+  },
+  "g7-chinese-025": {
+   "topic": "近體詩",
+   "source": "重編本「律詩」"
+  },
+  "g7-chinese-026": {
+   "topic": "詞語與成語",
+   "source": "簡編本「守口如瓶」；重編本「口無遮攔」"
+  },
+  "g7-chinese-027": {
+   "topic": "詞語與成語",
+   "source": "簡編本「輟學」"
+  },
+  "g7-chinese-028": {
+   "topic": "修辭與表述手法"
+  },
+  "g7-chinese-029": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「否極泰來」"
+  },
+  "g7-chinese-030": {
+   "topic": "近體詩",
+   "source": "重編本「絕句」「律詩」"
+  },
+  "g7-chinese-031": {
+   "topic": "文言字詞",
+   "source": "https://zh.wikisource.org/wiki/輞川集_(王維)/鹿柴"
+  },
+  "g7-chinese-032": {
+   "topic": "標點與句子邏輯"
+  },
+  "g7-chinese-033": {
+   "topic": "造字原則與書體",
+   "source": "重編本「楷書」"
+  },
+  "g7-chinese-034": {
+   "topic": "字形字音與字義",
+   "source": "重編本「間不容髮」"
+  },
+  "g7-chinese-035": {
+   "topic": "造字原則與書體",
+   "source": "重編本「甲骨文」"
+  },
+  "g7-chinese-036": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「鼎沸」"
+  },
+  "g7-chinese-037": {
+   "topic": "標點與句子邏輯"
+  },
+  "g7-chinese-038": {
+   "topic": "詞語與成語",
+   "source": "成語典「狐假虎威」"
+  },
+  "g7-chinese-039": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「鱗次櫛比」「櫛」"
+  },
+  "g7-chinese-040": {
+   "topic": "論語與古文寓言",
+   "source": "https://zh.wikisource.org/wiki/韓非子/五蠹"
+  },
+  "g7-chinese-041": {
+   "topic": "標點與句子邏輯"
+  },
+  "g7-chinese-042": {
+   "topic": "近體詩",
+   "source": "https://zh.wikisource.org/wiki/聞官軍收河南河北"
+  },
+  "g7-chinese-043": {
+   "topic": "論語與古文寓言",
+   "source": "重編本「論語」"
+  },
+  "g7-chinese-044": {
+   "topic": "修辭與表述手法",
+   "source": "重編本「插敘」"
+  },
+  "g7-chinese-045": {
+   "topic": "詞語與成語",
+   "source": "成語典「沉魚落雁」"
+  },
+  "g7-chinese-046": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「恐嚇」「嚇唬」"
+  },
+  "g7-chinese-047": {
+   "topic": "標點與句子邏輯"
+  },
+  "g7-chinese-048": {
+   "topic": "造字原則與書體",
+   "source": "重編本「書聖」"
+  },
+  "g7-chinese-049": {
+   "topic": "論語與古文寓言",
+   "source": "https://zh.wikisource.org/wiki/論語/里仁第四"
+  },
+  "g7-chinese-050": {
+   "topic": "標點與句子邏輯"
+  },
+  "g7-chinese-051": {
+   "topic": "文化常識",
+   "source": "重編本「子」"
+  },
+  "g7-chinese-052": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「應屆」「應允」「反應」"
+  },
+  "g7-chinese-053": {
+   "topic": "造字原則與書體",
+   "source": "重編本「形聲」"
+  },
+  "g7-chinese-054": {
+   "topic": "詞語與成語",
+   "source": "簡編本「興致勃勃」「漠不關心」「啞口無言」"
+  },
+  "g7-chinese-055": {
+   "topic": "詞語與成語",
+   "source": "重編本「牛刀小試」"
+  },
+  "g7-chinese-056": {
+   "topic": "標點與句子邏輯"
+  },
+  "g7-chinese-057": {
+   "topic": "近體詩",
+   "source": "https://zh.wikisource.org/wiki/黃鶴樓送孟浩然之廣陵"
+  },
+  "g7-chinese-058": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「敷衍塞責」「塞車」「軟木塞」；成語典「塞翁失馬」"
+  },
+  "g7-chinese-059": {
+   "topic": "造字原則與書體",
+   "source": "重編本「會意」「森」"
+  },
+  "g7-chinese-060": {
+   "topic": "近體詩",
+   "source": "重編本「詩仙」「詩聖」"
+  },
+  "g7-chinese-061": {
+   "topic": "詞語與成語",
+   "source": "簡編本「差強人意」"
+  },
+  "g7-chinese-062": {
+   "topic": "字形字音與字義",
+   "source": "成語典「負荊請罪」"
+  },
+  "g7-chinese-063": {
+   "topic": "造字原則與書體",
+   "source": "重編本「形聲」「會意」"
+  },
+  "g7-chinese-064": {
+   "topic": "文言字詞",
+   "source": "重編本「曰」"
+  },
+  "g7-chinese-065": {
+   "topic": "詞語與成語",
+   "source": "簡編本「言簡意賅」「拐彎抹角」「語無倫次」"
+  },
+  "g7-chinese-066": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「剛愎自用」"
+  },
+  "g7-chinese-067": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「浪費」「廢棄」"
+  },
+  "g7-chinese-068": {
+   "topic": "造字原則與書體",
+   "source": "重編本「顏筋柳骨」"
+  },
+  "g7-chinese-069": {
+   "topic": "詞語與成語",
+   "source": "成語典「始作俑者」"
+  },
+  "g7-chinese-070": {
+   "topic": "修辭與表述手法"
+  },
+  "g7-chinese-071": {
+   "topic": "詞語與成語",
+   "source": "重編本「推敲」"
+  },
+  "g7-chinese-072": {
+   "topic": "文言字詞",
+   "source": "重編本「假」"
+  },
+  "g7-chinese-073": {
+   "topic": "近體詩",
+   "source": "https://zh.wikisource.org/wiki/過故人莊"
+  },
+  "g7-chinese-074": {
+   "topic": "修辭與表述手法",
+   "source": "https://zh.wikisource.org/wiki/望廬山瀑布"
+  },
+  "g7-chinese-075": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「引吭高歌」「吭」"
+  },
+  "g7-chinese-076": {
+   "topic": "近體詩",
+   "source": "https://zh.wikisource.org/wiki/過故人莊；重編本「郭」"
+  },
+  "g7-chinese-077": {
+   "topic": "文化常識",
+   "source": "重編本「歲寒三友」"
+  },
+  "g7-chinese-078": {
+   "topic": "修辭與表述手法"
+  },
+  "g7-chinese-079": {
+   "topic": "論語與古文寓言",
+   "source": "重編本「寓言」"
+  },
+  "g7-chinese-080": {
+   "topic": "修辭與表述手法"
+  },
+  "g7-chinese-081": {
+   "topic": "標點與句子邏輯",
+   "source": "教育部《重訂標點符號手冊》「頓號」"
+  },
+  "g7-chinese-082": {
+   "topic": "修辭與表述手法"
+  },
+  "g7-chinese-083": {
+   "topic": "文言字詞",
+   "source": "https://zh.wikisource.org/wiki/論語/里仁第四"
+  },
+  "g7-chinese-084": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「懺悔」"
+  },
+  "g7-chinese-085": {
+   "topic": "文言字詞",
+   "source": "https://zh.wikisource.org/wiki/黃鶴樓送孟浩然之廣陵"
+  },
+  "g7-chinese-086": {
+   "topic": "文言字詞",
+   "source": "https://zh.wikisource.org/wiki/論語/為政第二"
+  },
+  "g7-chinese-087": {
+   "topic": "詞語與成語",
+   "source": "簡編本「一曝十寒」"
+  },
+  "g7-chinese-088": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「按圖索驥」「不脛而走」「名列前茅」「再接再厲」"
+  },
+  "g7-chinese-089": {
+   "topic": "造字原則與書體",
+   "source": "重編本「指事」"
+  },
+  "g7-chinese-090": {
+   "topic": "文言字詞",
+   "source": "https://zh.wikisource.org/wiki/論語/述而第七"
+  },
+  "g7-chinese-091": {
+   "topic": "文言字詞",
+   "source": "https://zh.wikisource.org/wiki/論語/學而第一"
+  },
+  "g7-chinese-092": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「蹣跚」"
+  },
+  "g7-chinese-093": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「莫名其妙」「名」"
+  },
+  "g7-chinese-094": {
+   "topic": "修辭與表述手法"
+  },
+  "g7-chinese-095": {
+   "topic": "近體詩",
+   "source": "https://zh.wikisource.org/wiki/楓橋夜泊"
+  },
+  "g7-chinese-096": {
+   "topic": "詞語與成語",
+   "source": "成語典「江郎才盡」"
+  },
+  "g7-chinese-097": {
+   "topic": "標點與句子邏輯"
+  },
+  "g7-chinese-098": {
+   "topic": "修辭與表述手法"
+  },
+  "g7-chinese-099": {
+   "topic": "詞語與成語",
+   "source": "簡編本「不恥下問」"
+  },
+  "g7-chinese-100": {
+   "topic": "修辭與表述手法"
+  }
+ }
+}

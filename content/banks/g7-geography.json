@@ -1,0 +1,1272 @@
+{
+ "id": "g7-geography",
+ "title": "108 課綱 7 年級地理",
+ "grade": 7,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g7-geography-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "和等級低的聚落相比，等級高的聚落有什麼特色？",
+   "options": [
+    "服務種類少、範圍大",
+    "服務種類多、範圍大",
+    "服務種類少、範圍小",
+    "服務種類多、範圍小"
+   ],
+   "answer": "服務種類多、範圍大",
+   "explanation": "高級聚落有百貨公司、大醫院等，服務的範圍也較大。"
+  },
+  {
+   "id": "g7-geography-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣大多數河川有什麼共同特色？",
+   "options": [
+    "坡度陡、長度短",
+    "坡度緩、長度長",
+    "流域面積都很大",
+    "下游多瀑布"
+   ],
+   "answer": "坡度陡、長度短",
+   "explanation": "臺灣山高、東西寬度小，河川又短又急。"
+  },
+  {
+   "id": "g7-geography-003",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "臺灣的茶園，大多分布在丘陵和山地嗎？",
+   "answer": "是",
+   "explanation": "茶樹適合排水良好的坡地，丘陵和山地又多雲霧，利於種茶。"
+  },
+  {
+   "id": "g7-geography-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地圖上用來說明各種符號代表什麼的是哪一項？",
+   "options": [
+    "圖名",
+    "方向標",
+    "比例尺",
+    "圖例"
+   ],
+   "answer": "圖例",
+   "explanation": "圖例會列出每個符號的意思，看圖前要先看它。"
+  },
+  {
+   "id": "g7-geography-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣南部的乾季，主要在哪一段時間？",
+   "options": [
+    "春末到夏季",
+    "夏季到初秋",
+    "秋冬到隔年春季",
+    "全年沒有乾季"
+   ],
+   "answer": "秋冬到隔年春季",
+   "explanation": "冬季南部位在東北季風背風側，雨量少，常要靠水庫供水。"
+  },
+  {
+   "id": "g7-geography-006",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "如果整年都沒有颱風侵襲，臺灣可能更容易缺水嗎？",
+   "answer": "是",
+   "explanation": "颱風雖會造成災害，也帶來大量降雨，是重要的水源。"
+  },
+  {
+   "id": "g7-geography-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "飛魚祭是哪一族的傳統祭典？",
+   "options": [
+    "布農族",
+    "阿美族",
+    "達悟族",
+    "賽夏族"
+   ],
+   "answer": "達悟族",
+   "explanation": "達悟族（官方名稱為雅美族）住在蘭嶼，飛魚是他們重要的文化。"
+  },
+  {
+   "id": "g7-geography-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "民國 70 年代後期起，許多工廠移往東南亞和中國，主要為了什麼？",
+   "options": [
+    "節省生產成本",
+    "縮短運回臺灣的路",
+    "避開地震災害",
+    "取得更高的技術"
+   ],
+   "answer": "節省生產成本",
+   "explanation": "臺灣工資、地價上漲，勞力密集的工廠便移到成本較低的地方。"
+  },
+  {
+   "id": "g7-geography-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "比例尺 1：25,000 的地圖上，1 公分代表實際多長？",
+   "options": [
+    "2,500 公尺",
+    "250 公尺",
+    "25,000 公尺",
+    "25 公尺"
+   ],
+   "answer": "250 公尺",
+   "explanation": "1 公分代表 25,000 公分，也就是 250 公尺。"
+  },
+  {
+   "id": "g7-geography-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣北部山地丘陵緊鄰海邊，海岸線十分曲折，屬於哪一種海岸？",
+   "options": [
+    "斷層海岸",
+    "珊瑚礁海岸",
+    "沙岸",
+    "岬灣海岸"
+   ],
+   "answer": "岬灣海岸",
+   "explanation": "岩層軟硬不同，硬的突出成岬角，軟的被侵蝕成海灣。"
+  },
+  {
+   "id": "g7-geography-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣長度最長的是哪一條山脈？",
+   "options": [
+    "雪山山脈",
+    "海岸山脈",
+    "玉山山脈",
+    "中央山脈"
+   ],
+   "answer": "中央山脈",
+   "explanation": "中央山脈從北到南縱貫臺灣，是東西兩側河川的分水嶺。"
+  },
+  {
+   "id": "g7-geography-012",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "捷運站附近的土地，通常比偏遠郊區的便宜嗎？",
+   "answer": "否",
+   "explanation": "捷運站附近交通便利，商店和住宅需求多，地價通常較高。"
+  },
+  {
+   "id": "g7-geography-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "某地幼年 20 人、老年 10 人、青壯年 60 人，扶養比是多少？",
+   "options": [
+    "17%",
+    "50%",
+    "30%",
+    "33%"
+   ],
+   "answer": "50%",
+   "explanation": "扶養比＝（幼年＋老年）÷青壯年，30÷60＝50%。"
+  },
+  {
+   "id": "g7-geography-014",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "同一條等高線上的各點，海拔高度都相同嗎？",
+   "answer": "是",
+   "explanation": "等高線就是把海拔相同的點連起來的線。"
+  },
+  {
+   "id": "g7-geography-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "依照買主的設計生產商品，掛上買主的品牌，這種方式叫什麼？",
+   "options": [
+    "代工",
+    "技術移轉",
+    "直銷",
+    "自創品牌"
+   ],
+   "answer": "代工",
+   "explanation": "只負責製造、不掛自己品牌的生產方式就是代工。"
+  },
+  {
+   "id": "g7-geography-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "以農、林、漁、牧業為主要活動的聚落，叫什麼？",
+   "options": [
+    "都市",
+    "衛星市鎮",
+    "鄉村",
+    "都會區"
+   ],
+   "answer": "鄉村",
+   "explanation": "鄉村以第一級產業為主，都市以第二、三級產業為主。"
+  },
+  {
+   "id": "g7-geography-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "澎湖群島著名的柱狀岩壁，主要是哪一種岩石？",
+   "options": [
+    "花崗岩",
+    "石灰岩",
+    "大理岩",
+    "玄武岩"
+   ],
+   "answer": "玄武岩",
+   "explanation": "岩漿冷卻收縮時裂開，形成一根根的玄武岩石柱。"
+  },
+  {
+   "id": "g7-geography-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣位在東北亞與東南亞之間的航線上，最有利於發展什麼？",
+   "options": [
+    "海空轉運",
+    "煤礦開採",
+    "草原畜牧",
+    "稻米種植"
+   ],
+   "answer": "海空轉運",
+   "explanation": "船隻和飛機往來兩地常會經過臺灣，適合當轉運站。"
+  },
+  {
+   "id": "g7-geography-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "玉山和嘉義市緯度相近，玉山的氣溫卻低很多，主要和哪一個因素有關？",
+   "options": [
+    "降雨多寡",
+    "經度位置",
+    "海拔高度",
+    "植物種類"
+   ],
+   "answer": "海拔高度",
+   "explanation": "海拔越高氣溫越低，平均每升高 100 公尺約下降 0.6 度。"
+  },
+  {
+   "id": "g7-geography-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣屬於東八區，倫敦冬季中午 12 點時，臺灣是幾點？",
+   "options": [
+    "清晨 4 點",
+    "晚上 8 點",
+    "下午 4 點",
+    "晚上 7 點"
+   ],
+   "answer": "晚上 8 點",
+   "explanation": "臺灣比格林威治標準時間快 8 小時，12 點加 8 小時是晚上 8 點。"
+  },
+  {
+   "id": "g7-geography-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "圖紙一樣大，1：5,000 的地圖和 1：100,000 的相比，有什麼特色？",
+   "options": [
+    "範圍大、內容簡略",
+    "範圍大、內容詳細",
+    "範圍小、內容簡略",
+    "範圍小、內容詳細"
+   ],
+   "answer": "範圍小、內容詳細",
+   "explanation": "1：5,000 的比例尺較大，畫出的範圍較小，內容較詳細。"
+  },
+  {
+   "id": "g7-geography-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "體積小、價格高又趕時間的晶片，出口時最常用哪種運輸？",
+   "options": [
+    "空運",
+    "海運",
+    "鐵路",
+    "公路"
+   ],
+   "answer": "空運",
+   "explanation": "空運費用高但速度快，適合輕、貴又急的貨物。"
+  },
+  {
+   "id": "g7-geography-023",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一個地方的遷出人數比遷入多，社會增加率會是正的嗎？",
+   "answer": "否",
+   "explanation": "社會增加率＝遷入率－遷出率，遷出較多時是負的。"
+  },
+  {
+   "id": "g7-geography-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "山坡地過度開發後遇到豪雨，最容易發生哪種災害？",
+   "options": [
+    "寒害",
+    "土石流",
+    "乾旱",
+    "地層下陷"
+   ],
+   "answer": "土石流",
+   "explanation": "植被被破壞後抓不住土石，大量雨水會帶著土石往下沖。"
+  },
+  {
+   "id": "g7-geography-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從臺灣中南部穿過的是哪一條特殊緯線？",
+   "options": [
+    "赤道",
+    "南回歸線",
+    "北回歸線",
+    "北極圈"
+   ],
+   "answer": "北回歸線",
+   "explanation": "北回歸線約在北緯 23.5 度，通過嘉義、花蓮等地。"
+  },
+  {
+   "id": "g7-geography-026",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "領海的寬度從基線向外，最多可以到 200 浬嗎？",
+   "answer": "否",
+   "explanation": "領海最多 12 浬，專屬經濟海域才可以到 200 浬。"
+  },
+  {
+   "id": "g7-geography-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "新竹科學園區設在新竹，重要原因之一是鄰近什麼？",
+   "options": [
+    "國際商港",
+    "大學與研究機構",
+    "大型煤礦",
+    "漁業基地"
+   ],
+   "answer": "大學與研究機構",
+   "explanation": "附近有清華大學、陽明交通大學與工業技術研究院，能提供人才與技術。"
+  },
+  {
+   "id": "g7-geography-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "四周被山地或丘陵圍繞、中間低平的地形叫什麼？",
+   "options": [
+    "盆地",
+    "平原",
+    "臺地",
+    "三角洲"
+   ],
+   "answer": "盆地",
+   "explanation": "例如臺北盆地、臺中盆地、埔里盆地。"
+  },
+  {
+   "id": "g7-geography-029",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "臺灣主要的山脈大多是東西走向嗎？",
+   "answer": "否",
+   "explanation": "受板塊推擠影響，主要山脈大致呈北北東—南南西走向。"
+  },
+  {
+   "id": "g7-geography-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "封閉的等高線，數值由外圈向內圈逐漸變小，代表什麼地形？",
+   "options": [
+    "山脊",
+    "臺地",
+    "盆地",
+    "山峰"
+   ],
+   "answer": "盆地",
+   "explanation": "越往內海拔越低，表示四周高、中間低，是盆地。"
+  },
+  {
+   "id": "g7-geography-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "沿海的沙洲與陸地之間圍成的淺水域，叫什麼？",
+   "options": [
+    "牛軛湖",
+    "火口湖",
+    "堰塞湖",
+    "潟湖"
+   ],
+   "answer": "潟湖",
+   "explanation": "潟湖風浪較小，西南沿海居民常用來養殖。"
+  },
+  {
+   "id": "g7-geography-032",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "原住民族的傳統領域，只包括部落現在的住宅嗎？",
+   "answer": "否",
+   "explanation": "還包括祖先傳下來的獵場、漁場、耕地與祭祀的地方。"
+  },
+  {
+   "id": "g7-geography-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "冬季時，哪一個城市的降雨日數通常最多？",
+   "options": [
+    "臺南",
+    "基隆",
+    "臺中",
+    "高雄"
+   ],
+   "answer": "基隆",
+   "explanation": "基隆在東北季風的迎風面，冬季多雨，有「雨港」之稱。"
+  },
+  {
+   "id": "g7-geography-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "通過英國格林威治、經度 0 度的經線叫什麼？",
+   "options": [
+    "本初經線",
+    "赤道",
+    "南回歸線",
+    "國際換日線"
+   ],
+   "answer": "本初經線",
+   "explanation": "經度從本初經線起算，向東是東經，向西是西經。"
+  },
+  {
+   "id": "g7-geography-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在專屬經濟海域內，沿海國享有哪一項權利？",
+   "options": [
+    "把海域劃為領土",
+    "禁止外國飛機飛越",
+    "開發海洋資源",
+    "禁止外國船通行"
+   ],
+   "answer": "開發海洋資源",
+   "explanation": "沿海國可探勘、開發資源，其他國家仍有航行與飛越的自由。"
+  },
+  {
+   "id": "g7-geography-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "出口總值大於進口總值，稱為什麼？",
+   "options": [
+    "貿易壁壘",
+    "貿易平衡",
+    "貿易逆差",
+    "貿易順差"
+   ],
+   "answer": "貿易順差",
+   "explanation": "賣出去的比買進來的多，就是順差，也叫出超。"
+  },
+  {
+   "id": "g7-geography-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "人口金字塔的底部越來越窄，代表什麼？",
+   "options": [
+    "出生人數減少",
+    "遷入人口增加",
+    "老年人口減少",
+    "死亡人數減少"
+   ],
+   "answer": "出生人數減少",
+   "explanation": "底部代表幼年人口，變窄表示新生兒越來越少。"
+  },
+  {
+   "id": "g7-geography-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "隔著花東縱谷，和中央山脈相望的是哪一條山脈？",
+   "options": [
+    "阿里山山脈",
+    "雪山山脈",
+    "玉山山脈",
+    "海岸山脈"
+   ],
+   "answer": "海岸山脈",
+   "explanation": "花東縱谷位在中央山脈與海岸山脈之間。"
+  },
+  {
+   "id": "g7-geography-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣發電用的煤和天然氣，主要從哪裡來？",
+   "options": [
+    "西部煤礦",
+    "離島氣田",
+    "國外進口",
+    "東部油田"
+   ],
+   "answer": "國外進口",
+   "explanation": "臺灣自產的能源很少，煤、石油、天然氣大多靠進口。"
+  },
+  {
+   "id": "g7-geography-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "手機的全球定位系統，主要靠接收什麼訊號來計算位置？",
+   "options": [
+    "燈塔",
+    "人造衛星",
+    "海底電纜",
+    "氣象雷達"
+   ],
+   "answer": "人造衛星",
+   "explanation": "接收器同時收到多顆衛星的訊號，就能算出經緯度。"
+  },
+  {
+   "id": "g7-geography-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "休閒農場讓遊客採果、體驗農村生活，這是農業結合哪種產業？",
+   "options": [
+    "重工業",
+    "營造業",
+    "採礦業",
+    "服務業"
+   ],
+   "answer": "服務業",
+   "explanation": "農業加入觀光、體驗等服務，就是結合第三級產業。"
+  },
+  {
+   "id": "g7-geography-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "某地長時間的平均大氣狀況叫什麼？",
+   "options": [
+    "天氣",
+    "鋒面",
+    "氣候",
+    "氣團"
+   ],
+   "answer": "氣候",
+   "explanation": "天氣是短時間的大氣狀況，氣候是長期的平均狀況。"
+  },
+  {
+   "id": "g7-geography-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "北緯 40 度的地方，屬於哪一個緯度帶？",
+   "options": [
+    "南半球中緯度",
+    "北半球中緯度",
+    "北半球低緯度",
+    "北半球高緯度"
+   ],
+   "answer": "北半球中緯度",
+   "explanation": "緯度 0 到 30 度是低緯度，30 到 60 度是中緯度，60 度以上是高緯度。"
+  },
+  {
+   "id": "g7-geography-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "都市建築與柏油路多、綠地少，氣溫比郊區高，這個現象叫什麼？",
+   "options": [
+    "熱島效應",
+    "聖嬰現象",
+    "溫室效應",
+    "焚風"
+   ],
+   "answer": "熱島效應",
+   "explanation": "水泥和柏油吸熱多、散熱慢，加上人工排熱，使市區較熱。"
+  },
+  {
+   "id": "g7-geography-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "河流流出山谷、坡度突然變緩時，泥沙常堆積成什麼地形？",
+   "options": [
+    "峽谷",
+    "沙丘",
+    "瀑布",
+    "沖積扇"
+   ],
+   "answer": "沖積扇",
+   "explanation": "流速突然變慢，搬運力減弱，砂石就在谷口堆成扇形。"
+  },
+  {
+   "id": "g7-geography-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣南部的傳統農村多為集村，和哪一項環境特色最有關？",
+   "options": [
+    "水源少、取水不易",
+    "氣溫太低",
+    "全年多雨",
+    "地勢崎嶇"
+   ],
+   "answer": "水源少、取水不易",
+   "explanation": "過去居民集中在水源附近，共用水井或池塘，也方便互相照應。"
+  },
+  {
+   "id": "g7-geography-047",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "季風會隨季節改變風向，主要原因是什麼？",
+   "options": [
+    "海水鹹度不同",
+    "月球引力變化",
+    "海陸受熱不同",
+    "地球自轉變慢"
+   ],
+   "answer": "海陸受熱不同",
+   "explanation": "陸地升溫、降溫都比海洋快，造成冬夏氣壓與風向不同。"
+  },
+  {
+   "id": "g7-geography-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "夏季午後地面受熱，空氣上升後形成的雷陣雨，屬於哪種降雨？",
+   "options": [
+    "地形雨",
+    "對流雨",
+    "鋒面雨",
+    "颱風雨"
+   ],
+   "answer": "對流雨",
+   "explanation": "地面強烈受熱，潮溼空氣上升冷卻，形成對流雨。"
+  },
+  {
+   "id": "g7-geography-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "都市人口占總人口的百分比，叫什麼？",
+   "options": [
+    "自然增加率",
+    "扶養比",
+    "人口密度",
+    "都市化程度"
+   ],
+   "answer": "都市化程度",
+   "explanation": "百分比越高，代表越多人住在都市，都市化程度越高。"
+  },
+  {
+   "id": "g7-geography-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地球上緯度 0 度的緯線叫什麼？",
+   "options": [
+    "本初經線",
+    "國際換日線",
+    "赤道",
+    "北回歸線"
+   ],
+   "answer": "赤道",
+   "explanation": "赤道是 0 度緯線，把地球分成南、北半球。"
+  },
+  {
+   "id": "g7-geography-051",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "工廠在自動化之後，生產同樣數量的產品需要更多工人嗎？",
+   "answer": "否",
+   "explanation": "自動化用機器代替人力，生產同樣的數量通常需要較少工人。"
+  },
+  {
+   "id": "g7-geography-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣西部平直、多沙灘的海岸，主要屬於哪一種海岸？",
+   "options": [
+    "沙岸",
+    "岬灣海岸",
+    "珊瑚礁海岸",
+    "斷層海岸"
+   ],
+   "answer": "沙岸",
+   "explanation": "西部河川帶來大量泥沙，在沿海堆積成平直的沙岸。"
+  },
+  {
+   "id": "g7-geography-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣是冬季時，澳洲是什麼季節？",
+   "options": [
+    "春季",
+    "夏季",
+    "秋季",
+    "冬季"
+   ],
+   "answer": "夏季",
+   "explanation": "南、北半球季節相反，臺灣冬季時澳洲正是夏季。"
+  },
+  {
+   "id": "g7-geography-054",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "依國家發展委員會的四大區域劃分，宜蘭縣屬於北部區域嗎？",
+   "answer": "是",
+   "explanation": "國發會把臺灣分成北、中、南、東四區，宜蘭縣劃在北部區域。"
+  },
+  {
+   "id": "g7-geography-055",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "同樣相差經度 1 度，在赤道上的距離比在北緯 60 度長嗎？",
+   "answer": "是",
+   "explanation": "經線向兩極集中，緯度越高，相鄰經線間的距離越短。"
+  },
+  {
+   "id": "g7-geography-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "夏至時（6 月 21 日前後），正午太陽直射哪一條緯線？",
+   "options": [
+    "北極圈",
+    "北回歸線",
+    "赤道",
+    "南回歸線"
+   ],
+   "answer": "北回歸線",
+   "explanation": "北半球夏至時，太陽直射北緯約 23.5 度的北回歸線。"
+  },
+  {
+   "id": "g7-geography-057",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "早期設立加工出口區，主要是為了進口外國的消費商品嗎？",
+   "answer": "否",
+   "explanation": "加工出口區是為了吸引投資、加工製造後出口，並增加就業。"
+  },
+  {
+   "id": "g7-geography-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一項工作屬於第三級產業？",
+   "options": [
+    "煉鋼廠作業員",
+    "茶農",
+    "養殖漁民",
+    "飯店櫃臺人員"
+   ],
+   "answer": "飯店櫃臺人員",
+   "explanation": "第三級產業提供服務，例如餐旅、運輸、金融與教育。"
+  },
+  {
+   "id": "g7-geography-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "某地最冷月均溫約 20 度，雨集中在 5 到 9 月，冬季少雨，最可能是哪裡？",
+   "options": [
+    "高雄",
+    "玉山",
+    "基隆",
+    "宜蘭"
+   ],
+   "answer": "高雄",
+   "explanation": "高雄緯度低、冬季溫暖，又在東北季風背風側，所以冬乾。"
+  },
+  {
+   "id": "g7-geography-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "民國 50 年代，臺灣能發展紡織、成衣業，主要靠什麼優勢？",
+   "options": [
+    "科技領先全球",
+    "國內市場很大",
+    "勞工多、工資低",
+    "石油礦產豐富"
+   ],
+   "answer": "勞工多、工資低",
+   "explanation": "當時勞力充足、工資低廉，適合發展勞力密集的工業。"
+  },
+  {
+   "id": "g7-geography-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣東邊緊鄰哪一個大洋？",
+   "options": [
+    "印度洋",
+    "太平洋",
+    "大西洋",
+    "北極海"
+   ],
+   "answer": "太平洋",
+   "explanation": "臺灣位在亞洲東緣，東邊就是太平洋。"
+  },
+  {
+   "id": "g7-geography-062",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "國際換日線和經度 180 度的經線完全重疊嗎？",
+   "answer": "否",
+   "explanation": "為了讓同一個國家用同一天，換日線在部分地區會彎曲。"
+  },
+  {
+   "id": "g7-geography-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地球表面海洋與陸地的面積，大約是幾比幾？",
+   "options": [
+    "九比一",
+    "五比五",
+    "三比七",
+    "七比三"
+   ],
+   "answer": "七比三",
+   "explanation": "海洋約占地表七成，陸地約占三成。"
+  },
+  {
+   "id": "g7-geography-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣農家的耕地大多面積小、投入人力多，屬於哪種經營方式？",
+   "options": [
+    "小農經營",
+    "遷移農業",
+    "粗放遊牧",
+    "大型企業農場"
+   ],
+   "answer": "小農經營",
+   "explanation": "臺灣農戶平均耕地面積小，在小塊土地上投入較多勞力。"
+  },
+  {
+   "id": "g7-geography-065",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "潮溼的氣流遇到山地時，背風坡的雨通常比迎風坡多嗎？",
+   "answer": "否",
+   "explanation": "氣流在迎風坡上升降雨，越過山後變乾，背風坡雨較少。"
+  },
+  {
+   "id": "g7-geography-066",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "性別比大於 100，代表男性人數比女性多嗎？",
+   "answer": "是",
+   "explanation": "性別比是每 100 名女性對應的男性人數，大於 100 就是男性較多。"
+  },
+  {
+   "id": "g7-geography-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "侵襲臺灣的颱風，大多在哪裡形成？",
+   "options": [
+    "大西洋",
+    "印度洋",
+    "西北太平洋",
+    "北極海"
+   ],
+   "answer": "西北太平洋",
+   "explanation": "颱風需要溫暖的海水，多在西北太平洋的熱帶海面形成。"
+  },
+  {
+   "id": "g7-geography-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地圖沒有標出方向時，上方通常代表哪個方位？",
+   "options": [
+    "西方",
+    "北方",
+    "南方",
+    "東方"
+   ],
+   "answer": "北方",
+   "explanation": "習慣上地圖以上方為北，稱為「上北下南」。"
+  },
+  {
+   "id": "g7-geography-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "從亞洲搭船往東到美洲，越過國際換日線時日期要怎麼調？",
+   "options": [
+    "不用調整",
+    "減兩天",
+    "加一天",
+    "減一天"
+   ],
+   "answer": "減一天",
+   "explanation": "由西向東越過國際換日線要減一天，由東向西則加一天。"
+  },
+  {
+   "id": "g7-geography-070",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "都市的工商業和服務業，通常比鄉村發達嗎？",
+   "answer": "是",
+   "explanation": "都市以第二、三級產業為主，鄉村以農林漁牧業為主。"
+  },
+  {
+   "id": "g7-geography-071",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "人口密度越高，代表平均每平方公里住的人越多嗎？",
+   "answer": "是",
+   "explanation": "人口密度＝總人口÷土地面積，數值越大表示住得越密集。"
+  },
+  {
+   "id": "g7-geography-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣東部山地緊鄰海洋、海崖陡峭，主要屬於哪一種海岸？",
+   "options": [
+    "岬灣海岸",
+    "沙岸",
+    "斷層海岸",
+    "珊瑚礁海岸"
+   ],
+   "answer": "斷層海岸",
+   "explanation": "東部海岸的形成和斷層有關，地勢陡峭、平地狹窄。"
+  },
+  {
+   "id": "g7-geography-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "臺灣目前就業人口最多的是第一級產業嗎？",
+   "answer": "否",
+   "explanation": "臺灣就業人口以第三級產業（服務業）最多。"
+  },
+  {
+   "id": "g7-geography-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣雨量多，平均每人分到的水卻不多，主要原因是什麼？",
+   "options": [
+    "人口多、雨季集中",
+    "氣溫低、蒸發少",
+    "平原多、山地少",
+    "地下水太深"
+   ],
+   "answer": "人口多、雨季集中",
+   "explanation": "人口稠密，雨又集中在部分月份，加上很快流進海裡，可用的水不多。"
+  },
+  {
+   "id": "g7-geography-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "座標「北緯 25 度、東經 121.5 度」的地點在哪裡？",
+   "options": [
+    "北半球、西半球",
+    "北半球、東半球",
+    "南半球、東半球",
+    "南半球、西半球"
+   ],
+   "answer": "北半球、東半球",
+   "explanation": "北緯在北半球，東經 121.5 度在東半球，這裡靠近臺北。"
+  },
+  {
+   "id": "g7-geography-076",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "臺灣夏季主要吹西南季風嗎？",
+   "answer": "是",
+   "explanation": "夏季風從海洋吹向亞洲大陸，帶來溫暖潮溼的空氣。"
+  },
+  {
+   "id": "g7-geography-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣開放進口農產品後，本地農業受到的主要挑戰是什麼？",
+   "options": [
+    "耕地快速增加",
+    "不能再出口",
+    "農村人口過多",
+    "國外產品競爭"
+   ],
+   "answer": "國外產品競爭",
+   "explanation": "大規模生產的進口農產品價格較低，會和本地農產品競爭。"
+  },
+  {
+   "id": "g7-geography-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣冬季主要吹哪一種風？",
+   "options": [
+    "西風",
+    "東南季風",
+    "東北季風",
+    "西南季風"
+   ],
+   "answer": "東北季風",
+   "explanation": "冬季風從亞洲大陸吹向海洋，到臺灣時是東北風。"
+  },
+  {
+   "id": "g7-geography-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一項屬於第二級產業？",
+   "options": [
+    "製造手機",
+    "種植稻米",
+    "經營旅館",
+    "遠洋捕魚"
+   ],
+   "answer": "製造手機",
+   "explanation": "第二級產業是把原料加工製造成產品，例如工廠生產。"
+  },
+  {
+   "id": "g7-geography-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "某鄉面積 50 平方公里，有 1 萬人，人口密度是每平方公里幾人？",
+   "options": [
+    "50 人",
+    "200 人",
+    "500 人",
+    "2,000 人"
+   ],
+   "answer": "200 人",
+   "explanation": "人口密度＝人口÷面積，10,000÷50＝200。"
+  },
+  {
+   "id": "g7-geography-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "國家公園與當地原住民族一起參與資源的規劃與管理，這種制度叫什麼？",
+   "options": [
+    "土地重劃",
+    "都市更新",
+    "共同管理",
+    "全面禁獵"
+   ],
+   "answer": "共同管理",
+   "explanation": "讓部落參與決定，兼顧生態保育與原住民族的文化和生活。"
+  },
+  {
+   "id": "g7-geography-082",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "珊瑚礁海岸主要由珊瑚等生物的骨骼堆積而成嗎？",
+   "answer": "是",
+   "explanation": "珊瑚蟲的石灰質骨骼長期堆積成礁，恆春半島沿海就看得到。"
+  },
+  {
+   "id": "g7-geography-083",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "矮靈祭（巴斯達隘）是賽夏族的傳統祭典嗎？",
+   "answer": "是",
+   "explanation": "賽夏族分布在新竹、苗栗一帶，巴斯達隘是他們的重要祭典。"
+  },
+  {
+   "id": "g7-geography-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "流經臺灣東部外海的黑潮，屬於哪一種洋流？",
+   "options": [
+    "由南往北的寒流",
+    "由北往南的寒流",
+    "由北往南的暖流",
+    "由南往北的暖流"
+   ],
+   "answer": "由南往北的暖流",
+   "explanation": "黑潮從低緯度往高緯度流，水溫較高，是暖流。"
+  },
+  {
+   "id": "g7-geography-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "水泥廠常設在石灰岩產地附近，主要是為了節省什麼？",
+   "options": [
+    "原料運費",
+    "員工薪資",
+    "研發費用",
+    "廣告費用"
+   ],
+   "answer": "原料運費",
+   "explanation": "石灰岩又重又便宜，做成水泥後變輕，靠近產地較省運費。"
+  },
+  {
+   "id": "g7-geography-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "許多居民白天到中心都市上班、晚上回家，這類周邊城鎮叫什麼？",
+   "options": [
+    "衛星市鎮",
+    "農業聚落",
+    "港口都市",
+    "行政首都"
+   ],
+   "answer": "衛星市鎮",
+   "explanation": "衛星市鎮在中心都市周圍，和中心都市通勤往來密切。"
+  },
+  {
+   "id": "g7-geography-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "出生率減去死亡率，得到的是什麼？",
+   "options": [
+    "人口密度",
+    "自然增加率",
+    "扶養比",
+    "社會增加率"
+   ],
+   "answer": "自然增加率",
+   "explanation": "自然增加只看出生與死亡，不算遷入和遷出。"
+  },
+  {
+   "id": "g7-geography-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣長期少子化，國民小學最可能出現什麼情形？",
+   "options": [
+    "班級人數暴增",
+    "新設學校變多",
+    "校地嚴重不足",
+    "班級數減少"
+   ],
+   "answer": "班級數減少",
+   "explanation": "入學的兒童越來越少，學校的班級數也跟著減少。"
+  },
+  {
+   "id": "g7-geography-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "許多人為了找工作搬進都市，都市的工作機會屬於人口遷移的什麼力量？",
+   "options": [
+    "壓力",
+    "推力",
+    "拉力",
+    "阻力"
+   ],
+   "answer": "拉力",
+   "explanation": "吸引人遷入的因素是拉力，迫使人離開的因素是推力。"
+  },
+  {
+   "id": "g7-geography-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣的人口主要集中在哪裡？",
+   "options": [
+    "離島地區",
+    "西部平原與盆地",
+    "中央山脈",
+    "東部縱谷"
+   ],
+   "answer": "西部平原與盆地",
+   "explanation": "西部地形平坦、交通便利、工作機會多，人口較密集。"
+  },
+  {
+   "id": "g7-geography-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "五、六月的梅雨，主要屬於哪種降雨？",
+   "options": [
+    "鋒面雨",
+    "颱風雨",
+    "對流雨",
+    "地形雨"
+   ],
+   "answer": "鋒面雨",
+   "explanation": "冷、暖氣團在臺灣附近相持不下，鋒面滯留造成連續降雨。"
+  },
+  {
+   "id": "g7-geography-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣東部青壯年外流到西部，主要原因是什麼？",
+   "options": [
+    "人口過度擁擠",
+    "耕地面積過大",
+    "工作機會較少",
+    "房價比西部高"
+   ],
+   "answer": "工作機會較少",
+   "explanation": "東部平原狹窄、工商業較少，許多人到西部求學、就業。"
+  },
+  {
+   "id": "g7-geography-093",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "臺北市位在北回歸線的北方嗎？",
+   "answer": "是",
+   "explanation": "北回歸線約在北緯 23.5 度，臺北約在北緯 25 度，位在它的北方。"
+  },
+  {
+   "id": "g7-geography-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "65 歲以上人口占總人口達 14%、未滿 20%，稱為什麼社會？",
+   "options": [
+    "少子化社會",
+    "超高齡社會",
+    "高齡化社會",
+    "高齡社會"
+   ],
+   "answer": "高齡社會",
+   "explanation": "7% 是高齡化社會，14% 是高齡社會，20% 是超高齡社會。"
+  },
+  {
+   "id": "g7-geography-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "高鐵通車後，臺北到高雄之間的什麼縮短了？",
+   "options": [
+    "直線距離",
+    "行政界線",
+    "交通時間",
+    "經度差距"
+   ],
+   "answer": "交通時間",
+   "explanation": "兩地的實際距離沒有變，但移動需要的時間變短了。"
+  },
+  {
+   "id": "g7-geography-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "等高線圖上，等高線越密集代表什麼？",
+   "options": [
+    "坡度越陡",
+    "坡度越緩",
+    "降雨越多",
+    "距離海越近"
+   ],
+   "answer": "坡度越陡",
+   "explanation": "水平距離短、高度變化大，等高線就擠在一起，代表坡陡。"
+  },
+  {
+   "id": "g7-geography-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣島位在歐亞板塊與哪一個板塊的交界？",
+   "options": [
+    "非洲板塊",
+    "菲律賓海板塊",
+    "南極洲板塊",
+    "南美洲板塊"
+   ],
+   "answer": "菲律賓海板塊",
+   "explanation": "兩個板塊互相推擠，使臺灣山高、地震多。"
+  },
+  {
+   "id": "g7-geography-098",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "海平面 28 度，每升高 100 公尺降 0.6 度，海拔 2,000 公尺處約幾度？",
+   "options": [
+    "27 度",
+    "12 度",
+    "22 度",
+    "16 度"
+   ],
+   "answer": "16 度",
+   "explanation": "升高 2,000 公尺會降 12 度，28 減 12 等於 16 度。"
+  },
+  {
+   "id": "g7-geography-099",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "臺灣的河川流量，全年都很穩定嗎？",
+   "answer": "否",
+   "explanation": "雨量集中在夏季，豐水期和枯水期的流量差很多。"
+  },
+  {
+   "id": "g7-geography-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "桃竹苗的丘陵和高屏的六堆，是臺灣哪個族群的重要聚居地？",
+   "options": [
+    "新住民",
+    "閩南人",
+    "達悟族",
+    "客家人"
+   ],
+   "answer": "客家人",
+   "explanation": "桃園、新竹、苗栗和高屏六堆都有許多客家聚落。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

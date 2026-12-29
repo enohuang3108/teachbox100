@@ -1,0 +1,359 @@
+{
+ "questions": {
+  "g9-earth-001": {
+   "topic": "大氣與天氣"
+  },
+  "g9-earth-002": {
+   "topic": "水與地貌",
+   "source": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+  },
+  "g9-earth-003": {
+   "topic": "板塊與地震",
+   "source": "https://en.wikipedia.org/wiki/Mantle_convection"
+  },
+  "g9-earth-004": {
+   "topic": "板塊與地震",
+   "source": "https://www.usgs.gov/faqs/what-difference-between-earthquake-magnitude-and-earthquake-intensity-what-modified-mercalli"
+  },
+  "g9-earth-005": {
+   "topic": "海洋與氣候變遷",
+   "source": "https://www.moa.gov.tw/ws.php?id=2502215"
+  },
+  "g9-earth-006": {
+   "topic": "岩石與礦物"
+  },
+  "g9-earth-007": {
+   "topic": "大氣與天氣"
+  },
+  "g9-earth-008": {
+   "topic": "水與地貌"
+  },
+  "g9-earth-009": {
+   "topic": "板塊與地震"
+  },
+  "g9-earth-010": {
+   "topic": "水與地貌",
+   "source": "https://zh.wikipedia.org/wiki/女王頭"
+  },
+  "g9-earth-011": {
+   "topic": "晝夜四季與日月",
+   "source": "https://spaceplace.nasa.gov/seasons/"
+  },
+  "g9-earth-012": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-013": {
+   "topic": "岩石與礦物"
+  },
+  "g9-earth-014": {
+   "topic": "宇宙與太陽系",
+   "source": "https://en.wikipedia.org/wiki/Sunlight"
+  },
+  "g9-earth-015": {
+   "topic": "大氣與天氣"
+  },
+  "g9-earth-016": {
+   "topic": "水與地貌"
+  },
+  "g9-earth-017": {
+   "topic": "板塊與地震"
+  },
+  "g9-earth-018": {
+   "topic": "板塊與地震",
+   "source": "https://oceanexplorer.noaa.gov/facts/mid-ocean-ridge.html"
+  },
+  "g9-earth-019": {
+   "topic": "岩石與礦物"
+  },
+  "g9-earth-020": {
+   "topic": "海洋與氣候變遷",
+   "source": "https://en.wikipedia.org/wiki/Greenhouse_gas"
+  },
+  "g9-earth-021": {
+   "topic": "岩石與礦物",
+   "source": "https://en.wikipedia.org/wiki/Marble"
+  },
+  "g9-earth-022": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-023": {
+   "topic": "大氣與天氣",
+   "source": "https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere"
+  },
+  "g9-earth-024": {
+   "topic": "岩石與礦物"
+  },
+  "g9-earth-025": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-026": {
+   "topic": "水與地貌"
+  },
+  "g9-earth-027": {
+   "topic": "地層與地質年代"
+  },
+  "g9-earth-028": {
+   "topic": "宇宙與太陽系"
+  },
+  "g9-earth-029": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-030": {
+   "topic": "板塊與地震",
+   "source": "https://zh.wikipedia.org/wiki/臺灣地質"
+  },
+  "g9-earth-031": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-032": {
+   "topic": "海洋與氣候變遷",
+   "source": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  "g9-earth-033": {
+   "topic": "岩石與礦物"
+  },
+  "g9-earth-034": {
+   "topic": "海洋與氣候變遷",
+   "source": "https://en.wikipedia.org/wiki/Greenhouse_effect"
+  },
+  "g9-earth-035": {
+   "topic": "水與地貌",
+   "source": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+  },
+  "g9-earth-036": {
+   "topic": "岩石與礦物"
+  },
+  "g9-earth-037": {
+   "topic": "板塊與地震"
+  },
+  "g9-earth-038": {
+   "topic": "地層與地質年代"
+  },
+  "g9-earth-039": {
+   "topic": "水與地貌",
+   "source": "https://en.wikipedia.org/wiki/Groyne"
+  },
+  "g9-earth-040": {
+   "topic": "海洋與氣候變遷",
+   "source": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html"
+  },
+  "g9-earth-041": {
+   "topic": "水與地貌"
+  },
+  "g9-earth-042": {
+   "topic": "板塊與地震"
+  },
+  "g9-earth-043": {
+   "topic": "岩石與礦物",
+   "source": "https://zh.wikipedia.org/wiki/澎湖群島"
+  },
+  "g9-earth-044": {
+   "topic": "大氣與天氣",
+   "source": "https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere"
+  },
+  "g9-earth-045": {
+   "topic": "海洋與氣候變遷",
+   "source": "https://oceanservice.noaa.gov/facts/whysalty.html"
+  },
+  "g9-earth-046": {
+   "topic": "宇宙與太陽系",
+   "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  "g9-earth-047": {
+   "topic": "大氣與天氣"
+  },
+  "g9-earth-048": {
+   "topic": "大氣與天氣",
+   "source": "https://en.wikipedia.org/wiki/Monsoon"
+  },
+  "g9-earth-049": {
+   "topic": "大氣與天氣",
+   "source": "https://zh.wikipedia.org/wiki/基隆市"
+  },
+  "g9-earth-050": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-051": {
+   "topic": "宇宙與太陽系",
+   "source": "https://science.nasa.gov/solar-system/planets/"
+  },
+  "g9-earth-052": {
+   "topic": "岩石與礦物"
+  },
+  "g9-earth-053": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-054": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-055": {
+   "topic": "地層與地質年代",
+   "source": "https://en.wikipedia.org/wiki/Trilobite"
+  },
+  "g9-earth-056": {
+   "topic": "板塊與地震",
+   "source": "https://en.wikipedia.org/wiki/Himalayas"
+  },
+  "g9-earth-057": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-058": {
+   "topic": "板塊與地震"
+  },
+  "g9-earth-059": {
+   "topic": "大氣與天氣",
+   "source": "https://en.wikipedia.org/wiki/Tropical_cyclone"
+  },
+  "g9-earth-060": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-061": {
+   "topic": "水與地貌"
+  },
+  "g9-earth-062": {
+   "topic": "宇宙與太陽系",
+   "source": "https://en.wikipedia.org/wiki/Milky_Way"
+  },
+  "g9-earth-063": {
+   "topic": "晝夜四季與日月",
+   "source": "https://science.nasa.gov/moon/moon-phases/"
+  },
+  "g9-earth-064": {
+   "topic": "海洋與氣候變遷",
+   "source": "https://science.nasa.gov/climate-change/adaptation-mitigation/"
+  },
+  "g9-earth-065": {
+   "topic": "海洋與氣候變遷",
+   "source": "https://en.wikipedia.org/wiki/Kuroshio_Current"
+  },
+  "g9-earth-066": {
+   "topic": "水與地貌",
+   "source": "https://en.wikipedia.org/wiki/U-shaped_valley"
+  },
+  "g9-earth-067": {
+   "topic": "地層與地質年代"
+  },
+  "g9-earth-068": {
+   "topic": "宇宙與太陽系",
+   "source": "https://en.wikipedia.org/wiki/Retrograde_and_prograde_motion"
+  },
+  "g9-earth-069": {
+   "topic": "大氣與天氣",
+   "source": "https://den.ncdr.nat.gov.tw/media/vtknd011/2019年5月17_20日梅雨季豪雨事件氣象分析.pdf"
+  },
+  "g9-earth-070": {
+   "topic": "宇宙與太陽系",
+   "source": "https://science.nasa.gov/mercury/facts/"
+  },
+  "g9-earth-071": {
+   "topic": "宇宙與太陽系",
+   "source": "https://science.nasa.gov/mars/facts/"
+  },
+  "g9-earth-072": {
+   "topic": "水與地貌",
+   "source": "https://en.wikipedia.org/wiki/Fluvial_terrace"
+  },
+  "g9-earth-073": {
+   "topic": "板塊與地震",
+   "source": "https://www.usgs.gov/faqs/can-you-predict-earthquakes"
+  },
+  "g9-earth-074": {
+   "topic": "海洋與氣候變遷",
+   "source": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html"
+  },
+  "g9-earth-075": {
+   "topic": "水與地貌"
+  },
+  "g9-earth-076": {
+   "topic": "板塊與地震",
+   "source": "https://oceanexplorer.noaa.gov/facts/mid-ocean-ridge.html"
+  },
+  "g9-earth-077": {
+   "topic": "板塊與地震",
+   "source": "https://en.wikipedia.org/wiki/Fault_(geology)"
+  },
+  "g9-earth-078": {
+   "topic": "宇宙與太陽系"
+  },
+  "g9-earth-079": {
+   "topic": "板塊與地震",
+   "source": "https://www.usgs.gov/faqs/what-difference-between-earthquake-magnitude-and-earthquake-intensity-what-modified-mercalli"
+  },
+  "g9-earth-080": {
+   "topic": "宇宙與太陽系",
+   "source": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  "g9-earth-081": {
+   "topic": "地層與地質年代",
+   "source": "https://en.wikipedia.org/wiki/Index_fossil"
+  },
+  "g9-earth-082": {
+   "topic": "海洋與氣候變遷",
+   "source": "https://en.wikipedia.org/wiki/Sea_level_rise"
+  },
+  "g9-earth-083": {
+   "topic": "宇宙與太陽系"
+  },
+  "g9-earth-084": {
+   "topic": "地層與地質年代"
+  },
+  "g9-earth-085": {
+   "topic": "地層與地質年代"
+  },
+  "g9-earth-086": {
+   "topic": "晝夜四季與日月"
+  },
+  "g9-earth-087": {
+   "topic": "板塊與地震",
+   "source": "https://www.ready.gov/earthquakes"
+  },
+  "g9-earth-088": {
+   "topic": "水與地貌"
+  },
+  "g9-earth-089": {
+   "topic": "大氣與天氣",
+   "source": "https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere"
+  },
+  "g9-earth-090": {
+   "topic": "地層與地質年代",
+   "source": "https://oceanservice.noaa.gov/facts/coralwaters.html"
+  },
+  "g9-earth-091": {
+   "topic": "地層與地質年代",
+   "source": "https://en.wikipedia.org/wiki/Mesozoic"
+  },
+  "g9-earth-092": {
+   "topic": "晝夜四季與日月",
+   "source": "https://science.nasa.gov/moon/eclipses/"
+  },
+  "g9-earth-093": {
+   "topic": "岩石與礦物"
+  },
+  "g9-earth-094": {
+   "topic": "板塊與地震",
+   "source": "https://en.wikipedia.org/wiki/Fault_(geology)"
+  },
+  "g9-earth-095": {
+   "topic": "水與地貌"
+  },
+  "g9-earth-096": {
+   "topic": "大氣與天氣",
+   "source": "https://www.noaa.gov/jetstream/synoptic/origin-of-wind"
+  },
+  "g9-earth-097": {
+   "topic": "宇宙與太陽系",
+   "source": "https://science.nasa.gov/solar-system/asteroids/facts/"
+  },
+  "g9-earth-098": {
+   "topic": "大氣與天氣",
+   "source": "https://www.noaa.gov/jetstream/tropical/tropical-cyclone-introduction/tropical-cyclone-structure"
+  },
+  "g9-earth-099": {
+   "topic": "大氣與天氣"
+  },
+  "g9-earth-100": {
+   "topic": "地層與地質年代",
+   "source": "https://en.wikipedia.org/wiki/Age_of_Earth"
+  }
+ }
+}

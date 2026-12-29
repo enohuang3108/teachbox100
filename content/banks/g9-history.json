@@ -1,0 +1,1320 @@
+{
+ "id": "g9-history",
+ "title": "108 課綱 9 年級歷史",
+ "grade": 9,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g9-history-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "佛教的創始人是誰？",
+   "options": [
+    "甘地",
+    "釋迦牟尼",
+    "穆罕默德",
+    "耶穌"
+   ],
+   "answer": "釋迦牟尼",
+   "explanation": "釋迦牟尼本名悉達多，出生在古代的南亞。"
+  },
+  {
+   "id": "g9-history-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1941 年日本攻擊哪一個地方，使美國加入第二次世界大戰？",
+   "options": [
+    "關島",
+    "中途島",
+    "珍珠港",
+    "舊金山"
+   ],
+   "answer": "珍珠港",
+   "explanation": "日軍偷襲夏威夷的珍珠港，美國隔天對日本宣戰。"
+  },
+  {
+   "id": "g9-history-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "誰改良蒸汽機，使它能更廣泛用在工廠中？",
+   "options": [
+    "牛頓",
+    "愛迪生",
+    "諾貝爾",
+    "瓦特"
+   ],
+   "answer": "瓦特",
+   "explanation": "瓦特提高蒸汽機的效率，工廠不必再依賴水力。"
+  },
+  {
+   "id": "g9-history-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "古代奧林匹克運動會，原本是為了祭祀哪一位神？",
+   "options": [
+    "宙斯",
+    "阿波羅",
+    "波塞頓",
+    "雅典娜"
+   ],
+   "answer": "宙斯",
+   "explanation": "古代奧運在希臘的奧林匹亞舉行，是祭祀宙斯的慶典。"
+  },
+  {
+   "id": "g9-history-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "孟德斯鳩主張把政府的權力分開，互相制衡，這叫什麼？",
+   "options": [
+    "君權神授",
+    "開明專制",
+    "主權在民",
+    "三權分立"
+   ],
+   "answer": "三權分立",
+   "explanation": "他認為行政、立法、司法權應分開，避免權力被濫用。"
+  },
+  {
+   "id": "g9-history-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "誰率領船隊繞過非洲南端，在 1498 年抵達印度？",
+   "options": [
+    "庫克",
+    "哥倫布",
+    "達伽馬",
+    "麥哲倫"
+   ],
+   "answer": "達伽馬",
+   "explanation": "葡萄牙航海家達伽馬到達印度西南岸的卡利卡特。"
+  },
+  {
+   "id": "g9-history-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "解讀古埃及象形文字的重要依據，是哪一件文物？",
+   "options": [
+    "圖拉真柱",
+    "羅塞塔石碑",
+    "死海古卷",
+    "漢摩拉比石柱"
+   ],
+   "answer": "羅塞塔石碑",
+   "explanation": "石碑用不同文字刻寫相同內容，學者可以互相對照。"
+  },
+  {
+   "id": "g9-history-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "古羅馬人建造的「水道橋」，主要用來做什麼？",
+   "options": [
+    "把水送到城市",
+    "讓船隻通過海峽",
+    "保護農田不受攻擊",
+    "舉行宗教遊行"
+   ],
+   "answer": "把水送到城市",
+   "explanation": "水道橋利用坡度，把遠方的水引到城市供人使用。"
+  },
+  {
+   "id": "g9-history-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1776 年，北美十三州發表哪一份文件，宣布脫離英國？",
+   "options": [
+    "《大憲章》",
+    "《權利法案》",
+    "《人權宣言》",
+    "《獨立宣言》"
+   ],
+   "answer": "《獨立宣言》",
+   "explanation": "主要起草人是傑佛遜，內容主張人人生而平等。"
+  },
+  {
+   "id": "g9-history-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "佛教分為不同部派後，主要傳到斯里蘭卡、泰國一帶的是哪一支？",
+   "options": [
+    "藏傳佛教",
+    "上座部佛教",
+    "禪宗",
+    "大乘佛教"
+   ],
+   "answer": "上座部佛教",
+   "explanation": "上座部佛教流行於斯里蘭卡和東南亞許多國家。"
+  },
+  {
+   "id": "g9-history-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1929 年，哪一國的股市崩盤，引發全球經濟大恐慌？",
+   "options": [
+    "美國",
+    "日本",
+    "俄國",
+    "義大利"
+   ],
+   "answer": "美國",
+   "explanation": "紐約股市大跌，銀行與企業倒閉，許多人失業。"
+  },
+  {
+   "id": "g9-history-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "《最後的晚餐》和《蒙娜麗莎》是哪一位藝術家的作品？",
+   "options": [
+    "波提且利",
+    "米開朗基羅",
+    "達文西",
+    "拉斐爾"
+   ],
+   "answer": "達文西",
+   "explanation": "達文西在繪畫、解剖和機械設計上都有研究。"
+  },
+  {
+   "id": "g9-history-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "納粹德國有計畫地大量殺害哪個族群，史稱「大屠殺」？",
+   "options": [
+    "猶太人",
+    "日耳曼人",
+    "拉丁人",
+    "希臘人"
+   ],
+   "answer": "猶太人",
+   "explanation": "約六百萬名猶太人遇害，羅姆人等其他群體也受到迫害。"
+  },
+  {
+   "id": "g9-history-014",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "泰國在 19 世紀成為英國的殖民地嗎？",
+   "answer": "否",
+   "explanation": "暹羅，也就是今日的泰國，推動改革並周旋於英、法之間，保持獨立。"
+  },
+  {
+   "id": "g9-history-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "古印度哪一位國王大力推廣佛教，並派人到各地傳教？",
+   "options": [
+    "沙賈汗",
+    "阿克巴",
+    "旃陀羅笈多",
+    "阿育王"
+   ],
+   "answer": "阿育王",
+   "explanation": "孔雀王朝的阿育王在戰爭後改信佛教，並立石柱刻寫詔令。"
+  },
+  {
+   "id": "g9-history-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1884 到 1885 年，列強在哪一個城市開會，討論占領非洲的規則？",
+   "options": [
+    "倫敦",
+    "羅馬",
+    "柏林",
+    "日內瓦"
+   ],
+   "answer": "柏林",
+   "explanation": "會議沒有邀請非洲人代表，加快了列強瓜分非洲的速度。"
+  },
+  {
+   "id": "g9-history-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "提出三大運動定律和萬有引力定律的科學家是誰？",
+   "options": [
+    "愛迪生",
+    "牛頓",
+    "達爾文",
+    "哥白尼"
+   ],
+   "answer": "牛頓",
+   "explanation": "牛頓用共同的定律說明天體與地面物體的運動。"
+  },
+  {
+   "id": "g9-history-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "古埃及人製作木乃伊，主要和哪一種信仰有關？",
+   "options": [
+    "崇拜單一的神",
+    "反對祭拜祖先",
+    "相信死後有來生",
+    "相信人不會生病"
+   ],
+   "answer": "相信死後有來生",
+   "explanation": "他們認為身體要保存下來，靈魂才能在來世繼續生活。"
+  },
+  {
+   "id": "g9-history-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "古希臘哲學家蘇格拉底，主要用什麼方法引導別人思考？",
+   "options": [
+    "寫下大量著作",
+    "不斷提問與對話",
+    "背誦神話故事",
+    "舉行神蹟占卜"
+   ],
+   "answer": "不斷提問與對話",
+   "explanation": "蘇格拉底沒有留下著作，他的言行多由學生柏拉圖記錄。"
+  },
+  {
+   "id": "g9-history-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "希伯來人的信仰和周圍多數民族不同，最大的特色是什麼？",
+   "options": [
+    "只信仰一位神",
+    "崇拜自己的國王",
+    "每個城市主神不同",
+    "沒有任何經典"
+   ],
+   "answer": "只信仰一位神",
+   "explanation": "希伯來人的信仰發展為猶太教，是重要的一神信仰。"
+  },
+  {
+   "id": "g9-history-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "面對經濟大恐慌，美國總統羅斯福推動什麼政策？",
+   "options": [
+    "五年計畫",
+    "門羅主義",
+    "馬歇爾計畫",
+    "新政"
+   ],
+   "answer": "新政",
+   "explanation": "新政透過公共工程與社會救助，增加就業並穩定經濟。"
+  },
+  {
+   "id": "g9-history-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "羅馬從共和走向帝國，被尊為「奧古斯都」的是誰？",
+   "options": [
+    "屋大維",
+    "凱撒",
+    "漢尼拔",
+    "君士坦丁"
+   ],
+   "answer": "屋大維",
+   "explanation": "西元前 27 年元老院授予屋大維奧古斯都的稱號。"
+  },
+  {
+   "id": "g9-history-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1871 年完成德意志統一，被稱為「鐵血宰相」的是誰？",
+   "options": [
+    "加富爾",
+    "俾斯麥",
+    "梅特涅",
+    "拿破崙"
+   ],
+   "answer": "俾斯麥",
+   "explanation": "普魯士首相俾斯麥透過外交與戰爭，推動德意志統一。"
+  },
+  {
+   "id": "g9-history-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "義大利統一運動中，率領「紅衫軍」攻下西西里等地的是誰？",
+   "options": [
+    "俾斯麥",
+    "墨索里尼",
+    "加里波底",
+    "哥倫布"
+   ],
+   "answer": "加里波底",
+   "explanation": "加里波底把占領的南義大利交給薩丁尼亞國王。"
+  },
+  {
+   "id": "g9-history-025",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "古埃及的金字塔，主要是國王的陵墓嗎？",
+   "answer": "是",
+   "explanation": "古埃及人相信死後有來生，為國王建造巨大的陵墓。"
+  },
+  {
+   "id": "g9-history-026",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "領導南美洲北部各地脫離西班牙，被稱為「解放者」的是誰？",
+   "options": [
+    "加里波底",
+    "卡斯楚",
+    "皮薩羅",
+    "玻利瓦"
+   ],
+   "answer": "玻利瓦",
+   "explanation": "玻利瓦協助委內瑞拉、哥倫比亞、祕魯等地獨立。"
+  },
+  {
+   "id": "g9-history-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "文藝復興時期的「人文主義」，特別重視什麼？",
+   "options": [
+    "君主的神聖地位",
+    "人的價值與能力",
+    "農業的生產技術",
+    "教宗的絕對權威"
+   ],
+   "answer": "人的價值與能力",
+   "explanation": "人文主義者研究古代希臘、羅馬的作品，關心人的生活。"
+  },
+  {
+   "id": "g9-history-028",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "聯合國是在第一次世界大戰結束後成立的嗎？",
+   "answer": "否",
+   "explanation": "一戰後成立的是國際聯盟；聯合國在 1945 年二戰結束時成立。"
+  },
+  {
+   "id": "g9-history-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "羅馬和北非的迦太基爭奪地中海霸權，發生了哪一場戰爭？",
+   "options": [
+    "伯羅奔尼撒戰爭",
+    "波希戰爭",
+    "布匿戰爭",
+    "特洛伊戰爭"
+   ],
+   "answer": "布匿戰爭",
+   "explanation": "羅馬在三次布匿戰爭後獲勝，成為地中海的強權。"
+  },
+  {
+   "id": "g9-history-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1989 年，哪一座城市的圍牆開放，成為冷戰走向結束的象徵？",
+   "options": [
+    "維也納",
+    "莫斯科",
+    "布拉格",
+    "柏林"
+   ],
+   "answer": "柏林",
+   "explanation": "柏林圍牆在 1961 年興建；開放之後，東、西德在 1990 年統一。"
+  },
+  {
+   "id": "g9-history-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1787 年制定的美國憲法，採取哪一種國家體制？",
+   "options": [
+    "聯邦制",
+    "單一國制",
+    "邦聯制",
+    "君主立憲制"
+   ],
+   "answer": "聯邦制",
+   "explanation": "權力由聯邦政府和各州分享，中央政府也分成三權。"
+  },
+  {
+   "id": "g9-history-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "古代西亞的蘇美人用蘆葦桿在泥板上壓寫的文字叫什麼？",
+   "options": [
+    "羅馬字母",
+    "楔形文字",
+    "甲骨文",
+    "象形文字"
+   ],
+   "answer": "楔形文字",
+   "explanation": "筆畫一頭粗、一頭細，形狀像木楔，所以叫楔形文字。"
+  },
+  {
+   "id": "g9-history-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一位君王東征，把希臘文化帶到西亞和埃及，開啟希臘化時代？",
+   "options": [
+    "大流士",
+    "凱撒",
+    "漢尼拔",
+    "亞歷山大"
+   ],
+   "answer": "亞歷山大",
+   "explanation": "亞歷山大建立跨越歐、亞、非的帝國，使希臘文化傳播更遠。"
+  },
+  {
+   "id": "g9-history-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1922 年，領導法西斯黨取得義大利政權的是誰？",
+   "options": [
+    "墨索里尼",
+    "佛朗哥",
+    "史達林",
+    "希特勒"
+   ],
+   "answer": "墨索里尼",
+   "explanation": "墨索里尼發動「進軍羅馬」後，被任命為首相。"
+  },
+  {
+   "id": "g9-history-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "古希臘多山又靠海的地理環境，最可能帶來什麼影響？",
+   "options": [
+    "很早就完成統一",
+    "不與外族往來",
+    "航海貿易發達",
+    "完全依賴畜牧"
+   ],
+   "answer": "航海貿易發達",
+   "explanation": "平地少、海岸曲折，許多希臘人向海外貿易和殖民。"
+  },
+  {
+   "id": "g9-history-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "古羅馬的《十二表法》公布後，對平民最大的意義是什麼？",
+   "options": [
+    "法律有公開的依據",
+    "平民全部免除兵役",
+    "奴隸全部獲得自由",
+    "平民可以選舉皇帝"
+   ],
+   "answer": "法律有公開的依據",
+   "explanation": "成文法公開後，貴族較難任意解釋習慣法。"
+  },
+  {
+   "id": "g9-history-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1939 年，德國入侵哪一國，使英、法對德國宣戰？",
+   "options": [
+    "西班牙",
+    "瑞士",
+    "波蘭",
+    "葡萄牙"
+   ],
+   "answer": "波蘭",
+   "explanation": "1939 年 9 月德軍攻入波蘭，歐洲戰場的大戰爆發。"
+  },
+  {
+   "id": "g9-history-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "《漢摩拉比法典》是由哪一個古國的國王頒布？",
+   "options": [
+    "波斯",
+    "羅馬",
+    "埃及",
+    "巴比倫"
+   ],
+   "answer": "巴比倫",
+   "explanation": "漢摩拉比是古巴比倫的國王，法典刻在石柱上公布。"
+  },
+  {
+   "id": "g9-history-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "斯巴達的男孩從小接受嚴格訓練，主要是為了培養什麼人？",
+   "options": [
+    "詩人",
+    "戰士",
+    "商人",
+    "船員"
+   ],
+   "answer": "戰士",
+   "explanation": "斯巴達重視軍事，男孩約七歲就離家接受團體訓練。"
+  },
+  {
+   "id": "g9-history-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "提出「十四點原則」，主張成立國際聯盟的美國總統是誰？",
+   "options": [
+    "林肯",
+    "羅斯福",
+    "杜魯門",
+    "威爾遜"
+   ],
+   "answer": "威爾遜",
+   "explanation": "威爾遜希望以國際組織維持和平，但美國最後沒有加入國聯。"
+  },
+  {
+   "id": "g9-history-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "313 年的哪一項文件，讓羅馬帝國境內的基督徒可以合法信教？",
+   "options": [
+    "《南特敕令》",
+    "《大憲章》",
+    "《米蘭敕令》",
+    "《權利法案》"
+   ],
+   "answer": "《米蘭敕令》",
+   "explanation": "君士坦丁與李錫尼共同頒布，結束政府對基督徒的迫害。"
+  },
+  {
+   "id": "g9-history-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "工業革命初期，工廠大量雇用婦女與兒童，主要原因是什麼？",
+   "options": [
+    "成年男性不願工作",
+    "工資較低",
+    "政府規定必須雇用",
+    "技術比男性熟練"
+   ],
+   "answer": "工資較低",
+   "explanation": "機器簡化部分工作，工廠便用較低的工資雇用婦女和兒童。"
+  },
+  {
+   "id": "g9-history-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "16 世紀，西班牙人征服了以庫斯科為首都的哪一個帝國？",
+   "options": [
+    "印加帝國",
+    "鄂圖曼帝國",
+    "蒙兀兒帝國",
+    "阿茲特克帝國"
+   ],
+   "answer": "印加帝國",
+   "explanation": "皮薩羅率領西班牙人征服位在安地斯山區的印加帝國。"
+  },
+  {
+   "id": "g9-history-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1945 年 8 月，美國在日本哪兩個城市投下原子彈？",
+   "options": [
+    "廣島與長崎",
+    "京都與神戶",
+    "札幌與仙台",
+    "東京與大阪"
+   ],
+   "answer": "廣島與長崎",
+   "explanation": "兩座城市傷亡慘重，日本在同月宣布投降。"
+  },
+  {
+   "id": "g9-history-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1917 年，列寧領導布爾什維克奪取政權，發生在哪一國？",
+   "options": [
+    "德國",
+    "義大利",
+    "俄國",
+    "法國"
+   ],
+   "answer": "俄國",
+   "explanation": "十月革命後，俄國建立蘇維埃政權，1922 年成立蘇聯。"
+  },
+  {
+   "id": "g9-history-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "伊斯蘭教的創始人穆罕默德，在哪一個城市出生？",
+   "options": [
+    "巴格達",
+    "麥地那",
+    "耶路撒冷",
+    "麥加"
+   ],
+   "answer": "麥加",
+   "explanation": "穆罕默德生於阿拉伯半島的麥加，後來遷往麥地那。"
+  },
+  {
+   "id": "g9-history-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1054 年，基督教會正式分裂成哪兩大教會？",
+   "options": [
+    "路德派和喀爾文派",
+    "羅馬公教和東正教",
+    "新教和東正教",
+    "羅馬公教和英國國教"
+   ],
+   "answer": "羅馬公教和東正教",
+   "explanation": "東、西方教會因教義和權力爭執而分裂，西方教會也稱天主教。"
+  },
+  {
+   "id": "g9-history-048",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "帕德嫩神廟是古羅馬人為祭祀雅典娜而興建的嗎？",
+   "answer": "否",
+   "explanation": "帕德嫩神廟位在雅典衛城，是古希臘人建造的。"
+  },
+  {
+   "id": "g9-history-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下列哪一民族創造的字母，後來影響了希臘字母？",
+   "options": [
+    "腓尼基人",
+    "匈奴人",
+    "蘇美人",
+    "日耳曼人"
+   ],
+   "answer": "腓尼基人",
+   "explanation": "腓尼基人善於航海經商，也把字母傳到地中海各地。"
+  },
+  {
+   "id": "g9-history-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "第一次世界大戰後，協約國與德國簽訂哪一份條約？",
+   "options": [
+    "《西發里亞條約》",
+    "《凡爾賽條約》",
+    "《羅馬條約》",
+    "《南京條約》"
+   ],
+   "answer": "《凡爾賽條約》",
+   "explanation": "條約要求德國割地、限制軍備並支付賠款。"
+  },
+  {
+   "id": "g9-history-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1789 年，巴黎民眾攻占哪一個地方，成為法國大革命的象徵？",
+   "options": [
+    "凡爾賽宮",
+    "羅浮宮",
+    "巴士底獄",
+    "艾菲爾鐵塔"
+   ],
+   "answer": "巴士底獄",
+   "explanation": "巴士底獄曾關押犯人，被視為專制王權的象徵。"
+  },
+  {
+   "id": "g9-history-052",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "18 世紀的哪一位思想家寫了《社會契約論》，主張主權在民？",
+   "options": [
+    "伏爾泰",
+    "霍布斯",
+    "洛克",
+    "盧梭"
+   ],
+   "answer": "盧梭",
+   "explanation": "盧梭認為政府的權力來自人民，影響了後來的革命。"
+  },
+  {
+   "id": "g9-history-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "古希臘的哪一個地方以實行直接民主著名？",
+   "options": [
+    "特洛伊",
+    "底比斯",
+    "斯巴達",
+    "雅典"
+   ],
+   "answer": "雅典",
+   "explanation": "雅典的公民可以直接參加公民大會，討論並決定公共事務。"
+  },
+  {
+   "id": "g9-history-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1869 年通航，使歐洲往亞洲的航程大幅縮短的運河是哪一條？",
+   "options": [
+    "伊利運河",
+    "蘇伊士運河",
+    "巴拿馬運河",
+    "基爾運河"
+   ],
+   "answer": "蘇伊士運河",
+   "explanation": "船隻可從地中海進入紅海，不必繞過非洲南端。"
+  },
+  {
+   "id": "g9-history-055",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "歐洲人來到澳洲以前，當地已經有原住民居住嗎？",
+   "answer": "是",
+   "explanation": "澳洲原住民已在當地生活數萬年，殖民使他們失去許多土地。"
+  },
+  {
+   "id": "g9-history-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "第一次世界大戰的西線長期僵持，雙方主要採用哪種作戰方式？",
+   "options": [
+    "空降作戰",
+    "閃電戰",
+    "壕溝戰",
+    "叢林游擊戰"
+   ],
+   "answer": "壕溝戰",
+   "explanation": "機關槍、大砲威力強，士兵躲在壕溝裡，戰線很難推進。"
+  },
+  {
+   "id": "g9-history-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "工業革命最早從哪一個國家開始？",
+   "options": [
+    "英國",
+    "西班牙",
+    "日本",
+    "俄羅斯"
+   ],
+   "answer": "英國",
+   "explanation": "英國有煤、鐵、資金與海外市場，紡織業最先機械化。"
+  },
+  {
+   "id": "g9-history-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "伊斯蘭教分成遜尼派與什葉派，最初主要因為什麼而分歧？",
+   "options": [
+    "領導人的繼承",
+    "聖城所在的位置",
+    "是否接受《聖經》",
+    "禮拜使用的語言"
+   ],
+   "answer": "領導人的繼承",
+   "explanation": "穆罕默德去世後，信徒對誰可以繼任領袖有不同看法。"
+  },
+  {
+   "id": "g9-history-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1914 年，奧匈帝國皇儲在哪裡遇刺，成為第一次世界大戰的導火線？",
+   "options": [
+    "柏林",
+    "塞拉耶佛",
+    "莫斯科",
+    "巴黎"
+   ],
+   "answer": "塞拉耶佛",
+   "explanation": "皇儲斐迪南夫婦遇刺後，奧匈帝國向塞爾維亞宣戰。"
+  },
+  {
+   "id": "g9-history-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "英國從 1788 年起，把哪些人大量送到澳洲建立殖民地？",
+   "options": [
+    "傳教士",
+    "退休軍人",
+    "大學生",
+    "囚犯"
+   ],
+   "answer": "囚犯",
+   "explanation": "第一艦隊在 1788 年到達今日雪梨一帶，建立殖民地。"
+  },
+  {
+   "id": "g9-history-061",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "古代的努比亞（庫施）王國，位在埃及的南方嗎？",
+   "answer": "是",
+   "explanation": "努比亞位於尼羅河上游，曾有國王北上統治埃及。"
+  },
+  {
+   "id": "g9-history-062",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "工業革命使許多鄉村人口移往城市工作嗎？",
+   "answer": "是",
+   "explanation": "工廠多集中在城市，吸引人口移入，也帶來住宅與衛生問題。"
+  },
+  {
+   "id": "g9-history-063",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "《漢摩拉比法典》對同樣的傷害，常依什麼給予不同的處罰？",
+   "options": [
+    "犯人的年齡",
+    "犯人的職業",
+    "雙方的社會身分",
+    "犯人的信仰"
+   ],
+   "answer": "雙方的社會身分",
+   "explanation": "法典雖有以眼還眼的規定，但傷害貴族、平民或奴隸的處罰不同。"
+  },
+  {
+   "id": "g9-history-064",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "羅馬法對後來歐洲許多國家的法律有影響嗎？",
+   "answer": "是",
+   "explanation": "東羅馬皇帝查士丁尼下令整理羅馬法，後來成為歐洲法律的重要基礎。"
+  },
+  {
+   "id": "g9-history-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "歐洲人到達美洲後，當地原住民人口大量減少，重要原因是什麼？",
+   "options": [
+    "外來的傳染病",
+    "大量移民歐洲",
+    "劇烈的火山爆發",
+    "長期的乾旱"
+   ],
+   "answer": "外來的傳染病",
+   "explanation": "天花等疾病傳入，許多原住民沒有抵抗力，戰爭與奴役也造成傷害。"
+  },
+  {
+   "id": "g9-history-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "法國大革命前，下列哪一個階級負擔最多稅賦？",
+   "options": [
+    "第二階級",
+    "王室",
+    "第三階級",
+    "第一階級"
+   ],
+   "answer": "第三階級",
+   "explanation": "平民屬於第三階級，教士和貴族享有許多免稅特權。"
+  },
+  {
+   "id": "g9-history-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "佛教興起時主張人人都能修行解脫，不同於印度當時的哪種制度？",
+   "options": [
+    "城邦制度",
+    "奴隸貿易",
+    "封建采邑",
+    "種姓制度"
+   ],
+   "answer": "種姓制度",
+   "explanation": "婆羅門教強調出身高低，佛教則主張解脫不受種姓限制。"
+  },
+  {
+   "id": "g9-history-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "古希臘人在各地建立許多獨立的小國家，這種國家稱為什麼？",
+   "options": [
+    "租界",
+    "城邦",
+    "部落聯盟",
+    "行省"
+   ],
+   "answer": "城邦",
+   "explanation": "希臘多山，各城邦有自己的政府與法律。"
+  },
+  {
+   "id": "g9-history-069",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1492 年，哥倫布在西班牙支持下航海，到達了哪一個地區？",
+   "options": [
+    "美洲",
+    "印度",
+    "非洲南端",
+    "澳洲"
+   ],
+   "answer": "美洲",
+   "explanation": "哥倫布原本想向西航行到亞洲，結果到達加勒比海島嶼。"
+  },
+  {
+   "id": "g9-history-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "基督教的主要經典是哪一部？",
+   "options": [
+    "《論語》",
+    "《聖經》",
+    "《古蘭經》",
+    "《吠陀》"
+   ],
+   "answer": "《聖經》",
+   "explanation": "基督教的《聖經》分成《舊約》和《新約》。"
+  },
+  {
+   "id": "g9-history-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "西元前 5 世紀，雅典與誰爭奪希臘的領導地位，爆發伯羅奔尼撒戰爭？",
+   "options": [
+    "米利都",
+    "特洛伊",
+    "底比斯",
+    "斯巴達"
+   ],
+   "answer": "斯巴達",
+   "explanation": "兩方各有盟邦，最後由斯巴達陣營獲勝。"
+  },
+  {
+   "id": "g9-history-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "美國在哪一年對德國宣戰，加入第一次世界大戰？",
+   "options": [
+    "1914 年",
+    "1941 年",
+    "1917 年",
+    "1919 年"
+   ],
+   "answer": "1917 年",
+   "explanation": "德國恢復無限制潛艇戰等原因，使美國決定參戰。"
+  },
+  {
+   "id": "g9-history-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "北美殖民地人民喊出「沒有代表就不納稅」，主要不滿什麼？",
+   "options": [
+    "荷蘭壟斷茶葉",
+    "英國國會任意徵稅",
+    "西班牙禁止傳教",
+    "法國占領十三州"
+   ],
+   "answer": "英國國會任意徵稅",
+   "explanation": "殖民地在英國國會沒有代表，卻要負擔新稅。"
+  },
+  {
+   "id": "g9-history-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "西元 330 年，羅馬皇帝君士坦丁把首都遷到哪裡？",
+   "options": [
+    "拜占庭",
+    "雅典",
+    "迦太基",
+    "亞歷山卓"
+   ],
+   "answer": "拜占庭",
+   "explanation": "這座城後來稱為君士坦丁堡，就是今日的伊斯坦堡。"
+  },
+  {
+   "id": "g9-history-075",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "西元 476 年，西羅馬帝國滅亡後，東羅馬帝國也同時滅亡嗎？",
+   "answer": "否",
+   "explanation": "東羅馬帝國一直到 1453 年才被鄂圖曼帝國滅亡。"
+  },
+  {
+   "id": "g9-history-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "羅馬帝國修築大量道路，最初最主要的用途是什麼？",
+   "options": [
+    "舉辦馬車比賽",
+    "標示宗教聖地",
+    "調動軍隊與物資",
+    "灌溉農田"
+   ],
+   "answer": "調動軍隊與物資",
+   "explanation": "完善的道路方便行軍、運輸，也有利於商業往來。"
+  },
+  {
+   "id": "g9-history-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "基督教是從哪一個宗教的傳統中發展出來的？",
+   "options": [
+    "祆教",
+    "佛教",
+    "印度教",
+    "猶太教"
+   ],
+   "answer": "猶太教",
+   "explanation": "耶穌與早期門徒都是猶太人，基督教沿用猶太教的部分經典。"
+  },
+  {
+   "id": "g9-history-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "古埃及人用哪一種植物製作書寫材料？",
+   "options": [
+    "棉花",
+    "竹子",
+    "紙莎草",
+    "桑樹"
+   ],
+   "answer": "紙莎草",
+   "explanation": "把紙莎草莖切片、交疊壓平後，可以用來書寫。"
+  },
+  {
+   "id": "g9-history-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "古代雅典城邦中，下列哪一種人可以參加公民大會投票？",
+   "options": [
+    "女性公民",
+    "成年男性公民",
+    "奴隸",
+    "長住的外邦人"
+   ],
+   "answer": "成年男性公民",
+   "explanation": "雅典的民主只開放給成年男性公民，許多居民沒有參政權。"
+  },
+  {
+   "id": "g9-history-080",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "美國獨立後，所有黑人奴隸立刻得到自由嗎？",
+   "answer": "否",
+   "explanation": "美國到 1865 年通過憲法第十三條修正案，才正式廢除奴隸制度。"
+  },
+  {
+   "id": "g9-history-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1517 年，馬丁．路德公開反對羅馬教會的哪一種做法？",
+   "options": [
+    "販賣贖罪券",
+    "翻譯希臘作品",
+    "派人到海外探險",
+    "興辦學校"
+   ],
+   "answer": "販賣贖罪券",
+   "explanation": "他發表《九十五條論綱》，被視為宗教改革的開始。"
+  },
+  {
+   "id": "g9-history-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "19 世紀末列強瓜分非洲時，哪一國擊敗義大利，維持獨立？",
+   "options": [
+    "埃及",
+    "阿爾及利亞",
+    "剛果",
+    "衣索比亞"
+   ],
+   "answer": "衣索比亞",
+   "explanation": "衣索比亞在 1896 年的阿杜瓦戰役打敗義大利軍隊。"
+  },
+  {
+   "id": "g9-history-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "古代波斯國王大流士一世把帝國分成許多行省，主要目的是什麼？",
+   "options": [
+    "推行民主選舉",
+    "讓各地獨立",
+    "方便統治各地",
+    "廢除所有稅收"
+   ],
+   "answer": "方便統治各地",
+   "explanation": "各行省由總督管理並繳納稅貢，讓龐大的帝國容易治理。"
+  },
+  {
+   "id": "g9-history-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "美索不達米亞文明發展於哪兩條河流之間？",
+   "options": [
+    "底格里斯與幼發拉底",
+    "尼羅河與剛果河",
+    "萊茵河與多瑙河",
+    "印度河與恆河"
+   ],
+   "answer": "底格里斯與幼發拉底",
+   "explanation": "美索不達米亞的意思就是兩河之間的土地，大部分在今日伊拉克。"
+  },
+  {
+   "id": "g9-history-085",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "美國獨立戰爭時，法國曾經支援北美十三州嗎？",
+   "answer": "是",
+   "explanation": "法國提供軍隊、艦隊和資金，希望削弱英國。"
+  },
+  {
+   "id": "g9-history-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "文藝復興最早在哪裡興起？",
+   "options": [
+    "瑞典",
+    "義大利",
+    "英國",
+    "俄羅斯"
+   ],
+   "answer": "義大利",
+   "explanation": "義大利城市商業繁榮，又保存許多古羅馬的文化遺產。"
+  },
+  {
+   "id": "g9-history-087",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "1955 年舉行的萬隆會議，主要由亞洲和非洲國家參加嗎？",
+   "answer": "是",
+   "explanation": "許多新興獨立國家在印尼萬隆開會，反對殖民主義。"
+  },
+  {
+   "id": "g9-history-088",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "穆罕默德遷往麥地那的那一年，成為伊斯蘭曆的紀元嗎？",
+   "answer": "是",
+   "explanation": "622 年的遷徙稱為希吉來，伊斯蘭曆從這一年開始計算。"
+  },
+  {
+   "id": "g9-history-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1804 年，誰在法國稱帝，並頒布影響深遠的民法典？",
+   "options": [
+    "羅伯斯比",
+    "路易十四",
+    "戴高樂",
+    "拿破崙"
+   ],
+   "answer": "拿破崙",
+   "explanation": "《拿破崙法典》確立法律之前人人平等等原則。"
+  },
+  {
+   "id": "g9-history-090",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "麥哲倫本人活著完成了環繞地球一周的航行嗎？",
+   "answer": "否",
+   "explanation": "麥哲倫 1521 年在菲律賓死亡，船隊其他人在 1522 年完成航行。"
+  },
+  {
+   "id": "g9-history-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "法國大革命期間的「恐怖統治」，主要由哪個人領導的政府推行？",
+   "options": [
+    "拿破崙",
+    "伏爾泰",
+    "路易十六",
+    "羅伯斯比"
+   ],
+   "answer": "羅伯斯比",
+   "explanation": "雅各賓派大量處死反對者，最後羅伯斯比也被處決。"
+  },
+  {
+   "id": "g9-history-092",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "伊斯蘭世界的學者，曾保存並翻譯古希臘的學術著作嗎？",
+   "answer": "是",
+   "explanation": "巴格達等地的學者把希臘著作譯成阿拉伯文，後來也傳到歐洲。"
+  },
+  {
+   "id": "g9-history-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "古埃及文明的農業，主要依靠哪一條河流定期氾濫？",
+   "options": [
+    "尼羅河",
+    "底格里斯河",
+    "多瑙河",
+    "亞馬遜河"
+   ],
+   "answer": "尼羅河",
+   "explanation": "尼羅河氾濫後留下肥沃的土壤，有利於種植作物。"
+  },
+  {
+   "id": "g9-history-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "馬克思和恩格斯在 1848 年發表哪一份著作，主張階級鬥爭？",
+   "options": [
+    "《物種起源》",
+    "《共產黨宣言》",
+    "《社會契約論》",
+    "《國富論》"
+   ],
+   "answer": "《共產黨宣言》",
+   "explanation": "他們認為工人受到剝削，應聯合起來改變社會制度。"
+  },
+  {
+   "id": "g9-history-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "15 世紀，誰改良活字印刷，使歐洲的書籍更快流通？",
+   "options": [
+    "馬丁．路德",
+    "瓦特",
+    "古騰堡",
+    "伽利略"
+   ],
+   "answer": "古騰堡",
+   "explanation": "古騰堡在德意志地區使用金屬活字，書籍價格逐漸降低。"
+  },
+  {
+   "id": "g9-history-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1947 年美國提出，用大量經費協助西歐重建的計畫叫什麼？",
+   "options": [
+    "新經濟政策",
+    "馬歇爾計畫",
+    "曼哈頓計畫",
+    "華沙公約"
+   ],
+   "answer": "馬歇爾計畫",
+   "explanation": "馬歇爾計畫幫助西歐恢復經濟，也想防止共產勢力擴張。"
+  },
+  {
+   "id": "g9-history-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1944 年 6 月，盟軍在法國哪裡大規模登陸，開闢歐洲西線戰場？",
+   "options": [
+    "諾曼第",
+    "敦克爾克",
+    "巴黎",
+    "加萊"
+   ],
+   "answer": "諾曼第",
+   "explanation": "盟軍渡過英吉利海峽登陸，接著向德國推進。"
+  },
+  {
+   "id": "g9-history-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哥白尼提出「日心說」，主張地球如何運行？",
+   "options": [
+    "停在太陽旁邊",
+    "固定在宇宙中心",
+    "繞著太陽轉",
+    "繞著月亮轉"
+   ],
+   "answer": "繞著太陽轉",
+   "explanation": "日心說挑戰了長期以地球為宇宙中心的看法。"
+  },
+  {
+   "id": "g9-history-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "古埃及的統治者被稱為什麼？",
+   "options": [
+    "教宗",
+    "哈里發",
+    "執政官",
+    "法老"
+   ],
+   "answer": "法老",
+   "explanation": "古埃及人相信法老具有神性，擁有很大的權力。"
+  },
+  {
+   "id": "g9-history-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "喀爾文的宗教改革，主要以瑞士的哪一個城市為中心？",
+   "options": [
+    "伯恩",
+    "巴塞爾",
+    "日內瓦",
+    "蘇黎世"
+   ],
+   "answer": "日內瓦",
+   "explanation": "喀爾文在日內瓦推動改革，影響法國、荷蘭與蘇格蘭等地。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

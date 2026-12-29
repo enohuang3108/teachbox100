@@ -1,0 +1,1314 @@
+{
+ "id": "g4-english",
+ "title": "108 課綱 4 年級英語",
+ "grade": 4,
+ "subject": "英語",
+ "questions": [
+  {
+   "id": "g4-english-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "口渴的時候，可以喝哪一個？",
+   "options": [
+    "bread",
+    "cake",
+    "juice",
+    "pizza"
+   ],
+   "answer": "juice",
+   "explanation": "juice 是果汁，其他三個是吃的。"
+  },
+  {
+   "id": "g4-english-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩片圓麵包中間夾著肉，是哪一種食物？",
+   "options": [
+    "hamburger",
+    "noodles",
+    "rice",
+    "soup"
+   ],
+   "answer": "hamburger",
+   "explanation": "hamburger 是漢堡。"
+  },
+  {
+   "id": "g4-english-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「正在煮飯」的「煮飯」是哪一個？",
+   "options": [
+    "eating",
+    "singing",
+    "sleeping",
+    "cooking"
+   ],
+   "answer": "cooking",
+   "explanation": "cook 是煮，cooking 是正在煮。"
+  },
+  {
+   "id": "g4-english-004",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "天空有很多雲，可以用「cloudy」來說嗎？",
+   "answer": "是",
+   "explanation": "cloud 是雲，cloudy 是多雲的。"
+  },
+  {
+   "id": "g4-english-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "前面有人擋住路，想請他讓一下，要說哪一句？",
+   "options": [
+    "You're welcome.",
+    "Excuse me.",
+    "Happy birthday!",
+    "Good morning."
+   ],
+   "answer": "Excuse me.",
+   "explanation": "Excuse me. 是「不好意思、借過」。"
+  },
+  {
+   "id": "g4-english-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What time is it?」，可以怎麼回答？",
+   "options": [
+    "It's sunny.",
+    "I'm six.",
+    "They're six.",
+    "It's six o'clock."
+   ],
+   "answer": "It's six o'clock.",
+   "explanation": "問時間用 It's 回答，後面說幾點。"
+  },
+  {
+   "id": "g4-english-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「reading」是在做什麼？",
+   "options": [
+    "閱讀",
+    "唱歌",
+    "畫圖",
+    "睡覺"
+   ],
+   "answer": "閱讀",
+   "explanation": "read 是讀，reading 是正在讀。"
+  },
+  {
+   "id": "g4-english-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「What time is it?」是在問什麼？",
+   "options": [
+    "今天幾號",
+    "現在幾點",
+    "天氣怎樣",
+    "你幾歲"
+   ],
+   "answer": "現在幾點",
+   "explanation": "time 是時間，這句問「現在幾點？」"
+  },
+  {
+   "id": "g4-english-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「It's rainy.」這時候出門最需要帶什麼？",
+   "options": [
+    "ball",
+    "kite",
+    "umbrella",
+    "ruler"
+   ],
+   "answer": "umbrella",
+   "explanation": "rainy 是下雨的，要帶 umbrella（雨傘）。"
+  },
+  {
+   "id": "g4-english-010",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "nose 的 o 和 hot 的 o 唸法一樣嗎？",
+   "answer": "否",
+   "explanation": "nose 的 o 是長母音，hot 的 o 是短母音。"
+  },
+  {
+   "id": "g4-english-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「twenty」是哪一個數字？",
+   "options": [
+    "2",
+    "22",
+    "20",
+    "12"
+   ],
+   "answer": "20",
+   "explanation": "twenty 是 20，twelve 是 12。"
+  },
+  {
+   "id": "g4-english-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "別人問「What do you want?」，可以怎麼回答？",
+   "options": [
+    "No, I don't.",
+    "I am milk.",
+    "Yes, I do.",
+    "I want milk."
+   ],
+   "answer": "I want milk.",
+   "explanation": "這句問「你想要什麼？」，要說出想要的東西。"
+  },
+  {
+   "id": "g4-english-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "你在看書，別人問「Are you sleeping?」，怎麼回答？",
+   "options": [
+    "No, it isn't.",
+    "No, I'm not.",
+    "No, I can't.",
+    "Yes, I am."
+   ],
+   "answer": "No, I'm not.",
+   "explanation": "問句用 Are you，沒有在睡就答 No, I'm not."
+  },
+  {
+   "id": "g4-english-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "時鐘指著三點整，英文要怎麼說？",
+   "options": [
+    "It's three o'clock.",
+    "It's ten o'clock.",
+    "It's two o'clock.",
+    "It's four o'clock."
+   ],
+   "answer": "It's three o'clock.",
+   "explanation": "three 是三，o'clock 是整點。"
+  },
+  {
+   "id": "g4-english-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "老師說「Line up.」，是請大家做什麼？",
+   "options": [
+    "拍手",
+    "排隊",
+    "舉手",
+    "坐下"
+   ],
+   "answer": "排隊",
+   "explanation": "line 是線、隊伍，Line up. 是「排隊」。"
+  },
+  {
+   "id": "g4-english-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字的 a 唸長母音？",
+   "options": [
+    "cake",
+    "map",
+    "bag",
+    "cat"
+   ],
+   "answer": "cake",
+   "explanation": "cake 字尾有 e，a 唸長母音；其他三個是短母音。"
+  },
+  {
+   "id": "g4-english-017",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「angry」是肚子餓的意思嗎？",
+   "answer": "否",
+   "explanation": "angry 是生氣的，hungry 才是肚子餓。"
+  },
+  {
+   "id": "g4-english-018",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「These ___ bananas.」空格填哪一個？",
+   "options": [
+    "is",
+    "am",
+    "be",
+    "are"
+   ],
+   "answer": "are",
+   "explanation": "these 是「這些」，後面用 are。"
+  },
+  {
+   "id": "g4-english-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「rice」是哪一種食物？",
+   "options": [
+    "麵包",
+    "蛋糕",
+    "米飯",
+    "麵條"
+   ],
+   "answer": "米飯",
+   "explanation": "rice 是米或米飯。"
+  },
+  {
+   "id": "g4-english-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在 cut 的字尾加上 e，會變成哪一個字？",
+   "options": [
+    "cup",
+    "cake",
+    "cat",
+    "cute"
+   ],
+   "answer": "cute",
+   "explanation": "cut 加上 e 是 cute，u 改唸長母音。"
+  },
+  {
+   "id": "g4-english-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "banana 這個字有幾個音節？",
+   "options": [
+    "兩個",
+    "四個",
+    "三個",
+    "一個"
+   ],
+   "answer": "三個",
+   "explanation": "ba-na-na，一共三個音節。"
+  },
+  {
+   "id": "g4-english-022",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「twenty-eight」比「thirty」大嗎？",
+   "answer": "否",
+   "explanation": "twenty-eight 是 28，thirty 是 30，30 比較大。"
+  },
+  {
+   "id": "g4-english-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "你很餓，別人問「Are you hungry?」，怎麼回答？",
+   "options": [
+    "Yes, I am.",
+    "No, I'm not.",
+    "Yes, it is.",
+    "Yes, I can."
+   ],
+   "answer": "Yes, I am.",
+   "explanation": "問句用 Are you，回答 Yes, I am."
+  },
+  {
+   "id": "g4-english-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個節日在 10 月 31 日？",
+   "options": [
+    "Christmas",
+    "Halloween",
+    "Mother's Day",
+    "New Year's Day"
+   ],
+   "answer": "Halloween",
+   "explanation": "Halloween 是萬聖節，在 10 月 31 日。"
+  },
+  {
+   "id": "g4-english-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "黃色、彎彎長長、要剝皮吃的水果是哪一個？",
+   "options": [
+    "grape",
+    "tomato",
+    "apple",
+    "banana"
+   ],
+   "answer": "banana",
+   "explanation": "banana 是香蕉。"
+  },
+  {
+   "id": "g4-english-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "口渴了，想喝水，哪一個字說的是這種感覺？",
+   "options": [
+    "thirsty",
+    "sad",
+    "hungry",
+    "tired"
+   ],
+   "answer": "thirsty",
+   "explanation": "thirsty 是口渴的。"
+  },
+  {
+   "id": "g4-english-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「It's under the bed, not on it.」東西在哪裡？",
+   "options": [
+    "床上",
+    "床下",
+    "枕頭上",
+    "床邊"
+   ],
+   "answer": "床下",
+   "explanation": "under the bed 是床下，not on it 是不在床上。"
+  },
+  {
+   "id": "g4-english-028",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「seventeen」是 17 嗎？",
+   "answer": "是",
+   "explanation": "seventeen 是 17，seventy 是 70。"
+  },
+  {
+   "id": "g4-english-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "問「這些是什麼？」：「___ are these?」空格填哪一個？",
+   "options": [
+    "Where",
+    "Who",
+    "What",
+    "How"
+   ],
+   "answer": "What",
+   "explanation": "問「什麼」用 What。"
+  },
+  {
+   "id": "g4-english-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從十六往上數，sixteen 的下一個是哪一個？",
+   "options": [
+    "seventeen",
+    "twenty",
+    "fifteen",
+    "eighteen"
+   ],
+   "answer": "seventeen",
+   "explanation": "16 的下一個是 17，也就是 seventeen。"
+  },
+  {
+   "id": "g4-english-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同學今天生日，可以對他說哪一句？",
+   "options": [
+    "Good night!",
+    "Happy birthday!",
+    "Trick or treat!",
+    "Merry Christmas!"
+   ],
+   "answer": "Happy birthday!",
+   "explanation": "birthday 是生日，這句是「生日快樂」。"
+  },
+  {
+   "id": "g4-english-032",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I'm tired.」是說自己很有精神嗎？",
+   "answer": "否",
+   "explanation": "tired 是累的，這句是「我累了」。"
+  },
+  {
+   "id": "g4-english-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "今天一直下雨，哪一個字說的是這種天氣？",
+   "options": [
+    "sunny",
+    "snowy",
+    "rainy",
+    "hot"
+   ],
+   "answer": "rainy",
+   "explanation": "rainy 是下雨的。"
+  },
+  {
+   "id": "g4-english-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「It's sunny and hot.」這種天氣最適合穿什麼？",
+   "options": [
+    "雨衣",
+    "毛衣",
+    "厚外套",
+    "短袖上衣"
+   ],
+   "answer": "短袖上衣",
+   "explanation": "sunny 是晴天，hot 是熱，穿短袖最舒服。"
+  },
+  {
+   "id": "g4-english-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Be careful!」是提醒別人什麼？",
+   "options": [
+    "要安靜",
+    "要小心",
+    "要坐好",
+    "要快一點"
+   ],
+   "answer": "要小心",
+   "explanation": "careful 是小心的。"
+  },
+  {
+   "id": "g4-english-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個字的 i 和 five 的 i 唸法一樣？",
+   "options": [
+    "milk",
+    "pink",
+    "fish",
+    "kite"
+   ],
+   "answer": "kite",
+   "explanation": "five 和 kite 的 i 都唸長母音。"
+  },
+  {
+   "id": "g4-english-037",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個字有兩個音節？",
+   "options": [
+    "cold",
+    "sad",
+    "happy",
+    "hot"
+   ],
+   "answer": "happy",
+   "explanation": "hap-py 有兩個音節，其他三個都是一個音節。"
+  },
+  {
+   "id": "g4-english-038",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I'm drawing.」是說自己正在跳舞嗎？",
+   "answer": "否",
+   "explanation": "drawing 是正在畫圖，dancing 才是跳舞。"
+  },
+  {
+   "id": "g4-english-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣在五月第二個星期日過哪一個節日？",
+   "options": [
+    "Mother's Day",
+    "Christmas",
+    "Father's Day",
+    "Halloween"
+   ],
+   "answer": "Mother's Day",
+   "explanation": "五月第二個星期日是母親節，mother 是媽媽。"
+  },
+  {
+   "id": "g4-english-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What are you doing?」，可以怎麼回答？",
+   "options": [
+    "I'm hungry.",
+    "I can eat.",
+    "I'm eating.",
+    "I'm fine."
+   ],
+   "answer": "I'm eating.",
+   "explanation": "這句問「你正在做什麼？」，要回答正在做的動作。"
+  },
+  {
+   "id": "g4-english-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人指著一堆檸檬問「What are these?」，怎麼回答？",
+   "options": [
+    "They're apples.",
+    "I'm a lemon.",
+    "It's a lemon.",
+    "They're lemons."
+   ],
+   "answer": "They're lemons.",
+   "explanation": "these 指很多個，用 They're 和 lemons 回答。"
+  },
+  {
+   "id": "g4-english-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "你願意幫忙，別人問「Can you help me?」，怎麼回答？",
+   "options": [
+    "Thank you.",
+    "Sure.",
+    "You're welcome.",
+    "No, I can't."
+   ],
+   "answer": "Sure.",
+   "explanation": "Sure. 是「當然可以」。"
+  },
+  {
+   "id": "g4-english-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Come here.」是什麼意思？",
+   "options": [
+    "過來這裡",
+    "離開這裡",
+    "坐在這裡",
+    "看看這裡"
+   ],
+   "answer": "過來這裡",
+   "explanation": "come 是來，here 是這裡。"
+  },
+  {
+   "id": "g4-english-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "你想吃，別人問「Do you want some pizza?」，怎麼回答？",
+   "options": [
+    "Yes, please.",
+    "Yes, I can.",
+    "No, thank you.",
+    "You're welcome."
+   ],
+   "answer": "Yes, please.",
+   "explanation": "Yes, please. 是「好，麻煩你」。"
+  },
+  {
+   "id": "g4-english-045",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "zoo 和 zero 開頭的音一樣嗎？",
+   "answer": "是",
+   "explanation": "zoo 和 zero 開頭都是 z 的音。"
+  },
+  {
+   "id": "g4-english-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "走廊上寫著「Don't run.」，是什麼意思？",
+   "options": [
+    "跑過來",
+    "快點跑",
+    "一起跑",
+    "不要跑"
+   ],
+   "answer": "不要跑",
+   "explanation": "don't 是「不要」，run 是跑。"
+  },
+  {
+   "id": "g4-english-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「How's the weather?」是在問什麼？",
+   "options": [
+    "時間",
+    "天氣",
+    "名字",
+    "心情"
+   ],
+   "answer": "天氣",
+   "explanation": "weather 是天氣，這句問「天氣怎麼樣？」"
+  },
+  {
+   "id": "g4-english-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「牛奶」的英文是哪一個？",
+   "options": [
+    "tea",
+    "water",
+    "milk",
+    "juice"
+   ],
+   "answer": "milk",
+   "explanation": "milk 是牛奶，juice 是果汁。"
+  },
+  {
+   "id": "g4-english-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "我正在看書：「I'm ___ a book.」",
+   "options": [
+    "reads",
+    "can read",
+    "reading",
+    "read"
+   ],
+   "answer": "reading",
+   "explanation": "「正在做」用 I'm 加上 -ing，寫成 I'm reading。"
+  },
+  {
+   "id": "g4-english-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "big 和 pig 唸起來，哪一個地方不一樣？",
+   "options": [
+    "開頭的音",
+    "結尾的音",
+    "中間的音",
+    "音節的數量"
+   ],
+   "answer": "開頭的音",
+   "explanation": "big 開頭是 b，pig 開頭是 p，後面都是 ig。"
+  },
+  {
+   "id": "g4-english-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「nineteen」加「one」等於多少？",
+   "options": [
+    "eighteen",
+    "twelve",
+    "ninety",
+    "twenty"
+   ],
+   "answer": "twenty",
+   "explanation": "19＋1＝20，二十是 twenty。"
+  },
+  {
+   "id": "g4-english-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "風很大，很適合放風箏，是哪一種天氣？",
+   "options": [
+    "snowy",
+    "windy",
+    "rainy",
+    "cloudy"
+   ],
+   "answer": "windy",
+   "explanation": "wind 是風，windy 是風大的。"
+  },
+  {
+   "id": "g4-english-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「四顆番茄」的「番茄」要怎麼寫？",
+   "options": [
+    "tomato",
+    "tomatoes",
+    "tomatos",
+    "a tomato"
+   ],
+   "answer": "tomatoes",
+   "explanation": "tomato 超過一顆時，字尾加 es，寫成 tomatoes。"
+  },
+  {
+   "id": "g4-english-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「sunny」是哪一種天氣？",
+   "options": [
+    "晴天",
+    "陰天",
+    "雨天",
+    "下雪"
+   ],
+   "answer": "晴天",
+   "explanation": "sunny 是出太陽的晴天。"
+  },
+  {
+   "id": "g4-english-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「Where are you?」，可以怎麼回答？",
+   "options": [
+    "It's on the bed.",
+    "I'm reading.",
+    "I'm ten.",
+    "I'm in the kitchen."
+   ],
+   "answer": "I'm in the kitchen.",
+   "explanation": "這句問「你在哪裡？」，要用 I'm 回答地方。"
+  },
+  {
+   "id": "g4-english-056",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「Happy New Year!」是過新年說的祝福嗎？",
+   "answer": "是",
+   "explanation": "New Year 是新年，這句是「新年快樂」。"
+  },
+  {
+   "id": "g4-english-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人請你吃東西，你不想吃，要怎麼說？",
+   "options": [
+    "Yes, please.",
+    "You're welcome.",
+    "No, thank you.",
+    "Good morning."
+   ],
+   "answer": "No, thank you.",
+   "explanation": "No, thank you. 是「不用了，謝謝」。"
+  },
+  {
+   "id": "g4-english-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「天氣很冷」的「冷」是哪一個字？",
+   "options": [
+    "cold",
+    "old",
+    "hot",
+    "sad"
+   ],
+   "answer": "cold",
+   "explanation": "cold 是冷，hot 是熱。"
+  },
+  {
+   "id": "g4-english-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個是飲料？",
+   "options": [
+    "rice",
+    "tea",
+    "cake",
+    "pizza"
+   ],
+   "answer": "tea",
+   "explanation": "tea 是茶，是用喝的。"
+  },
+  {
+   "id": "g4-english-060",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「bread」是用喝的嗎？",
+   "answer": "否",
+   "explanation": "bread 是麵包，是用吃的。"
+  },
+  {
+   "id": "g4-english-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個是水果？",
+   "options": [
+    "soup",
+    "bread",
+    "egg",
+    "apple"
+   ],
+   "answer": "apple",
+   "explanation": "apple 是蘋果。"
+  },
+  {
+   "id": "g4-english-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Here you are.」通常在什麼時候說？",
+   "options": [
+    "問人年紀",
+    "跟人道別",
+    "拿東西給人",
+    "叫人安靜"
+   ],
+   "answer": "拿東西給人",
+   "explanation": "Here you are. 是「給你」，拿東西給別人時說。"
+  },
+  {
+   "id": "g4-english-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同學說「I'm sorry.」，你不生氣，可以回哪一句？",
+   "options": [
+    "Good night.",
+    "Thank you.",
+    "That's OK.",
+    "Yes, please."
+   ],
+   "answer": "That's OK.",
+   "explanation": "That's OK. 是「沒關係」。"
+  },
+  {
+   "id": "g4-english-064",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I don't want soup.」是說自己想喝湯嗎？",
+   "answer": "否",
+   "explanation": "don't want 是「不想要」，soup 是湯。"
+  },
+  {
+   "id": "g4-english-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「twenty-two」加「eight」等於多少？",
+   "options": [
+    "thirteen",
+    "twenty",
+    "twenty-eight",
+    "thirty"
+   ],
+   "answer": "thirty",
+   "explanation": "22＋8＝30，三十是 thirty。"
+  },
+  {
+   "id": "g4-english-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「How's the weather?」，可以怎麼回答？",
+   "options": [
+    "It's a kite.",
+    "It's windy.",
+    "I'm happy.",
+    "I'm Ben."
+   ],
+   "answer": "It's windy.",
+   "explanation": "問天氣用 It's 回答，windy 是風大的。"
+  },
+  {
+   "id": "g4-english-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在家裡洗澡，要去哪一個地方？",
+   "options": [
+    "bathroom",
+    "living room",
+    "bedroom",
+    "kitchen"
+   ],
+   "answer": "bathroom",
+   "explanation": "bathroom 是浴室。"
+  },
+  {
+   "id": "g4-english-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "外面正在下雪：「It's ___.」空格填哪一個？",
+   "options": [
+    "snowy",
+    "hot",
+    "rainy",
+    "sunny"
+   ],
+   "answer": "snowy",
+   "explanation": "snowy 是下雪的。"
+  },
+  {
+   "id": "g4-english-069",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「under」是「在……下面」的意思嗎？",
+   "answer": "是",
+   "explanation": "under 是「在……下面」。"
+  },
+  {
+   "id": "g4-english-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "老師說「Be quiet.」，你要怎麼做？",
+   "options": [
+    "大聲唸",
+    "打開書",
+    "站起來",
+    "保持安靜"
+   ],
+   "answer": "保持安靜",
+   "explanation": "quiet 是安靜的。"
+  },
+  {
+   "id": "g4-english-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想問對方「你累了嗎？」，要說哪一句？",
+   "options": [
+    "You are tired.",
+    "Are you tired?",
+    "Are you hungry?",
+    "Is it tired?"
+   ],
+   "answer": "Are you tired?",
+   "explanation": "問「你……嗎？」用 Are you 開頭，tired 是累的。"
+  },
+  {
+   "id": "g4-english-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Let's go!」是什麼意思？",
+   "options": [
+    "停下來",
+    "我回來了",
+    "我們走吧",
+    "別走"
+   ],
+   "answer": "我們走吧",
+   "explanation": "let's 是「我們一起……吧」，go 是走。"
+  },
+  {
+   "id": "g4-english-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「Look at me.」是「聽我說」的意思嗎？",
+   "answer": "否",
+   "explanation": "look 是看，這句是「看著我」。"
+  },
+  {
+   "id": "g4-english-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「kitchen」是家裡的哪一個地方？",
+   "options": [
+    "廚房",
+    "臥室",
+    "浴室",
+    "客廳"
+   ],
+   "answer": "廚房",
+   "explanation": "kitchen 是廚房。"
+  },
+  {
+   "id": "g4-english-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "家裡專門用來睡覺的房間是哪一個？",
+   "options": [
+    "bathroom",
+    "living room",
+    "kitchen",
+    "bedroom"
+   ],
+   "answer": "bedroom",
+   "explanation": "bed 是床，bedroom 是臥室。"
+  },
+  {
+   "id": "g4-english-076",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「noodles」是麵條嗎？",
+   "answer": "是",
+   "explanation": "noodles 是麵條。"
+  },
+  {
+   "id": "g4-english-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "bag 和 dog 結尾的音一樣嗎？",
+   "answer": "是",
+   "explanation": "bag 和 dog 結尾都是 g 的音。"
+  },
+  {
+   "id": "g4-english-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「happy」的相反是哪一個？",
+   "options": [
+    "good",
+    "nice",
+    "sad",
+    "hot"
+   ],
+   "answer": "sad",
+   "explanation": "happy 是快樂，sad 是難過。"
+  },
+  {
+   "id": "g4-english-079",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「living room」是客廳嗎？",
+   "answer": "是",
+   "explanation": "living room 是客廳。"
+  },
+  {
+   "id": "g4-english-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「7:30」的英文要怎麼說？",
+   "options": [
+    "seven thirteen",
+    "seven thirty",
+    "seven three",
+    "six thirty"
+   ],
+   "answer": "seven thirty",
+   "explanation": "先說幾點再說幾分，30 是 thirty。"
+  },
+  {
+   "id": "g4-english-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "天氣很冷，別人問「Is it hot?」，怎麼回答？",
+   "options": [
+    "No, it isn't.",
+    "No, I'm not.",
+    "No, I can't.",
+    "Yes, it is."
+   ],
+   "answer": "No, it isn't.",
+   "explanation": "問句用 Is it，天氣不熱就答 No, it isn't."
+  },
+  {
+   "id": "g4-english-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「25」的英文是哪一個？",
+   "options": [
+    "twenty-nine",
+    "fifteen",
+    "twenty-four",
+    "twenty-five"
+   ],
+   "answer": "twenty-five",
+   "explanation": "twenty 是 20，five 是 5，合起來是 25。"
+  },
+  {
+   "id": "g4-english-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Moon Festival」是哪一個節日？",
+   "options": [
+    "清明節",
+    "端午節",
+    "中秋節",
+    "元宵節"
+   ],
+   "answer": "中秋節",
+   "explanation": "moon 是月亮，中秋節會賞月。"
+  },
+  {
+   "id": "g4-english-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個字開頭的音和 fish 一樣？",
+   "options": [
+    "very",
+    "fan",
+    "pen",
+    "ten"
+   ],
+   "answer": "fan",
+   "explanation": "fish 和 fan 開頭都是 f 的音；very 是 v 的音。"
+  },
+  {
+   "id": "g4-english-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字的 i 唸短母音？",
+   "options": [
+    "bike",
+    "nine",
+    "sit",
+    "kite"
+   ],
+   "answer": "sit",
+   "explanation": "sit 的 i 是短母音；其他三個字尾有 e，i 唸長母音。"
+  },
+  {
+   "id": "g4-english-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一組的兩個字，母音唸法一樣？",
+   "options": [
+    "name、cake",
+    "name、map",
+    "bike、big",
+    "home、hot"
+   ],
+   "answer": "name、cake",
+   "explanation": "name 和 cake 的 a 都唸長母音。"
+  },
+  {
+   "id": "g4-english-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吃早餐比較可能是哪一個時間？",
+   "options": [
+    "2:00 p.m.",
+    "7:00 p.m.",
+    "11:00 p.m.",
+    "7:00 a.m."
+   ],
+   "answer": "7:00 a.m.",
+   "explanation": "a.m. 是半夜十二點到中午以前，早餐在早上吃。"
+  },
+  {
+   "id": "g4-english-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "別人問「Where's my cap?」，可以怎麼回答？",
+   "options": [
+    "It's a red cap.",
+    "It's on the bed.",
+    "It's my cap.",
+    "I'm on the bed."
+   ],
+   "answer": "It's on the bed.",
+   "explanation": "cap 是帽子，用 It's 加上位置回答。"
+  },
+  {
+   "id": "g4-english-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "肚子餓了，哪一個字說的是這種感覺？",
+   "options": [
+    "thirsty",
+    "angry",
+    "hungry",
+    "happy"
+   ],
+   "answer": "hungry",
+   "explanation": "hungry 是餓的；angry 是生氣的，拼法很像。"
+  },
+  {
+   "id": "g4-english-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個字結尾的音和 cup 一樣？",
+   "options": [
+    "cut",
+    "bus",
+    "bag",
+    "map"
+   ],
+   "answer": "map",
+   "explanation": "cup 和 map 結尾都是 p 的音。"
+  },
+  {
+   "id": "g4-english-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "書在書包裡面：「The book is ___ the bag.」",
+   "options": [
+    "under",
+    "in",
+    "behind",
+    "on"
+   ],
+   "answer": "in",
+   "explanation": "「在……裡面」是 in。"
+  },
+  {
+   "id": "g4-english-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "貓在椅子下面：「The cat is ___ the chair.」",
+   "options": [
+    "under",
+    "behind",
+    "in",
+    "on"
+   ],
+   "answer": "under",
+   "explanation": "「在……下面」是 under。"
+  },
+  {
+   "id": "g4-english-093",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Where ___ my hat?」空格填哪一個？",
+   "options": [
+    "do",
+    "am",
+    "is",
+    "are"
+   ],
+   "answer": "is",
+   "explanation": "hat 是一頂帽子，只有一個，用 is。"
+  },
+  {
+   "id": "g4-english-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「He's cooking.」他最可能在家裡的哪裡？",
+   "options": [
+    "kitchen",
+    "bathroom",
+    "bedroom",
+    "living room"
+   ],
+   "answer": "kitchen",
+   "explanation": "cooking 是煮飯，通常在 kitchen（廚房）。"
+  },
+  {
+   "id": "g4-english-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「on the table」是在桌子的哪裡？",
+   "options": [
+    "旁邊",
+    "上面",
+    "下面",
+    "後面"
+   ],
+   "answer": "上面",
+   "explanation": "on 是「在……上面」。"
+  },
+  {
+   "id": "g4-english-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「It's two o'clock.」再過一小時是幾點？",
+   "options": [
+    "four o'clock",
+    "two thirty",
+    "one o'clock",
+    "three o'clock"
+   ],
+   "answer": "three o'clock",
+   "explanation": "兩點再過一小時是三點，三是 three。"
+  },
+  {
+   "id": "g4-english-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "我正在看電視：「I'm ___ TV.」",
+   "options": [
+    "eating",
+    "watching",
+    "singing",
+    "reading"
+   ],
+   "answer": "watching",
+   "explanation": "看電視的「看」用 watch。"
+  },
+  {
+   "id": "g4-english-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「b___d」要拼成「床」，空格填哪一個字母？",
+   "options": [
+    "a",
+    "u",
+    "i",
+    "e"
+   ],
+   "answer": "e",
+   "explanation": "床是 bed。"
+  },
+  {
+   "id": "g4-english-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「三顆蘋果」要怎麼寫？",
+   "options": [
+    "three apples",
+    "three apple",
+    "apples three",
+    "three an apple"
+   ],
+   "answer": "three apples",
+   "explanation": "超過一顆，apple 後面要加 s。"
+  },
+  {
+   "id": "g4-english-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "現在是 8:50，再過十分鐘是幾點？",
+   "options": [
+    "nine ten",
+    "eight o'clock",
+    "nine o'clock",
+    "ten o'clock"
+   ],
+   "answer": "nine o'clock",
+   "explanation": "8:50 再過 10 分鐘是 9:00，也就是 nine o'clock。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

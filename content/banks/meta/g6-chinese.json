@@ -1,0 +1,364 @@
+{
+ "questions": {
+  "g6-chinese-001": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「停泊」"
+  },
+  "g6-chinese-002": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-003": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「節外生枝」「節」"
+  },
+  "g6-chinese-004": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「呼籲」"
+  },
+  "g6-chinese-005": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-006": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-007": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-008": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-009": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「校對」「校園」"
+  },
+  "g6-chinese-010": {
+   "topic": "應用文本"
+  },
+  "g6-chinese-011": {
+   "topic": "古典詩文",
+   "source": "https://zh.wikisource.org/wiki/論語/顏淵第十二"
+  },
+  "g6-chinese-012": {
+   "topic": "應用文本"
+  },
+  "g6-chinese-013": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-014": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-015": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「重創」「開創」"
+  },
+  "g6-chinese-016": {
+   "topic": "應用文本"
+  },
+  "g6-chinese-017": {
+   "topic": "語詞與成語",
+   "source": "簡編本「瞭如指掌」"
+  },
+  "g6-chinese-018": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》「驚嘆號」"
+  },
+  "g6-chinese-019": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》「書名號」"
+  },
+  "g6-chinese-020": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-021": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-022": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-023": {
+   "topic": "語詞與成語",
+   "source": "簡編本「首屈一指」"
+  },
+  "g6-chinese-024": {
+   "topic": "語詞與成語",
+   "source": "簡編本「風平浪靜」「波濤洶湧」"
+  },
+  "g6-chinese-025": {
+   "topic": "古典詩文",
+   "source": "https://zh.wikisource.org/wiki/遊子吟_(孟郊)"
+  },
+  "g6-chinese-026": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-027": {
+   "topic": "古典詩文",
+   "source": "https://zh.wikisource.org/wiki/論語/為政第二"
+  },
+  "g6-chinese-028": {
+   "topic": "語詞與成語",
+   "source": "簡編本「美輪美奐」"
+  },
+  "g6-chinese-029": {
+   "topic": "語詞與成語",
+   "source": "成語典「聞雞起舞」"
+  },
+  "g6-chinese-030": {
+   "topic": "古典詩文",
+   "source": "https://zh.wikisource.org/wiki/遊子吟_(孟郊)"
+  },
+  "g6-chinese-031": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-032": {
+   "topic": "應用文本"
+  },
+  "g6-chinese-033": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-034": {
+   "topic": "語詞與成語",
+   "source": "成語典「自相矛盾」"
+  },
+  "g6-chinese-035": {
+   "topic": "語詞與成語",
+   "source": "成語典「東施效顰」"
+  },
+  "g6-chinese-036": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「屏息」「屏風」"
+  },
+  "g6-chinese-037": {
+   "topic": "古典詩文",
+   "source": "https://zh.wikisource.org/wiki/全唐詩/卷228"
+  },
+  "g6-chinese-038": {
+   "topic": "應用文本"
+  },
+  "g6-chinese-039": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》「刪節號」"
+  },
+  "g6-chinese-040": {
+   "topic": "語詞與成語",
+   "source": "簡編本「一針見血」"
+  },
+  "g6-chinese-041": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-042": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「慰藉」「狼藉」"
+  },
+  "g6-chinese-043": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-044": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-045": {
+   "topic": "語詞與成語",
+   "source": "簡編本「虛懷若谷」「目中無人」「孤陋寡聞」「自命不凡」"
+  },
+  "g6-chinese-046": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「蒼」；重編本「蒼蒼」"
+  },
+  "g6-chinese-047": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-048": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》「句號」「問號」"
+  },
+  "g6-chinese-049": {
+   "topic": "語詞與成語",
+   "source": "成語典「一鼓作氣」"
+  },
+  "g6-chinese-050": {
+   "topic": "古典詩文",
+   "source": "https://zh.wikisource.org/wiki/朱子家訓"
+  },
+  "g6-chinese-051": {
+   "topic": "語詞與成語",
+   "source": "成語典「杞人憂天」「庸人自擾」「未雨綢繆」"
+  },
+  "g6-chinese-052": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-053": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-054": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「假期」「假裝」「假如」"
+  },
+  "g6-chinese-055": {
+   "topic": "語詞與成語",
+   "source": "簡編本「虎頭蛇尾」「一絲不苟」「持之以恆」"
+  },
+  "g6-chinese-056": {
+   "topic": "修辭與文句情感",
+   "source": "https://zh.wikisource.org/wiki/登鸛雀樓_(王之渙)"
+  },
+  "g6-chinese-057": {
+   "topic": "古典詩文",
+   "source": "https://zh.wikisource.org/wiki/論語/述而第七"
+  },
+  "g6-chinese-058": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「殷紅」「殷勤」"
+  },
+  "g6-chinese-059": {
+   "topic": "應用文本"
+  },
+  "g6-chinese-060": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「迫不及待」「不遺餘力」「理直氣壯」「興高采烈」"
+  },
+  "g6-chinese-061": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》「破折號」"
+  },
+  "g6-chinese-062": {
+   "topic": "語詞與成語",
+   "source": "成語典「刻舟求劍」"
+  },
+  "g6-chinese-063": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-064": {
+   "topic": "語詞與成語",
+   "source": "簡編本「讚賞」"
+  },
+  "g6-chinese-065": {
+   "topic": "語詞與成語",
+   "source": "成語典「揠苗助長」"
+  },
+  "g6-chinese-066": {
+   "topic": "語詞與成語",
+   "source": "簡編本「居安思危」"
+  },
+  "g6-chinese-067": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「歷歷在目」"
+  },
+  "g6-chinese-068": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-069": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「全神貫注」「注」"
+  },
+  "g6-chinese-070": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-071": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「迫在眉睫」「睫」"
+  },
+  "g6-chinese-072": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「皎潔」"
+  },
+  "g6-chinese-073": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-074": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-075": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》「冒號」"
+  },
+  "g6-chinese-076": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「削減」"
+  },
+  "g6-chinese-077": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-078": {
+   "topic": "語詞與成語",
+   "source": "重編本「望其項背」"
+  },
+  "g6-chinese-079": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「喧譁」"
+  },
+  "g6-chinese-080": {
+   "topic": "語詞與成語",
+   "source": "簡編本「同心協力」「袖手旁觀」「各自為政」「七嘴八舌」"
+  },
+  "g6-chinese-081": {
+   "topic": "古典詩文",
+   "source": "https://zh.wikisource.org/wiki/九月九日憶山東兄弟"
+  },
+  "g6-chinese-082": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-083": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-084": {
+   "topic": "古典詩文",
+   "source": "重編本「論語」"
+  },
+  "g6-chinese-085": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「分配」「充分」「本分」「分量」"
+  },
+  "g6-chinese-086": {
+   "topic": "語詞與成語",
+   "source": "簡編本「目不轉睛」"
+  },
+  "g6-chinese-087": {
+   "topic": "語詞與成語",
+   "source": "成語典「塞翁失馬」"
+  },
+  "g6-chinese-088": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「陶冶」"
+  },
+  "g6-chinese-089": {
+   "topic": "古典詩文",
+   "source": "https://zh.wikisource.org/wiki/江雪"
+  },
+  "g6-chinese-090": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-091": {
+   "topic": "篇章與論證方式"
+  },
+  "g6-chinese-092": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-093": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-094": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-095": {
+   "topic": "修辭與文句情感"
+  },
+  "g6-chinese-096": {
+   "topic": "語詞與成語",
+   "source": "簡編本「滴水穿石」"
+  },
+  "g6-chinese-097": {
+   "topic": "語詞與成語",
+   "source": "簡編本「歸咎」"
+  },
+  "g6-chinese-098": {
+   "topic": "詞類與句型",
+   "source": "簡編本「計畫」"
+  },
+  "g6-chinese-099": {
+   "topic": "詞類與句型"
+  },
+  "g6-chinese-100": {
+   "topic": "字形字音與字義",
+   "source": "簡編本「不求甚解」「甚」"
+  }
+ }
+}

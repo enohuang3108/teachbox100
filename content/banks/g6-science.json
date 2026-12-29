@@ -1,0 +1,1308 @@
+{
+ "id": "g6-science",
+ "title": "108 課綱 6 年級自然",
+ "grade": 6,
+ "subject": "自然",
+ "questions": [
+  {
+   "id": "g6-science-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "踩腳踏車時，踏板的力量靠什麼傳到後輪？",
+   "options": [
+    "煞車線",
+    "把手",
+    "坐墊",
+    "鏈條"
+   ],
+   "answer": "鏈條",
+   "explanation": "鏈條連接前後兩個齒輪，把動力傳到後輪。"
+  },
+  {
+   "id": "g6-science-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "澎湖有許多柱狀的黑色岩石，是岩漿冷卻形成的哪一種岩石？",
+   "options": [
+    "玄武岩",
+    "頁岩",
+    "石灰岩",
+    "大理岩"
+   ],
+   "answer": "玄武岩",
+   "explanation": "澎湖的玄武岩是岩漿冷卻收縮時，裂成一根根柱狀。"
+  },
+  {
+   "id": "g6-science-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "衛星雲圖上，白白的一片通常是什麼？",
+   "options": [
+    "沙漠",
+    "陸地",
+    "雲",
+    "海浪"
+   ],
+   "answer": "雲",
+   "explanation": "衛星從太空拍攝，雲看起來是白色的。"
+  },
+  {
+   "id": "g6-science-004",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "電磁鐵切斷電流以後，還是能一直吸住很多鐵釘嗎？",
+   "answer": "否",
+   "explanation": "電磁鐵通電才有明顯的磁力，斷電後磁力就消失。"
+  },
+  {
+   "id": "g6-science-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "分離式冷氣機的室內機，為什麼常裝在牆壁高處？",
+   "options": [
+    "高處溫度最低",
+    "冷空氣會下降",
+    "高處插座比較多",
+    "冷空氣會上升"
+   ],
+   "answer": "冷空氣會下降",
+   "explanation": "冷空氣從高處往下流，整個房間比較容易變涼。"
+  },
+  {
+   "id": "g6-science-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "稻田裡的青蛙突然全部消失，短時間內蝗蟲的數量最可能怎麼樣？",
+   "options": [
+    "減少",
+    "完全不變",
+    "變成零",
+    "增加"
+   ],
+   "answer": "增加",
+   "explanation": "少了吃蝗蟲的青蛙，蝗蟲比較容易存活而變多。"
+  },
+  {
+   "id": "g6-science-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "櫻花鉤吻鮭只適合住在低溫的溪流。如果溪水變暖，牠們最可能怎麼樣？",
+   "options": [
+    "數量馬上變多",
+    "能住的地方變少",
+    "長得比以前更大",
+    "改到海邊生活"
+   ],
+   "answer": "能住的地方變少",
+   "explanation": "水溫上升會讓適合牠們生活的溪段變少，生存更困難。"
+  },
+  {
+   "id": "g6-science-008",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "颱風警報發布後，可以到海邊看大浪嗎？",
+   "answer": "否",
+   "explanation": "颱風會引起大浪，在海邊很容易被捲走。"
+  },
+  {
+   "id": "g6-science-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同一座池塘裡的魚、青蛙和水草，全部族群合起來叫什麼？",
+   "options": [
+    "器官",
+    "化石",
+    "群集",
+    "個體"
+   ],
+   "answer": "群集",
+   "explanation": "多個不同的族群生活在同一地區，組成群集。"
+  },
+  {
+   "id": "g6-science-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "腳踏車前面的大齒輪帶動後面的小齒輪，哪一個轉得比較快？",
+   "options": [
+    "小齒輪",
+    "一樣快",
+    "大齒輪",
+    "輪流變快"
+   ],
+   "answer": "小齒輪",
+   "explanation": "兩個齒輪轉過的齒數一樣，小齒輪齒數少，要轉比較多圈。"
+  },
+  {
+   "id": "g6-science-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鍋子的握把常用塑膠或木頭做，主要因為什麼？",
+   "options": [
+    "比較容易傳熱",
+    "會自己變冷",
+    "比鐵還要重",
+    "不容易傳熱"
+   ],
+   "answer": "不容易傳熱",
+   "explanation": "塑膠和木頭傳熱慢，握起來比較不會燙手。"
+  },
+  {
+   "id": "g6-science-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "霜是怎麼形成的？",
+   "options": [
+    "雪融化後變乾",
+    "水蒸氣直接變成冰",
+    "雨滴掉落結成冰",
+    "鹽掉在葉子上"
+   ],
+   "answer": "水蒸氣直接變成冰",
+   "explanation": "溫度低於 0 度時，水蒸氣會直接變成冰晶附在物體上。"
+  },
+  {
+   "id": "g6-science-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "低氣壓中心附近，通常是什麼樣的天氣？",
+   "options": [
+    "多雲有雨",
+    "萬里無雲",
+    "一定下雪",
+    "晴朗乾燥"
+   ],
+   "answer": "多雲有雨",
+   "explanation": "低氣壓中心的空氣上升，容易形成雲和雨。"
+  },
+  {
+   "id": "g6-science-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "最後一個離開教室時，怎麼做可以節約能源？",
+   "options": [
+    "讓電燈一直亮",
+    "把窗簾拉上",
+    "關燈和關電扇",
+    "把冷氣調更冷"
+   ],
+   "answer": "關燈和關電扇",
+   "explanation": "不用的電器隨手關掉，就能減少用電。"
+  },
+  {
+   "id": "g6-science-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在草原上，哪一種生物能利用陽光自己製造養分？",
+   "options": [
+    "斑馬",
+    "禿鷹",
+    "獅子",
+    "草"
+   ],
+   "answer": "草",
+   "explanation": "綠色植物能行光合作用製造養分，叫做生產者。"
+  },
+  {
+   "id": "g6-science-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地面天氣圖上的英文字母「H」，代表什麼？",
+   "options": [
+    "颱風",
+    "低氣壓",
+    "高氣壓",
+    "冷鋒"
+   ],
+   "answer": "高氣壓",
+   "explanation": "H 表示高氣壓中心，L 表示低氣壓中心。"
+  },
+  {
+   "id": "g6-science-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "燃燒煤和石油，會排放哪一種造成全球暖化的氣體？",
+   "options": [
+    "氮氣",
+    "二氧化碳",
+    "氫氣",
+    "氧氣"
+   ],
+   "answer": "二氧化碳",
+   "explanation": "二氧化碳是溫室氣體，排放太多會讓地球變暖。"
+  },
+  {
+   "id": "g6-science-018",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "恐龍的腳印留在泥地上，泥地後來變成岩石，這腳印也算化石嗎？",
+   "answer": "是",
+   "explanation": "化石包括生物的遺骸，也包括腳印等活動痕跡。"
+  },
+  {
+   "id": "g6-science-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "颱風登陸以後強度會減弱，除了地形破壞，主要還因為什麼？",
+   "options": [
+    "水氣供應變少",
+    "陸地沒有風",
+    "白天比較短",
+    "月亮引力變小"
+   ],
+   "answer": "水氣供應變少",
+   "explanation": "颱風的能量來自海面的水氣，到了陸地供應就減少。"
+  },
+  {
+   "id": "g6-science-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "廢鐵場的起重機用電磁鐵吊廢鐵，比用一般磁鐵方便，為什麼？",
+   "options": [
+    "磁力不會改變",
+    "能吸起木頭",
+    "斷電就能放下",
+    "完全不用電"
+   ],
+   "answer": "斷電就能放下",
+   "explanation": "控制電流就能吸起或放下鐵，使用起來很方便。"
+  },
+  {
+   "id": "g6-science-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種生態系雨水很少，常見到仙人掌這類耐旱的植物？",
+   "options": [
+    "沙漠",
+    "湖泊",
+    "熱帶雨林",
+    "海洋"
+   ],
+   "answer": "沙漠",
+   "explanation": "沙漠非常乾燥，生物要有減少水分散失的本領。"
+  },
+  {
+   "id": "g6-science-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "河水流得變慢時，水裡的泥沙比較容易怎麼樣？",
+   "options": [
+    "消失不見",
+    "浮到水面上",
+    "變成石油",
+    "沉下來堆積"
+   ],
+   "answer": "沉下來堆積",
+   "explanation": "水流變慢，搬運的力量變小，泥沙就沉積下來。"
+  },
+  {
+   "id": "g6-science-023",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "使用省力的槓桿時，手移動的距離會比重物移動的距離長嗎？",
+   "answer": "是",
+   "explanation": "省力的槓桿要多移動一些距離，不會又省力又省距離。"
+  },
+  {
+   "id": "g6-science-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "指北針靜止時，指針會指向哪裡？",
+   "options": [
+    "東西方向",
+    "南北方向",
+    "風的方向",
+    "太陽的方向"
+   ],
+   "answer": "南北方向",
+   "explanation": "指針受到地球磁場影響，會停在南北方向。"
+  },
+  {
+   "id": "g6-science-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "食物鏈「稻子→蝗蟲→青蛙→？」，問號最可能是什麼？",
+   "options": [
+    "小草",
+    "蝸牛",
+    "蝴蝶",
+    "蛇"
+   ],
+   "answer": "蛇",
+   "explanation": "蛇會吃青蛙，箭頭指向吃它的動物。"
+  },
+  {
+   "id": "g6-science-026",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "冰棒用厚毛巾包起來，會比放在室溫空氣中更快融化嗎？",
+   "answer": "否",
+   "explanation": "毛巾讓外面的熱不容易傳進去，冰棒反而融化得慢。"
+  },
+  {
+   "id": "g6-science-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣 5、6 月的梅雨，主要受到哪一種天氣系統影響？",
+   "options": [
+    "滯留鋒",
+    "龍捲風",
+    "焚風",
+    "寒流"
+   ],
+   "answer": "滯留鋒",
+   "explanation": "冷、暖空氣勢力差不多，鋒面停留，就會連續下雨。"
+  },
+  {
+   "id": "g6-science-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "颱風眼經過時，當地的風雨通常會怎麼樣？",
+   "options": [
+    "連續下雪",
+    "永遠停止",
+    "暫時變小",
+    "變得最強"
+   ],
+   "answer": "暫時變小",
+   "explanation": "颱風眼裡風雨很小，但通過後強風暴雨會再出現。"
+  },
+  {
+   "id": "g6-science-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "依氣象署標準，24 小時累積雨量至少達多少，就算「大雨」？",
+   "options": [
+    "500 毫米",
+    "80 毫米",
+    "8 毫米",
+    "200 毫米"
+   ],
+   "answer": "80 毫米",
+   "explanation": "24 小時達 80 毫米以上為大雨，200 毫米以上為豪雨。"
+  },
+  {
+   "id": "g6-science-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "等量的 80 度和 20 度的水混合，水溫最可能是幾度？",
+   "options": [
+    "90 度",
+    "50 度",
+    "10 度",
+    "100 度"
+   ],
+   "answer": "50 度",
+   "explanation": "熱水把熱傳給冷水，最後的溫度會在兩者之間。"
+  },
+  {
+   "id": "g6-science-031",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "指北針會指向固定的方向，是因為地球有磁場嗎？",
+   "answer": "是",
+   "explanation": "地球像一個大磁鐵，會影響指北針的指針。"
+  },
+  {
+   "id": "g6-science-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "指北針的指針，其實是用什麼做的？",
+   "options": [
+    "塑膠",
+    "木頭",
+    "玻璃",
+    "磁鐵"
+   ],
+   "answer": "磁鐵",
+   "explanation": "指針是一小片磁鐵，所以會受磁力影響而轉動。"
+  },
+  {
+   "id": "g6-science-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種屬於可以再生的能源？",
+   "options": [
+    "太陽能",
+    "天然氣",
+    "煤",
+    "石油"
+   ],
+   "answer": "太陽能",
+   "explanation": "太陽能用了還會有，煤、石油和天然氣用完很難再形成。"
+  },
+  {
+   "id": "g6-science-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "花蓮太魯閣峽谷的山壁，主要是哪一種岩石？",
+   "options": [
+    "砂岩",
+    "玄武岩",
+    "大理岩",
+    "安山岩"
+   ],
+   "answer": "大理岩",
+   "explanation": "太魯閣的大理岩被立霧溪往下侵蝕，形成峽谷。"
+  },
+  {
+   "id": "g6-science-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電流和其他材料不變，線圈繞得越多圈，電磁鐵的磁力會怎麼樣？",
+   "options": [
+    "變強",
+    "完全不變",
+    "變弱",
+    "馬上消失"
+   ],
+   "answer": "變強",
+   "explanation": "電流等條件相同時，線圈圈數越多，磁力越強。"
+  },
+  {
+   "id": "g6-science-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "河流彎曲的地方，哪一側比較容易被侵蝕？",
+   "options": [
+    "兩側都不會",
+    "內側",
+    "外側",
+    "只有河底中間"
+   ],
+   "answer": "外側",
+   "explanation": "彎道外側水流較快，容易侵蝕，內側容易堆積。"
+  },
+  {
+   "id": "g6-science-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "使用槓桿時，施力臂比抗力臂長，會怎麼樣？",
+   "options": [
+    "比較費力",
+    "完全不用力",
+    "不能轉動",
+    "比較省力"
+   ],
+   "answer": "比較省力",
+   "explanation": "施力臂越長，需要的力就越小。"
+  },
+  {
+   "id": "g6-science-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種電器，裡面有利用電磁鐵的馬達？",
+   "options": [
+    "手電筒",
+    "電風扇",
+    "檯燈",
+    "電蚊香"
+   ],
+   "answer": "電風扇",
+   "explanation": "電流通過馬達的線圈產生磁力，就能讓扇葉轉動。"
+  },
+  {
+   "id": "g6-science-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用哪一種材料做的湯匙，傳熱最快？",
+   "options": [
+    "竹子",
+    "塑膠",
+    "鐵",
+    "木頭"
+   ],
+   "answer": "鐵",
+   "explanation": "金屬容易傳熱，木頭、塑膠和竹子不容易傳熱。"
+  },
+  {
+   "id": "g6-science-040",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "堅硬的岩石，經過長時間的風吹、日晒和雨淋，會碎裂嗎？",
+   "answer": "是",
+   "explanation": "岩石慢慢破碎、變質的過程，叫做風化。"
+  },
+  {
+   "id": "g6-science-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哥哥和體重較輕的弟弟玩蹺蹺板，弟弟坐哪裡才容易平衡？",
+   "options": [
+    "和哥哥離支點一樣遠",
+    "比哥哥離支點近",
+    "正好坐在支點上",
+    "比哥哥離支點遠"
+   ],
+   "answer": "比哥哥離支點遠",
+   "explanation": "較輕的人坐得離支點遠，才能和較重的人平衡。"
+  },
+  {
+   "id": "g6-science-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電線通電以後靠近指北針，指針會偏轉，說明了什麼？",
+   "options": [
+    "電線變得很冷",
+    "電流會產生磁力",
+    "指針沒有磁性",
+    "指針會產生電"
+   ],
+   "answer": "電流會產生磁力",
+   "explanation": "通電的電線周圍會產生磁力，影響指針。"
+  },
+  {
+   "id": "g6-science-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用甲礦物可以在乙礦物上刮出刻痕，乙卻刮不傷甲，表示什麼？",
+   "options": [
+    "甲比乙硬",
+    "甲比乙重",
+    "乙比甲硬",
+    "兩個一樣硬"
+   ],
+   "answer": "甲比乙硬",
+   "explanation": "較硬的礦物能刮傷較軟的礦物，所以甲比較硬。"
+  },
+  {
+   "id": "g6-science-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "颱風來襲前，家裡應該先準備什麼？",
+   "options": [
+    "風箏和雨傘",
+    "飲水和手電筒",
+    "滿屋的蠟燭",
+    "泳圈和釣竿"
+   ],
+   "answer": "飲水和手電筒",
+   "explanation": "颱風可能造成停水停電，要先準備飲水和照明。"
+  },
+  {
+   "id": "g6-science-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "製作電磁鐵時，線圈裡放入什麼，磁力會明顯增強？",
+   "options": [
+    "塑膠棒",
+    "玻璃棒",
+    "鐵棒",
+    "木棒"
+   ],
+   "answer": "鐵棒",
+   "explanation": "鐵棒在通電的線圈中會被磁化，讓磁力變強。"
+  },
+  {
+   "id": "g6-science-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "做電磁鐵時，漆包線兩端的漆為什麼要刮掉？",
+   "options": [
+    "漆會讓線變短",
+    "漆會變成磁鐵",
+    "漆會吸住鐵釘",
+    "漆不能導電"
+   ],
+   "answer": "漆不能導電",
+   "explanation": "刮掉漆露出銅線，接上電池後電流才能通過。"
+  },
+  {
+   "id": "g6-science-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小丑魚躲在海葵裡，也幫海葵清潔，牠們是什麼關係？",
+   "options": [
+    "互利共生",
+    "競爭",
+    "寄生",
+    "獵食"
+   ],
+   "answer": "互利共生",
+   "explanation": "小丑魚和海葵互相幫助，對彼此都有好處。"
+  },
+  {
+   "id": "g6-science-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "從衛星雲圖看北半球的颱風，雲系往哪個方向旋轉？",
+   "options": [
+    "逆時針",
+    "順時針",
+    "不會旋轉",
+    "時順時逆"
+   ],
+   "answer": "逆時針",
+   "explanation": "北半球颱風的風以逆時針方向吹向中心。"
+  },
+  {
+   "id": "g6-science-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "住在土石流危險區，政府勸告撤離時應該怎麼做？",
+   "options": [
+    "到溪邊查看",
+    "躲到地下室",
+    "提早離開",
+    "等土石流來再走"
+   ],
+   "answer": "提早離開",
+   "explanation": "土石流速度很快，要在發生以前就到安全的地方。"
+  },
+  {
+   "id": "g6-science-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "河水把泥沙帶到別的地方，這種作用叫做什麼？",
+   "options": [
+    "光合作用",
+    "蒸散作用",
+    "燃燒作用",
+    "搬運作用"
+   ],
+   "answer": "搬運作用",
+   "explanation": "流水有侵蝕、搬運和堆積三種作用。"
+  },
+  {
+   "id": "g6-science-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "和上游相比，河流下游的石頭通常是什麼樣子？",
+   "options": [
+    "大而有稜角",
+    "小而圓",
+    "又大又重",
+    "小而尖銳"
+   ],
+   "answer": "小而圓",
+   "explanation": "石頭在搬運時互相碰撞、摩擦，會變小變圓。"
+  },
+  {
+   "id": "g6-science-052",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "冬天冷鋒通過臺灣以後，氣溫通常會上升嗎？",
+   "answer": "否",
+   "explanation": "冷鋒後面是冷空氣，通過後氣溫通常會下降。"
+  },
+  {
+   "id": "g6-science-053",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "厚外套會自己產生熱，所以穿了才會覺得暖和嗎？",
+   "answer": "否",
+   "explanation": "外套不會發熱，它讓身體的熱不容易散出去。"
+  },
+  {
+   "id": "g6-science-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "熱帶雨林的環境有什麼特色？",
+   "options": [
+    "高溫多雨",
+    "寒冷乾燥",
+    "炎熱少雨",
+    "整年下雪"
+   ],
+   "answer": "高溫多雨",
+   "explanation": "高溫多雨讓植物生長茂盛，生物種類非常多。"
+  },
+  {
+   "id": "g6-science-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "颱風分成輕度、中度和強烈，是依照什麼來分？",
+   "options": [
+    "下雨的總量",
+    "中心附近最大風速",
+    "颱風眼的大小",
+    "移動的快慢"
+   ],
+   "answer": "中心附近最大風速",
+   "explanation": "颱風強度是看近中心附近的最大風速。"
+  },
+  {
+   "id": "g6-science-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "野柳的女王頭，頸部越來越細，主要是什麼造成的？",
+   "options": [
+    "火山爆發",
+    "樹根生長",
+    "風化和侵蝕",
+    "泥沙堆積"
+   ],
+   "answer": "風化和侵蝕",
+   "explanation": "風、雨和海水長時間作用，使岩石慢慢變細。"
+  },
+  {
+   "id": "g6-science-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把電磁鐵所接的電池正負極對調，會怎麼樣？",
+   "options": [
+    "變成三個磁極",
+    "磁力永遠消失",
+    "磁極不會改變",
+    "N 極和 S 極對調"
+   ],
+   "answer": "N 極和 S 極對調",
+   "explanation": "電流方向相反，電磁鐵兩端的磁極也會對調。"
+  },
+  {
+   "id": "g6-science-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "煮水時，熱水上升、冷水下降，不斷循環，這叫什麼？",
+   "options": [
+    "凝固",
+    "傳導",
+    "對流",
+    "輻射"
+   ],
+   "answer": "對流",
+   "explanation": "液體和氣體會靠流動來傳熱，叫做對流。"
+  },
+  {
+   "id": "g6-science-059",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "校園草地上的螞蟻和蚯蚓，屬於同一個族群嗎？",
+   "answer": "否",
+   "explanation": "同一時間、同一地區的同一種生物才是一個族群。"
+  },
+  {
+   "id": "g6-science-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "晴朗的清晨，草葉上常有露水，水主要從哪裡來？",
+   "options": [
+    "空氣中的水蒸氣",
+    "前一天的雨水",
+    "草葉裡的養分",
+    "土裡噴出的水"
+   ],
+   "answer": "空氣中的水蒸氣",
+   "explanation": "夜裡草葉變冷，空氣中的水蒸氣碰到它就凝結成露。"
+  },
+  {
+   "id": "g6-science-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "凹掉但沒破的乒乓球泡熱水會鼓起來，是因為什麼？",
+   "options": [
+    "球殼變成橡皮",
+    "球內空氣膨脹",
+    "球變得比較輕",
+    "熱水流進球裡"
+   ],
+   "answer": "球內空氣膨脹",
+   "explanation": "球裡的空氣受熱膨脹，把凹下的地方推回去。"
+  },
+  {
+   "id": "g6-science-062",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "雲和霧都是由小水滴或小冰晶組成的嗎？",
+   "answer": "是",
+   "explanation": "霧就像貼近地面的雲，兩者都是水蒸氣遇冷形成的。"
+  },
+  {
+   "id": "g6-science-063",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "真空保溫瓶的兩層瓶壁中間抽掉空氣，主要是減少什麼？",
+   "options": [
+    "水的溶解",
+    "瓶子的重量",
+    "水的浮力",
+    "傳導和對流"
+   ],
+   "answer": "傳導和對流",
+   "explanation": "傳導和對流要靠物質，抽掉空氣就能減少散熱。"
+  },
+  {
+   "id": "g6-science-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吊起重物時，下面哪一種可以比較省力？",
+   "options": [
+    "直接用手提",
+    "定滑輪",
+    "換一條長繩子",
+    "動滑輪"
+   ],
+   "answer": "動滑輪",
+   "explanation": "動滑輪會和重物一起移動，可以比較省力。"
+  },
+  {
+   "id": "g6-science-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "太陽和地球之間幾乎沒有空氣，熱主要怎麼傳過來？",
+   "options": [
+    "輻射",
+    "傳導",
+    "燃燒",
+    "對流"
+   ],
+   "answer": "輻射",
+   "explanation": "輻射不需要靠物質，就能把熱傳到遠方。"
+  },
+  {
+   "id": "g6-science-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "汽車方向盤和旋轉式水龍頭的把手，都是利用什麼？",
+   "options": [
+    "動滑輪",
+    "輪軸",
+    "齒輪",
+    "鏈條"
+   ],
+   "answer": "輪軸",
+   "explanation": "大的輪和小的軸一起轉動，轉動輪比較省力。"
+  },
+  {
+   "id": "g6-science-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "雨水流進河川或滲入地下，最後大多會流到哪裡？",
+   "options": [
+    "火山口",
+    "沙漠",
+    "海洋",
+    "高山湖泊"
+   ],
+   "answer": "海洋",
+   "explanation": "地表水和地下水會流回海洋，再蒸發形成水循環。"
+  },
+  {
+   "id": "g6-science-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "頭蝨住在人的頭髮裡，吸人的血，這是什麼關係？",
+   "options": [
+    "競爭",
+    "互利共生",
+    "合作",
+    "寄生"
+   ],
+   "answer": "寄生",
+   "explanation": "頭蝨得到養分，人卻受到傷害，這是寄生。"
+  },
+  {
+   "id": "g6-science-069",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把磁鐵從指北針的東邊慢慢靠近，指針會怎麼樣？",
+   "options": [
+    "永遠指向北方",
+    "完全不受影響",
+    "發生偏轉",
+    "馬上斷成兩半"
+   ],
+   "answer": "發生偏轉",
+   "explanation": "磁鐵的磁力會影響指針，讓它偏離原來的方向。"
+  },
+  {
+   "id": "g6-science-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩種鳥住在同一片樹林，都吃同一種果實，牠們是什麼關係？",
+   "options": [
+    "競爭",
+    "獵食",
+    "親子",
+    "寄生"
+   ],
+   "answer": "競爭",
+   "explanation": "食物有限，兩種鳥會互相搶食，形成競爭。"
+  },
+  {
+   "id": "g6-science-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "保存在地層中、古代生物的遺骸或活動痕跡，叫做什麼？",
+   "options": [
+    "礦物",
+    "化石",
+    "岩漿",
+    "土壤"
+   ],
+   "answer": "化石",
+   "explanation": "化石讓我們知道古代有哪些生物。"
+  },
+  {
+   "id": "g6-science-072",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "草原食物鏈裡的能量，最初是來自太陽嗎？",
+   "answer": "是",
+   "explanation": "植物把太陽能變成養分，再經由吃與被吃傳給動物。"
+  },
+  {
+   "id": "g6-science-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "外來的小花蔓澤蘭爬滿樹頂，會怎麼傷害樹木？",
+   "options": [
+    "讓樹開更多花",
+    "擋住樹的陽光",
+    "讓樹長得太快",
+    "把樹連根拔起"
+   ],
+   "answer": "擋住樹的陽光",
+   "explanation": "樹葉被蓋住，晒不到陽光，樹就可能慢慢死亡。"
+  },
+  {
+   "id": "g6-science-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "使用槓桿時，支撐槓桿、讓它繞著轉動的點叫什麼？",
+   "options": [
+    "支點",
+    "施力點",
+    "抗力點",
+    "高點"
+   ],
+   "answer": "支點",
+   "explanation": "槓桿上有支點、施力點和抗力點。"
+  },
+  {
+   "id": "g6-science-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "橋面每隔一段就留一條縫隙，主要是為了什麼？",
+   "options": [
+    "讓雨水積在裡面",
+    "節省水泥",
+    "預留膨脹空間",
+    "提醒司機開慢"
+   ],
+   "answer": "預留膨脹空間",
+   "explanation": "橋面受熱會膨脹，有縫隙才不會互相擠壓而損壞。"
+  },
+  {
+   "id": "g6-science-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "水循環中，水蒸氣上升遇冷，凝結成小水滴後會形成什麼？",
+   "options": [
+    "地下水",
+    "海洋",
+    "河流",
+    "雲"
+   ],
+   "answer": "雲",
+   "explanation": "許多小水滴或冰晶聚在一起，飄在空中就是雲。"
+  },
+  {
+   "id": "g6-science-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在山坡上保留樹木，可以減少土壤被雨水沖走嗎？",
+   "answer": "是",
+   "explanation": "樹根能抓住土壤，枝葉也能減弱雨水的沖刷。"
+  },
+  {
+   "id": "g6-science-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "利用旗桿頂端的滑輪升旗，手往下拉繩子，旗子會往哪裡？",
+   "options": [
+    "往上升",
+    "停著不動",
+    "往左飛",
+    "往下降"
+   ],
+   "answer": "往上升",
+   "explanation": "頂端的定滑輪可以改變施力的方向。"
+  },
+  {
+   "id": "g6-science-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "岩石主要是由什麼組成的？",
+   "options": [
+    "植物",
+    "礦物",
+    "塑膠",
+    "空氣"
+   ],
+   "answer": "礦物",
+   "explanation": "一塊岩石常由一種或多種礦物組成。"
+  },
+  {
+   "id": "g6-science-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想知道圈數會不會影響磁力，兩組實驗的電池數量要怎麼樣？",
+   "options": [
+    "隨便放都可以",
+    "圈數少的用較多",
+    "保持相同",
+    "圈數多的用較多"
+   ],
+   "answer": "保持相同",
+   "explanation": "只改變圈數，其他條件都一樣，結果才能比較。"
+  },
+  {
+   "id": "g6-science-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在自然情況下，熱會怎麼傳遞？",
+   "options": [
+    "由低溫往高溫",
+    "由重的往輕的",
+    "由大的往小的",
+    "由高溫往低溫"
+   ],
+   "answer": "由高溫往低溫",
+   "explanation": "熱湯的熱會傳給湯匙，再傳到手上。"
+  },
+  {
+   "id": "g6-science-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "沒有翻轉過的地層，哪一層通常最早形成？",
+   "options": [
+    "最下面那層",
+    "每層同時形成",
+    "最上面那層",
+    "正中間那層"
+   ],
+   "answer": "最下面那層",
+   "explanation": "泥沙一層一層往上堆，所以越下面的地層越古老。"
+  },
+  {
+   "id": "g6-science-083",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "酒精溫度計的液柱會上升，是因為酒精受熱膨脹嗎？",
+   "answer": "是",
+   "explanation": "溫度越高，酒精的體積越大，液柱就升得越高。"
+  },
+  {
+   "id": "g6-science-084",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "只用一個固定在高處的定滑輪拉重物，可以省一半的力嗎？",
+   "answer": "否",
+   "explanation": "定滑輪不能省力，但是可以改變施力的方向。"
+  },
+  {
+   "id": "g6-science-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "槓桿原本平衡，左邊離支點 3 格掛 20 公克，右邊離支點 2 格要掛幾公克？",
+   "options": [
+    "20 公克",
+    "30 公克",
+    "10 公克",
+    "60 公克"
+   ],
+   "answer": "30 公克",
+   "explanation": "左邊 20×3＝60，右邊 60÷2＝30，兩邊才會平衡。"
+  },
+  {
+   "id": "g6-science-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "北極熊主要生活在哪一種環境？",
+   "options": [
+    "熱帶雨林",
+    "沙漠",
+    "極地",
+    "草原"
+   ],
+   "answer": "極地",
+   "explanation": "北極熊有厚厚的毛和脂肪，適合寒冷的北極。"
+  },
+  {
+   "id": "g6-science-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在高山的地層裡找到海貝化石，最可能表示什麼？",
+   "options": [
+    "古代的山比較高",
+    "有人把貝殼種在山上",
+    "海貝以前住在山上",
+    "那裡以前是海底"
+   ],
+   "answer": "那裡以前是海底",
+   "explanation": "海底的地層受到推擠抬升，後來才變成高山。"
+  },
+  {
+   "id": "g6-science-088",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "電磁鐵通電時，也有 N 極和 S 極嗎？",
+   "answer": "是",
+   "explanation": "用指北針靠近電磁鐵兩端，就能分辨它的磁極。"
+  },
+  {
+   "id": "g6-science-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "夏天在大太陽下，穿哪一種顏色的衣服吸熱最少？",
+   "options": [
+    "黑色",
+    "深咖啡色",
+    "深藍色",
+    "白色"
+   ],
+   "answer": "白色",
+   "explanation": "白色反射較多陽光，吸收的熱比深色衣服少。"
+  },
+  {
+   "id": "g6-science-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "教室裡的熱空氣，通常會往哪裡移動？",
+   "options": [
+    "往上",
+    "停在原地",
+    "往下",
+    "只往旁邊"
+   ],
+   "answer": "往上",
+   "explanation": "熱空氣比較輕會上升，冷空氣會下降。"
+  },
+  {
+   "id": "g6-science-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "選擇當地生產的蔬果，為什麼有助於減少碳足跡？",
+   "options": [
+    "蔬果顏色較深",
+    "運送距離較短",
+    "蔬果不用澆水",
+    "蔬果比較甜"
+   ],
+   "answer": "運送距離較短",
+   "explanation": "運送距離短，車船排放的二氧化碳通常比較少。"
+  },
+  {
+   "id": "g6-science-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩個互相咬合的齒輪，一個順時針轉，另一個怎麼轉？",
+   "options": [
+    "順時針",
+    "上下跳動",
+    "逆時針",
+    "不會轉動"
+   ],
+   "answer": "逆時針",
+   "explanation": "直接咬合的兩個齒輪，轉動方向相反。"
+  },
+  {
+   "id": "g6-science-093",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "養膩了的外國寵物，可以放到野外讓牠自由生活嗎？",
+   "answer": "否",
+   "explanation": "放到野外可能成為外來入侵種，傷害本地的生物。"
+  },
+  {
+   "id": "g6-science-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩支裝滿水的針筒用管子相連，推一支，另一支也會動，靠什麼傳力？",
+   "options": [
+    "水",
+    "光線",
+    "聲音",
+    "磁力"
+   ],
+   "answer": "水",
+   "explanation": "水不容易被壓縮，可以把推力傳到另一支針筒。"
+  },
+  {
+   "id": "g6-science-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "河流流到出海口，泥沙大量堆積，可能形成什麼地形？",
+   "options": [
+    "火山",
+    "三角洲",
+    "峽谷",
+    "瀑布"
+   ],
+   "answer": "三角洲",
+   "explanation": "出海口水流變慢，泥沙堆積後可能形成三角洲。"
+  },
+  {
+   "id": "g6-science-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "公園裡的蹺蹺板，是利用哪一種簡單機械？",
+   "options": [
+    "齒輪",
+    "滑輪",
+    "槓桿",
+    "鏈條"
+   ],
+   "answer": "槓桿",
+   "explanation": "蹺蹺板中間有支點，兩邊可以上下轉動，是槓桿。"
+  },
+  {
+   "id": "g6-science-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用拔釘器拔釘子時，手握在哪裡最省力？",
+   "options": [
+    "握把的中間",
+    "最靠近釘子處",
+    "握哪裡都一樣",
+    "握把的末端"
+   ],
+   "answer": "握把的末端",
+   "explanation": "握得離支點越遠，施力臂越長，就越省力。"
+  },
+  {
+   "id": "g6-science-098",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用掃把掃地時，施力臂比抗力臂短，雖然費力，但有什麼好處？",
+   "options": [
+    "掃把會變輕",
+    "手不用移動",
+    "掃動的範圍大",
+    "灰塵會變少"
+   ],
+   "answer": "掃動的範圍大",
+   "explanation": "手移動一點點，掃把末端就能移動一大段，比較省時。"
+  },
+  {
+   "id": "g6-science-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "彩色天氣圖上，只畫著藍色三角形的線代表什麼？",
+   "options": [
+    "等壓線",
+    "冷鋒",
+    "颱風路徑",
+    "暖鋒"
+   ],
+   "answer": "冷鋒",
+   "explanation": "冷鋒用藍色三角形表示，暖鋒用紅色半圓形表示。"
+  },
+  {
+   "id": "g6-science-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鐵湯匙放在熱湯裡，握柄也變燙，主要是哪一種傳熱方式？",
+   "options": [
+    "對流",
+    "輻射",
+    "蒸發",
+    "傳導"
+   ],
+   "answer": "傳導",
+   "explanation": "熱沿著湯匙從熱的一端傳到冷的一端，叫做傳導。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

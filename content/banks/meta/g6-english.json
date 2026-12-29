@@ -1,0 +1,307 @@
+{
+ "questions": {
+  "g6-english-001": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-002": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-003": {
+   "topic": "季節與天氣"
+  },
+  "g6-english-004": {
+   "topic": "國家與語言"
+  },
+  "g6-english-005": {
+   "topic": "季節與天氣",
+   "source": "https://www.bom.gov.au/news-and-media/solstices-equinoxes-and-the-seasons"
+  },
+  "g6-english-006": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-007": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-008": {
+   "topic": "國家與語言",
+   "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  },
+  "g6-english-009": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-010": {
+   "topic": "國家與語言"
+  },
+  "g6-english-011": {
+   "topic": "季節與天氣"
+  },
+  "g6-english-012": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-013": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-014": {
+   "topic": "國家與語言"
+  },
+  "g6-english-015": {
+   "topic": "季節與天氣"
+  },
+  "g6-english-016": {
+   "topic": "國家與語言"
+  },
+  "g6-english-017": {
+   "topic": "過去的事"
+  },
+  "g6-english-018": {
+   "topic": "國家與語言"
+  },
+  "g6-english-019": {
+   "topic": "過去的事"
+  },
+  "g6-english-020": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-021": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-022": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-023": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-024": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-025": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-026": {
+   "topic": "過去的事"
+  },
+  "g6-english-027": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-028": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-029": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-030": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-031": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-032": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-033": {
+   "topic": "國家與語言"
+  },
+  "g6-english-034": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-035": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-036": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-037": {
+   "topic": "過去的事"
+  },
+  "g6-english-038": {
+   "topic": "過去的事"
+  },
+  "g6-english-039": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-040": {
+   "topic": "過去的事"
+  },
+  "g6-english-041": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-042": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-043": {
+   "topic": "過去的事"
+  },
+  "g6-english-044": {
+   "topic": "過去的事"
+  },
+  "g6-english-045": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-046": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-047": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-048": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-049": {
+   "topic": "季節與天氣"
+  },
+  "g6-english-050": {
+   "topic": "國家與語言",
+   "source": "https://en.wikipedia.org/wiki/Washington,_D.C."
+  },
+  "g6-english-051": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-052": {
+   "topic": "國家與語言"
+  },
+  "g6-english-053": {
+   "topic": "國家與語言"
+  },
+  "g6-english-054": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-055": {
+   "topic": "季節與天氣"
+  },
+  "g6-english-056": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-057": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-058": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-059": {
+   "topic": "季節與天氣"
+  },
+  "g6-english-060": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-061": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-062": {
+   "topic": "過去的事"
+  },
+  "g6-english-063": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-064": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-065": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-066": {
+   "topic": "過去的事"
+  },
+  "g6-english-067": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-068": {
+   "topic": "季節與天氣"
+  },
+  "g6-english-069": {
+   "topic": "過去的事"
+  },
+  "g6-english-070": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-071": {
+   "topic": "國家與語言"
+  },
+  "g6-english-072": {
+   "topic": "過去的事"
+  },
+  "g6-english-073": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-074": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-075": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-076": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-077": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-078": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-079": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-080": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-081": {
+   "topic": "過去的事"
+  },
+  "g6-english-082": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-083": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-084": {
+   "topic": "季節與天氣"
+  },
+  "g6-english-085": {
+   "topic": "過去的事"
+  },
+  "g6-english-086": {
+   "topic": "過去的事"
+  },
+  "g6-english-087": {
+   "topic": "過去的事"
+  },
+  "g6-english-088": {
+   "topic": "國家與語言"
+  },
+  "g6-english-089": {
+   "topic": "國家與語言"
+  },
+  "g6-english-090": {
+   "topic": "季節與天氣"
+  },
+  "g6-english-091": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-092": {
+   "topic": "標點用語與節慶"
+  },
+  "g6-english-093": {
+   "topic": "衣物與價格"
+  },
+  "g6-english-094": {
+   "topic": "日常作息與時間"
+  },
+  "g6-english-095": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-096": {
+   "topic": "過去的事"
+  },
+  "g6-english-097": {
+   "topic": "交通工具與地點"
+  },
+  "g6-english-098": {
+   "topic": "過去的事"
+  },
+  "g6-english-099": {
+   "topic": "國家與語言"
+  },
+  "g6-english-100": {
+   "topic": "標點用語與節慶"
+  }
+ }
+}

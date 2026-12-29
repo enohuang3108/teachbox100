@@ -1,0 +1,1296 @@
+{
+ "id": "g8-chinese",
+ "title": "108 課綱 8 年級國文",
+ "grade": 8,
+ "subject": "國語文",
+ "questions": [
+  {
+   "id": "g8-chinese-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "《西遊記》裡，保護唐僧去取經的大徒弟是誰？",
+   "options": [
+    "沙悟淨",
+    "牛魔王",
+    "豬八戒",
+    "孫悟空"
+   ],
+   "answer": "孫悟空",
+   "explanation": "孫悟空是大徒弟，一路降妖除魔，保護唐僧取經。"
+  },
+  {
+   "id": "g8-chinese-002",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "稱呼別人的母親，可以用「令堂」嗎？",
+   "answer": "是",
+   "explanation": "「令堂」是尊稱別人的母親，稱自己的母親用「家母」。"
+  },
+  {
+   "id": "g8-chinese-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「汝亦知射乎」的「汝」是指誰？",
+   "options": [
+    "大家",
+    "他",
+    "你",
+    "我"
+   ],
+   "answer": "你",
+   "explanation": "「汝」是第二人稱「你」，這句是陳康肅公問賣油翁。"
+  },
+  {
+   "id": "g8-chinese-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一句的成語沒有誤用？",
+   "options": [
+    "他搶第一，首當其衝",
+    "生意冷清，門可羅雀",
+    "他很驕傲，目無全牛",
+    "顧客擠滿，門可羅雀"
+   ],
+   "answer": "生意冷清，門可羅雀",
+   "explanation": "「門可羅雀」形容訪客稀少；「目無全牛」指技藝純熟，「首當其衝」指最先受害。"
+  },
+  {
+   "id": "g8-chinese-005",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「罪魁禍首」是帶有批評意思的語詞嗎？",
+   "answer": "是",
+   "explanation": "「罪魁禍首」指帶頭犯罪、引起災禍的人，是貶義。"
+  },
+  {
+   "id": "g8-chinese-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「這件事不是他做的，就是你做的。」說話的人認為有幾種可能？",
+   "options": [
+    "兩種",
+    "一種",
+    "無法判斷",
+    "三種"
+   ],
+   "answer": "兩種",
+   "explanation": "「不是……就是……」表示兩者之中一定有一個。"
+  },
+  {
+   "id": "g8-chinese-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「韜光養晦」的「韜」是什麼意思？",
+   "options": [
+    "等待",
+    "磨練",
+    "隱藏",
+    "發亮"
+   ],
+   "answer": "隱藏",
+   "explanation": "「韜光」是隱藏光芒，全句指隱藏才能、不讓外人知道。"
+  },
+  {
+   "id": "g8-chinese-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「ㄓㄨㄛˊ壯成長」的「ㄓㄨㄛˊ」，國字是哪一個？",
+   "options": [
+    "苗",
+    "拙",
+    "啄",
+    "茁"
+   ],
+   "answer": "茁",
+   "explanation": "「茁壯」是長得健壯，「茁」是草初生的樣子，所以是草部。"
+  },
+  {
+   "id": "g8-chinese-009",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「造飲輒盡」的「輒」是「總是、就」的意思嗎？",
+   "answer": "是",
+   "explanation": "「輒」是每每、就，全句指去喝酒就一定喝完。"
+  },
+  {
+   "id": "g8-chinese-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「買櫝還珠」比喻人怎麼樣？",
+   "options": [
+    "取捨不當",
+    "誠實守信",
+    "節省金錢",
+    "熱心助人"
+   ],
+   "answer": "取捨不當",
+   "explanation": "買了裝珍珠的盒子，卻把珍珠退還，比喻不識重要的東西、取捨錯誤。"
+  },
+  {
+   "id": "g8-chinese-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「少壯不努力，老大徒傷悲」的「徒」是什麼意思？",
+   "options": [
+    "步行",
+    "白白的",
+    "學生",
+    "同伴"
+   ],
+   "answer": "白白的",
+   "explanation": "「徒」是白白的，全句勸人趁年輕時努力，以免年老時後悔。"
+  },
+  {
+   "id": "g8-chinese-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「一諾千金」稱讚人有哪一種品德？",
+   "options": [
+    "很謙虛",
+    "守信用",
+    "有孝心",
+    "很節儉"
+   ],
+   "answer": "守信用",
+   "explanation": "答應過的話有千金的價值，形容非常講信用。"
+  },
+  {
+   "id": "g8-chinese-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "信封上寫「鈞啟」，收信人最可能是哪一種人？",
+   "options": [
+    "同班的同學",
+    "自己的學生",
+    "職位高的長官",
+    "自己的弟妹"
+   ],
+   "answer": "職位高的長官",
+   "explanation": "「鈞啟」是請尊長開信的意思，多用於長官。"
+  },
+  {
+   "id": "g8-chinese-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「月光是一池流水」和「書中的道理是明燈」，都用了哪種修辭？",
+   "options": [
+    "譬喻",
+    "排比",
+    "對偶",
+    "頂真"
+   ],
+   "answer": "譬喻",
+   "explanation": "兩句都用「是」，把月光比成流水、把道理比成明燈。"
+  },
+  {
+   "id": "g8-chinese-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "便條裡只寫「約您見面討論校慶」，還少了哪些重要資料？",
+   "options": [
+    "天氣和交通",
+    "費用和名額",
+    "事由和對象",
+    "時間和地點"
+   ],
+   "answer": "時間和地點",
+   "explanation": "約人見面要寫清楚幾點、在哪裡，對方才能赴約。"
+  },
+  {
+   "id": "g8-chinese-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "古體詩和近體詩相比，格律的限制怎麼樣？",
+   "options": [
+    "比較嚴格",
+    "完全相同",
+    "只限制字數",
+    "比較寬鬆"
+   ],
+   "answer": "比較寬鬆",
+   "explanation": "古體詩的句數、平仄、對仗沒有嚴格規定，比近體詩自由。"
+  },
+  {
+   "id": "g8-chinese-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「落葉飄零，路上空無一人」適合用來營造哪一種氣氛？",
+   "options": [
+    "冷清孤單",
+    "緊張刺激",
+    "熱鬧歡樂",
+    "溫馨甜蜜"
+   ],
+   "answer": "冷清孤單",
+   "explanation": "落葉和無人的街道，給人冷清孤單的感覺。"
+  },
+  {
+   "id": "g8-chinese-018",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「美麗的蝴蝶在花叢中飛舞」，主語是「花叢」嗎？",
+   "answer": "否",
+   "explanation": "飛舞的是蝴蝶，主語是「蝴蝶」，「花叢中」說明地點。"
+  },
+  {
+   "id": "g8-chinese-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「初出茅廬」形容哪一種人？",
+   "options": [
+    "精通各種手藝",
+    "剛入社會沒經驗",
+    "退休後回鄉下住",
+    "名聲已經很大"
+   ],
+   "answer": "剛入社會沒經驗",
+   "explanation": "原指諸葛亮剛離開草廬輔佐劉備，後來比喻初入社會、缺少經驗。"
+  },
+  {
+   "id": "g8-chinese-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「迢迢牽牛星，皎皎河漢女」的「河漢女」指的是哪一顆星？",
+   "options": [
+    "金星",
+    "北極星",
+    "織女星",
+    "天狼星"
+   ],
+   "answer": "織女星",
+   "explanation": "「河漢」是銀河，「河漢女」就是織女星。"
+  },
+  {
+   "id": "g8-chinese-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「比賽鎩羽而歸」，表示比賽的結果怎麼樣？",
+   "options": [
+    "獲勝",
+    "延期",
+    "失敗",
+    "平手"
+   ],
+   "answer": "失敗",
+   "explanation": "「鎩羽」是鳥傷了翅膀、羽毛脫落，比喻失敗或不得意。"
+  },
+  {
+   "id": "g8-chinese-022",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「蜀之鄙有二僧」的「鄙」是什麼意思？",
+   "options": [
+    "見識短淺",
+    "邊境",
+    "地位低下",
+    "小氣"
+   ],
+   "answer": "邊境",
+   "explanation": "「鄙」是邊遠的地方，全句指四川的邊境有兩個和尚。"
+  },
+  {
+   "id": "g8-chinese-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「盈盈一水間，脈脈不得語」寫的是哪一種情感？",
+   "options": [
+    "出外遠行的快樂",
+    "勸人努力向學",
+    "朋友反目成仇",
+    "相思不能相聚"
+   ],
+   "answer": "相思不能相聚",
+   "explanation": "牛郎織女隔著銀河，只能含情相望，不能說話。"
+  },
+  {
+   "id": "g8-chinese-024",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「阻撓」和「不屈不撓」的「撓」讀音相同嗎？",
+   "answer": "是",
+   "explanation": "兩個「撓」都讀ㄋㄠˊ，不要念成ㄖㄠˊ。"
+  },
+  {
+   "id": "g8-chinese-025",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「洛陽紙貴」用來形容什麼情況？",
+   "options": [
+    "作品廣受歡迎",
+    "城市非常繁華",
+    "紙張材料缺乏",
+    "物價不斷上漲"
+   ],
+   "answer": "作品廣受歡迎",
+   "explanation": "左思寫〈三都賦〉，人人爭著抄寫，紙因此漲價，比喻作品風行。"
+  },
+  {
+   "id": "g8-chinese-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「何陋之有」的意思是什麼？",
+   "options": [
+    "哪裡有陋室",
+    "房子為什麼小",
+    "有什麼簡陋呢",
+    "怎麼這麼簡陋"
+   ],
+   "answer": "有什麼簡陋呢",
+   "explanation": "這是倒裝句，原來的順序是「有何陋」，意思是一點也不簡陋。"
+  },
+  {
+   "id": "g8-chinese-027",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "書信最後的署名，是寫誰的名字？",
+   "options": [
+    "收信的人",
+    "寫信的人",
+    "被提到的人",
+    "送信的人"
+   ],
+   "answer": "寫信的人",
+   "explanation": "署名讓對方知道信是誰寫的，後面通常再寫日期。"
+  },
+  {
+   "id": "g8-chinese-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「念無與為樂者」的「念」是什麼意思？",
+   "options": [
+    "想念",
+    "朗讀",
+    "紀念",
+    "想到"
+   ],
+   "answer": "想到",
+   "explanation": "蘇軾想到沒有可以一起遊樂的人，就去找張懷民。"
+  },
+  {
+   "id": "g8-chinese-029",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「遏止」的「遏」和「謁見」的「謁」，讀音相同嗎？",
+   "answer": "否",
+   "explanation": "「遏」讀ㄜˋ，是阻止；「謁」讀ㄧㄝˋ，是拜見。"
+  },
+  {
+   "id": "g8-chinese-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「殲滅敵軍」的「殲」讀音是什麼？",
+   "options": [
+    "ㄐㄧㄢ",
+    "ㄔㄢˋ",
+    "ㄑㄧㄢ",
+    "ㄒㄧㄢ"
+   ],
+   "answer": "ㄐㄧㄢ",
+   "explanation": "「殲滅」是全部消滅，「殲」讀ㄐㄧㄢ。"
+  },
+  {
+   "id": "g8-chinese-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「他是我們的班長。」是哪一種句型？",
+   "options": [
+    "敘事句",
+    "表態句",
+    "有無句",
+    "判斷句"
+   ],
+   "answer": "判斷句",
+   "explanation": "用「是」說明「他」的身分，是判斷句。"
+  },
+  {
+   "id": "g8-chinese-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「隨聲附和」的「和」讀音是什麼？",
+   "options": [
+    "ㄏㄢˋ",
+    "ㄏㄨㄛˋ",
+    "ㄏㄜˋ",
+    "ㄏㄜˊ"
+   ],
+   "answer": "ㄏㄜˋ",
+   "explanation": "「附和」是跟著別人的意見說，「和」讀ㄏㄜˋ。"
+  },
+  {
+   "id": "g8-chinese-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想寫主角思念故鄉，哪一種寫法最含蓄？",
+   "options": [
+    "寫他常看舊車票",
+    "說他十分想念",
+    "說他很想回家",
+    "寫他大喊想家"
+   ],
+   "answer": "寫他常看舊車票",
+   "explanation": "用反覆看舊車票的動作表現思念，沒有直接說出來，最含蓄。"
+  },
+  {
+   "id": "g8-chinese-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一句是判斷句？",
+   "options": [
+    "鯨魚非常巨大",
+    "鯨魚是哺乳動物",
+    "海裡有鯨魚",
+    "鯨魚躍出水面"
+   ],
+   "answer": "鯨魚是哺乳動物",
+   "explanation": "用「是」判斷鯨魚的類別，是判斷句。"
+  },
+  {
+   "id": "g8-chinese-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「吾射不亦精乎」的「乎」相當於現在的哪個字？",
+   "options": [
+    "嗎",
+    "的",
+    "了",
+    "吧"
+   ],
+   "answer": "嗎",
+   "explanation": "「乎」用在句尾表示疑問、反問，等於「嗎」。"
+  },
+  {
+   "id": "g8-chinese-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「ㄉㄨㄛˋ ㄉㄨㄛˋ逼人」的「ㄉㄨㄛˋ」，國字是哪一個？",
+   "options": [
+    "茁",
+    "咄",
+    "絀",
+    "拙"
+   ],
+   "answer": "咄",
+   "explanation": "「咄咄逼人」形容氣勢強盛，使人難堪，用「咄」。"
+  },
+  {
+   "id": "g8-chinese-037",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個語詞的「和」讀ㄏㄨㄛˋ？",
+   "options": [
+    "和平",
+    "溫和",
+    "附和",
+    "攪和"
+   ],
+   "answer": "攪和",
+   "explanation": "「攪和」是混合、攪拌，「和」讀ㄏㄨㄛˋ；「附和」讀ㄏㄜˋ，其他讀ㄏㄜˊ。"
+  },
+  {
+   "id": "g8-chinese-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "〈五柳先生傳〉中，五柳先生對名利的態度怎麼樣？",
+   "options": [
+    "後悔辭去官職",
+    "努力追求功名",
+    "不羨慕名利",
+    "羨慕別人富有"
+   ],
+   "answer": "不羨慕名利",
+   "explanation": "文中說他「不慕榮利」，不羨慕榮華和利益。"
+  },
+  {
+   "id": "g8-chinese-039",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "書信開頭寫「敬啟者」，是表示恭敬的陳述事情嗎？",
+   "answer": "是",
+   "explanation": "「啟」在這裡是陳述，「敬啟者」是書信開頭的敬辭。"
+  },
+  {
+   "id": "g8-chinese-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「山不在高，有仙則名」的「名」是什麼意思？",
+   "options": [
+    "出名",
+    "說出",
+    "名字",
+    "姓名"
+   ],
+   "answer": "出名",
+   "explanation": "山不一定要高，有仙人居住就會出名，「名」當動詞用。"
+  },
+  {
+   "id": "g8-chinese-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「掣肘」是拉住別人的手肘，現在比喻什麼？",
+   "options": [
+    "熱心給予協助",
+    "從旁阻撓牽制",
+    "輕鬆完成任務",
+    "彼此互相合作"
+   ],
+   "answer": "從旁阻撓牽制",
+   "explanation": "「掣」是拉住，拉住手肘就不好做事，比喻從旁牽制。"
+  },
+  {
+   "id": "g8-chinese-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "王戎看到路邊李樹結滿李子卻不去摘，是因為他推測什麼？",
+   "options": [
+    "樹上有蛇",
+    "李子有主人",
+    "樹枝會斷",
+    "李子是苦的"
+   ],
+   "answer": "李子是苦的",
+   "explanation": "路邊的李子如果好吃，早就被摘光了，所以推斷是苦的。"
+  },
+  {
+   "id": "g8-chinese-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "寫信向長輩請教問題，語氣應該怎麼樣？",
+   "options": [
+    "幽默嘲弄",
+    "輕鬆隨便",
+    "恭敬有禮",
+    "直接命令"
+   ],
+   "answer": "恭敬有禮",
+   "explanation": "書信的用詞和語氣要配合對方的身分，對長輩要恭敬。"
+  },
+  {
+   "id": "g8-chinese-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「庭下如積水空明」把什麼比成積水？",
+   "options": [
+    "燈光",
+    "露水",
+    "月光",
+    "雨水"
+   ],
+   "answer": "月光",
+   "explanation": "月光照在庭院裡，清澈得像一池積水。"
+  },
+  {
+   "id": "g8-chinese-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「苔痕上階綠，草色入簾青」用了哪一種修辭？",
+   "options": [
+    "設問",
+    "對偶",
+    "誇飾",
+    "引用"
+   ],
+   "answer": "對偶",
+   "explanation": "兩句字數相同、詞性相對，是對偶。"
+  },
+  {
+   "id": "g8-chinese-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「桌上有一本字典。」是哪一種句型？",
+   "options": [
+    "有無句",
+    "判斷句",
+    "敘事句",
+    "表態句"
+   ],
+   "answer": "有無句",
+   "explanation": "用「有」表示事物存在，是有無句。"
+  },
+  {
+   "id": "g8-chinese-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "寫信給父母，提稱語用哪一個最恰當？",
+   "options": [
+    "同鑒",
+    "足下",
+    "知悉",
+    "膝下"
+   ],
+   "answer": "膝下",
+   "explanation": "「膝下」用在給父母或祖父母的信，表示親近和尊敬。"
+  },
+  {
+   "id": "g8-chinese-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "〈黔之驢〉裡，老虎最後不怕驢子，是因為發現什麼？",
+   "options": [
+    "驢子已經生病",
+    "驢子本領有限",
+    "驢子想做朋友",
+    "驢子非常膽小"
+   ],
+   "answer": "驢子本領有限",
+   "explanation": "老虎發現驢子只會踢人，沒有別的本領，就把牠吃了。"
+  },
+  {
+   "id": "g8-chinese-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "《老殘遊記》寫聽歌「像吃了人參果，無一個毛孔不暢快」，是在稱讚什麼？",
+   "options": [
+    "歌聲動聽",
+    "果子好吃",
+    "身體健康",
+    "天氣涼爽"
+   ],
+   "answer": "歌聲動聽",
+   "explanation": "用全身舒暢的感覺，比喻王小玉的歌聲非常美妙。"
+  },
+  {
+   "id": "g8-chinese-050",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「ㄓㄨㄟˋ ㄓㄨㄟˋ不安」的「ㄓㄨㄟˋ」，國字是哪一個？",
+   "options": [
+    "湍",
+    "揣",
+    "惴",
+    "喘"
+   ],
+   "answer": "惴",
+   "explanation": "「惴惴不安」形容又擔心又害怕，和心情有關，所以是心部。"
+  },
+  {
+   "id": "g8-chinese-051",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「這條小路彎彎曲曲。」是描述狀態的表態句嗎？",
+   "answer": "是",
+   "explanation": "用「彎彎曲曲」描述小路的樣子，是表態句。"
+  },
+  {
+   "id": "g8-chinese-052",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「惟手熟爾」的「爾」表示什麼語氣？",
+   "options": [
+    "疑問",
+    "命令",
+    "感嘆",
+    "罷了"
+   ],
+   "answer": "罷了",
+   "explanation": "「爾」用在句尾，等於「罷了」，表示沒什麼特別。"
+  },
+  {
+   "id": "g8-chinese-053",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「鑿壁偷光」用來批評偷東西的人嗎？",
+   "answer": "否",
+   "explanation": "匡衡家貧，鑿穿牆壁借鄰居的燭光讀書，用來形容人勤學。"
+  },
+  {
+   "id": "g8-chinese-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「花甲」是用來指幾歲？",
+   "options": [
+    "80 歲",
+    "60 歲",
+    "50 歲",
+    "70 歲"
+   ],
+   "answer": "60 歲",
+   "explanation": "天干地支每六十年循環一次，稱為一甲子，所以 60 歲叫花甲。"
+  },
+  {
+   "id": "g8-chinese-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "〈木蘭詩〉中，木蘭是代替誰從軍？",
+   "options": [
+    "弟弟",
+    "丈夫",
+    "父親",
+    "哥哥"
+   ],
+   "answer": "父親",
+   "explanation": "「阿爺無大兒，木蘭無長兄」，所以木蘭代替父親出征。"
+  },
+  {
+   "id": "g8-chinese-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個成語形容家裡非常貧窮？",
+   "options": [
+    "家徒四壁",
+    "金碧輝煌",
+    "富麗堂皇",
+    "雕梁畫棟"
+   ],
+   "answer": "家徒四壁",
+   "explanation": "「家徒四壁」是家裡只剩四面牆壁，形容很貧窮。"
+  },
+  {
+   "id": "g8-chinese-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個成語和「束手無策」的意思最接近？",
+   "options": [
+    "胸有成竹",
+    "袖手旁觀",
+    "遊刃有餘",
+    "一籌莫展"
+   ],
+   "answer": "一籌莫展",
+   "explanation": "兩個成語都指想不出辦法；「袖手旁觀」是不肯幫忙，意思不同。"
+  },
+  {
+   "id": "g8-chinese-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「將軍百戰死，壯士十年歸」前後句互相補充，是哪種修辭？",
+   "options": [
+    "互文",
+    "設問",
+    "頂真",
+    "誇飾"
+   ],
+   "answer": "互文",
+   "explanation": "將軍和壯士都經歷長年戰爭，有的戰死、有的歸來，兩句互相補足。"
+  },
+  {
+   "id": "g8-chinese-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「妹妹把杯子打破了」，句子的主語是哪一個？",
+   "options": [
+    "打破",
+    "妹妹",
+    "杯子",
+    "把"
+   ],
+   "answer": "妹妹",
+   "explanation": "「妹妹」是做動作的人，是主語；「杯子」是受影響的東西。"
+  },
+  {
+   "id": "g8-chinese-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "劉姥姥說「老劉，老劉，食量大似牛」，主要帶來哪種效果？",
+   "options": [
+    "嚴肅莊重",
+    "緊張恐怖",
+    "悲傷感人",
+    "幽默逗趣"
+   ],
+   "answer": "幽默逗趣",
+   "explanation": "劉姥姥自嘲食量大得像牛，逗得眾人大笑。"
+  },
+  {
+   "id": "g8-chinese-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「但手熟爾」的「但」是什麼意思？",
+   "options": [
+    "果然",
+    "也許",
+    "只是",
+    "可是"
+   ],
+   "answer": "只是",
+   "explanation": "「但」是只是，賣油翁說自己只是手法熟練罷了。"
+  },
+  {
+   "id": "g8-chinese-062",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "《三國演義》和《西遊記》都是古典章回小說嗎？",
+   "answer": "是",
+   "explanation": "兩部都是分章回敘述的長篇古典小說。"
+  },
+  {
+   "id": "g8-chinese-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「文房四寶」是指筆、墨、紙和哪一樣？",
+   "options": [
+    "硯",
+    "印",
+    "尺",
+    "書"
+   ],
+   "answer": "硯",
+   "explanation": "筆、墨、紙、硯是傳統書寫的四種工具。"
+  },
+  {
+   "id": "g8-chinese-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「窗外陽光燦爛，她卻關上窗簾，默默流淚。」陽光有什麼作用？",
+   "options": [
+    "表示她很快樂",
+    "說明天氣很熱",
+    "介紹房間位置",
+    "反襯她的難過"
+   ],
+   "answer": "反襯她的難過",
+   "explanation": "明亮的陽光和流淚的人形成對照，更顯出她的悲傷。"
+  },
+  {
+   "id": "g8-chinese-065",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "明信片的寄信人後面，適合用「緘」字嗎？",
+   "answer": "否",
+   "explanation": "「緘」是封口，明信片沒有封口，應該用「寄」。"
+  },
+  {
+   "id": "g8-chinese-066",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "〈慈烏夜啼〉藉著慈烏思念母親，勸人要孝順嗎？",
+   "answer": "是",
+   "explanation": "詩裡寫慈烏失去母親而悲啼，勸人要及時孝順父母。"
+  },
+  {
+   "id": "g8-chinese-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「另闢ㄒㄧ徑」的「ㄒㄧ」，國字是哪一個？",
+   "options": [
+    "膝",
+    "蹊",
+    "犀",
+    "溪"
+   ],
+   "answer": "蹊",
+   "explanation": "「蹊徑」是小路，和走路有關，所以是足部。"
+  },
+  {
+   "id": "g8-chinese-068",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "唱歌走音，可以用「餘音繞梁」來形容嗎？",
+   "answer": "否",
+   "explanation": "「餘音繞梁」形容歌聲美妙，令人回味，不適合形容走音。"
+  },
+  {
+   "id": "g8-chinese-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「庭中有奇樹」依句型來分，屬於哪一種？",
+   "options": [
+    "表態句",
+    "敘事句",
+    "有無句",
+    "判斷句"
+   ],
+   "answer": "有無句",
+   "explanation": "用「有」表示庭院裡存在的東西，是有無句。"
+  },
+  {
+   "id": "g8-chinese-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "〈為學一首示子姪〉中，最後到達南海的是哪一個和尚？",
+   "options": [
+    "富有的和尚",
+    "兩個都到了",
+    "貧窮的和尚",
+    "兩個都沒到"
+   ],
+   "answer": "貧窮的和尚",
+   "explanation": "窮和尚只靠一瓶一缽就去成了，說明立志去做比條件重要。"
+  },
+  {
+   "id": "g8-chinese-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「先生不知何許人也」的「何許」是什麼意思？",
+   "options": [
+    "多少",
+    "為什麼",
+    "什麼時候",
+    "什麼地方"
+   ],
+   "answer": "什麼地方",
+   "explanation": "「何許」是何處，全句指不知道他是什麼地方的人。"
+  },
+  {
+   "id": "g8-chinese-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「因為塞車，所以他遲到了」，哪一個說法意思相同？",
+   "options": [
+    "他遲到是因為塞車",
+    "他遲到所以塞車",
+    "塞車但他沒遲到",
+    "他遲到造成塞車"
+   ],
+   "answer": "他遲到是因為塞車",
+   "explanation": "先說結果「遲到」，再說原因「塞車」，意思沒有改變。"
+  },
+  {
+   "id": "g8-chinese-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「天蒼蒼，野茫茫，風吹草低見牛羊」描寫的是哪裡的景色？",
+   "options": [
+    "城市",
+    "草原",
+    "海邊",
+    "沙漠"
+   ],
+   "answer": "草原",
+   "explanation": "天空遼闊、牧草茂盛、牛羊成群，寫的是北方草原。"
+  },
+  {
+   "id": "g8-chinese-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「老師的一席話，使我＿＿，終於明白道理。」填哪個最恰當？",
+   "options": [
+    "執迷不悟",
+    "不知所云",
+    "百思不解",
+    "茅塞頓開"
+   ],
+   "answer": "茅塞頓開",
+   "explanation": "「茅塞頓開」比喻忽然明白了原本想不通的道理。"
+  },
+  {
+   "id": "g8-chinese-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「他辦事＿＿，每一步都安排得很周密。」填哪個最恰當？",
+   "options": [
+    "丟三落四",
+    "有條不紊",
+    "雜亂無章",
+    "顧此失彼"
+   ],
+   "answer": "有條不紊",
+   "explanation": "「有條不紊」形容做事有條理、不雜亂。"
+  },
+  {
+   "id": "g8-chinese-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「四書」是指《大學》、《中庸》、《論語》和哪一本？",
+   "options": [
+    "《老子》",
+    "《史記》",
+    "《孟子》",
+    "《詩經》"
+   ],
+   "answer": "《孟子》",
+   "explanation": "南宋朱熹把這四本編在一起作注，合稱「四書」。"
+  },
+  {
+   "id": "g8-chinese-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「修葺房屋」的「葺」讀音是什麼？",
+   "options": [
+    "ㄑㄧˋ",
+    "ㄖㄨㄥˊ",
+    "ㄐㄧˊ",
+    "ㄧˋ"
+   ],
+   "answer": "ㄑㄧˋ",
+   "explanation": "「修葺」是修補房屋，「葺」讀ㄑㄧˋ。"
+  },
+  {
+   "id": "g8-chinese-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「小狗追著皮球。」是哪一種句型？",
+   "options": [
+    "表態句",
+    "判斷句",
+    "有無句",
+    "敘事句"
+   ],
+   "answer": "敘事句",
+   "explanation": "「追著」表示動作，敘述發生的事，是敘事句。"
+  },
+  {
+   "id": "g8-chinese-079",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「環堵蕭然」的「堵」是什麼意思？",
+   "options": [
+    "賭博",
+    "牆壁",
+    "道路",
+    "阻塞"
+   ],
+   "answer": "牆壁",
+   "explanation": "「環堵」是四面牆壁，全句形容屋裡空空的，非常貧窮。"
+  },
+  {
+   "id": "g8-chinese-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一句是表態句？",
+   "options": [
+    "山色非常青翠",
+    "這是玉山",
+    "山中有古寺",
+    "他爬上高山"
+   ],
+   "answer": "山色非常青翠",
+   "explanation": "「青翠」是形容詞，描述山色的狀態，是表態句。"
+  },
+  {
+   "id": "g8-chinese-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「面對強大的對手，他＿＿，勇敢上場。」填哪個最恰當？",
+   "options": [
+    "畏首畏尾",
+    "臨陣脫逃",
+    "毫無懼色",
+    "裹足不前"
+   ],
+   "answer": "毫無懼色",
+   "explanation": "「毫無懼色」是沒有害怕的神情，和「勇敢上場」相合。"
+  },
+  {
+   "id": "g8-chinese-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「編輯」的「輯」讀音是什麼？",
+   "options": [
+    "ㄧ",
+    "ㄑㄧˋ",
+    "ㄐㄧˊ",
+    "ㄐㄧˋ"
+   ],
+   "answer": "ㄐㄧˊ",
+   "explanation": "「編輯」讀ㄅㄧㄢ ㄐㄧˊ；「通緝」的「緝」才讀ㄑㄧˋ。"
+  },
+  {
+   "id": "g8-chinese-083",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「他皺著眉頭，來回走個不停」直接寫出「焦急」這個詞嗎？",
+   "answer": "否",
+   "explanation": "句子用神情和動作表現焦急，沒有直接說出來，是間接的描寫。"
+  },
+  {
+   "id": "g8-chinese-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「春風又綠江南岸」的「綠」在句中是什麼意思？",
+   "options": [
+    "綠色的水",
+    "吹綠了",
+    "綠色的樹",
+    "變得枯黃"
+   ],
+   "answer": "吹綠了",
+   "explanation": "「綠」原是形容詞，這裡當動詞，表示春風把江南岸吹綠了。"
+  },
+  {
+   "id": "g8-chinese-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「緩緩的走」的「緩緩」是修飾哪一個詞？",
+   "options": [
+    "走",
+    "的",
+    "沒有修飾",
+    "緩"
+   ],
+   "answer": "走",
+   "explanation": "「緩緩」說明走的樣子，修飾動詞「走」，是副詞。"
+  },
+  {
+   "id": "g8-chinese-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "直接留在桌上給朋友的便條，哪一項不必寫？",
+   "options": [
+    "要說的事情",
+    "自己的名字",
+    "對方的稱呼",
+    "朋友家的地址"
+   ],
+   "answer": "朋友家的地址",
+   "explanation": "便條直接留給對方，不必寫地址，但要寫清楚稱呼、事情和署名。"
+  },
+  {
+   "id": "g8-chinese-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「他們兩人是＿＿的好朋友，無話不談。」填哪個最恰當？",
+   "options": [
+    "肝膽相照",
+    "貌合神離",
+    "勢不兩立",
+    "素昧平生"
+   ],
+   "answer": "肝膽相照",
+   "explanation": "「肝膽相照」比喻真誠相待。"
+  },
+  {
+   "id": "g8-chinese-088",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「成績斐然」的「斐然」是指成績很差嗎？",
+   "answer": "否",
+   "explanation": "「斐然」原指有文采的樣子，也形容成績顯著優異。"
+  },
+  {
+   "id": "g8-chinese-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「樂府」原本是漢代的什麼機關？",
+   "options": [
+    "管理軍隊",
+    "存放糧食",
+    "審理案件",
+    "掌管音樂"
+   ],
+   "answer": "掌管音樂",
+   "explanation": "樂府負責採集民歌、配上音樂，後來把這類詩歌叫樂府詩。"
+  },
+  {
+   "id": "g8-chinese-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「兩兔傍地走，安能辨我是雄雌」用兔子說明什麼？",
+   "options": [
+    "木蘭跑得很快",
+    "木蘭的性別難辨",
+    "木蘭喜愛動物",
+    "戰場非常危險"
+   ],
+   "answer": "木蘭的性別難辨",
+   "explanation": "兩隻兔子一起跑時分不出雌雄，比喻木蘭女扮男裝不易辨認。"
+  },
+  {
+   "id": "g8-chinese-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「東市買駿馬，西市買鞍韉」寫木蘭正在為哪一件事做準備？",
+   "options": [
+    "開店做生意",
+    "搬家遠行",
+    "出征打仗",
+    "參加賽馬"
+   ],
+   "answer": "出征打仗",
+   "explanation": "木蘭決定代替父親從軍，所以到各處買齊騎馬的裝備。"
+  },
+  {
+   "id": "g8-chinese-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "諸葛亮用空城計時，為什麼敢打開城門？",
+   "options": [
+    "料定對方多疑",
+    "已經決定投降",
+    "城裡藏了大軍",
+    "對方兵力太少"
+   ],
+   "answer": "料定對方多疑",
+   "explanation": "諸葛亮平時謹慎，司馬懿見城門大開，懷疑有埋伏就退兵。"
+  },
+  {
+   "id": "g8-chinese-093",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「吾欲之南海」的「之」是「的」的意思嗎？",
+   "answer": "否",
+   "explanation": "「之」在這裡是動詞「前往」，窮和尚說想到南海去。"
+  },
+  {
+   "id": "g8-chinese-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「窒息」的「窒」讀音是什麼？",
+   "options": [
+    "ㄓˊ",
+    "ㄕˋ",
+    "ㄒㄧˋ",
+    "ㄓˋ"
+   ],
+   "answer": "ㄓˋ",
+   "explanation": "「窒息」是呼吸困難或停止，「窒」讀ㄓˋ。"
+  },
+  {
+   "id": "g8-chinese-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「嗤之以鼻」的「嗤」是什麼意思？",
+   "options": [
+    "呼吸",
+    "譏笑",
+    "哭泣",
+    "聞氣味"
+   ],
+   "answer": "譏笑",
+   "explanation": "「嗤」是譏笑，全句表示看不起。"
+  },
+  {
+   "id": "g8-chinese-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「庖丁解牛」多用來比喻什麼？",
+   "options": [
+    "做事太過粗心",
+    "工作非常辛苦",
+    "技藝純熟高超",
+    "手段殘忍無情"
+   ],
+   "answer": "技藝純熟高超",
+   "explanation": "庖丁熟悉牛的身體構造，解牛時得心應手，比喻技藝高明。"
+  },
+  {
+   "id": "g8-chinese-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "賣油翁展現倒油的本領，油是從哪裡流進葫蘆的？",
+   "options": [
+    "水桶的洞",
+    "竹子的管",
+    "靶子的洞",
+    "銅錢的孔"
+   ],
+   "answer": "銅錢的孔",
+   "explanation": "油從錢孔流入葫蘆而錢沒溼，說明熟能生巧。"
+  },
+  {
+   "id": "g8-chinese-098",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「熨斗」和「熨貼」的「熨」讀音相同嗎？",
+   "answer": "否",
+   "explanation": "「熨斗」的「熨」讀ㄩㄣˋ，「熨貼」的「熨」讀ㄩˋ。"
+  },
+  {
+   "id": "g8-chinese-099",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「大公無私」和「自私自利」的意思相反嗎？",
+   "answer": "是",
+   "explanation": "「大公無私」是只為公眾著想，「自私自利」只顧自己的利益。"
+  },
+  {
+   "id": "g8-chinese-100",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「這朵花開得美」和「花了三天」，兩個「花」的詞性相同嗎？",
+   "answer": "否",
+   "explanation": "「這朵花」的「花」是名詞；「花了三天」的「花」是耗費，是動詞。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

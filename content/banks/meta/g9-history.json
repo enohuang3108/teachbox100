@@ -1,0 +1,404 @@
+{
+ "questions": {
+  "g9-history-001": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/釋迦牟尼"
+  },
+  "g9-history-002": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/珍珠港事件"
+  },
+  "g9-history-003": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/詹姆斯·瓦特"
+  },
+  "g9-history-004": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/古代奧林匹克運動會"
+  },
+  "g9-history-005": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/孟德斯鳩"
+  },
+  "g9-history-006": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/瓦斯科·達伽馬"
+  },
+  "g9-history-007": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/羅塞塔石碑"
+  },
+  "g9-history-008": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/古羅馬水道"
+  },
+  "g9-history-009": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/美國獨立宣言"
+  },
+  "g9-history-010": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/上座部佛教"
+  },
+  "g9-history-011": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/經濟大蕭條"
+  },
+  "g9-history-012": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/李奧納多·達文西"
+  },
+  "g9-history-013": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/猶太人大屠殺"
+  },
+  "g9-history-014": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/泰國歷史"
+  },
+  "g9-history-015": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/阿育王"
+  },
+  "g9-history-016": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/柏林西非會議"
+  },
+  "g9-history-017": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/艾薩克·牛頓"
+  },
+  "g9-history-018": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/木乃伊"
+  },
+  "g9-history-019": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/蘇格拉底"
+  },
+  "g9-history-020": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/猶太教"
+  },
+  "g9-history-021": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/羅斯福新政"
+  },
+  "g9-history-022": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/奧古斯都"
+  },
+  "g9-history-023": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/奧托·馮·俾斯麥"
+  },
+  "g9-history-024": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/朱塞佩·加里波底"
+  },
+  "g9-history-025": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/金字塔"
+  },
+  "g9-history-026": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/西蒙·玻利瓦"
+  },
+  "g9-history-027": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/人文主義"
+  },
+  "g9-history-028": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/聯合國"
+  },
+  "g9-history-029": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/布匿戰爭"
+  },
+  "g9-history-030": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/柏林圍牆"
+  },
+  "g9-history-031": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/美國憲法"
+  },
+  "g9-history-032": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/楔形文字"
+  },
+  "g9-history-033": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/希臘化時代"
+  },
+  "g9-history-034": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/貝尼托·墨索里尼"
+  },
+  "g9-history-035": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/古希臘"
+  },
+  "g9-history-036": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/十二銅表法"
+  },
+  "g9-history-037": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/波蘭戰役"
+  },
+  "g9-history-038": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/漢摩拉比法典"
+  },
+  "g9-history-039": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/斯巴達"
+  },
+  "g9-history-040": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/十四點和平原則"
+  },
+  "g9-history-041": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/君士坦丁大帝"
+  },
+  "g9-history-042": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/童工"
+  },
+  "g9-history-043": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/印加帝國"
+  },
+  "g9-history-044": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/廣島與長崎原子彈爆炸"
+  },
+  "g9-history-045": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/十月革命"
+  },
+  "g9-history-046": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/穆罕默德"
+  },
+  "g9-history-047": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/東西教會大分裂"
+  },
+  "g9-history-048": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/帕德嫩神廟"
+  },
+  "g9-history-049": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/腓尼基字母"
+  },
+  "g9-history-050": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/凡爾賽條約"
+  },
+  "g9-history-051": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/攻占巴士底獄"
+  },
+  "g9-history-052": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/社會契約論"
+  },
+  "g9-history-053": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/雅典式民主"
+  },
+  "g9-history-054": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/蘇伊士運河"
+  },
+  "g9-history-055": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/澳大利亞原住民"
+  },
+  "g9-history-056": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/塹壕戰"
+  },
+  "g9-history-057": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/工業革命"
+  },
+  "g9-history-058": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/什葉派"
+  },
+  "g9-history-059": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/塞拉耶佛事件"
+  },
+  "g9-history-060": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/澳大利亞歷史"
+  },
+  "g9-history-061": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/庫施"
+  },
+  "g9-history-062": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/工業革命"
+  },
+  "g9-history-063": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+  },
+  "g9-history-064": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/羅馬法"
+  },
+  "g9-history-065": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/哥倫布大交換"
+  },
+  "g9-history-066": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/第三等級"
+  },
+  "g9-history-067": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/佛教"
+  },
+  "g9-history-068": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/城邦"
+  },
+  "g9-history-069": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/克里斯多福·哥倫布"
+  },
+  "g9-history-070": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/聖經"
+  },
+  "g9-history-071": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/伯羅奔尼撒戰爭"
+  },
+  "g9-history-072": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/第一次世界大戰"
+  },
+  "g9-history-073": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/無代表，不納稅"
+  },
+  "g9-history-074": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/君士坦丁堡"
+  },
+  "g9-history-075": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/拜占庭帝國"
+  },
+  "g9-history-076": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/羅馬道路"
+  },
+  "g9-history-077": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/基督教"
+  },
+  "g9-history-078": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/紙莎草紙"
+  },
+  "g9-history-079": {
+   "topic": "希臘羅馬",
+   "source": "https://zh.wikipedia.org/wiki/雅典式民主"
+  },
+  "g9-history-080": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/美國憲法第十三修正案"
+  },
+  "g9-history-081": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/九十五條論綱"
+  },
+  "g9-history-082": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/阿杜瓦戰役"
+  },
+  "g9-history-083": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/大流士一世"
+  },
+  "g9-history-084": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/美索不達米亞"
+  },
+  "g9-history-085": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/美國獨立戰爭"
+  },
+  "g9-history-086": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/文藝復興"
+  },
+  "g9-history-087": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/萬隆會議"
+  },
+  "g9-history-088": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/希吉來"
+  },
+  "g9-history-089": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/拿破崙法典"
+  },
+  "g9-history-090": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/麥哲倫"
+  },
+  "g9-history-091": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/馬克西米連·羅伯斯比"
+  },
+  "g9-history-092": {
+   "topic": "世界宗教",
+   "source": "https://zh.wikipedia.org/wiki/智慧宮"
+  },
+  "g9-history-093": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/古埃及"
+  },
+  "g9-history-094": {
+   "topic": "革命與工業化",
+   "source": "https://zh.wikipedia.org/wiki/共產黨宣言"
+  },
+  "g9-history-095": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/約翰內斯·古騰堡"
+  },
+  "g9-history-096": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/馬歇爾計劃"
+  },
+  "g9-history-097": {
+   "topic": "帝國主義與世界大戰",
+   "source": "https://zh.wikipedia.org/wiki/諾曼第戰役"
+  },
+  "g9-history-098": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/尼古拉·哥白尼"
+  },
+  "g9-history-099": {
+   "topic": "西亞與非洲古文明",
+   "source": "https://zh.wikipedia.org/wiki/法老"
+  },
+  "g9-history-100": {
+   "topic": "近代歐洲的興起",
+   "source": "https://zh.wikipedia.org/wiki/約翰·喀爾文"
+  }
+ }
+}

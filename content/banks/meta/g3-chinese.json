@@ -1,0 +1,379 @@
+{
+ "questions": {
+  "g3-chinese-001": {
+   "topic": "部首與查字辭典",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-002": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-003": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》修訂版 https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf"
+  },
+  "g3-chinese-004": {
+   "topic": "句型與複句",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-005": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-006": {
+   "topic": "部首與查字辭典",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-007": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-008": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》修訂版 https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf"
+  },
+  "g3-chinese-009": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-010": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-011": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-012": {
+   "topic": "便條與日記"
+  },
+  "g3-chinese-013": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》修訂版 https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf"
+  },
+  "g3-chinese-014": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-015": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-016": {
+   "topic": "短文的大意與情感"
+  },
+  "g3-chinese-017": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-018": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-019": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-020": {
+   "topic": "句型與複句",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-021": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-022": {
+   "topic": "句型與複句"
+  },
+  "g3-chinese-023": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》修訂版 https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf"
+  },
+  "g3-chinese-024": {
+   "topic": "句型與複句",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-025": {
+   "topic": "短文的大意與情感"
+  },
+  "g3-chinese-026": {
+   "topic": "短文的大意與情感"
+  },
+  "g3-chinese-027": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-028": {
+   "topic": "句型與複句"
+  },
+  "g3-chinese-029": {
+   "topic": "部首與查字辭典"
+  },
+  "g3-chinese-030": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》修訂版 https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf"
+  },
+  "g3-chinese-031": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》修訂版 https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf"
+  },
+  "g3-chinese-032": {
+   "topic": "便條與日記"
+  },
+  "g3-chinese-033": {
+   "topic": "句型與複句"
+  },
+  "g3-chinese-034": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-035": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-036": {
+   "topic": "部首與查字辭典",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-037": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-038": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-039": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-040": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-041": {
+   "topic": "短文的大意與情感"
+  },
+  "g3-chinese-042": {
+   "topic": "便條與日記"
+  },
+  "g3-chinese-043": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-044": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-045": {
+   "topic": "句型與複句"
+  },
+  "g3-chinese-046": {
+   "topic": "便條與日記"
+  },
+  "g3-chinese-047": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-048": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-049": {
+   "topic": "句型與複句"
+  },
+  "g3-chinese-050": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-051": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-052": {
+   "topic": "部首與查字辭典",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-053": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-054": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-055": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-056": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-057": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-058": {
+   "topic": "句型與複句",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-059": {
+   "topic": "部首與查字辭典"
+  },
+  "g3-chinese-060": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-061": {
+   "topic": "部首與查字辭典",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-062": {
+   "topic": "句型與複句"
+  },
+  "g3-chinese-063": {
+   "topic": "部首與查字辭典",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-064": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-065": {
+   "topic": "短文的大意與情感"
+  },
+  "g3-chinese-066": {
+   "topic": "短文的大意與情感"
+  },
+  "g3-chinese-067": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-068": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-069": {
+   "topic": "句型與複句"
+  },
+  "g3-chinese-070": {
+   "topic": "部首與查字辭典",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-071": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-072": {
+   "topic": "短文的大意與情感"
+  },
+  "g3-chinese-073": {
+   "topic": "短文的大意與情感"
+  },
+  "g3-chinese-074": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-075": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》修訂版 https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf"
+  },
+  "g3-chinese-076": {
+   "topic": "部首與查字辭典",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-077": {
+   "topic": "部首與查字辭典",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-078": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》修訂版 https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf"
+  },
+  "g3-chinese-079": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-080": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-081": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-082": {
+   "topic": "句型與複句",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-083": {
+   "topic": "便條與日記"
+  },
+  "g3-chinese-084": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-085": {
+   "topic": "句型與複句",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-086": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》修訂版 https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf"
+  },
+  "g3-chinese-087": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-088": {
+   "topic": "短文的大意與情感"
+  },
+  "g3-chinese-089": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-090": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-091": {
+   "topic": "短文的大意與情感"
+  },
+  "g3-chinese-092": {
+   "topic": "部首與查字辭典",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-093": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-094": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-095": {
+   "topic": "句型與複句",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-096": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/；教育部《成語典》https://dict.idioms.moe.edu.tw/"
+  },
+  "g3-chinese-097": {
+   "topic": "標點符號",
+   "source": "教育部《重訂標點符號手冊》修訂版 https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf"
+  },
+  "g3-chinese-098": {
+   "topic": "語詞成語與量詞",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  },
+  "g3-chinese-099": {
+   "topic": "便條與日記"
+  },
+  "g3-chinese-100": {
+   "topic": "字形字音與字義",
+   "source": "教育部《國語辭典簡編本》https://dict.concised.moe.edu.tw/ 、《國語小字典》https://dict.mini.moe.edu.tw/"
+  }
+ }
+}
