@@ -1,3 +1,4 @@
+import { RenamedNotice } from "@/components/home/RenamedNotice";
 import {
   FACT_BADGE,
   OfflineGuideDialog,
@@ -78,6 +79,7 @@ export function HomePage({ lite = false, scene }: { lite?: boolean; scene?: Reac
             </ul>
           </div>
         </footer>
+        <RenamedNotice />
       </HomeStage>
     </>
   );
