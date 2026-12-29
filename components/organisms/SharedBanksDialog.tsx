@@ -10,7 +10,7 @@ const PublicBankList = dynamic(() => import("@/components/banks/PublicBankList")
 export function SharedBanksDialog({ onUse, onClose }: { onUse: (id: string) => void; onClose: () => void }) {
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="flex h-[min(860px,94dvh)] max-w-3xl flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
+      <DialogContent className="flex h-[min(1080px,94dvh)] w-[min(94vw,72rem)] max-w-none flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
         <DialogHeader className="px-5 pt-5 pb-4 text-left md:px-8">
           <DialogTitle className="text-h3">共享題庫</DialogTitle>
           <DialogDescription className="sr-only">找其他老師共享的題庫</DialogDescription>

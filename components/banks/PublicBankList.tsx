@@ -12,7 +12,7 @@ import { BankViewer } from "@/components/organisms/BankViewer";
 import { bankCodeFrom, type BankPage, type SharedBank } from "@/lib/library/bank-code";
 import { BankCodeError, joinBank, lookUpBank, previewBank } from "@/lib/library/follow";
 import { MAX_QUERY, NO_GRADE, placeLabel, UNSORTED, type PublicBank, type PublicPage, type PublicSearch } from "@/lib/library/public";
-import { findPublic } from "@/lib/library/public-client";
+import { findPublic, keepPage, keptPage } from "@/lib/library/public-client";
 import { useSyncState } from "@/lib/library/state";
 import { activeQuestions, useQuestionLibrary } from "@/lib/questions/library";
 import { DIFFICULTIES, difficultyOf } from "@/lib/questions/types";
@@ -110,16 +110,23 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
   }, [typed]);
 
   useEffect(() => {
+    const kept = keptPage(filter);
+    // 記成目前的結果：留的那份過期後，畫面上這份還在
+    if (kept) return setFound({ filter, page: kept });
     let alive = true;
     findPublic({ ...filter, after: null })
-      .then((page) => alive && setFound({ filter, page }))
+      .then((page) => {
+        keepPage(filter, page);
+        if (alive) setFound({ filter, page });
+      })
       .catch(() => alive && setFound({ filter, page: null }));
     return () => {
       alive = false;
     };
   }, [filter, attempt]);
 
-  const now = found?.filter === filter ? found : null;
+  const kept = keptPage(filter);
+  const now = found?.filter === filter ? found : kept ? { filter, page: kept } : null;
   const page = now?.page;
   const coded = byCode?.code === code ? byCode : undefined;
   const shown = [...(coded?.bank ? [coded.bank] : []), ...(page?.banks.filter((b) => b.id !== coded?.bank?.id) ?? [])];
@@ -132,7 +139,9 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
       const more = await findPublic({ ...filter, after: page.next });
       // 局數寫回時順序會動，換頁可能又遇到看過的
       const seen = new Set(page.banks.map((b) => b.id));
-      setFound((f) => (f === now ? { filter, page: { banks: [...page.banks, ...more.banks.filter((b) => !seen.has(b.id))], next: more.next } } : f));
+      const all = { banks: [...page.banks, ...more.banks.filter((b) => !seen.has(b.id))], next: more.next };
+      keepPage(filter, all);
+      setFound({ filter, page: all });
     } catch {
       toast.error("暫時拿不到更多，請稍後再試");
     }
@@ -217,36 +226,38 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
       <GradeSubject any={["全部年級", "全部科目"]} unsorted grade={filter.grade} subject={filter.subject} onChange={(next) => setFilter((f) => ({ ...f, ...next }))} />
     </div>
   );
+  const tabs = (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <div role="group" aria-label="分類" className="bg-sand inline-flex rounded-full p-[3px]">
+        {KINDS.map(({ official, label }) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={filter.official === official}
+            onClick={() => setFilter((f) => (f.official === official ? f : { ...f, official, sort: official ? "grade" : "plays" }))}
+            className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-extrabold outline-none focus-visible:ring-2", PRESS, filter.official === official ? "bg-ink text-paper" : "hover:bg-ink/8")}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div role="group" aria-label="排序" className="flex gap-1">
+        {(filter.official ? OFFICIAL_SORTS : SORTS).map(({ value, label }) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={filter.sort === value}
+            onClick={() => setFilter((f) => ({ ...f, sort: value }))}
+            className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-bold outline-none focus-visible:ring-2", PRESS, filter.sort === value ? "bg-sand text-ink" : "text-ink-soft hover:bg-ink/5")}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
   const list = (
     <div aria-busy={!now}>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <div role="group" aria-label="分類" className="bg-sand inline-flex rounded-full p-[3px]">
-          {KINDS.map(({ official, label }) => (
-            <button
-              key={label}
-              type="button"
-              aria-pressed={filter.official === official}
-              onClick={() => setFilter((f) => (f.official === official ? f : { ...f, official, sort: official ? "grade" : "plays" }))}
-              className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-extrabold outline-none focus-visible:ring-2", PRESS, filter.official === official ? "bg-ink text-paper" : "hover:bg-ink/8")}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div role="group" aria-label="排序" className="flex gap-1">
-          {(filter.official ? OFFICIAL_SORTS : SORTS).map(({ value, label }) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={filter.sort === value}
-              onClick={() => setFilter((f) => ({ ...f, sort: value }))}
-              className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-bold outline-none focus-visible:ring-2", PRESS, filter.sort === value ? "bg-sand text-ink" : "text-ink-soft hover:bg-ink/5")}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
       {!now ? (
         <ul className="space-y-2.5" aria-label="讀取中">
           {[0, 1, 2].map((i) => (
@@ -338,7 +349,10 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
   if (onUse)
     return (
       <>
-        <div className="px-5 pb-4 md:px-8">{search}</div>
+        <div className="space-y-4 px-5 pb-4 md:px-8">
+          {search}
+          {tabs}
+        </div>
         <div className="bg-muted/40 border-border min-h-0 flex-1 overflow-y-auto border-t px-5 py-4 md:px-8">
           <IconTips>{list}</IconTips>
         </div>
@@ -347,6 +361,7 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
     );
   return (
     <MyShell actions={search}>
+      <div className="mb-4">{tabs}</div>
       {list}
       {dialogs}
     </MyShell>

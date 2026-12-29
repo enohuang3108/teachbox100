@@ -1,3 +1,4 @@
+import { forgetKept } from "./public-client";
 import { toast } from "sonner";
 import { bankFull } from "@/lib/library/full";
 import { putJoined, useQuestionLibrary } from "@/lib/questions/library";
@@ -115,6 +116,7 @@ export async function changeSharing(change: { bankId: string; open: boolean; nam
   const res = await post("/api/library/sharing", { userId: useSyncState.getState().user?.id, ...change });
   if (!res.ok) throw new Error(String(res.status));
   const sharing = (await res.json()) as Sharing;
+  forgetKept();
   // 存的時候選過只有自己，現在改成共享：不拿掉的話，下次改題目又會變回去
   if ("bankId" in change && change.open) useQuestionLibrary.setState((s) => ({ banks: s.banks.map((b) => (b.id === change.bankId && b.private ? { ...b, private: undefined } : b)) }));
   useSyncState.setState({ sharing });
