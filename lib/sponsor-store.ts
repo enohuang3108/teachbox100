@@ -1,5 +1,6 @@
 // token 只能在伺服器用
 import "server-only";
+import { clientKey } from "@/lib/short-link";
 import { amountOf, type Cups } from "@/lib/sponsor";
 import { Redis } from "@upstash/redis";
 import { randomBytes } from "node:crypto";
@@ -64,7 +65,7 @@ export async function listSponsors(limit = 60): Promise<{ total: number; sponsor
 
 /** 每個 IP 每分鐘最多建 10 筆 */
 export async function allowCheckout(ip: string): Promise<boolean> {
-  const key = `sponsor-rate:${ip}`;
+  const key = `sponsor-rate:${clientKey(ip)}`;
   const [count] = await redis.pipeline().incr(key).expire(key, 60, "NX").exec<[number, number]>();
   return count <= 10;
 }

@@ -1,24 +1,25 @@
 import "server-only";
 import { seal, unseal } from "@/lib/crypt";
 import { transaction, type Query } from "@/lib/db";
-import { keyOf, LIMITS, type Change, type Kind, type SyncRequest, type SyncResponse } from "./items";
+import { keyOf, LIMITS, MAX_ACCOUNT_BYTES, type Change, type Kind, type SyncRequest, type SyncResponse } from "./items";
 
 /** 一次回應最多放多少：平台的回應上限是 4.5 MB */
 const PAGE_BYTES = 2_000_000;
 /** 刪除紀錄留最近幾筆；反覆新增刪除不會讓資料表一直長 */
 const KEEP_REMOVED = 200;
 
-type Row = { kind: Kind; id: string; updated_at: string | number; rev: string | number; gone: boolean };
+type Row = { kind: Kind; id: string; updated_at: string | number; rev: string | number; gone: boolean; size: number };
 
 export async function syncLibrary(userId: string, { cursor, changes }: Pick<SyncRequest, "cursor" | "changes">, after?: (query: Query) => Promise<Pick<Change, "kind" | "id">[]>): Promise<Omit<SyncResponse, "user" | "sharing">> {
   return transaction(async (query) => {
     const box = ({ kind, id }: Pick<Change, "kind" | "id">) => `library:${userId}:${kind}:${id}`;
     // 同一個人的兩台裝置排隊寫，份數才算得準、rev 才不會跳過還沒寫完的
     await query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [userId]);
-    const { rows } = await query<Row>("select kind, id, updated_at, rev, payload is null as gone from library where user_id = $1", [userId]);
+    const { rows } = await query<Row>("select kind, id, updated_at, rev, payload is null as gone, coalesce(octet_length(payload), 0) as size from library where user_id = $1", [userId]);
     const have = new Map(rows.map((row) => [keyOf(row), row]));
     const count: Record<Kind, number> = { bank: 0, roster: 0, lesson: 0 };
     for (const row of rows) if (!row.gone) count[row.kind]++;
+    let total = rows.reduce((sum, row) => sum + row.size, 0);
 
     const rejected: string[] = [];
     const settled = new Set<string>();
@@ -47,10 +48,18 @@ export async function syncLibrary(userId: string, { cursor, changes }: Pick<Sync
         settled.add(key);
         continue;
       }
+      const payload = change.data && seal(JSON.stringify(change.data), box(change));
+      const grow = (payload?.length ?? 0) - (old?.size ?? 0);
+      // 免費的資料庫大家共用，一個帳號不能塞滿它。變小的照收，才騰得出空間
+      if (grow > 0 && total + grow > MAX_ACCOUNT_BYTES) {
+        rejected.push(key);
+        continue;
+      }
+      total += grow;
       await query(
         `insert into library (user_id, kind, id, payload, updated_at) values ($1, $2, $3, $4, $5)
          on conflict (user_id, kind, id) do update set payload = excluded.payload, updated_at = excluded.updated_at, rev = nextval('library_rev')`,
-        [userId, change.kind, change.id, change.data && seal(JSON.stringify(change.data), box(change)), Math.min(change.updatedAt, latest)],
+        [userId, change.kind, change.id, payload, Math.min(change.updatedAt, latest)],
       );
       count[change.kind] += Number(change.data !== null) - Number(live);
       settled.add(key);

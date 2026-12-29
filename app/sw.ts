@@ -1,6 +1,6 @@
 import { defaultCache } from "@serwist/next/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
-import { CacheFirst, Serwist } from "serwist";
+import { CacheFirst, NetworkOnly, Serwist } from "serwist";
 
 // Serwist service worker（取代 next-pwa）。__SW_MANIFEST 由建置時注入。
 declare global {
@@ -33,6 +33,8 @@ const serwist = new Serwist({
         /^\/((images|3d_model|sounds|lottie|icons|fonts)\/|_next\/static\/media\/chiron-goround-tc-)/.test(url.pathname),
       handler: new CacheFirst({ cacheName: "offline-assets" }),
     },
+    // 分享的內容可能有名單：共用的電腦不留。預設會把 /api 的 GET 與打開過的頁面存一天
+    { matcher: ({ sameOrigin, url }) => sameOrigin && /^\/(s|api\/share)\//.test(url.pathname), handler: new NetworkOnly() },
     ...defaultCache,
   ],
   // 文件型請求（導頁）離線時回退到 /offline 頁

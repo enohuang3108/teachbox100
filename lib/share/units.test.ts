@@ -200,3 +200,24 @@ it("解開後大得離譜的內容不採用，不會吃光記憶體", async () =
   expect(bomb.length).toBeLessThan(SHARE_MAX_HASH);
   expect(await decodeFor("memory", bomb)).toBeNull();
 });
+
+it("惡意連結：壓得很小、解開有上百萬個空欄位或好幾 MB 的，直接不收", async () => {
+  const pack = async (text: string) => {
+    const packed = new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
+    return `setup=${Buffer.from(packed).toString("base64url")}`;
+  };
+  const marks = await pack(`1${US}1${US}paper${US}0${US}groups${RS.repeat(900_000)}`);
+  expect(marks.length).toBeLessThan(5_000);
+  const start = performance.now();
+  expect(await decodeFor("scoreboard", marks)).toBeNull();
+  expect(performance.now() - start).toBeLessThan(200);
+  expect(await decodeFor("wheel", await pack(`1${US}1${US}${"字".repeat(500_000)}`))).toBeNull();
+  // 一億題會讓老師的分頁卡死
+  expect(await decodeFor("multiplication", await pack(`1${US}100000000${US}2`))).toBeNull();
+});
+
+it("五百題的大題庫照樣分享得出去", async () => {
+  const bank = Array.from({ length: 500 }, (_, i) => ({ id: `q${i}`, type: "choice" as const, text: `第 ${i} 題`.repeat(5), options: ["甲", "乙", "丙", "丁"], answer: "甲", explanation: "因為如此", difficulty: "easy" as const }));
+  const setup = { ...samples["quiz-territory"], bank };
+  expect((await decodeFor("quiz-territory", await encodeFor("quiz-territory", setup)))?.bank).toHaveLength(500);
+});

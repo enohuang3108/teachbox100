@@ -24,6 +24,12 @@ async function load(key: string) {
     before_send: (event) => redactShare(event),
     capture_pageview: false,
     capture_pageleave: true,
+    // 點擊與畫面上會有學生姓名：只記換頁，不記點了什麼、不錄影。後台打開也沒用
+    autocapture: false,
+    capture_dead_clicks: false,
+    disable_session_recording: true,
+    mask_all_text: true,
+    mask_all_element_attributes: true,
   });
   return posthog;
 }

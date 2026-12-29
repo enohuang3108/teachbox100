@@ -1,16 +1,20 @@
 import { pages } from "@/app/pages.config";
 import { decodeFor, isShareUnit } from "@/lib/share/units";
+import { allowShareRead } from "@/lib/short-link";
 import { readShare } from "@/lib/shares";
 import { NextResponse } from "next/server";
 
 /** 單元頁拿設定；首頁「使用分享連結」也用它先顯示是哪個遊戲、哪份題庫 */
 export async function GET(
-  _req: Request,
+  req: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
   if (!/^[A-Za-z0-9]{8}$/.test(id)) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
+  }
+  if (!(await allowShareRead(req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local"))) {
+    return NextResponse.json({ error: "too many" }, { status: 429 });
   }
   let share: Awaited<ReturnType<typeof readShare>>;
   try {

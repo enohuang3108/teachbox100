@@ -10,6 +10,9 @@ vi.mock("@/lib/shares", () => ({
   readShare: (...a: unknown[]) => readShare(...a),
 }));
 
+const allowShareRead = vi.fn(async () => true);
+vi.mock("@/lib/short-link", () => ({ allowShareRead: () => allowShareRead() }));
+
 const get = (id: string) =>
   GET(new Request(`http://x/api/share/${id}`), {
     params: Promise.resolve({ id }),
@@ -97,4 +100,11 @@ describe("GET /api/share/[id]", () => {
     readShare.mockRejectedValue(new Error("down"));
     expect((await get("abcdEFGH")).status).toBe(503);
   });
+});
+
+it("同一個地方一分鐘內試太多次就擋，不碰資料庫", async () => {
+  readShare.mockClear();
+  allowShareRead.mockResolvedValueOnce(false);
+  expect((await get("abcdEFGH")).status).toBe(429);
+  expect(readShare).not.toHaveBeenCalled();
 });

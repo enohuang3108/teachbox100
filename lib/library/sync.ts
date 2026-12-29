@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import type { Sharing } from "./bank-code";
 import { changeSharing, takeDown } from "./follow";
 import { sameAssist, type Assist } from "./assist";
-import { keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type DevicePlays, type Kind, type SyncRequest, type SyncResponse } from "./items";
+import { bytesOf, keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type DevicePlays, type Kind, type SyncRequest, type SyncResponse } from "./items";
 import { landed, resetPlays, takePlays, useBankPlays } from "./my-plays";
 import { forgetKept } from "./public-client";
 import { NOBODY, useSync, useSyncState } from "./state";
@@ -49,7 +49,7 @@ export function sendable(changes: Change[], known: Record<string, number>): Chan
   const room = { ...LIMITS };
   for (const key of Object.keys(known)) room[kindOf(key)]--;
   for (const change of changes) if (!change.data && keyOf(change) in known) room[change.kind]++;
-  return changes.filter((c) => !c.data || (JSON.stringify(c.data).length <= MAX_ITEM_BYTES && (keyOf(c) in known || room[c.kind]-- > 0)));
+  return changes.filter((c) => !c.data || (bytesOf(c.data) <= MAX_ITEM_BYTES && (keyOf(c) in known || room[c.kind]-- > 0)));
 }
 
 /** 分成幾包；至少一包，沒有改動也要問有沒有新的 */

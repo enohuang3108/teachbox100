@@ -17,7 +17,7 @@ export async function publishOfficial(banks: SavedBank[], { dryRun = false, onPr
     const had = new Map(rows.map((row) => [row.id, row.payload && unseal(Buffer.from(row.payload), box(row.id))]));
     // 比較新的排前面，所以高年級先放：清單由一年級開始
     const todo = banks.filter((bank) => had.get(bank.id) !== JSON.stringify(bank)).sort((a, b) => (b.grade ?? 0) - (a.grade ?? 0));
-    if (dryRun || !todo.length) return { written: todo.map((bank) => bank.title), codes: [] };
+    if (dryRun) return { written: todo.map((bank) => bank.title), codes: [] };
 
     // .invalid 是保留網域，沒有人能用這個信箱登入
     await query(`insert into "user" (id, name, email, "emailVerified", "updatedAt") values ($1, 'TeachBox100', 'official@teachbox100.invalid', false, now()) on conflict (id) do nothing`, [OFFICIAL_USER]);
@@ -32,6 +32,10 @@ export async function publishOfficial(banks: SavedBank[], { dryRun = false, onPr
       );
       codes.push(...(await settle(query, OFFICIAL_USER, [bank.id])));
     }
-    return { written: todo.map((bank) => bank.title), codes };
+    // 發佈就是看過了：檢舉照樣記下來，但三個人串通也不能把官方題庫藏起來。已經下架的不動
+    await query("insert into reviewed_versions (seen, state) select seen, 'approved' from bank_shares where user_id = $1 and seen is not null on conflict (seen) do nothing", [OFFICIAL_USER]);
+    // 已經被藏起來的跟著恢復
+    codes.push(...(await settle(query, OFFICIAL_USER, [])));
+    return { written: todo.map((bank) => bank.title), codes: [...new Set(codes)] };
   });
 }

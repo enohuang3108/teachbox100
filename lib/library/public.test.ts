@@ -90,6 +90,17 @@ describe("共享題庫", () => {
     expect(await titles({ official: true, query: "改過" })).toEqual(["改過"]);
   });
 
+  it("官方題庫被三個人檢舉也不會被藏起來，但管理者看得到", async () => {
+    const mine = bank("g0", T, { subject: "數學" }).data as SavedBank;
+    await publishOfficial([mine]);
+    const code = await codeOf("g0", "teachbox100");
+    for (const who of ["u1", "u2", "u3"]) expect(await report(who, code, "wrong")).toBe("ok");
+    await noteChanged(["public-banks"]);
+    expect(await titles({ official: true })).toHaveLength(1);
+    // 檢舉還是記著，管理者看得到
+    expect((await pg.query("select 1 from bank_reports where not handled")).rows).toHaveLength(3);
+  });
+
   it.each(["new", "plays"] as const)("照 %s 排時分頁不漏也不重複", async (sort) => {
     const ids = Array.from({ length: 45 }, (_, i) => `b${i}`);
     for (const id of ids) await sync("u1", [bank(id)]);

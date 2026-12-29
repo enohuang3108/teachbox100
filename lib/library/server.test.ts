@@ -2,6 +2,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { randomBytes } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Lesson } from "@/lib/lessons/library";
 import { isSyncRequest, LIMITS, type Change } from "./items";
 import { syncLibrary } from "./server";
 
@@ -80,6 +81,17 @@ describe("同步題庫、名單與課程", () => {
     const removed: Change = { kind: "lesson", id: "g0", updatedAt: T + 1, data: null };
     await syncLibrary("u1", { cursor, changes: [removed] });
     expect((await syncLibrary("u1", { cursor, changes: [] })).items).toEqual([removed]);
+  });
+
+  it("一個帳號的總量有上限；變小的照收，騰出空間後又收得下", async () => {
+    const heavy = (i: number, size: number, at = T): Change => {
+      const item = lesson(`g${i}`, at);
+      return { ...item, data: { ...item.data!, setup: `setup=${"A".repeat(size)}` } as Lesson };
+    };
+    const { rejected } = await syncLibrary("u1", { cursor: 0, changes: Array.from({ length: 5 }, (_, i) => heavy(i, 4_500_000)) });
+    expect(rejected).toEqual(["lesson:g4"]);
+    expect((await syncLibrary("u1", { cursor: 0, changes: [heavy(0, 10, T + 1)] })).rejected).toEqual([]);
+    expect((await syncLibrary("u1", { cursor: 0, changes: [heavy(4, 4_000_000)] })).rejected).toEqual([]);
   });
 
   it("時鐘快很多的裝置不會永遠贏", async () => {
