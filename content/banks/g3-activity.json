@@ -1,0 +1,1302 @@
+{
+ "id": "g3-activity",
+ "title": "108 課綱 3 年級綜合活動",
+ "grade": 3,
+ "subject": "綜合",
+ "questions": [
+  {
+   "id": "g3-activity-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安剛學陶笛，常常吹錯，但每天都很想練。現在陶笛是他的什麼？",
+   "options": [
+    "興趣但還不是專長",
+    "專長但不是興趣",
+    "既是興趣也是專長",
+    "不是興趣和專長"
+   ],
+   "answer": "興趣但還不是專長",
+   "explanation": "他喜歡吹，所以是興趣；還吹得不熟，所以還不是專長。"
+  },
+  {
+   "id": "g3-activity-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安的弟弟剛出生，爸爸要到哪裡幫他登記戶口？",
+   "options": [
+    "圖書館",
+    "衛生所",
+    "郵局",
+    "戶政事務所"
+   ],
+   "answer": "戶政事務所",
+   "explanation": "出生、搬家、辦身分證等，都到戶政事務所辦理。"
+  },
+  {
+   "id": "g3-activity-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下雨不能去公園，小安很失望，小美卻很高興。為什麼會不一樣？",
+   "options": [
+    "小美沒有聽清楚",
+    "其中一人在說謊",
+    "兩人在意的事不同",
+    "小安的脾氣比較差"
+   ],
+   "answer": "兩人在意的事不同",
+   "explanation": "同一件事，每個人在意的地方不同，心情就會不一樣。"
+  },
+  {
+   "id": "g3-activity-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小美跑步常得第一名，可是她不喜歡跑步。跑步對她來說是什麼？",
+   "options": [
+    "不是興趣和專長",
+    "專長但不是興趣",
+    "既是興趣也是專長",
+    "興趣但不是專長"
+   ],
+   "answer": "專長但不是興趣",
+   "explanation": "專長是做得好的事，興趣是喜歡做的事，兩個不一定相同。"
+  },
+  {
+   "id": "g3-activity-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小安撿到一隻受傷的流浪狗，帶去哪裡治療最合適？",
+   "options": [
+    "衛生所",
+    "動物醫院",
+    "動物園",
+    "消防局"
+   ],
+   "answer": "動物醫院",
+   "explanation": "動物醫院有獸醫師，能替動物檢查和治療。"
+  },
+  {
+   "id": "g3-activity-006",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一直把難過藏在心裡，難過就一定會自己消失嗎？",
+   "answer": "否",
+   "explanation": "說出來、畫下來或找信任的人聊聊，比一直忍著更有幫助。"
+  },
+  {
+   "id": "g3-activity-007",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "一個人的興趣，長大以後有可能改變嗎？",
+   "answer": "是",
+   "explanation": "接觸的事情變多，興趣可能會增加，也可能會改變。"
+  },
+  {
+   "id": "g3-activity-008",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "隨手關掉沒人用的電燈，可以減少用電嗎？",
+   "answer": "是",
+   "explanation": "沒有人在的地方不開燈，就能省下用電。"
+  },
+  {
+   "id": "g3-activity-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "訂了計畫卻常常做不到，要先檢查計畫的哪個地方？",
+   "options": [
+    "同學是不是也有",
+    "寫的字漂不漂亮",
+    "用的紙夠不夠大",
+    "每天的份量多不多"
+   ],
+   "answer": "每天的份量多不多",
+   "explanation": "份量太多就容易做不到，可以先減少，做得到再慢慢增加。"
+  },
+  {
+   "id": "g3-activity-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小美想學怎麼做麵包。下面哪一個是「人力資源」？",
+   "options": [
+    "會做麵包的鄰居",
+    "圖書館的食譜書",
+    "超市賣的麵粉",
+    "家裡的大烤箱"
+   ],
+   "answer": "會做麵包的鄰居",
+   "explanation": "能教我們、幫我們的人是人力資源，工具和書是物品。"
+  },
+  {
+   "id": "g3-activity-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想請別人幫忙找出自己的專長，問誰得到的線索最多？",
+   "options": [
+    "班上年紀最大的",
+    "今天剛認識的人",
+    "常和你相處的人",
+    "沒見過面的網友"
+   ],
+   "answer": "常和你相處的人",
+   "explanation": "常和你相處的人看過你做很多事，知道你哪些做得好。"
+  },
+  {
+   "id": "g3-activity-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下面哪一種練習生字的方式，過了一個星期還記得最多？",
+   "options": [
+    "考前一晚練四次",
+    "同一天連續練四次",
+    "練一次後就不再看",
+    "分四天，每天練一次"
+   ],
+   "answer": "分四天，每天練一次",
+   "explanation": "分成幾天練，比在同一天練很多次記得更久。"
+  },
+  {
+   "id": "g3-activity-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩段式馬桶的兩個按鈕，最主要的不同是什麼？",
+   "options": [
+    "沖水的香味",
+    "沖水量的多少",
+    "沖水的溫度",
+    "沖水的聲音"
+   ],
+   "answer": "沖水量的多少",
+   "explanation": "小按鈕沖出來的水比較少，小便後按它可以節省用水。"
+  },
+  {
+   "id": "g3-activity-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吵架時氣到說不出話，先離開現場幾分鐘，主要的用處是什麼？",
+   "options": [
+    "讓事情自動消失",
+    "讓對方找不到我",
+    "讓自己冷靜下來",
+    "讓大人去處罰他"
+   ],
+   "answer": "讓自己冷靜下來",
+   "explanation": "先冷靜再回來談，比較不會說出傷人的話。"
+  },
+  {
+   "id": "g3-activity-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "寫功課的時候，哪一樣東西放在旁邊最容易讓人分心？",
+   "options": [
+    "開著的手機",
+    "削好的鉛筆",
+    "今天的課本",
+    "乾淨的橡皮擦"
+   ],
+   "answer": "開著的手機",
+   "explanation": "手機一直有訊息和影片，會打斷思考，寫功課時先收起來。"
+  },
+  {
+   "id": "g3-activity-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "冷氣的濾網塞滿灰塵，沒有清洗，最可能發生什麼事？",
+   "options": [
+    "比較涼而且省電",
+    "比較涼但更耗電",
+    "比較不涼但省電",
+    "比較不涼又更耗電"
+   ],
+   "answer": "比較不涼又更耗電",
+   "explanation": "濾網塞住，風不容易通過，冷氣要更用力，就更耗電。"
+  },
+  {
+   "id": "g3-activity-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "漂白水和哪一種清潔用品混在一起，會產生有毒的氣體？",
+   "options": [
+    "酸性的馬桶清潔劑",
+    "刷地板的清水",
+    "擦桌子的抹布",
+    "洗手用的肥皂"
+   ],
+   "answer": "酸性的馬桶清潔劑",
+   "explanation": "漂白水碰到酸性清潔劑會產生有毒氣體，兩種不能混用。"
+  },
+  {
+   "id": "g3-activity-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "搭電扶梯時，哪一種情形最容易讓鞋子被夾住？",
+   "options": [
+    "手扶著旁邊的扶手",
+    "出電扶梯時往前走",
+    "鞋子貼著旁邊的縫隙",
+    "站在黃色框的裡面"
+   ],
+   "answer": "鞋子貼著旁邊的縫隙",
+   "explanation": "電扶梯旁邊有縫隙，軟的鞋子靠太近可能會被捲進去。"
+  },
+  {
+   "id": "g3-activity-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "要讓環保杯真的減少垃圾，最重要的是哪一件事？",
+   "options": [
+    "多買幾種顏色",
+    "同一個用很多次",
+    "每個月換新的",
+    "選最重的來用"
+   ],
+   "answer": "同一個用很多次",
+   "explanation": "製作環保杯也要用掉資源，一直重複使用才會減少垃圾。"
+  },
+  {
+   "id": "g3-activity-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想知道自己喜不喜歡一件沒做過的事，哪個方法最準？",
+   "options": [
+    "親自去試幾次",
+    "看它花多少錢",
+    "問別人喜不喜歡",
+    "看做的人多不多"
+   ],
+   "answer": "親自去試幾次",
+   "explanation": "自己試過，才知道做的時候開不開心。"
+  },
+  {
+   "id": "g3-activity-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "瓦斯爐上煮著熱湯，鍋子的長把手朝哪邊放，比較不會被人撞翻？",
+   "options": [
+    "爐子的外側",
+    "站著煮的人",
+    "爐子的內側",
+    "人走路的那邊"
+   ],
+   "answer": "爐子的內側",
+   "explanation": "把手朝內側，經過的人才不會勾到，熱湯就不容易翻倒燙傷。"
+  },
+  {
+   "id": "g3-activity-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安要在 14 天內看完 140 頁的書，至少每天要看幾頁才來得及？",
+   "options": [
+    "7 頁",
+    "5 頁",
+    "14 頁",
+    "10 頁"
+   ],
+   "answer": "10 頁",
+   "explanation": "140 頁平均分到 14 天，每天看 10 頁就來得及。"
+  },
+  {
+   "id": "g3-activity-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小寶寶要打預防針，除了醫院，還可以去社區的哪裡？",
+   "options": [
+    "派出所",
+    "衛生所",
+    "消防局",
+    "戶政事務所"
+   ],
+   "answer": "衛生所",
+   "explanation": "衛生所是社區的健康機構，提供打預防針等服務。"
+  },
+  {
+   "id": "g3-activity-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "腳踏車騎起來有怪聲音，想解決問題，第一步先做什麼？",
+   "options": [
+    "找出聲音從哪來",
+    "買新的輪胎來換",
+    "上網買一輛新車",
+    "借全套的工具來"
+   ],
+   "answer": "找出聲音從哪來",
+   "explanation": "先弄清楚問題是什麼，才知道該找哪種工具、書或人來幫忙。"
+  },
+  {
+   "id": "g3-activity-025",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "打 119 請救護車時，救護人員最需要先知道什麼，才能出發？",
+   "options": [
+    "受傷的人叫什麼",
+    "受傷的人在哪裡",
+    "受傷的人幾年級",
+    "受傷的人住哪裡"
+   ],
+   "answer": "受傷的人在哪裡",
+   "explanation": "先說清楚人在哪裡，救護車才知道要開到什麼地方。"
+  },
+  {
+   "id": "g3-activity-026",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "沒有緊急的事，可以打 119 試試看有沒有人接嗎？",
+   "answer": "否",
+   "explanation": "試打會占用線路和人力，真正需要救援的人可能打不進來。"
+  },
+  {
+   "id": "g3-activity-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "去虎頭蜂多的山區，穿哪一種顏色的衣服比較好？",
+   "options": [
+    "黑色",
+    "深咖啡色",
+    "白色",
+    "深藍色"
+   ],
+   "answer": "白色",
+   "explanation": "虎頭蜂比較容易攻擊深色的東西，穿淺色衣服比較好。"
+  },
+  {
+   "id": "g3-activity-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安一個人在家，有不認識的人按門鈴說要送東西。怎麼做最安全？",
+   "options": [
+    "說家裡只有我一人",
+    "開門叫他快點放下",
+    "開一點門看看是誰",
+    "不開門並打給家人"
+   ],
+   "answer": "不開門並打給家人",
+   "explanation": "不要開門，也不要讓別人知道只有你在家，趕快聯絡家人。"
+  },
+  {
+   "id": "g3-activity-029",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "修東西、煮菜做得很好，也可以算是專長嗎？",
+   "answer": "是",
+   "explanation": "專長不一定是學校的科目，很多生活中的事情也可以是專長。"
+  },
+  {
+   "id": "g3-activity-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "安排學習計畫，第一步要先做什麼？",
+   "options": [
+    "修改做不完的事",
+    "檢查有沒有做到",
+    "開始每天練習",
+    "決定想學會什麼"
+   ],
+   "answer": "決定想學會什麼",
+   "explanation": "先有目標，才知道要安排哪些練習，做了以後再檢查和修改。"
+  },
+  {
+   "id": "g3-activity-031",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "吹電風扇時，可以把手指伸進網子裡嗎？",
+   "answer": "否",
+   "explanation": "扇葉轉得很快，手指伸進去會受傷。"
+  },
+  {
+   "id": "g3-activity-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "星期一晚上，先看星期二才要上的課文，這叫做什麼？",
+   "options": [
+    "預習",
+    "測驗",
+    "複習",
+    "訂正"
+   ],
+   "answer": "預習",
+   "explanation": "還沒上課就先看，叫做預習；上完課再看，叫做複習。"
+  },
+  {
+   "id": "g3-activity-033",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "把沒喝完的飲料連瓶子一起丟進回收桶，會讓回收變得困難嗎？",
+   "answer": "是",
+   "explanation": "飲料會弄髒其他回收物，要先倒掉再沖一沖。"
+  },
+  {
+   "id": "g3-activity-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在山上和大人走散了，找不到路，怎麼做最容易被找到？",
+   "options": [
+    "往樹林深處走",
+    "沿著溪水往下走",
+    "留在原地等待求救",
+    "自己找小路下山"
+   ],
+   "answer": "留在原地等待求救",
+   "explanation": "留在原地、保存體力，並吹哨子或大聲喊，救援的人比較好找。"
+  },
+  {
+   "id": "g3-activity-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "考卷發回來以後要訂正，最主要的目的是什麼？",
+   "options": [
+    "讓字更整齊",
+    "弄懂錯在哪裡",
+    "讓分數變高",
+    "把答案背下來"
+   ],
+   "answer": "弄懂錯在哪裡",
+   "explanation": "找出錯的原因並弄懂，下次才不會再錯。"
+  },
+  {
+   "id": "g3-activity-036",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "出門爬山以前，先告訴家人要去哪裡、幾點回來，有幫助嗎？",
+   "answer": "是",
+   "explanation": "萬一太晚沒回來，家人知道去哪裡找，可以早點求救。"
+  },
+  {
+   "id": "g3-activity-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安把要買的東西編成順口溜來背，這是用什麼方法幫助記憶？",
+   "options": [
+    "口訣",
+    "訂正",
+    "猜謎",
+    "預習"
+   ],
+   "answer": "口訣",
+   "explanation": "把內容編成好念的口訣，就比較容易記住。"
+  },
+  {
+   "id": "g3-activity-038",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下面哪一組，是照生氣的程度從小排到大？",
+   "options": [
+    "暴怒、不高興、生氣",
+    "暴怒、生氣、不高興",
+    "不高興、生氣、暴怒",
+    "生氣、暴怒、不高興"
+   ],
+   "answer": "不高興、生氣、暴怒",
+   "explanation": "同一種情緒有強有弱，不高興最輕，暴怒最強。"
+  },
+  {
+   "id": "g3-activity-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "為什麼陽臺的欄杆旁邊，不要放椅子和箱子？",
+   "options": [
+    "箱子可能讓欄杆生鏽",
+    "小孩可能爬上去摔落",
+    "椅子可能被太陽晒壞",
+    "走路可能會撞到箱子"
+   ],
+   "answer": "小孩可能爬上去摔落",
+   "explanation": "椅子和箱子變成踏腳的地方，小孩爬高就可能摔下樓。"
+  },
+  {
+   "id": "g3-activity-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "畫心智圖時，通常把什麼放在紙的正中央？",
+   "options": [
+    "小細節",
+    "日期",
+    "頁數",
+    "主題"
+   ],
+   "answer": "主題",
+   "explanation": "心智圖從中間的主題開始，往外畫出分支和細節。"
+  },
+  {
+   "id": "g3-activity-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「少拿」「重複用」「回收」三種做法，哪一種最能從源頭減少垃圾？",
+   "options": [
+    "回收",
+    "三種都一樣",
+    "少拿",
+    "重複用"
+   ],
+   "answer": "少拿",
+   "explanation": "一開始就不拿，就不會變成垃圾，所以減量排在最前面。"
+  },
+  {
+   "id": "g3-activity-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想知道週末會不會下雨，查哪一個機關的網站最合適？",
+   "options": [
+    "消防署",
+    "中央氣象署",
+    "戶政事務所",
+    "疾病管制署"
+   ],
+   "answer": "中央氣象署",
+   "explanation": "中央氣象署負責觀測天氣，並發布天氣預報。"
+  },
+  {
+   "id": "g3-activity-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下水玩水時，為什麼不要穿牛仔褲？",
+   "options": [
+    "吸水後會變得很重",
+    "泡水後會很快破掉",
+    "會讓溪水變得很髒",
+    "顏色會被水沖掉"
+   ],
+   "answer": "吸水後會變得很重",
+   "explanation": "牛仔褲泡水後又重又緊，手腳不好活動，容易沉下去。"
+  },
+  {
+   "id": "g3-activity-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "為什麼爬山時，常建議隨身帶一個哨子？",
+   "options": [
+    "可以知道方向",
+    "可以趕走蚊子",
+    "可以量出高度",
+    "省力又能傳得遠"
+   ],
+   "answer": "省力又能傳得遠",
+   "explanation": "吹哨子比一直大喊省力，聲音也傳得比較遠。"
+  },
+  {
+   "id": "g3-activity-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在臺中買水果，同樣用貨車運送，從哪裡來的路上排出的廢氣最少？",
+   "options": [
+    "臺東",
+    "花蓮",
+    "彰化",
+    "屏東"
+   ],
+   "answer": "彰化",
+   "explanation": "彰化就在臺中旁邊，運送的路最短，用掉的油也比較少。"
+  },
+  {
+   "id": "g3-activity-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "全家去人很多的夜市，出發前先說好哪一件事，走散時最有用？",
+   "options": [
+    "停留的時間",
+    "集合的地點",
+    "想買的玩具",
+    "想吃的東西"
+   ],
+   "answer": "集合的地點",
+   "explanation": "先說好集合的地點，走散時就知道要到哪裡會合。"
+  },
+  {
+   "id": "g3-activity-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想去玩水，哪一種地方發生意外時最快有人能救？",
+   "options": [
+    "水很淺的野外溪流",
+    "很少人去的水潭",
+    "釣魚的人多的港口",
+    "有救生員的海水浴場"
+   ],
+   "answer": "有救生員的海水浴場",
+   "explanation": "有救生員看守的合法地點，發生危險時才有人馬上救援。"
+  },
+  {
+   "id": "g3-activity-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "晚上有三件事：明天要交的作業、下週要還的書、想看的卡通。哪一個先做？",
+   "options": [
+    "明天要交的作業",
+    "想看的卡通",
+    "三件同時做",
+    "下週要還的書"
+   ],
+   "answer": "明天要交的作業",
+   "explanation": "先做時間最趕又重要的事，其他的再往後排。"
+  },
+  {
+   "id": "g3-activity-049",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "每個人都可以有生氣或難過的情緒嗎？",
+   "answer": "是",
+   "explanation": "每種情緒都是自然的，重要的是用合適的方法處理。"
+  },
+  {
+   "id": "g3-activity-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想問傳染病要怎麼預防，可以打哪一支防疫專線？",
+   "options": [
+    "1957",
+    "1966",
+    "1919",
+    "1922"
+   ],
+   "answer": "1922",
+   "explanation": "1922 是疾病管制署的防疫專線。"
+  },
+  {
+   "id": "g3-activity-051",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "計畫表訂好以後，就完全不可以修改嗎？",
+   "answer": "否",
+   "explanation": "發現時間不夠或太難時，可以調整計畫，讓自己做得到。"
+  },
+  {
+   "id": "g3-activity-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在海邊看到有人被海浪捲走，除了 119，還可以打哪一支電話？",
+   "options": [
+    "165",
+    "113",
+    "118",
+    "117"
+   ],
+   "answer": "118",
+   "explanation": "118 是海巡署的服務專線，可以通報海上的危險。"
+  },
+  {
+   "id": "g3-activity-053",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "只有要花錢才能用的東西，才叫做資源嗎？",
+   "answer": "否",
+   "explanation": "願意幫忙的人、圖書館和公園，都是可以運用的資源。"
+  },
+  {
+   "id": "g3-activity-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「情緒溫度計」是用高低不同的刻度，來表示什麼？",
+   "options": [
+    "今天有多熱",
+    "情緒有多強烈",
+    "朋友有幾個",
+    "發燒到幾度"
+   ],
+   "answer": "情緒有多強烈",
+   "explanation": "刻度越高表示情緒越強，可以幫自己察覺心情的變化。"
+  },
+  {
+   "id": "g3-activity-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把舊衣服改成抹布或袋子，這屬於哪一種做法？",
+   "options": [
+    "再利用",
+    "浪費",
+    "焚燒",
+    "掩埋"
+   ],
+   "answer": "再利用",
+   "explanation": "把不用的東西變成別的用途，就是再利用。"
+  },
+  {
+   "id": "g3-activity-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "每年 4 月 22 日，提醒大家愛護環境的是哪一個節日？",
+   "options": [
+    "國際兒童日",
+    "世界讀書日",
+    "植樹節",
+    "世界地球日"
+   ],
+   "answer": "世界地球日",
+   "explanation": "4 月 22 日是世界地球日，許多國家會舉辦環保活動。"
+  },
+  {
+   "id": "g3-activity-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "等一下要打針，小美很害怕，她的身體比較可能有什麼反應？",
+   "options": [
+    "手心流汗、心跳快",
+    "手心乾、心跳變慢",
+    "眼睛睜不開想睡覺",
+    "肚子很餓、流口水"
+   ],
+   "answer": "手心流汗、心跳快",
+   "explanation": "害怕時心跳會變快，手心也可能流汗，這是正常反應。"
+  },
+  {
+   "id": "g3-activity-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "一個人臉上有笑容，就一定表示他很開心嗎？",
+   "answer": "否",
+   "explanation": "有人緊張或難過時也會笑，要再看動作、聽他怎麼說才知道。"
+  },
+  {
+   "id": "g3-activity-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "明天要上臺表演，小美一直擔心會忘詞。她現在的心情最接近哪一個？",
+   "options": [
+    "得意",
+    "無聊",
+    "緊張",
+    "生氣"
+   ],
+   "answer": "緊張",
+   "explanation": "事情還沒發生就擔心做不好，這種心情是緊張。"
+  },
+  {
+   "id": "g3-activity-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小美的日記寫「今天很生氣」。加寫哪一項，最能幫她找出常生氣的原因？",
+   "options": [
+    "隔天要做的事",
+    "生氣前發生的事",
+    "今天吃的早餐",
+    "今天的日期"
+   ],
+   "answer": "生氣前發生的事",
+   "explanation": "把事情和心情寫在一起，看久了就能發現常讓自己生氣的原因。"
+  },
+  {
+   "id": "g3-activity-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "社區要辦跳蚤市場，需要很大的室內場地，可以向哪裡借？",
+   "options": [
+    "戶政事務所",
+    "衛生所",
+    "派出所",
+    "社區活動中心"
+   ],
+   "answer": "社區活動中心",
+   "explanation": "社區活動中心有大空間，提供居民辦活動使用。"
+  },
+  {
+   "id": "g3-activity-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "沒有地震，電梯卻停住不動，按開門鈕也沒用，接著先做什麼？",
+   "options": [
+    "用力跳讓它動",
+    "從天花板爬出去",
+    "按緊急呼叫鈕",
+    "用手把門扳開"
+   ],
+   "answer": "按緊急呼叫鈕",
+   "explanation": "按呼叫鈕請外面的人來救，自己扳門可能會摔落或夾傷。"
+  },
+  {
+   "id": "g3-activity-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小安深深吸一口氣再慢慢吐出來，做了好幾次。這樣做主要是為了什麼？",
+   "options": [
+    "讓肚子不會餓",
+    "讓身體放鬆下來",
+    "讓自己跑得更快",
+    "讓聲音變得更大"
+   ],
+   "answer": "讓身體放鬆下來",
+   "explanation": "慢慢呼吸能讓身體放鬆，心情也會跟著平靜一點。"
+  },
+  {
+   "id": "g3-activity-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一組，全部都是可以重複使用的東西？",
+   "options": [
+    "鐵湯匙、玻璃碗",
+    "塑膠袋、紙盤",
+    "免洗筷、紙杯",
+    "紙碗、鐵筷子"
+   ],
+   "answer": "鐵湯匙、玻璃碗",
+   "explanation": "鐵湯匙和玻璃碗洗乾淨就能再用，免洗筷、紙杯這些多半用一次就丟。"
+  },
+  {
+   "id": "g3-activity-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "晚上走在路邊，穿哪一種衣服最容易讓開車的人看見？",
+   "options": [
+    "全黑色的長雨衣",
+    "咖啡色的厚毛衣",
+    "深藍色的運動服",
+    "有反光條的外套"
+   ],
+   "answer": "有反光條的外套",
+   "explanation": "車燈照到反光條會很亮，駕駛人從遠處就能看見。"
+  },
+  {
+   "id": "g3-activity-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一句話，說的是自己的興趣？",
+   "options": [
+    "我有兩個妹妹",
+    "我愛看星星",
+    "我今年九歲",
+    "我住在臺南"
+   ],
+   "answer": "我愛看星星",
+   "explanation": "興趣是喜歡做的事，喜歡看星星就是一種興趣。"
+  },
+  {
+   "id": "g3-activity-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安第一天到新學校，又期待又害怕。這種心情說明了什麼？",
+   "options": [
+    "兩種情緒可一起出現",
+    "情緒只能有一種",
+    "他其實只有害怕",
+    "他其實只有期待"
+   ],
+   "answer": "兩種情緒可一起出現",
+   "explanation": "一個人可以同時有好幾種情緒，這很正常。"
+  },
+  {
+   "id": "g3-activity-068",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在野外看到漂亮的菇，可以摘回家煮來吃嗎？",
+   "answer": "否",
+   "explanation": "很多有毒的菇和能吃的長得很像，看外表分不出來。"
+  },
+  {
+   "id": "g3-activity-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一篇文章很長，想快速抓住重點，哪一種畫線的方法最好？",
+   "options": [
+    "只畫不認識的字",
+    "只畫每段第一字",
+    "只畫關鍵的詞句",
+    "每一行都畫一些"
+   ],
+   "answer": "只畫關鍵的詞句",
+   "explanation": "只畫關鍵的地方，重點才會清楚；全部畫線就看不出重點。"
+  },
+  {
+   "id": "g3-activity-070",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "邊看電視邊背課文，會比專心背更快記住嗎？",
+   "answer": "否",
+   "explanation": "一次做兩件事會分心，背得比較慢，也容易忘記。"
+  },
+  {
+   "id": "g3-activity-071",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "颱風快來的時候，海邊雖然還沒下雨，也有危險嗎？",
+   "answer": "是",
+   "explanation": "颱風還沒到，海邊就可能先有大浪，會把人捲走。"
+  },
+  {
+   "id": "g3-activity-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想學會摺紙飛機，下面哪一種資料最有幫助？",
+   "options": [
+    "色紙的價目表",
+    "一步一步的示範影片",
+    "介紹真飛機的文章",
+    "紙飛機比賽的照片"
+   ],
+   "answer": "一步一步的示範影片",
+   "explanation": "示範影片能看清楚每一步的動作，可以邊看邊做。"
+  },
+  {
+   "id": "g3-activity-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "心智圖最適合用來做哪一件事？",
+   "options": [
+    "練習寫字好看",
+    "記錄考試分數",
+    "整理重點的關係",
+    "計算數學題目"
+   ],
+   "answer": "整理重點的關係",
+   "explanation": "心智圖用線把主題和重點連起來，看得出它們的關係。"
+  },
+  {
+   "id": "g3-activity-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一種紙，不能放進廢紙回收？",
+   "options": [
+    "用過的衛生紙",
+    "看過的報紙",
+    "寫完的作業簿",
+    "拆開的紙箱"
+   ],
+   "answer": "用過的衛生紙",
+   "explanation": "用過的衛生紙髒了，不能再做成紙，要丟垃圾桶。"
+  },
+  {
+   "id": "g3-activity-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "讀故事時問「誰、什麼時候、在哪裡、發生什麼事」，這樣做有什麼用？",
+   "options": [
+    "讀得比別人更快",
+    "知道作者是誰",
+    "認識更多的國字",
+    "抓住故事的重點"
+   ],
+   "answer": "抓住故事的重點",
+   "explanation": "用這幾個問題整理，就能說出故事的重點。"
+  },
+  {
+   "id": "g3-activity-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "懷疑接到詐騙電話，可以打哪一支電話詢問？",
+   "options": [
+    "113",
+    "165",
+    "117",
+    "119"
+   ],
+   "answer": "165",
+   "explanation": "165 是反詐騙諮詢專線，可以幫忙判斷是不是詐騙。"
+  },
+  {
+   "id": "g3-activity-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小安一有空就想觀察昆蟲，看再久也不累。觀察昆蟲是他的什麼？",
+   "options": [
+    "興趣",
+    "獎品",
+    "功課",
+    "缺點"
+   ],
+   "answer": "興趣",
+   "explanation": "很想做、做了覺得開心的事，就是興趣。"
+  },
+  {
+   "id": "g3-activity-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安已經決定調查「學校哪裡最浪費水」，接下來先做什麼？",
+   "options": [
+    "公布調查的結果",
+    "畫宣導的海報",
+    "到各處觀察記錄",
+    "寫出改善的方法"
+   ],
+   "answer": "到各處觀察記錄",
+   "explanation": "題目決定後要先觀察、記錄，有了資料才能找原因、想辦法。"
+  },
+  {
+   "id": "g3-activity-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電視用遙控器關掉，但插頭還插著，會怎麼樣？",
+   "options": [
+    "完全不會用電",
+    "會自己充電",
+    "會讓電費變少",
+    "還是會用掉一點電"
+   ],
+   "answer": "還是會用掉一點電",
+   "explanation": "很多電器在待機時仍會用電，久不用可以關掉插座開關。"
+  },
+  {
+   "id": "g3-activity-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安把課文看了很多遍，覺得都會背了，考試卻寫不出來。他少做了什麼？",
+   "options": [
+    "蓋起課文自己背一次",
+    "把課文字寫更大",
+    "把課文讀得更快",
+    "再把課文多看一遍"
+   ],
+   "answer": "蓋起課文自己背一次",
+   "explanation": "看著課文會以為都會了，蓋起來背得出來才是真的記住。"
+  },
+  {
+   "id": "g3-activity-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "看到有人偷東西，應該打哪一支電話報案？",
+   "options": [
+    "119",
+    "118",
+    "110",
+    "165"
+   ],
+   "answer": "110",
+   "explanation": "110 是報警的電話，119 是火災和救護的電話。"
+  },
+  {
+   "id": "g3-activity-082",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "把學會的東西講給別人聽，也能幫自己記得更清楚嗎？",
+   "answer": "是",
+   "explanation": "要講清楚就得先想清楚，講的時候也等於再複習一次。"
+  },
+  {
+   "id": "g3-activity-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "當天來回的登山活動，為什麼還是要帶頭燈或手電筒？",
+   "options": [
+    "怕走路太無聊",
+    "怕天黑還沒下山",
+    "怕被太陽晒傷",
+    "怕背包太輕了"
+   ],
+   "answer": "怕天黑還沒下山",
+   "explanation": "走得比預計慢時，下山可能已經天黑，有燈才看得到路。"
+  },
+  {
+   "id": "g3-activity-084",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只要有做回收，就算多用免洗餐具也不會傷害環境嗎？",
+   "answer": "否",
+   "explanation": "做免洗餐具和回收都要用掉水和電，減少使用才是最好的辦法。"
+  },
+  {
+   "id": "g3-activity-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安沒有拿同學的筆，卻被說是他拿的。他最可能有哪一種感覺？",
+   "options": [
+    "得意",
+    "害羞",
+    "羨慕",
+    "委屈"
+   ],
+   "answer": "委屈",
+   "explanation": "沒有做錯卻被誤會，心裡難過，這種感覺叫委屈。"
+  },
+  {
+   "id": "g3-activity-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安看著圖說一遍才記得牢，小美要邊寫邊念。考試前兩人怎麼準備最好？",
+   "options": [
+    "兩個人都只用看的",
+    "兩個人都邊寫邊念",
+    "兩個人都看圖說一遍",
+    "照自己有效的方法做"
+   ],
+   "answer": "照自己有效的方法做",
+   "explanation": "適合每個人的方法不一定相同，試過後選有效的來用。"
+  },
+  {
+   "id": "g3-activity-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下面哪一個學習目標寫得最清楚，做完後能檢查有沒有做到？",
+   "options": [
+    "以後要多看一點書",
+    "每天讀書 20 分鐘",
+    "閱讀要變得很厲害",
+    "閱讀要比以前加油"
+   ],
+   "answer": "每天讀書 20 分鐘",
+   "explanation": "寫出做什麼、做多久，才能檢查有沒有做到。"
+  },
+  {
+   "id": "g3-activity-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一個說的是「情緒」，不是「行為」？",
+   "options": [
+    "覺得很委屈",
+    "大聲罵同學",
+    "把作業撕掉",
+    "用力關上門"
+   ],
+   "answer": "覺得很委屈",
+   "explanation": "委屈是心裡的感覺，是情緒；關門、罵人、撕作業是做出來的行為。"
+  },
+  {
+   "id": "g3-activity-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "拔插頭的時候，手要拿著哪裡才安全？",
+   "options": [
+    "電線中間的部分",
+    "電線靠電器的部分",
+    "插頭塑膠的部分",
+    "插頭金屬的部分"
+   ],
+   "answer": "插頭塑膠的部分",
+   "explanation": "拉電線容易把裡面的線拉斷，要拿著插頭的塑膠部分拔。"
+  },
+  {
+   "id": "g3-activity-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "放學後把今天學過的內容再看一次，叫做什麼？",
+   "options": [
+    "訂正",
+    "複習",
+    "預習",
+    "抄寫"
+   ],
+   "answer": "複習",
+   "explanation": "學過以後再看一次叫複習，可以記得比較久。"
+  },
+  {
+   "id": "g3-activity-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "瓦斯熱水器裝在陽臺，哪一種情形最容易讓人一氧化碳中毒？",
+   "options": [
+    "窗戶關緊又晾滿衣服",
+    "陽臺外面有大樹",
+    "窗戶全部都打開",
+    "陽臺沒有放東西"
+   ],
+   "answer": "窗戶關緊又晾滿衣服",
+   "explanation": "空氣不流通時瓦斯燒不完全，會產生一氧化碳。"
+  },
+  {
+   "id": "g3-activity-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在書裡想找「第三章從第幾頁開始」，看哪裡最快？",
+   "options": [
+    "封面",
+    "書背",
+    "最後一行",
+    "目錄"
+   ],
+   "answer": "目錄",
+   "explanation": "目錄會列出每一章的名稱和頁碼。"
+  },
+  {
+   "id": "g3-activity-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "餅乾盒裡寫著「乾燥劑」的小包，主要是用來做什麼的？",
+   "options": [
+    "補充營養",
+    "加強香味",
+    "吸走水氣",
+    "增加甜味"
+   ],
+   "answer": "吸走水氣",
+   "explanation": "乾燥劑會吸走水氣，讓餅乾保持酥脆，但它不能吃。"
+  },
+  {
+   "id": "g3-activity-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一組東西，兩樣都適合用來做堆肥？",
+   "options": [
+    "菜葉和果皮",
+    "果皮和塑膠袋",
+    "落葉和保麗龍",
+    "菜葉和鋁箔包"
+   ],
+   "answer": "菜葉和果皮",
+   "explanation": "菜葉和果皮會腐爛分解，塑膠袋、鋁箔包和保麗龍不容易分解。"
+  },
+  {
+   "id": "g3-activity-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在家聞到很濃的瓦斯味，下面哪一個動作最危險？",
+   "options": [
+    "關掉瓦斯開關",
+    "打開電燈開關",
+    "慢慢打開窗戶",
+    "走到屋子外面"
+   ],
+   "answer": "打開電燈開關",
+   "explanation": "開關電器會產生小火花，可能讓外漏的瓦斯爆炸。"
+  },
+  {
+   "id": "g3-activity-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安罵了妹妹，過一會兒想：「早知道就不要罵了。」這是哪一種心情？",
+   "options": [
+    "驚訝",
+    "得意",
+    "後悔",
+    "羨慕"
+   ],
+   "answer": "後悔",
+   "explanation": "做了以後希望自己當時沒有這樣做，就是後悔。"
+  },
+  {
+   "id": "g3-activity-097",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "睡眠不夠，會影響上課時的注意力嗎？",
+   "answer": "是",
+   "explanation": "睡不夠容易想睡、不專心，也比較難記住學過的內容。"
+  },
+  {
+   "id": "g3-activity-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同學有一輛新腳踏車，小美心想：「真好，我也想有。」這是哪一種心情？",
+   "options": [
+    "討厭",
+    "後悔",
+    "害怕",
+    "羨慕"
+   ],
+   "answer": "羨慕",
+   "explanation": "覺得別人擁有的很好，自己也希望有，就是羨慕。"
+  },
+  {
+   "id": "g3-activity-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "連續寫功課一小時後，開始看錯題目，最可能的原因是什麼？",
+   "options": [
+    "字寫得太漂亮",
+    "注意力已經累了",
+    "鉛筆已經太短了",
+    "題目自己變難了"
+   ],
+   "answer": "注意力已經累了",
+   "explanation": "注意力用久了會下降，短暫休息後再做，比較不會出錯。"
+  },
+  {
+   "id": "g3-activity-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電器上貼有「節能標章」，表示這臺電器有什麼特色？",
+   "options": [
+    "是回收材料做的",
+    "外觀設計比較美",
+    "能源效率比較好",
+    "可以使用比較久"
+   ],
+   "answer": "能源效率比較好",
+   "explanation": "有節能標章的電器，做一樣的事用掉的電比較少。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

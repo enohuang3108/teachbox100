@@ -1,0 +1,1314 @@
+{
+ "id": "g9-activity",
+ "title": "108 課綱 9 年級綜合活動",
+ "grade": 9,
+ "subject": "綜合",
+ "questions": [
+  {
+   "id": "g9-activity-001",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "摩洛哥常見的主食「庫斯庫斯」，外觀像小米，其實是用什麼做的？",
+   "options": [
+    "小麥",
+    "稻米",
+    "玉米",
+    "綠豆"
+   ],
+   "answer": "小麥",
+   "explanation": "庫斯庫斯是把粗粒小麥粉加水搓成小顆粒，再蒸熟來吃。"
+  },
+  {
+   "id": "g9-activity-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "依照猶太教傳統的潔食（kosher）規定，下列哪一種食物不符合？",
+   "options": [
+    "鮭魚沙拉",
+    "烤馬鈴薯",
+    "蘋果派",
+    "起司牛肉漢堡"
+   ],
+   "answer": "起司牛肉漢堡",
+   "explanation": "潔食規定肉類和乳製品不可以一起吃。"
+  },
+  {
+   "id": "g9-activity-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "世界童軍徽外圈的繩子，在下方打了哪一種結來象徵團結？",
+   "options": [
+    "接繩結",
+    "平結",
+    "雙套結",
+    "稱人結"
+   ],
+   "answer": "平結",
+   "explanation": "繩圈和平結代表世界童軍運動的團結與友誼。"
+  },
+  {
+   "id": "g9-activity-004",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "高中「免試入學」的「免試」，是指學校不另外舉辦入學考試嗎？",
+   "answer": "是",
+   "explanation": "不必參加學校自辦的入學考試；報名人數太多時，會用規定的項目比序。"
+  },
+  {
+   "id": "g9-activity-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "買延長線時，要確認它通過國家的安全檢驗，應該找哪一種標誌？",
+   "options": [
+    "節能標章",
+    "省水標章",
+    "商品檢驗標識",
+    "環保標章"
+   ],
+   "answer": "商品檢驗標識",
+   "explanation": "商品檢驗標識代表符合檢驗規定，沒有的不要買。"
+  },
+  {
+   "id": "g9-activity-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「里山倡議」裡的「里山」，指的是哪一種環境？",
+   "options": [
+    "禁止進入的火山",
+    "沒有人住的極地",
+    "村落旁的山林農田",
+    "高樓很多的城市"
+   ],
+   "answer": "村落旁的山林農田",
+   "explanation": "里山是人長期利用、又和自然共存的環境，倡議希望維持這種平衡。"
+  },
+  {
+   "id": "g9-activity-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "正式晚宴的邀請函寫著「black tie」，男性通常要怎麼穿？",
+   "options": [
+    "襯衫配黑色長領帶",
+    "西裝不必打領帶",
+    "一身黑色休閒服",
+    "晚禮服配黑領結"
+   ],
+   "answer": "晚禮服配黑領結",
+   "explanation": "black tie 是正式晚宴的服裝規定，指小晚禮服和黑色領結。"
+  },
+  {
+   "id": "g9-activity-008",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "韓國女性的傳統韓服，特色是上衣短、裙子長而蓬嗎？",
+   "answer": "是",
+   "explanation": "短上衣稱為赤古里，搭配高腰的長裙。"
+  },
+  {
+   "id": "g9-activity-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "住在沙漠地區的人，傳統上常穿寬鬆的長袍，主要是因為什麼？",
+   "options": [
+    "布料比較容易取得",
+    "遮陽又能通風",
+    "可以吸收更多陽光",
+    "能讓身體流更多汗"
+   ],
+   "answer": "遮陽又能通風",
+   "explanation": "長袍擋住強烈日曬，衣服裡的空氣流動，也幫助散熱。"
+  },
+  {
+   "id": "g9-activity-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "五專畢業後，可以取得哪一種學位？",
+   "options": [
+    "副學士",
+    "沒有學位",
+    "碩士",
+    "學士"
+   ],
+   "answer": "副學士",
+   "explanation": "取得副學士後，還可以讀二技或參加大學轉學考試。"
+  },
+  {
+   "id": "g9-activity-011",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩所學校都很喜歡，卻只能選一所而煩惱。心理學稱這種衝突為什麼？",
+   "options": [
+    "雙避衝突",
+    "趨避衝突",
+    "雙趨衝突",
+    "人際衝突"
+   ],
+   "answer": "雙趨衝突",
+   "explanation": "「趨」是想接近，兩個都想要、只能選一個，就是雙趨衝突。"
+  },
+  {
+   "id": "g9-activity-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "世界童軍徽上的百合花圖案，取自古地圖上用來指示什麼的記號？",
+   "options": [
+    "北方",
+    "港口",
+    "水源",
+    "城堡"
+   ],
+   "answer": "北方",
+   "explanation": "它提醒童軍像指北針一樣，指引正確的方向。"
+  },
+  {
+   "id": "g9-activity-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想在高中階段學汽車修護、烹飪等專業技術，最適合選哪一種高中？",
+   "options": [
+    "普通型高中",
+    "技術型高中",
+    "實驗型高中",
+    "單科型高中"
+   ],
+   "answer": "技術型高中",
+   "explanation": "技術型高中以專業科目和實習科目為主。"
+  },
+  {
+   "id": "g9-activity-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "國中教育會考的五個考科，每科成績都分成三個等級，表現最好的是哪一級？",
+   "options": [
+    "待加強",
+    "基礎",
+    "優等",
+    "精熟"
+   ],
+   "answer": "精熟",
+   "explanation": "三個等級由高到低是精熟、基礎、待加強。"
+  },
+  {
+   "id": "g9-activity-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "安地斯山區的「龐丘」是一大塊厚布，中間開洞套頭穿、方便穿脫。這最適合哪一種環境？",
+   "options": [
+    "早晚溫差大",
+    "終年炎熱潮溼",
+    "整天都在水邊",
+    "四季溫度不變"
+   ],
+   "answer": "早晚溫差大",
+   "explanation": "高山白天曬、夜晚冷，厚布能保暖擋風，熱了又容易脫下。"
+  },
+  {
+   "id": "g9-activity-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同時開設基本學科、專業和實習科目，讓學生試探後再選方向的是哪一種高中？",
+   "options": [
+    "普通型高中",
+    "技術型高中",
+    "單科型高中",
+    "綜合型高中"
+   ],
+   "answer": "綜合型高中",
+   "explanation": "還不確定要走學術或技職路線的人，可以在這裡先試探。"
+  },
+  {
+   "id": "g9-activity-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "選學校時，把興趣、距離、學費等因素列成表，加權打分數再比較。這是哪一種工具？",
+   "options": [
+    "生涯彩虹圖",
+    "心理測驗報告",
+    "生涯決策平衡單",
+    "學習歷程檔案"
+   ],
+   "answer": "生涯決策平衡單",
+   "explanation": "平衡單把考慮因素和重要程度寫出來，幫助比較不同選項。"
+  },
+  {
+   "id": "g9-activity-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "世界童軍大露營原則上每隔幾年舉辦一次？",
+   "options": [
+    "2 年",
+    "4 年",
+    "10 年",
+    "1 年"
+   ],
+   "answer": "4 年",
+   "explanation": "世界各國的童軍聚在一起露營、交流文化。"
+  },
+  {
+   "id": "g9-activity-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "牛仔褲最早流行時，主要是給哪一種人穿的？",
+   "options": [
+    "醫院裡的護理師",
+    "礦工等勞動者",
+    "參加晚宴的人",
+    "宮廷裡的貴族"
+   ],
+   "answer": "礦工等勞動者",
+   "explanation": "丹寧布厚實耐磨，口袋用鉚釘加強，適合粗重的工作。"
+  },
+  {
+   "id": "g9-activity-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「奧黛」是兩側開衩的長上衣配長褲，是哪一個國家的傳統服裝？",
+   "options": [
+    "越南",
+    "印度",
+    "泰國",
+    "日本"
+   ],
+   "answer": "越南",
+   "explanation": "奧黛是越南的傳統服裝，常在節慶和正式場合穿。"
+  },
+  {
+   "id": "g9-activity-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "以特定學科領域為核心，提供性向明顯的學生繼續發展潛能的是哪一種高中？",
+   "options": [
+    "技術型高中",
+    "普通型高中",
+    "綜合型高中",
+    "單科型高中"
+   ],
+   "answer": "單科型高中",
+   "explanation": "例如以體育、藝術或科學為核心課程的學校。"
+  },
+  {
+   "id": "g9-activity-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「先存再花」是先扣掉要存的錢，剩下的才拿來花。哪一個算式最符合這個想法？",
+   "options": [
+    "收入＋儲蓄＝支出",
+    "支出－收入＝儲蓄",
+    "收入－儲蓄＝支出",
+    "收入－支出＝儲蓄"
+   ],
+   "answer": "收入－儲蓄＝支出",
+   "explanation": "「收入－支出＝儲蓄」是花剩才存，常常存不到錢。"
+  },
+  {
+   "id": "g9-activity-023",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "世界上的「童軍」和「女童軍」，各有自己的國際組織嗎？",
+   "answer": "是",
+   "explanation": "童軍是世界童軍運動組織，女童軍是女童軍世界總會。"
+  },
+  {
+   "id": "g9-activity-024",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "在臺灣的山區發生意外，可以撥打 119 請求消防人員救援嗎？",
+   "answer": "是",
+   "explanation": "119 也受理山域事故，報案時要說清楚地點、人數和傷勢。"
+  },
+  {
+   "id": "g9-activity-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "泰雅族料理常用的香料「馬告」，是哪一種植物的果實？",
+   "options": [
+    "花椒",
+    "肉桂",
+    "八角",
+    "山胡椒"
+   ],
+   "answer": "山胡椒",
+   "explanation": "馬告帶有薑和檸檬的香氣，常用來煮湯、醃肉。"
+  },
+  {
+   "id": "g9-activity-026",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在蘇格蘭的傳統中，格紋裙只有女性才能穿嗎？",
+   "answer": "否",
+   "explanation": "蘇格蘭裙（kilt）傳統上是男性服裝，現在常在婚禮和慶典穿。"
+  },
+  {
+   "id": "g9-activity-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "爺爺會修水電，家裡的水管壞了就靠他。這是在運用家庭的哪一種資源？",
+   "options": [
+    "人力資源",
+    "自然資源",
+    "財力資源",
+    "物力資源"
+   ],
+   "answer": "人力資源",
+   "explanation": "家人的時間、知識和技能都是人力資源。"
+  },
+  {
+   "id": "g9-activity-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "技術型高中的「廣告設計科」，屬於哪一個群？",
+   "options": [
+    "家政群",
+    "商業與管理群",
+    "設計群",
+    "外語群"
+   ],
+   "answer": "設計群",
+   "explanation": "設計群還包括室內設計、多媒體設計等科。"
+  },
+  {
+   "id": "g9-activity-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "正式西餐的座位上，屬於自己的麵包盤通常放在哪一邊？",
+   "options": [
+    "右手邊",
+    "左手邊",
+    "正前方",
+    "水杯的旁邊"
+   ],
+   "answer": "左手邊",
+   "explanation": "麵包在左、飲料在右，和鄰座排在一起時才不會拿錯。"
+  },
+  {
+   "id": "g9-activity-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「快時尚」大量生產、很快換季，最常被批評會造成哪一種環境問題？",
+   "options": [
+    "大量衣物被丟棄",
+    "噪音變得更嚴重",
+    "臭氧層破洞擴大",
+    "核廢料增加"
+   ],
+   "answer": "大量衣物被丟棄",
+   "explanation": "衣服便宜、穿沒幾次就丟，生產時也耗用很多水和能源。"
+  },
+  {
+   "id": "g9-activity-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "考試壓力很大時，去找出弱點並重排讀書計畫，屬於哪一種因應方式？",
+   "options": [
+    "逃避式的因應",
+    "依賴他人的因應",
+    "情緒焦點因應",
+    "問題焦點因應"
+   ],
+   "answer": "問題焦點因應",
+   "explanation": "直接處理壓力的來源是問題焦點；聽音樂放鬆是情緒焦點。"
+  },
+  {
+   "id": "g9-activity-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在泰雅族的傳統分工中，哪一種技藝主要由女性學習、代代相傳？",
+   "options": [
+    "打獵",
+    "編漁網",
+    "織布",
+    "打造刀具"
+   ],
+   "answer": "織布",
+   "explanation": "泰雅族以苧麻織布聞名，傳統上由女性學習織布，男性負責打獵。"
+  },
+  {
+   "id": "g9-activity-033",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "讀技術型高中的學生，畢業後就不能再讀大學了嗎？",
+   "answer": "否",
+   "explanation": "可以升讀科技大學，也可以報考一般大學或先就業。"
+  },
+  {
+   "id": "g9-activity-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "幼童軍活動常用一本英國小說的角色當作背景，是哪一本？",
+   "options": [
+    "《愛麗絲夢遊》",
+    "《叢林奇談》",
+    "《小王子》",
+    "《金銀島》"
+   ],
+   "answer": "《叢林奇談》",
+   "explanation": "故事裡的狼孩毛克利和動物朋友，常出現在幼童軍活動中。"
+  },
+  {
+   "id": "g9-activity-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "技術型高中的學生想升科技大學，最常參加哪一種考試？",
+   "options": [
+    "統一入學測驗",
+    "技術士技能檢定",
+    "國中教育會考",
+    "公務人員考試"
+   ],
+   "answer": "統一入學測驗",
+   "explanation": "簡稱統測，分成共同科目和各群類的專業科目。"
+  },
+  {
+   "id": "g9-activity-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把兩根木棍以直角交叉，牢牢綁成十字形，常用哪一種結？",
+   "options": [
+    "剪立結",
+    "雙半結",
+    "方回結",
+    "接繩結"
+   ],
+   "answer": "方回結",
+   "explanation": "方回結在直角交叉處繞緊再收緊，搭桌子和架子都會用到。"
+  },
+  {
+   "id": "g9-activity-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "隊友淋溼後一直發抖、說話不清楚，可能是失溫。移到避風處後，先怎麼處理？",
+   "options": [
+    "讓他喝酒暖身",
+    "換掉溼衣服保暖",
+    "用力搓揉手腳",
+    "用很燙的水沖澡"
+   ],
+   "answer": "換掉溼衣服保暖",
+   "explanation": "溼衣服會一直帶走體溫；喝酒會讓熱散得更快。"
+  },
+  {
+   "id": "g9-activity-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "依照印度的傳統禮儀，用手吃飯時通常用哪一隻手？",
+   "options": [
+    "雙手一起",
+    "慣用的那隻手",
+    "左手",
+    "右手"
+   ],
+   "answer": "右手",
+   "explanation": "傳統上左手用來處理清潔，所以拿食物用右手。"
+  },
+  {
+   "id": "g9-activity-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "選校時說「爸媽幫我決定就好」，這屬於哪一種做決定的類型？",
+   "options": [
+    "計畫型",
+    "依賴型",
+    "理性型",
+    "直覺型"
+   ],
+   "answer": "依賴型",
+   "explanation": "依賴型把決定交給別人，容易忽略自己的興趣和能力。"
+  },
+  {
+   "id": "g9-activity-040",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "同一種飲料要買 3 瓶，「買 2 送 1」比「每瓶打 7 折」便宜嗎？",
+   "answer": "是",
+   "explanation": "買 2 送 1 付 2 瓶的錢，7 折要付 0.7×3＝2.1 瓶的錢。"
+  },
+  {
+   "id": "g9-activity-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "爸媽利用社區圖書館和里民活動中心帶孩子活動。這是在運用哪一種資源？",
+   "options": [
+    "社區資源",
+    "財力資源",
+    "天然資源",
+    "人力資源"
+   ],
+   "answer": "社區資源",
+   "explanation": "公共設施和服務都是可以善用的社區資源。"
+  },
+  {
+   "id": "g9-activity-042",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "在韓國的傳統用餐習慣中，把飯碗端起來吃才有禮貌嗎？",
+   "answer": "否",
+   "explanation": "韓國習慣把飯碗放在桌上，用湯匙吃飯；日本才習慣端碗。"
+  },
+  {
+   "id": "g9-activity-043",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "有些線上訂閱服務的免費試用到期後，會自動開始扣款嗎？",
+   "answer": "是",
+   "explanation": "試用前要看清楚條款，不想續訂就記得在到期前取消。"
+  },
+  {
+   "id": "g9-activity-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把兩根木棍的一端綁在一起，再張開立成「人」字架，要用哪一種結？",
+   "options": [
+    "稱人結",
+    "方回結",
+    "剪立結",
+    "平結"
+   ],
+   "answer": "剪立結",
+   "explanation": "剪立結綁好後可以把兩根木棍張開，常用來架設立架。"
+  },
+  {
+   "id": "g9-activity-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "家庭平時存一筆「緊急預備金」，主要是為了應付哪一種狀況？",
+   "options": [
+    "新款手機上市",
+    "每個月的水電費",
+    "百貨公司週年慶",
+    "突然失業或生病"
+   ],
+   "answer": "突然失業或生病",
+   "explanation": "緊急預備金要留給無法預料的事，隨時能領出來。"
+  },
+  {
+   "id": "g9-activity-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在步道上驚動了虎頭蜂，牠們開始追人，應該怎麼做？",
+   "options": [
+    "噴香水蓋住氣味",
+    "護住頭頸快速離開",
+    "趴在原地不要動",
+    "揮動外套趕走牠們"
+   ],
+   "answer": "護住頭頸快速離開",
+   "explanation": "揮打會激怒更多虎頭蜂，要壓低身體、護住頭頸，趕快遠離。"
+  },
+  {
+   "id": "g9-activity-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "印尼和馬來西亞常見的「沙龍」，通常是怎麼穿的？",
+   "options": [
+    "前面扣扣子的外套",
+    "從頭套下的毛衣",
+    "一塊布圍在腰間",
+    "綁在頭上的長巾"
+   ],
+   "answer": "一塊布圍在腰間",
+   "explanation": "沙龍是一大塊布或縫成筒狀的布，圍在腰間穿，通風又涼爽。"
+  },
+  {
+   "id": "g9-activity-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用手電筒打出摩斯電碼的「SOS」，正確的順序是什麼？",
+   "options": [
+    "六短一長",
+    "三短三短三長",
+    "三長三短三長",
+    "三短三長三短"
+   ],
+   "answer": "三短三長三短",
+   "explanation": "S 是三短，O 是三長，連起來就是三短、三長、三短。"
+  },
+  {
+   "id": "g9-activity-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吃正式西餐時，盤子兩側擺了好幾副刀叉，應該怎麼使用？",
+   "options": [
+    "從最外側開始用",
+    "從最內側開始用",
+    "隨便選一副就好",
+    "先用最大的一副"
+   ],
+   "answer": "從最外側開始用",
+   "explanation": "餐具依上菜順序由外往內擺，每道菜用最外側的一副。"
+  },
+  {
+   "id": "g9-activity-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「紗麗」是哪一個國家常見的女性傳統服裝？",
+   "options": [
+    "墨西哥",
+    "印度",
+    "越南",
+    "韓國"
+   ],
+   "answer": "印度",
+   "explanation": "紗麗是一塊好幾公尺長的布，纏繞在腰間，再披到肩上。"
+  },
+  {
+   "id": "g9-activity-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "又酸又辣的蝦湯「冬蔭功」，是哪一個國家的代表料理？",
+   "options": [
+    "韓國",
+    "印度",
+    "日本",
+    "泰國"
+   ],
+   "answer": "泰國",
+   "explanation": "冬蔭功用香茅、檸檬葉、南薑和辣椒調味，是泰國名湯。"
+  },
+  {
+   "id": "g9-activity-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "聯合國把每年 12 月 5 日訂為哪一個紀念日？",
+   "options": [
+    "世界人權日",
+    "國際家庭日",
+    "國際志工日",
+    "國際青年日"
+   ],
+   "answer": "國際志工日",
+   "explanation": "這一天用來肯定志工的貢獻。"
+  },
+  {
+   "id": "g9-activity-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "日本人忌諱用筷子把食物傳到對方的筷子上，因為這個動作像什麼？",
+   "options": [
+    "火化後撿骨",
+    "武士決鬥",
+    "餵食嬰兒",
+    "寺廟抽籤"
+   ],
+   "answer": "火化後撿骨",
+   "explanation": "日本喪禮撿骨時，會用筷子傳遞遺骨，所以用餐時要避免。"
+  },
+  {
+   "id": "g9-activity-054",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在空曠的草地上遇到打雷，躲在單獨一棵大樹下比較安全嗎？",
+   "answer": "否",
+   "explanation": "單獨的高大物體容易被雷擊中，電流還會傳到樹旁邊的人。"
+  },
+  {
+   "id": "g9-activity-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "東京的時間比臺灣快 1 小時。飛機臺灣時間下午 2 點起飛，飛 3 小時，抵達時東京是幾點？",
+   "options": [
+    "下午 7 點",
+    "下午 6 點",
+    "下午 4 點",
+    "下午 5 點"
+   ],
+   "answer": "下午 6 點",
+   "explanation": "抵達時臺灣是下午 5 點，東京再快 1 小時，是下午 6 點。"
+  },
+  {
+   "id": "g9-activity-056",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "完全沒有壓力的時候，人的表現一定最好嗎？",
+   "answer": "否",
+   "explanation": "適度的壓力能讓人專心、有動力，太大或太小表現都會變差。"
+  },
+  {
+   "id": "g9-activity-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "帛琉、夏威夷等地限制販售含有某些成分的防晒乳，主要是為了保護什麼？",
+   "options": [
+    "珊瑚",
+    "椰子樹",
+    "海鳥的巢",
+    "遊客的皮膚"
+   ],
+   "answer": "珊瑚",
+   "explanation": "研究發現部分防晒成分可能傷害珊瑚，也可以改穿長袖防晒。"
+  },
+  {
+   "id": "g9-activity-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下列哪一種是臺灣客家族群具代表性的傳統服裝？",
+   "options": [
+    "丁字褲",
+    "馬褂",
+    "藍衫",
+    "旗袍"
+   ],
+   "answer": "藍衫",
+   "explanation": "藍衫樣式簡單、布料耐穿，方便工作。"
+  },
+  {
+   "id": "g9-activity-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一臺單車現金價 5400 元，分期要每月付 500 元、付 12 期。選分期會多付多少？",
+   "options": [
+    "500 元",
+    "900 元",
+    "1000 元",
+    "600 元"
+   ],
+   "answer": "600 元",
+   "explanation": "500×12＝6000，6000－5400＝600。"
+  },
+  {
+   "id": "g9-activity-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「童軍空中大會」（JOTA）讓各國童軍不用出國就能交流，主要是用什麼設備？",
+   "options": [
+    "業餘無線電",
+    "熱氣球",
+    "信鴿",
+    "傳真機"
+   ],
+   "answer": "業餘無線電",
+   "explanation": "JOTA 是 Jamboree on the Air 的縮寫，每年 10 月舉行。"
+  },
+  {
+   "id": "g9-activity-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "童軍運動的創始人是誰？",
+   "options": [
+    "南丁格爾",
+    "貝登堡",
+    "林肯",
+    "諾貝爾"
+   ],
+   "answer": "貝登堡",
+   "explanation": "英國的貝登堡在 1907 年舉辦試驗露營，開始了童軍運動。"
+  },
+  {
+   "id": "g9-activity-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "技術型高中的「資料處理科」，屬於哪一個群？",
+   "options": [
+    "外語群",
+    "電機與電子群",
+    "設計群",
+    "商業與管理群"
+   ],
+   "answer": "商業與管理群",
+   "explanation": "資料處理科結合商業和電腦應用，和會計、國貿同一群。"
+  },
+  {
+   "id": "g9-activity-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種高中以基本學科為主，注重培養通識能力？",
+   "options": [
+    "技術型高中",
+    "單科型高中",
+    "普通型高中",
+    "綜合型高中"
+   ],
+   "answer": "普通型高中",
+   "explanation": "普通型高中以國文、英文、數學等基本學科為主。"
+  },
+  {
+   "id": "g9-activity-064",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "省水標章分成「金級」和「普級」，金級比普級更省水嗎？",
+   "answer": "是",
+   "explanation": "金級的用水標準比普級更嚴格，選購水龍頭和馬桶時可以參考。"
+  },
+  {
+   "id": "g9-activity-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用 SWOT 分析自己時，S 是優勢、W 是劣勢、O 是機會，T 是什麼？",
+   "options": [
+    "威脅",
+    "時間",
+    "團隊",
+    "目標"
+   ],
+   "answer": "威脅",
+   "explanation": "T 是 threat，指外在環境中不利的因素。"
+  },
+  {
+   "id": "g9-activity-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "舒伯（Super）用「生涯彩虹圖」表示什麼？",
+   "options": [
+    "六種興趣的類型",
+    "每種職業的薪水",
+    "各校的錄取順序",
+    "一生扮演的角色"
+   ],
+   "answer": "一生扮演的角色",
+   "explanation": "圖中畫出孩子、學生、工作者等角色在不同年齡的分量。"
+  },
+  {
+   "id": "g9-activity-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「拉姆薩公約」主要保護的是哪一種環境？",
+   "options": [
+    "沙漠",
+    "冰河",
+    "溼地",
+    "高山"
+   ],
+   "answer": "溼地",
+   "explanation": "公約 1971 年在伊朗拉姆薩簽訂，保護溼地和依賴它的水鳥。"
+  },
+  {
+   "id": "g9-activity-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「華盛頓公約」限制象牙等商品的國際買賣，主要目的是什麼？",
+   "options": [
+    "增加政府的稅收",
+    "保護瀕危動植物",
+    "減少商品的仿冒",
+    "保護本國的產業"
+   ],
+   "answer": "保護瀕危動植物",
+   "explanation": "公約管制瀕臨絕種野生動植物的國際貿易。"
+  },
+  {
+   "id": "g9-activity-069",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "發現硬蜱咬在皮膚上，用打火機燒牠，是正確的移除方法嗎？",
+   "answer": "否",
+   "explanation": "火燒會刺激硬蜱吐出更多液體，也會燙傷，應該用鑷子移除。"
+  },
+  {
+   "id": "g9-activity-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吃西餐時把刀叉平行並排放在盤子上，通常是在告訴服務生什麼？",
+   "options": [
+    "已經用餐完畢",
+    "只是休息一下",
+    "想要再加一份",
+    "餐點不好吃"
+   ],
+   "answer": "已經用餐完畢",
+   "explanation": "刀叉並排表示可以收走；分開擺成八字形表示還要繼續吃。"
+  },
+  {
+   "id": "g9-activity-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "手被蛇咬到後，為什麼要儘快拿下戒指和手錶？",
+   "options": [
+    "金屬會讓毒性變強",
+    "金屬會吸引毒液",
+    "避免弄丟貴重物品",
+    "患部可能會腫脹"
+   ],
+   "answer": "患部可能會腫脹",
+   "explanation": "腫起來以後戒指會卡住，影響血液循環。"
+  },
+  {
+   "id": "g9-activity-072",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "童軍的「木章訓練」，主要是為哪一種人辦理的？",
+   "options": [
+    "準備晉級的童軍",
+    "剛入團的幼童軍",
+    "帶領童軍的成人",
+    "童軍的家長"
+   ],
+   "answer": "帶領童軍的成人",
+   "explanation": "完成訓練的服務員會得到小木珠串成的木章。"
+  },
+  {
+   "id": "g9-activity-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在高山上頭痛、嘔吐，懷疑是高山症，症狀越來越嚴重時最有效的處理是什麼？",
+   "options": [
+    "繼續走到山頂",
+    "往低處移動",
+    "快跑增加心跳",
+    "喝酒幫助入睡"
+   ],
+   "answer": "往低處移動",
+   "explanation": "國家公園署提醒，面對高山症的原則是下撤、下撤、再下撤。"
+  },
+  {
+   "id": "g9-activity-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "九年級學生每週到合作的高職或職訓單位，試探烹飪、機械等職群。這是什麼課程？",
+   "options": [
+    "資優教育課程",
+    "補救教學課程",
+    "技藝教育課程",
+    "雙語實驗課程"
+   ],
+   "answer": "技藝教育課程",
+   "explanation": "技藝教育課程讓國中生提早試探職業興趣，作為升學參考。"
+  },
+  {
+   "id": "g9-activity-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有些國家要求旅客先申請許可，貼在護照上或用電子方式核發。這種文件叫什麼？",
+   "options": [
+    "簽證",
+    "國際駕照",
+    "身分證",
+    "登機證"
+   ],
+   "answer": "簽證",
+   "explanation": "護照是自己國家發的身分證明，簽證是對方國家核發的入境許可。"
+  },
+  {
+   "id": "g9-activity-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "技術型高中的「幼兒保育科」，屬於哪一個群？",
+   "options": [
+    "外語群",
+    "家政群",
+    "藝術群",
+    "餐旅群"
+   ],
+   "answer": "家政群",
+   "explanation": "家政群還包括家政科、服裝科、美容科等。"
+  },
+  {
+   "id": "g9-activity-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "英文簡稱 UNICEF 的聯合國組織，主要關心哪一群人的權益？",
+   "options": [
+    "記者",
+    "運動員",
+    "農民",
+    "兒童"
+   ],
+   "answer": "兒童",
+   "explanation": "UNICEF 是聯合國兒童基金會，工作包括疫苗、教育和救援。"
+  },
+  {
+   "id": "g9-activity-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "中年人要同時照顧年老的父母和還沒獨立的子女，常被稱為哪一種人？",
+   "options": [
+    "銀髮族",
+    "三明治世代",
+    "頂客族",
+    "單身貴族"
+   ],
+   "answer": "三明治世代",
+   "explanation": "他們夾在上下兩代中間，照顧與經濟的負擔都比較重。"
+  },
+  {
+   "id": "g9-activity-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "每年 2 月 22 日是世界童軍的紀念日，這一天的由來是什麼？",
+   "options": [
+    "第一次露營的日子",
+    "童軍手冊出版日",
+    "童軍總會成立日",
+    "創始人的生日"
+   ],
+   "answer": "創始人的生日",
+   "explanation": "這一天是貝登堡和夫人的生日，女童軍稱為懷念日。"
+  },
+  {
+   "id": "g9-activity-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在山上聽到國際山難求救訊號，要用 1 分鐘發出幾次訊號來回應？",
+   "options": [
+    "1 次",
+    "6 次",
+    "3 次",
+    "12 次"
+   ],
+   "answer": "3 次",
+   "explanation": "求救是 1 分鐘 6 次，回應是 1 分鐘 3 次，並且要幫忙報案。"
+  },
+  {
+   "id": "g9-activity-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "每年 4 月 22 日，許多國家會舉辦環保活動，這一天是什麼日子？",
+   "options": [
+    "世界地球日",
+    "世界水資源日",
+    "世界海洋日",
+    "世界動物日"
+   ],
+   "answer": "世界地球日",
+   "explanation": "世界地球日從 1970 年開始，提醒大家關心環境。"
+  },
+  {
+   "id": "g9-activity-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在日本用餐時，把筷子直直插在飯上很失禮，因為會讓人想到什麼？",
+   "options": [
+    "浪費食物",
+    "想要打架",
+    "食物不夠",
+    "祭拜往生者"
+   ],
+   "answer": "祭拜往生者",
+   "explanation": "日本喪禮會供奉一碗插著筷子的飯，臺灣也有類似的忌諱。"
+  },
+  {
+   "id": "g9-activity-083",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "被毒蛇咬到，可以用嘴巴把毒液吸出來嗎？",
+   "answer": "否",
+   "explanation": "吸不出多少毒液，還可能感染或傷到施救的人，要儘快就醫。"
+  },
+  {
+   "id": "g9-activity-084",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "出國旅行吃不完的新鮮水果，可以放在行李直接帶回臺灣嗎？",
+   "answer": "否",
+   "explanation": "水果可能帶有害蟲和病菌，入境時不可以自行攜帶。"
+  },
+  {
+   "id": "g9-activity-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "墨西哥料理「塔可」的傳統薄餅，主要用哪一種作物做成？",
+   "options": [
+    "馬鈴薯",
+    "玉米",
+    "燕麥",
+    "稻米"
+   ],
+   "answer": "玉米",
+   "explanation": "玉米原產於中美洲，是墨西哥飲食的主食。"
+  },
+  {
+   "id": "g9-activity-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想參加比賽，又很怕輸了丟臉。心理學稱這種衝突為什麼？",
+   "options": [
+    "趨避衝突",
+    "雙避衝突",
+    "人際衝突",
+    "雙趨衝突"
+   ],
+   "answer": "趨避衝突",
+   "explanation": "同一件事又想要、又想躲開，就是趨避衝突。"
+  },
+  {
+   "id": "g9-activity-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小美每月零用錢 1000 元，午餐用 600 元、交通用 150 元，剩下的一半存起來。她每月存多少？",
+   "options": [
+    "200 元",
+    "375 元",
+    "125 元",
+    "250 元"
+   ],
+   "answer": "125 元",
+   "explanation": "1000－600－150＝250，250÷2＝125。"
+  },
+  {
+   "id": "g9-activity-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "製作蠟染布時，染色前先用蠟在布上畫花紋。蠟的作用是什麼？",
+   "options": [
+    "擋住染料",
+    "讓顏色更鮮豔",
+    "讓布變得更軟",
+    "讓染料更快乾"
+   ],
+   "answer": "擋住染料",
+   "explanation": "有蠟的地方染不上顏色，把蠟去掉後就出現花紋。"
+  },
+  {
+   "id": "g9-activity-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "參觀泰國的佛教寺廟，服裝上最需要注意什麼？",
+   "options": [
+    "要戴帽子進殿",
+    "要穿鞋子進殿",
+    "遮住肩膀和膝蓋",
+    "要穿白色的上衣"
+   ],
+   "answer": "遮住肩膀和膝蓋",
+   "explanation": "無袖上衣和短褲不合適，進殿前通常還要脫鞋、脫帽。"
+  },
+  {
+   "id": "g9-activity-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "規畫家庭預算時，下列哪一項屬於每個月的「固定支出」？",
+   "options": [
+    "買新衣服",
+    "房租",
+    "朋友聚餐",
+    "看電影"
+   ],
+   "answer": "房租",
+   "explanation": "固定支出是每個月都要付、金額差不多的費用。"
+  },
+  {
+   "id": "g9-activity-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "國際通用的山難求救訊號，是在 1 分鐘內吹哨或閃燈幾次，再停 1 分鐘重複？",
+   "options": [
+    "10 次",
+    "3 次",
+    "20 次",
+    "6 次"
+   ],
+   "answer": "6 次",
+   "explanation": "1 分鐘 6 次、停 1 分鐘，一直重複，直到有人回應。"
+  },
+  {
+   "id": "g9-activity-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "觀光客太多，讓當地的交通、物價和環境都受不了。這種現象叫什麼？",
+   "options": [
+    "生態旅遊",
+    "過度旅遊",
+    "永續旅遊",
+    "深度旅遊"
+   ],
+   "answer": "過度旅遊",
+   "explanation": "有些城市開始限制遊客人數，減輕居民和環境的負擔。"
+  },
+  {
+   "id": "g9-activity-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "聯合國的「永續發展目標」（SDGs）一共有幾項？",
+   "options": [
+    "12 項",
+    "30 項",
+    "7 項",
+    "17 項"
+   ],
+   "answer": "17 項",
+   "explanation": "包含消除貧窮、優質教育、氣候行動等 17 項目標。"
+  },
+  {
+   "id": "g9-activity-094",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "要先讀完三年高中，才能報考「五專」嗎？",
+   "answer": "否",
+   "explanation": "國中畢業就可以讀五專，課程五年一貫，重視實習和專業技術。"
+  },
+  {
+   "id": "g9-activity-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "招待遵守清真飲食的穆斯林朋友，下列哪一道菜明顯不符合規定？",
+   "options": [
+    "清炒高麗菜",
+    "番茄炒蛋",
+    "蔥爆豬肉",
+    "烤鮭魚"
+   ],
+   "answer": "蔥爆豬肉",
+   "explanation": "伊斯蘭教的飲食規定不吃豬肉，也不喝酒；其他菜也要留意調味料。"
+  },
+  {
+   "id": "g9-activity-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下列哪一種做法，屬於露營時的「無具炊事」？",
+   "options": [
+    "用竹筒裝米烤熟",
+    "用電鍋煮飯",
+    "用平底鍋煎蛋",
+    "用卡式爐煮湯"
+   ],
+   "answer": "用竹筒裝米烤熟",
+   "explanation": "無具炊事不用鍋子等炊具，改用竹筒、葉子等材料來煮食物。"
+  },
+  {
+   "id": "g9-activity-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1907 年，童軍的第一次試驗露營在英國哪一座島上舉行？",
+   "options": [
+    "懷特島",
+    "天空島",
+    "曼島",
+    "白浪島"
+   ],
+   "answer": "白浪島",
+   "explanation": "二十名左右的少年在島上體驗露營、觀察和小隊生活。"
+  },
+  {
+   "id": "g9-activity-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "買冷氣時看到「能源效率分級標示」，標示幾級的最省電？",
+   "options": [
+    "1 級",
+    "10 級",
+    "3 級",
+    "5 級"
+   ],
+   "answer": "1 級",
+   "explanation": "分成 1 到 5 級，1 級的能源效率最好。"
+  },
+  {
+   "id": "g9-activity-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "孩子長大離家以後，家裡又只剩夫妻兩人。家庭發展理論稱這個時期為什麼？",
+   "options": [
+    "新婚期",
+    "學齡期",
+    "空巢期",
+    "育兒期"
+   ],
+   "answer": "空巢期",
+   "explanation": "空巢期的夫妻要重新安排生活重心和相處方式。"
+  },
+  {
+   "id": "g9-activity-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "依照常見的西餐禮儀，中途離開座位、還會再回來時，餐巾可以放在哪裡？",
+   "options": [
+    "折好交給服務生",
+    "自己的椅子上",
+    "盤子的正中央",
+    "隔壁的座位上"
+   ],
+   "answer": "自己的椅子上",
+   "explanation": "放在椅子上表示還會回來，也不會弄髒桌面。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

@@ -240,16 +240,23 @@ export function checkBank(bank: unknown, entry: CatalogBank, meta: BankMeta): st
 
 /** 跨題庫找重複的題目 */
 export function checkAcross(banks: { id: string; questions: Question[] }[]): string[] {
-  // 數字不同的不算重複（tooSimilar），先照數字分組，少比很多
-  const seen = new Map<string, { bank: string; q: Question }[]>();
+  const all = banks.flatMap(({ id, questions }) => questions.map((q) => ({ bank: id, q, pairs: bigrams(q.text) })));
+  // 每個相鄰兩字出現在哪幾題：只比共用得夠多的，不用幾千題兩兩比
+  const where = new Map<string, number[]>();
   const problems: string[] = [];
-  for (const { id, questions } of banks)
-    for (const q of questions) {
-      const group = seen.get(digits(q.text)) ?? [];
-      for (const old of group) if (old.bank !== id && tooSimilar(old.q, q)) problems.push(`${old.q.id} 與 ${q.id} 太像：「${old.q.text}」「${q.text}」`);
-      group.push({ bank: id, q });
-      seen.set(digits(q.text), group);
+  all.forEach(({ bank, q, pairs }, n) => {
+    const shared = new Map<number, number>();
+    for (const g of pairs) {
+      const seen = where.get(g) ?? [];
+      for (const k of seen) shared.set(k, (shared.get(k) ?? 0) + 1);
+      seen.push(n);
+      where.set(g, seen);
     }
+    for (const [k, count] of shared) {
+      const old = all[k];
+      if (old.bank !== bank && 2 * count >= SIMILAR * (pairs.size + old.pairs.size) && tooSimilar(old.q, q)) problems.push(`${old.q.id} 與 ${q.id} 太像：「${old.q.text}」「${q.text}」`);
+    }
+  });
   return problems;
 }
 

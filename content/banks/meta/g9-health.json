@@ -1,0 +1,343 @@
+{
+ "questions": {
+  "g9-health-001": {
+   "topic": "體適能與運動處方"
+  },
+  "g9-health-002": {
+   "topic": "身體意象與體重管理"
+  },
+  "g9-health-003": {
+   "topic": "自我認同與人際溝通"
+  },
+  "g9-health-004": {
+   "topic": "體適能與運動處方"
+  },
+  "g9-health-005": {
+   "topic": "懷孕生理與人生階段",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=500&pid=422"
+  },
+  "g9-health-006": {
+   "topic": "體適能與運動處方",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=9739"
+  },
+  "g9-health-007": {
+   "topic": "懷孕生理與人生階段",
+   "source": "https://mammy.hpa.gov.tw/Home/NewsKBContent?id=3571&type=01"
+  },
+  "g9-health-008": {
+   "topic": "情緒壓力與心理健康"
+  },
+  "g9-health-009": {
+   "topic": "身體意象與體重管理",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=883"
+  },
+  "g9-health-010": {
+   "topic": "體適能與運動處方"
+  },
+  "g9-health-011": {
+   "topic": "懷孕生理與人生階段",
+   "source": "https://www.mohw.gov.tw/cp-2772-12164-1.html"
+  },
+  "g9-health-012": {
+   "topic": "環境與社區健康"
+  },
+  "g9-health-013": {
+   "topic": "情緒壓力與心理健康",
+   "source": "https://wellbeing.mohw.gov.tw/nor/pstunt/1/3111"
+  },
+  "g9-health-014": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-015": {
+   "topic": "懷孕生理與人生階段"
+  },
+  "g9-health-016": {
+   "topic": "情緒壓力與心理健康",
+   "source": "https://wellbeing.mohw.gov.tw/nor/pstunt/1/3111"
+  },
+  "g9-health-017": {
+   "topic": "自我認同與人際溝通"
+  },
+  "g9-health-018": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-019": {
+   "topic": "體適能與運動處方"
+  },
+  "g9-health-020": {
+   "topic": "身體意象與體重管理"
+  },
+  "g9-health-021": {
+   "topic": "情緒壓力與心理健康"
+  },
+  "g9-health-022": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-023": {
+   "topic": "情緒壓力與心理健康",
+   "source": "https://nant.mohw.gov.tw/?aid=509&iid=350&page_name=detail&pid=57"
+  },
+  "g9-health-024": {
+   "topic": "自我認同與人際溝通",
+   "source": "https://dep.mohw.gov.tw/DOPs/cp-1183-6499-105.html"
+  },
+  "g9-health-025": {
+   "topic": "身體意象與體重管理",
+   "source": "https://www.mohw.gov.tw/cp-3217-22897-1.html"
+  },
+  "g9-health-026": {
+   "topic": "體適能與運動處方",
+   "source": "https://epaper.ntuh.gov.tw/health/202405/special_1_1.html"
+  },
+  "g9-health-027": {
+   "topic": "體適能與運動處方"
+  },
+  "g9-health-028": {
+   "topic": "情緒壓力與心理健康",
+   "source": "https://www.ttyl.mohw.gov.tw/?aid=508&pid=0&page_name=detail&iid=1213"
+  },
+  "g9-health-029": {
+   "topic": "環境與社區健康"
+  },
+  "g9-health-030": {
+   "topic": "懷孕生理與人生階段",
+   "source": "https://mammy.hpa.gov.tw/Articles/1048/1898"
+  },
+  "g9-health-031": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-032": {
+   "topic": "自我認同與人際溝通"
+  },
+  "g9-health-033": {
+   "topic": "身體意象與體重管理",
+   "source": "https://www.ntch.ntpc.gov.tw/home.jsp?id=9938e1caf6f4558b&act=be4f48068b2b0031&dataserno=764e3a8df85077777454c05ff2fb819c"
+  },
+  "g9-health-034": {
+   "topic": "體適能與運動處方",
+   "source": "https://epaper.ntuh.gov.tw/health/202405/special_1_1.html"
+  },
+  "g9-health-035": {
+   "topic": "情緒壓力與心理健康"
+  },
+  "g9-health-036": {
+   "topic": "體適能與運動處方"
+  },
+  "g9-health-037": {
+   "topic": "懷孕生理與人生階段",
+   "source": "https://mammy.hpa.gov.tw/Home/NewsKBContent?id=1957&type=01"
+  },
+  "g9-health-038": {
+   "topic": "體適能與運動處方"
+  },
+  "g9-health-039": {
+   "topic": "懷孕生理與人生階段",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=500&pid=422"
+  },
+  "g9-health-040": {
+   "topic": "體適能與運動處方",
+   "source": "https://www.olympics.com/ioc/news/new-year-s-message-2025-by-ioc-president-thomas-bach-values-first"
+  },
+  "g9-health-041": {
+   "topic": "懷孕生理與人生階段",
+   "source": "https://mammy.hpa.gov.tw/Home/NewsKBContent?id=1958&type=01"
+  },
+  "g9-health-042": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-043": {
+   "topic": "自我認同與人際溝通"
+  },
+  "g9-health-044": {
+   "topic": "環境與社區健康"
+  },
+  "g9-health-045": {
+   "topic": "環境與社區健康"
+  },
+  "g9-health-046": {
+   "topic": "飲食趨勢與健康消費",
+   "source": "https://www.fyh.mohw.gov.tw/?aid=pda&cpid=38&iid=689&page_name=detail&url=hygiene"
+  },
+  "g9-health-047": {
+   "topic": "飲食趨勢與健康消費",
+   "source": "https://cpc.ey.gov.tw/Page/4432D6D5FA6677B9/2cd52250-9cc5-4c34-99ee-a350985d0b37"
+  },
+  "g9-health-048": {
+   "topic": "體適能與運動處方",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=883"
+  },
+  "g9-health-049": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-050": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-051": {
+   "topic": "身體意象與體重管理",
+   "source": "https://www.mohw.gov.tw/cp-3217-22897-1.html"
+  },
+  "g9-health-052": {
+   "topic": "環境與社區健康",
+   "source": "https://www.cha.gov.tw/cp-23-2126-4b212-1.html"
+  },
+  "g9-health-053": {
+   "topic": "環境與社區健康",
+   "source": "https://www.cha.gov.tw/cp-263-2723-6359e-1.html"
+  },
+  "g9-health-054": {
+   "topic": "懷孕生理與人生階段"
+  },
+  "g9-health-055": {
+   "topic": "身體意象與體重管理"
+  },
+  "g9-health-056": {
+   "topic": "環境與社區健康"
+  },
+  "g9-health-057": {
+   "topic": "身體意象與體重管理",
+   "source": "https://www.ntch.ntpc.gov.tw/home.jsp?id=9938e1caf6f4558b&act=be4f48068b2b0031&dataserno=764e3a8df85077777454c05ff2fb819c"
+  },
+  "g9-health-058": {
+   "topic": "飲食趨勢與健康消費",
+   "source": "https://cpc.ey.gov.tw/Page/4432D6D5FA6677B9/2cd52250-9cc5-4c34-99ee-a350985d0b37"
+  },
+  "g9-health-059": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-060": {
+   "topic": "身體意象與體重管理"
+  },
+  "g9-health-061": {
+   "topic": "飲食趨勢與健康消費",
+   "source": "https://www.fda.gov.tw/TC/newsContent.aspx?cid=4&id=19717"
+  },
+  "g9-health-062": {
+   "topic": "情緒壓力與心理健康",
+   "source": "https://www.mohw.gov.tw/dl-61938-ab4ecdb5-4e5c-4ee4-92e7-5d5854c6e2a5.html"
+  },
+  "g9-health-063": {
+   "topic": "自我認同與人際溝通"
+  },
+  "g9-health-064": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-065": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-066": {
+   "topic": "環境與社區健康",
+   "source": "https://www.cca.gov.tw/affairs/adaptation-and-resilience/sectors/health/2091.html"
+  },
+  "g9-health-067": {
+   "topic": "情緒壓力與心理健康"
+  },
+  "g9-health-068": {
+   "topic": "環境與社區健康"
+  },
+  "g9-health-069": {
+   "topic": "身體意象與體重管理",
+   "source": "https://www.mohw.gov.tw/cp-3217-22897-1.html"
+  },
+  "g9-health-070": {
+   "topic": "環境與社區健康"
+  },
+  "g9-health-071": {
+   "topic": "自我認同與人際溝通"
+  },
+  "g9-health-072": {
+   "topic": "懷孕生理與人生階段"
+  },
+  "g9-health-073": {
+   "topic": "懷孕生理與人生階段"
+  },
+  "g9-health-074": {
+   "topic": "情緒壓力與心理健康",
+   "source": "https://www.typc.mohw.gov.tw/?aid=509&pid=41&page_name=detail&iid=127"
+  },
+  "g9-health-075": {
+   "topic": "身體意象與體重管理",
+   "source": "https://www.mohw.gov.tw/cp-3217-22897-1.html"
+  },
+  "g9-health-076": {
+   "topic": "情緒壓力與心理健康"
+  },
+  "g9-health-077": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-078": {
+   "topic": "情緒壓力與心理健康",
+   "source": "https://typc.mohw.gov.tw/?aid=512&iid=146&page_name=detail&pid=42"
+  },
+  "g9-health-079": {
+   "topic": "環境與社區健康",
+   "source": "https://www.cha.gov.tw/cp-23-2126-4b212-1.html"
+  },
+  "g9-health-080": {
+   "topic": "情緒壓力與心理健康"
+  },
+  "g9-health-081": {
+   "topic": "環境與社區健康"
+  },
+  "g9-health-082": {
+   "topic": "環境與社區健康"
+  },
+  "g9-health-083": {
+   "topic": "自我認同與人際溝通"
+  },
+  "g9-health-084": {
+   "topic": "體適能與運動處方"
+  },
+  "g9-health-085": {
+   "topic": "懷孕生理與人生階段"
+  },
+  "g9-health-086": {
+   "topic": "飲食趨勢與健康消費",
+   "source": "https://epaper.ntuh.gov.tw/health/202311/health_1.html"
+  },
+  "g9-health-087": {
+   "topic": "情緒壓力與心理健康",
+   "source": "https://www.mohw.gov.tw/dl-61938-ab4ecdb5-4e5c-4ee4-92e7-5d5854c6e2a5.html"
+  },
+  "g9-health-088": {
+   "topic": "身體意象與體重管理"
+  },
+  "g9-health-089": {
+   "topic": "情緒壓力與心理健康"
+  },
+  "g9-health-090": {
+   "topic": "懷孕生理與人生階段"
+  },
+  "g9-health-091": {
+   "topic": "環境與社區健康"
+  },
+  "g9-health-092": {
+   "topic": "情緒壓力與心理健康"
+  },
+  "g9-health-093": {
+   "topic": "懷孕生理與人生階段",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&pid=15555"
+  },
+  "g9-health-094": {
+   "topic": "情緒壓力與心理健康"
+  },
+  "g9-health-095": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-096": {
+   "topic": "體適能與運動處方"
+  },
+  "g9-health-097": {
+   "topic": "身體意象與體重管理"
+  },
+  "g9-health-098": {
+   "topic": "情緒壓力與心理健康"
+  },
+  "g9-health-099": {
+   "topic": "飲食趨勢與健康消費"
+  },
+  "g9-health-100": {
+   "topic": "身體意象與體重管理",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=883"
+  }
+ }
+}

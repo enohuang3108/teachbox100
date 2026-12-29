@@ -1,0 +1,380 @@
+{
+ "questions": {
+  "g8-health-001": {
+   "topic": "運動傷害與設施安全"
+  },
+  "g8-health-002": {
+   "topic": "性病與愛滋病防治",
+   "source": "https://www.hpa.gov.tw/Pages/List.aspx?nodeid=211"
+  },
+  "g8-health-003": {
+   "topic": "急救與傷口處理",
+   "source": "https://dep.mohw.gov.tw/doma/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html"
+  },
+  "g8-health-004": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.fda.gov.tw/tc/sitecontent.aspx?sid=1934"
+  },
+  "g8-health-005": {
+   "topic": "情感發展與身體自主"
+  },
+  "g8-health-006": {
+   "topic": "運動傷害與設施安全",
+   "source": "https://www.hch.gov.tw/?aid=626&pid=57&page_name=detail&iid=459"
+  },
+  "g8-health-007": {
+   "topic": "毒品與藥物濫用"
+  },
+  "g8-health-008": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.fda.gov.tw/tc/sitecontent.aspx?sid=1884"
+  },
+  "g8-health-009": {
+   "topic": "急救與傷口處理",
+   "source": "https://dep.mohw.gov.tw/doma/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html"
+  },
+  "g8-health-010": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.fda.gov.tw/upload/133/2015082014253686608.pdf"
+  },
+  "g8-health-011": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.moa.gov.tw/ws.php?id=23875"
+  },
+  "g8-health-012": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0040001&flno=7"
+  },
+  "g8-health-013": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4705&pid=17467"
+  },
+  "g8-health-014": {
+   "topic": "運動傷害與設施安全",
+   "source": "https://www.hch.gov.tw/?aid=626&pid=57&page_name=detail&iid=459"
+  },
+  "g8-health-015": {
+   "topic": "老化與死亡",
+   "source": "https://www.mohw.gov.tw/cp-3206-21553-1.html"
+  },
+  "g8-health-016": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.fda.gov.tw/tc/sitecontent.aspx?sid=1884"
+  },
+  "g8-health-017": {
+   "topic": "急救與傷口處理",
+   "source": "https://www.nhi.gov.tw/ch/cp-2768-0c52c-2951-1.html"
+  },
+  "g8-health-018": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/List.aspx?nodeid=359"
+  },
+  "g8-health-019": {
+   "topic": "老化與死亡"
+  },
+  "g8-health-020": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.fda.gov.tw/tc/sitecontent.aspx?sid=1942"
+  },
+  "g8-health-021": {
+   "topic": "性病與愛滋病防治",
+   "source": "https://www.hpa.gov.tw/Pages/List.aspx?nodeid=211"
+  },
+  "g8-health-022": {
+   "topic": "毒品與藥物濫用",
+   "source": "https://health.tainan.gov.tw/page.asp?mainid={35FF0737-E891-4EF5-8A0D-4151FFFF173E}"
+  },
+  "g8-health-023": {
+   "topic": "毒品與藥物濫用",
+   "source": "https://www.mohw.gov.tw/cp-16-18539-1.html"
+  },
+  "g8-health-024": {
+   "topic": "性病與愛滋病防治",
+   "source": "https://www.cdc.gov.tw/Bulletin/Detail/gIFCOH8dqAri4H10xa7CGg?typeid=9"
+  },
+  "g8-health-025": {
+   "topic": "急救與傷口處理",
+   "source": "https://119.tainan.gov.tw/News_Content.aspx?n=25539&s=7694725"
+  },
+  "g8-health-026": {
+   "topic": "情感發展與身體自主"
+  },
+  "g8-health-027": {
+   "topic": "情感發展與身體自主"
+  },
+  "g8-health-028": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.fda.gov.tw/upload/133/2015082014253686608.pdf"
+  },
+  "g8-health-029": {
+   "topic": "急救與傷口處理",
+   "source": "https://dep.mohw.gov.tw/doma/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html"
+  },
+  "g8-health-030": {
+   "topic": "急救與傷口處理",
+   "source": "https://www.mohw.gov.tw/cp-3159-24286-1.html"
+  },
+  "g8-health-031": {
+   "topic": "急救與傷口處理",
+   "source": "https://dep.mohw.gov.tw/doma/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html"
+  },
+  "g8-health-032": {
+   "topic": "急救與傷口處理"
+  },
+  "g8-health-033": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638291642617729626&type=4"
+  },
+  "g8-health-034": {
+   "topic": "性病與愛滋病防治",
+   "source": "https://www.cdc.gov.tw/Bulletin/Detail/GD_HGHyQkCsS93iBHICU9g?typeId=9"
+  },
+  "g8-health-035": {
+   "topic": "飲食源頭與食品中毒"
+  },
+  "g8-health-036": {
+   "topic": "毒品與藥物濫用",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f637291321980515603&type=1"
+  },
+  "g8-health-037": {
+   "topic": "情感發展與身體自主",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=227"
+  },
+  "g8-health-038": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=5020&pid=20433"
+  },
+  "g8-health-039": {
+   "topic": "情感發展與身體自主"
+  },
+  "g8-health-040": {
+   "topic": "情感發展與身體自主"
+  },
+  "g8-health-041": {
+   "topic": "性病與愛滋病防治",
+   "source": "https://www.cdc.gov.tw/Bulletin/Detail/gIFCOH8dqAri4H10xa7CGg?typeid=9"
+  },
+  "g8-health-042": {
+   "topic": "急救與傷口處理",
+   "source": "https://www.health.ntpc.gov.tw/archive/file/%E6%AD%A2%E8%A1%80%E6%B3%95%E5%8F%8A%E4%BC%91%E5%85%8B%E8%99%95%E7%90%86%20(%E8%A1%9B%E7%94%9F%E5%B1%80)(1).pdf"
+  },
+  "g8-health-043": {
+   "topic": "老化與死亡",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0020189&flno=3"
+  },
+  "g8-health-044": {
+   "topic": "毒品與藥物濫用",
+   "source": "https://www.mohw.gov.tw/cp-16-18539-1.html"
+  },
+  "g8-health-045": {
+   "topic": "情感發展與身體自主"
+  },
+  "g8-health-046": {
+   "topic": "情感發展與身體自主",
+   "source": "https://www.tc.edu.tw/cms-file/6082628066091b00821a5d1e.pdf"
+  },
+  "g8-health-047": {
+   "topic": "毒品與藥物濫用"
+  },
+  "g8-health-048": {
+   "topic": "情感發展與身體自主"
+  },
+  "g8-health-049": {
+   "topic": "情感發展與身體自主"
+  },
+  "g8-health-050": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.fda.gov.tw/tc/sitecontent.aspx?sid=1937"
+  },
+  "g8-health-051": {
+   "topic": "飲食源頭與食品中毒"
+  },
+  "g8-health-052": {
+   "topic": "性病與愛滋病防治",
+   "source": "https://www.cdc.gov.tw/Bulletin/Detail/5gN4it7zrZvAPdV52kHv1A?typeid=9"
+  },
+  "g8-health-053": {
+   "topic": "情感發展與身體自主",
+   "source": "https://tw-ncii.win.org.tw/"
+  },
+  "g8-health-054": {
+   "topic": "毒品與藥物濫用",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f637291321980515603&type=1"
+  },
+  "g8-health-055": {
+   "topic": "急救與傷口處理",
+   "source": "https://www.rocsta.org.tw/upload/NewsFile/9b74cd6e-8b47-47b2-8f8c-8a4a9ee65fd0.pdf"
+  },
+  "g8-health-056": {
+   "topic": "性病與愛滋病防治",
+   "source": "https://www.cdc.gov.tw/Bulletin/Detail/gIFCOH8dqAri4H10xa7CGg?typeid=9"
+  },
+  "g8-health-057": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4992&pid=19278"
+  },
+  "g8-health-058": {
+   "topic": "老化與死亡",
+   "source": "https://1966.gov.tw/LTC/cp-3641-52363-201.html"
+  },
+  "g8-health-059": {
+   "topic": "毒品與藥物濫用"
+  },
+  "g8-health-060": {
+   "topic": "性病與愛滋病防治",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/YXJ9H8_nDgSuviJ6pA7_aA"
+  },
+  "g8-health-061": {
+   "topic": "急救與傷口處理",
+   "source": "https://119.tainan.gov.tw/News_Content.aspx?n=25539&s=7694725"
+  },
+  "g8-health-062": {
+   "topic": "情感發展與身體自主",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=319-3"
+  },
+  "g8-health-063": {
+   "topic": "運動傷害與設施安全"
+  },
+  "g8-health-064": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638291642617729626&type=4"
+  },
+  "g8-health-065": {
+   "topic": "飲食源頭與食品中毒"
+  },
+  "g8-health-066": {
+   "topic": "急救與傷口處理",
+   "source": "https://www.drivingroc.org.tw/sites/default/files/da_chong_ji_jiao_cai_-ji_jiu_chang_shi_.pdf"
+  },
+  "g8-health-067": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=5020&pid=20433"
+  },
+  "g8-health-068": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/List.aspx?nodeid=359"
+  },
+  "g8-health-069": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&pid=15008"
+  },
+  "g8-health-070": {
+   "topic": "急救與傷口處理",
+   "source": "https://www.health.ntpc.gov.tw/archive/file/%E6%AD%A2%E8%A1%80%E6%B3%95%E5%8F%8A%E4%BC%91%E5%85%8B%E8%99%95%E7%90%86%20(%E8%A1%9B%E7%94%9F%E5%B1%80)(1).pdf"
+  },
+  "g8-health-071": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=5020&pid=20433"
+  },
+  "g8-health-072": {
+   "topic": "急救與傷口處理",
+   "source": "https://www.mohw.gov.tw/cp-16-80496-1.html"
+  },
+  "g8-health-073": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4705&pid=17467"
+  },
+  "g8-health-074": {
+   "topic": "運動傷害與設施安全",
+   "source": "https://www.hch.gov.tw/?aid=626&pid=57&page_name=detail&iid=459"
+  },
+  "g8-health-075": {
+   "topic": "慢性病防治",
+   "source": "https://www.mohw.gov.tw/cp-2636-21199-1.html"
+  },
+  "g8-health-076": {
+   "topic": "急救與傷口處理",
+   "source": "https://dep.mohw.gov.tw/doma/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html"
+  },
+  "g8-health-077": {
+   "topic": "性病與愛滋病防治",
+   "source": "https://www.cdc.gov.tw/Category/ListContent/6iAk8mukcmpvhrY8pwOZjg?uaid=4jvxxlirUhu2KdgsQcv-eg"
+  },
+  "g8-health-078": {
+   "topic": "情感發展與身體自主",
+   "source": "https://www.tc.edu.tw/cms-file/6082628066091b00821a5d1e.pdf"
+  },
+  "g8-health-079": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&pid=15008"
+  },
+  "g8-health-080": {
+   "topic": "運動傷害與設施安全"
+  },
+  "g8-health-081": {
+   "topic": "性病與愛滋病防治",
+   "source": "https://www.cdc.gov.tw/Category/Page/lehLY2EFku4q7Gqv4bql2w"
+  },
+  "g8-health-082": {
+   "topic": "慢性病防治",
+   "source": "https://www.mohw.gov.tw/cp-6562-75277-1.html"
+  },
+  "g8-health-083": {
+   "topic": "毒品與藥物濫用",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f637291321980515603&type=1"
+  },
+  "g8-health-084": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/List.aspx?nodeid=359"
+  },
+  "g8-health-085": {
+   "topic": "急救與傷口處理",
+   "source": "https://119.tainan.gov.tw/News_Content.aspx?n=25539&s=7694725"
+  },
+  "g8-health-086": {
+   "topic": "運動傷害與設施安全",
+   "source": "https://epaper.ntuh.gov.tw/health/202502/special_1_1.html"
+  },
+  "g8-health-087": {
+   "topic": "慢性病防治",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=621&pid=1136"
+  },
+  "g8-health-088": {
+   "topic": "老化與死亡",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=871&pid=4875"
+  },
+  "g8-health-089": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://cpd.moe.gov.tw/upload/634BC4F2-119C-7ECB-9A9B-12FABDAA765E/17580147701150.pdf"
+  },
+  "g8-health-090": {
+   "topic": "毒品與藥物濫用",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f637291321980515603&type=1"
+  },
+  "g8-health-091": {
+   "topic": "毒品與藥物濫用"
+  },
+  "g8-health-092": {
+   "topic": "毒品與藥物濫用",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000008&flno=2"
+  },
+  "g8-health-093": {
+   "topic": "飲食源頭與食品中毒",
+   "source": "https://www.fda.gov.tw/TC/newsContent.aspx?id=26650"
+  },
+  "g8-health-094": {
+   "topic": "老化與死亡"
+  },
+  "g8-health-095": {
+   "topic": "慢性病防治"
+  },
+  "g8-health-096": {
+   "topic": "運動傷害與設施安全"
+  },
+  "g8-health-097": {
+   "topic": "情感發展與身體自主"
+  },
+  "g8-health-098": {
+   "topic": "急救與傷口處理",
+   "source": "https://prepare.mnd.gov.tw/casualty-care-procedures"
+  },
+  "g8-health-099": {
+   "topic": "急救與傷口處理",
+   "source": "https://www.nhi.gov.tw/ch/cp-2787-f1672-2951-1.html"
+  },
+  "g8-health-100": {
+   "topic": "慢性病防治",
+   "source": "https://www.mohw.gov.tw/cp-2636-21199-1.html"
+  }
+ }
+}

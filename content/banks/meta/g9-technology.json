@@ -1,0 +1,338 @@
+{
+ "questions": {
+  "g9-technology-001": {
+   "topic": "電與控制和新興科技",
+   "source": "https://en.wikipedia.org/wiki/Augmented_reality"
+  },
+  "g9-technology-002": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-003": {
+   "topic": "產品設計與發展"
+  },
+  "g9-technology-004": {
+   "topic": "科技議題與產業",
+   "source": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
+  },
+  "g9-technology-005": {
+   "topic": "資訊科技與產業"
+  },
+  "g9-technology-006": {
+   "topic": "科技與科學",
+   "source": "https://en.wikipedia.org/wiki/Optical_fiber"
+  },
+  "g9-technology-007": {
+   "topic": "資訊科技與產業"
+  },
+  "g9-technology-008": {
+   "topic": "資訊科技與產業"
+  },
+  "g9-technology-009": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-010": {
+   "topic": "電與控制和新興科技",
+   "source": "https://en.wikipedia.org/wiki/Photoresistor"
+  },
+  "g9-technology-011": {
+   "topic": "科技與科學",
+   "source": "https://en.wikipedia.org/wiki/History_of_wine"
+  },
+  "g9-technology-012": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-013": {
+   "topic": "電與控制和新興科技",
+   "source": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+  },
+  "g9-technology-014": {
+   "topic": "產品設計與發展"
+  },
+  "g9-technology-015": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-016": {
+   "topic": "系統平台與網路",
+   "source": "https://en.wikipedia.org/wiki/IP_address"
+  },
+  "g9-technology-017": {
+   "topic": "科技與科學",
+   "source": "https://en.wikipedia.org/wiki/Induction_cooking"
+  },
+  "g9-technology-018": {
+   "topic": "電與控制和新興科技",
+   "source": "https://en.wikipedia.org/wiki/Nanometre"
+  },
+  "g9-technology-019": {
+   "topic": "產品設計與發展"
+  },
+  "g9-technology-020": {
+   "topic": "科技與科學"
+  },
+  "g9-technology-021": {
+   "topic": "系統平台與網路",
+   "source": "https://en.wikipedia.org/wiki/Domain_Name_System"
+  },
+  "g9-technology-022": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-023": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-024": {
+   "topic": "產品設計與發展"
+  },
+  "g9-technology-025": {
+   "topic": "電與控制和新興科技",
+   "source": "https://en.wikipedia.org/wiki/Insulin_(medication)"
+  },
+  "g9-technology-026": {
+   "topic": "資料數位化與多媒體",
+   "source": "https://en.wikipedia.org/wiki/Lossless_compression"
+  },
+  "g9-technology-027": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-028": {
+   "topic": "科技議題與產業"
+  },
+  "g9-technology-029": {
+   "topic": "產品設計與發展",
+   "source": "專利法第 58 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070007&flno=58"
+  },
+  "g9-technology-030": {
+   "topic": "科技議題與產業"
+  },
+  "g9-technology-031": {
+   "topic": "科技議題與產業"
+  },
+  "g9-technology-032": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-033": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-034": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-035": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-036": {
+   "topic": "電與控制和新興科技"
+  },
+  "g9-technology-037": {
+   "topic": "產品設計與發展"
+  },
+  "g9-technology-038": {
+   "topic": "電與控制和新興科技",
+   "source": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+  },
+  "g9-technology-039": {
+   "topic": "電與控制和新興科技"
+  },
+  "g9-technology-040": {
+   "topic": "電與控制和新興科技"
+  },
+  "g9-technology-041": {
+   "topic": "資訊科技與產業"
+  },
+  "g9-technology-042": {
+   "topic": "資訊科技與產業"
+  },
+  "g9-technology-043": {
+   "topic": "電與控制和新興科技"
+  },
+  "g9-technology-044": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-045": {
+   "topic": "產品設計與發展"
+  },
+  "g9-technology-046": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-047": {
+   "topic": "系統平台與網路",
+   "source": "https://en.wikipedia.org/wiki/Wi-Fi"
+  },
+  "g9-technology-048": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-049": {
+   "topic": "電與控制和新興科技",
+   "source": "https://en.wikipedia.org/wiki/3D_printing"
+  },
+  "g9-technology-050": {
+   "topic": "電與控制和新興科技",
+   "source": "https://en.wikipedia.org/wiki/Microcontroller"
+  },
+  "g9-technology-051": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-052": {
+   "topic": "資料數位化與多媒體",
+   "source": "https://en.wikipedia.org/wiki/Vector_graphics"
+  },
+  "g9-technology-053": {
+   "topic": "科技議題與產業"
+  },
+  "g9-technology-054": {
+   "topic": "科技議題與產業"
+  },
+  "g9-technology-055": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-056": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-057": {
+   "topic": "電與控制和新興科技"
+  },
+  "g9-technology-058": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-059": {
+   "topic": "資訊科技與產業"
+  },
+  "g9-technology-060": {
+   "topic": "科技議題與產業"
+  },
+  "g9-technology-061": {
+   "topic": "系統平台與網路",
+   "source": "https://en.wikipedia.org/wiki/Packet_switching"
+  },
+  "g9-technology-062": {
+   "topic": "產品設計與發展"
+  },
+  "g9-technology-063": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-064": {
+   "topic": "資訊科技與產業"
+  },
+  "g9-technology-065": {
+   "topic": "產品設計與發展"
+  },
+  "g9-technology-066": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-067": {
+   "topic": "產品設計與發展"
+  },
+  "g9-technology-068": {
+   "topic": "電與控制和新興科技"
+  },
+  "g9-technology-069": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-070": {
+   "topic": "系統平台與網路",
+   "source": "https://en.wikipedia.org/wiki/Virtual_memory"
+  },
+  "g9-technology-071": {
+   "topic": "電與控制和新興科技",
+   "source": "https://en.wikipedia.org/wiki/Capacitor"
+  },
+  "g9-technology-072": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-073": {
+   "topic": "科技與科學",
+   "source": "https://en.wikipedia.org/wiki/Hot_air_balloon"
+  },
+  "g9-technology-074": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-075": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-076": {
+   "topic": "資訊科技與產業"
+  },
+  "g9-technology-077": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-078": {
+   "topic": "科技與科學",
+   "source": "https://en.wikipedia.org/wiki/Vacuum_flask"
+  },
+  "g9-technology-079": {
+   "topic": "科技議題與產業",
+   "source": "https://en.wikipedia.org/wiki/Radioactive_waste"
+  },
+  "g9-technology-080": {
+   "topic": "系統平台與網路",
+   "source": "https://en.wikipedia.org/wiki/Router_(computing)"
+  },
+  "g9-technology-081": {
+   "topic": "資訊科技與產業"
+  },
+  "g9-technology-082": {
+   "topic": "資料數位化與多媒體",
+   "source": "https://en.wikipedia.org/wiki/ASCII"
+  },
+  "g9-technology-083": {
+   "topic": "電與控制和新興科技"
+  },
+  "g9-technology-084": {
+   "topic": "系統平台與網路",
+   "source": "https://en.wikipedia.org/wiki/Filter_bubble"
+  },
+  "g9-technology-085": {
+   "topic": "資料數位化與多媒體"
+  },
+  "g9-technology-086": {
+   "topic": "系統平台與網路",
+   "source": "https://en.wikipedia.org/wiki/World_Wide_Web"
+  },
+  "g9-technology-087": {
+   "topic": "系統平台與網路",
+   "source": "https://en.wikipedia.org/wiki/Vacuum-tube_computer"
+  },
+  "g9-technology-088": {
+   "topic": "科技與科學"
+  },
+  "g9-technology-089": {
+   "topic": "電與控制和新興科技",
+   "source": "https://learn.sparkfun.com/tutorials/polarity/diode-and-led-polarity"
+  },
+  "g9-technology-090": {
+   "topic": "產品設計與發展",
+   "source": "https://en.wikipedia.org/wiki/Universal_design"
+  },
+  "g9-technology-091": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-092": {
+   "topic": "電與控制和新興科技"
+  },
+  "g9-technology-093": {
+   "topic": "科技與科學"
+  },
+  "g9-technology-094": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-095": {
+   "topic": "科技與科學",
+   "source": "https://en.wikipedia.org/wiki/Galilean_moons"
+  },
+  "g9-technology-096": {
+   "topic": "系統平台與網路"
+  },
+  "g9-technology-097": {
+   "topic": "電與控制和新興科技"
+  },
+  "g9-technology-098": {
+   "topic": "科技與科學"
+  },
+  "g9-technology-099": {
+   "topic": "產品設計與發展",
+   "source": "https://en.wikipedia.org/wiki/Velcro"
+  },
+  "g9-technology-100": {
+   "topic": "電與控制和新興科技",
+   "source": "https://en.wikipedia.org/wiki/LED_circuit"
+  }
+ }
+}

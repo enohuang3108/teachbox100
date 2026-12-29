@@ -1,0 +1,1278 @@
+{
+ "id": "g2-health",
+ "title": "108 課綱 2 年級健康與體育",
+ "grade": 2,
+ "subject": "健體",
+ "questions": [
+  {
+   "id": "g2-health-001",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "聞到別人吸菸的煙，小朋友也容易咳嗽生病嗎？",
+   "answer": "是",
+   "explanation": "別人吸菸的煙有很多有毒的東西，會傷害小朋友的身體。"
+  },
+  {
+   "id": "g2-health-002",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "每天吃水果，就可以都不吃蔬菜嗎？",
+   "answer": "否",
+   "explanation": "蔬菜和水果是不同類的食物，兩種都要吃。"
+  },
+  {
+   "id": "g2-health-003",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "和得登革熱的人握手，就會被傳染嗎？",
+   "answer": "否",
+   "explanation": "登革熱是靠蚊子叮咬傳染的，握手不會傳染。"
+  },
+  {
+   "id": "g2-health-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蛀牙的牙齒，常出現什麼樣子？",
+   "options": [
+    "變得更長",
+    "變得軟軟的",
+    "變得更亮",
+    "有黑黑的小洞"
+   ],
+   "answer": "有黑黑的小洞",
+   "explanation": "牙齒被酸破壞後會變色，再慢慢出現小洞。"
+  },
+  {
+   "id": "g2-health-005",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "在水裡玩到冷得發抖，要趕快上岸嗎？",
+   "answer": "是",
+   "explanation": "身體太冷會沒有力氣，要上岸擦乾、穿上衣服。"
+  },
+  {
+   "id": "g2-health-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想去掉手上的腸病毒，哪一種方法最好？",
+   "options": [
+    "用紙巾擦一擦",
+    "用肥皂洗手",
+    "噴一噴酒精",
+    "吹一吹手"
+   ],
+   "answer": "用肥皂洗手",
+   "explanation": "酒精對腸病毒的效果不好，要用肥皂和水洗手。"
+  },
+  {
+   "id": "g2-health-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "刷牙時，刷毛最要對準哪裡？",
+   "options": [
+    "舌頭下面軟軟的地方",
+    "嘴唇裡面溼溼的地方",
+    "牙齒和牙齦相接的地方",
+    "牙齒最尖最硬的地方"
+   ],
+   "answer": "牙齒和牙齦相接的地方",
+   "explanation": "牙齒和牙齦相接的地方最容易卡髒東西，要刷到那裡。"
+  },
+  {
+   "id": "g2-health-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "棉被和枕頭裡，哪一種小蟲最容易引起過敏？",
+   "options": [
+    "塵蟎",
+    "蝴蝶",
+    "蚯蚓",
+    "螞蟻"
+   ],
+   "answer": "塵蟎",
+   "explanation": "塵蟎非常小，眼睛看不到，常躲在棉被和枕頭裡。"
+  },
+  {
+   "id": "g2-health-009",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "吃得越多，身體就一定越健康嗎？",
+   "answer": "否",
+   "explanation": "吃太多肚子會不舒服，吃得剛剛好最好。"
+  },
+  {
+   "id": "g2-health-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "泳池牆上寫著「水深 80 公分」，是在說什麼？",
+   "options": [
+    "池子有多長",
+    "水面到池底的高度",
+    "水有多熱",
+    "池子有多寬"
+   ],
+   "answer": "水面到池底的高度",
+   "explanation": "水深是從水面到池底，下水前要先看清楚。"
+  },
+  {
+   "id": "g2-health-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "乳牙掉了以後，會長出什麼牙？",
+   "options": [
+    "假牙",
+    "乳牙",
+    "恆牙",
+    "虎牙"
+   ],
+   "answer": "恆牙",
+   "explanation": "恆牙要用一輩子，掉了就不會再長，要好好保護。"
+  },
+  {
+   "id": "g2-health-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "教室常常打開門窗，主要有什麼好處？",
+   "options": [
+    "桌子變乾淨",
+    "聲音變小",
+    "光線變暗",
+    "空氣流通"
+   ],
+   "answer": "空氣流通",
+   "explanation": "空氣流通，病菌比較不會留在教室裡。"
+  },
+  {
+   "id": "g2-health-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "打躲避球，在哪裡玩最適合？",
+   "options": [
+    "球場",
+    "走廊",
+    "樓梯口",
+    "停車場"
+   ],
+   "answer": "球場",
+   "explanation": "球場比較空曠，也沒有車子，玩球比較安全。"
+  },
+  {
+   "id": "g2-health-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "人長大的順序，哪一個正確？",
+   "options": [
+    "兒童、嬰兒、大人",
+    "大人、嬰兒、兒童",
+    "嬰兒、兒童、大人",
+    "嬰兒、大人、兒童"
+   ],
+   "answer": "嬰兒、兒童、大人",
+   "explanation": "每個人都先是嬰兒，再變成兒童，最後長成大人。"
+  },
+  {
+   "id": "g2-health-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "流鼻血時，要用手指壓住哪裡？",
+   "options": [
+    "鼻子硬硬的上面",
+    "鼻子軟軟的兩側",
+    "兩邊眉毛的中間",
+    "鼻孔下面的嘴唇"
+   ],
+   "answer": "鼻子軟軟的兩側",
+   "explanation": "捏住鼻子軟軟的兩側壓一會兒，可以幫忙止血。"
+  },
+  {
+   "id": "g2-health-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "點眼藥水時，瓶口要怎麼樣？",
+   "options": [
+    "先用手指擦過",
+    "放進嘴巴含著",
+    "貼在眼球上",
+    "不要碰到眼睛"
+   ],
+   "answer": "不要碰到眼睛",
+   "explanation": "瓶口碰到眼睛會沾到細菌，也可能刺傷眼睛。"
+  },
+  {
+   "id": "g2-health-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "為什麼每天要吃很多種食物？",
+   "options": [
+    "營養各不相同",
+    "顏色都一樣",
+    "吃起來比較快",
+    "煮起來比較快"
+   ],
+   "answer": "營養各不相同",
+   "explanation": "每一類食物的營養不同，都吃一些身體才健康。"
+  },
+  {
+   "id": "g2-health-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "牙膏裡加了什麼，可以預防蛀牙？",
+   "options": [
+    "色素",
+    "香料",
+    "氟",
+    "糖"
+   ],
+   "answer": "氟",
+   "explanation": "氟可以讓牙齒更堅固，買牙膏時可以看有沒有含氟。"
+  },
+  {
+   "id": "g2-health-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在游泳池邊，為什麼要慢慢走？",
+   "options": [
+    "地上溼滑",
+    "池水會變冷",
+    "腳會變黑",
+    "泳衣會變乾"
+   ],
+   "answer": "地上溼滑",
+   "explanation": "池邊的地上有水，用跑的很容易滑倒。"
+  },
+  {
+   "id": "g2-health-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "垃圾堆在路邊好幾天，最容易引來什麼？",
+   "options": [
+    "烏龜和青蛙",
+    "蝴蝶和蜻蜓",
+    "兔子和松鼠",
+    "老鼠和蟑螂"
+   ],
+   "answer": "老鼠和蟑螂",
+   "explanation": "老鼠和蟑螂會來找東西吃，還會帶來病菌。"
+  },
+  {
+   "id": "g2-health-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一件事最容易讓鼻子流血？",
+   "options": [
+    "輕輕洗臉",
+    "用力挖鼻孔",
+    "聞一聞花香",
+    "戴上口罩"
+   ],
+   "answer": "用力挖鼻孔",
+   "explanation": "挖鼻孔會弄破鼻子裡細細的血管。"
+  },
+  {
+   "id": "g2-health-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吸菸最容易傷害身體的哪個部位？",
+   "options": [
+    "頭髮",
+    "指甲",
+    "膝蓋",
+    "肺"
+   ],
+   "answer": "肺",
+   "explanation": "煙會吸進肺裡，讓人咳嗽，也容易生病。"
+  },
+  {
+   "id": "g2-health-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "捏住鼻子止血時，要用哪裡呼吸？",
+   "options": [
+    "鼻子",
+    "眼睛",
+    "嘴巴",
+    "耳朵"
+   ],
+   "answer": "嘴巴",
+   "explanation": "鼻子被捏住了，先用嘴巴呼吸。"
+  },
+  {
+   "id": "g2-health-024",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "在客廳吸菸時打開窗戶，家人就吸不到煙了嗎？",
+   "answer": "否",
+   "explanation": "開窗沒辦法讓煙全部不見，家人還是會吸到。"
+  },
+  {
+   "id": "g2-health-025",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "尿尿還沒排出來以前，會先存在身體哪裡？",
+   "options": [
+    "膀胱",
+    "胃",
+    "心臟",
+    "肺"
+   ],
+   "answer": "膀胱",
+   "explanation": "尿存在膀胱裡，常常憋尿容易讓細菌變多而生病。"
+  },
+  {
+   "id": "g2-health-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "眼睛被球打到，看東西模糊，該怎麼做？",
+   "options": [
+    "借同學的眼鏡",
+    "馬上告訴大人",
+    "睡一覺再說",
+    "揉一揉再玩"
+   ],
+   "answer": "馬上告訴大人",
+   "explanation": "眼睛裡面可能受傷，要告訴大人，趕快看醫生。"
+  },
+  {
+   "id": "g2-health-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一碰到灰塵就打噴嚏、流鼻水，可能是什麼？",
+   "options": [
+    "過敏",
+    "近視",
+    "中暑",
+    "蛀牙"
+   ],
+   "answer": "過敏",
+   "explanation": "有些人的鼻子對灰塵很敏感，碰到就會不舒服。"
+  },
+  {
+   "id": "g2-health-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "運動後衣服都溼了，怎麼做比較好？",
+   "options": [
+    "再穿一件外套",
+    "馬上吹冷氣",
+    "等衣服自己乾",
+    "擦汗換乾衣服"
+   ],
+   "answer": "擦汗換乾衣服",
+   "explanation": "溼衣服貼在身上容易著涼，擦乾汗、換上乾衣服比較舒服。"
+  },
+  {
+   "id": "g2-health-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "罐頭還沒開，蓋子卻鼓起來，該怎麼辦？",
+   "options": [
+    "加熱再吃",
+    "不要吃",
+    "趕快吃完",
+    "冰過再吃"
+   ],
+   "answer": "不要吃",
+   "explanation": "蓋子鼓起來，表示裡面可能有細菌，已經壞掉了。"
+  },
+  {
+   "id": "g2-health-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "嘴巴裡的細菌吃了什麼，會產生傷害牙齒的酸？",
+   "options": [
+    "鹽",
+    "水",
+    "糖",
+    "纖維"
+   ],
+   "answer": "糖",
+   "explanation": "細菌把糖變成酸，酸會慢慢破壞牙齒，變成蛀牙。"
+  },
+  {
+   "id": "g2-health-031",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "水果酒喝起來甜甜的，裡面也有酒精嗎？",
+   "answer": "是",
+   "explanation": "有水果味道還是酒，小朋友不可以喝。"
+  },
+  {
+   "id": "g2-health-032",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "玉米和白飯是同一類的食物嗎？",
+   "answer": "是",
+   "explanation": "玉米和白飯都是全穀雜糧類。"
+  },
+  {
+   "id": "g2-health-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小珠子塞進耳朵拿不出來，該怎麼辦？",
+   "options": [
+    "倒水進去沖",
+    "用牙籤挑",
+    "用棉花棒挖",
+    "請大人帶去看醫生"
+   ],
+   "answer": "請大人帶去看醫生",
+   "explanation": "自己挖會把珠子推得更裡面，要請醫生拿出來。"
+  },
+  {
+   "id": "g2-health-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "優格和起司，屬於哪一類食物？",
+   "options": [
+    "水果類",
+    "全穀雜糧類",
+    "乳品類",
+    "豆魚蛋肉類"
+   ],
+   "answer": "乳品類",
+   "explanation": "優格和起司都是用牛奶做的，屬於乳品類。"
+  },
+  {
+   "id": "g2-health-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "得腸病毒時，常在哪些地方長出疹子或水泡？",
+   "options": [
+    "頭髮和指甲",
+    "嘴巴、手和腳",
+    "眼睛和耳朵",
+    "肚臍和背後"
+   ],
+   "answer": "嘴巴、手和腳",
+   "explanation": "腸病毒常讓嘴巴、手和腳長出疹子或小水泡。"
+  },
+  {
+   "id": "g2-health-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "喝太多酒，最容易傷害身體裡的什麼？",
+   "options": [
+    "肝",
+    "指甲",
+    "頭髮",
+    "牙齒"
+   ],
+   "answer": "肝",
+   "explanation": "酒主要靠肝來處理，喝太多肝會生病。"
+  },
+  {
+   "id": "g2-health-037",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "鼻血壓了很久都停不下來，要去看醫生嗎？",
+   "answer": "是",
+   "explanation": "一直流不停，要請大人趕快帶去看醫生。"
+  },
+  {
+   "id": "g2-health-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "圓圈裡有一根菸，上面畫紅色斜線，是什麼意思？",
+   "options": [
+    "禁止吸菸",
+    "小心火災",
+    "賣香菸的店",
+    "可以吸菸"
+   ],
+   "answer": "禁止吸菸",
+   "explanation": "紅色斜線表示禁止，看到就知道那裡不能吸菸。"
+  },
+  {
+   "id": "g2-health-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "去年的褲子，今年穿起來變短了，最可能是因為什麼？",
+   "options": [
+    "天氣變熱了",
+    "洗衣粉放太多",
+    "身體長高了",
+    "褲子穿反了"
+   ],
+   "answer": "身體長高了",
+   "explanation": "小朋友一直在長大，手腳變長，衣服和褲子就變小了。"
+  },
+  {
+   "id": "g2-health-040",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "和有過敏的同學一起玩，會被他傳染過敏嗎？",
+   "answer": "否",
+   "explanation": "過敏是身體太敏感，不是病菌造成的，不會傳染。"
+  },
+  {
+   "id": "g2-health-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想讓家裡的蚊子變少，哪個方法最有效？",
+   "options": [
+    "噴一點香水",
+    "把窗簾拉上",
+    "打開電燈",
+    "倒掉積水"
+   ],
+   "answer": "倒掉積水",
+   "explanation": "蚊子把卵產在積水裡，倒掉積水，蚊子就變少。"
+  },
+  {
+   "id": "g2-health-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用飲水機裝水，哪一種做法最衛生？",
+   "options": [
+    "用嘴巴直接喝",
+    "瓶口不碰出水口",
+    "用手擦出水口",
+    "瓶口塞進出水口"
+   ],
+   "answer": "瓶口不碰出水口",
+   "explanation": "嘴巴、手或瓶口碰到出水口，病菌會傳給下一個人。"
+  },
+  {
+   "id": "g2-health-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "買鞋子時，怎麼試最準？",
+   "options": [
+    "兩腳穿上走走看",
+    "只試一隻腳",
+    "只看鞋子號碼",
+    "拿在手上比一比"
+   ],
+   "answer": "兩腳穿上走走看",
+   "explanation": "兩隻腳的大小可能不同，兩腳都穿上走一走最準。"
+  },
+  {
+   "id": "g2-health-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "早餐吃了吐司和一杯鮮奶，這兩樣是哪兩類食物？",
+   "options": [
+    "乳品和蔬菜",
+    "水果和豆魚蛋肉",
+    "蔬菜和水果",
+    "全穀雜糧和乳品"
+   ],
+   "answer": "全穀雜糧和乳品",
+   "explanation": "吐司是全穀雜糧類，鮮奶是乳品類。"
+  },
+  {
+   "id": "g2-health-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "地瓜和馬鈴薯，屬於哪一類食物？",
+   "options": [
+    "豆魚蛋肉類",
+    "全穀雜糧類",
+    "水果類",
+    "蔬菜類"
+   ],
+   "answer": "全穀雜糧類",
+   "explanation": "地瓜和馬鈴薯像白飯一樣給我們力氣，是全穀雜糧類。"
+  },
+  {
+   "id": "g2-health-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "眼睛紅紅、有很多眼屎，可能得了什麼病？",
+   "options": [
+    "蛀牙",
+    "登革熱",
+    "結膜炎",
+    "中耳炎"
+   ],
+   "answer": "結膜炎",
+   "explanation": "結膜炎會讓眼睛又紅又不舒服，要去看醫生。"
+  },
+  {
+   "id": "g2-health-047",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "牙齒不痛，也要定期給牙醫檢查嗎？",
+   "answer": "是",
+   "explanation": "剛開始蛀牙通常不會痛，定期檢查才能早點發現。"
+  },
+  {
+   "id": "g2-health-048",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "耳朵挖得越深，就會越乾淨嗎？",
+   "answer": "否",
+   "explanation": "挖太深會傷到耳朵，不舒服要請醫生檢查。"
+  },
+  {
+   "id": "g2-health-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "爸爸聚餐時喝了酒，怎麼回家最安全？",
+   "options": [
+    "自己慢慢開車",
+    "搭計程車",
+    "休息五分鐘再開",
+    "改騎機車"
+   ],
+   "answer": "搭計程車",
+   "explanation": "喝酒後不能自己開車或騎車，可以搭車回家。"
+  },
+  {
+   "id": "g2-health-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "得登革熱時，最常有哪一種症狀？",
+   "options": [
+    "牙齒一直痛",
+    "一直流鼻水",
+    "突然發高燒",
+    "一直打噴嚏"
+   ],
+   "answer": "突然發高燒",
+   "explanation": "登革熱常會突然發高燒，還會頭痛和全身痠痛。"
+  },
+  {
+   "id": "g2-health-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同學跌倒哭了，哪一句話最能安慰他？",
+   "options": [
+    "這有什麼好哭",
+    "你自己站起來",
+    "誰叫你要跑",
+    "我陪你去擦藥"
+   ],
+   "answer": "我陪你去擦藥",
+   "explanation": "說出關心，再實際幫忙，同學會覺得溫暖。"
+  },
+  {
+   "id": "g2-health-052",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "鞋子已經擠到腳趾會痛，還要繼續穿嗎？",
+   "answer": "否",
+   "explanation": "太小的鞋子會傷到腳，要告訴家人換合腳的。"
+  },
+  {
+   "id": "g2-health-053",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "牙齒蛀了一個洞，睡幾天就會自己好嗎？",
+   "answer": "否",
+   "explanation": "蛀掉的洞不會自己長回來，要請牙醫治療。"
+  },
+  {
+   "id": "g2-health-054",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「站在別人的立場想」，是什麼意思？",
+   "options": [
+    "想想別人的感受",
+    "照別人的話做",
+    "站到別人的位子",
+    "學別人走路"
+   ],
+   "answer": "想想別人的感受",
+   "explanation": "想一想別人會有什麼感覺，就比較懂得關心別人。"
+  },
+  {
+   "id": "g2-health-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "寶寶大多最先學會哪一個動作？",
+   "options": [
+    "跑步",
+    "走路",
+    "抬頭",
+    "跳高"
+   ],
+   "answer": "抬頭",
+   "explanation": "寶寶先會抬頭，再慢慢學會坐、站和走路。"
+  },
+  {
+   "id": "g2-health-056",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "常洗枕頭套和床單，可以減少過敏嗎？",
+   "answer": "是",
+   "explanation": "洗掉灰塵和塵蟎，鼻子和皮膚會比較舒服。"
+  },
+  {
+   "id": "g2-health-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "打開過的牛奶聞起來酸酸的，表示什麼？",
+   "options": [
+    "變得更營養",
+    "可能壞掉了",
+    "可以放更久",
+    "變成果汁了"
+   ],
+   "answer": "可能壞掉了",
+   "explanation": "食物的味道改變，可能已經壞掉，不要再喝。"
+  },
+  {
+   "id": "g2-health-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "拔河時，全隊怎麼用力最有效？",
+   "options": [
+    "聽口令一起拉",
+    "只有第一個人拉",
+    "只有最後一人拉",
+    "一個一個輪流拉"
+   ],
+   "answer": "聽口令一起拉",
+   "explanation": "大家在同一時間用力，力量才會最大。"
+  },
+  {
+   "id": "g2-health-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "豆腐和豆干，屬於哪一類食物？",
+   "options": [
+    "乳品類",
+    "蔬菜類",
+    "全穀雜糧類",
+    "豆魚蛋肉類"
+   ],
+   "answer": "豆魚蛋肉類",
+   "explanation": "豆腐和豆干用黃豆做成，屬於豆魚蛋肉類。"
+  },
+  {
+   "id": "g2-health-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "去游泳池玩水，為什麼下水前要先沖澡？",
+   "options": [
+    "洗掉身上的髒東西",
+    "讓泳衣乾得更快",
+    "讓肚子不會餓",
+    "讓自己游得更快"
+   ],
+   "answer": "洗掉身上的髒東西",
+   "explanation": "先把汗水和髒東西沖掉，泳池的水才會乾淨。"
+  },
+  {
+   "id": "g2-health-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "社區裡，哪個地方可以打預防針？",
+   "options": [
+    "圖書館",
+    "衛生所",
+    "郵局",
+    "警察局"
+   ],
+   "answer": "衛生所",
+   "explanation": "衛生所會幫民眾打預防針，也會教大家預防疾病。"
+  },
+  {
+   "id": "g2-health-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個屬於蔬菜類？",
+   "options": [
+    "葡萄",
+    "糙米",
+    "花生",
+    "菠菜"
+   ],
+   "answer": "菠菜",
+   "explanation": "菠菜是蔬菜，葡萄是水果，糙米是全穀雜糧。"
+  },
+  {
+   "id": "g2-health-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "剛出生的寶寶還沒有牙齒，主要吃什麼？",
+   "options": [
+    "水果和青菜",
+    "餅乾和麵包",
+    "母奶或配方奶",
+    "白飯和麵條"
+   ],
+   "answer": "母奶或配方奶",
+   "explanation": "剛出生的寶寶不會咬東西，靠喝奶得到營養。"
+  },
+  {
+   "id": "g2-health-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「優點」是什麼意思？",
+   "options": [
+    "害怕的東西",
+    "做錯的事情",
+    "想買的東西",
+    "做得好的地方"
+   ],
+   "answer": "做得好的地方",
+   "explanation": "每個人都有優點，像是會唱歌或很細心。"
+  },
+  {
+   "id": "g2-health-065",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "鼻血剛停，可以馬上用力擤鼻涕嗎？",
+   "answer": "否",
+   "explanation": "剛止血的地方還很脆弱，用力擤可能又流血。"
+  },
+  {
+   "id": "g2-health-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "別人吸菸時，我們在旁邊吸到的煙，叫什麼？",
+   "options": [
+    "一手菸",
+    "蚊香",
+    "二手菸",
+    "電子煙"
+   ],
+   "answer": "二手菸",
+   "explanation": "沒有吸菸的人在旁邊吸到，也會傷害身體。"
+  },
+  {
+   "id": "g2-health-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下水游泳以前，要先做什麼？",
+   "options": [
+    "做暖身操",
+    "喝很多汽水",
+    "睡一個午覺",
+    "吃一頓大餐"
+   ],
+   "answer": "做暖身操",
+   "explanation": "先暖身讓身體熱起來，在水裡比較不會抽筋。"
+  },
+  {
+   "id": "g2-health-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種點心最容易黏在牙齒上？",
+   "options": [
+    "芭樂",
+    "軟糖",
+    "番茄",
+    "小黃瓜"
+   ],
+   "answer": "軟糖",
+   "explanation": "軟糖又甜又黏，留在牙齒上容易蛀牙。"
+  },
+  {
+   "id": "g2-health-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "香菸盒上有嚇人的圖片，主要是要告訴大家什麼？",
+   "options": [
+    "香菸賣多少錢",
+    "香菸在哪裡做的",
+    "吸菸會傷害健康",
+    "香菸怎麼點燃"
+   ],
+   "answer": "吸菸會傷害健康",
+   "explanation": "圖片是警告標示，提醒大家吸菸會讓身體生病。"
+  },
+  {
+   "id": "g2-health-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有人在旁邊吸菸，怎麼做最能保護自己？",
+   "options": [
+    "用手搧一搧",
+    "走到別的地方",
+    "坐在他後面",
+    "把窗戶關起來"
+   ],
+   "answer": "走到別的地方",
+   "explanation": "離開有煙的地方，才不會吸到二手菸。"
+  },
+  {
+   "id": "g2-health-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "沙子跑進眼睛，最不應該做什麼？",
+   "options": [
+    "用力揉眼睛",
+    "眨眨眼睛",
+    "告訴大人",
+    "用乾淨的水沖"
+   ],
+   "answer": "用力揉眼睛",
+   "explanation": "揉眼睛時，沙子會刮傷眼睛。"
+  },
+  {
+   "id": "g2-health-072",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一直待在很吵的地方，會傷害聽力嗎？",
+   "answer": "是",
+   "explanation": "太大的聲音會傷到耳朵，要離開或戴上耳塞。"
+  },
+  {
+   "id": "g2-health-073",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "6 歲左右在最後面長出的大牙，以後還會換嗎？",
+   "answer": "否",
+   "explanation": "那是恆牙，不會再換，要特別刷乾淨。"
+  },
+  {
+   "id": "g2-health-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "發現操場上有碎玻璃，要怎麼做？",
+   "options": [
+    "用手撿起來",
+    "用腳踢開",
+    "用樹葉蓋住",
+    "告訴老師"
+   ],
+   "answer": "告訴老師",
+   "explanation": "碎玻璃會割傷人，要告訴老師請大人處理。"
+  },
+  {
+   "id": "g2-health-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用防蛀漱口水漱完口，要怎麼做？",
+   "options": [
+    "含著睡覺",
+    "吐掉",
+    "加水喝掉",
+    "吞下去"
+   ],
+   "answer": "吐掉",
+   "explanation": "漱口水是用來漱口的，不能吞下去。"
+  },
+  {
+   "id": "g2-health-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "冰箱裡的生肉和切好的水果，要怎麼放？",
+   "options": [
+    "分開裝好",
+    "放在同一盤",
+    "一起泡在水裡",
+    "生肉疊在上面"
+   ],
+   "answer": "分開裝好",
+   "explanation": "生肉上可能有細菌，分開放水果才不會沾到。"
+  },
+  {
+   "id": "g2-health-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "買雞蛋時，要選哪一種？",
+   "options": [
+    "蛋殼有裂縫的",
+    "蛋殼溼溼黏黏的",
+    "蛋殼髒髒的",
+    "蛋殼完整乾淨的"
+   ],
+   "answer": "蛋殼完整乾淨的",
+   "explanation": "蛋殼有裂縫或很髒，細菌容易跑進去。"
+  },
+  {
+   "id": "g2-health-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "登革熱是被哪一種動物叮咬而傳染的？",
+   "options": [
+    "蒼蠅",
+    "蜜蜂",
+    "蚊子",
+    "螞蟻"
+   ],
+   "answer": "蚊子",
+   "explanation": "帶著病毒的斑蚊叮人，就會把登革熱傳給人。"
+  },
+  {
+   "id": "g2-health-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "家人得了結膜炎，哪樣東西一定不要共用？",
+   "options": [
+    "時鐘",
+    "毛巾",
+    "椅子",
+    "雨傘"
+   ],
+   "answer": "毛巾",
+   "explanation": "毛巾會沾到眼睛的分泌物，共用容易被傳染。"
+  },
+  {
+   "id": "g2-health-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在學校想量身高和檢查視力，要去哪裡？",
+   "options": [
+    "健康中心",
+    "體育館",
+    "圖書館",
+    "音樂教室"
+   ],
+   "answer": "健康中心",
+   "explanation": "健康中心有身高計和視力表，護理師會幫忙。"
+  },
+  {
+   "id": "g2-health-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "流鼻血時頭往後仰，血容易流到哪裡？",
+   "options": [
+    "頭頂",
+    "耳朵",
+    "喉嚨",
+    "眼睛"
+   ],
+   "answer": "喉嚨",
+   "explanation": "鼻子和喉嚨相通，血流進喉嚨容易嗆到或想吐。"
+  },
+  {
+   "id": "g2-health-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "白飯和麵條，屬於哪一類食物？",
+   "options": [
+    "乳品類",
+    "水果類",
+    "蔬菜類",
+    "全穀雜糧類"
+   ],
+   "answer": "全穀雜糧類",
+   "explanation": "米和小麥做的食物，都是全穀雜糧類。"
+  },
+  {
+   "id": "g2-health-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一天中，哪一次刷牙最重要？",
+   "options": [
+    "睡覺以前",
+    "上學以前",
+    "午睡以前",
+    "洗澡以前"
+   ],
+   "answer": "睡覺以前",
+   "explanation": "睡著後口水變少，牙齒上有食物就容易蛀牙。"
+  },
+  {
+   "id": "g2-health-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "洗澡時耳朵進水，怎麼做比較好？",
+   "options": [
+    "再倒水進去",
+    "用手指用力摳",
+    "用鉛筆挖耳朵",
+    "頭歪一邊讓水流出"
+   ],
+   "answer": "頭歪一邊讓水流出",
+   "explanation": "頭歪向進水的那一邊，水就容易自己流出來。"
+  },
+  {
+   "id": "g2-health-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "腰果和杏仁，屬於哪一類食物？",
+   "options": [
+    "豆魚蛋肉類",
+    "水果類",
+    "油脂與堅果種子類",
+    "全穀雜糧類"
+   ],
+   "answer": "油脂與堅果種子類",
+   "explanation": "腰果和杏仁是堅果，屬於油脂與堅果種子類。"
+  },
+  {
+   "id": "g2-health-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "炸雞和薯條天天吃，為什麼對身體不好？",
+   "options": [
+    "蔬菜太多",
+    "油脂太多",
+    "纖維太多",
+    "水分太多"
+   ],
+   "answer": "油脂太多",
+   "explanation": "油炸的食物油很多，天天吃對身體是負擔。"
+  },
+  {
+   "id": "g2-health-087",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "上課時很想尿尿，可以舉手告訴老師嗎？",
+   "answer": "是",
+   "explanation": "憋尿對身體不好，舉手告訴老師就可以去廁所。"
+  },
+  {
+   "id": "g2-health-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安想加入別人的遊戲，先怎麼做比較好？",
+   "options": [
+    "叫他們不要玩",
+    "直接把球拿走",
+    "站在他們中間",
+    "問可不可以一起玩"
+   ],
+   "answer": "問可不可以一起玩",
+   "explanation": "先問一問、等別人回答，大家才會玩得開心。"
+  },
+  {
+   "id": "g2-health-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "洗髮精流進眼睛刺刺的，要怎麼做？",
+   "options": [
+    "閉著眼睛忍耐",
+    "用清水一直沖",
+    "再抹一點肥皂",
+    "用毛巾用力擦"
+   ],
+   "answer": "用清水一直沖",
+   "explanation": "用乾淨的水把洗髮精沖掉，眼睛就會比較舒服。"
+  },
+  {
+   "id": "g2-health-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種食物和雞蛋是同一類？",
+   "options": [
+    "魚",
+    "牛奶",
+    "白飯",
+    "香蕉"
+   ],
+   "answer": "魚",
+   "explanation": "魚和雞蛋都是豆魚蛋肉類。"
+  },
+  {
+   "id": "g2-health-091",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "剛吃完一頓大餐，可以馬上下水游泳嗎？",
+   "answer": "否",
+   "explanation": "剛吃飽就游泳，肚子容易不舒服，要先休息。"
+  },
+  {
+   "id": "g2-health-092",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "公園是大家的，所以垃圾可以留在地上嗎？",
+   "answer": "否",
+   "explanation": "公園要大家一起保持乾淨，垃圾要丟進垃圾桶或帶回家。"
+  },
+  {
+   "id": "g2-health-093",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "游泳時腳抽筋，怎麼做比較好？",
+   "options": [
+    "趕快游更遠",
+    "用力一直踢水",
+    "保持冷靜並求救",
+    "潛到水底下"
+   ],
+   "answer": "保持冷靜並求救",
+   "explanation": "越慌張越容易嗆水，先冷靜，再舉手求救。"
+  },
+  {
+   "id": "g2-health-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "牙刷的刷毛都開花了，該怎麼辦？",
+   "options": [
+    "用剪刀剪齊",
+    "用熱水燙直",
+    "翻過來繼續用",
+    "換一支新的"
+   ],
+   "answer": "換一支新的",
+   "explanation": "刷毛開花就刷不乾淨，還可能刷傷牙齦。"
+  },
+  {
+   "id": "g2-health-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "流很多汗以後，怎麼喝水比較好？",
+   "options": [
+    "分幾次慢慢喝",
+    "等睡覺前再喝",
+    "一口氣全喝完",
+    "只喝冰汽水"
+   ],
+   "answer": "分幾次慢慢喝",
+   "explanation": "一次喝太多太快，肚子容易不舒服。"
+  },
+  {
+   "id": "g2-health-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小朋友適合用哪一種牙刷？",
+   "options": [
+    "刷頭小、刷毛硬",
+    "刷頭小、刷毛軟",
+    "刷頭大、刷毛軟",
+    "刷頭大、刷毛硬"
+   ],
+   "answer": "刷頭小、刷毛軟",
+   "explanation": "刷頭小才刷得到後面的牙齒，刷毛軟才不會傷牙齦。"
+  },
+  {
+   "id": "g2-health-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "喝酒以後開車，為什麼很危險？",
+   "options": [
+    "馬路會變窄",
+    "燈光會變暗",
+    "反應會變慢",
+    "車子會變重"
+   ],
+   "answer": "反應會變慢",
+   "explanation": "酒會讓人頭昏、反應變慢，來不及煞車。"
+  },
+  {
+   "id": "g2-health-098",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "每個人喜歡和擅長的事，都會一樣嗎？",
+   "answer": "否",
+   "explanation": "有人喜歡畫圖，有人喜歡跑步，每個人都有自己的特點。"
+  },
+  {
+   "id": "g2-health-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "擦藥膏以前，要先做什麼？",
+   "options": [
+    "把手洗乾淨",
+    "把藥膏加水",
+    "把燈關掉",
+    "先擦乳液"
+   ],
+   "answer": "把手洗乾淨",
+   "explanation": "手乾淨，才不會把細菌帶到傷口上。"
+  },
+  {
+   "id": "g2-health-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "流鼻血時，頭要怎麼樣？",
+   "options": [
+    "往後仰",
+    "往左邊倒",
+    "稍微往前低",
+    "往右邊倒"
+   ],
+   "answer": "稍微往前低",
+   "explanation": "頭往前低，血才不會流進喉嚨。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

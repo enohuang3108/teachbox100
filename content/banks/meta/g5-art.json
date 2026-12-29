@@ -1,0 +1,342 @@
+{
+ "questions": {
+  "g5-art-001": {
+   "topic": "雕塑、建築與水墨",
+   "source": "https://zh.wikipedia.org/zh-tw/%E8%B7%AF%E6%80%9D%E7%BE%A9%E6%95%99%E5%A0%82"
+  },
+  "g5-art-002": {
+   "topic": "偶戲、相聲與祭典表演"
+  },
+  "g5-art-003": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-004": {
+   "topic": "偶戲、相聲與祭典表演",
+   "source": "https://zh.wikipedia.org/zh-tw/%E6%9D%8E%E5%A4%A9%E7%A5%BF"
+  },
+  "g5-art-005": {
+   "topic": "偶戲、相聲與祭典表演",
+   "source": "https://zh.wikipedia.org/zh-tw/%E6%AD%8C%E4%BB%94%E6%88%B2"
+  },
+  "g5-art-006": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-007": {
+   "topic": "雕塑、建築與水墨"
+  },
+  "g5-art-008": {
+   "topic": "雕塑、建築與水墨"
+  },
+  "g5-art-009": {
+   "topic": "雕塑、建築與水墨",
+   "source": "https://en.wikipedia.org/wiki/Relief"
+  },
+  "g5-art-010": {
+   "topic": "藝術歌曲、合唱與室內樂",
+   "source": "https://en.wikipedia.org/wiki/String_quartet"
+  },
+  "g5-art-011": {
+   "topic": "偶戲、相聲與祭典表演"
+  },
+  "g5-art-012": {
+   "topic": "傳統音樂與各族群歌謠",
+   "source": "https://zh.wikipedia.org/zh-tw/%E7%90%B5%E7%90%B6"
+  },
+  "g5-art-013": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-014": {
+   "topic": "降記號、音程與節奏",
+   "source": "https://en.wikipedia.org/wiki/Interval_(music)"
+  },
+  "g5-art-015": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-016": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-017": {
+   "topic": "雕塑、建築與水墨"
+  },
+  "g5-art-018": {
+   "topic": "雕塑、建築與水墨"
+  },
+  "g5-art-019": {
+   "topic": "藝術歌曲、合唱與室內樂"
+  },
+  "g5-art-020": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-021": {
+   "topic": "藝術歌曲、合唱與室內樂"
+  },
+  "g5-art-022": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-023": {
+   "topic": "雕塑、建築與水墨"
+  },
+  "g5-art-024": {
+   "topic": "藝術歌曲、合唱與室內樂",
+   "source": "https://en.wikipedia.org/wiki/Piano_quintet"
+  },
+  "g5-art-025": {
+   "topic": "偶戲、相聲與祭典表演"
+  },
+  "g5-art-026": {
+   "topic": "藝術歌曲、合唱與室內樂",
+   "source": "https://zh.wikipedia.org/zh-tw/%E9%87%8E%E7%8E%AB%E7%91%B0"
+  },
+  "g5-art-027": {
+   "topic": "偶戲、相聲與祭典表演"
+  },
+  "g5-art-028": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-029": {
+   "topic": "藝術歌曲、合唱與室內樂"
+  },
+  "g5-art-030": {
+   "topic": "藝術歌曲、合唱與室內樂",
+   "source": "https://en.wikipedia.org/wiki/Symphonic_poem"
+  },
+  "g5-art-031": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-032": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-033": {
+   "topic": "藝術歌曲、合唱與室內樂"
+  },
+  "g5-art-034": {
+   "topic": "降記號、音程與節奏",
+   "source": "https://en.wikipedia.org/wiki/F_major"
+  },
+  "g5-art-035": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-036": {
+   "topic": "藝術歌曲、合唱與室內樂"
+  },
+  "g5-art-037": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-038": {
+   "topic": "傳統音樂與各族群歌謠",
+   "source": "https://en.wikipedia.org/wiki/Erhu"
+  },
+  "g5-art-039": {
+   "topic": "傳統音樂與各族群歌謠"
+  },
+  "g5-art-040": {
+   "topic": "降記號、音程與節奏",
+   "source": "https://en.wikipedia.org/wiki/Pentatonic_scale"
+  },
+  "g5-art-041": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-042": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-043": {
+   "topic": "雕塑、建築與水墨"
+  },
+  "g5-art-044": {
+   "topic": "偶戲、相聲與祭典表演",
+   "source": "https://zh.wikipedia.org/zh-tw/%E7%9B%B8%E8%81%B2"
+  },
+  "g5-art-045": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-046": {
+   "topic": "傳統音樂與各族群歌謠"
+  },
+  "g5-art-047": {
+   "topic": "偶戲、相聲與祭典表演",
+   "source": "https://en.wikipedia.org/wiki/Theatre_of_ancient_Greece"
+  },
+  "g5-art-048": {
+   "topic": "雕塑、建築與水墨",
+   "source": "https://zh.wikipedia.org/zh-tw/%E6%B0%B4%E5%A2%A8%E7%95%AB"
+  },
+  "g5-art-049": {
+   "topic": "藝術歌曲、合唱與室內樂"
+  },
+  "g5-art-050": {
+   "topic": "雕塑、建築與水墨"
+  },
+  "g5-art-051": {
+   "topic": "偶戲、相聲與祭典表演"
+  },
+  "g5-art-052": {
+   "topic": "傳統音樂與各族群歌謠",
+   "source": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/arts-edu/resources/mus-curri/glossary-cantonese-opera-c.pdf"
+  },
+  "g5-art-053": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-054": {
+   "topic": "傳統音樂與各族群歌謠",
+   "source": "https://en.wikipedia.org/wiki/Erhu"
+  },
+  "g5-art-055": {
+   "topic": "偶戲、相聲與祭典表演"
+  },
+  "g5-art-056": {
+   "topic": "偶戲、相聲與祭典表演",
+   "source": "https://zh.wikipedia.org/zh-tw/%E5%B8%83%E8%A2%8B%E6%88%B2"
+  },
+  "g5-art-057": {
+   "topic": "傳統音樂與各族群歌謠"
+  },
+  "g5-art-058": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-059": {
+   "topic": "雕塑、建築與水墨",
+   "source": "https://en.wikipedia.org/wiki/Alexander_Calder"
+  },
+  "g5-art-060": {
+   "topic": "偶戲、相聲與祭典表演"
+  },
+  "g5-art-061": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-062": {
+   "topic": "傳統音樂與各族群歌謠",
+   "source": "https://zh.wikipedia.org/zh-tw/%E9%A6%AC%E6%B0%B4%E9%BE%8D"
+  },
+  "g5-art-063": {
+   "topic": "雕塑、建築與水墨",
+   "source": "https://en.wikipedia.org/wiki/Wassily_Kandinsky"
+  },
+  "g5-art-064": {
+   "topic": "藝術歌曲、合唱與室內樂"
+  },
+  "g5-art-065": {
+   "topic": "傳統音樂與各族群歌謠",
+   "source": "https://zh.wikipedia.org/zh-tw/%E5%AE%A2%E5%AE%B6%E5%B1%B1%E6%AD%8C"
+  },
+  "g5-art-066": {
+   "topic": "雕塑、建築與水墨"
+  },
+  "g5-art-067": {
+   "topic": "偶戲、相聲與祭典表演",
+   "source": "https://en.wikipedia.org/wiki/Theatre_of_ancient_Greece"
+  },
+  "g5-art-068": {
+   "topic": "藝術歌曲、合唱與室內樂"
+  },
+  "g5-art-069": {
+   "topic": "降記號、音程與節奏",
+   "source": "https://en.wikipedia.org/wiki/Chinese_musicology"
+  },
+  "g5-art-070": {
+   "topic": "藝術歌曲、合唱與室內樂"
+  },
+  "g5-art-071": {
+   "topic": "透視、視角與漫畫",
+   "source": "https://en.wikipedia.org/wiki/Aerial_perspective"
+  },
+  "g5-art-072": {
+   "topic": "偶戲、相聲與祭典表演",
+   "source": "https://zh.wikipedia.org/zh-tw/%E7%9B%B8%E8%81%B2"
+  },
+  "g5-art-073": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-074": {
+   "topic": "藝術歌曲、合唱與室內樂",
+   "source": "https://en.wikipedia.org/wiki/Franz_Schubert"
+  },
+  "g5-art-075": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-076": {
+   "topic": "偶戲、相聲與祭典表演"
+  },
+  "g5-art-077": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-078": {
+   "topic": "降記號、音程與節奏",
+   "source": "https://en.wikipedia.org/wiki/Time_signature"
+  },
+  "g5-art-079": {
+   "topic": "傳統音樂與各族群歌謠",
+   "source": "https://news.pts.org.tw/article/496888"
+  },
+  "g5-art-080": {
+   "topic": "偶戲、相聲與祭典表演",
+   "source": "https://en.wikipedia.org/wiki/Ancient_Greek_theatre"
+  },
+  "g5-art-081": {
+   "topic": "傳統音樂與各族群歌謠",
+   "source": "https://ed.arte.gov.tw/uploadfile/periodical/720_140_1526.pdf"
+  },
+  "g5-art-082": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-083": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-084": {
+   "topic": "傳統音樂與各族群歌謠",
+   "source": "https://zh.wikipedia.org/zh-tw/%E4%B8%9F%E4%B8%9F%E9%8A%85%E4%BB%94"
+  },
+  "g5-art-085": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-086": {
+   "topic": "降記號、音程與節奏",
+   "source": "https://en.wikipedia.org/wiki/Syncopation"
+  },
+  "g5-art-087": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-088": {
+   "topic": "雕塑、建築與水墨"
+  },
+  "g5-art-089": {
+   "topic": "偶戲、相聲與祭典表演",
+   "source": "https://zh.wikipedia.org/zh-tw/%E7%9F%AE%E9%9D%88%E7%A5%AD"
+  },
+  "g5-art-090": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-091": {
+   "topic": "透視、視角與漫畫"
+  },
+  "g5-art-092": {
+   "topic": "藝術歌曲、合唱與室內樂"
+  },
+  "g5-art-093": {
+   "topic": "藝術歌曲、合唱與室內樂",
+   "source": "https://en.wikipedia.org/wiki/Viola"
+  },
+  "g5-art-094": {
+   "topic": "傳統音樂與各族群歌謠",
+   "source": "https://zh.wikipedia.org/zh-tw/%E5%8F%A4%E7%AE%8F"
+  },
+  "g5-art-095": {
+   "topic": "雕塑、建築與水墨"
+  },
+  "g5-art-096": {
+   "topic": "偶戲、相聲與祭典表演",
+   "source": "https://zh.wikipedia.org/zh-tw/%E9%97%9C%E7%BE%BD"
+  },
+  "g5-art-097": {
+   "topic": "傳統音樂與各族群歌謠"
+  },
+  "g5-art-098": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-099": {
+   "topic": "降記號、音程與節奏"
+  },
+  "g5-art-100": {
+   "topic": "雕塑、建築與水墨"
+  }
+ }
+}

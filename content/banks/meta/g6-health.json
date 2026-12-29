@@ -1,0 +1,346 @@
+{
+ "questions": {
+  "g6-health-001": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636694188342319494&type=2&cid=23404"
+  },
+  "g6-health-002": {
+   "topic": "性別平等與身體自主",
+   "source": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0030014&flno=7"
+  },
+  "g6-health-003": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636694188342319494&type=2&cid=23404"
+  },
+  "g6-health-004": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-005": {
+   "topic": "用藥安全與健保"
+  },
+  "g6-health-006": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-007": {
+   "topic": "中毒急救與運動知識"
+  },
+  "g6-health-008": {
+   "topic": "疾病預防與自我照護",
+   "source": "https://www.mohw.gov.tw/fp-16-78942-1.html"
+  },
+  "g6-health-009": {
+   "topic": "用藥安全與健保",
+   "source": "https://media.nhi.gov.tw/md/dl-51812-8a095d66943d4a169c14f938e4cd1a4c-3.pdf"
+  },
+  "g6-health-010": {
+   "topic": "健康消費",
+   "source": "https://www.fda.gov.tw/TC/newsContent.aspx?cid=4&id=t622261"
+  },
+  "g6-health-011": {
+   "topic": "疾病預防與自我照護",
+   "source": "https://health.sa.ntnu.edu.tw/wp-content/uploads/2021/10/%E5%AD%B8%E6%A0%A1%E5%B8%B8%E8%A6%8B%E5%82%B3%E6%9F%93%E7%97%85%E7%A8%AE%E9%A1%9E%E5%8F%8A%E9%98%B2%E6%B2%BB%E8%A6%81%E9%A0%85.pdf"
+  },
+  "g6-health-012": {
+   "topic": "中毒急救與運動知識"
+  },
+  "g6-health-013": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636694188342319494&type=2&cid=23404"
+  },
+  "g6-health-014": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636694188342319494&type=2&cid=23404"
+  },
+  "g6-health-015": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-016": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-017": {
+   "topic": "疾病預防與自我照護"
+  },
+  "g6-health-018": {
+   "topic": "疾病預防與自我照護",
+   "source": "https://www.cdc.gov.tw/Disease/SubIndex/WYbKe3aE7LiY5gb-eA8PBw"
+  },
+  "g6-health-019": {
+   "topic": "性別平等與身體自主",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/tN3OCfprezBUk9jVnWC8Yg"
+  },
+  "g6-health-020": {
+   "topic": "中毒急救與運動知識",
+   "source": "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=113&article_id=792"
+  },
+  "g6-health-021": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-022": {
+   "topic": "中毒急救與運動知識",
+   "source": "https://wwwv.tsgh.ndmutsgh.edu.tw/files/web/192/contents/10029/Basiclifesupport.pdf_protected.pdf"
+  },
+  "g6-health-023": {
+   "topic": "疾病預防與自我照護",
+   "source": "https://www.who.int/about/governance/constitution"
+  },
+  "g6-health-024": {
+   "topic": "健康消費",
+   "source": "https://cpc.ey.gov.tw/Page/A1D31DAB12817E9"
+  },
+  "g6-health-025": {
+   "topic": "環境汙染與綠色生活"
+  },
+  "g6-health-026": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-027": {
+   "topic": "環境汙染與綠色生活"
+  },
+  "g6-health-028": {
+   "topic": "環境汙染與綠色生活"
+  },
+  "g6-health-029": {
+   "topic": "環境汙染與綠色生活"
+  },
+  "g6-health-030": {
+   "topic": "用藥安全與健保"
+  },
+  "g6-health-031": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.mohw.gov.tw/cp-16-83181-1.html"
+  },
+  "g6-health-032": {
+   "topic": "性別平等與身體自主",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/tN3OCfprezBUk9jVnWC8Yg"
+  },
+  "g6-health-033": {
+   "topic": "疾病預防與自我照護",
+   "source": "https://www.mohw.gov.tw/cp-16-83181-1.html"
+  },
+  "g6-health-034": {
+   "topic": "疾病預防與自我照護"
+  },
+  "g6-health-035": {
+   "topic": "性別平等與身體自主"
+  },
+  "g6-health-036": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-037": {
+   "topic": "健康消費"
+  },
+  "g6-health-038": {
+   "topic": "疾病預防與自我照護",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/DQWXG19u2cXMH1jwGKXHug"
+  },
+  "g6-health-039": {
+   "topic": "中毒急救與運動知識",
+   "source": "https://www.peoplenews.tw/?p=21681"
+  },
+  "g6-health-040": {
+   "topic": "性別平等與身體自主"
+  },
+  "g6-health-041": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-042": {
+   "topic": "性別平等與身體自主",
+   "source": "https://www.mohw.gov.tw/cp-88-234-1.html"
+  },
+  "g6-health-043": {
+   "topic": "環境汙染與綠色生活"
+  },
+  "g6-health-044": {
+   "topic": "疾病預防與自我照護",
+   "source": "https://www.cdc.gov.tw/Disease/SubIndex/WYbKe3aE7LiY5gb-eA8PBw"
+  },
+  "g6-health-045": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-046": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-047": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-048": {
+   "topic": "中毒急救與運動知識"
+  },
+  "g6-health-049": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.mohw.gov.tw/cp-16-73600-1.html"
+  },
+  "g6-health-050": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-051": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-052": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-053": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-054": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-055": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-056": {
+   "topic": "環境汙染與綠色生活",
+   "source": "https://www.hpa.gov.tw/pages/list.aspx?nodeid=441"
+  },
+  "g6-health-057": {
+   "topic": "疾病預防與自我照護",
+   "source": "https://health.sa.ntnu.edu.tw/wp-content/uploads/2021/10/%E5%AD%B8%E6%A0%A1%E5%B8%B8%E8%A6%8B%E5%82%B3%E6%9F%93%E7%97%85%E7%A8%AE%E9%A1%9E%E5%8F%8A%E9%98%B2%E6%B2%BB%E8%A6%81%E9%A0%85.pdf"
+  },
+  "g6-health-058": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-059": {
+   "topic": "中毒急救與運動知識",
+   "source": "https://supporttokyo2020.olympics.com/hc/en-us/articles/1500012712841-Why-are-the-Paralympic-Games-not-run-in-conjunction-with-the-Olympic-Games"
+  },
+  "g6-health-060": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-061": {
+   "topic": "用藥安全與健保"
+  },
+  "g6-health-062": {
+   "topic": "食品安全與飲食文化",
+   "source": "https://www.fda.gov.tw/tc/siteContent.aspx?sid=5655"
+  },
+  "g6-health-063": {
+   "topic": "中毒急救與運動知識"
+  },
+  "g6-health-064": {
+   "topic": "用藥安全與健保"
+  },
+  "g6-health-065": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-066": {
+   "topic": "性別平等與身體自主",
+   "source": "https://www.cdc.gov.tw/Category/Page/lehLY2EFku4q7Gqv4bql2w"
+  },
+  "g6-health-067": {
+   "topic": "疾病預防與自我照護",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/KTA0yM341JAjby0kdpRBjw"
+  },
+  "g6-health-068": {
+   "topic": "食品安全與飲食文化"
+  },
+  "g6-health-069": {
+   "topic": "環境汙染與綠色生活",
+   "source": "https://serv.gcis.nat.gov.tw/biznetzero/Opendata/Index?id=a9e38dcdd4f14924a74db23b8552dc5a"
+  },
+  "g6-health-070": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-071": {
+   "topic": "性別平等與身體自主",
+   "source": "https://dep.mohw.gov.tw/DOPS/cp-1218-6689-105.html"
+  },
+  "g6-health-072": {
+   "topic": "疾病預防與自我照護"
+  },
+  "g6-health-073": {
+   "topic": "用藥安全與健保"
+  },
+  "g6-health-074": {
+   "topic": "疾病預防與自我照護"
+  },
+  "g6-health-075": {
+   "topic": "健康消費"
+  },
+  "g6-health-076": {
+   "topic": "疾病預防與自我照護"
+  },
+  "g6-health-077": {
+   "topic": "環境汙染與綠色生活"
+  },
+  "g6-health-078": {
+   "topic": "健康消費"
+  },
+  "g6-health-079": {
+   "topic": "中毒急救與運動知識",
+   "source": "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=113&article_id=792"
+  },
+  "g6-health-080": {
+   "topic": "用藥安全與健保",
+   "source": "https://media.nhi.gov.tw/md/dl-51812-8a095d66943d4a169c14f938e4cd1a4c-3.pdf"
+  },
+  "g6-health-081": {
+   "topic": "中毒急救與運動知識"
+  },
+  "g6-health-082": {
+   "topic": "環境汙染與綠色生活"
+  },
+  "g6-health-083": {
+   "topic": "疾病預防與自我照護",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/4ieUoH6YQg_XCy_6X6oYzQ"
+  },
+  "g6-health-084": {
+   "topic": "用藥安全與健保",
+   "source": "https://www.mohw.gov.tw/cp-2737-8899-1.html"
+  },
+  "g6-health-085": {
+   "topic": "性別平等與身體自主",
+   "source": "https://dep.mohw.gov.tw/DOPs/cp-1183-6499-105.html"
+  },
+  "g6-health-086": {
+   "topic": "性別平等與身體自主",
+   "source": "https://www.cdc.gov.tw/Category/QAPage/YXJ9H8_nDgSuviJ6pA7_aA"
+  },
+  "g6-health-087": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-088": {
+   "topic": "環境汙染與綠色生活",
+   "source": "https://air.moenv.gov.tw/envtopics/AirQuality_1.aspx"
+  },
+  "g6-health-089": {
+   "topic": "疾病預防與自我照護"
+  },
+  "g6-health-090": {
+   "topic": "性別平等與身體自主",
+   "source": "https://www.mohw.gov.tw/cp-88-234-1.html"
+  },
+  "g6-health-091": {
+   "topic": "健康消費"
+  },
+  "g6-health-092": {
+   "topic": "情緒壓力與人際溝通"
+  },
+  "g6-health-093": {
+   "topic": "中毒急救與運動知識"
+  },
+  "g6-health-094": {
+   "topic": "食品安全與飲食文化",
+   "source": "https://www.fda.gov.tw/tc/sitecontent.aspx?sid=1942"
+  },
+  "g6-health-095": {
+   "topic": "性別平等與身體自主"
+  },
+  "g6-health-096": {
+   "topic": "性別平等與身體自主"
+  },
+  "g6-health-097": {
+   "topic": "健康消費"
+  },
+  "g6-health-098": {
+   "topic": "健康消費"
+  },
+  "g6-health-099": {
+   "topic": "性別平等與身體自主",
+   "source": "https://www.cdc.gov.tw/Bulletin/Detail/GD_HGHyQkCsS93iBHICU9g?typeId=9"
+  },
+  "g6-health-100": {
+   "topic": "中毒急救與運動知識",
+   "source": "https://www.hch.gov.tw/?aid=626&pid=55&page_name=detail&iid=349"
+  }
+ }
+}

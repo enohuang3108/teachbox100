@@ -1,0 +1,1185 @@
+{
+ "id": "g1-health",
+ "title": "108 課綱 1 年級健康與體育",
+ "grade": 1,
+ "subject": "健體",
+ "questions": [
+  {
+   "id": "g1-health-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吃藥丸時，配什麼喝最好？",
+   "options": [
+    "溫開水",
+    "果汁",
+    "牛奶"
+   ],
+   "answer": "溫開水",
+   "explanation": "果汁和牛奶可能會影響藥的效果，配溫開水最好。"
+  },
+  {
+   "id": "g1-health-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "要上臺說話，心跳很快、手心流汗，這是什麼心情？",
+   "options": [
+    "得意",
+    "無聊",
+    "緊張"
+   ],
+   "answer": "緊張",
+   "explanation": "緊張時心跳會變快、手心會流汗，每個人都可能這樣。"
+  },
+  {
+   "id": "g1-health-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "早餐吃得好，對上午上課有什麼幫助？",
+   "options": [
+    "午餐可以不吃",
+    "有力氣和精神",
+    "可以不用喝水"
+   ],
+   "answer": "有力氣和精神",
+   "explanation": "身體睡了一晚需要能量，吃早餐才有精神。"
+  },
+  {
+   "id": "g1-health-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "咬碎食物，主要靠什麼？",
+   "options": [
+    "舌頭",
+    "牙齒",
+    "嘴唇"
+   ],
+   "answer": "牙齒",
+   "explanation": "牙齒硬硬的，可以把食物咬碎，舌頭會幫忙翻動食物。"
+  },
+  {
+   "id": "g1-health-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "嘴巴裡還有食物時大笑，最怕發生什麼事？",
+   "options": [
+    "牙齒變黃",
+    "肚子變餓",
+    "被食物噎到"
+   ],
+   "answer": "被食物噎到",
+   "explanation": "大笑時食物可能跑錯地方，卡在喉嚨很危險。"
+  },
+  {
+   "id": "g1-health-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "洗完手後，用什麼擦手最好？",
+   "options": [
+    "乾淨的紙巾",
+    "身上的衣服",
+    "桌上的抹布"
+   ],
+   "answer": "乾淨的紙巾",
+   "explanation": "衣服和抹布上可能有髒東西，用乾淨的紙巾或手帕擦最好。"
+  },
+  {
+   "id": "g1-health-007",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "只有天氣好的時候，才能運動嗎？",
+   "answer": "否",
+   "explanation": "下雨天也可以在室內伸展或跳舞，天天都能動一動。"
+  },
+  {
+   "id": "g1-health-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "玩具被弄壞，小安臉紅紅又想大叫，他怎麼了？",
+   "options": [
+    "生氣",
+    "開心",
+    "想睡覺"
+   ],
+   "answer": "生氣",
+   "explanation": "生氣時臉會變熱、聲音會變大，這是常見的樣子。"
+  },
+  {
+   "id": "g1-health-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "跑步的時候，心跳會怎麼樣？",
+   "options": [
+    "變慢",
+    "停下來",
+    "變快"
+   ],
+   "answer": "變快",
+   "explanation": "身體在動時需要更多力氣，心跳就會變快。"
+  },
+  {
+   "id": "g1-health-010",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "冬天沒有流汗，洗澡時就不用洗腳嗎？",
+   "answer": "否",
+   "explanation": "腳整天包在鞋子和襪子裡，容易有髒東西和臭味。"
+  },
+  {
+   "id": "g1-health-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "戴口罩時，要蓋住哪裡？",
+   "options": [
+    "只有嘴巴",
+    "鼻子嘴巴和下巴",
+    "只有下巴"
+   ],
+   "answer": "鼻子嘴巴和下巴",
+   "explanation": "鼻子、嘴巴和下巴都蓋好，才擋得住飛沫。"
+  },
+  {
+   "id": "g1-health-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "桌上有像糖果的藥丸，應該怎麼做？",
+   "options": [
+    "先吃一顆看看",
+    "分給同學吃",
+    "不碰並告訴大人"
+   ],
+   "answer": "不碰並告訴大人",
+   "explanation": "藥不是糖果，亂吃會傷害身體。"
+  },
+  {
+   "id": "g1-health-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "手上的感冒病毒，常從哪裡進到身體？",
+   "options": [
+    "眼睛、嘴巴和鼻子",
+    "頭髮和指甲",
+    "肚子和背"
+   ],
+   "answer": "眼睛、嘴巴和鼻子",
+   "explanation": "所以沒洗手時，不要摸眼睛、嘴巴和鼻子。"
+  },
+  {
+   "id": "g1-health-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "好朋友要搬走了，心裡酸酸的，這是什麼感覺？",
+   "options": [
+    "很無聊",
+    "捨不得",
+    "很得意"
+   ],
+   "answer": "捨不得",
+   "explanation": "要和喜歡的人分開，覺得捨不得是很自然的。"
+  },
+  {
+   "id": "g1-health-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "跑步以前先做暖身操，有什麼用處？",
+   "options": [
+    "跑完不用休息",
+    "跑完不用喝水",
+    "比較不容易受傷"
+   ],
+   "answer": "比較不容易受傷",
+   "explanation": "暖身讓身體熱起來，動作更靈活，比較不會受傷。"
+  },
+  {
+   "id": "g1-health-016",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "上完廁所，手看起來乾淨，就可以不洗手嗎？",
+   "answer": "否",
+   "explanation": "病菌很小，眼睛看不到，上完廁所都要洗手。"
+  },
+  {
+   "id": "g1-health-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "剛吃飽就去賽跑，容易怎麼樣？",
+   "options": [
+    "肚子不舒服",
+    "跑得更快",
+    "馬上長高"
+   ],
+   "answer": "肚子不舒服",
+   "explanation": "吃飽後先休息一下，再做劇烈運動。"
+  },
+  {
+   "id": "g1-health-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "我們用哪個部位聞到花香？",
+   "options": [
+    "嘴巴",
+    "鼻子",
+    "耳朵"
+   ],
+   "answer": "鼻子",
+   "explanation": "鼻子可以聞到香味和臭味。"
+  },
+  {
+   "id": "g1-health-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "停著的車子後面，為什麼不適合玩？",
+   "options": [
+    "車子會弄髒",
+    "司機看不到你",
+    "那裡沒有風"
+   ],
+   "answer": "司機看不到你",
+   "explanation": "小朋友比較矮，司機倒車時可能看不到。"
+  },
+  {
+   "id": "g1-health-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "藥袋上寫「飯後」，是什麼時候吃藥？",
+   "options": [
+    "吃完飯以後",
+    "睡覺以前",
+    "吃飯以前"
+   ],
+   "answer": "吃完飯以後",
+   "explanation": "飯後就是吃完飯以後，要照藥袋上的時間吃。"
+  },
+  {
+   "id": "g1-health-021",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "戴著長項鍊上體育課，安全嗎？",
+   "answer": "否",
+   "explanation": "項鍊可能勾到東西或刮傷人，上課前要拿下來。"
+  },
+  {
+   "id": "g1-health-022",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "煮飯和洗碗，只有女生才能做嗎？",
+   "answer": "否",
+   "explanation": "家事每個人都可以做，不分男生和女生。"
+  },
+  {
+   "id": "g1-health-023",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "大人騎機車時，小朋友可以站在前面的踏板上嗎？",
+   "answer": "否",
+   "explanation": "站著容易摔下來，要坐在後座、戴安全帽、抱緊大人。"
+  },
+  {
+   "id": "g1-health-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "洗手時加上什麼，手會洗得更乾淨？",
+   "options": [
+    "香水",
+    "牙膏",
+    "肥皂"
+   ],
+   "answer": "肥皂",
+   "explanation": "肥皂可以帶走手上的髒東西和病菌。"
+  },
+  {
+   "id": "g1-health-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "手臂中間可以彎曲的地方，叫什麼？",
+   "options": [
+    "膝蓋",
+    "手腕",
+    "手肘"
+   ],
+   "answer": "手肘",
+   "explanation": "手臂中間會彎的地方是手肘，靠近手掌的是手腕。"
+  },
+  {
+   "id": "g1-health-026",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "餐桌上有沒吃過的蔬菜，可以先吃一小口試試看嗎？",
+   "answer": "是",
+   "explanation": "先吃一小口，慢慢習慣新的味道，就能吃到更多種食物。"
+  },
+  {
+   "id": "g1-health-027",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "可以拿鉛筆挖耳朵嗎？",
+   "answer": "否",
+   "explanation": "尖尖的東西會刺傷耳朵，耳朵癢要告訴大人。"
+  },
+  {
+   "id": "g1-health-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "坐著寫字時，背應該怎麼樣？",
+   "options": [
+    "挺直",
+    "靠在桌邊",
+    "彎彎的"
+   ],
+   "answer": "挺直",
+   "explanation": "背挺直坐好，身體比較不會痠，也能保護眼睛。"
+  },
+  {
+   "id": "g1-health-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用什麼東西量，可以知道有沒有發燒？",
+   "options": [
+    "體重計",
+    "體溫計",
+    "時鐘"
+   ],
+   "answer": "體溫計",
+   "explanation": "體溫計可以量身體的溫度。"
+  },
+  {
+   "id": "g1-health-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "走到走廊轉角，為什麼要慢慢走？",
+   "options": [
+    "可以看窗外",
+    "可能撞到人",
+    "可以少走幾步"
+   ],
+   "answer": "可能撞到人",
+   "explanation": "轉角看不到另一邊有沒有人，慢慢走才不會相撞。"
+  },
+  {
+   "id": "g1-health-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "打預防針有什麼用處？",
+   "options": [
+    "減少生病",
+    "長得更高",
+    "治好蛀牙"
+   ],
+   "answer": "減少生病",
+   "explanation": "打預防針後，身體比較能抵抗那一種病。"
+  },
+  {
+   "id": "g1-health-032",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "認識的親戚要摸你的隱私部位，也可以說不要嗎？",
+   "answer": "是",
+   "explanation": "不管是誰，讓你不舒服就可以拒絕，還要告訴信任的大人。"
+  },
+  {
+   "id": "g1-health-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "發燒時，哪一種做法能幫助身體？",
+   "options": [
+    "出去跑一跑",
+    "蓋很多件棉被",
+    "多喝水多休息"
+   ],
+   "answer": "多喝水多休息",
+   "explanation": "發燒會流失水分，要多喝水、多休息，不舒服就看醫生。"
+  },
+  {
+   "id": "g1-health-034",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "睡覺前一直看平板，會比較難睡著嗎？",
+   "answer": "是",
+   "explanation": "螢幕的光和好玩的內容，會讓人不容易睡著。"
+  },
+  {
+   "id": "g1-health-035",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "男生難過時，也可以哭嗎？",
+   "answer": "是",
+   "explanation": "難過時想哭很自然，不分男生或女生。"
+  },
+  {
+   "id": "g1-health-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "只吃自己喜歡的食物，容易怎麼樣？",
+   "options": [
+    "更有力氣",
+    "長得更高",
+    "營養不夠"
+   ],
+   "answer": "營養不夠",
+   "explanation": "不同的食物有不同的營養，不挑食身體才健康。"
+  },
+  {
+   "id": "g1-health-037",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "小安和小美都咳嗽，小美可以吃小安的藥嗎？",
+   "answer": "否",
+   "explanation": "每個人的病和身體不一樣，只能吃醫生開給自己的藥。"
+  },
+  {
+   "id": "g1-health-038",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "騎腳踏車戴安全帽，可以保護頭嗎？",
+   "answer": "是",
+   "explanation": "跌倒時，安全帽可以減少頭受傷。"
+  },
+  {
+   "id": "g1-health-039",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在手臂抽血以後，要用力揉一揉那裡嗎？",
+   "answer": "否",
+   "explanation": "要輕輕壓住，用力揉反而容易瘀青。"
+  },
+  {
+   "id": "g1-health-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "放學時家人還沒來，要在哪裡等？",
+   "options": [
+    "校門外的馬路邊",
+    "學校裡約好的地方",
+    "自己走到路口找"
+   ],
+   "answer": "學校裡約好的地方",
+   "explanation": "在學校裡等，有老師可以幫忙，家人也找得到你。"
+  },
+  {
+   "id": "g1-health-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "醫生要檢查身體時，怎麼做最安心？",
+   "options": [
+    "請家人在旁邊",
+    "一個人進去",
+    "請同學在旁邊"
+   ],
+   "answer": "請家人在旁邊",
+   "explanation": "看醫生時有家人在旁邊陪，比較安全也比較安心。"
+  },
+  {
+   "id": "g1-health-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "玩遊樂設施時戴長圍巾，為什麼很危險？",
+   "options": [
+    "會擋住太陽",
+    "會跑得太快",
+    "會勾住脖子"
+   ],
+   "answer": "會勾住脖子",
+   "explanation": "長圍巾可能被設施勾住，把脖子纏緊。"
+  },
+  {
+   "id": "g1-health-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下雨天，穿哪一種雨衣最容易被司機看見？",
+   "options": [
+    "亮黃色",
+    "深藍色",
+    "黑色"
+   ],
+   "answer": "亮黃色",
+   "explanation": "雨天比較暗，亮亮的顏色比較容易被看見。"
+  },
+  {
+   "id": "g1-health-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種點心最適合常常吃？",
+   "options": [
+    "洋芋片",
+    "水果",
+    "棒棒糖"
+   ],
+   "answer": "水果",
+   "explanation": "水果有維生素和纖維，洋芋片和棒棒糖不要常吃。"
+  },
+  {
+   "id": "g1-health-045",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "吃藥的時間到了，要請大人幫忙拿藥嗎？",
+   "answer": "是",
+   "explanation": "藥拿錯或吃太多都很危險，要請大人幫忙看清楚。"
+  },
+  {
+   "id": "g1-health-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "有人傷害小朋友時，可以打哪一支保護專線？",
+   "options": [
+    "119",
+    "117",
+    "113"
+   ],
+   "answer": "113",
+   "explanation": "113 是保護專線，119 是救火和叫救護車的電話。"
+  },
+  {
+   "id": "g1-health-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "毛巾和牙刷，應該怎麼用？",
+   "options": [
+    "每個人用自己的",
+    "和同學輪流用",
+    "全家用同一個"
+   ],
+   "answer": "每個人用自己的",
+   "explanation": "毛巾和牙刷會沾到病菌，要用自己的，不和別人共用。"
+  },
+  {
+   "id": "g1-health-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有人摸你又說「不可以告訴別人」，該怎麼做？",
+   "options": [
+    "只告訴小娃娃",
+    "告訴信任的大人",
+    "幫他保守祕密"
+   ],
+   "answer": "告訴信任的大人",
+   "explanation": "讓你不舒服的祕密不用守，要告訴信任的大人。"
+  },
+  {
+   "id": "g1-health-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想讓大便比較順，要多吃什麼？",
+   "options": [
+    "蔬菜和水果",
+    "炸雞和薯條",
+    "糖果和餅乾"
+   ],
+   "answer": "蔬菜和水果",
+   "explanation": "蔬菜和水果有很多纖維，能幫助排便。"
+  },
+  {
+   "id": "g1-health-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想知道同學的心情，看哪裡最有幫助？",
+   "options": [
+    "衣服的顏色",
+    "臉上的表情",
+    "書包的大小"
+   ],
+   "answer": "臉上的表情",
+   "explanation": "笑、皺眉或流眼淚，都能讓我們猜到別人的心情。"
+  },
+  {
+   "id": "g1-health-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想大便時一直忍住，大便會變得怎麼樣？",
+   "options": [
+    "完全消失",
+    "又溼又軟",
+    "又乾又硬"
+   ],
+   "answer": "又乾又硬",
+   "explanation": "忍太久，大便裡的水變少，就會變硬，更難大出來。"
+  },
+  {
+   "id": "g1-health-052",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "運動時覺得頭暈，要先停下來休息嗎？",
+   "answer": "是",
+   "explanation": "不舒服就要停下來，並且告訴老師或大人。"
+  },
+  {
+   "id": "g1-health-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "粉紅色的衣服，誰可以穿？",
+   "options": [
+    "男生女生都可以",
+    "只有男生可以",
+    "只有女生可以"
+   ],
+   "answer": "男生女生都可以",
+   "explanation": "顏色不分男生女生，喜歡就可以穿。"
+  },
+  {
+   "id": "g1-health-054",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "果汁喝起來甜甜的，喝完也要漱口或刷牙嗎？",
+   "answer": "是",
+   "explanation": "果汁裡有糖，留在牙齒上容易蛀牙。"
+  },
+  {
+   "id": "g1-health-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "運動流了很多汗，最需要補充什麼？",
+   "options": [
+    "糖果",
+    "水",
+    "餅乾"
+   ],
+   "answer": "水",
+   "explanation": "流汗會讓身體的水變少，要記得喝水。"
+  },
+  {
+   "id": "g1-health-056",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "寫字時，眼睛離書本越近越好嗎？",
+   "answer": "否",
+   "explanation": "離太近眼睛容易累，也容易近視，要保持距離。"
+  },
+  {
+   "id": "g1-health-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "前一天很晚才睡，隔天上課容易怎麼樣？",
+   "options": [
+    "肚子特別飽",
+    "精神特別好",
+    "想睡覺、沒精神"
+   ],
+   "answer": "想睡覺、沒精神",
+   "explanation": "睡覺時身體會休息，睡不飽就會沒精神，也不容易專心。"
+  },
+  {
+   "id": "g1-health-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "全班都看到一隻狗，每個人的心情會怎麼樣？",
+   "options": [
+    "一定都開心",
+    "一定都害怕",
+    "可能不一樣"
+   ],
+   "answer": "可能不一樣",
+   "explanation": "有人喜歡狗，有人怕狗，同一件事會有不同的心情。"
+  },
+  {
+   "id": "g1-health-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想打噴嚏，手邊沒有衛生紙，用什麼遮？",
+   "options": [
+    "手肘的衣袖",
+    "手掌心",
+    "同學的外套"
+   ],
+   "answer": "手肘的衣袖",
+   "explanation": "用手掌遮，病菌會沾在手上，再碰東西就會傳出去。"
+  },
+  {
+   "id": "g1-health-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "溜到滑梯最下面，為什麼要趕快離開？",
+   "options": [
+    "地板會越來越燙",
+    "後面的人會撞到你",
+    "滑梯會搖來搖去"
+   ],
+   "answer": "後面的人會撞到你",
+   "explanation": "後面還有人要溜下來，留在原地容易被撞到。"
+  },
+  {
+   "id": "g1-health-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在哪裡看書，眼睛比較舒服？",
+   "options": [
+    "躺在床上",
+    "坐在書桌前",
+    "在搖晃的車上"
+   ],
+   "answer": "坐在書桌前",
+   "explanation": "坐好看書，眼睛和書的距離不會一直改變，比較舒服。"
+  },
+  {
+   "id": "g1-health-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "洋芋片是用哪一種食物做的？",
+   "options": [
+    "馬鈴薯",
+    "香蕉",
+    "白蘿蔔"
+   ],
+   "answer": "馬鈴薯",
+   "explanation": "馬鈴薯切成薄片去炸，就變成洋芋片。"
+  },
+  {
+   "id": "g1-health-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想抱一抱同學，要先做什麼？",
+   "options": [
+    "叫別人推他",
+    "從後面抱住他",
+    "問他願不願意"
+   ],
+   "answer": "問他願不願意",
+   "explanation": "每個人都可以決定要不要讓別人抱。"
+  },
+  {
+   "id": "g1-health-064",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "綠燈亮了，過馬路前還要看看有沒有車嗎？",
+   "answer": "是",
+   "explanation": "有些車子可能沒有停下來，看清楚再走才安全。"
+  },
+  {
+   "id": "g1-health-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道藥一天要吃幾次，要看哪裡？",
+   "options": [
+    "藥袋上的字",
+    "藥的顏色",
+    "藥的大小"
+   ],
+   "answer": "藥袋上的字",
+   "explanation": "藥袋上會寫名字、吃藥的時間和次數。"
+  },
+  {
+   "id": "g1-health-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看醫生時，最需要告訴醫生什麼？",
+   "options": [
+    "想吃甜的藥",
+    "哪裡不舒服",
+    "想請假幾天"
+   ],
+   "answer": "哪裡不舒服",
+   "explanation": "說清楚哪裡不舒服、多久了，醫生才知道怎麼幫你。"
+  },
+  {
+   "id": "g1-health-067",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "鼻子裡的毛，可以幫忙擋住灰塵嗎？",
+   "answer": "是",
+   "explanation": "鼻毛會擋住灰塵，讓吸進去的空氣比較乾淨。"
+  },
+  {
+   "id": "g1-health-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "上體育課，穿哪一種鞋子最適合？",
+   "options": [
+    "雨鞋",
+    "拖鞋",
+    "運動鞋"
+   ],
+   "answer": "運動鞋",
+   "explanation": "運動鞋合腳又防滑，跑步時比較不會跌倒。"
+  },
+  {
+   "id": "g1-health-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "玩鞦韆想下來，要等什麼時候？",
+   "options": [
+    "鞦韆停下來",
+    "盪到最低時",
+    "盪到最高時"
+   ],
+   "answer": "鞦韆停下來",
+   "explanation": "鞦韆還在動就跳下來，很容易跌倒受傷。"
+  },
+  {
+   "id": "g1-health-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "洗手步驟有一個「捧」，捧水是要做什麼？",
+   "options": [
+    "洗臉",
+    "漱口",
+    "沖水龍頭"
+   ],
+   "answer": "沖水龍頭",
+   "explanation": "剛才用髒手碰過水龍頭，捧水沖一沖，再關水就不會又弄髒手。"
+  },
+  {
+   "id": "g1-health-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "剛跑完步還很喘，怎麼做比較好？",
+   "options": [
+    "馬上去吃飯",
+    "慢慢走一走",
+    "馬上躺下來"
+   ],
+   "answer": "慢慢走一走",
+   "explanation": "慢慢走一走，讓心跳和呼吸慢慢平靜下來。"
+  },
+  {
+   "id": "g1-health-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "沒有人行道的路，要走在哪裡？",
+   "options": [
+    "跟在車子後面",
+    "靠路邊走",
+    "走在路中間"
+   ],
+   "answer": "靠路邊走",
+   "explanation": "靠著路邊走，離來來往往的車子比較遠。"
+  },
+  {
+   "id": "g1-health-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "指甲太長沒有剪，容易怎麼樣？",
+   "options": [
+    "手比較有力",
+    "長得比較高",
+    "藏髒東西"
+   ],
+   "answer": "藏髒東西",
+   "explanation": "指甲縫會藏髒東西和病菌，要記得剪短。"
+  },
+  {
+   "id": "g1-health-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "眼睛上的睫毛，主要有什麼用處？",
+   "options": [
+    "擋住灰塵",
+    "看得更遠",
+    "製造眼淚"
+   ],
+   "answer": "擋住灰塵",
+   "explanation": "睫毛長在眼皮邊邊，可以擋住灰塵和小東西。"
+  },
+  {
+   "id": "g1-health-075",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "藥吃越多，病就會好得越快嗎？",
+   "answer": "否",
+   "explanation": "吃太多藥會傷害身體，要照醫生說的分量吃。"
+  },
+  {
+   "id": "g1-health-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "到餐廳吃飯，怎麼點菜最不會浪費？",
+   "options": [
+    "都點最大份",
+    "每樣都點一份",
+    "吃得完才點"
+   ],
+   "answer": "吃得完才點",
+   "explanation": "先想想吃得下多少再點，食物才不會剩下。"
+  },
+  {
+   "id": "g1-health-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "早上起床有眼屎，怎麼清比較好？",
+   "options": [
+    "用溼毛巾輕擦",
+    "用手背用力揉",
+    "用指甲摳掉"
+   ],
+   "answer": "用溼毛巾輕擦",
+   "explanation": "手和指甲可能有病菌，用乾淨的溼毛巾輕輕擦才安全。"
+  },
+  {
+   "id": "g1-health-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "內褲最好多久換一次？",
+   "options": [
+    "每個月",
+    "每天",
+    "每個星期"
+   ],
+   "answer": "每天",
+   "explanation": "內褲每天都會弄髒，每天換洗才乾淨。"
+  },
+  {
+   "id": "g1-health-079",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "一個人可以又開心又緊張嗎？",
+   "answer": "是",
+   "explanation": "像是要上臺領獎時，可能很開心，也有一點緊張。"
+  },
+  {
+   "id": "g1-health-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "舌頭除了嚐味道，還能幫我們做什麼？",
+   "options": [
+    "聽聲音",
+    "說話",
+    "聞氣味"
+   ],
+   "answer": "說話",
+   "explanation": "舌頭會動來動去，幫我們把話說清楚。"
+  },
+  {
+   "id": "g1-health-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看書時，哪一種光線對眼睛最好？",
+   "options": [
+    "明亮又不刺眼",
+    "越暗越好",
+    "越刺眼越好"
+   ],
+   "answer": "明亮又不刺眼",
+   "explanation": "太暗或太刺眼，眼睛都容易累。"
+  },
+  {
+   "id": "g1-health-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同學正在盪鞦韆，你要站在哪裡等？",
+   "options": [
+    "鞦韆的後面",
+    "鞦韆的前面",
+    "旁邊遠一點"
+   ],
+   "answer": "旁邊遠一點",
+   "explanation": "鞦韆會前後擺動，站在前面或後面都會被撞到。"
+  },
+  {
+   "id": "g1-health-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "皮膚除了包住身體，還能做什麼？",
+   "options": [
+    "聽見聲音",
+    "感覺冷和熱",
+    "消化食物"
+   ],
+   "answer": "感覺冷和熱",
+   "explanation": "皮膚可以感覺到冷、熱和痛，提醒我們保護自己。"
+  },
+  {
+   "id": "g1-health-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "豆腐是用什麼做成的？",
+   "options": [
+    "黃豆",
+    "牛奶",
+    "白米"
+   ],
+   "answer": "黃豆",
+   "explanation": "黃豆磨成豆漿，再做成豆腐。"
+  },
+  {
+   "id": "g1-health-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大太陽把鐵溜滑梯曬了很久，摸起來可能會怎樣？",
+   "options": [
+    "很冰",
+    "很軟",
+    "很燙"
+   ],
+   "answer": "很燙",
+   "explanation": "鐵曬太陽會變得很燙，可能會燙傷，玩之前要先注意溫度。"
+  },
+  {
+   "id": "g1-health-086",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "我們吃的米飯，要經過很多人的工作才有嗎？",
+   "answer": "是",
+   "explanation": "農夫種稻、有人運送、有人煮飯，所以要珍惜食物。"
+  },
+  {
+   "id": "g1-health-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "溜滑梯時，哪一種溜法才安全？",
+   "options": [
+    "坐著溜下來",
+    "趴著頭朝下",
+    "站著溜下來"
+   ],
+   "answer": "坐著溜下來",
+   "explanation": "坐著、腳朝前溜下來，比較不會撞到頭。"
+  },
+  {
+   "id": "g1-health-088",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "溜滑梯時，前面的人還沒離開，可以先溜下去嗎？",
+   "answer": "否",
+   "explanation": "會撞到前面的人，要等他離開再溜。"
+  },
+  {
+   "id": "g1-health-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "常常運動，對心臟有什麼好處？",
+   "options": [
+    "跟以前一樣",
+    "變得更有力",
+    "變得很疲累"
+   ],
+   "answer": "變得更有力",
+   "explanation": "常運動可以讓心臟更強壯，跑步也比較不會喘。"
+  },
+  {
+   "id": "g1-health-090",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "眼睛很癢時，用手揉一揉就會好嗎？",
+   "answer": "否",
+   "explanation": "手上有病菌，揉眼睛可能會更癢，也會傷到眼睛，要告訴大人。"
+  },
+  {
+   "id": "g1-health-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "口渴時，喝什麼對身體最好？",
+   "options": [
+    "奶茶",
+    "汽水",
+    "白開水"
+   ],
+   "answer": "白開水",
+   "explanation": "白開水沒有糖，最適合每天喝。"
+  },
+  {
+   "id": "g1-health-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "泳衣和泳褲遮住的地方，叫做什麼？",
+   "options": [
+    "運動部位",
+    "保暖部位",
+    "隱私部位"
+   ],
+   "answer": "隱私部位",
+   "explanation": "隱私部位要好好保護，不能讓別人隨便看或隨便摸。"
+  },
+  {
+   "id": "g1-health-093",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "藥膏的盒子上寫「外用」，要怎麼用？",
+   "options": [
+    "用水吞下去",
+    "擦在皮膚上",
+    "加在飯裡吃"
+   ],
+   "answer": "擦在皮膚上",
+   "explanation": "外用的藥是用在身體外面的，不可以吃進去。"
+  },
+  {
+   "id": "g1-health-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吃東西時，為什麼要慢慢咬？",
+   "options": [
+    "比較好消化",
+    "食物會變熱",
+    "食物會變多"
+   ],
+   "answer": "比較好消化",
+   "explanation": "把食物咬得碎碎的，肚子比較容易消化。"
+  },
+  {
+   "id": "g1-health-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想到溜滑梯的上面，要從哪裡上去？",
+   "options": [
+    "滑道",
+    "樓梯",
+    "欄杆外面"
+   ],
+   "answer": "樓梯",
+   "explanation": "從滑道往上爬，會和溜下來的人相撞。"
+  },
+  {
+   "id": "g1-health-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有兩條背帶的書包，怎麼背比較好？",
+   "options": [
+    "只背右邊肩膀",
+    "只背左邊肩膀",
+    "兩邊肩膀都背"
+   ],
+   "answer": "兩邊肩膀都背",
+   "explanation": "兩邊肩膀一起出力，身體才不會歪一邊。"
+  },
+  {
+   "id": "g1-health-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "吐司和麵條，主要是用什麼做的？",
+   "options": [
+    "小麥",
+    "花生",
+    "黃豆"
+   ],
+   "answer": "小麥",
+   "explanation": "小麥磨成麵粉，可以做吐司，也可以做麵條。"
+  },
+  {
+   "id": "g1-health-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "坐汽車到學校，要從哪一邊下車？",
+   "options": [
+    "靠車道的那邊",
+    "靠路邊的那邊",
+    "哪一邊都可以"
+   ],
+   "answer": "靠路邊的那邊",
+   "explanation": "靠車道那邊有車子經過，從靠路邊的門下車比較安全。"
+  },
+  {
+   "id": "g1-health-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "綠色小人一直閃，你還在路邊，要怎麼做？",
+   "options": [
+    "等下一次綠燈",
+    "走到路中間等",
+    "趕快跑過去"
+   ],
+   "answer": "等下一次綠燈",
+   "explanation": "閃爍表示快要變紅燈，時間可能不夠走完馬路。"
+  },
+  {
+   "id": "g1-health-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蹲下來時，腿中間哪個地方會彎起來？",
+   "options": [
+    "腳跟",
+    "手肘",
+    "膝蓋"
+   ],
+   "answer": "膝蓋",
+   "explanation": "膝蓋在腿的中間，蹲下和跑步都會用到它。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

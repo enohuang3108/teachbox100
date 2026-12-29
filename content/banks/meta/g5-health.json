@@ -1,0 +1,334 @@
+{
+ "questions": {
+  "g5-health-001": {
+   "topic": "菸酒與成癮物質",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=5020&pid=20420"
+  },
+  "g5-health-002": {
+   "topic": "體適能與運動安全"
+  },
+  "g5-health-003": {
+   "topic": "營養需求與每日飲食指南",
+   "source": "https://www.mohw.gov.tw/fp-16-41108-1.html"
+  },
+  "g5-health-004": {
+   "topic": "體適能與運動安全",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=883"
+  },
+  "g5-health-005": {
+   "topic": "家庭與人生階段"
+  },
+  "g5-health-006": {
+   "topic": "體適能與運動安全"
+  },
+  "g5-health-007": {
+   "topic": "視力與口腔保健"
+  },
+  "g5-health-008": {
+   "topic": "身體器官與青春期",
+   "source": "https://health99.hpa.gov.tw/article/136"
+  },
+  "g5-health-009": {
+   "topic": "家庭與人生階段"
+  },
+  "g5-health-010": {
+   "topic": "菸酒與成癮物質"
+  },
+  "g5-health-011": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-012": {
+   "topic": "營養需求與每日飲食指南"
+  },
+  "g5-health-013": {
+   "topic": "營養需求與每日飲食指南"
+  },
+  "g5-health-014": {
+   "topic": "營養需求與每日飲食指南"
+  },
+  "g5-health-015": {
+   "topic": "視力與口腔保健"
+  },
+  "g5-health-016": {
+   "topic": "視力與口腔保健"
+  },
+  "g5-health-017": {
+   "topic": "營養需求與每日飲食指南"
+  },
+  "g5-health-018": {
+   "topic": "體適能與運動安全"
+  },
+  "g5-health-019": {
+   "topic": "營養需求與每日飲食指南"
+  },
+  "g5-health-020": {
+   "topic": "體適能與運動安全"
+  },
+  "g5-health-021": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-022": {
+   "topic": "視力與口腔保健"
+  },
+  "g5-health-023": {
+   "topic": "體適能與運動安全"
+  },
+  "g5-health-024": {
+   "topic": "家庭與人生階段"
+  },
+  "g5-health-025": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-026": {
+   "topic": "事故預防與緊急救護系統",
+   "source": "https://www.nfa.gov.tw/cht/index.php?act=article&code=print&ids=66&article_id=795"
+  },
+  "g5-health-027": {
+   "topic": "營養需求與每日飲食指南",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4687&pid=11677&sid=11683"
+  },
+  "g5-health-028": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-029": {
+   "topic": "菸酒與成癮物質",
+   "source": "https://health99.hpa.gov.tw/theme/content/466"
+  },
+  "g5-health-030": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-031": {
+   "topic": "營養需求與每日飲食指南",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4687&pid=11677&sid=11683"
+  },
+  "g5-health-032": {
+   "topic": "視力與口腔保健",
+   "source": "https://www.mohw.gov.tw/cp-2643-20849-1.html"
+  },
+  "g5-health-033": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-034": {
+   "topic": "視力與口腔保健",
+   "source": "https://www.mohw.gov.tw/cp-2643-20849-1.html"
+  },
+  "g5-health-035": {
+   "topic": "體適能與運動安全"
+  },
+  "g5-health-036": {
+   "topic": "視力與口腔保健"
+  },
+  "g5-health-037": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-038": {
+   "topic": "菸酒與成癮物質"
+  },
+  "g5-health-039": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-040": {
+   "topic": "營養需求與每日飲食指南"
+  },
+  "g5-health-041": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-042": {
+   "topic": "視力與口腔保健",
+   "source": "https://www.wanfang.gov.tw/news/post/e4321d9bcefc9a7f"
+  },
+  "g5-health-043": {
+   "topic": "菸酒與成癮物質",
+   "source": "https://www.mohw.gov.tw/cp-4633-52907-1.html"
+  },
+  "g5-health-044": {
+   "topic": "家庭與人生階段",
+   "source": "https://www.mohw.gov.tw/cp-4635-51615-1.html"
+  },
+  "g5-health-045": {
+   "topic": "菸酒與成癮物質"
+  },
+  "g5-health-046": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-047": {
+   "topic": "視力與口腔保健"
+  },
+  "g5-health-048": {
+   "topic": "視力與口腔保健"
+  },
+  "g5-health-049": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-050": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-051": {
+   "topic": "菸酒與成癮物質"
+  },
+  "g5-health-052": {
+   "topic": "菸酒與成癮物質"
+  },
+  "g5-health-053": {
+   "topic": "營養需求與每日飲食指南",
+   "source": "https://www.mohw.gov.tw/fp-16-20718-1.html"
+  },
+  "g5-health-054": {
+   "topic": "家庭與人生階段"
+  },
+  "g5-health-055": {
+   "topic": "體適能與運動安全",
+   "source": "https://dep.mohw.gov.tw/pro/cp-2731-82821-120.html"
+  },
+  "g5-health-056": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-057": {
+   "topic": "體適能與運動安全",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=883"
+  },
+  "g5-health-058": {
+   "topic": "家庭與人生階段"
+  },
+  "g5-health-059": {
+   "topic": "營養需求與每日飲食指南"
+  },
+  "g5-health-060": {
+   "topic": "視力與口腔保健",
+   "source": "https://www.mohw.gov.tw/cp-2643-20849-1.html"
+  },
+  "g5-health-061": {
+   "topic": "菸酒與成癮物質",
+   "source": "https://www.hpa.gov.tw/Pages/List.aspx?nodeid=443"
+  },
+  "g5-health-062": {
+   "topic": "家庭與人生階段"
+  },
+  "g5-health-063": {
+   "topic": "事故預防與緊急救護系統",
+   "source": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=496"
+  },
+  "g5-health-064": {
+   "topic": "家庭與人生階段"
+  },
+  "g5-health-065": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-066": {
+   "topic": "視力與口腔保健"
+  },
+  "g5-health-067": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-068": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-069": {
+   "topic": "家庭與人生階段"
+  },
+  "g5-health-070": {
+   "topic": "事故預防與緊急救護系統",
+   "source": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=496"
+  },
+  "g5-health-071": {
+   "topic": "身體器官與青春期",
+   "source": "https://health99.hpa.gov.tw/article/136"
+  },
+  "g5-health-072": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-073": {
+   "topic": "體適能與運動安全",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=883"
+  },
+  "g5-health-074": {
+   "topic": "體適能與運動安全",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=883"
+  },
+  "g5-health-075": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-076": {
+   "topic": "事故預防與緊急救護系統",
+   "source": "https://dep.mohw.gov.tw/doma/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html"
+  },
+  "g5-health-077": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-078": {
+   "topic": "營養需求與每日飲食指南",
+   "source": "https://www.mohw.gov.tw/fp-16-41108-1.html"
+  },
+  "g5-health-079": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-080": {
+   "topic": "事故預防與緊急救護系統",
+   "source": "https://prepare.mnd.gov.tw/casualty-care-procedures"
+  },
+  "g5-health-081": {
+   "topic": "菸酒與成癮物質"
+  },
+  "g5-health-082": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-083": {
+   "topic": "視力與口腔保健"
+  },
+  "g5-health-084": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-085": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-086": {
+   "topic": "營養需求與每日飲食指南",
+   "source": "https://www.mohw.gov.tw/cp-4251-50222-1.html"
+  },
+  "g5-health-087": {
+   "topic": "營養需求與每日飲食指南"
+  },
+  "g5-health-088": {
+   "topic": "體適能與運動安全",
+   "source": "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=571&pid=883"
+  },
+  "g5-health-089": {
+   "topic": "營養需求與每日飲食指南"
+  },
+  "g5-health-090": {
+   "topic": "家庭與人生階段"
+  },
+  "g5-health-091": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-092": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-093": {
+   "topic": "事故預防與緊急救護系統"
+  },
+  "g5-health-094": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-095": {
+   "topic": "視力與口腔保健",
+   "source": "https://www.mohw.gov.tw/dl-100667-d8085d50-2cd4-4692-9dbe-fa2d6c42482e.html"
+  },
+  "g5-health-096": {
+   "topic": "身體器官與青春期"
+  },
+  "g5-health-097": {
+   "topic": "菸酒與成癮物質"
+  },
+  "g5-health-098": {
+   "topic": "營養需求與每日飲食指南",
+   "source": "https://www.mohw.gov.tw/cp-4251-50222-1.html"
+  },
+  "g5-health-099": {
+   "topic": "菸酒與成癮物質"
+  },
+  "g5-health-100": {
+   "topic": "事故預防與緊急救護系統"
+  }
+ }
+}

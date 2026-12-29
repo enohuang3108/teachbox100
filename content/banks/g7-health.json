@@ -1,0 +1,1302 @@
+{
+ "id": "g7-health",
+ "title": "108 課綱 7 年級健康與體育",
+ "grade": 7,
+ "subject": "健體",
+ "questions": [
+  {
+   "id": "g7-health-001",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "長時間低頭滑手機，會增加頸椎的負擔嗎？",
+   "answer": "是",
+   "explanation": "低頭角度越大，頸椎承受的重量越重，肩頸容易痠痛。"
+  },
+  {
+   "id": "g7-health-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "判斷自己的身高發展是否合適，看哪一種資料最客觀？",
+   "options": [
+    "明星的身高",
+    "生長曲線圖",
+    "爸媽目前的年齡",
+    "班上最高的同學"
+   ],
+   "answer": "生長曲線圖",
+   "explanation": "生長曲線圖依年齡和性別比較，也能看出自己長期的變化。"
+  },
+  {
+   "id": "g7-health-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "大部分的人都有免疫力時，傳染病就較難擴散，這稱為什麼？",
+   "options": [
+    "群體免疫",
+    "交叉感染",
+    "過敏反應",
+    "被動免疫"
+   ],
+   "answer": "群體免疫",
+   "explanation": "有免疫力的人越多，病原體越難找到下一個宿主。"
+  },
+  {
+   "id": "g7-health-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "抗生素類的藥物，能治療下面哪一種疾病？",
+   "options": [
+    "登革熱",
+    "流感",
+    "腸病毒",
+    "肺結核"
+   ],
+   "answer": "肺結核",
+   "explanation": "肺結核由細菌引起，流感、腸病毒和登革熱都由病毒引起。"
+  },
+  {
+   "id": "g7-health-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "水痘主要是由哪一類病原體引起？",
+   "options": [
+    "寄生蟲",
+    "細菌",
+    "病毒",
+    "黴菌"
+   ],
+   "answer": "病毒",
+   "explanation": "水痘由水痘帶狀疱疹病毒引起，傳染力很強。"
+  },
+  {
+   "id": "g7-health-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "藥盒上標示「衛署藥製」或「衛部藥製」字號，代表什麼？",
+   "options": [
+    "經核准的健康食品",
+    "醫院自己做的藥",
+    "經核准的藥品",
+    "進口的保養品"
+   ],
+   "answer": "經核准的藥品",
+   "explanation": "合法藥品有許可證字號，可以到食藥署網站查詢。"
+  },
+  {
+   "id": "g7-health-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "身體缺乏哪一種營養素，牙齦容易出血、傷口不易癒合？",
+   "options": [
+    "碘",
+    "鈉",
+    "維生素 D",
+    "維生素 C"
+   ],
+   "answer": "維生素 C",
+   "explanation": "維生素 C 參與膠原蛋白的形成，水果和蔬菜含量多。"
+  },
+  {
+   "id": "g7-health-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "血液中的紅血球，主要負責什麼工作？",
+   "options": [
+    "吞噬細菌",
+    "攜帶氧氣",
+    "產生抗體",
+    "幫助凝血"
+   ],
+   "answer": "攜帶氧氣",
+   "explanation": "紅血球含血紅素，能和氧氣結合並送到全身。"
+  },
+  {
+   "id": "g7-health-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "青少年時期身高快速增加的階段，稱為什麼？",
+   "options": [
+    "生長陡增期",
+    "潛伏期",
+    "更年期",
+    "空窗期"
+   ],
+   "answer": "生長陡增期",
+   "explanation": "青春期身高和體重會在幾年內快速增加，時間因人而異。"
+  },
+  {
+   "id": "g7-health-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在登革熱流行地區噴藥消滅斑蚊，是在阻斷傳染病三要素中的哪一項？",
+   "options": [
+    "易感宿主",
+    "傳染途徑",
+    "病原體",
+    "病人的抵抗力"
+   ],
+   "answer": "傳染途徑",
+   "explanation": "斑蚊把病毒帶給人，減少斑蚊就能切斷傳染途徑。"
+  },
+  {
+   "id": "g7-health-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "多數的事故傷害，可以靠改善行為和環境來預防嗎？",
+   "answer": "是",
+   "explanation": "事故大多有原因可循，並不是單純運氣不好。"
+  },
+  {
+   "id": "g7-health-012",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「性別氣質」和「性傾向」是同一件事嗎？",
+   "answer": "否",
+   "explanation": "性別氣質是表現出的特質，性傾向是受到哪種性別的人吸引。"
+  },
+  {
+   "id": "g7-health-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "事故發生的原因可分為「人」和「環境」。下面哪一項屬於環境因素？",
+   "options": [
+    "騎車不專心",
+    "熬夜後精神不佳",
+    "沒有遵守規則",
+    "地板濕滑沒有標示"
+   ],
+   "answer": "地板濕滑沒有標示",
+   "explanation": "危險環境和危險行為都要改善，才能減少事故。"
+  },
+  {
+   "id": "g7-health-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "經痛明顯時，下面哪一種做法有助於緩解？",
+   "options": [
+    "熱敷下腹部",
+    "冰敷下腹部",
+    "多喝咖啡",
+    "整天憋尿"
+   ],
+   "answer": "熱敷下腹部",
+   "explanation": "熱敷能放鬆子宮肌肉，疼痛嚴重時要就醫檢查。"
+  },
+  {
+   "id": "g7-health-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "為什麼青少年開始吸菸，比成年後才開始更容易上癮？",
+   "options": [
+    "睡得比較多",
+    "體重比較輕",
+    "大腦還在發育",
+    "比較愛運動"
+   ],
+   "answer": "大腦還在發育",
+   "explanation": "青少年大腦對尼古丁更敏感，容易養成依賴。"
+  },
+  {
+   "id": "g7-health-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日本腦炎主要是經由哪一種途徑傳染給人？",
+   "options": [
+    "吸入飛沫",
+    "被病媒蚊叮咬",
+    "和病人握手",
+    "喝到生水"
+   ],
+   "answer": "被病媒蚊叮咬",
+   "explanation": "日本腦炎由三斑家蚊等蚊子傳播，要避免黃昏時被叮咬。"
+  },
+  {
+   "id": "g7-health-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "遺傳、環境、醫療制度和生活型態中，哪一項對健康的影響最大，也最能自己改變？",
+   "options": [
+    "遺傳",
+    "環境",
+    "生活型態",
+    "醫療制度"
+   ],
+   "answer": "生活型態",
+   "explanation": "飲食、運動、睡眠和不吸菸等習慣，都能由自己做起。"
+  },
+  {
+   "id": "g7-health-018",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "胰臟除了分泌消化液，還會分泌哪一種能降低血糖的荷爾蒙？",
+   "options": [
+    "生長激素",
+    "腎上腺素",
+    "甲狀腺素",
+    "胰島素"
+   ],
+   "answer": "胰島素",
+   "explanation": "胰島素讓細胞利用葡萄糖，使血糖下降。"
+  },
+  {
+   "id": "g7-health-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "平均餘命減去健康餘命，得到的差距代表什麼？",
+   "options": [
+    "不健康的存活年數",
+    "工作的年數",
+    "出生時的年齡",
+    "受教育的年數"
+   ],
+   "answer": "不健康的存活年數",
+   "explanation": "這段時間是帶著疾病或失能生活，縮短它是健康的目標。"
+  },
+  {
+   "id": "g7-health-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "領藥時發現藥名和外觀都和上次不同，應該先怎麼做？",
+   "options": [
+    "丟掉新的藥",
+    "詢問藥師",
+    "照舊的吃法服用",
+    "吃一半試試看"
+   ],
+   "answer": "詢問藥師",
+   "explanation": "可能換了不同廠牌，先問藥師確認再服用。"
+  },
+  {
+   "id": "g7-health-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "睡前一小時還在滑手機，為什麼容易睡不著？",
+   "options": [
+    "藍光抑制褪黑激素",
+    "手機會讓體溫下降",
+    "手機消耗空氣",
+    "眼淚分泌太多"
+   ],
+   "answer": "藍光抑制褪黑激素",
+   "explanation": "螢幕的光讓大腦以為還是白天，褪黑激素分泌減少。"
+  },
+  {
+   "id": "g7-health-022",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "流感疫苗每年都要重新接種，最主要的原因是什麼？",
+   "options": [
+    "打過的人不會有抗體",
+    "疫苗只有效一週",
+    "病毒常常變異",
+    "病毒躲在骨頭裡"
+   ],
+   "answer": "病毒常常變異",
+   "explanation": "流感病毒容易變異，保護力也會下降，所以每年更新。"
+  },
+  {
+   "id": "g7-health-023",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "假日補眠睡到中午，就能完全補回平日熬夜的影響嗎？",
+   "answer": "否",
+   "explanation": "作息差太多會打亂生理時鐘，規律且足夠的睡眠才有效。"
+  },
+  {
+   "id": "g7-health-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "牙周病主要破壞哪些組織，嚴重時牙齒會動搖脫落？",
+   "options": [
+    "嘴唇和扁桃腺",
+    "琺瑯質和牙髓",
+    "舌頭和臉頰",
+    "牙齦和齒槽骨"
+   ],
+   "answer": "牙齦和齒槽骨",
+   "explanation": "牙菌斑和牙結石引起發炎，慢慢破壞支撐牙齒的組織。"
+  },
+  {
+   "id": "g7-health-025",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「全糖」改成「半糖」，手搖飲就沒有熱量負擔了嗎？",
+   "answer": "否",
+   "explanation": "半糖仍含不少糖，加了珍珠、椰果等配料，熱量更高。"
+  },
+  {
+   "id": "g7-health-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "角膜的弧度不均勻，看東西出現重影或模糊，稱為什麼？",
+   "options": [
+    "散光",
+    "白內障",
+    "色盲",
+    "近視"
+   ],
+   "answer": "散光",
+   "explanation": "散光是光線無法聚焦在同一點，可以用眼鏡矯正。"
+  },
+  {
+   "id": "g7-health-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "藥袋上寫「必要時服用」，是什麼意思？",
+   "options": [
+    "一次吃完全部",
+    "有症狀時才吃",
+    "三餐飯後都要吃",
+    "睡前才能吃"
+   ],
+   "answer": "有症狀時才吃",
+   "explanation": "例如止痛藥，痛的時候才吃，仍要遵守間隔和每日上限。"
+  },
+  {
+   "id": "g7-health-028",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "嚼檳榔的人牙齒變黑、磨損，只影響外觀，不影響健康嗎？",
+   "answer": "否",
+   "explanation": "嚼檳榔會磨損牙齒、傷害牙周，也會增加口腔癌的風險。"
+  },
+  {
+   "id": "g7-health-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "B 型肝炎會經由下面哪一種情形傳染？",
+   "options": [
+    "互相握手",
+    "一起吃合菜",
+    "共用刮鬍刀",
+    "在教室聊天"
+   ],
+   "answer": "共用刮鬍刀",
+   "explanation": "B 型肝炎經血液和體液傳染，共用刮鬍刀可能接觸到血。"
+  },
+  {
+   "id": "g7-health-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有人喝了很多酒，睡著後怎麼叫都叫不醒，應該怎麼做？",
+   "options": [
+    "灌濃茶幫他解酒",
+    "扶他去沖冷水澡",
+    "讓他睡到自然醒",
+    "打 119 並側躺"
+   ],
+   "answer": "打 119 並側躺",
+   "explanation": "這可能是急性酒精中毒，側躺能避免嘔吐物堵住呼吸道。"
+  },
+  {
+   "id": "g7-health-031",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "吃火鍋時喝很多湯，容易攝取過多的鈉嗎？",
+   "answer": "是",
+   "explanation": "湯底、沾醬和加工火鍋料的鈉含量都高，湯淺嘗就好。"
+  },
+  {
+   "id": "g7-health-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吃素的人不吃肉和奶蛋，特別需要注意補充哪一種維生素？",
+   "options": [
+    "維生素 C",
+    "維生素 A",
+    "維生素 B12",
+    "維生素 K"
+   ],
+   "answer": "維生素 B12",
+   "explanation": "維生素 B12 主要存在動物性食物，全素者容易缺乏。"
+  },
+  {
+   "id": "g7-health-033",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "藥品已經過期，但外觀沒有改變，還可以繼續吃嗎？",
+   "answer": "否",
+   "explanation": "過期的藥可能失去效果或變質，不能只看外觀判斷。"
+  },
+  {
+   "id": "g7-health-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "選哪一種主食，能吃到比較多的膳食纖維？",
+   "options": [
+    "白吐司",
+    "白米飯",
+    "白麵條",
+    "五穀飯"
+   ],
+   "answer": "五穀飯",
+   "explanation": "全穀類保留麩皮和胚芽，纖維比精製穀類多。"
+  },
+  {
+   "id": "g7-health-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "社會認為某個性別「應該」有的樣子和行為，稱為什麼？",
+   "options": [
+    "第二性徵",
+    "性別角色",
+    "生理性別",
+    "性傾向"
+   ],
+   "answer": "性別角色",
+   "explanation": "性別角色受文化影響，會隨時代改變，不是天生固定的。"
+  },
+  {
+   "id": "g7-health-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "每 1 公克的下列營養素，哪一種提供的熱量最多？",
+   "options": [
+    "脂質",
+    "蛋白質",
+    "膳食纖維",
+    "醣類"
+   ],
+   "answer": "脂質",
+   "explanation": "脂質每公克約 9 大卡，醣類和蛋白質約 4 大卡。"
+  },
+  {
+   "id": "g7-health-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "骨骼能不斷變長，主要是因為骨頭兩端附近的哪一個構造？",
+   "options": [
+    "生長板",
+    "骨髓",
+    "關節囊",
+    "韌帶"
+   ],
+   "answer": "生長板",
+   "explanation": "生長板的軟骨持續增生，等它閉合後就不再長高。"
+  },
+  {
+   "id": "g7-health-038",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "學校統計受傷紀錄，發現最多人在樓梯跌倒。下一步最適合做什麼？",
+   "options": [
+    "處罰跌倒的學生",
+    "停止統計紀錄",
+    "分析跌倒的原因",
+    "把樓梯全部封閉"
+   ],
+   "answer": "分析跌倒的原因",
+   "explanation": "找出是濕滑、照明不足或奔跑造成，才能對症改善。"
+  },
+  {
+   "id": "g7-health-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "攝護腺的主要功能是什麼？",
+   "options": [
+    "儲存尿液",
+    "分泌部分精液",
+    "製造紅血球",
+    "分泌雌激素"
+   ],
+   "answer": "分泌部分精液",
+   "explanation": "攝護腺分泌的液體是精液的一部分，能幫助精子活動。"
+  },
+  {
+   "id": "g7-health-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安的父親和祖父都有高血壓。這屬於影響健康的哪一類因素？",
+   "options": [
+    "醫療制度",
+    "環境因素",
+    "同儕影響",
+    "遺傳因素"
+   ],
+   "answer": "遺傳因素",
+   "explanation": "家族有相同疾病，代表可能帶有較高風險的遺傳體質。"
+  },
+  {
+   "id": "g7-health-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "眼前突然出現許多黑點和閃光，像有布幕遮住，可能是哪一種急症？",
+   "options": [
+    "散光",
+    "結膜炎",
+    "視網膜剝離",
+    "針眼"
+   ],
+   "answer": "視網膜剝離",
+   "explanation": "視網膜剝離會傷害視力，要立刻到眼科就醫。"
+  },
+  {
+   "id": "g7-health-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "除了聽聲音，內耳還負責哪一種功能？",
+   "options": [
+    "調節體溫",
+    "分辨氣味",
+    "分泌唾液",
+    "維持身體平衡"
+   ],
+   "answer": "維持身體平衡",
+   "explanation": "內耳的半規管能感覺頭部轉動，發炎時容易頭暈。"
+  },
+  {
+   "id": "g7-health-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "病人在診所看診後需要進一步檢查，由醫師開單安排到大醫院，這稱為什麼？",
+   "options": [
+    "急診",
+    "轉診",
+    "複診",
+    "出診"
+   ],
+   "answer": "轉診",
+   "explanation": "轉診讓大小醫院分工，病人能得到合適的照顧。"
+  },
+  {
+   "id": "g7-health-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蛀牙深到哪一個部位時，會因為刺激神經而劇烈疼痛？",
+   "options": [
+    "牙髓",
+    "牙結石",
+    "牙齦",
+    "琺瑯質"
+   ],
+   "answer": "牙髓",
+   "explanation": "牙髓裡有血管和神經，細菌侵入時會非常疼痛。"
+  },
+  {
+   "id": "g7-health-045",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "類固醇藥膏可以自己拿來當成一般乳液長期擦嗎？",
+   "answer": "否",
+   "explanation": "長期濫用類固醇會讓皮膚變薄，要依醫師指示使用。"
+  },
+  {
+   "id": "g7-health-046",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "為了保持清潔，平常應該用清潔液沖洗陰道內部嗎？",
+   "answer": "否",
+   "explanation": "陰道有自我清潔的功能，清洗外陰部就好。"
+  },
+  {
+   "id": "g7-health-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "舌頭上能分辨酸、甜、苦、鹹的構造，稱為什麼？",
+   "options": [
+    "淚腺",
+    "汗腺",
+    "味蕾",
+    "毛囊"
+   ],
+   "answer": "味蕾",
+   "explanation": "味蕾分布在舌頭表面，能把味道變成訊號傳到大腦。"
+  },
+  {
+   "id": "g7-health-048",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "牙結石要請牙醫師洗牙，才能清除嗎？",
+   "answer": "是",
+   "explanation": "牙菌斑鈣化成牙結石後，用牙刷刷不掉。"
+  },
+  {
+   "id": "g7-health-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用「娘娘腔」「男人婆」嘲笑別人，主要是因為對方不符合什麼？",
+   "options": [
+    "性別角色的期待",
+    "年齡的大小",
+    "身體的健康",
+    "考試的成績"
+   ],
+   "answer": "性別角色的期待",
+   "explanation": "這是用刻板的性別標準批評別人的特質，屬於性別歧視。"
+  },
+  {
+   "id": "g7-health-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A 型肝炎主要的傳染途徑是什麼？",
+   "options": [
+    "輸血",
+    "吃到受汙染的食物",
+    "共用刮鬍刀",
+    "被蚊子叮咬"
+   ],
+   "answer": "吃到受汙染的食物",
+   "explanation": "A 型肝炎多由糞口途徑傳染，要注意飲食和飲水衛生。"
+  },
+  {
+   "id": "g7-health-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吃一份含醣類 50 公克、蛋白質 10 公克、脂質 10 公克的餐點，熱量約多少？",
+   "options": [
+    "70 大卡",
+    "280 大卡",
+    "630 大卡",
+    "330 大卡"
+   ],
+   "answer": "330 大卡",
+   "explanation": "50×4 加 10×4 加 10×9，等於 330 大卡。"
+  },
+  {
+   "id": "g7-health-052",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「平均餘命」是指什麼？",
+   "options": [
+    "退休後的年數",
+    "沒有生病的年數",
+    "已經活過的年數",
+    "預期還能活的年數"
+   ],
+   "answer": "預期還能活的年數",
+   "explanation": "平均餘命是某個年齡的人，預期平均還能再活多久。"
+  },
+  {
+   "id": "g7-health-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "看近物時，眼睛的哪一個構造會改變厚薄，讓影像清楚？",
+   "options": [
+    "水晶體",
+    "虹膜",
+    "視網膜",
+    "角膜"
+   ],
+   "answer": "水晶體",
+   "explanation": "睫狀肌收縮時水晶體變厚，看近物就能對焦。"
+  },
+  {
+   "id": "g7-health-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長期嚼檳榔的人嘴巴越來越張不開，吃辣時灼熱，可能是哪一種癌前病變？",
+   "options": [
+    "牙周病",
+    "黏膜下纖維化",
+    "智齒發炎",
+    "口角炎"
+   ],
+   "answer": "黏膜下纖維化",
+   "explanation": "口腔黏膜下纖維化會讓黏膜變硬，應該戒檳榔並盡快就醫。"
+  },
+  {
+   "id": "g7-health-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "包皮內側容易堆積汙垢，清洗的方式哪一種正確？",
+   "options": [
+    "完全不用清洗",
+    "用力刷洗到發紅",
+    "輕推包皮用水清洗",
+    "用酒精消毒"
+   ],
+   "answer": "輕推包皮用水清洗",
+   "explanation": "洗澡時輕輕推開包皮，用清水沖洗，不要太用力。"
+  },
+  {
+   "id": "g7-health-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "支配全身活動、接收和傳遞訊息的是哪一個系統？",
+   "options": [
+    "循環系統",
+    "泌尿系統",
+    "神經系統",
+    "骨骼系統"
+   ],
+   "answer": "神經系統",
+   "explanation": "腦、脊髓和神經負責接收刺激並指揮身體反應。"
+  },
+  {
+   "id": "g7-health-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一個人認為自己是男性、女性或其他性別，稱為什麼？",
+   "options": [
+    "性別認同",
+    "性別分工",
+    "性別歧視",
+    "性傾向"
+   ],
+   "answer": "性別認同",
+   "explanation": "性別認同是對自己性別的認知，每個人都應該受到尊重。"
+  },
+  {
+   "id": "g7-health-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "全民健保是採取哪一種方式，讓全體國民分擔醫療風險？",
+   "options": [
+    "由慈善團體捐助",
+    "強制納保",
+    "只收病人的保費",
+    "自由選擇是否加入"
+   ],
+   "answer": "強制納保",
+   "explanation": "所有國民都加入並繳保費，才能互相分擔風險。"
+  },
+  {
+   "id": "g7-health-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "自己落水又不太會游泳，等待救援時怎麼做比較省力？",
+   "options": [
+    "抱緊旁邊的人",
+    "不停揮手大叫",
+    "往水底踩",
+    "仰漂保持口鼻在水面"
+   ],
+   "answer": "仰漂保持口鼻在水面",
+   "explanation": "放鬆身體仰漂，能節省體力並維持呼吸。"
+  },
+  {
+   "id": "g7-health-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "海水浴場掛出紅色旗子，通常代表什麼？",
+   "options": [
+    "可以安心游泳",
+    "正在舉辦比賽",
+    "水溫非常適合",
+    "禁止下水"
+   ],
+   "answer": "禁止下水",
+   "explanation": "紅旗表示海象危險或禁止戲水，不能只看海面平不平靜。"
+  },
+  {
+   "id": "g7-health-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "眼睛中能感受光線、形成影像訊號的構造是什麼？",
+   "options": [
+    "鞏膜",
+    "視網膜",
+    "角膜",
+    "眼瞼"
+   ],
+   "answer": "視網膜",
+   "explanation": "視網膜把光線變成訊號，再由視神經傳到大腦。"
+  },
+  {
+   "id": "g7-health-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想幫助家人戒菸，下面哪一種做法比較有效？",
+   "options": [
+    "陪他找戒菸門診",
+    "偷偷把菸藏起來",
+    "在他面前吸菸",
+    "一直罵他不爭氣"
+   ],
+   "answer": "陪他找戒菸門診",
+   "explanation": "專業的戒菸服務能提高成功率，家人的支持也很重要。"
+  },
+  {
+   "id": "g7-health-063",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "油鍋起火時，可以用水潑滅嗎？",
+   "answer": "否",
+   "explanation": "水會讓熱油噴濺並擴大火勢，要蓋上鍋蓋並關瓦斯。"
+  },
+  {
+   "id": "g7-health-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "口腔裡的傷口超過兩週還沒有癒合，應該怎麼做？",
+   "options": [
+    "改用比較硬的牙刷",
+    "多吃辣的來殺菌",
+    "就醫做口腔檢查",
+    "等它自己好"
+   ],
+   "answer": "就醫做口腔檢查",
+   "explanation": "傷口久不癒合可能是口腔癌的警訊，要盡快檢查。"
+  },
+  {
+   "id": "g7-health-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "去飲料店時，下面哪一種選擇攝取的糖最少？",
+   "options": [
+    "無糖綠茶加珍珠",
+    "無糖綠茶加檸檬片",
+    "半糖冬瓜茶",
+    "鮮榨果汁加蜂蜜"
+   ],
+   "answer": "無糖綠茶加檸檬片",
+   "explanation": "珍珠用糖漿煮過，果汁和蜂蜜本身也含有很多糖。"
+  },
+  {
+   "id": "g7-health-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "咳嗽超過兩週、有痰、體重減輕和夜間盜汗，應該懷疑哪一種疾病？",
+   "options": [
+    "登革熱",
+    "水痘",
+    "肺結核",
+    "腸病毒"
+   ],
+   "answer": "肺結核",
+   "explanation": "這些是肺結核的常見症狀，要就醫做胸部 X 光和驗痰。"
+  },
+  {
+   "id": "g7-health-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "有些感冒藥的藥袋寫「服藥後不宜開車」，最主要的原因是什麼？",
+   "options": [
+    "容易肚子餓",
+    "會一直流汗",
+    "容易口渴想喝水",
+    "容易想睡反應慢"
+   ],
+   "answer": "容易想睡反應慢",
+   "explanation": "有些抗過敏成分會讓人嗜睡，開車或操作機器很危險。"
+  },
+  {
+   "id": "g7-health-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "急診室依照病情嚴重程度決定看診順序，這種做法稱為什麼？",
+   "options": [
+    "檢傷分類",
+    "分級收費",
+    "分科看診",
+    "預約掛號"
+   ],
+   "answer": "檢傷分類",
+   "explanation": "先處理危急病人，不是依照到達時間的先後。"
+  },
+  {
+   "id": "g7-health-069",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "精子離開睪丸後，在哪一個構造中成熟並儲存？",
+   "options": [
+    "尿道",
+    "攝護腺",
+    "副睪",
+    "膀胱"
+   ],
+   "answer": "副睪",
+   "explanation": "副睪位在睪丸旁邊，精子在這裡成熟、暫時儲存。"
+  },
+  {
+   "id": "g7-health-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長期吸菸的人肺泡遭到破壞、呼吸困難，最可能是哪一種疾病？",
+   "options": [
+    "胃潰瘍",
+    "慢性阻塞性肺病",
+    "過敏性鼻炎",
+    "肺結核"
+   ],
+   "answer": "慢性阻塞性肺病",
+   "explanation": "吸菸是慢性阻塞性肺病最主要的原因。"
+  },
+  {
+   "id": "g7-health-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "對新出現的傳染病，還沒有疫苗和特效藥時，最基本的防治方法是什麼？",
+   "options": [
+    "阻斷傳染途徑",
+    "每天量血壓",
+    "多吃補品",
+    "大量服用抗生素"
+   ],
+   "answer": "阻斷傳染途徑",
+   "explanation": "戴口罩、勤洗手和保持距離，都能減少病原體傳播。"
+  },
+  {
+   "id": "g7-health-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在網路上買來路不明的藥，最需要擔心什麼？",
+   "options": [
+    "和藥局賣的完全一樣",
+    "藥效一定比較弱",
+    "只是價格比較貴",
+    "可能是偽藥"
+   ],
+   "answer": "可能是偽藥",
+   "explanation": "偽藥可能沒有藥效或含有害成分，要在藥局或醫院取得藥品。"
+  },
+  {
+   "id": "g7-health-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "感染病原體後到出現症狀之間的這段時間，稱為什麼？",
+   "options": [
+    "空窗期",
+    "潛伏期",
+    "更年期",
+    "恢復期"
+   ],
+   "answer": "潛伏期",
+   "explanation": "潛伏期還沒有症狀，但有些疾病這時已能傳染別人。"
+  },
+  {
+   "id": "g7-health-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "分泌荷爾蒙來調節生長和代謝的是哪一個系統？",
+   "options": [
+    "消化系統",
+    "泌尿系統",
+    "內分泌系統",
+    "肌肉系統"
+   ],
+   "answer": "內分泌系統",
+   "explanation": "內分泌腺把荷爾蒙送進血液，調節生長、代謝和生殖。"
+  },
+  {
+   "id": "g7-health-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種營養素不能提供熱量？",
+   "options": [
+    "蛋白質",
+    "脂質",
+    "醣類",
+    "維生素"
+   ],
+   "answer": "維生素",
+   "explanation": "醣類、脂質和蛋白質能提供熱量，維生素和礦物質不行。"
+  },
+  {
+   "id": "g7-health-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "負責運送氧氣、養分和廢物到全身的是哪一個系統？",
+   "options": [
+    "循環系統",
+    "內分泌系統",
+    "神經系統",
+    "呼吸系統"
+   ],
+   "answer": "循環系統",
+   "explanation": "心臟、血管和血液組成循環系統，負責運送物質。"
+  },
+  {
+   "id": "g7-health-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "肩膀一高一低，彎腰時背部兩側不一樣高，可能是哪一種問題？",
+   "options": [
+    "脊椎側彎",
+    "肌肉拉傷",
+    "骨質疏鬆",
+    "椎間盤突出"
+   ],
+   "answer": "脊椎側彎",
+   "explanation": "脊椎側彎常在青春期快速成長時被發現，要就醫檢查。"
+  },
+  {
+   "id": "g7-health-078",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "青春期出現性衝動，是正常的生理反應嗎？",
+   "answer": "是",
+   "explanation": "性衝動受荷爾蒙影響，是正常的反應，重點是學會適當處理。"
+  },
+  {
+   "id": "g7-health-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "連接子宮和身體外部的通道是哪一個？",
+   "options": [
+    "尿道",
+    "卵巢",
+    "陰道",
+    "輸卵管"
+   ],
+   "answer": "陰道",
+   "explanation": "陰道是經血排出和胎兒出生的通道，和尿道並不相同。"
+  },
+  {
+   "id": "g7-health-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "午餐只吃一個肉鬆飯糰，配一杯珍珠奶茶，最缺少哪兩類食物？",
+   "options": [
+    "全穀雜糧和油脂",
+    "油脂和糖",
+    "全穀雜糧和糖",
+    "蔬菜和水果"
+   ],
+   "answer": "蔬菜和水果",
+   "explanation": "這份午餐幾乎沒有蔬果，纖維和維生素都不夠。"
+  },
+  {
+   "id": "g7-health-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "諾羅病毒的病人嘔吐後，環境清消用哪一種比較有效？",
+   "options": [
+    "洗髮精",
+    "漂白水",
+    "酒精",
+    "清水"
+   ],
+   "answer": "漂白水",
+   "explanation": "酒精對諾羅病毒的效果不好，要用稀釋漂白水消毒。"
+  },
+  {
+   "id": "g7-health-082",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "確診登革熱後，為什麼發病初期要特別避免再被蚊子叮？",
+   "options": [
+    "蚊子會再傳給別人",
+    "蚊子會中毒",
+    "傷口會更大",
+    "會變成慢性病"
+   ],
+   "answer": "蚊子會再傳給別人",
+   "explanation": "病人血液中有病毒，蚊子叮咬後會帶毒再叮別人。"
+  },
+  {
+   "id": "g7-health-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "喝酒後臉很快變紅，通常代表身體怎樣？",
+   "options": [
+    "酒量特別好",
+    "較難分解乙醛",
+    "正在快速排毒",
+    "血液循環較健康"
+   ],
+   "answer": "較難分解乙醛",
+   "explanation": "酒精會先變成乙醛，分解乙醛的酵素不足就容易臉紅，罹癌風險較高。"
+  },
+  {
+   "id": "g7-health-084",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "水分喝得太少，尿液的顏色通常會變深嗎？",
+   "answer": "是",
+   "explanation": "身體缺水時尿液變濃，顏色就比較深，可以提醒自己喝水。"
+  },
+  {
+   "id": "g7-health-085",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "健保卡可以借給沒有健保的親戚看病嗎？",
+   "answer": "否",
+   "explanation": "健保卡限本人使用，借給別人看病屬於違法行為。"
+  },
+  {
+   "id": "g7-health-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "出國旅行回來時發燒，在機場應該怎麼做？",
+   "options": [
+    "先吃退燒藥再通關",
+    "等三天再看醫生",
+    "直接搭車回家",
+    "主動告訴檢疫人員"
+   ],
+   "answer": "主動告訴檢疫人員",
+   "explanation": "主動告知旅遊史和症狀，有助於早期發現傳染病。"
+  },
+  {
+   "id": "g7-health-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同時有吸菸、喝酒和嚼檳榔的習慣，罹患口腔癌的風險會怎樣？",
+   "options": [
+    "和單獨一種一樣",
+    "只有老人才會",
+    "比單獨一種更高",
+    "互相抵銷"
+   ],
+   "answer": "比單獨一種更高",
+   "explanation": "三種習慣有加乘作用，風險比單獨一種高很多。"
+  },
+  {
+   "id": "g7-health-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在海裡被離岸流往外帶時，要怎麼脫困？",
+   "options": [
+    "平行海岸往側邊游",
+    "潛到最深的海底",
+    "脫掉救生衣",
+    "用力直直游回岸上"
+   ],
+   "answer": "平行海岸往側邊游",
+   "explanation": "離岸流很窄，先往兩側游出流區，再慢慢回到岸邊。"
+  },
+  {
+   "id": "g7-health-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "性衝動出現時，下面哪一種處理方式比較合適？",
+   "options": [
+    "要求同學配合",
+    "偷看別人洗澡",
+    "傳私密照給別人",
+    "去運動轉移注意"
+   ],
+   "answer": "去運動轉移注意",
+   "explanation": "運動、聽音樂等都能轉移注意，也不會傷害自己或別人。"
+  },
+  {
+   "id": "g7-health-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下水前先用水拍濕手腳和胸口，主要是為了什麼？",
+   "options": [
+    "增加身體的重量",
+    "讓身體適應水溫",
+    "讓皮膚防曬",
+    "測量水的深度"
+   ],
+   "answer": "讓身體適應水溫",
+   "explanation": "突然進入冷水，身體的反應很大，先慢慢適應比較安全。"
+  },
+  {
+   "id": "g7-health-091",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "戴著一般隱形眼鏡睡覺，會增加眼睛感染的風險嗎？",
+   "answer": "是",
+   "explanation": "睡覺時角膜缺氧，細菌容易繁殖，嚴重會角膜發炎。"
+  },
+  {
+   "id": "g7-health-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "陰囊把睪丸包在腹腔外面，主要的好處是什麼？",
+   "options": [
+    "可以儲存尿液",
+    "比較不會受傷",
+    "溫度比體溫稍低",
+    "離膀胱比較近"
+   ],
+   "answer": "溫度比體溫稍低",
+   "explanation": "製造精子需要比體溫稍低的溫度，所以不要長時間穿太緊的褲子。"
+  },
+  {
+   "id": "g7-health-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "受傷流血後，血液中的哪一種成分能幫助止血？",
+   "options": [
+    "紅血球",
+    "白血球",
+    "血小板",
+    "血漿"
+   ],
+   "answer": "血小板",
+   "explanation": "血小板會聚集在傷口，形成血塊堵住血管破口。"
+  },
+  {
+   "id": "g7-health-094",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "飛機下降時耳朵悶住，做吞嚥的動作可以改善嗎？",
+   "answer": "是",
+   "explanation": "吞嚥會讓耳咽管打開，平衡耳膜兩邊的壓力。"
+  },
+  {
+   "id": "g7-health-095",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "常見的止痛退燒藥成分「乙醯胺酚」，吃過量最容易傷害哪一個器官？",
+   "options": [
+    "肝臟",
+    "眼睛",
+    "耳朵",
+    "肺臟"
+   ],
+   "answer": "肝臟",
+   "explanation": "乙醯胺酚在肝臟代謝，過量會造成嚴重的肝損傷。"
+  },
+  {
+   "id": "g7-health-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「全人健康」除了身體、心理和社會，還包括哪一個面向？",
+   "options": [
+    "學業",
+    "靈性",
+    "外表",
+    "財富"
+   ],
+   "answer": "靈性",
+   "explanation": "靈性是指對生命意義和價值的體會，各面向要平衡發展。"
+  },
+  {
+   "id": "g7-health-097",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "加熱菸也含有尼古丁，會讓人上癮嗎？",
+   "answer": "是",
+   "explanation": "加熱菸含尼古丁和有害物質，並沒有比較安全。"
+  },
+  {
+   "id": "g7-health-098",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "月經週期 28 天的人，排卵大約發生在什麼時候？",
+   "options": [
+    "月經的第一天",
+    "月經結束當天",
+    "下次月經當天",
+    "下次月經前 14 天"
+   ],
+   "answer": "下次月經前 14 天",
+   "explanation": "排卵後約 14 天會來月經，但每個人的週期不一定固定。"
+  },
+  {
+   "id": "g7-health-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "中午吃牛肉麵，想讓營養更均衡，加點哪一樣最好？",
+   "options": [
+    "炸雞塊",
+    "一碗白飯",
+    "滷豬腳",
+    "燙青菜"
+   ],
+   "answer": "燙青菜",
+   "explanation": "牛肉麵有主食和肉，但是蔬菜通常不夠。"
+  },
+  {
+   "id": "g7-health-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "白天在戶外活動時塗防曬，主要是為了阻擋哪一種光線？",
+   "options": [
+    "藍光",
+    "紫外線",
+    "紅外線",
+    "X 光"
+   ],
+   "answer": "紫外線",
+   "explanation": "紫外線會曬傷皮膚，長期曝曬也會增加皮膚癌風險。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}
