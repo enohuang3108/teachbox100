@@ -56,7 +56,7 @@ export default function PrivacyPage() {
           </section>
         ))}
         <p className="text-body text-ink-soft mt-12">
-          有問題、想刪除資料，<FeedbackButton className="text-ink cursor-pointer font-bold underline underline-offset-4" label="寫給我們" />。最後更新：2026 年 12 月 29 日。
+          或有問題歡迎<FeedbackButton className="text-ink cursor-pointer font-bold underline underline-offset-4" label="寫給我們" />。最後更新：2026 年 12 月 29 日。
         </p>
       </article>
     </main>
