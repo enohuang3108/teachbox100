@@ -5,7 +5,7 @@ import { later } from "./cache-mock";
 import { NotCached } from "./cached";
 import { isSyncRequest, type Change } from "./items";
 import { joinedId } from "./joined-id";
-import { deleteUser, followBanks, readBank, readSharing, setAuthor, setDefault, setOpen } from "./sharing";
+import { deleteUser, followBanks, readBank, readSharing, setAuthor, setDefault, setOpen, syncTheme } from "./sharing";
 import { admin, bank, gone, migrate, pg, q, query, reset, roster, sync, T } from "./test-db";
 
 vi.mock("server-only", () => ({}));
@@ -304,4 +304,14 @@ it("同步時收得下加入的題庫、分類與次數；寫壞的不收", () =
     expect(isSyncRequest(request(bad))).toBe(false);
   for (const counts of [{ a: 10_001 }, { a: 0 }, { a: 1.5 }, { a: "1" }, Object.fromEntries(Array.from({ length: 51 }, (_, i) => [i, 1]))]) expect(isSyncRequest(request(bank("a"), { plays: { ...plays, counts } }))).toBe(false);
   expect(isSyncRequest({ userId: null, cursor: 0, changes: [], plays })).toBe(false);
+});
+
+it("場景配色各人記各人的，不影響共享的預設；刪帳號一起刪", async () => {
+  expect(await syncTheme("u1")).toBeNull();
+  expect(await syncTheme("u1", "night")).toBe("night");
+  expect(await syncTheme("u1")).toBe("night");
+  expect(await syncTheme("u2")).toBeNull();
+  expect((await readSharing("u1")).byDefault).toBe(true);
+  await deleteUser("u1");
+  expect(await syncTheme("u1")).toBeNull();
 });

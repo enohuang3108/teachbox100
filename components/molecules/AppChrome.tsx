@@ -4,7 +4,6 @@ import { hubs, pages } from "@/app/pages.config";
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
 import { AccountMenu } from "@/components/molecules/AccountMenu";
 import { FindToolsLink } from "@/components/home/FindToolsLink";
-import { ThemeSwitch } from "@/components/home/ThemeSwitch";
 import { STAGE_COLORS } from "@/components/home/stage";
 import { OpenShareLinkButton } from "@/components/molecules/OpenShareLinkButton";
 import { Link } from "next-view-transitions";
@@ -88,18 +87,13 @@ const HomeChrome = () => {
       <div className="pointer-events-auto flex items-center gap-1 min-[420px]:gap-1.5 md:gap-2">
         <OpenShareLinkButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>分享連結</UseLabel>} />
         <FeedbackButton className={`${SOFT_PILL} ${pill}`} label={<UseLabel>回饋</UseLabel>} />
-        <AccountMenu className="size-[37px] md:size-10" />
         <MyLink className={pill} />
         {/* 比 390 還窄的手機放不下 */}
         <Link href="/sponsor" prefetch={false} className={`${SOFT_PILL} ${pill} max-[389px]:hidden`}>
           支持專案
         </Link>
-        {!atCatalog && (
-          <>
-            <ThemeSwitch className={`${SOFT_PILL} ${pill}`} />
-            <FindToolsLink className={`${PILL} ${pill}`} />
-          </>
-        )}
+        {!atCatalog && <FindToolsLink className={`${PILL} ${pill}`} />}
+        <AccountMenu className="size-[37px] md:size-10" />
       </div>
     </header>
   );

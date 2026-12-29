@@ -58,7 +58,7 @@ export function StepSetup({
   cancel?: { label: string; onClick: () => void };
   /** 底列的一句話，取代各步驟的總結 */
   note?: string;
-  /** 給了就在最後一步的開始鈕左邊放「存成課程」與「分享設定」；設定還沒填完（有 blocker）都不能按 */
+  /** 給了就在最後一步的開始鈕左邊放「存成課程」與「分享課程」；設定還沒填完（有 blocker）都不能按 */
   share?: ShareConfig;
   /** 有題目或選項可以標注音才開；注音只套在 `.zhuyin-text`，沒有題目的單元給了開關也沒效果 */
   offerZhuyin?: boolean;
@@ -202,7 +202,7 @@ export function StepSetup({
                 </Button>
                 <Button variant="ghost" className={cn("rounded-full max-sm:px-2", PRESS)} disabled={blocked} onClick={() => setSending("share")}>
                   <Share2 className="size-4" aria-hidden />
-                  分享設定
+                  分享課程
                 </Button>
               </>
             )}

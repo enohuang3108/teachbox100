@@ -19,6 +19,8 @@ update bank_shares set open = false, reason = 'unasked';
 -- 老師選的預設；null 是還沒問過，問之前什麼都不公開
 alter table authors add column by_default boolean;
 alter table authors alter column name set default '';
+-- 老師選的場景配色，換裝置也記得；null 是沒選過，跟著月份
+alter table authors add column theme text;
 
 -- 為了搜尋不加密，所以只放清單要的；題目還是用代碼去讀 library。只有自己的題庫不會有這一列；
 -- 被隱藏、下架的還留著，搜尋時用 bank_shares.open 擋掉。有這一列的管理者才能看內容

@@ -32,7 +32,7 @@ for (const unit of units) {
       await page.getByRole("textbox", { name: "名單，一行一個" }).fill("小明\n小華");
     }
 
-    const share = page.getByRole("button", { name: "分享設定", exact: true });
+    const share = page.getByRole("button", { name: "分享課程", exact: true });
     // 設定視窗還沒開就問「看得到分享鈕嗎」會誤判；一番賞只有一站、3D 頁載入慢，最常撞到
     await expect(page.getByRole("dialog")).toBeVisible();
     for (let step = 0; step < 4 && !(await share.isVisible()); step++) {
@@ -63,7 +63,7 @@ test("九九乘法的非預設範圍與題數會傳到新瀏覽器", async ({ pa
   await page.getByRole("button", { name: "2 的乘法" }).click();
   await page.getByRole("button", { name: "題數", exact: true }).click();
   await page.getByRole("button", { name: "10 題" }).click();
-  await page.getByRole("button", { name: "分享設定" }).click();
+  await page.getByRole("button", { name: "分享課程" }).click();
   const shareLink = await shared("/multiplication");
 
   const context = await browser.newContext();
@@ -90,7 +90,7 @@ test("大富翁的非預設玩家與骰子規則會傳到新瀏覽器", async ({
   await page.getByRole("textbox", { name: "第 1 位玩家名字" }).fill("星星隊");
   await page.getByRole("button", { name: "規則", exact: true }).click();
   await page.getByRole("radiogroup", { name: "骰子數量" }).getByRole("radio", { name: "1 顆" }).click();
-  await page.getByRole("button", { name: "分享設定" }).click();
+  await page.getByRole("button", { name: "分享課程" }).click();
   const shareLink = await shared("/monopoly");
 
   const context = await browser.newContext();
@@ -128,7 +128,7 @@ test.describe("分享服務連不上", () => {
     await page.route("**/api/share", (route) =>
       down ? route.fulfill({ status: 503 }) : route.fulfill({ json: { id: "abcdEFGH", expiresAt: Date.now() + 86_400_000 } }));
     await openSetup(page, "/multiplication");
-    await page.getByRole("button", { name: "分享設定" }).click();
+    await page.getByRole("button", { name: "分享課程" }).click();
     await expect(page.getByText("連結沒有產生，請檢查網路再試一次")).toBeVisible();
     down = false;
     await page.getByRole("button", { name: "再試一次" }).click();

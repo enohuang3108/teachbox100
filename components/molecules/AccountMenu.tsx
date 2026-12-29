@@ -1,5 +1,6 @@
 "use client";
 
+import { ThemePicker } from "@/components/home/ThemePicker";
 import { GoogleMark } from "@/components/atoms/GoogleMark";
 import { useSync, useSyncState } from "@/lib/library/state";
 import { cn } from "@/lib/utils";
@@ -13,8 +14,8 @@ const ITEM = "data-highlighted:bg-sand flex h-11 cursor-pointer items-center gap
 // 頂列每頁都有，同步引擎按了才載
 const engine = () => import("@/lib/library/sync");
 
-/** 頂列「使用回饋」右邊的頭像：沒登入是登入 Google，登入後是帳號 */
-export function AccountMenu({ className }: { className: string }) {
+/** 頂列最右邊的頭像：沒登入是登入 Google，登入後是帳號。theme 是放不放場景配色：單元裡的場景開著時換不了，不放 */
+export function AccountMenu({ className, theme = true }: { className: string; theme?: boolean }) {
   const saved = useSyncState((s) => s.user);
   const expired = useSync((s) => s.status === "expired");
   // 登入狀態存在瀏覽器，server 畫的時候還不知道
@@ -29,7 +30,8 @@ export function AccountMenu({ className }: { className: string }) {
   const leave = (act: "out" | "delete") => void engine().then((m) => m.askLeave(act));
 
   return (
-    <Menu.Root modal={false}>
+    // 打開時順便同步：配色在別台換過就跟上，在這裡換的也存得到。modal={false} 首頁場景才會繼續動
+    <Menu.Root modal={false} onOpenChange={(open) => open && user && void engine().then((m) => m.watch())}>
       <Menu.Trigger
         aria-label={user ? `帳號：${user.email}` : "登入"}
         className={cn(
@@ -81,6 +83,7 @@ export function AccountMenu({ className }: { className: string }) {
               隱私權說明
             </Link>
           </Menu.Item>
+          {theme && <ThemePicker />}
           {user && (
             <>
               <Menu.Separator className="bg-ink/10 mx-3 my-1.5 h-px" />

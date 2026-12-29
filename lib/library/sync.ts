@@ -1,3 +1,5 @@
+import { onThemeChange, setTheme } from "@/components/home/theme";
+import { chosenTheme, type ThemeKey } from "@/components/home/theme-key";
 import { storeLessons, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
 import { useQuestionLibrary, type SavedBank } from "@/lib/questions/library";
 import { useRosterLibrary, type Roster } from "@/lib/rosters/library";
@@ -127,12 +129,24 @@ function tellPulled(before: Sharing, after: Sharing | undefined) {
 class SignedOut extends Error {}
 class OtherAccount extends Error {}
 
-async function call(userId: string | null, cursor: number, changes: Change[], plays?: DevicePlays): Promise<SyncResponse> {
-  const res = await fetch("/api/library", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId, cursor, changes, plays }) });
+async function call(userId: string | null, cursor: number, changes: Change[], plays?: DevicePlays, theme?: ThemeKey): Promise<SyncResponse> {
+  const res = await fetch("/api/library", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId, cursor, changes, plays, theme }) });
   if (res.status === 401) throw new SignedOut();
   if (res.status === 409) throw new OtherAccount();
   if (!res.ok) throw new Error(String(res.status));
   return res.json();
+}
+
+/** 在這台換過、雲端還不知道的配色 */
+const newTheme = () => {
+  const mine = chosenTheme();
+  return mine && mine !== useSyncState.getState().theme ? mine : undefined;
+};
+/** 雲端記得的配色用到這台；送出去之後又換過的留著，下一趟再送 */
+function applyTheme(sent: ThemeKey | undefined, theme: ThemeKey | null = sent ?? null) {
+  const changedAgain = newTheme() !== sent;
+  useSyncState.setState({ theme });
+  if (theme && !changedAgain && theme !== chosenTheme()) setTheme(theme);
 }
 
 async function round() {
@@ -140,13 +154,16 @@ async function round() {
   if (!user) return;
   // 跟著第一包走，不為了次數多送一次；題庫也不會因為玩了一局就重存
   let plays = takePlays(useQuestionLibrary.getState().banks.map((b) => b.id));
+  let theme = newTheme();
   for (const changes of batches(sendable(changed(), known))) {
     let sent = changes;
     for (;;) {
-      const answer = await call(user.id, useSyncState.getState().cursor, sent, plays);
+      const answer = await call(user.id, useSyncState.getState().cursor, sent, plays, theme);
       // 等回應的時候別的分頁登出或換了帳號：這份不是給現在這些資料的
       if (useSyncState.getState().user?.id !== user.id) return;
       apply(sent, answer);
+      applyTheme(theme, answer.theme);
+      theme = newTheme();
       landed(plays, answer.sharing?.mine);
       plays = undefined;
       if (!answer.more) break;
@@ -180,7 +197,7 @@ export function sync(): Promise<void> {
     } finally {
       running = null;
       // 送的時候又改了：再排一次。超過份數上限的一直都在，不算
-      if (useSync.getState().status === "idle" && unsynced() > useSync.getState().over) timer = setTimeout(sync, DEBOUNCE);
+      if (useSync.getState().status === "idle" && (unsynced() > useSync.getState().over || newTheme())) timer = setTimeout(sync, DEBOUNCE);
     }
   })());
 }
@@ -216,16 +233,17 @@ export function watch() {
   if (watching) return;
   watching = true;
   const later = () => {
-    if (!useSyncState.getState().user || !unsynced()) return;
+    if (!useSyncState.getState().user || !(unsynced() || newTheme())) return;
     clearTimeout(timer);
     timer = setTimeout(sync, DEBOUNCE);
   };
   useQuestionLibrary.subscribe(later);
   useRosterLibrary.subscribe(later);
   useLessonLibrary.subscribe(later);
+  onThemeChange(later);
   window.addEventListener("online", later);
   // 改完馬上關掉分頁：來得及就送，來不及下次打開會補
-  document.addEventListener("visibilitychange", () => document.hidden && unsynced() && void sync());
+  document.addEventListener("visibilitychange", () => document.hidden && (unsynced() || newTheme()) && void sync());
 }
 
 /** 去 Google 登入，回到現在這一頁 */
@@ -241,7 +259,7 @@ export async function signIn() {
 async function arrive() {
   useSync.setState({ status: "syncing" });
   try {
-    const { user, sharing } = await call(null, 0, []);
+    const { user, sharing, theme = null } = await call(null, 0, []);
     const before = useSyncState.getState().user;
     if (before?.id === user.id) {
       useSync.setState({ status: "idle" });
@@ -254,7 +272,7 @@ async function arrive() {
     }
     useSync.setState({ status: "idle" });
     const { lessons, banks, rosters } = localShelf();
-    arrived = user;
+    arrived = { user, theme };
     // 還沒問過要不要共享的，這台沒有東西也要問：不能讓題庫默默公開
     if (lessons.length || banks.length || rosters.length || sharing?.byDefault === null) useSync.setState({ asking: { lessons: lessons.length, banks: banks.length, rosters: rosters.length, byDefault: sharing?.byDefault ?? true } });
     else join(true);
@@ -262,7 +280,7 @@ async function arrive() {
     useSync.setState({ status: error instanceof SignedOut ? "expired" : "failed" });
   }
 }
-let arrived: SyncResponse["user"] | null = null;
+let arrived: { user: SyncResponse["user"]; theme: ThemeKey | null } | null = null;
 
 interface Shelf {
   banks: SavedBank[];
@@ -293,7 +311,10 @@ export function join(add: boolean, byDefault?: boolean) {
     }
     resetPlays();
   }
-  useSyncState.setState({ ...NOBODY, user: arrived });
+  const { user, theme } = arrived;
+  useSyncState.setState({ ...NOBODY, user, theme });
+  // 剛登入以帳號記得的為準；帳號沒選過才用這台的
+  if (theme) setTheme(theme);
   arrived = null;
   // 還沒送出去之前不能寫「已同步」
   useSync.setState({ asking: null, status: "syncing" });

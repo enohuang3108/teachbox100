@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openSetup } from "./open-setup";
 
 // 誰找得到、幾個人檢舉才隱藏、局數怎麼算由單元測試保護；這裡用假的伺服器，只驗畫面接得起來
 test.use({ serviceWorkers: "block" }); // 打包版的 service worker 會接手請求，page.route 攔不到
@@ -102,6 +103,28 @@ test("108 課綱另外一類；預覽先拿 30 題，看到第 20 題左右才�
   await viewer.getByRole("button", { name: /加入我的題庫/ }).click();
   await expect(viewer.getByText("已加入")).toBeVisible();
   expect(seen.from.at(-1)).toBeUndefined();
+});
+
+test("遊戲設定裡直接找共享題庫：不離開設定頁，預覽關掉還在清單，加入就選好，加過的可以直接用", async ({ page }) => {
+  await fakeLibrary(page);
+  await openSetup(page, "/ultimate-password");
+  const open = async () => {
+    await page.getByRole("button", { name: "用別人的題庫" }).click();
+    await page.getByRole("button", { name: "到共享題庫找" }).click();
+  };
+  await open();
+  const finder = page.getByRole("dialog", { name: "共享題庫" });
+  await finder.getByRole("button", { name: "預覽三年級自然" }).click();
+  await expect(page.getByRole("dialog", { name: "三年級自然" }).getByText("第 8 題")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await finder.getByRole("button", { name: "把三年級自然加入我的題庫" }).click();
+  await expect(finder).toHaveCount(0);
+  await expect(page).toHaveURL(/\/ultimate-password$/);
+  await expect(page.getByRole("radio", { name: /三年級自然/ })).toBeChecked();
+  await page.getByRole("radio", { name: /內建題庫/ }).click();
+  await open();
+  await finder.getByRole("button", { name: "使用三年級自然" }).click();
+  await expect(page.getByRole("radio", { name: /三年級自然/ })).toBeChecked();
 });
 
 test("檢舉要登入、選原因才送得出去", async ({ page }) => {

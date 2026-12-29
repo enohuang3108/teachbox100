@@ -40,7 +40,7 @@ test("題庫清單：匯入用檔名、鉛筆編輯與勾選、分享後對方�
   await expect(list).toContainText("普通 2");
   await expect(list).toContainText("停用 1");
 
-  await page.getByRole("button", { name: "分享設定", exact: true }).click();
+  await page.getByRole("button", { name: "分享課程", exact: true }).click();
   const shareLink = await shared("/quiz/territory");
 
   const context = await browser.newContext();

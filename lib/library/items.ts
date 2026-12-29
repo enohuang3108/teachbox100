@@ -1,3 +1,4 @@
+import { isTheme, type ThemeKey } from "@/components/home/theme-key";
 import { MAX_LESSONS, MAX_LESSON_TITLE, type Lesson } from "@/lib/lessons/library";
 import { MAX_BANKS, type SavedBank } from "@/lib/questions/library";
 import { SHARE_KEY } from "@/lib/share/codec";
@@ -28,6 +29,8 @@ export interface SyncRequest {
   changes: Change[];
   /** 這台裝置上每份題庫玩過幾次（累計），一次同步只有第一包帶 */
   plays?: DevicePlays;
+  /** 老師在這台換過、還沒告訴雲端的場景配色 */
+  theme?: ThemeKey;
 }
 export interface DevicePlays {
   device: string;
@@ -45,6 +48,8 @@ export interface SyncResponse {
   takenDown?: string[];
   /** 自己的題庫各自的代碼 */
   sharing: Sharing;
+  /** 帳號記得的場景配色；沒選過是 null */
+  theme?: ThemeKey | null;
 }
 export const keyOf = ({ kind, id }: Pick<Change, "kind" | "id">) => `${kind}:${id}`;
 
@@ -93,4 +98,5 @@ export const isSyncRequest = (v: unknown): v is SyncRequest =>
   // 同一份重複出現會讓份數算錯
   new Set(v.changes.map(keyOf)).size === v.changes.length &&
   (v.plays === undefined || isPlays(v.plays)) &&
-  (isText(v.userId) || (v.userId === null && v.changes.length === 0 && v.plays === undefined));
+  (v.theme === undefined || isTheme(v.theme)) &&
+  (isText(v.userId) || (v.userId === null && v.changes.length === 0 && v.plays === undefined && v.theme === undefined));

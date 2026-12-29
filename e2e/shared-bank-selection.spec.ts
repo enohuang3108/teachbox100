@@ -19,7 +19,7 @@ async function createBank(page: Page, baseURL: string, disableSecond: boolean) {
 async function receiveBank(page: Page, browser: Browser, baseURL: string, testInfo: TestInfo) {
   const shared = await interceptShare(page);
   await createBank(page, baseURL, false);
-  await page.getByRole("button", { name: "分享設定", exact: true }).click();
+  await page.getByRole("button", { name: "分享課程", exact: true }).click();
   const shareLink = await shared("/quiz/territory");
   const context = await browser.newContext({
     viewport: testInfo.project.name === "mobile" ? { width: 390, height: 844 } : { width: 1440, height: 900 },

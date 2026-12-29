@@ -124,3 +124,24 @@ test("沒登出就換人登入：舊分頁的改動不會送進新帳號，填�
   expect(seen.filter((r) => r.userId !== "u1").flatMap((r) => r.changes)).toEqual([]);
   expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain("王小明");
 });
+
+test("頭像在最右邊；在頭像裡換場景配色會存進帳號，換一台登入就是那一套", async ({ page }) => {
+  await withoutScene(page);
+  let theme: string | null = "canyon";
+  await page.route("**/api/library", async (route) => {
+    theme = (route.request().postDataJSON() as { theme?: string }).theme ?? theme;
+    await route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, items: [], cursor: 1, more: false, rejected: [], theme } });
+  });
+  await page.addInitScript(() => localStorage.getItem("home-theme") ?? localStorage.setItem("home-theme", "spring"));
+  await page.goto("/my/lessons?signed-in=1");
+  const avatar = page.getByRole("button", { name: "帳號：teacher@example.com" });
+  const right = async (name: string) => (await page.getByRole("button", { name }).boundingBox())!.x;
+  await expect(avatar).toBeVisible();
+  expect((await avatar.boundingBox())!.x).toBeGreaterThan(await right("使用回饋"));
+  await avatar.click();
+  // 剛登入以帳號記得的為準
+  await expect(page.getByRole("menuitemradio", { name: "峽谷" })).toBeChecked();
+  await page.getByRole("menuitemradio", { name: "午夜" }).click();
+  await expect(page.getByRole("menuitemradio", { name: "午夜" })).toBeChecked();
+  await expect.poll(() => theme, { timeout: 8_000 }).toBe("night");
+});

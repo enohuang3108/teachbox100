@@ -129,7 +129,6 @@ export const PageTitleBar = ({
           label={FEEDBACK_LABEL}
           className="text-ink-soft hover:text-ink hover:bg-ink/[0.06] h-9 cursor-pointer rounded-full px-3 text-[13px] font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97]"
         />
-        <AccountMenu className="mr-1 size-9" />
       </span>
       {actions && (
         <div
@@ -138,6 +137,9 @@ export const PageTitleBar = ({
           {actions}
         </div>
       )}
+      <span className={cn("contents", compact && "max-sm:hidden")}>
+        <AccountMenu className="ml-1 size-9" theme={false} />
+      </span>
     </div>
   </header>
 );

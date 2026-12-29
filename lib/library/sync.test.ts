@@ -163,3 +163,64 @@ it("名單比題庫先送：分包時伺服器才認得出題庫裡的學生姓�
   useRosterLibrary.setState({ rosters: [item("r", 1)] });
   expect(local().map((c) => c.kind)).toEqual(["roster", "bank"]);
 });
+
+describe("場景配色跟著帳號", () => {
+  const user = { id: "u1", email: "", name: "", image: null };
+  let cloud: string | null;
+  let sent: (string | undefined)[];
+  let during: () => void;
+  const start = async (local: string | null, known: string | null) => {
+    vi.resetModules();
+    const localStorage = smallStorage(1_000_000);
+    if (local) localStorage.setItem("home-theme", local);
+    vi.stubGlobal("localStorage", localStorage);
+    vi.stubGlobal("window", { localStorage });
+    vi.stubGlobal("fetch", async (_url: string, init: { body: string }) => {
+      const { theme } = JSON.parse(init.body) as SyncRequest;
+      sent.push(theme);
+      if (theme) cloud = theme;
+      const answer = Response.json({ user, items: [], cursor: 1, more: false, rejected: [], theme: cloud });
+      during();
+      return answer;
+    });
+    const [{ sync }, { useSyncState }, { getTheme, setTheme }] = await Promise.all([import("./sync"), import("./state"), import("@/components/home/theme")]);
+    useSyncState.setState({ user, theme: known as never });
+    return { sync, getTheme, setTheme };
+  };
+  beforeEach(() => {
+    sent = [];
+    cloud = "winter";
+    during = () => {};
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("這台換過就送上去，送過不重送；別台換的這台跟上", async () => {
+    const app = await start("night", "winter");
+    await app.sync();
+    await app.sync();
+    expect(sent).toEqual(["night", undefined]);
+    cloud = "canyon";
+    await app.sync();
+    expect(app.getTheme()).toBe("canyon");
+  });
+
+  it("沒選過的不送，雲端也沒有就維持跟著月份", async () => {
+    cloud = null;
+    const app = await start(null, null);
+    await app.sync();
+    expect(sent).toEqual([undefined]);
+    expect(localStorage.getItem("home-theme")).toBeNull();
+  });
+
+  it("等回應的時候又換一次，留最後換的，下一趟再送", async () => {
+    const app = await start("night", "winter");
+    during = () => {
+      app.setTheme("spring");
+      during = () => {};
+    };
+    await app.sync();
+    expect(app.getTheme()).toBe("spring");
+    await app.sync();
+    expect(cloud).toBe("spring");
+  });
+});

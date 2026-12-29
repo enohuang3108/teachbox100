@@ -1,5 +1,6 @@
 "use client";
 
+import { IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Input } from "@/components/atoms/shadcn/input";
 import { ReportDialog } from "@/components/banks/ReportDialog";
@@ -42,8 +43,11 @@ const listed = ({ id, code, title, author, grade, subject, questions }: SharedBa
   plays: 0,
 });
 
-/** 共享題庫：左欄找，右欄清單；手機由上往下排 */
-export function PublicBankList() {
+/**
+ * 共享題庫：左欄找，右欄清單；手機由上往下排。dialog 是放在對話框裡（JoinBankDialog），搜尋固定在上面、清單自己捲；
+ * 從遊戲設定打開的給 onUse：加入就直接選用，不用再回清單找。
+ */
+export function PublicBankList({ dialog: inDialog = false, onUse }: { dialog?: boolean; onUse?: (id: string) => void }) {
   const [typed, setTyped] = useState("");
   const [filter, setFilter] = useState<Filter>({ query: "", grade: null, subject: null, official: false, sort: "plays" });
   /** 結果記著是哪一組條件的：條件一改，舊結果就當成還在找 */
@@ -137,9 +141,11 @@ export function PublicBankList() {
     setJoining(bank.id);
     try {
       const got = await lookUpBank(bank.code);
-      if (joinBank(got)) {
+      const id = joinBank(got);
+      if (id) {
         track("join-bank", { questions: got.questions.length });
         toast(`已加入「${got.title}」`);
+        onUse?.(id);
       }
     } catch (error) {
       toast.error(error instanceof BankCodeError ? error.message : "沒有加入，請稍後再試");
@@ -174,8 +180,15 @@ export function PublicBankList() {
 
   /** 還沒加入是「加入我的題庫」，加過的帶去選遊戲 */
   const action = (bank: PublicBank, long = false) => {
-    if (isMine(bank)) return null;
+    const own = isMine(bank) ? banks.find((b) => mine[b.id]?.code === bank.code)?.id : isJoined(bank) ? bank.id : undefined;
+    if (isMine(bank) && !(onUse && own)) return null;
     const pill = cn("h-11 shrink-0 rounded-full px-4 text-base font-extrabold", PRESS);
+    if (inDialog && own)
+      return onUse ? (
+        <Button aria-label={`使用${bank.title}`} onClick={() => onUse(own)} className={cn(pill, "bg-ink text-paper hover:bg-ink/85")}>
+          使用
+        </Button>
+      ) : null;
     return isJoined(bank) ? (
       <Button asChild className={cn(pill, "bg-paper text-ink ring-ink/15 hover:bg-sand ring-1")}>
         <Link href="/#games">去玩</Link>
@@ -188,112 +201,113 @@ export function PublicBankList() {
     );
   };
 
-  return (
-    <MyShell
-      actions={
-        <div className="space-y-2">
-          <Input
-            type="search"
-            aria-label="找題庫或輸入題庫代碼"
-            placeholder="找題庫或輸入題庫代碼"
-            value={typed}
-            maxLength={200}
-            onChange={(e) => setTyped(e.target.value)}
-            className="bg-paper ring-ink/15 h-12 rounded-full border-0 px-5 text-base ring-1 md:text-base"
-          />
-          <GradeSubject any={["全部年級", "全部科目"]} unsorted grade={filter.grade} subject={filter.subject} onChange={(next) => setFilter((f) => ({ ...f, ...next }))} />
+  const search = (
+    <div className="space-y-2">
+      <Input
+        type="search"
+        aria-label="找題庫或輸入題庫代碼"
+        placeholder="找題庫或輸入題庫代碼"
+        value={typed}
+        maxLength={200}
+        onChange={(e) => setTyped(e.target.value)}
+        className="bg-paper ring-ink/15 h-12 rounded-full border-0 px-5 text-base ring-1 md:text-base"
+      />
+      <GradeSubject any={["全部年級", "全部科目"]} unsorted grade={filter.grade} subject={filter.subject} onChange={(next) => setFilter((f) => ({ ...f, ...next }))} />
+    </div>
+  );
+  const list = (
+    <div aria-busy={!now}>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div role="group" aria-label="分類" className="bg-sand inline-flex rounded-full p-[3px]">
+          {KINDS.map(({ official, label }) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={filter.official === official}
+              onClick={() => setFilter((f) => ({ ...f, official }))}
+              className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-extrabold outline-none focus-visible:ring-2", PRESS, filter.official === official ? "bg-ink text-paper" : "hover:bg-ink/8")}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-      }
-    >
-      <div aria-busy={!now}>
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <div role="group" aria-label="分類" className="bg-sand inline-flex rounded-full p-[3px]">
-            {KINDS.map(({ official, label }) => (
-              <button
-                key={label}
-                type="button"
-                aria-pressed={filter.official === official}
-                onClick={() => setFilter((f) => ({ ...f, official }))}
-                className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-extrabold outline-none focus-visible:ring-2", PRESS, filter.official === official ? "bg-ink text-paper" : "hover:bg-ink/8")}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <div role="group" aria-label="排序" className="flex gap-1">
-            {SORTS.map(({ value, label }) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={filter.sort === value}
-                onClick={() => setFilter((f) => ({ ...f, sort: value }))}
-                className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-bold outline-none focus-visible:ring-2", PRESS, filter.sort === value ? "bg-sand text-ink" : "text-ink-soft hover:bg-ink/5")}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+        <div role="group" aria-label="排序" className="flex gap-1">
+          {SORTS.map(({ value, label }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={filter.sort === value}
+              onClick={() => setFilter((f) => ({ ...f, sort: value }))}
+              className={cn("focus-visible:ring-ring h-9 cursor-pointer rounded-full px-4 text-sm font-bold outline-none focus-visible:ring-2", PRESS, filter.sort === value ? "bg-sand text-ink" : "text-ink-soft hover:bg-ink/5")}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-        {!now ? (
-          <ul className="space-y-2.5" aria-label="讀取中">
-            {[0, 1, 2].map((i) => (
-              <li key={i} className="bg-paper/60 ring-ink/5 h-[5.75rem] rounded-2xl ring-1" />
+      </div>
+      {!now ? (
+        <ul className="space-y-2.5" aria-label="讀取中">
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="bg-paper/60 ring-ink/5 h-[5.75rem] rounded-2xl ring-1" />
+          ))}
+        </ul>
+      ) : !page && !coded ? (
+        <div className="py-10 text-center">
+          <p className="text-body text-ink-soft">現在連不上共享題庫。</p>
+          <Button
+            variant="outline"
+            onClick={() => {
+              setFound(undefined);
+              setAttempt((n) => n + 1);
+            }}
+            className={cn("mt-4 h-11 rounded-full px-6 font-bold", PRESS)}
+          >
+            再試一次
+          </Button>
+        </div>
+      ) : shown.length === 0 ? (
+        <Empty image="/images/covers/cutout/question-bank.webp" title={coded?.error ?? (searching ? "沒有符合的題庫" : "還沒有共享的題庫")} />
+      ) : (
+        <>
+          <ul className="space-y-2.5">
+            {shown.map((bank) => (
+              <li key={bank.id} className="bg-paper ring-ink/10 has-[button:first-child:hover]:ring-ink/30 duration-hover flex items-center gap-2 rounded-2xl pr-3 ring-1 transition-shadow md:pr-4">
+                <button
+                  type="button"
+                  aria-label={`預覽${bank.title}`}
+                  onClick={() => setDialog({ kind: "view", bank })}
+                  className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer rounded-2xl py-4 pl-5 text-left outline-none focus-visible:ring-2 md:pl-6"
+                >
+                  <span className="text-h3 line-clamp-2">{bank.title}</span>
+                  <span className="text-caption text-ink-soft mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 tabular-nums">
+                    <span className="max-w-full truncate">{bank.author}</span>
+                    <span>{placeLabel(bank.grade, bank.subject)}</span>
+                    <BankFacts counts={bank.counts} />
+                    <PlayCount n={bank.plays} />
+                    {isMine(bank) && <span className="text-ink font-bold">你的題庫</span>}
+                    {isJoined(bank) && (
+                      <span className="text-success-ink flex items-center gap-1 font-bold">
+                        <Check className="size-3.5" aria-hidden />
+                        已加入
+                      </span>
+                    )}
+                  </span>
+                </button>
+                {action(bank)}
+              </li>
             ))}
           </ul>
-        ) : !page && !coded ? (
-          <div className="py-10 text-center">
-            <p className="text-body text-ink-soft">現在連不上共享題庫。</p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setFound(undefined);
-                setAttempt((n) => n + 1);
-              }}
-              className={cn("mt-4 h-11 rounded-full px-6 font-bold", PRESS)}
-            >
-              再試一次
+          {page?.next && (
+            <Button variant="outline" disabled={loading} onClick={() => void loadMore()} className={cn("bg-paper mt-5 h-12 w-full rounded-full font-bold", PRESS)}>
+              {loading ? "讀取中…" : "看更多"}
             </Button>
-          </div>
-        ) : shown.length === 0 ? (
-          <Empty image="/images/covers/cutout/question-bank.webp" title={coded?.error ?? (searching ? "沒有符合的題庫" : "還沒有共享的題庫")} />
-        ) : (
-          <>
-            <ul className="space-y-2.5">
-              {shown.map((bank) => (
-                <li key={bank.id} className="bg-paper ring-ink/10 has-[button:first-child:hover]:ring-ink/30 duration-hover flex items-center gap-2 rounded-2xl pr-3 ring-1 transition-shadow md:pr-4">
-                  <button
-                    type="button"
-                    aria-label={`預覽${bank.title}`}
-                    onClick={() => setDialog({ kind: "view", bank })}
-                    className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer rounded-2xl py-4 pl-5 text-left outline-none focus-visible:ring-2 md:pl-6"
-                  >
-                    <span className="text-h3 line-clamp-2">{bank.title}</span>
-                    <span className="text-caption text-ink-soft mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 tabular-nums">
-                      <span className="max-w-full truncate">{bank.author}</span>
-                      <span>{placeLabel(bank.grade, bank.subject)}</span>
-                      <BankFacts counts={bank.counts} />
-                      <PlayCount n={bank.plays} />
-                      {isMine(bank) && <span className="text-ink font-bold">你的題庫</span>}
-                      {isJoined(bank) && (
-                        <span className="text-success-ink flex items-center gap-1 font-bold">
-                          <Check className="size-3.5" aria-hidden />
-                          已加入
-                        </span>
-                      )}
-                    </span>
-                  </button>
-                  {action(bank)}
-                </li>
-              ))}
-            </ul>
-            {page?.next && (
-              <Button variant="outline" disabled={loading} onClick={() => void loadMore()} className={cn("bg-paper mt-5 h-12 w-full rounded-full font-bold", PRESS)}>
-                {loading ? "讀取中…" : "看更多"}
-              </Button>
-            )}
-          </>
-        )}
-      </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+  const dialogs = (
+    <>
       {dialog?.kind === "view" && (
         <BankViewer
           title={dialog.bank.title}
@@ -316,6 +330,23 @@ export function PublicBankList() {
         />
       )}
       {dialog?.kind === "report" && <ReportDialog bank={dialog.bank} onClose={() => setDialog(null)} />}
-      </MyShell>
+    </>
+  );
+
+  if (inDialog)
+    return (
+      <>
+        <div className="px-5 pb-4 md:px-8">{search}</div>
+        <div className="bg-muted/40 border-border min-h-0 flex-1 overflow-y-auto border-t px-5 py-4 md:px-8">
+          <IconTips>{list}</IconTips>
+        </div>
+        {dialogs}
+      </>
+    );
+  return (
+    <MyShell actions={search}>
+      {list}
+      {dialogs}
+    </MyShell>
   );
 }

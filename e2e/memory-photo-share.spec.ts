@@ -39,7 +39,7 @@ test("30 張照片壓縮後分享得出去，自己存的原圖不變", async ({
     await expect(page.getByRole("button", { name: `配對 ${group} 卡面 ${face} 清除圖片` })).toBeVisible();
   }
 
-  await page.getByRole("button", { name: "分享設定" }).click();
+  await page.getByRole("button", { name: "分享課程" }).click();
   // 30 張照片要一級一級重壓，本機約 5 秒
   const { hash } = await shared("/memory", 20_000);
   const prepared = await decodeFor("memory", hash);

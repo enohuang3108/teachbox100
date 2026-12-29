@@ -1,4 +1,5 @@
 import "server-only";
+import type { ThemeKey } from "@/components/home/theme-key";
 import { unseal } from "@/lib/crypt";
 import { db, transaction, type Query } from "@/lib/db";
 import { sharedQuestions, type SavedBank } from "@/lib/questions/library";
@@ -67,6 +68,14 @@ export async function setOpen(userId: string, bankId: string, open: boolean, nam
   });
   if (codes) await forgetShared(codes);
   return codes !== null;
+}
+
+/** 場景配色跟著帳號。給了就換成這一套，回傳現在的 */
+export async function syncTheme(userId: string, theme?: ThemeKey) {
+  const { rows } = await (theme
+    ? db().query<{ theme: ThemeKey }>("insert into authors (user_id, theme) values ($1, $2) on conflict (user_id) do update set theme = excluded.theme returning theme", [userId, theme])
+    : db().query<{ theme: ThemeKey | null }>("select theme from authors where user_id = $1", [userId]));
+  return rows[0]?.theme ?? null;
 }
 
 /** 題庫預設要不要共享；自己切換過的那幾份不受影響 */
