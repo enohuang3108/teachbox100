@@ -145,3 +145,12 @@ test("頭像在最右邊；在頭像裡換場景配色會存進帳號，換一�
   await expect(page.getByRole("menuitemradio", { name: "午夜" })).toBeChecked();
   await expect.poll(() => theme, { timeout: 8_000 }).toBe("night");
 });
+
+test("單元頁的頂列也有我的教材、使用分享連結、使用回饋", async ({ page }) => {
+  await openSetup(page, "/memory");
+  const header = page.getByRole("banner");
+  await expect(header.getByRole("link", { name: "我的教材" })).toBeVisible();
+  await expect(header.getByRole("button", { name: "使用回饋" })).toBeVisible();
+  await header.getByRole("button", { name: "使用分享連結" }).click();
+  await expect(page.getByRole("textbox", { name: "分享代碼" })).toBeVisible();
+});
