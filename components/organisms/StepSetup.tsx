@@ -83,9 +83,9 @@ export function StepSetup({
   const current = steps[index];
   const isLast = tabs || index === steps.length - 1;
   const zhuyinControl = (zhuyinStepKey ? current.key === zhuyinStepKey : offerZhuyin) ? (
-    <div className={zhuyinPosition === "after" ? "mt-6" : "mb-6"}>
+    <div className={zhuyinPosition === "after" ? "mt-8" : "mb-6"}>
       <label htmlFor={zhuyinId} className="flex cursor-pointer items-center justify-between gap-4">
-        <span className="text-sm font-semibold text-ink">顯示注音</span>
+        <span className="text-ink text-base font-extrabold">顯示注音</span>
         <Switch
           id={zhuyinId}
           aria-label="顯示注音"

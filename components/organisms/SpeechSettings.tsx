@@ -5,6 +5,12 @@ import { Switch } from "@/components/atoms/shadcn/switch";
 import { Button } from "@/components/atoms/shadcn/button";
 import { chineseVoices, questionVoice, SPEECH_RATES, type SpeechPreferences } from "@/lib/questions/speech";
 
+/** 一項輔助的標題：朗讀、注音。附屬的選項要比它小一級 */
+export const ASSIST_TITLE = "text-ink text-base font-extrabold";
+const NOTE = "text-muted-foreground mt-1 pr-16 text-sm leading-[1.7] font-normal";
+const ROW = "flex min-h-14 items-center justify-between gap-4 text-sm";
+const SELECT = "border-ink/10 bg-paper text-ink h-10 min-w-0 rounded-xl border px-3 text-sm font-bold";
+
 /** 單元的「輔助」與全站設定頁的預設共用；改到哪裡由外面決定 */
 export function SpeechSettings({ value: { reading, speechRate, voiceURI }, onChange }: { value: SpeechPreferences; onChange: (patch: Partial<SpeechPreferences>) => void }) {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -53,41 +59,44 @@ export function SpeechSettings({ value: { reading, speechRate, voiceURI }, onCha
     catch { previewing.current = null; setError(true); }
   };
 
+  const lost = voiceURI !== "" && !voices.some((voice) => voice.voiceURI === voiceURI);
   return (
-    <section aria-label="題目朗讀設定" className="space-y-4">
+    <section aria-label="題目朗讀設定">
       <label htmlFor={`${id}-reading`} className="flex cursor-pointer items-center justify-between gap-4">
-        <span className="text-sm font-semibold text-ink">題目朗讀</span>
+        <span className={ASSIST_TITLE}>題目朗讀</span>
         <Switch id={`${id}-reading`} checked={reading}
           onCheckedChange={(on) => { stopPreview(); onChange({ reading: on }); }} />
       </label>
-      <p className="text-caption text-muted-foreground">開啟後，出題時先唸題目，唸完才開放作答。頂列靜音（大富翁是把音效調到 0）會一併關閉朗讀。</p>
-      {gecko && <p className="text-caption text-warning-ink">這個瀏覽器朗讀結尾可能會有爆音，建議改用 Chrome。</p>}
-      <fieldset disabled={!reading} className="min-w-0 space-y-4 disabled:opacity-50">
-        <label htmlFor={`${id}-rate`} className="flex flex-col gap-2">
-          <span className="text-sm font-semibold text-ink">朗讀語速</span>
-          <select id={`${id}-rate`} aria-label="朗讀語速" value={speechRate}
-            onChange={(event) => { stopPreview(); onChange({ speechRate: Number(event.target.value) }); }}
-            className="min-h-11 w-full min-w-0 rounded-xl border border-border bg-card px-3 py-2 text-body text-ink">
-            {SPEECH_RATES.map((rate) => <option key={rate} value={rate}>{rate} 倍</option>)}
-          </select>
-        </label>
-        <label htmlFor={`${id}-voice`} className="flex flex-col gap-2">
-          <span className="text-sm font-semibold text-ink">朗讀聲音</span>
-          <select id={`${id}-voice`} aria-label="朗讀聲音" value={voices.some((voice) => voice.voiceURI === voiceURI) ? voiceURI : ""}
-            onChange={(event) => { stopPreview(); onChange({ voiceURI: event.target.value }); }}
-            className="min-h-11 w-full min-w-0 rounded-xl border border-border bg-card px-3 py-2 text-body text-ink">
-            <option value="">預設中文聲音</option>
-            {/* 名稱是裝置給的，什麼字都有：用系統字，不為它下載完整字型 */}
-            {voices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI} className="[font-family:system-ui]">{voice.name}（{voice.lang}）</option>)}
-          </select>
-        </label>
-        <p className="text-caption text-muted-foreground">男女聲依這台裝置提供的聲音而定，選擇後可按試聽確認。</p>
-        {voiceURI && !voices.some((voice) => voice.voiceURI === voiceURI) && (
-          <p className="text-caption text-warning-ink">這台裝置找不到原本的聲音，將使用預設中文聲音。</p>
-        )}
-        <Button type="button" variant="outline" onClick={preview} className="active:scale-[0.97]">試聽聲音</Button>
+      <p className={NOTE}>先唸題目，唸完才開放作答。單元靜音時不朗讀。</p>
+      {/* 附屬在朗讀底下的：縮在淺底裡、字小一級，關掉就整塊變淡 */}
+      <fieldset disabled={!reading} className="bg-ink/5 mt-4 min-w-0 rounded-2xl px-4 disabled:opacity-50">
+        <div className="divide-ink/10 divide-y">
+          <label htmlFor={`${id}-rate`} className={ROW}>
+            <span className="text-ink-soft shrink-0">語速</span>
+            <select id={`${id}-rate`} aria-label="朗讀語速" value={speechRate}
+              onChange={(event) => { stopPreview(); onChange({ speechRate: Number(event.target.value) }); }}
+              className={SELECT}>
+              {SPEECH_RATES.map((rate) => <option key={rate} value={rate}>{rate} 倍</option>)}
+            </select>
+          </label>
+          <div className={ROW}>
+            <label htmlFor={`${id}-voice`} className="text-ink-soft shrink-0">聲音</label>
+            <span className="flex min-w-0 items-center justify-end gap-2">
+              <select id={`${id}-voice`} aria-label="朗讀聲音" value={lost ? "" : voiceURI}
+                onChange={(event) => { stopPreview(); onChange({ voiceURI: event.target.value }); }}
+                className={SELECT}>
+                <option value="">預設中文聲音</option>
+                {/* 名稱是裝置給的，什麼字都有：用系統字，不為它下載完整字型 */}
+                {voices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI} className="[font-family:system-ui]">{voice.name}（{voice.lang}）</option>)}
+              </select>
+              <Button type="button" variant="outline" aria-label="試聽聲音" onClick={preview} className="h-10 shrink-0 rounded-xl px-3 active:scale-[0.97]">試聽</Button>
+            </span>
+          </div>
+        </div>
       </fieldset>
-      {error && <p role="alert" className="text-caption text-danger-ink">目前無法播放聲音，請確認裝置的語音設定。</p>}
+      {lost && <p className="text-caption text-warning-ink mt-3">這台裝置找不到原本的聲音，將使用預設中文聲音。</p>}
+      {gecko && <p className="text-caption text-warning-ink mt-3">這個瀏覽器朗讀結尾可能會有爆音，建議改用 Chrome。</p>}
+      {error && <p role="alert" className="text-caption text-danger-ink mt-3">目前無法播放聲音，請確認裝置的語音設定。</p>}
     </section>
   );
 }

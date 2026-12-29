@@ -4,7 +4,7 @@ import { Switch } from "@/components/atoms/shadcn/switch";
 import { SignInButton, useAccount } from "@/components/my/Account";
 import { MaskedEmail } from "@/components/my/MaskedEmail";
 import { SIDE_ACTION, SideRow } from "@/components/my/SideRow";
-import { SpeechSettings } from "@/components/organisms/SpeechSettings";
+import { ASSIST_TITLE, SpeechSettings } from "@/components/organisms/SpeechSettings";
 import { ThemePicker } from "@/components/settings/ThemePicker";
 import { setAssist } from "@/lib/assist-defaults";
 import { askLeave } from "@/lib/library/sync";
@@ -22,8 +22,8 @@ function AssistSection() {
   const speech = useSpeechStore();
   const zhuyin = useZhuyinPreferences((s) => s.byDefault);
   return (
-    <div className={cn(CARD, "divide-ink/10 divide-y [&>*]:p-5 md:[&>*]:p-6")}>
-      <div>
+    <div className="space-y-4">
+      <div className={cn(CARD, "p-5 md:p-6")}>
         <SpeechSettings
           value={speech}
           onChange={({ voiceURI, ...patch }) => {
@@ -33,8 +33,8 @@ function AssistSection() {
           }}
         />
       </div>
-      <label className="flex cursor-pointer items-center justify-between gap-4">
-        <span className="text-ink text-sm font-semibold">顯示注音</span>
+      <label className={cn(CARD, "flex cursor-pointer items-center justify-between gap-4 p-5 md:p-6")}>
+        <span className={ASSIST_TITLE}>顯示注音</span>
         <Switch checked={zhuyin} onCheckedChange={(on) => setAssist({ zhuyin: on })} />
       </label>
     </div>
