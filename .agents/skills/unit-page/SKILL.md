@@ -1,6 +1,6 @@
 ---
 name: unit-page
-description: TeachBox100 單元頁的組裝規則 —— 註冊點順序、頁面骨架、breadcrumb、設定→開始、分享連結、圓鈕、全螢幕、store，以及使用者看得到的產品約定。新增一個教材頁或分類頁、改任何單元頁的結構之前讀。Read before adding or restructuring any unit or hub page in this repo.
+description: 教學箱子單元頁的組裝規則 —— 註冊點順序、頁面骨架、breadcrumb、設定→開始、分享連結、圓鈕、全螢幕、store，以及使用者看得到的產品約定。新增一個教材頁或分類頁、改任何單元頁的結構之前讀。Read before adding or restructuring any unit or hub page in this repo.
 ---
 
 # 單元頁

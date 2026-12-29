@@ -5,7 +5,7 @@ import { betterAuth } from "better-auth";
 
 const create = () =>
   betterAuth({
-    appName: "TeachBox100",
+    appName: "教學箱子",
     // 本機照打開的網址；Vercel 上固定，不信請求帶來的 Host
     baseURL: process.env.VERCEL ? process.env.NEXT_PUBLIC_SITE_URL : undefined,
     secret: subkey("auth").toString("base64"),

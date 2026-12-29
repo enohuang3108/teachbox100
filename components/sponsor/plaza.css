@@ -375,6 +375,10 @@
   }
 }
 @media (max-width: 767px) {
+  /* 排在右邊那欄時，長椅不要被畫面邊緣切到 */
+  .plaza-author {
+    left: 50%;
+  }
   .plaza {
     --cols: 2;
     --row: 8.6;

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "隱私權說明",
-  description: "TeachBox100 存了哪些資料、怎麼刪除。",
+  description: "教學箱子存了哪些資料、怎麼刪除。",
   alternates: { canonical: "/privacy" },
 };
 

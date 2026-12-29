@@ -6,6 +6,7 @@ import { AccountMenu } from "@/components/molecules/AccountMenu";
 import { FindToolsLink } from "@/components/home/FindToolsLink";
 import { STAGE_COLORS } from "@/components/home/stage";
 import { OpenShareLinkButton } from "@/components/molecules/OpenShareLinkButton";
+import { cn } from "@/lib/utils";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -26,16 +27,18 @@ const PILL =
 const SOFT_PILL =
   "bg-paper text-ink ring-1 ring-ink/15 hover:bg-sand cursor-pointer rounded-full font-bold transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]";
 
-const Logo = ({ size }: { size: number }) => (
-  <Link href="/" passHref prefetch={false} aria-label="回到首頁">
-    <Image
-      src="/icons/logo-192.webp"
-      alt="TeachBox100"
-      width={size}
-      height={size}
-      className="site-logo cursor-pointer"
-      priority
-    />
+/** 圖形加名字。單元頁的頂列有麵包屑，只放圖形（PageTitleBar） */
+const Logo = ({ className, nameClassName }: { className?: string; nameClassName: string }) => (
+  <Link
+    href="/"
+    prefetch={false}
+    aria-label="教學箱子，回到首頁"
+    className={cn("text-ink flex items-center gap-[0.42em] text-[clamp(20px,1.45vw,26px)] leading-none font-black", className)}
+  >
+    <Image src="/icons/box.svg" alt="" width={44} height={44} unoptimized priority className="site-logo size-[1.7em]" />
+    <span aria-hidden className={nameClassName}>
+      教學箱子
+    </span>
   </Link>
 );
 
@@ -81,10 +84,7 @@ const HomeChrome = () => {
       className="home-chrome pointer-events-none fixed inset-x-0 top-0 z-(--z-overlay) flex items-center justify-between pt-[calc(env(safe-area-inset-top)+0.375rem)] pb-1.5 transition-colors duration-200 md:pt-3"
       style={atCatalog ? { backgroundColor: STAGE_COLORS[5] } : undefined}
     >
-      <Link href="/" prefetch={false} aria-label="教學箱子，回到首頁" className="home-logo pointer-events-auto min-h-11">
-        <Image src="/icons/box.svg" alt="" width={44} height={44} unoptimized priority className="site-logo" />
-        <span aria-hidden>教學箱子</span>
-      </Link>
+      <Logo className="pointer-events-auto min-h-11" nameClassName="max-md:hidden" />
       <div className="pointer-events-auto flex items-center gap-1 min-[380px]:gap-1.5 md:gap-2">
         {/* 前三顆的順序每頁都一樣 */}
         <MyLink className={pill} />
@@ -114,18 +114,18 @@ export const AppChrome = () => {
       {/* 手機：實心 header 佔位。浮動元素會壓到卡片標題，小螢幕沒有空間可以讓 */}
       <header className="border-ink/8 sticky top-0 z-(--z-overlay) border-b pt-[env(safe-area-inset-top)] md:hidden" style={{ backgroundColor: STAGE_COLORS[0] }}>
         <div className="flex items-center justify-between px-3 py-1.5">
-          <Logo size={44} />
+          <Logo nameClassName="max-[359px]:hidden" />
           <div className="flex items-center gap-2">
-            <OpenShareLinkButton className={`${SOFT_PILL} px-3.5 py-2 text-[13px]`} label="使用分享連結" />
-            <FeedbackButton className={`${feedback} px-3.5 py-2 text-[13px]`} />
+            <OpenShareLinkButton className={`${SOFT_PILL} px-3.5 py-2 text-[13px]`} label={<UseLabel>分享連結</UseLabel>} />
+            <FeedbackButton className={`${feedback} px-3.5 py-2 text-[13px]`} label={<UseLabel>回饋</UseLabel>} />
             <AccountMenu className="size-[37px]" />
           </div>
         </div>
       </header>
 
       {/* 桌機：版面夠寬，維持浮在四角 */}
-      <div className="fixed top-3 left-3 z-(--z-header) hidden md:block">
-        <Logo size={64} />
+      <div className="fixed top-5 left-5 z-(--z-header) hidden md:block">
+        <Logo nameClassName="" />
       </div>
       <div className="fixed top-4 right-4 z-(--z-overlay) hidden items-center gap-2 md:flex">
         <MyLink className="px-4 py-2.5 text-sm" />

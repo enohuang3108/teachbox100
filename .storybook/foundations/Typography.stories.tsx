@@ -34,7 +34,7 @@ export const 階層: Story = {
   render: () => (
     <div className="p-6">
       <Row token="text-display" role="品牌名">
-        <p className="text-display">TeachBox100</p>
+        <p className="text-display">教學箱子</p>
       </Row>
       <Row token="text-hero" role="分類頁標題">
         <p className="text-hero">認識金錢</p>

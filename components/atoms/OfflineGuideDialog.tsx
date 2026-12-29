@@ -42,10 +42,10 @@ export const OfflineGuideDialog = () => (
     </DialogTrigger>
     <DialogContent className="max-h-[85dvh] max-w-lg overflow-y-auto bg-paper-warm">
       <DialogTitle className="text-xl font-bold text-ink">
-        把 TeachBox100 裝到裝置上
+        把教學箱子裝到裝置上
       </DialogTitle>
       <DialogDescription className="text-base leading-[1.75] text-muted-foreground">
-        裝好之後，桌面上會多一個 TeachBox100 的圖示，點開就像一般的 App。
+        裝好之後，桌面上會多一個教學箱子的圖示，點開就像一般的 App。
         教室網路不穩或斷線，也能照常上課。不用帳號、不用去 App Store 下載、不用付錢。
       </DialogDescription>
 

@@ -39,7 +39,7 @@ export function BankList() {
   const signedIn = useSyncState((s) => s.user !== null);
   const [query, setQuery] = useState("");
   const [dragging, setDragging] = useState(false);
-  const { errors, importFile, copied, downloadTemplate } = useBankTools({ allowShort: true, templateName: "TeachBox100 題庫範本.xlsx" });
+  const { errors, importFile, copied, downloadTemplate } = useBankTools({ allowShort: true, templateName: "教學箱子 題庫範本.xlsx" });
   const word = banks.length > SEARCH_FROM ? query.trim().toLowerCase() : "";
   const shown = banks.filter((b) => b.title.toLowerCase().includes(word));
 

@@ -123,18 +123,6 @@ html[data-home-still] .home .home-stop:nth-of-type(even) .home-pin::before {
 .home-chrome {
   padding-inline: var(--home-side);
 }
-.home-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.42em;
-  font-size: clamp(20px, 1.45vw, 26px);
-  font-weight: 900;
-  line-height: 1;
-}
-.home-logo img {
-  width: 1.7em;
-  height: 1.7em;
-}
 /* 名字平常在頂列；手機頂列放不下，改放標題上面 */
 .home-brand {
   position: absolute;
@@ -146,9 +134,6 @@ html[data-home-still] .home .home-stop:nth-of-type(even) .home-pin::before {
 @media (max-width: 767px) {
   .home-chrome {
     padding-inline: 24px 12px;
-  }
-  .home-logo span {
-    display: none;
   }
   .home-brand {
     position: static;
