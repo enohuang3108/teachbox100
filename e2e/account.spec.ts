@@ -83,6 +83,7 @@ test("刪除帳號只在設定頁，沒登入看不到；要自己打字才按�
   await expect(open).toHaveCount(0);
   await page.goto("/my/settings?signed-in=1");
   await page.getByRole("tab", { name: "帳號" }).click();
+  await expect(page.getByRole("main").getByText("teacher@example.com")).toBeVisible();
   await page.route("**/api/library", (route) => {
     if (route.request().method() !== "DELETE") return route.fallback();
     expect(route.request().postDataJSON()).toEqual({ userId: "u1" });

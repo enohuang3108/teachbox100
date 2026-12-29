@@ -2,7 +2,6 @@
 
 import { Switch } from "@/components/atoms/shadcn/switch";
 import { SignInButton, useAccount } from "@/components/my/Account";
-import { MaskedEmail } from "@/components/my/MaskedEmail";
 import { SIDE_ACTION, SideRow } from "@/components/my/SideRow";
 import { ASSIST_TITLE, SpeechSettings } from "@/components/organisms/SpeechSettings";
 import { ThemePicker } from "@/components/settings/ThemePicker";
@@ -54,7 +53,7 @@ function AccountSection() {
     <>
       <div className={cn(CARD, "divide-ink/10 divide-y text-base")}>
         <SideRow label="Google 帳號">
-          <MaskedEmail email={user.email} />
+          <span className="text-ink min-w-0 truncate pr-3 font-bold">{user.email}</span>
         </SideRow>
         <SideRow label={status === "expired" ? "登入過期" : "這台裝置"}>
           <button type="button" onClick={() => void askLeave("out")} className={SIDE_ACTION}>
