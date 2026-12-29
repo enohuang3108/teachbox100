@@ -35,13 +35,14 @@ interface TerritoryStore {
 export function migrateTerritory(persisted: unknown, version: number) {
   const state = persisted as Record<string, unknown>;
   if (version >= 1) return state;
-  const { bank, useDefault, reading, speechRate, voiceURI, ...rest } = state as {
+  // 朗讀的開關不搬：那時預設是開的，分不出是不是自己選的
+  const { bank, useDefault, reading: _, speechRate, voiceURI, ...rest } = state as {
     bank?: Question[];
     useDefault?: boolean;
   } & Partial<SpeechPreferences>;
   // 只搬有存的欄位；缺語速時寫進 undefined 會讓朗讀計時變 NaN
   const speech = Object.fromEntries(
-    Object.entries({ reading, speechRate, voiceURI }).filter(([, v]) => v !== undefined),
+    Object.entries({ speechRate, voiceURI }).filter(([, v]) => v !== undefined),
   );
   if (Object.keys(speech).length) useSpeechStore.setState(speech);
   const id = adoptLegacyBank("legacy-territory", "領地戰自訂題庫", bank);

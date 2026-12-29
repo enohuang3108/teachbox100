@@ -350,13 +350,15 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
   const arriveShot = (seconds: number): Shot => {
     const end = path.length - 1;
     const engine = train[0].position;
+    // 從右邊接上的是反方向進站：鏡頭換到另一頭，照樣拍到車頭
+    const way = path[end].x < path[end - 1].x ? -1 : 1;
     if (end - shown < 4.2 && seconds > 2.6) {
       const stop = onTrack(end).position;
       const k = easeOut((seconds - run.ms / 1000) / 2 + 1);
       return {
         name: "platform",
-        eye: stop.clone().add(v3(mix(4.6, 3.5, k), mix(0.7, 1, k), mix(1.5, 1.9, k))),
-        look: engine.clone().lerp(stop, 0.55).add(v3(-0.2, 0.75, -0.35)),
+        eye: stop.clone().add(v3(way * mix(4.6, 3.5, k), mix(0.7, 1, k), mix(1.5, 1.9, k))),
+        look: engine.clone().lerp(stop, 0.55).add(v3(-0.2 * way, 0.75, -0.35)),
         fov: 38,
       };
     }
@@ -368,7 +370,9 @@ export function createDirector(host: Host, { reducedMotion, now: clock }: { redu
       heading.add(p.heading);
     }
     heading.normalize();
-    ahead.add(v3(-heading.z, 0, heading.x).multiplyScalar(0.9));
+    // 反方向進站時車站的房子在火車右手邊，快到站前鏡頭移到左手邊才不會被擋住
+    const beside = way < 0 ? 1 - 2 * smooth(clamp01((shown - end + 8) / 3)) : 1;
+    ahead.add(v3(-heading.z, 0, heading.x).multiplyScalar(0.9 * beside));
     const away = ahead.clone().sub(engine).setY(0);
     if (away.length() < 2.8) ahead.copy(engine).addScaledVector(away.lengthSq() > 0.01 ? away.normalize() : heading, 2.8);
     return { name: "chase", eye: ahead.setY(1), look: engine.clone().add(v3(0, 0.7, 0)), fov: 42 };

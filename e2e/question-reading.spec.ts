@@ -6,6 +6,8 @@ type SpeechWindow = Window & { spoken?: SpeechSynthesisUtterance[]; cancelled?: 
 // 假的語音：記下每次要唸的句子，由測試決定什麼時候唸完
 async function fakeSpeech(page: Page) {
   await page.addInitScript(() => {
+    // 朗讀預設是關的：這裡先當成老師在設定頁打開過
+    localStorage.getItem("question-speech") ?? localStorage.setItem("question-speech", JSON.stringify({ state: { reading: true, speechRate: 0.9, voiceURI: "", units: {}, chosen: true }, version: 1 }));
     const w = window as SpeechWindow;
     w.spoken = [];
     w.cancelled = 0;
@@ -58,6 +60,10 @@ test("大富翁音效調到 0 就不朗讀，題目直接可以作答，選項�
 test("設定頁的預設輔助帶進每個單元；單元自己改過的不受影響", async ({ page }) => {
   await page.goto("/my/settings");
   await page.getByRole("tab", { name: "預設輔助設定" }).click();
+  // 兩個都預設關；語速要打開朗讀才能選
+  await expect(page.getByRole("switch", { name: "題目朗讀" })).not.toBeChecked();
+  await expect(page.getByRole("switch", { name: "顯示注音" })).not.toBeChecked();
+  await page.getByRole("switch", { name: "題目朗讀" }).click();
   await page.getByLabel("朗讀語速", { exact: true }).selectOption("1.2");
   await page.getByRole("switch", { name: "顯示注音" }).click();
   await openSetup(page, "/ultimate-password");
