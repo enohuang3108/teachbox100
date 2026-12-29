@@ -62,12 +62,12 @@ test("用關鍵字、年級、科目找，換排序，看更多不重複；找�
   await page.getByRole("combobox", { name: "科目" }).selectOption("自然");
   await page.getByRole("button", { name: "最新" }).click();
   await expect.poll(() => seen.searches.at(-1)).toEqual({ query: "", grade: 3, subject: "自然", sort: "new", after: null });
-  await page.getByRole("searchbox", { name: "找題庫" }).pressSequentially("沒有");
+  await page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" }).pressSequentially("沒有");
   await expect(page.getByText("沒有符合的題庫")).toBeVisible();
   // 打字停下來才找，不是每個字都找
   expect(seen.searches.filter((s) => s.query).map((s) => s.query)).toEqual(["沒有"]);
   seen.down = true;
-  await page.getByRole("searchbox", { name: "找題庫" }).fill("太陽");
+  await page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" }).fill("太陽");
   await expect(page.getByText("現在連不上共享題庫。")).toBeVisible();
   seen.down = false;
   await page.getByRole("button", { name: "再試一次" }).click();

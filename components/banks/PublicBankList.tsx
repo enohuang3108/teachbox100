@@ -7,13 +7,14 @@ import { BankFacts } from "@/components/molecules/BankFacts";
 import { GradeSubject } from "@/components/molecules/GradeSubject";
 import { PlayCount } from "@/components/molecules/PlayCount";
 import { Empty, MyShell } from "@/components/my/MyPage";
-import { JoinBankDialog } from "@/components/organisms/JoinBankDialog";
 import { BankViewer } from "@/components/organisms/BankViewer";
+import { bankCodeFrom, type SharedBank } from "@/lib/library/bank-code";
 import { BankCodeError, joinBank, lookUpBank } from "@/lib/library/follow";
-import { MAX_QUERY, placeLabel, type PublicBank, type PublicPage, type PublicSearch } from "@/lib/library/public";
+import { MAX_QUERY, NO_GRADE, placeLabel, UNSORTED, type PublicBank, type PublicPage, type PublicSearch } from "@/lib/library/public";
 import { findPublic } from "@/lib/library/public-client";
 import { useSyncState } from "@/lib/library/state";
 import { useQuestionLibrary } from "@/lib/questions/library";
+import { DIFFICULTIES, difficultyOf } from "@/lib/questions/types";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { Check, Plus } from "lucide-react";
@@ -22,12 +23,21 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 const PRESS = "transition-[background-color,transform] duration-hover ease-out active:scale-[0.97]";
-const LINK = "text-ink cursor-pointer focus-visible:ring-ring rounded font-bold underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2";
 const SORTS = [
   { value: "plays", label: "最多人玩" },
   { value: "new", label: "最新" },
 ] as const;
 type Filter = Omit<PublicSearch, "after">;
+
+/** 用代碼查到的整份題庫，排成清單上的一列。局數要從清單才拿得到 */
+const listed = ({ id, code, title, author, grade, subject, questions }: SharedBank): PublicBank => ({
+  id, code, title, author,
+  grade: grade ?? NO_GRADE,
+  subject: subject ?? UNSORTED,
+  counts: Object.fromEntries(DIFFICULTIES.map((d) => [d, questions.filter((q) => difficultyOf(q) === d).length])) as PublicBank["counts"],
+  plays: 0,
+  sample: questions.slice(0, 3),
+});
 
 /** 共享題庫：左欄找，右欄清單；手機由上往下排 */
 export function PublicBankList() {
@@ -35,16 +45,34 @@ export function PublicBankList() {
   const [filter, setFilter] = useState<Filter>({ query: "", grade: null, subject: null, sort: "plays" });
   /** 結果記著是哪一組條件的：條件一改，舊結果就當成還在找 */
   const [found, setFound] = useState<{ filter: Filter; page: PublicPage | null }>();
+  /** 打的字像題庫代碼時查到的那一份，或查不到的原因；記著是哪個代碼的，改了字就不算 */
+  const [byCode, setByCode] = useState<{ code: string; bank?: PublicBank; error?: string }>();
+  const code = bankCodeFrom(typed);
   const [attempt, setAttempt] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [dialog, setDialog] = useState<{ kind: "view" | "report"; bank: PublicBank } | { kind: "code" } | null>(null);
+  const [dialog, setDialog] = useState<{ kind: "view" | "report"; bank: PublicBank } | null>(null);
   const [joining, setJoining] = useState<string | null>(null);
   const banks = useQuestionLibrary((s) => s.banks);
   const mine = useSyncState((s) => s.sharing.banks);
 
+  // 六個字母也可能是一般的字，所以照樣找名稱；是代碼就再查那一份
+  useEffect(() => {
+    if (!code) return;
+    let alive = true;
+    const timer = setTimeout(() => {
+      lookUpBank(code)
+        .then((bank) => alive && setByCode({ code, bank: listed(bank) }))
+        .catch((error) => alive && setByCode({ code, error: error instanceof BankCodeError ? error.message : undefined }));
+    }, 400);
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+  }, [code]);
+
   // 打字停下來才找
   useEffect(() => {
-    const query = typed.trim();
+    const query = typed.trim().slice(0, MAX_QUERY);
     const timer = setTimeout(() => setFilter((f) => (f.query === query ? f : { ...f, query })), 400);
     return () => clearTimeout(timer);
   }, [typed]);
@@ -61,6 +89,8 @@ export function PublicBankList() {
 
   const now = found?.filter === filter ? found : null;
   const page = now?.page;
+  const coded = byCode?.code === code ? byCode : undefined;
+  const shown = [...(coded?.bank ? [coded.bank] : []), ...(page?.banks.filter((b) => b.id !== coded?.bank?.id) ?? [])];
   const searching = filter.query !== "" || filter.grade !== null || filter.subject !== null;
 
   const loadMore = async () => {
@@ -116,20 +146,15 @@ export function PublicBankList() {
         <div className="space-y-2">
           <Input
             type="search"
-            aria-label="找題庫"
-            placeholder="找題庫"
+            aria-label="找題庫或輸入題庫代碼"
+            placeholder="找題庫或輸入題庫代碼"
             value={typed}
-            maxLength={MAX_QUERY}
+            maxLength={200}
             onChange={(e) => setTyped(e.target.value)}
             className="bg-paper ring-ink/15 h-12 rounded-full border-0 px-5 text-base ring-1 md:text-base"
           />
           <GradeSubject any={["全部年級", "全部科目"]} unsorted grade={filter.grade} subject={filter.subject} onChange={(next) => setFilter((f) => ({ ...f, ...next }))} />
         </div>
-      }
-      foot={
-        <button type="button" onClick={() => setDialog({ kind: "code" })} className={LINK}>
-          輸入題庫代碼
-        </button>
       }
     >
       <div aria-busy={!now}>
@@ -152,7 +177,7 @@ export function PublicBankList() {
               <li key={i} className="bg-paper/60 ring-ink/5 h-[5.75rem] rounded-2xl ring-1" />
             ))}
           </ul>
-        ) : !page ? (
+        ) : !page && !coded ? (
           <div className="py-10 text-center">
             <p className="text-body text-ink-soft">現在連不上共享題庫。</p>
             <Button
@@ -166,12 +191,12 @@ export function PublicBankList() {
               再試一次
             </Button>
           </div>
-        ) : page.banks.length === 0 ? (
-          <Empty image="/images/covers/cutout/question-bank.webp" title={searching ? "沒有符合的題庫" : "還沒有共享的題庫"} />
+        ) : shown.length === 0 ? (
+          <Empty image="/images/covers/cutout/question-bank.webp" title={coded?.error ?? (searching ? "沒有符合的題庫" : "還沒有共享的題庫")} />
         ) : (
           <>
             <ul className="space-y-2.5">
-              {page.banks.map((bank) => (
+              {shown.map((bank) => (
                 <li key={bank.id} className="bg-paper ring-ink/10 has-[button:first-child:hover]:ring-ink/30 duration-hover flex items-center gap-2 rounded-2xl pr-3 ring-1 transition-shadow md:pr-4">
                   <button
                     type="button"
@@ -198,7 +223,7 @@ export function PublicBankList() {
                 </li>
               ))}
             </ul>
-            {page.next && (
+            {page?.next && (
               <Button variant="outline" disabled={loading} onClick={() => void loadMore()} className={cn("bg-paper mt-5 h-12 w-full rounded-full font-bold", PRESS)}>
                 {loading ? "讀取中…" : "看更多"}
               </Button>
@@ -227,7 +252,6 @@ export function PublicBankList() {
         />
       )}
       {dialog?.kind === "report" && <ReportDialog bank={dialog.bank} onClose={() => setDialog(null)} />}
-      {dialog?.kind === "code" && <JoinBankDialog initial="" onClose={() => setDialog(null)} />}
-    </MyShell>
+      </MyShell>
   );
 }

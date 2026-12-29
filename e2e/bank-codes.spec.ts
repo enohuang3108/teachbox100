@@ -62,14 +62,27 @@ test("作者收回後留著最後一版，打錯代碼會說明；管理者下�
   await expect(page.getByRole("dialog").getByText("舊第 1 題")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "共享題庫" }).click();
-  await page.getByRole("button", { name: "輸入題庫代碼" }).click();
-  await page.getByRole("textbox", { name: "題庫代碼" }).fill("AAAAAA");
+  const find = page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" });
+  await find.fill("AAAAAA");
   await expect(page.getByText(/^找不到這個代碼/)).toBeVisible();
-  await expect(page.getByRole("button", { name: "加入我的題庫" })).toBeDisabled();
   author.removed = true;
   await page.goto("/my/banks");
   await expect(page.getByText("「自然太陽」已下架，從你的題庫移除了")).toBeVisible();
   await expect(row).toHaveCount(0);
+});
+
+test("共享題庫的搜尋框直接打代碼或貼連結，找得到那一份並加入", async ({ page }) => {
+  await fakeAuthor(page);
+  await page.route("**/api/public-banks", (route) => route.fulfill({ json: { banks: [], next: null } }));
+  await page.goto("/my/shared");
+  const find = page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" });
+  await find.fill(CODE.toLowerCase());
+  await expect(page.getByRole("button", { name: "預覽自然太陽" })).toBeVisible();
+  await find.fill("太陽");
+  await expect(page.getByText("沒有符合的題庫")).toBeVisible();
+  await find.fill(`https://teachbox100.com/b/${CODE}`);
+  await page.getByRole("button", { name: "把自然太陽加入我的題庫" }).click();
+  await expect(page.getByRole("button", { name: "預覽自然太陽" })).toContainText("已加入");
 });
 
 test("「使用分享連結」也收 6 碼；打 8 碼不會多查一次", async ({ page }) => {
