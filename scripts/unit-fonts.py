@@ -20,6 +20,7 @@
 """
 import hashlib
 import importlib.util
+import json
 import re
 from pathlib import Path
 
@@ -38,6 +39,8 @@ SKIP = ("lib/curriculum-banks", "components/home/", "app/page.tsx", "app/home.co
 
 
 def source_text():
+    # 官方題庫的名稱列在共享題庫裡
+    yield " ".join(bank["title"] for bank in json.loads((ROOT / "content/banks/catalog.json").read_text())["banks"])
     for pattern in SOURCES:
         for path in sorted(ROOT.glob(pattern)):
             name = str(path.relative_to(ROOT))
