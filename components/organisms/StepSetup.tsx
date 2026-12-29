@@ -10,7 +10,7 @@ import { Bookmark, Check, Share2, type LucideIcon } from "lucide-react";
 import { useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Switch } from "@/components/atoms/shadcn/switch";
-import { loadZhuyinFont, useZhuyinPreferences } from "@/lib/zhuyin";
+import { loadZhuyinFont, useZhuyin, useZhuyinPreferences } from "@/lib/zhuyin";
 
 const PRESS =
   "transition-transform duration-press ease-out active:scale-[0.97]";
@@ -70,7 +70,7 @@ export function StepSetup({
   const [stepKey, setStepKey] = useState(steps[0].key);
   const [sending, setSending] = useState<"save" | "share" | null>(null);
   const path = usePathname();
-  const zhuyin = useZhuyinPreferences((state) => state.units[path] ?? false);
+  const zhuyin = useZhuyin(path);
   const setZhuyin = useZhuyinPreferences((state) => state.setEnabled);
   const [fontLoading, setFontLoading] = useState(false);
   const [fontError, setFontError] = useState(false);

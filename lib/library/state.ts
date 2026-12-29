@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { Assist } from "./assist";
 import type { ThemeKey } from "@/components/home/theme-key";
 import type { Sharing } from "./bank-code";
 import type { Kind } from "./items";
@@ -25,8 +26,10 @@ interface SyncState {
   sharing: Sharing;
   /** 帳號記得的場景配色；這台選的跟它不同，就是還沒告訴雲端 */
   theme: ThemeKey | null;
+  /** 帳號記得的預設輔助設定，用法同上 */
+  assist?: Assist | null;
 }
-export const NOBODY: SyncState = { user: null, cursor: 0, known: {}, removed: {}, skipped: {}, sharing: { author: "", byDefault: null, player: "", mine: {}, banks: {} }, theme: null };
+export const NOBODY: SyncState = { user: null, cursor: 0, known: {}, removed: {}, skipped: {}, sharing: { author: "", byDefault: null, player: "", mine: {}, banks: {} }, theme: null, assist: null };
 
 export const useSyncState = create<SyncState>()(persist(() => NOBODY, { name: "library-sync" }));
 

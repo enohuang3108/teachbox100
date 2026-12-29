@@ -1,23 +1,51 @@
 "use client";
 
+import { Switch } from "@/components/atoms/shadcn/switch";
 import { SignInButton, useAccount } from "@/components/my/Account";
 import { MaskedEmail } from "@/components/my/MaskedEmail";
 import { SIDE_ACTION, SideRow } from "@/components/my/SideRow";
 import { SpeechSettings } from "@/components/organisms/SpeechSettings";
 import { ThemePicker } from "@/components/settings/ThemePicker";
+import { setAssist } from "@/lib/assist-defaults";
 import { askLeave } from "@/lib/library/sync";
+import { useSpeechStore } from "@/lib/questions/speech";
 import { cn } from "@/lib/utils";
+import { useZhuyinPreferences } from "@/lib/zhuyin";
+import * as Tabs from "@radix-ui/react-tabs";
 import { LogOut } from "lucide-react";
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useSyncExternalStore } from "react";
 
 const CARD = "bg-paper ring-ink/10 rounded-2xl ring-1";
 
-const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section aria-label={title} className="mt-10">
-    <h2 className="text-h2 mb-4">{title}</h2>
-    {children}
-  </section>
-);
+/** 每個單元「輔助」的起點：單元自己改過的不受影響 */
+function AssistSection() {
+  const speech = useSpeechStore();
+  const zhuyin = useZhuyinPreferences((s) => s.byDefault);
+  return (
+    <div className={cn(CARD, "divide-ink/10 divide-y [&>*]:p-5 md:[&>*]:p-6")}>
+      <div>
+        <SpeechSettings
+          value={speech}
+          onChange={({ voiceURI, ...patch }) => {
+            // 每台裝置有的聲音不同，只記在這台
+            if (voiceURI !== undefined) useSpeechStore.setState({ voiceURI });
+            else setAssist(patch);
+          }}
+        />
+      </div>
+      <label className="flex cursor-pointer items-center justify-between gap-4">
+        <span className="text-ink text-sm font-semibold">顯示注音</span>
+        <Switch checked={zhuyin} onCheckedChange={(on) => setAssist({ zhuyin: on })} />
+      </label>
+    </div>
+  );
+}
+
+const TABS = [
+  { key: "theme", label: "主題", Content: ThemePicker },
+  { key: "account", label: "帳號", Content: AccountSection },
+  { key: "assist", label: "預設輔助設定", Content: AssistSection },
+];
 
 function AccountSection() {
   const { user, status } = useAccount();
@@ -58,19 +86,25 @@ export function Settings() {
       {!ready ? (
         <div className="min-h-svh" aria-busy />
       ) : (
-        <>
-          <Section title="主題">
-            <ThemePicker />
-          </Section>
-          <Section title="朗讀">
-            <div className={cn(CARD, "p-5 md:p-6")}>
-              <SpeechSettings />
-            </div>
-          </Section>
-          <Section title="帳號">
-            <AccountSection />
-          </Section>
-        </>
+        <Tabs.Root defaultValue="theme">
+          {/* 跟「我的教材」的分頁同一套長相 */}
+          <Tabs.List aria-label="設定" className="bg-sand mt-5 inline-flex rounded-full p-[3px]">
+            {TABS.map(({ key, label }) => (
+              <Tabs.Trigger
+                key={key}
+                value={key}
+                className="duration-hover focus-visible:ring-ring data-[state=active]:bg-ink data-[state=active]:text-paper data-[state=inactive]:hover:bg-ink/8 flex h-11 cursor-pointer items-center rounded-full px-4 text-base font-extrabold whitespace-nowrap transition-[background-color,color,transform] outline-none focus-visible:ring-2 active:scale-[0.97] min-[420px]:px-5"
+              >
+                {label}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+          {TABS.map(({ key, Content }) => (
+            <Tabs.Content key={key} value={key} className="mt-8 outline-none">
+              <Content />
+            </Tabs.Content>
+          ))}
+        </Tabs.Root>
       )}
     </div>
   );

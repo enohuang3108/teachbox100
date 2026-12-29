@@ -19,7 +19,7 @@ import {
 } from "@/lib/questions/types";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
-import { useZhuyinPreferences } from "@/lib/zhuyin";
+import { useZhuyin } from "@/lib/zhuyin";
 import { Accessibility, Library, SlidersHorizontal } from "lucide-react";
 
 /** 要當場判對錯：只出選擇與是非 */
@@ -40,7 +40,7 @@ export function SetupPanel({
   playing: boolean;
 }) {
   const { bankId, cap, monsters, hearts, selectBank, setCap, setMonsters, setHearts } = useQuestStore();
-  const zhuyin = useZhuyinPreferences((state) => state.units["/quiz/quest"] ?? false);
+  const zhuyin = useZhuyin("/quiz/quest");
   const saved = useSelectedBank(bankId);
   const active = saved ? activeQuestions(saved) : DEFAULT_QUESTIONS;
   const pools = poolsOf(active, cap);

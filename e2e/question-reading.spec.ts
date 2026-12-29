@@ -55,6 +55,31 @@ test("大富翁音效調到 0 就不朗讀，題目直接可以作答，選項�
   await expect(dialog.getByRole("button", { name: /唸選項/ })).toHaveCount(0);
 });
 
+test("設定頁的預設輔助帶進每個單元；單元自己改過的不受影響", async ({ page }) => {
+  await page.goto("/my/settings");
+  await page.getByRole("tab", { name: "預設輔助設定" }).click();
+  await page.getByLabel("朗讀語速", { exact: true }).selectOption("1.2");
+  await page.getByRole("switch", { name: "顯示注音" }).click();
+  await openSetup(page, "/ultimate-password");
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
+  await expect(page.getByLabel("朗讀語速", { exact: true })).toHaveValue("1.2");
+  await expect(page.getByRole("switch", { name: "顯示注音" })).toBeChecked();
+  await page.getByLabel("朗讀語速", { exact: true }).selectOption("0.7");
+  await page.getByRole("switch", { name: "顯示注音" }).click();
+  await openSetup(page, "/quiz/territory");
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
+  await expect(page.getByLabel("朗讀語速", { exact: true })).toHaveValue("1.2");
+  await expect(page.getByRole("switch", { name: "顯示注音" })).toBeChecked();
+  // 預設再改，終極密碼留著自己的
+  await page.goto("/my/settings");
+  await page.getByRole("tab", { name: "預設輔助設定" }).click();
+  await page.getByLabel("朗讀語速", { exact: true }).selectOption("1.4");
+  await openSetup(page, "/ultimate-password");
+  await page.getByRole("button", { name: "輔助", exact: true }).click();
+  await expect(page.getByLabel("朗讀語速", { exact: true })).toHaveValue("0.7");
+  await expect(page.getByRole("switch", { name: "顯示注音" })).not.toBeChecked();
+});
+
 test("圈叉搶答兩隊題目不同，不提供朗讀也不唸題", async ({ page }) => {
   await fakeSpeech(page);
   await openSetup(page, "/quiz/morris");

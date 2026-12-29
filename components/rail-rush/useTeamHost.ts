@@ -6,7 +6,7 @@ import { obstacleAt, type Cell } from "@/lib/rail-rush/game";
 import { publish, sendNote, setHost, useRailRoom } from "@/lib/rail-rush/room";
 import { JOB_SECONDS, age, canClaim, colorOf, packGame, type Job } from "@/lib/rail-rush/team";
 import { optionsOf } from "@/lib/territory/rules";
-import { useZhuyinPreferences } from "@/lib/zhuyin";
+import { useZhuyin } from "@/lib/zhuyin";
 import type { Work } from "./RailScene";
 import type { RailGame } from "./useRailGame";
 
@@ -36,7 +36,7 @@ export function useTeamHost({
 }): Work[] {
   const { game, scene, countdown, hold, pace, ended, tappable, round } = rail;
   const players = useRailRoom((s) => s.players);
-  const zhuyin = useZhuyinPreferences((s) => s.units["/rail-rush"] ?? false);
+  const zhuyin = useZhuyin("/rail-rush");
   const deck = useRef<QuestionDeck | null>(null);
   // 訊息一則一則進來，中間不會等 React 重畫，所以誰佔了哪一格記在 ref，畫面用的另存一份
   const jobs = useRef<Job[]>([]);

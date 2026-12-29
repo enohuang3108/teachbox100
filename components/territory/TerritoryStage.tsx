@@ -20,7 +20,7 @@ import {
   type Side,
 } from "@/lib/territory/rules";
 import { cn } from "@/lib/utils";
-import { useOptionReading } from "@/lib/questions/speech";
+import { useOptionReading } from "@/lib/questions/reading";
 import { SIDE_BORDER, SIDE_COLOR, TeamQuestion, TeamQuestionCard, TeamReady } from "@/components/organisms/TeamQuestionCard";
 import type { TerritoryGame } from "./useTerritoryGame";
 import { VictoryOverlay } from "./VictoryOverlay";

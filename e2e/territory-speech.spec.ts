@@ -107,10 +107,9 @@ test("可設定語速與聲音，仍等唸完才倒數，重整後還記得", as
   await expect(page.getByText("3", { exact: true })).toHaveCount(0);
   await page.evaluate(() => (window as SpeechWindow).testUtterance!.onend?.({} as SpeechSynthesisEvent));
   await expect(page.getByText("3", { exact: true })).toBeVisible();
-  // 朗讀偏好各出題遊戲共用一份
+  // 在單元裡改的只記在這個單元，預設不動
   const prefs = await page.evaluate(() => JSON.parse(localStorage.getItem("question-speech")!).state);
-  expect(prefs.speechRate).toBe(1.2);
-  expect(prefs.voiceURI).toBe(voice);
+  expect(prefs).toMatchObject({ speechRate: 0.9, voiceURI: "", units: { "/quiz/territory": { speechRate: 1.2, voiceURI: voice } } });
   await page.clock.resume();
   await page.reload();
   await page.getByRole("dialog").waitFor();
@@ -127,7 +126,7 @@ test("關閉題目朗讀時保留音效、直接倒數，選項旁沒有喇叭",
   });
   await expect(page.getByText("3", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => (window as SpeechWindow).testUtterance)).toBeUndefined();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("question-speech")!).state.reading)).toBe(false);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("question-speech")!).state.units["/quiz/territory"].reading)).toBe(false);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("territory-game")!).state.sound)).toBe(true);
   const board = page.locator("[data-territory-board]");
   for (const n of ["3", "2", "1"]) {

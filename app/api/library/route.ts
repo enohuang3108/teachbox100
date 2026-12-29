@@ -4,7 +4,7 @@ import type { Lesson } from "@/lib/lessons/library";
 import { isSyncRequest, MAX_ITEM_BYTES } from "@/lib/library/items";
 import { addMine } from "@/lib/library/plays";
 import { syncLibrary } from "@/lib/library/server";
-import { deleteUser, forgetShared, readSharing, settleChanges, syncTheme } from "@/lib/library/sharing";
+import { deleteUser, forgetShared, readSharing, settleChanges, syncPrefs } from "@/lib/library/sharing";
 import { allowSync } from "@/lib/short-link";
 import { NextResponse } from "next/server";
 
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
       return takenDown.map((bank) => ({ kind: "bank" as const, id: bank }));
     });
     await forgetShared(codes);
-    return NextResponse.json({ user: { id, email, name, image }, ...synced, takenDown, sharing: await readSharing(id), theme: await syncTheme(id, body.theme) });
+    return NextResponse.json({ user: { id, email, name, image }, ...synced, takenDown, sharing: await readSharing(id), ...(await syncPrefs(id, body)) });
   } catch (error) {
     console.error("[library] sync failed", error);
     return fail("unavailable", 503);

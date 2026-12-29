@@ -166,7 +166,7 @@ payload 的壓縮與編碼在 `lib/share/codec.ts`；各單元只寫「設定 �
 - 題型不合的題目不退件，照存進題庫，這個遊戲出題時略過；元件會講略過幾題。
 - blocker：題庫或難度上限抽不到題時講原因。
 - 第二站放難度上限，與題庫分開。
-- 第三站是輔助：要朗讀題目的單元用 `useAssistStep()`，只標注音的自己給一站 `key: "assist"`（照 `components/cannon/SetupPanel.tsx`）。注音開關由 `StepSetup` 的 `zhuyinStepKey="assist"` 接上。
+- 第三站是輔助：要朗讀題目的單元用 `useAssistStep()`，只標注音的自己給一站 `key: "assist"`（照 `components/cannon/SetupPanel.tsx`）。注音開關由 `StepSetup` 的 `zhuyinStepKey="assist"` 接上。沒改過的欄位照全站設定頁的預設（讀的時候用 `useUnitSpeech()`、`useZhuyin(path)`，不直接讀 store）。
 
 ### 班級名單與檢討
 

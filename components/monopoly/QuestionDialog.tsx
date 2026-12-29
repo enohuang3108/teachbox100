@@ -6,7 +6,7 @@ import { TeamQuestion, TeamQuestionCard } from "@/components/organisms/TeamQuest
 import { useSound } from "@/lib/hooks/useSound";
 import { useSfxVolume } from "@/lib/audio";
 import type { PendingAction, Player, Question } from "@/lib/monopoly/types";
-import { useOptionReading, useQuestionReading } from "@/lib/questions/speech";
+import { useOptionReading, useQuestionReading } from "@/lib/questions/reading";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 import { SpotlightAvatar } from "./SpotlightAvatar";

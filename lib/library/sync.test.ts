@@ -164,7 +164,7 @@ it("名單比題庫先送：分包時伺服器才認得出題庫裡的學生姓�
   expect(local().map((c) => c.kind)).toEqual(["roster", "bank"]);
 });
 
-describe("場景配色跟著帳號", () => {
+describe("主題跟著帳號", () => {
   const user = { id: "u1", email: "", name: "", image: null };
   let cloud: string | null;
   let sent: (string | undefined)[];
@@ -222,5 +222,47 @@ describe("場景配色跟著帳號", () => {
     expect(app.getTheme()).toBe("spring");
     await app.sync();
     expect(cloud).toBe("spring");
+  });
+});
+
+describe("預設輔助設定跟著帳號", () => {
+  const user = { id: "u1", email: "", name: "", image: null };
+  const quiet = { reading: false, speechRate: 1.2, zhuyin: true };
+  let cloud: object | null;
+  let sent: unknown[];
+  const start = async () => {
+    vi.resetModules();
+    const localStorage = smallStorage(1_000_000);
+    vi.stubGlobal("localStorage", localStorage);
+    vi.stubGlobal("window", { localStorage });
+    vi.stubGlobal("fetch", async (_url: string, init: { body: string }) => {
+      const { assist } = JSON.parse(init.body) as SyncRequest;
+      sent.push(assist);
+      if (assist) cloud = assist;
+      return Response.json({ user, items: [], cursor: 1, more: false, rejected: [], theme: null, assist: cloud });
+    });
+    const [{ sync }, { useSyncState }, defaults] = await Promise.all([import("./sync"), import("./state"), import("@/lib/assist-defaults")]);
+    useSyncState.setState({ user });
+    return { sync, ...defaults };
+  };
+  beforeEach(() => {
+    sent = [];
+    cloud = null;
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("沒設過不送；設過送一次，別台改的這台跟上", async () => {
+    const app = await start();
+    await app.sync();
+    app.setAssist(quiet);
+    await app.sync();
+    await app.sync();
+    expect(sent).toEqual([undefined, quiet, undefined]);
+    // 資料庫回來的欄位順序不一定一樣，不能當成又改了
+    cloud = { zhuyin: false, reading: true, speechRate: 0.7 };
+    await app.sync();
+    await app.sync();
+    expect(app.chosenAssist()).toEqual({ reading: true, speechRate: 0.7, zhuyin: false });
+    expect(sent.slice(3)).toEqual([undefined, undefined]);
   });
 });
