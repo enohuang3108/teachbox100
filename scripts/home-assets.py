@@ -43,9 +43,11 @@ TEXT_SOURCES = [
     "components/home/islands/models.js",
     "components/molecules/AppChrome.tsx",
     "components/molecules/AccountMenu.tsx",
+    "components/molecules/AccountDialogs.tsx",
     "components/molecules/OpenShareLinkButton.tsx",
     "components/atoms/FeedbackButton.tsx",
     "components/atoms/OfflineGuideDialog.tsx",
+    "components/atoms/shadcn/dialog.tsx",
 ]
 
 

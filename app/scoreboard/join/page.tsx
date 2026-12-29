@@ -7,7 +7,7 @@ const RANK_LABEL = ["", "第一個", "第二個", "第三個"];
 
 export default function JoinPage() {
   return (
-    <JoinGate title="加入搶答" warm={warmSignaling} onJoin={joinAsPlayer}>
+    <JoinGate title="加入搶答" image="/images/covers/cutout/scoreboard.webp" warm={warmSignaling} onJoin={joinAsPlayer}>
       {(name, code) => <Buzzer name={name} code={code} />}
     </JoinGate>
   );

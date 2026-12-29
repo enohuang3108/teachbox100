@@ -56,6 +56,8 @@ const withSerwist = withSerwistInit({
   disable: isDev,
   // 裝好就會抓全部頁面與程式，約 6 MB，不能跟首頁搶頻寬：什麼時候註冊見 components/atoms/ServiceWorker.tsx
   register: false,
+  // 預設連上網路就重新整理整頁，上課玩到一半會被打斷。離線頁自己會打開原本的頁（app/offline/page.tsx）
+  reloadOnOnline: false,
   // 全站頁面 + 離線 fallback 頁一起 precache。revision 每次 build 換一次，
   // 部署後 service worker 會重抓，不會卡在舊 HTML。
   // 注意：這個參數是「取代」public/ 的預設 glob，不是附加（見 @serwist/next 的 index.mjs）。
@@ -64,6 +66,8 @@ const withSerwist = withSerwistInit({
     ...pageUrls.map((url) => ({ url, revision: randomUUID() })),
     // 首頁開場的字型在 public/，網址自己帶版本
     { url: homeFont, revision: null },
+    // 離線頁的圖
+    { url: "/images/covers/cutout/offline.webp", revision: assetsVersion },
   ],
   // 完整中文字型的 118 片約 17 MB，只有老師自己打的罕見字才用得到：不替每個訪客抓，
   // 用到哪片抓哪片（app/sw.ts），裝成 App 的裝置才一次抓齊（OfflineReadyToast）

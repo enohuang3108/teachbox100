@@ -126,7 +126,7 @@ Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
 | `bg-white` / `bg-black` | `bg-card` / `bg-paper` / `bg-ink` |
 | `transition-all duration-300` | 列舉屬性 + `duration-hover` |
 | `hover:scale-105` | `hover:-translate-y-[3px]` |
-| `bg-gradient-to-br from-background via-muted/30` | `bg-paper` + 格線（`Background.tsx`） |
+| `bg-gradient-to-br from-background via-muted/30` | `bg-paper`，不加格線（`Background.tsx`） |
 | `backdrop-blur` 卡片、`blur-xl` 光暈 | 實色 `bg-card`（紙感語言不用玻璃） |
 | 常駐 `animate-pulse` 狀態點 | 刪掉 |
 | 每個選項一個色相的 RadioGroup | `SELECTED_OPTION`（`lib/ui-classes.ts`） |

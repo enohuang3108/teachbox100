@@ -1,8 +1,9 @@
-import { PageDecor } from "@/components/atoms/PageDecor";
+import { STAGE_COLORS } from "@/components/home/stage";
+import { UnitFont } from "@/components/templates/UnitFont";
 import { AUTHOR, REPO_URL, getOrganizationSchema } from "@/lib/jsonld";
 import { plainMetadata } from "@/lib/seo";
-import { Link } from "next-view-transitions";
 import Image from "next/image";
+import Link from "next/link";
 
 export const metadata = plainMetadata({
   title: "關於我們",
@@ -11,90 +12,63 @@ export const metadata = plainMetadata({
   path: "/about",
 });
 
-const PARAGRAPHS = [
-  "TeachBox100 是一套放在瀏覽器裡的免費教材。老師或家長打開網頁就能用，不需要註冊帳號，也不需要安裝任何東西。加入主畫面之後，就算教室網路不穩也能離線使用。",
-  "內容集中在國小低年級最貼近生活的兩件事：認識新臺幣與看懂時鐘。這兩個單元在課本裡篇幅不多，但要真的學會，得反覆操作很多次。所以每個單元都做成可以一直出新題的小遊戲，不計時、不計分，孩子照自己的步調練。",
-  "特教班也常拿這套教材上生活數學和生活自理課。按鈕刻意做得大、回饋做得清楚，金額上限和難度老師都能調。",
-  "除了教材，也有翻牌配對、抽籤轉盤、教學大富翁這類讓老師帶入自己題目的課堂工具，同一套遊戲可以用在任何科目的複習。",
+const KINDS = [
+  { title: "遊戲", cover: "quiz-cannon", text: "城堡戰、全線通車、教學大富翁。換上自己的題庫，任何科目都能拿來複習。" },
+  { title: "教學", cover: "clock-current-time", text: "認識新臺幣、學習讀時鐘、九九乘法。可以一直出新題，孩子照自己的步調練。" },
+  { title: "工具", cover: "wheel-v2", text: "抽籤轉盤、計分板、計時器、噪音計。投影到教室前面就能用。" },
 ];
+const LINK = "text-ink font-bold underline underline-offset-4";
 
 export default function AboutPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getOrganizationSchema()),
-        }}
-      />
-      <main className="relative min-h-screen">
-        <PageDecor />
-        <article className="mx-auto w-full max-w-3xl px-5 pt-8 pb-20 md:px-8 md:pt-28">
-          <nav aria-label="麵包屑">
-            <ol className="text-muted-foreground flex gap-2 text-sm">
-              <li>
-                <Link
-                  href="/"
-                  className="hover:text-ink underline-offset-4 hover:underline"
-                >
-                  首頁
-                </Link>
-              </li>
-              <li aria-hidden>/</li>
-              <li aria-current="page">關於</li>
-            </ol>
-          </nav>
+    <main className="text-ink min-h-svh" style={{ backgroundColor: STAGE_COLORS[0] }}>
+      <UnitFont />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getOrganizationSchema()) }} />
+      <article className="mx-auto w-full max-w-3xl px-4 pt-6 pb-20 md:px-8 md:pt-28">
+        <h1 className="text-hero">關於教學箱子</h1>
+        <p className="text-body-lg text-ink-soft mt-4">
+          一套放在瀏覽器裡的免費教材。老師或家長打開網頁就能用，不用註冊，也不用安裝。加入主畫面之後，教室網路不穩也能離線使用。
+        </p>
 
-          <h1 className="font-display text-ink mt-8 text-4xl font-black tracking-[-0.02em]">
-            關於 TeachBox100
-          </h1>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+          {KINDS.map(({ title, cover, text }) => (
+            <li key={title} className="bg-card border-border flex items-center gap-4 rounded-2xl border p-4 sm:flex-col sm:items-stretch sm:gap-2 sm:p-5">
+              <Image src={`/images/covers/cutout/${cover}.webp`} alt="" width={640} height={480} sizes="220px" className="h-auto w-28 shrink-0 sm:w-full" />
+              <div>
+                <h2 className="text-h3">{title}</h2>
+                <p className="text-body text-ink-soft mt-1">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <Link href="/#games" className="bg-ink text-paper hover:bg-ink/85 mt-6 inline-flex h-12 items-center rounded-full px-6 text-base font-extrabold transition-[background-color,transform] active:scale-[0.97]">
+          找教具
+        </Link>
 
-          <div className="text-muted-foreground mt-6 flex flex-col gap-5 text-lg leading-[1.9]">
-            {PARAGRAPHS.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-          </div>
+        <h2 className="text-h2 mt-12">特教班也能用</h2>
+        <p className="text-body-lg text-ink-soft mt-3">
+          特教班常拿這套教材上生活數學和生活自理課。按鈕刻意做得大、回饋做得清楚，金額上限和難度老師都能調。
+        </p>
 
-          <h2 className="font-display text-ink mt-14 text-2xl font-extrabold">
-            誰在做這件事
-          </h2>
-          <div className="mt-5 flex items-start gap-5">
-            <Image
-              src="/images/mascot/barkley-lying.webp"
-              alt=""
-              aria-hidden
-              width={160}
-              height={160}
-              className="size-20 shrink-0 object-contain"
-            />
-            <p className="text-muted-foreground text-lg leading-[1.9]">
-              由軟體工程師{" "}
-              <a
-                href={AUTHOR.github}
-                className="text-ink underline underline-offset-4"
-                rel="me"
-              >
-                {AUTHOR.name}
-              </a>{" "}
-              獨立開發與維護，2025 年 4 月上線。所有原始碼公開在{" "}
-              <a
-                href={REPO_URL}
-                className="text-ink underline underline-offset-4"
-              >
-                GitHub
-              </a>
-              ，教材裡的錯誤、想要的新單元，都歡迎到那裡留言。旁邊這隻狗狗叫阿黃，是全站的吉祥物。
-            </p>
-          </div>
-
-          <h2 className="font-display text-ink mt-14 text-2xl font-extrabold">
-            引用與授權
-          </h2>
-          <p className="text-muted-foreground mt-5 text-lg leading-[1.9]">
-            教材可以自由用在課堂、教案和文章裡，引用時請附上網址。
+        <h2 className="text-h2 mt-12">誰在做這件事</h2>
+        <div className="mt-3 flex items-start gap-5">
+          <Image src="/images/mascot/barkley-lying.webp" alt="" width={160} height={160} className="size-20 shrink-0 object-contain" />
+          <p className="text-body-lg text-ink-soft">
+            由軟體工程師{" "}
+            <a href={AUTHOR.github} className={LINK} rel="me">
+              {AUTHOR.name}
+            </a>{" "}
+            獨立開發與維護，2025 年 4 月上線。所有原始碼公開在{" "}
+            <a href={REPO_URL} className={LINK}>
+              GitHub
+            </a>
+            ，教材裡的錯誤、想要的新單元，都歡迎到那裡留言。旁邊這隻狗狗叫阿黃，是全站的吉祥物。
           </p>
-        </article>
-      </main>
-    </>
+        </div>
+
+        <h2 className="text-h2 mt-12">引用與授權</h2>
+        <p className="text-body-lg text-ink-soft mt-3">教材可以自由用在課堂、教案和文章裡，引用時請附上網址。</p>
+      </article>
+    </main>
   );
 }

@@ -432,6 +432,41 @@ export const COVERS = {
     herd.build();
   },
 
+  /** 沒有網路：前面的鐵軌缺一段，火車停下來等 */
+  offline({ K, g }) {
+    const o = new THREE.Group(); g.add(o); o.rotation.y = -0.3;
+    const track = (from, n) => {
+      for (let i = 0; i < n; i++) K.rbox(0.13, 0.07, 0.84, 0.03, TIMBER, o, from + 0.125 + i * 0.25, 0.235, 0);
+      for (const z of [-0.3, 0.3]) K.rbox(n * 0.25, 0.07, 0.08, 0.02, IRON, o, from + n * 0.125, 0.305, z);
+    };
+    // 兩塊地，中間斷開
+    for (const [x, w] of [[-0.95, 2.3], [1.72, 1.2]]) K.mesh(K.slab(w, 1.7, 0.2, 0.32), K.m(GRASS, { top: GRASS_TOP }), o, x, 0, 0);
+    track(-2.08, 9); track(1.13, 4);
+    const [engine, car] = toyTrain(K, o).map((c, i) => (i > 1 ? c.removeFromParent() : c)); engine.position.set(-0.55, 0.2, 0); car.position.set(-1.53, 0.2, 0);
+    K.rbox(0.08, 0.1, 0.1, 0.02, IRON, o, -1.06, 0.62, 0);
+  },
+
+  /** 頁面沒有載入完整：拼圖少一片，那一片掉在前面 */
+  "broken-page"({ K, g }) {
+    const { m, mesh } = K, S = 2.6, R = 0.42;
+    // 一片：四邊依序是下、右、上、左，1 凸、-1 凹、0 平
+    const piece = (sides, c, parent) => {
+      const s = new THREE.Shape(), at = (k, u, v) => { const [a, b] = [u - S / 2, -S / 2 - v], r = (k * Math.PI) / 2; return [a * Math.cos(r) - b * Math.sin(r), a * Math.sin(r) + b * Math.cos(r)]; };
+      s.moveTo(...at(0, 0, 0));
+      sides.forEach((way, k) => {
+        if (way) for (let i = 0; i <= 24; i++) { const t = -0.25 * Math.PI + (i / 24) * 1.5 * Math.PI; s.lineTo(...at(k, S / 2 - Math.cos(t) * R, way * (Math.sin(t) * R + R * 0.68))); }
+        s.lineTo(...at(k, S, 0));
+      });
+      return mesh(new THREE.ExtrudeGeometry(s, { depth: 0.6, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.08, bevelSegments: 3, curveSegments: 12 }), m(c), parent);
+    };
+    const board = new THREE.Group(); board.rotation.x = -0.16; board.position.set(-0.8, 0.05, -0.8); g.add(board);
+    piece([0, 1, 1, 0], "#3f6fc4", board).position.set(-S / 2, S / 2, 0);
+    piece([0, 0, -1, -1], GOLD, board).position.set(S / 2, S / 2, 0);
+    piece([-1, 1, 0, 0], RED, board).position.set(-S / 2, S * 1.5, 0);
+    // 缺的那一片躺在右前方
+    const lost = piece([1, 0, 0, -1], GRASS, g); lost.rotation.set(-UP, 0, 0.35); lost.position.set(3.4, 0.1, 2.2);
+  },
+
   /** 找不到這一頁：岔路口的路牌，迷路的羊 */
   "not-found"({ K, g }) {
     const { m, mesh, slab, cyl } = K, herd = folk(K, g);

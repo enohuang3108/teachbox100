@@ -34,7 +34,7 @@ export function TabletPage() {
   return (
     <>
       <UnitFont />
-      <JoinGate title="加入全線通車" warm={warmSignaling} onJoin={joinRoom}>
+      <JoinGate title="加入全線通車" image="/images/covers/cutout/rail-rush.webp" warm={warmSignaling} onJoin={joinRoom}>
         {(name, code) => <Tablet name={name} code={code} />}
       </JoinGate>
     </>

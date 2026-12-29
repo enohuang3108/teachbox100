@@ -206,7 +206,6 @@ html[data-zhuyin] .zhuyin-text {
   --brand-red: #cb2108;
   --brand-blue: #02569b;
   --brand-green: #2c5427;
-  --grid-line: rgb(2 13 21 / 0.045);
   --ghost: rgb(2 13 21 / 0.04);
 
   /* 實體面板的深色：LED 價格牌與貨架層板畫的是「物件」，不是介面表面 */
@@ -408,27 +407,6 @@ html[data-engine-hold] body {
     animation: slideInDown var(--duration-fast) var(--ease-spring) forwards;
   }
 
-  /*
-   * 背景色塊的環境浮動。純裝飾、使用者會一直看到，所以要慢到幾乎察覺不到：
-   * 只動 transform（不上主執行緒）、每顆給不同 duration 與負的 delay，
-   * 一載入就處在週期的不同位置，才不會整片一起呼吸。
-   *
-   * 刻意不做旋轉：旋轉是前庭不適最典型的觸發因子，捲動時背景又在轉會加乘。
-   * 位移也壓到 8px —— 環境動畫的目標是「感覺得到但注意不到」。
-   */
-  @keyframes blob-float {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(0, -8px, 0);
-    }
-  }
-
-  .blob-float {
-    animation: blob-float 20s var(--ease-in-out) infinite alternate;
-  }
-
   /* 睡覺的 z：往右上飄、邊放大邊淡出，三顆錯開 1.1 秒 */
   @keyframes barkley-z {
     from {
@@ -456,37 +434,6 @@ html[data-engine-hold] body {
     transform-box: fill-box;
     transform-origin: center;
     animation: barkley-z 3.3s var(--ease-out) infinite;
-  }
-
-  /*
-   * 捲動視差。用 CSS scroll-driven animation 而不是 scroll 事件監聽：
-   * 完全不上主執行緒，圖片載入或切頁時也不會掉幀。
-   *
-   * 時間軸用 view() 不是 scroll()：scroll() 把整份文件的捲動長度當時間軸，
-   * 靠頂端的元素在離開畫面前只跑完三成位移，肉眼看不出來。view() 讓每個元素
-   * 在自己通過畫面的那段期間跑完整段，位移才有感。
-   *
-   * 位移從 -shift/2 走到 +shift/2，元素在畫面正中時剛好回到原位，
-   * 不會整體偏移構圖。正值往下漂（看起來遠）、負值往上跑（看起來近）。
-   *
-   * @supports 不能拿掉：不支援 animation-timeline 的瀏覽器會把它當成一般動畫，
-   * 元素會直接跳到終點位置卡在那裡。
-   */
-  @keyframes decor-parallax {
-    from {
-      transform: translate3d(0, calc(var(--parallax-shift, 0px) * -0.5), 0);
-    }
-    to {
-      transform: translate3d(0, calc(var(--parallax-shift, 0px) * 0.5), 0);
-    }
-  }
-
-  @supports (animation-timeline: view()) {
-    .decor-parallax {
-      animation: decor-parallax linear both;
-      animation-timeline: view(block);
-      animation-range: cover 0% cover 100%;
-    }
   }
 
   /* 首頁卡片 stagger 進場，延遲由 inline 的 animation-delay 控制 */
@@ -530,9 +477,7 @@ html[data-engine-hold] body {
       opacity: 1;
     }
 
-    .blob-float,
-    .barkley-zs text,
-    .decor-parallax {
+    .barkley-zs text {
       animation: none;
     }
   }
@@ -571,12 +516,8 @@ html[data-engine-hold] body {
   justify-content: center;
   overflow: hidden;
   padding: clamp(0.5rem, 2vh, 1.5rem) clamp(1rem, 5vw, 4rem);
-  /* 全螢幕只剩這棵子樹，站底的 Background 格線看不到了，在這裡補一份一樣的 */
+  /* 全螢幕只剩這棵子樹，站底的 Background 看不到了，在這裡補一樣的底色 */
   background-color: var(--paper);
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 
 /* 骰子 6 顆要橫向空間，舞台不受 max-w-4xl 限制，右邊留給右下角按鈕 */
