@@ -9,6 +9,8 @@ import { report, searchPublic } from "./public-server";
 import { deleteUser, readBank, readSharing, setAuthor, setOpen } from "./sharing";
 import { admin, bank, gone, migrate, pg, q, reset, roster, sync, T } from "./test-db";
 
+const tell = vi.fn();
+vi.mock("./tell-admin", () => ({ tellAdmin: (event: unknown) => tell(event) }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db", () => import("./test-db"));
 vi.mock("@/lib/short-link", () => import("./cache-mock"));
@@ -90,17 +92,6 @@ describe("共享題庫", () => {
     expect(await titles({ official: true, query: "改過" })).toEqual(["改過"]);
   });
 
-  it("官方題庫被三個人檢舉也不會被藏起來，但管理者看得到", async () => {
-    const mine = bank("g0", T, { subject: "數學" }).data as SavedBank;
-    await publishOfficial([mine]);
-    const code = await codeOf("g0", "teachbox100");
-    for (const who of ["u1", "u2", "u3"]) expect(await report(who, code, "wrong")).toBe("ok");
-    await noteChanged(["public-banks"]);
-    expect(await titles({ official: true })).toHaveLength(1);
-    // 檢舉還是記著，管理者看得到
-    expect((await pg.query("select 1 from bank_reports where not handled")).rows).toHaveLength(3);
-  });
-
   it.each(["new", "plays"] as const)("照 %s 排時分頁不漏也不重複", async (sort) => {
     const ids = Array.from({ length: 45 }, (_, i) => `b${i}`);
     for (const id of ids) await sync("u1", [bank(id)]);
@@ -143,38 +134,33 @@ describe("共享題庫", () => {
 });
 
 describe("檢舉", () => {
-  it("3 個不同的人才隱藏：找不到、代碼停用，但不是下架；同一人算一次，作者自己不算", async () => {
+  beforeEach(() => void tell.mockReset());
+  it("檢舉幾次都不會自動停用，每一次都告訴管理者；同一人算一次，作者自己不算；停用後就檢舉不到", async () => {
     await sync("u1", [bank("a")]);
     const code = await codeOf("a");
-    expect(await report("u1", code, "wrong")).toBe("own");
-    for (const who of ["u2", "u2", "u2", "u3"]) expect(await report(who, code, "copyright")).toBe("ok");
+    expect(await report("u1", code, "wrong", "自己檢舉")).toBe("own");
+    for (const who of ["u2", "u2", "u3", "u4"]) expect(await report(who, code, "copyright", "照抄課本的")).toBe("ok");
     expect(await titles()).toEqual(["a"]);
     expect(await readBank(code)).toBeTypeOf("object");
-    expect(await report("u4", code, "privacy")).toBe("ok");
+    expect(tell.mock.calls.map(([event]) => event)).toEqual([1, 2, 3].map((people) => ({ title: "a", hash: expect.stringMatching(/^[0-9a-f]{64}$/), reason: "copyright", note: "照抄課本的", people })));
+    await hide(code);
     expect(await titles()).toEqual([]);
     expect(await readBank(code)).toBe("closed");
     expect((await readSharing("u1")).banks.a).toMatchObject({ open: false, reason: "hidden" });
-    expect(await report("u5", code, "privacy")).toBe("missing");
+    expect(await report("u5", code, "privacy", "有學生姓名")).toBe("missing");
   });
 
-  it("作者切換一下，檢舉數與隱藏都洗不掉", async () => {
+  it("作者切換一下，停用洗不掉", async () => {
     await sync("u1", [bank("a")]);
     const code = await codeOf("a");
-    const flip = async () => {
-      await setOpen("u1", "a", false);
-      await setOpen("u1", "a", true);
-    };
-    for (const who of ["u2", "u3"]) await report(who, code, "copyright");
-    await flip();
-    await report("u4", code, "copyright");
-    await flip();
+    await hide(code);
+    await setOpen("u1", "a", false);
+    await setOpen("u1", "a", true);
     expect(await titles()).toEqual([]);
     expect(await readBank(code)).toBe("closed");
   });
 
-  const hide = async (code: string) => {
-    for (const who of ["u2", "u3", "u4"]) await report(who, code, "copyright");
-  };
+  const hide = (code: string) => admin("hide", code);
   const reasonOf = async (id: string, user: string) => (await readSharing(user)).banks[id]?.reason;
   const copy = (id: string, from = "a") => bank(id, T, { title: `${id}的名稱`, questions: [5, 3, 1, 2, 4].map((n) => ({ ...q(`${from}${n}`), id: `new${n}`, text: `題 目${from}${n}？\u200b` })) });
 
@@ -208,47 +194,19 @@ describe("檢舉", () => {
     expect(await readBank(code)).toBe("closed");
   });
 
-  it("檢舉到一半作者改內容：檢舉過的每一版都擋", async () => {
-    await sync("u1", [bank("a")]);
-    const code = await codeOf("a");
-    await report("u2", code, "copyright");
-    await report("u3", code, "copyright");
-    await sync("u1", [bank("a", T + 1, { questions: [1, 2, 3, 4, 5].map((n) => q(`改${n}`)) })]);
-    await report("u4", code, "copyright");
-    await sync("u5", [copy("舊版"), copy("新版", "改")]);
-    expect([await reasonOf("舊版", "u5"), await reasonOf("新版", "u5")]).toEqual(["hidden", "hidden"]);
-  });
-
-  it("管理者放行：馬上恢復；沒改過的再檢舉不算，改了名稱或解析，以前檢舉的人可以再檢舉", async () => {
+  it("管理者放行：馬上恢復；停用同樣內容的副本不會連帶把它弄下來，改過就不算放行的那一版", async () => {
     await sync("u1", [bank("a")]);
     const code = await codeOf("a");
     await hide(code);
     await admin("restore", code);
     expect(await titles()).toEqual(["a"]);
-    await hide(code);
-    await report("u5", code, "privacy");
-    expect(await titles()).toEqual(["a"]);
-    // 拿同樣內容的副本去檢舉，也不能連帶把放行的那份弄下來
     await sync("u6", [copy("副本")]);
-    for (const who of ["u2", "u3", "u4"]) await report(who, await codeOf("副本", "u6"), "copyright");
+    await hide(await codeOf("副本", "u6"));
     expect(await titles()).toEqual(["a"]);
     await sync("u1", [bank("a", T + 1)]);
     expect(await titles()).toEqual(["a"]);
     await sync("u1", [bank("a", T + 2, { title: "改成難聽的名稱" })]);
     expect(await reasonOf("a", "u1")).toBe("hidden"); // 改過就不是放行的那一版，內容又跟被擋的副本一樣
-  });
-
-  it("放行之後改了內容，同樣三個人再檢舉就重新隱藏", async () => {
-    await sync("u1", [bank("a")]);
-    const code = await codeOf("a");
-    await hide(code);
-    await admin("restore", code);
-    await sync("u1", [bank("a", T + 1, { title: "改名" })]);
-    await report("u2", code, "unfit");
-    await report("u3", code, "unfit");
-    expect(await titles()).toEqual(["改名"]);
-    await report("u4", code, "unfit");
-    expect(await titles()).toEqual([]);
   });
 
   it("隱藏時出現學生姓名，放行也不會放出去", async () => {
@@ -272,11 +230,11 @@ describe("檢舉", () => {
   it("只有自己的不能檢舉；檢舉的人刪帳號，紀錄一起刪掉", async () => {
     await sync("u1", [bank("a")]);
     const code = await codeOf("a");
-    await report("u2", code, "wrong");
+    await report("u2", code, "wrong", "答案錯了很多題");
     await deleteUser("u2");
     expect((await pg.query("select 1 from bank_reports")).rows).toHaveLength(0);
     await setOpen("u1", "a", false);
-    expect(await report("u3", code, "wrong")).toBe("missing");
+    expect(await report("u3", code, "wrong", "答案錯了很多題")).toBe("missing");
   });
 });
 

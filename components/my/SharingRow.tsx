@@ -15,7 +15,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 /** 系統沒有自動共享的原因；自己選的不用解釋 */
-export const WHY = { names: "有學生姓名", copied: "跟原本的一樣", small: `滿 ${MIN_SHARED} 題才能共享`, hidden: "有人檢舉，等管理者看過", removed: "內容有問題，不能共享" } satisfies Partial<Record<HoldReason, string>>;
+export const WHY = { names: "有學生姓名", copied: "跟原本的一樣", small: `滿 ${MIN_SHARED} 題才能共享`, hidden: "有人檢舉，管理者還在看", removed: "內容有問題，不能共享" } satisfies Partial<Record<HoldReason, string>>;
 
 /** 清單上每一份的共享開關：共享中，或只有自己 */
 export function SharingRow({ bank, share, onCode }: { bank: SavedBank; share: Sharing["banks"][string]; onCode: () => void }) {

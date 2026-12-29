@@ -13,7 +13,7 @@ vi.mock("@/lib/short-link", () => ({ allowAction: (...a: unknown[]) => allowActi
 vi.mock("@/lib/library/public-server", () => ({ report: (...a: unknown[]) => report(...a), searchPublic: (...a: unknown[]) => searchPublic(...a) }));
 const send = async (route: (r: Request) => Promise<Response>, body: unknown) => (await route(new Request("http://x", { method: "POST", body: JSON.stringify(body) }))).status;
 const find = (query: string) => searchRoute(new Request(`http://x/?${query}`));
-const bad = { code: "K7M3QP", reason: "privacy" };
+const bad = { code: "K7M3QP", reason: "privacy", note: "第 3 題有名字" };
 
 beforeEach(() => {
   getSession.mockReset().mockResolvedValue({ user: { id: "u1" } });
@@ -28,12 +28,13 @@ it("不登入也能找；檢舉算在登入的那個人頭上", async () => {
   expect(searchPublic).toHaveBeenCalledWith({ query: "", grade: null, subject: null, official: false, after: null, sort: "plays" });
   expect(getSession).not.toHaveBeenCalled();
   expect(await send(reportRoute, bad)).toBe(200);
-  expect(report).toHaveBeenCalledWith("u1", "K7M3QP", "privacy");
+  expect(report).toHaveBeenCalledWith("u1", "K7M3QP", "privacy", "第 3 題有名字");
 });
 
 it.each([
   ["沒登入不能檢舉", 401, reportRoute, bad, () => getSession.mockResolvedValue(null)],
   ["檢舉太頻繁", 429, reportRoute, bad, () => allowAction.mockResolvedValue(false)],
+  ["沒寫哪裡有問題", 400, reportRoute, { ...bad, note: "壞" }, () => {}],
   ["檢舉原因亂寫", 400, reportRoute, { ...bad, reason: "toString" }, () => {}],
 ])("%s：%i，不碰資料庫", async (_, status, route, body, prepare) => {
   prepare();

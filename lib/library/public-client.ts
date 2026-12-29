@@ -32,4 +32,4 @@ export const forgetKept = () => {
   changedAt = Date.now();
 };
 
-export const reportBank = (code: string, reason: Reason) => post("/api/public-banks/report", { code, reason });
+export const reportBank = (code: string, reason: Reason, note: string) => post("/api/public-banks/report", { code, reason, note });

@@ -4,7 +4,7 @@ import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-group";
 import { SignInButton } from "@/components/my/Account";
-import { REASONS, type PublicBank, type Reason } from "@/lib/library/public";
+import { isNote, MAX_NOTE, REASONS, type PublicBank, type Reason } from "@/lib/library/public";
 import { reportBank } from "@/lib/library/public-client";
 import { useSync, useSyncState } from "@/lib/library/state";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
@@ -17,14 +17,15 @@ export function ReportDialog({ bank, onClose }: { bank: PublicBank; onClose: () 
   const user = useSyncState((s) => s.user);
   const expired = useSync((s) => s.status === "expired");
   const [reason, setReason] = useState<Reason | null>(null);
+  const [note, setNote] = useState("");
   const [sending, setSending] = useState(false);
   const ready = user && !expired;
 
   const send = async () => {
-    if (!reason) return;
+    if (!reason || !isNote(note.trim())) return;
     setSending(true);
     try {
-      await reportBank(bank.code, reason);
+      await reportBank(bank.code, reason, note.trim());
       toast("收到檢舉了，謝謝");
       onClose();
     } catch {
@@ -52,7 +53,11 @@ export function ReportDialog({ bank, onClose }: { bank: PublicBank; onClose: () 
                 </label>
               ))}
             </RadioGroup>
-            <Button disabled={!reason || sending} onClick={() => void send()} className="duration-press w-full rounded-full transition-transform ease-out active:scale-[0.97]">
+            <label className="block space-y-1.5">
+              <span className="text-ink block text-sm font-bold">哪裡有問題</span>
+              <textarea value={note} maxLength={MAX_NOTE} onChange={(e) => setNote(e.target.value)} placeholder="例如：第 3 題的答案錯了。請不要寫出學生姓名" className="border-input bg-card focus-visible:ring-ring placeholder:text-muted-foreground min-h-24 w-full resize-none rounded-xl border px-3 py-2 text-base leading-[1.7] outline-none focus-visible:ring-2" />
+            </label>
+            <Button disabled={!reason || !isNote(note.trim()) || sending} onClick={() => void send()} className="duration-press w-full rounded-full transition-transform ease-out active:scale-[0.97]">
               送出檢舉
             </Button>
           </>
