@@ -5,7 +5,7 @@ import { GoogleMark } from "@/components/atoms/GoogleMark";
 import { useSync, useSyncState } from "@/lib/library/state";
 import { cn } from "@/lib/utils";
 import * as Menu from "@radix-ui/react-dropdown-menu";
-import { FolderOpen, LogOut, ShieldCheck, Trash2, UserRound } from "lucide-react";
+import { FolderOpen, LogOut, ShieldCheck, UserRound } from "lucide-react";
 import { Link } from "next-view-transitions";
 import { useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
@@ -27,7 +27,7 @@ export function AccountMenu({ className, theme = true }: { className: string; th
     engine()
       .then((m) => m.signIn())
       .catch(() => toast.error("現在連不上登入服務，請稍後再試"));
-  const leave = (act: "out" | "delete") => void engine().then((m) => m.askLeave(act));
+  const leave = () => void engine().then((m) => m.askLeave("out"));
 
   return (
     // 打開時順便同步：配色在別台換過就跟上，在這裡換的也存得到。modal={false} 首頁場景才會繼續動
@@ -87,13 +87,9 @@ export function AccountMenu({ className, theme = true }: { className: string; th
           {user && (
             <>
               <Menu.Separator className="bg-ink/10 mx-3 my-1.5 h-px" />
-              <Menu.Item onSelect={() => leave("out")} className={ITEM}>
+              <Menu.Item onSelect={leave} className={ITEM}>
                 <LogOut aria-hidden />
                 登出
-              </Menu.Item>
-              <Menu.Item onSelect={() => leave("delete")} className={cn(ITEM, "text-danger-ink")}>
-                <Trash2 aria-hidden />
-                刪除帳號
               </Menu.Item>
             </>
           )}

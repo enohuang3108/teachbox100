@@ -49,6 +49,7 @@ export function LessonList() {
   return (
     <>
       <MyPage
+        what="課程"
         count={lessons.length}
         max={MAX_LESSONS}
         unit="堂"

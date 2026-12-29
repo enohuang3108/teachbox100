@@ -64,9 +64,11 @@ export const Empty = ({ image, title }: { image: string; title: string }) => (
 );
 
 /** 自己的清單：課程、題庫、名單共用 */
-export function MyPage({ actions, more, count, max, unit, empty, children }: {
+export function MyPage({ actions, more, what, count, max, unit, empty, children }: {
   actions: ReactNode;
   more?: ReactNode;
+  /** 課程、題庫、名單 */
+  what: string;
   count: number;
   max: number;
   /** 份、班 */
@@ -78,7 +80,7 @@ export function MyPage({ actions, more, count, max, unit, empty, children }: {
   return (
     <MyShell
       actions={<div className="flex gap-2 lg:flex-col">{actions}</div>}
-      foot={<Account count={`${hydrated ? count : 0}／${max} ${unit}`}>{more}</Account>}
+      foot={<Account what={what} count={`${hydrated ? count : 0}／${max} ${unit}`}>{more}</Account>}
     >
       {!hydrated ? <div className="min-h-64" aria-busy /> : count === 0 ? <Empty {...empty} /> : children}
     </MyShell>

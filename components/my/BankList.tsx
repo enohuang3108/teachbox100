@@ -76,6 +76,7 @@ export function BankList() {
       className={cn("rounded-3xl outline-offset-[1rem]", dragging && "outline-ink outline-2 outline-dashed")}
     >
       <MyPage
+        what="題庫"
         count={banks.length}
         max={MAX_BANKS}
         unit="份"

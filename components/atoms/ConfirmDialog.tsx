@@ -15,6 +15,8 @@ export function ConfirmDialog({
   onCancel,
   onConfirm,
   extra,
+  danger = false,
+  disabled = false,
   children,
 }: {
   open: boolean;
@@ -26,6 +28,10 @@ export function ConfirmDialog({
   onConfirm: () => void;
   /** 說明下面要勾選的東西 */
   extra?: ReactNode;
+  /** 救不回來的動作：確認鈕是紅的 */
+  danger?: boolean;
+  /** 還不能按確認 */
+  disabled?: boolean;
   /** 第三個選項的按鈕，排在取消與確認中間 */
   children?: ReactNode;
 }) {
@@ -56,7 +62,7 @@ export function ConfirmDialog({
             {cancel}
           </Button>
           {children}
-          <Button size="lg" onClick={onConfirm}>
+          <Button size="lg" variant={danger ? "destructive" : "default"} disabled={disabled} onClick={onConfirm}>
             {confirm}
           </Button>
         </div>

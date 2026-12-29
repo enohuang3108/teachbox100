@@ -1,5 +1,6 @@
 import { STAGE_COLORS } from "@/components/home/stage";
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
+import { DeleteAccount } from "@/components/my/DeleteAccount";
 import { UnitFont } from "@/components/templates/UnitFont";
 import type { Metadata } from "next";
 
@@ -31,7 +32,7 @@ const SECTIONS: { title: string; items: string[] }[] = [
     title: "刪除",
     items: [
       "登出：清掉這台裝置上的教材和填過的內容，帳號裡的還在。",
-      "刪除帳號：按右上角的頭像就找得到。帳號、題庫、名單和課程會立刻刪除，救不回來；資料庫的自動備份最多再留幾天。",
+      "刪除帳號：登入後，按這一段最下面的「刪除帳號」。帳號、題庫、名單和課程會立刻刪除，救不回來；資料庫的自動備份最多再留幾天。",
       "你共享過的題庫也會從共享題庫消失，之後沒有人能再加入。已經加入的老師會留著最後一版，可以繼續上課，但不會再更新，上面還是你當時填的作者名字。",
       "已經發出去的分享連結會照原本的期限過期。想提早刪除，請寫給我們。",
     ],
@@ -53,6 +54,7 @@ export default function PrivacyPage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            {title === "刪除" && <DeleteAccount />}
           </section>
         ))}
         <p className="text-body text-ink-soft mt-12">
