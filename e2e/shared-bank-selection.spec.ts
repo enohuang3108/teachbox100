@@ -44,6 +44,8 @@ test("手機共用題庫清單的開始鈕完整留在視窗內", async ({ page,
   test.slow();
   const { context, recipient } = await receiveBank(page, browser, baseURL!, testInfo);
   try {
+    // 設定卡從右邊滑進來，停下來才量
+    await recipient.getByRole("dialog", { name: "領地戰設定" }).evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
     const next = await recipient.getByRole("button", { name: "開始比賽", exact: true }).boundingBox();
     const viewport = recipient.viewportSize()!;
     await recipient.screenshot({ path: `${assets}/TERR-013-mobile.png`, scale: "css" });
