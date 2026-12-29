@@ -22,7 +22,7 @@ try {
   await page.goto("http://sponsor.test/");
   await page.waitForFunction(() => window.sponsor, null, { timeout: 20_000 });
   const themes = args.length ? args : await page.evaluate(() => window.sponsor.themes);
-  const jobs = [...SHARED.map((kind) => [kind, "summer"]), ...themes.flatMap((theme) => ["sponsor", "thanks", "train", "cup", "props", "pond"].map((kind) => [kind, theme]))];
+  const jobs = [...SHARED.map((kind) => [kind, "summer"]), ...themes.flatMap((theme) => ["sponsor", "thanks", "train", "cup", "props", "author", "pond"].map((kind) => [kind, theme]))];
   for (const [kind, theme] of jobs) {
     const bytes = Buffer.from((await page.evaluate(([k, t]) => window.sponsor.shoot(k, t), [kind, theme])).split(",")[1], "base64"), file = `${out}/${SHARED.includes(kind) ? kind : `${kind}-${theme}`}.webp`;
     writeFileSync(file, bytes); console.log(`${file} ${Math.round(bytes.length / 1024)} KB`);

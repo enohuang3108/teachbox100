@@ -25,22 +25,24 @@ const TALL = new Set<Prop>(["table", "tree", "bush", "pine"]);
 /** 每 12 格往後錯開，才不會一直重複同一個排法 */
 const decorAt = (i: number) => DECOR[(i + Math.floor(i / BLOCK) * 5) % BLOCK];
 
-const AUTHOR: Walker = { name: "作者", cups: 0, look: 1 };
+/** 作者一直坐在第一張長椅上寫程式，換掉空的那張 */
+const AUTHOR_AT = Array.from({ length: BLOCK }, (_, i) => decorAt(i)).indexOf("bench");
+
+const propAt = (at: CSSProperties = {}) => ({ ...at, "--w": prop.w, "--ratio": prop.ratio, "--foot-x": prop.x, "--foot-y": prop.y }) as CSSProperties;
 
 function Decor({ kind, theme, ...at }: { kind: Prop; theme: string } & CSSProperties) {
   return (
-    <span aria-hidden className="plaza-prop" style={{ ...at, "--w": prop.w, "--ratio": prop.ratio, "--foot-x": prop.x, "--foot-y": prop.y } as CSSProperties}>
+    <span aria-hidden className="plaza-prop" style={propAt(at)}>
       <Image src={`/images/sponsor/props-${theme}.webp`} alt="" width={2400} height={300} style={{ transform: `translateX(${(-100 * prop.kinds.indexOf(kind)) / prop.kinds.length}%)` }} />
     </span>
   );
 }
 
-/** 岩壁下的草地：請過咖啡的人在這裡散步，各走各的那一格，名字才不會疊在一起。還沒有人時只有作者 */
+/** 岩壁下的草地：請過咖啡的人在這裡散步，各走各的那一格，名字才不會疊在一起。作者一直坐在長椅上寫程式 */
 export function Plaza({ walkers, total }: { walkers: Walker[]; total: number }) {
   const theme = useTheme();
-  const everyone = walkers.length ? walkers : [AUTHOR];
-  const cells: (Walker | undefined)[] = Array.from({ length: Math.max(BLOCK, everyone.length) });
-  everyone.forEach((who, i) => {
+  const cells: (Walker | undefined)[] = Array.from({ length: Math.max(BLOCK, walkers.length) });
+  walkers.forEach((who, i) => {
     cells[SLOTS[i] ?? i] = who;
   });
   const colors = theme && ground[theme];
@@ -67,13 +69,18 @@ export function Plaza({ walkers, total }: { walkers: Walker[]; total: number }) 
           <Image src={`/images/sponsor/pond-${theme}.webp`} alt="" width={640} height={317} />
         </div>
       )}
+      <p className="sr-only">作者坐在長椅上寫程式</p>
       <div className="plaza-field">
         <ul aria-hidden className="plaza-decor">
           {cells.map((who, i) => {
             const decor = decorAt(i);
             return (
-              <li key={i} data-empty={!who || undefined} style={spread(i)}>
-                {theme && decor && !TALL.has(decor) && <Decor kind={decor} theme={theme} />}
+              <li key={i} data-empty={(!who && i !== AUTHOR_AT) || undefined} style={spread(i)}>
+                {theme && i === AUTHOR_AT ? (
+                  <span className="plaza-prop plaza-author" style={propAt({ backgroundImage: `url("/images/sponsor/author-${theme}.webp")` })} />
+                ) : (
+                  theme && decor && !TALL.has(decor) && <Decor kind={decor} theme={theme} />
+                )}
               </li>
             );
           })}
@@ -82,7 +89,7 @@ export function Plaza({ walkers, total }: { walkers: Walker[]; total: number }) 
           {cells.map((who, i) => {
             const decor = decorAt(i);
             return (
-            <li key={i} data-empty={!who || undefined} aria-hidden={!who || undefined} data-mine={who?.mine} style={spread(i)}>
+            <li key={i} data-empty={(!who && i !== AUTHOR_AT) || undefined} aria-hidden={!who || undefined} data-mine={who?.mine} style={spread(i)}>
               {theme && decor && TALL.has(decor) && <Decor kind={decor} theme={theme} />}
               {theme && who && (
                 // 一格往右、一格往左，隔壁與上下排都錯開
