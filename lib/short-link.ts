@@ -87,3 +87,13 @@ export async function allowCreate(ip: string): Promise<boolean> {
     .exec<[number, number]>();
   return count <= RATE_LIMIT;
 }
+
+/** IPv6 一個用戶分到一整段（/64），換後半段就是新位址，所以只看前半段 */
+export function clientKey(ip: string) {
+  if (!ip.includes(":")) return ip;
+  const [head, tail] = ip.split("::");
+  const left = head.split(":").filter(Boolean);
+  const right = tail?.split(":").filter(Boolean) ?? [];
+  const groups = tail === undefined ? left : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
+  return groups.slice(0, 4).map((g) => g.toLowerCase().replace(/^0+(?=.)/, "")).join(":");
+}

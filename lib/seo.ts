@@ -42,3 +42,16 @@ export function buildMetadata(pageKey: string): Metadata {
     },
   };
 }
+
+/** 不是單元的頁。openGraph 要自己寫，沒寫會沿用 root layout 的，貼連結時就變成首頁的標題 */
+export function plainMetadata({ title, description, path, robots }: { title: string; description: string; path: string; robots?: Metadata["robots"] }): Metadata {
+  const shared = { title: `${title} | TeachBox100`, description };
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    ...(robots && { robots }),
+    openGraph: { ...shared, url: path, siteName: "TeachBox100", type: "website", locale: "zh_TW" },
+    twitter: { card: "summary_large_image", ...shared },
+  };
+}
