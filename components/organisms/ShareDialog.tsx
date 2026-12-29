@@ -1,5 +1,6 @@
 "use client";
 
+import { pages } from "@/app/pages.config";
 import { track } from "@/lib/track";
 import { QrCode } from "@/components/atoms/QrCode";
 import { Button } from "@/components/atoms/shadcn/button";
@@ -13,6 +14,7 @@ import {
 import { SHARE_MAX_HASH } from "@/lib/share/codec";
 import {
   encodeFor,
+  questionsIn,
   prepareFor,
   type ShareConfig,
   type ShareUnit,
@@ -64,9 +66,12 @@ async function createLink({ unit, setup }: ShareConfig): Promise<Link> {
  */
 export function ShareDialog({
   share,
+  title,
   onClose,
 }: {
   share: ShareConfig;
+  /** 課程的名稱；從設定卡分享的還沒取名字，用單元名稱 */
+  title?: string;
   onClose: () => void;
 }) {
   const [link, setLink] = useState<Link>({ state: "loading" });
@@ -74,6 +79,9 @@ export function ShareDialog({
   const [copied, setCopied] = useState(false);
   // 取打開那一刻的設定；視窗開著時設定不會變
   const [snapshot] = useState(share);
+
+  const questions = questionsIn(snapshot.setup);
+  const bank = questions && (questions.questions ? questions.title || "自訂題庫" : "示範題庫");
 
   useEffect(() => track("share", { unit: snapshot.unit }), [snapshot]);
 
@@ -104,10 +112,8 @@ export function ShareDialog({
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-h-[94dvh] max-w-lg overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>分享課程</DialogTitle>
-          <DialogDescription className="sr-only">
-            打開連結會帶入現在的設定，對方確認後就能開始。
-          </DialogDescription>
+          <DialogTitle className="line-clamp-2 pr-6 leading-snug">分享「{title ?? pages[snapshot.unit].title}」</DialogTitle>
+          <DialogDescription>{[title && pages[snapshot.unit].title, bank && `題庫：${bank}`].filter(Boolean).join("・") || "打開連結會帶入現在的設定"}</DialogDescription>
         </DialogHeader>
         {link.state !== "failed" && (
           <div className="mx-auto w-full max-w-[min(50dvh,20rem)]">

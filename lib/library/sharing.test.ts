@@ -131,13 +131,30 @@ describe("要不要自動共享", () => {
     expect(await state()).toEqual({ a: "private", b: true });
   });
 
-  it("不到 5 題、跟來源一樣的不自動放；改過內容或自己打開就可以", async () => {
+  it("不到 5 題的打開也不共享，補到 5 題才開始；跟來源一樣的不自動放，改過內容就可以", async () => {
     const questions = [1, 2, 3, 4, 5].map((n) => q(String(n)));
     await sync("u1", [bank("少", T, { questions: questions.slice(0, 4) }), bank("抄", T, { questions, copied: fingerprint(questions) })]);
     expect(await state()).toEqual({ 少: "small", 抄: "copied" });
     await setOpen("u1", "少", true);
+    expect(await state()).toEqual({ 少: "small", 抄: "copied" });
+    await sync("u1", [bank("少", T + 1, { questions })]);
     await sync("u1", [bank("抄", T + 1, { questions: [...questions.slice(0, 4), q("自己出的")], copied: fingerprint(questions) })]);
     expect(await state()).toEqual({ 少: true, 抄: true });
+    // 共享中刪到不滿 5 題也收回
+    await sync("u1", [bank("少", T + 2, { questions: questions.slice(0, 2) })]);
+    expect(await state()).toEqual({ 少: "small", 抄: true });
+  });
+
+  it("預設不共享時，自己打開的刪到不滿 5 題收回後，補回來也不會悄悄公開", async () => {
+    const questions = [1, 2, 3, 4, 5].map((n) => q(String(n)));
+    await setDefault("u1", false);
+    await sync("u1", [bank("自然", T, { questions })]);
+    await setOpen("u1", "自然", true);
+    expect(await state()).toEqual({ 自然: true });
+    await sync("u1", [bank("自然", T + 1, { questions: questions.slice(0, 4) })]);
+    expect(await state()).toEqual({ 自然: "small" });
+    await sync("u1", [bank("自然", T + 2, { questions })]);
+    expect(await state()).toEqual({ 自然: "private" });
   });
 
   it.each(["題目", "選項", "答案", "解析", "名稱"])("%s出現名單上的學生姓名就不放", async (where) => {

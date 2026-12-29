@@ -33,7 +33,9 @@ export function useEditorSharing(initial: BankDraft, draft: Pick<SavedBank, "tit
     if (!["small", "copied", "names"].includes(share.reason ?? "")) return false;
     return !initial.private && sharing.byDefault === true && enough && names.length === 0 && initial.copied !== fingerprint(draft.questions);
   };
-  const on = picked ?? untouched();
+  /** 老師要不要共享；題數不夠時先不開，選的還是記著 */
+  const wanted = picked ?? untouched();
+  const on = wanted && enough;
   /** 新增的跟自己的另一份同名，會存成那一份：那份可能正在共享，要照這裡顯示的為準 */
   const collides = useQuestionLibrary((s) => !initial.id && s.banks.some((b) => !b.from && b.title === draft.title.trim()));
 
@@ -41,7 +43,7 @@ export function useEditorSharing(initial: BankDraft, draft: Pick<SavedBank, "tit
     /** 現在就在共享，存下去也還是：別的老師會跟著拿到新的 */
     live: !!share?.open && on,
     /** 跟著題庫存的選擇：還沒登入、還沒同步的也記得住 */
-    private: picked === null ? (share?.open ? undefined : collides && !on ? true : initial.private) : picked ? undefined : (true as const),
+    private: picked === null ? (share?.open ? undefined : collides && !wanted ? true : initial.private) : picked ? undefined : (true as const),
     /** 已經有代碼的要另外告訴伺服器。打開之前先等這次改的存進去，不然會先公開改之前的樣子 */
     async apply() {
       const id = initial.id;
@@ -53,7 +55,7 @@ export function useEditorSharing(initial: BankDraft, draft: Pick<SavedBank, "tit
         toast.error("共享沒有改成，請檢查網路再試一次");
       }
     },
-    control: <EditorSharing on={on} signedIn={!!user} share={share} names={names} few={!share && picked === null && !enough} onChange={(next) => {
+    control: <EditorSharing on={on} signedIn={!!user} share={share} names={names} few={!enough} onChange={(next) => {
       setAgreed([]);
       if (next && names.length) setAsking(true);
       else setPicked(next);
@@ -81,13 +83,13 @@ function EditorSharing({ on, signedIn, share, names, few, onChange }: {
   signedIn: boolean;
   share?: { code: string; open: boolean; reason: keyof typeof WHY | "private" | "unasked" | null };
   names: string[];
-  /** 新的題庫、題數還不夠自動共享 */
+  /** 題數還不夠共享 */
   few: boolean;
   onChange: (on: boolean) => void;
 }) {
   const [copied, setCopied] = useState(false);
   const locked = share?.reason === "hidden" || share?.reason === "removed";
-  const note = locked ? WHY[share.reason as "hidden" | "removed"] : on && names.length ? `有學生姓名：${names.slice(0, 3).join("、")}${names.length > 3 ? `等 ${names.length} 人` : ""}` : on && few ? `滿 ${MIN_SHARED} 題開始共享` : !on && share?.reason && share.reason in WHY ? WHY[share.reason as keyof typeof WHY] : null;
+  const note = locked ? WHY[share.reason as "hidden" | "removed"] : on && names.length ? `有學生姓名：${names.slice(0, 3).join("、")}${names.length > 3 ? `等 ${names.length} 人` : ""}` : few ? (share?.open ? `不到 ${MIN_SHARED} 題，儲存後會停止共享` : WHY.small) : !on && share?.reason && share.reason in WHY ? WHY[share.reason as keyof typeof WHY] : null;
   const copy = (code: string) =>
     navigator.clipboard
       .writeText(code)
@@ -111,9 +113,9 @@ function EditorSharing({ on, signedIn, share, names, few, onChange }: {
           {copied ? <Check className="text-success-ink size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
         </button>
       )}
-      <label className={cn("flex items-center gap-2.5 py-1 font-bold", locked ? "text-muted-foreground" : "text-ink cursor-pointer")}>
+      <label className={cn("flex items-center gap-2.5 py-1 font-bold", locked || few ? "text-muted-foreground" : "text-ink cursor-pointer")}>
         {signedIn ? "共享" : "登入後共享"}
-        <Switch checked={on} disabled={locked} onCheckedChange={onChange} />
+        <Switch checked={on} disabled={locked || few} onCheckedChange={onChange} />
       </label>
     </div>
   );

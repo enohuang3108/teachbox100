@@ -9,7 +9,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-grou
 import { OptionPills } from "@/components/molecules/OptionPills";
 import { BankEditor } from "@/components/organisms/BankEditor";
 import { JoinedBankViewer } from "@/components/organisms/JoinedBankViewer";
-import { saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
+import { saveBank, useBankTools } from "@/components/organisms/useBankTools";
 import { SharedBanksDialog } from "@/components/organisms/SharedBanksDialog";
 import { AnswerLengthNotice, DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
 import { bankFull } from "@/lib/library/full";
@@ -189,7 +189,7 @@ export function QuestionBankStep({
             variant="outline"
             size="sm"
             className={cn("rounded-full", PRESS)}
-            onClick={() => bankFull() || setEditing({ title: "", questions: templateQuestions(), off: [] })}
+            onClick={() => bankFull() || setEditing({ title: "", questions: [], off: [] })}
           >
             <Plus className="size-4" aria-hidden />
             在瀏覽器出題

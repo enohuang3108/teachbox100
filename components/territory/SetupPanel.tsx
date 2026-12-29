@@ -111,7 +111,7 @@ export function SetupPanel({
       key: "rules",
       label: "遊戲設定",
       icon: SlidersHorizontal,
-      summary: `${playable.length} 題・棋盤 ${grid.cols}×${grid.rows}・倒數 ${countdown} 秒`,
+      summary: `${DIFFICULTY_CAP_LABEL[cap]}・棋盤 ${grid.cols}×${grid.rows}・倒數 ${countdown} 秒`,
       content: (
         <section className="space-y-6">
           <header>

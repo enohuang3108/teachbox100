@@ -92,6 +92,7 @@ test("打開之後改了再存是更新同一堂；換個名字是另一堂", as
 
 test("改名、刪除與復原、分享帶著現在的題目", async ({ page }) => {
   const shared = await interceptShare(page);
+  // 用示範題庫的也寫出來；分享的視窗看得出是哪一堂課
   const quiz = await encodeFor("quiz-cannon", { bank: null, cap: "normal", durability: 5, names: ["獅子", "老鷹"] });
   await put(page, "question-banks", { banks: [bank("b1", "社會", "台北是首都")] });
   await put(page, "my-lessons", { lessons: [lesson("g1", "城堡", "quiz-cannon", quiz, { id: "b1", title: "社會" }), lesson("g2", "決賽", "quiz-cannon", quiz)] });
@@ -107,6 +108,7 @@ test("改名、刪除與復原、分享帶著現在的題目", async ({ page }) 
   await expect(rename).toHaveCount(0);
   const link = page.getByRole("link", { name: "打開初賽" });
   await expect(link).toContainText("題庫：社會");
+  await expect(page.getByRole("link", { name: "打開決賽" })).toContainText("題庫：示範題庫");
 
   await page.getByRole("button", { name: "刪除初賽" }).click();
   await expect(link).toHaveCount(0);
@@ -114,6 +116,7 @@ test("改名、刪除與復原、分享帶著現在的題目", async ({ page }) 
   await expect(link).toBeVisible();
 
   await page.getByRole("button", { name: "分享初賽" }).click();
+  await expect(page.getByRole("dialog", { name: "分享「初賽」" })).toContainText("城堡戰・題庫：社會");
   const { unit, hash } = await shared("/quiz/cannon");
   expect(unit).toBe("quiz-cannon");
   expect(await decodeFor("quiz-cannon", hash)).toMatchObject({ title: "社會", bank: [{ text: "台北是首都" }], names: ["獅子", "老鷹"] });

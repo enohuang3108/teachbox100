@@ -4,7 +4,7 @@ import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Switch } from "@/components/atoms/shadcn/switch";
 import { PlayCount } from "@/components/molecules/PlayCount";
-import type { HoldReason, Sharing } from "@/lib/library/bank-code";
+import { MIN_SHARED, type HoldReason, type Sharing } from "@/lib/library/bank-code";
 import { changeSharing } from "@/lib/library/follow";
 import { namesIn } from "@/lib/library/names";
 import type { SavedBank } from "@/lib/questions/library";
@@ -15,7 +15,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 /** 系統沒有自動共享的原因；自己選的不用解釋 */
-export const WHY = { names: "有學生姓名", copied: "跟原本的一樣", small: "不到 5 題", hidden: "有人檢舉，等管理者看過", removed: "內容有問題，不能共享" } satisfies Partial<Record<HoldReason, string>>;
+export const WHY = { names: "有學生姓名", copied: "跟原本的一樣", small: `滿 ${MIN_SHARED} 題才能共享`, hidden: "有人檢舉，等管理者看過", removed: "內容有問題，不能共享" } satisfies Partial<Record<HoldReason, string>>;
 
 /** 清單上每一份的共享開關：共享中，或只有自己 */
 export function SharingRow({ bank, share, onCode }: { bank: SavedBank; share: Sharing["banks"][string]; onCode: () => void }) {
@@ -25,7 +25,9 @@ export function SharingRow({ bank, share, onCode }: { bank: SavedBank; share: Sh
   const hidden = share.reason === "hidden";
   /** 要等管理者，自己打不開 */
   const locked = removed || hidden;
-  const why = !share.open && share.reason ? (WHY as Partial<Record<HoldReason, string>>)[share.reason] : undefined;
+  /** 共享中的還關得掉 */
+  const few = !share.open && bank.questions.length - bank.off.length < MIN_SHARED;
+  const why = few && !locked ? WHY.small : !share.open && share.reason ? (WHY as Partial<Record<HoldReason, string>>)[share.reason] : undefined;
 
   const change = async (open: boolean, seen?: string[]) => {
     setNames([]);
@@ -49,7 +51,7 @@ export function SharingRow({ bank, share, onCode }: { bank: SavedBank; share: Sh
   return (
     <div className="border-ink/8 flex min-h-12 w-full flex-wrap items-center gap-x-3 gap-y-1 border-t py-1.5 pr-3 pl-5 text-sm md:pl-6">
       <label className="flex cursor-pointer items-center gap-2.5 py-1.5">
-        <Switch aria-label={`共享${bank.title}`} checked={share.open} disabled={saving || locked} onCheckedChange={toggle} />
+        <Switch aria-label={`共享${bank.title}`} checked={share.open} disabled={saving || locked || few} onCheckedChange={toggle} />
         <span className={cn("font-bold", share.open ? "text-ink" : "text-muted-foreground")}>{removed ? "已下架" : hidden ? "已隱藏" : share.open ? "共享中" : "只有自己"}</span>
       </label>
       {share.open && <PlayCount n={share.plays} className="text-ink-soft font-bold" />}

@@ -17,7 +17,7 @@ export function bankCodeFrom(input: string) {
   return isBankCode(code) ? code : null;
 }
 
-/** 少於這個題數不自動共享：多半是試做，或只有範本那兩題 */
+/** 少於這個題數不能共享：多半是試做 */
 export const MIN_SHARED = 5;
 
 /** 預覽一次給幾題；看到倒數第 10 題就拿下一批 */

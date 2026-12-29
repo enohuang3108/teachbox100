@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page, type TestInfo } from "@playwright/test";
 import { writeFile } from "node:fs/promises";
+import { fillFirst } from "./new-bank";
 import { interceptShare, receiveShare } from "./share-link";
 
 const title = "QA分享勾選題目";
@@ -10,8 +11,12 @@ async function createBank(page: Page, baseURL: string, disableSecond: boolean) {
   // 設定頁就是單元頁：一進來設定卡就開著
   await page.getByRole("dialog").waitFor();
   await page.getByRole("button", { name: "在瀏覽器出題", exact: true }).click();
-  const editor = page.getByRole("dialog", { name: "編輯題庫" });
+  const editor = page.getByRole("dialog", { name: "新增題庫" });
   await editor.getByRole("textbox", { name: /^題庫名稱/ }).fill(title);
+  await fillFirst(editor);
+  await editor.getByRole("button", { name: "新增題目" }).click();
+  await editor.getByRole("textbox", { name: "第 2 題題目", exact: true }).fill("臺北是臺灣的首都");
+  await editor.getByRole("combobox", { name: "第 2 題題型" }).selectOption("boolean");
   if (disableSecond) await editor.getByRole("checkbox", { name: "使用第 2 題", exact: true }).click();
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
 }
@@ -44,6 +49,8 @@ test("手機共用題庫清單的開始鈕完整留在視窗內", async ({ page,
   test.slow();
   const { context, recipient } = await receiveBank(page, browser, baseURL!, testInfo);
   try {
+    // 設定卡從右邊滑進來，停下來才量
+    await recipient.getByRole("dialog", { name: "領地戰設定" }).evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
     const next = await recipient.getByRole("button", { name: "開始比賽", exact: true }).boundingBox();
     const viewport = recipient.viewportSize()!;
     await recipient.screenshot({ path: `${assets}/TERR-013-mobile.png`, scale: "css" });

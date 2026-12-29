@@ -10,7 +10,7 @@ import { LESSON_REF, MAX_LESSONS, useLessonLibrary, type Lesson } from "@/lib/le
 import { lostNotice, openLesson } from "@/lib/lessons/setup";
 import { noteRestored } from "@/lib/library/state";
 import { useQuestionLibrary } from "@/lib/questions/library";
-import { isShareUnit, sharePath, type ShareConfig } from "@/lib/share/units";
+import { isShareUnit, sharePath, usesBank, type ShareConfig } from "@/lib/share/units";
 import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
 import { Pencil, Search, Share2, Trash2 } from "lucide-react";
 import { Link } from "next-view-transitions";
@@ -26,7 +26,7 @@ export function LessonList() {
   const banks = useQuestionLibrary((s) => s.banks);
   const [query, setQuery] = useState("");
   // 改名與分享放同一個 state：同時只會開一個視窗
-  const [dialog, setDialog] = useState<{ rename: Lesson } | { share: ShareConfig } | null>(null);
+  const [dialog, setDialog] = useState<{ rename: Lesson } | { share: ShareConfig; title: string } | null>(null);
   const word = lessons.length > SEARCH_FROM ? query.trim().toLowerCase() : "";
   const shown = lessons.flatMap((lesson) => {
     // 網站更新前的舊分頁可能還不認得新單元
@@ -43,7 +43,7 @@ export function LessonList() {
     const opened = isShareUnit(lesson.unit) ? await openLesson(lesson.unit, lesson, banks) : null;
     if (!opened) return void toast.error("這堂課讀不出來，沒辦法分享");
     if (opened.lost !== null) toast.warning(lostNotice(opened.lost), { duration: 8_000 });
-    setDialog({ share: opened.config });
+    setDialog({ share: opened.config, title: lesson.title });
   };
 
   return (
@@ -90,7 +90,7 @@ export function LessonList() {
                     <span className="text-h3 line-clamp-2">{lesson.title}</span>
                     <span className="text-caption text-ink-soft mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
                       <span className="text-ink font-bold">{unitTitle}</span>
-                      {bank && <span className="line-clamp-1">題庫：{bank.title}</span>}
+                      {(bank || (usesBank(unit) && !lesson.bank)) && <span className="line-clamp-1">題庫：{bank ? bank.title : "示範題庫"}</span>}
                       {lesson.bank && !bank && <span className="text-warning-ink">題庫不見了，會用示範題庫</span>}
                     </span>
                   </span>
@@ -112,7 +112,7 @@ export function LessonList() {
         </ul>
       </MyPage>
       {dialog && "rename" in dialog && <RenameLessonDialog lesson={dialog.rename} onClose={() => setDialog(null)} />}
-      {dialog && "share" in dialog && <ShareDialog share={dialog.share} onClose={() => setDialog(null)} />}
+      {dialog && "share" in dialog && <ShareDialog share={dialog.share} title={dialog.title} onClose={() => setDialog(null)} />}
     </>
   );
 }
