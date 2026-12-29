@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 const WAIT = 2_500;
 
 /**
- * 出題遊戲的設定卡：用別人的題庫（題庫代碼）時，打開設定與按開始都先拿作者的最新版。
+ * 出題遊戲的設定卡：用加入的題庫時，打開設定與按開始都先拿作者的最新版。
  * 回傳的直接展開給 StepSetup。resuming 是「繼續這一局」：題目不能換，什麼都不抓。
  */
 export function useFreshBank({ bankId, resuming, startsLater = false, blocker, startLabel, onStart }: {

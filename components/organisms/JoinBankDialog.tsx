@@ -7,17 +7,12 @@ import { BankPreview, useBankPreview } from "@/components/molecules/BankPreview"
 import { bankCodeFrom } from "@/lib/library/bank-code";
 import { joinBank } from "@/lib/library/follow";
 import { track } from "@/lib/track";
-import dynamic from "next/dynamic";
 import { useState } from "react";
 import { toast } from "sonner";
 
-/** 按了才載入：大多數人是拿代碼來的 */
-const PublicBankList = dynamic(() => import("@/components/banks/PublicBankList").then((m) => m.PublicBankList), { ssr: false });
-
-/** 輸入別的老師給的題庫代碼，先看是哪一份再加入。「我的教材」與遊戲設定共用，也可以在同一個視窗裡改找共享題庫；open 時才掛載 */
-export function JoinBankDialog({ initial = "", onJoined, onClose }: { initial?: string; onJoined?: (id: string) => void; onClose: () => void }) {
+/** 輸入別的老師給的題庫代碼，先看是哪一份再加入。open 時才掛載 */
+export function JoinBankDialog({ initial = "", onClose }: { initial?: string; onClose: () => void }) {
   const [input, setInput] = useState(initial);
-  const [finding, setFinding] = useState(false);
   const code = bankCodeFrom(input);
   const preview = useBankPreview(code);
 
@@ -27,27 +22,9 @@ export function JoinBankDialog({ initial = "", onJoined, onClose }: { initial?: 
     if (!id) return;
     track("join-bank", { questions: preview.bank.questions.length });
     toast(`已加入「${preview.bank.title}」`);
-    onJoined?.(id);
     onClose();
   };
 
-  const use = onJoined && ((id: string) => {
-    onJoined(id);
-    onClose();
-  });
-
-  if (finding)
-    return (
-      <Dialog open onOpenChange={(open) => !open && onClose()}>
-        <DialogContent className="flex h-[min(860px,94dvh)] max-w-3xl flex-col gap-0 overflow-hidden p-0 sm:rounded-[1.5rem]">
-          <DialogHeader className="px-5 pt-5 pb-4 text-left md:px-8">
-            <DialogTitle className="text-h3">共享題庫</DialogTitle>
-            <DialogDescription className="sr-only">找其他老師共享的題庫</DialogDescription>
-          </DialogHeader>
-          <PublicBankList dialog onUse={use} />
-        </DialogContent>
-      </Dialog>
-    );
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-md">
@@ -77,9 +54,6 @@ export function JoinBankDialog({ initial = "", onJoined, onClose }: { initial?: 
           <Button type="submit" disabled={preview.state !== "ok"} className="duration-press w-full rounded-full transition-transform ease-out active:scale-[0.97]">
             加入我的題庫
           </Button>
-          <button type="button" onClick={() => setFinding(true)} className="text-muted-foreground hover:text-ink focus-visible:ring-ring mx-auto block cursor-pointer rounded text-center text-sm underline decoration-1 underline-offset-4 outline-none focus-visible:ring-2">
-            到共享題庫找
-          </button>
         </form>
       </DialogContent>
     </Dialog>

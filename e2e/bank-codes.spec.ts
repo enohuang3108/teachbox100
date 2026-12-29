@@ -108,9 +108,9 @@ test("在遊戲設定用代碼加入就選好；按開始拿到剛改的題目�
     if (!localStorage.getItem("ultimate-password-game")) localStorage.setItem("ultimate-password-game", JSON.stringify({ state: { bankId: null, cap: "hard", ordered: true, sound: false, low: 1, high: 25, minutes: 0 }, version: 2 }));
   });
   await openSetup(page, "/ultimate-password");
-  await page.getByRole("button", { name: "用別人的題庫" }).click();
-  await page.getByRole("textbox", { name: "題庫代碼" }).fill(CODE);
-  await page.getByRole("button", { name: "加入我的題庫" }).click();
+  await page.getByRole("button", { name: "搜尋共享題庫" }).click();
+  await page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" }).fill(CODE);
+  await page.getByRole("button", { name: "把自然太陽加入我的題庫" }).click();
   await expect(page.getByRole("radio", { name: /自然太陽/ })).toBeChecked();
   // 設定頁已經開著，作者這時才改
   author.bank = shared(2, "新");

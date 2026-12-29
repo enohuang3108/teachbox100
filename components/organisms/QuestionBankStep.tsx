@@ -2,15 +2,15 @@
 
 import { SyncButton } from "@/components/my/Account";
 import { useState } from "react";
-import { Download, Eye, KeyRound, Pencil, Plus, Upload } from "lucide-react";
+import { Download, Eye, Pencil, Plus, Search, Upload } from "lucide-react";
 import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-group";
 import { OptionPills } from "@/components/molecules/OptionPills";
 import { BankEditor } from "@/components/organisms/BankEditor";
-import { JoinBankDialog } from "@/components/organisms/JoinBankDialog";
 import { JoinedBankViewer } from "@/components/organisms/JoinedBankViewer";
 import { saveBank, templateQuestions, useBankTools } from "@/components/organisms/useBankTools";
+import { SharedBanksDialog } from "@/components/organisms/SharedBanksDialog";
 import { AnswerLengthNotice, DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
 import { bankFull } from "@/lib/library/full";
 import { activeQuestions, findBank, fingerprint, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
@@ -53,7 +53,7 @@ export function QuestionBankStep({
   const [skipped, setSkipped] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [editing, setEditing] = useState<BankDraft | null>(null);
-  const [joining, setJoining] = useState(false);
+  const [finding, setFinding] = useState(false);
   const [viewing, setViewing] = useState<string | null>(null);
   const viewed = findBank(banks, viewing);
   const saved = findBank(banks, bankId);
@@ -181,9 +181,9 @@ export function QuestionBankStep({
       <div>
         <p className="text-caption text-muted-foreground mb-2">想用 AI 出題？下載範本和提示詞，貼給 AI 就好。</p>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" className={cn("rounded-full", PRESS)} onClick={() => setJoining(true)}>
-            <KeyRound className="size-4" aria-hidden />
-            用別人的題庫
+          <Button variant="outline" size="sm" className={cn("rounded-full", PRESS)} onClick={() => setFinding(true)}>
+            <Search className="size-4" aria-hidden />
+            搜尋共享題庫
           </Button>
           <Button
             variant="outline"
@@ -231,7 +231,7 @@ export function QuestionBankStep({
         </div>
       )}
       <AnswerLengthNotice questions={playable(active)} />
-      {joining && <JoinBankDialog onJoined={onSelect} onClose={() => setJoining(false)} />}
+      {finding && <SharedBanksDialog onUse={onSelect} onClose={() => setFinding(false)} />}
       {viewed && (
         <JoinedBankViewer
           bank={viewed}

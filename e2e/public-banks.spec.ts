@@ -111,11 +111,11 @@ test("遊戲設定裡直接找共享題庫：不離開設定頁，預覽關掉�
   await fakeLibrary(page);
   await openSetup(page, "/ultimate-password");
   const open = async () => {
-    await page.getByRole("button", { name: "用別人的題庫" }).click();
-    await page.getByRole("button", { name: "到共享題庫找" }).click();
+    await page.getByRole("button", { name: "搜尋共享題庫" }).click();
   };
   await open();
   const finder = page.getByRole("dialog", { name: "共享題庫" });
+  await expect(finder.getByRole("button", { name: "全部", exact: true })).toHaveAttribute("aria-pressed", "true");
   await finder.getByRole("button", { name: "預覽三年級自然" }).click();
   await expect(page.getByRole("dialog", { name: "三年級自然" }).getByText("第 8 題")).toBeVisible();
   await page.keyboard.press("Escape");

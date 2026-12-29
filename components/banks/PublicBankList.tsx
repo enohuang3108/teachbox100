@@ -46,10 +46,10 @@ const listed = ({ id, code, title, author, grade, subject, questions }: SharedBa
 });
 
 /**
- * 共享題庫：左欄找，右欄清單；手機由上往下排。dialog 是放在對話框裡（JoinBankDialog），搜尋固定在上面、清單自己捲；
- * 從遊戲設定打開的給 onUse：加入就直接選用，不用再回清單找。
+ * 共享題庫：左欄找，右欄清單；手機由上往下排。遊戲設定的對話框（SharedBanksDialog）給 onUse：
+ * 搜尋固定在上面、清單自己捲，加入就直接選用。
  */
-export function PublicBankList({ dialog: inDialog = false, onUse }: { dialog?: boolean; onUse?: (id: string) => void }) {
+export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
   const [typed, setTyped] = useState("");
   const [filter, setFilter] = useState<Filter>({ query: "", grade: null, subject: null, official: false, sort: "plays" });
   /** 結果記著是哪一組條件的：條件一改，舊結果就當成還在找 */
@@ -185,12 +185,12 @@ export function PublicBankList({ dialog: inDialog = false, onUse }: { dialog?: b
     const own = isMine(bank) ? banks.find((b) => mine[b.id]?.code === bank.code)?.id : isJoined(bank) ? bank.id : undefined;
     if (isMine(bank) && !(onUse && own)) return null;
     const pill = cn("h-11 shrink-0 rounded-full px-4 text-base font-extrabold", PRESS);
-    if (inDialog && own)
-      return onUse ? (
+    if (onUse && own)
+      return (
         <Button aria-label={`使用${bank.title}`} onClick={() => onUse(own)} className={cn(pill, "bg-ink text-paper hover:bg-ink/85")}>
           使用
         </Button>
-      ) : null;
+      );
     return isJoined(bank) ? (
       <Button asChild className={cn(pill, "bg-paper text-ink ring-ink/15 hover:bg-sand ring-1")}>
         <Link href="/#games">去玩</Link>
@@ -335,7 +335,7 @@ export function PublicBankList({ dialog: inDialog = false, onUse }: { dialog?: b
     </>
   );
 
-  if (inDialog)
+  if (onUse)
     return (
       <>
         <div className="px-5 pb-4 md:px-8">{search}</div>
