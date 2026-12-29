@@ -88,9 +88,9 @@ export async function syncPrefs(userId: string, { theme, assist }: { theme?: The
 export async function setDefault(userId: string, byDefault: boolean) {
   const codes = await transaction(async (query) => {
     await lockUser(query, userId);
-    // 沒變就不用把每一份題庫重看一次
+    // 沒變就不用把每一份題庫重看一次，但代碼照樣回：上次可能存好了、清快取卻失敗，老師再按一次要清得到
     const { rows } = await query<{ by_default: boolean | null }>("select by_default from authors where user_id = $1", [userId]);
-    if (rows[0]?.by_default === byDefault) return [];
+    if (rows[0]?.by_default === byDefault) return (await query<{ code: string }>("select code from bank_shares where user_id = $1", [userId])).rows.map((row) => row.code);
     await query("insert into authors (user_id, by_default) values ($1, $2) on conflict (user_id) do update set by_default = excluded.by_default", [userId, byDefault]);
     return settle(query, userId, null);
   });

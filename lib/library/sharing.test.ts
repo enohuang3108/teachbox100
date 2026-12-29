@@ -1,7 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { fingerprint } from "@/lib/questions/library";
 import { isBankCode, type SharedBank } from "./bank-code";
-import { later } from "./cache-mock";
+import { later, redis } from "./cache-mock";
 import { NotCached } from "./cached";
 import { isSyncRequest, type Change } from "./items";
 import { joinedId } from "./joined-id";
@@ -129,6 +129,15 @@ describe("要不要自動共享", () => {
     expect(await state()).toEqual({ a: "private", b: true });
     await setDefault("u1", true);
     expect(await state()).toEqual({ a: "private", b: true });
+  });
+
+  it("改成不共享時清快取失敗，再按一次就真的讀不到", async () => {
+    const code = await share();
+    await read(code);
+    redis.failNext = true;
+    await expect(setDefault("u1", false)).rejects.toThrow("redis down");
+    await setDefault("u1", false);
+    await expect(read(code)).rejects.toThrow();
   });
 
   it("不到 5 題的打開也不共享，補到 5 題才開始；跟來源一樣的不自動放，改過內容就可以", async () => {
