@@ -1,0 +1,356 @@
+{
+ "questions": {
+  "g4-health-001": {
+   "topic": "灼燙傷與外傷急救",
+   "source": "https://www.health.ntpc.gov.tw/archive/file/止血法及休克處理%20(衛生局)(1).pdf"
+  },
+  "g4-health-002": {
+   "topic": "青春期與身體自主"
+  },
+  "g4-health-003": {
+   "topic": "菸、酒與檳榔",
+   "source": "https://mohw.gov.tw/cp-16-58752-1.html"
+  },
+  "g4-health-004": {
+   "topic": "食品選購與標示"
+  },
+  "g4-health-005": {
+   "topic": "灼燙傷與外傷急救",
+   "source": "https://mohw.gov.tw/cp-16-80496-1.html"
+  },
+  "g4-health-006": {
+   "topic": "青春期與身體自主",
+   "source": "https://health99.hpa.gov.tw/article/18136"
+  },
+  "g4-health-007": {
+   "topic": "體適能、奧運與戲水安全",
+   "source": "https://www.olympics.com/ioc/olympic-rings"
+  },
+  "g4-health-008": {
+   "topic": "食品選購與標示"
+  },
+  "g4-health-009": {
+   "topic": "自我價值與溝通"
+  },
+  "g4-health-010": {
+   "topic": "呼吸系統與就醫"
+  },
+  "g4-health-011": {
+   "topic": "防火、防震與防颱",
+   "source": "https://www.klfd.klcg.gov.tw/tw/klfd1/2097-106525.html"
+  },
+  "g4-health-012": {
+   "topic": "青春期與身體自主"
+  },
+  "g4-health-013": {
+   "topic": "營養素與均衡飲食"
+  },
+  "g4-health-014": {
+   "topic": "體適能、奧運與戲水安全"
+  },
+  "g4-health-015": {
+   "topic": "防火、防震與防颱"
+  },
+  "g4-health-016": {
+   "topic": "青春期與身體自主"
+  },
+  "g4-health-017": {
+   "topic": "防火、防震與防颱",
+   "source": "https://yidp.e-land.gov.tw/News_Content.aspx?n=10837&s=195039"
+  },
+  "g4-health-018": {
+   "topic": "食品選購與標示"
+  },
+  "g4-health-019": {
+   "topic": "營養素與均衡飲食",
+   "source": "https://mammy.hpa.gov.tw/Home/NewsKBContent?id=1869&type=01"
+  },
+  "g4-health-020": {
+   "topic": "呼吸系統與就醫",
+   "source": "https://mohw.gov.tw/cp-16-76169-1.html"
+  },
+  "g4-health-021": {
+   "topic": "食品選購與標示"
+  },
+  "g4-health-022": {
+   "topic": "菸、酒與檳榔",
+   "source": "https://mohw.gov.tw/cp-16-20962-1.html"
+  },
+  "g4-health-023": {
+   "topic": "灼燙傷與外傷急救",
+   "source": "https://ihealth.vghtpe.gov.tw/media/476"
+  },
+  "g4-health-024": {
+   "topic": "防火、防震與防颱",
+   "source": "https://www.nlma.gov.tw/uploads/files/445e5763c074ad17ec303cdf49d194d6.pdf"
+  },
+  "g4-health-025": {
+   "topic": "呼吸系統與就醫"
+  },
+  "g4-health-026": {
+   "topic": "菸、酒與檳榔",
+   "source": "https://mohw.gov.tw/cp-16-84224-1.html"
+  },
+  "g4-health-027": {
+   "topic": "營養素與均衡飲食",
+   "source": "https://www.slps.tyc.edu.tw/uploads/16216682970279ROT0645.docx"
+  },
+  "g4-health-028": {
+   "topic": "呼吸系統與就醫"
+  },
+  "g4-health-029": {
+   "topic": "灼燙傷與外傷急救"
+  },
+  "g4-health-030": {
+   "topic": "防火、防震與防颱"
+  },
+  "g4-health-031": {
+   "topic": "食品選購與標示"
+  },
+  "g4-health-032": {
+   "topic": "營養素與均衡飲食",
+   "source": "https://www.slps.tyc.edu.tw/uploads/16216682970279ROT0645.docx"
+  },
+  "g4-health-033": {
+   "topic": "灼燙傷與外傷急救",
+   "source": "https://ihealth.vghtpe.gov.tw/media/476"
+  },
+  "g4-health-034": {
+   "topic": "呼吸系統與就醫"
+  },
+  "g4-health-035": {
+   "topic": "灼燙傷與外傷急救",
+   "source": "https://prepare.mnd.gov.tw/casualty-care-procedures"
+  },
+  "g4-health-036": {
+   "topic": "青春期與身體自主"
+  },
+  "g4-health-037": {
+   "topic": "防火、防震與防颱"
+  },
+  "g4-health-038": {
+   "topic": "菸、酒與檳榔"
+  },
+  "g4-health-039": {
+   "topic": "菸、酒與檳榔"
+  },
+  "g4-health-040": {
+   "topic": "灼燙傷與外傷急救",
+   "source": "https://mohw.gov.tw/cp-16-80496-1.html"
+  },
+  "g4-health-041": {
+   "topic": "食品選購與標示",
+   "source": "https://mohw.gov.tw/cp-16-21087-1.html"
+  },
+  "g4-health-042": {
+   "topic": "青春期與身體自主",
+   "source": "https://epaper.ntuh.gov.tw/health/202505/PDF/淺談青少女生理期的健康照顧.pdf"
+  },
+  "g4-health-043": {
+   "topic": "呼吸系統與就醫"
+  },
+  "g4-health-044": {
+   "topic": "菸、酒與檳榔"
+  },
+  "g4-health-045": {
+   "topic": "食品選購與標示"
+  },
+  "g4-health-046": {
+   "topic": "灼燙傷與外傷急救",
+   "source": "https://ihealth.vghtpe.gov.tw/media/476"
+  },
+  "g4-health-047": {
+   "topic": "青春期與身體自主",
+   "source": "https://epaper.ntuh.gov.tw/health/201407/child_2.html"
+  },
+  "g4-health-048": {
+   "topic": "營養素與均衡飲食",
+   "source": "https://www.slps.tyc.edu.tw/uploads/16216682970279ROT0645.docx"
+  },
+  "g4-health-049": {
+   "topic": "青春期與身體自主"
+  },
+  "g4-health-050": {
+   "topic": "體適能、奧運與戲水安全"
+  },
+  "g4-health-051": {
+   "topic": "營養素與均衡飲食"
+  },
+  "g4-health-052": {
+   "topic": "灼燙傷與外傷急救",
+   "source": "https://sw.tygh.mohw.gov.tw/?aid=302&pid=0&page_name=detail&iid=440"
+  },
+  "g4-health-053": {
+   "topic": "防火、防震與防颱"
+  },
+  "g4-health-054": {
+   "topic": "呼吸系統與就醫"
+  },
+  "g4-health-055": {
+   "topic": "菸、酒與檳榔",
+   "source": "https://mohw.gov.tw/cp-16-84224-1.html"
+  },
+  "g4-health-056": {
+   "topic": "灼燙傷與外傷急救"
+  },
+  "g4-health-057": {
+   "topic": "營養素與均衡飲食",
+   "source": "https://www.slps.tyc.edu.tw/uploads/16216682970279ROT0645.docx"
+  },
+  "g4-health-058": {
+   "topic": "營養素與均衡飲食"
+  },
+  "g4-health-059": {
+   "topic": "呼吸系統與就醫"
+  },
+  "g4-health-060": {
+   "topic": "防火、防震與防颱",
+   "source": "https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=113&article_id=5720"
+  },
+  "g4-health-061": {
+   "topic": "自我價值與溝通"
+  },
+  "g4-health-062": {
+   "topic": "體適能、奧運與戲水安全",
+   "source": "https://tpes.chc.edu.tw/storage/074674/posts/2716/files/國民體適能檢測實施辦法.pdf"
+  },
+  "g4-health-063": {
+   "topic": "自我價值與溝通"
+  },
+  "g4-health-064": {
+   "topic": "青春期與身體自主",
+   "source": "https://www.mohw.gov.tw/cp-88-232-1.html"
+  },
+  "g4-health-065": {
+   "topic": "菸、酒與檳榔",
+   "source": "https://mohw.gov.tw/cp-16-20962-1.html"
+  },
+  "g4-health-066": {
+   "topic": "青春期與身體自主",
+   "source": "https://epaper.ntuh.gov.tw/health/202505/PDF/淺談青少女生理期的健康照顧.pdf"
+  },
+  "g4-health-067": {
+   "topic": "營養素與均衡飲食"
+  },
+  "g4-health-068": {
+   "topic": "呼吸系統與就醫",
+   "source": "https://mohw.gov.tw/cp-16-25981-1.html"
+  },
+  "g4-health-069": {
+   "topic": "菸、酒與檳榔"
+  },
+  "g4-health-070": {
+   "topic": "營養素與均衡飲食",
+   "source": "https://www.slps.tyc.edu.tw/uploads/16216682970279ROT0645.docx"
+  },
+  "g4-health-071": {
+   "topic": "菸、酒與檳榔",
+   "source": "https://mohw.gov.tw/cp-16-58752-1.html"
+  },
+  "g4-health-072": {
+   "topic": "營養素與均衡飲食",
+   "source": "https://www.slps.tyc.edu.tw/uploads/16216682970279ROT0645.docx"
+  },
+  "g4-health-073": {
+   "topic": "菸、酒與檳榔"
+  },
+  "g4-health-074": {
+   "topic": "體適能、奧運與戲水安全",
+   "source": "https://www.olympics.com/ioc/news/-faster-higher-stronger-together-ioc-session-approves-historic-change-in-olympic-motto"
+  },
+  "g4-health-075": {
+   "topic": "體適能、奧運與戲水安全",
+   "source": "https://www.chhs.tp.edu.tw/uploads/1690255225243wpWHCO4E.pdf"
+  },
+  "g4-health-076": {
+   "topic": "青春期與身體自主"
+  },
+  "g4-health-077": {
+   "topic": "防火、防震與防颱"
+  },
+  "g4-health-078": {
+   "topic": "體適能、奧運與戲水安全",
+   "source": "https://www.chhs.tp.edu.tw/uploads/1690255225243wpWHCO4E.pdf"
+  },
+  "g4-health-079": {
+   "topic": "灼燙傷與外傷急救",
+   "source": "https://sw.tygh.mohw.gov.tw/?aid=302&pid=0&page_name=detail&iid=440"
+  },
+  "g4-health-080": {
+   "topic": "防火、防震與防颱"
+  },
+  "g4-health-081": {
+   "topic": "菸、酒與檳榔",
+   "source": "https://mohw.gov.tw/cp-16-84224-1.html"
+  },
+  "g4-health-082": {
+   "topic": "體適能、奧運與戲水安全",
+   "source": "https://tpes.chc.edu.tw/storage/074674/posts/2716/files/國民體適能檢測實施辦法.pdf"
+  },
+  "g4-health-083": {
+   "topic": "菸、酒與檳榔",
+   "source": "https://mohw.gov.tw/cp-16-58752-1.html"
+  },
+  "g4-health-084": {
+   "topic": "防火、防震與防颱",
+   "source": "https://www.klfd.klcg.gov.tw/tw/klfd1/2097-106525.html"
+  },
+  "g4-health-085": {
+   "topic": "食品選購與標示",
+   "source": "https://www.mohw.gov.tw/fp-16-78893-1.html"
+  },
+  "g4-health-086": {
+   "topic": "防火、防震與防颱",
+   "source": "https://www.tc.edu.tw/page/eba0fe24-e3d1-4d56-9953-5fe5796f71d1/unit-doc-content?id=4580"
+  },
+  "g4-health-087": {
+   "topic": "防火、防震與防颱",
+   "source": "https://yidp.e-land.gov.tw/News_Content.aspx?n=10837&s=195039"
+  },
+  "g4-health-088": {
+   "topic": "防火、防震與防颱"
+  },
+  "g4-health-089": {
+   "topic": "灼燙傷與外傷急救"
+  },
+  "g4-health-090": {
+   "topic": "防火、防震與防颱",
+   "source": "https://www.nlma.gov.tw/uploads/files/445e5763c074ad17ec303cdf49d194d6.pdf"
+  },
+  "g4-health-091": {
+   "topic": "菸、酒與檳榔",
+   "source": "https://mohw.gov.tw/cp-16-58752-1.html"
+  },
+  "g4-health-092": {
+   "topic": "營養素與均衡飲食"
+  },
+  "g4-health-093": {
+   "topic": "體適能、奧運與戲水安全"
+  },
+  "g4-health-094": {
+   "topic": "菸、酒與檳榔"
+  },
+  "g4-health-095": {
+   "topic": "防火、防震與防颱",
+   "source": "https://www.chiayi.gov.tw/News_Content.aspx?n=455&s=364606"
+  },
+  "g4-health-096": {
+   "topic": "營養素與均衡飲食"
+  },
+  "g4-health-097": {
+   "topic": "青春期與身體自主",
+   "source": "https://health99.hpa.gov.tw/article/18265"
+  },
+  "g4-health-098": {
+   "topic": "自我價值與溝通"
+  },
+  "g4-health-099": {
+   "topic": "灼燙傷與外傷急救",
+   "source": "https://www.health.ntpc.gov.tw/archive/file/止血法及休克處理%20(衛生局)(1).pdf"
+  },
+  "g4-health-100": {
+   "topic": "食品選購與標示",
+   "source": "https://taft.moa.gov.tw/"
+  }
+ }
+}

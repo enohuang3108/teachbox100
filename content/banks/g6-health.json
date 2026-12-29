@@ -1,0 +1,1278 @@
+{
+ "id": "g6-health",
+ "title": "108 課綱 6 年級健康與體育",
+ "grade": 6,
+ "subject": "健體",
+ "questions": [
+  {
+   "id": "g6-health-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看病時，為什麼要把正在吃的藥一起告訴醫師？",
+   "options": [
+    "看病比較便宜",
+    "證明自己很聽話",
+    "避免藥物互相影響",
+    "可以領新的藥袋"
+   ],
+   "answer": "避免藥物互相影響",
+   "explanation": "有些藥一起吃會影響效果，或讓副作用增加。"
+  },
+  {
+   "id": "g6-health-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "公司徵人時寫「只限男性」，但工作內容和性別無關。這種情形屬於什麼？",
+   "options": [
+    "性別認同",
+    "性別歧視",
+    "身體自主",
+    "合理分工"
+   ],
+   "answer": "性別歧視",
+   "explanation": "工作內容和性別無關卻限制性別，違反性別平等。"
+  },
+  {
+   "id": "g6-health-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "需要醫師開立處方箋才能使用的藥，稱為什麼？",
+   "options": [
+    "處方藥",
+    "保健食品",
+    "成藥",
+    "指示藥"
+   ],
+   "answer": "處方藥",
+   "explanation": "處方藥要由醫師診斷開處方，再由藥師調劑。"
+  },
+  {
+   "id": "g6-health-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "心情一直很低落，可以找學校哪一個處室的專業老師談談？",
+   "options": [
+    "圖書館",
+    "教務處",
+    "總務處",
+    "輔導室"
+   ],
+   "answer": "輔導室",
+   "explanation": "輔導室有專業的輔導老師，會傾聽並一起想辦法。"
+  },
+  {
+   "id": "g6-health-005",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "藥只吃了一天還沒好，就應該馬上換一家醫院再拿新的藥嗎？",
+   "answer": "否",
+   "explanation": "藥效需要時間，換醫院可能重複用藥，有疑問先問原來的醫師。"
+  },
+  {
+   "id": "g6-health-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "新鮮食物和加工食品相比，哪一種通常含有比較多的鹽和添加物？",
+   "options": [
+    "加工食品",
+    "兩種一定一樣",
+    "新鮮食物",
+    "兩種都沒有"
+   ],
+   "answer": "加工食品",
+   "explanation": "香腸、泡麵等加工食品常加入較多鹽、糖和添加物。"
+  },
+  {
+   "id": "g6-health-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "現代奧運分成夏季奧運和哪一種？",
+   "options": [
+    "海洋奧運",
+    "冬季奧運",
+    "秋季奧運",
+    "春季奧運"
+   ],
+   "answer": "冬季奧運",
+   "explanation": "冬季奧運比滑雪、滑冰等在冰雪上進行的運動。"
+  },
+  {
+   "id": "g6-health-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "腸病毒流行時，為什麼要用肥皂洗手，不能只靠酒精？",
+   "options": [
+    "酒精很快用完",
+    "酒精會吸引蚊子",
+    "酒精效果不好",
+    "酒精會變成病毒"
+   ],
+   "answer": "酒精效果不好",
+   "explanation": "酒精對腸病毒的效果不佳，要用肥皂和清水洗手。"
+  },
+  {
+   "id": "g6-health-009",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "為了多拿藥放在家裡而常去看病，是珍惜健保的做法嗎？",
+   "answer": "否",
+   "explanation": "不必要的看診和拿藥會浪費醫療資源。"
+  },
+  {
+   "id": "g6-health-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想買經過衛福部審核的健康食品，要認明哪一種標章？",
+   "options": [
+    "省水標章",
+    "節能標章",
+    "環保標章",
+    "小綠人標章"
+   ],
+   "answer": "小綠人標章",
+   "explanation": "小綠人標章代表通過健康食品的審查。"
+  },
+  {
+   "id": "g6-health-011",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "流感病人戴口罩，主要是在阻斷傳染病三要素中的哪一個？",
+   "options": [
+    "傳染途徑",
+    "潛伏期",
+    "易感染的人",
+    "病原體"
+   ],
+   "answer": "傳染途徑",
+   "explanation": "口罩擋住帶有病毒的飛沫，讓病毒傳不出去。"
+  },
+  {
+   "id": "g6-health-012",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "年紀大了，還適合運動嗎？",
+   "answer": "是",
+   "explanation": "依照體能選擇適合的運動，任何年齡都能從中得到好處。"
+  },
+  {
+   "id": "g6-health-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "作用較緩和，不必經過醫師或藥師指導就能購買，但仍要看說明的是哪一類藥？",
+   "options": [
+    "管制藥",
+    "指示藥",
+    "成藥",
+    "處方藥"
+   ],
+   "answer": "成藥",
+   "explanation": "成藥可以自行購買，使用前要看清楚說明書。"
+  },
+  {
+   "id": "g6-health-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "不用處方箋，但要由醫師或藥師指導使用的藥，稱為什麼？",
+   "options": [
+    "健康食品",
+    "處方藥",
+    "成藥",
+    "指示藥"
+   ],
+   "answer": "指示藥",
+   "explanation": "指示藥可在藥局購買，使用前要先問藥師。"
+  },
+  {
+   "id": "g6-health-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「漸進式肌肉放鬆」是怎麼做的？",
+   "options": [
+    "一直快速跑步",
+    "先用力再放鬆肌肉",
+    "一直用力不放開",
+    "用冰塊敷肌肉"
+   ],
+   "answer": "先用力再放鬆肌肉",
+   "explanation": "輪流用力和放鬆各部位的肌肉，可以感受到放鬆的感覺。"
+  },
+  {
+   "id": "g6-health-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大多數的印度教徒，不吃哪一種肉？",
+   "options": [
+    "牛肉",
+    "羊肉",
+    "雞肉",
+    "魚肉"
+   ],
+   "answer": "牛肉",
+   "explanation": "印度教把牛視為神聖的動物，用餐前先了解才是尊重。"
+  },
+  {
+   "id": "g6-health-017",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "高血壓、糖尿病會像感冒一樣傳染給別人嗎？",
+   "answer": "否",
+   "explanation": "慢性病和遺傳、生活習慣有關，不會人傳人。"
+  },
+  {
+   "id": "g6-health-018",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "得過一次登革熱以後，還可能再得到登革熱嗎？",
+   "answer": "是",
+   "explanation": "登革熱病毒有四種血清型，得過一種仍可能感染其他型。"
+  },
+  {
+   "id": "g6-health-019",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "被蚊子叮咬，會感染愛滋病毒嗎？",
+   "answer": "否",
+   "explanation": "愛滋病毒不會在蚊子體內繁殖，不會經由蚊子傳染。"
+  },
+  {
+   "id": "g6-health-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "發現家人可能一氧化碳中毒，確認自己安全後，先做什麼？",
+   "options": [
+    "先把電燈打開",
+    "開窗並移到戶外",
+    "讓他躺著睡一下",
+    "倒熱水給他喝"
+   ],
+   "answer": "開窗並移到戶外",
+   "explanation": "先讓他離開有毒氣體的地方，再撥打 119。"
+  },
+  {
+   "id": "g6-health-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "好朋友最近不愛說話，也不想出門，已經好幾個星期。怎麼做比較好？",
+   "options": [
+    "笑他想太多",
+    "等他自己變好",
+    "叫他不要難過",
+    "關心並告訴老師"
+   ],
+   "answer": "關心並告訴老師",
+   "explanation": "主動關心，並請輔導老師幫忙，能讓朋友早點得到協助。"
+  },
+  {
+   "id": "g6-health-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同學被食物噎到，但還能用力咳嗽時，應該怎麼做？",
+   "options": [
+    "用手挖他的喉嚨",
+    "要他趕快躺下",
+    "鼓勵他繼續咳",
+    "讓他馬上喝水"
+   ],
+   "answer": "鼓勵他繼續咳",
+   "explanation": "能用力咳嗽，代表氣管還有空隙，咳嗽最能排出異物。"
+  },
+  {
+   "id": "g6-health-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「健康」除了身體沒有生病，還包括哪些方面？",
+   "options": [
+    "成績和才藝",
+    "心理和社會的安適",
+    "外表和身高",
+    "力氣和速度"
+   ],
+   "answer": "心理和社會的安適",
+   "explanation": "健康是身體、心理和社會各方面都處於良好的狀態。"
+  },
+  {
+   "id": "g6-health-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "買到有問題的商品，和店家談不攏時，可以撥打哪一支消費者服務專線？",
+   "options": [
+    "1922",
+    "119",
+    "1925",
+    "1950"
+   ],
+   "answer": "1950",
+   "explanation": "1950 是全國消費者服務專線，可以詢問和申訴。"
+  },
+  {
+   "id": "g6-health-025",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "空氣汙染源分成固定和移動兩種。下面哪一項是移動汙染源？",
+   "options": [
+    "煉鋼廠",
+    "垃圾焚化廠",
+    "機車",
+    "火力發電廠"
+   ],
+   "answer": "機車",
+   "explanation": "機車、汽車會到處移動，邊走邊排放廢氣。"
+  },
+  {
+   "id": "g6-health-026",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "買回來的便當，應該盡快吃完，不要在室溫放太久嗎？",
+   "answer": "是",
+   "explanation": "室溫下細菌長得很快，吃不完就要盡快冷藏。"
+  },
+  {
+   "id": "g6-health-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一種做法，是從「源頭」減少噪音？",
+   "options": [
+    "關掉吵鬧的機器",
+    "關緊窗戶",
+    "搬到別的房間",
+    "戴上耳塞"
+   ],
+   "answer": "關掉吵鬧的機器",
+   "explanation": "關掉或改善發出噪音的東西最直接，其他是在保護自己。"
+  },
+  {
+   "id": "g6-health-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "自己帶環保杯和購物袋，主要可以減少什麼？",
+   "options": [
+    "噪音",
+    "廚餘",
+    "紫外線",
+    "一次性垃圾"
+   ],
+   "answer": "一次性垃圾",
+   "explanation": "重複使用的物品，能減少用一次就丟的垃圾。"
+  },
+  {
+   "id": "g6-health-029",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "汽車和工廠排放的廢氣，和空氣中的水氣作用後，可能形成什麼？",
+   "options": [
+    "酸雨",
+    "彩虹",
+    "露水",
+    "冰雹"
+   ],
+   "answer": "酸雨",
+   "explanation": "廢氣中的硫氧化物和氮氧化物溶在水中，會讓雨水變酸。"
+  },
+  {
+   "id": "g6-health-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "拿到醫師開的處方箋，除了醫院，還可以到哪裡領藥？",
+   "options": [
+    "健康中心",
+    "便利商店",
+    "健保特約藥局",
+    "超級市場"
+   ],
+   "answer": "健保特約藥局",
+   "explanation": "社區的健保特約藥局有藥師調劑，也能詢問用藥問題。"
+  },
+  {
+   "id": "g6-health-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "醫師開的抗生素還沒吃完，症狀就好了。應該怎麼做？",
+   "options": [
+    "馬上自己停藥",
+    "依照醫師指示吃完",
+    "把每次的量減半",
+    "留著下次感冒吃"
+   ],
+   "answer": "依照醫師指示吃完",
+   "explanation": "自行停藥，細菌可能沒有完全清除，還會產生抗藥性。"
+  },
+  {
+   "id": "g6-health-032",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "和愛滋感染者握手，會被傳染嗎？",
+   "answer": "否",
+   "explanation": "握手、擁抱、一起吃飯等日常接觸，都不會傳染愛滋。"
+  },
+  {
+   "id": "g6-health-033",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "得到流感時，吃抗生素就能殺死流感病毒嗎？",
+   "answer": "否",
+   "explanation": "抗生素對付的是細菌，流感要依醫師指示用抗病毒藥。"
+  },
+  {
+   "id": "g6-health-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一項屬於預防性的健康自我照護？",
+   "options": [
+    "發燒後去看醫生",
+    "牙齒痛了去補牙",
+    "定期做健康檢查",
+    "骨折後去復健"
+   ],
+   "answer": "定期做健康檢查",
+   "explanation": "在還沒生病前就注意健康，才能及早發現問題。"
+  },
+  {
+   "id": "g6-health-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "對同性、異性或不只一種性別的人產生愛慕，是在說一個人的什麼？",
+   "options": [
+    "身體自主權",
+    "性傾向",
+    "第二性徵",
+    "性別刻板印象"
+   ],
+   "answer": "性傾向",
+   "explanation": "性傾向是情感和愛慕的對象，每一種都應該受到尊重。"
+  },
+  {
+   "id": "g6-health-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "越南、泰國料理常吃米飯和河粉，和當地哪一項環境最有關？",
+   "options": [
+    "冬天常常下雪",
+    "雨量非常少",
+    "多半是高山",
+    "氣候溫暖多雨"
+   ],
+   "answer": "氣候溫暖多雨",
+   "explanation": "溫暖多雨適合種水稻，米就成為當地的主食。"
+  },
+  {
+   "id": "g6-health-037",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "網紅推薦某種飲料，影片裡標示「業配」。這代表什麼？",
+   "options": [
+    "廠商付費請他宣傳",
+    "飲料比較營養",
+    "醫師檢查過飲料",
+    "政府推薦大家喝"
+   ],
+   "answer": "廠商付費請他宣傳",
+   "explanation": "業配是一種廣告，內容可能只說優點，要自己判斷。"
+  },
+  {
+   "id": "g6-health-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "得到流感在家休養時，怎麼做最能保護同住的家人？",
+   "options": [
+    "戴口罩並保持通風",
+    "把窗戶全部關緊",
+    "和家人共用毛巾",
+    "擠在一起看電視"
+   ],
+   "answer": "戴口罩並保持通風",
+   "explanation": "減少飛沫接觸並讓空氣流通，家人比較不會被傳染。"
+  },
+  {
+   "id": "g6-health-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "成人被異物噎住，不能說話也咳不出來，但意識清楚。哪一組方法能幫他排出異物？",
+   "options": [
+    "人工呼吸和壓胸",
+    "冰敷和抬高雙腳",
+    "喝水和躺平休息",
+    "拍背和腹部推壓"
+   ],
+   "answer": "拍背和腹部推壓",
+   "explanation": "新版急救指引是先拍背，沒有排出再推壓腹部，並請人打 119。"
+  },
+  {
+   "id": "g6-health-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "學校設置不分性別都能使用的性別友善廁所，主要是為了什麼？",
+   "options": [
+    "增加運動的機會",
+    "讓每個人安心使用",
+    "節省電費",
+    "減少打掃的次數"
+   ],
+   "answer": "讓每個人安心使用",
+   "explanation": "性別友善廁所讓不同性別、需要協助的人都能安心使用。"
+  },
+  {
+   "id": "g6-health-041",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "壓力太大時，有的人吃不下，有的人反而一直想吃東西嗎？",
+   "answer": "是",
+   "explanation": "壓力會影響食慾，每個人的身體反應可能不一樣。"
+  },
+  {
+   "id": "g6-health-042",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "熟識的人，也可能做出性騷擾或性侵害的行為嗎？",
+   "answer": "是",
+   "explanation": "加害者不一定是陌生人，覺得不對勁就要離開並求助。"
+  },
+  {
+   "id": "g6-health-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "夏天開冷氣時，搭配哪一種電器，溫度不用設太低也能涼快？",
+   "options": [
+    "烘衣機",
+    "電暖器",
+    "電風扇",
+    "吹風機"
+   ],
+   "answer": "電風扇",
+   "explanation": "電風扇讓冷空氣流動，冷氣就不用設定得太低，比較省電。"
+  },
+  {
+   "id": "g6-health-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "登革熱病媒蚊的幼蟲「孑孓」，生活在哪裡？",
+   "options": [
+    "樹葉上",
+    "水裡",
+    "泥土裡",
+    "狗的毛裡"
+   ],
+   "answer": "水裡",
+   "explanation": "孑孓在積水中長大，所以刷洗容器才能清除蟲卵。"
+  },
+  {
+   "id": "g6-health-045",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "食物看起來和聞起來都正常，就一定沒有病菌嗎？",
+   "answer": "否",
+   "explanation": "很多病菌不會改變食物的外觀和味道，不能只靠聞來判斷。"
+  },
+  {
+   "id": "g6-health-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "朋友想抄你的作業，下面哪一句既拒絕又保留友誼？",
+   "options": [
+    "你自己笨還敢問我",
+    "好吧，不要說出去",
+    "你去抄別人的吧",
+    "我不借抄，但能教你"
+   ],
+   "answer": "我不借抄，但能教你",
+   "explanation": "清楚拒絕，同時提出別的幫助，就能兼顧原則和友誼。"
+  },
+  {
+   "id": "g6-health-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩人互相喜歡，一人想牽手，另一人還沒準備好。應該怎麼做？",
+   "options": [
+    "等對方願意再說",
+    "請同學一起勸他",
+    "先牽了再道歉",
+    "說不牽就絕交"
+   ],
+   "answer": "等對方願意再說",
+   "explanation": "親密的動作要雙方都願意，不能勉強或威脅對方。"
+  },
+  {
+   "id": "g6-health-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "運動時小腿抽筋，下面哪一種做法有幫助？",
+   "options": [
+    "用力敲打小腿",
+    "繼續用力跑",
+    "慢慢伸展小腿",
+    "馬上跳進冷水"
+   ],
+   "answer": "慢慢伸展小腿",
+   "explanation": "停下來，慢慢拉開抽筋的肌肉，可以減輕疼痛。"
+  },
+  {
+   "id": "g6-health-049",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一般的藥品放進冰箱冷藏，保存效果一定比較好嗎？",
+   "answer": "否",
+   "explanation": "冰箱裡潮濕，藥品容易受潮，除非藥袋註明要冷藏。"
+  },
+  {
+   "id": "g6-health-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道一瓶牛奶可以喝到哪一天，要看包裝上的哪一項？",
+   "options": [
+    "內容量",
+    "成分",
+    "有效日期",
+    "營養標示"
+   ],
+   "answer": "有效日期",
+   "explanation": "超過有效日期的食品，不要購買也不要食用。"
+  },
+  {
+   "id": "g6-health-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「你說得有道理，我沒想到這一點。」這句話表達了什麼？",
+   "options": [
+    "責怪對方",
+    "認同對方的看法",
+    "拒絕對方",
+    "命令對方"
+   ],
+   "answer": "認同對方的看法",
+   "explanation": "適時肯定對方，能讓溝通更順利。"
+  },
+  {
+   "id": "g6-health-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "韓國人從前在入冬前醃製大量泡菜，最初主要是為了什麼？",
+   "options": [
+    "減少吃鹽的量",
+    "讓蔬菜變得更甜",
+    "送給外國的客人",
+    "冬天有蔬菜可吃"
+   ],
+   "answer": "冬天有蔬菜可吃",
+   "explanation": "冬天寒冷不容易種菜，醃製能延長蔬菜的保存時間。"
+  },
+  {
+   "id": "g6-health-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用鹽醃的蔬菜能放比較久，主要原因是什麼？",
+   "options": [
+    "細菌不容易生長",
+    "蔬菜的水分變多",
+    "鹽會殺死蚊蟲",
+    "維生素變得更多"
+   ],
+   "answer": "細菌不容易生長",
+   "explanation": "鹽分高會讓細菌缺水，所以食物比較不容易壞。"
+  },
+  {
+   "id": "g6-health-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "壓力的來源有很多。下面哪一項屬於「外在環境」造成的壓力？",
+   "options": [
+    "教室外施工很吵",
+    "一直想起做錯的事",
+    "要求自己拿滿分",
+    "擔心自己不夠好"
+   ],
+   "answer": "教室外施工很吵",
+   "explanation": "噪音來自環境，其他三項來自自己的想法。"
+  },
+  {
+   "id": "g6-health-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "生肉包裝破了，血水滴到冰箱下層的生菜沙拉上，怎麼處理最安全？",
+   "options": [
+    "移到上層繼續冰",
+    "把沙拉丟掉",
+    "用水沖一下再吃",
+    "用紙巾擦乾再吃"
+   ],
+   "answer": "把沙拉丟掉",
+   "explanation": "沙拉不會再加熱，沾到生肉的細菌後就不要吃。"
+  },
+  {
+   "id": "g6-health-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "空氣中的 PM2.5 是指什麼？",
+   "options": [
+    "雨水的酸鹼值",
+    "一種傳染病毒",
+    "一種新的氧氣",
+    "很細小的懸浮微粒"
+   ],
+   "answer": "很細小的懸浮微粒",
+   "explanation": "PM2.5 非常細小，會深入肺部，影響呼吸和心血管。"
+  },
+  {
+   "id": "g6-health-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "形成傳染病的三個要素，是病原體、傳染途徑和什麼？",
+   "options": [
+    "抗生素",
+    "預防針",
+    "易感染的人",
+    "潛伏期"
+   ],
+   "answer": "易感染的人",
+   "explanation": "三個要素缺一不可，阻斷其中一個就能預防傳染。"
+  },
+  {
+   "id": "g6-health-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "罐頭可以在室溫放很久，主要是因為製造時經過哪些處理？",
+   "options": [
+    "冷凍和切片",
+    "加糖和染色",
+    "密封和加熱殺菌",
+    "曬乾和磨粉"
+   ],
+   "answer": "密封和加熱殺菌",
+   "explanation": "密封隔絕外面的細菌，再用高溫殺死裡面的細菌。"
+  },
+  {
+   "id": "g6-health-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "身心障礙運動員參加、和奧運在同一座城市舉行的大型賽會是哪一個？",
+   "options": [
+    "世界大學運動會",
+    "世界運動會",
+    "亞洲運動會",
+    "帕拉林匹克運動會"
+   ],
+   "answer": "帕拉林匹克運動會",
+   "explanation": "帕拉林匹克運動會簡稱帕運，在奧運之後舉行。"
+  },
+  {
+   "id": "g6-health-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「我沒選上，都是評審不公平，和我沒練習無關。」這是哪一種反應？",
+   "options": [
+    "主動尋求協助",
+    "把原因推給別人",
+    "接納自己的不足",
+    "設定新的目標"
+   ],
+   "answer": "把原因推給別人",
+   "explanation": "一直怪別人就看不到自己可以改進的地方。"
+  },
+  {
+   "id": "g6-health-061",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "藥品說明書上寫的副作用，每個吃藥的人都一定會發生嗎？",
+   "answer": "否",
+   "explanation": "副作用是可能發生的情形，出現不舒服要詢問醫師或藥師。"
+  },
+  {
+   "id": "g6-health-062",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "有些細菌產生的毒素，把食物煮滾也不會被破壞嗎？",
+   "answer": "是",
+   "explanation": "像金黃色葡萄球菌的毒素很耐熱，所以食物要盡快冷藏。"
+  },
+  {
+   "id": "g6-health-063",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "運動受傷後忍痛繼續比賽，可能讓傷勢更嚴重嗎？",
+   "answer": "是",
+   "explanation": "受傷後要先停止運動，檢查並處理，才不會傷得更重。"
+  },
+  {
+   "id": "g6-health-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "喝藥水時，怎麼確定每次喝的量正確？",
+   "options": [
+    "用附的量杯量",
+    "對著瓶口直接喝",
+    "看瓶子還剩多少",
+    "用吃飯的湯匙舀"
+   ],
+   "answer": "用附的量杯量",
+   "explanation": "家裡的湯匙大小不一，要用量杯或餵藥器才準確。"
+  },
+  {
+   "id": "g6-health-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "食物放在哪一種溫度下，細菌繁殖得最快？",
+   "options": [
+    "冰箱冷凍室",
+    "和體溫差不多",
+    "水沸騰的時候",
+    "冰箱冷藏室"
+   ],
+   "answer": "和體溫差不多",
+   "explanation": "大多數讓人生病的細菌，在溫暖的溫度最容易大量繁殖。"
+  },
+  {
+   "id": "g6-health-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "愛滋病毒會破壞人體的哪一個系統？",
+   "options": [
+    "骨骼系統",
+    "呼吸系統",
+    "消化系統",
+    "免疫系統"
+   ],
+   "answer": "免疫系統",
+   "explanation": "愛滋病毒破壞免疫系統，使身體難以抵抗病菌。"
+  },
+  {
+   "id": "g6-health-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "肺結核主要經由什麼方式傳染？",
+   "options": [
+    "空氣傳染",
+    "蚊子叮咬",
+    "皮膚接觸",
+    "共用餐具"
+   ],
+   "answer": "空氣傳染",
+   "explanation": "病人咳嗽時，含有結核菌的飛沫核會飄在空氣中。"
+  },
+  {
+   "id": "g6-health-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "日本料理中的壽司，主要是用哪一種主食做成的？",
+   "options": [
+    "玉米餅",
+    "麵包",
+    "米飯",
+    "馬鈴薯"
+   ],
+   "answer": "米飯",
+   "explanation": "壽司用加了醋的米飯，搭配魚、蛋或蔬菜。"
+  },
+  {
+   "id": "g6-health-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "綠色葉子包住地球的「環保標章」，代表這項產品怎樣？",
+   "options": [
+    "低汙染、省資源",
+    "只在臺灣製造",
+    "熱量比較低",
+    "經過醫師推薦"
+   ],
+   "answer": "低汙染、省資源",
+   "explanation": "環保標章代表可回收、低汙染、省資源。"
+  },
+  {
+   "id": "g6-health-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把注意力放在呼吸和現在的感覺，不去批評自己，這是哪一種放鬆方法？",
+   "options": [
+    "時間規畫",
+    "角色扮演",
+    "肌力訓練",
+    "正念練習"
+   ],
+   "answer": "正念練習",
+   "explanation": "正念是專心感受當下，能幫助人減少擔心和緊張。"
+  },
+  {
+   "id": "g6-health-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "收到性騷擾的訊息時，下面哪一種做法能留下證據？",
+   "options": [
+    "封鎖後就忘掉",
+    "傳一樣的話回去",
+    "截圖並記下時間",
+    "把對話全部刪掉"
+   ],
+   "answer": "截圖並記下時間",
+   "explanation": "先截圖保存、記下時間，再告訴信任的大人。"
+  },
+  {
+   "id": "g6-health-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在擁擠的室內，保持人和人的距離，主要能減少哪一種傳染？",
+   "options": [
+    "食物傳染",
+    "飛沫傳染",
+    "血液傳染",
+    "蚊蟲傳染"
+   ],
+   "answer": "飛沫傳染",
+   "explanation": "說話和咳嗽的飛沫大多落在附近，距離越遠越不易接觸。"
+  },
+  {
+   "id": "g6-health-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "膠囊太大顆不好吞，可以自己打開把藥粉倒出來吃嗎？",
+   "answer": "否",
+   "explanation": "有些膠囊拆開會影響藥效或刺激腸胃，要先問藥師。"
+  },
+  {
+   "id": "g6-health-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長期吃得太鹹，最可能增加哪一種疾病的風險？",
+   "options": [
+    "近視",
+    "腸病毒",
+    "高血壓",
+    "登革熱"
+   ],
+   "answer": "高血壓",
+   "explanation": "攝取太多鈉會讓血壓上升，也增加心臟和腎臟的負擔。"
+  },
+  {
+   "id": "g6-health-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同一款水壺，兩家店的價格不同，購買前先做什麼最好？",
+   "options": [
+    "比較價格和品質",
+    "選包裝漂亮的",
+    "馬上買比較貴的",
+    "買同學推薦的"
+   ],
+   "answer": "比較價格和品質",
+   "explanation": "先比較價格、品質和保固，才能買到合適的商品。"
+  },
+  {
+   "id": "g6-health-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "接種疫苗能預防傳染病，主要是讓身體先產生什麼？",
+   "options": [
+    "抗生素",
+    "紅血球",
+    "消化液",
+    "抗體"
+   ],
+   "answer": "抗體",
+   "explanation": "疫苗讓身體先認識病原體並產生抗體，提高抵抗力。"
+  },
+  {
+   "id": "g6-health-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "家裡用過的廢電池，要交給回收點處理嗎？",
+   "answer": "是",
+   "explanation": "廢電池含有害物質，丟進一般垃圾會汙染環境。"
+  },
+  {
+   "id": "g6-health-078",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "商品廣告寫著「效果全國第一」，就代表經過政府證明嗎？",
+   "answer": "否",
+   "explanation": "這可能只是業者的宣傳用語，要看有沒有可靠的依據。"
+  },
+  {
+   "id": "g6-health-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一氧化碳中毒很難提早發現，主要原因是什麼？",
+   "options": [
+    "比空氣重很多",
+    "無色又無味",
+    "只在晚上出現",
+    "味道像花香"
+   ],
+   "answer": "無色又無味",
+   "explanation": "一氧化碳看不到也聞不到，所以要保持通風。"
+  },
+  {
+   "id": "g6-health-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "全民健保的主要精神是什麼？",
+   "options": [
+    "人人領到一樣的錢",
+    "看病完全免費",
+    "只照顧生重病的人",
+    "大家互相幫助"
+   ],
+   "answer": "大家互相幫助",
+   "explanation": "大家平時繳保費，生病的人就能得到醫療照顧。"
+  },
+  {
+   "id": "g6-health-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "正式比賽時對裁判的判決有疑問，應該由誰提出比較合適？",
+   "options": [
+    "隊長或教練",
+    "球員的家人",
+    "場邊的觀眾",
+    "所有替補球員"
+   ],
+   "answer": "隊長或教練",
+   "explanation": "由隊長或教練依規則提出，是尊重裁判的表現。"
+  },
+  {
+   "id": "g6-health-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "買東西時選擇對環境傷害較小的產品，稱為什麼？",
+   "options": [
+    "分期付款",
+    "綠色消費",
+    "衝動購物",
+    "團體購買"
+   ],
+   "answer": "綠色消費",
+   "explanation": "綠色消費會考慮產品製造、使用和丟棄時對環境的影響。"
+  },
+  {
+   "id": "g6-health-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "諾羅病毒感染後，最常見的症狀是什麼？",
+   "options": [
+    "皮膚變黃",
+    "咳血和盜汗",
+    "嘔吐和腹瀉",
+    "聽力變差"
+   ],
+   "answer": "嘔吐和腹瀉",
+   "explanation": "諾羅病毒引起腸胃炎，常見嘔吐、腹瀉和腹痛。"
+  },
+  {
+   "id": "g6-health-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一種情況，最需要直接到大醫院掛急診？",
+   "options": [
+    "流鼻水兩天",
+    "胸口劇痛、冒冷汗",
+    "想要洗牙",
+    "做一般健康檢查"
+   ],
+   "answer": "胸口劇痛、冒冷汗",
+   "explanation": "急診要留給危急的病人，小病先到住家附近的診所。"
+  },
+  {
+   "id": "g6-health-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "不方便開口說話時，還可以用哪一種方式聯絡 113 保護專線？",
+   "options": [
+    "傳簡訊",
+    "寄送包裹",
+    "寫在作業本",
+    "貼在布告欄"
+   ],
+   "answer": "傳簡訊",
+   "explanation": "不方便說話或聽語障的人，可以用簡訊或線上諮詢求助。"
+  },
+  {
+   "id": "g6-health-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一種行為可能傳染愛滋病毒？",
+   "options": [
+    "共用馬桶",
+    "一起吃飯",
+    "互相擁抱",
+    "共用針具"
+   ],
+   "answer": "共用針具",
+   "explanation": "愛滋病毒經由血液、性行為和母子垂直傳染。"
+  },
+  {
+   "id": "g6-health-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "遇到緊急情況時，身體會分泌哪一種荷爾蒙，讓心跳加快、反應變快？",
+   "options": [
+    "性激素",
+    "生長激素",
+    "腎上腺素",
+    "胰島素"
+   ],
+   "answer": "腎上腺素",
+   "explanation": "腎上腺素讓身體準備面對危險，所以會心跳加快、手心冒汗。"
+  },
+  {
+   "id": "g6-health-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "空氣品質不好時，下面哪一種人最容易受到影響？",
+   "options": [
+    "慣用左手的人",
+    "個子高的人",
+    "有近視的人",
+    "有氣喘的人"
+   ],
+   "answer": "有氣喘的人",
+   "explanation": "有呼吸道或心臟疾病的人、老人和小孩都要特別注意。"
+  },
+  {
+   "id": "g6-health-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "洗手口訣「內、外、夾、弓、大、立、腕」中，「夾」是指搓洗哪裡？",
+   "options": [
+    "大拇指",
+    "手腕",
+    "手指縫",
+    "手背"
+   ],
+   "answer": "手指縫",
+   "explanation": "「夾」是兩手交叉，搓洗手指之間的縫隙。"
+  },
+  {
+   "id": "g6-health-090",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "受到性侵害後想要保留證據，就醫前應該注意什麼？",
+   "options": [
+    "先不要洗澡換衣",
+    "先把傷口擦乾淨",
+    "先把衣服洗乾淨",
+    "先洗澡再出門"
+   ],
+   "answer": "先不要洗澡換衣",
+   "explanation": "身上和衣物可能留有證據，盡快就醫驗傷並報案。"
+  },
+  {
+   "id": "g6-health-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩種餅乾每份的重量不同，要比較哪一種含鈉比較多，看哪個數字最公平？",
+   "options": [
+    "整包的重量",
+    "每 100 公克的鈉",
+    "每一份的鈉",
+    "每一份的熱量"
+   ],
+   "answer": "每 100 公克的鈉",
+   "explanation": "每份的大小不同，用每 100 公克比較才公平。"
+  },
+  {
+   "id": "g6-health-092",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "睡眠不足，會讓人比較容易煩躁生氣嗎？",
+   "answer": "是",
+   "explanation": "睡不夠會影響大腦調節情緒，所以要有充足的睡眠。"
+  },
+  {
+   "id": "g6-health-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "瓦斯爐的火焰從藍色變成紅黃色，可能表示什麼？",
+   "options": [
+    "燃燒不完全",
+    "鍋子洗得太乾淨",
+    "火力最省瓦斯",
+    "水已經煮沸"
+   ],
+   "answer": "燃燒不完全",
+   "explanation": "燃燒不完全會產生一氧化碳，要保持通風並請人檢修。"
+  },
+  {
+   "id": "g6-health-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "打完生蛋後，為什麼要先洗手再碰其他食物？",
+   "options": [
+    "蛋殼會吸收養分",
+    "蛋液會讓手變黑",
+    "蛋殼可能有細菌",
+    "洗手能讓蛋變熟"
+   ],
+   "answer": "蛋殼可能有細菌",
+   "explanation": "蛋殼上可能有沙門氏桿菌，沾到手會汙染其他食物。"
+  },
+  {
+   "id": "g6-health-095",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "認定是不是性騷擾，除了被害人的感受，還會看下面哪一項？",
+   "options": [
+    "行為人的身高",
+    "事情發生的經過",
+    "被害人穿的衣服",
+    "兩人的考試成績"
+   ],
+   "answer": "事情發生的經過",
+   "explanation": "會看事件的背景、言語和行為，穿什麼衣服不是理由。"
+  },
+  {
+   "id": "g6-health-096",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "朋友之間故意拉對方的褲子開玩笑，也可能是性騷擾嗎？",
+   "answer": "是",
+   "explanation": "讓人不舒服、和身體隱私有關的玩笑，也可能是性騷擾。"
+  },
+  {
+   "id": "g6-health-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "選購玩具時，看到哪一種標章代表通過玩具的安全檢驗？",
+   "options": [
+    "節能標章",
+    "環保標章",
+    "省水標章",
+    "ST 標章"
+   ],
+   "answer": "ST 標章",
+   "explanation": "ST 是安全玩具的標章，購買時也要看適合的年齡。"
+  },
+  {
+   "id": "g6-health-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "新買的乳液擦了以後，皮膚又紅又癢，應該怎麼做？",
+   "options": [
+    "停用並請醫師看",
+    "多擦一點就會好",
+    "送給同學用",
+    "改擦在臉上"
+   ],
+   "answer": "停用並請醫師看",
+   "explanation": "可能是皮膚過敏，保留產品包裝能幫助醫師找出原因。"
+  },
+  {
+   "id": "g6-health-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "愛滋感染者按時服藥，主要有什麼好處？",
+   "options": [
+    "從此不會感冒",
+    "很快就完全根治",
+    "以後不用再吃藥",
+    "控制體內病毒量"
+   ],
+   "answer": "控制體內病毒量",
+   "explanation": "目前藥物能有效壓低病毒量，但還不能完全根治。"
+  },
+  {
+   "id": "g6-health-100",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "誤吞清潔劑後，應該馬上催吐嗎？",
+   "answer": "否",
+   "explanation": "腐蝕性液體吐出來會再傷害食道，要帶著瓶子送醫。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

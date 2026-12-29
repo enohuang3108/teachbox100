@@ -1,0 +1,1320 @@
+{
+ "id": "g8-activity",
+ "title": "108 課綱 8 年級綜合活動",
+ "grade": 8,
+ "subject": "綜合",
+ "questions": [
+  {
+   "id": "g8-activity-001",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "把水果烘成果乾，可以延長保存時間，是因為水分變少、微生物不容易生長嗎？",
+   "answer": "是",
+   "explanation": "微生物需要水分才能生長，乾燥是很古老的保存方法。"
+  },
+  {
+   "id": "g8-activity-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「求生 333 法則」提到，人沒有喝水大約能撐多久？",
+   "options": [
+    "3 分鐘",
+    "3 星期",
+    "3 小時",
+    "3 天"
+   ],
+   "answer": "3 天",
+   "explanation": "大約是沒空氣 3 分鐘、沒水 3 天、沒食物 3 星期，只是粗略估計。"
+  },
+  {
+   "id": "g8-activity-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "回收的寶特瓶可以抽成紗，做成哪一種布料？",
+   "options": [
+    "棉",
+    "聚酯纖維",
+    "嫘縈",
+    "羊毛"
+   ],
+   "answer": "聚酯纖維",
+   "explanation": "寶特瓶的材料 PET 就是聚酯，可以重新抽成纖維。"
+  },
+  {
+   "id": "g8-activity-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "迷路口訣「STOP」裡，S 是停下、T 是思考、P 是計畫，O 是什麼？",
+   "options": [
+    "離開",
+    "呼叫",
+    "觀察",
+    "打開"
+   ],
+   "answer": "觀察",
+   "explanation": "O 是 observe，觀察四周環境、手邊的裝備和食物。"
+  },
+  {
+   "id": "g8-activity-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在溪邊玩，發現水突然變混濁、流得更快，應該怎麼做？",
+   "options": [
+    "立刻離開往高處走",
+    "趕快涉水到對岸",
+    "爬到溪中大石頭",
+    "先收好東西再走"
+   ],
+   "answer": "立刻離開往高處走",
+   "explanation": "這是溪水暴漲的前兆，能逃生的時間很短，東西不要拿。"
+  },
+  {
+   "id": "g8-activity-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「正置地圖」是指把地圖怎麼擺？",
+   "options": [
+    "有字的那面朝下",
+    "把地圖貼在牆上",
+    "圖上的北對準自己",
+    "圖上的北對準北方"
+   ],
+   "answer": "圖上的北對準北方",
+   "explanation": "圖和實際方向一致後，就能直接對照眼前的地形。"
+  },
+  {
+   "id": "g8-activity-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下列哪一句是說出事情和自己感受的「我訊息」？",
+   "options": [
+    "我看你又忘記了",
+    "我認為你在說謊",
+    "你沒回電，我很擔心",
+    "我覺得你不負責任"
+   ],
+   "answer": "你沒回電，我很擔心",
+   "explanation": "「我訊息」說事情和感受；「我覺得你不負責任」其實是在評價對方。"
+  },
+  {
+   "id": "g8-activity-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "方位角 225 度，大約是哪一個方向？",
+   "options": [
+    "西南方",
+    "西北方",
+    "東南方",
+    "東北方"
+   ],
+   "answer": "西南方",
+   "explanation": "南是 180 度，西是 270 度，225 度剛好在中間。"
+  },
+  {
+   "id": "g8-activity-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蠶絲和羊毛，主要是由哪一種成分組成的？",
+   "options": [
+    "塑膠",
+    "蛋白質",
+    "礦物質",
+    "纖維素"
+   ],
+   "answer": "蛋白質",
+   "explanation": "動物纖維的主要成分是蛋白質，植物纖維則是纖維素。"
+  },
+  {
+   "id": "g8-activity-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "餅乾標示「每份 120 大卡，本包裝含 4 份」，整包吃完一共攝取多少熱量？",
+   "options": [
+    "30 大卡",
+    "480 大卡",
+    "120 大卡",
+    "240 大卡"
+   ],
+   "answer": "480 大卡",
+   "explanation": "120×4＝480。看標示時要先注意一包有幾份。"
+  },
+  {
+   "id": "g8-activity-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在拉上拉鍊的帳篷裡用卡式爐煮火鍋，最容易發生哪一種中毒？",
+   "options": [
+    "重金屬中毒",
+    "酒精中毒",
+    "食物中毒",
+    "一氧化碳中毒"
+   ],
+   "answer": "一氧化碳中毒",
+   "explanation": "空氣不流通時燃燒不完全，會產生無色無味的一氧化碳。"
+  },
+  {
+   "id": "g8-activity-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "沙拉油中添加維生素 E，主要是為了什麼？",
+   "options": [
+    "增加油的甜味",
+    "讓油變得濃稠",
+    "防止油脂氧化",
+    "讓油更快煮沸"
+   ],
+   "answer": "防止油脂氧化",
+   "explanation": "油脂氧化會產生油耗味，維生素 E 在這裡當作抗氧化劑。"
+  },
+  {
+   "id": "g8-activity-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "煮湯時把花椰菜的梗和葉子也一起用掉，減少廚餘。這種做法叫什麼？",
+   "options": [
+    "全食物利用",
+    "輕食主義",
+    "食品加工",
+    "食物里程"
+   ],
+   "answer": "全食物利用",
+   "explanation": "食材的各部位盡量吃完，可以減少廚餘和生產的浪費。"
+  },
+  {
+   "id": "g8-activity-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "聚酯做的運動衣洗完很快就乾，主要原因是什麼？",
+   "options": [
+    "纖維不太吸水",
+    "顏色比較深",
+    "含有天然油脂",
+    "纖維比較粗"
+   ],
+   "answer": "纖維不太吸水",
+   "explanation": "聚酯的吸濕性低，水多半留在表面，比棉更快乾。"
+  },
+  {
+   "id": "g8-activity-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "要連接一條粗繩和一條細繩，用哪一種結比較牢靠？",
+   "options": [
+    "雙套結",
+    "接繩結",
+    "雙半結",
+    "平結"
+   ],
+   "answer": "接繩結",
+   "explanation": "粗細不同時平結容易滑開，接繩結比較不會鬆脫。"
+  },
+  {
+   "id": "g8-activity-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "去程一直朝方位角 60 度走，要沿原路直線走回起點，應該朝幾度走？",
+   "options": [
+    "60 度",
+    "300 度",
+    "120 度",
+    "240 度"
+   ],
+   "answer": "240 度",
+   "explanation": "相反的方向要加或減 180 度，60＋180＝240。"
+  },
+  {
+   "id": "g8-activity-017",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想在繩子一端做一個大小固定、受力也不會縮緊的繩圈，用哪一種結？",
+   "options": [
+    "雙套結",
+    "平結",
+    "稱人結",
+    "活索結"
+   ],
+   "answer": "稱人結",
+   "explanation": "稱人結的繩圈不會越拉越緊，常用在救援和固定。"
+  },
+  {
+   "id": "g8-activity-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "買回來的罐頭兩端鼓起來了，還沒過期，應該怎麼處理？",
+   "options": [
+    "先冰一天再打開",
+    "不要打開直接丟",
+    "刺破洩氣後再吃",
+    "煮到滾燙後再吃"
+   ],
+   "answer": "不要打開直接丟",
+   "explanation": "罐頭膨脹可能是細菌生長產生氣體，不可以食用。"
+  },
+  {
+   "id": "g8-activity-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "洗標上單獨一個「圓圈」，裡面寫英文字母，說明的是哪一種處理？",
+   "options": [
+    "專業乾洗或濕洗",
+    "用低溫熨燙",
+    "在家用手搓洗",
+    "平放在陰涼處"
+   ],
+   "answer": "專業乾洗或濕洗",
+   "explanation": "圓圈是給洗衣店看的，字母代表可以使用的溶劑或方法。"
+  },
+  {
+   "id": "g8-activity-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "睡袋下面鋪睡墊，除了比較軟，最重要的功能是什麼？",
+   "options": [
+    "防止蚊蟲叮咬",
+    "讓帳篷更通風",
+    "隔絕地面的冷",
+    "避免帳篷被吹走"
+   ],
+   "answer": "隔絕地面的冷",
+   "explanation": "地面會不斷帶走體溫，睡墊能減少熱量流失。"
+  },
+  {
+   "id": "g8-activity-021",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "長得歪歪扭扭的紅蘿蔔，營養一定比長得直的差嗎？",
+   "answer": "否",
+   "explanation": "外形不影響營養，願意買「醜蔬果」可以減少食物浪費。"
+  },
+  {
+   "id": "g8-activity-022",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "使用指北針時，旁邊有鐵欄杆或手機，指針可能會不準嗎？",
+   "answer": "是",
+   "explanation": "鐵和手機裡的磁鐵會干擾指針，使用時要離遠一點。"
+  },
+  {
+   "id": "g8-activity-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "優格、味噌和泡菜，都用到哪一種加工方法？",
+   "options": [
+    "冷凍",
+    "罐裝滅菌",
+    "煙燻",
+    "發酵"
+   ],
+   "answer": "發酵",
+   "explanation": "利用微生物改變食物的風味，就是發酵。"
+  },
+  {
+   "id": "g8-activity-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同樣的燕麥片，甲包 200 公克 50 元，乙包 300 公克 66 元。每 100 公克的價格怎麼比？",
+   "options": [
+    "乙比甲便宜 3 元",
+    "甲比乙便宜 3 元",
+    "乙比甲便宜 5 元",
+    "兩包剛好一樣"
+   ],
+   "answer": "乙比甲便宜 3 元",
+   "explanation": "甲每 100 公克 25 元，乙每 100 公克 22 元，乙便宜 3 元。"
+  },
+  {
+   "id": "g8-activity-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一種衣料的纖維來自植物？",
+   "options": [
+    "尼龍",
+    "聚酯",
+    "蠶絲",
+    "亞麻"
+   ],
+   "answer": "亞麻",
+   "explanation": "棉和麻是植物纖維，蠶絲是動物纖維，尼龍和聚酯是合成纖維。"
+  },
+  {
+   "id": "g8-activity-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "包裝食品上的「CAS」標章，代表什麼？",
+   "options": [
+    "進口有機農產品",
+    "基因改造農產品",
+    "臺灣優良農產品",
+    "政府補助農產品"
+   ],
+   "answer": "臺灣優良農產品",
+   "explanation": "CAS 是臺灣優良農產品標章，產品要用國產原料並通過驗證。"
+  },
+  {
+   "id": "g8-activity-027",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "失落五階段指出人們常見的反應，每個人都會依照順序完整走過嗎？",
+   "answer": "否",
+   "explanation": "每個人的反應和時間都不同，有些階段可能跳過或重複出現。"
+  },
+  {
+   "id": "g8-activity-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "站在對方的立場，去體會他的感受和想法。這種能力叫什麼？",
+   "options": [
+    "企圖心",
+    "同理心",
+    "好奇心",
+    "好勝心"
+   ],
+   "answer": "同理心",
+   "explanation": "同理心是理解對方的感受，不等於一定要同意他。"
+  },
+  {
+   "id": "g8-activity-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小安原本不餓，看到同學都在吃新口味洋芋片，就跟著去買。這主要受到什麼影響？",
+   "options": [
+    "健康需求",
+    "飲食禁忌",
+    "同儕",
+    "價格"
+   ],
+   "answer": "同儕",
+   "explanation": "朋友的行為常影響飲食選擇，買之前先想想自己是不是真的需要。"
+  },
+  {
+   "id": "g8-activity-030",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "乾枯的河床平坦又寬敞，適合搭帳篷過夜嗎？",
+   "answer": "否",
+   "explanation": "上游下雨時，溪水可能很快暴漲，河床和沙洲都不能紮營。"
+  },
+  {
+   "id": "g8-activity-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "堆木柴時要在中間留空隙，主要是為了什麼？",
+   "options": [
+    "讓空氣流通",
+    "讓火燒得更小",
+    "讓煙往下沉",
+    "讓木柴慢慢變乾"
+   ],
+   "answer": "讓空氣流通",
+   "explanation": "燃燒需要氧氣，柴堆太密，火容易悶熄。"
+  },
+  {
+   "id": "g8-activity-032",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "在山區迷路時，沿著溪谷往下走，是最安全的下山方法嗎？",
+   "answer": "否",
+   "explanation": "溪谷常有斷崖、瀑布和暴漲的溪水，國家公園提醒不要下切溪谷。"
+  },
+  {
+   "id": "g8-activity-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "羊毛衣穿起來很保暖，主要是因為什麼？",
+   "options": [
+    "羊毛會自己發熱",
+    "纖維間留住空氣",
+    "羊毛顏色比較深",
+    "羊毛完全不透氣"
+   ],
+   "answer": "纖維間留住空氣",
+   "explanation": "羊毛捲曲蓬鬆，留住很多不流動的空氣，熱不容易散掉。"
+  },
+  {
+   "id": "g8-activity-034",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "爬山時吃剩的果皮會自然分解，可以直接丟在步道旁嗎？",
+   "answer": "否",
+   "explanation": "果皮分解很慢，還會改變野生動物的覓食習慣，要帶下山。"
+  },
+  {
+   "id": "g8-activity-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「無痕山林」原則中，看到漂亮的石頭只拍照、不帶走，符合哪一項？",
+   "options": [
+    "減低用火衝擊",
+    "考量其他使用者",
+    "事前規劃準備",
+    "保持原有風貌"
+   ],
+   "answer": "保持原有風貌",
+   "explanation": "自然和人文的東西留在原地，讓後面的人也能看見。"
+  },
+  {
+   "id": "g8-activity-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "餅乾包裝上的內容物依序寫著「糖、麵粉、奶油、鹽」。依照規定，含量最多的是哪一樣？",
+   "options": [
+    "糖",
+    "奶油",
+    "麵粉",
+    "鹽"
+   ],
+   "answer": "糖",
+   "explanation": "兩種以上的原料，要依含量由高到低排列，最前面的最多。"
+  },
+  {
+   "id": "g8-activity-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "喜歡按照規則，把資料和帳目整理得很清楚的人，在荷倫的六種類型中最接近哪一型？",
+   "options": [
+    "實用型",
+    "藝術型",
+    "事務型",
+    "企業型"
+   ],
+   "answer": "事務型",
+   "explanation": "事務型重視規則和條理，例如會計、文書人員。"
+  },
+  {
+   "id": "g8-activity-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩個人都想用操場，最後決定一人用半小時，各讓一步。這是哪一種處理衝突的方式？",
+   "options": [
+    "競爭",
+    "妥協",
+    "順從",
+    "逃避"
+   ],
+   "answer": "妥協",
+   "explanation": "妥協是雙方都放棄一部分，換取可以接受的結果。"
+  },
+  {
+   "id": "g8-activity-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "巧克力的原料沒有花生，包裝卻寫「本產品生產線也處理花生」。這是在提醒什麼？",
+   "options": [
+    "吃起來像花生",
+    "花生用量比較少",
+    "花生口味即將上市",
+    "可能沾到花生"
+   ],
+   "answer": "可能沾到花生",
+   "explanation": "同一條生產線可能殘留微量花生，對花生過敏的人要避開。"
+  },
+  {
+   "id": "g8-activity-040",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "深色牛仔褲翻到反面再洗，可以減少外側磨損和褪色嗎？",
+   "answer": "是",
+   "explanation": "洗衣時摩擦的是翻到外面的反面，正面的顏色比較不會掉。"
+  },
+  {
+   "id": "g8-activity-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下列哪一種水果，是我國規定包裝食品必須標示的過敏原？",
+   "options": [
+    "香蕉",
+    "鳳梨",
+    "芒果",
+    "西瓜"
+   ],
+   "answer": "芒果",
+   "explanation": "應標示的過敏原還有甲殼類、花生、牛奶、羊奶、蛋、堅果等。"
+  },
+  {
+   "id": "g8-activity-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「我每次都一定要第一名，不然就是失敗者。」這種想法最大的問題是什麼？",
+   "options": [
+    "太過客觀",
+    "太過具體",
+    "太過謹慎",
+    "太過絕對"
+   ],
+   "answer": "太過絕對",
+   "explanation": "「每次」「一定」是絕對化的要求，屬於非理性想法。"
+  },
+  {
+   "id": "g8-activity-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "果醬加了大量的糖，可以放得比較久，主要是因為糖有什麼作用？",
+   "options": [
+    "減少可利用的水",
+    "直接殺死所有細菌",
+    "降低果醬的溫度",
+    "增加果醬的氧氣"
+   ],
+   "answer": "減少可利用的水",
+   "explanation": "糖會抓住水分，微生物能利用的水變少，就不容易生長。"
+  },
+  {
+   "id": "g8-activity-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "洗標上的「正方形」圖案，說明的是哪一種處理？",
+   "options": [
+    "乾洗",
+    "乾燥",
+    "水洗",
+    "漂白"
+   ],
+   "answer": "乾燥",
+   "explanation": "正方形裡再畫圓圈，代表可以用烘衣機翻滾烘乾。"
+  },
+  {
+   "id": "g8-activity-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用木柴生火時，火種點著以後，應該先加上哪一種木柴？",
+   "options": [
+    "沾溼的樹皮",
+    "乾燥的細枝",
+    "剛砍的樹枝",
+    "又粗又長的木頭"
+   ],
+   "answer": "乾燥的細枝",
+   "explanation": "細枝容易點燃，火穩定後再慢慢加粗的木柴。"
+  },
+  {
+   "id": "g8-activity-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "嫘縈摸起來柔軟、有光澤，它是用哪一種原料加工做成的？",
+   "options": [
+    "木漿",
+    "石油",
+    "蠶繭",
+    "羊毛"
+   ],
+   "answer": "木漿",
+   "explanation": "嫘縈是把木漿等植物原料溶解後再製成的纖維，屬於再生纖維。"
+  },
+  {
+   "id": "g8-activity-047",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「求生 333 法則」中，風雨嚴寒時若沒有「什麼」，大約 3 小時就有生命危險？",
+   "options": [
+    "手機訊號",
+    "飲水",
+    "食物",
+    "遮蔽保暖"
+   ],
+   "answer": "遮蔽保暖",
+   "explanation": "嚴苛環境下體溫流失很快，保暖要比找水、找食物優先。"
+  },
+  {
+   "id": "g8-activity-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "戶外的「洋蔥式」穿法分三層，最貼身的那一層主要功能是什麼？",
+   "options": [
+    "擋風",
+    "防雨",
+    "排汗",
+    "保暖"
+   ],
+   "answer": "排汗",
+   "explanation": "貼身層把汗排開，中間層保暖，最外層防風防雨。"
+  },
+  {
+   "id": "g8-activity-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "傳統的定向越野比賽，主要要用哪兩樣工具找到檢查點？",
+   "options": [
+    "碼錶和計步器",
+    "無線電和望遠鏡",
+    "地圖和衛星手錶",
+    "地圖和指北針"
+   ],
+   "answer": "地圖和指北針",
+   "explanation": "定向越野就是用地圖和指北針，依序找到各檢查點。"
+  },
+  {
+   "id": "g8-activity-050",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "情緒的 ABC 理論中，A 是發生的事件，C 是情緒結果，B 是什麼？",
+   "options": [
+    "事後採取的行動",
+    "對事件的想法",
+    "事件發生的時間",
+    "別人給的建議"
+   ],
+   "answer": "對事件的想法",
+   "explanation": "同一件事，想法不同，產生的情緒就不同。"
+  },
+  {
+   "id": "g8-activity-051",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "有「健康食品」標章的產品，可以宣稱能治療疾病嗎？",
+   "answer": "否",
+   "explanation": "健康食品不是藥品，法律規定不可以宣稱有醫療效能。"
+  },
+  {
+   "id": "g8-activity-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安當店員時練出的溝通能力，改行當導遊也用得上。這種能力稱為什麼？",
+   "options": [
+    "可轉移能力",
+    "天生的本能",
+    "工作價值觀",
+    "專業證照"
+   ],
+   "answer": "可轉移能力",
+   "explanation": "溝通、時間管理等能力換到別的工作仍然有用，叫可轉移能力。"
+  },
+  {
+   "id": "g8-activity-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "步道中間有泥水，無痕山林建議還是走在步道上，不要從旁邊繞。這是為了什麼？",
+   "options": [
+    "防止鞋底沾到草籽",
+    "避免踩到別人腳印",
+    "避免步道越踩越寬",
+    "這樣走比較省力"
+   ],
+   "answer": "避免步道越踩越寬",
+   "explanation": "從旁邊繞會踩壞植物，讓泥濘範圍和步道越變越寬。"
+  },
+  {
+   "id": "g8-activity-054",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "T 恤的布有彈性、容易拉伸，通常是用哪一種方式做成的？",
+   "options": [
+    "梭織",
+    "針織",
+    "編藤",
+    "壓製"
+   ],
+   "answer": "針織",
+   "explanation": "針織由線圈串成，有彈性；襯衫常用的梭織布比較不會拉伸。"
+  },
+  {
+   "id": "g8-activity-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "做鬆餅時加入膨脹劑（如泡打粉），主要是為了什麼？",
+   "options": [
+    "讓口感鬆軟",
+    "增加鹹味",
+    "讓顏色變紅",
+    "延長保存期限"
+   ],
+   "answer": "讓口感鬆軟",
+   "explanation": "膨脹劑會產生氣體，讓麵糊膨脹，吃起來鬆軟。"
+  },
+  {
+   "id": "g8-activity-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "保久乳沒開封時可以放在室溫，主要原因是什麼？",
+   "options": [
+    "已經把水分除去",
+    "加了很多防腐劑",
+    "加入大量的糖",
+    "高溫滅菌後密封"
+   ],
+   "answer": "高溫滅菌後密封",
+   "explanation": "牛奶經過高溫處理，再裝進無菌容器密封，微生物不容易生長。"
+  },
+  {
+   "id": "g8-activity-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "應徵工作時，把學歷、經歷和專長整理給對方看的文件叫什麼？",
+   "options": [
+    "契約書",
+    "估價單",
+    "履歷表",
+    "通知單"
+   ],
+   "answer": "履歷表",
+   "explanation": "履歷表要寫得真實、清楚，讓對方快速了解你。"
+  },
+  {
+   "id": "g8-activity-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "先把食物冷凍，再抽真空讓冰直接變成水蒸氣，是哪一種加工方法？",
+   "options": [
+    "真空包裝",
+    "熱風乾燥",
+    "冷凍乾燥",
+    "低溫殺菌"
+   ],
+   "answer": "冷凍乾燥",
+   "explanation": "冷凍乾燥在低溫下除去水分，比較能保留形狀和風味。"
+  },
+  {
+   "id": "g8-activity-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "定向越野地圖上，起點通常用哪一個符號表示？",
+   "options": [
+    "三角形",
+    "正方形",
+    "兩個同心圓",
+    "一個圓圈"
+   ],
+   "answer": "三角形",
+   "explanation": "三角形是起點，圓圈是檢查點，兩個同心圓是終點。"
+  },
+  {
+   "id": "g8-activity-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "營火結束後要怎麼處理，才能確定完全熄滅？",
+   "options": [
+    "看不到火焰就離開",
+    "等煙變白就離開",
+    "蓋上一層乾落葉",
+    "澆水翻攪到完全涼透"
+   ],
+   "answer": "澆水翻攪到完全涼透",
+   "explanation": "表面沒有火焰，底下的餘燼仍可能復燃，要澆水、翻攪到涼透。"
+  },
+  {
+   "id": "g8-activity-061",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "洗標的圖案上打了一個大叉，代表不可以這樣處理嗎？",
+   "answer": "是",
+   "explanation": "例如熨斗上打叉就是不可熨燙，三角形上打叉就是不可漂白。"
+  },
+  {
+   "id": "g8-activity-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "香腸加入亞硝酸鹽，除了維持紅色，最重要的作用是什麼？",
+   "options": [
+    "讓肉吃起來更甜",
+    "抑制肉毒桿菌",
+    "增加肉的分量",
+    "補充蛋白質"
+   ],
+   "answer": "抑制肉毒桿菌",
+   "explanation": "亞硝酸鹽是保色劑，也能防止肉毒桿菌中毒，用量有法定上限。"
+  },
+  {
+   "id": "g8-activity-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "紮營時，炊事區應該設在睡覺帳篷的哪一邊，煙才不會吹進帳篷？",
+   "options": [
+    "上風處",
+    "下風處",
+    "正中央",
+    "緊貼門口"
+   ],
+   "answer": "下風處",
+   "explanation": "風從帳篷吹向炊事區，煙和火星就會往外飄。"
+  },
+  {
+   "id": "g8-activity-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "要把繩子快速繫在木樁或橫竿上，也常當作綑綁的起頭，用哪一種結？",
+   "options": [
+    "雙套結",
+    "平結",
+    "接繩結",
+    "8 字結"
+   ],
+   "answer": "雙套結",
+   "explanation": "雙套結繞在柱子上打成，是很多繩索工程的起頭。"
+  },
+  {
+   "id": "g8-activity-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "護理師在外面不談論病人的病情，主要是遵守哪一項職業道德？",
+   "options": [
+    "廉潔不收禮",
+    "誠實告知",
+    "公平對待",
+    "保守祕密"
+   ],
+   "answer": "保守祕密",
+   "explanation": "從工作中知道的個人隱私，不可以隨便說出去。"
+  },
+  {
+   "id": "g8-activity-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩人都要同一顆橘子，談過才知道一個要皮、一個要果肉，於是各拿所需。這是哪種處理衝突的方式？",
+   "options": [
+    "逃避",
+    "競爭",
+    "合作",
+    "妥協"
+   ],
+   "answer": "合作",
+   "explanation": "合作是找出雙方真正的需要，讓兩邊都得到滿足，不是各讓一步。"
+  },
+  {
+   "id": "g8-activity-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在空曠處用「後方交會法」畫線找自己的位置，至少要用幾個圖上也有的地標？",
+   "options": [
+    "2 個",
+    "0 個",
+    "1 個",
+    "5 個"
+   ],
+   "answer": "2 個",
+   "explanation": "從兩個地標各畫一條方位線，交叉的地方就是自己的位置；用三個會更準。"
+  },
+  {
+   "id": "g8-activity-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一個人一生中扮演的各種角色、學習和工作的整個歷程，稱為什麼？",
+   "options": [
+    "薪資",
+    "職位",
+    "職業",
+    "生涯"
+   ],
+   "answer": "生涯",
+   "explanation": "職業只是生涯的一部分，生涯還包括學習、家庭和休閒。"
+  },
+  {
+   "id": "g8-activity-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "卡式爐放上比爐子還大的鍋子，為什麼很危險？",
+   "options": [
+    "食物會煮不熟",
+    "鍋子會變太輕",
+    "瓦斯罐會過熱",
+    "火會立刻熄滅"
+   ],
+   "answer": "瓦斯罐會過熱",
+   "explanation": "大鍋會把熱反射到瓦斯罐，可能造成爆炸。"
+  },
+  {
+   "id": "g8-activity-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用燃燒法分辨衣料，燒起來味道像燒紙的，最可能是哪一種？",
+   "options": [
+    "羊毛",
+    "棉",
+    "聚酯",
+    "蠶絲"
+   ],
+   "answer": "棉",
+   "explanation": "棉和紙的主要成分都是纖維素，羊毛和蠶絲燒起來像燒頭髮。"
+  },
+  {
+   "id": "g8-activity-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "帳篷的營繩常打一種可以滑動的結，主要好處是什麼？",
+   "options": [
+    "能承受更大的風",
+    "拆的時候不用解開",
+    "能調整繩子鬆緊",
+    "能讓繩子防水"
+   ],
+   "answer": "能調整繩子鬆緊",
+   "explanation": "下雨或颳風後營繩會鬆，推動繩結就能重新拉緊。"
+  },
+  {
+   "id": "g8-activity-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "洗標上的「三角形」圖案，說明的是哪一種處理？",
+   "options": [
+    "水洗",
+    "熨燙",
+    "乾燥",
+    "漂白"
+   ],
+   "answer": "漂白",
+   "explanation": "三角形說明能不能漂白，打叉就代表不可漂白。"
+  },
+  {
+   "id": "g8-activity-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "洗標的水盆裡畫了一隻手，代表什麼？",
+   "options": [
+    "不可碰水",
+    "要用手洗",
+    "只能乾洗",
+    "要戴手套"
+   ],
+   "answer": "要用手洗",
+   "explanation": "手洗圖案代表布料比較脆弱，要輕柔地用手洗。"
+  },
+  {
+   "id": "g8-activity-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "裝登山背包時，比較重的物品放在哪裡，背起來最穩？",
+   "options": [
+    "靠近背部的地方",
+    "背包最頂端外面",
+    "最外側的口袋",
+    "左右兩邊耳袋"
+   ],
+   "answer": "靠近背部的地方",
+   "explanation": "重物靠近背部，重心不會往後拉，走起來比較穩。"
+  },
+  {
+   "id": "g8-activity-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "營養標示中，「鈉」的含量是用哪一個單位表示？",
+   "options": [
+    "毫升",
+    "大卡",
+    "毫克",
+    "公斤"
+   ],
+   "answer": "毫克",
+   "explanation": "鈉用毫克表示，熱量用大卡，蛋白質、脂肪和糖用公克。"
+  },
+  {
+   "id": "g8-activity-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "要連接兩條粗細相同的繩子，或綁好繃帶，常用哪一種扁平的結？",
+   "options": [
+    "雙套結",
+    "稱人結",
+    "營繩結",
+    "平結"
+   ],
+   "answer": "平結",
+   "explanation": "平結結形扁平，適合兩條粗細相同的繩子。"
+  },
+  {
+   "id": "g8-activity-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "衣櫃裡放「萘丸」防蟲，可能讓哪一種人發生溶血，必須避免接觸？",
+   "options": [
+    "蠶豆症患者",
+    "對花粉過敏的人",
+    "乳糖不耐症的人",
+    "苯酮尿症患者"
+   ],
+   "answer": "蠶豆症患者",
+   "explanation": "蠶豆症患者接觸萘丸或它的氣味，可能引發急性溶血。"
+  },
+  {
+   "id": "g8-activity-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在山裡迷路又沒有手機訊號，怎麼做最能幫助搜救人員找到你？",
+   "options": [
+    "脫下鮮豔的外套",
+    "留在原地發出信號",
+    "往溪谷一直走",
+    "關掉所有的燈光"
+   ],
+   "answer": "留在原地發出信號",
+   "explanation": "迷路後不要亂走，用哨音、燈光或鮮豔的衣物讓人注意到你。"
+  },
+  {
+   "id": "g8-activity-079",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "含有甜味劑「阿斯巴甜」的食品，要標示提醒哪一種人不宜使用？",
+   "options": [
+    "苯酮尿症患者",
+    "氣喘患者",
+    "乳糖不耐症的人",
+    "蠶豆症患者"
+   ],
+   "answer": "苯酮尿症患者",
+   "explanation": "阿斯巴甜含有苯丙胺酸，苯酮尿症患者無法正常代謝。"
+  },
+  {
+   "id": "g8-activity-080",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "運送距離短的食物，碳足跡仍然有可能比遠方運來的高嗎？",
+   "answer": "是",
+   "explanation": "如果用加熱的溫室栽培，生產時用掉的能源可能比運送還多。"
+  },
+  {
+   "id": "g8-activity-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "奈史密斯定律：走 5 公里算 1 小時，每爬升 600 公尺加 1 小時。走 10 公里又爬升 600 公尺要多久？",
+   "options": [
+    "4 小時",
+    "5 小時",
+    "3 小時",
+    "2 小時"
+   ],
+   "answer": "3 小時",
+   "explanation": "10÷5＝2 小時，爬升再加 1 小時，一共 3 小時，還沒算休息。"
+  },
+  {
+   "id": "g8-activity-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "洗標的水盆下面畫了一條橫線，代表什麼？",
+   "options": [
+    "要多洗一次",
+    "一定要用熱水",
+    "水只能裝一半",
+    "洗的時候要輕柔"
+   ],
+   "answer": "洗的時候要輕柔",
+   "explanation": "橫線代表減少攪動和脫水力道，兩條橫線要更輕柔。"
+  },
+  {
+   "id": "g8-activity-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同樣重的水果從國外運來，用哪一種運輸方式，排放的溫室氣體通常最多？",
+   "options": [
+    "海運",
+    "空運",
+    "鐵路",
+    "貨櫃車"
+   ],
+   "answer": "空運",
+   "explanation": "飛機耗油多，每公斤貨物每公里的排放量遠高於船和火車。"
+  },
+  {
+   "id": "g8-activity-084",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "看起來很清澈的溪水，也可能含有讓人生病的細菌或寄生蟲嗎？",
+   "answer": "是",
+   "explanation": "細菌和寄生蟲用眼睛看不見，溪水要過濾並煮沸才能喝。"
+  },
+  {
+   "id": "g8-activity-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "洗標的水盆裡寫著「40」，代表什麼？",
+   "options": [
+    "加水 40 公升",
+    "水溫至少 40 度",
+    "浸泡 40 分鐘",
+    "水溫最高 40 度"
+   ],
+   "answer": "水溫最高 40 度",
+   "explanation": "數字是可以使用的最高水溫，超過可能縮水或變形。"
+  },
+  {
+   "id": "g8-activity-086",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "食品超過有效日期以後，店家只要降價就可以繼續賣嗎？",
+   "answer": "否",
+   "explanation": "食品安全衛生管理法規定，超過有效日期的食品不可以販賣。"
+  },
+  {
+   "id": "g8-activity-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "喜歡帶領團隊、說服別人、爭取業績的人，在荷倫的六種類型中最接近哪一型？",
+   "options": [
+    "事務型",
+    "企業型",
+    "研究型",
+    "社會型"
+   ],
+   "answer": "企業型",
+   "explanation": "企業型喜歡領導和說服，例如業務、經理。"
+  },
+  {
+   "id": "g8-activity-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「磁偏角」指的是哪兩個方向之間的夾角？",
+   "options": [
+    "磁北和真北",
+    "真北和正東",
+    "前進方向和磁北",
+    "磁北和磁南"
+   ],
+   "answer": "磁北和真北",
+   "explanation": "指北針指的是磁北，和地圖上的真北常常有一點差距。"
+  },
+  {
+   "id": "g8-activity-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小安走 100 公尺大約要 150 步。他沿著步道走了 300 步，大約走了多遠？",
+   "options": [
+    "150 公尺",
+    "300 公尺",
+    "200 公尺",
+    "450 公尺"
+   ],
+   "answer": "200 公尺",
+   "explanation": "300 步是 150 步的 2 倍，所以大約是 200 公尺。"
+  },
+  {
+   "id": "g8-activity-090",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "手機沒有行動網路訊號時，仍然可以靠衛星訊號定位嗎？",
+   "answer": "是",
+   "explanation": "GPS 接收衛星訊號，不需要網路；但地圖要先下載成離線地圖。"
+  },
+  {
+   "id": "g8-activity-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "荷倫把職業興趣分成六型。喜歡修理機器、動手操作工具的人，最接近哪一型？",
+   "options": [
+    "社會型",
+    "藝術型",
+    "事務型",
+    "實用型"
+   ],
+   "answer": "實用型",
+   "explanation": "實用型喜歡具體的操作，例如修車、木工、農業。"
+  },
+  {
+   "id": "g8-activity-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "方位角從正北開始，順時針計算。方位角 90 度是哪一個方向？",
+   "options": [
+    "西方",
+    "南方",
+    "東方",
+    "北方"
+   ],
+   "answer": "東方",
+   "explanation": "北是 0 度、東是 90 度、南是 180 度、西是 270 度。"
+  },
+  {
+   "id": "g8-activity-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "洗標的熨斗圖案裡，點數越多代表什麼？",
+   "options": [
+    "要噴的水越多",
+    "可用溫度越高",
+    "要燙的次數越多",
+    "要燙的時間越長"
+   ],
+   "answer": "可用溫度越高",
+   "explanation": "一點是低溫，兩點是中溫，三點是高溫。"
+  },
+  {
+   "id": "g8-activity-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "庫伯勒－羅斯提出的失落五階段中，「這不是真的，一定弄錯了」是哪一個階段？",
+   "options": [
+    "否認",
+    "接受",
+    "憤怒",
+    "沮喪"
+   ],
+   "answer": "否認",
+   "explanation": "五階段是否認、憤怒、討價還價、沮喪、接受，不一定照順序。"
+  },
+  {
+   "id": "g8-activity-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "衣服沾到血漬，應該先用哪一種水處理？",
+   "options": [
+    "溫熱的水",
+    "冷水",
+    "熱鹽水",
+    "滾燙的水"
+   ],
+   "answer": "冷水",
+   "explanation": "熱水會讓血液的蛋白質凝固，更難洗掉，所以要用冷水。"
+  },
+  {
+   "id": "g8-activity-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "喜歡教導別人、照顧別人的人，在荷倫的六種類型中最接近哪一型？",
+   "options": [
+    "社會型",
+    "研究型",
+    "事務型",
+    "實用型"
+   ],
+   "answer": "社會型",
+   "explanation": "社會型喜歡與人互動、幫助別人，例如老師、社工。"
+  },
+  {
+   "id": "g8-activity-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "廚餘送進掩埋場，在缺氧環境下分解，會產生哪一種溫室氣體？",
+   "options": [
+    "氮氣",
+    "氫氣",
+    "甲烷",
+    "氧氣"
+   ],
+   "answer": "甲烷",
+   "explanation": "甲烷的暖化能力比二氧化碳強，減少剩食也能減碳。"
+  },
+  {
+   "id": "g8-activity-098",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在臺灣山區，哪一種植物的葉子長滿刺毛，碰到皮膚會又刺又痛？",
+   "options": [
+    "月桃",
+    "姑婆芋",
+    "山蘇",
+    "咬人貓"
+   ],
+   "answer": "咬人貓",
+   "explanation": "咬人貓的刺毛有刺激性物質，在林道邊很常見，不要隨手觸摸。"
+  },
+  {
+   "id": "g8-activity-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "計算一瓶飲料的「碳足跡」，要算進哪些階段的排放？",
+   "options": [
+    "只有喝完丟掉時",
+    "只有工廠製造時",
+    "從原料到廢棄處理",
+    "只有運送到店裡時"
+   ],
+   "answer": "從原料到廢棄處理",
+   "explanation": "碳足跡計算產品整個生命週期排放的溫室氣體。"
+  },
+  {
+   "id": "g8-activity-100",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用含氯漂白水洗羊毛或蠶絲的衣服，會傷害纖維嗎？",
+   "answer": "是",
+   "explanation": "羊毛和蠶絲是蛋白質纖維，含氯漂白水會讓它變黃、受損。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

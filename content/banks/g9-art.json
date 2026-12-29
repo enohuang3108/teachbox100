@@ -1,0 +1,1320 @@
+{
+ "id": "g9-art",
+ "title": "108 課綱 9 年級藝術",
+ "grade": 9,
+ "subject": "藝術",
+ "questions": [
+  {
+   "id": "g9-art-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日本的傳統樂器「尺八」，屬於哪一類樂器？",
+   "options": [
+    "撥弦樂器",
+    "拉弦樂器",
+    "吹管樂器",
+    "打擊樂器"
+   ],
+   "answer": "吹管樂器",
+   "explanation": "尺八多用竹子製成，標準長度約一尺八寸，因此得名。"
+  },
+  {
+   "id": "g9-art-002",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "鋼骨結構和有防墜裝置的電梯，是摩天大樓能出現的重要原因嗎？",
+   "answer": "是",
+   "explanation": "鋼骨撐起高樓的重量，電梯讓人方便到達高樓層。"
+  },
+  {
+   "id": "g9-art-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "約翰．凱吉使用的「預置鋼琴」，是怎麼改變音色的？",
+   "options": [
+    "在琴弦間夾東西",
+    "把琴身換成金屬",
+    "用電腦代替人彈",
+    "把琴鍵全部拆掉"
+   ],
+   "answer": "在琴弦間夾東西",
+   "explanation": "在弦間夾入螺絲、橡皮等物品，鋼琴會發出像打擊樂的聲音。"
+  },
+  {
+   "id": "g9-art-004",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "鋼琴調音師主要的工作，是教人彈鋼琴嗎？",
+   "answer": "否",
+   "explanation": "調音師調整琴弦的鬆緊，讓每個音的音高準確。"
+  },
+  {
+   "id": "g9-art-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "MIDI 檔案裡，記錄的主要是什麼？",
+   "options": [
+    "掃描的樂譜圖片",
+    "錄下來的真實聲波",
+    "歌手演唱的影像",
+    "音高、時間等指令"
+   ],
+   "answer": "音高、時間等指令",
+   "explanation": "MIDI 記錄「何時、奏哪個音、多用力」，可以換不同音色播放。"
+  },
+  {
+   "id": "g9-art-006",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「無調性」音樂，是指沒有明確的主音當作中心嗎？",
+   "answer": "是",
+   "explanation": "傳統調性音樂會回到主音，無調性音樂則避免這種中心感。"
+  },
+  {
+   "id": "g9-art-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "傳統藍調最常見的樂曲形式，一段有幾個小節？",
+   "options": [
+    "8 小節",
+    "12 小節",
+    "16 小節",
+    "32 小節"
+   ],
+   "answer": "12 小節",
+   "explanation": "十二小節藍調有固定的和弦進行，影響了爵士與搖滾樂。"
+  },
+  {
+   "id": "g9-art-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "動畫每秒播放 24 格，若每張圖都連用兩格，一秒要畫幾張圖？",
+   "options": [
+    "48 張",
+    "6 張",
+    "12 張",
+    "24 張"
+   ],
+   "answer": "12 張",
+   "explanation": "24 格除以 2 等於 12 張，這種作法俗稱「一拍二」。"
+  },
+  {
+   "id": "g9-art-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "以水面當舞臺、用長竿在水下操作木偶，是哪一國的傳統偶戲？",
+   "options": [
+    "泰國",
+    "日本",
+    "印尼",
+    "越南"
+   ],
+   "answer": "越南",
+   "explanation": "水上木偶戲起源於越南北部紅河三角洲的農村。"
+  },
+  {
+   "id": "g9-art-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "拍片前，把每個鏡頭的構圖畫成一格一格草圖，叫什麼？",
+   "options": [
+    "分鏡圖",
+    "電影海報",
+    "場記表",
+    "劇照"
+   ],
+   "answer": "分鏡圖",
+   "explanation": "分鏡圖幫助導演、攝影和美術先溝通好畫面。"
+  },
+  {
+   "id": "g9-art-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "為戲劇《皮爾金》寫作配樂的葛利格，是哪一國的作曲家？",
+   "options": [
+    "俄國",
+    "挪威",
+    "丹麥",
+    "奧地利"
+   ],
+   "answer": "挪威",
+   "explanation": "葛利格是挪威國民樂派代表，〈清晨〉就出自這部作品。"
+  },
+  {
+   "id": "g9-art-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "印象樂派的「印象」一詞，是借用自哪一種藝術的流派？",
+   "options": [
+    "建築",
+    "戲劇",
+    "舞蹈",
+    "繪畫"
+   ],
+   "answer": "繪畫",
+   "explanation": "名稱來自以莫內等人為代表的印象派繪畫。"
+  },
+  {
+   "id": "g9-art-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1895 年在巴黎公開售票放映電影，被視為電影開端的是誰？",
+   "options": [
+    "孟格菲兄弟",
+    "盧米埃兄弟",
+    "格林兄弟",
+    "萊特兄弟"
+   ],
+   "answer": "盧米埃兄弟",
+   "explanation": "盧米埃兄弟用自己發明的電影機，放映《工廠下班》等短片。"
+  },
+  {
+   "id": "g9-art-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "達利畫出軟軟垂下的時鐘，屬於哪一個藝術流派？",
+   "options": [
+    "極簡主義",
+    "立體派",
+    "超現實主義",
+    "印象派"
+   ],
+   "answer": "超現實主義",
+   "explanation": "超現實主義常描繪夢境與潛意識中的景象。"
+  },
+  {
+   "id": "g9-art-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蓋希文的《藍色狂想曲》，把古典音樂和哪一種音樂結合在一起？",
+   "options": [
+    "爵士樂",
+    "雷鬼樂",
+    "搖滾樂",
+    "電子音樂"
+   ],
+   "answer": "爵士樂",
+   "explanation": "1924 年首演，開頭單簧管的滑音非常有名。"
+  },
+  {
+   "id": "g9-art-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "爵士樂手依照和弦，當場創作出新的旋律，叫什麼？",
+   "options": [
+    "即興演奏",
+    "齊奏",
+    "移調",
+    "視譜演奏"
+   ],
+   "answer": "即興演奏",
+   "explanation": "即興是爵士樂最重要的特色之一。"
+  },
+  {
+   "id": "g9-art-017",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "行為藝術是以藝術家的身體和行動，當作作品的主要內容嗎？",
+   "answer": "是",
+   "explanation": "行為藝術常在現場進行，之後用照片或影片保存紀錄。"
+  },
+  {
+   "id": "g9-art-018",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "荀白克的「十二音列」作法，讓十二個半音怎麼出現？",
+   "options": [
+    "全部同時響起",
+    "只選其中七個",
+    "依排好的順序",
+    "反覆強調第一音"
+   ],
+   "answer": "依排好的順序",
+   "explanation": "先把十二個音排成一列，再依序使用，不讓任何一音成為中心。"
+  },
+  {
+   "id": "g9-art-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "觀念藝術認為，一件作品最重要的是什麼？",
+   "options": [
+    "材料的貴重",
+    "畫面的逼真",
+    "手工的精細",
+    "背後的想法"
+   ],
+   "answer": "背後的想法",
+   "explanation": "觀念藝術重視想法勝過外形，有時只用文字就能成為作品。"
+  },
+  {
+   "id": "g9-art-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "搖滾樂團的基本編制，除了電吉他、電貝斯，還有哪一種樂器？",
+   "options": [
+    "豎琴",
+    "爵士鼓",
+    "定音鼓",
+    "木琴"
+   ],
+   "answer": "爵士鼓",
+   "explanation": "爵士鼓由一人操作大鼓、小鼓、銅鈸等，負責節奏。"
+  },
+  {
+   "id": "g9-art-021",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "論壇劇場演出時，觀眾可以上臺取代角色、嘗試改變結果嗎？",
+   "answer": "是",
+   "explanation": "觀眾從旁觀者變成參與者，一起思考解決問題的方法。"
+  },
+  {
+   "id": "g9-art-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "美術館向別館借展品，開箱後要先檢查並寫下狀況報告，主要是為了什麼？",
+   "options": [
+    "決定展出的位置",
+    "確認有沒有損傷",
+    "判斷作品的真假",
+    "估計作品的價格"
+   ],
+   "answer": "確認有沒有損傷",
+   "explanation": "留下狀況報告，才能分清楚運送和展出過程中有沒有受損。"
+  },
+  {
+   "id": "g9-art-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用長木管吹出低沉持續聲響的迪吉里杜管，是哪裡原住民族的樂器？",
+   "options": [
+    "夏威夷",
+    "加拿大",
+    "澳洲",
+    "紐西蘭"
+   ],
+   "answer": "澳洲",
+   "explanation": "傳統上用被白蟻蛀空的尤加利樹幹製作。"
+  },
+  {
+   "id": "g9-art-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日本的盆舞，原本和哪一種習俗有關？",
+   "options": [
+    "慶祝新年到來",
+    "祈求航海平安",
+    "祝賀小孩成年",
+    "迎送祖先的靈魂"
+   ],
+   "answer": "迎送祖先的靈魂",
+   "explanation": "盆舞在盂蘭盆節時跳，大家常圍成圓圈一起舞動。"
+  },
+  {
+   "id": "g9-art-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用重複的線條與幾何圖形，讓平面看起來在波動或閃爍，是哪種藝術？",
+   "options": [
+    "歐普藝術",
+    "行為藝術",
+    "普普藝術",
+    "地景藝術"
+   ],
+   "answer": "歐普藝術",
+   "explanation": "歐普（Op）是 optical 的縮寫，利用視覺錯覺創作。"
+  },
+  {
+   "id": "g9-art-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "懸絲傀儡戲的偶，動作主要由操偶師怎麼控制？",
+   "options": [
+    "用燈光照出影子",
+    "從下方推木桿",
+    "從上方拉動細線",
+    "把手伸進偶裡"
+   ],
+   "answer": "從上方拉動細線",
+   "explanation": "傀儡的頭、手、腳都接上線，操偶師在上方牽動線板。"
+  },
+  {
+   "id": "g9-art-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "藍調音樂裡的「藍調音」，是把音階中的某些音怎麼處理？",
+   "options": [
+    "稍微升高",
+    "稍微降低",
+    "拉長一倍",
+    "全部省略"
+   ],
+   "answer": "稍微降低",
+   "explanation": "常把第三、第五、第七音唱低或奏低一點，帶出憂鬱感。"
+  },
+  {
+   "id": "g9-art-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "日本文樂的主要角色人偶，通常由幾個人一起操作？",
+   "options": [
+    "2 人",
+    "5 人",
+    "1 人",
+    "3 人"
+   ],
+   "answer": "3 人",
+   "explanation": "一人操作頭與右手，一人操作左手，一人操作雙腳。"
+  },
+  {
+   "id": "g9-art-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "常畫永遠走不完的樓梯等不可能空間，這位荷蘭版畫家是誰？",
+   "options": [
+    "艾雪",
+    "蒙德里安",
+    "維梅爾",
+    "梵谷"
+   ],
+   "answer": "艾雪",
+   "explanation": "艾雪的《上升與下降》畫了一圈走不完的樓梯。"
+  },
+  {
+   "id": "g9-art-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "希臘帕德嫩神殿的石柱，中段刻意做得微微鼓起，一般認為是為了什麼？",
+   "options": [
+    "方便雕刻文字",
+    "節省石材用量",
+    "修正視覺誤差",
+    "承受更多重量"
+   ],
+   "answer": "修正視覺誤差",
+   "explanation": "完全筆直的柱子遠看會像中間凹進去，微微鼓起反而看起來筆直。"
+  },
+  {
+   "id": "g9-art-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "動畫師先畫出動作的起點、終點等重要姿勢，這些畫面叫什麼？",
+   "options": [
+    "關鍵影格",
+    "背景圖層",
+    "中間影格",
+    "片尾字幕"
+   ],
+   "answer": "關鍵影格",
+   "explanation": "畫好關鍵影格，再補上中間影格，動作就會連貫。"
+  },
+  {
+   "id": "g9-art-032",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "在售票演唱會上演唱別人仍受著作權保護的歌曲，要先取得授權嗎？",
+   "answer": "是",
+   "explanation": "公開演出是著作權人的權利，售票演出要先取得授權。"
+  },
+  {
+   "id": "g9-art-033",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "互動裝置作品，會因為觀眾的動作而產生變化嗎？",
+   "answer": "是",
+   "explanation": "作品用感測器等技術接收觀眾的動作，再改變影像或聲音。"
+  },
+  {
+   "id": "g9-art-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "美國畫家波洛克的「行動繪畫」，最常用什麼方式上顏料？",
+   "options": [
+    "用手指塗抹",
+    "用噴槍噴漆",
+    "用小色點排列",
+    "滴灑潑甩"
+   ],
+   "answer": "滴灑潑甩",
+   "explanation": "他把畫布鋪在地上，邊走邊滴灑，留下動作的痕跡。"
+  },
+  {
+   "id": "g9-art-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統愛爾蘭踢踏舞表演時，舞者的上半身通常是什麼樣子？",
+   "options": [
+    "跟著節奏拍胸",
+    "挺直少動",
+    "大幅左右搖擺",
+    "不停向後彎腰"
+   ],
+   "answer": "挺直少動",
+   "explanation": "上身挺直、手臂少動，讓觀眾注意快速變化的腳步。"
+  },
+  {
+   "id": "g9-art-036",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "劇情片的配樂，通常是在拍攝現場邊演邊錄的嗎？",
+   "answer": "否",
+   "explanation": "配樂多在後製階段配合剪好的畫面加入。"
+  },
+  {
+   "id": "g9-art-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統藍染的藍色染料，是從哪裡取得的？",
+   "options": [
+    "磨碎的礦石",
+    "昆蟲的外殼",
+    "海邊的貝殼",
+    "植物的葉子"
+   ],
+   "answer": "植物的葉子",
+   "explanation": "臺灣常用大菁、木藍的葉子製作藍靛。"
+  },
+  {
+   "id": "g9-art-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統漆器使用的天然漆，是從哪裡取得的？",
+   "options": [
+    "果實榨出的油",
+    "樹幹流出的汁液",
+    "磨碎的礦石粉",
+    "動物熬出的膠"
+   ],
+   "answer": "樹幹流出的汁液",
+   "explanation": "割開漆樹的樹皮收集漆液，一層層塗在器物上。"
+  },
+  {
+   "id": "g9-art-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "新北市的鶯歌，以哪一種工藝聞名？",
+   "options": [
+    "竹編",
+    "漆器",
+    "陶瓷",
+    "木雕"
+   ],
+   "answer": "陶瓷",
+   "explanation": "鶯歌有窯場與陶瓷博物館，被稱為陶瓷重鎮。"
+  },
+  {
+   "id": "g9-art-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蓋在瀑布上方、和山林融為一體的落水山莊，是哪位建築師設計的？",
+   "options": [
+    "萊特",
+    "柯比意",
+    "貝聿銘",
+    "高第"
+   ],
+   "answer": "萊特",
+   "explanation": "美國建築師萊特主張建築要和自然環境結合。"
+  },
+  {
+   "id": "g9-art-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鋼琴曲〈月光〉和管弦樂曲《海》，是哪位印象樂派作曲家的作品？",
+   "options": [
+    "舒曼",
+    "西貝流士",
+    "海頓",
+    "德布西"
+   ],
+   "answer": "德布西",
+   "explanation": "德布西重視音色與和聲的變化，營造朦朧的氣氛。"
+  },
+  {
+   "id": "g9-art-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統布袋戲團中，負責操作主要戲偶並說出各角色口白的人叫什麼？",
+   "options": [
+    "後場樂師",
+    "二手",
+    "主演",
+    "布景師"
+   ],
+   "answer": "主演",
+   "explanation": "主演又稱頭手，一人要用不同聲音說出各個角色。"
+  },
+  {
+   "id": "g9-art-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "規劃展覽的「動線」，是在安排什麼？",
+   "options": [
+    "觀眾走的路線",
+    "作品的運送時間",
+    "作品的創作年代",
+    "電線走的位置"
+   ],
+   "answer": "觀眾走的路線",
+   "explanation": "好的動線讓觀眾依序看完作品，也不會擠在一起。"
+  },
+  {
+   "id": "g9-art-044",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "應用劇場的演出，觀眾多半只要安靜欣賞，不必參與討論嗎？",
+   "answer": "否",
+   "explanation": "應用劇場常走進學校、社區、醫院，邀請參與者一起討論或演出。"
+  },
+  {
+   "id": "g9-art-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "十九世紀國民樂派的作曲家，特別喜歡把什麼寫進作品裡？",
+   "options": [
+    "宮廷的禮儀舞曲",
+    "家鄉民謠與傳說",
+    "古希臘的神話",
+    "教堂的古老聖歌"
+   ],
+   "answer": "家鄉民謠與傳說",
+   "explanation": "他們用本國民謠、傳說與風景，表現對民族的情感。"
+  },
+  {
+   "id": "g9-art-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "拉威爾的《波麗露》從頭到尾，音量有什麼變化？",
+   "options": [
+    "忽大忽小",
+    "一直不變",
+    "越來越小聲",
+    "越來越大聲"
+   ],
+   "answer": "越來越大聲",
+   "explanation": "同樣的旋律反覆出現，加入的樂器越來越多，力度漸強。"
+  },
+  {
+   "id": "g9-art-047",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "拍兩人對話時，攝影機守在同一側的「180 度規則」，是為了避免什麼？",
+   "options": [
+    "左右方向混亂",
+    "畫面曝光過度",
+    "聲音影像不同步",
+    "演員忘記走位"
+   ],
+   "answer": "左右方向混亂",
+   "explanation": "跨過兩人的連線，人物左右位置會對調，觀眾會看不懂方向。"
+  },
+  {
+   "id": "g9-art-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "安迪．沃荷用絹印反覆印出濃湯罐頭，是哪一種藝術的代表？",
+   "options": [
+    "抽象表現主義",
+    "普普藝術",
+    "未來主義",
+    "地景藝術"
+   ],
+   "answer": "普普藝術",
+   "explanation": "普普藝術把商品、明星等大眾文化放進作品。"
+  },
+  {
+   "id": "g9-art-049",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "位在巴塞隆納的聖家堂，在建築師高第過世前就完工了嗎？",
+   "answer": "否",
+   "explanation": "高第 1926 年過世時只完成一小部分，後人依他的構想繼續興建。"
+  },
+  {
+   "id": "g9-art-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "史特拉溫斯基的《春之祭》，原本是哪一種演出的音樂？",
+   "options": [
+    "歌劇",
+    "電影",
+    "芭蕾舞劇",
+    "布偶戲"
+   ],
+   "answer": "芭蕾舞劇",
+   "explanation": "1913 年在巴黎首演時，強烈的節奏與舞蹈引起很大爭議。"
+  },
+  {
+   "id": "g9-art-051",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "演奏約翰．凱吉的《4 分 33 秒》時，演奏者要彈出樂譜上的音符嗎？",
+   "answer": "否",
+   "explanation": "演奏者不奏出聲音，讓聽眾注意現場的各種聲響。"
+  },
+  {
+   "id": "g9-art-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "劇本前面不經意出現的鑰匙，後來成為解謎關鍵，這是什麼手法？",
+   "options": [
+    "旁白",
+    "獨白",
+    "伏筆",
+    "倒敘"
+   ],
+   "answer": "伏筆",
+   "explanation": "先埋下線索，後面再揭開，讓劇情前後呼應。"
+  },
+  {
+   "id": "g9-art-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1940 年代出現的「具體音樂」，主要用什麼當作創作材料？",
+   "options": [
+    "即興的歌唱",
+    "錄下的各種聲音",
+    "古代的聖歌",
+    "手寫的五線譜"
+   ],
+   "answer": "錄下的各種聲音",
+   "explanation": "作曲家錄下火車聲等聲響，再剪接、變速成為作品。"
+  },
+  {
+   "id": "g9-art-054",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "韓國傳統說唱「盤索里」，歌手通常由哪一種樂器伴奏？",
+   "options": [
+    "鼓",
+    "二胡",
+    "古箏",
+    "笛子"
+   ],
+   "answer": "鼓",
+   "explanation": "一位歌手說唱故事，一位鼓手打節奏並喊聲助興。"
+  },
+  {
+   "id": "g9-art-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "演員把手套進偶裡操作的布袋戲，又叫什麼？",
+   "options": [
+    "木人戲",
+    "傀儡戲",
+    "影子戲",
+    "掌中戲"
+   ],
+   "answer": "掌中戲",
+   "explanation": "布袋戲用手掌與手指操作戲偶，所以叫掌中戲。"
+  },
+  {
+   "id": "g9-art-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "印度古典舞常用哪一種固定的動作，來表達角色與故事？",
+   "options": [
+    "踢腿",
+    "手勢",
+    "拍肩",
+    "翻滾"
+   ],
+   "answer": "手勢",
+   "explanation": "印度舞的手印各有意思，再搭配眼神與表情說故事。"
+  },
+  {
+   "id": "g9-art-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "德布西常用的「全音音階」，一個八度裡有幾個不同的音？",
+   "options": [
+    "7 個",
+    "12 個",
+    "5 個",
+    "6 個"
+   ],
+   "answer": "6 個",
+   "explanation": "相鄰的音都差一個全音，一個八度分成六個全音。"
+  },
+  {
+   "id": "g9-art-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "苗栗縣三義鄉最有名的傳統工藝是什麼？",
+   "options": [
+    "木雕",
+    "玻璃",
+    "紙傘",
+    "陶瓷"
+   ],
+   "answer": "木雕",
+   "explanation": "三義有木雕博物館與木雕街。"
+  },
+  {
+   "id": "g9-art-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "畢卡索的名畫《格爾尼卡》，主要在控訴什麼？",
+   "options": [
+    "工廠的污染",
+    "貧富的差距",
+    "戰爭的殘酷",
+    "疾病的流行"
+   ],
+   "answer": "戰爭的殘酷",
+   "explanation": "西班牙內戰時小鎮格爾尼卡遭到轟炸，畢卡索因此作畫。"
+  },
+  {
+   "id": "g9-art-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "皮球落地時畫得扁一點、彈起時拉長一點，是哪一種動畫原則？",
+   "options": [
+    "淡入淡出",
+    "擠壓與伸展",
+    "動作重疊",
+    "預備動作"
+   ],
+   "answer": "擠壓與伸展",
+   "explanation": "擠壓與伸展能表現物體的重量與彈性。"
+  },
+  {
+   "id": "g9-art-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把人聲和各種樂器的音量、聲音位置調整到平衡，這項工作叫什麼？",
+   "options": [
+    "混音",
+    "採譜",
+    "填詞",
+    "排練"
+   ],
+   "answer": "混音",
+   "explanation": "混音師把分開錄好的音軌調整並合成一首完整的作品。"
+  },
+  {
+   "id": "g9-art-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "攝影機的位置不動，只把鏡頭向左或向右轉動，叫什麼？",
+   "options": [
+    "升降",
+    "推軌",
+    "橫搖",
+    "變焦"
+   ],
+   "answer": "橫搖",
+   "explanation": "推軌是攝影機本身移動；橫搖只轉方向，像人轉頭看。"
+  },
+  {
+   "id": "g9-art-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把剪下的報紙、布料等現成材料組合固定在畫面上，這種技法叫什麼？",
+   "options": [
+    "潑墨",
+    "暈塗",
+    "蝕刻",
+    "拼貼"
+   ],
+   "answer": "拼貼",
+   "explanation": "畢卡索和布拉克在立體派時期，把拼貼帶進現代藝術。"
+  },
+  {
+   "id": "g9-art-064",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "西班牙的佛朗明哥表演，通常以鋼琴作為主要伴奏樂器嗎？",
+   "answer": "否",
+   "explanation": "佛朗明哥主要用吉他伴奏，搭配歌唱、舞蹈與拍手。"
+  },
+  {
+   "id": "g9-art-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "澳洲雪梨歌劇院的屋頂，造形最常被形容像什麼？",
+   "options": [
+    "洋蔥",
+    "船帆",
+    "蜂巢",
+    "金字塔"
+   ],
+   "answer": "船帆",
+   "explanation": "一片片白色殼形屋頂立在港邊，像張開的船帆。"
+  },
+  {
+   "id": "g9-art-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "立體派畫家描繪物體時，最大的特色是什麼？",
+   "options": [
+    "完全不用線條",
+    "畫得像照片",
+    "只畫物體影子",
+    "並列多個角度"
+   ],
+   "answer": "並列多個角度",
+   "explanation": "立體派把物體拆開，把不同角度看到的樣子放進同一畫面。"
+  },
+  {
+   "id": "g9-art-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "激起芬蘭人愛國心的《芬蘭頌》，作曲者是誰？",
+   "options": [
+    "德弗札克",
+    "斯麥塔納",
+    "西貝流士",
+    "穆索斯基"
+   ],
+   "answer": "西貝流士",
+   "explanation": "西貝流士在芬蘭受俄國統治時寫下這首交響詩。"
+  },
+  {
+   "id": "g9-art-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "杜象把買來的小便斗簽名展出，稱為《噴泉》。這種作法叫什麼？",
+   "options": [
+    "現成物",
+    "拓印",
+    "點描",
+    "翻模"
+   ],
+   "answer": "現成物",
+   "explanation": "把日常用品選出來當作作品，讓人重新思考什麼是藝術。"
+  },
+  {
+   "id": "g9-art-069",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "夏威夷的草裙舞，會用手勢來敘述故事嗎？",
+   "answer": "是",
+   "explanation": "手勢可以代表海浪、花朵、風等，配合歌謠說故事。"
+  },
+  {
+   "id": "g9-art-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1877 年發明留聲機，讓聲音可以錄下來再播放的人是誰？",
+   "options": [
+    "富蘭克林",
+    "馬可尼",
+    "貝爾",
+    "愛迪生"
+   ],
+   "answer": "愛迪生",
+   "explanation": "愛迪生的留聲機把聲音刻在包著錫箔的圓筒上。"
+  },
+  {
+   "id": "g9-art-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣泰雅族等原住民族的傳統織布，主要用哪一種植物纖維？",
+   "options": [
+    "亞麻",
+    "月桃",
+    "苧麻",
+    "棉花"
+   ],
+   "answer": "苧麻",
+   "explanation": "族人種植苧麻，剝皮、刮麻、捻線後再織成布。"
+  },
+  {
+   "id": "g9-art-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "搖滾樂在 1950 年代興起，主要融合了鄉村音樂和哪一種音樂？",
+   "options": [
+    "節奏藍調",
+    "圓舞曲",
+    "歌劇",
+    "森巴"
+   ],
+   "answer": "節奏藍調",
+   "explanation": "節奏藍調（R&B）強調節奏，和鄉村音樂一起孕育搖滾樂。"
+  },
+  {
+   "id": "g9-art-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "以銅鑼、銅片琴等敲擊樂器為主的「甘美朗」合奏，來自哪一國？",
+   "options": [
+    "日本",
+    "印尼",
+    "印度",
+    "蒙古"
+   ],
+   "answer": "印尼",
+   "explanation": "甘美朗流行於爪哇島與峇里島，常為戲劇和舞蹈伴奏。"
+  },
+  {
+   "id": "g9-art-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "教育劇場（TIE）最主要的目的是什麼？",
+   "options": [
+    "引導學生思考議題",
+    "示範標準演技",
+    "忠實重現名著",
+    "訓練專業演員"
+   ],
+   "answer": "引導學生思考議題",
+   "explanation": "教育劇場把演出和討論、活動結合，幫助學生學習。"
+  },
+  {
+   "id": "g9-art-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電影裡的腳步聲、衣服摩擦聲，常由誰在錄音室重新製作？",
+   "options": [
+    "作曲家",
+    "場記",
+    "燈光師",
+    "擬音師"
+   ],
+   "answer": "擬音師",
+   "explanation": "擬音師看著畫面，用各種物品做出同步的聲音。"
+  },
+  {
+   "id": "g9-art-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一般認為，爵士樂是在美國哪一個城市發展起來的？",
+   "options": [
+    "華盛頓",
+    "波士頓",
+    "紐奧良",
+    "洛杉磯"
+   ],
+   "answer": "紐奧良",
+   "explanation": "二十世紀初，紐奧良的非裔社群融合多種音樂，形成爵士樂。"
+  },
+  {
+   "id": "g9-art-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有「錄像藝術之父」之稱的白南準，最常用什麼來創作？",
+   "options": [
+    "舊報紙",
+    "電視機",
+    "大理石",
+    "廢輪胎"
+   ],
+   "answer": "電視機",
+   "explanation": "韓裔藝術家白南準用電視與錄影機做雕塑和裝置。"
+  },
+  {
+   "id": "g9-art-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "斯麥塔納的〈莫爾道河〉，描寫的是流過哪一個國家的河？",
+   "options": [
+    "波蘭",
+    "捷克",
+    "匈牙利",
+    "芬蘭"
+   ],
+   "answer": "捷克",
+   "explanation": "出自交響詩集《我的祖國》，描寫伏爾塔瓦河流過布拉格。"
+  },
+  {
+   "id": "g9-art-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "華爾滋的舞曲，通常是幾拍子？",
+   "options": [
+    "二拍子",
+    "四拍子",
+    "五拍子",
+    "三拍子"
+   ],
+   "answer": "三拍子",
+   "explanation": "「強、弱、弱」的三拍子，讓舞者能流暢旋轉。"
+  },
+  {
+   "id": "g9-art-080",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "建築與設計常說「形隨機能」，這句話是什麼意思？",
+   "options": [
+    "外形依地價決定",
+    "用途依外形決定",
+    "外形依用途決定",
+    "外形依流行決定"
+   ],
+   "answer": "外形依用途決定",
+   "explanation": "先想清楚用途，再決定外形，這是現代主義的重要觀念。"
+  },
+  {
+   "id": "g9-art-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電影開場先拍整座城市的遠景，最主要的作用是什麼？",
+   "options": [
+    "交代故事地點",
+    "表示故事結束",
+    "加快對話節奏",
+    "強調人物表情"
+   ],
+   "answer": "交代故事地點",
+   "explanation": "這種鏡頭先告訴觀眾故事發生在哪裡。"
+  },
+  {
+   "id": "g9-art-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "節奏熱鬧、使用多種打擊樂器的森巴音樂，來自哪一國？",
+   "options": [
+    "阿根廷",
+    "巴西",
+    "西班牙",
+    "古巴"
+   ],
+   "answer": "巴西",
+   "explanation": "森巴融合非洲節奏，是嘉年華會最具代表性的音樂。"
+  },
+  {
+   "id": "g9-art-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "作品說明牌的材質欄寫著「複合媒材」，表示這件作品怎麼樣？",
+   "options": [
+    "正反兩面都有畫",
+    "有很多件複製品",
+    "用了多種材料",
+    "由多位藝術家合作"
+   ],
+   "answer": "用了多種材料",
+   "explanation": "例如同時用顏料、布料、金屬或木板，就會標示為複合媒材。"
+  },
+  {
+   "id": "g9-art-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "排灣族傳統的「三寶」是琉璃珠、青銅刀，還有哪一樣？",
+   "options": [
+    "獨木舟",
+    "木鼓",
+    "竹笛",
+    "陶壺"
+   ],
+   "answer": "陶壺",
+   "explanation": "陶壺是頭目家族的重要象徵，壺身常有百步蛇紋。"
+  },
+  {
+   "id": "g9-art-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "探戈起源於南美洲，最具代表性的是哪一個國家？",
+   "options": [
+    "阿根廷",
+    "祕魯",
+    "哥倫比亞",
+    "智利"
+   ],
+   "answer": "阿根廷",
+   "explanation": "探戈發展於阿根廷與烏拉圭之間的拉布拉他河流域。"
+  },
+  {
+   "id": "g9-art-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "穆索斯基的《展覽會之畫》，最初是為哪一種樂器寫的？",
+   "options": [
+    "小提琴",
+    "鋼琴",
+    "豎琴",
+    "管風琴"
+   ],
+   "answer": "鋼琴",
+   "explanation": "原本是鋼琴組曲，後來拉威爾改編的管弦樂版也很有名。"
+  },
+  {
+   "id": "g9-art-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "旋律已經寫好，負責安排伴奏樂器與和聲的人是誰？",
+   "options": [
+    "作詞人",
+    "主唱",
+    "編曲人",
+    "調音師"
+   ],
+   "answer": "編曲人",
+   "explanation": "編曲決定用哪些樂器、怎麼搭配，會大大影響歌曲的風格。"
+  },
+  {
+   "id": "g9-art-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "非洲的拇指琴，是用拇指撥動什麼來發出聲音？",
+   "options": [
+    "羊腸弦",
+    "獸皮",
+    "玻璃管",
+    "金屬片"
+   ],
+   "answer": "金屬片",
+   "explanation": "長短不同的金屬片裝在木板或木箱上，撥動時產生不同音高。"
+  },
+  {
+   "id": "g9-art-089",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "畫在紙上的水彩作品，適合長時間用強光照射展出嗎？",
+   "answer": "否",
+   "explanation": "光線會讓顏料褪色、紙張變黃，所以展場燈光較暗，也會輪替展品。"
+  },
+  {
+   "id": "g9-art-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把不同的鏡頭接在一起，讓觀眾聯想出新的意義，叫什麼？",
+   "options": [
+    "蒙太奇",
+    "長鏡頭",
+    "畫外音",
+    "淺景深"
+   ],
+   "answer": "蒙太奇",
+   "explanation": "蒙太奇由剪接產生意義，是電影重要的表現手法。"
+  },
+  {
+   "id": "g9-art-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把錄好的一小段聲音剪下來，放進新作品裡重新使用，叫什麼？",
+   "options": [
+    "取樣",
+    "視唱",
+    "移調",
+    "調音"
+   ],
+   "answer": "取樣",
+   "explanation": "取樣（sampling）常見於嘻哈與電子音樂；使用他人錄音要取得授權。"
+  },
+  {
+   "id": "g9-art-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "提出「被壓迫者劇場」的劇場工作者波瓦，來自哪一個國家？",
+   "options": [
+    "法國",
+    "美國",
+    "印度",
+    "巴西"
+   ],
+   "answer": "巴西",
+   "explanation": "波瓦希望透過戲劇，讓弱勢的人練習為自己發聲。"
+  },
+  {
+   "id": "g9-art-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用密密的小色點，讓顏色在觀眾眼中混合的點描派畫家是誰？",
+   "options": [
+    "馬諦斯",
+    "孟克",
+    "秀拉",
+    "莫內"
+   ],
+   "answer": "秀拉",
+   "explanation": "秀拉的《大傑特島的星期天下午》是代表作。"
+  },
+  {
+   "id": "g9-art-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "西塔琴是哪一個國家的傳統撥弦樂器？",
+   "options": [
+    "韓國",
+    "印度",
+    "埃及",
+    "日本"
+   ],
+   "answer": "印度",
+   "explanation": "西塔琴有許多共鳴弦，常和塔布拉鼓一起演奏。"
+  },
+  {
+   "id": "g9-art-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩條線一樣長，卻因兩端箭頭方向不同，看起來長短不一。這是什麼？",
+   "options": [
+    "暈染",
+    "倒影",
+    "剪影",
+    "錯視"
+   ],
+   "answer": "錯視",
+   "explanation": "這是著名的繆萊二氏錯覺，眼睛和大腦被周圍圖形影響。"
+  },
+  {
+   "id": "g9-art-096",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "黑膠唱片是用雷射光來讀取聲音的嗎？",
+   "answer": "否",
+   "explanation": "黑膠用唱針讀取溝槽的起伏；用雷射讀取的是 CD。"
+  },
+  {
+   "id": "g9-art-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "電影裡聽得到角色說話，畫面上卻看不到說話的人，這種聲音叫什麼？",
+   "options": [
+    "配樂",
+    "對嘴",
+    "畫外音",
+    "環境音"
+   ],
+   "answer": "畫外音",
+   "explanation": "畫外音常用來旁白、回憶，或交代畫面外發生的事。"
+  },
+  {
+   "id": "g9-art-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「一人一故事劇場」演出的內容，主要是從哪裡來的？",
+   "options": [
+    "觀眾當場分享",
+    "古代的神話",
+    "暢銷的小說",
+    "導演寫的劇本"
+   ],
+   "answer": "觀眾當場分享",
+   "explanation": "觀眾說出自己的經驗，演員立刻即興演出來。"
+  },
+  {
+   "id": "g9-art-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用黑色水平垂直線，配上紅、黃、藍色塊作畫的荷蘭畫家是誰？",
+   "options": [
+    "梵谷",
+    "蒙德里安",
+    "林布蘭",
+    "維梅爾"
+   ],
+   "answer": "蒙德里安",
+   "explanation": "蒙德里安的作品是幾何抽象的代表，影響許多設計。"
+  },
+  {
+   "id": "g9-art-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "法國畫家莫內，曾畫過兩百多幅哪一種主題的作品？",
+   "options": [
+    "睡蓮",
+    "蘋果靜物",
+    "芭蕾舞者",
+    "向日葵"
+   ],
+   "answer": "睡蓮",
+   "explanation": "莫內晚年反覆描繪自家花園的睡蓮池，捕捉光線與水面變化。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

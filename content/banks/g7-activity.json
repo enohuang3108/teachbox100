@@ -1,0 +1,1320 @@
+{
+ "id": "g7-activity",
+ "title": "108 課綱 7 年級綜合活動",
+ "grade": 7,
+ "subject": "綜合",
+ "questions": [
+  {
+   "id": "g7-activity-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "深藍色長褲配上淺藍色襯衫，屬於哪一種配色方法？",
+   "options": [
+    "無彩色搭配",
+    "互補色搭配",
+    "對比色搭配",
+    "同色系搭配"
+   ],
+   "answer": "同色系搭配",
+   "explanation": "兩件都是藍色，只有深淺不同，屬於同色系。"
+  },
+  {
+   "id": "g7-activity-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "縫厚外套的鈕扣時，會在鈕扣和布之間繞幾圈線，留一小段「線腳」。這是為了什麼？",
+   "options": [
+    "減少線的用量",
+    "讓鈕扣貼緊布面",
+    "留出布料的厚度",
+    "遮住背面的線頭"
+   ],
+   "answer": "留出布料的厚度",
+   "explanation": "留一點高度，扣上厚布時鈕扣才不會太緊、把布拉皺。"
+  },
+  {
+   "id": "g7-activity-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把 0912345678 拆成 0912、345、678 來記，用的是哪一種記憶方法？",
+   "options": [
+    "故事記憶",
+    "分段記憶",
+    "圖像記憶",
+    "諧音記憶"
+   ],
+   "answer": "分段記憶",
+   "explanation": "把長的資料分成幾小段，比較好記，也叫組塊。"
+  },
+  {
+   "id": "g7-activity-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "青椒、小黃瓜要去掉蒂頭再煮，怎麼處理比較能避免農藥汙染切口？",
+   "options": [
+    "先洗乾淨再去蒂頭",
+    "去蒂頭後就不用洗",
+    "切成小塊以後再洗",
+    "先去掉蒂頭再洗"
+   ],
+   "answer": "先洗乾淨再去蒂頭",
+   "explanation": "先洗後切，刀子才不會把表皮上的農藥帶到切口。"
+  },
+  {
+   "id": "g7-activity-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "整理環境的「5S」裡，「整理」是指做什麼？",
+   "options": [
+    "把不需要的清掉",
+    "把東西排整齊",
+    "把地板掃乾淨",
+    "養成守規矩習慣"
+   ],
+   "answer": "把不需要的清掉",
+   "explanation": "「整理」是分出需要和不需要的，把不需要的清掉。"
+  },
+  {
+   "id": "g7-activity-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "使用 SQ3R 閱讀法讀一篇文章，第一步要做什麼？",
+   "options": [
+    "背誦重點",
+    "從頭逐字細讀",
+    "瀏覽標題和大綱",
+    "寫下複習計畫"
+   ],
+   "answer": "瀏覽標題和大綱",
+   "explanation": "SQ3R 依序是瀏覽、提問、閱讀、背誦、複習。"
+  },
+  {
+   "id": "g7-activity-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "露營時只有一塊砧板、一把刀，要切水果和生魚，先切哪一樣比較好？",
+   "options": [
+    "先切生魚",
+    "兩樣一起切",
+    "順序沒有差別",
+    "先切水果"
+   ],
+   "answer": "先切水果",
+   "explanation": "先切直接吃的水果，再切要煮熟的生魚，可以減少汙染。"
+  },
+  {
+   "id": "g7-activity-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "新組成的小隊過了客氣的階段，開始為分工爭執。依團體發展理論，這是哪一期？",
+   "options": [
+    "規範期",
+    "風暴期",
+    "執行期",
+    "形成期"
+   ],
+   "answer": "風暴期",
+   "explanation": "塔克曼認為團體會經過形成、風暴、規範、執行等階段。"
+  },
+  {
+   "id": "g7-activity-009",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "網友傳來幾張生活照，就能證明他的真實身分嗎？",
+   "answer": "否",
+   "explanation": "照片可能是盜用或合成的，不能只靠照片相信對方。"
+  },
+  {
+   "id": "g7-activity-010",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "健行時，等到非常口渴再一次喝很多水，比每隔一段時間喝一點更好嗎？",
+   "answer": "否",
+   "explanation": "覺得很渴時身體已經缺水，少量多次補充比較好。"
+  },
+  {
+   "id": "g7-activity-011",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "食譜寫醬油 45 毫升，標準量匙的 1 大匙是 15 毫升，要加幾大匙？",
+   "options": [
+    "3 大匙",
+    "5 大匙",
+    "4 大匙",
+    "2 大匙"
+   ],
+   "answer": "3 大匙",
+   "explanation": "45÷15＝3，要加 3 大匙。"
+  },
+  {
+   "id": "g7-activity-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "切菜時，按住食材的那隻手怎麼擺，比較不容易切到手指？",
+   "options": [
+    "只用大拇指壓住",
+    "指尖向內彎曲",
+    "手指伸直張開",
+    "手掌整個貼平"
+   ],
+   "answer": "指尖向內彎曲",
+   "explanation": "指尖縮起來，用指節靠著刀面，刀子就碰不到指尖。"
+  },
+  {
+   "id": "g7-activity-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "馬鈴薯發芽變綠時，會大量增加哪一種天然毒素？",
+   "options": [
+    "組織胺",
+    "河魨毒素",
+    "龍葵鹼",
+    "黃麴毒素"
+   ],
+   "answer": "龍葵鹼",
+   "explanation": "龍葵鹼又叫茄靈，是馬鈴薯本身會產生的天然毒素。"
+  },
+  {
+   "id": "g7-activity-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "出發前就練熟急救、檢查好裝備，最能說明童軍的哪一句銘言？",
+   "options": [
+    "日行一善",
+    "敬天樂群",
+    "人生以服務為目的",
+    "準備"
+   ],
+   "answer": "準備",
+   "explanation": "「準備」是平時就練好能力，遇到狀況才派得上用場。"
+  },
+  {
+   "id": "g7-activity-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小隊要到日照中心服務，規畫活動前最先要做哪一件事？",
+   "options": [
+    "準備活動的材料",
+    "了解長輩的需要",
+    "決定表演的節目",
+    "分配隊員的工作"
+   ],
+   "answer": "了解長輩的需要",
+   "explanation": "先知道對方需要什麼，再決定節目、分工和材料。"
+  },
+  {
+   "id": "g7-activity-016",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只用文字傳訊息，看不到表情、聽不到語氣，會比較容易被誤會嗎？",
+   "answer": "是",
+   "explanation": "少了表情和語氣，同一句話可能被讀成不同的意思。"
+  },
+  {
+   "id": "g7-activity-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "童軍見面握手時，傳統上用哪一隻手？",
+   "options": [
+    "雙手",
+    "先右手再左手",
+    "右手",
+    "左手"
+   ],
+   "answer": "左手",
+   "explanation": "左手比較靠近心臟，用左手握手象徵友誼。"
+  },
+  {
+   "id": "g7-activity-018",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "正式縫合前，先用大針距把兩片布暫時固定，完成後再拆掉，這叫什麼？",
+   "options": [
+    "藏針縫",
+    "回針縫",
+    "疏縫",
+    "毛邊縫"
+   ],
+   "answer": "疏縫",
+   "explanation": "疏縫針距大、容易拆，只是用來暫時固定。"
+  },
+  {
+   "id": "g7-activity-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把青菜放進滾水裡燙一下，熟了馬上撈起來，這種烹調方法叫什麼？",
+   "options": [
+    "汆燙",
+    "清蒸",
+    "紅燒",
+    "煙燻"
+   ],
+   "answer": "汆燙",
+   "explanation": "汆燙是用滾水短時間加熱，再把食材撈起來。"
+  },
+  {
+   "id": "g7-activity-020",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "總時間一樣，分成幾天複習，通常比考前一晚全部讀完記得更久嗎？",
+   "answer": "是",
+   "explanation": "分散練習讓大腦有多次回想的機會，記得比較久。"
+  },
+  {
+   "id": "g7-activity-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "依照「愛之語」的分類，爺爺默默幫小安修好腳踏車，屬於哪一種？",
+   "options": [
+    "服務的行動",
+    "肯定的言詞",
+    "身體的接觸",
+    "精心的時刻"
+   ],
+   "answer": "服務的行動",
+   "explanation": "用實際幫忙來表達關心，屬於服務的行動。"
+  },
+  {
+   "id": "g7-activity-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一群人健行時，隊伍前進的速度應該配合誰？",
+   "options": [
+    "年紀最大的人",
+    "走得最慢的人",
+    "走得最快的人",
+    "背包最輕的人"
+   ],
+   "answer": "走得最慢的人",
+   "explanation": "配合最慢的人，隊伍才不會拉得太長、有人落單。"
+  },
+  {
+   "id": "g7-activity-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小美轉學後，很希望交到朋友、被班上接納。這屬於馬斯洛說的哪一種需求？",
+   "options": [
+    "安全需求",
+    "自我實現需求",
+    "生理需求",
+    "愛與歸屬需求"
+   ],
+   "answer": "愛與歸屬需求",
+   "explanation": "想和別人建立關係、成為團體的一分子，是愛與歸屬的需求。"
+  },
+  {
+   "id": "g7-activity-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "盒裝豆腐開封後沒用完，要放冰箱冷藏，怎麼保存比較好？",
+   "options": [
+    "用廚房紙巾包乾",
+    "直接放在盤子上",
+    "泡冷開水每天換水",
+    "泡在溫熱的水裡"
+   ],
+   "answer": "泡冷開水每天換水",
+   "explanation": "豆腐很容易變質，浸在乾淨的水裡加蓋冷藏，並儘快吃完。"
+  },
+  {
+   "id": "g7-activity-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一邊回訊息一邊讀書，效率常常變差，主要原因是什麼？",
+   "options": [
+    "手部肌肉太累",
+    "注意力一直切換",
+    "手機螢幕太小",
+    "書本的字太多"
+   ],
+   "answer": "注意力一直切換",
+   "explanation": "大腦要不停在兩件事之間切換，每次切換都會花時間，也更容易出錯。"
+  },
+  {
+   "id": "g7-activity-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "服務學習強調「互惠」，指的是什麼？",
+   "options": [
+    "隊員要輪流服務",
+    "對方要回送禮物",
+    "雙方都有收穫",
+    "兩校要互相服務"
+   ],
+   "answer": "雙方都有收穫",
+   "explanation": "服務的人和被服務的人都能學習、成長，就是互惠。"
+  },
+  {
+   "id": "g7-activity-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "闔上課本，試著把剛讀過的重點說出來，這屬於哪一種方法？",
+   "options": [
+    "提取練習",
+    "重複閱讀",
+    "畫重點線",
+    "逐字抄寫"
+   ],
+   "answer": "提取練習",
+   "explanation": "把內容從腦中「取」出來，比一直重讀更能加深記憶。"
+  },
+  {
+   "id": "g7-activity-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "服務後用三個問題反思：「發生什麼？」「有什麼意義？」「然後呢？」最後一問要想什麼？",
+   "options": [
+    "活動花了多少錢",
+    "別人給幾分",
+    "當天有誰遲到",
+    "接下來怎麼行動"
+   ],
+   "answer": "接下來怎麼行動",
+   "explanation": "「然後呢」是把學到的事，變成下一步的行動。"
+  },
+  {
+   "id": "g7-activity-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "馬斯洛的需求理論常畫成金字塔，最底層的是哪一種需求？",
+   "options": [
+    "尊重需求",
+    "生理需求",
+    "安全需求",
+    "自我實現需求"
+   ],
+   "answer": "生理需求",
+   "explanation": "吃、喝、睡眠等生理需求，是最基本的需求。"
+  },
+  {
+   "id": "g7-activity-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "依照時間管理的四象限，今天晚上就要交的重要報告，屬於哪一類？",
+   "options": [
+    "重要又緊急",
+    "重要不緊急",
+    "不緊急不重要",
+    "緊急不重要"
+   ],
+   "answer": "重要又緊急",
+   "explanation": "很重要，期限又近，要優先處理。"
+  },
+  {
+   "id": "g7-activity-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "依照艾賓浩斯的遺忘曲線，學完新東西以後，忘記的速度怎麼變化？",
+   "options": [
+    "複習後才開始忘",
+    "先慢後快",
+    "先快後慢",
+    "每天都一樣"
+   ],
+   "answer": "先快後慢",
+   "explanation": "剛學完忘得最快，之後漸漸變慢，所以要早點複習。"
+  },
+  {
+   "id": "g7-activity-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "募集物資捐給災區以前，最該先確認什麼？",
+   "options": [
+    "大家想捐什麼",
+    "哪一家運費便宜",
+    "家裡什麼用不到",
+    "災區現在缺什麼"
+   ],
+   "answer": "災區現在缺什麼",
+   "explanation": "不需要的物資會增加分類和存放的負擔，要先問清楚需求。"
+  },
+  {
+   "id": "g7-activity-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "傳統的「番茄鐘工作法」，每專心做多久，就休息一下？",
+   "options": [
+    "25 分鐘",
+    "60 分鐘",
+    "90 分鐘",
+    "5 分鐘"
+   ],
+   "answer": "25 分鐘",
+   "explanation": "專心 25 分鐘、休息 5 分鐘，算一個番茄鐘。"
+  },
+  {
+   "id": "g7-activity-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想讓硬硬的奇異果快點變軟，可以和熟蘋果放在同一個袋子裡，因為蘋果會放出什麼？",
+   "options": [
+    "氫氣",
+    "氧氣",
+    "氮氣",
+    "乙烯"
+   ],
+   "answer": "乙烯",
+   "explanation": "乙烯是植物的催熟氣體，密封在袋子裡效果更明顯。"
+  },
+  {
+   "id": "g7-activity-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "為了半年後的比賽，每天固定練習半小時。依時間管理的四象限，這屬於哪一類？",
+   "options": [
+    "重要又緊急",
+    "重要不緊急",
+    "緊急不重要",
+    "不緊急不重要"
+   ],
+   "answer": "重要不緊急",
+   "explanation": "對目標很重要，但期限還遠，最容易被拖延，要先排進時間表。"
+  },
+  {
+   "id": "g7-activity-036",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "還沒熟的香蕉，買回家馬上放進冰箱冷藏，會比放在室溫更快熟嗎？",
+   "answer": "否",
+   "explanation": "香蕉遇到低溫會停止正常後熟，果皮也容易變黑。"
+  },
+  {
+   "id": "g7-activity-037",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同學都發現小安一緊張就會摸頭髮，小安自己卻不知道。依「周哈里窗」，這屬於什麼？",
+   "options": [
+    "隱藏我",
+    "開放我",
+    "盲目我",
+    "未知我"
+   ],
+   "answer": "盲目我",
+   "explanation": "別人知道、自己不知道，就是盲目我，可以靠別人的回饋發現。"
+  },
+  {
+   "id": "g7-activity-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "朋友都在喝手搖飲，小安不想喝，卻怕被排擠而跟著買。這受到什麼影響？",
+   "options": [
+    "比馬龍效應",
+    "月暈效應",
+    "同儕壓力",
+    "旁觀者效應"
+   ],
+   "answer": "同儕壓力",
+   "explanation": "為了符合朋友的期待而改變行為，就是同儕壓力。"
+  },
+  {
+   "id": "g7-activity-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "廚房牆上黏黏的油垢，用哪一種東西比較容易去除？",
+   "options": [
+    "白醋",
+    "小蘇打水",
+    "食鹽水",
+    "檸檬汁"
+   ],
+   "answer": "小蘇打水",
+   "explanation": "小蘇打是弱鹼性，比酸性的醋和檸檬汁更適合對付油垢。"
+  },
+  {
+   "id": "g7-activity-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "和單純去當志工相比，「服務學習」特別重視加上哪一個部分？",
+   "options": [
+    "反思與學習",
+    "服務的時數",
+    "活動的宣傳",
+    "團隊的分工"
+   ],
+   "answer": "反思與學習",
+   "explanation": "服務學習把服務和學習結合，做完要回頭思考學到什麼。"
+  },
+  {
+   "id": "g7-activity-041",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "蔬菜在盛產的季節，價格通常會比較便宜嗎？",
+   "answer": "是",
+   "explanation": "當季產量多，也比較不用靠設備栽培，價格通常比較低。"
+  },
+  {
+   "id": "g7-activity-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "妹妹說比賽取消了，小安回答：「聽起來你很失望，是嗎？」小安用了哪一種溝通方法？",
+   "options": [
+    "把話題轉到自己",
+    "評論對方的對錯",
+    "提供解決辦法",
+    "說出並確認感受"
+   ],
+   "answer": "說出並確認感受",
+   "explanation": "先說出聽到的感受，再請對方確認，是傾聽的重要技巧。"
+  },
+  {
+   "id": "g7-activity-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "教育部推動的 412-8185 專線，主要提供哪一方面的諮詢？",
+   "options": [
+    "家人相處的問題",
+    "網路購物的糾紛",
+    "出國旅遊的簽證",
+    "電話詐騙的檢舉"
+   ],
+   "answer": "家人相處的問題",
+   "explanation": "這是家庭教育諮詢專線，可以談親子、婚姻等家人相處問題。"
+  },
+  {
+   "id": "g7-activity-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "生肉和熟食都要放進冷藏室，生肉放在哪裡比較安全？",
+   "options": [
+    "冰箱門的架子",
+    "熟食的上層",
+    "熟食的下層",
+    "緊貼著熟食"
+   ],
+   "answer": "熟食的下層",
+   "explanation": "生肉放下層，血水滴下來也不會汙染已經煮熟的食物。"
+  },
+  {
+   "id": "g7-activity-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "穿衣服的 TPO 原則，T 是時間、P 是地點，O 指的是什麼？",
+   "options": [
+    "年齡",
+    "價格",
+    "顏色",
+    "場合"
+   ],
+   "answer": "場合",
+   "explanation": "O 是 occasion，也就是場合，例如上學、運動或參加婚禮。"
+  },
+  {
+   "id": "g7-activity-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "童軍規律中，「不為利誘，不為威屈」說的是哪一條？",
+   "options": [
+    "忠孝",
+    "勇敢",
+    "快樂",
+    "仁愛"
+   ],
+   "answer": "勇敢",
+   "explanation": "這一條是勇敢：該做的事就去做，不被利益或威脅動搖。"
+  },
+  {
+   "id": "g7-activity-047",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "小隊用「腦力激盪」想點子，第一階段就要指出每個點子的缺點嗎？",
+   "answer": "否",
+   "explanation": "先求數量、不批評，大家才敢說，最後再挑選和整理。"
+  },
+  {
+   "id": "g7-activity-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "縫厚布時戴在手指上的「頂針」，主要用途是什麼？",
+   "options": [
+    "剪斷多餘的線",
+    "推針並保護手指",
+    "幫忙把線穿過針",
+    "量布的長度"
+   ],
+   "answer": "推針並保護手指",
+   "explanation": "頂針可以頂住針尾用力推，手指比較不會受傷。"
+  },
+  {
+   "id": "g7-activity-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "家裡的馬鈴薯已經發芽、表皮變綠，怎麼處理最安全？",
+   "options": [
+    "整顆丟掉不吃",
+    "用油炸熟再吃",
+    "挖掉芽眼再煮",
+    "泡過鹽水再煮"
+   ],
+   "answer": "整顆丟掉不吃",
+   "explanation": "發芽的馬鈴薯整顆都可能有毒素，挖掉芽或煮熟都不保證安全。"
+  },
+  {
+   "id": "g7-activity-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "每天都要用的東西，收在櫃子的哪個高度最方便？",
+   "options": [
+    "超過頭頂的地方",
+    "貼近地板的地方",
+    "要搬椅子的高度",
+    "腰到眼睛之間"
+   ],
+   "answer": "腰到眼睛之間",
+   "explanation": "不用彎腰、不用墊腳就拿得到，最省力也最安全。"
+  },
+  {
+   "id": "g7-activity-051",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "讀到一半，發現自己其實沒看懂，於是回頭重讀。這種監控自己學習的能力叫什麼？",
+   "options": [
+    "制約反應",
+    "短期記憶",
+    "後設認知",
+    "直覺判斷"
+   ],
+   "answer": "後設認知",
+   "explanation": "知道自己懂不懂，並調整方法，就是後設認知。"
+  },
+  {
+   "id": "g7-activity-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "行童軍三指禮時，伸直併攏的是哪三根手指？",
+   "options": [
+    "食指中指無名指",
+    "拇指食指中指",
+    "中指無名指小指",
+    "拇指食指小指"
+   ],
+   "answer": "食指中指無名指",
+   "explanation": "拇指壓住小指，中間的食指、中指、無名指伸直併攏。"
+  },
+  {
+   "id": "g7-activity-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「兩週內背完 50 個單字」這個目標，比「我要把英文變好」好在哪裡？",
+   "options": [
+    "難度比較高",
+    "比較容易忘記",
+    "不用訂期限",
+    "具體又能檢查"
+   ],
+   "answer": "具體又能檢查",
+   "explanation": "有數量也有期限，做到多少一看就知道。"
+  },
+  {
+   "id": "g7-activity-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "因為某個同學長得好看，就覺得他功課和個性也一定很好。這種偏誤叫什麼？",
+   "options": [
+    "旁觀者效應",
+    "月暈效應",
+    "比馬龍效應",
+    "遺忘曲線"
+   ],
+   "answer": "月暈效應",
+   "explanation": "用一個明顯的優點推論其他方面都好，就是月暈效應。"
+  },
+  {
+   "id": "g7-activity-055",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "切過生雞肉的砧板，用乾抹布擦一擦，就可以拿來切水果嗎？",
+   "answer": "否",
+   "explanation": "抹布擦不掉細菌，還可能把細菌帶到別處；生食和水果要分開切。"
+  },
+  {
+   "id": "g7-activity-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "剪布或縫合時，想把兩片布先固定住，不讓它們滑動，最適合用哪一種工具？",
+   "options": [
+    "拆線刀",
+    "穿線器",
+    "珠針",
+    "頂針"
+   ],
+   "answer": "珠針",
+   "explanation": "珠針的頭是圓珠，容易看見，用來暫時固定布料。"
+  },
+  {
+   "id": "g7-activity-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "考差了，心想「這個方法不適合我，換一種再試」。這屬於哪一種想法？",
+   "options": [
+    "非理性想法",
+    "成長型思維",
+    "固定型思維",
+    "完美主義"
+   ],
+   "answer": "成長型思維",
+   "explanation": "相信能力可以靠努力和方法進步，就是成長型思維。"
+  },
+  {
+   "id": "g7-activity-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "中華民國童軍的諾言裡，有提到扶助他人、服務社會嗎？",
+   "answer": "是",
+   "explanation": "諾言的第二件事就是隨時隨地扶助他人，服務社會。"
+  },
+  {
+   "id": "g7-activity-059",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "打掃房間時，先擦櫃子上的灰塵、再掃地，比先掃地省力嗎？",
+   "answer": "是",
+   "explanation": "灰塵會往下掉，由上往下打掃，地板才不用掃兩次。"
+  },
+  {
+   "id": "g7-activity-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在魚攤挑魚，用手指輕壓魚肉，新鮮的魚會怎麼樣？",
+   "options": [
+    "很快彈回來",
+    "一壓就散開",
+    "流出混濁的水",
+    "留下深深凹痕"
+   ],
+   "answer": "很快彈回來",
+   "explanation": "新鮮的魚肉有彈性，放久了肉質變軟，壓下去不容易彈回。"
+  },
+  {
+   "id": "g7-activity-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用清潔劑刷浴室時，為了避免吸入太多刺激氣味，要怎麼做？",
+   "options": [
+    "加入另一種清潔劑",
+    "把門窗關緊",
+    "打開門窗通風",
+    "換用熱水沖洗"
+   ],
+   "answer": "打開門窗通風",
+   "explanation": "保持通風可以讓氣體散掉，也不要同時混用不同清潔劑。"
+  },
+  {
+   "id": "g7-activity-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "老師相信某位學生會進步，態度變得更鼓勵，學生後來真的進步了。這叫什麼？",
+   "options": [
+    "破窗效應",
+    "旁觀者效應",
+    "月暈效應",
+    "比馬龍效應"
+   ],
+   "answer": "比馬龍效應",
+   "explanation": "別人的期待會影響對待方式，最後讓期待成真。"
+  },
+  {
+   "id": "g7-activity-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "烘焙用的標準量匙，1 大匙等於幾茶匙？",
+   "options": [
+    "5 茶匙",
+    "2 茶匙",
+    "4 茶匙",
+    "3 茶匙"
+   ],
+   "answer": "3 茶匙",
+   "explanation": "1 大匙是 15 毫升，1 茶匙是 5 毫升，所以是 3 茶匙。"
+  },
+  {
+   "id": "g7-activity-064",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "拔河時人越多，有些人出的力反而越少。心理學稱這種現象為什麼？",
+   "options": [
+    "從眾行為",
+    "月暈效應",
+    "社會性懈怠",
+    "比馬龍效應"
+   ],
+   "answer": "社會性懈怠",
+   "explanation": "在團體裡責任被分散，個人容易少出力，所以分工要明確。"
+  },
+  {
+   "id": "g7-activity-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "很重的鍋子和整箱飲料，收在櫃子的哪裡比較安全？",
+   "options": [
+    "最下層",
+    "門板掛勾上",
+    "最上層",
+    "櫃子頂端"
+   ],
+   "answer": "最下層",
+   "explanation": "重物放低處，拿取省力，地震時也比較不會掉下來砸傷人。"
+  },
+  {
+   "id": "g7-activity-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "騎自行車出發前的「ABC 檢查」，A 是胎壓、C 是鏈條，B 是檢查什麼？",
+   "options": [
+    "坐墊",
+    "煞車",
+    "車鈴",
+    "水壺"
+   ],
+   "answer": "煞車",
+   "explanation": "A 是空氣（air）、B 是煞車（brake）、C 是鏈條（chain）。"
+  },
+  {
+   "id": "g7-activity-067",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "手縫時線留得太長，反而比較容易打結嗎？",
+   "answer": "是",
+   "explanation": "線太長，拉線時容易纏在一起；大約一個手臂長就夠用。"
+  },
+  {
+   "id": "g7-activity-068",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "剪布專用的剪刀拿去剪紙，刀口容易變鈍嗎？",
+   "answer": "是",
+   "explanation": "紙的纖維和填料容易磨損刀口，所以布剪和紙剪要分開。"
+  },
+  {
+   "id": "g7-activity-069",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "小蘇打和白醋剛好完全中和以後，去油汙的力量會比單用小蘇打更強嗎？",
+   "answer": "否",
+   "explanation": "酸和鹼互相中和以後，剩下的水溶液去汙力反而變弱。"
+  },
+  {
+   "id": "g7-activity-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "房間空間小，牆面用哪一種顏色，通常看起來會比較寬敞？",
+   "options": [
+    "墨綠色",
+    "暗紅色",
+    "深紫色",
+    "米白色"
+   ],
+   "answer": "米白色",
+   "explanation": "淺色反射的光比較多，看起來會比較開闊。"
+  },
+  {
+   "id": "g7-activity-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "工具板上畫出每樣工具的輪廓，用完照著放回去。這是「5S」裡的哪一項？",
+   "options": [
+    "整頓",
+    "清掃",
+    "整理",
+    "素養"
+   ],
+   "answer": "整頓",
+   "explanation": "「整頓」是讓東西有固定位置、好找好放回。"
+  },
+  {
+   "id": "g7-activity-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在超市買菜，哪一類商品最後再拿比較好？",
+   "options": [
+    "盒裝衛生紙",
+    "袋裝白米",
+    "冷凍水餃",
+    "罐頭玉米"
+   ],
+   "answer": "冷凍水餃",
+   "explanation": "冷凍食品離開低溫的時間越短越好，所以最後再拿。"
+  },
+  {
+   "id": "g7-activity-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "手縫開始前，先在線尾打一個結，主要目的是什麼？",
+   "options": [
+    "讓針變得更尖",
+    "防止線滑出布面",
+    "讓布料變柔軟",
+    "讓線變得更粗"
+   ],
+   "answer": "防止線滑出布面",
+   "explanation": "線尾有結，拉線時線才會卡在布上，不會整條被拉出來。"
+  },
+  {
+   "id": "g7-activity-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "縫書包背帶要很牢固，每縫一針就往回縫一段再前進，這是哪一種縫法？",
+   "options": [
+    "平針縫",
+    "藏針縫",
+    "回針縫",
+    "疏縫"
+   ],
+   "answer": "回針縫",
+   "explanation": "回針縫的線跡會重疊，比平針縫更牢固。"
+  },
+  {
+   "id": "g7-activity-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "衣服上的直條紋，在視覺上比較容易產生什麼效果？",
+   "options": [
+    "布料變得更厚",
+    "往上下延伸",
+    "顏色變得更淺",
+    "往左右延伸"
+   ],
+   "answer": "往上下延伸",
+   "explanation": "線條會引導視線，直線讓視線上下移動。"
+  },
+  {
+   "id": "g7-activity-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "抱枕塞好棉花後，要縫合開口，又要讓外面幾乎看不到線，用哪一種縫法？",
+   "options": [
+    "平針縫",
+    "回針縫",
+    "毛邊縫",
+    "藏針縫"
+   ],
+   "answer": "藏針縫",
+   "explanation": "藏針縫把線藏在布的摺份裡，外面幾乎看不到線跡。"
+  },
+  {
+   "id": "g7-activity-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "康乃爾筆記法把一頁分成三區，最下面那一區用來寫什麼？",
+   "options": [
+    "整頁的摘要",
+    "關鍵字和問題",
+    "上課的筆記",
+    "今天的課表"
+   ],
+   "answer": "整頁的摘要",
+   "explanation": "右邊記筆記，左邊寫關鍵字和問題，最下面用自己的話寫摘要。"
+  },
+  {
+   "id": "g7-activity-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "水龍頭上白白硬硬的水垢，用哪一種東西比較容易去除？",
+   "options": [
+    "食用油",
+    "酒精",
+    "檸檬酸",
+    "小蘇打"
+   ],
+   "answer": "檸檬酸",
+   "explanation": "水垢是鹼性的礦物沉積，用酸性的檸檬酸或醋比較容易溶解。"
+  },
+  {
+   "id": "g7-activity-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "說話時的表情、眼神和雙手抱胸的動作，屬於哪一種訊息？",
+   "options": [
+    "書面訊息",
+    "非語言訊息",
+    "語言訊息",
+    "數位訊息"
+   ],
+   "answer": "非語言訊息",
+   "explanation": "不靠文字或說話內容，也能傳達情緒，就是非語言訊息。"
+  },
+  {
+   "id": "g7-activity-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "服務學習分成準備、服務、反思、慶賀四個階段，「慶賀」階段主要做什麼？",
+   "options": [
+    "練習服務技巧",
+    "調查對方需求",
+    "分配小隊工作",
+    "一起分享成果"
+   ],
+   "answer": "一起分享成果",
+   "explanation": "慶賀是和同伴、服務對象一起分享成果，肯定彼此的付出。"
+  },
+  {
+   "id": "g7-activity-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "依照艾瑞克森的理論，青少年期最重要的發展任務是什麼？",
+   "options": [
+    "建立自我認同",
+    "學會自己走路",
+    "回顧一生的意義",
+    "學會信任別人"
+   ],
+   "answer": "建立自我認同",
+   "explanation": "青少年會探索「我是誰、想成為什麼樣的人」。"
+  },
+  {
+   "id": "g7-activity-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "依照「愛之語」的分類，爸爸說「你很努力，我為你驕傲」，屬於哪一種？",
+   "options": [
+    "服務的行動",
+    "接受禮物",
+    "肯定的言詞",
+    "身體的接觸"
+   ],
+   "answer": "肯定的言詞",
+   "explanation": "用話語表達欣賞和鼓勵，屬於肯定的言詞。"
+  },
+  {
+   "id": "g7-activity-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "國旗要下半旗時，正確的程序是什麼？",
+   "options": [
+    "直接升到半旗位置",
+    "先降到底再升一半",
+    "升到桿頂就停住",
+    "先升到頂再降一段"
+   ],
+   "answer": "先升到頂再降一段",
+   "explanation": "要先把國旗升到旗桿頂端，再降到半旗的位置。"
+  },
+  {
+   "id": "g7-activity-084",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "把生肉放進冷凍庫，就能殺死裡面所有的細菌嗎？",
+   "answer": "否",
+   "explanation": "冷凍只能讓大部分細菌停止生長，解凍後細菌還可能繼續繁殖，要煮熟再吃。"
+  },
+  {
+   "id": "g7-activity-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "童軍規律中，「不浪費時間，不妄用金錢」說的是哪一條？",
+   "options": [
+    "勤儉",
+    "公平",
+    "負責",
+    "整潔"
+   ],
+   "answer": "勤儉",
+   "explanation": "這一條是勤儉：好學力行，刻苦耐勞，不浪費時間與金錢。"
+  },
+  {
+   "id": "g7-activity-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有人在路上跌倒，圍觀的人越多，反而越少人上前幫忙。這叫什麼？",
+   "options": [
+    "同儕壓力",
+    "旁觀者效應",
+    "月暈效應",
+    "比馬龍效應"
+   ],
+   "answer": "旁觀者效應",
+   "explanation": "大家都以為別人會幫忙，責任被分散了。求助時可以指定某個人。"
+  },
+  {
+   "id": "g7-activity-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "中華民國童軍規律一共有幾條？",
+   "options": [
+    "20 條",
+    "3 條",
+    "12 條",
+    "7 條"
+   ],
+   "answer": "12 條",
+   "explanation": "從誠實、忠孝、助人到公德，一共 12 條。"
+  },
+  {
+   "id": "g7-activity-088",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "稀釋漂白水的時候，應該用冷水，而不是用熱水嗎？",
+   "answer": "是",
+   "explanation": "熱水會讓漂白水的有效成分分解，消毒效果變差。"
+  },
+  {
+   "id": "g7-activity-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一句是童軍的銘言？",
+   "options": [
+    "知識就是力量",
+    "有志者事竟成",
+    "團結就是力量",
+    "人生以服務為目的"
+   ],
+   "answer": "人生以服務為目的",
+   "explanation": "三句銘言是準備、日行一善、人生以服務為目的。"
+  },
+  {
+   "id": "g7-activity-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "依照「周哈里窗」，自己知道、但別人不知道的部分，稱為什麼？",
+   "options": [
+    "隱藏我",
+    "未知我",
+    "盲目我",
+    "開放我"
+   ],
+   "answer": "隱藏我",
+   "explanation": "例如沒說出口的心事，只有自己知道，就是隱藏我。"
+  },
+  {
+   "id": "g7-activity-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "針一上一下、等距離往前縫，是最基本的哪一種縫法？",
+   "options": [
+    "毛邊縫",
+    "平針縫",
+    "藏針縫",
+    "回針縫"
+   ],
+   "answer": "平針縫",
+   "explanation": "平針縫的針距相等，正反面看起來都像虛線。"
+  },
+  {
+   "id": "g7-activity-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "童軍規律中，「勿因個人便利，妨害公眾」說的是哪一條？",
+   "options": [
+    "快樂",
+    "公德",
+    "誠實",
+    "禮節"
+   ],
+   "answer": "公德",
+   "explanation": "這一條是公德：愛惜公物，重視環保，不妨害別人。"
+  },
+  {
+   "id": "g7-activity-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "整理冰箱和櫥櫃時說的「先進先出」，是什麼意思？",
+   "options": [
+    "價格貴的先用",
+    "先放進去的先丟",
+    "新買的放最前面",
+    "先放進去的先用"
+   ],
+   "answer": "先放進去的先用",
+   "explanation": "先買的先用完，食物才不會放到過期。"
+  },
+  {
+   "id": "g7-activity-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "依照多元智能理論，很會察覺別人的心情、懂得與人合作，是哪一種智能突出？",
+   "options": [
+    "人際智能",
+    "內省智能",
+    "語文智能",
+    "空間智能"
+   ],
+   "answer": "人際智能",
+   "explanation": "人際智能是了解別人；了解自己則是內省智能。"
+  },
+  {
+   "id": "g7-activity-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小隊吵過架以後，大家談好共同的規則，也開始有默契。依團體發展理論，這是哪一期？",
+   "options": [
+    "形成期",
+    "解散期",
+    "規範期",
+    "風暴期"
+   ],
+   "answer": "規範期",
+   "explanation": "訂出大家認同的規則和做法，就是規範期。"
+  },
+  {
+   "id": "g7-activity-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "縫線沿著布邊排成一格一格，可以防止鬚邊又有裝飾效果，是哪一種縫法？",
+   "options": [
+    "藏針縫",
+    "平針縫",
+    "疏縫",
+    "毛邊縫"
+   ],
+   "answer": "毛邊縫",
+   "explanation": "毛邊縫的線會沿著布邊排列，可以裝飾，也能包住布邊。"
+  },
+  {
+   "id": "g7-activity-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "冷藏室塞得滿滿的，連出風口都擋住了，最直接的影響是什麼？",
+   "options": [
+    "冷空氣不容易流通",
+    "冰箱會更加省電",
+    "食物都會結成冰",
+    "冷凍庫會停止運轉"
+   ],
+   "answer": "冷空氣不容易流通",
+   "explanation": "冷空氣流不過去，有些地方溫度會偏高，食物容易壞。"
+  },
+  {
+   "id": "g7-activity-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "漂白水和含鹽酸的馬桶清潔劑混在一起，會產生哪一種有毒氣體？",
+   "options": [
+    "氫氣",
+    "氧氣",
+    "氯氣",
+    "氮氣"
+   ],
+   "answer": "氯氣",
+   "explanation": "漂白水遇到酸會放出氯氣，傷害呼吸道，兩種絕對不能混用。"
+  },
+  {
+   "id": "g7-activity-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小白菜的葉柄基部常夾著泥沙，怎麼洗最乾淨？",
+   "options": [
+    "整把放水裡不動",
+    "剝開葉片逐片沖洗",
+    "只沖葉子的尖端",
+    "先切碎以後再洗"
+   ],
+   "answer": "剝開葉片逐片沖洗",
+   "explanation": "把葉片分開，用流動的水沖洗葉柄內側，泥沙和農藥才沖得掉。"
+  },
+  {
+   "id": "g7-activity-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "夏天午後，山區常有雷陣雨。健行行程怎麼安排比較安全？",
+   "options": [
+    "早出發早下山",
+    "中午才出發",
+    "下雨時趕快過溪",
+    "傍晚再登頂"
+   ],
+   "answer": "早出發早下山",
+   "explanation": "早一點走完，可以避開午後的雷雨和溪水暴漲。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

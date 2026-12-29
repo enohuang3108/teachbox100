@@ -1,0 +1,1260 @@
+{
+ "id": "g4-health",
+ "title": "108 課綱 4 年級健康與體育",
+ "grade": 4,
+ "subject": "健體",
+ "questions": [
+  {
+   "id": "g4-health-001",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "紗布已經被血浸溼，傷口還在流血，該怎麼做？",
+   "options": [
+    "撕掉換一塊新的",
+    "再加一塊繼續壓",
+    "放開等血自己停",
+    "用水沖掉血塊"
+   ],
+   "answer": "再加一塊繼續壓",
+   "explanation": "撕掉紗布會弄破剛凝固的血，直接再加一塊壓住。"
+  },
+  {
+   "id": "g4-health-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「身體自主權」是指每個人可以怎麼樣？",
+   "options": [
+    "不用看醫生",
+    "隨便碰別人身體",
+    "不用遵守校規",
+    "決定誰能碰自己"
+   ],
+   "answer": "決定誰能碰自己",
+   "explanation": "自己的身體由自己做主，別人要碰以前必須先得到同意。"
+  },
+  {
+   "id": "g4-health-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想戒檳榔的人，嘴巴很想嚼東西時，可以改吃什麼來代替？",
+   "options": [
+    "香菸",
+    "整包牛奶糖",
+    "無糖口香糖",
+    "啤酒"
+   ],
+   "answer": "無糖口香糖",
+   "explanation": "無糖口香糖可以讓嘴巴有東西嚼，又不會像檳榔傷害口腔。"
+  },
+  {
+   "id": "g4-health-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "買東西後把統一發票留著，除了對獎還有什麼用處？",
+   "options": [
+    "當作購買證明",
+    "延長保存期限",
+    "代替健保卡",
+    "當作零用錢用"
+   ],
+   "answer": "當作購買證明",
+   "explanation": "商品有問題要退換時，發票可以證明是在哪裡買的。"
+  },
+  {
+   "id": "g4-health-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "燙傷急救「沖、脫、泡、蓋、送」的「蓋」，是用什麼蓋住傷口？",
+   "options": [
+    "衛生紙",
+    "棉花",
+    "毛毯",
+    "乾淨的紗布"
+   ],
+   "answer": "乾淨的紗布",
+   "explanation": "用乾淨的紗布輕輕蓋住，可以減少細菌感染。"
+  },
+  {
+   "id": "g4-health-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "男生的精子是由哪個器官製造的？",
+   "options": [
+    "睪丸",
+    "膀胱",
+    "腎臟",
+    "陰莖"
+   ],
+   "answer": "睪丸",
+   "explanation": "睪丸會製造精子，也會製造男性荷爾蒙。"
+  },
+  {
+   "id": "g4-health-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "奧運會旗上的五個環，代表什麼？",
+   "options": [
+    "五位選手",
+    "五大洲",
+    "五種球類",
+    "五個季節"
+   ],
+   "answer": "五大洲",
+   "explanation": "五環相連，代表五大洲的選手聚在一起。"
+  },
+  {
+   "id": "g4-health-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道一包餅乾含有多少糖和鈉，要看包裝的哪裡？",
+   "options": [
+    "有效日期",
+    "廠商地址",
+    "營養標示",
+    "產品條碼"
+   ],
+   "answer": "營養標示",
+   "explanation": "營養標示會列出熱量、脂肪、糖和鈉的含量。"
+  },
+  {
+   "id": "g4-health-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想學會游泳，怎麼訂目標最容易做到？",
+   "options": [
+    "看別人學就好",
+    "第一天就游最遠",
+    "不訂完成時間",
+    "分成幾個小步驟"
+   ],
+   "answer": "分成幾個小步驟",
+   "explanation": "先學閉氣、再學漂浮，一步一步完成，會更有信心。"
+  },
+  {
+   "id": "g4-health-010",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "咳嗽咳了三個星期還沒好，應該去看醫生嗎？",
+   "answer": "是",
+   "explanation": "咳嗽太久可能是其他疾病，要讓醫師檢查。"
+  },
+  {
+   "id": "g4-health-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "火場有煙時要放低姿勢，是因為靠近地面的地方怎麼樣？",
+   "options": [
+    "溫度比較高",
+    "光線比較暗",
+    "煙比較少",
+    "聲音比較小"
+   ],
+   "answer": "煙比較少",
+   "explanation": "熱煙會往上飄，靠近地面的空氣比較乾淨。"
+  },
+  {
+   "id": "g4-health-012",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "男生也可能遇到性騷擾嗎？",
+   "answer": "是",
+   "explanation": "不管什麼性別都可能遇到，都可以拒絕和求助。"
+  },
+  {
+   "id": "g4-health-013",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "水沒有熱量，也是身體需要的營養素嗎？",
+   "answer": "是",
+   "explanation": "水能運送養分、調節體溫，也是六大營養素之一。"
+  },
+  {
+   "id": "g4-health-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "古代奧運會起源於現在的哪一個國家？",
+   "options": [
+    "英國",
+    "希臘",
+    "法國",
+    "美國"
+   ],
+   "answer": "希臘",
+   "explanation": "古代奧運在希臘的奧林匹亞舉行。"
+  },
+  {
+   "id": "g4-health-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "打 119 報火警時，最需要先說清楚什麼？",
+   "options": [
+    "火災的地點",
+    "燒掉多少錢",
+    "消防車怎麼開",
+    "火是誰引起的"
+   ],
+   "answer": "火災的地點",
+   "explanation": "知道在哪裡，消防員才能最快趕到現場。"
+  },
+  {
+   "id": "g4-health-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "網友要你傳身體隱私部位的照片，該怎麼做？",
+   "options": [
+    "遮住臉再傳",
+    "不傳並告訴大人",
+    "只傳一張就好",
+    "請他幫忙保密"
+   ],
+   "answer": "不傳並告訴大人",
+   "explanation": "照片傳出去就收不回來，要拒絕並告訴信任的大人。"
+  },
+  {
+   "id": "g4-health-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "使用滅火器的四個步驟，順序是什麼？",
+   "options": [
+    "拉、瞄、壓、掃",
+    "壓、拉、掃、瞄",
+    "掃、壓、瞄、拉",
+    "瞄、掃、拉、壓"
+   ],
+   "answer": "拉、瞄、壓、掃",
+   "explanation": "先拉開插梢，再瞄準、壓下把手，最後左右掃射。"
+  },
+  {
+   "id": "g4-health-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "買回來的冷凍水餃，還沒有要煮，應該放在哪裡？",
+   "options": [
+    "冷藏室",
+    "櫥櫃裡",
+    "餐桌上",
+    "冷凍庫"
+   ],
+   "answer": "冷凍庫",
+   "explanation": "冷凍食品要一直保持冷凍，退冰後細菌會變多。"
+  },
+  {
+   "id": "g4-health-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "皮膚曬到太陽時，身體可以自己製造哪一種維生素？",
+   "options": [
+    "維生素 A",
+    "維生素 C",
+    "維生素 D",
+    "維生素 B1"
+   ],
+   "answer": "維生素 D",
+   "explanation": "維生素 D 能幫助身體吸收鈣，適度曬太陽就能製造。"
+  },
+  {
+   "id": "g4-health-020",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "看完病覺得好一點，就可以自己改變吃藥的分量嗎？",
+   "answer": "否",
+   "explanation": "要照醫師的指示用藥，想改變以前先問醫師或藥師。"
+  },
+  {
+   "id": "g4-health-021",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "打開後沒喝完的鮮奶，要蓋好放回冰箱冷藏嗎？",
+   "answer": "是",
+   "explanation": "鮮奶在室溫下容易壞掉，要冷藏，打開後還要盡快喝完。"
+  },
+  {
+   "id": "g4-health-022",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "家裡有三手菸時，為什麼剛會爬的寶寶特別容易受害？",
+   "options": [
+    "頭髮比較少",
+    "喝的牛奶比較多",
+    "常摸地板又吃手",
+    "每天睡得比較久"
+   ],
+   "answer": "常摸地板又吃手",
+   "explanation": "毒物會黏在地板和家具上，寶寶摸了又把手放進嘴裡。"
+  },
+  {
+   "id": "g4-health-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "腳扭傷後，把腳墊高休息，主要是為了什麼？",
+   "options": [
+    "讓皮膚變白",
+    "減輕腫脹",
+    "讓骨頭變長",
+    "讓傷口癒合"
+   ],
+   "answer": "減輕腫脹",
+   "explanation": "腳抬高可以讓受傷的地方比較不會腫。"
+  },
+  {
+   "id": "g4-health-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "火災時門外都是濃煙，關上房門後，接著做什麼最有幫助？",
+   "options": [
+    "躲進衣櫃裡",
+    "再打開門看看",
+    "躲到床底下",
+    "用布塞住門縫"
+   ],
+   "answer": "用布塞住門縫",
+   "explanation": "塞住門縫可以擋煙，再到窗邊求救、打 119。"
+  },
+  {
+   "id": "g4-health-025",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同一個病，一天內連續看好幾家診所，最怕發生什麼事？",
+   "options": [
+    "重複吃到同類的藥",
+    "藥袋會太多",
+    "病歷會不見",
+    "健保卡會壞掉"
+   ],
+   "answer": "重複吃到同類的藥",
+   "explanation": "不同診所可能開相同作用的藥，一起吃會過量。"
+  },
+  {
+   "id": "g4-health-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "大部分的電子煙裡，含有哪一種會讓人上癮的東西？",
+   "options": [
+    "維生素",
+    "尼古丁",
+    "膳食纖維",
+    "葡萄糖"
+   ],
+   "answer": "尼古丁",
+   "explanation": "大部分電子煙含有尼古丁，會讓人越吸越想吸。"
+  },
+  {
+   "id": "g4-health-027",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "白飯和麵條，主要提供身體哪一種營養素？",
+   "options": [
+    "醣類",
+    "脂肪",
+    "維生素",
+    "蛋白質"
+   ],
+   "answer": "醣類",
+   "explanation": "醣類是身體最主要的能量來源，全穀雜糧裡含量很多。"
+  },
+  {
+   "id": "g4-health-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "肺裡面有許多像小氣球的構造，用來交換氣體，叫做什麼？",
+   "options": [
+    "聲帶",
+    "氣管",
+    "鼻毛",
+    "肺泡"
+   ],
+   "answer": "肺泡",
+   "explanation": "氧氣在肺泡進到血液，二氧化碳也從這裡排出來。"
+  },
+  {
+   "id": "g4-health-029",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "傷口很深，壓了很久還一直流血，要趕快送醫嗎？",
+   "answer": "是",
+   "explanation": "流太多血有生命危險，要一邊壓住傷口，一邊送醫或打 119。"
+  },
+  {
+   "id": "g4-health-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "大地震後電話很難打通，想向家人報平安，用哪個方法比較好？",
+   "options": [
+    "回到危險的家裡",
+    "一直重複打電話",
+    "傳簡短文字訊息",
+    "打 119 請人轉告"
+   ],
+   "answer": "傳簡短文字訊息",
+   "explanation": "文字訊息比較容易傳出去，也不會占用救災的電話線路。"
+  },
+  {
+   "id": "g4-health-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "到超市買很多東西，哪一樣最後再拿比較好？",
+   "options": [
+    "衛生紙",
+    "白米",
+    "冷凍魚片",
+    "玉米罐頭"
+   ],
+   "answer": "冷凍魚片",
+   "explanation": "冷凍食品在推車裡放太久會退冰，結帳前再拿。"
+  },
+  {
+   "id": "g4-health-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "喝牛奶可以補充哪一種礦物質，讓骨骼和牙齒更強壯？",
+   "options": [
+    "碘",
+    "鈣",
+    "鐵",
+    "鈉"
+   ],
+   "answer": "鈣",
+   "explanation": "鈣是骨骼和牙齒的重要材料，乳品含有很多鈣。"
+  },
+  {
+   "id": "g4-health-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "腳踝剛扭傷又腫又痛，應該先用什麼敷？",
+   "options": [
+    "冰敷袋",
+    "熱毛巾",
+    "熱水袋",
+    "暖暖包"
+   ],
+   "answer": "冰敷袋",
+   "explanation": "剛扭傷時冰敷可以減少腫脹和疼痛，熱敷會更腫。"
+  },
+  {
+   "id": "g4-health-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "看病時，要帶哪一張卡證明自己有健康保險？",
+   "options": [
+    "借書證",
+    "悠遊卡",
+    "會員卡",
+    "健保卡"
+   ],
+   "answer": "健保卡",
+   "explanation": "看病時要帶健保卡，醫師也能從卡片了解用藥紀錄。"
+  },
+  {
+   "id": "g4-health-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "碎玻璃深深插在手上，應該怎麼做？",
+   "options": [
+    "不拔並盡快就醫",
+    "馬上用力拔出",
+    "往裡面推一點",
+    "用膠帶黏出來"
+   ],
+   "answer": "不拔並盡快就醫",
+   "explanation": "拔出來可能會流更多血，先固定好，再請醫師處理。"
+  },
+  {
+   "id": "g4-health-036",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "女生月經來的時候，也可以做適度的運動嗎？",
+   "answer": "是",
+   "explanation": "身體沒有不舒服的話，散步、伸展等運動都可以做。"
+  },
+  {
+   "id": "g4-health-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "發布陸上颱風警報後，適合做哪一件事？",
+   "options": [
+    "到海邊看大浪",
+    "到溪邊釣魚",
+    "準備飲水和糧食",
+    "到山上露營"
+   ],
+   "answer": "準備飲水和糧食",
+   "explanation": "颱風可能造成停水停電，先準備好，並留在安全的地方。"
+  },
+  {
+   "id": "g4-health-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "長期吸菸的人，最容易得到下面哪一種癌症？",
+   "options": [
+    "腦癌",
+    "肺癌",
+    "皮膚癌",
+    "骨癌"
+   ],
+   "answer": "肺癌",
+   "explanation": "菸裡的致癌物會隨著煙進到肺裡，長期傷害肺部。"
+  },
+  {
+   "id": "g4-health-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有人說「不敢吸菸就是膽小鬼」，這是用哪一種方法勸人？",
+   "options": [
+    "道歉法",
+    "說理法",
+    "讚美法",
+    "激將法"
+   ],
+   "answer": "激將法",
+   "explanation": "激將法是故意刺激你去做，聽出來就能堅定拒絕。"
+  },
+  {
+   "id": "g4-health-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "燙傷後要脫掉衣服，但衣服黏在傷口上，怎麼辦？",
+   "options": [
+    "用力撕下來",
+    "剪開周圍不硬拉",
+    "用熱水泡軟",
+    "擦藥膏等它掉"
+   ],
+   "answer": "剪開周圍不硬拉",
+   "explanation": "硬拉會把皮膚一起撕掉，剪開沒黏住的部分就好。"
+  },
+  {
+   "id": "g4-health-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "包裝食品的成分表中，排在最前面的通常是什麼？",
+   "options": [
+    "最有營養的",
+    "味道最甜的",
+    "價錢最貴的",
+    "含量最多的"
+   ],
+   "answer": "含量最多的",
+   "explanation": "食品成分要照含量從多到少排列，第一個最多。"
+  },
+  {
+   "id": "g4-health-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "女生的卵子是由哪個器官排出來的？",
+   "options": [
+    "膀胱",
+    "胃",
+    "卵巢",
+    "腎臟"
+   ],
+   "answer": "卵巢",
+   "explanation": "卵巢會排出成熟的卵子，也會製造女性荷爾蒙。"
+  },
+  {
+   "id": "g4-health-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用鼻子呼吸比用嘴巴好，是因為鼻子可以做什麼？",
+   "options": [
+    "過濾灰塵",
+    "發出聲音",
+    "分解食物",
+    "製造氧氣"
+   ],
+   "answer": "過濾灰塵",
+   "explanation": "鼻毛和鼻黏膜能擋住灰塵，還能讓空氣變溫暖溼潤。"
+  },
+  {
+   "id": "g4-health-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "喝酒後走路搖晃、說話不清楚，是因為酒精影響了哪裡？",
+   "options": [
+    "皮膚",
+    "大腦",
+    "骨頭",
+    "牙齒"
+   ],
+   "answer": "大腦",
+   "explanation": "大腦控制動作和說話，酒精會讓它的反應變慢。"
+  },
+  {
+   "id": "g4-health-045",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只要有「特價」，不管需不需要都買，就是聰明消費嗎？",
+   "answer": "否",
+   "explanation": "買了用不到的東西反而浪費錢，要先想想是不是需要。"
+  },
+  {
+   "id": "g4-health-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "使用冰袋時，為什麼要先用毛巾包住？",
+   "options": [
+    "避免皮膚凍傷",
+    "讓冰袋變得更冰",
+    "讓冰塊更快融化",
+    "讓毛巾變得更軟"
+   ],
+   "answer": "避免皮膚凍傷",
+   "explanation": "冰袋直接貼著皮膚太久會凍傷，要隔一層毛巾。"
+  },
+  {
+   "id": "g4-health-047",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "青春期時，下面哪一種變化男生和女生都會有？",
+   "options": [
+    "發生夢遺",
+    "長出鬍子",
+    "長出腋毛",
+    "月經來潮"
+   ],
+   "answer": "長出腋毛",
+   "explanation": "男生和女生到了青春期，都會長出腋毛和陰毛。"
+  },
+  {
+   "id": "g4-health-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種營養素是長肌肉、修補身體的主要材料？",
+   "options": [
+    "脂肪",
+    "醣類",
+    "膳食纖維",
+    "蛋白質"
+   ],
+   "answer": "蛋白質",
+   "explanation": "豆、魚、蛋、肉含有許多蛋白質，能建造和修補身體。"
+  },
+  {
+   "id": "g4-health-049",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "每個人青春期開始的時間，都會一樣嗎？",
+   "answer": "否",
+   "explanation": "有人早、有人晚，都很正常，不用和別人比較。"
+  },
+  {
+   "id": "g4-health-050",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "到海邊玩水時，一定要有大人陪嗎？",
+   "answer": "是",
+   "explanation": "發生危險時，身邊有大人才能馬上幫忙求救。"
+  },
+  {
+   "id": "g4-health-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種營養成分最能幫助排便順暢？",
+   "options": [
+    "蛋白質",
+    "膳食纖維",
+    "脂肪",
+    "鈣"
+   ],
+   "answer": "膳食纖維",
+   "explanation": "蔬菜、水果和全穀都有膳食纖維，能幫助腸子蠕動。"
+  },
+  {
+   "id": "g4-health-052",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "被熱湯燙到時，可以馬上塗牙膏或醬油嗎？",
+   "answer": "否",
+   "explanation": "牙膏和醬油會刺激傷口、造成感染，要先用冷水沖。"
+  },
+  {
+   "id": "g4-health-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同一條延長線接了電鍋、電熱水瓶和烤箱，最怕發生什麼？",
+   "options": [
+    "燈光變得更亮",
+    "電線變得太短",
+    "電線過熱起火",
+    "電器變得更省電"
+   ],
+   "answer": "電線過熱起火",
+   "explanation": "這些電器很耗電，一起使用會讓電線過熱。"
+  },
+  {
+   "id": "g4-health-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "空氣經過鼻子和喉嚨後，再經過哪裡進到肺？",
+   "options": [
+    "胃",
+    "食道",
+    "小腸",
+    "氣管"
+   ],
+   "answer": "氣管",
+   "explanation": "氣管是空氣的通道，食道是食物的通道。"
+  },
+  {
+   "id": "g4-health-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "0800-636363 這支免費專線，可以幫忙什麼事？",
+   "options": [
+    "戒菸",
+    "報火警",
+    "報告空氣汙染",
+    "查公車時間"
+   ],
+   "answer": "戒菸",
+   "explanation": "這是免費的戒菸專線，會有專人幫忙想戒菸的人。"
+  },
+  {
+   "id": "g4-health-056",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "家裡急救箱的藥品，也要定期檢查有沒有過期嗎？",
+   "answer": "是",
+   "explanation": "過期的藥品效果會改變，要定期檢查和更換。"
+  },
+  {
+   "id": "g4-health-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "身體長期缺少哪一種礦物質，容易貧血？",
+   "options": [
+    "鈉",
+    "鈣",
+    "氟",
+    "鐵"
+   ],
+   "answer": "鐵",
+   "explanation": "鐵是製造血液的材料，紅肉和深綠色蔬菜裡都有。"
+  },
+  {
+   "id": "g4-health-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只要每天吃維生素丸，就可以不吃蔬菜水果嗎？",
+   "answer": "否",
+   "explanation": "蔬菜水果還有纖維和其他營養，不能只靠維生素丸。"
+  },
+  {
+   "id": "g4-health-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "耳朵很痛又一直流鼻水，看病時應該掛哪一科？",
+   "options": [
+    "眼科",
+    "骨科",
+    "耳鼻喉科",
+    "牙科"
+   ],
+   "answer": "耳鼻喉科",
+   "explanation": "耳朵、鼻子和喉嚨的問題，要找耳鼻喉科的醫師。"
+  },
+  {
+   "id": "g4-health-060",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "火災時從房間逃出來，順手把門關上，能讓火和煙慢一點擴散嗎？",
+   "answer": "是",
+   "explanation": "關上門能擋住煙和熱，讓火比較慢擴散，保護自己和別人。"
+  },
+  {
+   "id": "g4-health-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「肯定自我價值」是什麼意思？",
+   "options": [
+    "只聽別人的稱讚",
+    "知道自己有優點",
+    "覺得別人都很差",
+    "不承認自己犯錯"
+   ],
+   "answer": "知道自己有優點",
+   "explanation": "了解並接受自己，看見自己的優點，就是肯定自我價值。"
+  },
+  {
+   "id": "g4-health-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想知道自己的心肺耐力好不好，要做哪一項檢測？",
+   "options": [
+    "漸速耐力折返跑",
+    "立定跳遠",
+    "坐姿體前彎",
+    "仰臥捲腹"
+   ],
+   "answer": "漸速耐力折返跑",
+   "explanation": "這項檢測要來回跑，速度越來越快，能測出心肺耐力。"
+  },
+  {
+   "id": "g4-health-063",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "一個人有缺點，就代表他沒有價值嗎？",
+   "answer": "否",
+   "explanation": "每個人都有優點和缺點，都值得被尊重。"
+  },
+  {
+   "id": "g4-health-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有人一直說黃色笑話，讓你很不舒服，這可能是什麼？",
+   "options": [
+    "友善的關心",
+    "正常的稱讚",
+    "性騷擾",
+    "性別平等"
+   ],
+   "answer": "性騷擾",
+   "explanation": "和性有關、讓人不舒服的言語或動作，都可能是性騷擾。"
+  },
+  {
+   "id": "g4-health-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「三手菸」是指什麼？",
+   "options": [
+    "同一天的第三根菸",
+    "菸熄後殘留的毒物",
+    "三公尺外吸到的煙",
+    "三個人一起吸的菸"
+   ],
+   "answer": "菸熄後殘留的毒物",
+   "explanation": "菸熄掉以後，有毒物質還會留在衣服、沙發和牆壁上。"
+  },
+  {
+   "id": "g4-health-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "月經是子宮裡的什麼剝落後，和血一起排出來？",
+   "options": [
+    "子宮內膜",
+    "皮膚的表面",
+    "身體的脂肪",
+    "腸子的內壁"
+   ],
+   "answer": "子宮內膜",
+   "explanation": "子宮內膜會定期變厚再剝落，排出來就是月經。"
+  },
+  {
+   "id": "g4-health-067",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "脂肪對身體完全沒有用處，所以都不要吃嗎？",
+   "answer": "否",
+   "explanation": "脂肪能提供能量、保護內臟，只是不要吃太多。"
+  },
+  {
+   "id": "g4-health-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一組症狀，最像是得了肺炎？",
+   "options": [
+    "拉肚子又想吐",
+    "牙痛又流血",
+    "眼睛紅又很癢",
+    "發燒咳嗽又很喘"
+   ],
+   "answer": "發燒咳嗽又很喘",
+   "explanation": "肺炎會讓肺發炎，常有發燒、咳嗽和呼吸急促。"
+  },
+  {
+   "id": "g4-health-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "香菸燃燒後，哪一種黑黑黏黏的東西會積在肺裡？",
+   "options": [
+    "氧氣",
+    "焦油",
+    "水蒸氣",
+    "酒精"
+   ],
+   "answer": "焦油",
+   "explanation": "焦油含有致癌物，會黏在肺裡傷害健康。"
+  },
+  {
+   "id": "g4-health-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "芭樂和奇異果，含有很多哪一種維生素？",
+   "options": [
+    "維生素 D",
+    "維生素 K",
+    "維生素 C",
+    "維生素 A"
+   ],
+   "answer": "維生素 C",
+   "explanation": "維生素 C 能幫助傷口癒合，很多水果都有。"
+  },
+  {
+   "id": "g4-health-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "檳榔不加紅灰和白灰，只嚼檳榔子，對身體會怎麼樣？",
+   "options": [
+    "還是可能致癌",
+    "就完全安全",
+    "可以預防感冒",
+    "能讓牙齒變白"
+   ],
+   "answer": "還是可能致癌",
+   "explanation": "檳榔子本身就含有致癌物，加不加灰都有害。"
+  },
+  {
+   "id": "g4-health-072",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在昏暗的地方，比別人更難看清楚東西，可能缺少哪一種維生素？",
+   "options": [
+    "維生素 D",
+    "維生素 C",
+    "維生素 K",
+    "維生素 A"
+   ],
+   "answer": "維生素 A",
+   "explanation": "維生素 A 能幫助眼睛在暗處看東西，胡蘿蔔可以補充它。"
+  },
+  {
+   "id": "g4-health-073",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "戒菸以後，身體的健康會慢慢改善嗎？",
+   "answer": "是",
+   "explanation": "停止吸菸後，心臟和肺的功能會慢慢變好，什麼時候戒都不晚。"
+  },
+  {
+   "id": "g4-health-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "2021 年，奧運格言「更快、更高、更強」後面加了什麼？",
+   "options": [
+    "更富有",
+    "更團結",
+    "更聰明",
+    "更美麗"
+   ],
+   "answer": "更團結",
+   "explanation": "加上「更團結」，提醒大家互相合作、一起努力。"
+  },
+  {
+   "id": "g4-health-075",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "看到有人溺水，會游泳的小朋友就該馬上跳下去救嗎？",
+   "answer": "否",
+   "explanation": "下水救人非常危險，應該大聲呼救、打 119，再找東西幫忙。"
+  },
+  {
+   "id": "g4-health-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "認為「男生一定要勇敢，女生一定要溫柔」，這叫做什麼？",
+   "options": [
+    "性別刻板印象",
+    "自我介紹",
+    "性別平等",
+    "身體自主權"
+   ],
+   "answer": "性別刻板印象",
+   "explanation": "個性和性別沒有一定的關係，不該用性別限制別人。"
+  },
+  {
+   "id": "g4-health-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "住宅用火災警報器，偵測到煙或高溫時會怎麼樣？",
+   "options": [
+    "自動關瓦斯",
+    "自動打開門",
+    "發出警報聲",
+    "自動灑出水"
+   ],
+   "answer": "發出警報聲",
+   "explanation": "警報聲能提醒家人趕快逃生，睡著時特別重要。"
+  },
+  {
+   "id": "g4-health-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「救溺五步」裡的「伸」，是要伸出什麼來救人？",
+   "options": [
+    "自己的頭髮",
+    "自己的手臂",
+    "自己的腿",
+    "竹竿等長的東西"
+   ],
+   "answer": "竹竿等長的東西",
+   "explanation": "伸出竹竿或樹枝，自己留在岸上，才不會被拉下水。"
+  },
+  {
+   "id": "g4-health-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "燙傷的地方起了水泡，應該怎麼做？",
+   "options": [
+    "用手擠破",
+    "用剪刀剪掉",
+    "保持完整不弄破",
+    "用針刺破"
+   ],
+   "answer": "保持完整不弄破",
+   "explanation": "水泡的皮能保護傷口，弄破容易感染。"
+  },
+  {
+   "id": "g4-health-080",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "家人要先約好，火災逃出後在哪裡集合嗎？",
+   "answer": "是",
+   "explanation": "約好地點，才能很快知道是不是每個人都逃出來了。"
+  },
+  {
+   "id": "g4-health-081",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "電子煙噴出來的只是水蒸氣，對身體完全無害嗎？",
+   "answer": "否",
+   "explanation": "電子煙含有尼古丁和其他有害物質，也會傷害肺。"
+  },
+  {
+   "id": "g4-health-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "體適能檢測的「坐姿體前彎」，主要在測什麼？",
+   "options": [
+    "柔軟度",
+    "平衡感",
+    "心肺耐力",
+    "瞬發力"
+   ],
+   "answer": "柔軟度",
+   "explanation": "坐著把身體往前伸，伸得越遠，表示柔軟度越好。"
+  },
+  {
+   "id": "g4-health-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "長期嚼檳榔，最容易得到哪一種癌症？",
+   "options": [
+    "皮膚癌",
+    "腦癌",
+    "骨癌",
+    "口腔癌"
+   ],
+   "answer": "口腔癌",
+   "explanation": "檳榔會傷害嘴巴裡的黏膜，是口腔癌的重要原因。"
+  },
+  {
+   "id": "g4-health-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "火災時想打開房門，先輕碰一下門把，是要知道什麼？",
+   "options": [
+    "門有沒有上鎖",
+    "門外是不是很熱",
+    "門是不是木頭",
+    "門外有沒有人"
+   ],
+   "answer": "門外是不是很熱",
+   "explanation": "門把很燙表示門外可能有火，千萬不要打開。"
+  },
+  {
+   "id": "g4-health-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "對花生過敏的人，買零食時最需要看哪一項標示？",
+   "options": [
+    "產地",
+    "重量",
+    "條碼",
+    "過敏原"
+   ],
+   "answer": "過敏原",
+   "explanation": "包裝上會標示花生、牛奶等容易引起過敏的東西。"
+  },
+  {
+   "id": "g4-health-086",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "地震搖晃得很厲害時，應該馬上衝到陽臺嗎？",
+   "answer": "否",
+   "explanation": "陽臺可能掉落東西，應該先趴下、掩護、穩住。"
+  },
+  {
+   "id": "g4-health-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "使用滅火器時，要對準火的哪裡噴？",
+   "options": [
+    "上方的濃煙",
+    "旁邊的牆壁",
+    "火焰的底部",
+    "火焰的頂端"
+   ],
+   "answer": "火焰的底部",
+   "explanation": "底部是正在燃燒的東西，噴那裡才能把火撲滅。"
+  },
+  {
+   "id": "g4-health-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "大樓發生火災時，為什麼要走樓梯，不搭電梯？",
+   "options": [
+    "樓梯的燈比較亮",
+    "電梯可能停電受困",
+    "電梯的門太窄",
+    "電梯的速度太慢"
+   ],
+   "answer": "電梯可能停電受困",
+   "explanation": "火災時可能停電，電梯會卡住，煙也會跑進電梯。"
+  },
+  {
+   "id": "g4-health-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "膝蓋擦傷，傷口上有沙子，要先怎麼處理？",
+   "options": [
+    "用清水沖乾淨",
+    "撒上痱子粉",
+    "直接貼上貼布",
+    "用口水擦一擦"
+   ],
+   "answer": "用清水沖乾淨",
+   "explanation": "先把沙子和髒東西沖掉，再消毒和包紮，才不容易感染。"
+  },
+  {
+   "id": "g4-health-090",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "用溼毛巾摀住口鼻，就能安全穿過濃煙嗎？",
+   "answer": "否",
+   "explanation": "溼毛巾擋不住有毒的氣體和高溫，遇到濃煙要關門等待救援。"
+  },
+  {
+   "id": "g4-health-091",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "嚼檳榔時只要把汁吐掉，就不會得口腔癌了嗎？",
+   "answer": "否",
+   "explanation": "檳榔在嘴裡時就會傷害口腔黏膜，吐掉汁還是有危險。"
+  },
+  {
+   "id": "g4-health-092",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下面哪一組的兩種食物，都含有很多蛋白質？",
+   "options": [
+    "鮮奶和芭樂",
+    "魚和豆腐",
+    "白飯和雞蛋",
+    "蘋果和雞腿"
+   ],
+   "answer": "魚和豆腐",
+   "explanation": "魚和豆腐都是豆魚蛋肉類，能提供豐富的蛋白質。"
+  },
+  {
+   "id": "g4-health-093",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "規律運動可以讓心肺耐力慢慢進步嗎？",
+   "answer": "是",
+   "explanation": "常跑步、游泳或騎車，心臟和肺會越來越有力。"
+  },
+  {
+   "id": "g4-health-094",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "青少年喝酒，會影響腦部的發展嗎？",
+   "answer": "是",
+   "explanation": "青少年的大腦還在發育，喝酒會影響記憶和學習。"
+  },
+  {
+   "id": "g4-health-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "衣服著火時，自救動作的正確順序是什麼？",
+   "options": [
+    "停、躺、滾",
+    "躺、跑、跳",
+    "跑、跳、叫",
+    "停、跑、滾"
+   ],
+   "answer": "停、躺、滾",
+   "explanation": "跑動會讓火更旺，先停下來、躺下，再滾動把火壓熄。"
+  },
+  {
+   "id": "g4-health-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "午餐吃了炒青菜和白飯，想補充蛋白質，加哪一樣最好？",
+   "options": [
+    "炒玉米",
+    "烤地瓜",
+    "滷豆腐",
+    "一片西瓜"
+   ],
+   "answer": "滷豆腐",
+   "explanation": "豆腐是黃豆做的，含有豐富的蛋白質。"
+  },
+  {
+   "id": "g4-health-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "青春期男生睡覺時，精液自己流出來，叫做什麼？",
+   "options": [
+    "變聲",
+    "尿床",
+    "月經",
+    "夢遺"
+   ],
+   "answer": "夢遺",
+   "explanation": "夢遺是正常的現象，換洗內褲就好，不用擔心。"
+  },
+  {
+   "id": "g4-health-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "比賽輸了，哪一種想法最能幫助自己進步？",
+   "options": [
+    "想想哪裡能改進",
+    "我什麼都做不好",
+    "都是別人害的",
+    "以後都不比賽"
+   ],
+   "answer": "想想哪裡能改進",
+   "explanation": "把失敗當成學習的機會，下次就能做得更好。"
+  },
+  {
+   "id": "g4-health-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "手臂割傷一直流血，最直接有效的止血方法是什麼？",
+   "options": [
+    "用水一直沖",
+    "在傷口塗牙膏",
+    "用紗布壓住傷口",
+    "把手往下垂"
+   ],
+   "answer": "用紗布壓住傷口",
+   "explanation": "用乾淨紗布直接壓住傷口，是最簡單有效的止血方法。"
+  },
+  {
+   "id": "g4-health-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "農產品上的「產銷履歷」標章，可以幫我們查到什麼？",
+   "options": [
+    "吃起來有多甜",
+    "有多少人買過",
+    "哪一家賣最便宜",
+    "由誰生產、怎麼生產"
+   ],
+   "answer": "由誰生產、怎麼生產",
+   "explanation": "用追溯碼可以查到農產品是誰種的、怎麼生產的。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

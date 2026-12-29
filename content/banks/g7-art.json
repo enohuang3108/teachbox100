@@ -1,0 +1,1320 @@
+{
+ "id": "g7-art",
+ "title": "108 課綱 7 年級藝術",
+ "grade": 7,
+ "subject": "藝術",
+ "questions": [
+  {
+   "id": "g7-art-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "指揮用指揮棒畫出固定圖形，主要是告訴團員什麼？",
+   "options": [
+    "拍子與速度",
+    "每一句的歌詞",
+    "曲子的調號",
+    "樂器的指法"
+   ],
+   "answer": "拍子與速度",
+   "explanation": "揮拍圖形讓大家知道每一拍的位置與快慢，才能整齊演奏。"
+  },
+  {
+   "id": "g7-art-002",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "同一個顏色在不同文化裡，象徵的意思一定相同嗎？",
+   "answer": "否",
+   "explanation": "例如白色在有些地方用於婚禮，在有些地方用於喪禮。"
+  },
+  {
+   "id": "g7-art-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想把瀑布拍得像絲綢一樣柔順，相機應該怎麼調？",
+   "options": [
+    "開啟閃光燈",
+    "加快快門速度",
+    "把感光度調高",
+    "放慢快門速度"
+   ],
+   "answer": "放慢快門速度",
+   "explanation": "快門打開較久，流動的水會留下連續的軌跡。"
+  },
+  {
+   "id": "g7-art-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "大調音階從主音往上排，半音出現在哪些音之間？",
+   "options": [
+    "第二三音、五六音",
+    "第四五音、七八音",
+    "第三四音、七八音",
+    "第一二音、五六音"
+   ],
+   "answer": "第三四音、七八音",
+   "explanation": "大調是全全半全全全半，半音在第三、四音與第七、八音之間。"
+  },
+  {
+   "id": "g7-art-005",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "即興舞蹈是先把每個動作排好，再照著跳嗎？",
+   "answer": "否",
+   "explanation": "即興是當下依音樂、情緒或環境創造動作。"
+  },
+  {
+   "id": "g7-art-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「黃金比例」的長方形，短邊長度是 1 時，長邊大約是多少？",
+   "options": [
+    "1.414",
+    "1.618",
+    "2.236",
+    "1.732"
+   ],
+   "answer": "1.618",
+   "explanation": "黃金比例約是 1：1.618，常被用來討論建築與構圖。"
+  },
+  {
+   "id": "g7-art-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "海報左右兩邊圖案不同，看起來分量卻相當，用了哪種形式原理？",
+   "options": [
+    "反覆",
+    "漸層",
+    "均衡",
+    "對稱"
+   ],
+   "answer": "均衡",
+   "explanation": "兩邊不相同但視覺重量相當，叫均衡；完全相同才是對稱。"
+  },
+  {
+   "id": "g7-art-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "巴洛克時期常用的大鍵琴，是怎麼發出聲音的？",
+   "options": [
+    "用弓摩擦琴弦",
+    "撥動琴弦",
+    "空氣吹過管子",
+    "用槌子敲弦"
+   ],
+   "answer": "撥動琴弦",
+   "explanation": "按下琴鍵時，撥子會撥動琴弦；鋼琴則是用槌子敲弦。"
+  },
+  {
+   "id": "g7-art-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同一個主題在不同聲部先後進入、互相模仿，發展成整首曲子。這是什麼？",
+   "options": [
+    "賦格",
+    "輪旋曲",
+    "變奏曲",
+    "組曲"
+   ],
+   "answer": "賦格",
+   "explanation": "賦格是複音音樂的代表形式，巴赫寫過許多賦格曲。"
+  },
+  {
+   "id": "g7-art-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「巴洛克」這個詞，一般認為原本是形容什麼？",
+   "options": [
+    "彩色的玻璃",
+    "古老的城堡",
+    "閃亮的鑽石",
+    "不規則的珍珠"
+   ],
+   "answer": "不規則的珍珠",
+   "explanation": "一般認為來自葡萄牙文 barroco，意思是形狀不規則的珍珠。"
+  },
+  {
+   "id": "g7-art-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "畫素描時，「明暗交界線」是物體上最亮的地方嗎？",
+   "answer": "否",
+   "explanation": "明暗交界線是亮面轉到暗面的地方，通常畫得很深；最亮的是高光。"
+  },
+  {
+   "id": "g7-art-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "巴洛克音樂常見的「階梯式力度」，聽起來有什麼特色？",
+   "options": [
+    "速度越來越快",
+    "音量慢慢變大",
+    "強弱突然改變",
+    "全曲一樣大聲"
+   ],
+   "answer": "強弱突然改變",
+   "explanation": "音量像踩階梯一樣直接跳到另一層，不是慢慢變強或變弱。"
+  },
+  {
+   "id": "g7-art-013",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "畫在街道牆面、供大家欣賞的壁畫，也可以是公共藝術嗎？",
+   "answer": "是",
+   "explanation": "公共藝術不限雕像，壁畫、燈光、互動裝置等都可以。"
+  },
+  {
+   "id": "g7-art-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "依一般人聲音域分類，音域最低的是哪一種？",
+   "options": [
+    "男低音",
+    "男中音",
+    "女低音",
+    "男高音"
+   ],
+   "answer": "男低音",
+   "explanation": "由高到低大致是女高音、女低音、男高音、男低音，男低音最低。"
+  },
+  {
+   "id": "g7-art-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "螢幕上紅、綠、藍三種色光都開到最亮，會看到什麼顏色？",
+   "options": [
+    "黑色",
+    "灰色",
+    "黃色",
+    "白色"
+   ],
+   "answer": "白色",
+   "explanation": "色光越加越亮，屬於加色混合，三原色光相加是白色。"
+  },
+  {
+   "id": "g7-art-016",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "嘻哈文化除了街舞，也包含塗鴉和饒舌嗎？",
+   "answer": "是",
+   "explanation": "嘻哈常說的四大元素是 DJ、饒舌、街舞與塗鴉。"
+  },
+  {
+   "id": "g7-art-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "劇場的「技術彩排」，主要在確認什麼？",
+   "options": [
+    "演員的角色選拔",
+    "燈光音效與換景",
+    "票價與座位表",
+    "劇本要不要改寫"
+   ],
+   "answer": "燈光音效與換景",
+   "explanation": "技術彩排把燈光、音效、布景的時機走過一遍。"
+  },
+  {
+   "id": "g7-art-018",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "芭蕾最早起源於哪裡的文藝復興宮廷？",
+   "options": [
+    "俄國",
+    "英國",
+    "義大利",
+    "西班牙"
+   ],
+   "answer": "義大利",
+   "explanation": "芭蕾源自義大利宮廷，後來傳入法國發展。"
+  },
+  {
+   "id": "g7-art-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "決定照片曝光的三個設定是光圈、快門，還有哪一個？",
+   "options": [
+    "解析度",
+    "感光度",
+    "白平衡",
+    "焦距"
+   ],
+   "answer": "感光度",
+   "explanation": "感光度（ISO）越高，感光元件的訊號放大越多，畫面越亮。"
+  },
+  {
+   "id": "g7-art-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "默劇演員常把臉塗成白色，主要是為了什麼？",
+   "options": [
+    "讓表情更清楚",
+    "表示角色年老",
+    "保護臉部皮膚",
+    "讓觀眾認不出"
+   ],
+   "answer": "讓表情更清楚",
+   "explanation": "白底加上深色線條，遠處觀眾也能看清楚表情變化。"
+  },
+  {
+   "id": "g7-art-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "三個以上不同音高的音同時響起，形成的組合叫什麼？",
+   "options": [
+    "音域",
+    "節奏",
+    "音色",
+    "和弦"
+   ],
+   "answer": "和弦",
+   "explanation": "例如 C、E、G 同時發聲，就是一個和弦。"
+  },
+  {
+   "id": "g7-art-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "快速收縮再放鬆肌肉，讓身體產生一震一震效果的街舞是哪一種？",
+   "options": [
+    "浩室舞",
+    "霹靂舞",
+    "機械舞",
+    "鎖舞"
+   ],
+   "answer": "機械舞",
+   "explanation": "機械舞（popping）靠肌肉瞬間收縮再放鬆，產生震動感。"
+  },
+  {
+   "id": "g7-art-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "舞臺兩邊觀眾看不到、讓演員候場和放道具的區域叫什麼？",
+   "options": [
+    "樂池",
+    "側臺",
+    "包廂",
+    "前臺"
+   ],
+   "answer": "側臺",
+   "explanation": "側臺常用翼幕遮住，演員在這裡等待出場。"
+  },
+  {
+   "id": "g7-art-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "交響樂團的「樂團首席」，通常由哪個聲部的演奏者擔任？",
+   "options": [
+    "第一小提琴",
+    "中提琴",
+    "雙簧管",
+    "低音提琴"
+   ],
+   "answer": "第一小提琴",
+   "explanation": "樂團首席坐在第一小提琴最前面，協助指揮並帶領弦樂演奏。"
+  },
+  {
+   "id": "g7-art-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "古希臘的劇場常依著什麼地形建造觀眾席？",
+   "options": [
+    "河床",
+    "海灘",
+    "洞穴",
+    "山坡"
+   ],
+   "answer": "山坡",
+   "explanation": "觀眾席沿山坡一層層往上，視線與聲音都比較好。"
+  },
+  {
+   "id": "g7-art-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "指揮揮 3/4 拍時，每小節第一拍的手勢往哪個方向？",
+   "options": [
+    "往下",
+    "往左",
+    "往右",
+    "往上"
+   ],
+   "answer": "往下",
+   "explanation": "第一拍是強拍，手勢往下，所以英文也叫 downbeat。"
+  },
+  {
+   "id": "g7-art-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "G 大調的調號，會出現哪些升降記號？",
+   "options": [
+    "一個降記號",
+    "沒有升降記號",
+    "一個升記號",
+    "兩個升記號"
+   ],
+   "answer": "一個升記號",
+   "explanation": "G 大調要把 F 升高半音，所以調號有一個升記號。"
+  },
+  {
+   "id": "g7-art-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "拍照的「三分法」把畫面分成九格，建議把主體放在哪裡？",
+   "options": [
+    "畫面的四個角",
+    "畫面的正中央",
+    "畫面的最底邊",
+    "格線或其交叉點"
+   ],
+   "answer": "格線或其交叉點",
+   "explanation": "兩橫兩直的線把畫面分成九格，主體放在線或交叉點附近。"
+  },
+  {
+   "id": "g7-art-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "人像畫中，頭部和身體的長度關係，指的是哪一種形式原理？",
+   "options": [
+    "反覆",
+    "比例",
+    "漸層",
+    "律動"
+   ],
+   "answer": "比例",
+   "explanation": "比例是整體與部分、部分與部分之間的大小關係。"
+  },
+  {
+   "id": "g7-art-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "合唱團用「阿卡貝拉」的方式演唱，指的是什麼？",
+   "options": [
+    "一邊唱一邊跳舞",
+    "不用樂器伴奏",
+    "只用鋼琴伴奏",
+    "大家都唱同一音"
+   ],
+   "answer": "不用樂器伴奏",
+   "explanation": "阿卡貝拉（a cappella）就是沒有樂器伴奏的演唱。"
+  },
+  {
+   "id": "g7-art-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "薩克斯風的管身多是銅製，卻歸為木管樂器，原因是什麼？",
+   "options": [
+    "音色比較柔和",
+    "吹嘴用木頭做成",
+    "用簧片振動發聲",
+    "管身比較細長"
+   ],
+   "answer": "用簧片振動發聲",
+   "explanation": "管樂器依發聲方式分類，薩克斯風靠單簧片振動，屬木管。"
+  },
+  {
+   "id": "g7-art-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "彩色印刷常用的 CMYK 四色，其中 K 是哪一種顏色？",
+   "options": [
+    "黑色",
+    "藍色",
+    "白色",
+    "金色"
+   ],
+   "answer": "黑色",
+   "explanation": "C 是青、M 是洋紅、Y 是黃，K 代表黑色。"
+  },
+  {
+   "id": "g7-art-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "大三和弦從根音往上，是怎麼疊成的？",
+   "options": [
+    "疊兩個大三度",
+    "先小三度再大三度",
+    "疊兩個小三度",
+    "先大三度再小三度"
+   ],
+   "answer": "先大三度再小三度",
+   "explanation": "例如 C、E、G：C 到 E 是大三度，E 到 G 是小三度。"
+  },
+  {
+   "id": "g7-art-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "神劇《彌賽亞》中有著名的〈哈利路亞大合唱〉，作曲者是誰？",
+   "options": [
+    "韋瓦第",
+    "海頓",
+    "巴赫",
+    "韓德爾"
+   ],
+   "answer": "韓德爾",
+   "explanation": "韓德爾在 1741 年寫下《彌賽亞》。"
+  },
+  {
+   "id": "g7-art-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1983 年開館，臺灣第一座現代美術館在哪個城市？",
+   "options": [
+    "臺南市",
+    "臺北市",
+    "臺中市",
+    "高雄市"
+   ],
+   "answer": "臺北市",
+   "explanation": "臺北市立美術館在 1983 年開館，是臺灣第一座現代美術館。"
+  },
+  {
+   "id": "g7-art-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "速度較快的 6/8 拍，指揮通常把一小節分成幾個大拍？",
+   "options": [
+    "六大拍",
+    "八大拍",
+    "兩大拍",
+    "三大拍"
+   ],
+   "answer": "兩大拍",
+   "explanation": "六個八分音符三個一組，一小節分成兩大拍，屬於複拍子。"
+  },
+  {
+   "id": "g7-art-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "跟著主角移動照射的舞臺燈，叫什麼？",
+   "options": [
+    "追蹤燈",
+    "頂燈",
+    "側燈",
+    "天幕燈"
+   ],
+   "answer": "追蹤燈",
+   "explanation": "追蹤燈也叫追光燈，由操作人員控制，凸顯主角位置。"
+  },
+  {
+   "id": "g7-art-038",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "韋瓦第的《四季》，每一首協奏曲都有三個樂章嗎？",
+   "answer": "是",
+   "explanation": "四首都是快、慢、快三個樂章，是巴洛克協奏曲常見的安排。"
+  },
+  {
+   "id": "g7-art-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2/2 拍的樂曲，是以哪一種音符當作一拍？",
+   "options": [
+    "八分音符",
+    "四分音符",
+    "二分音符",
+    "全音符"
+   ],
+   "answer": "二分音符",
+   "explanation": "下面的 2 表示二分音符為一拍，每小節有兩拍。"
+  },
+  {
+   "id": "g7-art-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "戲劇裡的「第四面牆」是指什麼？",
+   "options": [
+    "可移動的布景牆",
+    "舞臺前想像的牆",
+    "舞臺最後面的牆",
+    "劇場外圍的牆"
+   ],
+   "answer": "舞臺前想像的牆",
+   "explanation": "觀眾像隔著一面看不見的牆看戲，演員當作觀眾不存在。"
+  },
+  {
+   "id": "g7-art-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同一個推的動作，一次輕輕推、一次用力推，改變的是哪個動作元素？",
+   "options": [
+    "勁力",
+    "空間",
+    "身體部位",
+    "關係"
+   ],
+   "answer": "勁力",
+   "explanation": "勁力是動作用力的輕重與質感，也叫力量。"
+  },
+  {
+   "id": "g7-art-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "漫畫裡的「速度線」，主要用來表現什麼？",
+   "options": [
+    "人物的年齡",
+    "畫面的顏色",
+    "故事的年代",
+    "物體的動感"
+   ],
+   "answer": "物體的動感",
+   "explanation": "一條條同方向的線，能讓靜止的畫面看起來在移動。"
+  },
+  {
+   "id": "g7-art-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "達文西畫《蒙娜麗莎》用的「暈塗法」，會產生什麼效果？",
+   "options": [
+    "線條粗黑分明",
+    "色點密密排列",
+    "顏料厚厚堆起",
+    "輪廓柔和模糊"
+   ],
+   "answer": "輪廓柔和模糊",
+   "explanation": "暈塗法讓明暗慢慢過渡，看不到清楚的輪廓線。"
+  },
+  {
+   "id": "g7-art-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "畫石膏球時，受光面上最亮的那一點叫什麼？",
+   "options": [
+    "高光",
+    "明暗交界",
+    "反光",
+    "投影"
+   ],
+   "answer": "高光",
+   "explanation": "高光是光線直接照射、最亮的地方，素描常用留白表現。"
+  },
+  {
+   "id": "g7-art-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "看畫時先說出畫中有哪些人物和顏色，還不下評論，是鑑賞的哪一步？",
+   "options": [
+    "評價",
+    "描述",
+    "解釋",
+    "分析"
+   ],
+   "answer": "描述",
+   "explanation": "藝術鑑賞常分描述、分析、解釋、評價，先說出看到什麼。"
+  },
+  {
+   "id": "g7-art-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在色相環上位置正對面的兩個顏色，叫什麼？",
+   "options": [
+    "三原色",
+    "類似色",
+    "互補色",
+    "無彩色"
+   ],
+   "answer": "互補色",
+   "explanation": "例如紅和綠是互補色，放在一起對比強烈。"
+  },
+  {
+   "id": "g7-art-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "巴赫的《無伴奏大提琴組曲》，每首由幾個人演奏？",
+   "options": [
+    "4 人",
+    "2 人",
+    "1 人",
+    "3 人"
+   ],
+   "answer": "1 人",
+   "explanation": "無伴奏表示沒有其他樂器，只由一把大提琴獨奏。"
+  },
+  {
+   "id": "g7-art-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "和 C 大調使用相同調號的小調，是哪一個？",
+   "options": [
+    "A 小調",
+    "G 小調",
+    "E 小調",
+    "D 小調"
+   ],
+   "answer": "A 小調",
+   "explanation": "兩者都沒有升降記號，互為關係大小調。"
+  },
+  {
+   "id": "g7-art-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "色彩三要素是色相、明度，還有哪一個？",
+   "options": [
+    "色溫",
+    "彩度",
+    "濃度",
+    "對比"
+   ],
+   "answer": "彩度",
+   "explanation": "彩度是顏色的鮮豔程度，又叫飽和度。"
+  },
+  {
+   "id": "g7-art-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "獨奏樂器和樂團互相對話、競奏的樂曲叫什麼？",
+   "options": [
+    "交響曲",
+    "前奏曲",
+    "組曲",
+    "協奏曲"
+   ],
+   "answer": "協奏曲",
+   "explanation": "韋瓦第的《四季》就是小提琴和樂團合奏的協奏曲。"
+  },
+  {
+   "id": "g7-art-051",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "其他設定都相同時，光圈 f/2.8 的進光量比 f/16 多嗎？",
+   "answer": "是",
+   "explanation": "光圈值數字越小，光圈開得越大，進光越多。"
+  },
+  {
+   "id": "g7-art-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "芭蕾女舞者用腳尖站立跳舞時，穿的是哪一種鞋？",
+   "options": [
+    "軟鞋",
+    "踢踏鞋",
+    "硬鞋",
+    "爵士鞋"
+   ],
+   "answer": "硬鞋",
+   "explanation": "硬鞋的鞋頭加硬，能支撐腳尖站立。"
+  },
+  {
+   "id": "g7-art-053",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "節拍器設定每分鐘 120 拍時，一拍的長度是半秒嗎？",
+   "answer": "是",
+   "explanation": "一分鐘 60 秒，分成 120 拍，每拍就是 0.5 秒。"
+  },
+  {
+   "id": "g7-art-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "巴赫、韓德爾和韋瓦第，都是哪個時期的音樂家？",
+   "options": [
+    "文藝復興時期",
+    "巴洛克時期",
+    "浪漫時期",
+    "古典時期"
+   ],
+   "answer": "巴洛克時期",
+   "explanation": "三人都活躍於十七世紀末到十八世紀前半的巴洛克時期。"
+  },
+  {
+   "id": "g7-art-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "美術館嚴格控制展廳的光線、溫度和濕度，主要是為了什麼？",
+   "options": [
+    "減緩作品劣化",
+    "讓顏色更鮮豔",
+    "節省館內的用電",
+    "讓作品乾得更快"
+   ],
+   "answer": "減緩作品劣化",
+   "explanation": "光線和溫濕度變化會讓顏料褪色、紙張和畫布受損。"
+  },
+  {
+   "id": "g7-art-056",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "修復畫作時，盡量使用日後能安全移除的材料，這符合哪項原則？",
+   "options": [
+    "獨創性",
+    "時效性",
+    "裝飾性",
+    "可逆性"
+   ],
+   "answer": "可逆性",
+   "explanation": "可逆性讓後人能用更好的方法重新修復，不傷原作。"
+  },
+  {
+   "id": "g7-art-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "唱歌時，喉嚨裡的哪個部位振動產生聲音？",
+   "options": [
+    "氣管",
+    "聲帶",
+    "咽喉壁",
+    "會厭"
+   ],
+   "answer": "聲帶",
+   "explanation": "空氣通過時使聲帶振動，再由口腔、鼻腔等處共鳴。"
+  },
+  {
+   "id": "g7-art-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "歌劇演出時，管弦樂團通常坐在舞臺前方較低的凹槽裡，那裡叫什麼？",
+   "options": [
+    "包廂",
+    "側臺",
+    "樂池",
+    "後臺"
+   ],
+   "answer": "樂池",
+   "explanation": "樂池降得比較低，樂團才不會擋住觀眾看舞臺的視線。"
+  },
+  {
+   "id": "g7-art-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "衛武營國家藝術文化中心在哪一個城市？",
+   "options": [
+    "高雄市",
+    "臺北市",
+    "臺南市",
+    "臺中市"
+   ],
+   "answer": "高雄市",
+   "explanation": "衛武營位在高雄市鳳山區，原本是軍營。"
+  },
+  {
+   "id": "g7-art-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把整首歌升高，改用另一個調演唱，旋律走向不變，這叫什麼？",
+   "options": [
+    "變奏",
+    "反復",
+    "切分",
+    "移調"
+   ],
+   "answer": "移調",
+   "explanation": "移調時每個音升高或降低相同的音程，常用來配合歌手的音域。"
+  },
+  {
+   "id": "g7-art-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "拍人像時想讓背景更模糊，光圈應該怎麼調？",
+   "options": [
+    "把光圈縮小",
+    "把感光度調高",
+    "把快門調慢",
+    "把光圈開大"
+   ],
+   "answer": "把光圈開大",
+   "explanation": "光圈越大，景深越淺，背景就越模糊。"
+  },
+  {
+   "id": "g7-art-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種銅管樂器靠推拉滑管來改變音高？",
+   "options": [
+    "小號",
+    "長號",
+    "法國號",
+    "低音號"
+   ],
+   "answer": "長號",
+   "explanation": "長號又叫伸縮號，推拉滑管可以改變管子的長度。"
+  },
+  {
+   "id": "g7-art-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "芭蕾舞劇《天鵝湖》的音樂，是誰寫的？",
+   "options": [
+    "貝多芬",
+    "蕭邦",
+    "柴可夫斯基",
+    "巴赫"
+   ],
+   "answer": "柴可夫斯基",
+   "explanation": "柴可夫斯基還寫了《睡美人》和《胡桃鉗》的音樂。"
+  },
+  {
+   "id": "g7-art-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "以白臉小丑「畢普」一角聞名的默劇大師馬歇．馬叟，是哪一國人？",
+   "options": [
+    "法國",
+    "美國",
+    "義大利",
+    "英國"
+   ],
+   "answer": "法國",
+   "explanation": "馬歇．馬叟是法國人，讓默劇重新受到世界重視。"
+  },
+  {
+   "id": "g7-art-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "舞臺方位中的「上舞臺」，指的是哪裡？",
+   "options": [
+    "舞臺的正上方",
+    "離觀眾較近的一側",
+    "舞臺的正下方",
+    "離觀眾較遠的一側"
+   ],
+   "answer": "離觀眾較遠的一側",
+   "explanation": "早期舞臺後方較高，所以離觀眾遠的地方叫上舞臺。"
+  },
+  {
+   "id": "g7-art-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在 C 大調裡，音名 A 的音要唱成什麼？",
+   "options": [
+    "Fa",
+    "Si",
+    "La",
+    "Sol"
+   ],
+   "answer": "La",
+   "explanation": "C 大調從 C 唱 Do 開始，依序數到 A 是 La。"
+  },
+  {
+   "id": "g7-art-067",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "明度與大小相近時，暖色通常比寒色更有往前靠近的感覺嗎？",
+   "answer": "是",
+   "explanation": "一般來說暖色有前進感，寒色有後退感。"
+  },
+  {
+   "id": "g7-art-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "嘻哈文化在 1970 年代起源於哪個城市？",
+   "options": [
+    "倫敦",
+    "紐約",
+    "洛杉磯",
+    "巴黎"
+   ],
+   "answer": "紐約",
+   "explanation": "嘻哈文化源自美國紐約的布朗克斯區。"
+  },
+  {
+   "id": "g7-art-069",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用天藍、水藍、藍綠等相近的顏色搭配，畫面感覺和諧，屬於哪種形式原理？",
+   "options": [
+    "調和",
+    "對稱",
+    "比例",
+    "對比"
+   ],
+   "answer": "調和",
+   "explanation": "相近的顏色或形狀放在一起，差異小，容易產生調和的美感。"
+  },
+  {
+   "id": "g7-art-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把白色顏料慢慢加進純紅色，顏色會怎麼改變？",
+   "options": [
+    "明度彩度都降",
+    "明度彩度都升",
+    "明度降、彩度升",
+    "明度升、彩度降"
+   ],
+   "answer": "明度升、彩度降",
+   "explanation": "加白色會變亮，同時變得沒那麼鮮豔。"
+  },
+  {
+   "id": "g7-art-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小提琴協奏曲《四季》是哪一位作曲家的作品？",
+   "options": [
+    "巴赫",
+    "韋瓦第",
+    "韓德爾",
+    "莫札特"
+   ],
+   "answer": "韋瓦第",
+   "explanation": "義大利作曲家韋瓦第寫了四首小提琴協奏曲，合稱《四季》。"
+  },
+  {
+   "id": "g7-art-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一齣戲的經費、時程和工作人員，主要由誰統籌？",
+   "options": [
+    "製作人",
+    "燈光設計",
+    "編劇",
+    "舞臺監督"
+   ],
+   "answer": "製作人",
+   "explanation": "製作人負責整個製作的資金、人員與時程。"
+  },
+  {
+   "id": "g7-art-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "雙簧管和單簧管的構造，最主要的差別在哪裡？",
+   "options": [
+    "是不是木管",
+    "有沒有按鍵",
+    "簧片的片數",
+    "有沒有喇叭口"
+   ],
+   "answer": "簧片的片數",
+   "explanation": "雙簧管用兩片簧片相對振動，單簧管用一片簧片。"
+  },
+  {
+   "id": "g7-art-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一大片綠葉中只有一朵紅花，紅花特別醒目，主要用了哪種原理？",
+   "options": [
+    "對稱",
+    "漸層",
+    "對比",
+    "反覆"
+   ],
+   "answer": "對比",
+   "explanation": "顏色與數量的差別很大，形成強烈對比，紅花就被凸顯。"
+  },
+  {
+   "id": "g7-art-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "拍照時背後光線很強，主體變成一片黑色輪廓，這種效果叫什麼？",
+   "options": [
+    "特寫",
+    "微距",
+    "連拍",
+    "剪影"
+   ],
+   "answer": "剪影",
+   "explanation": "背光拍攝時依背景亮度曝光，主體就會變成黑色輪廓。"
+  },
+  {
+   "id": "g7-art-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鉛筆上標示的「B」，表示筆芯有什麼特性？",
+   "options": [
+    "較軟、較黑",
+    "較硬、較淡",
+    "含有顏色",
+    "可以溶於水"
+   ],
+   "answer": "較軟、較黑",
+   "explanation": "B 代表黑（black），H 代表硬（hard）。"
+  },
+  {
+   "id": "g7-art-077",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "其他條件都相同時，琴弦越細，發出的聲音越低嗎？",
+   "answer": "否",
+   "explanation": "弦越細振動越快，聲音越高；粗弦聲音較低。"
+  },
+  {
+   "id": "g7-art-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "音名 C 到上方最近的 A，是幾度音程？",
+   "options": [
+    "五度",
+    "六度",
+    "七度",
+    "四度"
+   ],
+   "answer": "六度",
+   "explanation": "頭尾都要算進去：C、D、E、F、G、A，共六度。"
+  },
+  {
+   "id": "g7-art-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "藝術家在大自然中，用土石、草木等直接創作大型作品，叫什麼？",
+   "options": [
+    "錄像藝術",
+    "地景藝術",
+    "歐普藝術",
+    "普普藝術"
+   ],
+   "answer": "地景藝術",
+   "explanation": "地景藝術以大地為材料與場所，也叫大地藝術。"
+  },
+  {
+   "id": "g7-art-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "默劇演員要表現「摸到一面牆」，手掌怎麼做最像？",
+   "options": [
+    "停在同一個平面",
+    "不停上下甩動",
+    "一直握緊拳頭",
+    "放在背後不動"
+   ],
+   "answer": "停在同一個平面",
+   "explanation": "手掌固定在同一個平面，觀眾才會覺得那裡真的有牆。"
+  },
+  {
+   "id": "g7-art-081",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "大型劇場的舞臺妝，通常畫得比日常妝明顯嗎？",
+   "answer": "是",
+   "explanation": "舞臺燈光強、觀眾又遠，五官要畫明顯才看得清楚。"
+  },
+  {
+   "id": "g7-art-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "國立臺灣美術館在哪一個城市？",
+   "options": [
+    "臺北市",
+    "高雄市",
+    "臺南市",
+    "臺中市"
+   ],
+   "answer": "臺中市",
+   "explanation": "國立臺灣美術館位在臺中市西區。"
+  },
+  {
+   "id": "g7-art-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "雙腳腳跟相碰、腳尖向外打開，是芭蕾的第幾位置？",
+   "options": [
+    "第二位置",
+    "第三位置",
+    "第一位置",
+    "第五位置"
+   ],
+   "answer": "第一位置",
+   "explanation": "第一位置兩腳跟相碰；第二位置則是兩腳分開。"
+  },
+  {
+   "id": "g7-art-084",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "炭筆素描完成後，常噴上固定液來防止炭粉脫落嗎？",
+   "answer": "是",
+   "explanation": "炭粉只是附著在紙面，固定液能減少粉末掉落或被抹糊。"
+  },
+  {
+   "id": "g7-art-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "芭蕾的動作術語，大多使用哪一國的語言？",
+   "options": [
+    "俄文",
+    "英文",
+    "德文",
+    "法文"
+   ],
+   "answer": "法文",
+   "explanation": "芭蕾在法國宮廷與學院發展成體系，術語沿用法文。"
+  },
+  {
+   "id": "g7-art-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "街舞中，常在地板上旋轉、翻滾的是哪一種？",
+   "options": [
+    "鎖舞",
+    "霹靂舞",
+    "機械舞",
+    "浩室舞"
+   ],
+   "answer": "霹靂舞",
+   "explanation": "霹靂舞（breaking）以地板動作、大地板與定格聞名。"
+  },
+  {
+   "id": "g7-art-087",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "定音鼓可以調出固定的音高嗎？",
+   "answer": "是",
+   "explanation": "定音鼓能調整鼓皮的鬆緊，敲出明確的音高。"
+  },
+  {
+   "id": "g7-art-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "石膏球暗面的邊緣，因桌面把光反射回來而微微變亮，叫什麼？",
+   "options": [
+    "投影",
+    "高光",
+    "反光",
+    "亮面"
+   ],
+   "answer": "反光",
+   "explanation": "反光仍在暗面裡，所以不能畫得比亮面還亮。"
+  },
+  {
+   "id": "g7-art-089",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "安排演員在舞臺上的走位，主要是服裝設計師的工作嗎？",
+   "answer": "否",
+   "explanation": "走位主要由導演安排，服裝設計師負責角色的穿著。"
+  },
+  {
+   "id": "g7-art-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "化妝師想讓年輕演員看起來像老人，主要會加強什麼？",
+   "options": [
+    "皺紋與凹陷陰影",
+    "嘴唇的光澤",
+    "睫毛的濃密",
+    "臉頰的紅潤"
+   ],
+   "answer": "皺紋與凹陷陰影",
+   "explanation": "老妝用深淺色畫出皺紋和凹陷，讓臉部顯得鬆垮。"
+  },
+  {
+   "id": "g7-art-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同樣的灰色方塊放在黑底和白底上，看起來會怎樣？",
+   "options": [
+    "兩塊看起來一樣亮",
+    "兩塊都變成彩色",
+    "白底的看起來較亮",
+    "黑底的看起來較亮"
+   ],
+   "answer": "黑底的看起來較亮",
+   "explanation": "這是明度對比，周圍越暗，中間的灰色顯得越亮。"
+  },
+  {
+   "id": "g7-art-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "美術館購買或接受捐贈，再長期保存與研究的作品，稱為什麼？",
+   "options": [
+    "借展品",
+    "典藏品",
+    "文創商品",
+    "複製品"
+   ],
+   "answer": "典藏品",
+   "explanation": "典藏是美術館的核心工作，典藏品會輪流展出。"
+  },
+  {
+   "id": "g7-art-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "黑色、白色和灰色，屬於哪一類顏色？",
+   "options": [
+    "寒色",
+    "暖色",
+    "無彩色",
+    "互補色"
+   ],
+   "answer": "無彩色",
+   "explanation": "黑、白、灰沒有色相和彩度，只有明度的差別。"
+  },
+  {
+   "id": "g7-art-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「右舞臺」的右邊，是以誰的方向來決定的？",
+   "options": [
+    "面向觀眾的演員",
+    "坐在後臺的導演",
+    "看著舞臺的觀眾",
+    "背向觀眾的演員"
+   ],
+   "answer": "面向觀眾的演員",
+   "explanation": "舞臺左右以演員面對觀眾時的左右手為準，和觀眾相反。"
+  },
+  {
+   "id": "g7-art-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "古典音樂的鋼琴三重奏，通常是鋼琴加上哪兩種樂器？",
+   "options": [
+    "小提琴、大提琴",
+    "兩把小提琴",
+    "中提琴、低音提琴",
+    "長笛、單簧管"
+   ],
+   "answer": "小提琴、大提琴",
+   "explanation": "最常見的編制是鋼琴、小提琴、大提琴各一。"
+  },
+  {
+   "id": "g7-art-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "C 到 E 是大三度，那麼 C 到降 E 是什麼音程？",
+   "options": [
+    "大二度",
+    "小三度",
+    "減五度",
+    "完全四度"
+   ],
+   "answer": "小三度",
+   "explanation": "E 降低半音，音名距離仍是三度，大三度就變成小三度。"
+  },
+  {
+   "id": "g7-art-097",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "兩首曲子都是 4/4 拍，演奏速度就一定相同嗎？",
+   "answer": "否",
+   "explanation": "拍號只說明每小節的拍子，速度要看速度術語或節拍器記號。"
+  },
+  {
+   "id": "g7-art-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一個附點四分音符的長度，等於幾個八分音符？",
+   "options": [
+    "6 個",
+    "4 個",
+    "3 個",
+    "2 個"
+   ],
+   "answer": "3 個",
+   "explanation": "四分音符等於兩個八分音符，附點再加一半，共三個。"
+  },
+  {
+   "id": "g7-art-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "負責規劃布景，讓觀眾一看就知道故事地點的人是誰？",
+   "options": [
+    "服裝設計",
+    "音效設計",
+    "編舞家",
+    "舞臺設計"
+   ],
+   "answer": "舞臺設計",
+   "explanation": "舞臺設計用布景、道具與空間安排呈現故事的場所。"
+  },
+  {
+   "id": "g7-art-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一位法國畫家以描繪芭蕾舞者聞名？",
+   "options": [
+    "米勒",
+    "莫內",
+    "梵谷",
+    "竇加"
+   ],
+   "answer": "竇加",
+   "explanation": "竇加畫了許多舞者排練與演出的畫面，常用粉彩。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}
