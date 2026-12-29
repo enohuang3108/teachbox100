@@ -2,7 +2,6 @@
 
 import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/atoms/shadcn/dialog";
-import { AuthorName } from "@/components/my/AuthorName";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -30,7 +29,7 @@ function CopyButton({ label, text }: { label: string; text: string }) {
   );
 }
 
-/** 共享中的一份題庫：代碼、連結，與對方看到的名字。open 時才掛載 */
+/** 共享中的一份題庫：代碼與連結。open 時才掛載 */
 export function ShareBankDialog({ title, code, onClose }: { title: string; code: string; onClose: () => void }) {
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -46,7 +45,6 @@ export function ShareBankDialog({ title, code, onClose }: { title: string; code:
           <CopyButton label="複製代碼" text={code} />
           <CopyButton label="複製連結" text={`${location.origin}/b/${code}`} />
         </div>
-        <AuthorName className="border-border border-t pt-4" />
       </DialogContent>
     </Dialog>
   );

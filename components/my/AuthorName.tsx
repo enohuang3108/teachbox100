@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 import { useId, useState } from "react";
 import { toast } from "sonner";
 
-/** 共享的題庫上顯示的名字，每份都用同一個。「我的教材」左欄與分享題庫的視窗共用 */
-export function AuthorName({ className }: { className?: string }) {
+/** 共享的題庫上顯示的名字，每份都用同一個。在「我的教材」的題庫左欄 */
+export function AuthorName() {
   const id = useId();
   const author = useSyncState((s) => s.sharing.author);
   const [saving, setSaving] = useState(false);
@@ -33,7 +33,7 @@ export function AuthorName({ className }: { className?: string }) {
 
   return (
     <form
-      className={cn("space-y-1.5", className)}
+      className="space-y-1.5"
       onSubmit={(e) => {
         e.preventDefault();
         if (!bad && clean !== author) void save();

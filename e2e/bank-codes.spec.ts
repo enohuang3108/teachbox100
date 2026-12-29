@@ -186,13 +186,15 @@ test("第一次登入先問要不要共享；回答之前什麼都不送", async
   await expect.poll(() => sent).toEqual([{ userId: "u1", byDefault: false }]);
   // 不用先有共享的題庫，左欄就能設定名字
   const name = page.getByLabel("對方看到的名字");
+  await name.fill("a@b.c");
+  await expect(page.getByRole("button", { name: "儲存" })).toBeDisabled();
   await name.fill("阿明老師");
   await page.getByRole("button", { name: "儲存" }).click();
   await expect.poll(() => sent.at(-1)).toEqual({ userId: "u1", author: "阿明老師" });
   await expect(page.getByRole("button", { name: "已存好" })).toBeVisible();
 });
 
-test("清單上一下就能切換共享；有學生姓名要再確認一次；分享視窗拿代碼、改名字", async ({ page }) => {
+test("清單上一下就能切換共享；有學生姓名要再確認一次；分享視窗拿代碼", async ({ page }) => {
   const sent = await fakeAccount(page, [{ id: "b1", title: "我的自然" }, { id: "b2", title: "王小明的生字" }], { author: "", byDefault: true, player: "u1.x", mine: { b1: 3 }, banks: { b1: { ...own }, b2: { ...own, open: false, reason: "names", plays: 0 } } });
   await page.goto("/my/banks?signed-in=1");
   const row = page.getByRole("listitem").filter({ hasText: "我的自然" });
@@ -203,11 +205,6 @@ test("清單上一下就能切換共享；有學生姓名要再確認一次；�
   const dialog = page.getByRole("dialog", { name: "分享「我的自然」" });
   await expect(dialog.getByLabel("代碼", { exact: true })).toHaveText(CODE);
   await expect(dialog).not.toContainText("王大明");
-  await dialog.getByLabel("對方看到的名字").fill("a@b.c");
-  await expect(dialog.getByRole("button", { name: "儲存" })).toBeDisabled();
-  await dialog.getByLabel("對方看到的名字").fill("阿明老師");
-  await dialog.getByRole("button", { name: "儲存" }).click();
-  await expect(dialog.getByRole("button", { name: "已存好" })).toBeVisible();
   await page.keyboard.press("Escape");
 
   await row.getByRole("switch", { name: "共享我的自然" }).click();
@@ -219,10 +216,10 @@ test("清單上一下就能切換共享；有學生姓名要再確認一次；�
   await other.getByRole("switch").click();
   const warn = page.getByRole("dialog", { name: "題庫裡有學生姓名" });
   await expect(warn).toContainText("王小明");
-  expect(sent).toHaveLength(2);
+  expect(sent).toHaveLength(1);
   await warn.getByRole("button", { name: "還是共享" }).click();
   await expect(other).toContainText("共享中");
-  expect(sent).toEqual([{ userId: "u1", author: "阿明老師" }, { userId: "u1", bankId: "b1", open: false }, { userId: "u1", bankId: "b2", open: true, names: ["王小明"] }]);
+  expect(sent).toEqual([{ userId: "u1", bankId: "b1", open: false }, { userId: "u1", bankId: "b2", open: true, names: ["王小明"] }]);
 });
 
 test("編輯題庫裡看得到代碼、能切換共享，按儲存才生效；新增的預設共享", async ({ page }) => {

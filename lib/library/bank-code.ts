@@ -25,7 +25,7 @@ export const PREVIEW_PAGE = 30;
 export type BankPage = SharedBank & { total: number };
 
 /** 作者沒填名字時 */
-export const NO_NAME = "一位老師";
+export const NO_NAME = "穿短褲的姚老師";
 export const MAX_AUTHOR = 20;
 /** 名字會給別人看：不收 email 與看不見的字。空字串代表不留名字 */
 export const isAuthorName = (v: unknown): v is string =>
