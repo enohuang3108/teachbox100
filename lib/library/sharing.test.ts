@@ -300,7 +300,7 @@ it("同步時收得下加入的題庫、分類與次數；寫壞的不收", () =
   expect(isSyncRequest(request(bank("from-a", T, { from })))).toBe(true);
   expect(isSyncRequest(request(bank("from-a", T, { from: { ...from, closed: true } })))).toBe(true);
   expect(isSyncRequest(request(bank("a", T, { grade: 0, subject: "自然", copied: "x" }), { plays }))).toBe(true);
-  for (const bad of [bank("自己的", T, { from }), bank("from-a", T, { from: { ...from, code: "00OO11" } }), bank("from-a", T, { from: { ...from, author: "字".repeat(41) } }), bank("from-a", T, { from: "x" }), bank("a", T, { grade: 7 }), bank("a", T, { subject: "魔法" }), bank("a", T, { copied: "x".repeat(33) })])
+  for (const bad of [bank("自己的", T, { from }), bank("from-a", T, { from: { ...from, code: "00OO11" } }), bank("from-a", T, { from: { ...from, author: "字".repeat(41) } }), bank("from-a", T, { from: "x" }), bank("a", T, { grade: 10 }), bank("a", T, { subject: "魔法" }), bank("a", T, { copied: "x".repeat(33) })])
     expect(isSyncRequest(request(bad))).toBe(false);
   for (const counts of [{ a: 10_001 }, { a: 0 }, { a: 1.5 }, { a: "1" }, Object.fromEntries(Array.from({ length: 51 }, (_, i) => [i, 1]))]) expect(isSyncRequest(request(bank("a"), { plays: { ...plays, counts } }))).toBe(false);
   expect(isSyncRequest({ userId: null, cursor: 0, changes: [], plays })).toBe(false);

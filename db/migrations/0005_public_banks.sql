@@ -29,7 +29,7 @@ create table public_banks (
   seq bigint not null generated always as identity,
   title text not null,
   -- 0 是不分年級，-1 是老師沒填
-  grade smallint not null check (grade between -1 and 6),
+  grade smallint not null check (grade between -1 and 9),
   subject text not null,
   easy int not null,
   normal int not null,

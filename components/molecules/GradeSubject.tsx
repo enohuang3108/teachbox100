@@ -8,7 +8,7 @@ export function GradeSubject({ any, unsorted, grade, subject, onChange }: { any:
     <div className="grid grid-cols-2 gap-2">
       <select aria-label="年級" value={grade ?? ""} onChange={(e) => onChange({ subject, grade: e.target.value === "" ? null : Number(e.target.value) })} className={SELECT}>
         <option value="">{any[0]}</option>
-        {[1, 2, 3, 4, 5, 6, 0].map((n) => (
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => (
           <option key={n} value={n}>
             {GRADES[n]}
           </option>

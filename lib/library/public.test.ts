@@ -315,5 +315,5 @@ it("名稱拆成單字與相鄰兩字，標點與全形不影響", () => {
 it("搜尋條件不對的不收", () => {
   expect(isPublicSearch({ ...all, query: "自然", grade: 3, subject: "自然", after: [1, 20] })).toBe(true);
   expect(isPublicSearch({ ...all, grade: NO_GRADE, subject: UNSORTED })).toBe(true);
-  for (const bad of [null, {}, { ...all, query: "字".repeat(21) }, { ...all, grade: 7 }, { ...all, subject: "體育課" }, { ...all, after: 1 }, { ...all, after: ["1", 2] }, { ...all, sort: "x" }]) expect(isPublicSearch(bad)).toBe(false);
+  for (const bad of [null, {}, { ...all, query: "字".repeat(21) }, { ...all, grade: 10 }, { ...all, subject: "體育課" }, { ...all, after: 1 }, { ...all, after: ["1", 2] }, { ...all, sort: "x" }]) expect(isPublicSearch(bad)).toBe(false);
 });

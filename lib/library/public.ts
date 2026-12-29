@@ -1,8 +1,8 @@
 import type { Difficulty, Question } from "@/lib/questions/types";
 
 /** 位置就是存的數字；沒填是 UNSORTED */
-export const GRADES = ["不分年級", "一年級", "二年級", "三年級", "四年級", "五年級", "六年級"];
-export const SUBJECTS = ["國語", "數學", "自然", "社會", "英語", "健體", "生活", "本土語", "其他"];
+export const GRADES = ["不分年級", "一年級", "二年級", "三年級", "四年級", "五年級", "六年級", "七年級", "八年級", "九年級"];
+export const SUBJECTS = ["國語文", "數學", "英語", "自然", "社會", "生活", "健體", "藝術", "綜合", "科技", "本土語", "其他"];
 /** 老師沒填年級或科目 */
 export const UNSORTED = "未分類";
 export const NO_GRADE = -1;

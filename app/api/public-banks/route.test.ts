@@ -34,7 +34,7 @@ it.each([
   ["檢舉太頻繁", 429, reportRoute, bad, () => allowAction.mockResolvedValue(false)],
   ["搜尋太頻繁", 429, searchRoute, all, () => allowSearch.mockResolvedValue(false)],
   ["檢舉原因亂寫", 400, reportRoute, { ...bad, reason: "toString" }, () => {}],
-  ["搜尋條件不對", 400, searchRoute, { ...all, grade: 9 }, () => {}],
+  ["搜尋條件不對", 400, searchRoute, { ...all, grade: 10 }, () => {}],
 ])("%s：%i，不碰資料庫", async (_, status, route, body, prepare) => {
   prepare();
   expect(await send(route, body)).toBe(status);
