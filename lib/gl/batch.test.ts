@@ -63,8 +63,33 @@ describe("很多物件一次畫完", () => {
     expect(seen()).toEqual([[40, 0], [40, 1], [50, 2]]);
     const row = new Float32Array(ROW * 4);
     writeRow(row, 0, herd, 1);
-    expect(row[56 + 12]).toBe(9);
-    expect(row[13 * 4 + 3]).toBe(1);
+    expect([row[12], row[13 * 4 + 3]]).toEqual([9, 0]); // 整組沒有另外擺：直接放這一份的矩陣
+    herd.model[12] = 5;
+    writeRow(row, 0, herd, 1);
+    expect([row[12], row[56 + 12], row[13 * 4 + 3]]).toEqual([5, 9, 1]);
+  });
+  it("一群各自會動的（crowd）：第一份沒動，後面的動了、換顏色都跟上", () => {
+    const { log, frame } = card(), matrices = new Float32Array([...identity(), ...identity(), ...identity()]), colors = new Float32Array(9).fill(1);
+    const herd = draw(40, { crowd: "alike", instances: { count: 3, matrices, colors } });
+    expect(fits(herd, new WeakSet([herd]))).toBe(true);
+    frame([herd]); log.rows.length = 0;
+    frame([herd]);
+    expect(log.rows).toEqual([]);
+    matrices[32 + 12] = 4; frame([herd]);
+    expect(log.rows).toEqual([[2, 1]]);
+    colors[3] = 0.5; frame([herd]);
+    expect(log.rows.at(-1)).toEqual([1, 1]);
+    herd.model[12] = 3; frame([herd]);
+    expect(log.rows.at(-1)).toEqual([0, 3]);
+  });
+  it("藏起來、再出現：索引不重排，那幾列寫成 0 再寫回去", () => {
+    const { log, frame } = card(), all = [draw(10), draw(20), draw(30)];
+    frame(all); log.rows.length = 0;
+    all[1].visible = false; frame(all); frame(all);
+    expect(log.rows).toEqual([[1, 1]]);
+    all[1].visible = true; frame(all);
+    expect(log.rows).toEqual([[1, 1], [1, 1]]);
+    expect(log.index).toHaveLength(1);
   });
   it("鏡頭外的大段落跳過，小空隙接起來，段數有上限；看得到的一個都不能少", () => {
     const big = 10_000;

@@ -483,6 +483,32 @@ export const COVERS = {
     herd.sheep([3.1, 0.8, 1.3], -1.05, { size: 1.5 }); herd.build();
   },
 
+  /** 改名通知（components/home/RenamedNotice.tsx）：首頁那種浮島，三個新遊戲的主角都在 */
+  "new-games"({ K, g }) {
+    const { m, mesh, rbox, slab } = K, W = 18, D = 14.5, H = 2.6, S = 3;
+    mesh(slab(W, D, H, 1.5), m("#a66a4a"), g, 0, 0, 0); mesh(slab(W + 0.1, D + 0.1, 0.6, 1.55), m(GRASS, { top: GRASS_TOP }), g, 0, H - 0.1, 0);
+    const Y = H + 0.5, tile = 3, top = Y + 0.02;
+    for (let i = 0; i < 6; i++) for (let k = 0; k < 4; k++) if ((i + k) % 2 && !((i === 0 || i === 5) && (k === 0 || k === 3))) mesh(new THREE.BoxGeometry(tile, 0.04, tile), flat(K, "#8ad4ae"), g, (i - 2.5) * tile, Y, (k - 1.5) * tile - 0.6).castShadow = false;
+    // 依寬度縮放，腳踩在草地上
+    const place = (build, w, x, z, turn = 0) => {
+      const o = new THREE.Group(), inner = new THREE.Group(); o.add(inner); g.add(o); build(inner);
+      const b = new THREE.Box3().setFromObject(inner), size = b.getSize(V(0, 0, 0)), mid = b.getCenter(V(0, 0, 0));
+      inner.position.set(-mid.x, -b.min.y, -mid.z); o.scale.setScalar(w / size.x); o.position.set(x, top, z); o.rotation.y = turn;
+    };
+    place((to) => to.add(homeCastle(K, { stoneTop: "#f9e3c3", M: { stonePlain: m("#efd3a3", { top: "#f9e3c3" }), roof: m(RED, { top: "#ef7352" }), flag: m(RED) } })), 9.2, -3.3, -2.2, 0.12);
+    place((to) => COVERS["quiz-quest"]({ K, g: to }), 7.8, 5, -2.4, -0.05);
+    // 鐵軌沿著前緣橫過整座島
+    const line = new THREE.Group(); line.position.set(0, top, 4.9); line.scale.setScalar(S); g.add(line);
+    for (let x = -2.88; x < 2.95; x += 0.25) rbox(0.13, 0.07, 0.84, 0.03, TIMBER, line, x, 0.04, 0);
+    for (const z of [-0.3, 0.3]) rbox(5.96, 0.07, 0.08, 0.02, IRON, line, 0, 0.11, z);
+    const cars = toyTrain(K, line); cars.forEach((c, i) => c.position.set(2.1 - i * 1.04, 0, 0));
+    for (const x of [1.58, 0.54]) rbox(0.16, 0.08, 0.1, 0.02, IRON, line, x, 0.42, 0);
+    for (const [x, y, r] of [[2.3, 1.36, 0.13], [2.08, 1.5, 0.18], [1.76, 1.6, 0.23]]) mesh(new THREE.SphereGeometry(r, 28, 20), m("#ffffff", { top: "#ffffff", right: "#dfe3ec" }), line, x, y, 0).castShadow = false;
+    // 樹、羊、揮手的小人
+    for (const [x, z, s] of [[-7.6, -5.2, 1.7], [-7.7, 1.9, 1], [1.7, -5.9, 1.6], [7.7, 1.9, 0.95]]) K.pine(g, x, z, s, Y);
+    const herd = folk(K, g); herd.sheep([-6.3, top, 5], -1.2, { size: 0.75 }); herd.person([1.6, top, 1.7], -1.2, { size: 0.76, coat: "#4a86c9", scarf: "#f2c14e", pose: "up" }); herd.build();
+  },
+
   /** 抽籤分類頁：三種抽法擺在一起，道具就是各單元封面那幾件 */
   draw({ K, g }) {
     const put = (x, z, s) => { const o = new THREE.Group(); o.position.set(x, 0, z); o.scale.setScalar(s); g.add(o); return o; };

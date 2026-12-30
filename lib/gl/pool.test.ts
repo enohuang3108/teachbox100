@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { identity } from "./math";
-import type { BasicMat, Draw, Geo } from "./renderer";
+import type { BasicMat, Draw, Geo, LambertMat } from "./renderer";
 import { poolDraws } from "./pool";
 
 const geo = (x = 0): Geo => ({ v: 3, i: 3, min: [0, 0, 0], max: [1, 1, 1], big: false, pos: 0, nor: 0, idx: 0, arrays: { pos: new Uint16Array([x, 0, 0, 1, 0, 0, 0, 1, 0]), nor: null, idx: new Uint16Array([0, 1, 2]) } });
@@ -25,5 +25,20 @@ describe("同形物件合成一次繪製", () => {
     a.visible = false; sync();
     expect(pool.instances!.count).toBe(1);
     expect(pool.instances!.matrices[12]).toBe(7);
+  });
+  it("各貼一張圖的格子放成一疊；翻面、藏起來時圖與顏色跟著那一片走，圖不一樣大的不合", () => {
+    class Bitmap { constructor(public width: number, public height: number) {} }
+    vi.stubGlobal("ImageBitmap", Bitmap);
+    const tile = (x: number, size = 256): Draw => ({ ...at(x, undefined, geo(), false), mat: { k: "lambert", color: [x / 10, 0, 0], map: new Bitmap(size, size) as unknown as ImageBitmap } });
+    const tiles = [tile(1), tile(2), tile(3)], big = tile(4, 512), { draws, sync } = poolDraws([...tiles, big]);
+    expect(draws).toHaveLength(2);
+    expect(draws).toContain(big);
+    const pool = draws.find((d) => d.instances)!, { images, of } = (pool.mat as LambertMat).layers!;
+    expect(images).toEqual(tiles.map((d) => (d.mat as LambertMat).map));
+    tiles[0].visible = false; sync();
+    expect([...of].slice(0, 2)).toEqual([1, 2]);
+    expect(pool.instances!.count).toBe(2);
+    expect(pool.instances!.colors![0]).toBeCloseTo(0.2);
+    vi.unstubAllGlobals();
   });
 });
