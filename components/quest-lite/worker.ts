@@ -416,6 +416,7 @@ type Message = { type: "state"; state: QuestView; seq: number } | { type: "show"
 const stage = runStage<QuestFile>({
   haze: true,
   bakeShadow: true,
+  batch: true,
   roles: {
     foe({ node: holder, draws, i }) {
       const f = cast[i], model = holder.getObjectByName("model")!, joints = jointsOf(model);

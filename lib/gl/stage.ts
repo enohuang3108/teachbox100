@@ -18,6 +18,8 @@ export interface StageUnit<F extends SceneFile> {
   haze?: boolean;
   /** renderer 的 bake：沒動的影子留著用，只補會動的。一直有東西在動、陰影每格或每幾格就要更新的單元開 */
   bakeShadow?: boolean;
+  /** renderer 的 batch：物件多（幾十個以上）的單元開，一次畫完 */
+  batch?: boolean;
   /** 匯出時標了 role 的節點：單元自己記下來。回傳 "hidden" 表示不放上舞台（例如下棋時才複製的範本） */
   roles?: Record<string, (item: StageNode, file: F) => "hidden" | void>;
   /** 收到 init：單元在 unit.ts 的 init() 多帶的欄位從這裡拿（場景檔還沒到） */
@@ -108,6 +110,7 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
   const shell = runWorker<StageInit>({
     haze: unit.haze,
     bakeShadow: unit.bakeShadow,
+    batch: unit.batch,
     init,
     size(c, m) {
       const v = m as unknown as { width: number; height: number; dpr: number; insets?: Insets };

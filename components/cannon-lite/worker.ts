@@ -129,6 +129,7 @@ function handle(data: Message) {
 }
 
 const shell = runWorker<BaseInit & { size: number }>({
+  batch: true,
   init,
   size(c, m) {
     view = m as unknown as View;
