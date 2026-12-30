@@ -48,9 +48,9 @@ test("噪音計被拒絕麥克風時，會給老師可採取行動的提示", as
     });
   });
   await openSetup(page, "/noise");
-  await page.getByRole("button", { name: "噓", exact: true }).click();
+  await page.getByRole("button", { name: "開始", exact: true }).click();
 
   await expect(page.getByRole("alert").filter({ hasText: "瀏覽器擋住了麥克風。" })).toBeVisible();
   // 還在設定頁，改好權限可以再按一次
-  await expect(page.getByRole("button", { name: "噓", exact: true })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "開始", exact: true })).toBeEnabled();
 });

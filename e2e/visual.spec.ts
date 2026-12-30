@@ -20,7 +20,7 @@ const UNITS: Record<string, { start?: string; setup: boolean }> = {
   // 沒有題目，一進來就能點，沒有設定站
   "coin-introduction": { setup: false },
   timer: { start: "開始", setup: true },
-  noise: { start: "噓", setup: true },
+  noise: { start: "開始", setup: true },
 
   "coin-equivalent": { start: "開始練習", setup: true },
   "coin-value": { start: "開始練習", setup: true },

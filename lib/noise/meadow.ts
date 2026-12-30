@@ -81,10 +81,7 @@ export interface Beast {
   loop: { r: number; side: 1 | -1 };
 }
 
-/**
- * 照來的順序排：常見的先來，熊最後，越後面等越久。
- * 走同一條路的，早來的停得遠、晚來的停得近，後面的才不用穿過前面的。
- */
+/** 草地上的每一隻。這裡的排列不是來的順序，順序由 arrivals 每一輪重抽 */
 export const BEASTS: Beast[] = [
   { kind: "sheep", size: 1, road: [[7, -22.6], [0, -23], [-4.6, -20.6], [-5.6, -14.5], [-1.8, -9], [3.2, -5]], peek: 2, loop: { r: 1.4, side: -1 } },
   { kind: "duck", size: 1, road: [[-12.5, -11], [-12.5, -5.6], [-12.3, 0], [-12.9, 7.8]], peek: 1, loop: { r: 0.55, side: 1 } },
@@ -102,6 +99,22 @@ export const BEASTS: Beast[] = [
 
 /** 設定頁先擺幾隻示範，挑還沒來的那幾種；不走第一隻要來的那條路，按開始後才不會迎面撞上 */
 export const DEMO = [4, 5, 7, 8, 11] as const;
+
+/** [先, 後]：後面那隻停在前面那隻的路上，先來的話會被穿過去 */
+const BEFORE: readonly (readonly [first: number, then: number])[] = [[0, 9], [6, 9], [1, 5], [7, 10]];
+
+/** 抽這一輪誰先來：熊固定最後，擋到路的那幾隻排在後面，其他隨機 */
+export function arrivals(random: () => number): number[] {
+  const bear = BEASTS.findIndex((b) => b.kind === "bear");
+  const left = BEASTS.map((_, i) => i).filter((i) => i !== bear), order: number[] = [];
+  while (left.length) {
+    const ready = left.filter((i) => !BEFORE.some(([first, then]) => then === i && left.includes(first)));
+    const next = ready[Math.floor(random() * ready.length)];
+    order.push(next);
+    left.splice(left.indexOf(next), 1);
+  }
+  return [...order, bear];
+}
 
 // ---------- 路線 ----------
 
@@ -322,12 +335,13 @@ export interface Scene {
   demo: boolean;
 }
 
-/** @param only 測試用：只放第幾隻 */
-export function createMeadow({ still = false, only }: { still?: boolean; only?: number } = {}) {
+/** @param only 測試用：只放第幾隻；dice 抽順序用的亂數，測試傳固定的 */
+export function createMeadow({ still = false, only, dice = Math.random }: { still?: boolean; only?: number; dice?: () => number } = {}) {
   let seed = 7;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   let scene: Scene = { count: 0, alert: false, scares: 0, demo: true };
   let queue = 0;
+  let order = arrivals(dice);
 
   const herd: Walker[] = BEASTS.map((beast, i) => {
     const home = trackOf(beast.road), loop = circle(home.at(home.length), beast.loop);
@@ -341,7 +355,7 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
     return { beast, home, loop, peekAt, mode: "away", track: home, s: 0, v: 0, phase: 0, peek: -1, delay: 0, leap: 0, from: 0, goal: 0, rest: 0, settle: 1, jump: null, ground: 0, clock: i * 1.7, alert: 0, pose: blank() };
   });
 
-  const wanted = (i: number) => (only === undefined || i === only) && (scene.demo ? (DEMO as readonly number[]).includes(i) : i < scene.count);
+  const wanted = (i: number) => (only === undefined || i === only) && (scene.demo ? (DEMO as readonly number[]).includes(i) : order.indexOf(i) < scene.count);
 
   function place(w: Walker) {
     const { x, z, turn } = w.track.at(w.s), p = w.pose, duck = w.beast.kind === "duck";
@@ -401,6 +415,8 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
 
   function change(next: Scene) {
     const scared = next.scares > scene.scares;
+    // 草地清空就重抽，每一輪來的順序都不一樣
+    if (next.count === 0 && (scared || next.demo !== scene.demo)) order = arrivals(dice);
     scene = { ...next };
     herd.forEach((w, i) => {
       const want = wanted(i), here = w.mode !== "away";
@@ -453,6 +469,9 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
     w.clock += dt;
     if (w.mode === "away") {
       if (!wanted(i) || queue > 0) return;
+      // 示範的那隻還在往同一個出口走，等牠走完，不然會迎面撞上
+      const [x, z] = w.beast.road[0];
+      if (herd.some((o) => o.mode === "leave" && Math.hypot(o.beast.road[0][0] - x, o.beast.road[0][1] - z) < 6)) return;
       queue = QUEUE;
       w.mode = "enter";
       w.track = w.home;
