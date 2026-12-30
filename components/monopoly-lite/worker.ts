@@ -81,16 +81,18 @@ const tiles = BOARD.map((tile, i) => {
 });
 type Tile = (typeof tiles)[number];
 
-/** 排隊等著畫的面：字型、圖、換地主都只標記，每格畫幾張，不會卡一大格 */
-const PER_FRAME = 3;
+/** 排隊等著畫的面：字型、圖、換地主都只標記，每格最多花這麼多毫秒（至少畫一張），運鏡才不會頓 */
+const PAINT_MS = 3;
 let lettered = false, imagesLeft = BOARD.filter((t) => t.image).length, reported = false;
 const board = scratch(FACE), portrait = scratch(PORTRAIT);
 const repaint = (t: Tile) => { t.stale = true; };
 function paintSome(r: Renderer) {
+  const start = performance.now();
   let n = 0;
+  const full = () => n++ > 0 && performance.now() - start >= PAINT_MS;
   for (const t of tiles) {
     if (!t.stale) continue;
-    if (n++ === PER_FRAME) return;
+    if (full()) return;
     t.stale = false;
     paintTile(board.ctx, t.tile, t.image, t.owner, t.level, lettered ? TEXT_FAMILY : null);
     r.setTexture(t.map, board.canvas, 8);
@@ -98,7 +100,7 @@ function paintSome(r: Renderer) {
   }
   for (const [character, p] of portraits) {
     if (!p.image || p.mat.map) continue;
-    if (n++ === PER_FRAME) return;
+    if (full()) return;
     paintPortrait(portrait.ctx, p.image);
     r.setTexture(p.map, portrait.canvas, 8);
     p.mat.map = p.map; p.mat.color = [1, 1, 1];
@@ -150,7 +152,9 @@ function portraitOf(character: string) {
 function pawn(color: string, character: string): Pawn {
   const g = dye(templates.pawn!.clone(), color), card = g.getObjectByName("card")!, mat = portraitOf(character);
   for (const s of [1, -1]) { const f = plain(discGeo, mat); f.position.set(0, 1.06, s * 0.105); if (s < 0) f.rotation.y = Math.PI; card.add(f); }
-  return { g, card, draws: stage.spawn(g, ROOT), look: color + character, character, pos: -1, from: [0, 0, 0], to: [0, 0, 0], s0: 1, s: 1, t: 1, hop: 0 };
+  const draws = stage.spawn(g, ROOT);
+  for (const d of draws) d.drifts = true; // 運鏡時一直轉向鏡頭，影子跟著轉
+  return { g, card, draws, look: color + character, character, pos: -1, from: [0, 0, 0], to: [0, 0, 0], s0: 1, s: 1, t: 1, hop: 0 };
 }
 function removePawn(p: Pawn) { stage.despawn(p.g, p.draws); casting = true; }
 
@@ -247,7 +251,7 @@ function step(t: number, dt: number, now: number) {
   fitted();
   if (stage.settling !== wasSettling) { wasSettling = stage.settling; if (wasSettling) appear(); }
   busy = dirty; if (dirty) casting = true; dirty = false;
-  if (touring && !still()) { u = advance(u, dt); busy = true; if (++balloonFrames % 3 === 0) casting = true; } // 熱氣球飄得慢，影子隔幾格更新
+  if (touring && !still()) { u = advance(u, dt); busy = true; if (++balloonFrames % 3 === 0) stage.drifted(); } // 熱氣球飄、棋子轉向鏡頭都很慢，影子隔幾格更新；只補它們那一塊，不重畫整張
   const k = flyMs ? clamp((now - flyAt) / flyMs) : 1, to = goalPose(frame, touring, u, upright, turn);
   if (k < 1) busy = casting = true;
   pose = k < 1 && from ? blend(from, to, smooth(k)) : to;
@@ -317,7 +321,7 @@ let gl: WebGL2RenderingContext | null = null;
 const stage = runStage<MonopolyFile>({
   roles: {
     town: ({ node }) => { town = node; dirty = true; },
-    balloon: ({ node }) => { balloon = node; dirty = true; },
+    balloon: ({ node, draws }) => { balloon = node; for (const d of draws) d.drifts = true; dirty = true; },
     plaza: ({ node }) => { plaza = node; dirty = true; },
     // 34 格一到就鋪好（先是底色），字與圖之後一張一張補
     block: ({ node }) => {

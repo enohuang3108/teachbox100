@@ -17,8 +17,8 @@
 import { chromium } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 
-/** 插在 worker 程式碼前面：時間由頁面的 tick 用 BroadcastChannel 推 */
-const WORKER_CLOCK = `{let T=1000;const real=requestAnimationFrame.bind(self),q=new Map;let id=0;
+/** 插在 worker 程式碼前面：時間由頁面的 tick 用 BroadcastChannel 推。小 worker（first-frame.ts）與引擎程式在同一個 worker 裡各帶一份，只裝一次 */
+const WORKER_CLOCK = `if(!self.__clock){self.__clock=1;let T=1000;const real=requestAnimationFrame.bind(self),q=new Map;let id=0;
 Object.defineProperty(performance,'now',{value:()=>T});self.requestAnimationFrame=cb=>{q.set(++id,cb);return id};self.cancelAnimationFrame=i=>q.delete(i);
 let seed=7;Math.random=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const bc=new BroadcastChannel('vclock');bc.onmessage=({data:{to,n}})=>real(()=>{T=to;const a=[...q.values()];q.clear();a.forEach(f=>f(T));real(()=>bc.postMessage({ack:n}))});}\n`;
@@ -100,6 +100,8 @@ export async function run({ engine, stage, ready, whenDrawn = false }, scenes) {
       if (Date.now() > until) throw new Error(`載入逾時 ${url + path}`);
       await page.waitForTimeout(30);
     }
+    // 引擎沒起來就停：兩版都拍到空白，比出來會是「完全一樣」
+    if (!noOffscreen && await page.evaluate((engine) => window.__engines?.[engine]?.failed, engine)) throw new Error(`${engine} 的引擎沒有啟動，拍到的會是空白`);
     await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
     await page.evaluate(() => { window.__hold = true; });
     await page.waitForTimeout(500);

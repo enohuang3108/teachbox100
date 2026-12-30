@@ -87,3 +87,17 @@ test("自己引擎的版本在結算畫面重新整理：島不會留在結果�
   await expect(page.getByRole("button", { name: "開始遊戲", exact: true })).toBeVisible();
   await expect(stage).toBeVisible();
 });
+
+test("設定頁運鏡時，熱氣球的影子只補它那一塊，不會每幾格就重畫整張陰影圖", async ({ page }) => {
+  await page.goto(MONOPOLY_PATH, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => (window as { __engines?: Record<string, { complete: unknown }> }).__engines?.monopoly?.complete);
+  // 格子的字與圖都畫完，剩下的只有鏡頭與熱氣球在動
+  await expect(page.locator("#monopoly-lite-canvas")).toHaveAttribute("data-tiles", "", { timeout: 20_000 });
+  const shadow = await page.evaluate(() => new Promise<number[]>((done) => {
+    const seen: number[] = [], { worker } = (window as unknown as { __engines: Record<string, { worker: Worker }> }).__engines.monopoly;
+    worker.addEventListener("message", ({ data }) => { if (data.type === "stats" && seen.push(data.shadowAvg) === 3) done(seen); });
+  }));
+  // 重畫整張一次約 73 次繪製，平均下來是 24；第一秒可能還包含到齊那次
+  expect(shadow.at(-1)).toBeGreaterThan(0);
+  expect(shadow.at(-1)).toBeLessThan(8);
+});

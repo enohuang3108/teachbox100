@@ -73,7 +73,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 2. 在 `lib/gl/lite-units.json` 加一列（`path` 自己引擎的網址、`three` 原網址、`export.global`），先放好 `generated/{scene,boot,worker-src}.ts` 的空殼（少一個整站都編不過），dev server 開著跑 `node scripts/launcher/export-unit.mjs <unit> <port>`。→ 產出 `public/launcher/<unit>.bin` 與 `components/<unit>-lite/generated/scene.ts`；看輸出的三角形數，跟 three.js 版場景對得上。
 3. 建 `components/<unit>-lite/`：`unit.ts`、`worker.ts`、元件，照 `morris-lite`；`lib/gl/lite-units.ts` 接上預熱。大小會隨設定變的場景不能整座匯出，照領地戰做：位置公式抽到兩版共用的 `components/<unit>/layout.ts`，匯出零件（地面從兩種大小量出每個頂點跟著移多少，`parts.js`），worker 用 `lib/gl/stretch.ts` 換大小、用同一個 seed 擺樹石。第一格要知道的設定（格數）由 `unit.ts` 的 `init` 從 localStorage 讀，不等 React。規則與回合狀態留在主執行緒，worker 只負責畫。動畫從 three.js 版逐段移植。跑 `node scripts/launcher/build-worker.mjs <unit>`。
 4. 頁面主體搬成 `components/<unit>/<Unit>Page.tsx`，收 `Scene` 與 `canvas`；比對期間用 `app/<path>-lite/page.tsx` 傳自己引擎的進去（`layout.tsx` 設 noindex），自己引擎的程式才不會打包進原本的頁面。→ `pnpm build` 的路由表裡原頁面大小沒變。
-5. 兩版截圖逐狀態比對：設定頁、遊戲中每種動畫、提示、勝利畫面、點擊位置（按鈕加 outline 截圖）。用 `scripts/launcher/compare.mjs`（假時鐘，兩版停在同一毫秒；檔頭有場景檔範例）拍、`compare.py` 左右拼圖加像素差，場景檔放暫存目錄。拼圖要自己打開看。→ 一樣。
+5. 兩版截圖逐狀態比對：設定頁、遊戲中每種動畫、提示、勝利畫面、點擊位置（按鈕加 outline 截圖）。用 `scripts/launcher/compare.mjs`（假時鐘，兩版停在同一毫秒；檔頭有場景檔範例）拍、`compare.py` 左右拼圖加像素差，場景檔放暫存目錄。拼圖要自己打開看。差異是 0 也要看，兩邊都空白一樣是 0。→ 一樣。
 6. 同一份 e2e 改網址跑 lite（登記在 `lite-units.json` 的網址不會關 WebGL）；本機加 `E2E_GPU=1` 用真的顯示卡，時間約剩一半，`--workers=3` 一次跑完；斷言 `window.__engines.<unit>.drawn`，平面備援有自己的標記，量 3D 物件位置等鏡頭停下；另加一個拿不到 OffscreenCanvas 時退回的測試。→ 全綠，而且測到的是 3D 那條路。
 7. `perf-first3d` 跟 three.js 版輪流量；不到 0.5 秒就用 `performance` 的 paint、longtask 與引擎的 marks 拆時間。→ 3D 出現 < 0.5 秒，或寫清楚卡在哪一段。
 8. `docs/testing.md` 加這個單元的列，數字寫進 `docs/seo/history.md`，commit 到 dev（不 push）。
@@ -118,6 +118,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 沒開 `E2E_GPU=1` 時 lite 的 e2e 加 `--workers=1`：軟體 GL 只有約 15 fps，兩個同時跑會逾時。
 - 匯出要帶齊材質功能：頂點色、格紋草地、貼圖、renderOrder 漏了，只有截圖比對看得出來。
 - 每格都在動的光源會讓陰影每格重畫，陰影 pass 的繪製次數跟主 pass 差不多；不動的東西用 `lazyShadow`。
+- 一直慢慢飄的東西（熱氣球）不要每隔幾格 `stage.moved()`：那一格的繪製變 2.3 倍，弱機運鏡一頓一頓。把它的 `draws` 標 `drifts`、改叫 `stage.drifted()`：不動的影子存成底圖，只補它那一小塊，畫面一樣。凡是每格都在變又會投影子的都要標（大富翁漏標過轉向鏡頭的棋子，影子就停在舊角度）（大富翁在用；首頁、圈叉搶答還是舊的）。
 - 重複擺放（`instances`）只在矩陣真的變了才設 `dirty`：會投影子的一標記，整張陰影圖那一格就重畫，就算它不在畫面上、數值也沒變。首頁的扭蛋因此讓繪製次數多了四成。用 `stats` 訊息的 `shadowAvg` 檢查：畫面停著時要遠小於 `drawsAvg - shadowAvg`。拿掉這種標記時，靠它順便更新影子的東西（慢慢飄的、轉的）要自己有重畫條件。
 - 場景有多套配色時形狀只存一份：每一套各蓋一次、照物件順序把材質對起來，檔頭多一張顏色表（`scripts/launcher/home-themes.mjs` 匯出，`components/home-lite/palette.ts` 換色）。首頁六套只多 4 KB。蓋場景時照材質合併的，兩個東西在某一套剛好同色就會被併掉、每套批次不一樣，要給它們各自的材質（`look.js` 的 `tag`）。
 - 同形同材質、各自會動的節點用 `lib/gl/pool.ts` 的 `poolDraws` 合成一次繪製，動畫程式不用改；執行時會換材質、換形狀的不要放進去。
