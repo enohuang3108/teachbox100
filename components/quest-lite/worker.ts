@@ -415,6 +415,7 @@ function paint(now: number) {
 type Message = { type: "state"; state: QuestView; seq: number } | { type: "show"; view: FirstView["view"]; approaching: boolean; seq: number };
 const stage = runStage<QuestFile>({
   haze: true,
+  bakeShadow: true,
   roles: {
     foe({ node: holder, draws, i }) {
       const f = cast[i], model = holder.getObjectByName("model")!, joints = jointsOf(model);

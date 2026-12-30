@@ -153,7 +153,6 @@ function pawn(color: string, character: string): Pawn {
   const g = dye(templates.pawn!.clone(), color), card = g.getObjectByName("card")!, mat = portraitOf(character);
   for (const s of [1, -1]) { const f = plain(discGeo, mat); f.position.set(0, 1.06, s * 0.105); if (s < 0) f.rotation.y = Math.PI; card.add(f); }
   const draws = stage.spawn(g, ROOT);
-  for (const d of draws) d.drifts = true; // 運鏡時一直轉向鏡頭，影子跟著轉
   return { g, card, draws, look: color + character, character, pos: -1, from: [0, 0, 0], to: [0, 0, 0], s0: 1, s: 1, t: 1, hop: 0 };
 }
 function removePawn(p: Pawn) { stage.despawn(p.g, p.draws); casting = true; }
@@ -251,7 +250,7 @@ function step(t: number, dt: number, now: number) {
   fitted();
   if (stage.settling !== wasSettling) { wasSettling = stage.settling; if (wasSettling) appear(); }
   busy = dirty; if (dirty) casting = true; dirty = false;
-  if (touring && !still()) { u = advance(u, dt); busy = true; if (++balloonFrames % 3 === 0) stage.drifted(); } // 熱氣球飄、棋子轉向鏡頭都很慢，影子隔幾格更新；只補它們那一塊，不重畫整張
+  if (touring && !still()) { u = advance(u, dt); busy = true; if (++balloonFrames % 3 === 0) stage.moved(); } // 熱氣球飄、棋子轉向鏡頭都很慢，影子隔幾格更新
   const k = flyMs ? clamp((now - flyAt) / flyMs) : 1, to = goalPose(frame, touring, u, upright, turn);
   if (k < 1) busy = casting = true;
   pose = k < 1 && from ? blend(from, to, smooth(k)) : to;
@@ -319,9 +318,10 @@ type Message =
 const dice = createDice(post);
 let gl: WebGL2RenderingContext | null = null;
 const stage = runStage<MonopolyFile>({
+  bakeShadow: true,
   roles: {
     town: ({ node }) => { town = node; dirty = true; },
-    balloon: ({ node, draws }) => { balloon = node; for (const d of draws) d.drifts = true; dirty = true; },
+    balloon: ({ node }) => { balloon = node; dirty = true; },
     plaza: ({ node }) => { plaza = node; dirty = true; },
     // 34 格一到就鋪好（先是底色），字與圖之後一張一張補
     block: ({ node }) => {

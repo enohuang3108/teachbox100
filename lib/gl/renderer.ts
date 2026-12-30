@@ -1,6 +1,7 @@
 // 自己的 WebGL2 渲染器：只做城堡戰用得到的——三色平塗、單一方向光陰影、重複擺放、純色材質。
 // 跑在 worker 的 OffscreenCanvas 上。場景檔的格式見 scripts/launcher/export-cannon.mjs。
 import { identity, invert, lookAt, multiply, ortho, type M4, type V3 } from "./math";
+import { createShadowBake } from "./shadow-bake";
 import { BASIC_FS, BASIC_VS, BASIC_VS_UV, DEPTH_FS, DEPTH_FS_UV, DEPTH_VS, DEPTH_VS_UV, LAMBERT_FS, LAMBERT_VS, RIM_FS, RIM_VS, TOON_FS, TOON_VS } from "./shaders";
 
 /** 位置 u16 xyz（照外框還原）、法線八面體 i8 x2、索引存差值（wide 時是 i32，不然 i16） */
@@ -73,8 +74,6 @@ export interface Draw {
   dirty?: boolean;
   /** 重複擺放改了也不自動重畫陰影圖，由呼叫的人用 invalidateShadow 決定（首頁一直走動的人羊，陰影隔幾格才更新） */
   lazyShadow?: boolean;
-  /** 一直慢慢飄、別的東西都不動的（熱氣球）：影子動了叫 driftShadow，只補它那一塊，其他的影子用存好的。要有 bounds */
-  drifts?: boolean;
   /** 影子兩面都投（three.js 的 DoubleSide）：只有一層的紙用，一般實心的東西只投背面 */
   castBoth?: boolean;
   /** 半透明的畫的順序（three.js 的 renderOrder）：小的先畫，一樣的才由遠到近 */
@@ -130,7 +129,7 @@ const ATTR = { aPos: 0, aNor: 1, aInst: 2, aInstColor: 6, aColor: 7, aUv: 8 } as
  * lazy：shader 第一次用到才編（小場景只用得到一兩支，例如骰子的小畫布）
  * haze：toon 加上遠景化進紙色與受擊閃白（setFocus、ToonMat.flash），編進同一組 shader
  */
-export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze = false }: { lazy?: boolean; haze?: boolean } = {}) {
+export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze = false, bake = false }: { lazy?: boolean; haze?: boolean; bake?: boolean } = {}) {
   const parallel = gl.getExtension("KHR_parallel_shader_compile");
 
   // ---------- shader：先丟出去編，等場景檔的時候 GPU 在背景編 ----------
@@ -209,11 +208,12 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
 
   // ---------- 陰影圖：深度貼圖＋硬體比較（three.js 的 PCF 也是這樣，LinearFilter 一次取 4 點） ----------
   let shadowSize = 0, shadowTex: WebGLTexture | null = null, shadowFbo: WebGLFramebuffer | null = null, shadowDirty = true;
-  // 不動的影子存一份底圖：只有 drifts 的東西動時，從底圖把它走過的那一塊複製回來再補畫它。第一次叫 driftShadow 才建
-  let baked: WebGLFramebuffer | null = null, bakedBuffer: WebGLRenderbuffer | null = null, bakedFresh = false, drifted = false, driftAt: [number, number, number, number] | null = null;
+  // bake：沒動的影子存一份底圖，每次只把會動的東西走過的那一塊複製回來、補畫它們（shadow-bake.ts）
+  const shadowBake = bake ? createShadowBake() : null;
+  let baked: WebGLFramebuffer | null = null, bakedBuffer: WebGLRenderbuffer | null = null, moversAt: [number, number, number, number] | null = null;
   function dropBaked() {
     if (baked) { gl.deleteFramebuffer(baked); gl.deleteRenderbuffer(bakedBuffer); }
-    baked = bakedBuffer = null; bakedFresh = false; driftAt = null;
+    baked = bakedBuffer = null; moversAt = null; shadowBake?.reset();
   }
   function bakedMap() {
     if (baked) return;
@@ -354,6 +354,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
       if (entry.color && d.instances.colors) { gl.bindBuffer(gl.ARRAY_BUFFER, entry.color); gl.bufferData(gl.ARRAY_BUFFER, d.instances.colors, gl.DYNAMIC_DRAW); }
       if (d.cast && !d.lazyShadow) shadowDirty = true; // 粒子、碎石不投影子，改了不用重畫陰影
     }
+    if (d.dirty && d.instances) shadowBake?.touch(d);
     d.dirty = false;
     return entry.vao;
   }
@@ -375,6 +376,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     // three.js 的 shadow.matrix：把 -1..1 換到貼圖的 0..1
     multiply(shadowMatrix, new Float32Array([0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.5, 0, 0.5, 0.5, 0.5, 1]), lightViewProj);
     shadowMap(l.size);
+    shadowBake?.reset(); // 光換了，存著的底圖就不對了
     shadowDirty = true;
   }
 
@@ -462,18 +464,17 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     }
   }
 
-  /** 只有 drifts 的東西動了：底圖還沒存（或別的影子變過）就先存，再補它上次與這次佔的那一塊 */
-  function redrift(casters: Draw[]) {
-    const movers = casters.filter((d) => d.drifts), now = shadowRect(lightViewProj, movers, shadowSize), old = driftAt;
+  /** 沒動的留在底圖，只補會動的那一塊 */
+  function patchShadow(casters: Draw[]) {
+    const { rebake, statics, movers } = shadowBake!.sort(casters);
     bakedMap();
     gl.viewport(0, 0, shadowSize, shadowSize);
-    if (!bakedFresh) {
+    if (rebake) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, baked);
       gl.clear(gl.DEPTH_BUFFER_BIT);
-      castInto(casters.filter((d) => !d.drifts));
-      bakedFresh = true;
+      castInto(statics);
     }
-    // 整張剛重畫過就不知道它上次在哪：整張複製
+    const now = shadowRect(lightViewProj, movers, shadowSize), old = rebake ? null : moversAt;
     const [x0, y0, x1, y1] = old ? [Math.min(old[0], now[0]), Math.min(old[1], now[1]), Math.max(old[2], now[2]), Math.max(old[3], now[3])] : [0, 0, shadowSize, shadowSize];
     if (x1 > x0 && y1 > y0) {
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, baked);
@@ -482,9 +483,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
       gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
       castInto(movers);
     }
-    driftAt = now;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    drawCalls.shadow = drawCalls.last;
+    moversAt = now;
   }
 
   function render(draws: Draw[]) {
@@ -500,15 +499,17 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     const casters = () => live.filter((d) => d.cast && inside(lightPlanes, d));
     if (shadowDirty && shadowFbo) {
       // 陰影圖只在投影子的東西動了才重畫（場景不動時整段跳過）
-      gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
-      gl.viewport(0, 0, shadowSize, shadowSize);
-      gl.clear(gl.DEPTH_BUFFER_BIT);
-      castInto(casters());
+      if (shadowBake) patchShadow(casters());
+      else {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+        gl.viewport(0, 0, shadowSize, shadowSize);
+        gl.clear(gl.DEPTH_BUFFER_BIT);
+        castInto(casters());
+      }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      shadowDirty = false; bakedFresh = false; driftAt = null;
+      shadowDirty = false;
       drawCalls.shadow = drawCalls.last;
-    } else if (drifted && shadowFbo) redrift(casters());
-    drifted = false;
+    }
     gl.viewport(0, 0, width, height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -672,8 +673,6 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     freeGeo,
     setShadowSize: shadowMap,
     invalidateShadow() { shadowDirty = true; },
-    /** 只有標了 drifts 的東西動了 */
-    driftShadow() { drifted = true; },
     render,
     dispose() {
       Object.values(programs).forEach((p) => gl.deleteProgram(p.program));
