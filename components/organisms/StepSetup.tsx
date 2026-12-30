@@ -69,7 +69,7 @@ export function StepSetup({
 }) {
   const [stepKey, setStepKey] = useState(steps[0].key);
   const [sending, setSending] = useState<"save" | "share" | null>(null);
-  const saved = useLessonSaved(share);
+  const { saved, mark } = useLessonSaved(share);
   const path = usePathname();
   const zhuyin = useZhuyin(path);
   const setZhuyin = useZhuyinPreferences((state) => state.setEnabled);
@@ -241,7 +241,7 @@ export function StepSetup({
           </div>
         </footer>
       </div>
-      {sending === "save" && share && <SaveLessonDialog config={share} onClose={() => setSending(null)} />}
+      {sending === "save" && share && <SaveLessonDialog config={share} onSaved={mark} onClose={() => setSending(null)} />}
       {sending === "share" && share && <ShareDialog share={share} onClose={() => setSending(null)} />}
     </div>
   );

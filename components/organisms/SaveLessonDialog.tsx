@@ -95,7 +95,9 @@ export function LessonNameDialog({ heading, description, initial, check, submit,
   );
 }
 
-/** 現在的設定是不是已經有一模一樣的一堂。改了任何一欄就不是；刪掉那堂課也不是 */
+/** 比這大的（很多照片的翻牌）每改一下就重壓一次會卡，只認剛剛存的那一份 */
+const BIG = 200_000;
+/** 現在的設定是不是已經有一模一樣的一堂。改了任何一欄就不是；刪掉那堂課也不是。存好時叫 mark */
 export function useLessonSaved(config?: ShareConfig) {
   const lessons = useLessonLibrary((s) => s.lessons);
   const some = !!config && lessons.some((l) => l.unit === config.unit);
@@ -103,12 +105,14 @@ export function useLessonSaved(config?: ShareConfig) {
   const [draft, setDraft] = useState<Awaited<ReturnType<typeof lessonDraft>>>(null);
   // 設定卡每次重畫都給新的物件，看內容有沒有變才重壓
   const key = some ? JSON.stringify(config) : "";
+  const [marked, setMarked] = useState<{ key: string; id: string } | null>(null);
+  const big = key.length > BIG;
   const latest = useRef(config);
   useEffect(() => {
     latest.current = config;
   });
   useEffect(() => {
-    if (!key) return;
+    if (!key || big) return;
     let alive = true;
     const timer = setTimeout(() => void lessonDraft(latest.current!, "").then((made) => alive && setDraft(made), () => {}), 150);
     return () => {
@@ -116,12 +120,15 @@ export function useLessonSaved(config?: ShareConfig) {
       clearTimeout(timer);
       setDraft(null);
     };
-  }, [key]);
-  return some && !!draft && !!sameContent(lessons, draft);
+  }, [key, big]);
+  return {
+    saved: big ? marked?.key === key && lessons.some((l) => l.id === marked.id) : some && !!draft && !!sameContent(lessons, draft),
+    mark: (id: string) => setMarked({ key: JSON.stringify(config), id }),
+  };
 }
 
 /** 設定卡「儲存課程」。名字跟這個單元存過的一樣就是更新那一堂課 */
-export function SaveLessonDialog({ config, onClose }: { config: ShareConfig; onClose: () => void }) {
+export function SaveLessonDialog({ config, onSaved, onClose }: { config: ShareConfig; onSaved: (id: string) => void; onClose: () => void }) {
   const { lessons, opened, saveLesson } = useLessonLibrary();
   const router = useRouter();
   // 取打開那一刻的設定
@@ -136,7 +143,9 @@ export function SaveLessonDialog({ config, onClose }: { config: ShareConfig; onC
     const old = target(title);
     const problem = draftProblem(draft);
     if (problem) return problem;
-    if (!saveLesson({ ...draft, id: old?.id })) return NO_ROOM;
+    const id = old?.id ?? crypto.randomUUID();
+    if (!saveLesson({ ...draft, id })) return NO_ROOM;
+    onSaved(id);
     track("save-lesson", { unit });
     keepSynced();
     toast.success(old ? `已更新「${title}」` : `已儲存「${title}」`, { position: "top-center", duration: 6_000, action: { label: "看課程", onClick: () => router.push("/my/lessons") } });

@@ -160,15 +160,31 @@ describe("給誰用", () => {
     expect(await state()).toEqual({ 自然: "private" });
   });
 
-  it("升級之前跟著預設公開的，升級後還是公開；沒公開的還是只有自己", async () => {
-    await sync("u1", [bank("a"), bank("b")]);
+  it("升級之前跟著預設公開的，升級後還是公開；沒公開的、按過共享但因為姓名被擋下的，都不會自己公開", async () => {
+    await sync("u1", [bank("a"), bank("b"), bank("c"), bank("d")]);
     await setLevel("u1", "b", "private");
-    await pg.exec("update bank_shares set choice = null; alter table bank_shares drop constraint bank_shares_choice_check; alter table bank_shares add constraint bank_shares_choice_check check (choice in ('share', 'private'))");
+    // c：老師按過共享，但題目有學生姓名，伺服器沒有放
+    await pg.exec("update bank_shares set choice = null; update bank_shares set choice = 'share', open = false, reason = 'names' where bank_id = 'c'; update bank_shares set open = false, reason = 'hidden' where bank_id = 'd'; delete from public_banks where bank_id in ('c', 'd'); alter table bank_shares drop constraint bank_shares_choice_check; alter table bank_shares add constraint bank_shares_choice_check check (choice in ('share', 'private'))");
     await pg.exec(await readFile("db/migrations/0012_link_only_banks.sql", "utf8"));
     auto.publish = false;
-    await sync("u1", [bank("a", T + 1), bank("b", T + 1)]);
+    expect(await state()).toEqual({ a: true, b: "private", c: "names", d: "hidden" });
+    // d：隱藏中、本來就沒要公開，管理者放行也不會公開
+    expect((await pg.query("select bank_id from bank_shares where choice = 'share'")).rows).toEqual([{ bank_id: "a" }]);
+    await sync("u1", [bank("a", T + 1), bank("b", T + 1), bank("c", T + 1), bank("d", T + 1)]);
     await setAuthor("u1", "阿明老師"); // 全部重新判斷
-    expect(await state()).toEqual({ a: true, b: "private" });
+    expect(await state()).toEqual({ a: true, b: "private", c: "private", d: "private" });
+  });
+
+  it("上線前後舊版才寫進來的：因為學生姓名擋下的，改了內容也不公開，老師重新選才公開", async () => {
+    auto.publish = false;
+    await sync("u1", [bank("a")]);
+    await pg.exec("update bank_shares set choice = 'share', open = false, reason = 'names'");
+    await sync("u1", [bank("a", T + 1)]);
+    await sync("u1", [bank("a", T + 2)]);
+    expect(await state()).toEqual({ a: "private" });
+    await pg.exec("update bank_shares set choice = 'share', open = false, reason = 'names'");
+    await setLevel("u1", "a", "public");
+    expect(await state()).toEqual({ a: true });
   });
 
   it("存只有自己的題庫、改名單，不讓公開題庫的清單重查；一次存 50 份也只來回幾趟", async () => {

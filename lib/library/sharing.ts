@@ -55,7 +55,7 @@ export async function setLevel(userId: string, bankId: string, level: Level) {
   const settled = await transaction(async (query) => {
     await lockUser(query, userId);
     const { rows } = await query<{ code: string }>(
-      "update bank_shares set choice = $3 where user_id = $1 and bank_id = $2 returning code",
+      "update bank_shares set choice = $3, reason = nullif(reason, 'names') where user_id = $1 and bank_id = $2 returning code",
       [userId, bankId, level === "public" ? "share" : level],
     );
     if (!rows[0]) return null;

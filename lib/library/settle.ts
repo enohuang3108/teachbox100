@@ -21,7 +21,9 @@ const cut = (raw: string, max: number) => {
 /** 老師選了什麼；沒選過是 null，就是只有自己。share 是公開 */
 type Choice = "share" | "link" | "private" | null;
 /** 沒有被擋下的話，這一份打不打開；不打開的話是為什麼 */
-function holdReason(bank: SavedBank, choice: Choice): HoldReason | null {
+function holdReason(bank: SavedBank, { choice, reason }: Row): HoldReason | null {
+  // 舊版因為學生姓名擋下的：老師沒看過現在的提醒，要他重新選才算
+  if (reason === "names") return "private";
   if (choice !== "share" && choice !== "link") return "private";
   return choice === "share" && sharedQuestions(bank).length < MIN_SHARED ? "small" : null;
 }
@@ -105,14 +107,14 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
   const author = (await query<{ name: string }>("select name from authors where user_id = $1", [userId])).rows[0]?.name ?? "";
   const read = todo.map((row) => {
     const bank = JSON.parse(unseal(Buffer.from(payloads.get(row.id)!), `library:${userId}:bank:${row.id}`)) as SavedBank;
-    return { row, bank, content: contentMark(bank), seen: seenMark(bank, author), held: holdReason(bank, row.choice) };
+    return { row, bank, content: contentMark(bank), seen: seenMark(bank, author), held: holdReason(bank, row) };
   });
 
   // 只有自己、也沒被標記過的（大部分）一次寫完；別人看不到，不用清快取
   const quiet = read.filter(({ row, held }) => held === "private" && !row.open && !blocked(row) && !row.marked);
   if (quiet.length)
     await query(
-      `update bank_shares s set reason = 'private', content = t.content, seen = t.seen from unnest($2::text[], $3::bytea[], $4::bytea[]) as t (id, content, seen)
+      `update bank_shares s set choice = case when s.reason = 'names' then null else s.choice end, reason = 'private', content = t.content, seen = t.seen from unnest($2::text[], $3::bytea[], $4::bytea[]) as t (id, content, seen)
        where s.user_id = $1 and s.bank_id = t.id`,
       [userId, quiet.map(({ row }) => row.id), quiet.map(({ content }) => content), quiet.map(({ seen }) => seen)],
     );
