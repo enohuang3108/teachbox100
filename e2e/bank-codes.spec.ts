@@ -393,18 +393,20 @@ test("編輯到一半跳出登入過期：滑鼠點得到上面的按鈕，編�
   await expect(editor.getByRole("textbox", { name: "第 1 題題目" })).toHaveValue("改到一半");
 });
 
-test("刪除別人正在用的題庫先問，取消就不刪；只有自己的直接刪、可以復原", async ({ page }) => {
+test("刪除題庫都先問，取消就不刪；別人正在用的說清楚會怎樣，刪了可以復原", async ({ page }) => {
   await fakeAccount(page, [{ id: "b1", title: "我的自然" }, { id: "b2", title: "生字" }], { author: "", player: "u1.x", mine: {}, banks: { b1: { ...own }, b2: { ...closed } } });
   await page.goto("/my/banks?signed-in=1");
   const row = page.getByRole("button", { name: "編輯我的自然" });
   await page.getByRole("button", { name: "刪除我的自然" }).click();
   const sure = page.getByRole("dialog", { name: "要刪除「我的自然」嗎？" });
+  await expect(sure).toContainText("別人正在用這份題庫");
   await sure.getByRole("button", { name: "取消" }).click();
   await expect(row).toBeVisible();
   await page.getByRole("button", { name: "刪除我的自然" }).click();
   await sure.getByRole("button", { name: "刪除" }).click();
   await expect(row).toHaveCount(0);
   await page.getByRole("button", { name: "刪除生字" }).click();
+  await page.getByRole("dialog", { name: "要刪除「生字」嗎？" }).getByRole("button", { name: "刪除" }).click();
   await expect(page.getByRole("button", { name: "編輯生字" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "復原" }).first()).toBeVisible();
 });

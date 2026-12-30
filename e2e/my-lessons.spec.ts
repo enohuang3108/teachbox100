@@ -63,6 +63,7 @@ test("設定卡存一堂課，從我的教材打開：設定與題庫都在、�
 
   await page.goto("/my/banks");
   await page.getByRole("button", { name: "刪除自然期末", exact: true }).click();
+  await page.getByRole("dialog", { name: "要刪除「自然期末」嗎？" }).getByRole("button", { name: "刪除" }).click();
   await page.getByRole("link", { name: "課程" }).click();
   await expect(open).toContainText("會用示範題庫");
   await open.click();
@@ -185,6 +186,7 @@ test("改名、刪除與復原、分享帶著現在的題目", async ({ page }) 
   await expect(page.getByRole("link", { name: "打開決賽" })).toContainText("題庫：示範題庫");
 
   await page.getByRole("button", { name: "刪除初賽" }).click();
+  await page.getByRole("dialog", { name: "要刪除「初賽」嗎？" }).getByRole("button", { name: "刪除" }).click();
   await expect(link).toHaveCount(0);
   await page.getByRole("button", { name: "復原" }).click();
   await expect(link).toBeVisible();
@@ -247,6 +249,7 @@ test("登入後課程跟著帳號走；不加進帳號的登出後放回來", as
   await expect.poll(() => sent.map((c) => c.kind)).toEqual(["lesson"]);
   await page.goto("/my/lessons");
   await page.getByRole("button", { name: "刪除帳號裡的" }).click();
+  await page.getByRole("dialog", { name: "要刪除「帳號裡的」嗎？" }).getByRole("button", { name: "刪除" }).click();
   await expect.poll(() => sent.at(-1)).toMatchObject({ kind: "lesson", id: "c1", data: null });
 
   await page.getByRole("button", { name: "帳號：teacher@example.com" }).click();
@@ -581,7 +584,6 @@ test("去 Google 又取消：不說登入過期，照沒登入的分享", async 
 
 test("我的教材：確認視窗打開時，留給捲軸的那一條也跟著變暗", async ({ page }) => {
   await put(page, "my-lessons", { lessons: [lesson("g1", "決賽", "wheel", await encodeFor("wheel", { text: "王一\n陳二", removeOnPick: true }))] });
-  // 分享中的課程，刪除前才會問
   const user = { id: "u1", email: "t@example.com", name: "王", image: null }, links = { g1: { id: "abcdEFGH", basis: "" } };
   await page.route("**/api/library", (route) => route.fulfill({ json: { user, items: [], cursor: 1, more: false, rejected: [], links } }));
   await put(page, "library-sync", { user, cursor: 1, known: { "lesson:g1": 1 }, removed: {}, skipped: {}, links });

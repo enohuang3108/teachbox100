@@ -1,6 +1,10 @@
 "use client";
 
-import { Button } from "@/components/atoms/shadcn/button";
+import { pages } from "@/app/pages.config";
+import { STAGE_COLORS } from "@/components/home/stage";
+import { Pill } from "@/components/my/Pill";
+import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
+import Image from "next/image";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
 import { lessonFull, MAX_LESSONS, MAX_LESSON_TITLE, sameContent, sameNamed, useLessonLibrary, type Lesson, type LessonDraft } from "@/lib/lessons/library";
@@ -9,14 +13,13 @@ import { publish } from "@/lib/lessons/publish";
 import { lessonDraft } from "@/lib/lessons/setup";
 import { bytesOf, MAX_ITEM_BYTES } from "@/lib/library/items";
 import { useSyncState } from "@/lib/library/state";
-import type { ShareConfig } from "@/lib/share/units";
+import type { ShareConfig, ShareUnit } from "@/lib/share/units";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
 
-const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
 const NO_ROOM = "這台裝置的空間不夠，這次沒有存。先到「我的教材」刪掉用不到的課程，已經存好的都還在";
 
 /** 伺服器收不下的一份會讓整個帳號都不能同步，存之前先擋；多留的是 id 與時間 */
@@ -29,7 +32,9 @@ const keepSynced = () => {
 };
 
 /** 課程取名字的視窗：設定卡存一堂課、「我的教材」改名共用。按了才掛載 */
-export function LessonNameDialog({ heading, description, initial, check, submit, onSave, onClose }: {
+export function LessonNameDialog({ unit, heading, description, initial, check, submit, onSave, onClose }: {
+  /** 哪個單元：放它的封面，看得出是哪一堂 */
+  unit: ShareUnit;
   heading: string;
   description: string;
   initial: string;
@@ -49,11 +54,15 @@ export function LessonNameDialog({ heading, description, initial, check, submit,
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="bg-card max-w-md rounded-2xl">
-        <DialogTitle className="text-h3 text-ink">{heading}</DialogTitle>
+      <DialogContent style={{ backgroundColor: STAGE_COLORS[0] }} className="max-h-[94dvh] max-w-md gap-4 overflow-y-auto rounded-3xl p-5 max-sm:w-[calc(100%-2rem)] sm:p-6">
+        <DialogTitle className="text-h2 text-ink">{heading}</DialogTitle>
+        <div className="bg-sand flex flex-col items-center rounded-2xl px-4 pt-3 pb-4">
+          <Image src={getUnitIllustrationSrc(pages[unit])} alt="" width={208} height={156} className="h-[min(9.75rem,24dvh)] w-auto" />
+          <p className="text-ink mt-1 font-extrabold">{pages[unit].title}</p>
+        </div>
         <DialogDescription className="sr-only">{description}</DialogDescription>
         <form
-          className="space-y-4"
+          className="space-y-3"
           onSubmit={async (event) => {
             event.preventDefault();
             // portal 出來的表單，送出事件仍會往設定卡冒泡
@@ -80,17 +89,15 @@ export function LessonNameDialog({ heading, description, initial, check, submit,
                 setTitle(e.target.value);
                 setFailed(null);
               }}
-              className="h-12 text-base"
+              className="bg-paper h-12 rounded-xl px-4 text-base font-bold"
             />
             <p id={`${id}-note`} aria-live="polite" className={cn("min-h-6 text-sm leading-[1.7]", problem ? "text-danger-ink" : "text-muted-foreground")}>
               {problem ?? note}
             </p>
           </div>
-          <div className="flex justify-end">
-            <Button type="submit" size="lg" className={cn("rounded-full px-6 font-bold", PRESS)} disabled={busy || !title.trim() || !!error}>
-              {busy ? "存檔中…" : submit(title)}
-            </Button>
-          </div>
+          <Pill type="submit" className="w-full sm:max-w-none" disabled={busy || !title.trim() || !!error}>
+            {busy ? "存檔中…" : submit(title)}
+          </Pill>
         </form>
       </DialogContent>
     </Dialog>
@@ -171,6 +178,7 @@ export function SaveLessonDialog({ config, onSaved, onClose }: { config: ShareCo
   if (asking) return <AskUpdate where="這堂課正在分享，拿到連結的人會看到。先不要的話，之後到「我的教材」按「更新分享內容」。" onLater={onClose} onUpdate={() => void update(asking)} />;
   return (
     <LessonNameDialog
+      unit={unit}
       heading="儲存課程"
       description="記住現在的設定，上課從「我的教材」打開。"
       initial={last?.title ?? ""}
@@ -208,6 +216,7 @@ export function RenameLessonDialog({ lesson, onClose }: { lesson: Lesson; onClos
   const { problem, rename } = useRename(lesson);
   return (
     <LessonNameDialog
+      unit={lesson.unit as ShareUnit}
       heading="改名"
       description="設定和題庫都不變。"
       initial={lesson.title}

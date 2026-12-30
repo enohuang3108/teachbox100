@@ -1,5 +1,6 @@
 "use client";
 
+import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { IconTips } from "@/components/atoms/IconButton";
 import { MyTabs } from "@/components/my/MyTabs";
 import { Account } from "@/components/my/Account";
@@ -10,7 +11,12 @@ import { toast } from "sonner";
 /** 資料在瀏覽器裡，server 畫的時候還不知道有幾份 */
 const useHydrated = () => useSyncExternalStore(() => () => {}, () => true, () => false);
 
-/** 刪了馬上不見，幾秒內可以復原：比每次先問一句快，也不怕手滑 */
+/** 刪除前先問，照救不回來的說。刪了之後的「復原」是手滑的最後機會，不在這裡提 */
+export const RemoveDialog = ({ title, description = "刪除後將無法復原。", onCancel, onConfirm }: { title: string; description?: string; onCancel: () => void; onConfirm: () => void }) => (
+  <ConfirmDialog open title={`要刪除「${title}」嗎？`} description={description} cancel="取消" confirm="刪除" danger onCancel={onCancel} onConfirm={onConfirm} />
+);
+
+/** 刪了之後幾秒內可以復原 */
 export const toastRemoved = (title: string, undo: () => void) =>
   toast(`已刪除「${title}」`, { duration: 8_000, action: { label: "復原", onClick: undo } });
 

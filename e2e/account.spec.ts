@@ -214,10 +214,8 @@ test("名單超過 10 份：標出只在這台的，左欄說怎麼補上；刪�
   const last = page.getByRole("button", { name: "編輯第 10 班" });
   await expect(last).toContainText("只在這台");
   await expect(page.getByText("帳號最多存 10 份，「第 10 班」只在這台裝置。刪掉用不到的就會補上。")).toBeVisible();
-  await page.getByRole("button", { name: "編輯第 0 班" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: /刪除/ }).click();
-  const sure = page.getByRole("dialog").getByRole("button", { name: /確定刪除/ });
-  if (await sure.count()) await sure.click();
+  await page.getByRole("button", { name: "刪除第 0 班" }).click();
+  await page.getByRole("dialog", { name: "要刪除「第 0 班」嗎？" }).getByRole("button", { name: "刪除" }).click();
   await expect.poll(() => cloud.sent.some((c) => c.id === "r10"), { timeout: 10_000 }).toBe(true);
   await expect(last).not.toContainText("只在這台");
 });
