@@ -20,7 +20,7 @@ const serwist = new Serwist({
   clientsClaim: true,
   navigationPreload: true,
   runtimeCaching: [
-    // 教材素材（3D 模型、圖、音效、Lottie）統一放這個快取。
+    // 教材素材（3D 場景與模型、圖、音效、Lottie）統一放這個快取。
     // 兩條路都會進來：一般瀏覽是開到哪抓到哪，裝成 App 則由 OfflineReadyToast
     // 一次 cache.addAll 全抓。用同一個 cacheName，兩邊才讀得到彼此存的東西。
     // ponytail: 不設 maxEntries —— 直接 addAll 寫進來的項目不會被 ExpirationPlugin
@@ -30,8 +30,12 @@ const serwist = new Serwist({
       matcher: ({ sameOrigin, url }) =>
         sameOrigin &&
         // 後面那段是完整中文字型的切片（檔名帶 hash）。交給 defaultCache 的話字型只留 4 個，用過的片很快被丟掉
-        /^\/((images|3d_model|sounds|lottie|icons|fonts)\/|_next\/static\/media\/chiron-goround-tc-)/.test(url.pathname),
-      handler: new CacheFirst({ cacheName: "offline-assets" }),
+        /^\/((images|launcher|3d_model|sounds|lottie|icons|fonts)\/|_next\/static\/media\/chiron-goround-tc-)/.test(url.pathname),
+      handler: new CacheFirst({
+        cacheName: "offline-assets",
+        // 頁面要的多半帶版本（monopoly.bin?v=…），裝成 App 時整批存的只有檔名。斷網又沒有那個版本，就用存好的那份
+        plugins: [{ handlerDidError: async ({ request }) => (await caches.open("offline-assets")).match(new URL(request.url).pathname) }],
+      }),
     },
     // 分享的內容可能有名單：共用的電腦不留。預設會把 /api 的 GET 與打開過的頁面存一天
     { matcher: ({ sameOrigin, url }) => sameOrigin && /^\/(s|api\/share)\//.test(url.pathname), handler: new NetworkOnly() },

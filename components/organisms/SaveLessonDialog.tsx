@@ -152,7 +152,7 @@ export function SaveLessonDialog({ config, onSaved, onClose }: { config: ShareCo
     onSaved(id);
     track("save-lesson", { unit });
     keepSynced();
-    toast.success(old ? `已更新「${title}」` : `已儲存「${title}」`, { position: "top-center", duration: 6_000, action: { label: "看課程", onClick: () => router.push("/my/lessons") } });
+    toast.success(old ? `已更新「${title}」` : `已儲存「${title}」`, { duration: 6_000, action: { label: "看課程", onClick: () => router.push("/my/lessons") } });
     if (useSyncState.getState().links?.[id]) setAsking(id);
     else onClose();
     return null;
@@ -162,7 +162,7 @@ export function SaveLessonDialog({ config, onSaved, onClose }: { config: ShareCo
     const lesson = useLessonLibrary.getState().lessons.find((l) => l.id === id);
     try {
       if (lesson) await publish(lesson, unit);
-      toast.success("別人看到的已經是新內容", { position: "top-center" });
+      toast.success("別人看到的已經是新內容");
     } catch {
       toast.error("連結沒有更新，請到「我的教材」按「更新分享內容」");
     }

@@ -6,7 +6,9 @@ import { SHARE_KEY } from "./codec";
 import { lessonIdFrom, useLessonLibrary } from "@/lib/lessons/library";
 import { useLessonAsk } from "@/lib/lessons/ask";
 import { lostNotice, openLesson } from "@/lib/lessons/setup";
-import { receiveSharedBank, useQuestionLibrary } from "@/lib/questions/library";
+import { NO_SPACE } from "@/lib/library/full";
+import { noteBankChosen } from "@/lib/questions/first-bank";
+import { NoSpaceError, receiveSharedBank, useQuestionLibrary } from "@/lib/questions/library";
 import { shareRefFrom } from "./short-code";
 import { decodeFor, questionsIn, type SetupOf, type ShareUnit } from "./units";
 
@@ -62,8 +64,6 @@ export function useSharedSetup<K extends ShareUnit>(
       const quiz = questionsIn(setup as object);
       applyRef.current(setup, quiz && receiveSharedBank(quiz.questions, quiz.title), false);
       toast.success("已載入分享連結", {
-        // 右下角是開始鈕
-        position: "top-center",
         // 預設 4 秒；設定視窗同時打開，老師視線不在提示上，留久一點
         duration: 6_000,
         description: !!expiresAt && `這個連結會在 ${dateLabel(expiresAt)} 過期`,
@@ -77,7 +77,9 @@ export function useSharedSetup<K extends ShareUnit>(
     const lessonId = lessonIdFrom(hash);
     const old = hash.startsWith(`#${SHARE_KEY}`);
     if (id || lessonId || old) clearHash();
-    if (old) toast.error("這種舊的分享連結不能用了", { id: "old-link", position: "top-center", duration: 8_000, description: "請對方重新分享一次，給你新的連結。" });
+    // 用哪份題庫由連結或課程決定，不要再替他選
+    if (id || lessonId) noteBankChosen(unit);
+    if (old) toast.error("這種舊的分享連結不能用了", { id: "old-link", duration: 8_000, description: "請對方重新分享一次，給你新的連結。" });
     if (lessonId) {
       const lesson = useLessonLibrary.getState().lessons.find((g) => g.id === lessonId);
       void (lesson ? openLesson(unit, lesson, useQuestionLibrary.getState().banks) : Promise.resolve(null)).then((opened) => {
@@ -87,9 +89,8 @@ export function useSharedSetup<K extends ShareUnit>(
           ownRef.current?.leave?.();
           applyRef.current(opened.setup, opened.bankId, true);
           useLessonLibrary.setState((s) => ({ opened: { ...s.opened, [unit]: lessonId } }));
-          // 自己的課打開就要按開始，提示放上面才不會蓋住右下角的開始鈕
-          if (opened.lost === null) toast.success(`已打開「${lesson.title}」`, { position: "top-center" });
-          else toast.warning(`已打開「${lesson.title}」`, { position: "top-center", duration: 8_000, description: lostNotice(opened.lost) });
+          if (opened.lost === null) toast.success(`已打開「${lesson.title}」`);
+          else toast.warning(`已打開「${lesson.title}」`, { duration: 8_000, description: lostNotice(opened.lost) });
         };
         const lost = ownRef.current?.losing(opened.setup);
         if (lost) useLessonAsk.setState({ ask: { title: lesson.title, lost, open } });
@@ -102,11 +103,12 @@ export function useSharedSetup<K extends ShareUnit>(
           .then((share) => {
             if (!alive) return;
             if (share) loaded(share.setup, share.expiresAt);
-            else toast.error("這個連結已經停止分享或過期了", { position: "top-center" });
+            else toast.error("這個連結已經停止分享或過期了");
           })
-          .catch(() => {
-            if (alive)
-              toast.error("分享的設定沒有載入", { position: "top-center", duration: Infinity, action: { label: "再試一次", onClick: open } });
+          .catch((error) => {
+            if (alive && error instanceof NoSpaceError) toast.error(NO_SPACE, { duration: 8_000 });
+            else if (alive)
+              toast.error("分享的設定沒有載入", { duration: Infinity, action: { label: "再試一次", onClick: open } });
           });
       open();
     }

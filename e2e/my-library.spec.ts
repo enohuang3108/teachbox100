@@ -51,19 +51,19 @@ test("匯入 Excel 格式不對時說明哪裡錯，原本的不動", async ({ p
 
 test("名單頁：新增的班級轉盤選得到，選了馬上換；打字停下來才更新盤面", async ({ page }) => {
   await page.goto("/my/rosters");
-  await page.getByRole("button", { name: "新增班級" }).click();
-  const editor = page.getByRole("dialog", { name: "新增班級" });
-  await editor.getByLabel("班級名稱").fill("三年二班");
-  await editor.getByLabel(/^學生，一行一個/).fill("王一\n陳二\n林三");
+  await page.getByRole("button", { name: "新增名單" }).click();
+  const editor = page.getByRole("dialog", { name: "新增名單" });
+  await editor.getByLabel("名單名稱").fill("三年二班");
+  await editor.getByLabel(/^內容，一行一個/).fill("王一\n陳二\n林三");
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
-  await expect(page.getByRole("button", { name: "編輯三年二班" })).toContainText("3 人");
+  await expect(page.getByRole("button", { name: "編輯三年二班" })).toContainText("3 個");
 
   await openSetup(page, "/draw/wheel");
   await page.getByRole("button", { name: /^三年二班/ }).click();
   await expect(page.getByLabel("名單，一行一個")).toHaveValue("王一\n陳二\n林三");
 });
 
-test("題庫滿 50 份、班級滿 10 個就不能再新增，會說明原因", async ({ page }) => {
+test("題庫滿 50 份、名單滿 10 份就不能再新增，會說明原因", async ({ page }) => {
   await page.addInitScript(() => {
     const at = { updatedAt: 1 };
     const banks = Array.from({ length: 50 }, (_, i) => ({ id: `b${i}`, title: `題庫${i}`, questions: [{ id: "q", type: "boolean", text: "題目", answer: "是" }], off: [], ...at }));
@@ -80,6 +80,6 @@ test("題庫滿 50 份、班級滿 10 個就不能再新增，會說明原因", 
   await page.getByRole("searchbox", { name: "找題庫" }).fill("題庫4");
   await expect(page.getByRole("button", { name: /^編輯/ })).toHaveCount(11);
   await page.goto("/my/rosters");
-  await page.getByRole("button", { name: "新增班級" }).click();
-  await expect(page.getByText(/^班級最多 10 個/)).toBeVisible();
+  await page.getByRole("button", { name: "新增名單" }).click();
+  await expect(page.getByText(/^名單最多 10 份/)).toBeVisible();
 });

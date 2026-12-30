@@ -41,6 +41,7 @@ import {
 import { useEffect } from "react";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
 import { useFreshBank } from "@/components/organisms/useFreshBank";
+import { useFirstBank } from "@/lib/questions/first-bank";
 import { DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
 import { useAssistStep } from "@/components/organisms/AssistStep";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
@@ -618,6 +619,7 @@ export function SetupPanel({
     assist,
   ];
 
+  useFirstBank({ game: "monopoly", bankId, playing, playable: everyQuestion, onSelect: selectBank });
   const start = useFreshBank({ bankId, resuming: playing && !cancel, blocker, startLabel, onStart });
 
   return (

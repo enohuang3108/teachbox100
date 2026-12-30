@@ -49,7 +49,7 @@ export async function updateBank(id: string) {
     if (!(await stored(id))) throw new Error("not stored");
     const { failed, held } = await publishLessons(id);
     if (failed) throw new Error("some links failed");
-    toast.success("別人看到的已經是新內容", { position: "top-center", description: held > 0 && `有 ${held} 堂課的設定也改過，要到「課程」另外更新。` });
+    toast.success("別人看到的已經是新內容", { description: held > 0 && `有 ${held} 堂課的設定也改過，要到「課程」另外更新。` });
   } catch {
     toast.error("還有沒更新到的，請到「我的教材」再更新一次");
   }

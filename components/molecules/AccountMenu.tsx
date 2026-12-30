@@ -2,7 +2,6 @@
 
 import { GoogleMark } from "@/components/atoms/GoogleMark";
 import { useSync, useSyncState } from "@/lib/library/state";
-import { maskEmail } from "@/lib/library/mask-email";
 import { cn } from "@/lib/utils";
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import { FolderOpen, LogOut, Settings, UserRound } from "lucide-react";
@@ -62,7 +61,7 @@ export function AccountMenu({ className }: { className: string }) {
           {user && (
             <p className="px-3 pt-2 pb-2.5">
               <span className="block truncate text-base font-extrabold">{user.name}</span>
-              <span className="text-muted-foreground block truncate text-sm">{maskEmail(user.email)}</span>
+              <span className="text-muted-foreground block truncate text-sm">{user.email}</span>
               {expired && <span className="text-warning-ink mt-1 block text-sm font-bold">登入過期，改動先存在這台裝置</span>}
             </p>
           )}

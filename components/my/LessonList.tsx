@@ -19,9 +19,13 @@ import { isShareUnit, sharePath, usesBank, type ShareConfig } from "@/lib/share/
 import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
 import { Pencil, Search, Share2, Trash2 } from "lucide-react";
 import { Link } from "next-view-transitions";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
 import { toast } from "sonner";
+
+/** 按了才載入 */
+const FindToolsDialog = dynamic(() => import("@/components/organisms/FindToolsDialog").then((m) => m.FindToolsDialog), { ssr: false });
 
 /** 超過這個數才需要找 */
 const SEARCH_FROM = 8;
@@ -34,6 +38,7 @@ export function LessonList() {
   const [query, setQuery] = useState("");
   // 改名與分享放同一個 state：同時只會開一個視窗
   const [dialog, setDialog] = useState<{ rename: Lesson } | { share: ShareConfig; title: string } | { remove: Lesson } | null>(null);
+  const [finding, setFinding] = useState(false);
   const signedIn = useSyncState((s) => s.user !== null);
   const links = useSyncState((s) => s.links) ?? NONE;
   const word = lessons.length > SEARCH_FROM ? query.trim().toLowerCase() : "";
@@ -64,11 +69,9 @@ export function LessonList() {
         unit="堂"
         empty={{ image: "/images/covers/cutout/lesson-plan.webp", title: "還沒有課程" }}
         actions={
-          <Pill asChild>
-            <Link href="/#games">
-              <Search className="size-5" aria-hidden />
-              找教具
-            </Link>
+          <Pill onClick={() => setFinding(true)}>
+            <Search className="size-5" aria-hidden />
+            找教具
           </Pill>
         }
       >
@@ -128,6 +131,7 @@ export function LessonList() {
           })}
         </ul>
       </MyPage>
+      {finding && <FindToolsDialog onClose={() => setFinding(false)} />}
       {dialog && "rename" in dialog && <RenameLessonDialog lesson={dialog.rename} onClose={() => setDialog(null)} />}
       {dialog && "remove" in dialog && (
         <ConfirmDialog

@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { openSetup } from "./open-setup";
 
-test("班級名單存一次，轉盤和計分板都能選", async ({ page }) => {
+test("名單存一次，轉盤和計分板都能選", async ({ page }) => {
   await openSetup(page, "/draw/wheel");
-  await page.getByRole("button", { name: "新增班級", exact: true }).click();
-  const editor = page.getByRole("dialog", { name: "新增班級" });
+  await page.getByRole("button", { name: "新增名單", exact: true }).click();
+  const editor = page.getByRole("dialog", { name: "新增名單" });
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
-  await expect(editor.getByRole("alert")).toHaveText("班級名稱還沒填");
-  await editor.getByLabel("班級名稱").fill("三年二班");
-  await editor.getByLabel(/^學生，一行一個/).fill("王一\n陳二\n林三");
+  await expect(editor.getByRole("alert")).toHaveText("名單名稱還沒填");
+  await editor.getByLabel("名單名稱").fill("三年二班");
+  await editor.getByLabel(/^內容，一行一個/).fill("王一\n陳二\n林三");
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   await expect(page.getByLabel("名單，一行一個")).toHaveValue("王一\n陳二\n林三");
 

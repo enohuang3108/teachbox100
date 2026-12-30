@@ -86,7 +86,7 @@ function EditTitle({ title, problem, rename, onDone }: { title: string; onDone: 
 }
 
 /** 分享的視窗：左邊 QR code，右邊跟「我的教材」左欄同一套（標題、一列一列的小卡、黑色主按鈕）。手機改成上下。設定卡與課程、題庫共用 */
-export function LinkCard({ title, facts, qr, link, note, rename, busy, updateLabel = "更新分享內容", onUpdate, access, onRetry, onClose }: {
+export function LinkCard({ title, facts, qr, link, note, rename, busy, updateLabel = "更新分享內容", onUpdate, access, onStop, onRetry, onClose }: {
   title: string;
   /** 連結上面的幾列，例如哪個遊戲、哪份題庫 */
   facts: { label: string; value: ReactNode }[];
@@ -100,8 +100,10 @@ export function LinkCard({ title, facts, qr, link, note, rename, busy, updateLab
   busy?: boolean;
   updateLabel?: string;
   onUpdate?: () => void;
-  /** 誰能用的選單 */
+  /** 誰能用的選單，題庫才有 */
   access?: ReactNode;
+  /** 停止分享，登入後的課程才有。連結還沒好就先佔著位置 */
+  onStop?: () => void;
   onRetry?: () => void;
   onClose: () => void;
 }) {
@@ -145,7 +147,7 @@ export function LinkCard({ title, facts, qr, link, note, rename, busy, updateLab
             )}
             <div className="flex min-w-0 flex-col max-md:contents">
               <div className="pr-8 text-left">
-                <div className={cn("flex items-start gap-1", editing && "sr-only")}>
+                <div className={cn("flex min-h-10 items-start gap-1", editing && "sr-only")}>
                   <DialogTitle aria-label={`分享「${title}」`} className="text-h2 text-ink line-clamp-2 min-w-0 break-words">
                     {title}
                   </DialogTitle>
@@ -206,6 +208,11 @@ export function LinkCard({ title, facts, qr, link, note, rename, busy, updateLab
                       {copied ? <Check className="size-5" aria-hidden /> : <Copy className="size-5" aria-hidden />}
                       {copied ? "已複製" : "複製連結"}
                     </Pill>
+                    {onStop && (
+                      <Pill soft className="w-full sm:max-w-none" disabled={busy || link.state !== "ok"} onClick={onStop}>
+                        停止分享
+                      </Pill>
+                    )}
                   </div>
                 </div>
               )}

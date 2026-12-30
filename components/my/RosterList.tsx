@@ -30,12 +30,12 @@ export function RosterList() {
         what="名單"
         count={rosters.length}
         max={MAX_ROSTERS}
-        unit="班"
-        empty={{ image: "/images/covers/cutout/class-roster.webp", title: "還沒有班級" }}
+        unit="份"
+        empty={{ image: "/images/covers/cutout/class-roster.webp", title: "還沒有名單" }}
         actions={
           <Pill onClick={() => rosterFull() || setEditing({ title: "", names: [] })}>
             <Plus className="size-5" aria-hidden />
-            新增班級
+            新增名單
           </Pill>
         }
       >
@@ -53,7 +53,7 @@ export function RosterList() {
                     <span className="truncate">{roster.title}</span>
                     {over.includes(`roster:${roster.id}`) && <OnlyHere />}
                   </span>
-                  <span className="text-caption shrink-0 font-bold tabular-nums">{roster.names.length} 人</span>
+                  <span className="text-caption shrink-0 font-bold tabular-nums">{roster.names.length} 個</span>
                 </span>
                 <span className="text-body text-ink-soft mt-1 line-clamp-2">{roster.names.join("、")}</span>
               </button>

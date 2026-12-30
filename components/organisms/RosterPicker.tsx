@@ -13,23 +13,23 @@ import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-/** 班級滿了就說明並回 true */
+/** 名單滿了就說明並回 true */
 export function rosterFull() {
   const full = useRosterLibrary.getState().rosters.length >= MAX_ROSTERS;
-  if (full) toast.error(`班級最多 ${MAX_ROSTERS} 個，先刪掉用不到的再新增`);
+  if (full) toast.error(`名單最多 ${MAX_ROSTERS} 份，先刪掉用不到的再新增`);
   return full;
 }
 
 const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
 
 /**
- * 名單框上面的「班級名單」：點一班就整份填進下面的框，鉛筆改那一班。
- * 框裡之後怎麼改都只影響這個工具，不會改到班級名單。
+ * 名單框上面的「我的名單」：點一份就整份填進下面的框，鉛筆改那一份。
+ * 框裡之後怎麼改都只影響這個工具，不會改到存好的那份。
  */
 export function RosterPicker({ text, starter, onPick }: {
   /** 名單框現在的字 */
   text: string;
-  /** 工具自帶的示範名單，新增班級時不帶進去 */
+  /** 工具自帶的示範名單，新增名單時不帶進去 */
   starter: string;
   onPick: (text: string) => void;
 }) {
@@ -40,8 +40,8 @@ export function RosterPicker({ text, starter, onPick }: {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-ink text-sm font-semibold">班級名單</p>
-        <SyncButton />
+        <p className="text-ink text-sm font-semibold">我的名單</p>
+        <SyncButton href="/my/rosters" />
       </div>
       <div className="flex flex-wrap gap-2">
         <IconTips>
@@ -57,7 +57,7 @@ export function RosterPicker({ text, starter, onPick }: {
                 className={cn("focus-visible:ring-ring flex min-h-10 min-w-0 cursor-pointer items-center gap-2 rounded-full pl-4 text-sm outline-none focus-visible:ring-2", PRESS)}
               >
                 <span className="text-ink truncate font-bold">{roster.title}</span>
-                <span className="text-muted-foreground shrink-0 tabular-nums">{roster.names.length} 人</span>
+                <span className="text-muted-foreground shrink-0 tabular-nums">{roster.names.length} 個</span>
               </button>
               <IconButton tip="編輯" label={`編輯${roster.title}`} onClick={() => setEditing(roster)}>
                 <Pencil className="size-4" aria-hidden />
@@ -72,7 +72,7 @@ export function RosterPicker({ text, starter, onPick }: {
           onClick={() => rosterFull() || setEditing({ title: "", names: current === parseNames(starter).join("\n") ? [] : parseNames(text) })}
         >
           <Plus className="size-4" aria-hidden />
-          新增班級
+          新增名單
         </Button>
       </div>
       {editing && (
@@ -119,16 +119,16 @@ export function RosterEditor({ initial, others, onSave, onDelete, onClose }: {
   return (
     <Dialog open onOpenChange={(open) => !open && !leaving && close()}>
       <DialogContent className="bg-card max-h-[94dvh] max-w-md overflow-y-auto rounded-2xl">
-        <DialogTitle className="text-h3 text-ink">{initial.id ? "編輯班級" : "新增班級"}</DialogTitle>
-        <DialogDescription className="sr-only">班級名稱與學生姓名</DialogDescription>
+        <DialogTitle className="text-h3 text-ink">{initial.id ? "編輯名單" : "新增名單"}</DialogTitle>
+        <DialogDescription className="sr-only">名單的名稱與內容</DialogDescription>
         {leaving && <DiscardDialog onStay={() => setLeaving(false)} onLeave={onClose} />}
         <label className="flex flex-col gap-1.5">
-          <span className="text-ink text-sm font-semibold">班級名稱</span>
-          <Input value={title} maxLength={MAX_TITLE} placeholder="例如：三年二班" onChange={(e) => setTitle(e.target.value)} />
+          <span className="text-ink text-sm font-semibold">名單名稱</span>
+          <Input value={title} maxLength={MAX_TITLE} placeholder="例如：三年二班、獎品" onChange={(e) => setTitle(e.target.value)} />
         </label>
         <label className="flex flex-col gap-1.5">
           <span className="flex justify-between text-sm">
-            <span className="text-ink font-semibold">學生，一行一個</span>
+            <span className="text-ink font-semibold">內容，一行一個</span>
             <span className="text-caption text-muted-foreground tabular-nums">
               {draft.names.length}／{MAX_ROSTER}
             </span>

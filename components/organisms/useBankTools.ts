@@ -2,20 +2,26 @@ import { useState } from "react";
 import { aiQuestionPrompt, buildTemplateBlob, parseQuestions, rowsFromFile } from "@/lib/questions/excel";
 import { linkedLessons, updateBank } from "@/lib/lessons/publish";
 import { useSyncState } from "@/lib/library/state";
-import { FULL } from "@/lib/library/full";
+import { FULL, NO_SPACE } from "@/lib/library/full";
 import { bankOverLimit, freeBankTitle, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import type { Question } from "@/lib/questions/types";
 import { track } from "@/lib/track";
 import { toast } from "sonner";
 
-/** 存好回傳 id；超過份數上限就說明、不存，回 null */
+/** 存好回傳 id；超過份數上限、這台放不下就說明、不存，回 null */
 export function saveBank(draft: BankDraft) {
   if (bankOverLimit(useQuestionLibrary.getState().banks, draft)) {
     toast.error(FULL);
     return null;
   }
-  track("save-bank", { questions: draft.questions.length });
-  return useQuestionLibrary.getState().saveBank(draft);
+  try {
+    const id = useQuestionLibrary.getState().saveBank(draft);
+    track("save-bank", { questions: draft.questions.length });
+    return id;
+  } catch {
+    toast.error(NO_SPACE, { duration: 8_000 });
+    return null;
+  }
 }
 
 /** 編輯視窗按儲存：新增的跟舊的同名就加號碼並說一聲。匯入 Excel 同名才是更新那一份 */

@@ -77,7 +77,7 @@ export function ConfirmDialog({
   );
 }
 
-/** 編輯到一半要關掉：題庫與班級名單的視窗共用 */
+/** 編輯到一半要關掉：題庫與名單的視窗共用 */
 export const DiscardDialog = ({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) => (
   <ConfirmDialog open title="還沒儲存，要放棄嗎？" description="剛才改的內容不會留下來。" danger cancel="繼續編輯" confirm="放棄" onCancel={onStay} onConfirm={onLeave} />
 );

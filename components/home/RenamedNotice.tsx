@@ -16,7 +16,7 @@ const SKY = "#cfe7ee";
 const NEWS = [
   { image: "rail-rush", title: "三個新遊戲", text: "城堡戰、勇者大冒險、全線通車", href: "/rail-rush" },
   { image: "question-bank", title: "108 課綱題庫", text: "1 到 9 年級，7,400 題", href: "/my/shared" },
-  { image: "class-roster", title: "班級名單", text: "存一次，抽籤和計分板直接選", href: "/my/rosters" },
+  { image: "class-roster", title: "我的名單", text: "存一次，抽籤和計分板直接選", href: "/my/rosters" },
   { image: "lesson-plan", title: "我的教材", text: "登入後，換電腦也能接著用", href: "/my/lessons" },
 ];
 

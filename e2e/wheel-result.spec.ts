@@ -12,8 +12,9 @@ async function start(page: Page) {
 
 async function spinOnce(page: Page) {
   await page.getByRole("button", { name: "旋轉", exact: true }).click();
-  const result = page.getByText("抽到了", { exact: true }).locator("..");
-  await expect(result).toContainText(/小明|小華/, { timeout: 15_000 });
+  // 名字只給報讀軟體，畫面上看指針與紀錄
+  await expect(page.getByRole("status").filter({ hasText: /^(小明|小華)$/ })).toHaveCount(1, { timeout: 15_000 });
+  await expect(page.getByText("抽到了")).toHaveCount(0);
 }
 
 async function showRecord(page: Page) {

@@ -43,7 +43,7 @@ export function SetupPanel({
             <section className="space-y-5">
               <header className="flex items-end justify-between gap-3">
                 <div>
-                  <h3 className="text-h3 text-ink">轉盤上要有誰？</h3>
+                  <h3 className="text-h3 text-ink">轉盤上要放什麼？</h3>
                   <DialogDescription className="mt-1">
                     一行一個：學生姓名、座號、題號、獎品都可以。
                   </DialogDescription>

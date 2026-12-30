@@ -7,6 +7,7 @@ import {
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
 import { useFreshBank } from "@/components/organisms/useFreshBank";
+import { useFirstBank } from "@/lib/questions/first-bank";
 import { HEART_OPTIONS, MONSTER_OPTIONS, poolsOf } from "@/lib/quest/game";
 import { useQuestStore } from "@/lib/quest/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
@@ -115,6 +116,7 @@ export function SetupPanel({
     },
   ];
 
+  useFirstBank({ game: "quiz-quest", bankId, playing, playable: playableAll, onSelect: selectBank });
   const start = useFreshBank({ bankId, resuming: playing && !cancel, blocker, startLabel, onStart });
 
   return (

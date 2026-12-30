@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import * as Radio from "@radix-ui/react-radio-group";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState, type ReactNode } from "react";
 
 /** 「不限」的值；radio 的值只能是字串 */
 const ALL = "all";
@@ -68,9 +68,10 @@ function Tags({ title, options, value, fits, onChange }: {
 /**
  * 首頁最下面的「找教具」：24 個單元一次全列（都在 HTML 裡，爬蟲讀得到），上面三組標籤可以一起選。
  * 電腦三欄，每欄 2×4 張圖，圖跟著螢幕高度縮，一屏看完；不符合的變淡、位置不動。
- * 手機一路往下滑，不符合的收起來，才不用滑過一堆淡掉的圖
+ * 手機一路往下滑，不符合的收起來，才不用滑過一堆淡掉的圖。
+ * 「我的教材」用視窗開同一份（FindToolsDialog），heading 是視窗的標題
  */
-export function HomeCatalog() {
+export function HomeCatalog({ heading }: { heading?: ReactNode }) {
   const [picks, setPicks] = useState(ANY);
   // server 不知道選了什麼，第一次 render 一律全部；在畫出來之前換過去，不會閃
   useLayoutEffect(() => setPicks(readPicks()), []);
@@ -87,10 +88,10 @@ export function HomeCatalog() {
 
   return (
     <>
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2.5">
+      <div className={cn("mb-3 flex flex-wrap items-center gap-x-4 gap-y-2.5", heading && "xl:pr-10")}>
         <div className="flex min-h-11 items-center gap-2.5">
           {/* 右上角的「找教具」跳過來時，焦點落在這裡 */}
-          <h2 id="find-tools" tabIndex={-1} className="whitespace-nowrap outline-none">找教具</h2>
+          {heading ?? <h2 id="find-tools" tabIndex={-1} className="whitespace-nowrap outline-none">找教具</h2>}
           <output className="text-base font-bold whitespace-nowrap">{filtered && `${found.size} 個`}</output>
           {filtered && (
             <button
@@ -137,7 +138,7 @@ export function HomeCatalog() {
                     href={pages[key].path}
                     className="group block rounded-xl text-center transition-transform duration-press ease-out active:scale-[0.97]"
                   >
-                    <span className="bg-sand block aspect-3/2 w-full overflow-hidden rounded-xl md:max-h-[calc((100svh-418px)/4)] xl:max-h-[calc((100svh-360px)/4)]">
+                    <span className={cn("bg-sand block aspect-3/2 w-full overflow-hidden rounded-xl", heading ? "md:max-h-[calc((94svh-360px)/4)] xl:max-h-[calc((94svh-300px)/4)]" : "md:max-h-[calc((100svh-418px)/4)] xl:max-h-[calc((100svh-360px)/4)]")}>
                       <Image
                         src={getUnitIllustrationSrc(pages[key])}
                         alt=""
@@ -155,12 +156,14 @@ export function HomeCatalog() {
         ))}
       </div>
 
-      <div className="home-more">
-        <p>
-          還缺哪一件教具？
-          <FeedbackButton className="home-link" label="寫給我們" />
-        </p>
-      </div>
+      {!heading && (
+        <div className="home-more">
+          <p>
+            還缺哪一件教具？
+            <FeedbackButton className="home-link" label="寫給我們" />
+          </p>
+        </div>
+      )}
     </>
   );
 }

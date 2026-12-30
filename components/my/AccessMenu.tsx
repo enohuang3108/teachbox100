@@ -7,17 +7,14 @@ import * as Menu from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, Globe, Link2, Lock, QrCode } from "lucide-react";
 import type { ReactNode } from "react";
 
-/** 誰能用，題庫與課程同一套說法 */
+/** 題庫誰能用 */
 export const LEVELS = {
   private: { label: "只有自己", icon: Lock },
   link: { label: "有連結的人", icon: Link2 },
   public: { label: "公開", icon: Globe },
 } satisfies Record<Level, object>;
 
-/** 課程裡有名單，不能公開 */
-export const LESSON_LEVELS: Level[] = ["private", "link"];
-
-/** 誰能用的選單：題庫三種，課程沒有公開。要不要先問由外面決定 */
+/** 誰能用的選單，題庫用。課程只有分享與沒分享，直接給按鈕（LessonLink）。要不要先問由外面決定 */
 export function AccessMenu({ name, level, levels, why = {}, busy, onPick, className }: {
   /** 給報讀軟體：哪一份 */
   name: string;
@@ -82,14 +79,14 @@ export function AccessMenu({ name, level, levels, why = {}, busy, onPick, classN
 }
 const Note = ({ children }: { children: ReactNode }) => <span className="block text-sm font-normal">{children}</span>;
 
-/** 清單上每一份最下面那一列：左邊誰能用，右邊連結。題庫與課程同一個長相 */
+/** 清單上每一份最下面那一列：左邊誰能用，右邊連結。題庫與課程共用 */
 export const AccessRow = ({ children, actions }: { children: ReactNode; actions?: ReactNode }) => (
   <div className="border-ink/8 flex min-h-12 w-full flex-wrap items-center gap-x-3 gap-y-1 border-t py-1.5 pr-3 pl-2 text-sm md:pl-3">
     {children}
     {actions && <span className="ml-auto flex gap-1">{actions}</span>}
   </div>
 );
-const ROW_ACTION = "text-ink hover:bg-sand h-9 rounded-full px-3 font-bold transition-[background-color,transform] active:scale-[0.97]";
+export const ROW_ACTION = "text-ink hover:bg-sand h-9 rounded-full px-3 font-bold transition-[background-color,transform] active:scale-[0.97]";
 
 /** 改過、別人看到的還是舊的：放在給誰用旁邊，說清楚更新的是給誰看的那一份 */
 export const UPDATE = { public: "更新公開內容", link: "更新分享內容" };

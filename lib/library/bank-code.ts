@@ -76,7 +76,7 @@ export interface FollowResponse {
   next: number;
 }
 
-/** 誰能用：只有自己、拿到連結或代碼的人、所有人（公開題庫找得到）。課程只有前兩種 */
+/** 誰能用：只有自己、拿到連結或代碼的人、所有人（公開題庫找得到） */
 export type Level = "private" | "link" | "public";
 /** 沒有打開的原因：自己選的、題目太少不能公開；hidden 是被檢舉在等管理者看，removed 是被管理者下架 */
 export type HoldReason = "private" | "small" | "hidden" | "removed";

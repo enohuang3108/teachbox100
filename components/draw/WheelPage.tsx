@@ -12,7 +12,6 @@ import { Wheel } from "@/components/wheel/Wheel";
 import { useSettledText } from "@/lib/hooks/useSettledText";
 import { loadSounds } from "@/lib/hooks/useSound";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
-import { cn } from "@/lib/utils";
 import { parseEntries } from "@/lib/wheel/game";
 import { useWheelStore } from "@/lib/wheel/store";
 import { useEffect, useMemo, useState } from "react";
@@ -90,7 +89,7 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
           wheel={view}
           frame={
             started
-              ? "inset-x-0 top-44 bottom-32 md:top-32 md:bottom-3"
+              ? "inset-x-0 top-16 bottom-32 md:top-4 md:bottom-3"
               : SETUP_FRAME
           }
           onTap={(key) => key === "wheel" && spin()}
@@ -98,28 +97,12 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
           {(flat) =>
             started && (
               <>
-                {/* 抽到的結果在指針上方，下一次轉才拿掉 */}
-                <div
-                  className="pointer-events-none absolute inset-x-4 top-[calc(env(safe-area-inset-top)+4rem)] flex flex-col items-center text-center md:inset-x-68 md:top-4"
-                  aria-live="polite"
-                >
-                  {wheel.result !== null && !wheel.spinning && (
-                    <>
-                      <span className="text-caption text-ink-soft">抽到了</span>
-                      {/* 長名字縮小，才不會壓到指針或左上的紀錄 */}
-                      <span
-                        className={cn(
-                          "text-ink animate-in fade-in-0 zoom-in-95 leading-tight break-all duration-200",
-                          wheel.result.length > 8 ? "text-h1" : "text-hero",
-                        )}
-                      >
-                        {wheel.result}
-                      </span>
-                    </>
-                  )}
-                </div>
+                {/* 畫面上由指針與抽籤紀錄說抽到誰，這裡只給報讀軟體 */}
+                <p role="status" className="sr-only">
+                  {wheel.spinning ? null : wheel.result}
+                </p>
                 {flat && (
-                  <div className="absolute inset-x-4 top-44 bottom-32 grid place-items-center md:top-36 md:bottom-6">
+                  <div className="absolute inset-x-4 top-16 bottom-32 grid place-items-center md:top-6 md:bottom-6">
                     <Wheel
                       labels={view.labels}
                       rotation={view.rotation}
@@ -136,6 +119,7 @@ export function WheelPage({ Scene, before, linkOf }: DrawVersion) {
                   total={entries.length}
                   unit="個"
                   recordOpen
+                  wrap
                   action={{ label: "旋轉", onClick: spin, disabled: blocked }}
                   exhausted={exhausted}
                   onRestore={wheel.restoreAll}
