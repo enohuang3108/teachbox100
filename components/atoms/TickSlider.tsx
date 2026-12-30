@@ -16,6 +16,8 @@ export function TickSlider({
   tickStart = min,
   orientation = "horizontal",
   label,
+  valueText,
+  underlay,
   className,
 }: {
   value: number;
@@ -28,6 +30,10 @@ export function TickSlider({
   tickStart?: number;
   orientation?: "horizontal" | "vertical";
   label: string;
+  /** 不想給人看數字時，用這句話代替 */
+  valueText?: string;
+  /** 墊在刻度底下的東西，跟刻度同一個座標 */
+  underlay?: React.ReactNode;
   className?: string;
 }) {
   const vertical = orientation === "vertical";
@@ -72,7 +78,9 @@ export function TickSlider({
         <SliderPrimitive.Track
           className={cn("relative", vertical ? "h-full w-full" : "z-10 h-[68px] w-full")}
         >
-          <div className={cn(!vertical && "absolute inset-x-3 inset-y-0")}>
+          {/* 兩頭各讓半個把手，刻度才對得到把手的中心 */}
+          <div className={cn("absolute", vertical ? "inset-x-0 inset-y-2" : "inset-x-3 inset-y-0")}>
+            {underlay}
             {ticks.map(({ value: tick, major }) => {
             const position = `${rulerPosition(tick, min, max)}%`;
             return (
@@ -99,6 +107,7 @@ export function TickSlider({
         </SliderPrimitive.Track>
         <SliderPrimitive.Thumb
           aria-label={label}
+          aria-valuetext={valueText}
           className={cn(
             "group block cursor-grab touch-none focus-visible:outline-none active:cursor-grabbing",
             vertical ? "h-4 w-10" : "relative h-[54px] w-6",
@@ -122,8 +131,15 @@ export function TickSlider({
                   strokeWidth="1.5"
                 />
               </svg>
-              <output className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-full pb-1 text-display font-bold text-ink tabular-nums">
-                {value}
+              <output
+                className={cn(
+                  "absolute top-0 left-1/2 -translate-y-full pb-1 font-bold whitespace-nowrap text-ink tabular-nums",
+                  valueText ? "text-h2" : "-translate-x-1/2 text-display",
+                )}
+                // 文字比數字寬：越靠邊越往內側靠，才不會被卡片切掉
+                style={valueText ? { translate: `-${rulerPosition(value, min, max)}% -100%` } : undefined}
+              >
+                {valueText ?? value}
               </output>
             </>
           )}
