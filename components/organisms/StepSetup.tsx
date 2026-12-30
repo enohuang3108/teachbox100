@@ -175,6 +175,7 @@ export function StepSetup({
       <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto]">
         <div
           key={current.key}
+          data-setup-body
           className={cn(
             "min-h-0 overflow-y-auto px-5 py-6 animate-in fade-in-0 slide-in-from-bottom-1 duration-200 motion-reduce:slide-in-from-bottom-0",
             !tabs && "md:px-8",
@@ -186,7 +187,7 @@ export function StepSetup({
         </div>
 
         <footer className={cn("flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-5 py-3", !tabs && "md:px-8")}>
-          <p className="min-w-0 truncate text-caption text-muted-foreground">
+          <p data-setup-summary className="min-w-0 truncate text-caption text-muted-foreground">
             {blocker ? (
               <span className="text-danger-ink">{blocker}</span>
             ) : (
@@ -222,6 +223,7 @@ export function StepSetup({
             )}
             {isLast ? (
               <Button
+                data-setup-start
                 // 手機放不下三顆，開始鈕自己一排時拉滿
                 className={cn("rounded-full px-6 font-bold max-sm:grow", PRESS)}
                 disabled={blocked || fontLoading}

@@ -22,7 +22,7 @@ const GUEST = "library-guest";
  * 換人用這台裝置時留下來的，其他全部清掉：工具設定裡到處都可能有學生的名字（名單、隊名、骰面、檢討題目）。
  * 列「留」不列「清」，以後新增的設定預設就會清掉。
  */
-const KEEP = new Set([GUEST, "library-sync", "question-banks", "class-rosters", "my-lessons", "question-speech", "noise-meter", "practiceSound", "home-theme", "teachbox-zhuyin", "offline-assets-version", "buzz-uid"]);
+const KEEP = new Set([GUEST, "library-sync", "question-banks", "class-rosters", "my-lessons", "question-speech", "noise-meter", "practiceSound", "home-theme", "teachbox-zhuyin", "offline-assets-version", "buzz-uid", "renamed-notice"]);
 
 /** 名單排前面：分好幾包送時，伺服器要先有名單，才認得出題庫裡的學生姓名、不會先共享出去 */
 export const local = (): Change[] => [

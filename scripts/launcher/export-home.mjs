@@ -213,8 +213,10 @@ const capture = (page) => page.evaluate((seen) => {
     joints,
     sets: people.sets.map(({ im, list }) => ({ g: geoId(im.geometry), m: matId(im.material), cast: im.castShadow, colors: Array.from(im.instanceColor.array.slice(0, list.length * 3)), joints: list.map((n) => J(n.o)) })),
     actors: people.actors.map((a) => ({
+      // 首頁已經走動過，重播第一步要從原先的朝向開始。
+      ...(a.kind ? { kind: a.kind } : {}),
       root: J(a.root), body: J(a.body), top: J(a.top), neck: J(a.neck), legs: a.legs.map(J), arms: a.arms.map(J),
-      home: a.home.toArray(), turn: a.turn, phase: a.phase, to: a.to ? a.to.toArray() : null, pose: a.pose ?? null, sheep: !!a.sheep, duck: !!a.duck,
+      home: a.home.toArray(), turn: a.startTurn ?? a.turn, phase: a.phase, to: a.to ? a.to.toArray() : null, pose: a.pose ?? null, sheep: !!a.sheep, duck: !!a.duck,
     })),
   };
 
@@ -382,6 +384,6 @@ const hash = (b) => createHash("md5").update(b).digest("hex").slice(0, 8);
 mkdirSync("components/home-lite/generated", { recursive: true });
 writeFileSync(
   "components/home-lite/generated/scene.ts",
-  `// scripts/launcher/export-home.mjs 產生，不要手改\nexport const HOME_SCENE = "/launcher/home-first.bin?v=${hash(first.packed)}";\n/** 解開後的大小：worker 先開好這麼大的空間，邊收邊填 */\nexport const HOME_SCENE_SIZE = ${first.raw};\nexport const HOME_REST = "/launcher/home-rest.bin?v=${hash(rest.packed)}";\nexport const HOME_REST_SIZE = ${rest.raw};\nexport const HOME_FIELD = "/launcher/home-field.bin?v=${hash(field.packed)}";\n`,
+  `// scripts/launcher/export-home.mjs 產生，不要手改\nexport const HOME_SCENE = "/launcher/home-first.bin?v=${hash(first.packed)}";\n/** 解開後的大小：worker 先開好這麼大的空間，邊收邊填 */\nexport const HOME_SCENE_SIZE = ${first.raw};\nexport const HOME_REST = "/launcher/home-rest.bin?v=${hash(rest.packed)}";\nexport const HOME_REST_SIZE = ${rest.raw};\nexport const HOME_FIELD = "/launcher/home-field.bin?v=${hash(field.packed)}";\n${raw.folk.actors.some((a) => a.kind) ? "export const HAS_ANIMALS = true;\n" : ""}`,
 );
 console.log(`略過（自己的引擎還不會畫）：${JSON.stringify(raw.skipped)}`);

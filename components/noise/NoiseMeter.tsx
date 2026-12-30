@@ -13,7 +13,7 @@ const ZONE_COLOR = {
 
 /**
  * 畫不出 3D 時的音量柱，24 格跟草地上的柵欄是同一個刻度，紅旗一樣是上限。每格只切顏色（不動 layout），
- * 一秒 60 次更新才不會讓瀏覽器整頁重排。文字由上緣的膠囊唸，這裡整組藏起來。
+ * 一秒 60 次更新才不會讓瀏覽器整頁重排。文字由上緣的output 唸，這裡整組藏起來。
  */
 export function NoiseMeter({ live }: { live: MeadowLive }) {
   const [{ lit, limit }, setBars] = useState({ lit: 0, limit: live.limit });

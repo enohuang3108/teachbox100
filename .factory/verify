@@ -144,7 +144,7 @@ launch() {
   if [ "$mode" = prod ]; then
     # Production build for 3D units (ichiban): dev cold-compile times out the journeys.
     say "building into $DIST (log: $STATE/build.log)"
-    NEXT_DIST_DIR=$DIST SENTRY_ENVIRONMENT=e2e pnpm exec next build > "$STATE/build.log" 2>&1 || { tail -30 "$STATE/build.log" >&2; return 1; }
+    NEXT_DIST_DIR=$DIST SENTRY_ENVIRONMENT=e2e pnpm run build > "$STATE/build.log" 2>&1 || { tail -30 "$STATE/build.log" >&2; return 1; }
     cmd=start
   else cmd=dev; fi
   NEXT_DIST_DIR=$DIST SENTRY_ENVIRONMENT=e2e nohup pnpm exec next $cmd . --hostname 127.0.0.1 --port "$PORT" > "$STATE/web.log" 2>&1 &

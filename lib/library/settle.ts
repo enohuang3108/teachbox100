@@ -84,13 +84,9 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
   }
   if (!todo.length) return codes;
 
-  const read = async <T>(kind: string, id: string) => {
-    const found = await query<{ payload: Uint8Array }>("select payload from library where user_id = $1 and kind = $2 and id = $3", [userId, kind, id]);
-    return JSON.parse(unseal(Buffer.from(found.rows[0].payload), `library:${userId}:${kind}:${id}`)) as T;
-  };
-  const rosters = await query<{ id: string }>("select id from library where user_id = $1 and kind = 'roster' and payload is not null", [userId]);
-  const names: string[] = [];
-  for (const { id } of rosters.rows) names.push(...(await read<Roster>("roster", id)).names);
+  const open = <T>(kind: string, id: string, payload: Uint8Array) => JSON.parse(unseal(Buffer.from(payload), `library:${userId}:${kind}:${id}`)) as T;
+  const rosters = await query<{ id: string; payload: Uint8Array }>("select id, payload from library where user_id = $1 and kind = 'roster' and payload is not null", [userId]);
+  const names = rosters.rows.flatMap(({ id, payload }) => open<Roster>("roster", id, payload).names);
   const profile = (await query<{ name: string; by_default: boolean | null }>("select name, by_default from authors where user_id = $1", [userId])).rows[0];
   const byDefault = profile?.by_default ?? null;
 
@@ -102,7 +98,8 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
       row.code = made.rows[0]?.code ?? null;
     }
     codes.push(row.code);
-    const bank = await read<SavedBank>("bank", row.id);
+    const saved = await query<{ payload: Uint8Array }>("select payload from library where user_id = $1 and kind = 'bank' and id = $2", [userId, row.id]);
+    const bank = open<SavedBank>("bank", row.id, saved.rows[0].payload);
     const unknown = namesIn(bank, names).filter((name) => !row.allowed?.includes(nameMark(userId, name)));
     // 先鎖這一列再看有沒有被擋：同時有人檢舉滿了，才不會用剛才的結果把隱藏蓋回共享中
     await query("select 1 from bank_shares where user_id = $1 and bank_id = $2 for update", [userId, row.id]);

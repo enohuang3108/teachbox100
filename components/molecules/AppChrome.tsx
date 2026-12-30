@@ -4,6 +4,7 @@ import { hubs, pages } from "@/app/pages.config";
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
 import { AccountMenu } from "@/components/molecules/AccountMenu";
 import { FindToolsLink } from "@/components/home/FindToolsLink";
+import { noteReturning } from "@/components/home/RenamedNotice";
 import { STAGE_COLORS } from "@/components/home/stage";
 import { OpenShareLinkButton } from "@/components/molecules/OpenShareLinkButton";
 import { cn } from "@/lib/utils";
@@ -91,6 +92,7 @@ export const AppChrome = () => {
   const pathname = usePathname();
   const home = pathname === "/";
   const atCatalog = useAtCatalog(home);
+  useEffect(noteReturning, []);
   // /three/…：開發時比對用的 three.js 版（app/three）
   if (pathname && (BARE_PATHS.has(pathname) || pathname.startsWith("/three/"))) return null;
 

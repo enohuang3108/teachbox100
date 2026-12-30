@@ -8,7 +8,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { esbuild } from "./esbuild.mjs";
-import { createPacker } from "./pack.mjs";
+import { packShapes } from "./practice/pack-shapes.mjs";
+import animalPacks from "../../components/home/islands/animals/generated/packs.json" with { type: "json" };
 import { litePlugin, realPlugin } from "./practice/alias.mjs";
 
 const THEMES = ["winter", "spring", "summer", "autumn", "canyon", "night"], VIEW = { wide: [1280, 800, { top: 96, right: 570, bottom: 144, left: 16 }], tall: [720, 1280, { top: 0, right: 0, bottom: 0, left: 0 }] };
@@ -60,7 +61,7 @@ export async function exportPractice(name) {
   real.fontsReady(); lite.fontsReady(); // 字馬上畫，才知道寫了哪些
   // ---------- 走一遍，收形狀 ----------
   const shapes = new Map(), expected = new Map();
-  let first = null;
+  let first = null, hasAnimals = false;
   const add = (h, g, { uv, uneven, double }) => {
     let s = shapes.get(h);
     const p = g.attributes.position;
@@ -69,15 +70,25 @@ export async function exportPractice(name) {
     s.uv ||= uv; s.smooth ||= uneven || double;
   };
   const products = {}, unit = real.UNITS[name];
+  const groups = new Map(unit.packs?.map((key) => [key, new Set()]));
   for (const { key, world } of walk(real, name)) {
     const list = snapshot(world, real.printOf);
     for (const m of list) {
       const g = m.o.geometry, mat = m.o.material;
       if (m.h === null) throw new Error(`${key}：有形狀沒有指紋（${g.type}，${g.attributes.position.count} 個頂點）`);
+      // 同場有舊入口的羊或鴨時會共用既有批次，仍然需要 F.animal。
+      if (m.o.prepare || m.o.packs) hasAnimals = true;
+      if (m.o.packs) {
+        for (const pack of m.o.packs) {
+          if (!groups.has(pack)) groups.set(pack, new Set());
+          groups.get(pack).add(m.h);
+        }
+        continue;
+      }
       const scale = [0, 4, 8].map((i) => Math.hypot(...m.at.slice(i, i + 3)));
       add(m.h, g, { uv: !!(mat.map || mat.uniforms?.uMap), uneven: m.count !== undefined || Math.max(...scale) > Math.min(...scale) * 1.001, double: mat.side === 2 });
     }
-    expected.set(key, list.map(({ o: _, ...m }) => m));
+    expected.set(key, list.map(({ o, ...m }) => ({ ...m, packs: o.packs })));
     if (!first) first = { list, cam: world.cam };
   }
   if (unit.products) Object.assign(products, stockOf(real, unit.products, add));
@@ -87,12 +98,15 @@ export async function exportPractice(name) {
 
   // ---------- 替身跑一遍，要一樣 ----------
   lite.stock(products);
+  const shown = new Set();
   let compared = 0;
   for (const { key, world } of walk(lite, name)) {
     const mine = snapshot(world, lite.printOf), want = expected.get(key);
     if (mine.length !== want.length) throw new Error(`${key}：three.js 有 ${want.length} 個網格，替身有 ${mine.length} 個`);
     mine.forEach((m, i) => {
       const w = want[i], where = `${key} 第 ${i} 個網格`;
+      if (m.shown) shown.add(m.h);
+      if (m.o.packs?.join() !== w.packs?.join()) throw new Error(`${where}：分檔清單不一致`);
       if (m.h !== w.h) throw new Error(`${where}：形狀的指紋不一樣`);
       for (const k of ["shown", "cast", "receive", "order", "count"]) if (m[k] !== w[k]) throw new Error(`${where}：${k} 是 ${m[k]}，three.js 是 ${w[k]}`);
       for (const k of ["at", "inst", "colors"]) if (m[k] && m[k].some((v, j) => Math.abs(v - w[k][j]) > 2e-4 * Math.max(1, Math.abs(v)))) throw new Error(`${where}：${k} 跟 three.js 差太多`);
@@ -122,22 +136,20 @@ export async function exportPractice(name) {
   }
 
   // ---------- 打包 ----------
-  const packer = createPacker({ flat: true, compress: true }), items = [];
-  let tris = 0;
-  // 三角形數當檔案大小看；加一點底，不然只有幾個三角形的碎片會全部搶到前面
-  const worth = (s) => s.score / ((s.g.index ?? s.g.attributes.position).count / 3 + 300);
-  for (const s of [...shapes.values()].sort((a, b) => worth(b) - worth(a))) {
-    const { position, normal, color, uv } = s.g.attributes, idx = s.g.index;
-    const geo = packer.encodeGeo({ pos: position.array, nor: normal.array, idx: idx ? Array.from(idx.array) : null, col: color?.itemSize === 3 ? color.array : null, uv: s.uv ? uv.array : null, smooth: s.smooth });
-    for (const k of ["min", "max"]) geo[k] = geo[k].map((v) => Math.round(v * 1e6) / 1e6);
-    items.push({ t: "d", m: 0, cast: false, receive: false, geo, h: s.h, end: packer.offset }); tris += geo.i / 3;
+  for (const [key, prints] of groups) {
+    if (!prints.size || [...prints].some((h) => !shown.has(h))) throw new Error(`${key}：替身巡覽漏了形狀`);
+    if ([...prints].some((h) => !animalPacks[key]?.prints.includes(h))) throw new Error(`${key}：共用分檔漏了形狀，請重跑 export-animals.mjs`);
   }
-  const { packed, raw, json } = packer.finish({ version: 1, mats: [], items, ...(unit.products ? { products } : {}) });
+  // 三角形數當檔案大小看，留一點底才不會讓碎片全部搶到前面。
+  const worth = (s) => s.score / ((s.g.index ?? s.g.attributes.position).count / 3 + 300);
+  const { packed, raw, json, items, tris } = packShapes([...shapes.values()].sort((a,b) => worth(b) - worth(a)), {
+    ...(unit.products ? { products } : {}),
+  });
   mkdirSync("public/launcher", { recursive: true });
   writeFileSync(`public/launcher/${name}.bin`, packed);
   const hash = createHash("md5").update(packed).digest("hex").slice(0, 8);
   mkdirSync(`components/${name}-lite/generated`, { recursive: true });
-  writeFileSync(`components/${name}-lite/generated/scene.ts`, `// scripts/launcher/export-practice.mjs 產生，不要手改\nexport const SCENE = "/launcher/${name}.bin?v=${hash}";\n/** 解開後的大小：worker 先開好這麼大的空間，邊收邊填 */\nexport const SCENE_SIZE = ${raw};\n`);
+  writeFileSync(`components/${name}-lite/generated/scene.ts`, `// scripts/launcher/export-practice.mjs 產生，不要手改\nexport const SCENE = "/launcher/${name}.bin?v=${hash}";\n/** 解開後的大小：worker 先開好這麼大的空間，邊收邊填 */\nexport const SCENE_SIZE = ${raw};\n${hasAnimals ? "export const HAS_ANIMALS = true;\n" : ""}`);
   const opening = [...shapes.values()].filter((s) => s.score > 0).length;
   console.log(`${name}.bin 傳輸 ${Math.round(packed.length / 1024)} KB（解開 ${Math.round(raw / 1024)} KB、檔頭 ${Math.round(json / 1024)} KB）：${items.length} 種形狀（開場 ${opening}）、${Math.round(tris)} 三角形；替身跟 three.js 比對 ${compared} 個網格一致`);
 }

@@ -3,6 +3,8 @@
  * 不碰 three。座標是首頁地景的單位：x 往右、z 往鏡頭，一格 5，羊大約 3 高；草地在 y = 0。
  */
 
+import { legLength, proportions, type AnimalKind } from "@/components/home/islands/animals/proportions";
+
 export type Pt = readonly [x: number, z: number];
 
 /** 溪的中線、寬度、水面高度；木橋跨在溪上，拱起來的高度與長度 */
@@ -33,10 +35,11 @@ export const ROCKS: readonly (readonly [x: number, z: number, s: number])[] = [
   [-8.6, 10.6, 1.2], [1.4, -10.6, 1.2], [-17.4, -3.2, 1.5], [15.2, 11.2, 1.1], [-25.4, 1.4, 1.3],
 ];
 
-export type Kind = "sheep" | "duck" | "rabbit" | "pig" | "fox" | "cow" | "deer" | "bear";
+export type Kind = AnimalKind;
 
 /** 每一種的身體與跑法。長度是自己的單位，乘 scale 才是地景的單位 */
 export interface Species {
+  swims?: boolean;
   scale: number;
   /** 腿根離地、前後腿離身體中心多遠 */
   hip: number;
@@ -53,21 +56,33 @@ export interface Species {
 }
 
 export const SPECIES: Record<Kind, Species> = {
-  sheep: { scale: 1.18, hip: 1.02, legX: 0.62, step: 0.42, walk: 2.5, run: { speed: 11.5, step: 0.56, duty: 0.3, air: 0.34, rock: 0.15 }, body: { half: 0.72, r: 1.25 } },
-  duck: { scale: 1.25, hip: 0, legX: 0, step: 0, walk: 2.4, run: { speed: 8.5, step: 0, duty: 1, air: 0.55, rock: 0.16 }, body: { half: 0.45, r: 0.7 } },
+  sheep: { ...proportions.sheep, step: 0.42, walk: 2.5, run: { speed: 11.5, step: 0.56, duty: 0.3, air: 0.34, rock: 0.15 }, body: { half: 0.72, r: 1.25 } },
+  duck: { ...proportions.duck, step: 0, walk: 2.4, run: { speed: 8.5, step: 0, duty: 1, air: 0.55, rock: 0.16 }, body: { half: 0.45, r: 0.7 } },
   rabbit: {
-    scale: 1.05, hip: 0.5, legX: 0.5, step: 0.2, walk: 2.6, run: { speed: 11, step: 0.3, duty: 0.3, air: 0.5, rock: 0.2 },
+    ...proportions.rabbit, step: 0.2, walk: 2.6, run: { speed: 11, step: 0.3, duty: 0.3, air: 0.5, rock: 0.2 },
     hop: { calm: { far: 1.5, high: 0.55, air: 0.3, rest: 0.3 }, flee: { far: 4.2, high: 1.35, air: 0.32, rest: 0.05 } }, body: { half: 0.4, r: 0.85 },
   },
-  pig: { scale: 1.1, hip: 0.76, legX: 0.72, step: 0.3, walk: 2.2, run: { speed: 10, step: 0.42, duty: 0.32, air: 0.2, rock: 0.1 }, body: { half: 0.8, r: 1.15 } },
-  fox: { scale: 1.1, hip: 1.02, legX: 0.78, step: 0.42, walk: 3, run: { speed: 13.5, step: 0.68, duty: 0.24, air: 0.42, rock: 0.2 }, body: { half: 1, r: 0.9 } },
-  cow: { scale: 1.24, hip: 1.2, legX: 1.02, step: 0.46, walk: 2.1, run: { speed: 9.5, step: 0.62, duty: 0.32, air: 0.3, rock: 0.12 }, body: { half: 1.1, r: 1.4 } },
-  deer: { scale: 1.14, hip: 1.72, legX: 0.8, step: 0.6, walk: 3, run: { speed: 14, step: 0.86, duty: 0.22, air: 0.85, rock: 0.16 }, body: { half: 0.95, r: 0.95 } },
-  bear: { scale: 1.5, hip: 0.96, legX: 0.92, step: 0.4, walk: 1.9, run: { speed: 6.8, step: 0.5, duty: 0.4, air: 0.16, rock: 0.14 }, body: { half: 1.1, r: 1.7 } },
+  pig: { ...proportions.pig, step: 0.3, walk: 2.2, run: { speed: 10, step: 0.42, duty: 0.32, air: 0.2, rock: 0.1 }, body: { half: 0.8, r: 1.15 } },
+  fox: { ...proportions.fox, step: 0.42, walk: 3, run: { speed: 13.5, step: 0.68, duty: 0.24, air: 0.42, rock: 0.2 }, body: { half: 1, r: 0.9 } },
+  cow: { ...proportions.cow, step: 0.46, walk: 2.1, run: { speed: 9.5, step: 0.62, duty: 0.32, air: 0.3, rock: 0.12 }, body: { half: 1.1, r: 1.4 } },
+  deer: { ...proportions.deer, step: 0.6, walk: 3, run: { speed: 14, step: 0.86, duty: 0.22, air: 0.85, rock: 0.16 }, body: { half: 0.95, r: 0.95 } },
+  otter: { ...proportions.otter, step: 0, walk: 2.6, run: { speed: 9, step: 0, duty: 1, air: 0.32, rock: 0.1 }, body: { half: 0.56, r: 0.56 } },
+  frog: {
+    ...proportions.frog, step: 0.15, walk: 2.5, run: { speed: 11, step: 0.24, duty: 0.3, air: 0.6, rock: 0.22 },
+    hop: { calm: { far: 1.5, high: 0.7, air: 0.3, rest: 0.3 }, flee: { far: 4.2, high: 1.6, air: 0.32, rest: 0.05 } }, body: { half: 0.36, r: 0.76 },
+  },
+  squirrel: {
+    ...proportions.squirrel, step: 0.18, walk: 2.8, run: { speed: 11, step: 0.28, duty: 0.3, air: 0.36, rock: 0.18 },
+    hop: { calm: { far: 1.5, high: 0.34, air: 0.3, rest: 0.3 }, flee: { far: 4.2, high: 0.94, air: 0.32, rest: 0.05 } }, body: { half: 0.48, r: 0.76 },
+  },
+  pony: { ...proportions.pony, step: 0.46, walk: 2.5, run: { speed: 11.5, step: 0.6, duty: 0.3, air: 0.4, rock: 0.15 }, body: { half: 0.88, r: 1.05 } },
+  egret: { ...proportions.egret, step: 0.46, walk: 2.2, run: { speed: 10, step: 0.62, duty: 0.32, air: 0.3, rock: 0.12 }, body: { half: 0.7, r: 0.76 } },
+  bear: { ...proportions.bear, step: 0.4, walk: 1.9, run: { speed: 6.8, step: 0.5, duty: 0.4, air: 0.16, rock: 0.14 }, body: { half: 1.1, r: 1.7 } },
 };
 
 export interface Beast {
   kind: Kind;
+  alternate?: Kind;
   size: number;
   /** 同一種的第二隻換個毛色 */
   coat?: "dark";
@@ -81,27 +96,40 @@ export interface Beast {
   loop: { r: number; side: 1 | -1 };
 }
 
-/**
- * 照來的順序排：常見的先來，熊最後，越後面等越久。
- * 走同一條路的，早來的停得遠、晚來的停得近，後面的才不用穿過前面的。
- */
+/** 草地上的每一隻。這裡的排列不是來的順序，順序由 arrivals 每一輪重抽 */
 export const BEASTS: Beast[] = [
   { kind: "sheep", size: 1, road: [[7, -22.6], [0, -23], [-4.6, -20.6], [-5.6, -14.5], [-1.8, -9], [3.2, -5]], peek: 2, loop: { r: 1.4, side: -1 } },
-  { kind: "duck", size: 1, road: [[-12.5, -11], [-12.5, -5.6], [-12.3, 0], [-12.9, 7.8]], peek: 1, loop: { r: 0.55, side: 1 } },
-  { kind: "rabbit", size: 1, road: [[37, 1.8], [28, 1.4], [20.5, 1.2], [14, 1.8], [8, 5]], peek: 2, late: 0.18, loop: { r: 1.2, side: -1 } },
+  { kind: "duck", alternate: "otter", size: 1, road: [[-12.5, -11], [-12.5, -5.6], [-12.3, 0], [-12.9, 7.8]], peek: 1, loop: { r: 0.55, side: 1 } },
+  { kind: "rabbit", alternate: "frog", size: 1, road: [[37, 1.8], [28, 1.4], [20.5, 1.2], [14, 1.8], [8, 5]], peek: 2, late: 0.18, loop: { r: 1.2, side: -1 } },
   { kind: "pig", size: 1, road: [[37, 1.8], [28, 1.4], [20.5, 1.8], [15.8, 3.2], [12.4, 6.6]], peek: 2, late: 0.8, loop: { r: 1, side: 1 } },
   { kind: "fox", size: 1, road: [[28, -10.6], [20, -10.8], [15, -10.6], [7.2, -9.4]], peek: 2, loop: { r: 0.9, side: 1 } },
   { kind: "duck", size: 0.72, road: [[-13.2, -11], [-13.2, -5.6], [-13.2, 0], [-12.2, 3.6]], peek: 1, loop: { r: 0.5, side: -1 } },
   { kind: "cow", size: 1, road: [[7, -23], [0, -23.4], [-4.8, -20.6], [-5.8, -14.5], [-3.2, -8], [-2.6, 0], [1.2, 5.4]], peek: 2, loop: { r: 1.7, side: -1 } },
-  { kind: "sheep", size: 0.92, coat: "dark", road: [[-31, -13.6], [-23, -13.8], [-18.8, -10.4], [-12.5, -9], [-7.4, -7.6], [-6.2, -1], [-6.2, 4.6]], peek: 2, loop: { r: 1.2, side: -1 } },
-  { kind: "rabbit", size: 0.8, coat: "dark", road: [[37, 1.8], [28, 1.4], [20.5, 1.2], [16, 1], [11.4, 0.6]], peek: 2, loop: { r: 0.9, side: -1 } },
+  { kind: "sheep", alternate: "pony", size: 0.92, coat: "dark", road: [[-31, -13.6], [-23, -13.8], [-18.8, -10.4], [-12.5, -9], [-7.4, -7.6], [-6.2, -1], [-6.2, 4.6]], peek: 2, loop: { r: 1.2, side: -1 } },
+  { kind: "rabbit", alternate: "squirrel", size: 0.8, coat: "dark", road: [[37, 1.8], [28, 1.4], [20.5, 1.2], [16, 1], [11.4, 0.6]], peek: 2, loop: { r: 0.9, side: -1 } },
   { kind: "deer", size: 1, road: [[7, -22.6], [0, -23], [-4.4, -20.4], [-4.8, -15], [-2.4, -11]], peek: 2, loop: { r: 1.1, side: -1 } },
-  { kind: "pig", size: 0.68, road: [[-31, -13.6], [-23, -13.8], [-18.8, -10.4], [-12.5, -9], [-7.8, -7.4], [-6.6, -3.8]], peek: 2, loop: { r: 0.8, side: -1 } },
+  { kind: "pig", alternate: "egret", size: 0.68, road: [[-31, -13.6], [-23, -13.8], [-18.8, -10.4], [-12.5, -9], [-7.8, -7.4], [-6.6, -3.8]], peek: 2, loop: { r: 0.8, side: -1 } },
   { kind: "bear", size: 1, road: [[31, -11.4], [22, -11.8], [16.4, -10.6], [13.4, -5.6]], peek: 2, late: 0.7, loop: { r: 0.9, side: -1 } },
 ];
 
 /** 設定頁先擺幾隻示範，挑還沒來的那幾種；不走第一隻要來的那條路，按開始後才不會迎面撞上 */
 export const DEMO = [4, 5, 7, 8, 11] as const;
+
+/** [先, 後]：後面那隻停在前面那隻的路上，先來的話會被穿過去 */
+const BEFORE: readonly (readonly [first: number, then: number])[] = [[0, 9], [6, 9], [1, 5], [7, 10]];
+
+/** 抽這一輪誰先來：熊固定最後，擋到路的那幾隻排在後面，其他隨機 */
+export function arrivals(random: () => number): number[] {
+  const bear = BEASTS.findIndex((b) => b.kind === "bear");
+  const left = BEASTS.map((_, i) => i).filter((i) => i !== bear), order: number[] = [];
+  while (left.length) {
+    const ready = left.filter((i) => !BEFORE.some(([first, then]) => then === i && left.includes(first)));
+    const next = ready[Math.floor(random() * ready.length)];
+    order.push(next);
+    left.splice(left.indexOf(next), 1);
+  }
+  return [...order, bear];
+}
 
 // ---------- 路線 ----------
 
@@ -182,8 +210,10 @@ export function groundAt(x: number, z: number) {
 const ANKLE = 0.1;
 /** 第幾隻腳在前面、在後面 */
 const FORE = [1, 1, -1, -1] as const;
+const REST = [0.06, -0.1, 0.12, -0.04];
 
 export interface Pose {
+  kind: Kind;
   visible: boolean;
   x: number;
   y: number;
@@ -209,13 +239,13 @@ export interface Pose {
 }
 
 /** 腿伸直多長 */
-const legLength = (body: Species) => body.hip - 0.02;
 
 /** 腳踝要在 (x, y)，算出腿的角度與長度 */
 function reach(pose: Pose, body: Species, i: number, x: number, y: number, down: boolean) {
   const c = Math.cos(pose.pitch), s = Math.sin(pose.pitch), hx = FORE[i] * body.legX;
   const dx = x - (hx * c - body.hip * s), dy = y - (hx * s + body.hip * c + pose.lift), lx = dx * c + dy * s, ly = -dx * s + dy * c;
-  pose.legs[i] = { angle: Math.atan2(lx, -ly), length: Math.hypot(lx, ly), down };
+  const leg = pose.legs[i];
+  leg.angle = Math.atan2(lx, -ly); leg.length = Math.hypot(lx, ly); leg.down = down;
 }
 
 function walkLegs(pose: Pose, body: Species, phase: number, stride: number) {
@@ -255,16 +285,26 @@ function hopLegs(pose: Pose, body: Species, k: number, high: number) {
   pose.lift = ANKLE - 0.02 + (high * 4 * k * (1 - k)) / body.scale;
   pose.pitch = 0.42 * (1 - 2 * k) * Math.min(1, high);
   pose.roll = 0;
-  pose.legs = FORE.map((fore) => ({ angle: fore > 0 ? 0.2 + 0.7 * k * up : -1.1 * up * (1 - k) + 0.5 * k * up, length: legLength(body), down: false }));
+  for (let i = 0; i < 4; i++) {
+    const leg = pose.legs[i];
+    leg.angle = FORE[i] > 0 ? 0.2 + 0.7 * k * up : -1.1 * up * (1 - k) + 0.5 * k * up;
+    leg.length = legLength(body);
+    leg.down = false;
+  }
 }
 
 function standLegs(pose: Pose, body: Species, settle: number) {
   // 站定時四隻腳前後錯開一點；剛停下來的腳慢慢收回來
-  const rest = [0.06, -0.1, 0.12, -0.04], full = legLength(body);
+  const full = legLength(body);
   pose.lift += (ANKLE - 0.02 - pose.lift) * settle;
   pose.pitch *= 1 - settle;
   pose.roll *= 1 - settle;
-  pose.legs = pose.legs.map(({ angle, length }, i) => ({ angle: angle + (rest[i] - angle) * settle, length: length + (full - length) * settle, down: true }));
+  for (let i = 0; i < 4; i++) {
+    const leg = pose.legs[i];
+    leg.angle += (REST[i] - leg.angle) * settle;
+    leg.length += (full - leg.length) * settle;
+    leg.down = true;
+  }
 }
 
 // ---------- 每一隻 ----------
@@ -309,7 +349,8 @@ interface Walker {
   pose: Pose;
 }
 
-const blank = (): Pose => ({
+const blank = (kind: Kind): Pose => ({
+  kind,
   visible: false, x: 0, y: 0, z: 0, turn: 0, slope: 0, lift: 0, pitch: 0, roll: 0, graze: 0, up: 0, look: 0, kick: 0,
   legs: Array.from({ length: 4 }, () => ({ angle: 0, length: 1, down: true })),
 });
@@ -322,12 +363,15 @@ export interface Scene {
   demo: boolean;
 }
 
-/** @param only 測試用：只放第幾隻 */
-export function createMeadow({ still = false, only }: { still?: boolean; only?: number } = {}) {
+/** @param only 測試用：只放第幾隻；dice 抽順序用的亂數，測試傳固定的 */
+export function createMeadow({ still = false, only, dice = Math.random, ready = () => true }: { still?: boolean; only?: number; dice?: () => number; ready?: (kind: Kind) => boolean } = {}) {
   let seed = 7;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   let scene: Scene = { count: 0, alert: false, scares: 0, demo: true };
   let queue = 0;
+  let order = BEASTS.map((_, i) => i);
+  let lineup = BEASTS.map((b) => b.kind);
+  const loaded = BEASTS.map(() => false);
 
   const herd: Walker[] = BEASTS.map((beast, i) => {
     const home = trackOf(beast.road), loop = circle(home.at(home.length), beast.loop);
@@ -338,13 +382,14 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
       const p = home.at(s), d = Math.hypot(p.x - px, p.z - pz);
       if (d < best) [best, peekAt] = [d, s];
     }
-    return { beast, home, loop, peekAt, mode: "away", track: home, s: 0, v: 0, phase: 0, peek: -1, delay: 0, leap: 0, from: 0, goal: 0, rest: 0, settle: 1, jump: null, ground: 0, clock: i * 1.7, alert: 0, pose: blank() };
+    return { beast: { ...beast }, home, loop, peekAt, mode: "away", track: home, s: 0, v: 0, phase: 0, peek: -1, delay: 0, leap: 0, from: 0, goal: 0, rest: 0, settle: 1, jump: null, ground: 0, clock: i * 1.7, alert: 0, pose: blank(beast.kind) };
   });
 
-  const wanted = (i: number) => (only === undefined || i === only) && (scene.demo ? (DEMO as readonly number[]).includes(i) : i < scene.count);
+  const poses = herd.map((w) => w.pose);
+  const wanted = (i: number) => (only === undefined || i === only) && (scene.demo ? (DEMO as readonly number[]).includes(i) : order.indexOf(i) < scene.count);
 
   function place(w: Walker) {
-    const { x, z, turn } = w.track.at(w.s), p = w.pose, duck = w.beast.kind === "duck";
+    const { x, z, turn } = w.track.at(w.s), p = w.pose, duck = SPECIES[w.beast.kind].swims;
     p.x = x;
     p.z = z;
     p.turn = turn;
@@ -371,7 +416,7 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
     w.v = 0;
     w.alert = 0;
     w.jump = null;
-    w.pose = blank();
+    Object.assign(w.pose, blank(w.beast.kind));
   }
 
   /** 沿原路回去：從現在的位置接回來時的路 */
@@ -399,19 +444,50 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
     w.delay = mode === "flee" ? random() * 0.15 + (w.beast.late ?? 0) : random() * 1.2;
   }
 
+  // 先拿到形狀才讓這隻開始計步。示範的位置先排好，下載順序不影響站位。
+  let pending = true;
+  function refresh() {
+    if (!pending) return false;
+    pending = false;
+    let changed = false;
+    for (let j = 0; j < (scene.demo ? DEMO.length : Math.min(order.length, scene.count + 1)); j++) {
+      const i = scene.demo ? DEMO[j] : order[j];
+      if (loaded[i]) continue;
+      if (!ready(lineup[i])) { pending = true; continue; }
+      loaded[i] = true;
+      changed = true;
+    }
+    if (still || scene.demo) herd.forEach((w, i) => {
+      if (!wanted(i)) return;
+      if (w.mode === "away") {
+        w.beast.kind = w.pose.kind = lineup[i];
+        settle(w);
+      }
+      w.pose.visible = loaded[i];
+    });
+    return changed;
+  }
+
   function change(next: Scene) {
     const scared = next.scares > scene.scares;
+    if (scared || next.demo !== scene.demo) {
+      loaded.fill(false);
+      if (!next.demo) order = arrivals(dice);
+      lineup = BEASTS.map(({ kind, alternate }) => !next.demo && alternate && dice() >= 0.5 ? alternate : kind);
+      queue = 0;
+    }
+    const reset = next.demo !== scene.demo;
     scene = { ...next };
     herd.forEach((w, i) => {
-      const want = wanted(i), here = w.mode !== "away";
+      if (w.mode === "away") return;
+      if (reset && (still || next.demo || !w.pose.visible)) return away(w);
       if (still) {
-        if (want && !here) settle(w);
-        if (!want && here) away(w);
-        return;
-      }
-      if (here && w.mode !== "flee" && scared) turnBack(w, "flee");
-      else if (!want && (w.mode === "enter" || w.mode === "stay")) turnBack(w, "leave");
+        if (!wanted(i)) away(w);
+      } else if (w.mode !== "flee" && scared) turnBack(w, "flee");
+      else if (!wanted(i) && (w.mode === "enter" || w.mode === "stay")) turnBack(w, "leave");
     });
+    pending = true;
+    refresh();
   }
 
   function move(w: Walker, target: number, dt: number, rate: number) {
@@ -423,7 +499,8 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
 
   /** 用跳的往前 far 這麼遠；跳到一半一定跳完，落地才停。回傳這一格往前多少 */
   function bound(w: Walker, body: Species, far: number, dt: number) {
-    const fleeing = w.mode === "flee", hurry = w.mode === "leave" ? 1.7 : 1, { high, air, ...hop } = body.hop![fleeing ? "flee" : "calm"];
+    const fleeing = w.mode === "flee", hurry = w.mode === "leave" ? 1.7 : 1, hop = body.hop![fleeing ? "flee" : "calm"];
+    const { high, air } = hop;
     const length = hop.far * hurry, rest = hop.rest / hurry ** 3, was = w.s;
     if (!w.jump) {
       w.ground -= dt;
@@ -449,10 +526,17 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
   }
 
   function step(w: Walker, i: number, dt: number) {
-    const p = w.pose, { kind, size } = w.beast, body = SPECIES[kind], duck = kind === "duck", scale = body.scale * size;
+    const p = w.pose;
     w.clock += dt;
     if (w.mode === "away") {
-      if (!wanted(i) || queue > 0) return;
+      if (!loaded[i] || queue > 0 || !wanted(i)) return;
+      w.beast.kind = p.kind = lineup[i];
+      // 示範的那隻還在往同一個出口走，等牠走完，不然會迎面撞上
+      const [x, z] = w.beast.road[0];
+      for (const o of herd) {
+        if (o.mode !== "leave" && o.mode !== "flee" && !(o.mode === "enter" && o.s < 12)) continue;
+        if (Math.hypot(o.beast.road[0][0] - x, o.beast.road[0][1] - z) < 6) return;
+      }
       queue = QUEUE;
       w.mode = "enter";
       w.track = w.home;
@@ -460,6 +544,7 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
       w.peek = -1;
       p.visible = true;
     }
+    const { kind, size } = w.beast, body = SPECIES[kind], duck = body.swims, scale = body.scale * size;
     const alert = scene.alert && w.mode !== "flee";
     w.alert += ((alert ? 1 : 0) - w.alert) * (1 - Math.exp(-dt * (alert ? 14 : 3)));
 
@@ -514,7 +599,12 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
       else if (k > 0) {
         p.lift = ANKLE - 0.02 + up * 1.25 * high;
         p.pitch = 0.22 * up * high;
-        p.legs = FORE.map((fore) => ({ angle: fore * 0.55 * up * high, length: legLength(body) * (1 - 0.12 * up), down: false }));
+        for (let n = 0; n < 4; n++) {
+          const leg = p.legs[n];
+          leg.angle = FORE[n] * 0.55 * up * high;
+          leg.length = legLength(body) * (1 - 0.12 * up);
+          leg.down = false;
+        }
         w.settle = 1;
         w.phase = 0;
       }
@@ -533,7 +623,7 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
     } else if (w.v > 0 && !body.hop) {
       // 轉彎時步子變小：身體轉得越急，踩著的腳才不會被拖著走
       const bend = Math.abs(wrap(turn - before)) / Math.max(gone, 1e-4), tight = 0.22 / Math.max(1e-4, 2 * body.step * scale * scale * body.legX * bend);
-      const stride = clamp(Math.min(w.v / body.walk, tight), 0.3, 1);
+      const stride = clamp(Math.min(w.v / body.walk, tight), 0.18, 1);
       w.phase = (w.phase + gone / (4 * body.step * stride * scale)) % 1;
       walkLegs(p, body, w.phase, stride);
       w.settle = 0;
@@ -553,12 +643,11 @@ export function createMeadow({ still = false, only }: { still?: boolean; only?: 
   }
 
   change(scene);
-  if (!still) herd.forEach((w, i) => wanted(i) && settle(w));
 
   return {
-    poses: () => herd.map((w) => w.pose),
+    poses: () => poses,
     modes: () => herd.map((w) => w.mode),
-    change,
+    change, refresh,
     /** 往前走一格；dt 是秒。大的 dt 切成小步，慢的機器上也不會跳過轉身 */
     step(dt: number) {
       if (still) return;

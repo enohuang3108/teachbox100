@@ -7,7 +7,8 @@ import { syncLibrary } from "./server";
 
 vi.mock("server-only", () => ({}));
 const pg = new PGlite();
-vi.mock("@/lib/db", () => ({ transaction: (run: (query: unknown) => unknown) => pg.transaction((tx) => run((sql: string, params?: unknown[]) => tx.query(sql, params)) as Promise<unknown>) }));
+let queries = 0;
+vi.mock("@/lib/db", () => ({ transaction: (run: (query: unknown) => unknown) => pg.transaction((tx) => run((sql: string, params?: unknown[]) => (queries++, tx.query(sql, params))) as Promise<unknown>) }));
 
 const T = 1_700_000_000_000;
 const roster = (id: string, names: string[], at = T): Change => ({ kind: "roster", id, updatedAt: at, data: { id, title: id, names, updatedAt: at } });
@@ -34,6 +35,18 @@ describe("同步題庫、名單與課程", () => {
     expect((await syncLibrary("u2", { cursor: 0, changes: [] })).items).toEqual([]);
     const { rows } = await pg.query<{ payload: Uint8Array }>("select payload from library");
     expect(rows.some((row) => Buffer.from(row.payload).includes("王小明"))).toBe(false);
+  });
+
+  it("新裝置第一次同步：教材再多，查資料庫的次數都一樣，順序照存進去的先後", async () => {
+    const all = Array.from({ length: LIMITS.bank }, (_, i) => bank(`b${i}`));
+    await syncLibrary("u1", { cursor: 0, changes: [all[0]] });
+    queries = 0;
+    expect((await syncLibrary("u1", { cursor: 0, changes: [] })).items).toEqual([all[0]]);
+    const one = queries;
+    await syncLibrary("u1", { cursor: 0, changes: all });
+    queries = 0;
+    expect((await syncLibrary("u1", { cursor: 0, changes: [] })).items).toEqual(all);
+    expect(queries).toBe(one);
   });
 
   it("兩台都改過留比較新的，舊的那台會拿到新的，就算它看過了", async () => {

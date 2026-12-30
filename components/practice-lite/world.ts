@@ -7,6 +7,7 @@ import { loadTextFonts } from "@/lib/gl/canvas-text";
 import type { V3 } from "@/lib/gl/math";
 import type { Insets } from "@/lib/gl/orbit";
 import type { BasicMat, Draw, Geo, Mat, Renderer } from "@/lib/gl/renderer";
+import type { createShapePacks } from "@/lib/gl/shape-packs";
 import { sphereOf, streamScene, type FileDraw, type SceneFile } from "@/lib/gl/scene-file";
 import { InstancedMesh, Mesh, MeshBasicMaterial, loading, type Object3D, type Scene, type Texture } from "@/lib/gl/three-lite";
 import { printOf } from "@/lib/gl/three-lite/hash";
@@ -24,7 +25,7 @@ interface PracticeFile extends SceneFile { products?: Record<string, ProductPart
 export interface PracticeInit extends BaseInit { theme: ThemeKey; origin: string; size: number }
 
 /** @param opening 頁面還沒接上之前先擺的樣子；跟頁面一打開的狀態一樣，接手時畫面才不會變。tall：讓給主角的那一塊是直的 */
-export function runPractice(place: (ctx: never) => unknown, opening: (tall: boolean) => unknown) {
+export function runPractice(place: (ctx: never) => unknown, opening: (tall: boolean) => unknown, /* @animals */packs?: ReturnType<typeof createShapePacks>/* @end */) {
   const geos = new Map<number, Geo>(), wanted = new Set<number>();
   const viewport = createViewport();
   let world: World | null = null, theme: ThemeKey = "winter", still = false, insets: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
@@ -56,6 +57,12 @@ export function runPractice(place: (ctx: never) => unknown, opening: (tall: bool
     const visit = (o: Object3D) => {
       if (!o.visible) return;
       if (o instanceof Mesh) {
+        /* @animals */
+        if (packs) {
+          const batch = o as Mesh & { prepare?: (ready: (kind: string) => boolean) => boolean };
+          if (batch.prepare && !batch.prepare(packs.ready)) return;
+        }
+        /* @end */
         const print = printOf(o.geometry), geo = geos.get(print), mat = geo && matOf(o.material);
         if (print && !geo) wanted.add(print);
         if (geo && mat) {
@@ -78,7 +85,14 @@ export function runPractice(place: (ctx: never) => unknown, opening: (tall: bool
       for (const c of o.children) visit(c);
     };
     visit(scene);
-    for (const [o, d] of drawn) if (next.get(o) !== d) { if (d.cast) moved = true; if (!d.instances) { const pool = spare.get(d.geo); if (pool) pool.push(d); else spare.set(d.geo, [d]); } }
+    for (const [o, d] of drawn) if (next.get(o) !== d) {
+      if (d.cast) moved = true;
+      /* @animals */
+      // 分檔留在記憶體，整批退場就交還顯示卡的空間。
+      if (packs?.owns(d.geo) && !list.some((item) => item.geo === d.geo)) r.freeGeo(d.geo);
+      /* @end */
+      if (!d.instances) { const pool = spare.get(d.geo); if (pool) pool.push(d); else spare.set(d.geo, [d]); }
+    }
     drawn = next; draws = list;
     if (moved) r.invalidateShadow();
   }
@@ -159,6 +173,22 @@ export function runPractice(place: (ctx: never) => unknown, opening: (tall: bool
         onItem: (item) => { if (item.kind === "draw") geos.set((header!.items[at] as Item).h, item.draw.geo); at++; world!.wake(); },
       });
       streamed = true; world!.wake();
+      /* @animals */
+      if (packs) {
+        // 尚未出場的節點不會進 collect，也要核對每包的指紋，免得漏匯出卻一直等。
+        const files = packs.files;
+        let missing = 0;
+        (world!.scene as unknown as Scene).traverse((o) => {
+          if (!(o instanceof Mesh)) return;
+          for (const key of (o as Mesh & { packs?: string[] }).packs ?? []) {
+            if (!files[key]?.prints.includes(printOf(o.geometry))) missing++;
+          }
+        });
+        if (missing) shell.ctx.postMessage({ type: "missing", count: missing });
+        await loading.ready;
+        packs.start(m.origin, geos, () => world?.wake());
+      }
+      /* @end */
     },
     size(c, m) {
       const v = m as unknown as { width: number; height: number; dpr: number; insets: Insets };

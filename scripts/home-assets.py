@@ -38,6 +38,7 @@ TEXT_SOURCES = [
     "components/home/HomeStage.tsx",
     "components/home/HomeCatalog.tsx",
     "components/home/FindToolsLink.tsx",
+    "components/home/RenamedNotice.tsx",
     "components/home/theme.ts",
     "components/home/islands/scene.js",
     "components/home/islands/models.js",

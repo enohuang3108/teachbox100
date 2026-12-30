@@ -17,6 +17,8 @@ const image = { filter: /\.(webp|png)$/ };
 export const litePlugin = {
   name: "practice-lite",
   setup(build) {
+    // 頂點只在匯出時製作，避免把所有動物的造型程式放進首屏。
+    build.onLoad({ filter: /components\/home\/islands\/animals\/shapes\.js$/ }, () => ({ contents: "export const animalPart = undefined, foot = undefined;" }));
     for (const [filter, path] of SWAP) build.onResolve({ filter }, ({ importer }) => (importer.includes("practice-lite/") && path.includes("practice-lite/") ? undefined : { path: at(path) }));
     build.onLoad(image, () => ({ contents: 'export default { src: "" };', loader: "js" }));
   },

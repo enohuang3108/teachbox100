@@ -292,6 +292,65 @@ html[data-engine-hold] body {
   display: none;
 }
 
+/* 設定卡寫在 HTML 裡：老師存過的跟預設不同，React 換上以前先蓋住，不會先看到別的再跳（lib/setup-boot.ts） */
+/* 程式還沒到就按了：按到的那顆原地轉圈，寬度不變。單選轉在圓點上；匯入那一列字留著，圈放右邊 */
+[data-setup-pending] {
+  position: relative;
+  cursor: progress;
+}
+button[data-setup-pending] {
+  color: transparent;
+}
+button[data-setup-pending] > * {
+  visibility: hidden;
+}
+button[role="radio"][data-setup-pending] {
+  border-color: transparent;
+}
+[data-setup-pending]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 1.25rem;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: auto;
+  border: 2px solid var(--ink);
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: spin 0.8s linear infinite;
+}
+label[data-setup-pending]::after {
+  left: auto;
+  right: 0.75rem;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+html[data-setup-wait] :is([data-setup-card], [data-setup-body]),
+[data-setup-body][data-still],
+[data-setup-card][data-still][data-state="open"] {
+  animation: none;
+}
+html[data-setup-wait~="play"] [data-setup-card] {
+  display: none;
+}
+html[data-setup-wait~="body"] [data-setup-body] > *,
+html[data-setup-wait~="summary"] [data-setup-summary],
+html[data-setup-wait~="account"] [data-setup-account] {
+  visibility: hidden;
+}
+html[data-setup-wait~="body"] [data-setup-body]::before {
+  content: "";
+  display: block;
+  height: 14rem;
+  margin-bottom: -14rem;
+  border-radius: 1rem;
+  background: var(--secondary);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

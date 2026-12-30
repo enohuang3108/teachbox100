@@ -13,7 +13,7 @@ description: 教學箱子頁面在學校電子白板上的效能 —— 載入�
 - 3D 要真的畫，不做 3D 預渲染圖。靜態圖只在拿不到 OffscreenCanvas／WebGL2 或顯示卡被收走時才用，一般瀏覽器**不下載**（CSS 背景圖掛在 `html[data-*-still]` 底下）。
 - 頁面不蓋轉場等 3D（筆刷 2026-12-22 整套拿掉）：走全站 0.2 秒淡入淡出。
 - 樹、石頭、藤蔓等環境可以用 seed 在 worker 裡長，不必存進場景檔；同一個 seed 要跟 three.js 版長得一樣（`lib/gl/cannon-ivy.test.ts` 那種對照測試）。
-- 設定卡不寫進 HTML。有題庫的遊戲頁 LCP 因此是設定卡出現的時間（React 接手之後），擋掉大字型不會變快（試過，見 history.md）。
+- 設定卡不寫進 HTML；大富翁例外，2026-12-30 起試做（`lib/setup-boot.ts`：老師存過的先蓋住、接手前按的補按），要不要推到其他頁由使用者決定。有題庫的遊戲頁 LCP 因此是設定卡出現的時間（React 接手之後），擋掉大字型不會變快（試過，見 history.md）。
 - 教學單元（時鐘、金錢、九九乘法、噪音計）全部用自己的引擎，做法跟其他單元不同：**場景程式只有一份**（`components/practice/scene.js` 加各單元的 `place.js`），正式網址在 worker 裡原封不動重跑，見下面「教學單元」。認識新臺幣是另外手寫的（`components/coin-intro-lite/`）。
 
 數字與每輪做了什麼記在 `docs/seo/history.md` 的「學校電子白板條件」，新的量測結果也加在那裡。
@@ -39,6 +39,7 @@ description: 教學箱子頁面在學校電子白板上的效能 —— 載入�
 - 3D 頁等第一格畫出來才開 service worker、PostHog 與預抓。
 - 自己的引擎什麼時候降畫質看 `lib/gl/pace.ts`（不順就試降、沒用或順久了就升回來）；每一階多少像素在 `lib/three-quality.ts`。
 - three.js 版的畫質一律走 `lib/three-quality.ts`：記憶體 4 GB 以下或掉格才降畫布像素與陰影貼圖，陰影只在投影的東西動了才重畫。
+- 每頁頂列都有的小元件不要 import motion：兩顆圖示就讓每個單元頁多載約 44 KB，彈簧用 `components/atoms/ani-icons/use-spring-rotate.ts`。
 - 大套件延後到用的那一刻（SheetJS 只在匯入或下載範本時載）。
 - 字型：單元頁用 `scripts/unit-fonts.py` 做的兩個小字型；介面字改了要重跑（首屏字有變先跑 `scripts/fonts/collect-first-view.mjs`），`e2e/unit-fonts.spec.ts` 會擋。3D 畫布寫字用 `lib/canvas-font.ts`，不要直接 `document.fonts.load` 完整字型（會抓整片）。
 - 第一屏以下的區塊加 `content-visibility: auto`，首屏排版才不會卡住第一次上畫面。
@@ -105,7 +106,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 小 worker 一定要「收到畫布、清完一格」才交接給引擎：引擎程式在 HTML 裡一瞬間就到，先交接的話領地戰、全線通車從 0.36 秒退到 0.7 秒。看 `first-frame.ts` 的 `seen`、`busy`。
 - 3D 出現時間分成兩堆（0.3 與 0.7 秒）就是第一格沒趕上 React 的長任務。中位數會騙人：每一次的數字都要看，再把 worker 的時間點、長任務、錄影的每一格排在一起。
 - 載入中讀 `innerWidth`、`innerHeight` 會逼瀏覽器先排版（白板 45 毫秒），`unit.ts` 算版面用 `lib/gl/early.ts` 的 `screenSize()`。
-- CSS 也寫在 HTML 裡（`next.config.js` 的 `inlineCss`，只在 production 生效）：首頁 3D 0.33 → 0.24 秒、圈叉搶答 0.32 → 0.19 秒，而且每次都穩。升級 Next.js 後先確認它還有效。
+- CSS 也寫在 HTML 裡（`next.config.js` 的 `inlineCss`，只在 production 生效）：首頁 3D 0.33 → 0.24 秒、圈叉搶答 0.32 → 0.19 秒，而且每次都穩。升級 Next.js 後先確認它還有效。Next 會把同一份 CSS 在 React 資料裡再放兩份，`scripts/dedupe-inline-css.mjs` 在 `pnpm build` 後拿掉；直接跑 `next build` 不會處理，量到的下載量偏大。
 - 擋第一次上畫面的 CSS 與 preload 字型越小越好：完整字型的 118 段 `@font-face`（38 KB）等頁面穩定才載（`lib/full-font.ts`，用 `FontFace` 加：中途多一份樣式檔會把載好的字型全部重設，字會閃、注音重抓），首頁 preload 的字型只放捲動前看得到的字（`hero.woff2`）。
 - 會裝進每一頁的元件不能 import worker 原始碼字串（`generated/worker-src.ts`），只在 lite 頁面那層傳進去。
 - 上傳新形狀前 `bindVertexArray(null)`，不然索引緩衝會綁到上一個物件。
@@ -153,6 +154,12 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 ```
 node scripts/launcher/export-practice.mjs <單元> && node scripts/launcher/build-worker.mjs <單元>
 ```
+
+共用動物（`components/home/islands/animals/`）：
+
+- 在 `place.js` 用 `F.animal("fox", [x, y, z], turn, { size: 1, to: [x2, y2, z2] })`。省略 `to` 就留在原地。直接用 `folk(K, land)` 時，`to` 傳 `THREE.Vector3`，擺完呼叫 `F.build()`。
+- practice-lite 的 worker 從 `@/components/home/islands/animals/packs` 引入 `createAnimalPacks`，用 `runPractice(place, opening, createAnimalPacks())`，場景到齊後按需下載。自行排出場順序時可先用 `packs.ready(kind)` 預抓。
+- 改造型先跑 `node scripts/launcher/export-animals.mjs`，再照上面的指令重匯、重包有用到的單元。首頁 home-lite 把動物直接包進場景，照常跑 `export-home.mjs <port>` 和 `build-worker.mjs home`。
 
 匯出時會用替身把每個狀態重跑一遍，跟 three.js 逐件比對，不一樣就停下來說是哪一件。規則：
 
