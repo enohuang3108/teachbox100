@@ -44,5 +44,6 @@
   ],
   "ui_paths": ["app/*", "components/*", "styles/*", "public/*"],
   "huai_logins": ["enohuang3108"],
-  "test_slots": 1
+  "test_slots": 1,
+  "queue_exempt": ["vitest"]
 }
