@@ -24,12 +24,26 @@ test("程式還沒到，設定卡就在畫面裡；這時按的開始，程式�
   await expect(card(page).getByText("示範題庫", { exact: true })).toBeVisible();
   await expect(card(page).getByText("登入 Google 同步教材")).toBeVisible();
   await card(page).getByRole("button", { name: "玩家", exact: true }).click();
-  await card(page).getByRole("button", { name: "開始遊戲", exact: true }).click();
-  await expect(card(page)).toBeVisible();
+  const start = card(page).locator("[data-setup-start]");
+  // 連按只算一次，按了開始就不再收別的
+  await start.click();
+  await start.click();
+  await page.getByRole("button", { name: "使用分享連結", exact: true }).click();
+  await expect(start).toHaveAttribute("data-setup-pending", "");
+  expect(await start.evaluate((el) => getComputedStyle(el, "::after").animationName)).toBe("spin");
+  await expect(page.locator("[data-setup-pending]")).toHaveCount(2); // 「玩家」分頁與開始
+  await page.evaluate(() => {
+    const w = window as { starts?: number };
+    w.starts = 0;
+    document.querySelector("[data-setup-start]")!.addEventListener("click", () => w.starts!++);
+  });
   release();
   await expect(page.getByRole("button", { name: "擲骰子", exact: true })).toBeVisible({ timeout: 20_000 });
   // 退場動畫播完才拿掉；CPU 畫 3D 又搶資源時不只 5 秒
   await expect(card(page)).toHaveCount(0, { timeout: 20_000 });
+  expect(await page.evaluate(() => (window as { starts?: number }).starts)).toBe(1);
+  await expect(page.locator("[data-setup-pending]")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -59,4 +73,31 @@ test("玩到一半重新整理：設定卡從頭到尾不出現，直接接著�
   await page.reload();
   await expect(page.getByRole("button", { name: "擲骰子", exact: true })).toBeVisible({ timeout: 20_000 });
   expect(await page.evaluate(() => (window as { seen?: boolean }).seen)).toBeUndefined();
+});
+
+for (const [name, opened] of [
+  ["編輯示範題庫", "題目"],
+  ["搜尋共享題庫", "共享題庫"],
+  ["使用分享連結", "分享連結"],
+  ["登入", "登入 Google 同步教材"],
+] as const)
+  test(`程式還沒到就按「${name}」，程式到了會打開`, async ({ page }) => {
+    const release = await hold(page);
+    await page.goto("/monopoly", { waitUntil: "commit" });
+    // 先按別的動作再改按這個：只開最後按的
+    await page.getByRole("button", { name: "在瀏覽器出題", exact: true }).click();
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect(page.locator("[data-setup-pending]")).toHaveCount(1);
+    release();
+    const layer = name === "登入" ? page.getByRole("menu") : page.getByRole("dialog").filter({ hasNot: page.locator("[data-setup-start]") });
+    await expect(layer).toHaveCount(1, { timeout: 20_000 });
+    await expect(layer).toContainText(opened);
+    await expect(page.locator("[data-setup-pending]")).toHaveCount(0);
+  });
+
+test("程式還沒到就按「我的教材」：是連結，直接換頁", async ({ page }) => {
+  await hold(page);
+  await page.goto("/monopoly", { waitUntil: "commit" });
+  await page.getByRole("link", { name: "我的教材", exact: true }).click();
+  await expect(page).toHaveURL(/\/my\/lessons$/);
 });

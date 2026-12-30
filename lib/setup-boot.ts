@@ -2,7 +2,9 @@
  * 設定卡寫在 HTML 裡時，React 接手以前要處理的兩件事（目前只有大富翁用）：
  * 1. HTML 裡是預設的設定。老師在這台存過的不一樣，畫面出現以前先記在 <html data-setup-wait>，樣式照它把會變的地方蓋住
  *    （styles/globals.css）：play 是玩到一半、整張卡不出現；body 是題庫；summary 是底下那句總結；account 是登入鈕。
- * 2. 這時按的按鈕先記著，接手後照順序補按，不會白按。
+ * 2. 這時按的先記著，接手後補按，不會白按；按到的那顆先轉圈（data-setup-pending，樣式也在 globals.css）。
+ *    選擇（分頁、單選）全部記、重複的只算一次；動作（開始、編輯、分享…）只留最後一個，不然一次跳出好幾個視窗；
+ *    按了開始就不再收別的。設定卡與頂列都算；連結不用等程式，照常換頁。
  * 只用舊語法：這段原封不動寫進 HTML。
  */
 export const setupBootScript = (store: string) => `(function () {
@@ -14,17 +16,27 @@ export const setupBootScript = (store: string) => `(function () {
   if (wait.length || mine.draftSettings || read("question-speech").units) wait.push("summary");
   if (read("library-sync").user) wait.push("account");
   root.setAttribute("data-setup-wait", wait.join(" "));
+  function drop(test) {
+    for (var i = clicks.length - 1; i >= 0; i--) if (test(clicks[i])) {
+      clicks[i].el.removeAttribute("data-setup-pending");
+      clicks.splice(i, 1);
+    }
+  }
   document.addEventListener("click", W.__setupClick = function (e) {
-    var card = e.target.closest && e.target.closest("[data-setup-card]"), hit = card && e.target.closest("button, label");
-    if (!card) return;
+    var area = e.target.closest && e.target.closest("[data-setup-card], header"), hit = area && e.target.closest("a[href], button, label");
+    if (!area || (hit && hit.tagName === "A")) return;
     e.preventDefault();
     e.stopPropagation();
-    if (hit) clicks.push(hit);
+    if (!hit || hit.disabled || clicks.some(function (c) { return c.start; })) return;
+    var choice = hit.tagName === "LABEL" ? !hit.querySelector("input[type=file]") : hit.getAttribute("role") === "radio" || !!hit.closest("[data-setup-card] nav");
+    drop(function (c) { return c.el === hit || !c.choice; });
+    clicks.push({ el: hit, choice: choice, start: hit.hasAttribute("data-setup-start") });
+    hit.setAttribute("data-setup-pending", "");
   }, true);
 })();`;
 
 interface BootWindow extends Window {
-  __setupClicks?: HTMLElement[];
+  __setupClicks?: { el: HTMLElement }[];
   __setupClick?: (e: MouseEvent) => void;
 }
 
@@ -38,5 +50,11 @@ export function setupReady() {
   const clicks = w.__setupClicks ?? [];
   delete w.__setupClick;
   delete w.__setupClicks;
-  for (const el of clicks) if (el.isConnected) el.click();
+  for (const { el } of clicks) el.removeAttribute("data-setup-pending");
+  for (const { el } of clicks) {
+    if (!el.isConnected) continue;
+    // Radix 的選單是按下去就開，不看 click
+    if (el.getAttribute("aria-haspopup") === "menu") el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, button: 0 }));
+    else el.click();
+  }
 }

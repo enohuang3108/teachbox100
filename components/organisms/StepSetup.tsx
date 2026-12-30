@@ -223,6 +223,7 @@ export function StepSetup({
             )}
             {isLast ? (
               <Button
+                data-setup-start
                 // 手機放不下三顆，開始鈕自己一排時拉滿
                 className={cn("rounded-full px-6 font-bold max-sm:grow", PRESS)}
                 disabled={blocked || fontLoading}
