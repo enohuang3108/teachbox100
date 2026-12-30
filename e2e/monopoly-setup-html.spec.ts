@@ -84,6 +84,7 @@ for (const [name, opened] of [
   ["編輯示範題庫", "題目"],
   ["搜尋共享題庫", "共享題庫"],
   ["使用分享連結", "分享連結"],
+  ["存成課程", "存成課程"],
   ["登入", "登入 Google 同步教材"],
 ] as const)
   test(`程式還沒到就按「${name}」，程式到了會打開`, async ({ page }) => {
@@ -99,6 +100,24 @@ for (const [name, opened] of [
     await expect(layer).toContainText(opened);
     await expect(page.locator("[data-setup-pending]")).toHaveCount(0);
   });
+
+test("程式還沒到就連按「分享課程」：視窗打開，連結只建一次", async ({ page }) => {
+  let asked = 0;
+  await page.route("**/api/share", async (route) => {
+    asked++;
+    await route.fulfill({ json: { id: "abcdEFGH", expiresAt: Date.now() + 86_400_000 } });
+  });
+  const release = await hold(page);
+  await page.goto("/monopoly", { waitUntil: "commit" });
+  const share = page.getByRole("button", { name: "分享課程", exact: true });
+  await share.click();
+  await share.click();
+  await expect(share).toHaveAttribute("data-setup-pending", "");
+  release();
+  await expect(page.getByRole("dialog").filter({ hasText: "QR code" })).toHaveCount(1, { timeout: 20_000 });
+  await expect(page.getByRole("dialog").filter({ hasText: "QR code" })).not.toContainText("連結沒有產生");
+  await expect.poll(() => asked).toBe(1);
+});
 
 test("程式還沒到就按「我的教材」：是連結，直接換頁", async ({ page }) => {
   await hold(page);
