@@ -15,6 +15,8 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     trace: "on-first-retry",
+    // 先放舊資料再進首頁的測試會被當成以前來過，改名通知會蓋住整頁；要測通知的自己換回空的（renamed-notice.spec.ts）
+    storageState: { cookies: [], origins: [{ origin: `http://127.0.0.1:${port}`, localStorage: [{ name: "renamed-notice", value: "seen" }] }] },
     // headless 預設用 CPU 模擬顯示卡，3D 單元一個測試要十幾秒；E2E_GPU=1 在 Mac 上改用真的顯示卡（截圖基準線是用預設拍的，visual.spec 不要開）
     ...(process.env.E2E_GPU === "1" && { launchOptions: { args: ["--use-angle=metal", "--enable-gpu"] } }),
   },

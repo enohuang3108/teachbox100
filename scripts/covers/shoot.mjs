@@ -11,6 +11,8 @@ import { esbuild } from "../launcher/esbuild.mjs";
 const args = process.argv.slice(2), out = args[0] === "--out" ? args.splice(0, 2)[1] : "public/images/covers/cutout", only = args;
 /** 檔名跟單元 key 不同的，照 app/pages.config.ts 的 imageSrc */
 const FILES = { wheel: "wheel-v2", "coin-introduction": "coin-introduction-v2" };
+/** 不是 4:3 的（用在哪裡就照那裡的版面拍） */
+const SIZES = { "new-games": { width: 960, height: 960, fill: [0.9, 0.78], floor: 0.11 } };
 mkdirSync(out, { recursive: true });
 const { outputFiles } = await esbuild.build({ entryPoints: ["scripts/covers/studio.js"], bundle: true, format: "esm", target: "es2022", write: false, loader: { ".webp": "dataurl" }, tsconfig: "tsconfig.json", define: { "process.env.NODE_ENV": '"production"' } });
 // 兩份單元的小字型：數字與常用字在 first，其餘介面用字在 unit-text
@@ -21,7 +23,7 @@ try {
   const pages = await Promise.all([studio(), studio(), studio()]), queue = only.length ? [...only] : await pages[0].evaluate(() => window.covers.keys);
   await Promise.all(pages.map(async (page) => {
     for (let key; (key = queue.shift()); ) {
-      const bytes = Buffer.from((await page.evaluate((k) => window.covers.shoot(k), key)).split(",")[1], "base64"), file = `${out}/${FILES[key] ?? key}.webp`;
+      const bytes = Buffer.from((await page.evaluate(([k, size]) => window.covers.shoot(k, size), [key, SIZES[key]])).split(",")[1], "base64"), file = `${out}/${FILES[key] ?? key}.webp`;
       writeFileSync(file, bytes); console.log(`${file} ${Math.round(bytes.length / 1024)} KB`);
     }
   }));
