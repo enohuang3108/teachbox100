@@ -17,7 +17,7 @@ export async function migrate() {
   for (const name of ["0001_shares", "0002_accounts", "0003_lessons", "0004_bank_codes", "0005_public_banks", "0006_assist", "0007_report_note", "0008_lesson_links", "0009_flag_real_content", "0010_owned_links_stay", "0011_sponsors", "0012_link_only_banks", "0013_hidden_unlisted_banks", "0014_published_banks"]) await pg.exec(await readFile(`db/migrations/${name}.sql`, "utf8"));
 }
 export async function reset() {
-  auto.publish = true;
+  auto.publish = false;
   vi.stubEnv("DATA_KEY", randomBytes(32).toString("base64"));
   resetCache();
   plays.claimed = false;
@@ -33,8 +33,8 @@ export const bank = (id: string, at = T, more: object = {}): Change => ({ kind: 
 export const roster = (names: string[], at = T): Change => ({ kind: "roster", id: "r", updatedAt: at, data: { id: "r", title: "三年二班", names, updatedAt: at } });
 export const gone = (id: string, at: number): Change => ({ kind: "bank", id, updatedAt: at, data: null });
 
-/** 存好就公開還沒選過的：大部分測試要的是公開中的題庫，等於老師存完馬上按了公開 */
-export const auto = { publish: true };
+/** 打開後，存好就公開還沒選過的，等於老師存完馬上按了公開。預設跟產品一樣是只有自己，要的測試自己打開 */
+export const auto = { publish: false };
 export async function sync(user: string, changes: Change[] = [], { cursor = 0, sent }: { cursor?: number; sent?: DevicePlays } = {}) {
   const { syncLibrary } = await import("./server");
   const { forgetShared, readSharing, setLevel, settleChanges } = await import("./sharing");

@@ -50,7 +50,7 @@ export async function dropRemoved(query: Query, userId: string) {
   return rows.map((row) => row.id);
 }
 
-type Row = { id: string; code: string | null; choice: Choice; open: boolean | null; reason: string | null; marked: boolean; published: Uint8Array | null };
+type Row = { id: string; code: string | null; choice: Choice; open: boolean | null; reason: string | null; marked: boolean };
 
 /** 還沒有代碼的一次產生：第一次登入可能一次進來 50 份 */
 async function giveCodes(query: Query, userId: string, rows: Row[]) {
@@ -78,7 +78,7 @@ export type Settled = { codes: string[]; listed: boolean };
  */
 export async function settle(query: Query, userId: string, ids: string[] | null): Promise<Settled> {
   const { rows } = await query<Row>(
-    `select l.id, s.code, s.choice, s.open, s.reason, s.published, exists (select 1 from flagged_versions f where f.joined_id = s.joined_id) as marked
+    `select l.id, s.code, s.choice, s.open, s.reason, exists (select 1 from flagged_versions f where f.joined_id = s.joined_id) as marked
      from library l left join bank_shares s on s.user_id = l.user_id and s.bank_id = l.id
      where l.user_id = $1 and l.kind = 'bank' and l.payload is not null and l.id not like $2`,
     [userId, `${JOINED}%`],
@@ -94,24 +94,28 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
   const out: Settled = { codes: [], listed: false };
   if (gone.length) {
     await query("delete from public_banks where user_id = $1 and bank_id = any($2)", [userId, gone]);
-    // 刪掉的題庫局數也不留；代碼留著，復原才拿得回同一個
-    const left = await query<{ code: string; open: boolean; choice: Choice }>("update bank_shares set plays = 0, published = null, published_rev = null where user_id = $1 and bank_id = any($2) returning code, open, choice", [userId, gone]);
+    // 刪掉的題庫局數也不留；代碼留著，復原才拿得回同一個。給別人看的舊版也留著：馬上復原時，沒公開的新版才不會跟著放出去
+    const left = await query<{ code: string; open: boolean; choice: Choice }>("update bank_shares set plays = 0 where user_id = $1 and bank_id = any($2) returning code, open, choice", [userId, gone]);
     out.codes.push(...left.rows.filter((row) => row.open).map((row) => row.code));
     out.listed = left.rows.some((row) => row.open && row.choice !== "link");
   }
   if (!todo.length) return out;
 
   await giveCodes(query, userId, todo);
-  const saved = await query<{ id: string; payload: Uint8Array }>("select id, payload from library where user_id = $1 and kind = 'bank' and id = any($2)", [userId, todo.map((row) => row.id)]);
-  const payloads = new Map(saved.rows.map((row) => [row.id, row.payload]));
+  const saved = await query<{ id: string; payload: Uint8Array; published: Uint8Array | null }>(
+    "select l.id, l.payload, s.published from library l join bank_shares s on s.user_id = l.user_id and s.bank_id = l.id where l.user_id = $1 and l.kind = 'bank' and l.id = any($2)",
+    [userId, todo.map((row) => row.id)],
+  );
+  const contents = new Map(saved.rows.map((row) => [row.id, row]));
   const author = (await query<{ name: string }>("select name from authors where user_id = $1", [userId])).rows[0]?.name ?? "";
   const unpack = (row: Row, payload: Uint8Array) => JSON.parse(unseal(Buffer.from(payload), `library:${userId}:bank:${row.id}`)) as SavedBank;
   const caught: string[] = [];
   const read = todo.map((row) => {
     // 下面算的都是別人看得到的那一版：作者改了先不給別人看的，用留下來的
-    let bank = unpack(row, payloads.get(row.id)!);
-    if (row.published && bank.behind && (row.choice === "share" || row.choice === "link")) bank = unpack(row, row.published);
-    else if (row.published) caught.push(row.id);
+    const { payload, published } = contents.get(row.id)!;
+    let bank = unpack(row, payload);
+    if (published && bank.behind && (row.choice === "share" || row.choice === "link")) bank = unpack(row, published);
+    else if (published) caught.push(row.id);
     return { row, bank, content: contentMark(bank), seen: seenMark(bank, author), held: holdReason(bank, row) };
   });
 

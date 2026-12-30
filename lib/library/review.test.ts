@@ -2,7 +2,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { Changed, versions } from "./review.mjs";
 import { report, searchPublic } from "./public-server";
 import { deleteUser, readBank, readSharing, setAuthor, setLevel } from "./sharing";
-import { bank, gone, hashOf, migrate, pg, q, query, reset, review, roster, sync, T } from "./test-db";
+import { auto, bank, gone, hashOf, migrate, pg, q, query, reset, review, roster, sync, T } from "./test-db";
 
 // 編號對照 docs/shared-bank-review.md 的狀態表
 vi.mock("./tell-admin", () => ({ tellAdmin: vi.fn() }));
@@ -47,6 +47,7 @@ type State = keyof typeof TO;
 beforeAll(migrate);
 beforeEach(async () => {
   await reset();
+  auto.publish = true;
   at = T;
   await save("A");
   code = await codeOf("u1", "a");

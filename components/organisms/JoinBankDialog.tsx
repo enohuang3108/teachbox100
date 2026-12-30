@@ -21,7 +21,7 @@ export function JoinBankDialog({ initial = "", onClose }: { initial?: string; on
     const id = joinBank(preview.bank);
     if (!id) return;
     track("join-bank", { questions: preview.bank.questions.length });
-    toast(`已加入「${preview.bank.title}」`);
+    toast(`已加入「${preview.bank.title}」`, { position: "top-center" });
     onClose();
   };
 

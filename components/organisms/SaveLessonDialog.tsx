@@ -164,11 +164,11 @@ export function SaveLessonDialog({ config, onSaved, onClose }: { config: ShareCo
       if (lesson) await publish(lesson, unit);
       toast.success("別人看到的已經是新內容", { position: "top-center" });
     } catch {
-      toast.error("連結沒有更新，請到「我的教材」按「更新內容」");
+      toast.error("連結沒有更新，請到「我的教材」按「更新分享內容」");
     }
   };
 
-  if (asking) return <AskUpdate where="這堂課正在分享，拿到連結的人會看到。先不要的話，之後到「我的教材」按「更新內容」。" onLater={onClose} onUpdate={() => void update(asking)} />;
+  if (asking) return <AskUpdate where="這堂課正在分享，拿到連結的人會看到。先不要的話，之後到「我的教材」按「更新分享內容」。" onLater={onClose} onUpdate={() => void update(asking)} />;
   return (
     <LessonNameDialog
       heading="儲存課程"

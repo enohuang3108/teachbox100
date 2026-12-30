@@ -56,13 +56,16 @@ export async function syncLibrary(userId: string, { cursor, changes }: Pick<Sync
         continue;
       }
       total += grow;
-      // 作者改了先不給別人看：蓋掉之前把別人正在看的那一版留下來。已經留過的不動
-      if (change.kind === "bank" && (change.data as { behind?: true } | null)?.behind)
+      // 作者改了先不給別人看：蓋掉之前把別人正在看的那一版留下來。已經留過的不動；被停用在等管理者的也留，他審的是原本那一版
+      if (change.kind === "bank" && (change.data as { behind?: true } | null)?.behind) {
         await query(
           `update bank_shares s set published = l.payload, published_rev = l.rev from library l
-           where s.user_id = $1 and s.bank_id = $2 and s.open and s.published is null and l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id and l.payload is not null`,
+           where s.user_id = $1 and s.bank_id = $2 and s.choice in ('share', 'link') and s.published is null and l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id and l.payload is not null`,
           [userId, change.id],
         );
+        // 雲端那份已經被別台刪掉，沒有舊版可以留：改成只有自己，草稿才不會公開
+        if (!live) await query("update bank_shares set choice = null where user_id = $1 and bank_id = $2 and published is null", [userId, change.id]);
+      }
       await query(
         `insert into library (user_id, kind, id, payload, updated_at) values ($1, $2, $3, $4, $5)
          on conflict (user_id, kind, id) do update set payload = excluded.payload, updated_at = excluded.updated_at, rev = nextval('library_rev')`,

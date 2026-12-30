@@ -28,7 +28,10 @@ const share = async (id = "自然", more = {}) => (await sync("u1", [bank(id, T,
 const joined = (got: SharedBank, at = T): Change => ({ kind: "bank", id: got.id, updatedAt: at, data: { id: got.id, title: got.title, questions: got.questions, off: [], updatedAt: at, from: { code: got.code, author: got.author, version: got.version } } });
 
 beforeAll(migrate);
-beforeEach(reset);
+beforeEach(async () => {
+  await reset();
+  auto.publish = true;
+});
 
 describe("題庫代碼", () => {
   it("存進帳號就有代碼，再同步還是同一個；名單與加入的題庫沒有", async () => {
@@ -240,6 +243,18 @@ describe("給誰用", () => {
   });
 });
 
+it("公開中刪到不滿 5 題時 Redis 剛好斷線：整筆退回，再同步一次就真的讀不到", async () => {
+  const code = await share();
+  later(2 * 60_000);
+  await read(code);
+  redis.failNext = true;
+  const few = bank("自然", T + 1, { questions: [q("1")] });
+  await expect(sync("u1", [few])).rejects.toThrow("redis down");
+  expect(await state()).toEqual({ 自然: true });
+  await sync("u1", [few]);
+  expect(await readBank(code)).toBe("closed");
+});
+
 describe("改了先不給別人看", () => {
   const behind = async () => (await readSharing("u1")).banks.自然.behind;
   const copies = async () => (await pg.query<{ n: number }>("select count(published)::int as n from bank_shares")).rows[0].n;
@@ -263,7 +278,7 @@ describe("改了先不給別人看", () => {
     expect(await title()).toBe("又改了");
   });
 
-  it("改成只有自己、刪掉題庫，多存的那份也刪；再打開給的是現在的", async () => {
+  it("改成只有自己，多存的那份也刪，再打開給的是現在的；刪掉再復原還是舊的那一版", async () => {
     const code = await share();
     await sync("u1", [bank("自然", T + 1, { title: "新的", behind: true })]);
     await setLevel("u1", "自然", "private");
@@ -273,8 +288,11 @@ describe("改了先不給別人看", () => {
     await sync("u1", [bank("自然", T + 2, { title: "更新的", behind: true })]);
     expect(await read(code)).toMatchObject({ title: "新的" });
     await sync("u1", [gone("自然", T + 3)]);
-    expect(await copies()).toBe(0);
     expect(await readBank(code)).toBe("closed");
+    // 刪掉馬上按復原：別人看到的還是舊的，不會因為刪過一次就把沒公開的放出去
+    await sync("u1", [bank("自然", T + 4, { title: "更新的", behind: true })]);
+    expect(await read(code)).toMatchObject({ title: "新的" });
+    expect(await behind()).toBe(true);
   });
 
   it("公開換成有連結的人，別人看到的還是舊的那一版；改作者名稱照樣換", async () => {
@@ -295,6 +313,47 @@ describe("改了先不給別人看", () => {
     await sync("u1", [bank("私", T, {})]);
     await sync("u1", [bank("私", T + 1, { behind: true })]);
     expect(await copies()).toBe(1);
+  });
+
+  it("別台刪掉了，離線的這台還選先不要：題庫回得來，但草稿不會公開", async () => {
+    const code = await share();
+    auto.publish = false;
+    await sync("u1", [gone("自然", T + 1)]);
+    await sync("u1", [bank("自然", T + 2, { title: "草稿", behind: true })]);
+    expect(await readBank(code)).toBe("closed");
+    expect(await state()).toEqual({ 自然: "private" });
+  });
+
+  it("管理者已經停用、作者的畫面還沒更新就選先不要：送審的還是原本那一版，放行也不會放出草稿", async () => {
+    const code = await share();
+    const seen = await hashOf(code);
+    await admin("hide", code);
+    await sync("u1", [bank("自然", T + 1, { title: "草稿", behind: true })]);
+    expect(await hashOf(code)).toBe(seen);
+    await admin("restore", code);
+    expect(await read(code)).toMatchObject({ title: "自然" });
+  });
+
+  it("只給有連結的人的，停用後放行馬上恢復", async () => {
+    const code = await share();
+    await setLevel("u1", "自然", "link");
+    await admin("hide", code);
+    expect(await readBank(code)).toBe("closed");
+    await admin("restore", code);
+    expect(await read(code)).toMatchObject({ title: "自然" });
+  });
+
+  it("沒改題庫的同步，不把別人看的舊版整份撈出來", async () => {
+    await share();
+    await sync("u1", [bank("自然", T + 1, { behind: true })]);
+    const { settleChanges } = await import("./sharing");
+    const got: unknown[] = [];
+    await pg.transaction((tx) => settleChanges((async (sql: string, params?: unknown[]) => {
+      const done = await tx.query(sql, params);
+      got.push(...done.rows);
+      return done;
+    }) as never, "u1", []));
+    expect(got.some((row) => Object.values(row as object).some((v) => v instanceof Uint8Array))).toBe(false);
   });
 
   it("管理者審的是別人看到的那一版：草稿不會出現，停用、放行都照那一版", async () => {

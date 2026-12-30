@@ -117,6 +117,10 @@ export function countPlay(bankId: string | null) {
   if (play) void fetch("/api/bank-codes/play", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(play) }).catch(() => {});
 }
 
+/** 沒改成的原因，直接給老師看 */
+export const sharingProblem = (error: unknown) =>
+  ({ "401": "登入過期了，請重新登入再試一次", "409": "這個分頁的帳號換過了，請重新整理再試一次", "429": "改太多次了，請過一會兒再試" })[(error as Error).message] ?? "沒有改成，請檢查網路再試一次";
+
 /** 選一份給誰用，或改顯示的名字。有沒有真的打開看回來的狀態：伺服器會再判斷一次 */
 export async function changeSharing(change: { bankId: string; level: Level } | { author: string }) {
   const res = await post("/api/library/sharing", { userId: useSyncState.getState().user?.id, ...change });

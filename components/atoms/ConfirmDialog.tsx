@@ -40,8 +40,10 @@ export function ConfirmDialog({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (open) dialog.current?.showModal();
-    else dialog.current?.close();
+    if (!open) return dialog.current?.close();
+    dialog.current?.showModal();
+    // 後面開著的 Radix 視窗會把其他東西都對報讀軟體藏起來，這個疊在最上面，要看得到
+    dialog.current?.removeAttribute("aria-hidden");
   }, [open]);
   return (
     <dialog
@@ -54,7 +56,8 @@ export function ConfirmDialog({
       // 後面有設定卡時，Esc 會先被它攔下來，原生的 cancel 就不會來
       onKeyDown={(event) => event.key === "Escape" && event.defaultPrevented && onDismiss()}
       onClick={(event) => event.target === event.currentTarget && onDismiss()}
-      className="bg-card text-foreground backdrop:bg-ink/40 m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-2xl"
+      // 後面開著 Radix 的視窗時，它把整頁的滑鼠都關掉了，這裡要自己打開
+      className="bg-card text-foreground pointer-events-auto backdrop:bg-ink/40 m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-2xl"
     >
       <div className="p-6">
         <p className="text-h3 text-ink">{title}</p>

@@ -7,7 +7,7 @@ import { isPublicSearch, NO_GRADE, placeLabel, queryTerms, titleTerms, UNSORTED,
 import { publishOfficial } from "./official";
 import { report, searchPublic } from "./public-server";
 import { deleteUser, readBank, readSharing, setAuthor, setLevel } from "./sharing";
-import { admin, bank, gone, migrate, pg, q, reset, sync, T } from "./test-db";
+import { admin, auto, bank, gone, migrate, pg, q, reset, sync, T } from "./test-db";
 
 const tell = vi.fn();
 vi.mock("./tell-admin", () => ({ tellAdmin: (event: unknown) => tell(event) }));
@@ -21,7 +21,10 @@ const titles = async (search: Partial<PublicSearch> = {}) => (await searchPublic
 const codeOf = async (id: string, user = "u1") => (await readSharing(user)).banks[id].code;
 
 beforeAll(migrate);
-beforeEach(reset);
+beforeEach(async () => {
+  await reset();
+  auto.publish = true;
+});
 
 describe("共享題庫", () => {
   it("存進帳號就找得到，只放清單要的，題目一題都沒有；沒填年級科目是未分類", async () => {

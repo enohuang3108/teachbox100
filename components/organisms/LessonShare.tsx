@@ -5,7 +5,7 @@ import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { AccessMenu, LESSON_LEVELS } from "@/components/my/AccessMenu";
 import { LinkCard, SHARED_OUT, tooOften, type LinkState } from "@/components/organisms/LinkCard";
 import { draftProblem, useRename } from "@/components/organisms/SaveLessonDialog";
-import { LinkError, basisOf, closeLink } from "@/lib/lessons/link";
+import { LinkError, closeLink, isStale } from "@/lib/lessons/link";
 import { publish } from "@/lib/lessons/publish";
 import { freeTitle, lessonFull, sameContent, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
 import { lessonDraft } from "@/lib/lessons/setup";
@@ -47,7 +47,7 @@ export function useLessonLink(lesson: Lesson, unit: ShareUnit) {
     bank,
     saving,
     /** 分享之後課程或題庫改過 */
-    stale: !!link && link.basis !== basisOf(lesson, bank),
+    stale: !!link && isStale(link.basis, lesson, bank),
     save: () => run(() => publish(lesson, unit), link ? "連結沒有更新，請檢查網路再試一次" : "沒有分享，請檢查網路再試一次"),
     stop: () => run(() => closeLink(lesson.id), "還在分享，請檢查網路再試一次"),
   };
@@ -60,10 +60,10 @@ export function StopSharing({ onCancel, onConfirm }: { onCancel: () => void; onC
   return (
     <ConfirmDialog
       open
-      title="要停止分享嗎？"
-      description="拿到連結的人馬上打不開。之後再打開，會是新的連結。"
+      title="要改成只有自己嗎？"
+      description="拿到連結的人馬上打不開。之後再分享，會是新的連結。"
       cancel="取消"
-      confirm="停止分享"
+      confirm="只有自己"
       onCancel={onCancel}
       onConfirm={onConfirm}
     />

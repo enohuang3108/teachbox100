@@ -15,7 +15,12 @@ export const unstable_cache = (run: () => Promise<unknown>, keys: string[], { ta
   store.set(key, { tags, value: structuredClone(value) });
   return value;
 };
-export const revalidateTag = (tag: string) => store.forEach((entry, key) => entry.tags.includes(tag) && store.delete(key));
+/** 設成 true：正在畫頁面。Next 不准這時候清快取，會丟錯 */
+export const page = { rendering: false };
+export const revalidateTag = (tag: string) => {
+  if (page.rendering) throw new Error(`used "revalidateTag ${tag}" during render which is unsupported`);
+  store.forEach((entry, key) => entry.tags.includes(tag) && store.delete(key));
+};
 
 /** 設成 true：下一次記變動時當作 Redis 斷線 */
 export const redis = { failNext: false };
@@ -31,6 +36,7 @@ export function resetCache() {
   store.clear();
   marks.clear();
   redis.failNext = false;
+  page.rendering = false;
   ahead = 0;
 }
 

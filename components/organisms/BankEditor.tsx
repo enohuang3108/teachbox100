@@ -77,7 +77,7 @@ export function BankEditor({
     if (titleError || errors.some(Boolean) || used === 0) return;
     const changed = seen(title, place, rows) !== seen(initial.title, { grade: initial.grade ?? null, subject: initial.subject ?? null }, toRows(initial.questions, initial.off));
     if (!answer && sharing.where && changed) return setAsking(true);
-    const id = onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(answer === "later" || (!changed && initial.behind) ? { behind: true as const } : {}), ...toBank(rows) });
+    const id = onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(answer === "later" || sharing.closing || (!changed && initial.behind) ? { behind: true as const } : {}), ...toBank(rows) });
     if (id) void sharing.apply(id, answer === "update");
   }
 

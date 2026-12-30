@@ -38,7 +38,10 @@ export async function readSharing(userId: string): Promise<Sharing> {
 /** 同步的交易裡最後一步：拿掉下架的、算出每份打不打開。settled 是 commit 之後要失效的 */
 export async function settleChanges(query: Query, userId: string, changes: Change[]) {
   const dropped = await dropRemoved(query, userId);
-  return { dropped, settled: await settleOwn(query, userId, changes) };
+  const settled = await settleOwn(query, userId, changes);
+  // commit 之前先記一次變動，記不進去就整筆退回：等存好了才失敗，重試時已經沒有東西要改，舊的會一直留在快取裡
+  await forgetShared(settled);
+  return { dropped, settled };
 }
 async function settleOwn(query: Query, userId: string, changes: Change[]) {
   await forgetMine(query, userId, changes.filter((c) => c.kind === "bank" && !c.data).map((c) => c.id));
