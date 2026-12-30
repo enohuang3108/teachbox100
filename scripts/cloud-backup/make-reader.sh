@@ -18,6 +18,14 @@ grant select on all sequences in schema public to backup_reader;
 -- 以後 migration 新加的表也讀得到
 alter default privileges in schema public grant select on tables to backup_reader;
 alter default privileges in schema public grant select on sequences to backup_reader;
+-- 登入中的紀錄對這個帳號一律是空的，它的密碼外洩也不能冒用老師登入；其他帳號照常。
+-- 不能直接收回 select：pg_dump 連只要表的結構都要能鎖表
+alter table session enable row level security;
+alter table verification enable row level security;
+drop policy if exists not_for_backup on session;
+drop policy if exists not_for_backup on verification;
+create policy not_for_backup on session using (current_user <> 'backup_reader');
+create policy not_for_backup on verification using (current_user <> 'backup_reader');
 commit;
 SQL
 printf '%s' "${scheme}backup_reader:${password}@${rest}"
