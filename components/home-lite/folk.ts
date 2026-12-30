@@ -26,14 +26,38 @@ const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
 const smoothstep = (x: number, min: number, max: number) => { if (x <= min) return 0; if (x >= max) return 1; const t = (x - min) / (max - min); return t * t * (3 - 2 * t); };
 const dist = (a: Node["position"], b: V3) => Math.hypot(a.x - b[0], a.y - b[1], a.z - b[2]);
 
+/** 照 z（鐵軌的方向）分群：跟前一個隔很遠就是下一群。bounds 包住整群走得到、跳得到的範圍（世界座標） */
+export function crowds(F: Pick<FolkFile, "actors">, parent: ArrayLike<number>) {
+  const world = ([x, y, z]: V3) => [0, 1, 2].map((r) => parent[r] * x + parent[4 + r] * y + parent[8 + r] * z + parent[12 + r]) as V3;
+  const all = F.actors.map((a) => ({ root: a.root, spots: [a.home, ...(a.to ? [a.to] : [])].map(world) })).sort((a, b) => a.spots[0][2] - b.spots[0][2]);
+  const groups: (typeof all)[] = [];
+  all.forEach((a, i) => { if (i && a.spots[0][2] - all[i - 1].spots[0][2] < GAP) groups.at(-1)!.push(a); else groups.push([a]); });
+  return groups.map((g) => {
+    const spots = g.flatMap((a) => a.spots), c = [0, 1, 2].map((k) => (Math.min(...spots.map((p) => p[k])) + Math.max(...spots.map((p) => p[k]))) / 2) as V3;
+    return { roots: new Set(g.map((a) => a.root)), bounds: { c, r: Math.max(...spots.map((p) => dist3(p, c))) + BODY } };
+  });
+}
+const GAP = 8;
+/** 一個人從腳底算起，舉手跳起來也不超過這麼遠 */
+const BODY = 6;
+const dist3 = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
 export function createFolk(F: FolkFile, mats: Mat[], geo: (g: Geo) => Geo, colors: (at: number, n: number) => Float32Array) {
   const joints = F.joints.map((j) => { const n = new Node(); n.position.set(...j.p); n.rotation.set(...j.r); n.scale.set(...j.s); return n; });
   F.joints.forEach((j, i) => { if (j.parent >= 0) joints[j.parent].add(joints[i]); });
   const stage = joints[0], parent = Float32Array.from(F.parent);
-  const draws: Draw[] = F.sets.map((x) => ({
-    geo: geo(x.geo), mat: mats[x.m], model: identity(), cast: x.cast, receive: false, lazyShadow: true,
-    instances: { count: x.joints.length, matrices: new Float32Array(x.joints.length * 16), colors: colors(x.colors, x.joints.length * 3) },
+  // 住得近的一群（沿著鐵軌分成幾處）：同一群的部位排在一起，鏡頭或光照不到的整群不畫
+  const near = crowds(F, parent), rootOf = (j: number): number => (F.joints[j].parent > 0 ? rootOf(F.joints[j].parent) : j);
+  const geos = F.sets.map((x) => geo(x.geo)), tones = F.sets.map((x) => colors(x.colors, x.joints.length * 3));
+  const groups: { joints: number[]; draw: Draw }[][] = near.map(({ roots, bounds }) => F.sets.flatMap((x, k) => {
+    const mine = x.joints.map((_, i) => i).filter((i) => roots.has(rootOf(x.joints[i])));
+    if (!mine.length) return [];
+    return [{ joints: mine.map((i) => x.joints[i]), draw: {
+      geo: geos[k], mat: mats[x.m], model: identity(), cast: x.cast, receive: false, lazyShadow: true, crowd: "alike", bounds,
+      instances: { count: mine.length, matrices: new Float32Array(mine.length * 16), colors: Float32Array.from(mine.flatMap((i) => [...tones[k].subarray(i * 3, i * 3 + 3)])) },
+    } }];
   }));
+  const parts = groups.flat();
   const J = (i: number) => joints[i];
   const actors = F.actors.map((a) => ({
     /* @animals */
@@ -46,11 +70,11 @@ export function createFolk(F: FolkFile, mats: Mat[], geo: (g: Geo) => Geo, color
   let cheer = 0;
   function write() {
     stage.updateWorld(parent);
-    F.sets.forEach((x, k) => {
-      const m = draws[k].instances!.matrices;
-      x.joints.forEach((j, i) => m.set(joints[j].matrixWorld, i * 16));
-      draws[k].dirty = true;
-    });
+    for (const { joints: mine, draw } of parts) {
+      const m = draw.instances!.matrices;
+      mine.forEach((j, i) => m.set(joints[j].matrixWorld, i * 16));
+      draw.dirty = true;
+    }
   }
   /** loco：車頭在哪（land 的單位）。火車靠近時大家轉頭揮手，羊抬起頭來 */
   function tick(t: number, dt: number, loco: V3) {
@@ -100,5 +124,6 @@ export function createFolk(F: FolkFile, mats: Mat[], geo: (g: Geo) => Geo, color
     write();
   }
   tick(0, 1, [1e4, 0, 0]);
-  return { draws, tick, cheer() { cheer = 1; } };
+  /** groups：一群一群的繪製，照鐵軌的方向排（開場那群在最前面） */
+  return { draws: parts.map((p) => p.draw), groups: groups.map((g) => g.map((p) => p.draw)), tick, cheer() { cheer = 1; } };
 }

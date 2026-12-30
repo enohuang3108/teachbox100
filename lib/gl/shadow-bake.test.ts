@@ -43,4 +43,12 @@ describe("陰影圖哪些可以留著用", () => {
     bake.sort([a]); bake.reset();
     expect(bake.sort([a])).toMatchObject({ rebake: true, statics: [a] });
   });
+  it("光換了還記得誰在動：不會先存進底圖、下一次又重存", () => {
+    const bake = createShadowBake(), still = draw(), train = draw(), all = [still, train];
+    bake.sort(all); nudge(train); bake.sort(all);
+    bake.reset(); nudge(train);
+    expect(bake.sort(all)).toEqual({ rebake: true, statics: [still], movers: [train] });
+    nudge(train);
+    expect(bake.sort(all).rebake).toBe(false);
+  });
 });

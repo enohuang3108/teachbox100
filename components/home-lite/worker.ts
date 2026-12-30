@@ -195,6 +195,8 @@ function animate(t: number, dt: number, head: number, real: number) {
 
 // ---------- 兩座城堡：城堡戰的 game.ts（scene.js 的 stepCastles、VOLLEY、meteor） ----------
 let folk: ReturnType<typeof createFolk> | null = null, idleFrames = 0;
+/** 還沒放進場景的人羊：頂點很多，一格放一群，開場才不會停一下。開場看得到的在第一群 */
+const arriving: Draw[][] = [];
 let game: ReturnType<typeof createGame> | null = null, rigC: ReturnType<typeof createRig> | null = null;
 let fieldUrl = "", fieldStarted = false, headWas = Infinity, nextSide = 1;
 const down = [0, 0];
@@ -332,7 +334,10 @@ function place() {
 }
 
 // ---------- 啟動：場景檔與畫布各自先到，兩個都有了才開始畫 ----------
+/** 份數與頂點都不多的重複擺放（樹、石頭、柵欄）：拆開跟別的東西一起一次畫完 */
+const few = (d: Draw) => { if (d.instances && d.mat.k === "toon" && d.instances.count * d.geo.v <= 6000) d.crowd = true; };
 function take(item: Built) {
+  (item.kind === "draw" ? [item.draw] : item.draws).forEach(few);
   if (item.kind === "draw") draws.push(item.draw);
   else {
     draws.push(...item.draws);
@@ -378,7 +383,7 @@ async function init(m: Init) {
       shell.spin(t0);
     },
     onLine(l) { line = l; },
-    onFolk(f) { folk = f; for (const d of f.draws) palette!.tints(d.instances!.colors!, file!.themes!, "folk", () => (d.dirty = true)); draws.push(...f.draws); },
+    onFolk(f) { folk = f; for (const d of f.draws) palette!.tints(d.instances!.colors!, file!.themes!, "folk", () => (d.dirty = true)); arriving.push(...f.groups); },
   });
   shell.mark("arrived");
 }
@@ -391,7 +396,7 @@ async function loadRest() {
   const res = await fetch(rest.url);
   let restFile: HomeFile | null = null;
   let decode: ((g: Geo) => Geo) | null = null;
-  await streamScene(res.body!, rest.size, { onHeader(f) { restFile = f; palette!.mats(f.mats, file!.themes!); }, onItem: take, onDone(g) { decode = g; } });
+  await streamScene(res.body!, rest.size, { onHeader(f) { restFile = f; if (f.toys) renderer!.warmLayers(true); palette!.mats(f.mats, file!.themes!); }, onItem: take, onDone(g) { decode = g; } });
   const R = restFile as HomeFile | null;
   if (R?.flock && decode) { flockFile = R.flock; flock = createFlock(R.flock, R.mats, (decode as (g: Geo) => Geo)(R.flock.geo), reduced); const drift = flock.draw; draws.push(drift); palette!.tints(drift.instances!.colors!, file!.themes!, "flock", () => (drift.dirty = true)); }
   if (R?.toys) toys = createToys(R.toys, R.mats, toyNodes, (text, max) => shell.ctx.postMessage({ type: "write", text, max }));
@@ -405,6 +410,7 @@ async function loadRest() {
 }
 
 function setup() {
+  if (file!.folk) renderer!.warmHerd();
   palette!.shadow(file!.themes!);
   if (file!.lights) renderer!.setLights(file!.lights);
   place();
@@ -437,6 +443,8 @@ function frame(now: number, r: Renderer) {
   castles(dt, head);
   // 人與羊一直在動：照 folk.js 每格寫回，陰影跟著重畫（three.js 版的陰影本來就每格重畫）
   // 人很小，熱氣球、轉盤很慢：只有它們在動時陰影圖每 3 格重畫一次（慢 1/20 秒看不出來），捲動、開砲時照樣每格重畫
+  const next = arriving.shift();
+  if (next) { draws.push(...next); shadowMoved = true; }
   if (folk && !reduced) { const c = cars[0]?.position; folk.tick(now / 1000, dt, c ? [c.x, c.y, c.z] : [1e4, 0, 0]); }
   if (((folk && !reduced) || toys) && ++idleFrames % 3 === 0) shadowMoved = true;
   game?.step(now / 1000, dt);

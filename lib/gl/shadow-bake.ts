@@ -10,6 +10,7 @@ const REST = 60;
 export function createShadowBake() {
   const seen = new Map<Draw, Seen>();
   let moving = new Set<Draw>(), baked = new Set<Draw>();
+  let stale = false;
   /** 這一格開始前就動了的重複擺放：矩陣是單元直接改的，看不出來，由 renderer 說 */
   const touched = new Set<Draw>();
   const same = (s: Seen, d: Draw) =>
@@ -17,8 +18,8 @@ export function createShadowBake() {
   const note = (d: Draw): Seen => ({ model: Float32Array.from(d.model), geo: d.geo, version: d.geo.version, mat: d.mat, start: d.range?.start, count: d.range?.count, amount: d.instances?.count, still: 0 });
   return {
     touch(d: Draw) { touched.add(d); },
-    /** 底圖作廢（光源、大小換了） */
-    reset() { baked = new Set(); moving = new Set(); seen.clear(); },
+    /** 底圖作廢（光源、大小換了）。誰在動還記得：忘了的話會動的先被存進去，下一次又要重存 */
+    reset() { stale = true; },
     /**
      * casters 是這次要投影子的。movers 每次都要畫；rebake：底圖要重存（statics 是它的內容）。
      * 動過的先一直算會動的，底圖因為別的原因要重存時，才把停很久的收回去：走走停停的東西不會讓底圖一直重存
@@ -34,7 +35,8 @@ export function createShadowBake() {
       for (const d of seen.keys()) if (!now.has(d)) seen.delete(d);
       touched.clear();
       for (const d of moving) if (!now.has(d)) moving.delete(d);
-      const rebake = [...baked].some((d) => !now.has(d) || changed.has(d)) || casters.some((d) => !baked.has(d) && !moving.has(d));
+      const rebake = stale || [...baked].some((d) => !now.has(d) || changed.has(d)) || casters.some((d) => !baked.has(d) && !moving.has(d));
+      stale = false;
       if (rebake) {
         // 還在動的、這次動的留在外面，其他的都存進去
         moving = new Set(casters.filter((d) => changed.has(d) || (moving.has(d) && seen.get(d)!.still < REST)));

@@ -47,7 +47,9 @@ export interface BasicMat { k: "basic"; color: V3; opacity?: number; transparent
 /** three.js 的 MeshLambertMaterial：半球光＋太陽＋陰影，可以有貼圖（形狀要帶 uv） */
 export interface LambertMat { k: "lambert"; color: V3; opacity?: number; transparent?: boolean; double?: boolean; map?: TexImageSource | TextureSlot;
   /** 照世界座標鋪的棋盤格：另一個顏色、一格多大、從哪裡（x、z）開始 */
-  checker?: { color: V3; cell: V3 } }
+  checker?: { color: V3; cell: V3 };
+  /** 重複擺放的每一份各貼一張（一樣大的圖，map 就不用給）：第 i 份貼 images[of[i]]（pool.ts） */
+  layers?: { images: ImageBitmap[]; of: Int32Array } }
 /** Lambert 的額外的光與霧（setScenic）：太陽的顏色、沒有陰影的補光（dir 朝光源、color 含強度）、霧（顏色是 sRGB，照離鏡頭的深度） */
 export interface Scenic { sun: V3; fill: { dir: V3; color: V3 }; fog: { color: V3; near: number; far: number } }
 /** 玻璃罩的邊緣光（自訂 shader，見 shaders.ts 的 RIM） */
@@ -75,6 +77,10 @@ export interface Draw {
   dirty?: boolean;
   /** 重複擺放改了也不自動重畫陰影圖，由呼叫的人用 invalidateShadow 決定（首頁一直走動的人羊，陰影隔幾格才更新） */
   lazyShadow?: boolean;
+  /** 重複擺放、總頂點不多（首頁的人與羊、樹、石頭）：開了 batch 就拆開跟別人一起一次畫完，每一份都可以一直動。
+   * alike：好幾組共用同一個素色材質、頂點很多（人與羊），自己一串，材質不用每個頂點都帶。
+   * 這些要同樣投影子、吃影子，只有正面；先 warmHerd() 才不會第一格才編 shader */
+  crowd?: boolean | "alike";
   /** 影子兩面都投（three.js 的 DoubleSide）：只有一層的紙用，一般實心的東西只投背面 */
   castBoth?: boolean;
   /** 半透明的畫的順序（three.js 的 renderOrder）：小的先畫，一樣的才由遠到近 */
@@ -137,6 +143,9 @@ const ATTR = { aPos: 0, aNor: 1, aInst: 2, aInstColor: 6, aColor: 7, aUv: 8, aRo
  * lazy：shader 第一次用到才編（小場景只用得到一兩支，例如骰子的小畫布）
  * haze：toon 加上遠景化進紙色與受擊閃白（setFocus、ToonMat.flash），編進同一組 shader
  */
+/** 一疊貼圖最多幾張：固定，shader 才能先編 */
+export const MOST_LAYERS = 32;
+
 export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze = false, bake = false, batch = false }: { lazy?: boolean; haze?: boolean; bake?: boolean; batch?: boolean } = {}) {
   const parallel = gl.getExtension("KHR_parallel_shader_compile");
 
@@ -182,13 +191,14 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
       toonBatch: () => compile(TOON_VS, TOON_FS, [...look, "BATCH"]),
       toonFlatBatch: () => compile(TOON_VS, TOON_FS, [...look, "FLAT", "BATCH"]),
       plainBatch: () => compile(TOON_VS, TOON_FS, [...look, "BATCH", "PLAIN"]),
+      alikeBatch: () => compile(TOON_VS, TOON_FS, [...look, "BATCH", "PLAIN", "ALIKE"]),
       plainFlatBatch: () => compile(TOON_VS, TOON_FS, [...look, "FLAT", "BATCH", "PLAIN"]),
       depthBatch: () => compile(DEPTH_VS, DEPTH_FS, ["BATCH"]),
     }),
   };
   const programs = {} as Record<keyof typeof sources, Program>;
   /** 開了 batch，一個一個畫的這三支只剩少數特例會用到：用到才編，開場編的數量才不會變多 */
-  const rare = new Set(batch ? ["toon", "toonFlat", "depth"] : []);
+  const rare = new Set(batch ? ["toon", "toonFlat", "depth", "alikeBatch"] : []);
   for (const name of Object.keys(sources) as (keyof typeof sources)[]) {
     if (!lazy && !rare.has(name)) programs[name] = sources[name]!();
     // 列舉不到：shadersReady、dispose 只看已經編的
@@ -277,6 +287,15 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
   /** 重複擺放的動過一次就不再拆開放（每格都要重寫整串） */
   const lively = new WeakSet<Draw>(), met = new WeakSet<Draw>();
   const joins = (d: Draw) => fits(d, lively);
+  const alike = (d: Draw) => d.crowd === "alike" && !d.geo.flat;
+  /** 人羊那種：住在一起的一群（同一個 bounds、同一個材質）一串，主畫面與影子共用同一份索引（頂點多，不跟別的東西一起重排） */
+  let herds: { name: string; members: Draw[] }[] = [];
+  const herdNames = new Map<object, string>();
+  function gather(joined: Draw[]) {
+    const near = new Map<object, Draw[]>();
+    for (const d of joined) if (alike(d)) { const key = d.bounds ?? d.mat, g = near.get(key); if (g) g.push(d); else near.set(key, [d]); }
+    herds = [...near].map(([key, members]) => { if (!herdNames.has(key)) herdNames.set(key, `人群${herdNames.size}`); return { name: herdNames.get(key)!, members }; });
+  }
   /** 一次畫完的一串：shader 的共用參數先設好；兩面都畫的另一串 */
   function submitAll(name: string, p: Program, list: Draw[], both: (d: Draw) => boolean, shown?: Set<Draw>) {
     for (const two of [false, true]) {
@@ -459,6 +478,24 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     return tex;
   }
 
+  /** 好幾張一樣大的圖放成一疊，設定跟 textureOf 一樣 */
+  const stacks = new Map<ImageBitmap[], WebGLTexture>();
+  function layersOf(images: ImageBitmap[]) {
+    let tex = stacks.get(images);
+    if (tex) return tex;
+    const { width: w, height: h } = images[0];
+    tex = gl.createTexture()!;
+    gl.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
+    gl.texStorage3D(gl.TEXTURE_2D_ARRAY, Math.floor(Math.log2(Math.max(w, h))) + 1, gl.RGBA8, w, h, images.length);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    images.forEach((image, i) => gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, image));
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+    gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    stacks.set(images, tex);
+    return tex;
+  }
+
   // ---------- 畫 ----------
   const cutout = (m: Mat): m is BasicMat => m.k === "basic" && !!m.alphaTest && !!m.map;
   let width = 1, height = 1;
@@ -479,14 +516,16 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     drawCalls.last++;
   }
 
-  /** 把投影子的畫進現在綁著的陰影圖 */
-  function castInto(casters: Draw[], name: string) {
+  /** 把投影子的畫進現在綁著的陰影圖。all 是那一串的成員，可以比 casters 多：不動的東西把光照範圍外的也放著，捲動時只換要畫哪幾段，索引不用整份重排 */
+  function castInto(casters: Draw[], name: string, all: Draw[]) {
     gl.cullFace(gl.FRONT);
-    const joined = batches ? casters.filter(joins) : [];
+    const joined: Draw[] = batches ? casters.filter(joins) : [];
     if (joined.length) {
       gl.useProgram(programs.depthBatch!.program);
       gl.uniformMatrix4fv(programs.depthBatch!.u("uLightViewProj"), false, lightViewProj);
-      submitAll(`影子|${name}`, programs.depthBatch!, joined, (d) => !!d.castBoth);
+      const some = new Set(joined);
+      if (joined.some((d) => !alike(d))) submitAll(`影子|${name}`, programs.depthBatch!, all.filter((d) => !alike(d)), (d) => !!d.castBoth, some);
+      for (const herd of herds) if (herd.members.some((d) => some.has(d))) submitAll(herd.name, programs.depthBatch!, herd.members, () => false, some);
       casters = casters.filter((d) => !joins(d));
     }
     for (const inst of [false, true]) {
@@ -513,14 +552,15 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
   }
 
   /** 沒動的留在底圖，只補會動的那一塊 */
-  function patchShadow(casters: Draw[]) {
+  function patchShadow(casters: Draw[], all: Draw[]) {
     const { rebake, statics, movers } = shadowBake!.sort(casters);
     bakedMap();
     gl.viewport(0, 0, shadowSize, shadowSize);
     if (rebake) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, baked);
       gl.clear(gl.DEPTH_BUFFER_BIT);
-      castInto(statics, "底圖");
+      const moving = new Set(movers);
+      castInto(statics, "底圖", all.filter((d) => !moving.has(d))); // 小空隙會順便畫到，會動的不能在這一串裡
     }
     const now = shadowRect(lightViewProj, movers, shadowSize), old = rebake ? null : moversAt;
     const [x0, y0, x1, y1] = old ? [Math.min(old[0], now[0]), Math.min(old[1], now[1]), Math.max(old[2], now[2]), Math.max(old[3], now[3])] : [0, 0, shadowSize, shadowSize];
@@ -529,9 +569,28 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
       gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, shadowFbo);
       gl.blitFramebuffer(x0, y0, x1, y1, x0, y0, x1, y1, gl.DEPTH_BUFFER_BIT, gl.NEAREST);
       gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
-      castInto(movers, "會動的");
+      castInto(movers, "會動的", movers.filter(joins));
     }
     moversAt = now;
+  }
+
+  /** toon 的材質 */
+  function paint(p: Program, m: ToonMat, receive: boolean) {
+    gl.uniform3f(p.u("uTop"), ...m.top);
+    gl.uniform3f(p.u("uLeft"), ...m.left);
+    gl.uniform3f(p.u("uRight"), ...m.right);
+    gl.uniform1f(p.u("uBrick"), m.brick);
+    gl.uniform1f(p.u("uAO"), m.ao);
+    gl.uniform1f(p.u("uAOBase"), m.aoBase);
+    gl.uniform1f(p.u("uCrack"), m.crack);
+    gl.uniform1f(p.u("uShade"), m.shade);
+    gl.uniform1f(p.u("uTint"), m.tint);
+    gl.uniform3f(p.u("uPane"), ...m.pane);
+    gl.uniform3f(p.u("uHole"), ...m.hole);
+    gl.uniform1f(p.u("uDepth"), m.depth);
+    gl.uniform4f(p.u("uChecker"), ...(m.checker ?? ([0, 0, 0, 0] as const)));
+    gl.uniform1f(p.u("uReceive"), receive ? 1 : 0);
+    if (haze) gl.uniform1f(p.u("uFlash"), m.flash ?? 0);
   }
 
   function render(draws: Draw[]) {
@@ -542,21 +601,23 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     const seen = live.filter((d) => inside(camPlanes, d));
     const shown = batches ? new Set(seen) : undefined;
     drawCalls.seen = seen.length; drawCalls.live = live.length;
-    if (batches) for (const d of live) if (d.instances) { if (d.dirty && met.has(d)) { lively.add(d); if (d.cast && !d.lazyShadow) shadowDirty = true; } met.add(d); if (joins(d)) d.dirty = false; }
-    const joined = batches ? live.filter(joins) : [];
-    batches?.sync(joined);
+    if (batches) for (const d of live) if (d.instances) { if (d.dirty && met.has(d)) { lively.add(d); if (d.cast && !d.lazyShadow) shadowDirty = true; } met.add(d); if (joins(d)) { if (d.dirty) shadowBake?.touch(d); d.dirty = false; } }
+    // 藏起來的也留在串裡（batch.ts 的 hide）：東西出現、消失時索引不用整份重排
+    const joined = batches ? draws.filter((d) => joins(d) && d.instances?.count !== 0) : [], all = joined.filter((d) => d.cast);
+    gather(joined);
+    batches?.sync(joined, (d) => shown!.has(d) || (d.cast && inside(lightPlanes, d)));
     for (const d of live) if (!batches || !joins(d)) vaoOf(d); // 改過的重複擺放先上傳，陰影才知道要不要重畫
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
     const casters = () => live.filter((d) => d.cast && inside(lightPlanes, d));
     if (shadowDirty && shadowFbo) {
       // 陰影圖只在投影子的東西動了才重畫（場景不動時整段跳過）
-      if (shadowBake) patchShadow(casters());
+      if (shadowBake) patchShadow(casters(), all);
       else {
         gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
         gl.viewport(0, 0, shadowSize, shadowSize);
         gl.clear(gl.DEPTH_BUFFER_BIT);
-        castInto(casters(), "全部");
+        castInto(casters(), "全部", all);
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       shadowDirty = false;
@@ -588,32 +649,24 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
       gl.vertexAttrib3f(ATTR.aColor, 1, 1, 1); // 沒有頂點色的形狀：白
       };
       for (const plain of [true, false]) {
-        const some = all.filter((d) => isPlain(d) === plain);
+        const some = all.filter((d) => !alike(d) && isPlain(d) === plain);
         if (!some.length) continue;
         const p = (plain ? (flat ? programs.plainFlatBatch : programs.plainBatch) : flat ? programs.toonFlatBatch : programs.toonBatch)!;
         common(p);
         submitAll(`${flat ? "平面" : "一般"}${plain ? "素色" : ""}`, p, some, (d) => !!(d.mat as ToonMat).double, shown);
+      }
+      if (!flat && !inst) for (const { name, members } of herds) {
+        if (!members.some((d) => shown!.has(d))) continue;
+        const p = programs.alikeBatch!, mat = members[0].mat as ToonMat;
+        common(p); paint(p, mat, members[0].receive);
+        submitAll(name, p, members, () => false, shown);
       }
       if (!rest.length) continue;
       const p = flat ? (inst ? programs.toonFlatInst : programs.toonFlat) : inst ? programs.toonInst : programs.toon;
       common(p);
       for (const d of rest) {
         const m = d.mat as ToonMat;
-        gl.uniform3f(p.u("uTop"), ...m.top);
-        gl.uniform3f(p.u("uLeft"), ...m.left);
-        gl.uniform3f(p.u("uRight"), ...m.right);
-        gl.uniform1f(p.u("uBrick"), m.brick);
-        gl.uniform1f(p.u("uAO"), m.ao);
-        gl.uniform1f(p.u("uAOBase"), m.aoBase);
-        gl.uniform1f(p.u("uCrack"), m.crack);
-        gl.uniform1f(p.u("uShade"), m.shade);
-        gl.uniform1f(p.u("uTint"), m.tint);
-        gl.uniform3f(p.u("uPane"), ...m.pane);
-        gl.uniform3f(p.u("uHole"), ...m.hole);
-        gl.uniform1f(p.u("uDepth"), m.depth);
-        gl.uniform4f(p.u("uChecker"), ...(m.checker ?? ([0, 0, 0, 0] as const)));
-        gl.uniform1f(p.u("uReceive"), d.receive ? 1 : 0);
-        if (haze) gl.uniform1f(p.u("uFlash"), m.flash ?? 0);
+        paint(p, m, d.receive);
         if (m.double) gl.disable(gl.CULL_FACE);
         submit(d, p);
         if (m.double) gl.enable(gl.CULL_FACE);
@@ -626,7 +679,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
       let p: Program;
       if (mat.k === "custom") p = customProgram(mat, defines);
       else if (mat.k === "rim") p = programFor("rim", defines);
-      else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : []), ...(mat.map && isSlot(mat.map) ? ["SLOT"] : []), ...(scenic ? ["SCENIC"] : []), ...(mat.checker ? ["CHECKER"] : [])]);
+      else if (mat.k === "lambert") p = programFor("lambert", [...defines, ...(d.geo.flat ? ["FLAT"] : []), ...(mat.map ? ["MAP"] : []), ...(mat.map && isSlot(mat.map) ? ["SLOT"] : []), ...(scenic ? ["SCENIC"] : []), ...(mat.checker ? ["CHECKER"] : []), ...(mat.layers ? ["MAP", `LAYERS ${MOST_LAYERS}`] : [])]);
       else if (mat.tint) p = programFor("basicTint", [...defines, "TINT"]);
       else if (mat.map && d.geo.arrays?.uv) p = programFor("basicUv", [...defines, "MAP", "UV", ...(isSlot(mat.map) ? ["SLOT"] : []), ...(mat.alphaTest ? ["ALPHATEST"] : []), ...(mat.opaque ? ["OPAQUE"] : [])]);
       else p = mat.map ? programs.basicMap : d.instances ? programs.basicInst : programs.basic;
@@ -660,6 +713,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
         gl.uniform1f(p.u("uShadowRadius"), light.radius);
         gl.uniform1f(p.u("uReceive"), d.receive ? 1 : 0);
         if (d.instances) gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1);
+        if (mat.layers) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D_ARRAY, layersOf(mat.layers.images)); gl.uniform1i(p.u("uMap"), 1); gl.uniform1iv(p.u("uLayerOf"), mat.layers.of); }
         if (mat.checker) { gl.uniform3f(p.u("uChecker"), ...mat.checker.color); gl.uniform3f(p.u("uCell"), ...mat.checker.cell); }
         if (scenic) {
           gl.vertexAttrib3f(ATTR.aColor, 1, 1, 1); // 整個場景都沒有 toon 時，沒有人先設成白
@@ -719,6 +773,10 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     /** 只搬太陽與陰影範圍，陰影貼圖維持現在的大小（降畫質時不會放大又縮小） */
     moveLight(l: Omit<Parameters<typeof setLight>[0], "size">) { setLight({ ...l, size: shadowSize }); },
     /** 先在背景編好之後才會用到的 shader（第一次畫到時才不會卡一下） */
+    /** 同上，人羊那種（Draw.crowd 是 alike）的 */
+    warmHerd() { void programs.alikeBatch; },
+    /** 同上，貼圖放成一疊的 Lambert（pool.ts） */
+    warmLayers(flat: boolean) { programFor("lambert", ["INSTANCED", ...(flat ? ["FLAT"] : []), "MAP", `LAYERS ${MOST_LAYERS}`]); },
     /** 同上，單元自己的 shader */
     warmCustom(mat: CustomMat, instanced = false) { customProgram(mat, instanced ? ["INSTANCED"] : []); },
     warm(kinds: { kind: "lambert" | "rim" | "basicUv" | "basicTint" | "depthUv"; defines: string[] }[]) { for (const k of kinds) programFor(k.kind, k.defines); },

@@ -118,7 +118,7 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 - 沒開 `E2E_GPU=1` 時 lite 的 e2e 加 `--workers=1`：軟體 GL 只有約 15 fps，兩個同時跑會逾時。
 - 匯出要帶齊材質功能：頂點色、格紋草地、貼圖、renderOrder 漏了，只有截圖比對看得出來。
 - 每格都在動的光源會讓陰影每格重畫，陰影 pass 的繪製次數跟主 pass 差不多；不動的東西用 `lazyShadow`。
-- 物件幾十個以上的單元開 `batch`（`lib/gl/batch.ts`）：toon 物件的參數放進浮點貼圖、一次畫完，會動的也算，單元不用自己合併。改 toon 的 shader 或材質欄位要一起改 `writeRow` 與 `shaders.ts` 的 `BATCH`、`PLAIN`。重複擺放 8 份以上的不拆開，拆了顯示卡反而慢。開了的：首頁、城堡戰、勇者大冒險、教學單元與計分板。
+- 物件幾十個以上的單元開 `batch`（`lib/gl/batch.ts`）：toon 物件的參數放進浮點貼圖、一次畫完，會動的也算，單元不用自己合併。改 toon 的 shader 或材質欄位要一起改 `writeRow` 與 `shaders.ts` 的 `BATCH`、`PLAIN`。重複擺放 8 份以上的預設不拆開，拆了顯示卡反而慢；總頂點 6000 以內的可以標 `crowd: true` 拆開，頂點很多、材質全同的（人與羊）標 `crowd: "alike"` 並給 `bounds`。改完要量顯示卡時間、worker 時間與開場最久的一格，繪製次數少了不等於變快（`docs/seo/history.md` 首頁捲動那節）。開了的：首頁、城堡戰、勇者大冒險、教學單元與計分板。
 - 比較繪製成本不要只看繪製次數：用 CDP 的 `SystemInfo.getProcessInfo` 量 GPU 程序的 CPU、`EXT_disjoint_timer_query_webgl2` 量顯示卡（Chrome 要加 `--enable-privileged-webgl-extension`），兩個都要看。
 - 一直有東西在動、陰影每格或每幾格就要更新的單元開 `bakeShadow`（`runStage` 的選項；教學單元的 `practice-lite/world.ts` 已經全部開）：引擎自己比對誰動了，沒動的影子存成底圖，只補會動的（`lib/gl/shadow-bake.ts`），畫面一樣。不要改成單元自己標記：大富翁漏標過轉向鏡頭的棋子，影子就停在舊角度。開了的：首頁、大富翁、勇者大冒險、教學單元與計分板；圈叉搶答、抽籤還沒。
 - 重複擺放（`instances`）只在矩陣真的變了才設 `dirty`：會投影子的一標記，整張陰影圖那一格就重畫，就算它不在畫面上、數值也沒變。首頁的扭蛋因此讓繪製次數多了四成。用 `stats` 訊息的 `shadowAvg` 檢查：畫面停著時要遠小於 `drawsAvg - shadowAvg`。拿掉這種標記時，靠它順便更新影子的東西（慢慢飄的、轉的）要自己有重畫條件。

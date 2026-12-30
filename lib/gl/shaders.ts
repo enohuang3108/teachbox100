@@ -47,7 +47,7 @@ mat4 modelOf() {
 /** 陰影取樣（three.js r183 的 PCF：5 點 Vogel disk＋IGN 旋轉），toon 與 Lambert 共用 */
 export const SHADOW = /* glsl */ `
 uniform sampler2DShadow uShadowMap; uniform vec2 uShadowMapSize; uniform float uShadowBias, uShadowRadius;
-#ifndef BATCH
+#if !defined(BATCH) || defined(ALIKE)
 uniform float uReceive;
 #endif
 uniform mat4 uShadowMatrix; uniform float uNormalBias;
@@ -84,7 +84,8 @@ out vec3 vNw; out vec3 vW; out vec3 vTint; out vec4 vShadowCoord;
 #ifndef PLAIN
 out vec3 vP; out vec3 vRay;
 #endif
-#ifdef BATCH
+/** ALIKE：整串都是同一個材質（首頁的人與羊），材質照舊用 uniform；每個頂點少帶 16 個數字，頂點又多又小時差很多 */
+#if defined(BATCH) && !defined(ALIKE)
 flat out vec4 vM0, vM1, vM2, vM6;
 #ifndef PLAIN
 flat out vec4 vM3, vM4, vM5;
@@ -93,12 +94,14 @@ flat out vec4 vM3, vM4, vM5;
 void main() {
   #ifdef BATCH
     loadRow();
+    #ifndef ALIKE
     vM0 = rowAt(6); vM1 = rowAt(7); vM2 = rowAt(8);
     #ifndef PLAIN
       vM3 = rowAt(9); vM4 = rowAt(10); vM5 = rowAt(11);
     #endif
     vec4 more = rowAt(12);
     vM6 = vec4(more.z, rowAt(5).w, more.x, more.y);
+    #endif
   #endif
   vec3 position = uQMin + aPos.xyz * uQScale;
   mat4 m = modelOf();
@@ -134,7 +137,7 @@ uniform vec3 uSideRight, uShadow;
 /** 遠景化進紙色：鏡頭對焦在多遠的地方 */
 uniform vec3 uCameraPos; uniform float uFocus;
 #endif
-#ifdef BATCH
+#if defined(BATCH) && !defined(ALIKE)
 // 材質跟著物件走：順序照 batch.ts 的 writeRow
 flat in vec4 vM0, vM1, vM2, vM6;
 #ifndef PLAIN
@@ -348,6 +351,10 @@ ${DECODE}
 uniform mat4 uView, uProj, uShadowMatrix;
 uniform float uNormalBias;
 out vec3 vNw; out vec3 vW; out vec3 vTint; out vec2 vUv; out vec4 vShadowCoord;
+#ifdef LAYERS
+/** 每一份用貼圖陣列的第幾張（pool.ts） */
+uniform int uLayerOf[LAYERS]; flat out int vLayer;
+#endif
 #ifdef SCENIC
 out float vDepth;
 #endif
@@ -367,6 +374,9 @@ void main() {
   #endif
   vTint *= pow(aColor, vec3(2.2));
   vUv = aUv;
+  #ifdef LAYERS
+    vLayer = uLayerOf[gl_InstanceID];
+  #endif
   gl_Position = uProj * uView * worldPosition;
   #ifdef SCENIC
     vDepth = -(uView * worldPosition).z;
@@ -377,9 +387,12 @@ void main() {
 export const LAMBERT_FS = /* glsl */ `#version 300 es
 precision highp float;
 precision highp sampler2DShadow;
+precision lowp sampler2DArray;
 uniform vec3 uColor; uniform float uOpacity;
 uniform vec3 uSky, uGround, uSunDir; uniform float uHemi, uSun;
-#ifdef MAP
+#ifdef LAYERS
+uniform sampler2DArray uMap; flat in int vLayer;
+#elif defined(MAP)
 uniform sampler2D uMap;
 #endif
 #ifdef SCENIC
@@ -405,7 +418,11 @@ void main() {
   #endif
   vec4 base = vec4(uColor * vTint, uOpacity);
   #ifdef MAP
+    #ifdef LAYERS
+    vec4 t = texture(uMap, vec3(vUv, vLayer));
+    #else
     vec4 t = texture(uMap, vUv);
+    #endif
     #ifdef SLOT
       base *= t; // SRGB8_ALPHA8 的貼圖：取出來就是線性的
     #else
