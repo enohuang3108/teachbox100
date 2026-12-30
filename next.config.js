@@ -24,9 +24,8 @@ const PUBLIC_SKIP =
 // 改成寫一份清單出來，裝成 App 的裝置才由 OfflineReadyToast 主動抓（見 app/sw.ts 的
 // offline-assets 快取）。一般瀏覽的人則是開到哪抓到哪，走同一個快取。
 const publicAssets = readdirSync("public", { recursive: true })
-  // 共用動物按出場順序取用，安裝 App 也不整批下載。
-  .filter((f) => !f.startsWith("launcher/animals/"))
-  .filter((f) => !PUBLIC_SKIP.test(f) && !/^(images\/(sponsor|og)\/|fonts\/unit\/sponsor)/.test(f) && statSync(`public/${f}`).isFile())
+  .filter((f) => !PUBLIC_SKIP.test(f) && !/^(images\/(sponsor\/(?!sponsor-)|og\/)|fonts\/unit\/sponsor)/.test(f) && statSync(`public/${f}`).isFile())
+  // 贊助頁離線打不開；sponsor-*.webp 是設定頁主題的預覽圖，要留
   .map((f) => `/${f}`);
 
 // version 用全部檔案的 hash 再 hash 一次：素材沒動就不會叫裝置重抓一次 20MB

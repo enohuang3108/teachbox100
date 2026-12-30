@@ -70,7 +70,8 @@ export const OfflineGuideDialog = () => (
       <p className="mt-2 rounded-2xl bg-sand px-4 py-3 text-sm leading-[1.7] text-ink-soft">
         <strong className="font-bold text-ink">裝好之後：</strong>
         從主畫面（或桌面）的圖示打開一次，它會自動把全部教材存進裝置，
-        大約一分鐘。請在有 Wi-Fi 的地方等它跑完，之後就完全不需要網路了。
+        大約一分鐘。請在有 Wi-Fi 的地方，等到出現「教材存好了，沒網路也能用」。
+        登入、分享和連線遊戲還是要有網路。
       </p>
     </DialogContent>
   </Dialog>
