@@ -1,7 +1,7 @@
 import { forgetKept } from "./public-client";
 import { toast } from "sonner";
 import { bankFull } from "@/lib/library/full";
-import { putJoined, useQuestionLibrary } from "@/lib/questions/library";
+import { MAX_BANKS, putJoined, useQuestionLibrary } from "@/lib/questions/library";
 import type { BankPage, FollowRequest, FollowResponse, Level, PlayRequest, SharedBank, Sharing } from "./bank-code";
 import { notePlay } from "./my-plays";
 import { useSyncState } from "./state";
@@ -93,7 +93,8 @@ async function ask(signal: AbortSignal) {
   let left: FollowRequest["banks"] = useQuestionLibrary.getState().banks.flatMap(({ id, from }) => (from ? [{ id, code: from.code, version: from.version }] : []));
   try {
     while (left.length) {
-      const res = await post("/api/bank-codes", { banks: left }, signal);
+      // 登入時合併兩邊的教材可能超過 50 份，伺服器一次只收 50 份
+      const res = await post("/api/bank-codes", { banks: left.slice(0, MAX_BANKS) }, signal);
       if (!res.ok) return;
       const { banks, next } = (await res.json()) as FollowResponse;
       apply(banks);
