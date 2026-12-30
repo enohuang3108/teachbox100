@@ -107,18 +107,25 @@ function inside(p: Planes, d: Draw) {
   return true;
 }
 
-/** 包圍球在陰影圖上佔的範圍（像素 [x0, y0, x1, y1]，多留 2 像素給取樣）；m 是光的投影×檢視（正交） */
+/** 投影子的東西在陰影圖上佔的範圍（像素 [x0, y0, x1, y1]，多留 2 像素給取樣）；m 是光的投影×檢視（正交）。重複擺放的一個一個算 */
 export function shadowRect(m: ArrayLike<number>, draws: Draw[], size: number): [number, number, number, number] {
-  const out: [number, number, number, number] = [size, size, 0, 0];
-  for (const { model: w, bounds } of draws) {
-    if (!bounds) return [0, 0, size, size];
-    const [cx, cy, cz] = bounds.c, at = [0, 1, 2].map((r) => w[r] * cx + w[4 + r] * cy + w[8 + r] * cz + w[12 + r]);
-    const r = bounds.r * Math.max(...[0, 4, 8].map((c) => Math.hypot(w[c], w[c + 1], w[c + 2])));
+  const out: [number, number, number, number] = [size, size, 0, 0], world = identity();
+  const add = (w: ArrayLike<number>, [cx, cy, cz]: V3, radius: number) => {
+    const at = [0, 1, 2].map((r) => w[r] * cx + w[4 + r] * cy + w[8 + r] * cz + w[12 + r]);
+    const r = radius * Math.max(...[0, 4, 8].map((c) => Math.hypot(w[c], w[c + 1], w[c + 2])));
     for (let k = 0; k < 2; k++) {
       const mid = m[k] * at[0] + m[4 + k] * at[1] + m[8 + k] * at[2] + m[12 + k], half = r * Math.hypot(m[k], m[4 + k], m[8 + k]);
       out[k] = Math.min(out[k], Math.max(0, Math.floor(((mid - half + 1) / 2) * size) - 2));
       out[k + 2] = Math.max(out[k + 2], Math.min(size, Math.ceil(((mid + half + 1) / 2) * size) + 2));
     }
+  };
+  for (const { model, bounds, instances, geo } of draws) {
+    if (instances) {
+      // 外框的中心與半條對角線：比包圍球鬆一點，但一定包得住
+      const { min, max } = geo, c = min.map((v, k) => (v + max[k]) / 2) as V3, r = Math.hypot(...max.map((v, k) => v - min[k])) / 2;
+      for (let i = 0; i < instances.count; i++) add(multiply(world, model, instances.matrices.subarray(i * 16, i * 16 + 16)), c, r);
+    } else if (bounds) add(model, bounds.c, bounds.r);
+    else return [0, 0, size, size];
   }
   return out;
 }

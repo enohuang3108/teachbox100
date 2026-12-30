@@ -158,7 +158,7 @@ export function runPractice(place: (ctx: never) => unknown, opening: (tall: bool
 
   let gl: WebGL2RenderingContext | null = null;
   const shell = runWorker<PracticeInit>({
-    bakeShadow: (place as { bakeShadow?: boolean }).bakeShadow,
+    bakeShadow: true, // 人、羊一直在動，其他多半不動
     async init(m) {
       viewport.start(m);
       still = m.reducedMotion; theme = m.theme; loading.origin = m.origin;
