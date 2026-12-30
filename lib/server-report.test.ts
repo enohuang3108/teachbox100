@@ -39,10 +39,16 @@ it("接上真的 Sentry：console.error 一句就會送出錯誤本身，物件�
   });
   console.error("[links] save failed", Object.assign(new Error("連不上資料庫"), { detail: name }));
   console.error("Next 自己印的", new Error("不要收"));
+  const command = `WRONGTYPE Operation, command was: ["hset","sponsors","order-9","${name}"]`;
+  console.error("[share] read failed", new Error("查不到", { cause: new Error(command) }));
+  Sentry.captureException(new Error(command)); // 沒人接住的
   await Sentry.flush(2_000);
   const errors = sent.filter((body) => body.includes('"exception"'));
-  expect(errors).toHaveLength(1);
+  expect(errors).toHaveLength(3);
   expect(errors[0]).toContain("連不上資料庫");
   expect(errors[0]).toContain('"place":"links"');
-  expect(errors[0]).not.toContain(name);
+  expect(errors[1]).toContain("WRONGTYPE Operation");
+  for (const body of errors) expect(body).not.toContain(name);
+  // 附上的原始碼片段有 order-9，看訊息本身
+  for (const body of errors) expect(JSON.stringify(JSON.parse(body)[1][0][1].exception.values.map((v: { value: string }) => v.value))).not.toMatch(/order-9|command was/);
 });
