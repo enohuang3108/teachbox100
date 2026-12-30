@@ -363,6 +363,7 @@ export function join(add: boolean, byDefault?: boolean) {
     resetPlays();
   }
   const { user, theme, assist } = arrived;
+  useSync.setState({ declined: !add });
   useSyncState.setState({ ...NOBODY, user, theme, assist });
   // 剛登入以帳號記得的為準；帳號沒選過才用這台的
   if (theme) setTheme(theme);

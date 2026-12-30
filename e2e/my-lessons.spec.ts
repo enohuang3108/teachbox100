@@ -419,6 +419,40 @@ test("登入還沒處理完就分享，又要先問教材加不加入：答完�
   await expect(page.getByLabel("分享連結")).toHaveValue(/\/s\/abcdEFGH$/);
 });
 
+test("登入還沒處理完就分享，選不加入：照打開那一刻的內容給連結，不存進帳號", async ({ page }) => {
+  await withoutScene(page);
+  let go = () => {};
+  const held = new Promise<void>((done) => (go = done)), sent: string[] = [], copies: string[] = [];
+  await page.route("**/api/library", async (route) => {
+    sent.push(...(route.request().postDataJSON() as { changes: { kind: string }[] }).changes.map((c) => c.kind));
+    await held;
+    await route.fulfill({ json: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", byDefault: true, player: "", mine: {}, banks: {} }, links: {} } });
+  });
+  await page.route("**/api/share", (route) => { copies.push((route.request().postDataJSON() as { hash: string }).hash); return route.fulfill({ json: { id: "ZZZZzzzz", expiresAt: Date.now() + 365 * 864e5 } }); });
+  await put(page, "question-banks", { banks: [bank("b1", "社會", "台北是首都")] });
+  await put(page, "my-lessons", { lessons: [lesson("g1", "決賽", "quiz-cannon", await encodeFor("quiz-cannon", { bank: null, cap: "normal", durability: 5, names: ["獅子", "老鷹"] }), { id: "b1", title: "社會" })] });
+  await page.goto("/my/lessons?signed-in=1");
+  await page.getByRole("button", { name: "分享決賽" }).click();
+  await expect(page.getByLabel("分享連結")).toHaveValue("產生中…");
+  go();
+  await page.getByRole("button", { name: "不加入" }).click();
+  await expect(page.getByLabel("分享連結")).toHaveValue(/\/s\/ZZZZzzzz$/);
+  expect(JSON.stringify(await decodeFor("quiz-cannon", copies[0]))).toContain("台北是首都");
+  expect(sent).toEqual([]);
+});
+
+test("從 Google 按上一頁回來再分享：接著確認登入，不會一直產生中", async ({ page }) => {
+  await withoutScene(page);
+  const shared = await interceptShare(page);
+  await page.route("**/api/library", (route) => route.fulfill({ status: 401, json: {} }));
+  await openSetup(page, "/draw/wheel");
+  // 瀏覽器原封不動還原這一頁：記號在，頁面沒有重新載入
+  await page.evaluate(() => sessionStorage.setItem("sync-arriving", "1"));
+  await page.getByRole("button", { name: "分享課程", exact: true }).click();
+  await shared("/draw/wheel");
+  await expect(page.getByLabel("分享連結")).toHaveValue(/\/s\//);
+});
+
 test("去 Google 又取消：不說登入過期，照沒登入的分享", async ({ page }) => {
   await withoutScene(page);
   const shared = await interceptShare(page);

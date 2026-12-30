@@ -43,15 +43,22 @@ async function createLink({ unit, setup }: ShareConfig): Promise<LinkState> {
   }
 }
 
+const resume = () => void import("@/lib/library/sync").then((m) => m.watch(), () => useSync.setState({ status: "failed" }));
+
 /** 設定卡與課程清單的「分享課程」。登入後是那堂課自己的連結，收得回來 */
 export function ShareDialog(props: { share: ShareConfig; title?: string; onClose: () => void }) {
   // 登入處理完會換掉設定裡的教材，先留住打開那一刻的
   const [share] = useState(props.share);
   const user = useSyncState((s) => s.user);
-  const { status, asking } = useSync();
+  const { status, asking, declined } = useSync();
   // 視窗開著時登入狀態變了也不換，免得同一次分享做兩遍；只有登入還沒處理完的（null）要等
   const [own, setOwn] = useState(() => (user ? status !== "expired" : arriving() ? null : false));
-  if (own === null && (user || !arriving())) setOwn(!!user);
+  if (own === null && (user || !arriving())) setOwn(!!user && !declined);
+  // 從 Google 按上一頁回來，瀏覽器會原封不動還原這一頁，沒有人接著做登入
+  const waiting = own === null;
+  useEffect(() => {
+    if (waiting) resume();
+  }, [waiting]);
   const copy = useCallback(() => setOwn(false), []);
   if (own) return <ShareAsLesson share={share} onCopy={copy} onClose={props.onClose} />;
   if (own === false) return <ShareCopy {...props} share={share} />;
@@ -63,7 +70,7 @@ export function ShareDialog(props: { share: ShareConfig; title?: string; onClose
       unit={share.unit}
       bank={bankOf(share)}
       link={status === "failed" ? { state: "failed", reason: "登入還沒完成，請檢查網路再試一次", retry: true } : { state: "loading" }}
-      onRetry={() => void import("@/lib/library/sync").then((m) => m.watch(), () => {})}
+      onRetry={resume}
       onClose={props.onClose}
     />
   );

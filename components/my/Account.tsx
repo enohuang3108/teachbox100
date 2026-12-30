@@ -12,6 +12,12 @@ import { toast } from "sonner";
 
 export function SignInButton({ label, className }: { label: string; className?: string }) {
   const [going, setGoing] = useState(false);
+  // 從 Google 按上一頁回來，瀏覽器還原的是按下去之後的樣子
+  useEffect(() => {
+    const back = () => setGoing(false);
+    window.addEventListener("pageshow", back);
+    return () => window.removeEventListener("pageshow", back);
+  }, []);
   return (
     <button
       type="button"

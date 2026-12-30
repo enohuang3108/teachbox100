@@ -42,6 +42,8 @@ interface SyncView {
   over: number;
   /** 剛登入，這台原本就有東西：等老師決定要不要加進帳號、題庫要不要共享。都是 0 就只問共享 */
   asking: { lessons: number; banks: number; rosters: number; byDefault: boolean } | null;
+  /** 剛才選了不加入：這台原本的東西已經收起來，等登入的分享不能再存進帳號 */
+  declined: boolean;
   /** 正在確認登出或刪除帳號；left 是還沒同步的改動數，user 是問的當下畫面上那一位 */
   /** 剛發現登入過期，等老師選重新登入或先不同步；left 是還沒同步的改動數 */
   expired: { left: number } | null;
@@ -50,7 +52,7 @@ interface SyncView {
   leaving: { act: "out" | "delete"; left: number; user: SyncState["user"] } | null;
 }
 /** 畫面要的狀態，不存起來。頂列每頁都有，所以放在這個輕的檔，同步引擎（sync.ts）用到才載 */
-export const useSync = create<SyncView>()(() => ({ status: "idle", over: 0, asking: null, expired: null, switching: null, leaving: null }));
+export const useSync = create<SyncView>()(() => ({ status: "idle", over: 0, asking: null, declined: false, expired: null, switching: null, leaving: null }));
 
 /** 去登入到登入處理完之間：中途換頁也要接著做完，不然這台會當成沒登入。做完、沒登入成都拿掉 */
 export const ARRIVING = "sync-arriving";
