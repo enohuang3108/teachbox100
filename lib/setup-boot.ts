@@ -3,7 +3,7 @@
  * 1. HTML 裡是預設的設定。老師在這台存過的不一樣，畫面出現以前先記在 <html data-setup-wait>，樣式照它把會變的地方蓋住
  *    （styles/globals.css）：play 是玩到一半、整張卡不出現；body 是題庫；summary 是底下那句總結；account 是登入鈕。
  * 2. 這時按的先記著，接手後補按，不會白按；按到的那顆先轉圈（data-setup-pending，樣式也在 globals.css）。
- *    選擇（分頁、單選）全部記、重複的只算一次；動作（開始、編輯、分享…）只留最後一個，不然一次跳出好幾個視窗；
+ *    選擇（分頁、單選）每一組記最後選的；動作（開始、編輯、分享…）只留最後一個，不然一次跳出好幾個視窗；
  *    按了開始就不再收別的。設定卡與頂列都算；連結不用等程式，照常換頁。
  * 只用舊語法：這段原封不動寫進 HTML。
  */
@@ -27,10 +27,14 @@ export const setupBootScript = (store: string) => `(function () {
     if (!area || (hit && hit.tagName === "A")) return;
     e.preventDefault();
     e.stopPropagation();
+    // 點到選項的字也算點它的圓點，圈轉在圓點上
+    if (hit && hit.tagName === "LABEL") hit = hit.querySelector("[role=radio]") || hit;
     if (!hit || hit.disabled || clicks.some(function (c) { return c.start; })) return;
-    var choice = hit.tagName === "LABEL" ? !hit.querySelector("input[type=file]") : hit.getAttribute("role") === "radio" || !!hit.closest("[data-setup-card] nav");
-    drop(function (c) { return c.el === hit || !c.choice; });
-    clicks.push({ el: hit, choice: choice, start: hit.hasAttribute("data-setup-start") });
+    // 分頁或同一組選項：改選就只算最後選的
+    var group = hit.closest("[data-setup-card] nav, [role=radiogroup]");
+    if (group && group.tagName !== "NAV" && hit.getAttribute("role") !== "radio") group = null;
+    drop(function (c) { return !c.group || c.group === group; });
+    clicks.push({ el: hit, group: group, start: hit.hasAttribute("data-setup-start") });
     hit.setAttribute("data-setup-pending", "");
   }, true);
 })();`;

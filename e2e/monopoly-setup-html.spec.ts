@@ -24,6 +24,10 @@ test("程式還沒到，設定卡就在畫面裡；這時按的開始，程式�
   await expect(card(page).getByText("示範題庫", { exact: true })).toBeVisible();
   await expect(card(page).getByText("登入 Google 同步教材")).toBeVisible();
   await card(page).getByRole("button", { name: "玩家", exact: true }).click();
+  // 同一組改選，只算最後選的；點字也算
+  await card(page).getByText("依照題庫順序", { exact: true }).click();
+  await card(page).getByText("隨機", { exact: true }).click();
+  await card(page).getByText("依照題庫順序", { exact: true }).click();
   const start = card(page).locator("[data-setup-start]");
   // 連按只算一次，按了開始就不再收別的
   await start.click();
@@ -31,7 +35,7 @@ test("程式還沒到，設定卡就在畫面裡；這時按的開始，程式�
   await page.getByRole("button", { name: "使用分享連結", exact: true }).click();
   await expect(start).toHaveAttribute("data-setup-pending", "");
   expect(await start.evaluate((el) => getComputedStyle(el, "::after").animationName)).toBe("spin");
-  await expect(page.locator("[data-setup-pending]")).toHaveCount(2); // 「玩家」分頁與開始
+  await expect(page.locator("[data-setup-pending]")).toHaveCount(3); // 「玩家」分頁、出題順序與開始
   await page.evaluate(() => {
     const w = window as { starts?: number };
     w.starts = 0;
@@ -42,6 +46,7 @@ test("程式還沒到，設定卡就在畫面裡；這時按的開始，程式�
   // 退場動畫播完才拿掉；CPU 畫 3D 又搶資源時不只 5 秒
   await expect(card(page)).toHaveCount(0, { timeout: 20_000 });
   expect(await page.evaluate(() => (window as { starts?: number }).starts)).toBe(1);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("monopoly-game")!).state.game.settings.ordered)).toBe(true);
   await expect(page.locator("[data-setup-pending]")).toHaveCount(0);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   expect(errors).toEqual([]);

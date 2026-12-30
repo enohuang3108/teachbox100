@@ -293,23 +293,27 @@ html[data-engine-hold] body {
 }
 
 /* 設定卡寫在 HTML 裡：老師存過的跟預設不同，React 換上以前先蓋住，不會先看到別的再跳（lib/setup-boot.ts） */
-/* 程式還沒到就按了：按到的那顆原地轉圈，寬度不變。整列的選項字留著，圈放右邊 */
+/* 程式還沒到就按了：按到的那顆原地轉圈，寬度不變。單選轉在圓點上；匯入那一列字留著，圈放右邊 */
 [data-setup-pending] {
   position: relative;
   cursor: progress;
 }
-button[data-setup-pending]:not([role="radio"]) {
+button[data-setup-pending] {
   color: transparent;
 }
-button[data-setup-pending]:not([role="radio"]) > * {
+button[data-setup-pending] > * {
   visibility: hidden;
+}
+button[role="radio"][data-setup-pending] {
+  border-color: transparent;
 }
 [data-setup-pending]::after {
   content: "";
   position: absolute;
   inset: 0;
   width: 1.25rem;
-  height: 1.25rem;
+  max-width: 100%;
+  aspect-ratio: 1;
   margin: auto;
   border: 2px solid var(--ink);
   border-right-color: transparent;
