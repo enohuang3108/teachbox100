@@ -6,6 +6,6 @@ out=~/teachbox100-backups/$(basename "$file" .age)
 umask 077
 mkdir -p ~/teachbox100-backups
 [[ -e "$out" ]] && { echo "$out 已經有了，沒有動它"; exit 1; }
-op document get "teachbox100 備份鑰匙" --vault "Uncle Huang" | age -d -i - -o "$out" "$file"
+op document get "teachbox100 備份鑰匙" | age -d -i - -o "$out" "$file"
 echo "解開了：$out"
-echo "接著照 README「要還原時」第 3 步"
+echo "接著照 docs/backup.md「真的要還原時」第 3 步"

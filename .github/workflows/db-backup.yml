@@ -1,4 +1,4 @@
-# 每天備份資料庫到 Google Drive。設定、還原方法在 scripts/cloud-backup/README.md
+# 每天備份資料庫到 Google Drive。設定、還原方法在 docs/backup.md
 name: 每天備份資料庫
 on:
   schedule:
