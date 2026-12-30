@@ -1,4 +1,6 @@
 {
+  "id": "/",
+  "lang": "zh-Hant-TW",
   "name": "教學箱子",
   "short_name": "教學箱子",
   "start_url": "/",
@@ -16,6 +18,12 @@
       "src": "/icons/favicon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

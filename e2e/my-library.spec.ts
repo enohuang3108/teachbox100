@@ -28,11 +28,13 @@ test("題庫頁：新增、複製、刪除，遊戲設定裡跟著變", async ({
   await page.getByRole("button", { name: "複製三年級自然" }).click();
   await expect(page.getByRole("button", { name: "編輯三年級自然（副本）" })).toBeVisible();
   await page.getByRole("button", { name: "刪除三年級自然", exact: true }).click();
+  await page.getByRole("dialog", { name: "要刪除「三年級自然」嗎？" }).getByRole("button", { name: "刪除" }).click();
   const original = page.getByRole("button", { name: "編輯三年級自然", exact: true });
   await expect(original).toHaveCount(0);
   await page.getByRole("button", { name: "復原" }).click();
   await expect(original).toBeVisible();
   await page.getByRole("button", { name: "刪除三年級自然", exact: true }).click();
+  await page.getByRole("dialog", { name: "要刪除「三年級自然」嗎？" }).getByRole("button", { name: "刪除" }).click();
   await expect(original).toHaveCount(0);
 
   await openSetup(page, "/quiz/territory");
@@ -57,6 +59,18 @@ test("名單頁：新增的班級轉盤選得到，選了馬上換；打字停�
   await editor.getByLabel(/^內容，一行一個/).fill("王一\n陳二\n林三");
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
   await expect(page.getByRole("button", { name: "編輯三年二班" })).toContainText("3 個");
+
+  // 垃圾桶先問：取消不刪，刪了還有幾秒能按復原
+  const card = page.getByRole("button", { name: "編輯三年二班" }), ask = page.getByRole("dialog", { name: "要刪除「三年二班」嗎？" });
+  await page.getByRole("button", { name: "刪除三年二班" }).click();
+  await expect(ask).toContainText("刪除後將無法復原");
+  await ask.getByRole("button", { name: "取消" }).click();
+  await expect(card).toBeVisible();
+  await page.getByRole("button", { name: "刪除三年二班" }).click();
+  await ask.getByRole("button", { name: "刪除" }).click();
+  await expect(card).toHaveCount(0);
+  await page.getByRole("button", { name: "復原" }).click();
+  await expect(card).toBeVisible();
 
   await openSetup(page, "/draw/wheel");
   await page.getByRole("button", { name: /^三年二班/ }).click();

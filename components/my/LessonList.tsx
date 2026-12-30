@@ -2,11 +2,10 @@
 
 import { pages } from "@/app/pages.config";
 import { Input } from "@/components/atoms/shadcn/input";
-import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { IconButton } from "@/components/atoms/IconButton";
 import { OnlyHere } from "@/components/my/AccessMenu";
 import { LessonLink } from "@/components/my/LessonLink";
-import { MyPage, toastRemoved } from "@/components/my/MyPage";
+import { MyPage, RemoveDialog, toastRemoved } from "@/components/my/MyPage";
 import { Pill } from "@/components/my/Pill";
 import { RenameLessonDialog } from "@/components/organisms/SaveLessonDialog";
 import { ShareDialog } from "@/components/organisms/ShareDialog";
@@ -120,7 +119,7 @@ export function LessonList() {
                       <Share2 className="size-5" aria-hidden />
                     </IconButton>
                   )}
-                  <IconButton tip="刪除" label={`刪除${lesson.title}`} className="size-11" onClick={() => (links[lesson.id] ? setDialog({ remove: lesson }) : remove(lesson))}>
+                  <IconButton tip="刪除" label={`刪除${lesson.title}`} className="size-11" onClick={() => setDialog({ remove: lesson })}>
                     <Trash2 className="size-5" aria-hidden />
                   </IconButton>
                 </span>
@@ -134,12 +133,9 @@ export function LessonList() {
       {finding && <FindToolsDialog onClose={() => setFinding(false)} />}
       {dialog && "rename" in dialog && <RenameLessonDialog lesson={dialog.rename} onClose={() => setDialog(null)} />}
       {dialog && "remove" in dialog && (
-        <ConfirmDialog
-          open
-          title={`要刪除「${dialog.remove.title}」嗎？`}
-          description="這堂課正在分享，連結會一起失效，拿到的人就打不開了。"
-          cancel="取消"
-          confirm="刪除"
+        <RemoveDialog
+          title={dialog.remove.title}
+          description={links[dialog.remove.id] && "這堂課正在分享，連結會一起失效，拿到的人就打不開了。刪除後將無法復原。"}
           onCancel={() => setDialog(null)}
           onConfirm={() => {
             setDialog(null);
