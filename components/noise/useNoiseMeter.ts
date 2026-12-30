@@ -90,5 +90,29 @@ export function useNoiseMeter(onLevel: (level: number, now: number) => void) {
 
   useEffect(() => release, [release]);
 
+  // 這台裝置允許過的，一進來就直接打開。還會跳出詢問的（或瀏覽器查不到）就等老師自己按
+  useEffect(() => {
+    let left = false;
+    void (async () => {
+      try {
+        const { state } = await navigator.permissions.query({ name: "microphone" as PermissionName });
+        if (state === "granted" && !left && !ctxRef.current) void start();
+      } catch {
+        // 查不到權限的瀏覽器
+      }
+    })();
+    // 沒有人按過頁面時 Chrome 不讓 AudioContext 動，音量會停在 0；碰一下頁面就接上
+    const wake = () => {
+      if (ctxRef.current?.state === "suspended") void ctxRef.current.resume();
+    };
+    window.addEventListener("pointerdown", wake);
+    window.addEventListener("keydown", wake);
+    return () => {
+      left = true;
+      window.removeEventListener("pointerdown", wake);
+      window.removeEventListener("keydown", wake);
+    };
+  }, [start]);
+
   return { state, start, stop };
 }

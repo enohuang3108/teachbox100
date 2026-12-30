@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MAX_ANIMALS } from "./herd";
-import { BEASTS, DEMO, HILLS, ROCKS, SPECIES, STREAM, TREES, createMeadow, trackOf, type Pose } from "./meadow";
+import { BEASTS, DEMO, HILLS, ROCKS, SPECIES, STREAM, TREES, arrivals, createMeadow, trackOf, type Pose } from "./meadow";
 
 const FPS = 60;
 /** 身體用前後兩個圓代表 */
@@ -32,8 +32,10 @@ function run(meadow: ReturnType<typeof createMeadow>, seconds: number, look: (po
     look(meadow.poses(), f / FPS);
   }
 }
-const start = () => {
-  const meadow = createMeadow();
+/** 固定的亂數，紅了才重現得出來 */
+const diceOf = (seed: number) => () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+const start = (dice = diceOf(1)) => {
+  const meadow = createMeadow({ dice });
   meadow.change({ count: 0, alert: false, scares: 0, demo: false });
   run(meadow, 15);
   return meadow;
@@ -49,8 +51,8 @@ describe("草地上的動物", () => {
     expect(seen(meadow), meadow.modes().join()).toBe(0);
   });
 
-  it("一隻一隻來，走到位置停下來；一路上不撞樹、石頭、台地，也不掉進溪裡，彼此不重疊", () => {
-    const meadow = start(), worst = { wall: [9, -1, 0, 0], each: [9, -1, -1, 0] };
+  it.each(Array.from({ length: 12 }, (_, i) => 1009 * (i + 1)))("一隻一隻來，走到位置停下來；一路上不撞樹、石頭、台地，也不掉進溪裡，彼此不重疊（順序 %i）", (seed) => {
+    const meadow = start(diceOf(seed)), worst = { wall: [9, -1, 0, 0], each: [9, -1, -1, 0] };
     let t0 = 0;
     for (let count = 1; count <= BEASTS.length; count++) {
       meadow.change({ count, alert: false, scares: 0, demo: false });
@@ -84,7 +86,7 @@ describe("草地上的動物", () => {
     meadow.change({ count: 5, alert: true, scares: 0, demo: false });
     run(meadow, 0.5);
     const before = meadow.poses().map((p) => [p.x, p.z]);
-    expect(meadow.poses().slice(0, 5).every((p) => p.up > 0.9 && p.graze < 0.05)).toBe(true);
+    expect(meadow.poses().filter((p) => p.visible).every((p) => p.up > 0.9 && p.graze < 0.05)).toBe(true);
     run(meadow, 1);
     expect(meadow.poses().map((p) => [p.x, p.z])).toEqual(before);
     meadow.change({ count: 5, alert: false, scares: 0, demo: false });
@@ -119,13 +121,60 @@ describe("草地上的動物", () => {
     expect(seen(meadow)).toBe(1);
   });
 
-  it("八種動物，每種一兩隻；先常見後稀有，熊最後才來", () => {
-    const kinds = BEASTS.map((b) => b.kind), first = [...new Set(kinds)];
-    expect(first).toEqual(["sheep", "duck", "rabbit", "pig", "fox", "cow", "deer", "bear"]);
-    for (const kind of first) expect(kinds.filter((k) => k === kind).length).toBeLessThanOrEqual(2);
-    expect(kinds.at(-1)).toBe("bear");
+  it("八種動物，每種一兩隻，熊只有一隻", () => {
+    const kinds = BEASTS.map((b) => b.kind);
+    expect(new Set(kinds).size).toBe(8);
+    for (const kind of kinds) expect(kinds.filter((k) => k === kind).length).toBeLessThanOrEqual(2);
     expect(kinds.filter((k) => k === "bear")).toHaveLength(1);
     expect(BEASTS).toHaveLength(MAX_ANIMALS);
+  });
+
+  it("來的順序隨機：每一隻剛好一次、熊最後，第一隻不固定", () => {
+    const dice = diceOf(5), orders = Array.from({ length: 200 }, () => arrivals(dice));
+    for (const order of orders) {
+      expect([...order].sort((a, b) => a - b)).toEqual(BEASTS.map((_, i) => i));
+      expect(BEASTS[order[order.length - 1]].kind).toBe("bear");
+    }
+    expect(new Set(orders.map((o) => BEASTS[o[0]].kind)).size).toBeGreaterThanOrEqual(5);
+  });
+
+  it("嚇跑之後重抽，下一輪的順序不一樣", () => {
+    const meadow = start(), rounds: string[] = [];
+    for (let scares = 0; scares < 4; scares++) {
+      const came: number[] = [];
+      for (let count = 1; count <= 5; count++) {
+        meadow.change({ count, alert: false, scares, demo: false });
+        run(meadow, 3);
+        meadow.poses().forEach((p, i) => p.visible && !came.includes(i) && came.push(i));
+      }
+      rounds.push(came.join());
+      meadow.change({ count: 0, alert: false, scares: scares + 1, demo: false });
+      run(meadow, 8);
+    }
+    expect(new Set(rounds).size).toBeGreaterThan(1);
+  });
+
+  it("一按開始就安靜：示範的還在走回去，第一隻不管是誰都不會撞上", () => {
+    const met: string[] = [], seen = new Set<number>();
+    for (let seed = 1; seed <= 60; seed++) {
+      const dice = diceOf(seed * 7919), meadow = createMeadow({ dice });
+      meadow.change({ count: 0, alert: false, scares: 0, demo: false });
+      run(meadow, 6);
+      meadow.change({ count: 1, alert: false, scares: 0, demo: false });
+      let worst = 9, pair = "";
+      run(meadow, 8, (poses) => {
+        const modes = meadow.modes(), coming = modes.map((m) => m === "enter");
+        coming.forEach((yes, i) => yes && seen.add(i));
+        poses.forEach((p, i) => poses.forEach((q, j) => {
+          if (j === i || !coming[i] || !p.visible || !q.visible) return;
+          const d = away(p, i, q, j);
+          if (d < worst) [worst, pair] = [d, `${i}/${j}`];
+        }));
+      });
+      if (worst <= 0) met.push(`${pair} ${worst.toFixed(2)}`);
+    }
+    expect([...new Set(met)]).toEqual([]);
+    expect(seen.size).toBeGreaterThan(4);
   });
 
   it("逃跑時各有各的跑法：兔子連跳、鴨子不離開溪、熊最慢", () => {

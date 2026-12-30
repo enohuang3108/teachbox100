@@ -14,7 +14,7 @@ export const transaction = (run: (query: unknown) => unknown) => pg.transaction(
 
 export async function migrate() {
   // 0003 由別的分支加，這裡不能依賴它
-  for (const name of ["0001_shares", "0002_accounts", "0003_lessons", "0004_bank_codes", "0005_public_banks", "0006_assist", "0007_report_note", "0008_lesson_links", "0009_flag_real_content", "0010_owned_links_stay"]) await pg.exec(await readFile(`db/migrations/${name}.sql`, "utf8"));
+  for (const name of ["0001_shares", "0002_accounts", "0003_lessons", "0004_bank_codes", "0005_public_banks", "0006_assist", "0007_report_note", "0008_lesson_links", "0009_flag_real_content", "0010_owned_links_stay", "0011_sponsors"]) await pg.exec(await readFile(`db/migrations/${name}.sql`, "utf8"));
 }
 /** 每個人都回答過「題庫預設共享」 */
 export async function reset() {

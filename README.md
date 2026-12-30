@@ -62,6 +62,7 @@ pnpm dev            # http://localhost:3000
 | `pnpm build` / `pnpm start`        | 產出並啟動 production build                       |
 | `pnpm lint`                        | oxlint（含 type-aware 規則）                      |
 | `pnpm test` / `pnpm test:coverage` | Vitest 單元測試                                   |
+| `pnpm db:backup`、`db:restore`、`db:drill` | 資料庫備份、還原與演練，見 `docs/backup.md` |
 | `pnpm seo:snapshot`                | 抓 Lighthouse／SEO 數據寫進 `docs/seo/history.md` |
 
 ## 設計原則
@@ -101,7 +102,7 @@ app/                Next.js App Router；pages.config.ts 是單元的唯一資�
 components/         atoms / molecules / organisms / templates 分層
 lib/                純邏輯：monopoly 規則、memory、gacha、hooks、helpers
 public/images/      單元封面、硬幣、吉祥物（一律 webp）
-docs/               設計 spec、SEO 紀錄
+docs/               設計 spec、SEO 紀錄、備份與還原
 scripts/            SEO snapshot、IndexNow、GSC 排名查詢
 ```
 
@@ -134,6 +135,7 @@ scripts/            SEO snapshot、IndexNow、GSC 排名查詢
 | 文件                                                                                                             | 內容                                                         |
 | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | [`GLOSSARY.md`](GLOSSARY.md)                                                                                     | 領域詞彙 glossary（繁中／English／定義），含已知的命名踩雷點 |
+| [`docs/backup.md`](docs/backup.md) | 資料庫備份在哪、怎麼還原、多久演練一次 |
 | [`docs/superpowers/specs/2026-09-02-home-redesign.md`](docs/superpowers/specs/2026-09-02-home-redesign.md)       | 設計語言、design token、動效原則、生圖 prompt 與後製流程     |
 | [`docs/superpowers/specs/2026-06-01-monopoly-design.md`](docs/superpowers/specs/2026-06-01-monopoly-design.md)   | 大富翁單元的設計決策                                         |
 | [`docs/superpowers/specs/2026-09-02-page-transitions.md`](docs/superpowers/specs/2026-09-02-page-transitions.md) | 換頁轉場與上一頁行為：view transition 與捲動還原踩過的四個坑 |

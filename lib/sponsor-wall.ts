@@ -4,7 +4,8 @@ import { listSponsors } from "@/lib/sponsor-store";
 import { unstable_cache } from "next/cache";
 
 export const WALL_TAG = "sponsor-wall";
-const cached = unstable_cache(() => listSponsors(), [WALL_TAG], { tags: [WALL_TAG], revalidate: 300 });
+// 付款成功會馬上更新；30 分鐘是給藏名字的指令，再短的話 Neon 一直被叫醒，用掉免費的運算時數
+const cached = unstable_cache(() => listSponsors(), [WALL_TAG], { tags: [WALL_TAG], revalidate: 1800 });
 
 /** 廣場上的人。mine 是剛付完款那筆的訂單編號，標出來並排第一個；編號只留在伺服器。名單讀不到就當沒有人，頁面照常打開 */
 export async function sponsorWall(mine?: string): Promise<{ total: number; walkers: Walker[] }> {

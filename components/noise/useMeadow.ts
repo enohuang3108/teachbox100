@@ -20,16 +20,25 @@ export function useMeadow() {
   const [held] = useState(() => ({ herd: newHerd() }));
   live.limit = limit;
 
+  // 設定頁也能先開麥克風：柵欄跟著音量動，方便調敏感度；按「開始」之後動物才開始算
+  const [playing, setPlaying] = useState(false);
   const mic = useNoiseMeter((level, now) => {
-    const zone = zoneOf(level, live.limit), herd = (held.herd = stepHerd(held.herd, zone, now));
     live.level = level;
+    if (!playing) return;
+    const zone = zoneOf(level, live.limit), herd = (held.herd = stepHerd(held.herd, zone, now));
     live.count = herd.count;
     live.alert = herd.alert;
     live.scares = herd.scares;
     setZone(zone);
     setCount(herd.count);
   });
-  const started = mic.state === "on";
+  const started = playing && mic.state === "on";
+  useEffect(() => {
+    if (mic.state === "on") return;
+    live.level = 0;
+    // 沒開成或中途斷線：回設定頁，重開麥克風不會自己開始
+    if (mic.state !== "starting") setPlaying(false);
+  }, [mic.state, live]);
   useEffect(() => {
     // 換一次開關就重新來過；嚇跑的次數接著算，不然重新開始那一刻會被當成又嚇跑一次
     held.herd = { ...newHerd(), scares: held.herd.scares };
@@ -38,5 +47,14 @@ export function useMeadow() {
     setCount(0);
   }, [started, held, live]);
 
-  return { mic, started, zone, count, live };
+  const start = () => {
+    setPlaying(true);
+    if (mic.state !== "on") void mic.start();
+  };
+  const stop = () => {
+    setPlaying(false);
+    mic.stop();
+  };
+
+  return { mic, playing, start, stop, started, zone, count, live };
 }
