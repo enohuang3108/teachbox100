@@ -40,12 +40,19 @@ test("裝成 App、教材存好之後斷網：每個 3D 單元照樣畫得出來
 test("教材下載到一半斷了：說還沒存完，存到的留著，重新打開接著存完", async ({ page, context }) => {
   test.setTimeout(120_000);
   await asApp(context);
+  const sent: string[] = [];
+  await context.route(/sentry\.invalid\//, (route) => {
+    sent.push(route.request().postData() ?? "");
+    return route.fulfill({ status: 200, body: "{}" });
+  });
   let broken = true;
   await context.route(/\/sounds\/territory-victory/, (route) => (broken ? route.abort() : route.continue()));
   await page.goto("/timer");
   await expect(page.getByText("教材還沒存完，連上網路會接著存")).toBeVisible({ timeout: 60_000 });
   expect(await page.evaluate(() => localStorage.getItem("offline-assets-version"))).toBeNull();
   expect(await page.evaluate(async () => (await (await caches.open("offline-assets")).keys()).length)).toBeGreaterThan(300);
+  await expect.poll(() => sent.filter((body) => body.includes("離線教材沒存完")).length).toBe(1);
+  expect(sent.find((body) => body.includes("離線教材沒存完"))).toContain('"lost":1');
   broken = false;
   await page.reload();
   await expect(page.getByText("教材存好了，沒網路也能用")).toBeVisible({ timeout: 60_000 });

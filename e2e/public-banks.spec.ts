@@ -36,7 +36,7 @@ async function fakeLibrary(page: Page) {
 }
 const card = (page: Page, title: string) => page.getByRole("main").getByRole("listitem").filter({ hasText: title });
 
-test("從我的教材進公開題庫，預覽後加入；不登入也行，加過的直接去玩", async ({ page }) => {
+test("從我的教材進公開題庫，預覽後加入；不登入也行，加過的按去玩用視窗選遊戲", async ({ page }) => {
   await fakeLibrary(page);
   await page.goto("/my/banks");
   await page.getByRole("link", { name: "公開題庫", exact: true }).click();
@@ -51,8 +51,16 @@ test("從我的教材進公開題庫，預覽後加入；不登入也行，加�
   await expect(viewer.getByText("第 8 題")).toBeVisible();
   await viewer.getByRole("button", { name: "把三年級自然加入我的題庫" }).click();
   await expect(viewer.getByText("已加入")).toBeVisible();
-  await expect(viewer.getByRole("link", { name: "去玩" })).toBeVisible();
-  await page.keyboard.press("Escape");
+  // 預覽裡與清單上的「去玩」都是開目錄，不離開這一頁
+  const tools = page.getByRole("dialog", { name: "找教具" });
+  for (const play of [viewer.getByRole("button", { name: "去玩三年級自然" }), card(page, "三年級自然").getByRole("button", { name: "去玩三年級自然" })]) {
+    await play.click();
+    await expect(tools.locator("li:not([inert])")).toHaveCount(24);
+    await expect(page.getByRole("dialog")).toHaveCount(1);
+    await expect(page).toHaveURL(/\/my\/shared/);
+    await page.keyboard.press("Escape");
+    await expect(tools).toHaveCount(0);
+  }
   await expect(card(page, "三年級自然")).toContainText("已加入");
   await page.goto("/my/banks");
   await expect(page.getByRole("button", { name: "查看三年級自然" })).toContainText("來自阿明老師");

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { aiQuestionPrompt, buildTemplateBlob, parseQuestions, rowsFromFile } from "@/lib/questions/excel";
 import { linkedLessons, updateBank } from "@/lib/lessons/publish";
 import { useSyncState } from "@/lib/library/state";
-import { FULL, NO_SPACE } from "@/lib/library/full";
+import { FULL, noSpace } from "@/lib/library/full";
 import { bankOverLimit, freeBankTitle, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import type { Question } from "@/lib/questions/types";
 import { track } from "@/lib/track";
@@ -19,7 +19,7 @@ export function saveBank(draft: BankDraft) {
     track("save-bank", { questions: draft.questions.length });
     return id;
   } catch {
-    toast.error(NO_SPACE, { duration: 8_000 });
+    noSpace();
     return null;
   }
 }

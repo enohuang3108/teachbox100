@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { IslandFrame, type IslandProps } from "@/components/monopoly/IslandFrame";
 import type { EngineState } from "@/lib/gl/shell";
+import { watchSlow } from "@/lib/gl/slow-report";
 import { unitFontFaces } from "@/lib/gl/unit-font-faces";
 import { useLiteEngine } from "@/lib/gl/use-lite-engine";
 import { useInsets } from "@/lib/hooks/useInsets";
@@ -23,6 +24,7 @@ export function LiteIsland({ landing, onArrive, onFail, ...props }: IslandProps)
   const { touring, players, walking } = props;
   const middle = useRef<HTMLDivElement>(null);
   const mine = useRef<EngineState | null>(null); // StrictMode 拆了再掛上是同一個元件，不算換一局
+  const slow = useRef<ReturnType<typeof watchSlow> | null>(null);
   const [frame, insets] = useInsets();
   const state = useLiteEngine(monopoly, WORKER_SRC, insets, {
     onFail,
@@ -30,13 +32,17 @@ export function LiteIsland({ landing, onArrive, onFail, ...props }: IslandProps)
       const fresh = taken.has(lite) && mine.current !== lite;
       lite.worker.postMessage({ type: "mount", fresh, touring });
       if (!taken.has(lite)) void unitFontFaces().then((faces) => lite.worker.postMessage({ type: "fonts", faces }));
+      if (!taken.has(lite)) slow.current = watchSlow(lite, monopoly.key);
       taken.add(lite);
       mine.current = lite;
     },
     onMessage: (data, lite) => {
       if (data.type === "center") for (const [name, value] of Object.entries(data.box as Record<string, number>)) middle.current?.style.setProperty(name, `${value}px`);
       else if (data.type === "arrive") onArrive(data.arrived as boolean);
-      else if (data.type === "tiles") lite.canvas?.setAttribute("data-tiles", ""); // 格子的字與圖都畫上了（測試用）
+      else if (data.type === "tiles") {
+        lite.canvas?.setAttribute("data-tiles", ""); // 格子的字與圖都畫上了（測試用）
+        slow.current?.done({ text: data.text as number, pictures: data.pictures as number });
+      }
     },
   });
 
@@ -48,7 +54,10 @@ export function LiteIsland({ landing, onArrive, onFail, ...props }: IslandProps)
   }, [state, landing]);
   useLayoutEffect(() => {
     showStage(true);
-    return () => showStage(false);
+    return () => {
+      showStage(false);
+      slow.current?.stop();
+    };
   }, []);
 
   return <IslandFrame frame={frame} middle={middle} {...props} />;

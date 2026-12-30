@@ -6,7 +6,7 @@ import { SHARE_KEY } from "./codec";
 import { lessonIdFrom, useLessonLibrary } from "@/lib/lessons/library";
 import { useLessonAsk } from "@/lib/lessons/ask";
 import { lostNotice, openLesson } from "@/lib/lessons/setup";
-import { NO_SPACE } from "@/lib/library/full";
+import { noSpace } from "@/lib/library/full";
 import { noteBankChosen } from "@/lib/questions/first-bank";
 import { NoSpaceError, receiveSharedBank, useQuestionLibrary } from "@/lib/questions/library";
 import { shareRefFrom } from "./short-code";
@@ -106,7 +106,7 @@ export function useSharedSetup<K extends ShareUnit>(
             else toast.error("這個連結已經停止分享或過期了");
           })
           .catch((error) => {
-            if (alive && error instanceof NoSpaceError) toast.error(NO_SPACE, { duration: 8_000 });
+            if (alive && error instanceof NoSpaceError) noSpace();
             else if (alive)
               toast.error("分享的設定沒有載入", { duration: Infinity, action: { label: "再試一次", onClick: open } });
           });

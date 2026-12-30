@@ -2,6 +2,7 @@
 
 import { storeOffline } from "@/lib/offline-assets";
 import { pageSettled } from "@/lib/page-settled";
+import { report } from "@/lib/report";
 import { useEffect } from "react";
 import { toast } from "sonner";
 
@@ -28,13 +29,24 @@ const isStandalone = () =>
   // iOS 主畫面 App 沒有 display-mode，只有這個非標準屬性
   (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
+let reported = false;
 /** 全部存好才寫版本號。回傳 done 是這次剛存好，lost 是還有沒存到的，same 是早就存好了 */
 async function store() {
   const res = await fetch("/offline-assets.json");
   const { version, urls }: { version: string; urls: string[] } = await res.json();
   if (readDone() === version) return "same";
   const { SLICES } = await import("@/lib/generated/full-font");
-  if (await storeOffline([...urls, ...SLICES.map(([url]) => url)])) return "lost";
+  const all = [...urls, ...SLICES.map(([url]) => url)];
+  const { lost, why } = await storeOffline(all);
+  if (lost) {
+    // 老師自己斷網不算；一次開頁送一筆
+    if (navigator.onLine && !reported) {
+      reported = true;
+      const space = await navigator.storage?.estimate?.().catch(() => null);
+      report("離線教材沒存完", { level: "warning", tags: { feature: "offline-assets" }, extra: { lost, total: all.length, why, usedMB: Math.round((space?.usage ?? 0) / 1e6), quotaMB: Math.round((space?.quota ?? 0) / 1e6) } });
+    }
+    return "lost";
+  }
   writeDone(version);
   return "done";
 }
