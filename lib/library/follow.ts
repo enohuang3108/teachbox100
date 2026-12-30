@@ -1,6 +1,6 @@
 import { forgetKept } from "./public-client";
 import { toast } from "sonner";
-import { bankFull } from "@/lib/library/full";
+import { bankFull, NO_SPACE } from "@/lib/library/full";
 import { MAX_BANKS, putJoined, useQuestionLibrary } from "@/lib/questions/library";
 import type { BankPage, FollowRequest, FollowResponse, Level, PlayRequest, SharedBank, Sharing } from "./bank-code";
 import { notePlay } from "./my-plays";
@@ -33,10 +33,15 @@ async function read<T>(code: string, from?: number): Promise<T> {
   return res.json();
 }
 
-/** 加入清單，回傳 id 讓遊戲選用；已經加過就換成最新的。滿 50 份時說明並回 null */
+/** 加入清單，回傳 id 讓遊戲選用；已經加過就換成最新的。滿 50 份或這台放不下時說明並回 null */
 export function joinBank(bank: SharedBank) {
   if (!useQuestionLibrary.getState().banks.some((b) => b.id === bank.id) && bankFull()) return null;
-  putJoined(bank);
+  try {
+    putJoined(bank);
+  } catch {
+    toast.error(NO_SPACE, { duration: 8_000 });
+    return null;
+  }
   return bank.id;
 }
 

@@ -58,7 +58,7 @@ export function MyPage({ actions, more, what, count, max, unit, empty, children 
   what: string;
   count: number;
   max: number;
-  /** 份、班 */
+  /** 堂、份 */
   unit: string;
   empty: ComponentProps<typeof Empty>;
   children: ReactNode;

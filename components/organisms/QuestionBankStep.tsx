@@ -24,7 +24,7 @@ const updated = (ms: number) =>
   new Date(ms).toLocaleString("zh-TW", { dateStyle: "short", timeStyle: "short" });
 
 /**
- * 出題遊戲共用的「題庫」步驟：示範題庫在最上面，下面是存在這個瀏覽器、各遊戲共用的題庫。
+ * 出題遊戲共用的「題庫」步驟：存在這個瀏覽器、各遊戲共用的題庫。示範題庫只在還沒有題庫，或這個遊戲正選著它時才列。
  * 清單單選、整個清單都能拖 Excel 進來、鉛筆開編輯器。遊戲只決定自己選哪份、能出哪些題。
  */
 export function QuestionBankStep({
@@ -57,6 +57,9 @@ export function QuestionBankStep({
   const [viewing, setViewing] = useState<string | null>(null);
   const viewed = findBank(banks, viewing);
   const saved = findBank(banks, bankId);
+  // 從示範題庫點到別份時先留著：當場拿掉的話，整個清單會在手指底下往上跳
+  const [leftSample, setLeftSample] = useState(false);
+  const sample = !saved || leftSample;
   const active = saved ? activeQuestions(saved) : builtIn;
   const { errors, importFile, copied, downloadTemplate } = useBankTools({
     allowShort,
@@ -73,7 +76,7 @@ export function QuestionBankStep({
   };
 
   const rows = [
-    { id: "default", title: "示範題庫", questions: playable(builtIn), off: 0, time: "" },
+    ...(sample ? [{ id: "default", title: "示範題庫", questions: playable(builtIn), off: 0, time: "" }] : []),
     ...banks.map((b) => ({
       id: b.id,
       title: b.title,
@@ -87,7 +90,7 @@ export function QuestionBankStep({
     <section className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-h3 text-ink whitespace-nowrap">要用哪份題庫？</h3>
-        <SyncButton />
+        <SyncButton href="/my/banks" />
       </header>
       {/* 整個清單都收拖進來的 Excel */}
       <div
@@ -111,7 +114,10 @@ export function QuestionBankStep({
         <RadioGroup
           aria-label="題庫"
           value={saved ? saved.id : "default"}
-          onValueChange={(v) => onSelect(v === "default" ? null : v)}
+          onValueChange={(v) => {
+            if (!saved) setLeftSample(true);
+            onSelect(v === "default" ? null : v);
+          }}
           className="gap-0"
         >
           <IconTips>

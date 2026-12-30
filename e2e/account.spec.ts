@@ -22,10 +22,10 @@ async function fakeCloud(page: Page, items: Item[]) {
   return cloud;
 }
 const addRoster = async (page: Page, title: string) => {
-  await page.getByRole("button", { name: "新增班級" }).click();
-  const editor = page.getByRole("dialog", { name: "新增班級" });
-  await editor.getByLabel("班級名稱").fill(title);
-  await editor.getByLabel(/^學生，一行一個/).fill("陳小華");
+  await page.getByRole("button", { name: "新增名單" }).click();
+  const editor = page.getByRole("dialog", { name: "新增名單" });
+  await editor.getByLabel("名單名稱").fill(title);
+  await editor.getByLabel(/^內容，一行一個/).fill("陳小華");
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
 };
 // 打包版的 service worker 會接手請求，page.route 攔不到
@@ -50,22 +50,17 @@ test("登入回來先問要不要加；不加的登出後放回來，帳號的�
   await addRoster(page, "別人的班");
   await page.goto("/my/rosters?signed-in=1");
   const ask = page.getByRole("dialog", { name: "要把這台裝置的教材加入帳號嗎？" });
-  await expect(ask).toContainText("1 班名單");
+  await expect(ask).toContainText("1 份名單");
   expect(cloud.sent).toEqual([]);
   await ask.getByRole("button", { name: "不加入" }).click();
   await expect(page.getByRole("button", { name: "編輯三年二班" })).toBeVisible();
   await expect(page.getByRole("button", { name: "編輯別人的班" })).toHaveCount(0);
   await expect(page.getByText("名單數量")).toBeVisible();
-  // 投影時學生看得到，信箱平常遮著，點一下才看得到全部
-  const email = page.getByRole("main").getByText(/@example\.com$/);
-  await expect(email).toHaveText("tea***@example.com");
-  await email.click();
-  await expect(email).toHaveText("teacher@example.com");
-  await email.click();
-  await expect(email).toHaveText("tea***@example.com");
+  await expect(page.getByRole("main").getByText("teacher@example.com", { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/my\/rosters$/);
 
   await page.getByRole("button", { name: "帳號：teacher@example.com" }).click();
+  await expect(page.getByRole("menu").getByText("teacher@example.com", { exact: true })).toBeVisible();
   await expect(page.getByRole("menuitem", { name: "刪除帳號" })).toHaveCount(0);
   await page.getByRole("menuitem", { name: "登出" }).click();
   await page.getByRole("dialog", { name: "要登出嗎？" }).getByRole("button", { name: "登出" }).click();
@@ -210,7 +205,7 @@ test("單元頁的頂列也有我的教材、使用分享連結、使用回饋",
   await expect(page.getByRole("textbox", { name: "分享代碼" })).toBeVisible();
 });
 
-test("班級超過 10 班：標出只在這台的，左欄說怎麼補上；刪掉一班就自動存進帳號", async ({ page }) => {
+test("名單超過 10 份：標出只在這台的，左欄說怎麼補上；刪掉一份就自動存進帳號", async ({ page }) => {
   const cloud = await fakeCloud(page, []);
   await page.goto("/my/rosters");
   await page.evaluate(() => localStorage.setItem("class-rosters", JSON.stringify({ state: { rosters: Array.from({ length: 11 }, (_, i) => ({ id: `r${i}`, title: `第 ${i} 班`, names: ["甲"], updatedAt: 1 })) }, version: 0 })));
@@ -218,7 +213,7 @@ test("班級超過 10 班：標出只在這台的，左欄說怎麼補上；刪�
   await page.getByRole("button", { name: "加入我的帳號" }).click();
   const last = page.getByRole("button", { name: "編輯第 10 班" });
   await expect(last).toContainText("只在這台");
-  await expect(page.getByText("帳號最多存 10 班，「第 10 班」只在這台裝置。刪掉用不到的就會補上。")).toBeVisible();
+  await expect(page.getByText("帳號最多存 10 份，「第 10 班」只在這台裝置。刪掉用不到的就會補上。")).toBeVisible();
   await page.getByRole("button", { name: "編輯第 0 班" }).click();
   await page.getByRole("dialog").getByRole("button", { name: /刪除/ }).click();
   const sure = page.getByRole("dialog").getByRole("button", { name: /確定刪除/ });
@@ -281,4 +276,13 @@ test("滾過頭露出來的底色跟頁面一樣：單元以外是米白，單�
   }
   await page.goto("/timer");
   await expect.poll(under).toEqual(["rgb(253, 252, 248)", "rgb(253, 252, 248)"]);
+});
+
+test("設定卡的「已同步」跳到對的分頁：名單到名單、題庫到題庫", async ({ page }) => {
+  await fakeCloud(page, []);
+  await page.addInitScript(() => localStorage.setItem("library-sync", JSON.stringify({ state: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, cursor: 1, known: {}, removed: {}, skipped: {}, links: {} }, version: 0 })));
+  for (const [unit, href] of [["/draw/wheel", "/my/rosters"], ["/quiz/cannon", "/my/banks"]]) {
+    await page.goto(unit);
+    await expect(page.getByRole("link", { name: "已同步" })).toHaveAttribute("href", href);
+  }
 });

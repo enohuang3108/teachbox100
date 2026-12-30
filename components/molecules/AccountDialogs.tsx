@@ -16,7 +16,7 @@ export function AccountDialogs() {
   useEffect(() => {
     if (arriving()) void engine().then((m) => m.watch(), () => useSync.setState({ status: "failed" }));
   }, []);
-  const what = asking && [asking.lessons && `${asking.lessons} 堂課`, asking.banks && `${asking.banks} 份題庫`, asking.rosters && `${asking.rosters} 班名單`].filter(Boolean).join("、");
+  const what = asking && [asking.lessons && `${asking.lessons} 堂課`, asking.banks && `${asking.banks} 份題庫`, asking.rosters && `${asking.rosters} 份名單`].filter(Boolean).join("、");
   const join = (add: boolean) => void engine().then((m) => m.join(add));
   const signIn = () => void engine().then((m) => m.signIn()).catch(() => toast.error("現在連不上登入服務，請稍後再試"));
   const deleting = leaving?.act === "delete";

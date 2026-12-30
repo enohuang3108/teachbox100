@@ -2,7 +2,6 @@
 
 import { pages } from "@/app/pages.config";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
-import { AccessMenu, LESSON_LEVELS } from "@/components/my/AccessMenu";
 import { LinkCard, SHARED_OUT, tooOften, type LinkState } from "@/components/organisms/LinkCard";
 import { draftProblem, useRename } from "@/components/organisms/SaveLessonDialog";
 import { LinkError, closeLink, isStale } from "@/lib/lessons/link";
@@ -60,34 +59,43 @@ export function StopSharing({ onCancel, onConfirm }: { onCancel: () => void; onC
   return (
     <ConfirmDialog
       open
-      title="要改成只有自己嗎？"
+      title="要停止分享嗎？"
       description="拿到連結的人馬上打不開。之後再分享，會是新的連結。"
       cancel="取消"
-      confirm="只有自己"
+      confirm="停止分享"
       onCancel={onCancel}
       onConfirm={onConfirm}
     />
   );
 }
 
-/** 分享中的一堂課：QR code、連結、改名、更新、分享開關。課程清單與遊戲設定都開這一個 */
-export function LessonShareCard({ lesson, unit, onClose }: { lesson: Lesson; unit: ShareUnit; onClose: () => void }) {
+/** 還沒存好的課先用單元名稱佔位 */
+const unsaved = (unit: ShareUnit): Lesson => ({ v: 1, id: "", title: pages[unit].title, unit, setup: "", bank: null, updatedAt: 0 });
+
+/**
+ * 分享中的一堂課：QR code、連結、改名、更新、停止分享。課程清單與遊戲設定都開這一個。
+ * pending 是連結還沒好（產生中、失敗）：跟好了之後是同一個視窗，換一個的話會關掉重開、閃一下
+ */
+export function LessonShareCard({ lesson: saved, unit, pending, onRetry, onClose }: { lesson?: Lesson; unit: ShareUnit; pending?: LinkState; onRetry?: () => void; onClose: () => void }) {
+  const [blank] = useState(() => unsaved(unit));
+  const lesson = saved ?? blank;
   const { link, bank, saving, stale, save, stop } = useLessonLink(lesson, unit);
   const rename = useRename(lesson);
   const [stopping, setStopping] = useState(false);
   if (stopping) return <StopSharing onCancel={() => setStopping(false)} onConfirm={() => void stop().then((ok) => (ok ? onClose() : setStopping(false)))} />;
-  if (!link) return null;
+  if (!pending && !link) return null;
   return (
     <LinkCard
       title={lesson.title}
-      note={stale ? "內容改過了，別人看到的還是舊的。" : undefined}
+      note={!pending && stale ? "內容改過了，別人看到的還是舊的。" : undefined}
       facts={lessonFacts(unit, bank?.title ?? lesson.bank?.title)}
       qr="課程的 QR code"
-      link={{ state: "ok", url: `${location.origin}/s/${link.id}` }}
-      rename={rename}
+      link={pending ?? { state: "ok", url: `${location.origin}/s/${link!.id}` }}
+      rename={pending ? undefined : rename}
       busy={saving}
-      onUpdate={stale ? () => void save() : undefined}
-      access={<AccessMenu name={lesson.title} level="link" levels={LESSON_LEVELS} busy={saving} onPick={() => setStopping(true)} />}
+      onUpdate={!pending && stale ? () => void save() : undefined}
+      onStop={() => setStopping(true)}
+      onRetry={onRetry}
       onClose={onClose}
     />
   );
@@ -141,13 +149,11 @@ export function ShareAsLesson({ share, onCopy, onClose }: { share: ShareConfig; 
     })();
   }, [attempt, snapshot, unit, onCopy]);
 
-  if (ready && lesson) return <LessonShareCard lesson={lesson} unit={unit} onClose={onClose} />;
   return (
-    <LinkCard
-      title={lesson?.title ?? pages[unit].title}
-      facts={lessonFacts(unit, lesson?.bank?.title)}
-      qr="課程的 QR code"
-      link={failed ?? { state: "loading" }}
+    <LessonShareCard
+      lesson={lesson}
+      unit={unit}
+      pending={ready && lesson ? undefined : (failed ?? { state: "loading" })}
       onRetry={() => {
         setFailed(null);
         setAttempt((n) => n + 1);

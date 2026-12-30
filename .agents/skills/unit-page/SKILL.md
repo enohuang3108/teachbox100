@@ -168,9 +168,9 @@ payload 的壓縮與編碼在 `lib/share/codec.ts`；各單元只寫「設定 �
 - 第二站放難度上限，與題庫分開。
 - 第三站是輔助：要朗讀題目的單元用 `useAssistStep()`，只標注音的自己給一站 `key: "assist"`（照 `components/cannon/SetupPanel.tsx`）。注音開關由 `StepSetup` 的 `zhuyinStepKey="assist"` 接上。沒改過的欄位照全站設定頁的預設（讀的時候用 `useUnitSpeech()`、`useZhuyin(path)`，不直接讀 store）。
 
-### 班級名單與檢討
+### 我的名單與檢討
 
-- 填學生名單的框上面放 `RosterPicker`（`components/organisms/RosterPicker.tsx`），傳現在的字、示範名單與 `onPick`。名單仍存在單元自己的 store，選班級只是填進去。
+- 填學生名單的框上面放 `RosterPicker`（`components/organisms/RosterPicker.tsx`），傳現在的字、示範名單與 `onPick`。名單仍存在單元自己的 store，選名單只是填進去。
 - 出題的單元作答時叫 `logAnswer(unit, question, { who, choice, correct })`，開新的一局叫 `clearReview(unit)`（`lib/questions/review.ts`），結算的按鈕旁放 `<AnswerReview unit />`。用 `QuestResult` 的已經有了，傳 `unit` 就好。
 - 沒有檢討的結算畫面叫 `useFinished(unit)`（`lib/track.ts`），使用紀錄才知道玩完了；開始與時間由 `PageTemplate` 記。
 

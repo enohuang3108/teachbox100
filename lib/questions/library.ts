@@ -30,9 +30,23 @@ export const bankOverLimit = (banks: SavedBank[], draft: Pick<BankDraft, "id" | 
 
 export type BankDraft = Pick<SavedBank, "title" | "questions" | "off" | "grade" | "subject" | "behind"> & { id?: string };
 
+/** 瀏覽器的空間滿了（多半是有照片的翻牌課程佔的） */
+export class NoSpaceError extends Error {}
+
+/** 換掉整份清單。放不下就維持原樣、丟 NoSpaceError：不能畫面上有、重新整理就不見 */
+function storeBanks(banks: SavedBank[]) {
+  const before = useQuestionLibrary.getState().banks;
+  try {
+    useQuestionLibrary.setState({ banks });
+  } catch {
+    useQuestionLibrary.setState({ banks: before });
+    throw new NoSpaceError();
+  }
+}
+
 interface QuestionLibrary {
   banks: SavedBank[];
-  /** 有 id 改那份；沒有 id 時同名題庫視為同一份，否則加到清單。存完排最上面，回傳 id 給單元選用 */
+  /** 有 id 改那份；沒有 id 時同名題庫視為同一份，否則加到清單。存完排最上面，回傳 id 給單元選用。放不下丟 NoSpaceError */
   saveBank: (draft: BankDraft) => string;
   removeBank: (id: string) => void;
 }
@@ -47,7 +61,7 @@ export const useQuestionLibrary = create<QuestionLibrary>()(
         // 沒提到的（例如重新匯入 Excel）沿用原本那份的年級、科目與來源
         const { grade, subject, updatedAt } = get().banks.find((b) => b.id === same) ?? {};
         const saved: SavedBank = { grade, subject, ...more, id: same ?? crypto.randomUUID(), title, questions, off, updatedAt: newer(updatedAt) };
-        set({ banks: [saved, ...get().banks.filter((b) => b.id !== saved.id)] });
+        storeBanks([saved, ...get().banks.filter((b) => b.id !== saved.id)]);
         return saved.id;
       },
       removeBank: (id) => {
@@ -77,12 +91,11 @@ export function copyTitle(title: string, banks: Pick<SavedBank, "title">[]) {
   return name;
 }
 
-/** 加入別人的題庫，或換成作者的新版；加過的在原位更新。份數上限由呼叫的人先擋 */
+/** 加入別人的題庫，或換成作者的新版；加過的在原位更新。份數上限由呼叫的人先擋；放不下丟 NoSpaceError */
 export function putJoined({ id, title, questions, grade, subject, code, author, version }: SharedBank) {
-  useQuestionLibrary.setState(({ banks }) => {
-    const saved: SavedBank = { id, title, questions, off: [], grade, subject, updatedAt: newer(banks.find((b) => b.id === id)?.updatedAt), from: { code, author, version } };
-    return { banks: banks.some((b) => b.id === id) ? banks.map((b) => (b.id === id ? saved : b)) : [saved, ...banks] };
-  });
+  const { banks } = useQuestionLibrary.getState();
+  const saved: SavedBank = { id, title, questions, off: [], grade, subject, updatedAt: newer(banks.find((b) => b.id === id)?.updatedAt), from: { code, author, version } };
+  storeBanks(banks.some((b) => b.id === id) ? banks.map((b) => (b.id === id ? saved : b)) : [saved, ...banks]);
 }
 
 /** 勾選要出的題目 */

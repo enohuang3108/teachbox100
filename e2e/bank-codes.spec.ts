@@ -183,9 +183,16 @@ const ask = (page: Page) => page.getByRole("dialog", { name: "要公開這份題
 test("登入不問公開；左欄設定作者名稱，不能冒充官方", async ({ page }) => {
   const sent = await fakeAccount(page, [], { author: "", player: "", mine: {}, banks: {} });
   await page.goto("/my/banks?signed-in=1");
-  await page.getByRole("button", { name: "改作者名稱，現在是穿短褲的姚老師" }).click();
+  // 按下鉛筆只是原地變成可以打字，左邊的「作者名稱」與下面幾行都不動
+  const places = () => Promise.all(["作者名稱", "題庫數量"].map((text) => page.getByRole("main").getByText(text, { exact: true }).boundingBox()));
+  const edit = page.getByRole("button", { name: "改作者名稱，現在是穿短褲的姚老師" });
+  await expect(edit).toBeVisible();
+  const before = await places();
+  await edit.click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   const name = page.getByRole("textbox", { name: "作者名稱" });
+  await expect(name).toBeFocused();
+  expect(await places()).toEqual(before);
   await name.fill("<b>阿明");
   await expect(page.getByRole("button", { name: "儲存" })).toBeDisabled();
   await name.fill("教學箱子官方");

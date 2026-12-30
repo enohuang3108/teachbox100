@@ -9,6 +9,7 @@ import { STAGE_COLORS } from "@/components/home/stage";
 import { OpenShareLinkButton } from "@/components/molecules/OpenShareLinkButton";
 import { cn } from "@/lib/utils";
 import { Link } from "next-view-transitions";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
@@ -84,6 +85,22 @@ function useAtCatalog(home: boolean) {
 
 const BUTTON = "whitespace-nowrap px-2 py-2 text-[13px] min-[420px]:px-2.5 md:px-4 md:py-2.5 md:text-sm";
 
+/** 按了才載入，其他頁不用多背這一包 */
+const FindToolsDialog = dynamic(() => import("@/components/organisms/FindToolsDialog").then((m) => m.FindToolsDialog), { ssr: false });
+
+/** 「我的教材」裡用視窗找，不離開手上的清單 */
+function FindToolsButton() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className={`${PILL} ${BUTTON} max-md:hidden`}>
+        找教具
+      </button>
+      {open && <FindToolsDialog onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
 /**
  * 單元以外每一頁的頂列，桌機的位置與按鈕完全一樣，換頁時才不會跳。
  * 首頁浮在場景上，捲到目錄就收起「找教具」；手機的首頁把名字放在標題上面，其他頁把後兩顆收掉。
@@ -119,6 +136,8 @@ export const AppChrome = () => {
         </Link>
         {home ? (
           !atCatalog && <FindToolsLink className={`${PILL} ${BUTTON}`} />
+        ) : pathname?.startsWith("/my/") ? (
+          <FindToolsButton />
         ) : (
           <Link href="/#games" prefetch={false} className={`${PILL} ${BUTTON} max-md:hidden`}>
             找教具

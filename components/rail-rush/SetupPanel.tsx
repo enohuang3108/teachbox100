@@ -7,6 +7,7 @@ import { useAssistStep } from "@/components/organisms/AssistStep";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup } from "@/components/organisms/StepSetup";
 import { useFreshBank } from "@/components/organisms/useFreshBank";
+import { useFirstBank } from "@/lib/questions/first-bank";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
 import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, DIFFICULTY_CAP_LABEL, type Difficulty, type Question } from "@/lib/questions/types";
@@ -56,6 +57,7 @@ export function SetupPanel({
       : playableAll(active).length === 0
         ? "這份題庫沒有勾選可用的題目（只收選擇題與是非題）"
         : "這個難度上限抽不到題目，放寬一點";
+  useFirstBank({ game: "rail-rush", bankId, playing, playable: playableAll, onSelect: selectBank });
   const start = useFreshBank({ bankId, resuming: playing && !cancel, startsLater: mode === "team", blocker, startLabel, onStart });
 
   return (

@@ -1,7 +1,6 @@
 "use client";
 
 import { GoogleMark } from "@/components/atoms/GoogleMark";
-import { MaskedEmail } from "@/components/my/MaskedEmail";
 import { SIDE_ACTION, SideRow } from "@/components/my/SideRow";
 import { useSync, useSyncState } from "@/lib/library/state";
 import { LIMITS, type Kind } from "@/lib/library/items";
@@ -53,11 +52,11 @@ export const useAccount = () => {
   return { user: ready ? user : null, status, over };
 };
 
-/** 遊戲設定裡題庫、名單標題旁的小按鈕 */
-export function SyncButton() {
+/** 遊戲設定裡題庫、名單標題旁的小按鈕；href 是「我的教材」對應的分頁 */
+export function SyncButton({ href }: { href: "/my/banks" | "/my/rosters" }) {
   const { user, status } = useAccount();
   return user && status !== "expired" ? (
-    <Link href="/my/banks" className="text-caption text-muted-foreground hover:text-ink shrink-0 rounded px-1 py-2">
+    <Link href={href} className="text-caption text-muted-foreground hover:text-ink shrink-0 rounded px-1 py-2">
       {status === "syncing" ? "同步中…" : status === "failed" ? "還沒同步" : "已同步"}
     </Link>
   ) : (
@@ -82,7 +81,7 @@ export function Account({ what, count, max, children }: { what: string; count: s
               再試一次
             </button>
           ) : user && status !== "expired" ? (
-            <MaskedEmail email={user.email} />
+            <span className="text-ink min-w-0 truncate pr-3 font-bold">{user.email}</span>
           ) : (
             <span className="text-ink pr-3 font-bold">{user ? "先存在這台裝置" : "只存在這台裝置"}</span>
           )}

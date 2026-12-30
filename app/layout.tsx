@@ -134,7 +134,8 @@ export default function RootLayout({
             <AccountDialogs />
             <OfflineReadyToast />
             <ServiceWorker />
-            <Toaster position="bottom-right" />
+            {/* 提示一律在中間下方，不要在個別提示指定位置。手機的設定卡底列是開始鈕，要疊在它上面 */}
+            <Toaster position="bottom-center" mobileOffset={{ bottom: 112 }} />
             <Background />
             {children}
           </div>

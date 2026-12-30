@@ -82,7 +82,7 @@ describe("共享題庫", () => {
     const { rows } = await pg.query<{ n: number }>("select count(*)::int as n from public_banks where user_id = 'teachbox100'");
     expect(rows[0].n).toBe(52);
     const first = await searchPublic({ ...all, official: true });
-    expect(first.banks[0]).toMatchObject({ grade: 1, author: "TeachBox100" });
+    expect(first.banks[0]).toMatchObject({ grade: 1, author: "教學箱子" });
     expect(await titles({ official: true, grade: 1 })).not.toContain("老師的");
     expect(await titles({ grade: 1 })).toContain("老師的");
     // 照年級排，同年級照科目，一次給完
@@ -99,6 +99,20 @@ describe("共享題庫", () => {
     expect(again).toEqual({ written: ["改過"], settled: { codes: [code], listed: true } });
     await noteChanged(["public-banks"]);
     expect(await titles({ official: true, query: "改過" })).toEqual(["改過"]);
+  });
+
+  it("官方作者以前叫別的名字：重發就換成現在的，沒改內容的也換、照樣公開，加入的人也看得到新名字", async () => {
+    const official = ["g0", "g1"].map((id) => bank(id, T, { subject: "數學" }).data as SavedBank);
+    await publishOfficial(official);
+    await setAuthor("teachbox100", "舊名");
+    const codes = await Promise.all(["g0", "g1"].map((id) => codeOf(id, "teachbox100")));
+    const again = await publishOfficial(official);
+    expect(again.written).toEqual([]);
+    expect(again.settled.codes.toSorted()).toEqual(codes.toSorted());
+    await noteChanged(["public-banks"]);
+    const { banks } = await searchPublic({ ...all, official: true });
+    expect(banks.map((b) => b.author)).toEqual(["教學箱子", "教學箱子"]);
+    expect((await publishOfficial(official)).settled.codes).toEqual([]); // 名字對了就不再動
   });
 
   it("別人複製官方題目再放壞內容：下架那一份，官方的不受影響；官方的自己還是停用得掉，重發也不會放出來", async () => {
