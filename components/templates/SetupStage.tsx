@@ -90,6 +90,7 @@ export function SetupStage({
         <DialogPrimitive.Root open={open} modal={false} onOpenChange={(next) => !next && started && onClose()}>
           <DialogPrimitive.Content
             aria-describedby={undefined}
+            data-setup-card
             // 一進頁面不搶焦點；遊戲中打開才把焦點移進來
             onOpenAutoFocus={(event) => !started && event.preventDefault()}
             onInteractOutside={(event) => event.preventDefault()}

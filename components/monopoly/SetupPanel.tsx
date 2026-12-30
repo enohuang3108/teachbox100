@@ -6,6 +6,7 @@ import { Input } from "@/components/atoms/shadcn/input";
 import { Switch } from "@/components/atoms/shadcn/switch";
 import { defaultCharacterId } from "@/lib/monopoly/characters";
 import { DEFAULT_QUESTIONS } from "@/lib/monopoly/default-questions";
+import { fillPlayers, newPlayer } from "@/lib/monopoly/players";
 import { useMonopolyStore } from "@/lib/monopoly/store";
 import {
   BONUS_DEFAULT,
@@ -20,7 +21,6 @@ import {
   FIXED_BONUS_KEYS,
   GOAL_MONEY,
   OPTIONAL_BONUS_KEYS,
-  PLAYER_COLORS,
   lateStartStep,
   type AwardKey,
   type EndCondition,
@@ -191,39 +191,10 @@ export function SetupPanel({
       draftPlayers.length !== playerCount ||
       draftPlayers.some((p) => !p.character)
     ) {
-      // 一位一位補，後面的人才避得開前面用掉的顏色與角色
-      const next: PlayerInput[] = [];
-      for (let i = 0; i < playerCount; i++) {
-        const existing = draftPlayers[i];
-        next.push(
-          existing
-            ? { ...existing, character: existing.character || defaultCharacterId(i) }
-            : newPlayer(i, next),
-        );
-      }
-      setPlayers(next);
+      setPlayers(fillPlayers(draftPlayers, playerCount));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playerCount]);
-
-  function newPlayer(i: number, others: PlayerInput[]): PlayerInput {
-    const usedColors = others.map((p) => p.color);
-    const usedChars = others.map((p) => p.character);
-    return {
-      name: `玩家${i + 1}`,
-      color:
-        // 色盤照色系排，每次跳 7 格（20 色跳完不重複），相鄰的玩家才分得清
-        PLAYER_COLORS.map((_, k) => PLAYER_COLORS[((i + k) * 7) % PLAYER_COLORS.length]).find(
-          (c) => !usedColors.includes(c),
-        ) ??
-        PLAYER_COLORS[i % PLAYER_COLORS.length],
-      character:
-        Array.from({ length: 40 }, (_, k) => defaultCharacterId(i + k)).find(
-          (id) => !usedChars.includes(id),
-        ) ?? defaultCharacterId(i),
-      difficulty: "normal",
-    };
-  }
 
   function updatePlayer(index: number, patch: Partial<PlayerInput>) {
     setPlayers(

@@ -87,7 +87,9 @@ export function QuestionBankStep({
     <section className="space-y-5">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-h3 text-ink whitespace-nowrap">要用哪份題庫？</h3>
-        <SyncButton />
+        <div data-setup-account className="contents">
+          <SyncButton />
+        </div>
       </header>
       {/* 整個清單都收拖進來的 Excel */}
       <div

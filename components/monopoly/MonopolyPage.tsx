@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore, type ComponentType, type ReactNode } from "react";
 import { pages, type PageWithKey } from "@/app/pages.config";
 import { GoalChip } from "@/components/monopoly/GoalChip";
 import type { GameProps } from "@/components/monopoly/MonopolyGame";
@@ -15,8 +15,11 @@ import { startGame } from "@/lib/monopoly/rules";
 import { useMonopolyStore } from "@/lib/monopoly/store";
 import { activeQuestions, useSelectedBank } from "@/lib/questions/library";
 import { useSharedSetup } from "@/lib/share/useSharedSetup";
+import { setupBootScript, setupReady } from "@/lib/setup-boot";
 import { cn } from "@/lib/utils";
 
+const BOOT = setupBootScript("monopoly-game");
+const never = () => () => {};
 const pageInfo: PageWithKey = { ...pages.monopoly, key: "monopoly" };
 
 /**
@@ -25,6 +28,8 @@ const pageInfo: PageWithKey = { ...pages.monopoly, key: "monopoly" };
  */
 export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<GameProps>; preload: () => void; canvas?: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
+  // 讀得到這台存的東西了。直接開網址時，HTML 與 React 接手的那一次還不行；站內換頁一開始就可以
+  const known = useSyncExternalStore(never, () => true, () => false);
   // 換一局就換 key：走到一半的棋子、排隊中的過場都不留到下一局
   const [round, setRound] = useState(0);
   const [setupOpen, setSetupOpen] = useState(false);
@@ -60,8 +65,12 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
     },
   });
 
-  const started = hydrated && game !== null;
-  const open = hydrated && (!started || setupOpen);
+  // 設定卡在 HTML 裡就開著，先用預設的設定畫
+  const started = known && game !== null;
+  const open = !started || setupOpen;
+  useLayoutEffect(() => {
+    if (known) setupReady();
+  }, [known]);
   const resume = () => setSetupOpen(false);
   // 設定、暫停、說明、確認視窗任何一個開著就停錶；關掉時把停掉的時間補回去
   const hold = setupOpen || pause.frozen;
@@ -106,6 +115,8 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
   );
 
   return (
+    <>
+    <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: BOOT }} />
     <PageTemplate
         page={pageInfo}
         track={over ? "award" : "play"}
@@ -142,5 +153,6 @@ export function MonopolyPage({ Game, preload, canvas }: { Game: ComponentType<Ga
           </SfxMuted>
         </div>
     </PageTemplate>
+    </>
   );
 }

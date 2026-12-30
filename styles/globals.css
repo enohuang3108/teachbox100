@@ -292,6 +292,29 @@ html[data-engine-hold] body {
   display: none;
 }
 
+/* 設定卡寫在 HTML 裡：老師存過的跟預設不同，React 換上以前先蓋住，不會先看到別的再跳（lib/setup-boot.ts） */
+html[data-setup-wait] :is([data-setup-card], [data-setup-body]),
+[data-setup-body][data-still],
+[data-setup-card][data-still][data-state="open"] {
+  animation: none;
+}
+html[data-setup-wait~="play"] [data-setup-card] {
+  display: none;
+}
+html[data-setup-wait~="body"] [data-setup-body] > *,
+html[data-setup-wait~="summary"] [data-setup-summary],
+html[data-setup-wait~="account"] [data-setup-account] {
+  visibility: hidden;
+}
+html[data-setup-wait~="body"] [data-setup-body]::before {
+  content: "";
+  display: block;
+  height: 14rem;
+  margin-bottom: -14rem;
+  border-radius: 1rem;
+  background: var(--secondary);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

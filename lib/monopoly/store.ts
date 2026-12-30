@@ -2,6 +2,7 @@ import { clearReview } from "@/lib/questions/review";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { adoptLegacyBank } from "@/lib/questions/library";
+import { fillPlayers } from "./players";
 import { defaultRng } from "./rng";
 import {
   answerCardQuiz,
@@ -103,7 +104,8 @@ export const useMonopolyStore = create<MonopolyStore>()(
       game: null,
       draftSettings: DEFAULT_SETTINGS,
       bankId: null,
-      draftPlayers: [],
+      // 一開始就排好：設定卡寫在 HTML 裡，不能等瀏覽器補
+      draftPlayers: fillPlayers([], DEFAULT_SETTINGS.playerCount),
       pausedAt: null,
       rosterChanged: false,
 
