@@ -185,6 +185,23 @@ describe("給誰用", () => {
     await pg.exec("update bank_shares set choice = 'share', open = false, reason = 'names'");
     await setLevel("u1", "a", "public");
     expect(await state()).toEqual({ a: true });
+    // 被停用又放行過的走另一條路，也一樣要重新選
+    const { code } = (await readSharing("u1")).banks.a;
+    await admin("hide", code);
+    await admin("restore", code);
+    await pg.exec("update bank_shares set choice = 'share', open = false, reason = 'names'");
+    await sync("u1", [bank("a", T + 3)]);
+    await sync("u1", [bank("a", T + 4)]);
+    expect(await state()).toEqual({ a: "private" });
+  });
+
+  it("隱藏中、但原本就因為姓名沒公開的：放行後不會公開", async () => {
+    await sync("u1", [bank("a"), bank("b")]);
+    await admin("hide", (await readSharing("u1")).banks.a.code);
+    await admin("hide", (await readSharing("u1")).banks.b.code);
+    await pg.exec("delete from public_banks where bank_id = 'a'");
+    await pg.exec(await readFile("db/migrations/0013_hidden_unlisted_banks.sql", "utf8"));
+    expect((await pg.query("select bank_id, choice from bank_shares order by bank_id")).rows).toEqual([{ bank_id: "a", choice: null }, { bank_id: "b", choice: "share" }]);
   });
 
   it("存只有自己的題庫、改名單，不讓公開題庫的清單重查；一次存 50 份也只來回幾趟", async () => {

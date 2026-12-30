@@ -124,8 +124,8 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
     out.codes.push(code);
     // 先鎖這一列再看有沒有被擋：同時有人檢舉，才不會用剛才的結果把隱藏蓋回去
     await query("select 1 from bank_shares where user_id = $1 and bank_id = $2 for update", [userId, row.id]);
-    // 收回之後畫面顯示的是關著：選過的公開不算數了，補到題數時不會悄悄又公開
-    const reset = held === "small";
+    // 收回之後畫面顯示的是關著：選過的公開不算數了，補到題數時不會悄悄又公開。舊版因為姓名擋下的也是
+    const reset = held === "small" || row.reason === "names";
     // 被檢舉後改乾淨、管理者放行了那一版，再改回被檢舉的這一版：他沒看過這一版，先停下來
     if (held === null)
       await query(
