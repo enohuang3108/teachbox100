@@ -12,6 +12,7 @@ import { AskUpdate } from "@/components/atoms/ConfirmDialog";
 import { publish } from "@/lib/lessons/publish";
 import { lessonDraft } from "@/lib/lessons/setup";
 import { bytesOf, MAX_ITEM_BYTES } from "@/lib/library/items";
+import { reportFull } from "@/lib/library/space-report";
 import { useSyncState } from "@/lib/library/state";
 import type { ShareConfig, ShareUnit } from "@/lib/share/units";
 import { track } from "@/lib/track";
@@ -21,6 +22,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
 
 const NO_ROOM = "這台裝置的空間不夠，這次沒有存。先到「我的教材」刪掉用不到的課程，已經存好的都還在";
+
+const noRoom = () => {
+  reportFull("lesson");
+  return NO_ROOM;
+};
 
 /** 伺服器收不下的一份會讓整個帳號都不能同步，存之前先擋；多留的是 id 與時間 */
 export const draftProblem = (draft: LessonDraft) =>
@@ -155,7 +161,7 @@ export function SaveLessonDialog({ config, onSaved, onClose }: { config: ShareCo
     const problem = draftProblem(draft);
     if (problem) return problem;
     const id = old?.id ?? crypto.randomUUID();
-    if (!saveLesson({ ...draft, id })) return NO_ROOM;
+    if (!saveLesson({ ...draft, id })) return noRoom();
     onSaved(id);
     track("save-lesson", { unit });
     keepSynced();
@@ -205,7 +211,7 @@ export function useRename(lesson: Lesson) {
     rename: (title: string) => {
       // 開著視窗時可能同步到新的內容，拿現在的那份改
       const now = useLessonLibrary.getState().lessons.find((g) => g.id === lesson.id) ?? lesson;
-      if (title !== now.title && !saveLesson({ ...now, title })) return NO_ROOM;
+      if (title !== now.title && !saveLesson({ ...now, title })) return noRoom();
       keepSynced();
       return null;
     },

@@ -19,9 +19,12 @@ import { DIFFICULTIES, difficultyOf } from "@/lib/questions/types";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { Check, Plus } from "lucide-react";
-import { Link } from "next-view-transitions";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+
+/** 按了才載入 */
+const FindToolsDialog = dynamic(() => import("@/components/organisms/FindToolsDialog").then((m) => m.FindToolsDialog), { ssr: false });
 
 const PRESS = "transition-[background-color,transform] duration-hover ease-out active:scale-[0.97]";
 const SORTS = [
@@ -59,7 +62,7 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
   const code = bankCodeFrom(typed);
   const [attempt, setAttempt] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [dialog, setDialog] = useState<{ kind: "view" | "report"; bank: PublicBank } | null>(null);
+  const [dialog, setDialog] = useState<{ kind: "view" | "report"; bank: PublicBank } | { kind: "play" } | null>(null);
   /** 預覽過的題目，一批一批接上去；關掉再開不用重拿 */
   const [read, setRead] = useState<Record<string, BankPage>>({});
   const fetching = useRef(new Set<string>());
@@ -198,7 +201,7 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
     if (viewId && viewCode && have < total) readMore({ id: viewId, code: viewCode }, have).catch(() => toast.error("後面的題目暫時拿不到，請稍後再試"));
   }, [viewId, viewCode, have, total, readMore]);
 
-  /** 還沒加入是「加入我的題庫」，加過的帶去選遊戲 */
+  /** 還沒加入是「加入我的題庫」，加過的開目錄選遊戲 */
   const action = (bank: PublicBank, long = false) => {
     const own = isMine(bank) ? banks.find((b) => mine[b.id]?.code === bank.code)?.id : isJoined(bank) ? bank.id : undefined;
     if (isMine(bank) && !(onUse && own)) return null;
@@ -210,8 +213,8 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
         </Button>
       );
     return isJoined(bank) ? (
-      <Button asChild className={cn(pill, "bg-paper text-ink ring-ink/15 hover:bg-sand ring-1")}>
-        <Link href="/#games">去玩</Link>
+      <Button aria-label={`去玩${bank.title}`} onClick={() => setDialog({ kind: "play" })} className={cn(pill, "bg-paper text-ink ring-ink/15 hover:bg-sand ring-1")}>
+        去玩
       </Button>
     ) : (
       <Button disabled={joining !== null} aria-label={`把${bank.title}加入我的題庫`} onClick={() => void join(bank)} className={cn(pill, "bg-ink text-paper hover:bg-ink/85")}>
@@ -351,6 +354,7 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
           }
         />
       )}
+      {dialog?.kind === "play" && <FindToolsDialog onClose={() => setDialog(null)} />}
       {dialog?.kind === "report" && <ReportDialog bank={dialog.bank} onClose={() => setDialog(null)} />}
     </>
   );

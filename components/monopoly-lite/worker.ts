@@ -83,6 +83,9 @@ type Tile = (typeof tiles)[number];
 
 /** 排隊等著畫的面：字型、圖、換地主都只標記，每格最多花這麼多毫秒（至少畫一張），運鏡才不會頓 */
 const PAINT_MS = 3;
+/** 字型、最後一張圖什麼時候到（絕對時間）：太慢時送去 Sentry，看得出慢在哪一邊 */
+const ready = { text: 0, pictures: 0 };
+const clock = () => performance.timeOrigin + performance.now();
 let lettered = false, imagesLeft = BOARD.filter((t) => t.image).length, reported = false;
 const board = scratch(FACE), portrait = scratch(PORTRAIT);
 const repaint = (t: Tile) => { t.stale = true; };
@@ -106,7 +109,7 @@ function paintSome(r: Renderer) {
     p.mat.map = p.map; p.mat.color = [1, 1, 1];
     p.image.close(); portraits.set(character, { ...p, image: null });
   }
-  if (!reported && lettered && !imagesLeft && ![...portraits.values()].some((p) => p.loading)) { reported = true; post({ type: "tiles" }); }
+  if (!reported && lettered && !imagesLeft && ![...portraits.values()].some((p) => p.loading)) { reported = true; post({ type: "tiles", ...ready }); }
 }
 const waiting = () => tiles.some((t) => t.stale) || [...portraits.values()].some((p) => p.image) || (!reported && lettered && !imagesLeft);
 
@@ -345,7 +348,7 @@ const stage = runStage<MonopolyFile>({
     dice.start(origin, m);
     stage.whenLoaded(() => { setPlayers(first.players, null, true); fresh = true; }, "players");
     stage.whenLoaded(() => {
-      for (const t of tiles) if (t.tile.image) void picture(t.tile.image).then((image) => { imagesLeft--; t.image = image; repaint(t); });
+      for (const t of tiles) if (t.tile.image) void picture(t.tile.image).then((image) => { imagesLeft--; ready.pictures = clock(); t.image = image; repaint(t); });
     });
   },
   step,
@@ -357,7 +360,7 @@ const stage = runStage<MonopolyFile>({
     if (data.type === "mount") {
       openImages();
       fresh = true;
-      if (reported) post({ type: "tiles" });
+      if (reported) post({ type: "tiles", ...ready });
       const again = data.fresh || over;
       over = false;
       if (again) stage.whenLoaded(() => reset(data.touring));
@@ -367,7 +370,7 @@ const stage = runStage<MonopolyFile>({
     else if (data.type === "land") {
       if (still()) return;
       const { x, z } = CELLS[data.pos]; ring.position.set(x, TOP + 0.03, z); ringMat.color = linear(data.color); ring.visible = true; ringAt = performance.now(); dirty = true;
-    } else if (data.type === "fonts") void loadTextFonts(data.faces).finally(() => { lettered = true; tiles.forEach(repaint); });
+    } else if (data.type === "fonts") void loadTextFonts(data.faces).finally(() => { lettered = true; ready.text = clock(); tiles.forEach(repaint); });
     else if (data.type === "lose") gl?.getExtension("WEBGL_lose_context")?.loseContext();
     else dice.message(data);
   },

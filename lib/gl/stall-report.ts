@@ -1,6 +1,6 @@
 // 3D 停住就送一筆到 Sentry（feature:3d-engine），用來找「載入到一半不動、重新整理才好」的原因。只回報，不重開引擎。
 // 只在頁面這一側跑：不要從 shell.ts、lite-unit.ts import，那兩個會打進 HTML 裡的啟動程式。
-import * as Sentry from "@sentry/nextjs";
+import { report } from "@/lib/report";
 import type { EngineState } from "./shell";
 import { createStallWatch, isQuickReload, type Leaving } from "./stall-watch";
 
@@ -11,19 +11,8 @@ type Facts = Record<string, string | number | boolean | null>;
 const warmed = new WeakMap<EngineState, string>();
 export const noteWarm = (state: EngineState | null, path: string) => { if (state) warmed.set(state, path); };
 
-const pathOnly = (url: unknown) => { try { return new URL(String(url), location.origin).pathname; } catch { return ""; } };
-/** 分享連結的 # 後面是名單、按鈕的說明有隊名：操作紀錄只留換頁的路徑，網址只留路徑 */
-const scrub = (event: Sentry.Event): Sentry.Event => ({
-  ...event,
-  request: event.request && { ...event.request, url: location.origin + location.pathname, query_string: undefined, headers: { "User-Agent": navigator.userAgent } },
-  breadcrumbs: event.breadcrumbs?.filter((b) => b.category === "navigation").map((b) => ({ ...b, data: { from: pathOnly(b.data?.from), to: pathOnly(b.data?.to) } })),
-});
-
-function send(phase: string, unit: string, level: "warning" | "info", facts: Facts) {
-  Sentry.withScope((scope) => {
-    scope.addEventProcessor(scrub);
-    Sentry.captureMessage(`3D engine ${phase}`, { level, tags: { feature: "3d-engine", phase, unit }, fingerprint: ["3d-engine", phase], extra: facts });
-  });
+export function send(phase: string, unit: string, level: "warning" | "info", facts: Facts) {
+  report(`3D engine ${phase}`, { level, tags: { feature: "3d-engine", phase, unit }, fingerprint: ["3d-engine", phase], extra: facts });
 }
 
 let reloadChecked = false;
