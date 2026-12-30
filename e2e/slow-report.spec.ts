@@ -53,3 +53,16 @@ test("瀏覽器空間滿了：題庫存不進去時送一筆，只有大小，�
   expect(full()[0]).toMatch(/"total":\d{6,}/);
   expect(full()[0]).not.toMatch(/秘密/);
 });
+
+test("一般的錯誤回報：看得到按過按鈕，看不到按鈕說明裡的班級名稱", async ({ page }) => {
+  const sent = await envelopes(page);
+  await page.addInitScript(() => localStorage.setItem("class-rosters", JSON.stringify({ state: { rosters: [{ id: "a", title: "秘密班級", names: ["甲"], updatedAt: 1 }] }, version: 0 })));
+  await page.goto("/my/rosters");
+  await page.getByRole("button", { name: "刪除秘密班級" }).click();
+  await page.evaluate(() => void setTimeout(() => { throw new Error("測試用的錯誤"); }));
+  const errors = () => sent.filter((body) => body.includes("測試用的錯誤"));
+  await expect.poll(() => errors().length).toBeGreaterThan(0);
+  expect(errors()[0]).toContain("[aria-label]");
+  await page.waitForTimeout(6_000); // 錄影與效能紀錄晚一點才送
+  expect(sent.filter((body) => body.includes("秘密班級"))).toEqual([]);
+});
