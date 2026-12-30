@@ -14,7 +14,7 @@ KEEP_DAYS=30 # 跟網站的隱私權說明一致，改了兩邊一起改
 FOLDER=gdrive:teachbox100-backup
 RCLONE=rclone/rclone:1.76.1
 CHECK="backup-check-$$"
-[[ "$(cat recipient.txt 2>/dev/null)" == age1* ]] || { echo "recipient.txt 還沒放加密用的公鑰，見 README 第 2 步"; exit 1; }
+[[ "$(cat recipient.txt 2>/dev/null)" == age1* ]] || { echo "recipient.txt 還沒放加密用的公鑰，見 docs/backup.md 第 2 步"; exit 1; }
 
 umask 077
 tmp=$(mktemp -d)

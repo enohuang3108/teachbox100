@@ -23,6 +23,7 @@
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:backup": "node scripts/db-backup.mjs backup",
     "db:restore": "node scripts/db-backup.mjs restore",
+    "db:drill": "node --conditions=react-server --disable-warning=ExperimentalWarning scripts/cloud-backup/drill.mjs",
     "share:migrate": "node --conditions=react-server --env-file-if-exists=.env.local scripts/migrate-short-links.mjs",
     "audit:fix": "pnpm audit || pnpm audit --fix=override; pnpm install --lockfile-only && (git diff --quiet pnpm-workspace.yaml pnpm-lock.yaml || (git add pnpm-workspace.yaml pnpm-lock.yaml && git commit -m 'chore(deps): apply pnpm audit override fixes'))"
   },
