@@ -112,6 +112,7 @@
 - `DATA_KEY` 弄丟，已存的內容就救不回來，要另外備份。
 - Neon 免費方案只能回到 6 小時內，手動快照 1 份。另外用 `pnpm db:backup` 存一份到自己的電腦（`scripts/db-backup.mjs`，
   存完會真的還原一次確認，超過 30 天的自動刪）；要還原就在 Neon 建一個空的資料庫，跑 `pnpm db:restore <備份檔>`，再換掉連線字串。
+- 每天由 GitHub Actions 自動備份、加密後存到 Google Drive，留 30 天（`scripts/cloud-backup/README.md`）。
 - 付款那一刻 Neon 連不上，名字先記在 Redis，下次讀名單時補進來，不影響付款。
 - 已經發出去的 Redis 短連結要繼續打得開，用 `pnpm share:migrate` 搬進 Neon，代碼不變。
   `#setup=` 完整連結 2026-12-30 決定不再支援，打開時說明原因；存進資料庫的內容仍是這個格式，解碼要留著。
