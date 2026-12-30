@@ -73,6 +73,8 @@ export interface Draw {
   dirty?: boolean;
   /** 重複擺放改了也不自動重畫陰影圖，由呼叫的人用 invalidateShadow 決定（首頁一直走動的人羊，陰影隔幾格才更新） */
   lazyShadow?: boolean;
+  /** 一直慢慢飄、別的東西都不動的（熱氣球）：影子動了叫 driftShadow，只補它那一塊，其他的影子用存好的。要有 bounds */
+  drifts?: boolean;
   /** 影子兩面都投（three.js 的 DoubleSide）：只有一層的紙用，一般實心的東西只投背面 */
   castBoth?: boolean;
   /** 半透明的畫的順序（three.js 的 renderOrder）：小的先畫，一樣的才由遠到近 */
@@ -104,6 +106,22 @@ function inside(p: Planes, d: Draw) {
   const r = d.bounds.r * scale;
   for (let k = 0; k < 24; k += 4) if (p[k] * x + p[k + 1] * y + p[k + 2] * z + p[k + 3] < -r) return false;
   return true;
+}
+
+/** 包圍球在陰影圖上佔的範圍（像素 [x0, y0, x1, y1]，多留 2 像素給取樣）；m 是光的投影×檢視（正交） */
+export function shadowRect(m: ArrayLike<number>, draws: Draw[], size: number): [number, number, number, number] {
+  const out: [number, number, number, number] = [size, size, 0, 0];
+  for (const { model: w, bounds } of draws) {
+    if (!bounds) return [0, 0, size, size];
+    const [cx, cy, cz] = bounds.c, at = [0, 1, 2].map((r) => w[r] * cx + w[4 + r] * cy + w[8 + r] * cz + w[12 + r]);
+    const r = bounds.r * Math.max(...[0, 4, 8].map((c) => Math.hypot(w[c], w[c + 1], w[c + 2])));
+    for (let k = 0; k < 2; k++) {
+      const mid = m[k] * at[0] + m[4 + k] * at[1] + m[8 + k] * at[2] + m[12 + k], half = r * Math.hypot(m[k], m[4 + k], m[8 + k]);
+      out[k] = Math.min(out[k], Math.max(0, Math.floor(((mid - half + 1) / 2) * size) - 2));
+      out[k + 2] = Math.max(out[k + 2], Math.min(size, Math.ceil(((mid + half + 1) / 2) * size) + 2));
+    }
+  }
+  return out;
 }
 
 const ATTR = { aPos: 0, aNor: 1, aInst: 2, aInstColor: 6, aColor: 7, aUv: 8 } as const;
@@ -191,8 +209,25 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
 
   // ---------- 陰影圖：深度貼圖＋硬體比較（three.js 的 PCF 也是這樣，LinearFilter 一次取 4 點） ----------
   let shadowSize = 0, shadowTex: WebGLTexture | null = null, shadowFbo: WebGLFramebuffer | null = null, shadowDirty = true;
+  // 不動的影子存一份底圖：只有 drifts 的東西動時，從底圖把它走過的那一塊複製回來再補畫它。第一次叫 driftShadow 才建
+  let baked: WebGLFramebuffer | null = null, bakedBuffer: WebGLRenderbuffer | null = null, bakedFresh = false, drifted = false, driftAt: [number, number, number, number] | null = null;
+  function dropBaked() {
+    if (baked) { gl.deleteFramebuffer(baked); gl.deleteRenderbuffer(bakedBuffer); }
+    baked = bakedBuffer = null; bakedFresh = false; driftAt = null;
+  }
+  function bakedMap() {
+    if (baked) return;
+    bakedBuffer = gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER, bakedBuffer);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, shadowSize, shadowSize);
+    baked = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, baked);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, bakedBuffer);
+    gl.drawBuffers([gl.NONE]);
+  }
   function shadowMap(size: number) {
     if (size === shadowSize) return;
+    dropBaked();
     if (shadowTex) gl.deleteTexture(shadowTex);
     if (shadowFbo) gl.deleteFramebuffer(shadowFbo);
     shadowSize = size;
@@ -402,6 +437,56 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     drawCalls.last++;
   }
 
+  /** 把投影子的畫進現在綁著的陰影圖 */
+  function castInto(casters: Draw[]) {
+    gl.cullFace(gl.FRONT);
+    for (const inst of [false, true]) {
+      const p = inst ? programs.depthInst : programs.depth;
+      gl.useProgram(p.program);
+      gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
+      for (const d of casters) if (!!d.instances === inst && !cutout(d.mat)) {
+        if (d.castBoth) gl.disable(gl.CULL_FACE);
+        submit(d, p);
+        if (d.castBoth) gl.enable(gl.CULL_FACE);
+      }
+    }
+    // 挖空的貼圖：影子也要照貼圖的形狀
+    for (const d of casters) {
+      if (!cutout(d.mat)) continue;
+      const p = programFor("depthUv", d.instances ? ["INSTANCED"] : []);
+      gl.useProgram(p.program);
+      gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
+      gl.uniform1f(p.u("uAlphaTest"), d.mat.alphaTest!); gl.uniform1f(p.u("uOpacity"), d.mat.opacity ?? 1);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textureOf(d.mat.map!)); gl.uniform1i(p.u("uMap"), 1);
+      submit(d, p);
+    }
+  }
+
+  /** 只有 drifts 的東西動了：底圖還沒存（或別的影子變過）就先存，再補它上次與這次佔的那一塊 */
+  function redrift(casters: Draw[]) {
+    const movers = casters.filter((d) => d.drifts), now = shadowRect(lightViewProj, movers, shadowSize), old = driftAt;
+    bakedMap();
+    gl.viewport(0, 0, shadowSize, shadowSize);
+    if (!bakedFresh) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, baked);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      castInto(casters.filter((d) => !d.drifts));
+      bakedFresh = true;
+    }
+    // 整張剛重畫過就不知道它上次在哪：整張複製
+    const [x0, y0, x1, y1] = old ? [Math.min(old[0], now[0]), Math.min(old[1], now[1]), Math.max(old[2], now[2]), Math.max(old[3], now[3])] : [0, 0, shadowSize, shadowSize];
+    if (x1 > x0 && y1 > y0) {
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, baked);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, shadowFbo);
+      gl.blitFramebuffer(x0, y0, x1, y1, x0, y0, x1, y1, gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+      castInto(movers);
+    }
+    driftAt = now;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    drawCalls.shadow = drawCalls.last;
+  }
+
   function render(draws: Draw[]) {
     drawCalls.last = 0; drawCalls.shadow = 0;
     const live = draws.filter((d) => d.visible !== false && (!d.instances || d.instances.count > 0));
@@ -412,36 +497,18 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     live.forEach(vaoOf); // 改過的重複擺放先上傳，陰影才知道要不要重畫
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
+    const casters = () => live.filter((d) => d.cast && inside(lightPlanes, d));
     if (shadowDirty && shadowFbo) {
       // 陰影圖只在投影子的東西動了才重畫（場景不動時整段跳過）
       gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
       gl.viewport(0, 0, shadowSize, shadowSize);
       gl.clear(gl.DEPTH_BUFFER_BIT);
-      gl.cullFace(gl.FRONT);
-      for (const inst of [false, true]) {
-        const p = inst ? programs.depthInst : programs.depth;
-        gl.useProgram(p.program);
-        gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
-        for (const d of live) if (d.cast && !!d.instances === inst && !cutout(d.mat) && inside(lightPlanes, d)) {
-          if (d.castBoth) gl.disable(gl.CULL_FACE);
-          submit(d, p);
-          if (d.castBoth) gl.enable(gl.CULL_FACE);
-        }
-      }
-      // 挖空的貼圖：影子也要照貼圖的形狀
-      for (const d of live) {
-        if (!d.cast || !cutout(d.mat) || !inside(lightPlanes, d)) continue;
-        const p = programFor("depthUv", d.instances ? ["INSTANCED"] : []);
-        gl.useProgram(p.program);
-        gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
-        gl.uniform1f(p.u("uAlphaTest"), d.mat.alphaTest!); gl.uniform1f(p.u("uOpacity"), d.mat.opacity ?? 1);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textureOf(d.mat.map!)); gl.uniform1i(p.u("uMap"), 1);
-        submit(d, p);
-      }
+      castInto(casters());
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      shadowDirty = false;
+      shadowDirty = false; bakedFresh = false; driftAt = null;
       drawCalls.shadow = drawCalls.last;
-    }
+    } else if (drifted && shadowFbo) redrift(casters());
+    drifted = false;
     gl.viewport(0, 0, width, height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -605,6 +672,8 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     freeGeo,
     setShadowSize: shadowMap,
     invalidateShadow() { shadowDirty = true; },
+    /** 只有標了 drifts 的東西動了 */
+    driftShadow() { drifted = true; },
     render,
     dispose() {
       Object.values(programs).forEach((p) => gl.deleteProgram(p.program));

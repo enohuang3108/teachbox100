@@ -40,7 +40,7 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
   /** 舞台上後來才放的節點（下棋時複製出來的棋）：畫的時候接在 statics 後面 */
   let live: Draw[] = [];
   let file: F | null = null, renderer: Renderer | null = null, insets: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
-  let arrived = 0, total = Infinity, shadowMoved = true, last = 0, settleUntil = 0;
+  let arrived = 0, total = Infinity, shadowMoved = true, shadowDrifted = false, last = 0, settleUntil = 0;
   /** 上次畫的時候到了幾份、畫布換過幾次大小 */
   let drawnItems = -1, drawnSize = -1;
   const queued: { key?: string; run: () => void }[] = [];
@@ -97,7 +97,9 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
     drawnItems = arrived; drawnSize = viewport.version;
     for (const root of roots) root.node.updateWorld(root.parent);
     unit.camera(t, dt, r);
-    if (shadowMoved) { r.invalidateShadow(); shadowMoved = false; }
+    if (shadowMoved) r.invalidateShadow();
+    else if (shadowDrifted) r.driftShadow();
+    shadowMoved = shadowDrifted = false;
     r.render(live.length ? statics.concat(live) : statics);
     unit.after?.(r);
     if (arrived === total) shell.complete({ drawCalls: r.drawCalls.last });
@@ -143,6 +145,8 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
     setLight(light: NonNullable<SceneFile["light"]>) { file!.light = light; if (renderer) { renderer.setLight(light); viewport.shadow(light.size); } shadowMoved = true; },
     /** 影子要重畫 */
     moved() { shadowMoved = true; },
+    /** 只有標了 drifts 的東西（一直飄的熱氣球）影子要更新：比 moved 省很多 */
+    drifted() { shadowDrifted = true; },
     /** 場景到齊才做；還沒到齊先排隊，到齊的當下照順序補做。有 key 的只留最後一個（例如盤面：只要最新的） */
     whenLoaded(run: () => void, key?: string) {
       if (stage.loaded) return run();
