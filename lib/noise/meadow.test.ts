@@ -3,20 +3,32 @@ import { MAX_ANIMALS } from "./herd";
 import { BEASTS, DEMO, HILLS, ROCKS, SPECIES, STREAM, TREES, arrivals, createMeadow, trackOf, type Pose } from "./meadow";
 
 const FPS = 60;
+const play = { count: 0, alert: false, scares: 0, demo: false };
 /** 身體用前後兩個圓代表 */
 const circles = (p: Pose, i: number) => {
-  const { kind, size } = BEASTS[i], { half, r } = SPECIES[kind].body;
+  const { size } = BEASTS[i], { half, r } = SPECIES[p.kind].body;
   return [-1, 1].map((s) => ({ x: p.x + Math.cos(p.turn) * half * size * s, z: p.z - Math.sin(p.turn) * half * size * s, r: r * size }));
 };
 /** 兩隻離多遠；羊在橋上、鴨在橋下不算 */
-const away = (a: Pose, i: number, b: Pose, j: number) =>
-  Math.abs(a.y - b.y) > 1.2 ? 9 : Math.min(...circles(a, i).flatMap((c) => circles(b, j).map((d) => Math.hypot(c.x - d.x, c.z - d.z) - c.r - d.r)));
+function away(a: Pose, i: number, b: Pose, j: number) {
+  if (Math.abs(a.y - b.y) > 1.2) return 9;
+  const u = SPECIES[a.kind].body, v = SPECIES[b.kind].body;
+  const r = u.r * BEASTS[i].size + v.r * BEASTS[j].size;
+  const ax = Math.cos(a.turn) * u.half * BEASTS[i].size, az = -Math.sin(a.turn) * u.half * BEASTS[i].size;
+  const bx = Math.cos(b.turn) * v.half * BEASTS[j].size, bz = -Math.sin(b.turn) * v.half * BEASTS[j].size;
+  let min = Infinity;
+  for (let m = -1; m <= 1; m += 2) for (let n = -1; n <= 1; n += 2) {
+    const x = a.x - b.x + m * ax - n * bx, z = a.z - b.z + m * az - n * bz;
+    min = Math.min(min, x * x + z * z);
+  }
+  return Math.sqrt(min) - r;
+}
 const toBox = (x: number, z: number, b: { x: number; z: number; w: number; d: number }) =>
   Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.z - z, 0, z - b.z - b.d));
 
 /** 離樹、石頭、台地、溪的邊還有多遠；負的就是穿過去 */
 function clearance(p: Pose, i: number) {
-  if (BEASTS[i].kind === "duck") return STREAM.width / 2 - Math.max(...circles(p, i).map((c) => Math.abs(c.x - STREAM.x) + c.r));
+  if (SPECIES[p.kind].swims) return STREAM.width / 2 - Math.max(...circles(p, i).map((c) => Math.abs(c.x - STREAM.x) + c.r));
   const bank = p.y > 0.05 ? Infinity : Math.min(...circles(p, i).map((c) => Math.abs(c.x - STREAM.x) - STREAM.width / 2 - c.r * 0.5));
   return Math.min(bank, ...circles(p, i).flatMap((c) => [
     ...TREES.map(([x, z, s]) => Math.hypot(c.x - x, c.z - z) - s * 0.2 - c.r),
@@ -43,6 +55,41 @@ const start = (dice = diceOf(1)) => {
 const seen = (meadow: ReturnType<typeof createMeadow>) => meadow.poses().filter((p) => p.visible).length;
 
 describe("草地上的動物", () => {
+  it("示範固定，開始只預取下一隻，晚到的從起點走，後面的不用等", () => {
+    const asked = new Set<string>(), loaded = new Set<string>();
+    const m = createMeadow({ dice: () => 0, ready: (kind) => { asked.add(kind); return loaded.has(kind); } });
+    expect(asked).toEqual(new Set(DEMO.map((i) => BEASTS[i].kind)));
+    expect(seen(m)).toBe(0);
+    asked.clear();
+    m.change(play);
+    expect([...asked]).toEqual(["sheep"]);
+    loaded.add("duck");
+    m.change({ ...play, count: 2 });
+    run(m, 4);
+    expect(m.poses()[1].visible).toBe(true);
+    expect(m.poses()[0].visible).toBe(false);
+    loaded.add("sheep");
+    m.refresh();
+    m.step(1 / FPS);
+    const p = m.poses()[0];
+    expect(p.visible).toBe(true);
+    expect(p.x).toBeCloseTo(BEASTS[0].road[0][0]);
+    expect(p.z).toBeCloseTo(BEASTS[0].road[0][1]);
+  });
+
+  it("減少動態也等模型，嚇跑後到的不能冒出來", () => {
+    let loaded = false;
+    const m = createMeadow({ still: true, ready: () => loaded });
+    m.change({ ...play, count: 2 });
+    expect(seen(m)).toBe(0);
+    loaded = true;
+    m.refresh();
+    expect(seen(m)).toBe(2);
+    m.change({ ...play, scares: 1 });
+    m.refresh();
+    expect(seen(m)).toBe(0);
+  });
+
   it("設定頁有幾隻示範，開始之後走光", () => {
     const meadow = createMeadow();
     expect(seen(meadow)).toBe(DEMO.length);
@@ -51,8 +98,8 @@ describe("草地上的動物", () => {
     expect(seen(meadow), meadow.modes().join()).toBe(0);
   });
 
-  it.each(Array.from({ length: 12 }, (_, i) => 1009 * (i + 1)))("一隻一隻來，走到位置停下來；一路上不撞樹、石頭、台地，也不掉進溪裡，彼此不重疊（順序 %i）", (seed) => {
-    const meadow = start(diceOf(seed)), worst = { wall: [9, -1, 0, 0], each: [9, -1, -1, 0] };
+  it.each([0, 0.99, ...Array.from({ length: 12 }, (_, i) => 1009 * (i + 1))])("一隻一隻來，走到位置停下來；一路上不撞樹、石頭、台地，也不掉進溪裡，彼此不重疊（順序 %i）", (seed) => {
+    const meadow = start(seed < 1 ? () => seed : diceOf(seed)), worst = { wall: [9, -1, 0, 0], each: [9, -1, -1, 0] };
     let t0 = 0;
     for (let count = 1; count <= BEASTS.length; count++) {
       meadow.change({ count, alert: false, scares: 0, demo: false });
@@ -73,6 +120,7 @@ describe("草地上的動物", () => {
       const d = away(p, i, q, j);
       if (d < worst.each[0]) worst.each = [d, i, j, t0 + t];
     })));
+    if (seed < 1) expect(meadow.poses().map((p) => p.kind)).toEqual(BEASTS.map((b) => seed && b.alternate ? b.alternate : b.kind));
     expect(seen(meadow)).toBe(BEASTS.length);
     expect(new Set(meadow.modes())).toEqual(new Set(["stay"]));
     expect(worst.wall[0], `最近的一次 ${worst.wall}`).toBeGreaterThan(0);
@@ -94,8 +142,8 @@ describe("草地上的動物", () => {
     expect(seen(meadow)).toBe(5);
   });
 
-  it("嚇到就沿原路跑光，路上不撞東西；安靜之後再回來", () => {
-    const meadow = start();
+  it.each([0, 0.99])("嚇到就沿原路跑光，路上不撞東西；安靜之後再回來 %s", (roll) => {
+    const meadow = start(() => roll);
     meadow.change({ count: 12, alert: false, scares: 0, demo: false });
     run(meadow, 90);
     expect(seen(meadow)).toBe(12);
@@ -121,9 +169,10 @@ describe("草地上的動物", () => {
     expect(seen(meadow)).toBe(1);
   });
 
-  it("八種動物，每種一兩隻，熊只有一隻", () => {
-    const kinds = BEASTS.map((b) => b.kind);
-    expect(new Set(kinds).size).toBe(8);
+  it("十三種動物，每種一兩隻，熊只有一隻", () => {
+    const kinds = BEASTS.flatMap((b) => b.alternate ? [b.kind, b.alternate] : [b.kind]);
+    expect(new Set(kinds)).toEqual(new Set(Object.keys(SPECIES)));
+    expect(new Set(kinds).size).toBe(13);
     for (const kind of kinds) expect(kinds.filter((k) => k === kind).length).toBeLessThanOrEqual(2);
     expect(kinds.filter((k) => k === "bear")).toHaveLength(1);
     expect(BEASTS).toHaveLength(MAX_ANIMALS);
@@ -177,8 +226,8 @@ describe("草地上的動物", () => {
     expect(seen.size).toBeGreaterThan(4);
   });
 
-  it("逃跑時各有各的跑法：兔子連跳、鴨子不離開溪、熊最慢", () => {
-    const meadow = start(), far = BEASTS.map(() => 0), was: (Pose | null)[] = BEASTS.map(() => null), hops = BEASTS.map(() => 0), high = BEASTS.map(() => 0);
+  it.each([0, 0.99])("逃跑時兔子和青蛙連跳、鴨子和水獺不離開溪、熊最慢 %s", (roll) => {
+    const meadow = start(() => roll), far = BEASTS.map(() => 0), was: (Pose | null)[] = BEASTS.map(() => null), hops = BEASTS.map(() => 0), high = BEASTS.map(() => 0);
     const land = BEASTS.map(() => true);
     meadow.change({ count: 12, alert: false, scares: 0, demo: false });
     run(meadow, 90);
@@ -190,7 +239,7 @@ describe("草地上的動物", () => {
       const down = p.legs.every((leg) => leg.down);
       if (p.visible && down && !land[i]) hops[i]++;
       land[i] = down;
-      if (p.visible && BEASTS[i].kind === "duck") expect(Math.abs(p.x - STREAM.x)).toBeLessThan(STREAM.width / 2);
+      if (p.visible && SPECIES[p.kind].swims) expect(Math.abs(p.x - STREAM.x)).toBeLessThan(STREAM.width / 2);
       was[i] = p.visible ? { ...p } : null;
     }));
     const bear = BEASTS.findIndex((b) => b.kind === "bear"), rabbit = BEASTS.findIndex((b) => b.kind === "rabbit");
@@ -199,10 +248,14 @@ describe("草地上的動物", () => {
     expect(high[rabbit]).toBeGreaterThan(1);
   });
 
-  it.each(BEASTS.map((b, i) => [b.kind, i] as const).filter(([kind], i) => kind !== "duck" && BEASTS.findIndex((b) => b.kind === kind) === i))(
-    "%s 走路與奔跑時，踩在地上的腳不會滑",
-    (kind, index) => {
-      const { hip, legX, step, scale, run: gallop } = SPECIES[kind], k = scale * BEASTS[index].size, meadow = createMeadow({ only: index });
+  it.each(BEASTS.flatMap(({ kind, alternate }, i) => [
+    [kind, i, 0] as const, ...(alternate ? [[alternate, i, 0.99] as const] : []),
+  ]).filter(([kind]) => !SPECIES[kind].swims))(
+    "%s 在第 %i 條路走路與奔跑時，踩在地上的腳不會滑",
+    (kind, index, roll) => {
+      const { hip, legX, step, scale, run: gallop } = SPECIES[kind], k = scale * BEASTS[index].size, meadow = createMeadow({ only: index, dice: () => roll });
+      meadow.change({ count: 0, alert: false, scares: 0, demo: false });
+      run(meadow, 15);
       const slip = { walk: 0, run: 0 }, held = new Map<number, [number, number]>();
       let last: [number, number] | null = null;
       const feet = (gait: "walk" | "run", least: number) => (poses: Pose[]) => {
@@ -221,6 +274,7 @@ describe("草地上的動物", () => {
       meadow.change({ count: 12, alert: false, scares: 0, demo: false });
       run(meadow, 30, feet("walk", 1));
       expect(meadow.modes()[index]).toBe("stay");
+      expect(meadow.poses()[index].kind).toBe(kind);
       meadow.change({ count: 0, alert: false, scares: 1, demo: false });
       held.clear();
       run(meadow, 4, feet("run", gallop.speed * 0.4));

@@ -54,9 +54,10 @@ function picket() {
 
 /**
  * @param {any} ctx
+ * @param {any} options
  * set 與 hear 收同一種東西 { count, alert, scares, demo, level, limit }；hear 是麥克風每一格的音量，不經過 React
  */
-export function meadowPlace({ K, g, theme, still, redraw }) {
+export function meadowPlace({ K, g, theme, still, redraw }, options = {}) {
   const root = new THREE.Group(); root.scale.setScalar(SCALE); g.add(root);
   const low = new THREE.Group(); low.position.y = -DROP; root.add(low);
 
@@ -104,13 +105,14 @@ export function meadowPlace({ K, g, theme, still, redraw }) {
   flag.position.set(0, 0, FENCE.z + 0.75);
 
   // ---------- 動物：造型在 animals.js，姿勢由 meadow.ts 給 ----------
-  const animals = createAnimals(K, root), meadow = createMeadow({ still });
+  const { ready, dice, session = {} } = options;
+  const animals = createAnimals(K, root), meadow = session.meadow ??= createMeadow({ still, ready, dice });
 
   // 腳後跟揚起的塵土
   const dust = K.C.inst(blob(2, 1, 0.08), K.C.mat("#ffffff", { top: "#ffffff", right: "#ffffff", tint: 1, noShade: true }), PUFFS, root, true);
   dust.castShadow = dust.receiveShadow = false; dust.frustumCulled = false;
   const puffs = Array.from({ length: PUFFS }, (_, i) => { dust.setColorAt(i, color.set(i % 3 ? theme.ground.sand : theme.ground.moss)); return { x: 0, y: 0, z: 0, size: 0, age: 9, vx: 0, vz: 0 }; });
-  let nextPuff = 0;
+  let nextPuff = 0, hadAnimals = false;
 
   /** 畫一格動物，回傳草地上還有沒有東西在動 */
   function drawHerd(t, dt) {
@@ -133,10 +135,12 @@ export function meadowPlace({ K, g, theme, still, redraw }) {
       dust.setMatrixAt(i, at.makeScale(s, s * 0.8, s).setPosition(u.x, u.y, u.z));
     });
     dust.instanceMatrix.needsUpdate = true;
-    return any;
+    const changed = hadAnimals || any;
+    hadAnimals = any;
+    return changed;
   }
 
-  let live = noiseOpening(), seen = "", drawn = "", mark = null;
+  let live = session.live ?? noiseOpening(), seen = "", drawn = "", mark = null;
   const markAt = (limit) => FENCE.x + ((limit / 100) * SEGMENTS - 0.5) * FENCE.gap;
 
   /** 柵欄跟上音量，回傳還有沒有在動 */
@@ -165,11 +169,12 @@ export function meadowPlace({ K, g, theme, still, redraw }) {
       play: { f: centre(1, 0.6, 0), w: 45 * SCALE, h: 28 * SCALE, el: 34, az: 12, tall: { w: 33 * SCALE, el: 42 } },
     },
     moving: [...trees, flag, ...waters.flatMap((w) => w.lines.map((l) => l.line))],
-    set(next) { live = next; redraw(); },
-    hear(next) { live = next; },
+    set(next) { live = session.live ?? next; redraw(); },
+    hear(next) { live = session.live = next; },
     tick(t, dt) {
       const key = `${live.count}/${live.alert}/${live.scares}/${live.demo}`;
       if (key !== seen) { seen = key; meadow.change({ count: live.count, alert: live.alert, scares: live.scares, demo: live.demo }); }
+      if (meadow.refresh()) { drawn = ""; redraw(); }
       if (still) {
         const next = `${key}/${Math.round((live.level / 100) * SEGMENTS)}/${live.limit}`;
         if (next === drawn) return false;

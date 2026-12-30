@@ -92,6 +92,9 @@ export function createScene({ place: build, theme: key, still }) {
   // 羊與人的位置一律用 g 的座標，這裡換成地景的單位
   const crowd = folk(K, land), into = (at) => at.map((v) => v / SCALE), walk = (o) => (o?.to ? { ...o, to: new V3(...into(o.to)) } : o);
   const F = {
+    /* @animals */
+    animal: (kind, at, turn, o) => crowd.animal(kind, into(at), turn, walk(o)),
+    /* @end */
     sheep: (at, turn, o) => crowd.sheep(into(at), turn, walk(o)),
     person: (at, turn, o) => crowd.person(into(at), turn, walk(o)),
     duck: (at, turn, size) => crowd.duck(into(at), turn, size),
