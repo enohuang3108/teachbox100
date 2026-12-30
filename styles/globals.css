@@ -1325,3 +1325,8 @@ html:has([data-my]) body[data-scroll-locked] {
 html:has([data-my]):has(body[data-scroll-locked]) {
   background-color: color-mix(in srgb, black 80%, #f8f3e8);
 }
+/* 確認視窗是原生 dialog，暗幕是 ink 40%；後面也跟著不能捲 */
+html:has([data-my]):has(dialog:modal) {
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--color-ink) 40%, #f8f3e8);
+}

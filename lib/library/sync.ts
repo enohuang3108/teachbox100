@@ -11,7 +11,7 @@ import { sameAssist, type Assist } from "./assist";
 import { bytesOf, keyOf, LIMITS, MAX_ITEM_BYTES, type Change, type DevicePlays, type Kind, type SyncRequest, type SyncResponse } from "./items";
 import { landed, resetPlays, takePlays, useBankPlays } from "./my-plays";
 import { forgetKept } from "./public-client";
-import { type SyncState, newer, NOBODY, useSync, useSyncState } from "./state";
+import { ARRIVING, arriving, type SyncState, newer, NOBODY, useSync, useSyncState } from "./state";
 
 /** 一次送多少；伺服器一包收 2 MB */
 const BATCH_BYTES = 500_000;
@@ -241,8 +241,13 @@ let last = 0;
 /** 用到教材的頁面掛上來時叫：先同步一次，之後改完停 3 秒就存 */
 export function watch() {
   if (location.search.includes("signed-in")) {
+    // 先記著再拿掉網址上的：處理到一半換頁，下一頁接著做
+    sessionStorage.setItem(ARRIVING, "1");
     history.replaceState(null, "", location.pathname + location.hash);
     void arrive();
+  } else if (arriving()) {
+    // 已經在問要不要加入教材了，就等老師回答
+    if (!arrived) void arrive(true);
   } else if (Date.now() - last > 60_000) {
     last = Date.now();
     void sync();
@@ -270,6 +275,7 @@ export async function signIn() {
   const res = await fetch("/api/auth/sign-in/social", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider: "google", callbackURL: back, errorCallbackURL: location.pathname }) });
   const { url } = (await res.json()) as { url?: string };
   if (!res.ok || !url) throw new Error("sign-in unavailable");
+  sessionStorage.setItem(ARRIVING, "1");
   location.assign(url);
 }
 
@@ -289,12 +295,18 @@ export async function switchAccount() {
   location.replace(`${location.pathname}?signed-in=1`);
 }
 
-/** 剛從 Google 回來。user 還沒寫進去之前，這台的東西一筆都不會送出去 */
-async function arrive() {
+let reaching: Promise<void> | null = null;
+/** 同時只跑一個：頭像、分享、教材頁都可能來叫 */
+const arrive = (resumed = false) => (reaching ??= reach(resumed).finally(() => (reaching = null)));
+
+/** 剛從 Google 回來。user 還沒寫進去之前，這台的東西一筆都不會送出去。resumed 是換頁後接著做的 */
+async function reach(resumed: boolean) {
   useSync.setState({ status: "syncing" });
   try {
     const { user, sharing, theme = null, assist = null } = await call(null, 0, []);
     const before = useSyncState.getState().user;
+    // 這台本來就有帳號的，之後由平常的同步發現換了人
+    if (before) sessionStorage.removeItem(ARRIVING);
     if (before?.id === user.id) {
       useSync.setState({ status: "idle" });
       return void sync();
@@ -312,8 +324,11 @@ async function arrive() {
     if (lessons.length || banks.length || rosters.length || sharing?.byDefault === null) useSync.setState({ asking: { lessons: lessons.length, banks: banks.length, rosters: rosters.length, byDefault: sharing?.byDefault ?? true } });
     else join(true);
   } catch (error) {
-    if (error instanceof SignedOut) expire();
-    else useSync.setState({ status: "failed" });
+    if (!(error instanceof SignedOut)) return useSync.setState({ status: "failed" });
+    sessionStorage.removeItem(ARRIVING);
+    // 去了 Google 又取消：本來就沒登入，不是過期
+    if (resumed && !useSyncState.getState().user) useSync.setState({ status: "idle" });
+    else expire();
   }
 }
 let arrived: { user: SyncResponse["user"]; theme: ThemeKey | null; assist: Assist | null } | null = null;
@@ -353,6 +368,7 @@ export function join(add: boolean, byDefault?: boolean) {
   if (theme) setTheme(theme);
   if (assist) setAssist(assist);
   arrived = null;
+  sessionStorage.removeItem(ARRIVING);
   // 還沒送出去之前不能寫「已同步」
   useSync.setState({ asking: null, status: "syncing" });
   // 先存選擇再送題庫。帳號還沒問過的，沒存成也不會公開；以前選過共享、這次不要的，就把這台帶進去的標成只有自己
