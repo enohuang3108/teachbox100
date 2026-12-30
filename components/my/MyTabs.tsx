@@ -8,7 +8,7 @@ const TABS = [
   { path: "/my/lessons", label: "課程" },
   { path: "/my/banks", label: "題庫" },
   { path: "/my/rosters", label: "名單" },
-  { path: "/my/shared", label: "共享題庫" },
+  { path: "/my/shared", label: "公開題庫" },
 ];
 
 /** 跟首頁「找教具」的標籤同一套長相。用 next/link 不走整頁淡入淡出：只有清單在換，標題與標籤不該閃 */

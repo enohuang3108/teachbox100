@@ -8,7 +8,7 @@ export async function tellAdmin({ title, hash, reason, note, people }: { title: 
   // 檢舉的就是學生姓名時，名稱與說明很可能帶著它：不送出去，用指令看
   const secret = reason === "privacy";
   try {
-    Sentry.captureMessage(`檢舉共享題庫：${secret ? "有學生姓名或個資" : printable(title)}`, {
+    Sentry.captureMessage(`檢舉公開題庫：${secret ? "有學生姓名或個資" : printable(title)}`, {
       level: "error", // 新的問題才會寄信
       tags: { feature: "bank-report", reason },
       fingerprint: ["bank-report", hash],

@@ -75,7 +75,7 @@ export function BankEditor({
     setTried(true);
     if (titleError || errors.some(Boolean) || used === 0) return;
     if (!sure && sharing.live && seen(title, place, rows) !== seen(initial.title, { grade: initial.grade ?? null, subject: initial.subject ?? null }, toRows(initial.questions, initial.off))) return setAsking(true);
-    const id = onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(initial.copied && { copied: initial.copied }), private: sharing.private, ...toBank(rows) });
+    const id = onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...toBank(rows) });
     if (id) void sharing.apply(id);
   }
 
@@ -213,8 +213,8 @@ export function BankEditor({
         {asking && (
           <ConfirmDialog
             open
-            title="這份題庫正在共享"
-            description="加入的老師下次開始遊戲，會用你改過的題目。"
+            title="別人正在用這份題庫"
+            description="加入的人下次開始遊戲，會用你改過的題目。"
             cancel="繼續編輯"
             confirm="儲存"
             onCancel={() => setAsking(false)}

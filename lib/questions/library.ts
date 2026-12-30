@@ -1,4 +1,3 @@
-import { mark } from "@/lib/text-mark";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { followOtherTabs, newer, noteRemoved } from "@/lib/library/state";
@@ -15,13 +14,9 @@ export interface SavedBank {
   updatedAt: number;
   /** 用代碼加入、別人的題庫才有：跟著作者更新，不能直接改 */
   from?: BankSource;
-  /** 年級與科目，共享題庫用來分類；沒填是未分類 */
+  /** 年級與科目，公開題庫用來分類；沒填是未分類 */
   grade?: number;
   subject?: string;
-  /** 內容不是自己出的（分享連結、另存、複製、示範題庫）：原本內容的指紋。改過內容就對不上，才會放進共享題庫 */
-  copied?: string;
-  /** 編輯時選了只有自己。上傳前就要記著，不然會先公開再收回；之後在清單上切換的以伺服器為準 */
-  private?: true;
 }
 
 /** 老師自己新增的上限，登入後雲端也是這個數。收到分享連結不擋：擋了那場遊戲就沒有題目 */
@@ -31,7 +26,7 @@ export const MAX_BANKS = 50;
 export const bankOverLimit = (banks: SavedBank[], draft: Pick<BankDraft, "id" | "title">) =>
   banks.length >= MAX_BANKS && !banks.some((b) => b.id === draft.id || (!b.from && b.title === draft.title));
 
-export type BankDraft = Pick<SavedBank, "title" | "questions" | "off" | "grade" | "subject" | "copied" | "private"> & { id?: string };
+export type BankDraft = Pick<SavedBank, "title" | "questions" | "off" | "grade" | "subject"> & { id?: string };
 
 interface QuestionLibrary {
   banks: SavedBank[];
@@ -48,8 +43,8 @@ export const useQuestionLibrary = create<QuestionLibrary>()(
         // 加入的題庫是別人的：同名不能蓋掉它，也不能存成它
         const same = id?.startsWith(JOINED) ? undefined : (id ?? get().banks.find((b) => !b.from && b.title === title)?.id);
         // 沒提到的（例如重新匯入 Excel）沿用原本那份的年級、科目與來源
-        const { grade, subject, copied, private: hidden, updatedAt } = get().banks.find((b) => b.id === same) ?? {};
-        const saved: SavedBank = { grade, subject, copied, private: hidden, ...more, id: same ?? crypto.randomUUID(), title, questions, off, updatedAt: newer(updatedAt) };
+        const { grade, subject, updatedAt } = get().banks.find((b) => b.id === same) ?? {};
+        const saved: SavedBank = { grade, subject, ...more, id: same ?? crypto.randomUUID(), title, questions, off, updatedAt: newer(updatedAt) };
         set({ banks: [saved, ...get().banks.filter((b) => b.id !== saved.id)] });
         return saved.id;
       },
@@ -63,6 +58,14 @@ export const useQuestionLibrary = create<QuestionLibrary>()(
 );
 
 followOtherTabs(useQuestionLibrary);
+
+/** 新增時跟自己的另一份同名：「社會（1）」「社會（2）」，不蓋掉舊的 */
+export function freeBankTitle(title: string, banks: Pick<SavedBank, "title" | "from">[]) {
+  const taken = new Set(banks.filter((b) => !b.from).map((b) => b.title));
+  let name = title;
+  for (let n = 1; taken.has(name); n++) name = `${title}（${n}）`;
+  return name;
+}
 
 /** 複製一份時的名稱：「自然（副本）」「自然（副本 2）」。同名會被當成同一份蓋掉 */
 export function copyTitle(title: string, banks: Pick<SavedBank, "title">[]) {
@@ -112,12 +115,6 @@ export function adoptLegacyBank(id: string, title: string, questions: Question[]
   return id;
 }
 
-/** 題目內容的指紋：只看出題的內容，id、沒填的難度這些不算 */
-export function fingerprint(questions: Question[]) {
-  const text = JSON.stringify(questions.map((q) => [q.type, q.text.trim(), (q.options ?? []).map((o) => o.trim()), q.answer.trim(), q.difficulty ?? "normal", q.explanation ?? ""]));
-  return mark(text);
-}
-
 // 分享連結解碼時題目 id 會重編，比內容不比 id
 const content = (questions: Question[]) => JSON.stringify(questions.map((q) => ({ ...q, id: "" })));
 const sameQuestions = (a: Question[], b: Question[]) => content(a) === content(b);
@@ -141,5 +138,5 @@ export function receiveSharedBank(bank: Question[] | null, title?: string) {
   const taken = new Set(banks.map((b) => b.title));
   let name = base;
   for (let n = 1; taken.has(name); n++) name = `${base}（分享${n === 1 ? "" : ` ${n}`}）`;
-  return saveBank({ title: name, questions: bank, off: [], copied: fingerprint(bank) });
+  return saveBank({ title: name, questions: bank, off: [] });
 }

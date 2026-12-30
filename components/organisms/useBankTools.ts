@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { aiQuestionPrompt, buildTemplateBlob, parseQuestions, rowsFromFile } from "@/lib/questions/excel";
 import { FULL } from "@/lib/library/full";
-import { bankOverLimit, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
+import { bankOverLimit, freeBankTitle, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import type { Question } from "@/lib/questions/types";
 import { track } from "@/lib/track";
 import { toast } from "sonner";
@@ -14,6 +14,14 @@ export function saveBank(draft: BankDraft) {
   }
   track("save-bank", { questions: draft.questions.length });
   return useQuestionLibrary.getState().saveBank(draft);
+}
+
+/** 編輯視窗按儲存：新增的跟舊的同名就加號碼並說一聲。匯入 Excel 同名才是更新那一份 */
+export function saveEdited(draft: BankDraft) {
+  const title = draft.id ? draft.title : freeBankTitle(draft.title, useQuestionLibrary.getState().banks);
+  const id = saveBank({ ...draft, title });
+  if (id && title !== draft.title) toast(`已經有同名的題庫，這份存成「${title}」`);
+  return id;
 }
 
 /** 匯入 Excel 與下載範本：遊戲的題庫步驟和「我的教材」共用 */

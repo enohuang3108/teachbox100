@@ -1,7 +1,7 @@
 import { beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { encodeFor } from "@/lib/share/units";
 import { later, redis } from "./cache-mock";
-import { closeLink, readLinks, saveLink } from "./links";
+import { closeLink, dropDeleted, readLinks, saveLink } from "./links";
 import { deleteUser } from "./sharing";
 import { migrate, pg, reset, sync, T } from "./test-db";
 import type { Change } from "./items";
@@ -73,5 +73,15 @@ it("快取清不掉就不當成收回了：連結還在，老師再按一次", a
   await expect(closeLink("u1", "a")).rejects.toThrow("redis down");
   expect((await readLinks("u1")).a.id).toBe(id);
   await closeLink("u1", "a");
+  expect(await read(id)).toBeNull();
+});
+
+it("離線時刪掉、別台之後又改了的課：刪除沒成立，連結不收回；真的刪掉才收回", async () => {
+  const id = await open("a");
+  await sync("u1", [lesson("a", T + 10)]);
+  await dropDeleted(((sql: string, params?: unknown[]) => pg.query(sql, params)) as never, "u1", ["a"]);
+  expect(await read(id)).not.toBeNull();
+  await sync("u1", [{ kind: "lesson", id: "a", updatedAt: T + 20, data: null }]);
+  await dropDeleted(((sql: string, params?: unknown[]) => pg.query(sql, params)) as never, "u1", ["a"]);
   expect(await read(id)).toBeNull();
 });

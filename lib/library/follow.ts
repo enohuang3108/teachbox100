@@ -2,9 +2,9 @@ import { forgetKept } from "./public-client";
 import { toast } from "sonner";
 import { bankFull } from "@/lib/library/full";
 import { putJoined, useQuestionLibrary } from "@/lib/questions/library";
-import type { BankPage, FollowRequest, FollowResponse, PlayRequest, SharedBank, Sharing } from "./bank-code";
+import type { BankPage, FollowRequest, FollowResponse, Level, PlayRequest, SharedBank, Sharing } from "./bank-code";
 import { notePlay } from "./my-plays";
-import { newer, useSyncState } from "./state";
+import { useSyncState } from "./state";
 
 const post = (path: string, body: object, signal: AbortSignal = AbortSignal.timeout(10_000)) =>
   fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
@@ -116,14 +116,12 @@ export function countPlay(bankId: string | null) {
   if (play) void fetch("/api/bank-codes/play", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(play) }).catch(() => {});
 }
 
-/** 切換一份要不要共享、改預設，或改顯示的名字。有沒有真的共享看回來的狀態：伺服器會再判斷一次 */
-export async function changeSharing(change: { bankId: string; open: boolean; names?: string[] } | { byDefault: boolean } | { author: string }) {
+/** 選一份給誰用，或改顯示的名字。有沒有真的打開看回來的狀態：伺服器會再判斷一次 */
+export async function changeSharing(change: { bankId: string; level: Level } | { author: string }) {
   const res = await post("/api/library/sharing", { userId: useSyncState.getState().user?.id, ...change });
   if (!res.ok) throw new Error(String(res.status));
   const sharing = (await res.json()) as Sharing;
   forgetKept();
-  // 存的時候選過只有自己，現在改成共享：不拿掉的話，下次改題目又會變回去
-  if ("bankId" in change && change.open) useQuestionLibrary.setState((s) => ({ banks: s.banks.map((b) => (b.id === change.bankId && b.private ? { ...b, private: undefined, updatedAt: newer(b.updatedAt) } : b)) }));
   useSyncState.setState({ sharing });
   return sharing;
 }

@@ -2,6 +2,7 @@
 
 import { pages } from "@/app/pages.config";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
+import { AccessMenu, LESSON_LEVELS } from "@/components/my/AccessMenu";
 import { LinkCard, SHARED_OUT, tooOften, type LinkState } from "@/components/organisms/LinkCard";
 import { draftProblem, useRename } from "@/components/organisms/SaveLessonDialog";
 import { LinkError, basisOf, closeLink, openLink } from "@/lib/lessons/link";
@@ -9,7 +10,7 @@ import { freeTitle, lessonFull, sameContent, useLessonLibrary, type Lesson } fro
 import { lessonDraft, lostNotice, openLesson } from "@/lib/lessons/setup";
 import { useSync, useSyncState } from "@/lib/library/state";
 import { useQuestionLibrary } from "@/lib/questions/library";
-import type { ShareConfig, ShareUnit } from "@/lib/share/units";
+import { usesBank, type ShareConfig, type ShareUnit } from "@/lib/share/units";
 import { track } from "@/lib/track";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -63,6 +64,9 @@ export function useLessonLink(lesson: Lesson, unit: ShareUnit) {
   };
 }
 
+/** 分享視窗裡這堂課是哪個遊戲、哪份題庫（沒有是示範題庫）；不出題的單元沒有題庫那一列 */
+export const lessonFacts = (unit: ShareUnit, bank?: string) => [{ label: "遊戲", value: pages[unit].title }, ...(usesBank(unit) ? [{ label: "題庫", value: bank ?? "示範題庫" }] : [])];
+
 export function StopSharing({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
   return (
     <ConfirmDialog
@@ -88,13 +92,13 @@ export function LessonShareCard({ lesson, unit, onClose }: { lesson: Lesson; uni
     <LinkCard
       title={lesson.title}
       note={stale ? "內容改過了，別人看到的還是舊的。" : undefined}
-      unit={unit}
-      bank={bank?.title ?? lesson.bank?.title}
+      facts={lessonFacts(unit, bank?.title ?? lesson.bank?.title)}
+      qr="課程的 QR code"
       link={{ state: "ok", url: `${location.origin}/s/${link.id}` }}
       rename={rename}
       busy={saving}
       onUpdate={stale ? () => void save() : undefined}
-      onStop={() => setStopping(true)}
+      access={<AccessMenu name={lesson.title} level="link" levels={LESSON_LEVELS} busy={saving} onPick={() => setStopping(true)} />}
       onClose={onClose}
     />
   );
@@ -152,7 +156,8 @@ export function ShareAsLesson({ share, onCopy, onClose }: { share: ShareConfig; 
   return (
     <LinkCard
       title={lesson?.title ?? pages[unit].title}
-      unit={unit}
+      facts={lessonFacts(unit, lesson?.bank?.title)}
+      qr="課程的 QR code"
       link={failed ?? { state: "loading" }}
       onRetry={() => {
         setFailed(null);

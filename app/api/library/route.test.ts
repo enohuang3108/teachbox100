@@ -12,8 +12,8 @@ const settleChanges = vi.fn();
 const deleteUser = vi.fn();
 const addMine = vi.fn();
 vi.mock("@/lib/library/sharing", () => ({ syncPrefs: async (_: string, { theme, assist }: Record<string, unknown>) => ({ theme: theme ?? null, assist: assist ?? null }), forgetShared: (...a: unknown[]) => forgetShared(...a), settleChanges: (...a: unknown[]) => settleChanges(...a), readSharing: async () => ({ author: "", banks: {} }), deleteUser: (...a: unknown[]) => deleteUser(...a) }));
-const dropLinks = vi.fn();
-vi.mock("@/lib/library/links", () => ({ readLinks: async () => ({}), dropLinks: (_: unknown, ...a: unknown[]) => dropLinks(...a) }));
+const dropDeleted = vi.fn();
+vi.mock("@/lib/library/links", () => ({ readLinks: async () => ({}), dropDeleted: (_: unknown, ...a: unknown[]) => dropDeleted(...a) }));
 vi.mock("@/lib/library/plays", () => ({ addMine: (...a: unknown[]) => addMine(...a) }));
 vi.mock("@/lib/library/server", () => ({ syncLibrary: (...a: unknown[]) => syncLibrary(...a) }));
 vi.mock("@/lib/short-link", () => ({ allowSync: (...a: unknown[]) => allowSync(...a) }));
@@ -24,7 +24,7 @@ const post = (body: unknown) => POST(new Request("http://x/api/library", { metho
 
 beforeEach(() => {
   getSession.mockReset().mockResolvedValue({ user: { id: "u1", email: "a@x", name: "甲" } });
-  settleChanges.mockReset().mockResolvedValue({ codes: ["K7M3QP"], dropped: ["from-a"] });
+  settleChanges.mockReset().mockResolvedValue({ settled: { codes: ["K7M3QP"], listed: true }, dropped: ["from-a"] });
   forgetShared.mockReset();
   addMine.mockReset();
   syncLibrary.mockReset().mockImplementation(async (_id, _body, after) => {
@@ -67,7 +67,7 @@ describe("POST /api/library", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ user: { id: "u1", image: null }, cursor: 1, sharing: { banks: {} } });
     expect(syncLibrary.mock.calls[0][0]).toBe("u1");
-    expect(forgetShared).toHaveBeenCalledWith(["K7M3QP"]);
+    expect(forgetShared).toHaveBeenCalledWith({ codes: ["K7M3QP"], listed: true });
   });
 
   it("同時算出能不能共享、收下這台的次數；下架的要送回去並說是下架", async () => {
@@ -77,9 +77,9 @@ describe("POST /api/library", () => {
     expect(addMine.mock.calls[0].slice(1)).toEqual(["u1", plays]);
   });
 
-  it("只問現在是誰的那一次，不能動到共享：老師還沒回答", async () => {
+  it("只問現在是誰的那一次，不去讀整個帳號的教材", async () => {
     expect((await post({ userId: null, cursor: 0, changes: [] })).status).toBe(200);
-    expect(settleChanges).not.toHaveBeenCalled();
+    expect(syncLibrary).not.toHaveBeenCalled();
   });
 
   it("舊分頁拿著上一位的教材：回 409，一筆都不寫", async () => {

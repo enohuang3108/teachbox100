@@ -20,8 +20,8 @@ async function put(page: Page, key: string, state: object) {
 const stored = (page: Page, key: string) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)!).state, key);
 
 async function saveAs(page: Page, title: string, button: "儲存" | "更新" = "儲存") {
-  await page.getByRole("button", { name: "存成課程", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "存成課程" });
+  await page.getByRole("button", { name: "儲存課程", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "儲存課程" });
   await dialog.getByRole("textbox", { name: "課程名稱" }).fill(title);
   await dialog.getByRole("button", { name: button, exact: true }).click();
   return dialog;
@@ -38,11 +38,14 @@ test("設定卡存一堂課，從我的教材打開：設定與題庫都在、�
   await openSetup(page, "/quiz/territory");
   await page.getByRole("radio", { name: /^自然(?!（)/ }).click();
   await expect(await saveAs(page, "三年二班自然")).toHaveCount(0);
-  await expect(page.getByText("已存成「三年二班自然」")).toBeVisible();
+  await expect(page.getByText("已儲存「三年二班自然」")).toBeVisible();
   expect((await stored(page, "my-lessons")).lessons).toMatchObject([{ title: "三年二班自然", unit: "quiz-territory", bank: { id: "b1", title: "自然" } }]);
 
+  // 存過一樣的寫「已儲存」，改了設定又能存
+  await expect(page.getByRole("button", { name: "已儲存" })).toBeDisabled();
   // 之後這個單元改玩別的，題庫也改了名字
   await page.getByRole("radio", { name: "示範題庫" }).click();
+  await expect(page.getByRole("button", { name: "儲存課程", exact: true })).toBeEnabled();
   await page.goto("/my/banks");
   await page.getByRole("button", { name: "編輯自然", exact: true }).click();
   const editor = page.getByRole("dialog", { name: "編輯題庫" });
@@ -77,13 +80,14 @@ test("打開之後改了再存是更新同一堂；換個名字是另一堂", as
   const names = page.getByLabel("名單，一行一個");
   await expect(names).toHaveValue("王一\n陳二");
   await names.fill("王一\n陳二\n林三");
-  await page.getByRole("button", { name: "存成課程", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "存成課程" });
+  await page.getByRole("button", { name: "儲存課程", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "儲存課程" });
   await expect(dialog.getByRole("textbox", { name: "課程名稱" })).toHaveValue("三年二班抽籤");
   await dialog.getByRole("button", { name: "更新", exact: true }).click();
   await expect(page.getByText("已更新「三年二班抽籤」")).toBeVisible();
+  await names.fill("張四\n李五");
   await saveAs(page, "五年一班抽籤");
-  await page.locator("[data-sonner-toast]").filter({ hasText: "已存成「五年一班抽籤」" }).getByRole("button", { name: "看課程" }).click();
+  await page.locator("[data-sonner-toast]").filter({ hasText: "已儲存「五年一班抽籤」" }).getByRole("button", { name: "看課程" }).click();
   await expect(page.getByRole("link", { name: /^打開/ })).toHaveCount(2);
   const { lessons } = await stored(page, "my-lessons");
   expect(lessons.map((g: { id: string; title: string }) => [g.title, g.id === "g1"])).toEqual([["五年一班抽籤", false], ["三年二班抽籤", true]]);
@@ -127,8 +131,8 @@ test("存滿 50 堂不能再存新的，更新可以；瀏覽器空間不夠時�
   const setup = await encodeFor("wheel", { text: "王一\n陳二", removeOnPick: true });
   await put(page, "my-lessons", { lessons: Array.from({ length: 50 }, (_, i) => lesson(`g${i}`, `第 ${i} 堂`, "wheel", setup)) });
   await openSetup(page, "/draw/wheel");
-  await page.getByRole("button", { name: "存成課程", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "存成課程" });
+  await page.getByRole("button", { name: "儲存課程", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "儲存課程" });
   await dialog.getByRole("textbox", { name: "課程名稱" }).fill("新的");
   await expect(dialog.getByText("課程最多 50 堂")).toBeVisible();
   await expect(dialog.getByRole("button", { name: "儲存" })).toBeDisabled();
@@ -200,7 +204,7 @@ test("上次的還沒結束，打開課程先問：可以接著玩原本的，�
   await (await open()).getByRole("button", { name: "接著玩原本的" }).click();
   // 原本那一輪還在，設定卡沒有跳出來
   await expect(page.getByRole("button", { name: "離開" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "存成課程" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "儲存課程" })).toHaveCount(0);
   expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("draw-wheel")!).progress.history)).toEqual(["甲"]);
 
   await (await open()).getByRole("button", { name: "開始新的" }).click();
@@ -272,7 +276,7 @@ test("登入後每堂課有分享開關：開了出 QR code，改過能更新、
   await put(page, "my-lessons", { lessons: [lesson("g1", "決賽", "quiz-cannon", quiz, { id: "b1", title: "社會" })] });
   let links: Record<string, { id: string; expiresAt: number; basis: string }> = {};
   const calls: string[] = [];
-  await page.route("**/api/library", (route) => route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", byDefault: true, player: "", mine: {}, banks: {} }, links } }));
+  await page.route("**/api/library", (route) => route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", player: "", mine: {}, banks: {} }, links } }));
   await page.route("**/api/library/links", (route) => {
     const { lessonId, basis } = route.request().postDataJSON() as { lessonId: string; basis: string };
     calls.push(route.request().method());
@@ -282,15 +286,22 @@ test("登入後每堂課有分享開關：開了出 QR code，改過能更新、
   await page.goto("/my/lessons?signed-in=1");
   await page.getByRole("button", { name: "加入我的帳號" }).click();
   const row = page.getByRole("listitem").filter({ hasText: "決賽" });
-  await expect(row).toContainText("沒有分享");
+  await expect(row).toContainText("只有自己");
   await expect(row.getByRole("button", { name: "分享決賽" })).toHaveCount(0); // 只有一個分享的地方
-  const toggle = row.getByRole("switch", { name: "分享決賽" });
-  await toggle.click();
+  const access = row.getByRole("button", { name: /^決賽：/ });
+  const pick = async (name: string) => {
+    await access.click();
+    await page.getByRole("menuitemradio", { name }).click();
+  };
+  await access.click();
+  await expect(page.getByRole("menuitemradio")).toHaveText(["只有自己", "有連結的人"]); // 課程有名單，不能公開
+  await page.keyboard.press("Escape");
+  await pick("有連結的人");
   const card = page.getByRole("dialog", { name: "分享「決賽」" });
   await expect(card.getByRole("img", { name: "課程的 QR code" })).toHaveAttribute("data-join-url", /\/s\/abcdEFGH$/);
   await expect(card).toContainText("題庫社會");
   await page.keyboard.press("Escape");
-  await expect(row).toContainText("分享中");
+  await expect(row).toContainText("有連結的人");
   await expect(row.getByRole("button", { name: "更新內容" })).toHaveCount(0);
 
   // 題庫改過：連結還是舊的，按了才換
@@ -307,9 +318,9 @@ test("登入後每堂課有分享開關：開了出 QR code，改過能更新、
 
   await row.getByRole("button", { name: "刪除決賽" }).click();
   await page.getByRole("dialog", { name: "要刪除「決賽」嗎？" }).getByRole("button", { name: "取消" }).click();
-  await toggle.click();
+  await pick("只有自己");
   await page.getByRole("dialog", { name: "要停止分享嗎？" }).getByRole("button", { name: "停止分享" }).click();
-  await expect(row).toContainText("沒有分享");
+  await expect(row).toContainText("只有自己");
   expect(calls).toEqual(["POST", "POST", "DELETE"]);
 });
 
@@ -321,7 +332,7 @@ test("登入後在遊戲設定分享：自動存成一堂課、用那堂課的�
   await page.route("**/api/library", (route) => {
     const { changes } = route.request().postDataJSON() as { changes: Item[] };
     calls.push(...changes.filter((c) => c.kind === "lesson" && c.data).map(() => "lesson"));
-    return route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", byDefault: true, player: "", mine: {}, banks: {} }, links } });
+    return route.fulfill({ json: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", player: "", mine: {}, banks: {} }, links } });
   });
   await page.route("**/api/library/links", (route) => {
     const { lessonId, basis } = route.request().postDataJSON() as { lessonId: string; basis: string };
@@ -358,7 +369,8 @@ test("登入後在遊戲設定分享：自動存成一堂課、用那堂課的�
   await renamed.getByRole("textbox", { name: "課程名稱" }).fill("不要這個");
   await page.keyboard.press("Escape");
   await expect(renamed.getByRole("button", { name: "改名" })).toBeVisible();
-  await renamed.getByRole("switch", { name: "分享中" }).click();
+  await renamed.getByRole("button", { name: "三年二班抽籤：有連結的人" }).click();
+  await page.getByRole("menuitemradio", { name: "只有自己" }).click();
   await page.getByRole("dialog", { name: "要停止分享嗎？" }).getByRole("button", { name: "停止分享" }).click();
   await expect(page.getByRole("dialog", { name: /停止分享|^分享/ })).toHaveCount(0);
   expect(calls.filter((c) => c !== "lesson")).toEqual(["POST", "DELETE"]);
@@ -373,7 +385,7 @@ test("登入還沒處理完就換頁分享：等登入完成，給收得回來�
     asked++;
     if (held) await new Promise<void>((go) => waiting.push(go));
     // 換頁之後，前一頁的請求已經沒有人等
-    await route.fulfill({ json: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", byDefault: true, player: "", mine: {}, banks: {} }, links } }).catch(() => {});
+    await route.fulfill({ json: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", player: "", mine: {}, banks: {} }, links } }).catch(() => {});
   });
   await page.route("**/api/library/links", (route) => {
     const { lessonId, basis } = route.request().postDataJSON() as { lessonId: string; basis: string };
@@ -392,7 +404,7 @@ test("登入還沒處理完就換頁分享：等登入完成，給收得回來�
   held = false;
   waiting.forEach((go) => go());
   await expect(link).toHaveValue(/\/s\/abcdEFGH$/);
-  await expect(page.getByRole("dialog").getByRole("switch", { name: "分享中" })).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("button", { name: /：有連結的人$/ })).toBeVisible();
   expect(copies).toEqual([]);
 });
 
@@ -402,7 +414,7 @@ test("登入還沒處理完就分享，又要先問教材加不加入：答完�
   const held = new Promise<void>((done) => (go = done));
   await page.route("**/api/library", async (route) => {
     await held;
-    await route.fulfill({ json: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", byDefault: true, player: "", mine: {}, banks: {} }, links } });
+    await route.fulfill({ json: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", player: "", mine: {}, banks: {} }, links } });
   });
   await page.route("**/api/library/links", (route) => {
     const { lessonId, basis } = route.request().postDataJSON() as { lessonId: string; basis: string };
@@ -426,7 +438,7 @@ test("登入還沒處理完就分享，選不加入：照打開那一刻的內�
   await page.route("**/api/library", async (route) => {
     sent.push(...(route.request().postDataJSON() as { changes: { kind: string }[] }).changes.map((c) => c.kind));
     await held;
-    await route.fulfill({ json: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", byDefault: true, player: "", mine: {}, banks: {} }, links: {} } });
+    await route.fulfill({ json: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", player: "", mine: {}, banks: {} }, links: {} } });
   });
   await page.route("**/api/share", (route) => { copies.push((route.request().postDataJSON() as { hash: string }).hash); return route.fulfill({ json: { id: "ZZZZzzzz", expiresAt: Date.now() + 365 * 864e5 } }); });
   await put(page, "question-banks", { banks: [bank("b1", "社會", "台北是首都")] });
@@ -535,7 +547,7 @@ test("沒登入分享：寫哪一天失效，沒有停止分享", async ({ page 
   await shared("/draw/wheel");
   const card = page.getByRole("dialog", { name: "分享「抽籤轉盤」" });
   await expect(card).toContainText(/失效日20\d\d年\d+月\d+日/);
-  await expect(card.getByRole("switch")).toHaveCount(0);
+  await expect(card).not.toContainText("給誰用");
 });
 
 test("分享太頻繁：倒數幾秒，數完自動再試", async ({ page }) => {

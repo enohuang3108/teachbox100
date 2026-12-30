@@ -1,19 +1,16 @@
 "use client";
 
-import { pages } from "@/app/pages.config";
 import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { QrCode } from "@/components/atoms/QrCode";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
-import { Switch } from "@/components/atoms/shadcn/switch";
 import { MAX_LESSON_TITLE } from "@/lib/lessons/library";
-import { usesBank, type ShareUnit } from "@/lib/share/units";
 import { cn } from "@/lib/utils";
 import { Check, Copy, Pencil, RefreshCw } from "lucide-react";
 import { STAGE_COLORS } from "@/components/home/stage";
 import { Pill } from "@/components/my/Pill";
 import { SideRow } from "@/components/my/SideRow";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export type LinkState = { state: "loading" } | { state: "ok"; url: string; /** 沒登入的才有 */ expiresAt?: number } | { state: "failed"; reason: string; retry: boolean; /** 這個時間到了自動再試 */ again?: number };
 const dayOf = (ms: number) => new Date(ms).toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric" });
@@ -88,12 +85,13 @@ function EditTitle({ title, problem, rename, onDone }: { title: string; onDone: 
   );
 }
 
-/** 分享的視窗：左邊 QR code，右邊跟「我的教材」左欄同一套（標題、一列一列的小卡、黑色主按鈕）。手機改成上下。設定卡與課程清單共用 */
-export function LinkCard({ title, unit, bank, link, note, rename, busy, onUpdate, onStop, onRetry, onClose }: {
+/** 分享的視窗：左邊 QR code，右邊跟「我的教材」左欄同一套（標題、一列一列的小卡、黑色主按鈕）。手機改成上下。設定卡與課程、題庫共用 */
+export function LinkCard({ title, facts, qr, link, note, rename, busy, onUpdate, access, onRetry, onClose }: {
   title: string;
-  unit: ShareUnit;
-  /** 用哪份題庫；沒有是示範題庫。不出題的單元不寫這一列 */
-  bank?: string;
+  /** 連結上面的幾列，例如哪個遊戲、哪份題庫 */
+  facts: { label: string; value: ReactNode }[];
+  /** 報讀軟體唸的：課程的 QR code */
+  qr: string;
   link: LinkState;
   /** 內容改過了，連結還是舊的 */
   note?: string;
@@ -101,7 +99,8 @@ export function LinkCard({ title, unit, bank, link, note, rename, busy, onUpdate
   rename?: Rename;
   busy?: boolean;
   onUpdate?: () => void;
-  onStop?: () => void;
+  /** 誰能用的選單 */
+  access?: ReactNode;
   onRetry?: () => void;
   onClose: () => void;
 }) {
@@ -140,7 +139,7 @@ export function LinkCard({ title, unit, bank, link, note, rename, busy, onUpdate
           <div className={cn("grid gap-5 md:gap-8", !failed && "md:grid-cols-[23rem_minmax(0,1fr)]")}>
             {!failed && (
               <div className="mx-auto w-full max-w-[min(46dvh,23rem)] max-md:order-1 md:max-w-none">
-                <QrCode text={link.state === "ok" ? link.url : null} alt="課程的 QR code" />
+                <QrCode text={link.state === "ok" ? link.url : null} alt={qr} />
               </div>
             )}
             <div className="flex min-w-0 flex-col max-md:contents">
@@ -173,14 +172,11 @@ export function LinkCard({ title, unit, bank, link, note, rename, busy, onUpdate
               ) : (
                 <div className="flex flex-1 flex-col max-md:order-2 md:pt-4">
                   <div className="bg-paper ring-ink/10 divide-ink/8 divide-y rounded-2xl text-sm ring-1">
-                    <SideRow label="遊戲">
-                      <span className={value}>{pages[unit].title}</span>
-                    </SideRow>
-                    {usesBank(unit) && (
-                      <SideRow label="題庫">
-                        <span className={value}>{bank ?? "示範題庫"}</span>
+                    {facts.map((fact) => (
+                      <SideRow key={fact.label} label={fact.label}>
+                        <span className={value}>{fact.value}</span>
                       </SideRow>
-                    )}
+                    ))}
                     <SideRow label="連結">
                       <input
                         readOnly
@@ -195,13 +191,7 @@ export function LinkCard({ title, unit, bank, link, note, rename, busy, onUpdate
                         <span className={cn(value, "tabular-nums")}>{dayOf(link.expiresAt)}</span>
                       </SideRow>
                     )}
-                    {onStop && (
-                      <label className="block cursor-pointer">
-                        <SideRow label={busy ? "處理中…" : "分享中"}>
-                          <Switch aria-label="分享中" checked disabled={busy} onCheckedChange={onStop} className="mr-3" />
-                        </SideRow>
-                      </label>
-                    )}
+                    {access && <SideRow label="給誰用">{access}</SideRow>}
                   </div>
                   <div className="mt-auto space-y-2 pt-5">
                     {note && <p className="text-warning-ink px-1 text-sm leading-[1.7]">{note}</p>}

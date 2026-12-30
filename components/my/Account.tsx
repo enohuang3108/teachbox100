@@ -4,6 +4,10 @@ import { GoogleMark } from "@/components/atoms/GoogleMark";
 import { MaskedEmail } from "@/components/my/MaskedEmail";
 import { SIDE_ACTION, SideRow } from "@/components/my/SideRow";
 import { useSync, useSyncState } from "@/lib/library/state";
+import { LIMITS, type Kind } from "@/lib/library/items";
+import { useLessonLibrary } from "@/lib/lessons/library";
+import { useQuestionLibrary } from "@/lib/questions/library";
+import { useRosterLibrary } from "@/lib/rosters/library";
 import { signIn, sync, watch } from "@/lib/library/sync";
 import { cn } from "@/lib/utils";
 import { Link } from "next-view-transitions";
@@ -62,7 +66,7 @@ export function SyncButton() {
 }
 
 /** 「我的教材」左欄下面的小卡：這一頁自己的幾行，加上存了幾份、同步得怎麼樣。登出在右上角的頭像裡，刪除帳號在設定頁 */
-export function Account({ what, count, children }: { what: string; count: string; children?: ReactNode }) {
+export function Account({ what, count, max, children }: { what: string; count: string; /** 帳號最多存幾份 */ max: string; children?: ReactNode }) {
   const { user, status, over } = useAccount();
   const skipped = useSyncState((s) => Object.keys(s.skipped).length);
   return (
@@ -85,8 +89,21 @@ export function Account({ what, count, children }: { what: string; count: string
         </SideRow>
       </div>
       {(!user || status === "expired") && <SignInButton label={user ? "重新登入" : "登入 Google 同步教材"} className="h-12 w-full px-5 text-base" />}
-      {user && over > 0 && <p className="text-warning-ink">有 {over} 份太大或超過數量上限，只留在這台裝置。</p>}
+      {user && over.length > 0 && <OverLimit what={what} max={max} />}
       {user && skipped > 0 && <p className="text-warning-ink">有 {skipped} 堂課這台裝置放不下，還在帳號裡。刪掉用不到的課程就會補上。</p>}
     </div>
   );
+}
+
+const KIND: Record<string, Kind> = { 課程: "lesson", 題庫: "bank", 名單: "roster" };
+/** 帳號放不下的是哪幾份，怎麼補上 */
+function OverLimit({ what, max }: { what: string; max: string }) {
+  const { over } = useSync();
+  const kind = KIND[what];
+  const known = useSyncState((s) => Object.keys(s.known).filter((key) => key.startsWith(`${kind}:`)).length);
+  const banks = useQuestionLibrary((s) => s.banks), rosters = useRosterLibrary((s) => s.rosters), lessons = useLessonLibrary((s) => s.lessons);
+  const mine = { bank: banks, roster: rosters, lesson: lessons }[kind].filter((item) => over.includes(`${kind}:${item.id}`));
+  if (!mine.length) return null;
+  const names = `${mine.slice(0, 3).map((item) => `「${item.title}」`).join("")}${mine.length > 3 ? `等 ${mine.length} 份` : ""}`;
+  return <p className="text-warning-ink">{known >= LIMITS[kind] ? `帳號最多存 ${max}，${names}只在這台裝置。刪掉用不到的就會補上。` : `${names}太大，只在這台裝置。`}</p>;
 }

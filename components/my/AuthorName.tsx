@@ -10,7 +10,7 @@ import { Pencil } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-/** 共享的題庫上顯示的作者，每份都用同一個。平常是一行字，按了才變成輸入框 */
+/** 給別人的題庫上顯示的作者，每份都用同一個。平常是一行字，按了才變成輸入框 */
 export function AuthorName() {
   const author = useSyncState((s) => s.sharing.author);
   const [saving, setSaving] = useState(false);
@@ -19,8 +19,8 @@ export function AuthorName() {
 
   if (typed === null)
     return (
-      <SideRow label="共享題庫作者">
-        <button type="button" aria-label={`改共享題庫作者，現在是${author || NO_NAME}`} onClick={() => setTyped(author)} className={SIDE_ACTION}>
+      <SideRow label="作者名稱">
+        <button type="button" aria-label={`改作者名稱，現在是${author || NO_NAME}`} onClick={() => setTyped(author)} className={SIDE_ACTION}>
           <span className="truncate">{author || NO_NAME}</span>
           <Pencil aria-hidden />
         </button>
@@ -51,7 +51,7 @@ export function AuthorName() {
       <div className="flex gap-2">
         <Input
           autoFocus
-          aria-label="共享題庫作者"
+          aria-label="作者名稱"
           aria-invalid={bad}
           value={typed}
           maxLength={MAX_AUTHOR}

@@ -10,5 +10,5 @@ it("檢舉個資時，名稱與說明不送出去；其他原因照送", async (
   expect(JSON.stringify(captureMessage.mock.calls[0])).not.toContain("王小明");
   expect(JSON.stringify(captureMessage.mock.calls[0])).toContain("hide ab");
   await tellAdmin({ title: "自然", hash: "cd", reason: "wrong", note: "第 3 題答案錯了", people: 2 });
-  expect(captureMessage.mock.calls[1]).toMatchObject(["檢舉共享題庫：自然", { extra: { 說明: "第 3 題答案錯了", 檢舉人數: 2 } }]);
+  expect(captureMessage.mock.calls[1]).toMatchObject(["檢舉公開題庫：自然", { extra: { 說明: "第 3 題答案錯了", 檢舉人數: 2 } }]);
 });
