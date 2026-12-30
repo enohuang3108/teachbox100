@@ -16,6 +16,8 @@ type Message = { type: string; [k: string]: unknown };
 export interface StageUnit<F extends SceneFile> {
   /** renderer 的 haze：遠景化進紙色與受擊閃白 */
   haze?: boolean;
+  /** renderer 的 bake：沒動的影子留著用，只補會動的。一直有東西在動、陰影每格或每幾格就要更新的單元開 */
+  bakeShadow?: boolean;
   /** 匯出時標了 role 的節點：單元自己記下來。回傳 "hidden" 表示不放上舞台（例如下棋時才複製的範本） */
   roles?: Record<string, (item: StageNode, file: F) => "hidden" | void>;
   /** 收到 init：單元在 unit.ts 的 init() 多帶的欄位從這裡拿（場景檔還沒到） */
@@ -40,7 +42,7 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
   /** 舞台上後來才放的節點（下棋時複製出來的棋）：畫的時候接在 statics 後面 */
   let live: Draw[] = [];
   let file: F | null = null, renderer: Renderer | null = null, insets: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
-  let arrived = 0, total = Infinity, shadowMoved = true, shadowDrifted = false, last = 0, settleUntil = 0;
+  let arrived = 0, total = Infinity, shadowMoved = true, last = 0, settleUntil = 0;
   /** 上次畫的時候到了幾份、畫布換過幾次大小 */
   let drawnItems = -1, drawnSize = -1;
   const queued: { key?: string; run: () => void }[] = [];
@@ -97,9 +99,7 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
     drawnItems = arrived; drawnSize = viewport.version;
     for (const root of roots) root.node.updateWorld(root.parent);
     unit.camera(t, dt, r);
-    if (shadowMoved) r.invalidateShadow();
-    else if (shadowDrifted) r.driftShadow();
-    shadowMoved = shadowDrifted = false;
+    if (shadowMoved) { r.invalidateShadow(); shadowMoved = false; }
     r.render(live.length ? statics.concat(live) : statics);
     unit.after?.(r);
     if (arrived === total) shell.complete({ drawCalls: r.drawCalls.last });
@@ -107,6 +107,7 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
 
   const shell = runWorker<StageInit>({
     haze: unit.haze,
+    bakeShadow: unit.bakeShadow,
     init,
     size(c, m) {
       const v = m as unknown as { width: number; height: number; dpr: number; insets?: Insets };
@@ -145,8 +146,6 @@ export function runStage<F extends SceneFile>(unit: StageUnit<F>) {
     setLight(light: NonNullable<SceneFile["light"]>) { file!.light = light; if (renderer) { renderer.setLight(light); viewport.shadow(light.size); } shadowMoved = true; },
     /** 影子要重畫 */
     moved() { shadowMoved = true; },
-    /** 只有標了 drifts 的東西（一直飄的熱氣球）影子要更新：比 moved 省很多 */
-    drifted() { shadowDrifted = true; },
     /** 場景到齊才做；還沒到齊先排隊，到齊的當下照順序補做。有 key 的只留最後一個（例如盤面：只要最新的） */
     whenLoaded(run: () => void, key?: string) {
       if (stage.loaded) return run();

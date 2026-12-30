@@ -21,6 +21,8 @@ export interface CanvasMessage { type: "canvas"; canvas: OffscreenCanvas; [k: st
 export interface WorkerHooks<I extends BaseInit> {
   /** renderer 的 haze：遠景化進紙色與受擊閃白 */
   haze?: boolean;
+  /** renderer 的 bake */
+  bakeShadow?: boolean;
   /** 收到 init：開始讀場景檔 */
   init(m: I): Promise<void> | void;
   /** 畫布剛收到、還沒有渲染器：把它設成真正的大小（外殼接著清一格送出去） */
@@ -91,7 +93,7 @@ export function runWorker<I extends BaseInit>(hooks: WorkerHooks<I>): WorkerShel
     if (dead) return;
     const t0 = performance.now();
     try {
-      renderer = createRenderer(gl, { haze: hooks.haze }); // 趁場景檔還在路上，GPU 在背景編 shader
+      renderer = createRenderer(gl, { haze: hooks.haze, bake: hooks.bakeShadow }); // 趁場景檔還在路上，GPU 在背景編 shader
       hooks.canvas(renderer, canvas, m);
     } catch (error) {
       dead = true;
