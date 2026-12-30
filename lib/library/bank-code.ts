@@ -17,7 +17,7 @@ export function bankCodeFrom(input: string) {
   return isBankCode(code) ? code : null;
 }
 
-/** 少於這個題數不能共享：多半是試做 */
+/** 少於這個題數不能公開：多半是試做。給朋友的連結不限 */
 export const MIN_SHARED = 5;
 
 /** 預覽一次給幾題；看到倒數第 10 題就拿下一批 */
@@ -31,9 +31,9 @@ export const MAX_AUTHOR = 20;
 const NAME = /^[\p{Script=Han}\p{Script=Bopomofo}A-Za-zＡ-Ｚａ-ｚÀ-ÖØ-öø-žǍ-ǜẠ-ỹ\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Nd}\p{Extended_Pictographic}\uFE0F ー々·・．.，、。！!？?～~：（）()'’_-]*$/u;
 /** 去掉附加符號後還是長得像英文的字 */
 const LOOKS_LIKE: Record<string, string> = { "0": "o", 〇: "o", ø: "o", ŧ: "t", ħ: "h" };
-/** 官方題庫的作者是 TeachBox100，別人不能取一樣的 */
+/** 網站的名字：教學箱子、TeachBox。中間塞空白標點、全形、簡體都算；別人用了像官方 */
 export const isOfficialName = (name: string) =>
-  name.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").replace(/[0〇øŧħ]/g, (c) => LOOKS_LIKE[c]).includes("teachbox");
+  /teachbox|教[學学]箱/.test(name.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").replace(/[0〇øŧħ]/g, (c) => LOOKS_LIKE[c]));
 /** 名字會給別人看，伺服器也用這個擋。空字串代表不留名字 */
 export const isAuthorName = (v: unknown): v is string => typeof v === "string" && v === v.trim() && Array.from(v).length <= MAX_AUTHOR && NAME.test(v) && !isOfficialName(v);
 
@@ -76,14 +76,14 @@ export interface FollowResponse {
   next: number;
 }
 
-/** 沒有共享的原因：自己選的、還沒問過、有學生姓名、別人的內容沒改過、題目太少；hidden 是被檢舉在等管理者看，removed 是被管理者下架 */
-export type HoldReason = "private" | "unasked" | "names" | "copied" | "small" | "hidden" | "removed";
+/** 誰能用：只有自己、拿到連結或代碼的人、所有人（公開題庫找得到）。課程只有前兩種 */
+export type Level = "private" | "link" | "public";
+/** 沒有打開的原因：自己選的、題目太少不能公開；hidden 是被檢舉在等管理者看，removed 是被管理者下架 */
+export type HoldReason = "private" | "small" | "hidden" | "removed";
 
-/** 作者自己的題庫各自的代碼與共享狀態 */
+/** 作者自己的題庫各自的代碼與狀態 */
 export interface Sharing {
   author: string;
-  /** 題庫預設要不要放進共享題庫；null 是還沒問過，問之前都不放 */
-  byDefault: boolean | null;
   /** 證明是這個帳號：開始一局時送出去，用帳號擋重複又不用查資料庫 */
   player: string;
   /** 這位老師自己每份玩過幾次，每台裝置加起來；加入別人的也有 */
@@ -92,11 +92,18 @@ export interface Sharing {
     string,
     {
       code: string;
-      /** 共享中：共享題庫找得到，代碼也能用 */
+      /** 代碼與連結能用 */
       open: boolean;
+      /** 打開時，公開題庫找不找得到；沒有是找得到（這台存的是以前的） */
+      listed?: boolean;
+      /** 作者改過、還沒給別人看：他們看到的是舊的那一版 */
+      behind?: boolean;
       reason: HoldReason | null;
       /** 大家玩過幾局 */
       plays: number;
     }
   >;
 }
+
+/** 這一份現在是哪一種 */
+export const levelOf = (share?: { open: boolean; listed?: boolean }): Level => (!share?.open ? "private" : share.listed === false ? "link" : "public");

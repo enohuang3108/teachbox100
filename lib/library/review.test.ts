@@ -1,8 +1,8 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { Changed, versions } from "./review.mjs";
 import { report, searchPublic } from "./public-server";
-import { deleteUser, readBank, readSharing, setAuthor, setOpen } from "./sharing";
-import { bank, gone, hashOf, migrate, pg, q, query, reset, review, roster, sync, T } from "./test-db";
+import { deleteUser, readBank, readSharing, setAuthor, setLevel } from "./sharing";
+import { auto, bank, gone, hashOf, migrate, pg, q, query, reset, review, roster, sync, T } from "./test-db";
 
 // 編號對照 docs/shared-bank-review.md 的狀態表
 vi.mock("./tell-admin", () => ({ tellAdmin: vi.fn() }));
@@ -37,7 +37,7 @@ const list = async () => (await versions(query)) as Version[];
 
 /** 從共享中的 A 版走到要測的狀態 */
 const TO = {
-  只有自己: () => setOpen("u1", "a", false),
+  只有自己: () => setLevel("u1", "a", "private"),
   共享中: async () => {},
   已隱藏: () => pause(),
   已下架: () => review("remove", A),
@@ -47,6 +47,7 @@ type State = keyof typeof TO;
 beforeAll(migrate);
 beforeEach(async () => {
   await reset();
+  auto.publish = true;
   at = T;
   await save("A");
   code = await codeOf("u1", "a");
@@ -54,8 +55,8 @@ beforeEach(async () => {
 });
 
 const toggle = async () => {
-  await setOpen("u1", "a", false);
-  await setOpen("u1", "a", true);
+  await setLevel("u1", "a", "private");
+  await setLevel("u1", "a", "public");
 };
 const old = { old: true };
 
@@ -64,8 +65,8 @@ describe.each<[string, State, () => Promise<unknown>, string]>([
   ["A2 改內容", "共享中", () => save("B"), "共享中"],
   ["A3 改內容", "已隱藏", () => save("B"), "已隱藏"],
   ["A4 改內容", "已下架", () => save("B"), "已隱藏"],
-  ["B1 打開", "只有自己", () => setOpen("u1", "a", true), "共享中"],
-  ["B2 關掉", "共享中", () => setOpen("u1", "a", false), "只有自己"],
+  ["B1 打開", "只有自己", () => setLevel("u1", "a", "public"), "共享中"],
+  ["B2 關掉", "共享中", () => setLevel("u1", "a", "private"), "只有自己"],
   ["B3 關掉再打開", "已隱藏", toggle, "已隱藏"],
   ["B4 關掉再打開", "已下架", toggle, "已下架"],
   ["C1 檢舉", "只有自己", () => three(), "只有自己"],
@@ -145,10 +146,10 @@ describe("改掉的舊版本", () => {
 
   it("E3 隱藏期間關起來再改，也要審過現在這一版", async () => {
     await pause();
-    await setOpen("u1", "a", false);
+    await setLevel("u1", "a", "private");
     await save("B");
     await review("restore", A, old);
-    await setOpen("u1", "a", true);
+    await setLevel("u1", "a", "public");
     expect(await status()).toBe("已隱藏");
   });
 
@@ -208,10 +209,10 @@ describe("檢舉", () => {
 describe("題目相同的別人那份", () => {
   it("B1 沒有要公開的不受影響，要公開時才隱藏", async () => {
     await twin();
-    await setOpen("u5", "twin", false);
+    await setLevel("u5", "twin", "private");
     await pause();
     expect(await status("u5", "twin")).toBe("只有自己");
-    await setOpen("u5", "twin", true);
+    await setLevel("u5", "twin", "public");
     expect(await status("u5", "twin")).toBe("已隱藏");
   });
 
@@ -331,7 +332,7 @@ it("J1 J2 J3 J4 加入的人", async () => {
 });
 
 it.each([
-  ["設成只有自己", () => setOpen("u1", "a", false)],
+  ["設成只有自己", () => setLevel("u1", "a", "private")],
   ["刪除題庫", () => sync("u1", [gone("a", ++at)])],
   ["刪除帳號", () => deleteUser("u1")],
 ])("J5 放行 B → 改成 A 被下架 → 改回 B 再%s：手上是 A 的人照樣要移除", async (_, act) => {
@@ -351,26 +352,24 @@ describe("管理者看得到什麼", () => {
 
   it("公開過的看得到內容", async () => {
     await pause();
-    expect(await shown()).toEqual([["hidden", true, ""]]);
+    expect(await shown()).toEqual([["hidden", true, null]]);
     await review("remove", A);
     expect((await shown())[0].slice(0, 2)).toEqual(["removed", true]);
   });
 
-  it("設成只有自己的、有學生姓名沒公開的，只有雜湊與狀態", async () => {
+  it("設成只有自己的，只有雜湊與狀態；只給連結的不能檢舉，也看不到內容", async () => {
     await pause();
-    await setOpen("u1", "a", false);
+    await setLevel("u1", "a", "private");
     expect(await shown()).toEqual([["hidden", false, null]]);
-    await setOpen("u1", "a", true);
-    await save("A", { title: "王小明的題庫" });
-    await sync("u1", [roster(["王小明"], ++at)]);
-    const all = await list();
-    expect(all.length).toBeGreaterThan(0);
-    expect(all.every((v) => v.payload === null)).toBe(true);
+    await save("A", {}, "u6", "朋友用的");
+    await setLevel("u6", "朋友用的", "link");
+    expect(await report("u2", await codeOf("u6", "朋友用的"), "copyright", "")).toBe("missing");
+    expect((await list()).every((v) => v.payload === null)).toBe(true);
   });
 
   it("從來沒公開、只是題目跟擋下的一樣，連列都不列", async () => {
     await twin();
-    await setOpen("u5", "twin", false);
+    await setLevel("u5", "twin", "private");
     await pause();
     expect((await list()).map((v) => v.hash)).toEqual([A]);
   });

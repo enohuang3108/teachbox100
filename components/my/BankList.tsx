@@ -1,25 +1,25 @@
 "use client";
 
+import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { Input } from "@/components/atoms/shadcn/input";
 import { IconButton } from "@/components/atoms/IconButton";
 import { MyPage, toastRemoved } from "@/components/my/MyPage";
 import { Pill } from "@/components/my/Pill";
-import { ShareBankDialog } from "@/components/my/ShareBankDialog";
-import { SharingRow } from "@/components/my/SharingRow";
-import { AskShare } from "@/components/my/AskShare";
+import { BankAccess } from "@/components/my/BankAccess";
+import { OnlyHere } from "@/components/my/AccessMenu";
 import { AuthorName } from "@/components/my/AuthorName";
 import { SIDE_ACTION, SideRow } from "@/components/my/SideRow";
 import { BankFacts } from "@/components/molecules/BankFacts";
 import { BankEditor } from "@/components/organisms/BankEditor";
 import { JoinBankDialog } from "@/components/organisms/JoinBankDialog";
 import { JoinedBankViewer, saveAsOwn } from "@/components/organisms/JoinedBankViewer";
-import { saveBank, useBankTools } from "@/components/organisms/useBankTools";
+import { saveBank, saveEdited, useBankTools } from "@/components/organisms/useBankTools";
 import { BANK_REF, bankCodeFrom } from "@/lib/library/bank-code";
 import { refreshJoined } from "@/lib/library/follow";
 import { useMyPlays } from "@/lib/library/my-plays";
-import { noteRestored, useSyncState } from "@/lib/library/state";
+import { noteRestored, useSync, useSyncState } from "@/lib/library/state";
 import { bankFull } from "@/lib/library/full";
-import { copyTitle, fingerprint, MAX_BANKS, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
+import { copyTitle, MAX_BANKS, useQuestionLibrary, type BankDraft, type SavedBank } from "@/lib/questions/library";
 import { DIFFICULTIES, difficultyOf, type Difficulty } from "@/lib/questions/types";
 import { cn } from "@/lib/utils";
 import { Copy, Download, Plus, Search, Trash2, Upload } from "lucide-react";
@@ -32,12 +32,14 @@ const SEARCH_FROM = 8;
 export function BankList() {
   const { banks, removeBank } = useQuestionLibrary();
   const [editing, setEditing] = useState<BankDraft | null>(null);
-  /** 只會開一個：看別人的、分享自己的、輸入代碼 */
+  /** 只會開一個：看別人的、輸入代碼 */
   const [viewing, setViewing] = useState<string | null>(null);
-  const [sharingId, setSharingId] = useState<string | null>(null);
+  /** 別人正在用的，刪除前先問 */
+  const [removing, setRemoving] = useState<SavedBank | null>(null);
   const [joining, setJoining] = useState<string | null>(null);
   const shares = useSyncState((s) => s.sharing.banks);
   const signedIn = useSyncState((s) => s.user !== null);
+  const over = useSync((s) => s.over);
   const [query, setQuery] = useState("");
   const [dragging, setDragging] = useState(false);
   const { errors, importFile, copied, downloadTemplate } = useBankTools({ allowShort: true, templateName: "教學箱子 題庫範本.xlsx" });
@@ -54,7 +56,6 @@ export function BankList() {
   }, []);
 
   const viewed = banks.find((b) => b.id === viewing);
-  const shared = banks.find((b) => b.id === sharingId && shares[b.id]?.open);
 
   const remove = (bank: SavedBank) => {
     removeBank(bank.id);
@@ -89,7 +90,7 @@ export function BankList() {
             <Pill asChild soft>
               <Link href="/my/shared">
                 <Search className="size-5" aria-hidden />
-                搜尋共享題庫
+                搜尋公開題庫
               </Link>
             </Pill>
           ),
@@ -129,7 +130,6 @@ export function BankList() {
           </>
         }
       >
-        <AskShare />
         {banks.length > SEARCH_FROM && (
           <Input
             type="search"
@@ -150,7 +150,9 @@ export function BankList() {
                 onClick={() => (bank.from ? setViewing(bank.id) : setEditing(bank))}
                 className="focus-visible:ring-ring min-w-0 flex-1 cursor-pointer rounded-2xl py-4 pl-5 text-left outline-none focus-visible:ring-2 md:pl-6"
               >
-                <span className="text-h3 line-clamp-2">{bank.title}</span>
+                <span className="text-h3 line-clamp-2">
+                  {bank.title} {over.includes(`bank:${bank.id}`) && <OnlyHere />}
+                </span>
                 <span className="text-caption text-ink-soft mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 tabular-nums">
                   <BankFacts counts={Object.fromEntries(DIFFICULTIES.map((d) => [d, bank.questions.filter((q) => difficultyOf(q) === d).length])) as Record<Difficulty, number>} />
                   {bank.off.length > 0 && <span>停用 {bank.off.length}</span>}
@@ -167,14 +169,14 @@ export function BankList() {
                 tip={bank.from ? "另存成我的題庫" : "複製"}
                 label={bank.from ? `把${bank.title}另存成我的題庫` : `複製${bank.title}`}
                 className="size-11"
-                onClick={() => (bank.from ? saveAsOwn(bank) : saveBank({ title: copyTitle(bank.title, banks), questions: bank.questions, off: bank.off, grade: bank.grade, subject: bank.subject, copied: fingerprint(bank.questions), private: bank.private || shares[bank.id]?.reason === "private" || undefined }))}
+                onClick={() => (bank.from ? saveAsOwn(bank) : saveBank({ title: copyTitle(bank.title, banks), questions: bank.questions, off: bank.off, grade: bank.grade, subject: bank.subject }))}
               >
                 <Copy className="size-5" aria-hidden />
               </IconButton>
-              <IconButton tip="刪除" label={`刪除${bank.title}`} className="mr-2 size-11" onClick={() => remove(bank)}>
+              <IconButton tip="刪除" label={`刪除${bank.title}`} className="mr-2 size-11" onClick={() => (!bank.from && shares[bank.id]?.open ? setRemoving(bank) : remove(bank))}>
                 <Trash2 className="size-5" aria-hidden />
               </IconButton>
-              {!bank.from && shares[bank.id] && <SharingRow bank={bank} share={shares[bank.id]} onCode={() => setSharingId(bank.id)} />}
+              {!bank.from && shares[bank.id] && <BankAccess bank={bank} share={shares[bank.id]} />}
             </li>
           ))}
         </ul>
@@ -186,8 +188,21 @@ export function BankList() {
           ))}
         </ul>
       )}
+      {removing && (
+        <ConfirmDialog
+          open
+          title={`要刪除「${removing.title}」嗎？`}
+          description="別人正在用這份題庫，連結和代碼會一起失效。已經加入的人，會留著最後一版。"
+          cancel="取消"
+          confirm="刪除"
+          onCancel={() => setRemoving(null)}
+          onConfirm={() => {
+            setRemoving(null);
+            remove(removing);
+          }}
+        />
+      )}
       {joining !== null && <JoinBankDialog initial={joining} onClose={() => setJoining(null)} />}
-      {shared && <ShareBankDialog title={shared.title} code={shares[shared.id].code} onClose={() => setSharingId(null)} />}
       {viewed && (
         <JoinedBankViewer
           bank={viewed}
@@ -204,7 +219,7 @@ export function BankList() {
           allowShort
           onClose={() => setEditing(null)}
           onSave={(draft) => {
-            const id = saveBank(draft);
+            const id = saveEdited(draft);
             if (id) setEditing(null);
             return id;
           }}

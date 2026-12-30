@@ -4,6 +4,7 @@ import { pages } from "@/app/pages.config";
 import { Input } from "@/components/atoms/shadcn/input";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { IconButton } from "@/components/atoms/IconButton";
+import { OnlyHere } from "@/components/my/AccessMenu";
 import { LessonLink } from "@/components/my/LessonLink";
 import { MyPage, toastRemoved } from "@/components/my/MyPage";
 import { Pill } from "@/components/my/Pill";
@@ -12,7 +13,7 @@ import { ShareDialog } from "@/components/organisms/ShareDialog";
 import { LESSON_REF, MAX_LESSONS, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
 import { lostNotice, openLesson } from "@/lib/lessons/setup";
 import type { LessonLinks } from "@/lib/library/items";
-import { noteRestored, useSyncState } from "@/lib/library/state";
+import { noteRestored, useSync, useSyncState } from "@/lib/library/state";
 import { useQuestionLibrary } from "@/lib/questions/library";
 import { isShareUnit, sharePath, usesBank, type ShareConfig } from "@/lib/share/units";
 import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
@@ -29,6 +30,7 @@ const NONE: LessonLinks = {};
 export function LessonList() {
   const { lessons, removeLesson } = useLessonLibrary();
   const banks = useQuestionLibrary((s) => s.banks);
+  const over = useSync((s) => s.over);
   const [query, setQuery] = useState("");
   // 改名與分享放同一個 state：同時只會開一個視窗
   const [dialog, setDialog] = useState<{ rename: Lesson } | { share: ShareConfig; title: string } | { remove: Lesson } | null>(null);
@@ -95,7 +97,9 @@ export function LessonList() {
                 >
                   <Image src={getUnitIllustrationSrc(pages[unit])} alt="" width={96} height={72} className="h-auto w-20 shrink-0 md:w-24" />
                   <span className="min-w-0">
-                    <span className="text-h3 line-clamp-2">{lesson.title}</span>
+                    <span className="text-h3 line-clamp-2">
+                      {lesson.title} {over.includes(`lesson:${lesson.id}`) && <OnlyHere />}
+                    </span>
                     <span className="text-caption text-ink-soft mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
                       <span className="text-ink font-bold">{unitTitle}</span>
                       {(bank || (usesBank(unit) && !lesson.bank)) && <span className="line-clamp-1">題庫：{bank ? bank.title : "示範題庫"}</span>}

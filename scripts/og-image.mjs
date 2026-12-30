@@ -20,7 +20,7 @@ const out = arg("--out"), base = arg("--base", "http://localhost:3100"), theme =
 const { outputFiles } = await esbuild.build({ entryPoints: ["app/pages.config.ts"], bundle: true, format: "esm", write: false, tsconfig: "tsconfig.json" });
 const { appInfo, pages, hubs } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`);
 /** 不是頁面：題庫代碼的連結 */
-const bank = { title: "共享題庫", slogan: "老師分享了一份題庫給你", imageSrc: "/images/covers/cutout/question-bank.webp" };
+const bank = { title: "公開題庫", slogan: "老師分享了一份題庫給你", imageSrc: "/images/covers/cutout/question-bank.webp" };
 const all = { ...pages, ...hubs, bank }, keys = argv.length ? argv : Object.keys(all);
 const unknown = keys.filter((key) => key !== "home" && !all[key]);
 if (unknown.length) throw new Error(`沒有這個單元：${unknown.join("、")}`);

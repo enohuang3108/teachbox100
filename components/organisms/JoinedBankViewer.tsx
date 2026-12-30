@@ -3,7 +3,7 @@
 import { Button } from "@/components/atoms/shadcn/button";
 import { BankViewer } from "@/components/organisms/BankViewer";
 import { saveBank } from "@/components/organisms/useBankTools";
-import { copyTitle, fingerprint, useQuestionLibrary, type SavedBank } from "@/lib/questions/library";
+import { copyTitle, useQuestionLibrary, type SavedBank } from "@/lib/questions/library";
 import { toast } from "sonner";
 
 const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
@@ -12,7 +12,7 @@ const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]"
 export function saveAsOwn(bank: SavedBank) {
   const own = useQuestionLibrary.getState().banks.filter((b) => !b.from);
   const title = own.some((b) => b.title === bank.title) ? copyTitle(bank.title, own) : bank.title;
-  const id = saveBank({ title, questions: bank.questions, off: [], grade: bank.grade, subject: bank.subject, copied: fingerprint(bank.questions) });
+  const id = saveBank({ title, questions: bank.questions, off: [], grade: bank.grade, subject: bank.subject });
   if (id) toast(`已另存成你的題庫「${title}」`);
   return id;
 }

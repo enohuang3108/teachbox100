@@ -17,11 +17,11 @@ function sameGeo(a: Geo, b: Geo) {
     && same(a.min, b.min) && same(a.max, b.max) && same(p.idx, q.idx) && same(p.pos, q.pos) && same(p.nor, q.nor) && same(p.col, q.col) && same(p.uv, q.uv);
 }
 
-/** 回傳取代 draws 的清單，與每格畫之前要呼叫的 sync；湊不到兩個的原樣留著 */
-export function poolDraws(draws: Draw[]) {
+/** 回傳取代 draws 的清單，與每格畫之前要呼叫的 sync；湊不到兩個的原樣留著。toon 只在渲染器沒開 batch 時才湊（開了會整批一起畫，湊了反而進不去） */
+export function poolDraws(draws: Draw[], { toon = true } = {}) {
   const groups: Draw[][] = [], out: Draw[] = [];
   for (const d of draws) {
-    if ((d.mat.k !== "toon" && d.mat.k !== "basic") || (d.mat.k === "basic" && d.mat.map) || d.instances || d.range) { out.push(d); continue; }
+    if (!((toon && d.mat.k === "toon") || d.mat.k === "basic") || (d.mat.k === "basic" && d.mat.map) || d.instances || d.range) { out.push(d); continue; }
     const g = groups.find(([x]) => x.mat === d.mat && x.cast === d.cast && x.receive === d.receive && x.castBoth === d.castBoth && x.order === d.order && sameGeo(x.geo, d.geo));
     if (g) g.push(d); else groups.push([d]);
   }

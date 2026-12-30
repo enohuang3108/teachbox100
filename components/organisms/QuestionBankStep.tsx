@@ -9,11 +9,11 @@ import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-grou
 import { OptionPills } from "@/components/molecules/OptionPills";
 import { BankEditor } from "@/components/organisms/BankEditor";
 import { JoinedBankViewer } from "@/components/organisms/JoinedBankViewer";
-import { saveBank, useBankTools } from "@/components/organisms/useBankTools";
+import { saveEdited, useBankTools } from "@/components/organisms/useBankTools";
 import { SharedBanksDialog } from "@/components/organisms/SharedBanksDialog";
 import { AnswerLengthNotice, DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
 import { bankFull } from "@/lib/library/full";
-import { activeQuestions, findBank, fingerprint, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
+import { activeQuestions, findBank, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import { DIFFICULTIES, DIFFICULTY_LABEL, difficultyOf, type Question } from "@/lib/questions/types";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
@@ -153,7 +153,7 @@ export function QuestionBankStep({
                       : setEditing(
                           own
                             ? own
-                            : { title: "示範題庫（我的版本）", questions: builtIn, off: [], copied: fingerprint(builtIn) },
+                            : { title: "示範題庫（我的版本）", questions: builtIn, off: [] },
                         )
                   }
                 >
@@ -184,7 +184,7 @@ export function QuestionBankStep({
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" className={cn("rounded-full", PRESS)} onClick={() => setFinding(true)}>
             <Search className="size-4" aria-hidden />
-            搜尋共享題庫
+            搜尋公開題庫
           </Button>
           <Button
             variant="outline"
@@ -251,7 +251,7 @@ export function QuestionBankStep({
           allowShort={allowShort}
           onClose={() => setEditing(null)}
           onSave={(draft) => {
-            const id = saveBank(draft);
+            const id = saveEdited(draft);
             if (!id) return null;
             onSelect(id);
             setEditing(null);

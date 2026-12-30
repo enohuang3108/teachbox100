@@ -2,8 +2,8 @@
 
 import { pages } from "@/app/pages.config";
 import { LinkCard, SHARED_OUT, tooOften, type LinkState } from "@/components/organisms/LinkCard";
-import { ShareAsLesson } from "@/components/organisms/LessonShare";
-import { useSync, useSyncState } from "@/lib/library/state";
+import { lessonFacts, ShareAsLesson } from "@/components/organisms/LessonShare";
+import { arriving, useSync, useSyncState } from "@/lib/library/state";
 import { track } from "@/lib/track";
 import { SHARE_MAX_HASH } from "@/lib/share/codec";
 import {
@@ -43,12 +43,43 @@ async function createLink({ unit, setup }: ShareConfig): Promise<LinkState> {
   }
 }
 
+const resume = () => void import("@/lib/library/sync").then((m) => m.watch(), () => useSync.setState({ status: "failed" }));
+
 /** 設定卡與課程清單的「分享課程」。登入後是那堂課自己的連結，收得回來 */
 export function ShareDialog(props: { share: ShareConfig; title?: string; onClose: () => void }) {
-  // 視窗開著時登入狀態變了也不換，免得同一次分享做兩遍
-  const [own, setOwn] = useState(() => useSyncState.getState().user !== null && useSync.getState().status !== "expired");
+  // 登入處理完會換掉設定裡的教材，先留住打開那一刻的
+  const [share] = useState(props.share);
+  const user = useSyncState((s) => s.user);
+  const { status, asking, declined } = useSync();
+  // 視窗開著時登入狀態變了也不換，免得同一次分享做兩遍；只有登入還沒處理完的（null）要等
+  const [own, setOwn] = useState(() => (user ? status !== "expired" : arriving() ? null : false));
+  if (own === null && (user || !arriving())) setOwn(!!user && !declined);
+  // 從 Google 按上一頁回來，瀏覽器會原封不動還原這一頁，沒有人接著做登入
+  const waiting = own === null;
+  useEffect(() => {
+    if (waiting) resume();
+  }, [waiting]);
   const copy = useCallback(() => setOwn(false), []);
-  return own ? <ShareAsLesson share={props.share} onCopy={copy} onClose={props.onClose} /> : <ShareCopy {...props} />;
+  if (own) return <ShareAsLesson share={share} onCopy={copy} onClose={props.onClose} />;
+  if (own === false) return <ShareCopy {...props} share={share} />;
+  // 正在問教材要不要加入：讓開，兩個視窗會互相擋住
+  if (asking) return null;
+  return (
+    <LinkCard
+      title={props.title ?? pages[share.unit].title}
+      facts={lessonFacts(share.unit, bankOf(share))}
+      qr="課程的 QR code"
+      link={status === "failed" ? { state: "failed", reason: "登入還沒完成，請檢查網路再試一次", retry: true } : { state: "loading" }}
+      onRetry={resume}
+      onClose={props.onClose}
+    />
+  );
+}
+
+/** 帶出去的題目是哪一份；示範題庫是 undefined */
+function bankOf({ setup }: ShareConfig) {
+  const questions = questionsIn(setup);
+  return questions?.questions ? questions.title || "自訂題庫" : undefined;
 }
 
 /**
@@ -72,8 +103,6 @@ function ShareCopy({
   // 取打開那一刻的設定；視窗開著時設定不會變
   const [snapshot] = useState(share);
 
-  const questions = questionsIn(snapshot.setup);
-
   useEffect(() => track("share", { unit: snapshot.unit }), [snapshot]);
 
   useEffect(() => {
@@ -91,8 +120,8 @@ function ShareCopy({
   return (
     <LinkCard
       title={title ?? pages[snapshot.unit].title}
-      unit={snapshot.unit}
-      bank={questions?.questions ? questions.title || "自訂題庫" : undefined}
+      facts={lessonFacts(snapshot.unit, bankOf(snapshot))}
+      qr="課程的 QR code"
       link={link}
       onRetry={retry}
       onClose={onClose}

@@ -6,8 +6,8 @@ import { flushPlays, playerFrom, playerPass } from "./plays";
 import { isPublicSearch, NO_GRADE, placeLabel, queryTerms, titleTerms, UNSORTED, type Cursor, type PublicSearch } from "./public";
 import { publishOfficial } from "./official";
 import { report, searchPublic } from "./public-server";
-import { deleteUser, readBank, readSharing, setAuthor, setOpen } from "./sharing";
-import { admin, bank, gone, migrate, pg, q, reset, roster, sync, T } from "./test-db";
+import { deleteUser, readBank, readSharing, setAuthor, setLevel } from "./sharing";
+import { admin, auto, bank, gone, migrate, pg, q, reset, sync, T } from "./test-db";
 
 const tell = vi.fn();
 vi.mock("./tell-admin", () => ({ tellAdmin: (event: unknown) => tell(event) }));
@@ -21,7 +21,10 @@ const titles = async (search: Partial<PublicSearch> = {}) => (await searchPublic
 const codeOf = async (id: string, user = "u1") => (await readSharing(user)).banks[id].code;
 
 beforeAll(migrate);
-beforeEach(reset);
+beforeEach(async () => {
+  await reset();
+  auto.publish = true;
+});
 
 describe("共享題庫", () => {
   it("存進帳號就找得到，只放清單要的，題目一題都沒有；沒填年級科目是未分類", async () => {
@@ -35,17 +38,6 @@ describe("共享題庫", () => {
     expect(await readBank(got.code)).toMatchObject({ id: got.id });
     const { rows } = await pg.query("select * from public_banks");
     expect(JSON.stringify(rows)).not.toContain("第五題");
-  });
-
-  it("存之前就選只有自己的，一刻都沒有公開；之後在清單上打開以清單為準", async () => {
-    await sync("u1", [bank("a", T, { private: true })]);
-    expect((await searchPublic(all)).banks).toEqual([]);
-    expect((await readSharing("u1")).banks.a).toMatchObject({ open: false, reason: "private" });
-    await setOpen("u1", "a", true);
-    expect((await searchPublic(all)).banks).toHaveLength(1);
-    // 新增時選只有自己、剛好跟共享中的同名，會存成同一份：照最後這次的
-    await sync("u1", [bank("a", T + 1, { private: true })]);
-    expect((await searchPublic(all)).banks).toEqual([]);
   });
 
   it("用關鍵字、年級、科目找；每個詞都要符合", async () => {
@@ -104,7 +96,7 @@ describe("共享題庫", () => {
     expect((await titles({ official: true, sort: "grade" }))[0]).toBe("國語");
     const code = await codeOf("g0", "teachbox100");
     const again = await publishOfficial(official.map((b) => (b.id === "g0" ? { ...b, title: "改過" } : b)));
-    expect(again).toEqual({ written: ["改過"], codes: [code] });
+    expect(again).toEqual({ written: ["改過"], settled: { codes: [code], listed: true } });
     await noteChanged(["public-banks"]);
     expect(await titles({ official: true, query: "改過" })).toEqual(["改過"]);
   });
@@ -150,7 +142,7 @@ describe("共享題庫", () => {
   });
 
   it.each([
-    ["改成只有自己", () => setOpen("u1", "a", false)],
+    ["改成只有自己", () => setLevel("u1", "a", "private")],
     ["刪除題庫", () => sync("u1", [gone("a", T + 1)])],
     ["刪除帳號", () => deleteUser("u1")],
   ])("%s，馬上找不到", async (_, act) => {
@@ -183,8 +175,8 @@ describe("檢舉", () => {
     await sync("u1", [bank("a")]);
     const code = await codeOf("a");
     await hide(code);
-    await setOpen("u1", "a", false);
-    await setOpen("u1", "a", true);
+    await setLevel("u1", "a", "private");
+    await setLevel("u1", "a", "public");
     expect(await titles()).toEqual([]);
     expect(await readBank(code)).toBe("closed");
   });
@@ -208,7 +200,7 @@ describe("檢舉", () => {
     await deleteUser("u1");
     expect((await pg.query("select joined_id from flagged_versions where joined_id = $1", [joinedId(code)])).rows).toHaveLength(1);
     await sync("u6", [copy("換帳號重建")]);
-    await setOpen("u6", "換帳號重建", true);
+    await setLevel("u6", "換帳號重建", "public");
     expect(await reasonOf("換帳號重建", "u6")).toBe("hidden");
     expect(await titles()).toEqual([]);
   });
@@ -238,17 +230,6 @@ describe("檢舉", () => {
     expect(await reasonOf("a", "u1")).toBe("hidden"); // 改過就不是放行的那一版，內容又跟被擋的副本一樣
   });
 
-  it("隱藏時出現學生姓名，放行也不會放出去", async () => {
-    await sync("u1", [bank("a", T, { title: "陳小華的題庫" })]);
-    const code = await codeOf("a");
-    await hide(code);
-    await sync("u1", [roster(["陳小華"])]);
-    await admin("restore", code);
-    expect(await titles()).toEqual([]);
-    await sync("u1");
-    expect(await reasonOf("a", "u1")).toBe("names");
-  });
-
   it("控制字元與左右翻轉的字不會進共享題庫", async () => {
     await sync("u1", [bank("a", T, { title: "正常\u001b[2J\u202e題庫\n假的一行", questions: [1, 2, 3, 4, 5].map((n) => ({ ...q(String(n)), text: `\u0007題目\u2066${n}` })) })]);
     const { rows } = await pg.query<{ all: string }>("select title as all from public_banks");
@@ -262,7 +243,7 @@ describe("檢舉", () => {
     await report("u2", code, "wrong", "答案錯了很多題");
     await deleteUser("u2");
     expect((await pg.query("select 1 from bank_reports")).rows).toHaveLength(0);
-    await setOpen("u1", "a", false);
+    await setLevel("u1", "a", "private");
     expect(await report("u3", code, "wrong", "答案錯了很多題")).toBe("missing");
   });
 });
@@ -304,8 +285,8 @@ describe("大家玩過幾局", () => {
     await sync("u1", [bank("a")]);
     plays.buckets.set("2026-12-28T01", { [joinedId(await codeOf("a"))]: 3 });
     await flush();
-    await setOpen("u1", "a", false);
-    await setOpen("u1", "a", true);
+    await setLevel("u1", "a", "private");
+    await setLevel("u1", "a", "public");
     expect((await searchPublic(all)).banks[0].plays).toBe(3);
     await sync("u1", [gone("a", T + 1)]);
     await sync("u1", [bank("a", T + 2)]);

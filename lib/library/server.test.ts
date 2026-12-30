@@ -153,3 +153,9 @@ it("格式不對的整包不收", () => {
   ];
   for (const value of bad) expect(isSyncRequest(value)).toBe(false);
 });
+
+it("時鐘快一天的裝置存的，別台拿到的時間跟雲端一樣，才不會又整份送回來", async () => {
+  await syncLibrary("u1", { cursor: 0, changes: [roster("a", ["甲"], Date.now() + 86_400_000)] });
+  const [got] = (await syncLibrary("u1", { cursor: 0, changes: [] })).items;
+  expect((got.data as { updatedAt: number }).updatedAt).toBe(got.updatedAt);
+});

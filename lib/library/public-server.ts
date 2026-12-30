@@ -17,6 +17,9 @@ const HALF_HOUR = 30 * 60;
 /** 官方題庫都在這個帳號底下，沒有人能登入它（lib/library/official.ts）；登入產生的 id 是 32 碼亂數，不會撞到 */
 export const OFFICIAL_USER = "teachbox100";
 
+/** 包成 case：直接寫 is null，Postgres 會以為幾乎每一份都被擋下，改成整張表掃一遍。5,000 份時差 200 倍 */
+const LISTED = `case when ${NOT_BLOCKED} then true else false end`;
+
 const TAG = "public-banks";
 export const forgetPublic = () => changed([TAG]);
 
@@ -38,7 +41,7 @@ export async function searchPublic({ query, grade, subject, official, after, sor
     const size = byGrade ? ALL : PAGE;
     const { rows } = await db().query<Row>(
       `select s.code, p.title, p.grade, p.subject, p.easy, p.normal, p.hard, p.plays, p.seq, a.name from public_banks p
-       join bank_shares s on s.user_id = p.user_id and s.bank_id = p.bank_id and s.open and ${NOT_BLOCKED}
+       join bank_shares s on s.user_id = p.user_id and s.bank_id = p.bank_id and s.open and ${LISTED}
        left join authors a on a.user_id = p.user_id
        where ($1::text[] = '{}' or p.terms @> $1) and not exists (select 1 from jsonb_array_elements($8::jsonb) w where
            (p.terms @> array(select jsonb_array_elements_text(w->'terms')) or p.grade = (w->>'grade')::int or p.subject = w->>'subject') is not true) and ($2::int is null or p.grade = $2) and ($3::text is null or p.subject = $3) and ($4::bigint is null or ${byPlays ? "(p.plays, p.seq) < ($5::int, $4)" : "p.seq < $4 and $5::int is not null"}) and ($7::text is null or p.user_id = $7)
@@ -53,12 +56,12 @@ export async function searchPublic({ query, grade, subject, official, after, sor
   });
 }
 
-/** 檢舉共享題庫裡的一份：記下來並告訴管理者，不會自動停用。同一人同一版只記一次，管理者處理過才能再檢舉 */
+/** 檢舉公開題庫裡的一份（只給連結的沒有列出來，不能檢舉，管理者也看不到內容）：記下來並告訴管理者，不會自動停用。同一人同一版只記一次，管理者處理過才能再檢舉 */
 export async function report(reporterId: string, code: string, reason: Reason, note: string): Promise<"ok" | "missing" | "own"> {
   const { result, news } = await transaction<{ result: "ok" | "missing" | "own"; news?: Parameters<typeof tellAdmin>[0] }>(async (query) => {
-    const { rows } = await query<{ user_id: string; bank_id: string; seen: Uint8Array; content: Uint8Array; hash: string; title: string | null }>(
+    const { rows } = await query<{ user_id: string; bank_id: string; seen: Uint8Array; content: Uint8Array; hash: string; title: string }>(
       `select s.user_id, s.bank_id, s.seen, s.content, encode(s.seen, 'hex') as hash, p.title
-       from bank_shares s left join public_banks p on p.user_id = s.user_id and p.bank_id = s.bank_id where s.code = $1 and s.open for update of s`,
+       from bank_shares s join public_banks p on p.user_id = s.user_id and p.bank_id = s.bank_id where s.code = $1 and s.open for update of s`,
       [code],
     );
     if (!rows[0]) return { result: "missing" };
@@ -72,7 +75,7 @@ export async function report(reporterId: string, code: string, reason: Reason, n
     );
     if (!added.rows.length) return { result: "ok" };
     const { rows: people } = await query<{ n: number }>("select count(distinct reporter_id)::int as n from bank_reports where user_id = $1 and bank_id = $2 and not handled", [user_id, bank_id]);
-    return { result: "ok", news: { title: title ?? "", hash, reason, note, people: people[0].n } };
+    return { result: "ok", news: { title, hash, reason, note, people: people[0].n } };
   });
   if (news) await tellAdmin(news);
   return result;

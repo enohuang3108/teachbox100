@@ -1,6 +1,8 @@
 // 自己的 WebGL2 渲染器：只做城堡戰用得到的——三色平塗、單一方向光陰影、重複擺放、純色材質。
 // 跑在 worker 的 OffscreenCanvas 上。場景檔的格式見 scripts/launcher/export-cannon.mjs。
 import { identity, invert, lookAt, multiply, ortho, type M4, type V3 } from "./math";
+import { createBatch, fits, isPlain, ROW_ATTR, type Shape } from "./batch";
+import { createShadowBake } from "./shadow-bake";
 import { BASIC_FS, BASIC_VS, BASIC_VS_UV, DEPTH_FS, DEPTH_FS_UV, DEPTH_VS, DEPTH_VS_UV, LAMBERT_FS, LAMBERT_VS, RIM_FS, RIM_VS, TOON_FS, TOON_VS } from "./shaders";
 
 /** 位置 u16 xyz（照外框還原）、法線八面體 i8 x2、索引存差值（wide 時是 i32，不然 i16） */
@@ -106,13 +108,36 @@ function inside(p: Planes, d: Draw) {
   return true;
 }
 
-const ATTR = { aPos: 0, aNor: 1, aInst: 2, aInstColor: 6, aColor: 7, aUv: 8 } as const;
+/** 投影子的東西在陰影圖上佔的範圍（像素 [x0, y0, x1, y1]，多留 2 像素給取樣）；m 是光的投影×檢視（正交）。重複擺放的一個一個算 */
+export function shadowRect(m: ArrayLike<number>, draws: Draw[], size: number): [number, number, number, number] {
+  const out: [number, number, number, number] = [size, size, 0, 0], world = identity();
+  const add = (w: ArrayLike<number>, [cx, cy, cz]: V3, radius: number) => {
+    const at = [0, 1, 2].map((r) => w[r] * cx + w[4 + r] * cy + w[8 + r] * cz + w[12 + r]);
+    const r = radius * Math.max(...[0, 4, 8].map((c) => Math.hypot(w[c], w[c + 1], w[c + 2])));
+    for (let k = 0; k < 2; k++) {
+      const mid = m[k] * at[0] + m[4 + k] * at[1] + m[8 + k] * at[2] + m[12 + k], half = r * Math.hypot(m[k], m[4 + k], m[8 + k]);
+      out[k] = Math.min(out[k], Math.max(0, Math.floor(((mid - half + 1) / 2) * size) - 2));
+      out[k + 2] = Math.max(out[k + 2], Math.min(size, Math.ceil(((mid + half + 1) / 2) * size) + 2));
+    }
+  };
+  for (const { model, bounds, instances, geo } of draws) {
+    if (instances) {
+      // 外框的中心與半條對角線：比包圍球鬆一點，但一定包得住
+      const { min, max } = geo, c = min.map((v, k) => (v + max[k]) / 2) as V3, r = Math.hypot(...max.map((v, k) => v - min[k])) / 2;
+      for (let i = 0; i < instances.count; i++) add(multiply(world, model, instances.matrices.subarray(i * 16, i * 16 + 16)), c, r);
+    } else if (bounds) add(model, bounds.c, bounds.r);
+    else return [0, 0, size, size];
+  }
+  return out;
+}
+
+const ATTR = { aPos: 0, aNor: 1, aInst: 2, aInstColor: 6, aColor: 7, aUv: 8, aRow: ROW_ATTR } as const;
 
 /**
  * lazy：shader 第一次用到才編（小場景只用得到一兩支，例如骰子的小畫布）
  * haze：toon 加上遠景化進紙色與受擊閃白（setFocus、ToonMat.flash），編進同一組 shader
  */
-export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze = false }: { lazy?: boolean; haze?: boolean } = {}) {
+export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze = false, bake = false, batch = false }: { lazy?: boolean; haze?: boolean; bake?: boolean; batch?: boolean } = {}) {
   const parallel = gl.getExtension("KHR_parallel_shader_compile");
 
   // ---------- shader：先丟出去編，等場景檔的時候 GPU 在背景編 ----------
@@ -153,12 +178,21 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     basicMap: () => compile(BASIC_VS_UV, BASIC_FS, ["MAP"]),
     depth: () => compile(DEPTH_VS, DEPTH_FS, []),
     depthInst: () => compile(DEPTH_VS, DEPTH_FS, ["INSTANCED"]),
+    ...(batch && {
+      toonBatch: () => compile(TOON_VS, TOON_FS, [...look, "BATCH"]),
+      toonFlatBatch: () => compile(TOON_VS, TOON_FS, [...look, "FLAT", "BATCH"]),
+      plainBatch: () => compile(TOON_VS, TOON_FS, [...look, "BATCH", "PLAIN"]),
+      plainFlatBatch: () => compile(TOON_VS, TOON_FS, [...look, "FLAT", "BATCH", "PLAIN"]),
+      depthBatch: () => compile(DEPTH_VS, DEPTH_FS, ["BATCH"]),
+    }),
   };
   const programs = {} as Record<keyof typeof sources, Program>;
+  /** 開了 batch，一個一個畫的這三支只剩少數特例會用到：用到才編，開場編的數量才不會變多 */
+  const rare = new Set(batch ? ["toon", "toonFlat", "depth"] : []);
   for (const name of Object.keys(sources) as (keyof typeof sources)[]) {
-    if (!lazy) programs[name] = sources[name]();
+    if (!lazy && !rare.has(name)) programs[name] = sources[name]!();
     // 列舉不到：shadersReady、dispose 只看已經編的
-    else Object.defineProperty(programs, name, { configurable: true, enumerable: false, get() { const value = sources[name](); Object.defineProperty(programs, name, { value, enumerable: true }); return value; } });
+    else Object.defineProperty(programs, name, { configurable: true, enumerable: false, get() { const value = sources[name]!(); Object.defineProperty(programs, name, { value, enumerable: true }); return value; } });
   }
   // 少數場景才用到的（Lambert、玻璃邊緣光、帶 uv 的貼圖）：第一次用到才編，或 warm() 在背景先編
   const extra = new Map<string, Program>();
@@ -191,8 +225,26 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
 
   // ---------- 陰影圖：深度貼圖＋硬體比較（three.js 的 PCF 也是這樣，LinearFilter 一次取 4 點） ----------
   let shadowSize = 0, shadowTex: WebGLTexture | null = null, shadowFbo: WebGLFramebuffer | null = null, shadowDirty = true;
+  // bake：沒動的影子存一份底圖，每次只把會動的東西走過的那一塊複製回來、補畫它們（shadow-bake.ts）
+  const shadowBake = bake ? createShadowBake() : null;
+  let baked: WebGLFramebuffer | null = null, bakedBuffer: WebGLRenderbuffer | null = null, moversAt: [number, number, number, number] | null = null;
+  function dropBaked() {
+    if (baked) { gl.deleteFramebuffer(baked); gl.deleteRenderbuffer(bakedBuffer); }
+    baked = bakedBuffer = null; moversAt = null; shadowBake?.reset();
+  }
+  function bakedMap() {
+    if (baked) return;
+    bakedBuffer = gl.createRenderbuffer();
+    gl.bindRenderbuffer(gl.RENDERBUFFER, bakedBuffer);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, shadowSize, shadowSize);
+    baked = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, baked);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, bakedBuffer);
+    gl.drawBuffers([gl.NONE]);
+  }
   function shadowMap(size: number) {
     if (size === shadowSize) return;
+    dropBaked();
     if (shadowTex) gl.deleteTexture(shadowTex);
     if (shadowFbo) gl.deleteFramebuffer(shadowFbo);
     shadowSize = size;
@@ -211,6 +263,29 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     gl.drawBuffers([gl.NONE]);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     shadowDirty = true;
+  }
+
+  /** 形狀的原始陣列：執行時才做的直接有，場景檔的索引存的是差值，累加還原 */
+  function shapeOf(geo: Geo): Shape {
+    if (geo.arrays) return { ...geo.arrays, nor: geo.flat ? null : geo.arrays.nor, col: geo.arrays.col ?? null };
+    const delta = geo.wide ? new Int32Array(body, bodyAt + geo.idx, geo.i) : new Int16Array(body, bodyAt + geo.idx, geo.i);
+    const idx = geo.big ? new Uint32Array(geo.i) : new Uint16Array(geo.i);
+    for (let k = 0, at = 0; k < geo.i; k++) idx[k] = at += delta[k];
+    return { idx, pos: new Uint16Array(body, bodyAt + geo.pos, geo.v * 3), nor: geo.flat ? null : new Int8Array(body, bodyAt + geo.nor, geo.v * 2), col: geo.colored && geo.col !== undefined ? new Uint8Array(body, bodyAt + geo.col, geo.v * 4) : null };
+  }
+  const batches = batch ? createBatch(gl, shapeOf) : null;
+  /** 重複擺放的動過一次就不再拆開放（每格都要重寫整串） */
+  const lively = new WeakSet<Draw>(), met = new WeakSet<Draw>();
+  const joins = (d: Draw) => fits(d, lively);
+  /** 一次畫完的一串：shader 的共用參數先設好；兩面都畫的另一串 */
+  function submitAll(name: string, p: Program, list: Draw[], both: (d: Draw) => boolean, shown?: Set<Draw>) {
+    for (const two of [false, true]) {
+      const members = list.filter((d) => both(d) === two);
+      if (!members.length) continue;
+      if (two) gl.disable(gl.CULL_FACE);
+      drawCalls.last += batches!.draw(name + (two ? "|兩面" : ""), members, p.u("uRows"), shown);
+      if (two) gl.enable(gl.CULL_FACE);
+    }
   }
 
   // ---------- 形狀上傳：同一個形狀（同一段二進位）只上傳一次 ----------
@@ -319,6 +394,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
       if (entry.color && d.instances.colors) { gl.bindBuffer(gl.ARRAY_BUFFER, entry.color); gl.bufferData(gl.ARRAY_BUFFER, d.instances.colors, gl.DYNAMIC_DRAW); }
       if (d.cast && !d.lazyShadow) shadowDirty = true; // 粒子、碎石不投影子，改了不用重畫陰影
     }
+    if (d.dirty && d.instances) shadowBake?.touch(d);
     d.dirty = false;
     return entry.vao;
   }
@@ -340,6 +416,7 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     // three.js 的 shadow.matrix：把 -1..1 換到貼圖的 0..1
     multiply(shadowMatrix, new Float32Array([0.5, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0.5, 0, 0.5, 0.5, 0.5, 1]), lightViewProj);
     shadowMap(l.size);
+    shadowBake?.reset(); // 光換了，存著的底圖就不對了
     shadowDirty = true;
   }
 
@@ -402,41 +479,84 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     drawCalls.last++;
   }
 
+  /** 把投影子的畫進現在綁著的陰影圖 */
+  function castInto(casters: Draw[], name: string) {
+    gl.cullFace(gl.FRONT);
+    const joined = batches ? casters.filter(joins) : [];
+    if (joined.length) {
+      gl.useProgram(programs.depthBatch!.program);
+      gl.uniformMatrix4fv(programs.depthBatch!.u("uLightViewProj"), false, lightViewProj);
+      submitAll(`影子|${name}`, programs.depthBatch!, joined, (d) => !!d.castBoth);
+      casters = casters.filter((d) => !joins(d));
+    }
+    for (const inst of [false, true]) {
+      if (!casters.some((d) => !!d.instances === inst && !cutout(d.mat))) continue;
+      const p = inst ? programs.depthInst : programs.depth;
+      gl.useProgram(p.program);
+      gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
+      for (const d of casters) if (!!d.instances === inst && !cutout(d.mat)) {
+        if (d.castBoth) gl.disable(gl.CULL_FACE);
+        submit(d, p);
+        if (d.castBoth) gl.enable(gl.CULL_FACE);
+      }
+    }
+    // 挖空的貼圖：影子也要照貼圖的形狀
+    for (const d of casters) {
+      if (!cutout(d.mat)) continue;
+      const p = programFor("depthUv", d.instances ? ["INSTANCED"] : []);
+      gl.useProgram(p.program);
+      gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
+      gl.uniform1f(p.u("uAlphaTest"), d.mat.alphaTest!); gl.uniform1f(p.u("uOpacity"), d.mat.opacity ?? 1);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textureOf(d.mat.map!)); gl.uniform1i(p.u("uMap"), 1);
+      submit(d, p);
+    }
+  }
+
+  /** 沒動的留在底圖，只補會動的那一塊 */
+  function patchShadow(casters: Draw[]) {
+    const { rebake, statics, movers } = shadowBake!.sort(casters);
+    bakedMap();
+    gl.viewport(0, 0, shadowSize, shadowSize);
+    if (rebake) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, baked);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      castInto(statics, "底圖");
+    }
+    const now = shadowRect(lightViewProj, movers, shadowSize), old = rebake ? null : moversAt;
+    const [x0, y0, x1, y1] = old ? [Math.min(old[0], now[0]), Math.min(old[1], now[1]), Math.max(old[2], now[2]), Math.max(old[3], now[3])] : [0, 0, shadowSize, shadowSize];
+    if (x1 > x0 && y1 > y0) {
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, baked);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, shadowFbo);
+      gl.blitFramebuffer(x0, y0, x1, y1, x0, y0, x1, y1, gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+      castInto(movers, "會動的");
+    }
+    moversAt = now;
+  }
+
   function render(draws: Draw[]) {
     drawCalls.last = 0; drawCalls.shadow = 0;
     const live = draws.filter((d) => d.visible !== false && (!d.instances || d.instances.count > 0));
     // 鏡頭看不到的不畫（陰影圖另外照光的範圍挑）
     planesOf(multiply(viewProj, proj, view), camPlanes);
     const seen = live.filter((d) => inside(camPlanes, d));
+    const shown = batches ? new Set(seen) : undefined;
     drawCalls.seen = seen.length; drawCalls.live = live.length;
-    live.forEach(vaoOf); // 改過的重複擺放先上傳，陰影才知道要不要重畫
+    if (batches) for (const d of live) if (d.instances) { if (d.dirty && met.has(d)) { lively.add(d); if (d.cast && !d.lazyShadow) shadowDirty = true; } met.add(d); if (joins(d)) d.dirty = false; }
+    const joined = batches ? live.filter(joins) : [];
+    batches?.sync(joined);
+    for (const d of live) if (!batches || !joins(d)) vaoOf(d); // 改過的重複擺放先上傳，陰影才知道要不要重畫
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
+    const casters = () => live.filter((d) => d.cast && inside(lightPlanes, d));
     if (shadowDirty && shadowFbo) {
       // 陰影圖只在投影子的東西動了才重畫（場景不動時整段跳過）
-      gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
-      gl.viewport(0, 0, shadowSize, shadowSize);
-      gl.clear(gl.DEPTH_BUFFER_BIT);
-      gl.cullFace(gl.FRONT);
-      for (const inst of [false, true]) {
-        const p = inst ? programs.depthInst : programs.depth;
-        gl.useProgram(p.program);
-        gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
-        for (const d of live) if (d.cast && !!d.instances === inst && !cutout(d.mat) && inside(lightPlanes, d)) {
-          if (d.castBoth) gl.disable(gl.CULL_FACE);
-          submit(d, p);
-          if (d.castBoth) gl.enable(gl.CULL_FACE);
-        }
-      }
-      // 挖空的貼圖：影子也要照貼圖的形狀
-      for (const d of live) {
-        if (!d.cast || !cutout(d.mat) || !inside(lightPlanes, d)) continue;
-        const p = programFor("depthUv", d.instances ? ["INSTANCED"] : []);
-        gl.useProgram(p.program);
-        gl.uniformMatrix4fv(p.u("uLightViewProj"), false, lightViewProj);
-        gl.uniform1f(p.u("uAlphaTest"), d.mat.alphaTest!); gl.uniform1f(p.u("uOpacity"), d.mat.opacity ?? 1);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textureOf(d.mat.map!)); gl.uniform1i(p.u("uMap"), 1);
-        submit(d, p);
+      if (shadowBake) patchShadow(casters());
+      else {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+        gl.viewport(0, 0, shadowSize, shadowSize);
+        gl.clear(gl.DEPTH_BUFFER_BIT);
+        castInto(casters(), "全部");
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       shadowDirty = false;
@@ -449,8 +569,8 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, shadowTex);
     for (const [inst, flat] of [[false, false], [true, false], [false, true], [true, true]]) {
-      const p = flat ? (inst ? programs.toonFlatInst : programs.toonFlat) : inst ? programs.toonInst : programs.toon;
-      if (!seen.some((d) => d.mat.k === "toon" && !!d.instances === inst && !!d.geo.flat === flat)) continue;
+      const all = inst ? [] : joined.filter((d) => !!d.geo.flat === flat), rest = seen.filter((d) => d.mat.k === "toon" && !!d.instances === inst && !!d.geo.flat === flat && !(batches && joins(d)));
+      const common = (p: Program) => {
       gl.useProgram(p.program);
       gl.uniformMatrix4fv(p.u("uView"), false, view);
       gl.uniformMatrix4fv(p.u("uProj"), false, proj);
@@ -466,9 +586,19 @@ export function createRenderer(gl: WebGL2RenderingContext, { lazy = false, haze 
       if (haze) gl.uniform1f(p.u("uFocus"), focus);
       if (inst) gl.vertexAttrib3f(ATTR.aInstColor, 1, 1, 1); // 沒有顏色的重複擺放：白
       gl.vertexAttrib3f(ATTR.aColor, 1, 1, 1); // 沒有頂點色的形狀：白
-      for (const d of seen) {
-        if (d.mat.k !== "toon" || !!d.instances !== inst || !!d.geo.flat !== flat) continue;
-        const m = d.mat;
+      };
+      for (const plain of [true, false]) {
+        const some = all.filter((d) => isPlain(d) === plain);
+        if (!some.length) continue;
+        const p = (plain ? (flat ? programs.plainFlatBatch : programs.plainBatch) : flat ? programs.toonFlatBatch : programs.toonBatch)!;
+        common(p);
+        submitAll(`${flat ? "平面" : "一般"}${plain ? "素色" : ""}`, p, some, (d) => !!(d.mat as ToonMat).double, shown);
+      }
+      if (!rest.length) continue;
+      const p = flat ? (inst ? programs.toonFlatInst : programs.toonFlat) : inst ? programs.toonInst : programs.toon;
+      common(p);
+      for (const d of rest) {
+        const m = d.mat as ToonMat;
         gl.uniform3f(p.u("uTop"), ...m.top);
         gl.uniform3f(p.u("uLeft"), ...m.left);
         gl.uniform3f(p.u("uRight"), ...m.right);

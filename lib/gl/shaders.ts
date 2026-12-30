@@ -13,8 +13,23 @@ in vec2 aUv;
 in mat4 aInst;
 in vec3 aInstColor;
 #endif
+#ifdef BATCH
+/** 一次畫很多物件（batch.ts）：每個物件的參數在 uRows 的一列，main 一開始先 loadRow() */
+in float aRow;
+uniform highp sampler2D uRows;
+vec3 uQMin, uQScale;
+mat4 uModel;
+vec4 rowAt(int k) { return texelFetch(uRows, ivec2(k, int(aRow)), 0); }
+void loadRow() {
+  uModel = mat4(rowAt(0), rowAt(1), rowAt(2), rowAt(3));
+  if (rowAt(13).w > 0.5) uModel = uModel * mat4(rowAt(14), rowAt(15), rowAt(16), rowAt(17)); // 重複擺放的
+  uQMin = rowAt(4).xyz;
+  uQScale = rowAt(5).xyz;
+}
+#else
 uniform vec3 uQMin, uQScale;
 uniform mat4 uModel;
+#endif
 vec3 octDecode(vec2 e) {
   vec3 n = vec3(e, 1.0 - abs(e.x) - abs(e.y));
   if (n.z < 0.0) n.xy = (1.0 - abs(n.yx)) * vec2(n.x >= 0.0 ? 1.0 : -1.0, n.y >= 0.0 ? 1.0 : -1.0);
@@ -31,7 +46,10 @@ mat4 modelOf() {
 
 /** 陰影取樣（three.js r183 的 PCF：5 點 Vogel disk＋IGN 旋轉），toon 與 Lambert 共用 */
 export const SHADOW = /* glsl */ `
-uniform sampler2DShadow uShadowMap; uniform vec2 uShadowMapSize; uniform float uShadowBias, uShadowRadius, uReceive;
+uniform sampler2DShadow uShadowMap; uniform vec2 uShadowMapSize; uniform float uShadowBias, uShadowRadius;
+#ifndef BATCH
+uniform float uReceive;
+#endif
 uniform mat4 uShadowMatrix; uniform float uNormalBias;
 const float PI2 = 6.283185307179586;
 float interleavedGradientNoise(vec2 position) { return fract(52.9829189 * fract(dot(position, vec2(0.06711056, 0.00583715)))); }
@@ -61,14 +79,35 @@ ${DECODE}
 uniform mat4 uView, uProj, uShadowMatrix;
 uniform vec3 uCameraPos;
 uniform float uNormalBias;
-out vec3 vNw; out vec3 vW; out vec3 vTint; out vec3 vP; out vec3 vRay; out vec4 vShadowCoord;
+out vec3 vNw; out vec3 vW; out vec3 vTint; out vec4 vShadowCoord;
+/** PLAIN：沒有磚紋、窗格、裂痕、格紋的素色（batch.ts 的 isPlain），用不到的都不算 */
+#ifndef PLAIN
+out vec3 vP; out vec3 vRay;
+#endif
+#ifdef BATCH
+flat out vec4 vM0, vM1, vM2, vM6;
+#ifndef PLAIN
+flat out vec4 vM3, vM4, vM5;
+#endif
+#endif
 void main() {
+  #ifdef BATCH
+    loadRow();
+    vM0 = rowAt(6); vM1 = rowAt(7); vM2 = rowAt(8);
+    #ifndef PLAIN
+      vM3 = rowAt(9); vM4 = rowAt(10); vM5 = rowAt(11);
+    #endif
+    vec4 more = rowAt(12);
+    vM6 = vec4(more.z, rowAt(5).w, more.x, more.y);
+  #endif
   vec3 position = uQMin + aPos.xyz * uQScale;
   mat4 m = modelOf();
   vec4 worldPosition = m * vec4(position, 1.0);
   vW = worldPosition.xyz;
-  vP = position;
-  vRay = position - (inverse(m) * vec4(uCameraPos, 1.0)).xyz;
+  #ifndef PLAIN
+    vP = position;
+    vRay = position - (inverse(m) * vec4(uCameraPos, 1.0)).xyz;
+  #endif
   #ifdef FLAT
     vNw = vec3(0.0); // 平面形狀：法線在 fragment 用三角形自己算
   #else
@@ -77,6 +116,9 @@ void main() {
   vTint = vec3(1.0);
   #ifdef INSTANCED
     vTint = aInstColor;
+  #endif
+  #ifdef BATCH
+    vTint = rowAt(13).xyz; // 重複擺放的顏色，其他是白
   #endif
   vTint *= pow(aColor, vec3(2.2));
   gl_Position = uProj * uView * worldPosition;
@@ -87,18 +129,49 @@ void main() {
 export const TOON_FS = /* glsl */ `#version 300 es
 precision highp float;
 precision highp sampler2DShadow;
-uniform vec3 uTop, uLeft, uRight, uSideRight, uShadow; uniform float uBrick, uAO, uAOBase, uCrack, uShade, uTint;
-uniform vec3 uPane, uHole; uniform float uDepth;
+uniform vec3 uSideRight, uShadow;
 #ifdef HAZE
-/** 遠景化進紙色：鏡頭對焦在多遠的地方；受擊閃白（0–1） */
-uniform vec3 uCameraPos; uniform float uFocus, uFlash;
+/** 遠景化進紙色：鏡頭對焦在多遠的地方 */
+uniform vec3 uCameraPos; uniform float uFocus;
 #endif
+#ifdef BATCH
+// 材質跟著物件走：順序照 batch.ts 的 writeRow
+flat in vec4 vM0, vM1, vM2, vM6;
+#ifndef PLAIN
+flat in vec4 vM3, vM4, vM5;
+#endif
+#define uTop vM0.xyz
+#define uAO vM0.w
+#define uLeft vM1.xyz
+#define uAOBase vM1.w
+#define uRight vM2.xyz
+#define uCrack vM2.w
+#define uPane vM3.xyz
+#define uDepth vM3.w
+#define uHole vM4.xyz
+#define uShade vM6.x
+#define uChecker vM5
+#define uBrick vM4.w
+#define uReceive vM6.y
+#define uTint vM6.z
+#define uFlash vM6.w
+#else
+uniform vec3 uTop, uLeft, uRight; uniform float uBrick, uAO, uAOBase, uCrack, uShade, uTint;
+uniform vec3 uPane, uHole; uniform float uDepth;
 /** 草地的格網（three.js 版的 CHECKER_TOP）：顏色＋格子大小，大小 0 是沒有 */
 uniform vec4 uChecker;
-in vec3 vNw; in vec3 vW; in vec3 vTint; in vec3 vP; in vec3 vRay; in vec4 vShadowCoord;
+#ifdef HAZE
+/** 受擊閃白（0–1） */
+uniform float uFlash;
+#endif
+#endif
+in vec3 vNw; in vec3 vW; in vec3 vTint; in vec4 vShadowCoord;
 out vec4 fragColor;
+#ifndef PLAIN
+in vec3 vP; in vec3 vRay;
 float paneSd(vec2 q){ vec2 d = abs(q) - uPane.xy + uPane.z; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - uPane.z; }
 float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+#endif
 ${SHADOW}
 vec3 sRGB(vec3 c) { return mix(pow(c, vec3(0.41666)) * 1.055 - vec3(0.055), c * 12.92, vec3(lessThanEqual(c, vec3(0.0031308)))); }
 void main(){
@@ -111,6 +184,7 @@ void main(){
     vec4 shadowCoord = vShadowCoord;
   #endif
   vec3 col = n.y > 0.55 ? uTop : (dot(n, uSideRight) < -0.05 ? uLeft : uRight);
+  #ifndef PLAIN
   if (uChecker.w > 0.0) {
     vec2 cell = floor(vW.xz / uChecker.w);
     if (n.y > 0.55 && mod(cell.x + cell.y, 2.0) > 0.5) col = uChecker.rgb;
@@ -155,6 +229,7 @@ void main(){
     float w = 0.018 + 0.02 * crack;
     if (id < crack && ln < w && fract(c.y) > 0.12) col *= 0.55;
   }
+  #endif
   if (uAO > 0.5) col *= mix(0.78, 1.0, smoothstep(uAOBase, uAOBase + 1.0, vW.y));
   if (uShade > 0.5) { float sh = getShadowMask(shadowCoord); col = mix(col * uShadow, col, sh); }
   fragColor = vec4(sRGB(uTint > 0.5 ? col * vTint : col * vTint.r), 1.0);
@@ -241,7 +316,12 @@ export const DEPTH_VS = /* glsl */ `#version 300 es
 precision highp float;
 ${DECODE}
 uniform mat4 uLightViewProj;
-void main() { gl_Position = uLightViewProj * modelOf() * vec4(uQMin + aPos.xyz * uQScale, 1.0); }`;
+void main() {
+  #ifdef BATCH
+    loadRow();
+  #endif
+  gl_Position = uLightViewProj * modelOf() * vec4(uQMin + aPos.xyz * uQScale, 1.0);
+}`;
 
 export const DEPTH_FS = /* glsl */ `#version 300 es
 precision mediump float;

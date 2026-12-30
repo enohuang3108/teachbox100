@@ -81,8 +81,8 @@ test("答對才拆樹拿木頭、答錯沒有處罰、鋪軌花木頭、拆鐵�
     const original = text.textContent;
     const measure = async (value: string) => {
       text.textContent = value;
-      // ResizeObserver 在下一次排版後才跑；等它跑完再量
-      for (let i = 0; i < 2; i++)
+      // ResizeObserver 在下一次排版後才跑，跑完 React 還要再畫一次；機器忙時兩次不夠，量到的是還沒讓位的樣子
+      for (let i = 0; i < 6; i++)
         await new Promise<void>((resolve) => new ResizeObserver((_, observer) => (observer.disconnect(), resolve())).observe(el));
       const range = document.createRange();
       range.selectNodeContents(text);

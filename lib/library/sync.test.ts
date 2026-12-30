@@ -4,7 +4,7 @@ import { useQuestionLibrary } from "@/lib/questions/library";
 import { useRosterLibrary } from "@/lib/rosters/library";
 import { LIMITS, MAX_ITEM_BYTES, type Change, type SyncRequest } from "./items";
 import { noteRestored, useSyncState } from "./state";
-import { batches, local, merge, pending, sendable } from "./sync";
+import { batches, local, merge, pending, sendable, settledKeys } from "./sync";
 
 const item = (id: string, updatedAt: number, name = "甲") => ({ id, title: id, names: [name], updatedAt });
 const change = (id: string, updatedAt: number, name = "甲"): Change => ({ kind: "roster", id, updatedAt, data: item(id, updatedAt, name) });
@@ -160,7 +160,7 @@ describe("雲端送來的併進這台", () => {
   });
 });
 
-it("名單比題庫先送：分包時伺服器才認得出題庫裡的學生姓名", () => {
+it("名單比題庫先送：名單小，分包時先到", () => {
   useQuestionLibrary.setState({ banks: [{ id: "b", title: "b", questions: [], off: [], updatedAt: 1 }] });
   useRosterLibrary.setState({ rosters: [item("r", 1)] });
   expect(local().map((c) => c.kind)).toEqual(["roster", "bank"]);
@@ -304,6 +304,7 @@ describe("同步途中打開或停止了分享", () => {
     useSyncState.setState({ ...NOBODY, user });
     let answer: (() => void) | undefined;
     vi.stubGlobal("sessionStorage", { removeItem() {}, getItem: () => null, setItem() {} });
+    vi.stubGlobal("localStorage", { removeItem() {}, getItem: () => null, setItem() {} });
     vi.stubGlobal("fetch", () => new Promise((done) => { answer = () => done(Response.json({ user, items: [], cursor: 1, more: false, rejected: [], links: {} })); }));
     const running = sync();
     await vi.waitFor(() => expect(answer).toBeDefined());
@@ -313,4 +314,113 @@ describe("同步途中打開或停止了分享", () => {
     expect(useSyncState.getState().links).toEqual(link);
     vi.unstubAllGlobals();
   });
+});
+
+describe("這台的時鐘快一天", () => {
+  const future = Date.now() + 86_400_000;
+  it.each([["改過", change("a", 5, "乙")], ["刪掉", { kind: "roster", id: "a", updatedAt: 5, data: null } as Change]])("這台沒有動過的，別台%s的一律收下", (_, incoming) => {
+    const mine = [item("a", future, "舊的")];
+    const clean = settledKeys(mine.map((data) => ({ kind: "roster", id: "a", updatedAt: future, data })), { "roster:a": future });
+    expect(merge(mine, "roster", [incoming], clean)).toEqual(incoming.data ? [item("a", 5, "乙")] : []);
+    // 這台改過、還沒送出去的留著
+    expect(merge(mine, "roster", [incoming], settledKeys([], { "roster:a": 1 }))).toEqual(mine);
+  });
+});
+
+it("兩個分頁都在問要不要加入：另一頁答過了，這一頁再答也不動教材", async () => {
+  vi.resetModules();
+  const store = new Map<string, string>();
+  const localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
+  vi.stubGlobal("localStorage", localStorage);
+  vi.stubGlobal("window", { localStorage, addEventListener() {} });
+  vi.stubGlobal("document", { addEventListener() {} });
+  vi.stubGlobal("sessionStorage", { removeItem() {}, getItem: () => null, setItem() {} });
+  vi.stubGlobal("history", { replaceState() {} });
+  vi.stubGlobal("location", { search: "?signed-in=1", pathname: "/my/lessons", hash: "" });
+  const user = { id: "u1", email: "a@example.com", name: "甲", image: null };
+  vi.stubGlobal("fetch", async () => Response.json({ user, items: [], cursor: 1, more: false, rejected: [] }));
+  const [{ watch, join }, { useSync, useSyncState }, { useRosterLibrary }] = await Promise.all([import("./sync"), import("./state"), import("@/lib/rosters/library")]);
+  useRosterLibrary.setState({ rosters: [item("訪客的班", 1)] });
+  watch();
+  await vi.waitFor(() => expect(useSync.getState().asking).not.toBeNull());
+  // 另一個分頁選了不加入：訪客的收起來，換成帳號的
+  store.set("library-guest", "訪客那份");
+  useSyncState.setState({ user });
+  useRosterLibrary.setState({ rosters: [item("帳號的班", 1)] });
+  join(false);
+  expect(store.get("library-guest")).toBe("訪客那份");
+  expect(useRosterLibrary.getState().rosters).toEqual([item("帳號的班", 1)]);
+  expect(useSync.getState().asking).toBeNull();
+  await vi.waitFor(() => expect(useSync.getState().status).toBe("idle")); // 同步跑完才收掉假的瀏覽器
+  vi.unstubAllGlobals();
+});
+
+it("剛對過、沒有改動時，再開一頁不問雲端；有改動、過了五分鐘或在教材頁過了一分鐘才問", async () => {
+  const store = new Map<string, string>();
+  const localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v), removeItem: (k: string) => void store.delete(k) };
+  const location = { search: "", pathname: "/quiz/morris", hash: "" };
+  vi.stubGlobal("localStorage", localStorage);
+  vi.stubGlobal("window", { localStorage, addEventListener() {} });
+  vi.stubGlobal("document", { addEventListener() {} });
+  vi.stubGlobal("sessionStorage", { removeItem() {}, getItem: () => null, setItem() {} });
+  vi.stubGlobal("location", location);
+  const user = { id: "u1", email: "a@example.com", name: "甲", image: null };
+  let asked = 0;
+  vi.stubGlobal("fetch", async () => (asked++, Response.json({ user, items: [], cursor: 1, more: false, rejected: [] })));
+  vi.useFakeTimers({ now: 1_800_000_000_000, toFake: ["Date"] });
+  let useKnown: Record<string, number> | null = null;
+  /** 換一頁：程式重新載入，等該問的問完 */
+  const page = async (path: string) => {
+    location.pathname = path;
+    vi.resetModules();
+    const [{ watch }, { useSyncState, useSync }, rosters] = await Promise.all([import("./sync"), import("./state"), import("@/lib/rosters/library")]);
+    if (!useSyncState.getState().user) useSyncState.setState({ user });
+    if (useKnown) {
+      useSyncState.setState({ known: useKnown });
+      rosters.useRosterLibrary.setState({ rosters: [...Object.keys(useKnown).map((key) => item(key.slice(7), 1)), item("多的", 1)] });
+    }
+    const before = asked;
+    watch();
+    await new Promise((done) => setTimeout(done, 20));
+    return { asked: asked - before, useSync, useSyncState, ...rosters };
+  };
+  expect((await page("/quiz/morris")).asked).toBe(1);
+  expect((await page("/quiz/morris")).asked).toBe(0);
+  // 沒有再問，也看得出哪幾份放不進帳號
+  const known = Object.fromEntries(Array.from({ length: LIMITS.roster }, (_, i) => [`roster:k${i}`, 1]));
+  useKnown = known;
+  const full = await page("/quiz/morris");
+  expect([full.asked, full.useSync.getState().over]).toEqual([0, ["roster:多的"]]);
+  useKnown = null;
+  full.useSyncState.setState({ known: {} });
+  full.useRosterLibrary.setState({ rosters: [] });
+  vi.setSystemTime(Date.now() + 90_000);
+  expect((await page("/quiz/morris")).asked).toBe(0);
+  const mine = await page("/my/rosters");
+  expect(mine.asked).toBe(1);
+  mine.useRosterLibrary.setState({ rosters: [item("新的", 9)] });
+  expect((await page("/quiz/morris")).asked).toBe(1);
+  vi.setSystemTime(Date.now() + 5 * 60_000 + 1);
+  expect((await page("/quiz/morris")).asked).toBe(1);
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
+
+it("同步途中改了給誰用：之前送出去的那一趟晚回來，不蓋回舊的", async () => {
+  vi.resetModules();
+  const [{ sync }, { useSyncState, NOBODY }] = await Promise.all([import("./sync"), import("./state")]);
+  const user = { id: "u1", email: "a@example.com", name: "甲", image: null };
+  const sharing = (open: boolean) => ({ author: "", player: "", mine: {}, banks: { b: { code: "K7M3QP", open, reason: null, plays: 0 } } });
+  useSyncState.setState({ ...NOBODY, user, sharing: sharing(false) });
+  let answer: (() => void) | undefined;
+  vi.stubGlobal("sessionStorage", { removeItem() {}, getItem: () => null, setItem() {} });
+  vi.stubGlobal("localStorage", { removeItem() {}, getItem: () => null, setItem() {} });
+  vi.stubGlobal("fetch", () => new Promise((done) => { answer = () => done(Response.json({ user, items: [], cursor: 1, more: false, rejected: [], sharing: sharing(false) })); }));
+  const running = sync();
+  await vi.waitFor(() => expect(answer).toBeDefined());
+  useSyncState.setState({ sharing: sharing(true) });
+  answer!();
+  await running;
+  expect(useSyncState.getState().sharing.banks.b.open).toBe(true);
+  vi.unstubAllGlobals();
 });

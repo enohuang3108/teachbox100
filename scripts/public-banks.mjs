@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * 審核共享題庫。讀 .env.local 的 DATABASE_URL、DATA_KEY 與 Redis；要看別的資料庫就在前面加 DATABASE_URL=…
+ * 審核公開題庫。讀 .env.local 的 DATABASE_URL、DATA_KEY 與 Redis；要看別的資料庫就在前面加 DATABASE_URL=…
  *   node scripts/public-banks.mjs                 列出要看的每個版本：雜湊、狀態、檢舉原因、別人看得到的全部內容。
- *                                                 老師設成只有自己、或有學生姓名沒公開的，只列雜湊與狀態
+ *                                                 老師設成只有自己、或只給有連結的人的，只列雜湊與狀態
  *                                                 有人檢舉時 Sentry 會通知；檢舉不會自動停用，由你決定
  *   node scripts/public-banks.mjs hide <雜湊>       還在看：先停用這一版，別的老師加入的那份留著，之後用 restore 恢復
  *   node scripts/public-banks.mjs restore <雜湊>    沒問題：放行這一版，檢舉算處理完；作者改過就是新版本，重新算
@@ -11,7 +11,7 @@
  *   內容已經改掉或刪掉、只剩雜湊的版本，要加 --old 才能處理
  *
  * 只對雜湊那一版生效：看完之後作者又改過，會停下來請你重看（規則在 docs/shared-bank-review.md）。
- * 下架：共享題庫與代碼都停用，別的老師加入的那份在他們下次連上時移除；作者的原稿還在他的帳號裡，改過要再審。
+ * 下架：公開題庫與代碼都停用，別的老師加入的那份在他們下次連上時移除；作者的原稿還在他的帳號裡，改過要再審。
  *       題目相同的別份先隱藏並列出來，要另外看。
  * 下架後恢復：新的人可以加入；已經被移除的不會自動回來。
  */
@@ -61,7 +61,7 @@ function print(v) {
 async function tellCaches(ids) {
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return console.log("沒有 Redis 設定：代碼最慢 1 小時、共享題庫最慢 30 分鐘後更新");
+  if (!url || !token) return console.log("沒有 Redis 設定：代碼最慢 1 小時、公開題庫最慢 30 分鐘後更新");
   const pipeline = new Redis({ url, token }).pipeline();
   for (const id of ["public-banks", ...ids]) pipeline.set(`changed:${id}`, Date.now(), { ex: 86_400 });
   await pipeline.exec();

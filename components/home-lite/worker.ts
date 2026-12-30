@@ -396,7 +396,7 @@ async function loadRest() {
   if (R?.flock && decode) { flockFile = R.flock; flock = createFlock(R.flock, R.mats, (decode as (g: Geo) => Geo)(R.flock.geo), reduced); const drift = flock.draw; draws.push(drift); palette!.tints(drift.instances!.colors!, file!.themes!, "flock", () => (drift.dirty = true)); }
   if (R?.toys) toys = createToys(R.toys, R.mats, toyNodes, (text, max) => shell.ctx.postMessage({ type: "write", text, max }));
   // 收齊了：同形同材質的合成一批。扭蛋掉出來那顆不合：蓋子每次換材質
-  const alone = new Set(toyNodes.filter((n) => n.role === "capsule").flatMap((n) => n.draws)), pooled = poolDraws(draws.filter((d) => !alone.has(d)));
+  const alone = new Set(toyNodes.filter((n) => n.role === "capsule").flatMap((n) => n.draws)), pooled = poolDraws(draws.filter((d) => !alone.has(d)), { toon: false }); // toon 由渲染器整批畫
   draws = [...draws.filter((d) => alone.has(d)), ...pooled.draws]; syncPools = pooled.sync;
   speed.restart(); // 新東西第一次畫要編 shader，那幾格不算慢
   restDone = true;
@@ -482,6 +482,8 @@ function frame(now: number, r: Renderer) {
 }
 
 const shell = runWorker<Init>({
+  batch: true,
+  bakeShadow: true,
   init,
   size(c, m) {
     canvas = c;

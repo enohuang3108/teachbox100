@@ -14,7 +14,7 @@ test("題庫頁：新增、複製、刪除，遊戲設定裡跟著變", async ({
   await expect(page.getByText(/^還沒有題庫/)).toBeVisible();
 
   // 空的時候有路去找別人的
-  await expect(page.getByRole("link", { name: "搜尋共享題庫" })).toHaveAttribute("href", "/my/shared");
+  await expect(page.getByRole("link", { name: "搜尋公開題庫" })).toHaveAttribute("href", "/my/shared");
 
   await page.getByRole("button", { name: "新增題庫" }).click();
   const editor = page.getByRole("dialog", { name: "新增題庫" });

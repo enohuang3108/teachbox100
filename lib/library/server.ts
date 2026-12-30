@@ -56,6 +56,16 @@ export async function syncLibrary(userId: string, { cursor, changes }: Pick<Sync
         continue;
       }
       total += grow;
+      // 作者改了先不給別人看：蓋掉之前把別人正在看的那一版留下來。已經留過的不動；被停用在等管理者的也留，他審的是原本那一版
+      if (change.kind === "bank" && (change.data as { behind?: true } | null)?.behind) {
+        await query(
+          `update bank_shares s set published = l.payload, published_rev = l.rev from library l
+           where s.user_id = $1 and s.bank_id = $2 and s.choice in ('share', 'link') and s.published is null and l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id and l.payload is not null`,
+          [userId, change.id],
+        );
+        // 雲端那份已經被別台刪掉，沒有舊版可以留：改成只有自己，草稿才不會公開
+        if (!live) await query("update bank_shares set choice = null where user_id = $1 and bank_id = $2 and published is null", [userId, change.id]);
+      }
       await query(
         `insert into library (user_id, kind, id, payload, updated_at) values ($1, $2, $3, $4, $5)
          on conflict (user_id, kind, id) do update set payload = excluded.payload, updated_at = excluded.updated_at, rev = nextval('library_rev')`,
@@ -104,7 +114,9 @@ export async function syncLibrary(userId: string, { cursor, changes }: Pick<Sync
     const items = page.map((row): Change => {
       const payload = payloads.get(keyOf(row));
       if (payload === undefined) throw new Error("library row vanished");
-      return { kind: row.kind, id: row.id, updatedAt: Number(row.updated_at), data: payload && JSON.parse(unseal(Buffer.from(payload), box(row))) };
+      const updatedAt = Number(row.updated_at);
+      // 時間以資料庫的為準：時鐘快的裝置存的，內容裡還寫著未來的時間，拿到的人會以為自己改過、又送回來
+      return { kind: row.kind, id: row.id, updatedAt, data: payload && { ...JSON.parse(unseal(Buffer.from(payload), box(row))), updatedAt } };
     });
     return { items, cursor, more, rejected };
   });

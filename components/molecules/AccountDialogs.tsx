@@ -1,9 +1,8 @@
 "use client";
 
-import { Checkbox } from "@/components/atoms/shadcn/checkbox";
 import { Input } from "@/components/atoms/shadcn/input";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
-import { useSync } from "@/lib/library/state";
+import { arriving, useSync } from "@/lib/library/state";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -13,14 +12,12 @@ const engine = () => import("@/lib/library/sync");
 /** 剛登入與登出時問的話。全站只放這一份：同時開兩個 modal 會互相擋住 */
 export function AccountDialogs() {
   const { asking, expired, switching, leaving } = useSync();
-  // 從 Google 回來的那一頁不一定用得到題庫，在這裡接
+  // 從 Google 回來的那一頁不一定用得到題庫，在這裡接；沒處理完就換頁的，也在這裡接著做
   useEffect(() => {
-    if (location.search.includes("signed-in")) void engine().then((m) => m.watch());
+    if (arriving()) void engine().then((m) => m.watch(), () => useSync.setState({ status: "failed" }));
   }, []);
   const what = asking && [asking.lessons && `${asking.lessons} 堂課`, asking.banks && `${asking.banks} 份題庫`, asking.rosters && `${asking.rosters} 班名單`].filter(Boolean).join("、");
-  const [share, setShare] = useState<boolean | null>(null);
-  const sharing = share ?? asking?.byDefault ?? true;
-  const join = (add: boolean, byDefault?: boolean) => void engine().then((m) => m.join(add, byDefault));
+  const join = (add: boolean) => void engine().then((m) => m.join(add));
   const signIn = () => void engine().then((m) => m.signIn()).catch(() => toast.error("現在連不上登入服務，請稍後再試"));
   const deleting = leaving?.act === "delete";
   /** 刪除前要自己打字，手滑連按兩下不會刪掉 */
@@ -45,28 +42,12 @@ export function AccountDialogs() {
     <>
       <ConfirmDialog
         open={asking !== null}
-        title={what ? "要把這台裝置的教材加入帳號嗎？" : "讓其他老師也能用你的題庫？"}
-        description={
-          what
-            ? `這台裝置原本有 ${what}。如果是別的老師留下的，請選「不加入」，登出後會放回來。`
-            : "你的題庫會放進共享題庫，其他老師搜尋得到。每份都能改成只有自己，名單不會公開。"
-        }
-        extra={
-          what && (
-            <label className="bg-muted mt-4 flex cursor-pointer items-start gap-3 rounded-xl px-4 py-3">
-              <Checkbox checked={sharing} onCheckedChange={(on) => setShare(on === true)} className="mt-1" />
-              <span>
-                <span className="text-ink block text-base font-bold">題庫也放進共享題庫</span>
-                <span className="text-caption text-muted-foreground block">其他老師搜尋得到。每份都能改成只有自己，名單不會公開。</span>
-              </span>
-            </label>
-          )
-        }
-        cancel={what ? "不加入" : "先不要"}
-        confirm={what ? "加入我的帳號" : "放進共享題庫"}
-        // 不加入就不送共享的選擇：勾選框預設打勾，拒絕的人不能因此變成同意。沒回答過的「我的教材」會再問
-        onCancel={() => (what ? join(false) : join(true, false))}
-        onConfirm={() => join(true, what ? sharing : true)}
+        title="要把這台裝置的教材加入帳號嗎？"
+        description={`這台裝置原本有 ${what}。如果是別的老師留下的，請選「不加入」，登出後會放回來。`}
+        cancel="不加入"
+        confirm="加入我的帳號"
+        onCancel={() => join(false)}
+        onConfirm={() => join(true)}
       />
       <ConfirmDialog
         open={expired !== null && switching === null}
@@ -96,7 +77,7 @@ export function AccountDialogs() {
         title={deleting ? "要刪除帳號嗎？" : "要登出嗎？"}
         description={
           deleting
-            ? `${leaving?.user?.email} 裡的課程、題庫和名單會全部刪除，救不回來。共享中的題庫也會收回，已經加入的老師會留著最後一版。課程清單上的分享連結也會失效。`
+            ? `${leaving?.user?.email} 裡的課程、題庫和名單會全部刪除，救不回來。公開和分享的題庫也會收回，已經加入的人會留著最後一版。課程的分享連結也會失效。`
             : `${leaving?.left ? `有 ${leaving.left} 個改動還沒同步，登出就沒了。` : "教材都存在帳號裡，下次登入就回來。"}這台裝置上的教材，和各個遊戲裡填過的內容會清掉。`
         }
         extra={

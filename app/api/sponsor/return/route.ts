@@ -18,7 +18,7 @@ export async function POST(req: Request) {
       else console.error(`[sponsor] return ${settled}`, result.orderId);
     } catch (error) {
       // 錢已經付了：照樣到感謝頁，那邊會顯示確認中，等背景通知補上
-      console.error("[sponsor] return failed", error);
+      console.error("[sponsor] return failed", result.orderId, error);
     }
   }
   return go(`/sponsor/thanks?order=${encodeURIComponent(result.orderId)}`);

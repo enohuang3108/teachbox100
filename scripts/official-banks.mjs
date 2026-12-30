@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 把 content/banks 的 108 課綱題庫放進共享題庫，或更新已經放進去的。讀 .env.local 的 DATABASE_URL、DATA_KEY 與 Redis。
+ * 把 content/banks 的 108 課綱題庫放進公開題庫，或更新已經放進去的。讀 .env.local 的 DATABASE_URL、DATA_KEY 與 Redis。
  *   node scripts/official-banks.mjs --dry-run   只列出會寫哪幾份
  *   node scripts/official-banks.mjs             寫進去；沒變的不動，代碼不變
  *   node scripts/official-banks.mjs <資料夾>     題庫檔在別的地方
@@ -56,7 +56,7 @@ try {
       process.exit(1);
     }
   else console.log("資料庫裡沒有分享連結可以比對 DATA_KEY，請自己確認拿對了");
-  const { written, codes } = await site.publishOfficial(banks, {
+  const { written, settled: { codes } } = await site.publishOfficial(banks, {
     dryRun,
     // 每份要跟資料庫來回十幾次，全部重寫要好幾分鐘
     onProgress: (done, total, title) => console.log(`第 ${done}／${total} 份　${title}`),
@@ -65,7 +65,7 @@ try {
   console.log(`${dryRun ? "會寫" : "寫好"} ${written.length} 份，${banks.length - written.length} 份沒變\n${written.map((title) => `  ${title}`).join("\n")}`);
   if (codes.length) {
     if (process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL) await site.noteChanged(["public-banks", ...codes.map(site.joinedId)]);
-    else console.log("沒有 Redis 設定：代碼最慢 1 小時、共享題庫最慢 30 分鐘後更新");
+    else console.log("沒有 Redis 設定：代碼最慢 1 小時、公開題庫最慢 30 分鐘後更新");
   }
 } finally {
   await site.db().end();

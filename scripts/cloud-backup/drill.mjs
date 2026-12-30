@@ -86,6 +86,9 @@ async function drill() {
     console.table(found);
     if (!found.user || !found.library) throw new Error("沒有帳號或題庫，這份備份不能用");
     await readable(db, "題庫、名單與課程", "select user_id, kind, id, payload from library where payload is not null", (row) => `library:${row.user_id}:${row.kind}:${row.id}`);
+    // 0014 之前的備份沒有這一欄
+    const { rows: held } = await db.query("select 1 from information_schema.columns where table_name = 'bank_shares' and column_name = 'published'");
+    if (held.length) await readable(db, "給別人看的舊版題庫", "select user_id, bank_id, published as payload from bank_shares where published is not null", (row) => `library:${row.user_id}:bank:${row.bank_id}`);
     await readable(db, "分享連結", "select id, payload from shares", (row) => row.id);
   } finally {
     await db.end();

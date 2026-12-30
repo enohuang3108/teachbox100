@@ -2,15 +2,16 @@
 
 import { pages } from "@/app/pages.config";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
+import { AccessMenu, LESSON_LEVELS } from "@/components/my/AccessMenu";
 import { LinkCard, SHARED_OUT, tooOften, type LinkState } from "@/components/organisms/LinkCard";
 import { draftProblem, useRename } from "@/components/organisms/SaveLessonDialog";
-import { LinkError, basisOf, closeLink, openLink } from "@/lib/lessons/link";
+import { LinkError, closeLink, isStale } from "@/lib/lessons/link";
+import { publish } from "@/lib/lessons/publish";
 import { freeTitle, lessonFull, sameContent, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
-import { lessonDraft, lostNotice, openLesson } from "@/lib/lessons/setup";
+import { lessonDraft } from "@/lib/lessons/setup";
 import { useSync, useSyncState } from "@/lib/library/state";
 import { useQuestionLibrary } from "@/lib/questions/library";
-import type { ShareConfig, ShareUnit } from "@/lib/share/units";
-import { track } from "@/lib/track";
+import { usesBank, type ShareConfig, type ShareUnit } from "@/lib/share/units";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -23,17 +24,6 @@ const problemOf = (error: unknown, unit: ShareUnit, failed: string) =>
     "429": error instanceof LinkError && error.wait ? `分享太頻繁，請 ${error.wait} 秒後再試` : SHARED_OUT,
     unreadable: "這堂課讀不出來，沒辦法分享",
   })[(error as Error).message] ?? failed;
-
-/** 把這堂課現在的內容放上它的連結：沒分享過就打開，分享過就換內容、網址不變 */
-async function publish(lesson: Lesson, unit: ShareUnit) {
-  const { banks } = useQuestionLibrary.getState();
-  const opened = await openLesson(unit, lesson, banks);
-  if (!opened) throw new Error("unreadable");
-  if (opened.lost !== null) toast.warning(lostNotice(opened.lost), { duration: 8_000 });
-  const fresh = !useSyncState.getState().links?.[lesson.id];
-  await openLink(lesson, opened.config, basisOf(lesson, banks.find((b) => b.id === lesson.bank?.id)));
-  if (fresh) track("share", { unit });
-}
 
 /** 一堂課的連結（登入後）：現在的狀態、打開或更新、停止 */
 export function useLessonLink(lesson: Lesson, unit: ShareUnit) {
@@ -57,20 +47,23 @@ export function useLessonLink(lesson: Lesson, unit: ShareUnit) {
     bank,
     saving,
     /** 分享之後課程或題庫改過 */
-    stale: !!link && link.basis !== basisOf(lesson, bank),
+    stale: !!link && isStale(link.basis, lesson, bank),
     save: () => run(() => publish(lesson, unit), link ? "連結沒有更新，請檢查網路再試一次" : "沒有分享，請檢查網路再試一次"),
     stop: () => run(() => closeLink(lesson.id), "還在分享，請檢查網路再試一次"),
   };
 }
 
+/** 分享視窗裡這堂課是哪個遊戲、哪份題庫（沒有是示範題庫）；不出題的單元沒有題庫那一列 */
+export const lessonFacts = (unit: ShareUnit, bank?: string) => [{ label: "遊戲", value: pages[unit].title }, ...(usesBank(unit) ? [{ label: "題庫", value: bank ?? "示範題庫" }] : [])];
+
 export function StopSharing({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
   return (
     <ConfirmDialog
       open
-      title="要停止分享嗎？"
-      description="拿到連結的人馬上打不開。之後再打開，會是新的連結。"
+      title="要改成只有自己嗎？"
+      description="拿到連結的人馬上打不開。之後再分享，會是新的連結。"
       cancel="取消"
-      confirm="停止分享"
+      confirm="只有自己"
       onCancel={onCancel}
       onConfirm={onConfirm}
     />
@@ -88,13 +81,13 @@ export function LessonShareCard({ lesson, unit, onClose }: { lesson: Lesson; uni
     <LinkCard
       title={lesson.title}
       note={stale ? "內容改過了，別人看到的還是舊的。" : undefined}
-      unit={unit}
-      bank={bank?.title ?? lesson.bank?.title}
+      facts={lessonFacts(unit, bank?.title ?? lesson.bank?.title)}
+      qr="課程的 QR code"
       link={{ state: "ok", url: `${location.origin}/s/${link.id}` }}
       rename={rename}
       busy={saving}
       onUpdate={stale ? () => void save() : undefined}
-      onStop={() => setStopping(true)}
+      access={<AccessMenu name={lesson.title} level="link" levels={LESSON_LEVELS} busy={saving} onPick={() => setStopping(true)} />}
       onClose={onClose}
     />
   );
@@ -152,7 +145,8 @@ export function ShareAsLesson({ share, onCopy, onClose }: { share: ShareConfig; 
   return (
     <LinkCard
       title={lesson?.title ?? pages[unit].title}
-      unit={unit}
+      facts={lessonFacts(unit, lesson?.bank?.title)}
+      qr="課程的 QR code"
       link={failed ?? { state: "loading" }}
       onRetry={() => {
         setFailed(null);

@@ -54,6 +54,13 @@ export async function dropLinks(query: Query, userId: string, lessonIds: string[
   await forget(ids);
   await query("delete from shares where id = any($1)", [ids]);
 }
+/** 刪掉的課程，連結跟著收回。離線時刪的、別台之後又改過的課還在，連結也留著 */
+export async function dropDeleted(query: Query, userId: string, lessonIds: string[]) {
+  if (!lessonIds.length) return;
+  const { rows } = await query<{ id: string }>("select id from library where user_id = $1 and kind = 'lesson' and id = any($2) and payload is not null", [userId, lessonIds]);
+  const live = new Set(rows.map((row) => row.id));
+  await dropLinks(query, userId, lessonIds.filter((id) => !live.has(id)));
+}
 export const closeLink = (userId: string, lessonId: string) =>
   transaction(async (query) => {
     await lockUser(query, userId);

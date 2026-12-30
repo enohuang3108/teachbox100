@@ -40,8 +40,10 @@ export function ConfirmDialog({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (open) dialog.current?.showModal();
-    else dialog.current?.close();
+    if (!open) return dialog.current?.close();
+    dialog.current?.showModal();
+    // 後面開著的 Radix 視窗會把其他東西都對報讀軟體藏起來，這個疊在最上面，要看得到
+    dialog.current?.removeAttribute("aria-hidden");
   }, [open]);
   return (
     <dialog
@@ -54,7 +56,8 @@ export function ConfirmDialog({
       // 後面有設定卡時，Esc 會先被它攔下來，原生的 cancel 就不會來
       onKeyDown={(event) => event.key === "Escape" && event.defaultPrevented && onDismiss()}
       onClick={(event) => event.target === event.currentTarget && onDismiss()}
-      className="bg-card text-foreground backdrop:bg-ink/40 m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-2xl"
+      // 後面開著 Radix 的視窗時，它把整頁的滑鼠都關掉了，這裡要自己打開
+      className="bg-card text-foreground pointer-events-auto backdrop:bg-ink/40 m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-2xl"
     >
       <div className="p-6">
         <p className="text-h3 text-ink">{title}</p>
@@ -77,4 +80,9 @@ export function ConfirmDialog({
 /** 編輯到一半要關掉：題庫與班級名單的視窗共用 */
 export const DiscardDialog = ({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) => (
   <ConfirmDialog open title="還沒儲存，要放棄嗎？" description="剛才改的內容不會留下來。" danger cancel="繼續編輯" confirm="放棄" onCancel={onStay} onConfirm={onLeave} />
+);
+
+/** 改了別人正在用的東西，儲存時問一次：現在就給別人看，還是先存自己的 */
+export const AskUpdate = ({ where, onLater, onUpdate, onBack }: { where: string; onLater: () => void; onUpdate: () => void; /** 回去繼續改；沒給就跟先不要一樣 */ onBack?: () => void }) => (
+  <ConfirmDialog open title="要讓別人也看到新內容嗎？" description={where} cancel="先不要" confirm="更新" onCancel={onLater} onDismiss={onBack} onConfirm={onUpdate} />
 );
