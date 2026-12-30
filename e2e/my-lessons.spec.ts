@@ -365,6 +365,90 @@ test("登入後在遊戲設定分享：自動存成一堂課、用那堂課的�
   expect(copies).toEqual([]);
 });
 
+test("登入還沒處理完就換頁分享：等登入完成，給收得回來的那種連結", async ({ page }) => {
+  await withoutScene(page);
+  const copies: string[] = [], waiting: (() => void)[] = [];
+  let links = {}, held = true, asked = 0;
+  await page.route("**/api/library", async (route) => {
+    asked++;
+    if (held) await new Promise<void>((go) => waiting.push(go));
+    // 換頁之後，前一頁的請求已經沒有人等
+    await route.fulfill({ json: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", byDefault: true, player: "", mine: {}, banks: {} }, links } }).catch(() => {});
+  });
+  await page.route("**/api/library/links", (route) => {
+    const { lessonId, basis } = route.request().postDataJSON() as { lessonId: string; basis: string };
+    links = { [lessonId]: { id: "abcdEFGH", basis } };
+    return route.fulfill({ json: links });
+  });
+  await page.route("**/api/share", (route) => { copies.push("copy"); return route.fulfill({ json: { id: "ZZZZzzzz", expiresAt: Date.now() + 365 * 864e5 } }); });
+  await page.goto("/my/lessons?signed-in=1");
+  await expect.poll(() => asked).toBe(1);
+  await openSetup(page, "/draw/wheel");
+  await expect.poll(() => asked).toBe(2); // 換了一頁，接著把登入做完
+  await page.getByLabel("名單，一行一個").fill("王一\n陳二");
+  await page.getByRole("button", { name: "分享課程", exact: true }).click();
+  const link = page.getByRole("dialog", { name: /^分享「抽籤轉盤/ }).getByLabel("分享連結");
+  await expect(link).toHaveValue("產生中…");
+  held = false;
+  waiting.forEach((go) => go());
+  await expect(link).toHaveValue(/\/s\/abcdEFGH$/);
+  await expect(page.getByRole("dialog").getByRole("switch", { name: "分享中" })).toBeVisible();
+  expect(copies).toEqual([]);
+});
+
+test("登入還沒處理完就分享，又要先問教材加不加入：答完接著給連結", async ({ page }) => {
+  await withoutScene(page);
+  let links = {}, go = () => {};
+  const held = new Promise<void>((done) => (go = done));
+  await page.route("**/api/library", async (route) => {
+    await held;
+    await route.fulfill({ json: { user: { id: "u1", email: "t@example.com", name: "王", image: null }, items: [], cursor: 1, more: false, rejected: [], sharing: { author: "", byDefault: true, player: "", mine: {}, banks: {} }, links } });
+  });
+  await page.route("**/api/library/links", (route) => {
+    const { lessonId, basis } = route.request().postDataJSON() as { lessonId: string; basis: string };
+    links = { [lessonId]: { id: "abcdEFGH", basis } };
+    return route.fulfill({ json: links });
+  });
+  await put(page, "class-rosters", { rosters: [{ id: "r1", title: "三年二班", names: ["王小明"], updatedAt: 1 }] });
+  await openSetup(page, "/draw/wheel?signed-in=1");
+  await page.getByLabel("名單，一行一個").fill("王一\n陳二");
+  await page.getByRole("button", { name: "分享課程", exact: true }).click();
+  await expect(page.getByLabel("分享連結")).toHaveValue("產生中…");
+  go();
+  await page.getByRole("button", { name: "加入我的帳號" }).click();
+  await expect(page.getByLabel("分享連結")).toHaveValue(/\/s\/abcdEFGH$/);
+});
+
+test("去 Google 又取消：不說登入過期，照沒登入的分享", async ({ page }) => {
+  await withoutScene(page);
+  const shared = await interceptShare(page);
+  await page.route("**/api/library", (route) => route.fulfill({ status: 401, json: {} }));
+  await page.route("**/api/auth/sign-in/social", (route) => route.fulfill({ json: { url: "/draw/wheel" } }));
+  await page.goto("/my/lessons");
+  await page.getByRole("button", { name: "登入 Google 同步教材" }).click();
+  await page.waitForURL("**/draw/wheel");
+  await openSetup(page, "/draw/wheel");
+  await page.getByRole("button", { name: "分享課程", exact: true }).click();
+  await shared("/draw/wheel");
+  await expect(page.getByRole("dialog", { name: "登入過期了" })).toHaveCount(0);
+});
+
+test("我的教材：確認視窗打開時，留給捲軸的那一條也跟著變暗", async ({ page }) => {
+  await put(page, "my-lessons", { lessons: [lesson("g1", "決賽", "wheel", await encodeFor("wheel", { text: "王一\n陳二", removeOnPick: true }))] });
+  // 分享中的課程，刪除前才會問
+  const user = { id: "u1", email: "t@example.com", name: "王", image: null }, links = { g1: { id: "abcdEFGH", basis: "" } };
+  await page.route("**/api/library", (route) => route.fulfill({ json: { user, items: [], cursor: 1, more: false, rejected: [], links } }));
+  await put(page, "library-sync", { user, cursor: 1, known: { "lesson:g1": 1 }, removed: {}, skipped: {}, links });
+  await page.goto("/my/lessons");
+  const strip = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  const before = await strip();
+  await page.getByRole("button", { name: "刪除決賽" }).click();
+  await expect(page.getByRole("dialog", { name: "要刪除「決賽」嗎？" })).toBeVisible();
+  expect(await strip()).not.toBe(before);
+  await page.getByRole("button", { name: "取消" }).click();
+  await expect.poll(strip).toBe(before);
+});
+
 test("登入後課程已經滿 50 堂：照樣分享得出去，是一年後失效的那種", async ({ page }) => {
   await withoutScene(page);
   const shared = await interceptShare(page);

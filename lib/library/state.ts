@@ -52,6 +52,10 @@ interface SyncView {
 /** 畫面要的狀態，不存起來。頂列每頁都有，所以放在這個輕的檔，同步引擎（sync.ts）用到才載 */
 export const useSync = create<SyncView>()(() => ({ status: "idle", over: 0, asking: null, expired: null, switching: null, leaving: null }));
 
+/** 去登入到登入處理完之間：中途換頁也要接著做完，不然這台會當成沒登入。做完、沒登入成都拿掉 */
+export const ARRIVING = "sync-arriving";
+export const arriving = () => location.search.includes("signed-in") || sessionStorage.getItem(ARRIVING) !== null;
+
 /**
  * 這一份現在的時間，一定比原本的新。雲端用它比哪一份較新，但學校的電腦時鐘常常慢：
  * 直接用這台的時間，剛存的會被當成比較舊，過幾秒又變回去

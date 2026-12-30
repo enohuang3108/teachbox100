@@ -3,7 +3,7 @@
 import { Checkbox } from "@/components/atoms/shadcn/checkbox";
 import { Input } from "@/components/atoms/shadcn/input";
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
-import { useSync } from "@/lib/library/state";
+import { arriving, useSync } from "@/lib/library/state";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -13,9 +13,9 @@ const engine = () => import("@/lib/library/sync");
 /** 剛登入與登出時問的話。全站只放這一份：同時開兩個 modal 會互相擋住 */
 export function AccountDialogs() {
   const { asking, expired, switching, leaving } = useSync();
-  // 從 Google 回來的那一頁不一定用得到題庫，在這裡接
+  // 從 Google 回來的那一頁不一定用得到題庫，在這裡接；沒處理完就換頁的，也在這裡接著做
   useEffect(() => {
-    if (location.search.includes("signed-in")) void engine().then((m) => m.watch());
+    if (arriving()) void engine().then((m) => m.watch(), () => useSync.setState({ status: "failed" }));
   }, []);
   const what = asking && [asking.lessons && `${asking.lessons} 堂課`, asking.banks && `${asking.banks} 份題庫`, asking.rosters && `${asking.rosters} 班名單`].filter(Boolean).join("、");
   const [share, setShare] = useState<boolean | null>(null);
