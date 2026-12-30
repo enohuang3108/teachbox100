@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { createOrder, findOrder, listSponsors, settleOrder } from "./sponsor-store";
+import { createOrder, failOrder, findOrder, hasFailed, listSponsors, settleOrder } from "./sponsor-store";
 
 const pg = new PGlite();
 const neon = vi.hoisted(() => ({ down: false }));
@@ -53,6 +53,17 @@ describe("贊助訂單", () => {
     expect(await settleOrder(id, amount)).toBe("ok");
     expect(await listSponsors()).toEqual({ total: 1, sponsors: [{ ids: [id], name: "小明老師", cups: 1 }] });
     expect((await findOrder(id))?.paid).toBe(true);
+  });
+
+  it("銀行後來說沒付成功的記得住；不影響之後又付成功", async () => {
+    const { id, amount } = await createOrder(1, "小明老師");
+    expect(await hasFailed(id)).toBe(false);
+    await failOrder(id);
+    expect(await hasFailed(id)).toBe(true);
+    expect(await settleOrder(id, amount)).toBe("ok");
+    expect((await findOrder(id))?.paid).toBe(true);
+    await failOrder("0".repeat(24)); // 沒有這筆訂單的不記
+    expect(await hasFailed("0".repeat(24))).toBe(false);
   });
 
   it("金額對不上、沒有這筆訂單都不算付款", async () => {

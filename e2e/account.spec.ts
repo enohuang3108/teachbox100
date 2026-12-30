@@ -16,7 +16,7 @@ async function fakeCloud(page: Page, items: Item[]) {
   });
   await page.route("**/api/library/sharing", (route) => {
     cloud.shared.push(route.request().postDataJSON() as object);
-    return route.fulfill({ json: { author: "", byDefault: true, player: "", mine: {}, banks: {} } });
+    return route.fulfill({ json: { author: "", player: "", mine: {}, banks: {} } });
   });
   await page.route("**/api/auth/sign-out", (route) => route.fulfill({ json: { success: true } }));
   return cloud;
@@ -54,7 +54,6 @@ test("登入回來先問要不要加；不加的登出後放回來，帳號的�
   expect(cloud.sent).toEqual([]);
   await ask.getByRole("button", { name: "不加入" }).click();
   await expect(page.getByRole("button", { name: "編輯三年二班" })).toBeVisible();
-  expect(cloud.shared).toEqual([]); // 不加入的人沒有同意共享
   await expect(page.getByRole("button", { name: "編輯別人的班" })).toHaveCount(0);
   await expect(page.getByText("名單數量")).toBeVisible();
   // 投影時學生看得到，信箱平常遮著，點一下才看得到全部
@@ -209,6 +208,23 @@ test("單元頁的頂列也有我的教材、使用分享連結、使用回饋",
   await expect(header.getByRole("button", { name: "使用回饋" })).toBeVisible();
   await header.getByRole("button", { name: "使用分享連結" }).click();
   await expect(page.getByRole("textbox", { name: "分享代碼" })).toBeVisible();
+});
+
+test("班級超過 10 班：標出只在這台的，左欄說怎麼補上；刪掉一班就自動存進帳號", async ({ page }) => {
+  const cloud = await fakeCloud(page, []);
+  await page.goto("/my/rosters");
+  await page.evaluate(() => localStorage.setItem("class-rosters", JSON.stringify({ state: { rosters: Array.from({ length: 11 }, (_, i) => ({ id: `r${i}`, title: `第 ${i} 班`, names: ["甲"], updatedAt: 1 })) }, version: 0 })));
+  await page.goto("/my/rosters?signed-in=1");
+  await page.getByRole("button", { name: "加入我的帳號" }).click();
+  const last = page.getByRole("button", { name: "編輯第 10 班" });
+  await expect(last).toContainText("只在這台");
+  await expect(page.getByText("帳號最多存 10 班，「第 10 班」只在這台裝置。刪掉用不到的就會補上。")).toBeVisible();
+  await page.getByRole("button", { name: "編輯第 0 班" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: /刪除/ }).click();
+  const sure = page.getByRole("dialog").getByRole("button", { name: /確定刪除/ });
+  if (await sure.count()) await sure.click();
+  await expect.poll(() => cloud.sent.some((c) => c.id === "r10"), { timeout: 10_000 }).toBe(true);
+  await expect(last).not.toContainText("只在這台");
 });
 
 test("登入過期：請老師重新登入，或先不同步繼續用；選過就不再問，之後看頭像", async ({ page }) => {

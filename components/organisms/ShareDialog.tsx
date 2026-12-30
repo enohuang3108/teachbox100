@@ -2,7 +2,7 @@
 
 import { pages } from "@/app/pages.config";
 import { LinkCard, SHARED_OUT, tooOften, type LinkState } from "@/components/organisms/LinkCard";
-import { ShareAsLesson } from "@/components/organisms/LessonShare";
+import { lessonFacts, ShareAsLesson } from "@/components/organisms/LessonShare";
 import { arriving, useSync, useSyncState } from "@/lib/library/state";
 import { track } from "@/lib/track";
 import { SHARE_MAX_HASH } from "@/lib/share/codec";
@@ -67,8 +67,8 @@ export function ShareDialog(props: { share: ShareConfig; title?: string; onClose
   return (
     <LinkCard
       title={props.title ?? pages[share.unit].title}
-      unit={share.unit}
-      bank={bankOf(share)}
+      facts={lessonFacts(share.unit, bankOf(share))}
+      qr="課程的 QR code"
       link={status === "failed" ? { state: "failed", reason: "登入還沒完成，請檢查網路再試一次", retry: true } : { state: "loading" }}
       onRetry={resume}
       onClose={props.onClose}
@@ -120,8 +120,8 @@ function ShareCopy({
   return (
     <LinkCard
       title={title ?? pages[snapshot.unit].title}
-      unit={snapshot.unit}
-      bank={bankOf(snapshot)}
+      facts={lessonFacts(snapshot.unit, bankOf(snapshot))}
+      qr="課程的 QR code"
       link={link}
       onRetry={retry}
       onClose={onClose}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aiQuestionPrompt, parseQuestions, type RawRow } from "./excel";
+import { aiQuestionPrompt, parseQuestions, rowsFromFile, type RawRow } from "./excel";
 
 const choiceRow: RawRow = {
   題型: "選擇",
@@ -86,6 +86,23 @@ describe("parseQuestions", () => {
   it("選擇題答案文字不在選項中 → 錯誤", () => {
     const r = parseQuestions([{ ...choiceRow, 正確答案: "聖母峰" }]);
     expect(r.ok).toBe(false);
+  });
+
+  it("中間有選項留空：答案的字母照原本的格子算；指到空格 → 錯誤", () => {
+    const r = parseQuestions([{ ...choiceRow, 選項B: "", 正確答案: "C" }]);
+    expect(r.ok && r.questions[0]).toMatchObject({ options: ["玉山", "合歡山", "阿里山"], answer: "合歡山" });
+    expect(parseQuestions([{ ...choiceRow, 選項B: "", 正確答案: "B" }]).ok).toBe(false);
+  });
+
+  it("儲存格照 Excel 顯示的樣子收：50%、10:30、TRUE", async () => {
+    const XLSX = await import("xlsx");
+    const sheet = XLSX.utils.json_to_sheet([{ ...choiceRow, 選項A: 0.5, 選項B: 10.5 / 24, 正確答案: "A" }, { 題型: "是非", 題目: "水會結冰", 正確答案: true }]);
+    sheet.C2.z = "0%";
+    sheet.D2.z = "h:mm";
+    const wb = XLSX.utils.book_new(sheet);
+    const r = parseQuestions(await rowsFromFile(new File([XLSX.write(wb, { type: "array", bookType: "xlsx" })], "a.xlsx")));
+    expect(r.ok && r.questions[0].options?.slice(0, 2)).toEqual(["50%", "10:30"]);
+    expect(r.ok && r.questions[1].answer).toBe("是");
   });
 
   it("選擇題不足兩個選項 → 錯誤", () => {

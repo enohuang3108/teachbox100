@@ -275,7 +275,7 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
         </ul>
       ) : !page && !coded ? (
         <div className="py-10 text-center">
-          <p className="text-body text-ink-soft">現在連不上共享題庫。</p>
+          <p className="text-body text-ink-soft">現在連不上公開題庫。</p>
           <Button
             variant="outline"
             onClick={() => {
@@ -288,7 +288,7 @@ export function PublicBankList({ onUse }: { onUse?: (id: string) => void }) {
           </Button>
         </div>
       ) : shown.length === 0 ? (
-        <Empty image="/images/covers/cutout/question-bank.webp" title={coded?.error ?? (searching ? "沒有符合的題庫" : "還沒有共享的題庫")} />
+        <Empty image="/images/covers/cutout/question-bank.webp" title={coded?.error ?? (searching ? "沒有符合的題庫" : "還沒有公開的題庫")} />
       ) : (
         <>
           <ul className="space-y-2.5">

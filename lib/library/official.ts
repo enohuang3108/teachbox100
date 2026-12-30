@@ -3,7 +3,7 @@ import { seal, unseal } from "@/lib/crypt";
 import { transaction } from "@/lib/db";
 import type { SavedBank } from "@/lib/questions/library";
 import { OFFICIAL_USER } from "./public-server";
-import { lockUser, settle } from "./settle";
+import { lockUser, settle, type Settled } from "./settle";
 
 /**
  * 把 repo 裡的官方題庫放進共享題庫。跟老師的題庫走同一套：代碼、檢舉、審核、局數都一樣，差別只有作者是官方帳號。
@@ -17,12 +17,12 @@ export async function publishOfficial(banks: SavedBank[], { dryRun = false, onPr
     const had = new Map(rows.map((row) => [row.id, row.payload && unseal(Buffer.from(row.payload), box(row.id))]));
     // 比較新的排前面，所以高年級先放：清單由一年級開始
     const todo = banks.filter((bank) => had.get(bank.id) !== JSON.stringify(bank)).sort((a, b) => (b.grade ?? 0) - (a.grade ?? 0));
-    if (dryRun) return { written: todo.map((bank) => bank.title), codes: [] };
+    if (dryRun) return { written: todo.map((bank) => bank.title), settled: { codes: [], listed: false } };
 
     // .invalid 是保留網域，沒有人能用這個信箱登入
     await query(`insert into "user" (id, name, email, "emailVerified", "updatedAt") values ($1, 'TeachBox100', 'official@teachbox100.invalid', false, now()) on conflict (id) do nothing`, [OFFICIAL_USER]);
-    await query("insert into authors (user_id, name, by_default) values ($1, 'TeachBox100', true) on conflict (user_id) do nothing", [OFFICIAL_USER]);
-    const codes: string[] = [];
+    await query("insert into authors (user_id, name) values ($1, 'TeachBox100') on conflict (user_id) do nothing", [OFFICIAL_USER]);
+    const settled: Settled = { codes: [], listed: false };
     for (const [i, bank] of todo.entries()) {
       onProgress(i + 1, todo.length, bank.title);
       await query(
@@ -30,10 +30,14 @@ export async function publishOfficial(banks: SavedBank[], { dryRun = false, onPr
          on conflict (user_id, kind, id) do update set payload = excluded.payload, updated_at = excluded.updated_at, rev = nextval('library_rev')`,
         [OFFICIAL_USER, bank.id, seal(JSON.stringify(bank), box(bank.id)), Date.now()],
       );
-      codes.push(...(await settle(query, OFFICIAL_USER, [bank.id])));
+      // 預設是只有自己：先有代碼，再說要公開
+      await settle(query, OFFICIAL_USER, [bank.id]);
+      await query("update bank_shares set choice = 'share' where user_id = $1 and bank_id = $2", [OFFICIAL_USER, bank.id]);
+      settled.codes.push(...(await settle(query, OFFICIAL_USER, [bank.id])).codes);
+      settled.listed = true;
     }
     // 發佈就是看過了：別人複製官方題目再放壞內容，下架那一份時不會連帶停用官方的。已經先停用的不動
     await query("insert into reviewed_versions (seen, state) select seen, 'approved' from bank_shares where user_id = $1 and open on conflict (seen) do nothing", [OFFICIAL_USER]);
-    return { written: todo.map((bank) => bank.title), codes };
+    return { written: todo.map((bank) => bank.title), settled };
   });
 }

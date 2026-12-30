@@ -3,7 +3,7 @@
 import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
-import { lessonFull, MAX_LESSONS, MAX_LESSON_TITLE, sameNamed, useLessonLibrary, type Lesson, type LessonDraft } from "@/lib/lessons/library";
+import { lessonFull, MAX_LESSONS, MAX_LESSON_TITLE, sameContent, sameNamed, useLessonLibrary, type Lesson, type LessonDraft } from "@/lib/lessons/library";
 import { lessonDraft } from "@/lib/lessons/setup";
 import { bytesOf, MAX_ITEM_BYTES } from "@/lib/library/items";
 import { useSyncState } from "@/lib/library/state";
@@ -11,7 +11,7 @@ import type { ShareConfig } from "@/lib/share/units";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
 
 const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
@@ -95,8 +95,40 @@ export function LessonNameDialog({ heading, description, initial, check, submit,
   );
 }
 
-/** 設定卡「存成課程」。名字跟這個單元存過的一樣就是更新那一堂課 */
-export function SaveLessonDialog({ config, onClose }: { config: ShareConfig; onClose: () => void }) {
+/** 比這大的（很多照片的翻牌）每改一下就重壓一次會卡，只認剛剛存的那一份 */
+const BIG = 200_000;
+/** 現在的設定是不是已經有一模一樣的一堂。改了任何一欄就不是；刪掉那堂課也不是。存好時叫 mark */
+export function useLessonSaved(config?: ShareConfig) {
+  const lessons = useLessonLibrary((s) => s.lessons);
+  const some = !!config && lessons.some((l) => l.unit === config.unit);
+  /** 現在這份設定壓好的樣子；壓縮是非同步的，還沒好就先當成沒存過 */
+  const [draft, setDraft] = useState<Awaited<ReturnType<typeof lessonDraft>>>(null);
+  // 設定卡每次重畫都給新的物件，看內容有沒有變才重壓
+  const key = some ? JSON.stringify(config) : "";
+  const [marked, setMarked] = useState<{ key: string; id: string } | null>(null);
+  const big = key.length > BIG;
+  const latest = useRef(config);
+  useEffect(() => {
+    latest.current = config;
+  });
+  useEffect(() => {
+    if (!key || big) return;
+    let alive = true;
+    const timer = setTimeout(() => void lessonDraft(latest.current!, "").then((made) => alive && setDraft(made), () => {}), 150);
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      setDraft(null);
+    };
+  }, [key, big]);
+  return {
+    saved: big ? marked?.key === key && lessons.some((l) => l.id === marked.id) : some && !!draft && !!sameContent(lessons, draft),
+    mark: (id: string) => setMarked({ key: JSON.stringify(config), id }),
+  };
+}
+
+/** 設定卡「儲存課程」。名字跟這個單元存過的一樣就是更新那一堂課 */
+export function SaveLessonDialog({ config, onSaved, onClose }: { config: ShareConfig; onSaved: (id: string) => void; onClose: () => void }) {
   const { lessons, opened, saveLesson } = useLessonLibrary();
   const router = useRouter();
   // 取打開那一刻的設定
@@ -111,17 +143,19 @@ export function SaveLessonDialog({ config, onClose }: { config: ShareConfig; onC
     const old = target(title);
     const problem = draftProblem(draft);
     if (problem) return problem;
-    if (!saveLesson({ ...draft, id: old?.id })) return NO_ROOM;
+    const id = old?.id ?? crypto.randomUUID();
+    if (!saveLesson({ ...draft, id })) return NO_ROOM;
+    onSaved(id);
     track("save-lesson", { unit });
     keepSynced();
-    toast.success(old ? `已更新「${title}」` : `已存成「${title}」`, { position: "top-center", duration: 6_000, action: { label: "看課程", onClick: () => router.push("/my/lessons") } });
+    toast.success(old ? `已更新「${title}」` : `已儲存「${title}」`, { position: "top-center", duration: 6_000, action: { label: "看課程", onClick: () => router.push("/my/lessons") } });
     onClose();
     return null;
   };
 
   return (
     <LessonNameDialog
-      heading="存成課程"
+      heading="儲存課程"
       description="記住現在的設定，上課從「我的教材」打開。"
       initial={last?.title ?? ""}
       submit={(title) => (target(title) ? "更新" : "儲存")}

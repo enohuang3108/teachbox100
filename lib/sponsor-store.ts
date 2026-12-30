@@ -14,6 +14,7 @@ const redis = new Redis({ url, token, retry: { retries: 1 } });
 const ENV = process.env.VERCEL_ENV ?? "development";
 const LIVE = ENV === "production";
 const orderKey = (id: string) => `sponsor:${ENV}:order:${id}`;
+const failedKey = (id: string) => `${orderKey(id)}:failed`;
 /**
  * 付過錢的名單在 Neon 的 sponsors，跟老師的資料一起備份。這個 hash 是還沒搬過去的：
  * 改放 Neon 以前的，和付款那一刻 Neon 連不上的。讀名單時補進 Neon，補過的留著不刪（重補不會重複，也不會蓋掉）。
@@ -21,7 +22,7 @@ const orderKey = (id: string) => `sponsor:${ENV}:order:${id}`;
 const WALL = `sponsor:${ENV}:wall`;
 const DAY = 60 * 60 * 24;
 
-export type Order = { cups: Cups; amount: number; name: string; at: number; paid?: boolean };
+export type Order = { cups: Cups; amount: number; name: string; at: number; paid?: boolean; };
 type WallEntry = { name: string; cups: number; at: number; hidden?: boolean };
 
 const isId = (id: unknown): id is string => typeof id === "string" && /^[0-9a-f]{24}$/.test(id);
@@ -66,6 +67,13 @@ export async function settleOrder(id: string, amount: number): Promise<"ok" | "u
   await redis.set(orderKey(id), { ...order, paid: true } satisfies Order, { ex: 30 * DAY });
   return "ok";
 }
+
+/** 銀行說沒有付成功：等結果的那一頁才不會一直等 */
+export async function failOrder(id: string) {
+  // 另外記一筆，不改訂單：同時有付款成功的通知進來時，才不會蓋掉已付款
+  if (await findOrder(id)) await redis.set(failedKey(id), 1, { ex: 14 * DAY });
+}
+export const hasFailed = async (id: string) => (await redis.get(failedKey(id))) !== null;
 
 /** 廣場上的一個人。ids 是他的每一筆訂單，最早的在最後 */
 export type Sponsor = { ids: string[]; name: string; cups: number };

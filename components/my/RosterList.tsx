@@ -3,7 +3,8 @@
 import { MyPage, toastRemoved } from "@/components/my/MyPage";
 import { Pill } from "@/components/my/Pill";
 import { RosterEditor, rosterFull } from "@/components/organisms/RosterPicker";
-import { noteRestored } from "@/lib/library/state";
+import { OnlyHere } from "@/components/my/AccessMenu";
+import { noteRestored, useSync } from "@/lib/library/state";
 import { MAX_ROSTERS, useRosterLibrary, type RosterDraft } from "@/lib/rosters/library";
 import { track } from "@/lib/track";
 import { Plus } from "lucide-react";
@@ -12,6 +13,7 @@ import { useState } from "react";
 export function RosterList() {
   const { rosters, saveRoster, removeRoster } = useRosterLibrary();
   const [editing, setEditing] = useState<RosterDraft | null>(null);
+  const over = useSync((s) => s.over);
   const id = editing?.id;
 
   const remove = () => {
@@ -47,7 +49,10 @@ export function RosterList() {
                 className="bg-paper ring-ink/10 hover:ring-ink/30 focus-visible:ring-ring duration-hover w-full cursor-pointer rounded-2xl px-5 py-4 text-left ring-1 transition-[box-shadow,transform] outline-none focus-visible:ring-2 active:scale-[0.99] md:px-6"
               >
                 <span className="flex items-baseline justify-between gap-4">
-                  <span className="text-h3 truncate">{roster.title}</span>
+                  <span className="text-h3 flex min-w-0 items-center gap-2">
+                    <span className="truncate">{roster.title}</span>
+                    {over.includes(`roster:${roster.id}`) && <OnlyHere />}
+                  </span>
                   <span className="text-caption shrink-0 font-bold tabular-nums">{roster.names.length} 人</span>
                 </span>
                 <span className="text-body text-ink-soft mt-1 line-clamp-2">{roster.names.join("、")}</span>

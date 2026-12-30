@@ -2,10 +2,11 @@ import { auth } from "@/lib/auth";
 import { isReadable } from "@/lib/lessons/setup";
 import type { Lesson } from "@/lib/lessons/library";
 import { bytesOf, isSyncRequest, MAX_ITEM_BYTES } from "@/lib/library/items";
-import { dropLinks, readLinks } from "@/lib/library/links";
+import { dropDeleted, readLinks } from "@/lib/library/links";
 import { addMine } from "@/lib/library/plays";
 import { syncLibrary } from "@/lib/library/server";
 import { deleteUser, forgetShared, readSharing, settleChanges, syncPrefs } from "@/lib/library/sharing";
+import type { Settled } from "@/lib/library/settle";
 import { allowSync } from "@/lib/short-link";
 import { NextResponse } from "next/server";
 
@@ -33,22 +34,22 @@ export async function POST(request: Request) {
     if (body.changes.some((change) => bytesOf(change.data) > MAX_ITEM_BYTES)) return fail("too large", 413);
     for (const { kind, data } of body.changes) if (kind === "lesson" && data && !(await isReadable(data as Lesson))) return fail("invalid", 400);
     const { id, email, name, image = null } = session.user;
-    let codes: string[] = [];
+    const renew = (res: NextResponse) => {
+      for (const cookie of renewed?.getSetCookie() ?? []) res.headers.append("set-cookie", cookie);
+      return res;
+    };
+    // 只問「現在是誰」：教材用不到，不整份解開再送
+    if (!body.userId) return renew(NextResponse.json({ user: { id, email, name, image }, items: [], cursor: 0, more: false, rejected: [], ...(await syncPrefs(id, body)) }));
+    let settled: Settled = { codes: [], listed: false };
     let takenDown: string[] = [];
     const synced = await syncLibrary(id, body, async (query) => {
-      // 只問「現在是誰」的那一次不算：這時老師還沒回答要不要共享
-      if (!body.userId) return [];
-      // 刪掉的課程，連結跟著收回
-      await dropLinks(query, id, body.changes.filter((c) => c.kind === "lesson" && !c.data).map((c) => c.id));
-      const settled = await settleChanges(query, id, body.changes);
-      ({ codes, dropped: takenDown } = settled);
+      await dropDeleted(query, id, body.changes.filter((c) => c.kind === "lesson" && !c.data).map((c) => c.id));
+      ({ settled, dropped: takenDown } = await settleChanges(query, id, body.changes));
       if (body.plays) await addMine(query, id, body.plays);
       return takenDown.map((bank) => ({ kind: "bank" as const, id: bank }));
     });
-    await forgetShared(codes);
-    const res = NextResponse.json({ user: { id, email, name, image }, ...synced, takenDown, sharing: await readSharing(id), links: await readLinks(id), ...(await syncPrefs(id, body)) });
-    for (const cookie of renewed?.getSetCookie() ?? []) res.headers.append("set-cookie", cookie);
-    return res;
+    await forgetShared(settled);
+    return renew(NextResponse.json({ user: { id, email, name, image }, ...synced, takenDown, sharing: await readSharing(id), links: await readLinks(id), ...(await syncPrefs(id, body)) }));
   } catch (error) {
     console.error("[library] sync failed", error);
     return fail("unavailable", 503);

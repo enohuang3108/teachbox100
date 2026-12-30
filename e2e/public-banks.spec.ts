@@ -36,11 +36,11 @@ async function fakeLibrary(page: Page) {
 }
 const card = (page: Page, title: string) => page.getByRole("main").getByRole("listitem").filter({ hasText: title });
 
-test("從我的教材進共享題庫，預覽後加入；不登入也行，加過的直接去玩", async ({ page }) => {
+test("從我的教材進公開題庫，預覽後加入；不登入也行，加過的直接去玩", async ({ page }) => {
   await fakeLibrary(page);
   await page.goto("/my/banks");
-  await page.getByRole("link", { name: "共享題庫", exact: true }).click();
-  await expect(page.getByRole("link", { name: "共享題庫", exact: true })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: "公開題庫", exact: true }).click();
+  await expect(page.getByRole("link", { name: "公開題庫", exact: true })).toHaveAttribute("aria-current", "page");
   await expect(card(page, "三年級自然").getByTitle("共玩過 120 局")).toBeVisible();
   await expect(card(page, "月亮")).toContainText("未分類");
   await expect(card(page, "月亮").getByTitle(/共玩過/)).toHaveCount(0);
@@ -74,7 +74,7 @@ test("用關鍵字、年級、科目找，換排序，看更多不重複；找�
   expect(seen.searches.filter((s) => s.query).map((s) => s.query)).toEqual(["沒有"]);
   seen.down = true;
   await page.getByRole("searchbox", { name: "找題庫或輸入題庫代碼" }).fill("太陽");
-  await expect(page.getByText("現在連不上共享題庫。")).toBeVisible();
+  await expect(page.getByText("現在連不上公開題庫。")).toBeVisible();
   seen.down = false;
   await page.getByRole("button", { name: "再試一次" }).click();
   await expect(card(page, "三年級自然")).toBeVisible();
@@ -115,14 +115,14 @@ test("108 課綱另外一類；預覽先拿 30 題，看到第 20 題左右才�
   expect(seen.from.at(-1)).toBeUndefined();
 });
 
-test("遊戲設定裡直接找共享題庫：不離開設定頁，預覽關掉還在清單，加入就選好，加過的可以直接用", async ({ page }) => {
+test("遊戲設定裡直接找公開題庫：不離開設定頁，預覽關掉還在清單，加入就選好，加過的可以直接用", async ({ page }) => {
   await fakeLibrary(page);
   await openSetup(page, "/ultimate-password");
   const open = async () => {
-    await page.getByRole("button", { name: "搜尋共享題庫" }).click();
+    await page.getByRole("button", { name: "搜尋公開題庫" }).click();
   };
   await open();
-  const finder = page.getByRole("dialog", { name: "共享題庫" });
+  const finder = page.getByRole("dialog", { name: "公開題庫" });
   await expect(finder.getByRole("button", { name: "全部", exact: true })).toHaveAttribute("aria-pressed", "true");
   await finder.getByRole("button", { name: "預覽三年級自然" }).click();
   await expect(page.getByRole("dialog", { name: "三年級自然" }).getByText("第 8 題")).toBeVisible();

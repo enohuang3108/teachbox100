@@ -4,9 +4,9 @@ import { Button } from "@/components/atoms/shadcn/button";
 import { DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { cn } from "@/lib/utils";
 import type { ShareConfig } from "@/lib/share/units";
-import { SaveLessonDialog } from "./SaveLessonDialog";
+import { SaveLessonDialog, useLessonSaved } from "./SaveLessonDialog";
 import { ShareDialog } from "./ShareDialog";
-import { Bookmark, Check, Share2, type LucideIcon } from "lucide-react";
+import { Bookmark, BookmarkCheck, Check, Share2, type LucideIcon } from "lucide-react";
 import { useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Switch } from "@/components/atoms/shadcn/switch";
@@ -58,7 +58,7 @@ export function StepSetup({
   cancel?: { label: string; onClick: () => void };
   /** 底列的一句話，取代各步驟的總結 */
   note?: string;
-  /** 給了就在最後一步的開始鈕左邊放「存成課程」與「分享課程」；設定還沒填完（有 blocker）都不能按 */
+  /** 給了就在最後一步的開始鈕左邊放「儲存課程」（存過一樣的是「已儲存」）與「分享課程」；設定還沒填完（有 blocker）都不能按 */
   share?: ShareConfig;
   /** 有題目或選項可以標注音才開；注音只套在 `.zhuyin-text`，沒有題目的單元給了開關也沒效果 */
   offerZhuyin?: boolean;
@@ -69,6 +69,7 @@ export function StepSetup({
 }) {
   const [stepKey, setStepKey] = useState(steps[0].key);
   const [sending, setSending] = useState<"save" | "share" | null>(null);
+  const { saved, mark } = useLessonSaved(share);
   const path = usePathname();
   const zhuyin = useZhuyin(path);
   const setZhuyin = useZhuyinPreferences((state) => state.setEnabled);
@@ -196,9 +197,9 @@ export function StepSetup({
           <div className="ml-auto flex flex-wrap justify-end gap-2 max-sm:gap-x-1">
             {isLast && share && (
               <>
-                <Button variant="ghost" className={cn("rounded-full max-sm:px-2", PRESS)} disabled={blocked} onClick={() => setSending("save")}>
-                  <Bookmark className="size-4" aria-hidden />
-                  存成課程
+                <Button variant="ghost" className={cn("rounded-full max-sm:px-2", PRESS)} disabled={blocked || saved} onClick={() => setSending("save")}>
+                  {saved ? <BookmarkCheck className="size-4" aria-hidden /> : <Bookmark className="size-4" aria-hidden />}
+                  {saved ? "已儲存" : "儲存課程"}
                 </Button>
                 <Button variant="ghost" className={cn("rounded-full max-sm:px-2", PRESS)} disabled={blocked} onClick={() => setSending("share")}>
                   <Share2 className="size-4" aria-hidden />
@@ -240,7 +241,7 @@ export function StepSetup({
           </div>
         </footer>
       </div>
-      {sending === "save" && share && <SaveLessonDialog config={share} onClose={() => setSending(null)} />}
+      {sending === "save" && share && <SaveLessonDialog config={share} onSaved={mark} onClose={() => setSending(null)} />}
       {sending === "share" && share && <ShareDialog share={share} onClose={() => setSending(null)} />}
     </div>
   );

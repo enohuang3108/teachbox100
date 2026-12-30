@@ -67,7 +67,7 @@ export function MyPage({ actions, more, what, count, max, unit, empty, children 
   return (
     <MyShell
       actions={<div className="flex gap-2 lg:flex-col">{actions}</div>}
-      foot={<Account what={what} count={`${hydrated ? count : 0}／${max} ${unit}`}>{more}</Account>}
+      foot={<Account what={what} count={`${hydrated ? count : 0}／${max} ${unit}`} max={`${max} ${unit}`}>{more}</Account>}
     >
       {!hydrated ? <div className="min-h-64" aria-busy /> : count === 0 ? <Empty {...empty} /> : children}
     </MyShell>

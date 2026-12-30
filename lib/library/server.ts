@@ -104,7 +104,9 @@ export async function syncLibrary(userId: string, { cursor, changes }: Pick<Sync
     const items = page.map((row): Change => {
       const payload = payloads.get(keyOf(row));
       if (payload === undefined) throw new Error("library row vanished");
-      return { kind: row.kind, id: row.id, updatedAt: Number(row.updated_at), data: payload && JSON.parse(unseal(Buffer.from(payload), box(row))) };
+      const updatedAt = Number(row.updated_at);
+      // 時間以資料庫的為準：時鐘快的裝置存的，內容裡還寫著未來的時間，拿到的人會以為自己改過、又送回來
+      return { kind: row.kind, id: row.id, updatedAt, data: payload && { ...JSON.parse(unseal(Buffer.from(payload), box(row))), updatedAt } };
     });
     return { items, cursor, more, rejected };
   });
