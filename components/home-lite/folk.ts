@@ -1,5 +1,9 @@
 // 首頁的人、羊、鴨子：照 components/home/islands/folk.js 的 tick 搬過來（關節用 lib/gl/node.ts 的 Node，寫法跟 three.js 一樣）。
 // 每種部位一批重複擺放，每一格把關節的世界矩陣寫回那一批。
+/* @animals */
+import { moveAnimal } from "@/components/home/islands/animals/motion";
+import { proportions, type AnimalKind } from "@/components/home/islands/animals/proportions";
+/* @end */
 import { Node } from "@/lib/gl/node";
 import { identity, type V3 } from "@/lib/gl/math";
 import type { Draw, Geo, Mat } from "@/lib/gl/renderer";
@@ -10,6 +14,7 @@ export interface FolkFile {
   joints: { parent: number; p: V3; r: V3; s: V3 }[];
   sets: { geo: Geo; m: number; cast: boolean; colors: number; joints: number[] }[];
   actors: {
+    kind?: AnimalKind;
     root: number; body: number; top: number; neck: number; legs: number[]; arms: number[];
     home: V3; turn: number; phase: number; to: V3 | null; pose: "wait" | "up" | null; sheep: boolean; duck: boolean;
   }[];
@@ -31,6 +36,9 @@ export function createFolk(F: FolkFile, mats: Mat[], geo: (g: Geo) => Geo, color
   }));
   const J = (i: number) => joints[i];
   const actors = F.actors.map((a) => ({
+    /* @animals */
+    kind: a.kind, rest: a.kind && proportions[a.kind],
+    /* @end */
     root: J(a.root), body: J(a.body), top: a.top >= 0 ? J(a.top) : null, neck: a.neck >= 0 ? J(a.neck) : null,
     legs: a.legs.map(J), arms: a.arms.map(J), home: a.home, to: a.to, turn: a.turn, phase: a.phase, pose: a.pose,
     sheep: a.sheep, duck: a.duck, near: 0, walked: 0,
@@ -66,6 +74,9 @@ export function createFolk(F: FolkFile, mats: Mat[], geo: (g: Geo) => Geo, color
       // 對著火車轉一點點，不整個人轉過去
       const aim = Math.atan2(-(loco[2] - a.root.position.z), loco[0] - a.root.position.x) - a.turn, look = clamp(Math.atan2(Math.sin(aim), Math.cos(aim)), -0.7, 0.7) * n;
       a.root.rotation.y = a.turn + look * 0.5;
+      /* @animals */
+      if (a.kind && !a.sheep) { moveAnimal(a, u, step, look, cheer); continue; }
+      /* @end */
       const pace = Math.sin(u * (a.sheep ? 7 : 8));
       a.legs.forEach((leg, i) => { leg.rotation.z = (a.sheep ? [1, -1, -1, 1][i] * 0.42 : (i ? -1 : 1) * 0.5) * pace * step + (a.sheep ? [0.06, -0.1, 0.12, -0.04][i] : 0); });
       if (a.sheep) {

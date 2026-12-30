@@ -154,6 +154,12 @@ three.js 單元頁卡在「下載 three.js＋現場組場景」，白板上約 1
 node scripts/launcher/export-practice.mjs <單元> && node scripts/launcher/build-worker.mjs <單元>
 ```
 
+共用動物（`components/home/islands/animals/`）：
+
+- 在 `place.js` 用 `F.animal("fox", [x, y, z], turn, { size: 1, to: [x2, y2, z2] })`。省略 `to` 就留在原地。直接用 `folk(K, land)` 時，`to` 傳 `THREE.Vector3`，擺完呼叫 `F.build()`。
+- practice-lite 的 worker 從 `@/components/home/islands/animals/packs` 引入 `createAnimalPacks`，用 `runPractice(place, opening, createAnimalPacks())`，場景到齊後按需下載。自行排出場順序時可先用 `packs.ready(kind)` 預抓。
+- 改造型先跑 `node scripts/launcher/export-animals.mjs`，再照上面的指令重匯、重包有用到的單元。首頁 home-lite 把動物直接包進場景，照常跑 `export-home.mjs <port>` 和 `build-worker.mjs home`。
+
 匯出時會用替身把每個狀態重跑一遍，跟 three.js 逐件比對，不一樣就停下來說是哪一件。規則：
 
 - 自己算頂點的形狀包在 `made(名字, 參數, 做法)`（`lib/gl/made.js`）：參數要包含所有會影響形狀的東西。

@@ -14,6 +14,18 @@ const name = process.argv[2];
 if (!units[name]) { console.error(`不認得的單元：${name}（lib/gl/lite-units.json 有：${Object.keys(units).join("、")}）`); process.exit(1); }
 const dir = `components/${name}-lite`;
 for (const f of ["worker.ts", "unit.ts"]) if (!existsSync(`${dir}/${f}`)) { console.error(`找不到 ${dir}/${f}`); process.exit(1); }
+// 沒放新動物的場景不帶骨架與分檔載入程式。匯出時以實際擺出的批次決定。
+const animals = (units[name].practice || name === "home") && readFileSync(`${dir}/generated/scene.ts`, "utf8").includes("HAS_ANIMALS = true");
+// 在縮名之前就移除選用段落，避免未使用的參數、方法甚至區域變數改變既有 worker 的內容雜湊。
+const omitAnimals = {
+  name: "omit-animals",
+  setup(build) {
+    build.onLoad({ filter: /components\/(home\/islands\/folk\.js|practice\/scene\.js|practice-lite\/world\.ts|home-lite\/folk\.ts)$/ }, ({ path }) => ({
+      contents: readFileSync(path, "utf8").replace(/\/\* @animals \*\/[^]*?\/\* @end \*\//g, ""),
+      loader: path.endsWith(".ts") ? "ts" : "js",
+    }));
+  },
+};
 const result = await esbuild.build({
   entryPoints: [`${dir}/worker.ts`],
   bundle: true,
@@ -26,7 +38,8 @@ const result = await esbuild.build({
   legalComments: "none",
   // 教學單元：場景程式跟 three.js 版同一份，three 換成自己引擎的替身
   // 場景用不到的函式會提到替身沒有的東西，打包時會被拿掉；真的用到的 export-practice.mjs 會先跑出錯
-  ...(units[name].practice ? { plugins: [litePlugin], logOverride: { "import-is-undefined": "silent" } } : {}),
+  plugins: [...(animals ? [] : [omitAnimals]), ...(units[name].practice ? [litePlugin] : [])],
+  ...(units[name].practice ? { logOverride: { "import-is-undefined": "silent" } } : {}),
 });
 const code = result.outputFiles[0].text;
 const inputs = Object.keys(result.metafile.inputs).sort();

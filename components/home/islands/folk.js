@@ -3,6 +3,10 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { made } from "@/lib/gl/made";
+/* @animals */
+import { animal, addBatches } from "./animals/rig";
+import { moveAnimal } from "./animals/motion";
+/* @end */
 import { blob } from "./look";
 
 const DARK = "#3f2e28", WOOL = "#fdefd2", BLACK = "#1f1714";
@@ -69,6 +73,10 @@ export function folk(K, land) {
     return a;
   };
   return {
+    /* @animals */
+    /** @param {import("./animals/proportions").AnimalKind} kind @param {number[]} at @param {{size?: number, to?: THREE.Vector3}} options */
+    animal(kind, at, turn = -2.2, options = {}) { return animal(this, actor, joint, kind, at, turn, options); },
+    /* @end */
     /** @param {number[]} at [x, y, z] @param {number} turn 面向：0 是 +x（右），-π/2 是鏡頭 */
     sheep(at, turn = -2.2, /** @type {{ size?: number, to?: THREE.Vector3 }} */ { size = 1, to } = {}) {
       const a = actor(at, 1.18 * size, turn, { to, sheep: true });
@@ -87,7 +95,7 @@ export function folk(K, land) {
     },
     duck(at, turn, size = 1) { const a = actor(at, 1.25 * size, turn, { duck: true }); part(a.body, "duck"); return a; },
     /** 全部擺好之後呼叫：做成多份網格，回傳 tick */
-    build() {
+    build(/* @animals */{ manual = false, compact = false } = {}/* @end */) {
       const flat = flatMat(K.C), color = new THREE.Color(), root = new THREE.Group();
       const sets = Object.entries(nodes).filter(([, list]) => list.length).map(([name, list]) => {
         const geo = made("folk", [name], PARTS[name]), im = new THREE.InstancedMesh(geo, flat, list.length);
@@ -95,6 +103,9 @@ export function folk(K, land) {
         list.forEach((n, i) => im.setColorAt(i, color.set(n.color)));
         return { im, list };
       });
+      /* @animals */
+      if (actors.some((a) => a.kind)) addBatches(actors, sets, root, flat, color, manual, compact);
+      /* @end */
       land.add(root);
       let cheer = 0;
       const write = () => { stage.updateMatrixWorld(true); for (const { im, list } of sets) { list.forEach((n, i) => im.setMatrixAt(i, n.o.matrixWorld)); im.instanceMatrix.needsUpdate = true; } };
@@ -119,6 +130,9 @@ export function folk(K, land) {
           // 對著火車轉一點點，不整個人轉過去
           const aim = Math.atan2(-(loco.z - a.root.position.z), loco.x - a.root.position.x) - a.turn, look = THREE.MathUtils.clamp(Math.atan2(Math.sin(aim), Math.cos(aim)), -0.7, 0.7) * n;
           a.root.rotation.y = a.turn + look * 0.5;
+          /* @animals */
+          if (a.kind && !a.sheep) { moveAnimal(a, u, step, look, cheer); continue; }
+          /* @end */
           const pace = Math.sin(u * (a.sheep ? 7 : 8));
           a.legs.forEach((leg, i) => { leg.rotation.z = (a.sheep ? [1, -1, -1, 1][i] * 0.42 : (i ? -1 : 1) * 0.5) * pace * step + (a.sheep ? [0.06, -0.1, 0.12, -0.04][i] : 0); });
           if (a.sheep) {
