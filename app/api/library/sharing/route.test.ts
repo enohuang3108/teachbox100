@@ -33,6 +33,13 @@ it.each([
   ["名字是 email", 400, () => {}, { userId: "u1", author: "a@b.c" }],
   ["名字夾帶標籤", 400, () => {}, { userId: "u1", author: "<b>阿明" }],
   ["名字冒充官方", 400, () => {}, { userId: "u1", author: "TeachBox100" }],
+  ["名字冒充官方（教學箱子）", 400, () => {}, { userId: "u1", author: "教學箱子" }],
+  ["名字冒充官方（教學箱子官方）", 400, () => {}, { userId: "u1", author: "教學箱子官方" }],
+  ["名字冒充官方（教 學・箱 子 客服）", 400, () => {}, { userId: "u1", author: "教 學・箱 子 客服" }],
+  ["名字冒充官方（教学箱子）", 400, () => {}, { userId: "u1", author: "教学箱子" }],
+  ["名字冒充官方（我的教學箱）", 400, () => {}, { userId: "u1", author: "我的教學箱" }],
+  ["名字冒充官方（Teachbox 老師）", 400, () => {}, { userId: "u1", author: "Teachbox 老師" }],
+  ["名字冒充官方（ＴｅａｃｈＢｏｘ）", 400, () => {}, { userId: "u1", author: "ＴｅａｃｈＢｏｘ" }],
   ["沒有這種", 400, () => {}, { userId: "u1", bankId: "a", level: "share" }],
   ["沒說給誰", 400, () => {}, { userId: "u1", bankId: "a" }],
 ])("%s回 %i，不寫", async (_, status, prepare, body) => {

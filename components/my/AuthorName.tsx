@@ -67,7 +67,7 @@ export function AuthorName() {
       </div>
       {bad && (
         <p role="alert" className="text-caption text-danger-ink px-3 pt-1.5">
-          {isOfficialName(clean) ? "這是官方題庫的名字，請換一個。" : "只能用文字、數字和常見標點。"}
+          {isOfficialName(clean) ? "這是網站的名字，請換一個。" : "只能用文字、數字和常見標點。"}
         </p>
       )}
     </form>

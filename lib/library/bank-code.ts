@@ -31,9 +31,9 @@ export const MAX_AUTHOR = 20;
 const NAME = /^[\p{Script=Han}\p{Script=Bopomofo}A-Za-zＡ-Ｚａ-ｚÀ-ÖØ-öø-žǍ-ǜẠ-ỹ\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Nd}\p{Extended_Pictographic}\uFE0F ー々·・．.，、。！!？?～~：（）()'’_-]*$/u;
 /** 去掉附加符號後還是長得像英文的字 */
 const LOOKS_LIKE: Record<string, string> = { "0": "o", 〇: "o", ø: "o", ŧ: "t", ħ: "h" };
-/** 官方題庫的作者是 TeachBox100，別人不能取一樣的 */
+/** 網站的名字：教學箱子、TeachBox。中間塞空白標點、全形、簡體都算；別人用了像官方 */
 export const isOfficialName = (name: string) =>
-  name.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").replace(/[0〇øŧħ]/g, (c) => LOOKS_LIKE[c]).includes("teachbox");
+  /teachbox|教[學学]箱/.test(name.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").replace(/[0〇øŧħ]/g, (c) => LOOKS_LIKE[c]));
 /** 名字會給別人看，伺服器也用這個擋。空字串代表不留名字 */
 export const isAuthorName = (v: unknown): v is string => typeof v === "string" && v === v.trim() && Array.from(v).length <= MAX_AUTHOR && NAME.test(v) && !isOfficialName(v);
 

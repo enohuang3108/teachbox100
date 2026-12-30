@@ -188,8 +188,8 @@ test("登入不問公開；左欄設定作者名稱，不能冒充官方", async
   const name = page.getByRole("textbox", { name: "作者名稱" });
   await name.fill("<b>阿明");
   await expect(page.getByRole("button", { name: "儲存" })).toBeDisabled();
-  await name.fill("TeachBox100");
-  await expect(page.getByText("這是官方題庫的名字，請換一個。")).toBeVisible();
+  await name.fill("教學箱子官方");
+  await expect(page.getByText("這是網站的名字，請換一個。")).toBeVisible();
   await name.fill("阿明老師");
   await page.getByRole("button", { name: "儲存" }).click();
   await expect.poll(() => sent).toEqual([{ userId: "u1", author: "阿明老師" }]);
