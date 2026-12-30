@@ -1,0 +1,30 @@
+# 每天備份資料庫到 Google Drive。設定、還原方法在 scripts/cloud-backup/README.md
+name: 每天備份資料庫
+on:
+  schedule:
+    - cron: "17 19 * * *" # 臺灣時間 03:17；避開整點，GitHub 比較不會延遲
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: db-backup
+jobs:
+  backup:
+    # 別人 fork 出去的不用跑
+    if: github.repository == 'enohuang3108/teachbox100'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/cloud-backup
+      # Ubuntu 內建的 age 太舊，讀不了 recipient.txt 的新格式公鑰（age1pq）
+      - name: 裝 age 1.4.0
+        run: |
+          curl -fsSL --retry 3 -o /tmp/age.tgz https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz
+          echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  /tmp/age.tgz" | sha256sum -c
+          sudo tar -xzf /tmp/age.tgz -C /usr/local/bin --strip-components=1 age/age
+      - run: scripts/cloud-backup/backup.sh
+        env:
+          DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          RCLONE_CONF: ${{ secrets.BACKUP_RCLONE_CONF }}
