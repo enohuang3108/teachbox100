@@ -1,14 +1,13 @@
 "use client";
 
 import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
-import { Button } from "@/components/atoms/shadcn/button";
 import { PlayCount } from "@/components/molecules/PlayCount";
-import { AccessMenu, AccessRow, ROW_ACTION } from "@/components/my/AccessMenu";
+import { AccessMenu, AccessRow, QrButton, UPDATE, UpdateButton } from "@/components/my/AccessMenu";
 import { LinkCard } from "@/components/organisms/LinkCard";
 import { levelOf, MIN_SHARED, type Level, type Sharing } from "@/lib/library/bank-code";
-import { changeSharing } from "@/lib/library/follow";
+import { changeSharing, sharingProblem } from "@/lib/library/follow";
+import { updateBank } from "@/lib/lessons/publish";
 import type { SavedBank } from "@/lib/questions/library";
-import { QrCode } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -43,8 +42,8 @@ function useBankAccess(bank: SavedBank, share: Share) {
     try {
       const now = levelOf((await changeSharing({ bankId: bank.id, level: next })).banks[bank.id]);
       if (now !== next) toast.error("這份內容被檢舉或下架，現在不能公開或分享");
-    } catch {
-      toast.error("沒有改成，請檢查網路再試一次");
+    } catch (error) {
+      toast.error(sharingProblem(error));
     }
     setSaving(false);
   };
@@ -84,6 +83,12 @@ function useBankAccess(bank: SavedBank, share: Share) {
 export function BankAccess({ bank, share }: { bank: SavedBank; share: Share }) {
   const { level, menu, confirm } = useBankAccess(bank, share);
   const [showing, setShowing] = useState(false);
+  const [updating, setUpdating] = useState(false);
+  const update = () => {
+    setUpdating(true);
+    void updateBank(bank.id).finally(() => setUpdating(false));
+  };
+  const behind = !!share.behind;
   const locked = LOCKED[share.reason ?? ""];
   if (locked)
     return (
@@ -96,27 +101,26 @@ export function BankAccess({ bank, share }: { bank: SavedBank; share: Share }) {
     <AccessRow
       actions={
         share.open && (
-          <Button variant="ghost" aria-label={`${bank.title}的 QR code 與連結`} onClick={() => setShowing(true)} className={ROW_ACTION}>
-            <QrCode className="size-4" aria-hidden />
-            QR code
-          </Button>
+          <QrButton title={bank.title} tight={behind} onClick={() => setShowing(true)} />
         )
       }
     >
       {menu}
+      {behind && level !== "private" && <UpdateButton level={level} busy={updating} onClick={update} />}
       {share.open && <PlayCount n={share.plays} className="text-ink-soft font-bold" />}
-      {confirm || (showing && level !== "private" && <BankLinkCard bank={bank} share={share} access={menu} onClose={() => setShowing(false)} />)}
+      {confirm || (showing && level !== "private" && <BankLinkCard bank={bank} share={share} access={menu} busy={updating} updateLabel={UPDATE[level]} onUpdate={behind ? update : undefined} onClose={() => setShowing(false)} />)}
     </AccessRow>
   );
 }
 
-const BankLinkCard = ({ bank, share, access, onClose }: { bank: SavedBank; share: Share; access: React.ReactNode; onClose: () => void }) => (
+const BankLinkCard = ({ bank, share, access, ...rest }: { bank: SavedBank; share: Share; access: React.ReactNode; busy: boolean; updateLabel: string; onUpdate?: () => void; onClose: () => void }) => (
   <LinkCard
+    {...rest}
+    note={rest.onUpdate && "內容改過了，別人看到的還是舊的。"}
     title={bank.title}
     facts={[{ label: "題庫代碼", value: <span className="font-mono text-base tracking-widest select-all">{share.code}</span> }]}
     qr="題庫的 QR code"
     link={{ state: "ok", url: `${location.origin}/b/${share.code}` }}
     access={access}
-    onClose={onClose}
   />
 );

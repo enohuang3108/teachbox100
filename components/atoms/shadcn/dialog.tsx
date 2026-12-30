@@ -52,6 +52,11 @@ const DialogContent = React.forwardRef<
         className,
       )}
       {...props}
+      // 疊在上面的確認視窗是原生 dialog，點它不算點到這個視窗外面
+      onInteractOutside={(event) => {
+        if ((event.target as Element | null)?.closest?.("dialog")) event.preventDefault();
+        else props.onInteractOutside?.(event);
+      }}
     >
       {children}
       {!hideClose && (

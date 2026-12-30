@@ -2,7 +2,7 @@
 /**
  * 審核公開題庫。讀 .env.local 的 DATABASE_URL、DATA_KEY 與 Redis；要看別的資料庫就在前面加 DATABASE_URL=…
  *   node scripts/public-banks.mjs                 列出要看的每個版本：雜湊、狀態、檢舉原因、別人看得到的全部內容。
- *                                                 老師設成只有自己、或有學生姓名沒公開的，只列雜湊與狀態
+ *                                                 老師設成只有自己、或只給有連結的人的，只列雜湊與狀態
  *                                                 有人檢舉時 Sentry 會通知；檢舉不會自動停用，由你決定
  *   node scripts/public-banks.mjs hide <雜湊>       還在看：先停用這一版，別的老師加入的那份留著，之後用 restore 恢復
  *   node scripts/public-banks.mjs restore <雜湊>    沒問題：放行這一版，檢舉算處理完；作者改過就是新版本，重新算

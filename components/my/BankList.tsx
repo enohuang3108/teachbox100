@@ -1,5 +1,6 @@
 "use client";
 
+import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { Input } from "@/components/atoms/shadcn/input";
 import { IconButton } from "@/components/atoms/IconButton";
 import { MyPage, toastRemoved } from "@/components/my/MyPage";
@@ -33,6 +34,8 @@ export function BankList() {
   const [editing, setEditing] = useState<BankDraft | null>(null);
   /** 只會開一個：看別人的、輸入代碼 */
   const [viewing, setViewing] = useState<string | null>(null);
+  /** 別人正在用的，刪除前先問 */
+  const [removing, setRemoving] = useState<SavedBank | null>(null);
   const [joining, setJoining] = useState<string | null>(null);
   const shares = useSyncState((s) => s.sharing.banks);
   const signedIn = useSyncState((s) => s.user !== null);
@@ -170,7 +173,7 @@ export function BankList() {
               >
                 <Copy className="size-5" aria-hidden />
               </IconButton>
-              <IconButton tip="刪除" label={`刪除${bank.title}`} className="mr-2 size-11" onClick={() => remove(bank)}>
+              <IconButton tip="刪除" label={`刪除${bank.title}`} className="mr-2 size-11" onClick={() => (!bank.from && shares[bank.id]?.open ? setRemoving(bank) : remove(bank))}>
                 <Trash2 className="size-5" aria-hidden />
               </IconButton>
               {!bank.from && shares[bank.id] && <BankAccess bank={bank} share={shares[bank.id]} />}
@@ -184,6 +187,20 @@ export function BankList() {
             <li key={error}>{error}</li>
           ))}
         </ul>
+      )}
+      {removing && (
+        <ConfirmDialog
+          open
+          title={`要刪除「${removing.title}」嗎？`}
+          description="別人正在用這份題庫，連結和代碼會一起失效。已經加入的人，會留著最後一版。"
+          cancel="取消"
+          confirm="刪除"
+          onCancel={() => setRemoving(null)}
+          onConfirm={() => {
+            setRemoving(null);
+            remove(removing);
+          }}
+        />
       )}
       {joining !== null && <JoinBankDialog initial={joining} onClose={() => setJoining(null)} />}
       {viewed && (

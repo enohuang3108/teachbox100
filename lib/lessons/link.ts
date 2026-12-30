@@ -1,12 +1,23 @@
 import type { LessonLinks } from "@/lib/library/items";
 import { useSyncState } from "@/lib/library/state";
-import type { SavedBank } from "@/lib/questions/library";
+import { activeQuestions, type SavedBank } from "@/lib/questions/library";
 import { encodeFor, prepareFor, type ShareConfig, type SetupOf, type ShareUnit } from "@/lib/share/units";
 import { mark } from "@/lib/text-mark";
 import type { Lesson } from "./library";
 
-/** 分享的是課程與題庫的哪一版：跟連結記的不同，就是分享之後改過。只改名字不算 */
-export const basisOf = (lesson: Lesson, bank?: SavedBank) => mark(JSON.stringify([lesson.unit, lesson.setup, bank?.id, bank?.updatedAt]));
+/** 課程自己的設定（名單、規則、選哪份題庫）的指紋 */
+const setupMark = (lesson: Lesson, bank?: SavedBank) => mark(JSON.stringify([lesson.unit, lesson.setup, bank?.id]));
+/**
+ * 分享的是課程與題庫的哪一版：跟連結記的不同，就是分享之後改過。前半是設定、後半是題目。
+ * 只看打開連結會不同的內容：課程改名、題庫沒改就重存都不算
+ */
+export const basisOf = (lesson: Lesson, bank?: SavedBank) => `${setupMark(lesson, bank)}.${bank ? mark(JSON.stringify([bank.title, activeQuestions(bank).map((q) => ({ ...q, id: "" }))])) : ""}`;
+/** 2026-12-30 以前記的沒有分兩半，題庫看的是時間 */
+const isOld = (basis: string) => !basis.includes(".");
+/** 分享之後改過 */
+export const isStale = (basis: string, lesson: Lesson, bank?: SavedBank) => basis !== (isOld(basis) ? mark(JSON.stringify([lesson.unit, lesson.setup, bank?.id, bank?.updatedAt])) : basisOf(lesson, bank));
+/** 連結上的設定是不是現在這一份；題目另外看。舊的分不出來，當作一樣 */
+export const sameSetup = (basis: string, lesson: Lesson, bank?: SavedBank) => isOld(basis) || basis.split(".")[0] === setupMark(lesson, bank);
 
 /** message 是狀態碼。wait 只有 429 有：幾秒後可以再試，0 是今天的量用完了 */
 export class LinkError extends Error {

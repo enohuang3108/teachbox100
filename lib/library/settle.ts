@@ -94,7 +94,7 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
   const out: Settled = { codes: [], listed: false };
   if (gone.length) {
     await query("delete from public_banks where user_id = $1 and bank_id = any($2)", [userId, gone]);
-    // 刪掉的題庫局數也不留；代碼留著，復原才拿得回同一個
+    // 刪掉的題庫局數也不留；代碼留著，復原才拿得回同一個。給別人看的舊版也留著：馬上復原時，沒公開的新版才不會跟著放出去
     const left = await query<{ code: string; open: boolean; choice: Choice }>("update bank_shares set plays = 0 where user_id = $1 and bank_id = any($2) returning code, open, choice", [userId, gone]);
     out.codes.push(...left.rows.filter((row) => row.open).map((row) => row.code));
     out.listed = left.rows.some((row) => row.open && row.choice !== "link");
@@ -102,13 +102,25 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
   if (!todo.length) return out;
 
   await giveCodes(query, userId, todo);
-  const saved = await query<{ id: string; payload: Uint8Array }>("select id, payload from library where user_id = $1 and kind = 'bank' and id = any($2)", [userId, todo.map((row) => row.id)]);
-  const payloads = new Map(saved.rows.map((row) => [row.id, row.payload]));
+  const saved = await query<{ id: string; payload: Uint8Array; published: Uint8Array | null }>(
+    "select l.id, l.payload, s.published from library l join bank_shares s on s.user_id = l.user_id and s.bank_id = l.id where l.user_id = $1 and l.kind = 'bank' and l.id = any($2)",
+    [userId, todo.map((row) => row.id)],
+  );
+  const contents = new Map(saved.rows.map((row) => [row.id, row]));
   const author = (await query<{ name: string }>("select name from authors where user_id = $1", [userId])).rows[0]?.name ?? "";
+  const unpack = (row: Row, payload: Uint8Array) => JSON.parse(unseal(Buffer.from(payload), `library:${userId}:bank:${row.id}`)) as SavedBank;
+  const caught: string[] = [];
   const read = todo.map((row) => {
-    const bank = JSON.parse(unseal(Buffer.from(payloads.get(row.id)!), `library:${userId}:bank:${row.id}`)) as SavedBank;
+    // 下面算的都是別人看得到的那一版：作者改了先不給別人看的，用留下來的
+    const { payload, published } = contents.get(row.id)!;
+    let bank = unpack(row, payload);
+    if (published && bank.behind && (row.choice === "share" || row.choice === "link")) bank = unpack(row, published);
+    else if (published) caught.push(row.id);
     return { row, bank, content: contentMark(bank), seen: seenMark(bank, author), held: holdReason(bank, row) };
   });
+
+  // 作者按了更新、或收回了：跟作者的一樣，不用多存一份
+  if (caught.length) await query("update bank_shares set published = null, published_rev = null where user_id = $1 and bank_id = any($2)", [userId, caught]);
 
   // 只有自己、也沒被標記過的（大部分）一次寫完；別人看不到，不用清快取
   const quiet = read.filter(({ row, held }) => held === "private" && !row.open && !blocked(row) && !row.marked);
@@ -124,8 +136,8 @@ export async function settle(query: Query, userId: string, ids: string[] | null)
     out.codes.push(code);
     // 先鎖這一列再看有沒有被擋：同時有人檢舉，才不會用剛才的結果把隱藏蓋回去
     await query("select 1 from bank_shares where user_id = $1 and bank_id = $2 for update", [userId, row.id]);
-    // 收回之後畫面顯示的是關著：選過的公開不算數了，補到題數時不會悄悄又公開
-    const reset = held === "small";
+    // 收回之後畫面顯示的是關著：選過的公開不算數了，補到題數時不會悄悄又公開。舊版因為姓名擋下的也是
+    const reset = held === "small" || row.reason === "names";
     // 被檢舉後改乾淨、管理者放行了那一版，再改回被檢舉的這一版：他沒看過這一版，先停下來
     if (held === null)
       await query(

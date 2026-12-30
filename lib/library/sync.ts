@@ -85,7 +85,7 @@ export function merge<T extends { id: string; updatedAt: number }>(mine: T[], ki
   return [...kept, ...[...news.values()].filter((c) => c.data && !ids.has(c.id)).map((c) => c.data as unknown as T)];
 }
 
-function apply(sent: Change[], linksThen: SyncState["links"], { items, cursor, rejected, sharing, links, takenDown }: SyncResponse) {
+function apply(sent: Change[], then: Pick<SyncState, "links" | "sharing">, { items, cursor, rejected, sharing, links, takenDown }: SyncResponse) {
   // 先拿掉再併：併進來的刪除紀錄沒有原因，老師只會看到它不見了
   if (takenDown?.length) takeDown(takenDown);
   if (sent.some((c) => c.kind === "bank")) forgetKept();
@@ -101,8 +101,11 @@ function apply(sent: Change[], linksThen: SyncState["links"], { items, cursor, r
       // 送出去之後又刪了一次的，留著下次再送
       if ((removed[key] ?? 0) <= change.updatedAt) delete removed[key];
     }
-    return { cursor, known, removed, sharing: sharing ?? s.sharing, // 等回應的時候打開或停止了分享：這份是之前的，不能蓋回去
-      links: s.links === linksThen ? (links ?? s.links) : s.links,
+    return {
+      cursor, known, removed,
+      // 等回應的時候改了給誰用：這份是之前的，不能蓋回去
+      sharing: s.sharing === then.sharing ? (sharing ?? s.sharing) : s.sharing,
+      links: s.links === then.links ? (links ?? s.links) : s.links,
     };
   });
   useQuestionLibrary.setState((s) => ({ banks: merge<SavedBank>(s.banks, "bank", items, clean).sort((a, b) => b.updatedAt - a.updatedAt) }));
@@ -167,11 +170,11 @@ async function round() {
   for (const changes of batches(sendable(changed(), known))) {
     let sent = changes;
     for (;;) {
-      const linksThen = useSyncState.getState().links;
+      const then = useSyncState.getState();
       const answer = await call(user.id, useSyncState.getState().cursor, sent, plays, prefs);
       // 等回應的時候別的分頁登出或換了帳號：這份不是給現在這些資料的
       if (useSyncState.getState().user?.id !== user.id) return;
-      apply(sent, linksThen, answer);
+      apply(sent, then, answer);
       applyPrefs(prefs, answer);
       prefs = newPrefs();
       landed(plays, answer.sharing?.mine);
@@ -180,9 +183,7 @@ async function round() {
       sent = [];
     }
   }
-  const left = changed();
-  const fits = new Set(sendable(left, useSyncState.getState().known).map(keyOf));
-  useSync.setState({ over: left.map(keyOf).filter((key) => !fits.has(key)) });
+  noteOver();
 }
 
 let running: Promise<void> | null = null;
@@ -232,6 +233,12 @@ const changed = () => {
   return pending(local(), known, removed, skipped);
 };
 export const unsynced = () => changed().length;
+/** 記下帳號放不下、只留在這台的是哪幾份 */
+function noteOver() {
+  const left = changed();
+  const fits = new Set(sendable(left, useSyncState.getState().known).map(keyOf));
+  useSync.setState({ over: left.map(keyOf).filter((key) => !fits.has(key)) });
+}
 /** 有東西要送。超過份數上限、只留在這台的不算 */
 const hasNews = () => sendable(changed(), useSyncState.getState().known).length > 0 || hasNewPrefs();
 
@@ -255,7 +262,7 @@ export function watch() {
     if (!arrived) void arrive(true);
   } else if (!quiet() || hasNews()) {
     void sync();
-  }
+  } else if (useSyncState.getState().user) noteOver();
   if (watching) return;
   watching = true;
   const later = () => {

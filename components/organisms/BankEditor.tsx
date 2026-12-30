@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import { ConfirmDialog, DiscardDialog } from "@/components/atoms/ConfirmDialog";
+import { AskUpdate, DiscardDialog } from "@/components/atoms/ConfirmDialog";
 import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Checkbox } from "@/components/atoms/shadcn/checkbox";
@@ -71,12 +71,14 @@ export function BankEditor({
   const [leaving, setLeaving] = useState(false);
   const close = () => (now === start ? onClose() : setLeaving(true));
 
-  function save(sure = false) {
+  /** behind：先存自己的，別人看到的還是舊的 */
+  function save(answer?: "update" | "later") {
     setTried(true);
     if (titleError || errors.some(Boolean) || used === 0) return;
-    if (!sure && sharing.live && seen(title, place, rows) !== seen(initial.title, { grade: initial.grade ?? null, subject: initial.subject ?? null }, toRows(initial.questions, initial.off))) return setAsking(true);
-    const id = onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...toBank(rows) });
-    if (id) void sharing.apply(id);
+    const changed = seen(title, place, rows) !== seen(initial.title, { grade: initial.grade ?? null, subject: initial.subject ?? null }, toRows(initial.questions, initial.off));
+    if (!answer && sharing.where && changed) return setAsking(true);
+    const id = onSave({ id: initial.id, title: title.trim(), grade: place.grade ?? undefined, subject: place.subject ?? undefined, ...(answer === "later" || sharing.closing || (!changed && initial.behind) ? { behind: true as const } : {}), ...toBank(rows) });
+    if (id) void sharing.apply(id, answer === "update");
   }
 
   return (
@@ -210,17 +212,7 @@ export function BankEditor({
 
         {sharing.confirm}
         {leaving && <DiscardDialog onStay={() => setLeaving(false)} onLeave={onClose} />}
-        {asking && (
-          <ConfirmDialog
-            open
-            title="別人正在用這份題庫"
-            description="加入的人下次開始遊戲，會用你改過的題目。"
-            cancel="繼續編輯"
-            confirm="儲存"
-            onCancel={() => setAsking(false)}
-            onConfirm={() => save(true)}
-          />
-        )}
+        {asking && sharing.where && <AskUpdate where={sharing.where} onLater={() => save("later")} onUpdate={() => save("update")} onBack={() => setAsking(false)} />}
         <footer className="flex flex-wrap items-center gap-2 border-t border-border bg-card px-5 py-3 md:px-8">
           {onDelete && (
             <Button

@@ -86,7 +86,7 @@ function EditTitle({ title, problem, rename, onDone }: { title: string; onDone: 
 }
 
 /** 分享的視窗：左邊 QR code，右邊跟「我的教材」左欄同一套（標題、一列一列的小卡、黑色主按鈕）。手機改成上下。設定卡與課程、題庫共用 */
-export function LinkCard({ title, facts, qr, link, note, rename, busy, onUpdate, access, onRetry, onClose }: {
+export function LinkCard({ title, facts, qr, link, note, rename, busy, updateLabel = "更新分享內容", onUpdate, access, onRetry, onClose }: {
   title: string;
   /** 連結上面的幾列，例如哪個遊戲、哪份題庫 */
   facts: { label: string; value: ReactNode }[];
@@ -98,6 +98,7 @@ export function LinkCard({ title, facts, qr, link, note, rename, busy, onUpdate,
   /** 以下登入後才有。更新只在內容改過時給 */
   rename?: Rename;
   busy?: boolean;
+  updateLabel?: string;
   onUpdate?: () => void;
   /** 誰能用的選單 */
   access?: ReactNode;
@@ -198,7 +199,7 @@ export function LinkCard({ title, facts, qr, link, note, rename, busy, onUpdate,
                     {onUpdate && (
                       <Pill soft className="w-full sm:max-w-none" disabled={busy} onClick={onUpdate}>
                         <RefreshCw className="size-5" aria-hidden />
-                        更新內容
+                        {updateLabel}
                       </Pill>
                     )}
                     <Pill className="w-full sm:max-w-none" disabled={link.state !== "ok"} onClick={() => link.state === "ok" && void copy(link.url)}>

@@ -10,26 +10,27 @@ export class NotCached extends Error {}
 
 /**
  * 讀過的留著，不用一直叫醒資料庫。只靠 revalidateTag 不夠：關閉分享之前就開始的讀取，
- * 可能在清掉之後才把舊的存回來；Next 過期的快取也會先回舊的。所以每筆記著幾點開始讀，太舊或早於最後一次變動就不用。
+ * 可能在清掉之後才把舊的存回來。所以剛變動的一分鐘內直接查、不留；之後用新的 key（帶上次變動的時間），以前存的都碰不到。
+ * 這裡不能清快取：/s/ 頁面畫到一半會讀到這裡，Next 不准在那時候 revalidateTag，會變成「暫時打不開」。
  * mark 是變動紀錄的名字，不能含代碼（會出現在 Redis 的錯誤訊息裡）；changed 給一次問很多筆的先查好再傳進來。
  */
 export async function cached<T>({ key, mark, changed, maxAge, cachedOnly = false }: { key: string[]; mark: string; changed?: number; maxAge: number; cachedOnly?: boolean }, read: () => Promise<T>): Promise<T> {
   const last = changed ?? (await changedAt([mark]))[0];
-  let live: { at: number; value: T } | undefined;
+  const direct = () => {
+    if (cachedOnly) throw new NotCached();
+    return read();
+  };
+  if (Date.now() < last + SETTLE) return direct();
   const found = await unstable_cache(
     async () => {
-      if (cachedOnly) throw new NotCached();
       const at = Date.now();
-      return (live = { at, value: await read() });
+      return { at, value: await direct() };
     },
-    key,
+    [...key, String(last)],
     { tags: [mark], revalidate: maxAge },
   )();
-  // 這次自己剛查的一定能用。比是不是同一個：過期時 Next 會一邊在背景重查、一邊先回舊的
-  if (found === live || (found.at >= last + SETTLE && Date.now() - found.at <= maxAge * 1000)) return found.value;
-  if (cachedOnly) throw new NotCached();
-  revalidateTag(mark);
-  return read();
+  // 過期時 Next 會先回舊的、背景再重查：太舊的不用
+  return found.at >= last + SETTLE && Date.now() - found.at <= maxAge * 1000 ? found.value : direct();
 }
 
 /** 變動 commit 之後叫。Redis 記不進去會丟錯：讓呼叫的人重試，不能當成已經失效 */

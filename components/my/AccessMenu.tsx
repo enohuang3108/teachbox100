@@ -1,9 +1,10 @@
 "use client";
 
+import { Button } from "@/components/atoms/shadcn/button";
 import type { Level } from "@/lib/library/bank-code";
 import { cn } from "@/lib/utils";
 import * as Menu from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronDown, Globe, Link2, Lock } from "lucide-react";
+import { Check, ChevronDown, Globe, Link2, Lock, QrCode } from "lucide-react";
 import type { ReactNode } from "react";
 
 /** 誰能用，題庫與課程同一套說法 */
@@ -88,7 +89,23 @@ export const AccessRow = ({ children, actions }: { children: ReactNode; actions?
     {actions && <span className="ml-auto flex gap-1">{actions}</span>}
   </div>
 );
-export const ROW_ACTION = "text-ink hover:bg-sand h-9 rounded-full px-3 font-bold transition-[background-color,transform] active:scale-[0.97]";
+const ROW_ACTION = "text-ink hover:bg-sand h-9 rounded-full px-3 font-bold transition-[background-color,transform] active:scale-[0.97]";
+
+/** 改過、別人看到的還是舊的：放在給誰用旁邊，說清楚更新的是給誰看的那一份 */
+export const UPDATE = { public: "更新公開內容", link: "更新分享內容" };
+export const UpdateButton = ({ level, busy, onClick }: { level: keyof typeof UPDATE; busy: boolean; onClick: () => void }) => (
+  <Button variant="ghost" disabled={busy} onClick={onClick} className={cn(ROW_ACTION, "text-warning-ink")}>
+    {UPDATE[level]}
+  </Button>
+);
+
+/** tight：旁邊還有更新的按鈕，手機放不下字，只留圖示 */
+export const QrButton = ({ title, tight, onClick }: { title: string; tight: boolean; onClick: () => void }) => (
+  <Button variant="ghost" aria-label={`${title}的 QR code 與連結`} onClick={onClick} className={ROW_ACTION}>
+    <QrCode className="size-4" aria-hidden />
+    <span className={cn(tight && "max-sm:hidden")}>QR code</span>
+  </Button>
+);
 
 /** 帳號放不下，只留在這台的 */
 export const OnlyHere = () => <span className="text-warning-ink bg-warning-soft inline-block rounded-full px-2.5 py-0.5 align-middle text-sm font-bold whitespace-nowrap">只在這台</span>;

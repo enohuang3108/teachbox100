@@ -1330,3 +1330,7 @@ html:has([data-my]):has(dialog:modal) {
   overflow: hidden;
   background-color: color-mix(in srgb, var(--color-ink) 40%, #f8f3e8);
 }
+/* 編輯視窗上面又問一次：兩層暗幕疊起來 */
+html:has([data-my]):has(body[data-scroll-locked]):has(dialog:modal) {
+  background-color: color-mix(in srgb, var(--color-ink) 40%, color-mix(in srgb, black 80%, #f8f3e8));
+}

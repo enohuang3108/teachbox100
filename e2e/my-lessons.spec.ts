@@ -302,7 +302,7 @@ test("登入後每堂課有分享開關：開了出 QR code，改過能更新、
   await expect(card).toContainText("題庫社會");
   await page.keyboard.press("Escape");
   await expect(row).toContainText("有連結的人");
-  await expect(row.getByRole("button", { name: "更新內容" })).toHaveCount(0);
+  await expect(row.getByRole("button", { name: "更新分享內容" })).toHaveCount(0);
 
   // 題庫改過：連結還是舊的，按了才換
   await page.goto("/my/banks");
@@ -310,18 +310,32 @@ test("登入後每堂課有分享開關：開了出 QR code，改過能更新、
   const editor = page.getByRole("dialog", { name: "編輯題庫" });
   await editor.getByRole("textbox", { name: "第 1 題題目" }).fill("臺北是首都");
   await editor.getByRole("button", { name: "儲存", exact: true }).click();
+  const asked = page.getByRole("dialog", { name: "要讓別人也看到新內容嗎？" });
+  await expect(asked).toContainText("有 1 堂分享中的課程在用這份題庫");
+  await asked.getByRole("button", { name: "先不要" }).click();
   await page.getByRole("link", { name: "課程" }).click();
-  await row.getByRole("button", { name: "更新內容" }).click();
+  await row.getByRole("button", { name: "更新分享內容" }).click();
   await expect(card.getByLabel("分享連結")).toHaveValue(/\/s\/abcdEFGH$/);
   await page.keyboard.press("Escape");
-  await expect(row.getByRole("button", { name: "更新內容" })).toHaveCount(0);
+  await expect(row.getByRole("button", { name: "更新分享內容" })).toHaveCount(0);
+
+  // 再改一次，當場就更新：網址不變，清單上不用再按
+  await page.goto("/my/banks");
+  await page.getByRole("button", { name: "編輯社會" }).click();
+  await editor.getByRole("textbox", { name: "第 1 題題目" }).fill("臺北市是首都");
+  await editor.getByRole("button", { name: "儲存", exact: true }).click();
+  await asked.getByRole("button", { name: "更新" }).click();
+  await expect(page.getByText("別人看到的已經是新內容")).toBeVisible();
+  await page.getByRole("link", { name: "課程" }).click();
+  await expect(row).toContainText("有連結的人");
+  await expect(row.getByRole("button", { name: "更新分享內容" })).toHaveCount(0);
 
   await row.getByRole("button", { name: "刪除決賽" }).click();
   await page.getByRole("dialog", { name: "要刪除「決賽」嗎？" }).getByRole("button", { name: "取消" }).click();
   await pick("只有自己");
-  await page.getByRole("dialog", { name: "要停止分享嗎？" }).getByRole("button", { name: "停止分享" }).click();
+  await page.getByRole("dialog", { name: "要改成只有自己嗎？" }).getByRole("button", { name: "只有自己" }).click();
   await expect(row).toContainText("只有自己");
-  expect(calls).toEqual(["POST", "POST", "DELETE"]);
+  expect(calls).toEqual(["POST", "POST", "POST", "DELETE"]);
 });
 
 test("登入後在遊戲設定分享：自動存成一堂課、用那堂課的連結；一樣的設定不多存，能改名與停止", async ({ page }) => {
@@ -371,8 +385,8 @@ test("登入後在遊戲設定分享：自動存成一堂課、用那堂課的�
   await expect(renamed.getByRole("button", { name: "改名" })).toBeVisible();
   await renamed.getByRole("button", { name: "三年二班抽籤：有連結的人" }).click();
   await page.getByRole("menuitemradio", { name: "只有自己" }).click();
-  await page.getByRole("dialog", { name: "要停止分享嗎？" }).getByRole("button", { name: "停止分享" }).click();
-  await expect(page.getByRole("dialog", { name: /停止分享|^分享/ })).toHaveCount(0);
+  await page.getByRole("dialog", { name: "要改成只有自己嗎？" }).getByRole("button", { name: "只有自己" }).click();
+  await expect(page.getByRole("dialog", { name: /只有自己|^分享/ })).toHaveCount(0);
   expect(calls.filter((c) => c !== "lesson")).toEqual(["POST", "DELETE"]);
   expect(copies).toEqual([]);
 });

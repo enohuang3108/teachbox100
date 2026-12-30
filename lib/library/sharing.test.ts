@@ -6,7 +6,9 @@ import { isSyncRequest, type Change } from "./items";
 import { joinedId } from "./joined-id";
 import { deleteUser, followBanks, readBank, readSharing, setAuthor, setLevel, syncPrefs } from "./sharing";
 import { readFile } from "node:fs/promises";
-import { admin, auto, bank, gone, migrate, pg, q, query, reset, roster, sync, T } from "./test-db";
+import { unseal } from "@/lib/crypt";
+import { versions } from "./review.mjs";
+import { admin, auto, bank, gone, hashOf, migrate, pg, q, query, reset, roster, sync, T } from "./test-db";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db", () => import("./test-db"));
@@ -26,7 +28,10 @@ const share = async (id = "自然", more = {}) => (await sync("u1", [bank(id, T,
 const joined = (got: SharedBank, at = T): Change => ({ kind: "bank", id: got.id, updatedAt: at, data: { id: got.id, title: got.title, questions: got.questions, off: [], updatedAt: at, from: { code: got.code, author: got.author, version: got.version } } });
 
 beforeAll(migrate);
-beforeEach(reset);
+beforeEach(async () => {
+  await reset();
+  auto.publish = true;
+});
 
 describe("題庫代碼", () => {
   it("存進帳號就有代碼，再同步還是同一個；名單與加入的題庫沒有", async () => {
@@ -185,6 +190,23 @@ describe("給誰用", () => {
     await pg.exec("update bank_shares set choice = 'share', open = false, reason = 'names'");
     await setLevel("u1", "a", "public");
     expect(await state()).toEqual({ a: true });
+    // 被停用又放行過的走另一條路，也一樣要重新選
+    const { code } = (await readSharing("u1")).banks.a;
+    await admin("hide", code);
+    await admin("restore", code);
+    await pg.exec("update bank_shares set choice = 'share', open = false, reason = 'names'");
+    await sync("u1", [bank("a", T + 3)]);
+    await sync("u1", [bank("a", T + 4)]);
+    expect(await state()).toEqual({ a: "private" });
+  });
+
+  it("隱藏中、但原本就因為姓名沒公開的：放行後不會公開", async () => {
+    await sync("u1", [bank("a"), bank("b")]);
+    await admin("hide", (await readSharing("u1")).banks.a.code);
+    await admin("hide", (await readSharing("u1")).banks.b.code);
+    await pg.exec("delete from public_banks where bank_id = 'a'");
+    await pg.exec(await readFile("db/migrations/0013_hidden_unlisted_banks.sql", "utf8"));
+    expect((await pg.query("select bank_id, choice from bank_shares order by bank_id")).rows).toEqual([{ bank_id: "a", choice: null }, { bank_id: "b", choice: "share" }]);
   });
 
   it("存只有自己的題庫、改名單，不讓公開題庫的清單重查；一次存 50 份也只來回幾趟", async () => {
@@ -218,6 +240,133 @@ describe("給誰用", () => {
     await expect(setLevel("u1", "自然", "private")).rejects.toThrow("redis down");
     await setLevel("u1", "自然", "private");
     await expect(read(code)).rejects.toThrow();
+  });
+});
+
+it("公開中刪到不滿 5 題時 Redis 剛好斷線：整筆退回，再同步一次就真的讀不到", async () => {
+  const code = await share();
+  later(2 * 60_000);
+  await read(code);
+  redis.failNext = true;
+  const few = bank("自然", T + 1, { questions: [q("1")] });
+  await expect(sync("u1", [few])).rejects.toThrow("redis down");
+  expect(await state()).toEqual({ 自然: true });
+  await sync("u1", [few]);
+  expect(await readBank(code)).toBe("closed");
+});
+
+describe("改了先不給別人看", () => {
+  const behind = async () => (await readSharing("u1")).banks.自然.behind;
+  const copies = async () => (await pg.query<{ n: number }>("select count(published)::int as n from bank_shares")).rows[0].n;
+  const title = async () => (await pg.query<{ title: string }>("select title from public_banks")).rows[0]?.title;
+
+  it("別人用代碼拿到的、清單上的名稱都還是舊的，也不會以為有新版；按更新才換，多存的那份就刪掉", async () => {
+    const got = await read(await share());
+    expect([await behind(), await copies()]).toEqual([false, 0]);
+    await sync("u1", [bank("自然", T + 1, { title: "改到一半", behind: true })]);
+    expect([await behind(), await copies()]).toEqual([true, 1]);
+    // 再改一次還是最早那一版
+    await sync("u1", [bank("自然", T + 2, { title: "又改了", behind: true })]);
+    expect(await read(got.code)).toEqual(got);
+    expect(await follow(got)).toMatchObject({ state: "same" });
+    expect(await title()).toBe("自然");
+    // 作者自己別台裝置拿到的是新的
+    expect((await sync("u1")).items.find((i) => i.id === "自然")?.data).toMatchObject({ title: "又改了" });
+    await sync("u1", [bank("自然", T + 3, { title: "又改了" })]);
+    expect([await behind(), await copies()]).toEqual([false, 0]);
+    expect(await follow(got)).toMatchObject({ state: "new", bank: { title: "又改了" } });
+    expect(await title()).toBe("又改了");
+  });
+
+  it("改成只有自己，多存的那份也刪，再打開給的是現在的；刪掉再復原還是舊的那一版", async () => {
+    const code = await share();
+    await sync("u1", [bank("自然", T + 1, { title: "新的", behind: true })]);
+    await setLevel("u1", "自然", "private");
+    expect(await copies()).toBe(0);
+    await setLevel("u1", "自然", "link");
+    expect(await read(code)).toMatchObject({ title: "新的" });
+    await sync("u1", [bank("自然", T + 2, { title: "更新的", behind: true })]);
+    expect(await read(code)).toMatchObject({ title: "新的" });
+    await sync("u1", [gone("自然", T + 3)]);
+    expect(await readBank(code)).toBe("closed");
+    // 刪掉馬上按復原：別人看到的還是舊的，不會因為刪過一次就把沒公開的放出去
+    await sync("u1", [bank("自然", T + 4, { title: "更新的", behind: true })]);
+    expect(await read(code)).toMatchObject({ title: "新的" });
+    expect(await behind()).toBe(true);
+  });
+
+  it("公開換成有連結的人，別人看到的還是舊的那一版；改作者名稱照樣換", async () => {
+    const code = await share();
+    await sync("u1", [bank("自然", T + 1, { title: "新的", behind: true })]);
+    await setLevel("u1", "自然", "link");
+    await setAuthor("u1", "阿明老師");
+    expect(await read(code)).toMatchObject({ title: "自然", author: "阿明老師" });
+    await setLevel("u1", "自然", "public");
+    expect(await title()).toBe("自然");
+  });
+
+  it("改到不滿 5 題但先不更新：公開中的不受影響；只有自己的題庫不會多存", async () => {
+    await share();
+    await sync("u1", [bank("自然", T + 1, { questions: [q("1")], behind: true })]);
+    expect(await state()).toEqual({ 自然: true });
+    auto.publish = false;
+    await sync("u1", [bank("私", T, {})]);
+    await sync("u1", [bank("私", T + 1, { behind: true })]);
+    expect(await copies()).toBe(1);
+  });
+
+  it("別台刪掉了，離線的這台還選先不要：題庫回得來，但草稿不會公開", async () => {
+    const code = await share();
+    auto.publish = false;
+    await sync("u1", [gone("自然", T + 1)]);
+    await sync("u1", [bank("自然", T + 2, { title: "草稿", behind: true })]);
+    expect(await readBank(code)).toBe("closed");
+    expect(await state()).toEqual({ 自然: "private" });
+  });
+
+  it("管理者已經停用、作者的畫面還沒更新就選先不要：送審的還是原本那一版，放行也不會放出草稿", async () => {
+    const code = await share();
+    const seen = await hashOf(code);
+    await admin("hide", code);
+    await sync("u1", [bank("自然", T + 1, { title: "草稿", behind: true })]);
+    expect(await hashOf(code)).toBe(seen);
+    await admin("restore", code);
+    expect(await read(code)).toMatchObject({ title: "自然" });
+  });
+
+  it("只給有連結的人的，停用後放行馬上恢復", async () => {
+    const code = await share();
+    await setLevel("u1", "自然", "link");
+    await admin("hide", code);
+    expect(await readBank(code)).toBe("closed");
+    await admin("restore", code);
+    expect(await read(code)).toMatchObject({ title: "自然" });
+  });
+
+  it("沒改題庫的同步，不把別人看的舊版整份撈出來", async () => {
+    await share();
+    await sync("u1", [bank("自然", T + 1, { behind: true })]);
+    const { settleChanges } = await import("./sharing");
+    const got: unknown[] = [];
+    await pg.transaction((tx) => settleChanges((async (sql: string, params?: unknown[]) => {
+      const done = await tx.query(sql, params);
+      got.push(...done.rows);
+      return done;
+    }) as never, "u1", []));
+    expect(got.some((row) => Object.values(row as object).some((v) => v instanceof Uint8Array))).toBe(false);
+  });
+
+  it("管理者審的是別人看到的那一版：草稿不會出現，停用、放行都照那一版", async () => {
+    const code = await share();
+    const seen = await hashOf(code);
+    await sync("u1", [bank("自然", T + 1, { title: "還沒公開的草稿", questions: [6, 7, 8, 9, 10].map((n) => q(`草稿${n}`)), behind: true })]);
+    expect(await hashOf(code)).toBe(seen);
+    await admin("hide", code);
+    const [v] = (await versions(query)) as { payload: Uint8Array; user_id: string; bank_id: string }[];
+    expect(unseal(Buffer.from(v.payload), `library:${v.user_id}:bank:${v.bank_id}`)).not.toContain("草稿");
+    expect(await readBank(code)).toBe("closed");
+    await admin("restore", code);
+    expect(await read(code)).toMatchObject({ title: "自然" });
   });
 });
 

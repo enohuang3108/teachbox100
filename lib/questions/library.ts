@@ -17,6 +17,8 @@ export interface SavedBank {
   /** 年級與科目，公開題庫用來分類；沒填是未分類 */
   grade?: number;
   subject?: string;
+  /** 儲存時選了先不給別人看：伺服器把別人看到的那一版留著，等沒有這個記號的版本來才換 */
+  behind?: true;
 }
 
 /** 老師自己新增的上限，登入後雲端也是這個數。收到分享連結不擋：擋了那場遊戲就沒有題目 */
@@ -26,7 +28,7 @@ export const MAX_BANKS = 50;
 export const bankOverLimit = (banks: SavedBank[], draft: Pick<BankDraft, "id" | "title">) =>
   banks.length >= MAX_BANKS && !banks.some((b) => b.id === draft.id || (!b.from && b.title === draft.title));
 
-export type BankDraft = Pick<SavedBank, "title" | "questions" | "off" | "grade" | "subject"> & { id?: string };
+export type BankDraft = Pick<SavedBank, "title" | "questions" | "off" | "grade" | "subject" | "behind"> & { id?: string };
 
 interface QuestionLibrary {
   banks: SavedBank[];
@@ -122,8 +124,8 @@ const sameQuestions = (a: Question[], b: Question[]) => content(a) === content(b
 /**
  * 分享連結帶來的題庫存進清單並回傳 id 讓單元選它；連結用示範題庫時回 null。
  * 不用 saveBank 的同名覆蓋：老師自己的同名題庫不能被別人的連結蓋掉，撞名就另存「名稱（分享）」；
- * 同一份題目已經在清單裡（同一條連結再開）就選回那份，不再多存；連結只帶勾選的題目，
- * 所以先比對方正在出的題，比不到但全部題目相同時把停用的勾回來，照分享者的勾選出題。
+ * 同一份題目已經在清單裡（同一條連結再開）就選回那份，不再多存。老師在自己那份停用了幾題的也算同一份，
+ * 照他現在的勾選出題：打開連結不能把他停用的題目又勾回來。
  */
 export function receiveSharedBank(bank: Question[] | null, title?: string) {
   if (!bank) return null;
@@ -133,7 +135,7 @@ export function receiveSharedBank(bank: Question[] | null, title?: string) {
   const known = own.find((b) => sameQuestions(activeQuestions(b), bank));
   if (known) return known.id;
   const whole = own.find((b) => sameQuestions(b.questions, bank));
-  if (whole) return saveBank({ ...whole, off: [] });
+  if (whole) return whole.id;
   const base = title || "分享的題庫";
   const taken = new Set(banks.map((b) => b.title));
   let name = base;

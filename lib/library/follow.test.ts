@@ -36,6 +36,18 @@ it("一次放不完就接著問剩下的；停止分享留著題目；比手上�
   expect(useQuestionLibrary.getState().banks[0]).toMatchObject({ questions: [{ text: "題目" }], from: { closed: true } });
 });
 
+it("加入超過 50 份：一次問 50 份，全部都會更新", async () => {
+  for (let i = 0; i < 55; i++) putJoined(bank(`n${i}`, 1));
+  fetched.mockImplementation(async (_url: string, { body }: { body: string }) => {
+    const { banks } = JSON.parse(body) as { banks: { id: string }[] };
+    if (banks.length > 50) return new Response("{}", { status: 400 }); // 伺服器一次只收 50 份
+    return answer({ banks: banks.map(({ id }) => ({ id, state: "new", bank: { ...bank(id.slice(5), 2), title: "新的" } })), next: banks.length });
+  });
+  await refreshJoined();
+  expect(fetched).toHaveBeenCalledTimes(2);
+  expect(titles()).toEqual(Array(55).fill("新的"));
+});
+
 it("等太久就用上次那份，晚到的新版也不收：這一局已經開始了", async () => {
   putJoined(bank("a", 1));
   fetched.mockImplementation((_url: string, { signal }: RequestInit) => new Promise((_ok, fail) => signal!.addEventListener("abort", () => fail(signal!.reason))));

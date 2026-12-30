@@ -1,7 +1,7 @@
 import { forgetKept } from "./public-client";
 import { toast } from "sonner";
 import { bankFull } from "@/lib/library/full";
-import { putJoined, useQuestionLibrary } from "@/lib/questions/library";
+import { MAX_BANKS, putJoined, useQuestionLibrary } from "@/lib/questions/library";
 import type { BankPage, FollowRequest, FollowResponse, Level, PlayRequest, SharedBank, Sharing } from "./bank-code";
 import { notePlay } from "./my-plays";
 import { useSyncState } from "./state";
@@ -93,7 +93,8 @@ async function ask(signal: AbortSignal) {
   let left: FollowRequest["banks"] = useQuestionLibrary.getState().banks.flatMap(({ id, from }) => (from ? [{ id, code: from.code, version: from.version }] : []));
   try {
     while (left.length) {
-      const res = await post("/api/bank-codes", { banks: left }, signal);
+      // 登入時合併兩邊的教材可能超過 50 份，伺服器一次只收 50 份
+      const res = await post("/api/bank-codes", { banks: left.slice(0, MAX_BANKS) }, signal);
       if (!res.ok) return;
       const { banks, next } = (await res.json()) as FollowResponse;
       apply(banks);
@@ -115,6 +116,10 @@ export function countPlay(bankId: string | null) {
   const play: PlayRequest | null = bank.from ? (bank.from.closed ? null : { id: bank.id, code: bank.from.code, player }) : own?.open && player ? { code: own.code, player } : null;
   if (play) void fetch("/api/bank-codes/play", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(play) }).catch(() => {});
 }
+
+/** 沒改成的原因，直接給老師看 */
+export const sharingProblem = (error: unknown) =>
+  ({ "401": "登入過期了，請重新登入再試一次", "409": "這個分頁的帳號換過了，請重新整理再試一次", "429": "改太多次了，請過一會兒再試" })[(error as Error).message] ?? "沒有改成，請檢查網路再試一次";
 
 /** 選一份給誰用，或改顯示的名字。有沒有真的打開看回來的狀態：伺服器會再判斷一次 */
 export async function changeSharing(change: { bankId: string; level: Level } | { author: string }) {

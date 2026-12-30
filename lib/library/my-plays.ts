@@ -1,4 +1,4 @@
-import { useQuestionLibrary } from "@/lib/questions/library";
+import { MAX_BANKS } from "@/lib/questions/library";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { PLAY_GAP } from "./bank-code";
@@ -31,16 +31,18 @@ export function notePlay(id: string, now = Date.now()) {
   return true;
 }
 
-/** 這次同步要帶的：這台的累計數。送幾次都一樣，伺服器留比較大的 */
+/** 這次同步要帶的：這台的累計數。送幾次都一樣，伺服器留比較大的。一次最多收 50 份，多的整包會被退，還沒送過的先送 */
 export function takePlays(ids: string[]): DevicePlays | undefined {
-  const { device, counts } = useBankPlays.getState();
-  const mine = Object.fromEntries(ids.filter((id) => counts[id]).map((id) => [id, counts[id]]));
+  const { device, counts, sent } = useBankPlays.getState();
+  const played = ids.filter((id) => counts[id]);
+  const fresh = played.filter((id) => counts[id] !== sent[id]);
+  const mine = Object.fromEntries([...new Set([...fresh, ...played])].slice(0, MAX_BANKS).map((id) => [id, counts[id]]));
   return Object.keys(mine).length ? { device, counts: mine } : undefined;
 }
 
 /** 伺服器回的 totals 含這台送過的，扣掉才是別台的；送出之後又玩的還在 counts 裡 */
 export function landed(plays: DevicePlays | undefined, totals: Record<string, number> = {}) {
-  const sent = plays?.counts ?? useBankPlays.getState().sent;
+  const sent = { ...useBankPlays.getState().sent, ...plays?.counts };
   useBankPlays.setState({ sent, others: Object.fromEntries(Object.entries(totals).map(([id, n]) => [id, Math.max(0, n - (sent[id] ?? 0))])) });
 }
 

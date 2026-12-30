@@ -74,7 +74,7 @@ describe("共用題庫清單", () => {
     expect(receiveSharedBank(null, "第三課")).toBeNull();
   });
 
-  it("收到的題目跟清單裡某份相同時，照分享者勾選的題目出", () => {
+  it("收到的題目跟清單裡某份相同時，選回那一份，自己停用的題目不會被勾回來", () => {
     useQuestionLibrary.setState({ banks: [] });
     const { saveBank } = useQuestionLibrary.getState();
     const two = [q("a"), q("b")];
@@ -83,9 +83,9 @@ describe("共用題庫清單", () => {
     // 自己現在出的題目就是連結那幾題：直接選回，不動勾選
     expect(receiveSharedBank([q("a")], "第四課")).toBe(mine);
     expect(findBank(banks(), mine)?.off).toEqual(["b"]);
-    // 連結帶全部題目：選回同一份並重新勾回來
+    // 打開自己以前分享的連結，裡面還有後來停用的那題：照自己現在的勾選，不多存一份
     expect(receiveSharedBank(two, "第四課")).toBe(mine);
-    expect(findBank(banks(), mine)?.off).toEqual([]);
+    expect(findBank(banks(), mine)?.off).toEqual(["b"]);
     expect(banks()).toHaveLength(1);
   });
 });

@@ -26,7 +26,7 @@ const forget = (codes: string[]) => changed(codes.map(joinedId));
 export async function readSharing(userId: string): Promise<Sharing> {
   await flushPlays().catch((error) => console.error("[plays] flush failed", error));
   const { rows } = await db().query<{ id: string } & Sharing["banks"][string]>(
-    `select s.bank_id as id, s.code, s.open, s.choice is distinct from 'link' as listed, s.reason, s.plays from bank_shares s
+    `select s.bank_id as id, s.code, s.open, s.choice is distinct from 'link' as listed, s.published is not null as behind, s.reason, s.plays from bank_shares s
      join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id and l.payload is not null
      where s.user_id = $1`,
     [userId],
@@ -38,7 +38,10 @@ export async function readSharing(userId: string): Promise<Sharing> {
 /** 同步的交易裡最後一步：拿掉下架的、算出每份打不打開。settled 是 commit 之後要失效的 */
 export async function settleChanges(query: Query, userId: string, changes: Change[]) {
   const dropped = await dropRemoved(query, userId);
-  return { dropped, settled: await settleOwn(query, userId, changes) };
+  const settled = await settleOwn(query, userId, changes);
+  // commit 之前先記一次變動，記不進去就整筆退回：等存好了才失敗，重試時已經沒有東西要改，舊的會一直留在快取裡
+  await forgetShared(settled);
+  return { dropped, settled };
 }
 async function settleOwn(query: Query, userId: string, changes: Change[]) {
   await forgetMine(query, userId, changes.filter((c) => c.kind === "bank" && !c.data).map((c) => c.id));
@@ -110,7 +113,7 @@ const load = (code: string, options: { changed?: number; cachedOnly?: boolean } 
     const removed = await db().query<{ gone: boolean }>("select bank_taken_down($1) as gone", [joinedId(code)]);
     if (removed.rows[0].gone) return { state: "removed" as const };
     const { rows } = await db().query<{ user_id: string; bank_id: string; payload: Uint8Array; rev: string | number; name: string | null }>(
-      `select s.user_id, s.bank_id, l.payload, l.rev, a.name from bank_shares s
+      `select s.user_id, s.bank_id, coalesce(s.published, l.payload) as payload, coalesce(s.published_rev, l.rev) as rev, a.name from bank_shares s
        join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id
        left join authors a on a.user_id = s.user_id
        where s.code = $1 and s.open and ${NOT_BLOCKED} and l.payload is not null`,

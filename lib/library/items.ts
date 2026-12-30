@@ -83,7 +83,7 @@ const isSource = (v: unknown) => isObject(v) && isBankCode(v.code) && isText(v.a
 export const isBank = (v: unknown): v is SavedBank =>
   isObject(v) && isText(v.id) && isText(v.title) && isTime(v.updatedAt) && isTexts(v.off) && Array.isArray(v.questions) && v.questions.length > 0 && v.questions.every(isQuestion) &&
   (v.grade === undefined || isGrade(v.grade)) && (v.subject === undefined || isSubject(v.subject)) && (v.copied === undefined || (isText(v.copied) && v.copied.length <= 32)) &&
-  (v.private === undefined || v.private === true) &&
+  (v.private === undefined || v.private === true) && (v.behind === undefined || v.behind === true) &&
   (v.from === undefined || (v.id.startsWith(JOINED) && isSource(v.from)));
 export const isRoster = (v: unknown): v is Roster =>
   isObject(v) && isText(v.id) && isText(v.title) && isTime(v.updatedAt) && isTexts(v.names) && rosterError({ title: v.title, names: v.names }) === null;

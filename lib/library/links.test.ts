@@ -1,9 +1,9 @@
 import { beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { encodeFor } from "@/lib/share/units";
-import { later, redis } from "./cache-mock";
+import { later, page, redis } from "./cache-mock";
 import { closeLink, dropDeleted, readLinks, saveLink } from "./links";
 import { deleteUser } from "./sharing";
-import { migrate, pg, reset, sync, T } from "./test-db";
+import { migrate, pg, query, reset, sync, T } from "./test-db";
 import type { Change } from "./items";
 
 vi.mock("server-only", () => ({}));
@@ -84,4 +84,22 @@ it("離線時刪掉、別台之後又改了的課：刪除沒成立，連結不�
   await sync("u1", [{ kind: "lesson", id: "a", updatedAt: T + 20, data: null }]);
   await dropDeleted(((sql: string, params?: unknown[]) => pg.query(sql, params)) as never, "u1", ["a"]);
   expect(await read(id)).toBeNull();
+});
+
+it("更新內容之後，一個接一個打開 /s/ 頁面都是新的：畫頁面時不能清快取", async () => {
+  const id = await open("a", "王小明");
+  later(2 * 60_000);
+  await read(id);
+  await saveLink("u1", "a", "wheel", await hash("陳小華"), "v2");
+  page.rendering = true;
+  for (const ms of [0, 1_000, 30_000, 61_000, 1_000]) {
+    later(ms);
+    expect((await read(id))?.hash).toBe(await hash("陳小華"));
+  }
+  // 過了一分鐘就留得住，不用每個學生都叫醒資料庫
+  query.mockClear();
+  await read(id);
+  expect(query).not.toHaveBeenCalled();
+  later(25 * 3_600_000); // 快取過期
+  expect((await read(id))?.hash).toBe(await hash("陳小華"));
 });

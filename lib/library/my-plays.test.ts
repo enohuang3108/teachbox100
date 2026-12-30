@@ -38,3 +38,15 @@ it("登出再登入是新的裝置代號：舊的那台已經算進帳號了", (
   expect(takePlays(["a"])).toMatchObject({ counts: { a: 1 } });
   expect(takePlays(["a"])!.device).not.toBe(device);
 });
+
+it("玩過超過 50 份：一次只送 50 份，還沒送過的先送，送過的記得住", () => {
+  const ids = Array.from({ length: 55 }, (_, i) => `b${i}`);
+  ids.forEach((id) => notePlay(id, 1e12));
+  const first = takePlays(ids)!;
+  expect(Object.keys(first.counts)).toHaveLength(50);
+  landed(first, first.counts);
+  const second = takePlays(ids)!;
+  expect(Object.keys(second.counts).slice(0, 5)).toEqual(["b50", "b51", "b52", "b53", "b54"]);
+  landed(second, { ...first.counts, ...second.counts });
+  expect(ids.map(shown)).toEqual(Array(55).fill(1));
+});
