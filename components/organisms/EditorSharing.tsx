@@ -2,6 +2,7 @@
 
 import { AccessMenu } from "@/components/my/AccessMenu";
 import { AskPublic, BANK_LEVELS, FEW, LOCKED } from "@/components/my/BankAccess";
+import { linkedLessons, updateBank } from "@/lib/lessons/publish";
 import { levelOf, MIN_SHARED, type Level } from "@/lib/library/bank-code";
 import { changeSharing } from "@/lib/library/follow";
 import { useSyncState } from "@/lib/library/state";
@@ -9,6 +10,12 @@ import { stored } from "@/lib/library/sync";
 import type { BankDraft, SavedBank } from "@/lib/questions/library";
 import { useState } from "react";
 import { toast } from "sonner";
+
+/** 提醒裡寫的：這份題庫是公開的，還有 2 堂分享中的課程在用 */
+function whereSeen(level: Level | null, lessons: number) {
+  const parts = [level && (level === "public" ? "這份題庫是公開的" : "拿到連結的人正在用這份題庫"), lessons > 0 && `${level ? "還有" : "有"} ${lessons} 堂分享中的課程${level ? "在用" : "在用這份題庫"}`].filter(Boolean);
+  return parts.length ? `${parts.join("，")}。先不要的話，之後到「我的教材」按「更新內容」。` : null;
+}
 
 /** 編輯視窗裡這一份給誰用。按儲存才生效，取消就跟沒動過一樣；沒登入的沒有代碼，不顯示 */
 export function useEditorSharing(initial: BankDraft, draft: Pick<SavedBank, "title" | "questions" | "off">) {
@@ -22,11 +29,14 @@ export function useEditorSharing(initial: BankDraft, draft: Pick<SavedBank, "tit
   const locked = LOCKED[share?.reason ?? ""];
 
   return {
-    /** 現在別人就在用，存下去也還是：他們會跟著拿到新的 */
-    live: now !== "private" && level !== "private",
-    /** 跟現在不同才告訴伺服器。打開之前先等這次改的存進去，不然會先給別人改之前的樣子 */
-    async apply(id: string) {
-      if (!user || level === now) return;
+    /** 別人在哪裡看得到這一份，存下去也還是；沒有人在用是 null */
+    where: whereSeen(now !== "private" && level !== "private" ? level : null, linkedLessons(initial.id).length),
+    /** 存好之後：update 是要給別人看新的；換了給誰用才告訴伺服器。打開之前先等這次改的存進去，不然會先給別人改之前的樣子 */
+    async apply(id: string, update: boolean) {
+      if (!user) return;
+      if (update) await updateBank(id);
+      else if (level === now) return void stored(id); // 清單上馬上看得到「更新內容」
+      if (level === now) return;
       try {
         if (level !== "private" && !(await stored(id))) throw new Error("not stored");
         await changeSharing({ bankId: id, level });

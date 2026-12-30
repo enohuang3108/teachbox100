@@ -5,13 +5,13 @@ import { ConfirmDialog } from "@/components/atoms/ConfirmDialog";
 import { AccessMenu, LESSON_LEVELS } from "@/components/my/AccessMenu";
 import { LinkCard, SHARED_OUT, tooOften, type LinkState } from "@/components/organisms/LinkCard";
 import { draftProblem, useRename } from "@/components/organisms/SaveLessonDialog";
-import { LinkError, basisOf, closeLink, openLink } from "@/lib/lessons/link";
+import { LinkError, basisOf, closeLink } from "@/lib/lessons/link";
+import { publish } from "@/lib/lessons/publish";
 import { freeTitle, lessonFull, sameContent, useLessonLibrary, type Lesson } from "@/lib/lessons/library";
-import { lessonDraft, lostNotice, openLesson } from "@/lib/lessons/setup";
+import { lessonDraft } from "@/lib/lessons/setup";
 import { useSync, useSyncState } from "@/lib/library/state";
 import { useQuestionLibrary } from "@/lib/questions/library";
 import { usesBank, type ShareConfig, type ShareUnit } from "@/lib/share/units";
-import { track } from "@/lib/track";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -24,17 +24,6 @@ const problemOf = (error: unknown, unit: ShareUnit, failed: string) =>
     "429": error instanceof LinkError && error.wait ? `分享太頻繁，請 ${error.wait} 秒後再試` : SHARED_OUT,
     unreadable: "這堂課讀不出來，沒辦法分享",
   })[(error as Error).message] ?? failed;
-
-/** 把這堂課現在的內容放上它的連結：沒分享過就打開，分享過就換內容、網址不變 */
-async function publish(lesson: Lesson, unit: ShareUnit) {
-  const { banks } = useQuestionLibrary.getState();
-  const opened = await openLesson(unit, lesson, banks);
-  if (!opened) throw new Error("unreadable");
-  if (opened.lost !== null) toast.warning(lostNotice(opened.lost), { duration: 8_000 });
-  const fresh = !useSyncState.getState().links?.[lesson.id];
-  await openLink(lesson, opened.config, basisOf(lesson, banks.find((b) => b.id === lesson.bank?.id)));
-  if (fresh) track("share", { unit });
-}
 
 /** 一堂課的連結（登入後）：現在的狀態、打開或更新、停止 */
 export function useLessonLink(lesson: Lesson, unit: ShareUnit) {

@@ -6,7 +6,9 @@ import { isSyncRequest, type Change } from "./items";
 import { joinedId } from "./joined-id";
 import { deleteUser, followBanks, readBank, readSharing, setAuthor, setLevel, syncPrefs } from "./sharing";
 import { readFile } from "node:fs/promises";
-import { admin, auto, bank, gone, migrate, pg, q, query, reset, roster, sync, T } from "./test-db";
+import { unseal } from "@/lib/crypt";
+import { versions } from "./review.mjs";
+import { admin, auto, bank, gone, hashOf, migrate, pg, q, query, reset, roster, sync, T } from "./test-db";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/db", () => import("./test-db"));
@@ -235,6 +237,77 @@ describe("給誰用", () => {
     await expect(setLevel("u1", "自然", "private")).rejects.toThrow("redis down");
     await setLevel("u1", "自然", "private");
     await expect(read(code)).rejects.toThrow();
+  });
+});
+
+describe("改了先不給別人看", () => {
+  const behind = async () => (await readSharing("u1")).banks.自然.behind;
+  const copies = async () => (await pg.query<{ n: number }>("select count(published)::int as n from bank_shares")).rows[0].n;
+  const title = async () => (await pg.query<{ title: string }>("select title from public_banks")).rows[0]?.title;
+
+  it("別人用代碼拿到的、清單上的名稱都還是舊的，也不會以為有新版；按更新才換，多存的那份就刪掉", async () => {
+    const got = await read(await share());
+    expect([await behind(), await copies()]).toEqual([false, 0]);
+    await sync("u1", [bank("自然", T + 1, { title: "改到一半", behind: true })]);
+    expect([await behind(), await copies()]).toEqual([true, 1]);
+    // 再改一次還是最早那一版
+    await sync("u1", [bank("自然", T + 2, { title: "又改了", behind: true })]);
+    expect(await read(got.code)).toEqual(got);
+    expect(await follow(got)).toMatchObject({ state: "same" });
+    expect(await title()).toBe("自然");
+    // 作者自己別台裝置拿到的是新的
+    expect((await sync("u1")).items.find((i) => i.id === "自然")?.data).toMatchObject({ title: "又改了" });
+    await sync("u1", [bank("自然", T + 3, { title: "又改了" })]);
+    expect([await behind(), await copies()]).toEqual([false, 0]);
+    expect(await follow(got)).toMatchObject({ state: "new", bank: { title: "又改了" } });
+    expect(await title()).toBe("又改了");
+  });
+
+  it("改成只有自己、刪掉題庫，多存的那份也刪；再打開給的是現在的", async () => {
+    const code = await share();
+    await sync("u1", [bank("自然", T + 1, { title: "新的", behind: true })]);
+    await setLevel("u1", "自然", "private");
+    expect(await copies()).toBe(0);
+    await setLevel("u1", "自然", "link");
+    expect(await read(code)).toMatchObject({ title: "新的" });
+    await sync("u1", [bank("自然", T + 2, { title: "更新的", behind: true })]);
+    expect(await read(code)).toMatchObject({ title: "新的" });
+    await sync("u1", [gone("自然", T + 3)]);
+    expect(await copies()).toBe(0);
+    expect(await readBank(code)).toBe("closed");
+  });
+
+  it("公開換成有連結的人，別人看到的還是舊的那一版；改作者名稱照樣換", async () => {
+    const code = await share();
+    await sync("u1", [bank("自然", T + 1, { title: "新的", behind: true })]);
+    await setLevel("u1", "自然", "link");
+    await setAuthor("u1", "阿明老師");
+    expect(await read(code)).toMatchObject({ title: "自然", author: "阿明老師" });
+    await setLevel("u1", "自然", "public");
+    expect(await title()).toBe("自然");
+  });
+
+  it("改到不滿 5 題但先不更新：公開中的不受影響；只有自己的題庫不會多存", async () => {
+    await share();
+    await sync("u1", [bank("自然", T + 1, { questions: [q("1")], behind: true })]);
+    expect(await state()).toEqual({ 自然: true });
+    auto.publish = false;
+    await sync("u1", [bank("私", T, {})]);
+    await sync("u1", [bank("私", T + 1, { behind: true })]);
+    expect(await copies()).toBe(1);
+  });
+
+  it("管理者審的是別人看到的那一版：草稿不會出現，停用、放行都照那一版", async () => {
+    const code = await share();
+    const seen = await hashOf(code);
+    await sync("u1", [bank("自然", T + 1, { title: "還沒公開的草稿", questions: [6, 7, 8, 9, 10].map((n) => q(`草稿${n}`)), behind: true })]);
+    expect(await hashOf(code)).toBe(seen);
+    await admin("hide", code);
+    const [v] = (await versions(query)) as { payload: Uint8Array; user_id: string; bank_id: string }[];
+    expect(unseal(Buffer.from(v.payload), `library:${v.user_id}:bank:${v.bank_id}`)).not.toContain("草稿");
+    expect(await readBank(code)).toBe("closed");
+    await admin("restore", code);
+    expect(await read(code)).toMatchObject({ title: "自然" });
   });
 });
 

@@ -96,6 +96,8 @@ export interface Sharing {
       open: boolean;
       /** 打開時，公開題庫找不找得到；沒有是找得到（這台存的是以前的） */
       listed?: boolean;
+      /** 作者改過、還沒給別人看：他們看到的是舊的那一版 */
+      behind?: boolean;
       reason: HoldReason | null;
       /** 大家玩過幾局 */
       plays: number;

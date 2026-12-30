@@ -4,6 +4,8 @@ import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { Input } from "@/components/atoms/shadcn/input";
 import { lessonFull, MAX_LESSONS, MAX_LESSON_TITLE, sameContent, sameNamed, useLessonLibrary, type Lesson, type LessonDraft } from "@/lib/lessons/library";
+import { AskUpdate } from "@/components/atoms/ConfirmDialog";
+import { publish } from "@/lib/lessons/publish";
 import { lessonDraft } from "@/lib/lessons/setup";
 import { bytesOf, MAX_ITEM_BYTES } from "@/lib/library/items";
 import { useSyncState } from "@/lib/library/state";
@@ -134,6 +136,8 @@ export function SaveLessonDialog({ config, onSaved, onClose }: { config: ShareCo
   // 取打開那一刻的設定
   const [snapshot] = useState(config);
   const { unit } = snapshot;
+  /** 存好了，正在問要不要給別人看 */
+  const [asking, setAsking] = useState<string | null>(null);
   const last = lessons.find((g) => g.id === opened[unit]);
   const target = (title: string) => (last && last.title === title.trim() ? last : sameNamed(lessons, unit, title));
 
@@ -149,10 +153,22 @@ export function SaveLessonDialog({ config, onSaved, onClose }: { config: ShareCo
     track("save-lesson", { unit });
     keepSynced();
     toast.success(old ? `已更新「${title}」` : `已儲存「${title}」`, { position: "top-center", duration: 6_000, action: { label: "看課程", onClick: () => router.push("/my/lessons") } });
-    onClose();
+    if (useSyncState.getState().links?.[id]) setAsking(id);
+    else onClose();
     return null;
   };
+  const update = async (id: string) => {
+    onClose();
+    const lesson = useLessonLibrary.getState().lessons.find((l) => l.id === id);
+    try {
+      if (lesson) await publish(lesson, unit);
+      toast.success("別人看到的已經是新內容", { position: "top-center" });
+    } catch {
+      toast.error("連結沒有更新，請到「我的教材」按「更新內容」");
+    }
+  };
 
+  if (asking) return <AskUpdate where="這堂課正在分享，拿到連結的人會看到。先不要的話，之後到「我的教材」按「更新內容」。" onLater={onClose} onUpdate={() => void update(asking)} />;
   return (
     <LessonNameDialog
       heading="儲存課程"

@@ -7,7 +7,9 @@ import { AccessMenu, AccessRow, ROW_ACTION } from "@/components/my/AccessMenu";
 import { LinkCard } from "@/components/organisms/LinkCard";
 import { levelOf, MIN_SHARED, type Level, type Sharing } from "@/lib/library/bank-code";
 import { changeSharing } from "@/lib/library/follow";
+import { updateBank } from "@/lib/lessons/publish";
 import type { SavedBank } from "@/lib/questions/library";
+import { cn } from "@/lib/utils";
 import { QrCode } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -84,6 +86,12 @@ function useBankAccess(bank: SavedBank, share: Share) {
 export function BankAccess({ bank, share }: { bank: SavedBank; share: Share }) {
   const { level, menu, confirm } = useBankAccess(bank, share);
   const [showing, setShowing] = useState(false);
+  const [updating, setUpdating] = useState(false);
+  const update = () => {
+    setUpdating(true);
+    void updateBank(bank.id).finally(() => setUpdating(false));
+  };
+  const behind = level !== "private" && !!share.behind;
   const locked = LOCKED[share.reason ?? ""];
   if (locked)
     return (
@@ -96,27 +104,35 @@ export function BankAccess({ bank, share }: { bank: SavedBank; share: Share }) {
     <AccessRow
       actions={
         share.open && (
-          <Button variant="ghost" aria-label={`${bank.title}的 QR code 與連結`} onClick={() => setShowing(true)} className={ROW_ACTION}>
-            <QrCode className="size-4" aria-hidden />
-            QR code
-          </Button>
+          <>
+            {behind && (
+              <Button variant="ghost" disabled={updating} onClick={update} className={cn(ROW_ACTION, "text-warning-ink")}>
+                更新內容
+              </Button>
+            )}
+            <Button variant="ghost" aria-label={`${bank.title}的 QR code 與連結`} onClick={() => setShowing(true)} className={ROW_ACTION}>
+              <QrCode className="size-4" aria-hidden />
+              QR code
+            </Button>
+          </>
         )
       }
     >
       {menu}
       {share.open && <PlayCount n={share.plays} className="text-ink-soft font-bold" />}
-      {confirm || (showing && level !== "private" && <BankLinkCard bank={bank} share={share} access={menu} onClose={() => setShowing(false)} />)}
+      {confirm || (showing && level !== "private" && <BankLinkCard bank={bank} share={share} access={menu} busy={updating} onUpdate={behind ? update : undefined} onClose={() => setShowing(false)} />)}
     </AccessRow>
   );
 }
 
-const BankLinkCard = ({ bank, share, access, onClose }: { bank: SavedBank; share: Share; access: React.ReactNode; onClose: () => void }) => (
+const BankLinkCard = ({ bank, share, access, ...rest }: { bank: SavedBank; share: Share; access: React.ReactNode; busy: boolean; onUpdate?: () => void; onClose: () => void }) => (
   <LinkCard
+    {...rest}
+    note={rest.onUpdate && "內容改過了，別人看到的還是舊的。"}
     title={bank.title}
     facts={[{ label: "題庫代碼", value: <span className="font-mono text-base tracking-widest select-all">{share.code}</span> }]}
     qr="題庫的 QR code"
     link={{ state: "ok", url: `${location.origin}/b/${share.code}` }}
     access={access}
-    onClose={onClose}
   />
 );

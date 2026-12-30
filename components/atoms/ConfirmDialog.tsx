@@ -78,3 +78,8 @@ export function ConfirmDialog({
 export const DiscardDialog = ({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) => (
   <ConfirmDialog open title="還沒儲存，要放棄嗎？" description="剛才改的內容不會留下來。" danger cancel="繼續編輯" confirm="放棄" onCancel={onStay} onConfirm={onLeave} />
 );
+
+/** 改了別人正在用的東西，儲存時問一次：現在就給別人看，還是先存自己的 */
+export const AskUpdate = ({ where, onLater, onUpdate, onBack }: { where: string; onLater: () => void; onUpdate: () => void; /** 回去繼續改；沒給就跟先不要一樣 */ onBack?: () => void }) => (
+  <ConfirmDialog open title="要讓別人也看到新內容嗎？" description={where} cancel="先不要" confirm="更新" onCancel={onLater} onDismiss={onBack} onConfirm={onUpdate} />
+);

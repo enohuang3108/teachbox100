@@ -26,7 +26,7 @@ const forget = (codes: string[]) => changed(codes.map(joinedId));
 export async function readSharing(userId: string): Promise<Sharing> {
   await flushPlays().catch((error) => console.error("[plays] flush failed", error));
   const { rows } = await db().query<{ id: string } & Sharing["banks"][string]>(
-    `select s.bank_id as id, s.code, s.open, s.choice is distinct from 'link' as listed, s.reason, s.plays from bank_shares s
+    `select s.bank_id as id, s.code, s.open, s.choice is distinct from 'link' as listed, s.published is not null as behind, s.reason, s.plays from bank_shares s
      join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id and l.payload is not null
      where s.user_id = $1`,
     [userId],
@@ -110,7 +110,7 @@ const load = (code: string, options: { changed?: number; cachedOnly?: boolean } 
     const removed = await db().query<{ gone: boolean }>("select bank_taken_down($1) as gone", [joinedId(code)]);
     if (removed.rows[0].gone) return { state: "removed" as const };
     const { rows } = await db().query<{ user_id: string; bank_id: string; payload: Uint8Array; rev: string | number; name: string | null }>(
-      `select s.user_id, s.bank_id, l.payload, l.rev, a.name from bank_shares s
+      `select s.user_id, s.bank_id, coalesce(s.published, l.payload) as payload, coalesce(s.published_rev, l.rev) as rev, a.name from bank_shares s
        join library l on l.user_id = s.user_id and l.kind = s.kind and l.id = s.bank_id
        left join authors a on a.user_id = s.user_id
        where s.code = $1 and s.open and ${NOT_BLOCKED} and l.payload is not null`,

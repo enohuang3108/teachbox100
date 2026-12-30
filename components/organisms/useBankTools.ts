@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { aiQuestionPrompt, buildTemplateBlob, parseQuestions, rowsFromFile } from "@/lib/questions/excel";
+import { linkedLessons, updateBank } from "@/lib/lessons/publish";
+import { useSyncState } from "@/lib/library/state";
 import { FULL } from "@/lib/library/full";
 import { bankOverLimit, freeBankTitle, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import type { Question } from "@/lib/questions/types";
@@ -44,7 +46,12 @@ export function useBankTools({ allowShort, templateName, onImported }: {
         return;
       }
       // 檔名就是題庫名稱；同名再匯入一次是更新那份
-      const id = saveBank({ title: file.name.replace(/\.xlsx?$/i, "") || "自訂題庫", questions: result.questions, off: [] });
+      const title = file.name.replace(/\.xlsx?$/i, "") || "自訂題庫";
+      const old = useQuestionLibrary.getState().banks.find((b) => !b.from && b.title === title);
+      // 別人正在用的先不換：老師看過再按更新
+      const seen = !!old && (!!useSyncState.getState().sharing.banks[old.id]?.open || linkedLessons(old.id).length > 0);
+      const id = saveBank({ title, questions: result.questions, off: [], ...(seen && { behind: true as const }) });
+      if (id && seen) toast(`「${title}」更新了，別人看到的還是舊的`, { duration: 10_000, action: { label: "更新", onClick: () => void updateBank(id) } });
       if (id) onImported?.(id, result.questions);
     } catch {
       setErrors(["檔案讀取失敗，請確認為 .xlsx 格式"]);
