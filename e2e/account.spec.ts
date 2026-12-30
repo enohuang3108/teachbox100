@@ -278,11 +278,20 @@ test("滾過頭露出來的底色跟頁面一樣：單元以外是米白，單�
   await expect.poll(under).toEqual(["rgb(253, 252, 248)", "rgb(253, 252, 248)"]);
 });
 
-test("設定卡的「已同步」跳到對的分頁：名單到名單、題庫到題庫", async ({ page }) => {
-  await fakeCloud(page, []);
+test("設定卡登入後不寫已同步；沒同步成功才說，點了到對的分頁", async ({ page }) => {
+  await withoutScene(page);
+  const cloud = await fakeCloud(page, []);
   await page.addInitScript(() => localStorage.setItem("library-sync", JSON.stringify({ state: { user: { id: "u1", email: "teacher@example.com", name: "王老師", image: null }, cursor: 1, known: {}, removed: {}, skipped: {}, links: {} }, version: 0 })));
-  for (const [unit, href] of [["/draw/wheel", "/my/rosters"], ["/quiz/cannon", "/my/banks"]]) {
+  for (const [unit, href, title] of [["/draw/wheel", "/my/rosters", "我的名單"], ["/quiz/cannon", "/my/banks", "要用哪份題庫？"]]) {
+    cloud.status = 500;
     await page.goto(unit);
-    await expect(page.getByRole("link", { name: "已同步" })).toHaveAttribute("href", href);
+    await expect(page.getByRole("link", { name: "還沒同步" })).toHaveAttribute("href", href);
+    cloud.status = 200;
+    await page.reload();
+    await expect(page.getByText(title, { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "還沒同步" })).toHaveCount(0);
+    await expect(page.getByText("已同步")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "登入 Google 同步教材" })).toHaveCount(0);
+    await page.evaluate(() => localStorage.removeItem("library-synced-at"));
   }
 });

@@ -52,12 +52,13 @@ export const useAccount = () => {
   return { user: ready ? user : null, status, over };
 };
 
-/** 遊戲設定裡題庫、名單標題旁的小按鈕；href 是「我的教材」對應的分頁 */
+/** 遊戲設定裡題庫、名單標題旁：沒登入才有登入鈕，登入後只有沒同步成功才說。href 是「我的教材」對應的分頁 */
 export function SyncButton({ href }: { href: "/my/banks" | "/my/rosters" }) {
   const { user, status } = useAccount();
-  return user && status !== "expired" ? (
+  if (user && (status === "idle" || status === "syncing")) return null;
+  return user && status === "failed" ? (
     <Link href={href} className="text-caption text-muted-foreground hover:text-ink shrink-0 rounded px-1 py-2">
-      {status === "syncing" ? "同步中…" : status === "failed" ? "還沒同步" : "已同步"}
+      還沒同步
     </Link>
   ) : (
     <SignInButton label={user ? "重新登入" : "登入 Google 同步教材"} className="h-9 px-3.5 text-[13px]" />
