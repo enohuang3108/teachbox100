@@ -32,7 +32,7 @@ const SECTIONS: { title: string; items: string[] }[] = [
     title: "刪除",
     items: [
       "登出：清掉這台裝置上的教材和填過的內容，帳號裡的還在。",
-      "刪除帳號：登入後，按右上角的頭像，打開「設定」，在「帳號」那一頁最下面。帳號、題庫、名單和課程會立刻刪除，救不回來；資料庫的自動備份最多再留幾天。",
+      "刪除帳號：登入後，按右上角的頭像，打開「設定」，在「帳號」那一頁最下面。帳號、題庫、名單和課程會立刻刪除，救不回來；資料庫的備份最多留 30 天。",
       "你共享過的題庫也會從共享題庫消失，之後沒有人能再加入。已經加入的老師會留著最後一版，可以繼續上課，但不會再更新，上面還是你當時填的作者名字。",
       "登入後分享的課程，停止分享、刪除課程或刪除帳號，連結就馬上失效。沒登入時分享的不屬於任何帳號，要等一年到期；想提早刪除，請寫給我們。",
     ],
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
           </section>
         ))}
         <p className="text-body text-ink-soft mt-12">
-          或有問題歡迎<FeedbackButton className="text-ink cursor-pointer font-bold underline underline-offset-4" label="寫給我們" />。最後更新：2026 年 12 月 29 日。
+          或有問題歡迎<FeedbackButton className="text-ink cursor-pointer font-bold underline underline-offset-4" label="寫給我們" />。最後更新：2026 年 12 月 30 日。
         </p>
       </article>
     </main>

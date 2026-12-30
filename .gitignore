@@ -74,3 +74,8 @@ storybook-static/
 .factory/jobs/*/job.json
 .factory/jobs/**/*.log
 scripts/home-art/preview/
+
+# 備份的授權與鑰匙（scripts/cloud-backup）
+teachbox100-rclone.conf
+*.dump
+*.dump.age
