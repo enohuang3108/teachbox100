@@ -87,9 +87,9 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
     }
 
     if (type === "choice") {
-      const options = [raw.選項A, raw.選項B, raw.選項C, raw.選項D]
-        .map(str)
-        .filter((o) => o !== "");
+      // 答案的字母指的是原本那四格，中間留空也不能往前移
+      const cells = [raw.選項A, raw.選項B, raw.選項C, raw.選項D].map(str);
+      const options = cells.filter((o) => o !== "");
       if (options.length < 2) {
         errors.push({ row: rowNum, message: "選擇題至少需要兩個選項" });
         return;
@@ -97,14 +97,14 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
       let answer: string;
       const letterIdx = LETTER_TO_INDEX[answerRaw.toUpperCase()];
       if (letterIdx !== undefined) {
-        if (letterIdx >= options.length) {
+        if (!cells[letterIdx]) {
           errors.push({
             row: rowNum,
             message: `正確答案「${answerRaw}」對應的選項不存在`,
           });
           return;
         }
-        answer = options[letterIdx];
+        answer = cells[letterIdx];
       } else if (options.includes(answerRaw)) {
         answer = answerRaw;
       } else {
@@ -128,10 +128,11 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
 
     if (type === "boolean") {
       const yes = ["是", "對", "true", "○"];
-      const no = ["否", "錯", "false", "✗", "x", "X"];
+      const no = ["否", "錯", "false", "✗", "x"];
+      const said = answerRaw.toLowerCase();
       let answer: string;
-      if (yes.includes(answerRaw)) answer = "是";
-      else if (no.includes(answerRaw)) answer = "否";
+      if (yes.includes(said)) answer = "是";
+      else if (no.includes(said)) answer = "否";
       else {
         errors.push({
           row: rowNum,
@@ -170,7 +171,8 @@ export async function rowsFromFile(file: File): Promise<RawRow[]> {
   const [buf, XLSX] = await Promise.all([file.arrayBuffer(), loadXlsx()]);
   const wb = XLSX.read(buf, { type: "array" });
   const sheet = wb.Sheets[wb.SheetNames[0]];
-  return XLSX.utils.sheet_to_json<RawRow>(sheet, { defval: "" });
+  // raw: false 拿畫面上顯示的字：50% 不變成 0.5，10:30 不變成 0.4375
+  return XLSX.utils.sheet_to_json<RawRow>(sheet, { defval: "", raw: false });
 }
 
 // === 給 AI 產生題庫用的提示詞 ===
