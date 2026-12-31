@@ -1,0 +1,1278 @@
+{
+ "id": "g8-english",
+ "title": "108 課綱 8 年級英語",
+ "grade": 8,
+ "subject": "英語",
+ "questions": [
+  {
+   "id": "g8-english-001",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「Not everyone came.」表示有人沒來嗎？",
+   "answer": "是",
+   "explanation": "not everyone 是「不是每個人都」，所以有人沒來。"
+  },
+  {
+   "id": "g8-english-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Mom is good ____ making cakes.",
+   "options": [
+    "to",
+    "for",
+    "at",
+    "on"
+   ],
+   "answer": "at",
+   "explanation": "be good at 是擅長。"
+  },
+  {
+   "id": "g8-english-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "You look tired. Why don't you take a ____?",
+   "options": [
+    "rest",
+    "rule",
+    "race",
+    "reason"
+   ],
+   "answer": "rest",
+   "explanation": "take a rest 是休息一下。"
+  },
+  {
+   "id": "g8-english-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "An elephant is ____ than a dog.",
+   "options": [
+    "more big",
+    "big",
+    "biggest",
+    "bigger"
+   ],
+   "answer": "bigger",
+   "explanation": "有 than 要用比較級，big 變成 bigger。"
+  },
+  {
+   "id": "g8-english-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "電話裡說「Hold on, please.」是什麼意思？",
+   "options": [
+    "請再說一次",
+    "請稍等",
+    "請掛斷",
+    "請大聲一點"
+   ],
+   "answer": "請稍等",
+   "explanation": "hold on 在電話裡是請對方不要掛斷，等一下。"
+  },
+  {
+   "id": "g8-english-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: How do I get to the bank?  B: ____",
+   "options": [
+    "It opens at nine.",
+    "Go straight.",
+    "It's a big bank.",
+    "I have no money."
+   ],
+   "answer": "Go straight.",
+   "explanation": "對方在問路，要回答怎麼走。"
+  },
+  {
+   "id": "g8-english-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "I was sick, ____ I didn't go to school.",
+   "options": [
+    "because",
+    "but",
+    "or",
+    "so"
+   ],
+   "answer": "so",
+   "explanation": "生病是原因，沒上學是結果，用 so。"
+  },
+  {
+   "id": "g8-english-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "美國的 Thanksgiving Day 在哪個月份？",
+   "options": [
+    "November",
+    "September",
+    "December",
+    "October"
+   ],
+   "answer": "November",
+   "explanation": "美國的感恩節是十一月的第四個星期四。"
+  },
+  {
+   "id": "g8-english-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "What were you ____ at nine last night?",
+   "options": [
+    "do",
+    "done",
+    "doing",
+    "did"
+   ],
+   "answer": "doing",
+   "explanation": "were 後面接 V-ing，組成過去進行式。"
+  },
+  {
+   "id": "g8-english-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Brush your teeth ____ you go to bed.",
+   "options": [
+    "so",
+    "after",
+    "before",
+    "but"
+   ],
+   "answer": "before",
+   "explanation": "睡覺之前要刷牙，用 before。"
+  },
+  {
+   "id": "g8-english-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Ken runs ____ than his brother.",
+   "options": [
+    "faster",
+    "more fast",
+    "fastest",
+    "fast"
+   ],
+   "answer": "faster",
+   "explanation": "有 than 要用比較級，fast 變成 faster。"
+  },
+  {
+   "id": "g8-english-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "This shirt ____ me 500 dollars.",
+   "options": [
+    "spent",
+    "cost",
+    "took",
+    "paid"
+   ],
+   "answer": "cost",
+   "explanation": "東西當主詞、表示花多少錢用 cost。"
+  },
+  {
+   "id": "g8-english-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "We ____ visit Japan next month.",
+   "options": [
+    "are",
+    "were",
+    "did",
+    "will"
+   ],
+   "answer": "will",
+   "explanation": "next month 是未來，will 接原形動詞。"
+  },
+  {
+   "id": "g8-english-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「moon cakes」是哪個節日常吃的食物？",
+   "options": [
+    "清明節",
+    "元宵節",
+    "端午節",
+    "中秋節"
+   ],
+   "answer": "中秋節",
+   "explanation": "moon cake 是月餅，中秋節常吃。"
+  },
+  {
+   "id": "g8-english-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "____ it was cold, he wore only a T-shirt.",
+   "options": [
+    "But",
+    "So",
+    "Although",
+    "Because"
+   ],
+   "answer": "Although",
+   "explanation": "天氣冷卻穿很少，前後相反，用 Although。"
+  },
+  {
+   "id": "g8-english-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "He finished ____ the book last night.",
+   "options": [
+    "reading",
+    "to read",
+    "reads",
+    "read"
+   ],
+   "answer": "reading",
+   "explanation": "finish 後面的動詞用 V-ing。"
+  },
+  {
+   "id": "g8-english-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Look at the dark clouds. It ____ soon.",
+   "options": [
+    "rained",
+    "is going to rain",
+    "was raining",
+    "raining"
+   ],
+   "answer": "is going to rain",
+   "explanation": "看到烏雲，推測快要下雨，用 be going to。"
+  },
+  {
+   "id": "g8-english-018",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「worse」是「bad」的比較級嗎？",
+   "answer": "是",
+   "explanation": "bad 的比較級是 worse，最高級是 worst。"
+  },
+  {
+   "id": "g8-english-019",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Help yourself.」是向別人求救的話嗎？",
+   "answer": "否",
+   "explanation": "Help yourself. 是請對方自己取用。"
+  },
+  {
+   "id": "g8-english-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Thank you for ____ me.",
+   "options": [
+    "helping",
+    "help",
+    "helped",
+    "to help"
+   ],
+   "answer": "helping",
+   "explanation": "介系詞 for 後面的動詞用 V-ing。"
+  },
+  {
+   "id": "g8-english-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "This shirt is ____ cheaper than that one.",
+   "options": [
+    "so",
+    "much",
+    "very",
+    "more"
+   ],
+   "answer": "much",
+   "explanation": "much 可以加強比較級，very 不行。"
+  },
+  {
+   "id": "g8-english-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Amy couldn't sleep because of the loud ____ outside.",
+   "options": [
+    "notice",
+    "nose",
+    "note",
+    "noise"
+   ],
+   "answer": "noise",
+   "explanation": "noise 是噪音，nose 是鼻子。"
+  },
+  {
+   "id": "g8-english-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Amy is taller than Joy. Joy is taller than Eve.」誰最矮？",
+   "options": [
+    "Amy",
+    "Joy",
+    "Eve",
+    "不能確定"
+   ],
+   "answer": "Eve",
+   "explanation": "Amy 比 Joy 高，Joy 又比 Eve 高，Eve 最矮。"
+  },
+  {
+   "id": "g8-english-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "The students ____ talking when the teacher came in.",
+   "options": [
+    "stopping",
+    "stopped",
+    "stop",
+    "are stopping"
+   ],
+   "answer": "stopped",
+   "explanation": "老師進來是過去的事，學生停止說話也用過去式。"
+  },
+  {
+   "id": "g8-english-025",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「hard-working」是形容人很懶惰嗎？",
+   "answer": "否",
+   "explanation": "hard-working 是勤勞的，懶惰是 lazy。"
+  },
+  {
+   "id": "g8-english-026",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "I heard her ____ my name just now.",
+   "options": [
+    "calls",
+    "called",
+    "call",
+    "to call"
+   ],
+   "answer": "call",
+   "explanation": "hear＋人後面的動詞可以用原形。"
+  },
+  {
+   "id": "g8-english-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Hurry up, or we'll ____ the bus.",
+   "options": [
+    "miss",
+    "drop",
+    "lose",
+    "catch"
+   ],
+   "answer": "miss",
+   "explanation": "沒趕上車用 miss，不用 lose。"
+  },
+  {
+   "id": "g8-english-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Look out! A car is coming.」的 look out 是什麼意思？",
+   "options": [
+    "看外面",
+    "往前走",
+    "快上車",
+    "小心"
+   ],
+   "answer": "小心",
+   "explanation": "look out 是提醒別人小心。"
+  },
+  {
+   "id": "g8-english-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "She wants ____ a singer.",
+   "options": [
+    "being",
+    "is",
+    "be",
+    "to be"
+   ],
+   "answer": "to be",
+   "explanation": "want 後面接 to＋原形動詞。"
+  },
+  {
+   "id": "g8-english-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Joe never tells lies. He is ____.",
+   "options": [
+    "lazy",
+    "honest",
+    "famous",
+    "handsome"
+   ],
+   "answer": "honest",
+   "explanation": "從不說謊是誠實，用 honest。"
+  },
+  {
+   "id": "g8-english-031",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「decide」後面可以接「to＋原形動詞」嗎？",
+   "answer": "是",
+   "explanation": "例如 We decided to go. 表示我們決定要去。"
+  },
+  {
+   "id": "g8-english-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "A: ____ they sleeping at ten last night?  B: Yes.",
+   "options": [
+    "Were",
+    "Are",
+    "Did",
+    "Was"
+   ],
+   "answer": "Were",
+   "explanation": "後面是 sleeping，過去進行式，They 用 Were。"
+  },
+  {
+   "id": "g8-english-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "I was hungry, so I stopped ____ some food.",
+   "options": [
+    "buying",
+    "buy",
+    "to buy",
+    "bought"
+   ],
+   "answer": "to buy",
+   "explanation": "停下來去做另一件事，用 stop to V。"
+  },
+  {
+   "id": "g8-english-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "He ____ to wear a uniform at school.",
+   "options": [
+    "should",
+    "must",
+    "has",
+    "have"
+   ],
+   "answer": "has",
+   "explanation": "後面有 to，主詞是 He，用 has to。"
+  },
+  {
+   "id": "g8-english-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Mr. Lee writes stories for a newspaper. He is a ____.",
+   "options": [
+    "reporter",
+    "soldier",
+    "dentist",
+    "waiter"
+   ],
+   "answer": "reporter",
+   "explanation": "替報紙寫新聞的是記者 reporter。"
+  },
+  {
+   "id": "g8-english-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Jane is ____ the phone now. Please wait a minute.",
+   "options": [
+    "in",
+    "to",
+    "of",
+    "on"
+   ],
+   "answer": "on",
+   "explanation": "on the phone 是正在講電話。"
+  },
+  {
+   "id": "g8-english-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The soup smells ____.",
+   "options": [
+    "badly",
+    "good",
+    "well",
+    "greatly"
+   ],
+   "answer": "good",
+   "explanation": "smell 當「聞起來」時，後面接形容詞。"
+  },
+  {
+   "id": "g8-english-038",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「He were reading.」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "主詞 He 要用 was。"
+  },
+  {
+   "id": "g8-english-039",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "「Tom is too tired to study.」表示 Tom 還有力氣讀書嗎？",
+   "answer": "否",
+   "explanation": "too tired to study 是太累而不能讀書。"
+  },
+  {
+   "id": "g8-english-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "I'm going ____ a movie tonight.",
+   "options": [
+    "see",
+    "to see",
+    "saw",
+    "seeing"
+   ],
+   "answer": "to see",
+   "explanation": "be going to＋原形動詞，表示打算要做的事。"
+  },
+  {
+   "id": "g8-english-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Which do you like ____, tea or coffee?",
+   "options": [
+    "much",
+    "good",
+    "well",
+    "better"
+   ],
+   "answer": "better",
+   "explanation": "兩樣東西比較喜歡哪個，用 like better。"
+  },
+  {
+   "id": "g8-english-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A: Would you like some more cake?  B: ____ I'm full.",
+   "options": [
+    "Yes, please.",
+    "Here you are.",
+    "No, thanks.",
+    "Of course."
+   ],
+   "answer": "No, thanks.",
+   "explanation": "已經吃飽了，禮貌拒絕說 No, thanks."
+  },
+  {
+   "id": "g8-english-043",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「Because I was tired, so I slept.」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "because 和 so 不能同時用，留一個就好。"
+  },
+  {
+   "id": "g8-english-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小朋友在哪個節日會說「Trick or treat!」？",
+   "options": [
+    "Halloween",
+    "Christmas",
+    "Easter",
+    "Mother's Day"
+   ],
+   "answer": "Halloween",
+   "explanation": "萬聖節小朋友挨家挨戶要糖果時會說這句話。"
+  },
+  {
+   "id": "g8-english-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "She ____ a letter to her aunt last week.",
+   "options": [
+    "write",
+    "writing",
+    "writes",
+    "wrote"
+   ],
+   "answer": "wrote",
+   "explanation": "last week 是過去，write 的過去式是 wrote。"
+  },
+  {
+   "id": "g8-english-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "While Mom was cooking, Dad ____ the floor.",
+   "options": [
+    "is mopping",
+    "was mopping",
+    "mops",
+    "mopping"
+   ],
+   "answer": "was mopping",
+   "explanation": "兩件事在過去同時進行，都用過去進行式。"
+  },
+  {
+   "id": "g8-english-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "美國的小朋友在 Easter 常玩什麼活動？",
+   "options": [
+    "提燈籠",
+    "划龍舟",
+    "找彩蛋",
+    "刻南瓜"
+   ],
+   "answer": "找彩蛋",
+   "explanation": "Easter 是復活節，常有尋找彩蛋的活動。"
+  },
+  {
+   "id": "g8-english-048",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「She was cooking at six.」說的是明天的事嗎？",
+   "answer": "否",
+   "explanation": "was cooking 說的是過去正在煮飯。"
+  },
+  {
+   "id": "g8-english-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "I can't find my wallet. I think I ____ it on the bus.",
+   "options": [
+    "left",
+    "met",
+    "bought",
+    "caught"
+   ],
+   "answer": "left",
+   "explanation": "leave 有「遺留」的意思，過去式是 left。"
+  },
+  {
+   "id": "g8-english-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Today is the ____ day of my life.",
+   "options": [
+    "happyest",
+    "happiest",
+    "most happy",
+    "happier"
+   ],
+   "answer": "happiest",
+   "explanation": "happy 字尾 y 變 i，再加 est。"
+  },
+  {
+   "id": "g8-english-051",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "A: Why didn't you answer my call last night?  B: ____",
+   "options": [
+    "I was driving.",
+    "I drive well.",
+    "I'm driving.",
+    "I will drive."
+   ],
+   "answer": "I was driving.",
+   "explanation": "解釋過去那一刻在做什麼，用過去進行式。"
+  },
+  {
+   "id": "g8-english-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Health is ____ important than money.",
+   "options": [
+    "much",
+    "very",
+    "most",
+    "more"
+   ],
+   "answer": "more",
+   "explanation": "important 音節多，比較級前面加 more。"
+  },
+  {
+   "id": "g8-english-053",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「bakery」是賣麵包的店嗎？",
+   "answer": "是",
+   "explanation": "bakery 是麵包店，bake 是烘焙。"
+  },
+  {
+   "id": "g8-english-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The sign says \"No Food.\" We ____ eat here.",
+   "options": [
+    "should",
+    "may",
+    "can't",
+    "must"
+   ],
+   "answer": "can't",
+   "explanation": "牌子寫禁止飲食，所以不能吃。"
+  },
+  {
+   "id": "g8-english-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Ken ____ on the stairs and hurt his leg.",
+   "options": [
+    "felt",
+    "filled",
+    "falls",
+    "fell"
+   ],
+   "answer": "fell",
+   "explanation": "跌倒是 fall，過去式 fell。felt 是 feel 的過去式。"
+  },
+  {
+   "id": "g8-english-056",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I enjoy to sing.」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "enjoy 後面用 V-ing，應該是 enjoy singing。"
+  },
+  {
+   "id": "g8-english-057",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「will」後面要接原形動詞嗎？",
+   "answer": "是",
+   "explanation": "例如 I will go. 動詞 go 用原形。"
+  },
+  {
+   "id": "g8-english-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「vegetable」是水果的意思嗎？",
+   "answer": "否",
+   "explanation": "vegetable 是蔬菜，水果是 fruit。"
+  },
+  {
+   "id": "g8-english-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "You ____ hurry. We have lots of time.",
+   "options": [
+    "have to",
+    "should",
+    "don't have to",
+    "must"
+   ],
+   "answer": "don't have to",
+   "explanation": "時間很多，所以不必趕，用 don't have to。"
+  },
+  {
+   "id": "g8-english-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "I was sick, but I feel ____ now. I can go to school.",
+   "options": [
+    "better",
+    "worst",
+    "worse",
+    "badly"
+   ],
+   "answer": "better",
+   "explanation": "可以去上學，表示身體好多了，用 better。"
+  },
+  {
+   "id": "g8-english-061",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「neighbor」是住在附近的人嗎？",
+   "answer": "是",
+   "explanation": "neighbor 是鄰居。"
+  },
+  {
+   "id": "g8-english-062",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「She will goes home.」這句文法正確嗎？",
+   "answer": "否",
+   "explanation": "will 後面用原形動詞，應該是 will go。"
+  },
+  {
+   "id": "g8-english-063",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Dad ____ his finger while he was making a salad.",
+   "options": [
+    "is cutting",
+    "cut",
+    "cuts",
+    "cutted"
+   ],
+   "answer": "cut",
+   "explanation": "cut 的過去式和原形一樣，還是 cut。"
+  },
+  {
+   "id": "g8-english-064",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I was eating when Tom came.」Tom 來時，我正在吃東西嗎？",
+   "answer": "是",
+   "explanation": "was eating 表示那時候正在吃。"
+  },
+  {
+   "id": "g8-english-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "____ too much sugar is bad for you.",
+   "options": [
+    "Eat",
+    "Eating",
+    "Ate",
+    "Eats"
+   ],
+   "answer": "Eating",
+   "explanation": "動詞當主詞，可以用 V-ing 開頭。"
+  },
+  {
+   "id": "g8-english-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "It ____ when we left home, so we took umbrellas.",
+   "options": [
+    "was raining",
+    "rains",
+    "is raining",
+    "raining"
+   ],
+   "answer": "was raining",
+   "explanation": "過去離開家時正在下雨，用 was raining。"
+  },
+  {
+   "id": "g8-english-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "He spent an hour ____ his room.",
+   "options": [
+    "to clean",
+    "clean",
+    "cleaned",
+    "cleaning"
+   ],
+   "answer": "cleaning",
+   "explanation": "spend＋時間後面的動詞用 V-ing。"
+  },
+  {
+   "id": "g8-english-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "In Taiwan, many people eat noodles with ____.",
+   "options": [
+    "markers",
+    "envelopes",
+    "chopsticks",
+    "blankets"
+   ],
+   "answer": "chopsticks",
+   "explanation": "chopsticks 是筷子。"
+  },
+  {
+   "id": "g8-english-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "I don't like the city. I want to live in the ____.",
+   "options": [
+    "kitchen",
+    "country",
+    "office",
+    "corner"
+   ],
+   "answer": "country",
+   "explanation": "the country 可以指鄉下，和城市相對。"
+  },
+  {
+   "id": "g8-english-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "The tea is too hot ____.",
+   "options": [
+    "drink",
+    "drank",
+    "drinking",
+    "to drink"
+   ],
+   "answer": "to drink",
+   "explanation": "too＋形容詞＋to V，表示太……而不能……。"
+  },
+  {
+   "id": "g8-english-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "If it ____ tomorrow, we will stay home.",
+   "options": [
+    "rains",
+    "raining",
+    "rained",
+    "will rain"
+   ],
+   "answer": "rains",
+   "explanation": "if 條件子句說未來的事，用現在式。"
+  },
+  {
+   "id": "g8-english-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "I ____ a shower when you called last night.",
+   "options": [
+    "take",
+    "am taking",
+    "was taking",
+    "will take"
+   ],
+   "answer": "was taking",
+   "explanation": "過去某一刻正在做的事用 was＋V-ing。"
+  },
+  {
+   "id": "g8-english-073",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "The show is at 2:00. It's 1:50. We still have ____.",
+   "options": [
+    "fifty minutes",
+    "two minutes",
+    "an hour",
+    "ten minutes"
+   ],
+   "answer": "ten minutes",
+   "explanation": "從 1:50 到 2:00 還有 10 分鐘。"
+  },
+  {
+   "id": "g8-english-074",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「My room is not as big as yours.」表示你的房間比較大嗎？",
+   "answer": "是",
+   "explanation": "not as big as 是「沒有……那麼大」。"
+  },
+  {
+   "id": "g8-english-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "My hands are dirty. I need to ____ them.",
+   "options": [
+    "wear",
+    "wash",
+    "watch",
+    "wait"
+   ],
+   "answer": "wash",
+   "explanation": "手髒了要洗，用 wash。"
+  },
+  {
+   "id": "g8-english-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Don't cut in ____. Wait for your turn.",
+   "options": [
+    "circle",
+    "list",
+    "line",
+    "street"
+   ],
+   "answer": "line",
+   "explanation": "cut in line 是插隊。"
+  },
+  {
+   "id": "g8-english-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "You look sick. You ____ see a doctor.",
+   "options": [
+    "should",
+    "shouldn't",
+    "can't",
+    "won't"
+   ],
+   "answer": "should",
+   "explanation": "生病了，建議對方應該看醫生，用 should。"
+  },
+  {
+   "id": "g8-english-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "They ____ basketball at four yesterday afternoon.",
+   "options": [
+    "was playing",
+    "are playing",
+    "were playing",
+    "play"
+   ],
+   "answer": "were playing",
+   "explanation": "They 用 were，過去那一刻正在打球。"
+  },
+  {
+   "id": "g8-english-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Excuse me. Can you ____ me the way to the station?",
+   "options": [
+    "tell",
+    "speak",
+    "say",
+    "talk"
+   ],
+   "answer": "tell",
+   "explanation": "tell＋人＋事是「告訴某人某事」。"
+  },
+  {
+   "id": "g8-english-080",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "別人說「Have a nice weekend!」，回答「You, too.」合適嗎？",
+   "answer": "是",
+   "explanation": "You, too. 是「你也是」，把祝福送還給對方。"
+  },
+  {
+   "id": "g8-english-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "The box is too ____. I can't carry it.",
+   "options": [
+    "light",
+    "heavy",
+    "clean",
+    "cheap"
+   ],
+   "answer": "heavy",
+   "explanation": "搬不動是因為太重，用 heavy。"
+  },
+  {
+   "id": "g8-english-082",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「She looks happy.」是說她看起來很開心嗎？",
+   "answer": "是",
+   "explanation": "look＋形容詞是「看起來……」。"
+  },
+  {
+   "id": "g8-english-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「受歡迎的」英文是哪一個？",
+   "options": [
+    "possible",
+    "polite",
+    "public",
+    "popular"
+   ],
+   "answer": "popular",
+   "explanation": "popular 是受歡迎的，polite 是有禮貌的。"
+  },
+  {
+   "id": "g8-english-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「No one else in the class is as tall as Ben.」Ben 在班上怎樣？",
+   "options": [
+    "最高",
+    "和大家一樣高",
+    "第二高",
+    "最矮"
+   ],
+   "answer": "最高",
+   "explanation": "其他人都沒有 Ben 高，表示他最高。"
+  },
+  {
+   "id": "g8-english-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "That sounds ____ a great idea.",
+   "options": [
+    "to",
+    "like",
+    "for",
+    "at"
+   ],
+   "answer": "like",
+   "explanation": "sound like＋名詞，是「聽起來像」。"
+  },
+  {
+   "id": "g8-english-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "Don't eat too much candy. It's bad for your ____.",
+   "options": [
+    "shoes",
+    "gloves",
+    "teeth",
+    "glasses"
+   ],
+   "answer": "teeth",
+   "explanation": "糖吃太多對牙齒不好，teeth 是 tooth 的複數。"
+  },
+  {
+   "id": "g8-english-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "It's important ____ enough sleep.",
+   "options": [
+    "gets",
+    "get",
+    "got",
+    "to get"
+   ],
+   "answer": "to get",
+   "explanation": "It is＋形容詞＋to＋原形動詞。"
+  },
+  {
+   "id": "g8-english-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "I'm sick. The doctor gave me some ____.",
+   "options": [
+    "medicine",
+    "music",
+    "magic",
+    "homework"
+   ],
+   "answer": "medicine",
+   "explanation": "生病時醫生會開藥，medicine 是藥。"
+  },
+  {
+   "id": "g8-english-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "dangerous 的相反詞是哪一個？",
+   "options": [
+    "dirty",
+    "safe",
+    "sure",
+    "dark"
+   ],
+   "answer": "safe",
+   "explanation": "dangerous 是危險的，safe 是安全的。"
+  },
+  {
+   "id": "g8-english-090",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Remember ____ the door when you leave.",
+   "options": [
+    "close",
+    "closed",
+    "closing",
+    "to close"
+   ],
+   "answer": "to close",
+   "explanation": "記得去做還沒做的事，用 remember to V。"
+  },
+  {
+   "id": "g8-english-091",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「You must not swim here.」是禁止在這裡游泳嗎？",
+   "answer": "是",
+   "explanation": "must not 表示禁止、不可以。"
+  },
+  {
+   "id": "g8-english-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "I don't know what ____. Can you help me?",
+   "options": [
+    "doing",
+    "do",
+    "to do",
+    "did"
+   ],
+   "answer": "to do",
+   "explanation": "what to do 是「該做什麼」。"
+  },
+  {
+   "id": "g8-english-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "I enjoy ____ in the sea.",
+   "options": [
+    "swimming",
+    "swam",
+    "swim",
+    "to swim"
+   ],
+   "answer": "swimming",
+   "explanation": "enjoy 後面的動詞要用 V-ing。"
+  },
+  {
+   "id": "g8-english-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "A: Do you mind if I sit here?  B: ____ Please sit.",
+   "options": [
+    "Yes, I mind.",
+    "Not at all.",
+    "Yes, I do.",
+    "No, you can't."
+   ],
+   "answer": "Not at all.",
+   "explanation": "mind 是介意，不介意說 Not at all."
+  },
+  {
+   "id": "g8-english-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "This is the ____ tree in the park.",
+   "options": [
+    "tall",
+    "taller",
+    "most tall",
+    "tallest"
+   ],
+   "answer": "tallest",
+   "explanation": "the＋最高級＋in the park，用 tallest。"
+  },
+  {
+   "id": "g8-english-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "Tim ____ come to the party tomorrow. He's sick.",
+   "options": [
+    "wasn't",
+    "isn't",
+    "won't",
+    "didn't"
+   ],
+   "answer": "won't",
+   "explanation": "tomorrow 是未來，不會來用 won't。"
+  },
+  {
+   "id": "g8-english-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "My bag is as ____ as yours.",
+   "options": [
+    "heaviest",
+    "heavy",
+    "more heavy",
+    "heavier"
+   ],
+   "answer": "heavy",
+   "explanation": "as 和 as 中間放形容詞原級。"
+  },
+  {
+   "id": "g8-english-098",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I went there once.」表示去過很多次嗎？",
+   "answer": "否",
+   "explanation": "once 是一次，只去過一次。"
+  },
+  {
+   "id": "g8-english-099",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「more cheaper」是正確的比較級嗎？",
+   "answer": "否",
+   "explanation": "cheap 的比較級是 cheaper，不能再加 more。"
+  },
+  {
+   "id": "g8-english-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "It ____ me an hour to get home yesterday.",
+   "options": [
+    "paid",
+    "used",
+    "took",
+    "spent"
+   ],
+   "answer": "took",
+   "explanation": "It takes＋人＋時間＋to V，表示花多少時間。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

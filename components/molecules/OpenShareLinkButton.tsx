@@ -9,9 +9,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/atoms/shadcn/dialog";
+import { BankPreview, useBankPreview } from "@/components/molecules/BankPreview";
+import { bankCodeFrom } from "@/lib/library/bank-code";
+import { joinBank } from "@/lib/library/follow";
 import { shareCodeFrom } from "@/lib/share/short-code";
 import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 const PRESS =
   "transition-transform duration-press ease-out active:scale-[0.97]";
@@ -29,10 +34,14 @@ export function OpenShareLinkButton({
   className: string;
   label: React.ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const router = useRouter();
   // 查詢結果記著是哪個代碼的：代碼一改，舊結果自然變回「查詢中」
   const [result, setResult] = useState<{ code: string; preview: Preview }>();
   const code = shareCodeFrom(input);
+  // 6 碼是題庫代碼：加入清單，不是開遊戲
+  const bank = useBankPreview(code ? null : bankCodeFrom(input));
   const preview: Preview = !code
     ? { state: "idle" }
     : result?.code === code
@@ -62,13 +71,13 @@ export function OpenShareLinkButton({
   }, [code]);
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger className={className}>{label}</DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle>使用分享連結</DialogTitle>
           <DialogDescription>
-            輸入短連結 s/ 後面的 8 碼，英文大小寫要一樣。
+            遊戲連結是 s/ 後面的 8 碼，英文大小寫要一樣；題庫代碼是 6 碼。
           </DialogDescription>
         </DialogHeader>
         <form
@@ -76,15 +85,20 @@ export function OpenShareLinkButton({
           onSubmit={(e) => {
             e.preventDefault();
             if (preview.state === "ok") location.assign(`/s/${code}`);
+            if (bank.state === "ok" && joinBank(bank.bank)) {
+              setOpen(false);
+              setInput("");
+              toast(`已加入「${bank.bank.title}」`);
+              router.push("/my/banks");
+            }
           }}
         >
           <label className="flex h-11 items-center rounded-xl bg-muted px-3 focus-within:ring-2 focus-within:ring-ring">
-            <span className="text-sm text-muted-foreground">s/</span>
             <input
               aria-label="分享代碼"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="例如 abcdEFGH"
+              placeholder="代碼或整串連結"
               autoCapitalize="off"
               autoComplete="off"
               autoCorrect="off"
@@ -114,12 +128,13 @@ export function OpenShareLinkButton({
               </dl>
             )}
           </div>
+          <BankPreview preview={bank} />
           <Button
             type="submit"
             className={cn("w-full rounded-full", PRESS)}
-            disabled={preview.state !== "ok"}
+            disabled={preview.state !== "ok" && bank.state !== "ok"}
           >
-            開啟
+            {bank.state === "ok" ? "加入我的題庫" : "開啟"}
           </Button>
         </form>
       </DialogContent>

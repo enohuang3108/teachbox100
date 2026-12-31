@@ -10,9 +10,15 @@ export default defineConfig({
   testDir: "./e2e",
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
+  // 預設是核心數一半（這台 5 個），16 GB 機器同時開好幾個 session 時會被 Chromium 吃滿
+  workers: 2,
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     trace: "on-first-retry",
+    // 先放舊資料再進首頁的測試會被當成以前來過，改名通知會蓋住整頁；要測通知的自己換回空的（renamed-notice.spec.ts）
+    storageState: { cookies: [], origins: [{ origin: `http://127.0.0.1:${port}`, localStorage: [{ name: "renamed-notice", value: "seen" }] }] },
+    // headless 預設用 CPU 模擬顯示卡，3D 單元一個測試要十幾秒；E2E_GPU=1 在 Mac 上改用真的顯示卡（截圖基準線是用預設拍的，visual.spec 不要開）
+    ...(process.env.E2E_GPU === "1" && { launchOptions: { args: ["--use-angle=metal", "--enable-gpu"] } }),
   },
   expect: {
     toHaveScreenshot: {
@@ -25,7 +31,12 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 5"] } },
+    {
+      name: "mobile",
+      use: { ...devices["Pixel 5"] },
+      // 規則與流程桌機驗過就夠；手機只跑版面、觸控與主要入口會不一樣的。新增手機專屬的 spec 要加進來
+      testMatch: /\/(visual|home|setup-and-start|coin-buy-cart|practice-engine|ichiban|multiplication-finish|question-answer-length|shared-bank-selection)\.spec\.ts$/,
+    },
   ],
   webServer: {
     // 不重用 3000 等預設埠：開發機常同時跑著另一個 Next 專案，

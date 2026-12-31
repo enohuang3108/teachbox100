@@ -1,20 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-test("翻牌牌組到 15 組後不能再加，未填好不能開始", async ({ page }) => {
-  await page.goto("/memory");
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  for (let i = 0; i < 11; i++) {
-    await page.getByRole("button", { name: "新增配對", exact: true }).click();
-  }
-  await expect(page.getByText("15／15 組", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "新增配對", exact: true })).toBeDisabled();
-  for (let i = 0; i < 2; i++) {
-    await page.getByRole("button", { name: "下一步", exact: true }).click();
-  }
-  await expect(page.getByText("有配對還沒填好，請看紅字那一組", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "開始遊戲", exact: true })).toBeDisabled();
-});
-
 test("翻牌配對完成後顯示結算，能再玩一次", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem(
@@ -34,10 +19,6 @@ test("翻牌配對完成後顯示結算，能再玩一次", async ({ page }) => 
   });
 
   await page.goto("/memory");
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  for (let i = 0; i < 2; i++) {
-    await page.getByRole("button", { name: "下一步", exact: true }).click();
-  }
   await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
   for (const face of ["甲一", "甲二", "乙一", "乙二"]) {
     await page.locator("button.memory-card").filter({ hasText: face }).click();
@@ -50,19 +31,50 @@ test("翻牌配對完成後顯示結算，能再玩一次", async ({ page }) => 
   await expect(page.getByRole("button", { name: "蓋著的牌" })).toHaveCount(4);
 });
 
-test("翻牌批次輸入一行一組，貼上就成牌組，切回一般輸入看得到", async ({ page }) => {
+test("遊玩頁的圓鈕：八張牌整盤放得進畫面；重新與離開都先確認；暫停與開設定時偷看不倒數", async ({ page }) => {
+  await page.addInitScript(() => {
+    const deck = ["甲", "乙", "丙", "丁"].map((face, i) => ({ id: `${i}`, faces: [`${face}一`, `${face}二`], sameFace: false }));
+    localStorage.setItem("memory-game", JSON.stringify({ state: { deck, preview: true, sound: false }, version: 0 }));
+  });
   await page.goto("/memory");
-  await page.getByRole("button", { name: "開始使用", exact: true }).click();
-  await page.getByRole("tab", { name: "批次輸入" }).click();
-  const box = page.getByRole("textbox", { name: "批次輸入，一行一組" });
-  await expect(box).toHaveValue("貓 cat\n狗 dog\n太陽 sun\n月亮 moon");
+  await page.getByRole("button", { name: "開始遊戲", exact: true }).click();
 
-  await box.fill("蘋果 apple\n蘋果 pie");
-  await expect(page.getByText("第 2 行：「蘋果」已在配對 1 用過")).toBeVisible();
+  const bar = page.locator("#game-stage > header");
+  await bar.getByRole("button", { name: "暫停" }).click();
+  expect(await bar.getByRole("button").evaluateAll((all) => all.map((b) => b.getAttribute("aria-label")))).toEqual(
+    expect.arrayContaining(["離開", "說明", "繼續", "設定", "聲音設定", "重新開始"]),
+  );
+  // 偷看只有兩秒：暫停、開設定都要停住
+  const hidden = page.locator('.memory-card[data-face-up="false"]');
+  await page.waitForTimeout(2300);
+  await expect(hidden).toHaveCount(0);
+  await page.getByRole("button", { name: "繼續遊戲" }).click();
+  await bar.getByRole("button", { name: "設定", exact: true }).click();
+  await page.waitForTimeout(2300);
+  await expect(hidden).toHaveCount(0);
+  await page.getByRole("dialog").getByRole("button", { name: "繼續遊戲" }).click();
+  await expect(hidden).toHaveCount(8);
 
-  await box.fill("蘋果 apple\n\n香蕉 banana\n星星");
-  await expect(page.getByText("3／15 組", { exact: true })).toBeVisible();
-  await page.getByRole("tab", { name: "一般輸入" }).click();
-  await expect(page.getByRole("textbox", { name: "配對 2 卡面 2" })).toHaveValue("banana");
-  await expect(page.getByRole("switch").nth(2)).toBeChecked();
+  const fits = await page.locator(".memory-card").evaluateAll((cards) => {
+    const boxes = cards.map((card) => card.getBoundingClientRect());
+    return {
+      sizes: new Set(boxes.map((b) => Math.round(b.width))).size,
+      inside: boxes.every((b) => b.top >= 0 && b.left >= 64 && b.right <= innerWidth - 64 && b.bottom <= innerHeight),
+    };
+  });
+  expect(fits).toEqual({ sizes: 1, inside: true });
+
+  await page.locator(".memory-card").first().click();
+  await expect(hidden).toHaveCount(7);
+  await bar.getByRole("button", { name: "重新開始" }).click();
+  await page.getByRole("button", { name: "繼續玩" }).click();
+  await expect(hidden).toHaveCount(7);
+  await bar.getByRole("button", { name: "重新開始" }).click();
+  await page.getByRole("dialog", { name: "要重新開始嗎？" }).getByRole("button", { name: "重新開始" }).click();
+  await expect(hidden).toHaveCount(8);
+
+  await bar.getByRole("button", { name: "離開" }).click();
+  await page.getByRole("dialog", { name: "要離開這一局嗎？" }).getByRole("button", { name: "離開" }).click();
+  await expect(page.getByRole("navigation", { name: "麵包屑" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "開始遊戲", exact: true })).toBeVisible();
 });

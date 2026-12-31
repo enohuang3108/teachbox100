@@ -1,0 +1,348 @@
+{
+ "questions": {
+  "g7-geography-001": {
+   "topic": "聚落交通與區域"
+  },
+  "g7-geography-002": {
+   "topic": "天氣氣候與水文"
+  },
+  "g7-geography-003": {
+   "topic": "產業",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣茶"
+  },
+  "g7-geography-004": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-005": {
+   "topic": "天氣氣候與水文"
+  },
+  "g7-geography-006": {
+   "topic": "天氣氣候與水文"
+  },
+  "g7-geography-007": {
+   "topic": "人口與族群",
+   "source": "https://zh.wikipedia.org/zh-tw/飛魚祭"
+  },
+  "g7-geography-008": {
+   "topic": "產業"
+  },
+  "g7-geography-009": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-010": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣海岸"
+  },
+  "g7-geography-011": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/中央山脈"
+  },
+  "g7-geography-012": {
+   "topic": "聚落交通與區域"
+  },
+  "g7-geography-013": {
+   "topic": "人口與族群",
+   "source": "https://zh.wikipedia.org/zh-tw/扶養比"
+  },
+  "g7-geography-014": {
+   "topic": "地形與海岸"
+  },
+  "g7-geography-015": {
+   "topic": "產業"
+  },
+  "g7-geography-016": {
+   "topic": "聚落交通與區域"
+  },
+  "g7-geography-017": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/澎湖群島"
+  },
+  "g7-geography-018": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-019": {
+   "topic": "天氣氣候與水文",
+   "source": "https://zh.wikipedia.org/zh-tw/氣溫垂直遞減率"
+  },
+  "g7-geography-020": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-021": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-022": {
+   "topic": "聚落交通與區域"
+  },
+  "g7-geography-023": {
+   "topic": "人口與族群"
+  },
+  "g7-geography-024": {
+   "topic": "地形與海岸"
+  },
+  "g7-geography-025": {
+   "topic": "位置與地圖",
+   "source": "https://zh.wikipedia.org/zh-tw/北回歸線"
+  },
+  "g7-geography-026": {
+   "topic": "地形與海岸",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000009"
+  },
+  "g7-geography-027": {
+   "topic": "產業",
+   "source": "https://zh.wikipedia.org/zh-tw/新竹科學園區"
+  },
+  "g7-geography-028": {
+   "topic": "地形與海岸"
+  },
+  "g7-geography-029": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣山脈"
+  },
+  "g7-geography-030": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/中央山脈"
+  },
+  "g7-geography-031": {
+   "topic": "地形與海岸"
+  },
+  "g7-geography-032": {
+   "topic": "聚落交通與區域",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0130003"
+  },
+  "g7-geography-033": {
+   "topic": "天氣氣候與水文",
+   "source": "https://zh.wikipedia.org/zh-tw/基隆市"
+  },
+  "g7-geography-034": {
+   "topic": "位置與地圖",
+   "source": "https://zh.wikipedia.org/zh-tw/本初子午線"
+  },
+  "g7-geography-035": {
+   "topic": "地形與海岸",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000010"
+  },
+  "g7-geography-036": {
+   "topic": "產業"
+  },
+  "g7-geography-037": {
+   "topic": "人口與族群"
+  },
+  "g7-geography-038": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/花東縱谷"
+  },
+  "g7-geography-039": {
+   "topic": "產業",
+   "source": "https://en.wikipedia.org/wiki/Energy_in_Taiwan"
+  },
+  "g7-geography-040": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-041": {
+   "topic": "產業"
+  },
+  "g7-geography-042": {
+   "topic": "天氣氣候與水文"
+  },
+  "g7-geography-043": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-044": {
+   "topic": "聚落交通與區域",
+   "source": "https://en.wikipedia.org/wiki/Urban_heat_island"
+  },
+  "g7-geography-045": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/沖積扇"
+  },
+  "g7-geography-046": {
+   "topic": "聚落交通與區域"
+  },
+  "g7-geography-047": {
+   "topic": "天氣氣候與水文",
+   "source": "https://zh.wikipedia.org/zh-tw/季風"
+  },
+  "g7-geography-048": {
+   "topic": "天氣氣候與水文"
+  },
+  "g7-geography-049": {
+   "topic": "聚落交通與區域",
+   "source": "https://zh.wikipedia.org/zh-tw/都市化"
+  },
+  "g7-geography-050": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-051": {
+   "topic": "產業"
+  },
+  "g7-geography-052": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣海岸"
+  },
+  "g7-geography-053": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-054": {
+   "topic": "聚落交通與區域",
+   "source": "https://taiwan-database.net/PDFs/NDC_URDS_2024.pdf"
+  },
+  "g7-geography-055": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-056": {
+   "topic": "位置與地圖",
+   "source": "https://zh.wikipedia.org/zh-tw/夏至"
+  },
+  "g7-geography-057": {
+   "topic": "產業",
+   "source": "https://zh.wikipedia.org/zh-tw/加工出口區"
+  },
+  "g7-geography-058": {
+   "topic": "產業"
+  },
+  "g7-geography-059": {
+   "topic": "天氣氣候與水文",
+   "source": "https://zh.wikipedia.org/zh-tw/高雄市"
+  },
+  "g7-geography-060": {
+   "topic": "產業",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣經濟"
+  },
+  "g7-geography-061": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-062": {
+   "topic": "位置與地圖",
+   "source": "https://zh.wikipedia.org/zh-tw/國際換日線"
+  },
+  "g7-geography-063": {
+   "topic": "位置與地圖",
+   "source": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth"
+  },
+  "g7-geography-064": {
+   "topic": "產業"
+  },
+  "g7-geography-065": {
+   "topic": "天氣氣候與水文"
+  },
+  "g7-geography-066": {
+   "topic": "人口與族群",
+   "source": "https://zh.wikipedia.org/zh-tw/性別比"
+  },
+  "g7-geography-067": {
+   "topic": "天氣氣候與水文",
+   "source": "https://www.cwa.gov.tw/V8/C/K/Encyclopedia/climate/climate5_list.html"
+  },
+  "g7-geography-068": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-069": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-070": {
+   "topic": "聚落交通與區域"
+  },
+  "g7-geography-071": {
+   "topic": "人口與族群"
+  },
+  "g7-geography-072": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣海岸"
+  },
+  "g7-geography-073": {
+   "topic": "產業",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣經濟"
+  },
+  "g7-geography-074": {
+   "topic": "天氣氣候與水文"
+  },
+  "g7-geography-075": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-076": {
+   "topic": "天氣氣候與水文",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣氣候"
+  },
+  "g7-geography-077": {
+   "topic": "產業"
+  },
+  "g7-geography-078": {
+   "topic": "天氣氣候與水文",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣氣候"
+  },
+  "g7-geography-079": {
+   "topic": "產業"
+  },
+  "g7-geography-080": {
+   "topic": "人口與族群"
+  },
+  "g7-geography-081": {
+   "topic": "聚落交通與區域",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0130003"
+  },
+  "g7-geography-082": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣海岸"
+  },
+  "g7-geography-083": {
+   "topic": "人口與族群",
+   "source": "https://zh.wikipedia.org/zh-tw/矮靈祭"
+  },
+  "g7-geography-084": {
+   "topic": "天氣氣候與水文",
+   "source": "https://zh.wikipedia.org/zh-tw/黑潮"
+  },
+  "g7-geography-085": {
+   "topic": "產業",
+   "source": "https://en.wikipedia.org/wiki/Cement"
+  },
+  "g7-geography-086": {
+   "topic": "聚落交通與區域"
+  },
+  "g7-geography-087": {
+   "topic": "人口與族群"
+  },
+  "g7-geography-088": {
+   "topic": "人口與族群"
+  },
+  "g7-geography-089": {
+   "topic": "人口與族群"
+  },
+  "g7-geography-090": {
+   "topic": "人口與族群"
+  },
+  "g7-geography-091": {
+   "topic": "天氣氣候與水文"
+  },
+  "g7-geography-092": {
+   "topic": "聚落交通與區域"
+  },
+  "g7-geography-093": {
+   "topic": "位置與地圖"
+  },
+  "g7-geography-094": {
+   "topic": "人口與族群",
+   "source": "https://ws.ndc.gov.tw/001/administrator/10/relfile/0/15590/c6f3ed62-72b5-4d3b-9f19-6e3092bfe8ca.pdf"
+  },
+  "g7-geography-095": {
+   "topic": "聚落交通與區域"
+  },
+  "g7-geography-096": {
+   "topic": "地形與海岸"
+  },
+  "g7-geography-097": {
+   "topic": "地形與海岸",
+   "source": "https://zh.wikipedia.org/zh-tw/臺灣地理"
+  },
+  "g7-geography-098": {
+   "topic": "天氣氣候與水文"
+  },
+  "g7-geography-099": {
+   "topic": "天氣氣候與水文"
+  },
+  "g7-geography-100": {
+   "topic": "人口與族群",
+   "source": "https://zh.wikipedia.org/zh-tw/六堆"
+  }
+ }
+}

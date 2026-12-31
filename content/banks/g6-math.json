@@ -1,0 +1,1302 @@
+{
+ "id": "g6-math",
+ "title": "108 課綱 6 年級數學",
+ "grade": 6,
+ "subject": "數學",
+ "questions": [
+  {
+   "id": "g6-math-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一根粗細相同的鐵條長 2.5 公尺，重 4.5 公斤，1 公尺重幾公斤？",
+   "options": [
+    "0.8 公斤",
+    "1.8 公斤",
+    "11.25 公斤",
+    "18 公斤"
+   ],
+   "answer": "1.8 公斤",
+   "explanation": "求 1 公尺的重量，用重量除以長度，4.5÷2.5＝1.8。"
+  },
+  {
+   "id": "g6-math-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3：5 的比值是多少？",
+   "options": [
+    "15",
+    "8",
+    "3/5",
+    "5/3"
+   ],
+   "answer": "3/5",
+   "explanation": "比值是前項除以後項，3÷5＝3/5。"
+  },
+  {
+   "id": "g6-math-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩地相距 240 公里，開車的時速是 80 公里，要開幾小時？",
+   "options": [
+    "3 小時",
+    "160 小時",
+    "30 小時",
+    "4 小時"
+   ],
+   "answer": "3 小時",
+   "explanation": "時間＝距離÷速度，240÷80＝3。"
+  },
+  {
+   "id": "g6-math-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "4.8÷0.6 等於多少？",
+   "options": [
+    "80",
+    "2.88",
+    "0.8",
+    "8"
+   ],
+   "answer": "8",
+   "explanation": "被除數和除數都乘以 10，變成 48÷6＝8。"
+  },
+  {
+   "id": "g6-math-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「弟弟的體重是哥哥的 3/4 倍」，這句話的基準量是哪一個？",
+   "options": [
+    "兩人體重的和",
+    "兩人體重的差",
+    "弟弟的體重",
+    "哥哥的體重"
+   ],
+   "answer": "哥哥的體重",
+   "explanation": "和哥哥比較，把哥哥的體重當作 1，所以是基準量。"
+  },
+  {
+   "id": "g6-math-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "半徑 4 公分的半圓形，面積大約是幾平方公分？（圓周率用 3.14）",
+   "options": [
+    "25.12 平方公分",
+    "12.56 平方公分",
+    "50.24 平方公分",
+    "100.48 平方公分"
+   ],
+   "answer": "25.12 平方公分",
+   "explanation": "整個圓是 4×4×3.14＝50.24，一半是 25.12。"
+  },
+  {
+   "id": "g6-math-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "直角三角形的三邊是 3、4、5 公分，用它當底面的三角柱高 10 公分，表面積是幾平方公分？",
+   "options": [
+    "120 平方公分",
+    "132 平方公分",
+    "126 平方公分",
+    "60 平方公分"
+   ],
+   "answer": "132 平方公分",
+   "explanation": "側面是 (3＋4＋5)×10＝120，兩個底面是 12，合計 132。"
+  },
+  {
+   "id": "g6-math-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3.6÷0.12 和哪一個算式的商一樣？",
+   "options": [
+    "36÷12",
+    "360÷1.2",
+    "360÷12",
+    "3.6÷12"
+   ],
+   "answer": "360÷12",
+   "explanation": "被除數和除數同時乘以 100，商不變。"
+  },
+  {
+   "id": "g6-math-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩個數互質時，最小公倍數會等於什麼？",
+   "options": [
+    "兩數的差",
+    "較大的數",
+    "兩數的和",
+    "兩數的乘積"
+   ],
+   "answer": "兩數的乘積",
+   "explanation": "互質的兩數最大公因數是 1，最小公倍數就是兩數相乘。"
+  },
+  {
+   "id": "g6-math-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "調查全班 28 人最喜歡的球類，畫成圓形圖，籃球佔 25%，最喜歡籃球的有幾人？",
+   "options": [
+    "7 人",
+    "14 人",
+    "25 人",
+    "4 人"
+   ],
+   "answer": "7 人",
+   "explanation": "28×25%＝28×0.25＝7。"
+  },
+  {
+   "id": "g6-math-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "5.6÷1.4 的商比 5.6 大嗎？",
+   "answer": "否",
+   "explanation": "除數 1.4 比 1 大，商會比被除數小，5.6÷1.4＝4。"
+  },
+  {
+   "id": "g6-math-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個算式的答案比 8 大？",
+   "options": [
+    "8 乘以 3/4",
+    "8 除以 3/4",
+    "8 除以 5/2",
+    "8 除以 4/3"
+   ],
+   "answer": "8 除以 3/4",
+   "explanation": "除數比 1 小，商就比被除數大；8 除以 3/4 約是 10.7。"
+  },
+  {
+   "id": "g6-math-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "走的時間一樣，速度變成原來的 3 倍，走的距離會變成原來的幾倍？",
+   "options": [
+    "6 倍",
+    "9 倍",
+    "3 倍",
+    "1/3 倍"
+   ],
+   "answer": "3 倍",
+   "explanation": "時間固定時，速度變成幾倍，距離就變成幾倍。"
+  },
+  {
+   "id": "g6-math-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "圓柱的底面半徑 5 公分，高 8 公分，側面面積大約是幾平方公分？（圓周率用 3.14）",
+   "options": [
+    "125.6 平方公分",
+    "251.2 平方公分",
+    "408.2 平方公分",
+    "157 平方公分"
+   ],
+   "answer": "251.2 平方公分",
+   "explanation": "側面展開是長方形，5×2×3.14×8＝251.2。"
+  },
+  {
+   "id": "g6-math-015",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "1 是質數嗎？",
+   "answer": "否",
+   "explanation": "1 只有 1 個因數；質數要剛好有 2 個因數。"
+  },
+  {
+   "id": "g6-math-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "長 24 公分、寬 18 公分的紙，全部剪成一樣大的正方形，沒有剩下，最少可以剪成幾張？",
+   "options": [
+    "72 張",
+    "6 張",
+    "24 張",
+    "12 張"
+   ],
+   "answer": "12 張",
+   "explanation": "正方形邊長最大是 6 公分，(24÷6)×(18÷6)＝4×3＝12。"
+  },
+  {
+   "id": "g6-math-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大、小兩數的和是 50，差是 12，大數是多少？",
+   "options": [
+    "31",
+    "19",
+    "38",
+    "25"
+   ],
+   "answer": "31",
+   "explanation": "(50＋12)÷2＝31，小數是 19。"
+  },
+  {
+   "id": "g6-math-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "18 和 24 的最大公因數是多少？",
+   "options": [
+    "12",
+    "3",
+    "6",
+    "72"
+   ],
+   "answer": "6",
+   "explanation": "18＝6×3，24＝6×4，3 和 4 互質，所以最大公因數是 6。"
+  },
+  {
+   "id": "g6-math-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在比例尺 1：50000 的地圖上，3 公分代表實際幾公里？",
+   "options": [
+    "0.15 公里",
+    "150 公里",
+    "15 公里",
+    "1.5 公里"
+   ],
+   "answer": "1.5 公里",
+   "explanation": "3×50000＝150000 公分，等於 1500 公尺，是 1.5 公里。"
+  },
+  {
+   "id": "g6-math-020",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "甲、乙兩數都大於 0，甲是乙的 5/4 倍，甲比乙大嗎？",
+   "answer": "是",
+   "explanation": "5/4 比 1 大，所以甲比乙大。"
+  },
+  {
+   "id": "g6-math-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在邊長 10 公分的正方形裡剪下最大的圓，剩下幾平方公分？（圓周率用 3.14）",
+   "options": [
+    "68.6 平方公分",
+    "21.5 平方公分",
+    "78.5 平方公分",
+    "31.4 平方公分"
+   ],
+   "answer": "21.5 平方公分",
+   "explanation": "圓的半徑是 5，面積是 78.5，100－78.5＝21.5。"
+  },
+  {
+   "id": "g6-math-022",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "圓的半徑變成 2 倍，圓周長也會變成 2 倍嗎？",
+   "answer": "是",
+   "explanation": "圓周長＝半徑×2×圓周率，半徑變 2 倍，圓周長也變 2 倍。"
+  },
+  {
+   "id": "g6-math-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "9÷0.5 等於多少？",
+   "options": [
+    "4.5",
+    "1.8",
+    "18",
+    "180"
+   ],
+   "answer": "18",
+   "explanation": "9÷0.5＝90÷5＝18。"
+  },
+  {
+   "id": "g6-math-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "媽媽的年齡是小美的 4 倍，兩人相差 36 歲，小美幾歲？",
+   "options": [
+    "12 歲",
+    "9 歲",
+    "48 歲",
+    "27 歲"
+   ],
+   "answer": "12 歲",
+   "explanation": "相差的是 4－1＝3 倍，36÷3＝12。"
+  },
+  {
+   "id": "g6-math-025",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "柱體的底面積和高都變成 2 倍，體積會變成 2 倍嗎？",
+   "answer": "否",
+   "explanation": "體積＝底面積×高，2×2＝4，體積會變成 4 倍。"
+  },
+  {
+   "id": "g6-math-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "圓形圖把全部的資料畫成一個圓，各部分的百分率加起來是多少？",
+   "options": [
+    "360%",
+    "100%",
+    "90%",
+    "50%"
+   ],
+   "answer": "100%",
+   "explanation": "整個圓代表全體，也就是 100%。"
+  },
+  {
+   "id": "g6-math-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "圓周長 62.8 公分的圓，半徑大約是幾公分？（圓周率用 3.14）",
+   "options": [
+    "5 公分",
+    "31.4 公分",
+    "10 公分",
+    "20 公分"
+   ],
+   "answer": "10 公分",
+   "explanation": "直徑是 62.8÷3.14＝20，半徑是 10。"
+  },
+  {
+   "id": "g6-math-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲數＝2×2×3×5，乙數＝2×3×3×7，兩數的最大公因數是多少？",
+   "options": [
+    "6",
+    "36",
+    "12",
+    "1260"
+   ],
+   "answer": "6",
+   "explanation": "兩數共同的質因數是 2 和 3，2×3＝6。"
+  },
+  {
+   "id": "g6-math-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "4/5 除以 2/5 等於多少？",
+   "options": [
+    "8/25",
+    "1/2",
+    "2/5",
+    "2"
+   ],
+   "answer": "2",
+   "explanation": "分母相同，4 個 1/5 裡有 2 個「2 個 1/5」，答案是 2。"
+  },
+  {
+   "id": "g6-math-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲數的 3/4 是 18，甲數的 5/6 是多少？",
+   "options": [
+    "24",
+    "15",
+    "30",
+    "20"
+   ],
+   "answer": "20",
+   "explanation": "甲數是 18÷3×4＝24，24×5/6＝20。"
+  },
+  {
+   "id": "g6-math-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "柱體的底面積是 20 平方公分，高是 6 公分，體積是幾立方公分？",
+   "options": [
+    "40 立方公分",
+    "120 立方公分",
+    "26 立方公分",
+    "60 立方公分"
+   ],
+   "answer": "120 立方公分",
+   "explanation": "柱體體積＝底面積×高，20×6＝120。"
+  },
+  {
+   "id": "g6-math-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "4 公升的果汁，每 2/3 公升裝一瓶，剛好裝完，一共裝了幾瓶？",
+   "options": [
+    "8 瓶",
+    "3 瓶",
+    "6 瓶",
+    "12 瓶"
+   ],
+   "answer": "6 瓶",
+   "explanation": "4 除以 2/3，等於 4×3/2＝6。"
+  },
+  {
+   "id": "g6-math-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三角柱的底面是直角三角形，直角的兩邊是 3 和 4 公分，柱高 10 公分，體積是幾立方公分？",
+   "options": [
+    "60 立方公分",
+    "120 立方公分",
+    "50 立方公分",
+    "70 立方公分"
+   ],
+   "answer": "60 立方公分",
+   "explanation": "底面積是 3×4÷2＝6，6×10＝60。"
+  },
+  {
+   "id": "g6-math-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "除以 3/7，和乘以哪一個數的結果一樣？",
+   "options": [
+    "4/7",
+    "3/7",
+    "10/7",
+    "7/3"
+   ],
+   "answer": "7/3",
+   "explanation": "除以一個分數，等於乘以它的倒數；3/7 的倒數是 7/3。"
+  },
+  {
+   "id": "g6-math-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "半徑 10 公分的半圓形，周長（含直徑）大約是幾公分？（圓周率用 3.14）",
+   "options": [
+    "51.4 公分",
+    "62.8 公分",
+    "31.4 公分",
+    "41.4 公分"
+   ],
+   "answer": "51.4 公分",
+   "explanation": "弧長是 31.4，再加直徑 20，是 51.4。"
+  },
+  {
+   "id": "g6-math-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "圓心角 60 度、半徑 6 公分的扇形，弧長大約是幾公分？（圓周率用 3.14）",
+   "options": [
+    "37.68 公分",
+    "18.84 公分",
+    "6.28 公分",
+    "3.14 公分"
+   ],
+   "answer": "6.28 公分",
+   "explanation": "圓周長是 6×2×3.14＝37.68，取 1/6 是 6.28。"
+  },
+  {
+   "id": "g6-math-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一個算式的商比 2.4 大？",
+   "options": [
+    "2.4÷1.2",
+    "2.4÷0.8",
+    "2.4÷1",
+    "2.4÷1.6"
+   ],
+   "answer": "2.4÷0.8",
+   "explanation": "除數比 1 小時，商才會比被除數大。"
+  },
+  {
+   "id": "g6-math-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把 60 做質因數分解，結果是哪一個？",
+   "options": [
+    "2×3×5",
+    "2×3×3×5",
+    "2×2×2×5",
+    "2×2×3×5"
+   ],
+   "answer": "2×2×3×5",
+   "explanation": "60＝2×30＝2×2×15＝2×2×3×5，每個都是質數。"
+  },
+  {
+   "id": "g6-math-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩條緞帶長 48 公分和 36 公分，都剪成一樣長的小段，沒有剩下，每段最長是幾公分？",
+   "options": [
+    "6 公分",
+    "18 公分",
+    "12 公分",
+    "144 公分"
+   ],
+   "answer": "12 公分",
+   "explanation": "求 48 和 36 的最大公因數，是 12。"
+  },
+  {
+   "id": "g6-math-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從 1 到 20，一共有幾個質數？",
+   "options": [
+    "8 個",
+    "10 個",
+    "9 個",
+    "7 個"
+   ],
+   "answer": "8 個",
+   "explanation": "有 2、3、5、7、11、13、17、19，共 8 個。"
+  },
+  {
+   "id": "g6-math-041",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "甲 2 小時走 9 公里，乙 3 小時走 12 公里，乙的平均速度比較快嗎？",
+   "answer": "否",
+   "explanation": "甲的時速是 4.5 公里，乙的時速是 4 公里，甲比較快。"
+  },
+  {
+   "id": "g6-math-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "雞和兔共 10 隻，一共有 28 隻腳，兔有幾隻？",
+   "options": [
+    "5 隻",
+    "4 隻",
+    "7 隻",
+    "6 隻"
+   ],
+   "answer": "4 隻",
+   "explanation": "全部當成雞是 20 隻腳，多 8 隻腳，8÷2＝4 隻兔。"
+  },
+  {
+   "id": "g6-math-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "去程 60 公里花了 1 小時，原路回來花了 2 小時，來回的平均時速是幾公里？",
+   "options": [
+    "60 公里",
+    "30 公里",
+    "45 公里",
+    "40 公里"
+   ],
+   "answer": "40 公里",
+   "explanation": "全程 120 公里，共花 3 小時，120÷3＝40。"
+  },
+  {
+   "id": "g6-math-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "紅花 20 朵，白花 8 朵。以紅花的數量為基準量，白花是紅花的幾倍？",
+   "options": [
+    "2/5 倍",
+    "3/5 倍",
+    "5/2 倍",
+    "12 倍"
+   ],
+   "answer": "2/5 倍",
+   "explanation": "比較量÷基準量，8÷20＝2/5。"
+  },
+  {
+   "id": "g6-math-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "7.5 公升的油重 6 公斤，這種油 1 公斤是幾公升？",
+   "options": [
+    "0.8 公升",
+    "1.5 公升",
+    "1.25 公升",
+    "45 公升"
+   ],
+   "answer": "1.25 公升",
+   "explanation": "求 1 公斤有幾公升，用公升數除以公斤數，7.5÷6＝1.25。"
+  },
+  {
+   "id": "g6-math-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "船在靜水中的時速是 15 公里，水流時速是 3 公里，順流 2 小時可以走幾公里？",
+   "options": [
+    "30 公里",
+    "36 公里",
+    "33 公里",
+    "24 公里"
+   ],
+   "answer": "36 公里",
+   "explanation": "順流時速是 15＋3＝18 公里，18×2＝36。"
+  },
+  {
+   "id": "g6-math-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安和小美把 40 張貼紙依 3：5 分完，小安分到幾張？",
+   "options": [
+    "8 張",
+    "24 張",
+    "25 張",
+    "15 張"
+   ],
+   "answer": "15 張",
+   "explanation": "全部是 3＋5＝8 份，1 份是 5 張，小安有 3 份，是 15 張。"
+  },
+  {
+   "id": "g6-math-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安有 60 張卡片，比小美多了小美張數的 1/5，小美有幾張？",
+   "options": [
+    "48 張",
+    "50 張",
+    "55 張",
+    "72 張"
+   ],
+   "answer": "50 張",
+   "explanation": "小美是 1，小安是 6/5，60 除以 6/5 是 50。"
+  },
+  {
+   "id": "g6-math-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "甲、乙兩車同時同地往同方向開，時速分別是 80 和 60 公里，3 小時後相距幾公里？",
+   "options": [
+    "60 公里",
+    "420 公里",
+    "20 公里",
+    "140 公里"
+   ],
+   "answer": "60 公里",
+   "explanation": "每小時相差 20 公里，3 小時相差 60 公里。"
+  },
+  {
+   "id": "g6-math-050",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1.2 公斤的櫻桃賣 540 元，照這樣算，買 0.8 公斤要付多少元？",
+   "options": [
+    "675 元",
+    "432 元",
+    "360 元",
+    "450 元"
+   ],
+   "answer": "360 元",
+   "explanation": "1 公斤是 540÷1.2＝450 元，450×0.8＝360。"
+  },
+  {
+   "id": "g6-math-051",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "都跑 100 公尺，甲用 16 秒，乙用 18 秒，甲跑得比較快嗎？",
+   "answer": "是",
+   "explanation": "距離一樣，花的時間愈少，速度愈快。"
+  },
+  {
+   "id": "g6-math-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "早餐店有 4 種主餐和 2 種飲料，主餐和飲料各選一種，有幾種搭配？",
+   "options": [
+    "8 種",
+    "4 種",
+    "6 種",
+    "16 種"
+   ],
+   "answer": "8 種",
+   "explanation": "每種主餐都可以配 2 種飲料，4×2＝8。"
+  },
+  {
+   "id": "g6-math-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "紅燈每 12 秒閃一次，藍燈每 18 秒閃一次。兩燈同時閃後，最少再過幾秒又會同時閃？",
+   "options": [
+    "216 秒",
+    "30 秒",
+    "6 秒",
+    "36 秒"
+   ],
+   "answer": "36 秒",
+   "explanation": "求 12 和 18 的最小公倍數，是 36。"
+  },
+  {
+   "id": "g6-math-054",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "2：3 和 3：2 的比值一樣嗎？",
+   "answer": "否",
+   "explanation": "2：3 的比值是 2/3，3：2 的比值是 3/2，不一樣。"
+  },
+  {
+   "id": "g6-math-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲數和乙數的比是 2：3，甲數比乙數少 8，乙數是多少？",
+   "options": [
+    "40",
+    "24",
+    "16",
+    "12"
+   ],
+   "answer": "24",
+   "explanation": "相差 1 份，1 份就是 8，乙數有 3 份，是 24。"
+  },
+  {
+   "id": "g6-math-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "六年級有 80 人，其中 45% 是女生，男生有幾人？",
+   "options": [
+    "36 人",
+    "35 人",
+    "44 人",
+    "55 人"
+   ],
+   "answer": "44 人",
+   "explanation": "男生佔 1－45%＝55%，80×0.55＝44。"
+  },
+  {
+   "id": "g6-math-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "以姊姊的存款為 1，妹妹的存款是 2/3。改以妹妹的存款為 1，姊姊的存款是多少？",
+   "options": [
+    "5/3",
+    "1/3",
+    "2/3",
+    "3/2"
+   ],
+   "answer": "3/2",
+   "explanation": "基準量和比較量交換，就用倒數，1 除以 2/3 是 3/2。"
+  },
+  {
+   "id": "g6-math-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "圓愈大，圓周率也會愈大嗎？",
+   "answer": "否",
+   "explanation": "圓周率是圓周長除以直徑的值，不論圓的大小都一樣。"
+  },
+  {
+   "id": "g6-math-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "圓形水池的直徑是 8 公尺，面積大約是幾平方公尺？（圓周率用 3.14）",
+   "options": [
+    "25.12 平方公尺",
+    "200.96 平方公尺",
+    "50.24 平方公尺",
+    "100.48 平方公尺"
+   ],
+   "answer": "50.24 平方公尺",
+   "explanation": "半徑是 4 公尺，4×4×3.14＝50.24。"
+  },
+  {
+   "id": "g6-math-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "5：8＝15：□，□ 是多少？",
+   "options": [
+    "40",
+    "24",
+    "12",
+    "18"
+   ],
+   "answer": "24",
+   "explanation": "前項 5 變成 15，是乘以 3，後項也要乘以 3，8×3＝24。"
+  },
+  {
+   "id": "g6-math-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一條路在 1：2000 的地圖上長 10 公分，在 1：5000 的地圖上長幾公分？",
+   "options": [
+    "4 公分",
+    "25 公分",
+    "50 公分",
+    "2 公分"
+   ],
+   "answer": "4 公分",
+   "explanation": "實際長 10×2000＝20000 公分，20000÷5000＝4。"
+  },
+  {
+   "id": "g6-math-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "爸爸 40 歲，兒子 10 歲。再過幾年，爸爸的年齡是兒子的 3 倍？",
+   "options": [
+    "10 年",
+    "3 年",
+    "15 年",
+    "5 年"
+   ],
+   "answer": "5 年",
+   "explanation": "年齡差永遠是 30 歲，差 2 倍時兒子 15 歲，再過 5 年。"
+  },
+  {
+   "id": "g6-math-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個數是質數？",
+   "options": [
+    "9",
+    "17",
+    "15",
+    "21"
+   ],
+   "answer": "17",
+   "explanation": "17 的因數只有 1 和 17，所以是質數。"
+  },
+  {
+   "id": "g6-math-064",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "12/35 是最簡分數嗎？",
+   "answer": "是",
+   "explanation": "12 和 35 互質，不能再約分，所以是最簡分數。"
+  },
+  {
+   "id": "g6-math-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "男生和女生的人數比是 4：3，女生有 12 人，男生有幾人？",
+   "options": [
+    "28 人",
+    "13 人",
+    "16 人",
+    "9 人"
+   ],
+   "answer": "16 人",
+   "explanation": "女生 3 份是 12 人，1 份是 4 人，男生 4 份是 16 人。"
+  },
+  {
+   "id": "g6-math-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "時速 72 公里，等於分速幾公尺？",
+   "options": [
+    "1200 公尺",
+    "432 公尺",
+    "7200 公尺",
+    "120 公尺"
+   ],
+   "answer": "1200 公尺",
+   "explanation": "72 公里是 72000 公尺，72000÷60＝1200。"
+  },
+  {
+   "id": "g6-math-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1 張方桌坐 4 人，每多併 1 張桌子可以多坐 2 人。8 張桌子併成一排可以坐幾人？",
+   "options": [
+    "16 人",
+    "18 人",
+    "20 人",
+    "32 人"
+   ],
+   "answer": "18 人",
+   "explanation": "第 1 張坐 4 人，再多 7 張，4＋2×7＝18。"
+  },
+  {
+   "id": "g6-math-068",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "想看各種飲料的銷量各佔全部的多少，用圓形圖比用折線圖適合嗎？",
+   "answer": "是",
+   "explanation": "圓形圖適合看部分佔全體的多少，折線圖適合看變化。"
+  },
+  {
+   "id": "g6-math-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3/5 公斤的茶葉賣 360 元，照這樣算，1 公斤賣多少元？",
+   "options": [
+    "216 元",
+    "900 元",
+    "600 元",
+    "120 元"
+   ],
+   "answer": "600 元",
+   "explanation": "360 除以 3/5，等於 360×5/3＝600。"
+  },
+  {
+   "id": "g6-math-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "7.2÷0.45 等於多少？",
+   "options": [
+    "1.6",
+    "160",
+    "3.24",
+    "16"
+   ],
+   "answer": "16",
+   "explanation": "7.2÷0.45＝720÷45＝16。"
+  },
+  {
+   "id": "g6-math-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3 除以 1/4 等於多少？",
+   "options": [
+    "12",
+    "3/4",
+    "7",
+    "4/3"
+   ],
+   "answer": "12",
+   "explanation": "3 裡面有 12 個 1/4；也可以算 3×4＝12。"
+  },
+  {
+   "id": "g6-math-072",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一個數乘以 0.4 得到 3.2，這個數除以 0.4 是多少？",
+   "options": [
+    "3.2",
+    "8",
+    "1.28",
+    "20"
+   ],
+   "answer": "20",
+   "explanation": "這個數是 3.2÷0.4＝8，8÷0.4＝20。"
+  },
+  {
+   "id": "g6-math-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "三角形有一個角是 50 度，畫成 2 倍放大圖後，這個角是幾度？",
+   "options": [
+    "52 度",
+    "50 度",
+    "100 度",
+    "25 度"
+   ],
+   "answer": "50 度",
+   "explanation": "放大或縮小時，邊長會改變，角度不變。"
+  },
+  {
+   "id": "g6-math-074",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "全班 30 人中有 28 人戴眼鏡，隨便請一位同學上臺，他很可能有戴眼鏡嗎？",
+   "answer": "是",
+   "explanation": "戴眼鏡的有 28 人，比沒戴的 2 人多很多，所以很有可能。"
+  },
+  {
+   "id": "g6-math-075",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "91 的質因數有哪些？",
+   "options": [
+    "7 和 13",
+    "3 和 31",
+    "1 和 91",
+    "只有 91"
+   ],
+   "answer": "7 和 13",
+   "explanation": "91＝7×13，7 和 13 都是質數；1 不是質數。"
+  },
+  {
+   "id": "g6-math-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2 公升的牛奶，每 0.4 公升裝一杯，一共可以裝幾杯？",
+   "options": [
+    "8 杯",
+    "0.8 杯",
+    "5 杯",
+    "50 杯"
+   ],
+   "answer": "5 杯",
+   "explanation": "2÷0.4＝20÷4＝5。"
+  },
+  {
+   "id": "g6-math-077",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "時速 90 公里，等於秒速幾公尺？",
+   "options": [
+    "25 公尺",
+    "250 公尺",
+    "1500 公尺",
+    "15 公尺"
+   ],
+   "answer": "25 公尺",
+   "explanation": "90 公里是 90000 公尺，1 小時是 3600 秒，90000÷3600＝25。"
+  },
+  {
+   "id": "g6-math-078",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "比的前項和後項都乘以 4，比值會不變嗎？",
+   "answer": "是",
+   "explanation": "前項和後項同乘以一個不是 0 的數，比值不變。"
+  },
+  {
+   "id": "g6-math-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一條繩子長 3/4 公尺，每 1/8 公尺剪一段，一共可以剪成幾段？",
+   "options": [
+    "8 段",
+    "3 段",
+    "24 段",
+    "6 段"
+   ],
+   "answer": "6 段",
+   "explanation": "3/4 除以 1/8，等於 3/4×8＝6。"
+  },
+  {
+   "id": "g6-math-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "圓柱的底面半徑是 2 公分，高 10 公分，體積大約是幾立方公分？（圓周率用 3.14）",
+   "options": [
+    "40 立方公分",
+    "125.6 立方公分",
+    "251.2 立方公分",
+    "62.8 立方公分"
+   ],
+   "answer": "125.6 立方公分",
+   "explanation": "底面積是 2×2×3.14＝12.56，12.56×10＝125.6。"
+  },
+  {
+   "id": "g6-math-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把 2/3：1/2 化成最簡單整數比，是哪一個？",
+   "options": [
+    "2：1",
+    "3：4",
+    "4：3",
+    "1：3"
+   ],
+   "answer": "4：3",
+   "explanation": "前項和後項同乘以 6，得到 4：3。"
+  },
+  {
+   "id": "g6-math-082",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一個大於 0 的數除以真分數，商會比原來的數大嗎？",
+   "answer": "是",
+   "explanation": "真分數比 1 小，除數比 1 小，商就比被除數大。"
+  },
+  {
+   "id": "g6-math-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "糖和水的重量比是 2：7，用 6 公克的糖，要加多少公克的水？",
+   "options": [
+    "11 公克",
+    "28 公克",
+    "42 公克",
+    "21 公克"
+   ],
+   "answer": "21 公克",
+   "explanation": "糖從 2 變成 6，是 3 倍，水也要 3 倍，7×3＝21。"
+  },
+  {
+   "id": "g6-math-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "前 2 小時一共騎了 30 公里，後 1 小時騎了 12 公里，全程的平均時速是幾公里？",
+   "options": [
+    "21 公里",
+    "42 公里",
+    "14 公里",
+    "13.5 公里"
+   ],
+   "answer": "14 公里",
+   "explanation": "(30＋12)÷(2＋1)＝14，不能只把兩段的時速平均。"
+  },
+  {
+   "id": "g6-math-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小美每分鐘走 60 公尺，走了 15 分鐘，一共走幾公尺？",
+   "options": [
+    "600 公尺",
+    "900 公尺",
+    "75 公尺",
+    "90 公尺"
+   ],
+   "answer": "900 公尺",
+   "explanation": "距離＝速度×時間，60×15＝900。"
+  },
+  {
+   "id": "g6-math-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "圓的半徑變成原來的 2 倍，面積會變成原來的幾倍？",
+   "options": [
+    "4 倍",
+    "2 倍",
+    "3 倍",
+    "8 倍"
+   ],
+   "answer": "4 倍",
+   "explanation": "面積用半徑×半徑，2×2＝4，所以是 4 倍。"
+  },
+  {
+   "id": "g6-math-087",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "同一條路，畫在比例尺 1：1000 的地圖上，會比畫在 1：5000 的地圖上長嗎？",
+   "answer": "是",
+   "explanation": "實際長度一樣，縮小 1000 倍的圖比縮小 5000 倍的長。"
+  },
+  {
+   "id": "g6-math-088",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "6÷0.3 的商比 6 大嗎？",
+   "answer": "是",
+   "explanation": "除數 0.3 比 1 小，商會比被除數大，6÷0.3＝20。"
+  },
+  {
+   "id": "g6-math-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "半徑 10 公分的圓，面積大約是幾平方公分？（圓周率用 3.14）",
+   "options": [
+    "62.8 平方公分",
+    "628 平方公分",
+    "31.4 平方公分",
+    "314 平方公分"
+   ],
+   "answer": "314 平方公分",
+   "explanation": "圓面積＝半徑×半徑×圓周率，10×10×3.14＝314。"
+  },
+  {
+   "id": "g6-math-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把 0.6：1.5 化成最簡單整數比，是哪一個？",
+   "options": [
+    "3：5",
+    "6：15",
+    "2：5",
+    "5：2"
+   ],
+   "answer": "2：5",
+   "explanation": "同乘以 10 是 6：15，再同除以 3，得到 2：5。"
+  },
+  {
+   "id": "g6-math-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安 2/3 小時走 2 又 1/2 公里，照這樣走，1 小時走幾公里？",
+   "options": [
+    "3 又 1/6 公里",
+    "3 又 3/4 公里",
+    "3 又 1/4 公里",
+    "1 又 2/3 公里"
+   ],
+   "answer": "3 又 3/4 公里",
+   "explanation": "2 又 1/2 除以 2/3，等於 5/2×3/2＝15/4＝3 又 3/4。"
+  },
+  {
+   "id": "g6-math-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "直徑 10 公分的圓，圓周長大約是幾公分？（圓周率用 3.14）",
+   "options": [
+    "31.4 公分",
+    "78.5 公分",
+    "15.7 公分",
+    "62.8 公分"
+   ],
+   "answer": "31.4 公分",
+   "explanation": "圓周長＝直徑×圓周率，10×3.14＝31.4。"
+  },
+  {
+   "id": "g6-math-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "6 和 8 的最小公倍數是多少？",
+   "options": [
+    "48",
+    "24",
+    "2",
+    "14"
+   ],
+   "answer": "24",
+   "explanation": "6 的倍數有 6、12、18、24，24 也是 8 的倍數，而且最小。"
+  },
+  {
+   "id": "g6-math-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一組的兩個數互質？",
+   "options": [
+    "8 和 15",
+    "6 和 9",
+    "12 和 20",
+    "14 和 21"
+   ],
+   "answer": "8 和 15",
+   "explanation": "8 和 15 的公因數只有 1，所以互質。"
+  },
+  {
+   "id": "g6-math-095",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "甲數比乙數多乙數的 1/4，那麼乙數比甲數少甲數的 1/4 嗎？",
+   "answer": "否",
+   "explanation": "乙是 4 份時甲是 5 份，乙比甲少的是甲的 1/5。"
+  },
+  {
+   "id": "g6-math-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "汽車 3 小時行駛 210 公里，平均每小時行駛幾公里？",
+   "options": [
+    "207 公里",
+    "630 公里",
+    "70 公里",
+    "60 公里"
+   ],
+   "answer": "70 公里",
+   "explanation": "速度＝距離÷時間，210÷3＝70。"
+  },
+  {
+   "id": "g6-math-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "圓心角 90 度的扇形，面積是同半徑圓面積的幾分之幾？",
+   "options": [
+    "1/2",
+    "1/9",
+    "1/3",
+    "1/4"
+   ],
+   "answer": "1/4",
+   "explanation": "一圈是 360 度，90÷360＝1/4。"
+  },
+  {
+   "id": "g6-math-098",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩人相距 900 公尺，同時出發面對面走，分速分別是 70 和 80 公尺，幾分鐘後相遇？",
+   "options": [
+    "12 分鐘",
+    "90 分鐘",
+    "150 分鐘",
+    "6 分鐘"
+   ],
+   "answer": "6 分鐘",
+   "explanation": "兩人每分鐘共走 150 公尺，900÷150＝6。"
+  },
+  {
+   "id": "g6-math-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "5/6 除以 2/3 等於多少？",
+   "options": [
+    "10/9",
+    "4/5",
+    "5/4",
+    "5/9"
+   ],
+   "answer": "5/4",
+   "explanation": "5/6×3/2＝15/12＝5/4。"
+  },
+  {
+   "id": "g6-math-100",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "8 除以 1/2，答案是 4 嗎？",
+   "answer": "否",
+   "explanation": "8 除以 1/2 是算 8 裡面有幾個 1/2，8×2＝16。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

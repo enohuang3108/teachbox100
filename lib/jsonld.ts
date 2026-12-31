@@ -1,5 +1,5 @@
 /**
- * JSON-LD schema utilities for TeachBox100
+ * JSON-LD schema utilities
  */
 
 import { appInfo, hubOf, hubs, pages } from "@/app/pages.config";
@@ -37,14 +37,16 @@ export function getWebsiteSchema(): JsonLdSchema {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": appInfo.title,
+    // Google 搜尋結果上方的網站名稱讀這裡，只放名字
+    "name": appInfo.name,
+    "alternateName": "TeachBox100",
     "description": appInfo.description,
     "url": BASE_URL,
     "inLanguage": "zh-TW",
     "audience": COMMON_AUDIENCE,
     "mainEntityOfPage": {
       "@type": "EducationalOrganization",
-      "name": "TeachBox100",
+      "name": appInfo.name,
       "description": "台灣互動式教學平台",
       "audience": COMMON_AUDIENCE
     }
@@ -58,7 +60,7 @@ export function getOrganizationSchema(): JsonLdSchema {
   return {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "name": "TeachBox100",
+    "name": appInfo.name,
     "description": appInfo.description,
     "url": BASE_URL,
     "logo": `${BASE_URL}${appInfo.imageSrc}`,
@@ -101,10 +103,10 @@ export function getLearningResourceSchema(pageKey: string): JsonLdSchema {
       "targetDescription": CURRICULUM[code],
     })),
     "audience": COMMON_AUDIENCE,
-    "publisher": { "@type": "EducationalOrganization", "name": "TeachBox100", "url": BASE_URL },
+    "publisher": { "@type": "EducationalOrganization", "name": appInfo.name, "url": BASE_URL },
     "isPartOf": {
       "@type": "WebSite",
-      "name": appInfo.title,
+      "name": appInfo.name,
       "url": BASE_URL
     }
   };
@@ -168,7 +170,7 @@ export function getHubSchema(hubKey: string): JsonLdSchema {
     "audience": COMMON_AUDIENCE,
     "isPartOf": {
       "@type": "WebSite",
-      "name": appInfo.title,
+      "name": appInfo.name,
       "url": BASE_URL,
     },
     "mainEntity": {

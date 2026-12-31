@@ -1,0 +1,346 @@
+{
+ "questions": {
+  "g8-physchem-001": {
+   "topic": "物質與水溶液"
+  },
+  "g8-physchem-002": {
+   "topic": "元素與原子",
+   "check": "11"
+  },
+  "g8-physchem-003": {
+   "topic": "物質與水溶液",
+   "check": "20/(20+80)*100"
+  },
+  "g8-physchem-004": {
+   "topic": "光與顏色"
+  },
+  "g8-physchem-005": {
+   "topic": "力壓力與浮力",
+   "check": "60/300"
+  },
+  "g8-physchem-006": {
+   "topic": "酸鹼鹽與反應速率"
+  },
+  "g8-physchem-007": {
+   "topic": "熱"
+  },
+  "g8-physchem-008": {
+   "topic": "測量與密度",
+   "check": "1/2"
+  },
+  "g8-physchem-009": {
+   "topic": "酸鹼鹽與反應速率"
+  },
+  "g8-physchem-010": {
+   "topic": "物質與水溶液",
+   "check": "10"
+  },
+  "g8-physchem-011": {
+   "topic": "酸鹼鹽與反應速率"
+  },
+  "g8-physchem-012": {
+   "topic": "化學反應與氧化還原"
+  },
+  "g8-physchem-013": {
+   "topic": "光與顏色"
+  },
+  "g8-physchem-014": {
+   "topic": "有機化合物"
+  },
+  "g8-physchem-015": {
+   "topic": "元素與原子",
+   "check": "6+12+6"
+  },
+  "g8-physchem-016": {
+   "topic": "化學反應與氧化還原"
+  },
+  "g8-physchem-017": {
+   "topic": "力壓力與浮力"
+  },
+  "g8-physchem-018": {
+   "topic": "力壓力與浮力",
+   "check": "2*30/10"
+  },
+  "g8-physchem-019": {
+   "topic": "熱"
+  },
+  "g8-physchem-020": {
+   "topic": "化學反應與氧化還原",
+   "source": "https://en.wikipedia.org/wiki/Magnesium"
+  },
+  "g8-physchem-021": {
+   "topic": "測量與密度"
+  },
+  "g8-physchem-022": {
+   "topic": "聲音"
+  },
+  "g8-physchem-023": {
+   "topic": "力壓力與浮力",
+   "check": "50-30"
+  },
+  "g8-physchem-024": {
+   "topic": "力壓力與浮力",
+   "check": "5/10*200"
+  },
+  "g8-physchem-025": {
+   "topic": "測量與密度"
+  },
+  "g8-physchem-026": {
+   "topic": "光與顏色"
+  },
+  "g8-physchem-027": {
+   "topic": "聲音"
+  },
+  "g8-physchem-028": {
+   "topic": "力壓力與浮力",
+   "check": "5"
+  },
+  "g8-physchem-029": {
+   "topic": "測量與密度"
+  },
+  "g8-physchem-030": {
+   "topic": "元素與原子",
+   "source": "https://en.wikipedia.org/wiki/J._J._Thomson"
+  },
+  "g8-physchem-031": {
+   "topic": "聲音"
+  },
+  "g8-physchem-032": {
+   "topic": "光與顏色"
+  },
+  "g8-physchem-033": {
+   "topic": "光與顏色",
+   "check": "90-30"
+  },
+  "g8-physchem-034": {
+   "topic": "聲音",
+   "source": "https://en.wikipedia.org/wiki/Speed_of_sound"
+  },
+  "g8-physchem-035": {
+   "topic": "化學反應與氧化還原",
+   "check": "10+4"
+  },
+  "g8-physchem-036": {
+   "topic": "測量與密度",
+   "check": "(210-50)/(250-50)"
+  },
+  "g8-physchem-037": {
+   "topic": "光與顏色"
+  },
+  "g8-physchem-038": {
+   "topic": "聲音",
+   "source": "https://en.wikipedia.org/wiki/Speed_of_sound"
+  },
+  "g8-physchem-039": {
+   "topic": "熱"
+  },
+  "g8-physchem-040": {
+   "topic": "測量與密度",
+   "check": "54/20"
+  },
+  "g8-physchem-041": {
+   "topic": "化學反應與氧化還原"
+  },
+  "g8-physchem-042": {
+   "topic": "聲音"
+  },
+  "g8-physchem-043": {
+   "topic": "力壓力與浮力",
+   "source": "https://en.wikipedia.org/wiki/Standard_atmosphere_(unit)"
+  },
+  "g8-physchem-044": {
+   "topic": "元素與原子",
+   "source": "https://en.wikipedia.org/wiki/Iron"
+  },
+  "g8-physchem-045": {
+   "topic": "光與顏色"
+  },
+  "g8-physchem-046": {
+   "topic": "聲音",
+   "check": "340*2/2"
+  },
+  "g8-physchem-047": {
+   "topic": "化學反應與氧化還原"
+  },
+  "g8-physchem-048": {
+   "topic": "物質與水溶液"
+  },
+  "g8-physchem-049": {
+   "topic": "元素與原子",
+   "source": "https://en.wikipedia.org/wiki/Rutherford_scattering_experiments"
+  },
+  "g8-physchem-050": {
+   "topic": "酸鹼鹽與反應速率"
+  },
+  "g8-physchem-051": {
+   "topic": "物質與水溶液"
+  },
+  "g8-physchem-052": {
+   "topic": "化學反應與氧化還原"
+  },
+  "g8-physchem-053": {
+   "topic": "元素與原子"
+  },
+  "g8-physchem-054": {
+   "topic": "力壓力與浮力"
+  },
+  "g8-physchem-055": {
+   "topic": "聲音",
+   "source": "https://en.wikipedia.org/wiki/Ultrasound"
+  },
+  "g8-physchem-056": {
+   "topic": "物質與水溶液",
+   "check": "3/1000000*1000000"
+  },
+  "g8-physchem-057": {
+   "topic": "測量與密度"
+  },
+  "g8-physchem-058": {
+   "topic": "元素與原子"
+  },
+  "g8-physchem-059": {
+   "topic": "光與顏色"
+  },
+  "g8-physchem-060": {
+   "topic": "光與顏色"
+  },
+  "g8-physchem-061": {
+   "topic": "物質與水溶液"
+  },
+  "g8-physchem-062": {
+   "topic": "測量與密度",
+   "source": "https://www.usgs.gov/water-science-school/science/water-density"
+  },
+  "g8-physchem-063": {
+   "topic": "測量與密度",
+   "source": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+  },
+  "g8-physchem-064": {
+   "topic": "物質與水溶液"
+  },
+  "g8-physchem-065": {
+   "topic": "熱"
+  },
+  "g8-physchem-066": {
+   "topic": "酸鹼鹽與反應速率"
+  },
+  "g8-physchem-067": {
+   "topic": "聲音"
+  },
+  "g8-physchem-068": {
+   "topic": "物質與水溶液"
+  },
+  "g8-physchem-069": {
+   "topic": "光與顏色",
+   "source": "https://en.wikipedia.org/wiki/Speed_of_light"
+  },
+  "g8-physchem-070": {
+   "topic": "元素與原子"
+  },
+  "g8-physchem-071": {
+   "topic": "熱"
+  },
+  "g8-physchem-072": {
+   "topic": "有機化合物",
+   "source": "https://en.wikipedia.org/wiki/Liquefied_petroleum_gas"
+  },
+  "g8-physchem-073": {
+   "topic": "酸鹼鹽與反應速率"
+  },
+  "g8-physchem-074": {
+   "topic": "熱",
+   "check": "200*1*(50-20)"
+  },
+  "g8-physchem-075": {
+   "topic": "有機化合物",
+   "source": "https://en.wikipedia.org/wiki/Ethyl_acetate"
+  },
+  "g8-physchem-076": {
+   "topic": "元素與原子"
+  },
+  "g8-physchem-077": {
+   "topic": "有機化合物"
+  },
+  "g8-physchem-078": {
+   "topic": "酸鹼鹽與反應速率"
+  },
+  "g8-physchem-079": {
+   "topic": "測量與密度",
+   "check": "45-30"
+  },
+  "g8-physchem-080": {
+   "topic": "元素與原子",
+   "check": "17+18"
+  },
+  "g8-physchem-081": {
+   "topic": "力壓力與浮力"
+  },
+  "g8-physchem-082": {
+   "topic": "光與顏色"
+  },
+  "g8-physchem-083": {
+   "topic": "酸鹼鹽與反應速率",
+   "source": "https://en.wikipedia.org/wiki/Sulfuric_acid"
+  },
+  "g8-physchem-084": {
+   "topic": "元素與原子",
+   "check": "1*2+16"
+  },
+  "g8-physchem-085": {
+   "topic": "酸鹼鹽與反應速率"
+  },
+  "g8-physchem-086": {
+   "topic": "熱"
+  },
+  "g8-physchem-087": {
+   "topic": "熱"
+  },
+  "g8-physchem-088": {
+   "topic": "物質與水溶液"
+  },
+  "g8-physchem-089": {
+   "topic": "化學反應與氧化還原",
+   "check": "2*2"
+  },
+  "g8-physchem-090": {
+   "topic": "化學反應與氧化還原",
+   "source": "https://en.wikipedia.org/wiki/Bleach"
+  },
+  "g8-physchem-091": {
+   "topic": "有機化合物"
+  },
+  "g8-physchem-092": {
+   "topic": "力壓力與浮力",
+   "check": "80"
+  },
+  "g8-physchem-093": {
+   "topic": "熱"
+  },
+  "g8-physchem-094": {
+   "topic": "有機化合物"
+  },
+  "g8-physchem-095": {
+   "topic": "聲音",
+   "check": "340/170"
+  },
+  "g8-physchem-096": {
+   "topic": "熱",
+   "check": "(100*80+300*20)/(100+300)"
+  },
+  "g8-physchem-097": {
+   "topic": "光與顏色",
+   "check": "2+2"
+  },
+  "g8-physchem-098": {
+   "topic": "化學反應與氧化還原",
+   "source": "https://en.wikipedia.org/wiki/Food_browning"
+  },
+  "g8-physchem-099": {
+   "topic": "元素與原子",
+   "source": "https://en.wikipedia.org/wiki/Mercury_(element)"
+  },
+  "g8-physchem-100": {
+   "topic": "酸鹼鹽與反應速率"
+  }
+ }
+}

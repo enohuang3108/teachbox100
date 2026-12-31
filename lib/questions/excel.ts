@@ -1,4 +1,5 @@
-import * as XLSX from "xlsx";
+// SheetJS 壓縮後 155 KB：只有匯入檔案、下載範本時才載，出題遊戲一開頁不用等它
+const loadXlsx = () => import("xlsx");
 import { ANSWER_LENGTH_LIMIT } from "./answer-length";
 import type { Difficulty, Question, QuestionType } from "./types";
 
@@ -86,9 +87,9 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
     }
 
     if (type === "choice") {
-      const options = [raw.選項A, raw.選項B, raw.選項C, raw.選項D]
-        .map(str)
-        .filter((o) => o !== "");
+      // 答案的字母指的是原本那四格，中間留空也不能往前移
+      const cells = [raw.選項A, raw.選項B, raw.選項C, raw.選項D].map(str);
+      const options = cells.filter((o) => o !== "");
       if (options.length < 2) {
         errors.push({ row: rowNum, message: "選擇題至少需要兩個選項" });
         return;
@@ -96,14 +97,14 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
       let answer: string;
       const letterIdx = LETTER_TO_INDEX[answerRaw.toUpperCase()];
       if (letterIdx !== undefined) {
-        if (letterIdx >= options.length) {
+        if (!cells[letterIdx]) {
           errors.push({
             row: rowNum,
             message: `正確答案「${answerRaw}」對應的選項不存在`,
           });
           return;
         }
-        answer = options[letterIdx];
+        answer = cells[letterIdx];
       } else if (options.includes(answerRaw)) {
         answer = answerRaw;
       } else {
@@ -127,10 +128,11 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
 
     if (type === "boolean") {
       const yes = ["是", "對", "true", "○"];
-      const no = ["否", "錯", "false", "✗", "x", "X"];
+      const no = ["否", "錯", "false", "✗", "x"];
+      const said = answerRaw.toLowerCase();
       let answer: string;
-      if (yes.includes(answerRaw)) answer = "是";
-      else if (no.includes(answerRaw)) answer = "否";
+      if (yes.includes(said)) answer = "是";
+      else if (no.includes(said)) answer = "否";
       else {
         errors.push({
           row: rowNum,
@@ -166,10 +168,11 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
 
 // === 瀏覽器端：檔案 → rows ===
 export async function rowsFromFile(file: File): Promise<RawRow[]> {
-  const buf = await file.arrayBuffer();
+  const [buf, XLSX] = await Promise.all([file.arrayBuffer(), loadXlsx()]);
   const wb = XLSX.read(buf, { type: "array" });
   const sheet = wb.Sheets[wb.SheetNames[0]];
-  return XLSX.utils.sheet_to_json<RawRow>(sheet, { defval: "" });
+  // raw: false 拿畫面上顯示的字：50% 不變成 0.5，10:30 不變成 0.4375
+  return XLSX.utils.sheet_to_json<RawRow>(sheet, { defval: "", raw: false });
 }
 
 // === 給 AI 產生題庫用的提示詞 ===
@@ -193,7 +196,7 @@ ${allowShort ? "4. 簡答題：選項欄位留空；正確答案直接填答案�
 ${allowShort ? "5" : "4"}. 解析：可留空，建議簡短說明。
 ${allowShort ? "6" : "5"}. 難度：限填「困難」「普通」「簡單」其中之一；留空視為普通。
 
-【答案長度】每個選項與答案最多 ${ANSWER_LENGTH_LIMIT} 個字（含標點、數字與英文字母）；選擇題的所有選項都須遵守，請使用簡潔詞語，詳細說明放在解析。
+【答案長度】每個選項與答案最多 ${ANSWER_LENGTH_LIMIT} 個字（含標點；英文字母與數字兩個算一個字）；選擇題的所有選項都須遵守，請使用簡潔詞語，詳細說明放在解析。
 
 【範例】
 選擇｜台灣最高的山是？｜玉山｜雪山｜合歡山｜阿里山｜A｜玉山海拔3952公尺｜簡單
@@ -208,7 +211,8 @@ ${allowShort ? "簡答｜台灣最長的河川是？｜｜｜｜｜濁水溪｜�
 export const AI_QUESTION_PROMPT = aiQuestionPrompt();
 
 // === 下載範本 ===
-export function buildTemplateBlob({ allowShort = true } = {}): Blob {
+export async function buildTemplateBlob({ allowShort = true } = {}): Promise<Blob> {
+  const XLSX = await loadXlsx();
   const data = [
     {
       題型: "選擇",

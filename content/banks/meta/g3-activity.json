@@ -1,0 +1,316 @@
+{
+ "questions": {
+  "g3-activity-001": {
+   "topic": "興趣與專長"
+  },
+  "g3-activity-002": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-003": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-004": {
+   "topic": "興趣與專長"
+  },
+  "g3-activity-005": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-006": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-007": {
+   "topic": "興趣與專長"
+  },
+  "g3-activity-008": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-009": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-010": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-011": {
+   "topic": "興趣與專長"
+  },
+  "g3-activity-012": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-013": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-014": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-015": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-016": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-017": {
+   "topic": "居家與戶外安全",
+   "source": "https://news.pts.org.tw/article/517369"
+  },
+  "g3-activity-018": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-019": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-020": {
+   "topic": "興趣與專長"
+  },
+  "g3-activity-021": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-022": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-023": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-024": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-025": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-026": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-027": {
+   "topic": "居家與戶外安全",
+   "source": "https://tfc-taiwan.org.tw/?p=105457"
+  },
+  "g3-activity-028": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-029": {
+   "topic": "興趣與專長"
+  },
+  "g3-activity-030": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-031": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-032": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-033": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-034": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-035": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-036": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-037": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-038": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-039": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-040": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-041": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-042": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-043": {
+   "topic": "居家與戶外安全",
+   "source": "https://www.luzhou.ntpc.gov.tw/userfiles/3081300/files/防溺宣導.pdf"
+  },
+  "g3-activity-044": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-045": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-046": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-047": {
+   "topic": "居家與戶外安全",
+   "source": "https://www.luzhou.ntpc.gov.tw/userfiles/3081300/files/防溺宣導.pdf"
+  },
+  "g3-activity-048": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-049": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-050": {
+   "topic": "社區資源與求助",
+   "source": "https://www.mohw.gov.tw/cp-23-135-1.html"
+  },
+  "g3-activity-051": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-052": {
+   "topic": "社區資源與求助",
+   "source": "https://www.luzhou.ntpc.gov.tw/userfiles/3081300/files/防溺宣導.pdf"
+  },
+  "g3-activity-053": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-054": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-055": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-056": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-057": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-058": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-059": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-060": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-061": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-062": {
+   "topic": "居家與戶外安全",
+   "source": "https://udn.com/news/story/7266/9361253"
+  },
+  "g3-activity-063": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-064": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-065": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-066": {
+   "topic": "興趣與專長"
+  },
+  "g3-activity-067": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-068": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-069": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-070": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-071": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-072": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-073": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-074": {
+   "topic": "環境友善行動",
+   "source": "https://recycle.ntpc.gov.tw/Article/Content/0b8b9021728e45c7981288feeecc8283"
+  },
+  "g3-activity-075": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-076": {
+   "topic": "社區資源與求助",
+   "source": "https://www.moi.gov.tw/News_Content.aspx?n=4&s=279198"
+  },
+  "g3-activity-077": {
+   "topic": "興趣與專長"
+  },
+  "g3-activity-078": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-079": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-080": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-081": {
+   "topic": "社區資源與求助"
+  },
+  "g3-activity-082": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-083": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-084": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-085": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-086": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-087": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-088": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-089": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-090": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-091": {
+   "topic": "居家與戶外安全",
+   "source": "https://www.north.taichung.gov.tw/media/714480/防範一氧化碳a4海報-使用環境通風好.pdf"
+  },
+  "g3-activity-092": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-093": {
+   "topic": "居家與戶外安全"
+  },
+  "g3-activity-094": {
+   "topic": "環境友善行動"
+  },
+  "g3-activity-095": {
+   "topic": "居家與戶外安全",
+   "source": "https://www.wanli.ntpc.gov.tw/userfiles/3250700/files/小心使用瓦斯.pdf"
+  },
+  "g3-activity-096": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-097": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-098": {
+   "topic": "情緒的辨識與調適"
+  },
+  "g3-activity-099": {
+   "topic": "學習方法與時間安排"
+  },
+  "g3-activity-100": {
+   "topic": "環境友善行動",
+   "source": "https://www.tipo.gov.tw/wSite/public/Attachment/005/f1755738035920.pdf"
+  }
+ }
+}

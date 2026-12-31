@@ -1,0 +1,400 @@
+{
+ "questions": {
+  "g7-art-001": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/Conducting"
+  },
+  "g7-art-002": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/White"
+  },
+  "g7-art-003": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/Shutter_speed"
+  },
+  "g7-art-004": {
+   "topic": "節拍、音階與音程",
+   "source": "https://en.wikipedia.org/wiki/Major_scale"
+  },
+  "g7-art-005": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Dance_improvisation"
+  },
+  "g7-art-006": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/Golden_ratio"
+  },
+  "g7-art-007": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+  },
+  "g7-art-008": {
+   "topic": "巴洛克音樂",
+   "source": "https://en.wikipedia.org/wiki/Harpsichord"
+  },
+  "g7-art-009": {
+   "topic": "巴洛克音樂",
+   "source": "https://en.wikipedia.org/wiki/Fugue"
+  },
+  "g7-art-010": {
+   "topic": "巴洛克音樂",
+   "source": "https://en.wikipedia.org/wiki/Baroque"
+  },
+  "g7-art-011": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/Shading"
+  },
+  "g7-art-012": {
+   "topic": "巴洛克音樂",
+   "source": "https://en.wikipedia.org/wiki/Terraced_dynamics"
+  },
+  "g7-art-013": {
+   "topic": "美術館與公共藝術",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0170006"
+  },
+  "g7-art-014": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/Voice_type"
+  },
+  "g7-art-015": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/RGB_color_model"
+  },
+  "g7-art-016": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Hip-hop_culture"
+  },
+  "g7-art-017": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Technical_rehearsal"
+  },
+  "g7-art-018": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Ballet"
+  },
+  "g7-art-019": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/Exposure_(photography)"
+  },
+  "g7-art-020": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Mime_artist"
+  },
+  "g7-art-021": {
+   "topic": "節拍、音階與音程",
+   "source": "https://en.wikipedia.org/wiki/Major_chord"
+  },
+  "g7-art-022": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Popping"
+  },
+  "g7-art-023": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Stage_(theatre)"
+  },
+  "g7-art-024": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/Concertmaster"
+  },
+  "g7-art-025": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Theatre_of_ancient_Greece"
+  },
+  "g7-art-026": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/Conducting"
+  },
+  "g7-art-027": {
+   "topic": "節拍、音階與音程",
+   "source": "https://en.wikipedia.org/wiki/G_major"
+  },
+  "g7-art-028": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/Rule_of_thirds"
+  },
+  "g7-art-029": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+  },
+  "g7-art-030": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/A_cappella"
+  },
+  "g7-art-031": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/Saxophone"
+  },
+  "g7-art-032": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/CMYK_color_model"
+  },
+  "g7-art-033": {
+   "topic": "節拍、音階與音程",
+   "source": "https://en.wikipedia.org/wiki/Major_chord"
+  },
+  "g7-art-034": {
+   "topic": "巴洛克音樂",
+   "source": "https://en.wikipedia.org/wiki/Messiah_(Handel)"
+  },
+  "g7-art-035": {
+   "topic": "美術館與公共藝術",
+   "source": "https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=9989"
+  },
+  "g7-art-036": {
+   "topic": "節拍、音階與音程",
+   "source": "https://en.wikipedia.org/wiki/Time_signature"
+  },
+  "g7-art-037": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Spotlight_(theatre_lighting)"
+  },
+  "g7-art-038": {
+   "topic": "巴洛克音樂",
+   "source": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)"
+  },
+  "g7-art-039": {
+   "topic": "節拍、音階與音程",
+   "source": "https://en.wikipedia.org/wiki/Alla_breve"
+  },
+  "g7-art-040": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Fourth_wall"
+  },
+  "g7-art-041": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Laban_movement_analysis"
+  },
+  "g7-art-042": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/Motion_lines"
+  },
+  "g7-art-043": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://www.nationalgallery.org.uk/paintings/glossary/sfumato"
+  },
+  "g7-art-044": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/Shading"
+  },
+  "g7-art-045": {
+   "topic": "美術館與公共藝術",
+   "source": "https://www2.gvsu.edu/hipshean/resources/Feldman's%20Model%20Crit.pdf"
+  },
+  "g7-art-046": {
+   "topic": "色彩與美的形式",
+   "source": "https://www.tate.org.uk/art/art-terms/c/complementary-colours"
+  },
+  "g7-art-047": {
+   "topic": "巴洛克音樂",
+   "source": "https://en.wikipedia.org/wiki/Cello_Suites_(Bach)"
+  },
+  "g7-art-048": {
+   "topic": "節拍、音階與音程",
+   "source": "https://en.wikipedia.org/wiki/Relative_key"
+  },
+  "g7-art-049": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/Munsell_color_system"
+  },
+  "g7-art-050": {
+   "topic": "巴洛克音樂",
+   "source": "https://en.wikipedia.org/wiki/Concerto"
+  },
+  "g7-art-051": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/F-number"
+  },
+  "g7-art-052": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Pointe_shoe"
+  },
+  "g7-art-053": {
+   "topic": "節拍、音階與音程"
+  },
+  "g7-art-054": {
+   "topic": "巴洛克音樂",
+   "source": "https://en.wikipedia.org/wiki/Baroque_music"
+  },
+  "g7-art-055": {
+   "topic": "美術館與公共藝術",
+   "source": "https://en.wikipedia.org/wiki/Conservation_and_restoration_of_paintings"
+  },
+  "g7-art-056": {
+   "topic": "美術館與公共藝術",
+   "source": "https://en.wikipedia.org/wiki/Conservation_and_restoration_of_cultural_property"
+  },
+  "g7-art-057": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://www.nidcd.nih.gov/health/vocal-fold-paralysis"
+  },
+  "g7-art-058": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Orchestra_pit"
+  },
+  "g7-art-059": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://www.npac-weiwuying.org/about"
+  },
+  "g7-art-060": {
+   "topic": "節拍、音階與音程",
+   "source": "https://en.wikipedia.org/wiki/Transposition_(music)"
+  },
+  "g7-art-061": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/F-number"
+  },
+  "g7-art-062": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/Trombone"
+  },
+  "g7-art-063": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Swan_Lake"
+  },
+  "g7-art-064": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Marcel_Marceau"
+  },
+  "g7-art-065": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Blocking_(stage)"
+  },
+  "g7-art-066": {
+   "topic": "節拍、音階與音程"
+  },
+  "g7-art-067": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/Color_theory"
+  },
+  "g7-art-068": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Hip-hop_culture"
+  },
+  "g7-art-069": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/Harmony_(color)"
+  },
+  "g7-art-070": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/Munsell_color_system"
+  },
+  "g7-art-071": {
+   "topic": "巴洛克音樂",
+   "source": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)"
+  },
+  "g7-art-072": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Theatrical_producer"
+  },
+  "g7-art-073": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/Oboe"
+  },
+  "g7-art-074": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/Composition_(visual_arts)"
+  },
+  "g7-art-075": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/Silhouette"
+  },
+  "g7-art-076": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/Pencil"
+  },
+  "g7-art-077": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/String_vibration"
+  },
+  "g7-art-078": {
+   "topic": "節拍、音階與音程",
+   "source": "https://en.wikipedia.org/wiki/Interval_(music)"
+  },
+  "g7-art-079": {
+   "topic": "美術館與公共藝術",
+   "source": "https://www.tate.org.uk/art/art-terms/l/land-art"
+  },
+  "g7-art-080": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Mime_artist"
+  },
+  "g7-art-081": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Theatrical_makeup"
+  },
+  "g7-art-082": {
+   "topic": "美術館與公共藝術",
+   "source": "https://www.ntmofa.gov.tw/"
+  },
+  "g7-art-083": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Positions_of_the_feet_in_ballet"
+  },
+  "g7-art-084": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/Fixative_(drawing)"
+  },
+  "g7-art-085": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Ballet"
+  },
+  "g7-art-086": {
+   "topic": "默劇、芭蕾與街舞",
+   "source": "https://en.wikipedia.org/wiki/Breakdancing"
+  },
+  "g7-art-087": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/Timpani"
+  },
+  "g7-art-088": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://en.wikipedia.org/wiki/Shading"
+  },
+  "g7-art-089": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Theatre_director"
+  },
+  "g7-art-090": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Theatrical_makeup"
+  },
+  "g7-art-091": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/Contrast_effect"
+  },
+  "g7-art-092": {
+   "topic": "美術館與公共藝術",
+   "source": "https://en.wikipedia.org/wiki/Collection_(museum)"
+  },
+  "g7-art-093": {
+   "topic": "色彩與美的形式",
+   "source": "https://en.wikipedia.org/wiki/Achromatic_colors"
+  },
+  "g7-art-094": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Blocking_(stage)"
+  },
+  "g7-art-095": {
+   "topic": "人聲、指揮與管弦樂器",
+   "source": "https://en.wikipedia.org/wiki/Piano_trio"
+  },
+  "g7-art-096": {
+   "topic": "節拍、音階與音程",
+   "source": "https://en.wikipedia.org/wiki/Interval_(music)"
+  },
+  "g7-art-097": {
+   "topic": "節拍、音階與音程"
+  },
+  "g7-art-098": {
+   "topic": "節拍、音階與音程"
+  },
+  "g7-art-099": {
+   "topic": "劇場空間與幕後分工",
+   "source": "https://en.wikipedia.org/wiki/Scenic_design"
+  },
+  "g7-art-100": {
+   "topic": "素描、構圖與攝影",
+   "source": "https://www.nationalgallery.org.uk/artists/hilaire-germain-edgar-degas"
+  }
+ }
+}

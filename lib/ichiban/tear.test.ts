@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   fitPrizeTextSize,
   finishTear,
+  peelWeights,
   prizeRevealProgress,
   tearProgress,
   tearSoundSegment,
@@ -32,6 +33,17 @@ describe("一番賞票券撕開規則", () => {
     expect(fitPrizeTextSize(500, 800, 92, 48)).toBe(92);
     expect(fitPrizeTextSize(1600, 800, 92, 48)).toBe(48);
     expect(fitPrizeTextSize(1200, 800, 92, 48)).toBe(61);
+  });
+
+  it("封條的變形：從原樣慢慢換到第一段，之後相鄰兩段接著換，撕完停在最後一段", () => {
+    const at = (k: number) => peelWeights(k, [9, 9, 9, 9]);
+    expect(at(-1)).toEqual([0, 0, 0, 0]);
+    expect(at(0.125)).toEqual([0.5, 0, 0, 0]);
+    expect(at(0.25)).toEqual([1, 0, 0, 0]);
+    expect(at(0.375)).toEqual([0.5, 0.5, 0, 0]);
+    expect(at(0.875)).toEqual([0, 0, 0.5, 0.5]);
+    expect(at(1)).toEqual([0, 0, 0, 1]);
+    expect(at(2)).toEqual([0, 0, 0, 1]);
   });
 
   it("撕票音效均分 14 格，前 1 格與後 2 格保持靜音", () => {

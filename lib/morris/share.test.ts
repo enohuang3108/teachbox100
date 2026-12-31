@@ -26,7 +26,7 @@ describe("圈叉搶答分享設定", () => {
     expect(await morrisShare.decode(hash)).toEqual(setup);
   });
 
-  it("內建題庫不塞進連結", async () => {
+  it("示範題庫不塞進連結", async () => {
     const builtIn = { ...setup, bank: null };
     const hash = await morrisShare.encode(builtIn);
     expect(await morrisShare.decode(hash)).toEqual(builtIn);
@@ -41,7 +41,7 @@ describe("圈叉搶答分享設定", () => {
     ["未知題庫來源", ["1", "n", "紅隊", "藍隊", "x"].join(US)],
     ["空隊名", ["1", "n", "", "藍隊", "d"].join(US)],
     ["過長隊名", ["1", "n", "這是一個超過十二個字的紅隊名稱", "藍隊", "d"].join(US)],
-    ["內建題庫卻夾帶題目", [["1", "n", "紅隊", "藍隊", "d"].join(US), "多餘資料"].join(RS)],
+    ["示範題庫卻夾帶題目", [["1", "n", "紅隊", "藍隊", "d"].join(US), "多餘資料"].join(RS)],
   ])("%s 的分享內容不採用", async (_label, raw) => {
     expect(await morrisShare.decode(await rawShare.encode(raw))).toBeNull();
   });

@@ -162,8 +162,3 @@
     animation: none;
   }
 }
-
-/* 正式站的字型還是舊的那套；這兩頁固定的字用自己的小字型 */
-.sponsor-page {
-  font-family: "TeachBox Text", var(--font-sans);
-}

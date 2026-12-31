@@ -1,0 +1,326 @@
+{
+ "questions": {
+  "g4-social-001": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-002": {
+   "topic": "景觀與地形氣候",
+   "source": "https://cwaaidata.cwa.gov.tw/downloads/%E6%B0%A3%E8%B1%A1%E5%B8%B8%E8%AD%98%E5%95%8F%E7%AD%94%E9%9B%86.pdf"
+  },
+  "g4-social-003": {
+   "topic": "多元文化"
+  },
+  "g4-social-004": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-005": {
+   "topic": "多元文化"
+  },
+  "g4-social-006": {
+   "topic": "地圖"
+  },
+  "g4-social-007": {
+   "topic": "地圖"
+  },
+  "g4-social-008": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-009": {
+   "topic": "地圖"
+  },
+  "g4-social-010": {
+   "topic": "產業"
+  },
+  "g4-social-011": {
+   "topic": "產業"
+  },
+  "g4-social-012": {
+   "topic": "地圖"
+  },
+  "g4-social-013": {
+   "topic": "人口"
+  },
+  "g4-social-014": {
+   "topic": "節慶與信仰"
+  },
+  "g4-social-015": {
+   "topic": "人口"
+  },
+  "g4-social-016": {
+   "topic": "節慶與信仰",
+   "source": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/DBADF0287998968BD0636733C6861689/info.html"
+  },
+  "g4-social-017": {
+   "topic": "節慶與信仰",
+   "source": "https://www.taiwan.net.tw/m1.aspx?sno=0020552"
+  },
+  "g4-social-018": {
+   "topic": "產業"
+  },
+  "g4-social-019": {
+   "topic": "人口"
+  },
+  "g4-social-020": {
+   "topic": "景觀與地形氣候",
+   "source": "https://cwaaidata.cwa.gov.tw/downloads/%E6%B0%A3%E8%B1%A1%E5%B8%B8%E8%AD%98%E5%95%8F%E7%AD%94%E9%9B%86.pdf"
+  },
+  "g4-social-021": {
+   "topic": "產業",
+   "source": "https://www.wra.gov.tw/"
+  },
+  "g4-social-022": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-023": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-024": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-025": {
+   "topic": "地圖"
+  },
+  "g4-social-026": {
+   "topic": "產業"
+  },
+  "g4-social-027": {
+   "topic": "人口"
+  },
+  "g4-social-028": {
+   "topic": "節慶與信仰",
+   "source": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/F39C8394699DD2D6D0636733C6861689/info.html"
+  },
+  "g4-social-029": {
+   "topic": "產業"
+  },
+  "g4-social-030": {
+   "topic": "節慶與信仰"
+  },
+  "g4-social-031": {
+   "topic": "節慶與信仰",
+   "source": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/5839F78F6C869EE4D0636733C6861689/info.html"
+  },
+  "g4-social-032": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-033": {
+   "topic": "節慶與信仰",
+   "source": "https://child.taiwan.net.tw/0000000050.htm"
+  },
+  "g4-social-034": {
+   "topic": "人口"
+  },
+  "g4-social-035": {
+   "topic": "人口"
+  },
+  "g4-social-036": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-037": {
+   "topic": "節慶與信仰",
+   "source": "https://www.ey.gov.tw/state/181E881F469CCF98/f03f96de-350e-47ec-acf6-5cff9bc7cd65"
+  },
+  "g4-social-038": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-039": {
+   "topic": "節慶與信仰",
+   "source": "https://www.ey.gov.tw/state/181E881F469CCF98/f03f96de-350e-47ec-acf6-5cff9bc7cd65"
+  },
+  "g4-social-040": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-041": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-042": {
+   "topic": "地圖"
+  },
+  "g4-social-043": {
+   "topic": "節慶與信仰"
+  },
+  "g4-social-044": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-045": {
+   "topic": "多元文化",
+   "source": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/8C87B4AF56B788EED0636733C6861689/info.html"
+  },
+  "g4-social-046": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-047": {
+   "topic": "地圖"
+  },
+  "g4-social-048": {
+   "topic": "節慶與信仰",
+   "source": "https://www.taiwan.net.tw/m1.aspx?sNo=0001020"
+  },
+  "g4-social-049": {
+   "topic": "多元文化",
+   "source": "https://www.hakka.gov.tw/chhakka/app/artwebsite?module=artwebsite&id=297&serno=null"
+  },
+  "g4-social-050": {
+   "topic": "地圖"
+  },
+  "g4-social-051": {
+   "topic": "產業"
+  },
+  "g4-social-052": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-053": {
+   "topic": "節慶與信仰",
+   "source": "https://www.taiwan.net.tw/m1.aspx?sNo=0001020"
+  },
+  "g4-social-054": {
+   "topic": "地圖"
+  },
+  "g4-social-055": {
+   "topic": "人口"
+  },
+  "g4-social-056": {
+   "topic": "地圖"
+  },
+  "g4-social-057": {
+   "topic": "地圖"
+  },
+  "g4-social-058": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-059": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-060": {
+   "topic": "景觀與地形氣候",
+   "source": "https://www.cip.gov.tw/zh-tw/tribe/grid-list/5839F78F6C869EE4D0636733C6861689/info.html"
+  },
+  "g4-social-061": {
+   "topic": "產業"
+  },
+  "g4-social-062": {
+   "topic": "人口"
+  },
+  "g4-social-063": {
+   "topic": "景觀與地形氣候",
+   "source": "https://smiletaiwan.cw.com.tw/article/6296"
+  },
+  "g4-social-064": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-065": {
+   "topic": "地圖"
+  },
+  "g4-social-066": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-067": {
+   "topic": "節慶與信仰"
+  },
+  "g4-social-068": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-069": {
+   "topic": "人口"
+  },
+  "g4-social-070": {
+   "topic": "節慶與信仰",
+   "source": "https://www.taiwan.net.tw/m1.aspx?sNo=0001020"
+  },
+  "g4-social-071": {
+   "topic": "多元文化"
+  },
+  "g4-social-072": {
+   "topic": "產業"
+  },
+  "g4-social-073": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-074": {
+   "topic": "產業"
+  },
+  "g4-social-075": {
+   "topic": "多元文化"
+  },
+  "g4-social-076": {
+   "topic": "產業"
+  },
+  "g4-social-077": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-078": {
+   "topic": "多元文化"
+  },
+  "g4-social-079": {
+   "topic": "多元文化"
+  },
+  "g4-social-080": {
+   "topic": "產業"
+  },
+  "g4-social-081": {
+   "topic": "人口"
+  },
+  "g4-social-082": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-083": {
+   "topic": "景觀與地形氣候",
+   "source": "https://cwaaidata.cwa.gov.tw/downloads/%E6%B0%A3%E8%B1%A1%E5%B8%B8%E8%AD%98%E5%95%8F%E7%AD%94%E9%9B%86.pdf"
+  },
+  "g4-social-084": {
+   "topic": "產業"
+  },
+  "g4-social-085": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-086": {
+   "topic": "節慶與信仰",
+   "source": "https://www.taiwan.net.tw/m1.aspx?sNo=0001022"
+  },
+  "g4-social-087": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-088": {
+   "topic": "節慶與信仰",
+   "source": "https://www.ey.gov.tw/state/181E881F469CCF98/f03f96de-350e-47ec-acf6-5cff9bc7cd65"
+  },
+  "g4-social-089": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-090": {
+   "topic": "多元文化",
+   "source": "https://civilinfo.taichung.gov.tw/media/1218744/臺灣原住民族取用傳統姓名指引.pdf"
+  },
+  "g4-social-091": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-092": {
+   "topic": "地圖"
+  },
+  "g4-social-093": {
+   "topic": "產業"
+  },
+  "g4-social-094": {
+   "topic": "地圖"
+  },
+  "g4-social-095": {
+   "topic": "多元文化",
+   "source": "https://civilinfo.taichung.gov.tw/media/1218744/臺灣原住民族取用傳統姓名指引.pdf"
+  },
+  "g4-social-096": {
+   "topic": "景觀與地形氣候"
+  },
+  "g4-social-097": {
+   "topic": "地圖"
+  },
+  "g4-social-098": {
+   "topic": "交通與訊息"
+  },
+  "g4-social-099": {
+   "topic": "地圖"
+  },
+  "g4-social-100": {
+   "topic": "景觀與地形氣候"
+  }
+ }
+}

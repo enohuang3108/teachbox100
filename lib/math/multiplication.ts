@@ -81,7 +81,7 @@ export function makeNextQuestion(
 /** 收尾的一句話，依答對率換 */
 export function verdict(correct: number, total: number): string {
   const rate = total ? correct / total : 0;
-  if (rate === 1) return "全對！九九乘法已經滾瓜爛熟了 🎉";
+  if (rate === 1) return "九九乘法已經滾瓜爛熟了。";
   if (rate >= 0.8) return "很不錯！剩下幾格再多練幾次就滿分了。";
   if (rate >= 0.5) return "有進步空間，挑答錯的那幾格再練一輪吧。";
   return "先從一段乘法表開始，練熟一段再加下一段。";

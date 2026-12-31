@@ -21,7 +21,9 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # local env files
-.env.local*
+# .env 與 .env.beta 只放公開的值（網址、統計代碼），其他一律不進 git
+.env.*
+!.env.beta
 
 # vercel
 .vercel
@@ -62,11 +64,18 @@ storybook-static/
 
 # QA 截圖只留本機（每輪上百張），報告 md 進版控
 /docs/qa/reports/assets/
-.agents/verification/
 
 # Sentry Config File
 .env.sentry-build-plugin
 
-# brigade
-.agent/evidence/
-.agent/evals/runs/*.prompt.md
+# factory
+.factory/evidence/
+.factory/evals/runs/*.prompt.md
+.factory/jobs/*/job.json
+.factory/jobs/**/*.log
+scripts/home-art/preview/
+
+# 備份的授權與鑰匙（scripts/cloud-backup）
+teachbox100-rclone.conf
+*.dump
+*.dump.age

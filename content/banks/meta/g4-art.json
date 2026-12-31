@@ -1,0 +1,324 @@
+{
+ "questions": {
+  "g4-art-001": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-002": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-003": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-004": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-005": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-006": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-007": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-008": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-009": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-010": {
+   "topic": "進行曲、舞曲與歌唱形式"
+  },
+  "g4-art-011": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-012": {
+   "topic": "進行曲、舞曲與歌唱形式"
+  },
+  "g4-art-013": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-014": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-015": {
+   "topic": "進行曲、舞曲與歌唱形式"
+  },
+  "g4-art-016": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-017": {
+   "topic": "點線面、版印與立體創作",
+   "source": "https://en.wikipedia.org/wiki/Mosaic"
+  },
+  "g4-art-018": {
+   "topic": "管樂器、弦樂器與擊樂器",
+   "source": "https://en.wikipedia.org/wiki/French_horn"
+  },
+  "g4-art-019": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-020": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-021": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-022": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-023": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-024": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-025": {
+   "topic": "管樂器、弦樂器與擊樂器",
+   "source": "https://en.wikipedia.org/wiki/Trumpet"
+  },
+  "g4-art-026": {
+   "topic": "管樂器、弦樂器與擊樂器"
+  },
+  "g4-art-027": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-028": {
+   "topic": "管樂器、弦樂器與擊樂器"
+  },
+  "g4-art-029": {
+   "topic": "進行曲、舞曲與歌唱形式",
+   "source": "https://zh.wikipedia.org/zh-tw/%E9%84%A7%E9%9B%A8%E8%B3%A2"
+  },
+  "g4-art-030": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-031": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-032": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-033": {
+   "topic": "升記號、大調與力度",
+   "source": "https://en.wikipedia.org/wiki/Anacrusis"
+  },
+  "g4-art-034": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-035": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-036": {
+   "topic": "管樂器、弦樂器與擊樂器"
+  },
+  "g4-art-037": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-038": {
+   "topic": "舞蹈、默劇與光影戲",
+   "source": "https://catalog.digitalarchives.tw/item/00/32/a1/41.html"
+  },
+  "g4-art-039": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-040": {
+   "topic": "進行曲、舞曲與歌唱形式",
+   "source": "https://en.wikipedia.org/wiki/Radetzky_March"
+  },
+  "g4-art-041": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-042": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-043": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-044": {
+   "topic": "管樂器、弦樂器與擊樂器"
+  },
+  "g4-art-045": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-046": {
+   "topic": "進行曲、舞曲與歌唱形式"
+  },
+  "g4-art-047": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-048": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-049": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-050": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-051": {
+   "topic": "進行曲、舞曲與歌唱形式",
+   "source": "https://en.wikipedia.org/wiki/The_Nutcracker"
+  },
+  "g4-art-052": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-053": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-054": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-055": {
+   "topic": "舞蹈、默劇與光影戲",
+   "source": "https://en.wikipedia.org/wiki/Turnout_(ballet)"
+  },
+  "g4-art-056": {
+   "topic": "進行曲、舞曲與歌唱形式",
+   "source": "https://en.wikipedia.org/wiki/March_(music)"
+  },
+  "g4-art-057": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-058": {
+   "topic": "進行曲、舞曲與歌唱形式",
+   "source": "https://en.wikipedia.org/wiki/The_Nutcracker"
+  },
+  "g4-art-059": {
+   "topic": "管樂器、弦樂器與擊樂器"
+  },
+  "g4-art-060": {
+   "topic": "進行曲、舞曲與歌唱形式",
+   "source": "https://en.wikipedia.org/wiki/Overture"
+  },
+  "g4-art-061": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-062": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-063": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-064": {
+   "topic": "進行曲、舞曲與歌唱形式",
+   "source": "https://en.wikipedia.org/wiki/John_Philip_Sousa"
+  },
+  "g4-art-065": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-066": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-067": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-068": {
+   "topic": "管樂器、弦樂器與擊樂器"
+  },
+  "g4-art-069": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-070": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-071": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-072": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-073": {
+   "topic": "升記號、大調與力度",
+   "source": "https://en.wikipedia.org/wiki/Staccato"
+  },
+  "g4-art-074": {
+   "topic": "管樂器、弦樂器與擊樂器",
+   "source": "https://en.wikipedia.org/wiki/Snare_drum"
+  },
+  "g4-art-075": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-076": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-077": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-078": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-079": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-080": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-081": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-082": {
+   "topic": "管樂器、弦樂器與擊樂器"
+  },
+  "g4-art-083": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-084": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-085": {
+   "topic": "管樂器、弦樂器與擊樂器",
+   "source": "https://en.wikipedia.org/wiki/French_horn"
+  },
+  "g4-art-086": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-087": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-088": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-089": {
+   "topic": "舞蹈、默劇與光影戲"
+  },
+  "g4-art-090": {
+   "topic": "進行曲、舞曲與歌唱形式"
+  },
+  "g4-art-091": {
+   "topic": "點線面、版印與立體創作"
+  },
+  "g4-art-092": {
+   "topic": "管樂器、弦樂器與擊樂器",
+   "source": "https://en.wikipedia.org/wiki/Saxophone"
+  },
+  "g4-art-093": {
+   "topic": "舞蹈、默劇與光影戲",
+   "source": "https://zh.wikipedia.org/zh-tw/%E7%9A%AE%E5%BD%B1%E6%88%B2"
+  },
+  "g4-art-094": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-095": {
+   "topic": "升記號、大調與力度"
+  },
+  "g4-art-096": {
+   "topic": "管樂器、弦樂器與擊樂器",
+   "source": "https://zh.wikipedia.org/zh-tw/%E5%8F%A3%E7%B0%A7%E7%90%B4"
+  },
+  "g4-art-097": {
+   "topic": "舞蹈、默劇與光影戲",
+   "source": "https://en.wikipedia.org/wiki/Thunder_sheet"
+  },
+  "g4-art-098": {
+   "topic": "水彩混色與對比色"
+  },
+  "g4-art-099": {
+   "topic": "管樂器、弦樂器與擊樂器"
+  },
+  "g4-art-100": {
+   "topic": "舞蹈、默劇與光影戲"
+  }
+ }
+}

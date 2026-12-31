@@ -7,6 +7,9 @@ export const MAX_DICE = 6;
 /** 字要貼在骰面上、投影時後排看得清楚，兩行各三個字是極限 */
 export const MAX_FACE_LENGTH = 6;
 
+/** 從按下擲骰到全部停住；畫面與結果都照這個時間 */
+export const ROLL_MS = 1350;
+
 export type DiceMode = "number" | "text";
 
 export const STARTER_FACES = [

@@ -28,7 +28,6 @@ test("live: relay 斷線一段時間後恢復，學生端還能被老師重新�
   const student = await studentContext.newPage();
   try {
     await teacher.goto("/scoreboard");
-    await teacher.getByRole("button", { name: "開始使用" }).click();
     const toggle = teacher.getByRole("switch", { name: /連線搶答/ });
     await toggle.click();
     const qr = teacher.locator('img[alt^="加入搶答的 QR code，房號 "]');
@@ -108,7 +107,6 @@ test("live: 老師和學生同時斷網、直連也斷，恢復後學生自己�
   const student = await studentContext.newPage();
   try {
     await teacher.goto("/scoreboard");
-    await teacher.getByRole("button", { name: "開始使用" }).click();
     await teacher.getByRole("switch", { name: /連線搶答/ }).click();
     const qr = teacher.locator('img[alt^="加入搶答的 QR code，房號 "]');
     await expect(qr).toBeVisible({ timeout: 20_000 });

@@ -1,6 +1,5 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -27,24 +26,29 @@ export function questionVoice(allVoices: readonly SpeechSynthesisVoice[], voiceU
     ?? voices.find((voice) => /^zh(?:[-_]|$)/i.test(voice.lang));
 }
 
+/** 外層那三項是預設（設定頁改的），單元自己改過的欄位放 units */
 interface SpeechStore extends SpeechPreferences {
-  setReading: (reading: boolean) => void;
-  setSpeechRate: (speechRate: number) => void;
-  setVoiceURI: (voiceURI: string) => void;
+  /** 老師在設定頁改過預設 */
+  chosen?: boolean;
+  units: Record<string, Partial<SpeechPreferences>>;
 }
 
-/** 朗讀偏好跟著老師與這台裝置走，所有出題遊戲共用一份 */
+/** 2026-12-29 以前朗讀預設是開的，沒動過設定的人瀏覽器裡也存著「開」：改成關。自己選過的不動 */
+export function migrateSpeech(persisted: unknown, version: number) {
+  const state = persisted as SpeechStore;
+  return version >= 1 || state.chosen ? state : { ...state, reading: false };
+}
+
+/** 朗讀偏好跟著老師與這台裝置走 */
 export const useSpeechStore = create<SpeechStore>()(
   persist(
-    (set) => ({
-      reading: true,
+    (): SpeechStore => ({
+      reading: false,
       speechRate: 0.9,
       voiceURI: "",
-      setReading: (reading) => set({ reading }),
-      setSpeechRate: (speechRate) => set({ speechRate }),
-      setVoiceURI: (voiceURI) => set({ voiceURI }),
+      units: {},
     }),
-    { name: "question-speech" },
+    { name: "question-speech", version: 1, migrate: migrateSpeech },
   ),
 );
 
@@ -108,37 +112,4 @@ export function speakQuestion(
     utterance.onerror = null;
     if (spoken && !endedNaturally) synth.cancel();
   };
-}
-
-/**
- * 出題時自動唸題目。current 換成另一個物件（換題、重抽同一題）就重唸；回傳 true 表示還在唸，
- * 遊戲這段時間先不開放作答。靜音、關閉朗讀或沒有題目時直接回 false。
- */
-export function useQuestionReading(current: object | null, text: string, sound: boolean) {
-  const { reading, speechRate, voiceURI } = useSpeechStore();
-  const [doneFor, setDoneFor] = useState<object | null>(null);
-  const on = current !== null && reading && sound;
-  useEffect(() => {
-    if (!on) return;
-    return speakQuestion(text, { speechRate, voiceURI }, () => setDoneFor(current));
-    // 換聲音或語速不重唸這一題
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [on, current]);
-  return on && doneFor !== current;
-}
-
-/**
- * 選項右上角的喇叭：按了唸那個選項，按下一個先停掉上一個；換題、靜音或離開畫面就停。
- * 關閉朗讀或靜音時回 null，畫面上就不放喇叭。
- */
-export function useOptionReading(current: object | null, sound: boolean) {
-  const { reading, speechRate, voiceURI } = useSpeechStore();
-  const stop = useRef(() => {});
-  const on = current !== null && reading && sound;
-  useEffect(() => () => stop.current(), [on, current]);
-  const speak = useCallback((text: string) => {
-    stop.current();
-    stop.current = speakQuestion(text, { speechRate, voiceURI }, () => {});
-  }, [speechRate, voiceURI]);
-  return on ? speak : null;
 }

@@ -3,12 +3,14 @@
 import { Button } from "@/components/atoms/shadcn/button";
 import { DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { cn } from "@/lib/utils";
-import { ShareDialog, type ShareConfig } from "./ShareDialog";
-import { Check, Share2, type LucideIcon } from "lucide-react";
+import type { ShareConfig } from "@/lib/share/units";
+import { SaveLessonDialog, useLessonSaved } from "./SaveLessonDialog";
+import { ShareDialog } from "./ShareDialog";
+import { Bookmark, BookmarkCheck, Check, Share2, type LucideIcon } from "lucide-react";
 import { useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Switch } from "@/components/atoms/shadcn/switch";
-import { loadZhuyinFont, useZhuyinPreferences } from "@/lib/zhuyin";
+import { loadZhuyinFont, useZhuyin, useZhuyinPreferences } from "@/lib/zhuyin";
 
 const PRESS =
   "transition-transform duration-press ease-out active:scale-[0.97]";
@@ -37,6 +39,9 @@ export function StepSetup({
   blocker,
   startLabel,
   onStart,
+  tabs = false,
+  cancel,
+  note,
   share,
   offerZhuyin = false,
   zhuyinStepKey,
@@ -47,7 +52,13 @@ export function StepSetup({
   blocker?: string | null;
   startLabel: string;
   onStart: () => void;
-  /** 給了就在最後一步的開始鈕左邊放「分享設定」；設定還沒填完（有 blocker）不能分享 */
+  /** 設定頁用：步驟排成上方分頁，開始鈕一直都在、沒有上一步下一步，高度跟著外層 */
+  tabs?: boolean;
+  /** 開始鈕左邊的退路，例如「不改了，繼續」 */
+  cancel?: { label: string; onClick: () => void };
+  /** 底列的一句話，取代各步驟的總結 */
+  note?: string;
+  /** 給了就在最後一步的開始鈕左邊放「儲存課程」（存過一樣的是「已儲存」）與「分享課程」；設定還沒填完（有 blocker）都不能按 */
   share?: ShareConfig;
   /** 有題目或選項可以標注音才開；注音只套在 `.zhuyin-text`，沒有題目的單元給了開關也沒效果 */
   offerZhuyin?: boolean;
@@ -57,9 +68,10 @@ export function StepSetup({
   zhuyinPosition?: "before" | "after";
 }) {
   const [stepKey, setStepKey] = useState(steps[0].key);
-  const [shareOpen, setShareOpen] = useState(false);
+  const [sending, setSending] = useState<"save" | "share" | null>(null);
+  const { saved, mark } = useLessonSaved(share);
   const path = usePathname();
-  const zhuyin = useZhuyinPreferences((state) => state.units[path] ?? false);
+  const zhuyin = useZhuyin(path);
   const setZhuyin = useZhuyinPreferences((state) => state.setEnabled);
   const [fontLoading, setFontLoading] = useState(false);
   const [fontError, setFontError] = useState(false);
@@ -70,11 +82,11 @@ export function StepSetup({
   );
   const blocked = blocker != null;
   const current = steps[index];
-  const isLast = index === steps.length - 1;
+  const isLast = tabs || index === steps.length - 1;
   const zhuyinControl = (zhuyinStepKey ? current.key === zhuyinStepKey : offerZhuyin) ? (
-    <div className={zhuyinPosition === "after" ? "mt-6" : "mb-6"}>
+    <div className={zhuyinPosition === "after" ? "mt-8" : "mb-6"}>
       <label htmlFor={zhuyinId} className="flex cursor-pointer items-center justify-between gap-4">
-        <span className="text-sm font-semibold text-ink">顯示注音</span>
+        <span className="text-ink text-base font-extrabold">顯示注音</span>
         <Switch
           id={zhuyinId}
           aria-label="顯示注音"
@@ -101,12 +113,20 @@ export function StepSetup({
   ) : null;
 
   return (
-    <div className="grid h-[min(680px,90dvh)] grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] md:grid-cols-[232px_minmax(0,1fr)] md:grid-rows-1">
+    <div
+      className={cn(
+        "grid grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr]",
+        tabs ? "h-full" : "h-[min(680px,90dvh)] md:grid-cols-[232px_minmax(0,1fr)] md:grid-rows-1",
+      )}
+    >
       <nav
         aria-label="設定步驟"
-        className="flex gap-1 border-b border-border bg-muted/60 p-3 pr-12 md:flex-col md:border-r md:border-b-0 md:p-4 md:pr-4"
+        className={cn(
+          "flex gap-1 border-b border-border p-3",
+          !tabs && "bg-muted/60 pr-12 md:flex-col md:border-r md:border-b-0 md:p-4 md:pr-4",
+        )}
       >
-        <DialogTitle className="sr-only font-display text-h3 text-ink md:not-sr-only md:mb-4 md:px-2 md:pt-1">
+        <DialogTitle className={tabs ? "sr-only" : "sr-only font-display text-h3 text-ink md:not-sr-only md:mb-4 md:px-2 md:pt-1"}>
           {title}
         </DialogTitle>
         {steps.map((s, i) => {
@@ -119,13 +139,15 @@ export function StepSetup({
               aria-current={on ? "step" : undefined}
               onClick={() => setStepKey(s.key)}
               className={cn(
-                "flex flex-1 items-center justify-center gap-2 rounded-xl px-2 py-2 text-left whitespace-nowrap transition-[background-color,transform] duration-hover ease-out active:scale-[0.97] md:flex-none md:justify-start md:gap-3 md:px-3 md:py-2.5",
+                "flex flex-1 items-center justify-center gap-2 rounded-xl px-2 py-2 text-left whitespace-nowrap transition-[background-color,transform] duration-hover ease-out active:scale-[0.97]",
+                !tabs && "md:flex-none md:justify-start md:gap-3 md:px-3 md:py-2.5",
                 on ? "bg-secondary" : "hover:bg-secondary/50",
               )}
             >
               <span
                 className={cn(
-                  "flex size-7 shrink-0 items-center justify-center rounded-lg md:size-8",
+                  "flex size-7 shrink-0 items-center justify-center rounded-lg",
+                  !tabs && "md:size-8",
                   on
                     ? "bg-primary text-primary-foreground"
                     : "bg-card text-muted-foreground",
@@ -135,20 +157,16 @@ export function StepSetup({
               </span>
               <span className="min-w-0">
                 <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
-                  <span className="hidden text-muted-foreground md:inline">
-                    {i + 1}
-                  </span>
+                  {!tabs && <span className="hidden text-muted-foreground md:inline">{i + 1}</span>}
                   {s.label}
-                  {s.done && (
+                  {s.done && !tabs && (
                     <Check
                       className="hidden size-3.5 text-success md:block"
                       aria-label="已完成"
                     />
                   )}
                 </span>
-                <span className="hidden truncate text-caption text-muted-foreground md:block">
-                  {s.summary}
-                </span>
+                {!tabs && <span className="hidden truncate text-caption text-muted-foreground md:block">{s.summary}</span>}
               </span>
             </button>
           );
@@ -158,34 +176,43 @@ export function StepSetup({
       <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto]">
         <div
           key={current.key}
-          className="min-h-0 overflow-y-auto px-5 py-6 animate-in fade-in-0 slide-in-from-bottom-1 duration-200 motion-reduce:slide-in-from-bottom-0 md:px-8"
+          className={cn(
+            "min-h-0 overflow-y-auto px-5 py-6 animate-in fade-in-0 slide-in-from-bottom-1 duration-200 motion-reduce:slide-in-from-bottom-0",
+            !tabs && "md:px-8",
+          )}
         >
           {zhuyinPosition === "before" && zhuyinControl}
           {current.content}
           {zhuyinPosition === "after" && zhuyinControl}
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-5 py-3 md:px-8">
+        <footer className={cn("flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-5 py-3", !tabs && "md:px-8")}>
           <p className="min-w-0 truncate text-caption text-muted-foreground">
             {blocker ? (
               <span className="text-danger-ink">{blocker}</span>
             ) : (
-              steps.map((s) => s.summary).join("・")
+              (note ?? steps.map((s) => s.summary).join("・"))
             )}
           </p>
-          <div className="ml-auto flex gap-2">
+          <div className="ml-auto flex flex-wrap justify-end gap-2 max-sm:gap-x-1">
             {isLast && share && (
-              <Button
-                variant="ghost"
-                className={cn("rounded-full", PRESS)}
-                disabled={blocked}
-                onClick={() => setShareOpen(true)}
-              >
-                <Share2 className="size-4" aria-hidden />
-                分享設定
+              <>
+                <Button variant="ghost" className={cn("rounded-full max-sm:px-2", PRESS)} disabled={blocked || saved} onClick={() => setSending("save")}>
+                  {saved ? <BookmarkCheck className="size-4" aria-hidden /> : <Bookmark className="size-4" aria-hidden />}
+                  {saved ? "已儲存" : "儲存課程"}
+                </Button>
+                <Button variant="ghost" className={cn("rounded-full max-sm:px-2", PRESS)} disabled={blocked} onClick={() => setSending("share")}>
+                  <Share2 className="size-4" aria-hidden />
+                  分享課程
+                </Button>
+              </>
+            )}
+            {cancel && (
+              <Button variant="ghost" className={cn("rounded-full", PRESS)} onClick={cancel.onClick}>
+                {cancel.label}
               </Button>
             )}
-            {index > 0 && (
+            {!tabs && index > 0 && (
               <Button
                 variant="ghost"
                 className={cn("rounded-full", PRESS)}
@@ -196,7 +223,8 @@ export function StepSetup({
             )}
             {isLast ? (
               <Button
-                className={cn("rounded-full px-6 font-bold", PRESS)}
+                // 手機放不下三顆，開始鈕自己一排時拉滿
+                className={cn("rounded-full px-6 font-bold max-sm:grow", PRESS)}
                 disabled={blocked || fontLoading}
                 onClick={onStart}
               >
@@ -213,9 +241,8 @@ export function StepSetup({
           </div>
         </footer>
       </div>
-      {shareOpen && share && (
-        <ShareDialog share={share} onClose={() => setShareOpen(false)} />
-      )}
+      {sending === "save" && share && <SaveLessonDialog config={share} onSaved={mark} onClose={() => setSending(null)} />}
+      {sending === "share" && share && <ShareDialog share={share} onClose={() => setSending(null)} />}
     </div>
   );
 }

@@ -1,16 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { decodeFor } from "@/lib/share/units";
+import { interceptShare } from "./share-link";
 
-test("大量真實圖片分享時壓縮並提示短連結容量不足", async ({ page }, testInfo) => {
+test("30 張照片壓縮後分享得出去，自己存的原圖不變", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "大量圖片上傳的桌機案例");
   test.setTimeout(180_000);
-  let shareRequests = 0;
-  await page.route("**/api/share", (route) => {
-    shareRequests += 1;
-    return route.fulfill({ status: 503 });
-  });
+  const shared = await interceptShare(page);
   await page.goto("/memory", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "開始使用" }).click();
   for (let group = 4; group < 15; group += 1) {
     await page.getByRole("button", { name: "新增配對" }).click();
   }
@@ -43,11 +39,10 @@ test("大量真實圖片分享時壓縮並提示短連結容量不足", async ({
     await expect(page.getByRole("button", { name: `配對 ${group} 卡面 ${face} 清除圖片` })).toBeVisible();
   }
 
-  for (let i = 0; i < 2; i++) await page.getByRole("button", { name: "下一步" }).click();
-  await page.getByRole("button", { name: "分享設定" }).click();
-  const long = page.getByRole("textbox", { name: "完整連結" });
-  await expect(long).toHaveValue(/\/memory#.+/);
-  const prepared = await decodeFor("memory", new URL(await long.inputValue()).hash.slice(1));
+  await page.getByRole("button", { name: "分享課程" }).click();
+  // 30 張照片要一級一級重壓，本機約 5 秒
+  const { hash } = await shared("/memory", 20_000);
+  const prepared = await decodeFor("memory", hash);
   expect(prepared).not.toBeNull();
   const originalLength = await page.evaluate(() => {
     const stored = JSON.parse(localStorage.getItem("memory-game")!);
@@ -57,7 +52,4 @@ test("大量真實圖片分享時壓縮並提示短連結容量不足", async ({
   const sharedLength = prepared!.deck.flatMap((group) => group.faces)
     .reduce((sum, face) => sum + face.length, 0);
   expect(sharedLength).toBeLessThan(originalLength);
-  await expect(page.getByRole("textbox", { name: "短連結" })).toHaveValue(/圖片過大，短連結放不下/);
-  await expect(page.getByRole("button", { name: "複製" }).first()).toBeDisabled();
-  expect(shareRequests).toBe(0);
 });

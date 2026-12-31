@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BOARD, BOARD_SIZE } from "./board";
-import { isProperty } from "./types";
+import { DEFAULT_SETTINGS, isProperty } from "./types";
 
 describe("BOARD", () => {
   it("索引連續且與陣列位置一致", () => {
@@ -24,6 +24,11 @@ describe("BOARD", () => {
         expect(p.toll[i]).toBeGreaterThan(p.toll[i - 1]);
       }
     });
+  });
+
+  it("最貴的過路費不超過起始金，不會一踩就出局", () => {
+    const top = Math.max(...BOARD.filter(isProperty).flatMap((p) => p.toll));
+    expect(top).toBeLessThan(DEFAULT_SETTINGS.startingMoney);
   });
 
   it("BOARD_SIZE 等於格子數", () => {

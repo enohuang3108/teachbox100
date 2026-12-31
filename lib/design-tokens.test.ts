@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { BRAND, BRAND_DARK } from "./design-tokens";
+import { BRAND } from "./design-tokens";
 
 const css = readFileSync(join(process.cwd(), "styles", "globals.css"), "utf8");
 
@@ -25,16 +25,7 @@ describe("design tokens 與 CSS 同步", () => {
     ["brand-red", BRAND.red],
     ["brand-blue", BRAND.blue],
     ["brand-green", BRAND.green],
-  ])("亮色 --%s", (name, value) => {
+  ])("--%s", (name, value) => {
     expect(tokenIn("\n:root {", name)).toBe(value);
-  });
-
-  it.each([
-    ["brand-yellow", BRAND_DARK.yellow],
-    ["brand-red", BRAND_DARK.red],
-    ["brand-blue", BRAND_DARK.blue],
-    ["brand-green", BRAND_DARK.green],
-  ])("暗色 --%s", (name, value) => {
-    expect(tokenIn("\n.dark {", name)).toBe(value);
   });
 });

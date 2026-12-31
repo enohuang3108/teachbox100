@@ -1,24 +1,15 @@
 "use client";
 
+import { colorOf } from "@/lib/ladder/colors";
 import { trace, type Ladder } from "@/lib/ladder/game";
 import { cn } from "@/lib/utils";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-/** 每個人一個路線色，依名單順序輪流；黃色放最後，細線時比較不顯眼 */
-export const PATH_COLORS = [
-  "var(--brand-red)",
-  "var(--brand-blue)",
-  "var(--brand-green)",
-  "var(--brand-yellow)",
-];
-export const colorOf = (player: number) =>
-  PATH_COLORS[player % PATH_COLORS.length];
-
-/** 線多的時候名字改直書、線條變細，30 條線才塞得進一個投影畫面 */
+/** 線多的時候名字改直書、線條變細，20 條線才塞得進一個投影畫面 */
 const DENSE = 10;
 /** 超過 20 條線，直書字再小一級，一欄才放得下 */
-const CROWDED = 20;
-/** 一條線最少要的寬度；手機塞不下 30 條時改成左右捲動，不硬擠 */
+const CROWDED = 14;
+/** 一條線最少要的寬度；手機塞不下 20 條時改成左右捲動，不硬擠 */
 const MIN_COLUMN_REM = 2.25;
 
 type Point = [number, number];
@@ -182,7 +173,9 @@ export function LadderBoard({
 
   return (
     // 全螢幕時整塊吃滿舞台高度，格子本體拿剩下的；一般模式格子隨視窗高度伸縮
-    <div className="w-full overflow-x-auto [#game-stage:fullscreen_&]:h-full">
+    <div
+      className="w-full overflow-x-auto [#game-stage:fullscreen_&]:h-full"
+    >
       <div
         className="flex flex-col [#game-stage:fullscreen_&]:h-full"
         style={{ minWidth: `${n * MIN_COLUMN_REM}rem` }}
@@ -202,7 +195,12 @@ export function LadderBoard({
                     : cn("text-2xl sm:text-3xl lg:text-4xl", narrowVertical),
                   focus === i && "bg-secondary",
                 )}
-                style={focus === i ? { color: colorOf(i) } : undefined}
+                // 彈珠有黃色，直接染字會看不清楚；字維持墨色，顏色畫在底邊
+                style={
+                  focus === i
+                    ? { boxShadow: `inset 0 -5px 0 ${colorOf(i)}` }
+                    : undefined
+                }
               >
                 {name}
               </button>
@@ -213,11 +211,12 @@ export function LadderBoard({
         <div
           ref={board}
           className={cn(
-            "relative my-3 w-full text-ink [#game-stage:fullscreen_&]:h-auto [#game-stage:fullscreen_&]:min-h-0 [#game-stage:fullscreen_&]:flex-1",
+            "relative w-full text-ink",
             // 扣掉頂列、名字、結果與上方揭曉字；直書時兩排比較高
-            dense
-              ? "h-[clamp(16rem,calc(100svh-30rem),40rem)]"
-              : "h-[clamp(18rem,calc(100svh-24rem),44rem)]",
+                  "my-3 [#game-stage:fullscreen_&]:h-auto [#game-stage:fullscreen_&]:min-h-0 [#game-stage:fullscreen_&]:flex-1",
+                  dense
+                    ? "h-[clamp(16rem,calc(100svh-30rem),40rem)]"
+                    : "h-[clamp(18rem,calc(100svh-24rem),44rem)]",
           )}
         >
           <svg
@@ -292,7 +291,11 @@ export function LadderBoard({
           })}
         </div>
 
-        <ol className="grid items-start gap-0.5" style={grid} aria-label="結果">
+        <ol
+          className="grid items-start gap-0.5"
+          style={grid}
+          aria-label="結果"
+        >
           {labels.map((label, c) => {
             const owner = ownerOf.get(c);
             const open = owner !== undefined || !hideResults;
@@ -317,7 +320,7 @@ export function LadderBoard({
                     dense
                       ? cn("max-h-52 min-h-16 w-full", denseText, vertical)
                       : cn(
-                          "min-w-16 px-2 text-2xl sm:text-3xl lg:text-4xl",
+                          "min-w-16 px-2 text-2xl sm:text-3xl",
                           narrowVertical,
                         ),
                     owner !== undefined

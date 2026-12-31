@@ -18,12 +18,13 @@ export interface PageWithKey extends Page {
 
 export const appInfo = {
   path: "/",
-  // 白底圓角磚版本：同時供 favicon、OG 圖與 JSON-LD logo 使用。
-  // 必須是 webp —— app/opengraph-image.tsx 把 Content-Type 寫死了。
+  // JSON-LD 的 logo。分享縮圖是 app/opengraph-image.jpg（scripts/og-image.mjs 拍的）
   imageSrc: "/icons/logo-tile.webp",
-  title: "TeachBox100 | 台灣互動式教學平台",
+  name: "教學箱子",
+  // 貼連結時先看到的字：名字在最前面，聊天室截斷了也讀得懂
+  title: "教學箱子｜全班一起玩的免費課堂遊戲",
   description:
-    "給台灣孩子的互動教材：認識新臺幣、看懂時鐘、算找零，還有老師上課用得到的小工具",
+    "城堡戰、教學大富翁、抽籤轉盤、計時器，投影到教室前面就能玩，不用註冊。也有認識新臺幣、學習讀時鐘的互動教材。",
 };
 
 const pagesConfig = {
@@ -35,7 +36,7 @@ const pagesConfig = {
     title: "認識新臺幣",
     slogan: "硬幣和鈔票，一個一個認識",
     intro:
-      "硬幣有大有小，有銀色也有金色，每張鈔票的圖案都不一樣。點開一枚翻到背面看看，順便算算一個 5 元可以換幾個 1 元。",
+      "硬幣有大有小，有紅銅色、銀色，也有金色，每張鈔票的圖案都不一樣。點開一枚翻到背面看看，順便算算一個 5 元可以換幾個 1 元。",
     guide: "點一下硬幣或鈔票，看它的特色和可以換成哪些錢。",
   },
   "coin-equivalent": {
@@ -74,9 +75,9 @@ const pagesConfig = {
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/Afzv4wMGBQADBAD7+wD//wAHBgD8/f37+wQBCAjY19mfp602IR0VBQMDJSYTDAsmJyUA//To7eLXFRUVgn14///19evi8+jd/PDkAgAHB8vO0Pf39iYmJquFe3iHke30/gMFAgIA/v4YFhYxLy4wKyaszd3VzskD/PIAAQMB/PDkAAAA7e7vDAwLCgwMAAAA/fr6AAAAKC5DHUTkuowAAAAASUVORK5CYII=",
     title: "購物",
-    slogan: "自己挑、自己算、自己付",
+    slogan: "想買什麼，自己挑、自己付",
     intro:
-      "想買什麼自己挑，總共多少自己算，錢也自己付，跟真的去商店買東西一樣。",
+      "架上的東西想買什麼自己挑，放進籃子看總共多少，再從錢包挑出剛好的錢，跟真的去商店買東西一樣。",
   },
   "coin-change": {
     path: "/coin/change",
@@ -124,14 +125,14 @@ const pagesConfig = {
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/Affv4f7+/woJAwAFB/nmywQPJgEFDvr5+AL//gAKDAm0x+ORqMgCDRnn6e3h4uQCAwIEBwkEvs/ne5mn3t8M6Ow01rqWNjg4e3t0AgIHA77T6ggPKSoU9tHg7Pn7/PLy8/8BAQL++P5WNxXu7O3N6+1dRiJOSUULCgkA/f0B+O/jAAD8zs/S/PsALCojAQQHAwMDBwYFp+FHEotb85QAAAAASUVORK5CYII=",
     title: "扭蛋機",
-    slogan: "挑一顆扭蛋，打開看是什麼",
+    slogan: "轉一下，掉出一顆扭蛋",
     intro:
-      "請學生上台挑一顆扭蛋，抽出名字、題目或獎品，打開之前，誰也不知道內容是什麼。",
+      "請學生上台轉一下扭蛋機，掉出來的那顆裡面是名字、題目還是獎品，打開之前誰也不知道。",
   },
   ichiban: {
     path: "/draw/ichiban",
     imageSrc: "/images/covers/warm/ichiban-ticket-apple-transparent.png",
-    illustrationSrc: "/images/covers/warm/ichiban-ticket-apple-transparent.png",
+    illustrationSrc: "/images/covers/cutout/ichiban.webp",
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/Affw5f//AAEAAP7//gUGCgIB/QMFBfr4+AQBAQACAgD7AQEJAwnu69bBxtvs7fBbWVMC+v0C+fXvC9jA7OzT+PjujpKay8zOCA0QAuHr9ziB3lOY5iZr1MLqNFZNQsnN0PHu7QQbEQUyJRD/Az51EgIpFPgRKStjXwz8+fkB+PDlBwkDAAQAAAICAPb8+/8DBQcG9/T1heZHJwNihoAAAAAASUVORK5CYII=",
     title: "一番賞",
@@ -167,7 +168,7 @@ const pagesConfig = {
     title: "噪音計",
     slogan: "教室太吵了嗎？",
     intro:
-      "與其一直喊「小聲一點」，不如讓孩子自己看到音量。安靜時是綠色，太吵就變紅，投影在教室前面，孩子會開始提醒彼此。",
+      "與其一直喊「小聲一點」，不如讓孩子自己看到音量。安靜一陣子，動物會一隻一隻走出來；太吵就全部跑掉，孩子會開始提醒彼此。",
   },
   scoreboard: {
     path: "/scoreboard",
@@ -177,7 +178,7 @@ const pagesConfig = {
     title: "計分板",
     slogan: "點一下，幫這組加分",
     intro:
-      "不用再把分數寫在黑板角落擦擦改改。每組一張卡片，點一下就加分；想玩搶答，學生用手機掃 QR code 就能按鈴。",
+      "不用再把分數寫在黑板角落擦擦改改。每組一格，點一下就加分；想玩搶答，學生用手機掃 QR code 就能按鈴。",
   },
   multiplication: {
     path: "/multiplication",
@@ -209,16 +210,45 @@ const pagesConfig = {
     intro:
       "紅藍兩隊各自看題、各自作答，答對就能在中央九宮格放下一枚棋。三枚棋都上場後還能搬動位置，先連成橫線、直線或斜線的一隊獲勝。",
   },
+  "quiz-quest": {
+    path: "/quiz/quest",
+    imageSrc: "/images/covers/warm/quiz-quest.webp",
+    blurDataURL:
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/Affw5QQEBPz7+wUGBvv7/AgHBgACAfj3+AQDAwPb3N3t7+8TEA8lJB/FycsMCgkpKCYC6+zs+fDtPCYi9vLx6NrAenl5rLC0BgkLAvz39OQBEXzeE+P6BxAaNhgYHLS3ufDv7wQLCQnzBP//AAH+BwwICgpaXFrY2NgEAgEB9/HmBwIAAQIA//8B+Pv9BwYGAgcH+fX1czZDVEjxQQkAAAAASUVORK5CYII=",
+    title: "勇者大冒險",
+    slogan: "答對出招，闖過山谷挑戰山岳巨人",
+    intro:
+      "沿著巨人山谷的小路往山頂走，找出偽裝成木柴、綿羊和水車的小怪。每題先選一招，答對就能攻擊，答錯扣一顆心。一般招式冷卻 1 回合，困難招式冷卻 2 回合。打完小怪，最後要先打破山岳巨人的護盾，再打胸口的核心。",
+  },
+  "quiz-cannon": {
+    path: "/quiz/cannon",
+    imageSrc: "/images/covers/warm/quiz-cannon.webp",
+    blurDataURL:
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAmklEQVR42gXBTQ7BQBQA4PfejE5IU8ERnMHaLW1thI1wAPYWku4suvITEtEyzdBOh3ae70OrryTIe2ZmImJmQvAMhEKUlQNgpQJjTJpm3wYBgJSk5Wwxna8eTx1GUX/Q21107T0Vxdvkp/12cog37bDrqvIVr539oDX37Jykx2Q4GqtOBOy5rkFKtPlNBkrI1s9Z3zQAAIjA/Af/SFEe3nBQZQAAAABJRU5ErkJggg==",
+    title: "城堡戰",
+    slogan: "答對就開砲，打垮對方的城堡",
+    intro:
+      "紅藍兩隊各守一座浮島城堡，答對一題就朝對方城堡開一砲，連續答對三題還會放出火隕石或閃電。兩座城堡同在一個畫面，砲彈在空中交錯，先把對方城堡打垮的一隊獲勝。",
+  },
+  "rail-rush": {
+    path: "/rail-rush",
+    imageSrc: "/images/covers/warm/rail-rush.webp",
+    blurDataURL: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAoUlEQVQImQGWAGn/AGKqiFufdliZamOog3Owinm/l26kjnqqmABrjpdttY1utI96wJiatrSUs62NwamJqqQAl6uOgaeMnaqEeZJ1dKCBfqKGjr6gaLGIAHuqlHmgkXGVe3e7lG62joHFnmy3jlupfwCanq6FpptzqoxYpHhPm21oq4deoHNWmnMAhLehcLKKe8ObcruTg6SelKusoqm5i6eksxhRkgdH8Z4AAAAASUVORK5CYII=",
+    title: "全線通車",
+    slogan: "火車開過來了，快鋪鐵軌！",
+    intro:
+      "答對題目才能拆掉擋路的樹和石頭，把鐵軌一格一格接到車站。困難模式還得先砍樹拿木材，路要怎麼繞，大家一起想。",
+  },
   "ultimate-password": {
     path: "/ultimate-password",
     imageSrc: "/images/covers/warm/ultimate-password-unlocked.png",
-    illustrationSrc: "/images/covers/warm/ultimate-password-unlocked.png",
+    illustrationSrc: "/images/covers/cutout/ultimate-password.webp",
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/Afry5v/++gEBAwAEC//otf304Qkmafz7+gL//voB6LAAAwn/+OkB6bIJAtvk17j9AQcEBgYK9hhdCPjf9/sAydkL7+bOoMLea2sGAeXgz9Tj6jEQ4g8SHvYLN0hGRgECArGtowLZ496+xayTv9v4+BoQDwI3NTAGBAEICAgB/vXq+/z78PPvEQoOAQgH2tnc+fn5LzEvbK1MgAx6lX0AAAAASUVORK5CYII=",
     title: "終極密碼",
     slogan: "回答題目，輪流猜 1 到 100",
     intro:
-      "畫面會顯示課堂的題目。學生一人一次輪流猜，畫面依猜測提示可能的範圍，直到全班一起找到答案。密碼範圍預設 1 到 100，可以改成 0 到 1000 之間；也能限時，時間到還沒猜中，密碼就爆炸。",
+      "畫面會顯示課堂的題目。學生一人一次輪流猜，畫面依猜測提示可能的範圍，直到全班一起找到答案。密碼範圍預設 1 到 100，也可以選 1 到 36、1 到 144 或 1 到 324；也能限時，時間到還沒猜中，密碼就爆炸。",
   },
   ladder: {
     path: "/draw/ladder",
@@ -226,9 +256,9 @@ const pagesConfig = {
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/AfDs5AMD/f/8+gMDCQcHBvr6+gkKCvj39wT38fH75dz9Fhf8AAcMCQiusbQTEhFUU08CAAUC/QgPB+jsCAQC09XXkJOYycvOAgUGBAD///cKCwUHBf3f30VCPy0tK8fIy/Pv8AQCAQIHAgD4Bg4NGPj/+PAsLCwaFxYBAgIB9u/k////AQECAQD7AAAB9vf7AwMCCgoKoWc9uM2rM0wAAAAASUVORK5CYII=",
     title: "爬格子",
-    slogan: "沿著格子爬下去，看停在哪",
+    slogan: "彈珠沿著管子滾下去，看停在哪",
     intro:
-      "每個人選一條線，從上面爬下去，遇到橫線就轉彎，最後停在哪個結果就是誰的。可以寫好打掃工作、獎品或題目，也能直接幫全班分組，一次最多 30 人。",
+      "每個人一顆彈珠，拉彈簧把它打上去，再沿著透明的彎管滾下來，一起發射時還會互相碰撞，最後停在哪個結果就是誰的。可以寫好打掃工作、獎品或題目，也能直接分組，一次最多 20 人。",
   },
   dice: {
     path: "/draw/dice",
@@ -244,7 +274,7 @@ const pagesConfig = {
 
 export type PageKey = keyof typeof pagesConfig;
 
-/** 用 string 查表的地方（jsonld、og-image、seo）走這個；要編譯期擋錯的 key 用 PageKey */
+/** 用 string 查表的地方（jsonld、seo）走這個；要編譯期擋錯的 key 用 PageKey */
 export const pages: { [key: string]: Page } = pagesConfig;
 
 export interface Hub {
@@ -272,7 +302,7 @@ export const hubs: Record<string, Hub> = {
     title: "抽籤",
     slogan: "轉盤、扭蛋機、一番賞、爬格子、骰子，五種抽法",
     intro:
-      "點名、分組、抽題，老師幾乎天天都要隨機選人。這裡有五種抽法，差在誰來選、結果怎麼打開。轉盤最快，貼上名單按一下，幾秒就停，一節課要抽好幾次的時候用它。扭蛋機會把名單變成一箱扭蛋，請學生上來自己挑一顆，打開才知道是誰。一番賞是老師先設好獎項，學生挑一張票親手撕開，適合拿來發獎勵。爬格子讓每個人沿著自己的線爬下去，一次把全班對到工作或組別，分組最方便。骰子不用名單，擲一到六顆抽座號、決定順序，也能把六個面改成活動。轉盤、扭蛋機、爬格子的名單格式都一樣，一行一個，可以直接複製過去用。投影在電子白板上也看得清楚。",
+      "點名、分組、抽題，老師幾乎天天都要隨機選人。這裡有五種抽法，差在誰來選、結果怎麼打開。轉盤最快，貼上名單按一下，幾秒就停，一節課要抽好幾次的時候用它。扭蛋機會把名單變成一整台扭蛋，請學生上來轉一下，掉出一顆，打開才知道是誰。一番賞是老師先設好獎項，學生挑一張票親手撕開，適合拿來發獎勵。爬格子讓每個人的彈珠沿著管子滾下去，一次把最多 20 人對到工作或組別，分組最方便。骰子不用名單，擲一到六顆抽座號、決定順序，也能把六個面改成活動。轉盤、扭蛋機、爬格子的名單格式都一樣，一行一個，可以直接複製過去用。投影在電子白板上也看得清楚。",
     imageSrc: "/images/covers/warm/draw.webp",
     blurDataURL:
       "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR4nAGWAGn/AfTm3fbqywsYOOrx7SAiIf34+LjJ3TosHQT8x5H8spL/YYuQtOwWBvkOKD2Eo9F8XDoC/w4hCigw2un+y8zGz9jcMiUbQzAPLyQLAfPv6AwOAdjZ5qumlfP8A11RWRoG+fsPGQIBpJGIVHm04AjT0+arqr3l6ens+AP97eUB+NPBwtv19RQZIwTo9fr/JiUkBQYFBf/1tjpQBBkOMrgAAAAASUVORK5CYII=",

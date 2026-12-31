@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# 在資料庫建一個只能讀的帳號 backup_reader，把它的連線字串交給下一個指令存成 GitHub secret（用法見 README 第 4 步）。重跑會換新密碼。
+# 在資料庫建一個只能讀的帳號 backup_reader，把它的連線字串交給下一個指令存成 GitHub secret（用法見 docs/backup.md 第 4 步）。重跑會換新密碼。
 set -euo pipefail
 : "${DATABASE_URL:?缺 DATABASE_URL}"
-[[ -t 1 ]] && { echo "這支會輸出密碼，不要單獨跑，照 README 第 4 步整行貼" >&2; exit 1; }
+[[ -t 1 ]] && { echo "這支會輸出密碼，不要單獨跑，照 docs/backup.md 第 4 步整行貼" >&2; exit 1; }
 [[ "$DATABASE_URL" =~ ^(postgres(ql)?://)[^@]+@(.+)$ ]] || { echo "看不懂這個 DATABASE_URL" >&2; exit 1; }
 scheme="${BASH_REMATCH[1]}" rest="${BASH_REMATCH[3]/-pooler./.}"
 export TARGET="${DATABASE_URL/-pooler./.}"

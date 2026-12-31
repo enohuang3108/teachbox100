@@ -1,19 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import type { PendingAction, Player } from "@/lib/monopoly/types";
 import { motion } from "motion/react";
-import { Die } from "./Dice";
+import { Die, type DiceView } from "./Dice";
 import { SpotlightAvatar } from "./SpotlightAvatar";
 
 // 互動擲骰卡：抽到擲骰類卡片後，讓玩家親自擲一顆骰，再依點數結算。
 export function CardDiceDialog({
+  DiceScene,
   pending,
   player,
   onRoll,
   onResolve,
 }: {
+  DiceScene: DiceView;
   pending: PendingAction;
   player: Player;
   onRoll: () => void;
@@ -80,7 +82,7 @@ export function CardDiceDialog({
           transition={{ delay: 0.3 }}
           onClick={() => {
             setSettled(false);
-            playDiceSound();
+            loadSounds("dice-land");
             onRoll();
           }}
         >
@@ -88,7 +90,7 @@ export function CardDiceDialog({
         </motion.button>
       ) : (
         <div className="flex flex-col items-center gap-4">
-          <Die value={rolled} onComplete={() => setSettled(true)} />
+          <Die DiceScene={DiceScene} value={rolled} onLand={playDiceSound} onComplete={() => setSettled(true)} />
           {settled && <>
           <motion.div
             key={rolled}

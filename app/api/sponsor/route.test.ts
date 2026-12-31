@@ -5,7 +5,7 @@ import { POST as notify } from "./notify/route";
 import { GET as backGet, POST as back } from "./return/route";
 
 const KEYS = { key: "12345678901234567890123456789012", iv: "1234567890123456" };
-const store = vi.hoisted(() => ({ allowCheckout: vi.fn(), createOrder: vi.fn(), settleOrder: vi.fn() }));
+const store = vi.hoisted(() => ({ allowCheckout: vi.fn(), createOrder: vi.fn(), settleOrder: vi.fn(), failOrder: vi.fn() }));
 const revalidateTag = vi.hoisted(() => vi.fn());
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/sponsor-store", () => store);
@@ -20,6 +20,7 @@ beforeEach(() => {
   revalidateTag.mockReset();
   store.allowCheckout.mockReset().mockResolvedValue(true);
   store.createOrder.mockReset().mockResolvedValue({ id: "abc", amount: 180 });
+  store.failOrder.mockReset();
   store.settleOrder.mockReset().mockResolvedValue("ok");
 });
 
@@ -37,6 +38,7 @@ describe("建立付款", () => {
     const { fields } = await res.json();
     const info = new URLSearchParams(unseal(fields.EncryptInfo, KEYS));
     expect(info.get("TradeAmt")).toBe("180");
+    expect(["Credit", "ATM", "CVS"].map((way) => info.get(way))).toEqual(["1", null, null]); // 只收信用卡
     expect(info.get("NotifyURL")).toBe("https://site.test/api/sponsor/notify");
   });
 
@@ -59,9 +61,13 @@ describe("背景通知", () => {
     expect(revalidateTag).toHaveBeenCalledWith("wall");
   });
 
-  it("偽造的不收、沒付成的不記", async () => {
+  it("偽造的不收、沒付成的不算付款但記下失敗、還沒確定的繼續等", async () => {
     expect((await notify(result({}, "0".repeat(64)))).status).toBe(400);
+    expect(store.failOrder).not.toHaveBeenCalled();
+    expect((await notify(result({ Status: "UNKNOWN" }))).status).toBe(200);
+    expect(store.failOrder).not.toHaveBeenCalled();
     expect((await notify(result({ TradeStatus: "2" }))).status).toBe(200);
+    expect(store.failOrder).toHaveBeenCalledWith("abc");
     expect(store.settleOrder).not.toHaveBeenCalled();
   });
 

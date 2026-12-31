@@ -1,133 +1,169 @@
+"use client";
+
+import { homeFilters, homeGroups } from "@/app/home.config";
+import { pages } from "@/app/pages.config";
 import { FeedbackButton } from "@/components/atoms/FeedbackButton";
+import { ANY, canPick, matching, pick, type Picks } from "@/lib/home-filter";
+import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
+import { cn } from "@/lib/utils";
+import * as Radio from "@radix-ui/react-radio-group";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
+import { useLayoutEffect, useState, type ReactNode } from "react";
 
-export type CatalogEntry = {
-  key: string;
-  path: string;
-  title: string;
-  slogan: string;
-  art: string;
-};
+/** 「不限」的值；radio 的值只能是字串 */
+const ALL = "all";
 
-/*
- * 「全部」時兩張卡橫跨兩欄，讓每種欄數的格線都剛好排滿、不留缺角：
- * 兩欄 → 抽籤跨欄，意見卡補最後一格；lg 三欄 → 抽籤、大富翁跨欄，意見卡補最後一格；
- * xl 四欄 → 同上，意見卡跨兩欄補滿最後一列。卡片數量變了要重算這裡。
- * 橫式卡跟同列的直式卡共用列高，所以插圖改成撐滿高度；抽籤在 sm 獨佔一列，沒有鄰居可撐，保留 4:3。
+// 從單元回到首頁時，標籤停在剛才選的。只記這個分頁，讀寫被瀏覽器擋掉就當沒選
+const PICKS_KEY = "home-picks";
+function readPicks(): Picks {
+  try {
+    const saved: Picks = { ...ANY, ...JSON.parse(sessionStorage.getItem(PICKS_KEY) ?? "{}") };
+    return matching(saved).size > 0 ? saved : ANY;
+  } catch {
+    return ANY;
+  }
+}
+
+/**
+ * 一組標籤：一次選一個，再按一次選到的就取消。
+ * 「不限」用淡色，只有真的選了才是黑的，一眼看得出現在篩了什麼。
+ * 跟別組湊不出東西的（fits 是 false）變淡，但還是能按：按了別組會讓開
  */
-type Feature = {
-  span: string;
-  card: string;
-  art: string;
-  body: string;
+function Tags({ title, options, value, fits, onChange }: {
   title: string;
-  /** 橫式時才出現的「打開看看」 */
-  cta: string;
-};
-const FEATURE: Record<string, Feature> = {
-  draw: {
-    span: "col-span-2",
-    card: "sm:grid sm:grid-cols-[1.35fr_1fr]",
-    art: "aspect-[16/10] sm:aspect-[4/3] sm:rounded-tr-none sm:rounded-l-[14px] lg:aspect-auto lg:h-full",
-    body: "sm:justify-center sm:border-t-0 sm:border-l sm:px-8",
-    title: "sm:text-h2",
-    cta: "sm:inline-flex",
-  },
-  monopoly: {
-    span: "lg:col-span-2",
-    card: "lg:grid lg:grid-cols-[1.35fr_1fr]",
-    art: "lg:aspect-auto lg:h-full lg:rounded-tr-none lg:rounded-l-[14px]",
-    body: "lg:justify-center lg:border-t-0 lg:border-l lg:px-8",
-    title: "lg:text-h2",
-    cta: "lg:inline-flex",
-  },
-};
-
-const PRESS =
-  "transition-[transform,box-shadow] duration-hover ease-out active:scale-[0.985] active:duration-press";
-
-export function HomeCatalog({ entries }: { entries: CatalogEntry[] }) {
+  options: readonly { value: string; label: string }[];
+  value: string | null;
+  fits: (value: string) => boolean;
+  onChange: (value: string | null) => void;
+}) {
   return (
-    <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-6 md:gap-x-7 md:gap-y-9 lg:grid-cols-3 xl:grid-cols-4">
-      {entries.map((entry, index) => {
-        const feature = FEATURE[entry.key];
-        return (
-          <li
-            key={entry.key}
-            className={`card-enter ${feature?.span ?? ""}`}
-            style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
-          >
-            <Link
-              href={entry.path}
-              prefetch={true}
-              className={`group relative flex h-full flex-col rounded-[14px] bg-card ring-1 ring-ink/[0.07] hover:-translate-y-[3px] hover:shadow-[0_14px_30px_-14px_rgb(2_13_21/0.28)] ${PRESS} ${feature?.card ?? ""}`}
-            >
-              <div
-                className={`halftone relative aspect-[4/3] overflow-hidden rounded-t-[14px] ${feature?.art ?? ""}`}
-              >
-                <Image
-                  fill
-                  src={entry.art}
-                  alt=""
-                  sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 26vw"
-                  className="object-contain p-[7%] transition-transform duration-hover ease-out group-hover:-translate-y-1"
-                />
-              </div>
-              <div
-                className={`flex flex-1 flex-col border-t border-dashed border-ink/12 px-3 pt-3 pb-4 sm:px-5 sm:pt-3.5 sm:pb-5 ${feature?.body ?? ""}`}
-              >
-                <h3
-                  className={`font-display text-xl leading-snug font-bold text-card-foreground ${feature?.title ?? ""}`}
-                >
-                  {entry.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-[1.75] text-pretty text-muted-foreground">
-                  {entry.slogan}
-                </p>
-                {feature && (
-                  <span
-                    className={`mt-5 hidden items-center gap-1.5 self-start rounded-full bg-ink px-4 py-2 text-caption text-paper ${feature.cta}`}
-                  >
-                    打開看看
-                    <span
-                      aria-hidden
-                      className="transition-transform duration-hover ease-out group-hover:translate-x-0.5"
-                    >
-                      →
-                    </span>
-                  </span>
-                )}
-              </div>
-            </Link>
-          </li>
-        );
-      })}
-
-      <li
-        className="card-enter xl:col-span-2"
-        style={{ animationDelay: `${8 * 40}ms` }}
+    <div className="flex items-center gap-2">
+      <span aria-hidden className="text-muted-foreground text-sm font-bold whitespace-nowrap">{title}</span>
+      <Radio.Root
+        aria-label={title}
+        value={value ?? ALL}
+        onValueChange={(next) => onChange(next === ALL ? null : next)}
+        className="bg-sand flex rounded-full p-[3px]"
       >
-        <FeedbackButton
-          className={`group flex h-full min-h-44 w-full cursor-pointer flex-col items-start justify-between rounded-[14px] border-2 border-dashed border-ink/20 p-6 text-left hover:border-ink/40 ${PRESS}`}
-          label={
-            <>
-              <span>
-                <span className="block font-display text-xl leading-snug font-bold text-card-foreground">
-                  還缺哪一件教具？
-                </span>
-                <span className="mt-1.5 block text-sm leading-[1.75] text-pretty text-muted-foreground">
-                  上課想用什麼，下一個單元可能就是你的點子。
-                </span>
-              </span>
-              <span className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-caption text-paper">
-                寫給我們
-                <span aria-hidden>→</span>
-              </span>
-            </>
-          }
-        />
-      </li>
-    </ul>
+        {[{ value: ALL, label: "不限" }, ...options].map((o) => (
+          <Radio.Item
+            key={o.value}
+            value={o.value}
+            onClick={() => o.value === value && onChange(null)}
+            className={cn(
+              "data-[state=unchecked]:hover:bg-ink/8 h-11 cursor-pointer rounded-full px-2 text-base font-extrabold whitespace-nowrap transition-[background-color,color,transform] duration-hover active:scale-[0.97] md:px-2.5",
+              o.value === ALL ? "data-[state=checked]:bg-paper" : "data-[state=checked]:bg-ink data-[state=checked]:text-paper",
+              o.value !== ALL && !fits(o.value) && "text-ink/40",
+            )}
+          >
+            {o.label}
+          </Radio.Item>
+        ))}
+      </Radio.Root>
+    </div>
+  );
+}
+
+/**
+ * 首頁最下面的「找教具」：24 個單元一次全列（都在 HTML 裡，爬蟲讀得到），上面三組標籤可以一起選。
+ * 電腦三欄，每欄 2×4 張圖，圖跟著螢幕高度縮，一屏看完；不符合的變淡、位置不動。
+ * 手機一路往下滑，不符合的收起來，才不用滑過一堆淡掉的圖。
+ * 「我的教材」用視窗開同一份（FindToolsDialog），heading 是視窗的標題
+ */
+export function HomeCatalog({ heading }: { heading?: ReactNode }) {
+  const [picks, setPicks] = useState(ANY);
+  // server 不知道選了什麼，第一次 render 一律全部；在畫出來之前換過去，不會閃
+  useLayoutEffect(() => setPicks(readPicks()), []);
+  const choose = (next: Picks) => {
+    setPicks(next);
+    try {
+      sessionStorage.setItem(PICKS_KEY, JSON.stringify(next));
+    } catch {
+      /* 存不了就算了 */
+    }
+  };
+  const found = matching(picks);
+  const filtered = Object.values(picks).some(Boolean);
+
+  return (
+    <>
+      <div className={cn("mb-3 flex flex-wrap items-center gap-x-4 gap-y-2.5", heading && "xl:pr-10")}>
+        <div className="flex min-h-11 items-center gap-2.5">
+          {/* 右上角的「找教具」跳過來時，焦點落在這裡 */}
+          {heading ?? <h2 id="find-tools" tabIndex={-1} className="whitespace-nowrap outline-none">找教具</h2>}
+          <output className="text-base font-bold whitespace-nowrap">{filtered && `${found.size} 個`}</output>
+          {filtered && (
+            <button
+              type="button"
+              onClick={() => choose(ANY)}
+              className="ring-ink/15 hover:bg-sand h-11 cursor-pointer rounded-full px-3 text-base font-extrabold whitespace-nowrap ring-1 transition-[background-color,transform] duration-hover active:scale-[0.97]"
+            >
+              清除
+            </button>
+          )}
+        </div>
+        <div className="flex basis-full flex-wrap gap-x-4 gap-y-1.5 xl:ml-auto xl:basis-auto">
+          {homeFilters.map(({ key, title, options }) => (
+            <Tags
+              key={key}
+              title={title}
+              options={options}
+              value={picks[key]}
+              fits={(value) => canPick(picks, key, value)}
+              onChange={(value) => choose(pick(picks, key, value))}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="grid gap-5 md:grid-cols-3">
+        {homeGroups.map((group) => (
+          <section
+            key={group.key}
+            aria-labelledby={`catalog-${group.key}`}
+            className={group.units.some(({ key }) => found.has(key)) ? undefined : "max-md:hidden"}
+          >
+            <h3 id={`catalog-${group.key}`} className="text-muted-foreground mb-1.5 text-base leading-snug font-bold">
+              {group.title}
+            </h3>
+            <ul className="grid grid-cols-3 gap-2.5 md:grid-cols-2 md:gap-y-2">
+              {group.units.map(({ key }) => (
+                <li
+                  key={key}
+                  inert={!found.has(key)}
+                  className="transition-opacity duration-200 ease-out inert:opacity-[0.14] motion-reduce:transition-none max-md:inert:hidden"
+                >
+                  <Link
+                    href={pages[key].path}
+                    className="group block rounded-xl text-center transition-transform duration-press ease-out active:scale-[0.97]"
+                  >
+                    <span className={cn("bg-sand block aspect-3/2 w-full overflow-hidden rounded-xl", heading ? "md:max-h-[calc((94svh-360px)/4)] xl:max-h-[calc((94svh-300px)/4)]" : "md:max-h-[calc((100svh-418px)/4)] xl:max-h-[calc((100svh-360px)/4)]")}>
+                      <Image
+                        src={getUnitIllustrationSrc(pages[key])}
+                        alt=""
+                        width={208}
+                        height={156}
+                        className="duration-hover size-full object-contain p-[3px] transition-transform ease-out group-hover:scale-105 motion-reduce:transition-none"
+                      />
+                    </span>
+                    <span className="mt-1 block text-sm leading-snug font-extrabold md:text-base lg:text-lg lg:leading-snug">{pages[key].title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      {!heading && (
+        <div className="home-more">
+          <p>
+            還缺哪一件教具？
+            <FeedbackButton className="home-link" label="寫給我們" />
+          </p>
+        </div>
+      )}
+    </>
   );
 }

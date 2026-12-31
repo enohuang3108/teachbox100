@@ -18,12 +18,12 @@ import { createPortal } from "react-dom";
 export const FullscreenButton = ({
   targetId,
   className,
-  hideExitButton = false,
+  floatingExit = true,
 }: {
   targetId: string;
   className?: string;
-  /** stage 子樹裡本來就看得到原本那顆鈕時（大富翁），不用再 portal 一顆離開鈕進去 */
-  hideExitButton?: boolean;
+  /** 這顆鈕本來就在全螢幕那塊裡面時關掉，不用再浮一顆離開鈕 */
+  floatingExit?: boolean;
 }) => {
   const [supported, setSupported] = useState(false);
   const [active, setActive] = useState(false);
@@ -100,8 +100,8 @@ export const FullscreenButton = ({
 
   return (
     <>
-      {active &&
-        !hideExitButton &&
+      {floatingExit &&
+        active &&
         stageEl &&
         createPortal(
           <button

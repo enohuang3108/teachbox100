@@ -1,0 +1,314 @@
+{
+ "questions": {
+  "g6-activity-001": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-002": {
+   "topic": "多元文化",
+   "source": "https://www.mol.gov.tw/1607/1632/1640/45019/"
+  },
+  "g6-activity-003": {
+   "topic": "美感與創意"
+  },
+  "g6-activity-004": {
+   "topic": "職業探索"
+  },
+  "g6-activity-005": {
+   "topic": "多元文化"
+  },
+  "g6-activity-006": {
+   "topic": "職業探索"
+  },
+  "g6-activity-007": {
+   "topic": "生命歷程與珍惜生命",
+   "source": "https://www.mohw.gov.tw/cp-3161-27570-1.html"
+  },
+  "g6-activity-008": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-009": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-010": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-011": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-012": {
+   "topic": "職業探索"
+  },
+  "g6-activity-013": {
+   "topic": "多元文化",
+   "source": "https://supertaste.tvbs.com.tw/pack/353862"
+  },
+  "g6-activity-014": {
+   "topic": "多元文化"
+  },
+  "g6-activity-015": {
+   "topic": "多元文化",
+   "source": "https://www.mol.gov.tw/1607/1632/1640/45019/"
+  },
+  "g6-activity-016": {
+   "topic": "多元文化"
+  },
+  "g6-activity-017": {
+   "topic": "生命歷程與珍惜生命",
+   "source": "https://www.mohw.gov.tw/cp-23-135-1.html"
+  },
+  "g6-activity-018": {
+   "topic": "職業探索"
+  },
+  "g6-activity-019": {
+   "topic": "職業探索"
+  },
+  "g6-activity-020": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-021": {
+   "topic": "多元文化"
+  },
+  "g6-activity-022": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-023": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-024": {
+   "topic": "美感與創意"
+  },
+  "g6-activity-025": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-026": {
+   "topic": "多元文化"
+  },
+  "g6-activity-027": {
+   "topic": "美感與創意"
+  },
+  "g6-activity-028": {
+   "topic": "職業探索"
+  },
+  "g6-activity-029": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-030": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-031": {
+   "topic": "職業探索"
+  },
+  "g6-activity-032": {
+   "topic": "職業探索"
+  },
+  "g6-activity-033": {
+   "topic": "美感與創意"
+  },
+  "g6-activity-034": {
+   "topic": "服務學習"
+  },
+  "g6-activity-035": {
+   "topic": "多元文化",
+   "source": "https://www.ey.gov.tw/Page/9277F759E41CCD91/7df9f14c-a512-4253-86ed-2dc602bf3232"
+  },
+  "g6-activity-036": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-037": {
+   "topic": "服務學習"
+  },
+  "g6-activity-038": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-039": {
+   "topic": "服務學習"
+  },
+  "g6-activity-040": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-041": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-042": {
+   "topic": "職業探索"
+  },
+  "g6-activity-043": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-044": {
+   "topic": "職業探索"
+  },
+  "g6-activity-045": {
+   "topic": "多元文化"
+  },
+  "g6-activity-046": {
+   "topic": "多元文化"
+  },
+  "g6-activity-047": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-048": {
+   "topic": "服務學習",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0050131"
+  },
+  "g6-activity-049": {
+   "topic": "職業探索"
+  },
+  "g6-activity-050": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-051": {
+   "topic": "職業探索"
+  },
+  "g6-activity-052": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-053": {
+   "topic": "多元文化"
+  },
+  "g6-activity-054": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-055": {
+   "topic": "資源與媒體判讀",
+   "source": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-Hant"
+  },
+  "g6-activity-056": {
+   "topic": "服務學習"
+  },
+  "g6-activity-057": {
+   "topic": "職業探索",
+   "source": "https://www.mol.gov.tw/media/qyohs3ti/112年技術士技能檢定概況.pdf"
+  },
+  "g6-activity-058": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-059": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-060": {
+   "topic": "職業探索"
+  },
+  "g6-activity-061": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-062": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-063": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-064": {
+   "topic": "職業探索"
+  },
+  "g6-activity-065": {
+   "topic": "服務學習"
+  },
+  "g6-activity-066": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-067": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-068": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-069": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-070": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-071": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-072": {
+   "topic": "美感與創意"
+  },
+  "g6-activity-073": {
+   "topic": "美感與創意"
+  },
+  "g6-activity-074": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-075": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-076": {
+   "topic": "服務學習"
+  },
+  "g6-activity-077": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-078": {
+   "topic": "服務學習"
+  },
+  "g6-activity-079": {
+   "topic": "職業探索"
+  },
+  "g6-activity-080": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-081": {
+   "topic": "美感與創意"
+  },
+  "g6-activity-082": {
+   "topic": "服務學習",
+   "source": "https://slc.ntut.edu.tw/var/file/45/1045/img/2000/103-1manual.pdf"
+  },
+  "g6-activity-083": {
+   "topic": "職業探索"
+  },
+  "g6-activity-084": {
+   "topic": "職業探索"
+  },
+  "g6-activity-085": {
+   "topic": "服務學習"
+  },
+  "g6-activity-086": {
+   "topic": "職業探索"
+  },
+  "g6-activity-087": {
+   "topic": "服務學習"
+  },
+  "g6-activity-088": {
+   "topic": "職業探索"
+  },
+  "g6-activity-089": {
+   "topic": "生命歷程與珍惜生命"
+  },
+  "g6-activity-090": {
+   "topic": "服務學習"
+  },
+  "g6-activity-091": {
+   "topic": "職業探索"
+  },
+  "g6-activity-092": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-093": {
+   "topic": "資源與媒體判讀"
+  },
+  "g6-activity-094": {
+   "topic": "多元文化"
+  },
+  "g6-activity-095": {
+   "topic": "美感與創意"
+  },
+  "g6-activity-096": {
+   "topic": "同理與衝突解決"
+  },
+  "g6-activity-097": {
+   "topic": "多元文化"
+  },
+  "g6-activity-098": {
+   "topic": "多元文化"
+  },
+  "g6-activity-099": {
+   "topic": "多元文化"
+  },
+  "g6-activity-100": {
+   "topic": "職業探索"
+  }
+ }
+}

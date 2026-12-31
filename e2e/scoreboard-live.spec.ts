@@ -26,7 +26,6 @@ test("live: 學生加入會在五秒內顯示於老師端", async ({ browser }) 
   try {
     await teacher.goto("/");
     await teacher.goto("/scoreboard");
-    await teacher.getByRole("button", { name: "開始使用" }).click();
     const linkSwitch = teacher.getByRole("switch", { name: /連線搶答/ });
     await linkSwitch.click();
 
@@ -77,7 +76,6 @@ test("live: 老師開房 100 秒後，學生還是加得進來", async ({ browse
   const teacher = await teacherContext.newPage();
   try {
     await teacher.goto("/scoreboard");
-    await teacher.getByRole("button", { name: "開始使用" }).click();
     await teacher.getByRole("switch", { name: /連線搶答/ }).click();
     const qr = teacher.locator('img[alt^="加入搶答的 QR code，房號 "]');
     await expect(qr).toBeVisible({ timeout: 20_000 });

@@ -9,6 +9,7 @@ import {
   SelectValue,
 } from "@/components/atoms/shadcn/select";
 import { DialogDescription } from "@/components/atoms/shadcn/dialog";
+import type { SetupPanelProps } from "@/components/draw/useSetupRound";
 import { StepSetup } from "@/components/organisms/StepSetup";
 import {
   defaultIchibanPrizes,
@@ -18,15 +19,15 @@ import {
 } from "@/lib/ichiban/prizes";
 import { Gift, Plus, Trash2 } from "lucide-react";
 import { useIchibanStore } from "@/lib/ichiban/store";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const copy = (prizes: IchibanPrize[]) => prizes.map((prize) => ({ ...prize }));
 
 /**
- * 開始前的獎項設定，放在 DialogContent 裡。改的是草稿，按開始才寫進 store ——
+ * 開始前的獎項設定，放在右側設定卡裡。改的是草稿，按開始才寫進 store ——
  * 寫進去等於換一套籤，已抽張數歸零、卡池重洗。
  */
-export function IchibanSettings({ onStart }: { onStart: () => void }) {
+export function IchibanSettings({ startLabel, onStart, cancel, playing, onTotal }: SetupPanelProps & { /** 草稿裡總共幾張，攤子跟著變 */ onTotal: (total: number) => void }) {
   const prizes = useIchibanStore((state) => state.prizes);
   const setPrizes = useIchibanStore((state) => state.setPrizes);
   // 對話框每次打開都重新掛載，初始值就是 store 裡最新的獎項
@@ -35,6 +36,7 @@ export function IchibanSettings({ onStart }: { onStart: () => void }) {
     (prize) => !prize.rank.trim() || !prize.name.trim() || prize.quantity < 1,
   );
   const total = prizeTotal(draft);
+  useEffect(() => onTotal(total), [onTotal, total]);
 
   const update = (
     index: number,
@@ -52,8 +54,10 @@ export function IchibanSettings({ onStart }: { onStart: () => void }) {
     <StepSetup
       title="一番賞設定"
       blocker={incomplete ? "每個獎項都要有內容，數量至少 1" : null}
-      startLabel="開始"
-      share={{ unit: "ichiban", setup: { prizes: draft } }}
+      tabs
+      startLabel={startLabel}
+      cancel={cancel}
+      share={playing ? undefined : { unit: "ichiban", setup: { prizes: draft } }}
       onStart={() => {
         setPrizes(draft);
         onStart();
@@ -66,12 +70,12 @@ export function IchibanSettings({ onStart }: { onStart: () => void }) {
           summary: `${draft.length} 種・${total} 張籤`,
           done: !incomplete,
           content: (
-            <section className="space-y-4">
+            <section className="@container space-y-4">
               <header>
                 <h3 className="text-h3 text-ink">有哪些獎、各幾張？</h3>
                 <DialogDescription className="mt-1">
                   共 {draft.length} 種獎項，合計 {total}{" "}
-                  張籤。按開始會重新洗牌，已抽的張數歸零。
+                  張籤。{playing ? "重新開一套" : "按開始"}會重新洗牌，已抽的張數歸零。
                 </DialogDescription>
               </header>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -86,7 +90,7 @@ export function IchibanSettings({ onStart }: { onStart: () => void }) {
               </div>
 
               <div className="overflow-hidden rounded-xl border border-ink/10">
-                <div className="text-ink-soft hidden grid-cols-[2rem_7rem_minmax(0,1fr)_5rem_2.5rem] gap-3 border-b border-ink/10 bg-paper-warm px-4 py-2 text-xs font-bold sm:grid">
+                <div className="text-ink-soft hidden grid-cols-[2rem_7rem_minmax(0,1fr)_5rem_2.5rem] gap-3 border-b border-ink/10 bg-paper-warm px-4 py-2 text-xs font-bold @md:grid">
                   <span>#</span>
                   <span>獎項</span>
                   <span>內容</span>
@@ -96,13 +100,13 @@ export function IchibanSettings({ onStart }: { onStart: () => void }) {
                 {draft.map((prize, index) => (
                   <div
                     key={index}
-                    className="grid gap-2 border-b border-dashed border-ink/15 px-4 py-3 last:border-b-0 sm:grid-cols-[2rem_7rem_minmax(0,1fr)_5rem_2.5rem] sm:items-center sm:gap-3"
+                    className="grid gap-2 border-b border-dashed border-ink/15 px-4 py-3 last:border-b-0 @md:grid-cols-[2rem_7rem_minmax(0,1fr)_5rem_2.5rem] @md:items-center @md:gap-3"
                   >
-                    <span className="text-ink-soft hidden text-sm font-bold tabular-nums sm:block">
+                    <span className="text-ink-soft hidden text-sm font-bold tabular-nums @md:block">
                       {index + 1}
                     </span>
-                    <label className="grid gap-1 text-sm font-semibold text-ink sm:block">
-                      <span className="sm:sr-only">
+                    <label className="grid gap-1 text-sm font-semibold text-ink @md:block">
+                      <span className="@md:sr-only">
                         第 {index + 1} 張籤的獎項
                       </span>
                       <Select
@@ -111,7 +115,7 @@ export function IchibanSettings({ onStart }: { onStart: () => void }) {
                       >
                         <SelectTrigger
                           aria-label={`第 ${index + 1} 張籤的獎項`}
-                          className="rounded-lg border-ink/10 bg-paper font-bold sm:border-transparent sm:bg-transparent sm:px-2"
+                          className="rounded-lg border-ink/10 bg-paper font-bold @md:border-transparent @md:bg-transparent @md:px-2"
                         >
                           <SelectValue />
                         </SelectTrigger>
@@ -124,8 +128,8 @@ export function IchibanSettings({ onStart }: { onStart: () => void }) {
                         </SelectContent>
                       </Select>
                     </label>
-                    <label className="grid gap-1 text-sm font-semibold text-ink sm:block">
-                      <span className="sm:sr-only">
+                    <label className="grid gap-1 text-sm font-semibold text-ink @md:block">
+                      <span className="@md:sr-only">
                         第 {index + 1} 張籤的內容
                       </span>
                       <input
@@ -134,11 +138,11 @@ export function IchibanSettings({ onStart }: { onStart: () => void }) {
                           update(index, "name", event.target.value)
                         }
                         aria-label={`第 ${index + 1} 張籤的內容`}
-                        className="w-full rounded-lg border border-ink/10 bg-paper px-3 py-2 font-bold outline-none transition-colors focus-visible:border-ink/30 focus-visible:ring-2 focus-visible:ring-ring sm:border-transparent sm:bg-transparent sm:px-2"
+                        className="w-full rounded-lg border border-ink/10 bg-paper px-3 py-2 font-bold outline-none transition-colors focus-visible:border-ink/30 focus-visible:ring-2 focus-visible:ring-ring @md:border-transparent @md:bg-transparent @md:px-2"
                       />
                     </label>
-                    <label className="grid gap-1 text-sm font-semibold text-ink sm:block">
-                      <span className="sm:sr-only">
+                    <label className="grid gap-1 text-sm font-semibold text-ink @md:block">
+                      <span className="@md:sr-only">
                         第 {index + 1} 張籤的數量
                       </span>
                       <input
@@ -150,7 +154,7 @@ export function IchibanSettings({ onStart }: { onStart: () => void }) {
                           update(index, "quantity", Number(event.target.value))
                         }
                         aria-label={`第 ${index + 1} 張籤的數量`}
-                        className="w-full rounded-lg border border-ink/10 bg-paper px-3 py-2 text-right font-bold tabular-nums outline-none transition-colors focus-visible:border-ink/30 focus-visible:ring-2 focus-visible:ring-ring sm:border-transparent sm:bg-transparent sm:px-2"
+                        className="w-full rounded-lg border border-ink/10 bg-paper px-3 py-2 text-right font-bold tabular-nums outline-none transition-colors focus-visible:border-ink/30 focus-visible:ring-2 focus-visible:ring-ring @md:border-transparent @md:bg-transparent @md:px-2"
                       />
                     </label>
                     <Button

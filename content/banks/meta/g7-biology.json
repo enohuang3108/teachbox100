@@ -1,0 +1,326 @@
+{
+ "questions": {
+  "g7-biology-001": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-002": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-003": {
+   "topic": "養分與酵素"
+  },
+  "g7-biology-004": {
+   "topic": "遺傳",
+   "source": "https://www.cancer.gov/about-cancer/causes-prevention/risk/sunlight"
+  },
+  "g7-biology-005": {
+   "topic": "恆定性"
+  },
+  "g7-biology-006": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-007": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-008": {
+   "topic": "遺傳",
+   "check": "1/4"
+  },
+  "g7-biology-009": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-010": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-011": {
+   "topic": "恆定性"
+  },
+  "g7-biology-012": {
+   "topic": "遺傳",
+   "source": "https://www.nlm.nih.gov/exhibition/fromdnatobeer/exhibition-interactive/recombinant-DNA/recombinant-dna-technology-alternative.html"
+  },
+  "g7-biology-013": {
+   "topic": "協調作用"
+  },
+  "g7-biology-014": {
+   "topic": "演化與分類"
+  },
+  "g7-biology-015": {
+   "topic": "生殖",
+   "check": "46/2",
+   "source": "https://www.genome.gov/genetics-glossary/Chromosome"
+  },
+  "g7-biology-016": {
+   "topic": "遺傳",
+   "source": "https://www.genome.gov/genetics-glossary/Chromosome"
+  },
+  "g7-biology-017": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-018": {
+   "topic": "養分與酵素"
+  },
+  "g7-biology-019": {
+   "topic": "演化與分類"
+  },
+  "g7-biology-020": {
+   "topic": "養分與酵素"
+  },
+  "g7-biology-021": {
+   "topic": "協調作用"
+  },
+  "g7-biology-022": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-023": {
+   "topic": "恆定性",
+   "source": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes"
+  },
+  "g7-biology-024": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-025": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-026": {
+   "topic": "演化與分類"
+  },
+  "g7-biology-027": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-028": {
+   "topic": "遺傳"
+  },
+  "g7-biology-029": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-030": {
+   "topic": "遺傳"
+  },
+  "g7-biology-031": {
+   "topic": "恆定性"
+  },
+  "g7-biology-032": {
+   "topic": "恆定性"
+  },
+  "g7-biology-033": {
+   "topic": "養分與酵素"
+  },
+  "g7-biology-034": {
+   "topic": "生態系與環境",
+   "check": "50*40/10"
+  },
+  "g7-biology-035": {
+   "topic": "養分與酵素"
+  },
+  "g7-biology-036": {
+   "topic": "生態系與環境"
+  },
+  "g7-biology-037": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-038": {
+   "topic": "遺傳"
+  },
+  "g7-biology-039": {
+   "topic": "生殖",
+   "source": "https://en.wikipedia.org/wiki/Human_fertilization"
+  },
+  "g7-biology-040": {
+   "topic": "演化與分類"
+  },
+  "g7-biology-041": {
+   "topic": "運輸與防禦",
+   "source": "https://www.who.int/news-room/feature-stories/detail/how-do-vaccines-work"
+  },
+  "g7-biology-042": {
+   "topic": "生殖",
+   "source": "https://en.wikipedia.org/wiki/Anemophily"
+  },
+  "g7-biology-043": {
+   "topic": "生態系與環境"
+  },
+  "g7-biology-044": {
+   "topic": "協調作用"
+  },
+  "g7-biology-045": {
+   "topic": "演化與分類"
+  },
+  "g7-biology-046": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-047": {
+   "topic": "生態系與環境"
+  },
+  "g7-biology-048": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-049": {
+   "topic": "協調作用"
+  },
+  "g7-biology-050": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-051": {
+   "topic": "演化與分類",
+   "source": "https://www.genome.gov/genetics-glossary/Virus"
+  },
+  "g7-biology-052": {
+   "topic": "生殖"
+  },
+  "g7-biology-053": {
+   "topic": "生殖"
+  },
+  "g7-biology-054": {
+   "topic": "恆定性",
+   "source": "https://en.wikipedia.org/wiki/Urea_cycle"
+  },
+  "g7-biology-055": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-056": {
+   "topic": "養分與酵素"
+  },
+  "g7-biology-057": {
+   "topic": "協調作用"
+  },
+  "g7-biology-058": {
+   "topic": "協調作用"
+  },
+  "g7-biology-059": {
+   "topic": "生殖",
+   "check": "8"
+  },
+  "g7-biology-060": {
+   "topic": "演化與分類"
+  },
+  "g7-biology-061": {
+   "topic": "演化與分類"
+  },
+  "g7-biology-062": {
+   "topic": "運輸與防禦",
+   "source": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+  },
+  "g7-biology-063": {
+   "topic": "遺傳",
+   "source": "https://www.genome.gov/genetics-glossary/Chromosome"
+  },
+  "g7-biology-064": {
+   "topic": "養分與酵素"
+  },
+  "g7-biology-065": {
+   "topic": "演化與分類"
+  },
+  "g7-biology-066": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-067": {
+   "topic": "生態系與環境"
+  },
+  "g7-biology-068": {
+   "topic": "養分與酵素"
+  },
+  "g7-biology-069": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-070": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-071": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-072": {
+   "topic": "協調作用"
+  },
+  "g7-biology-073": {
+   "topic": "生殖"
+  },
+  "g7-biology-074": {
+   "topic": "遺傳",
+   "source": "https://www.genome.gov/genetics-glossary/Mutation"
+  },
+  "g7-biology-075": {
+   "topic": "協調作用"
+  },
+  "g7-biology-076": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-077": {
+   "topic": "生態系與環境"
+  },
+  "g7-biology-078": {
+   "topic": "協調作用"
+  },
+  "g7-biology-079": {
+   "topic": "生態系與環境"
+  },
+  "g7-biology-080": {
+   "topic": "恆定性"
+  },
+  "g7-biology-081": {
+   "topic": "養分與酵素",
+   "source": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+  },
+  "g7-biology-082": {
+   "topic": "運輸與防禦"
+  },
+  "g7-biology-083": {
+   "topic": "生態系與環境"
+  },
+  "g7-biology-084": {
+   "topic": "運輸與防禦",
+   "source": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+  },
+  "g7-biology-085": {
+   "topic": "恆定性"
+  },
+  "g7-biology-086": {
+   "topic": "生殖"
+  },
+  "g7-biology-087": {
+   "topic": "生命現象與細胞",
+   "check": "10*40"
+  },
+  "g7-biology-088": {
+   "topic": "生態系與環境"
+  },
+  "g7-biology-089": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-090": {
+   "topic": "協調作用"
+  },
+  "g7-biology-091": {
+   "topic": "生態系與環境"
+  },
+  "g7-biology-092": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-093": {
+   "topic": "養分與酵素",
+   "source": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+  },
+  "g7-biology-094": {
+   "topic": "養分與酵素"
+  },
+  "g7-biology-095": {
+   "topic": "生殖"
+  },
+  "g7-biology-096": {
+   "topic": "生殖"
+  },
+  "g7-biology-097": {
+   "topic": "養分與酵素"
+  },
+  "g7-biology-098": {
+   "topic": "遺傳",
+   "source": "https://www.genome.gov/25520230/online-education-kit-1865-mendels-peas"
+  },
+  "g7-biology-099": {
+   "topic": "生命現象與細胞"
+  },
+  "g7-biology-100": {
+   "topic": "演化與分類"
+  }
+ }
+}

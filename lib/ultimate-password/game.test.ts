@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { drawQuestion, playableQuestions, rangeError, resolveGuess, resolveRoundGuess, rulerStep, startRound } from "./game";
+import { drawQuestion, gridBounds, playableQuestions, resolveGuess, resolveRoundGuess, rulerStep, startRound } from "./game";
 
 describe("ultimate password game", () => {
   it("narrows range for a wrong guess and marks the exact answer", () => {
@@ -51,14 +51,13 @@ describe("ultimate password game", () => {
     expect(resolveRoundGuess(200, round).valid).toBe(true);
   });
 
-  it("rejects a range that is reversed, too narrow, fractional or out of 0 to 1000", () => {
-    expect(rangeError({ low: 1, high: 100 })).toBeNull();
-    expect(rangeError({ low: 0, high: 1000 })).toBeNull();
-    expect(rangeError({ low: 50, high: 10 })).not.toBeNull();
-    expect(rangeError({ low: 1, high: 9 })).not.toBeNull();
-    expect(rangeError({ low: 1.5, high: 100 })).not.toBeNull();
-    expect(rangeError({ low: -1, high: 100 })).not.toBeNull();
-    expect(rangeError({ low: 1, high: 1001 })).not.toBeNull();
+  it("turns an old free-form range into the square size with the closest count", () => {
+    expect(gridBounds({ low: 1, high: 100 })).toEqual({ low: 1, high: 100 });
+    expect(gridBounds({ low: 1, high: 50 })).toEqual({ low: 1, high: 36 });
+    expect(gridBounds({ low: 0, high: 1000 })).toEqual({ low: 1, high: 324 });
+    expect(gridBounds({ low: 11, high: 150 })).toEqual({ low: 1, high: 144 });
+    expect(gridBounds({ low: 50, high: 10 })).toBeNull();
+    expect(gridBounds({ low: 1.5, high: 100 })).toBeNull();
   });
 
   it("sets the deadline from the time limit, none when untimed", () => {

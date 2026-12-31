@@ -1,0 +1,345 @@
+{
+ "questions": {
+  "g9-physchem-001": {
+   "topic": "電的應用與電池",
+   "source": "https://en.wikipedia.org/wiki/Mains_electricity_by_country"
+  },
+  "g9-physchem-002": {
+   "topic": "牛頓運動定律",
+   "check": "10/2"
+  },
+  "g9-physchem-003": {
+   "topic": "直線運動",
+   "check": "10*3"
+  },
+  "g9-physchem-004": {
+   "topic": "電的應用與電池"
+  },
+  "g9-physchem-005": {
+   "topic": "槓桿與簡單機械",
+   "check": "10*0.5"
+  },
+  "g9-physchem-006": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-007": {
+   "topic": "直線運動",
+   "source": "https://en.wikipedia.org/wiki/Pendulum"
+  },
+  "g9-physchem-008": {
+   "topic": "靜電與電路",
+   "check": "6/2"
+  },
+  "g9-physchem-009": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-010": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-011": {
+   "topic": "直線運動",
+   "check": "36*1000/3600"
+  },
+  "g9-physchem-012": {
+   "topic": "槓桿與簡單機械",
+   "check": "100/2"
+  },
+  "g9-physchem-013": {
+   "topic": "功與能",
+   "check": "10*3"
+  },
+  "g9-physchem-014": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-015": {
+   "topic": "直線運動"
+  },
+  "g9-physchem-016": {
+   "topic": "直線運動"
+  },
+  "g9-physchem-017": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-018": {
+   "topic": "靜電與電路"
+  },
+  "g9-physchem-019": {
+   "topic": "靜電與電路"
+  },
+  "g9-physchem-020": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-021": {
+   "topic": "功與能"
+  },
+  "g9-physchem-022": {
+   "topic": "功與能",
+   "check": "1/2*2*3^2"
+  },
+  "g9-physchem-023": {
+   "topic": "電的應用與電池",
+   "check": "1100/110"
+  },
+  "g9-physchem-024": {
+   "topic": "靜電與電路",
+   "check": "3"
+  },
+  "g9-physchem-025": {
+   "topic": "功與能"
+  },
+  "g9-physchem-026": {
+   "topic": "靜電與電路"
+  },
+  "g9-physchem-027": {
+   "topic": "槓桿與簡單機械"
+  },
+  "g9-physchem-028": {
+   "topic": "功與能"
+  },
+  "g9-physchem-029": {
+   "topic": "槓桿與簡單機械"
+  },
+  "g9-physchem-030": {
+   "topic": "靜電與電路",
+   "check": "2"
+  },
+  "g9-physchem-031": {
+   "topic": "靜電與電路"
+  },
+  "g9-physchem-032": {
+   "topic": "直線運動",
+   "check": "(60+60)/(1+2)"
+  },
+  "g9-physchem-033": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-034": {
+   "topic": "靜電與電路"
+  },
+  "g9-physchem-035": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-036": {
+   "topic": "牛頓運動定律",
+   "check": "1/2^2"
+  },
+  "g9-physchem-037": {
+   "topic": "電的應用與電池",
+   "source": "https://en.wikipedia.org/wiki/Galvanic_cell"
+  },
+  "g9-physchem-038": {
+   "topic": "直線運動",
+   "check": "8-3"
+  },
+  "g9-physchem-039": {
+   "topic": "靜電與電路",
+   "check": "20/10"
+  },
+  "g9-physchem-040": {
+   "topic": "功與能",
+   "check": "200/5"
+  },
+  "g9-physchem-041": {
+   "topic": "直線運動"
+  },
+  "g9-physchem-042": {
+   "topic": "靜電與電路"
+  },
+  "g9-physchem-043": {
+   "topic": "電的應用與電池",
+   "source": "https://en.wikipedia.org/wiki/Galvanic_cell"
+  },
+  "g9-physchem-044": {
+   "topic": "槓桿與簡單機械"
+  },
+  "g9-physchem-045": {
+   "topic": "靜電與電路"
+  },
+  "g9-physchem-046": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-047": {
+   "topic": "功與能"
+  },
+  "g9-physchem-048": {
+   "topic": "電與磁",
+   "source": "https://en.wikipedia.org/wiki/Hans_Christian_%C3%98rsted"
+  },
+  "g9-physchem-049": {
+   "topic": "靜電與電路"
+  },
+  "g9-physchem-050": {
+   "topic": "槓桿與簡單機械"
+  },
+  "g9-physchem-051": {
+   "topic": "牛頓運動定律",
+   "check": "60/6"
+  },
+  "g9-physchem-052": {
+   "topic": "電的應用與電池",
+   "source": "https://en.wikipedia.org/wiki/Ground_(electricity)"
+  },
+  "g9-physchem-053": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-054": {
+   "topic": "功與能"
+  },
+  "g9-physchem-055": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-056": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-057": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-058": {
+   "topic": "功與能"
+  },
+  "g9-physchem-059": {
+   "topic": "電與磁",
+   "source": "https://en.wikipedia.org/wiki/Lorentz_force"
+  },
+  "g9-physchem-060": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-061": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-062": {
+   "topic": "槓桿與簡單機械"
+  },
+  "g9-physchem-063": {
+   "topic": "電的應用與電池"
+  },
+  "g9-physchem-064": {
+   "topic": "直線運動",
+   "check": "150/2"
+  },
+  "g9-physchem-065": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-066": {
+   "topic": "靜電與電路",
+   "check": "1.5*3"
+  },
+  "g9-physchem-067": {
+   "topic": "電的應用與電池",
+   "check": "1000/1000*2",
+   "source": "https://en.wikipedia.org/wiki/Kilowatt-hour"
+  },
+  "g9-physchem-068": {
+   "topic": "直線運動"
+  },
+  "g9-physchem-069": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-070": {
+   "topic": "功與能"
+  },
+  "g9-physchem-071": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-072": {
+   "topic": "靜電與電路"
+  },
+  "g9-physchem-073": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-074": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-075": {
+   "topic": "靜電與電路"
+  },
+  "g9-physchem-076": {
+   "topic": "直線運動"
+  },
+  "g9-physchem-077": {
+   "topic": "直線運動",
+   "check": "(12-0)/4"
+  },
+  "g9-physchem-078": {
+   "topic": "功與能"
+  },
+  "g9-physchem-079": {
+   "topic": "電與磁"
+  },
+  "g9-physchem-080": {
+   "topic": "直線運動"
+  },
+  "g9-physchem-081": {
+   "topic": "電的應用與電池"
+  },
+  "g9-physchem-082": {
+   "topic": "牛頓運動定律",
+   "check": "3/1.5"
+  },
+  "g9-physchem-083": {
+   "topic": "功與能"
+  },
+  "g9-physchem-084": {
+   "topic": "槓桿與簡單機械"
+  },
+  "g9-physchem-085": {
+   "topic": "靜電與電路",
+   "check": "1/3^2"
+  },
+  "g9-physchem-086": {
+   "topic": "功與能",
+   "check": "2*10*3"
+  },
+  "g9-physchem-087": {
+   "topic": "牛頓運動定律",
+   "check": "1/3"
+  },
+  "g9-physchem-088": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-089": {
+   "topic": "直線運動"
+  },
+  "g9-physchem-090": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-091": {
+   "topic": "直線運動"
+  },
+  "g9-physchem-092": {
+   "topic": "功與能",
+   "check": "2^2"
+  },
+  "g9-physchem-093": {
+   "topic": "電的應用與電池",
+   "source": "https://en.wikipedia.org/wiki/Electroplating"
+  },
+  "g9-physchem-094": {
+   "topic": "電的應用與電池",
+   "check": "5*2",
+   "source": "https://en.wikipedia.org/wiki/Electrolysis_of_water"
+  },
+  "g9-physchem-095": {
+   "topic": "直線運動",
+   "check": "200-200"
+  },
+  "g9-physchem-096": {
+   "topic": "牛頓運動定律",
+   "check": "20"
+  },
+  "g9-physchem-097": {
+   "topic": "槓桿與簡單機械"
+  },
+  "g9-physchem-098": {
+   "topic": "牛頓運動定律"
+  },
+  "g9-physchem-099": {
+   "topic": "電的應用與電池",
+   "source": "https://en.wikipedia.org/wiki/Electric_power_transmission"
+  },
+  "g9-physchem-100": {
+   "topic": "槓桿與簡單機械",
+   "check": "60*20/30"
+  }
+ }
+}

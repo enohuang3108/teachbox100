@@ -6,6 +6,8 @@ import { pickIndex, defaultRng } from "@/lib/monopoly/rng";
 import { rotationFor, SPIN_MS } from "@/lib/wheel/game";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+export interface WheelProgress { removed: number[]; history: string[]; result: number | null; rotation: number }
+
 /**
  * 一輪抽選的進行狀態。規則在 lib/wheel/game，這裡只管時序。
  * entries 是老師設定的完整名單；removed 記「已抽走」的原始 index，盤面只畫剩下的。
@@ -25,7 +27,7 @@ export function useWheel(
   const pendingLabel = useRef<string | null>(null);
   /** 這一輪抽過的名字，照順序 */
   const [history, setHistory] = useState<string[]>([]);
-  const { playSpinLoop, playBonusSound } = useSound();
+  const { playFile, stopFile } = useSound();
 
   const active = entries
     .map((label, index) => ({ label, index }))
@@ -53,26 +55,28 @@ export function useWheel(
     setSpinMs(reduced ? 0 : SPIN_MS);
     setRotation((r) => rotationFor(slot, pool.length, r, defaultRng));
     setSpinning(true);
-  }, [spinning, result, removeOnPick, removed, entries]);
+    // 音檔照 4.2 秒減速做好，不循環
+    if (soundOn && !reduced) playFile("wheel-spin");
+  }, [spinning, result, removeOnPick, removed, entries, soundOn, playFile]);
+
+  // 中途關掉音效就停；離開頁面由 useSound 收
+  useEffect(() => {
+    if (!soundOn) stopFile("wheel-spin");
+  }, [soundOn, stopFile]);
 
   useEffect(() => {
     if (!spinning) return;
-    const loop = soundOn ? playSpinLoop() : null;
     const t = window.setTimeout(() => {
-      loop?.stop();
       setSpinning(false);
       setResult(pending.current);
       // 抽中當下就記名字，不在 effect deps 放 entries（每次 render 都是新陣列，計時會一直重來）
       const label = pendingLabel.current;
       if (label !== null) setHistory((h) => [...h, label]);
-      if (soundOn) playBonusSound();
+      if (soundOn) playFile("wheel-win");
       realisticEffect();
     }, spinMs + 60);
-    return () => {
-      loop?.stop();
-      window.clearTimeout(t);
-    };
-  }, [spinning, spinMs, soundOn, playSpinLoop, playBonusSound]);
+    return () => window.clearTimeout(t);
+  }, [spinning, spinMs, soundOn, playFile]);
 
   const restoreAll = () => {
     setRemoved(new Set());
@@ -80,7 +84,18 @@ export function useWheel(
     setHistory([]);
   };
 
+  /** 重整後接著抽：轉到一半的那一次不算 */
+  const load = (saved: WheelProgress) => {
+    setRemoved(new Set(saved.removed));
+    setHistory(saved.history);
+    setResult(saved.result);
+    setSpinMs(0);
+    setRotation(saved.rotation);
+  };
+
   return {
+    progress: { removed: [...removed], history, result, rotation: spinning ? 0 : rotation } satisfies WheelProgress,
+    load,
     active,
     rotation,
     spinMs,

@@ -1,4 +1,4 @@
-import { hubs, pages } from "@/app/pages.config";
+import { appInfo, hubs, pages } from "@/app/pages.config";
 import { pageSeo } from "@/lib/seo-content";
 import type { Metadata } from "next";
 
@@ -16,7 +16,7 @@ export const INDEXABLE =
 /**
  * 產生單一教材頁的 metadata。
  * 站名後綴由 root layout 的 title.template 補上，這裡只給頁面自己的標題。
- * og:image 由各路由的 opengraph-image.tsx 自動掛上，不需在此指定。
+ * og:image 由各路由的 opengraph-image.jpg 自動掛上（scripts/og-image.mjs 產生），不需在此指定。
  */
 export function buildMetadata(pageKey: string): Metadata {
   const seo = pageSeo[pageKey];
@@ -28,30 +28,34 @@ export function buildMetadata(pageKey: string): Metadata {
     description: seo.description,
     alternates: { canonical: path },
     openGraph: {
-      title: `${seo.title} | TeachBox100`,
+      title: `${seo.title} | ${appInfo.name}`,
       description: seo.description,
       url: path,
-      siteName: "TeachBox100",
+      siteName: appInfo.name,
       type: "website",
       locale: "zh_TW",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${seo.title} | TeachBox100`,
+      title: `${seo.title} | ${appInfo.name}`,
       description: seo.description,
     },
   };
 }
 
-/** 不是單元的頁。openGraph 要自己寫，沒寫會沿用 root layout 的，貼連結時就變成首頁的標題 */
+/**
+ * 不是單元的頁（關於、贊助、學生加入）。openGraph 與 twitter 要自己寫，
+ * 沒寫會沿用 root layout 的，貼連結時就變成首頁的標題。
+ * 縮圖不會沿用首頁的：路由或上一層單元要有 opengraph-image.jpg（scripts/og-image.mjs）。
+ */
 export function plainMetadata({ title, description, path, robots }: { title: string; description: string; path: string; robots?: Metadata["robots"] }): Metadata {
-  const shared = { title: `${title} | TeachBox100`, description };
+  const shared = { title: `${title} | ${appInfo.name}`, description };
   return {
     title,
     description,
     alternates: { canonical: path },
     ...(robots && { robots }),
-    openGraph: { ...shared, url: path, siteName: "TeachBox100", type: "website", locale: "zh_TW" },
+    openGraph: { ...shared, url: path, siteName: appInfo.name, type: "website", locale: "zh_TW" },
     twitter: { card: "summary_large_image", ...shared },
   };
 }

@@ -1,0 +1,1314 @@
+{
+ "id": "g4-math",
+ "title": "108 課綱 4 年級數學",
+ "grade": 4,
+ "subject": "數學",
+ "questions": [
+  {
+   "id": "g4-math-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "7/4 是哪一種數？",
+   "options": [
+    "假分數",
+    "真分數",
+    "帶分數",
+    "整數"
+   ],
+   "answer": "假分數",
+   "explanation": "分子比分母大或一樣大的分數，叫做假分數。"
+  },
+  {
+   "id": "g4-math-002",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "兩個圖形的面積一樣大，就一定全等嗎？",
+   "answer": "否",
+   "explanation": "全等要形狀和大小都一樣，面積一樣但形狀可能不同。"
+  },
+  {
+   "id": "g4-math-003",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "等腰三角形有兩條邊一樣長嗎？",
+   "answer": "是",
+   "explanation": "等腰三角形的兩腰一樣長。"
+  },
+  {
+   "id": "g4-math-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1 公里等於幾公尺？",
+   "options": [
+    "10 公尺",
+    "10000 公尺",
+    "1000 公尺",
+    "100 公尺"
+   ],
+   "answer": "1000 公尺",
+   "explanation": "1 公里是 1000 公尺。"
+  },
+  {
+   "id": "g4-math-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "平角是幾度？",
+   "options": [
+    "90 度",
+    "270 度",
+    "360 度",
+    "180 度"
+   ],
+   "answer": "180 度",
+   "explanation": "平角的兩邊成一直線，是 2 個直角，180 度。"
+  },
+  {
+   "id": "g4-math-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "96 顆糖平分給 24 人，每人幾顆？",
+   "options": [
+    "3 顆",
+    "4 顆",
+    "72 顆",
+    "5 顆"
+   ],
+   "answer": "4 顆",
+   "explanation": "24×4＝96，所以每人 4 顆。"
+  },
+  {
+   "id": "g4-math-007",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "兩個長方形的周長一樣，面積也一定一樣嗎？",
+   "answer": "否",
+   "explanation": "長 4 寬 2 和長 5 寬 1 的周長都是 12，面積卻是 8 和 5。"
+  },
+  {
+   "id": "g4-math-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "384 本書，每 16 本裝一箱，可以裝幾箱？",
+   "options": [
+    "204 箱",
+    "24 箱",
+    "34 箱",
+    "23 箱"
+   ],
+   "answer": "24 箱",
+   "explanation": "38÷16 商 2 餘 6，64÷16＝4，答案是 24。"
+  },
+  {
+   "id": "g4-math-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "甲三角形三邊長 5、6、8 公分，乙和甲全等，乙最長的邊是幾公分？",
+   "options": [
+    "8 公分",
+    "6 公分",
+    "19 公分",
+    "5 公分"
+   ],
+   "answer": "8 公分",
+   "explanation": "全等圖形的對應邊一樣長，所以最長邊也是 8 公分。"
+  },
+  {
+   "id": "g4-math-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鐘面上的長針走了 15 分鐘，轉了幾度？",
+   "options": [
+    "15 度",
+    "180 度",
+    "90 度",
+    "45 度"
+   ],
+   "answer": "90 度",
+   "explanation": "60 分鐘轉一圈 360 度，15 分鐘是四分之一圈，90 度。"
+  },
+  {
+   "id": "g4-math-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "0.01 用分數表示是多少？",
+   "options": [
+    "1/1000",
+    "1/10",
+    "1/99",
+    "1/100"
+   ],
+   "answer": "1/100",
+   "explanation": "1 平分成 100 份，其中 1 份是 0.01，也就是 1/100。"
+  },
+  {
+   "id": "g4-math-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "28965 用無條件捨去法取概數到千位，是多少？",
+   "options": [
+    "28900",
+    "28000",
+    "20000",
+    "29000"
+   ],
+   "answer": "28000",
+   "explanation": "千位後面的數全部捨去，變成 28000。"
+  },
+  {
+   "id": "g4-math-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "從上午 10 時 30 分到下午 2 時 10 分，經過多久？",
+   "options": [
+    "3 小時 40 分",
+    "4 小時 40 分",
+    "8 小時 20 分",
+    "4 小時 20 分"
+   ],
+   "answer": "3 小時 40 分",
+   "explanation": "下午 2 時 10 分是 14 時 10 分，減 10 時 30 分是 3 小時 40 分。"
+  },
+  {
+   "id": "g4-math-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1/2＋3/8 等於多少？",
+   "options": [
+    "4/10",
+    "4/8",
+    "5/8",
+    "7/8"
+   ],
+   "answer": "7/8",
+   "explanation": "1/2 和 4/8 一樣大，4/8＋3/8＝7/8。"
+  },
+  {
+   "id": "g4-math-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個分數和 1/2 一樣大？",
+   "options": [
+    "3/5",
+    "2/3",
+    "3/6",
+    "2/6"
+   ],
+   "answer": "3/6",
+   "explanation": "平分成 6 份，其中 3 份剛好是一半。"
+  },
+  {
+   "id": "g4-math-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "35 度和 70 度的角合成一個大角，是幾度？",
+   "options": [
+    "115 度",
+    "35 度",
+    "95 度",
+    "105 度"
+   ],
+   "answer": "105 度",
+   "explanation": "合起來用加法，35＋70＝105。"
+  },
+  {
+   "id": "g4-math-017",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "5/6－1/3 等於多少？",
+   "options": [
+    "2/6",
+    "4/6",
+    "3/6",
+    "4/3"
+   ],
+   "answer": "3/6",
+   "explanation": "1/3 和 2/6 一樣大，5/6－2/6＝3/6。"
+  },
+  {
+   "id": "g4-math-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "40×30 等於多少？",
+   "options": [
+    "70",
+    "1200",
+    "120",
+    "12000"
+   ],
+   "answer": "1200",
+   "explanation": "4×3＝12，兩個乘數各有 1 個 0，補上 2 個 0。"
+  },
+  {
+   "id": "g4-math-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "64980 用四捨五入法取概數到萬位，是多少？",
+   "options": [
+    "60000",
+    "64000",
+    "70000",
+    "65000"
+   ],
+   "answer": "60000",
+   "explanation": "看千位的 4，比 5 小要捨去，所以是 60000。"
+  },
+  {
+   "id": "g4-math-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「四十萬零六百」寫成數字是哪一個？",
+   "options": [
+    "406000",
+    "4000600",
+    "40600",
+    "400600"
+   ],
+   "answer": "400600",
+   "explanation": "萬以上寫 40，萬以下寫 0600，合起來是 400600。"
+  },
+  {
+   "id": "g4-math-021",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "2 日 5 小時等於 53 小時嗎？",
+   "answer": "是",
+   "explanation": "1 日是 24 小時，24×2＋5＝53。"
+  },
+  {
+   "id": "g4-math-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "數線上 0 到 1 平分成 10 格，從 0 起第 7 格的刻度是多少？",
+   "options": [
+    "7",
+    "0.7",
+    "1.7",
+    "0.07"
+   ],
+   "answer": "0.7",
+   "explanation": "一格是 0.1，7 格就是 0.7。"
+  },
+  {
+   "id": "g4-math-023",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "長方形的長變成 2 倍、寬不變，面積也會變成 2 倍嗎？",
+   "answer": "是",
+   "explanation": "像是 2 個原來的長方形拼在一起，面積是 2 倍。"
+  },
+  {
+   "id": "g4-math-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "3 又 1/4 減 1 又 3/4 等於多少？",
+   "options": [
+    "1 又 2/4",
+    "1 又 1/4",
+    "2 又 2/4",
+    "2 又 1/4"
+   ],
+   "answer": "1 又 2/4",
+   "explanation": "3 又 1/4 看成 2 又 5/4，再減 1 又 3/4，剩 1 又 2/4。"
+  },
+  {
+   "id": "g4-math-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "46 個 0.01 合起來是多少？",
+   "options": [
+    "0.6",
+    "46",
+    "0.46",
+    "4.6"
+   ],
+   "answer": "0.46",
+   "explanation": "10 個 0.01 是 0.1，46 個 0.01 是 0.46。"
+  },
+  {
+   "id": "g4-math-026",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一個角比平角大 40 度，這個角是幾度？",
+   "options": [
+    "400 度",
+    "130 度",
+    "140 度",
+    "220 度"
+   ],
+   "answer": "220 度",
+   "explanation": "平角是 180 度，180＋40＝220。"
+  },
+  {
+   "id": "g4-math-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長方形的長 12 公分、寬 7 公分，周長是幾公分？",
+   "options": [
+    "38 公分",
+    "19 公分",
+    "31 公分",
+    "84 公分"
+   ],
+   "answer": "38 公分",
+   "explanation": "長加寬再乘以 2，(12＋7)×2＝38。"
+  },
+  {
+   "id": "g4-math-028",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "周角是 180 度嗎？",
+   "answer": "否",
+   "explanation": "周角是轉一整圈，360 度；180 度是平角。"
+  },
+  {
+   "id": "g4-math-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩個奇數相加，答案會是哪一種數？",
+   "options": [
+    "一定是 0",
+    "奇數",
+    "偶數",
+    "奇偶都有可能"
+   ],
+   "answer": "偶數",
+   "explanation": "奇數各多 1 個，兩個 1 又湊成一對，所以是偶數。"
+  },
+  {
+   "id": "g4-math-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "48÷6×2 等於多少？",
+   "options": [
+    "8",
+    "16",
+    "96",
+    "4"
+   ],
+   "answer": "16",
+   "explanation": "只有乘除時由左往右算，48÷6＝8，8×2＝16。"
+  },
+  {
+   "id": "g4-math-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長方形教室長 9 公尺、寬 7 公尺，面積是幾平方公尺？",
+   "options": [
+    "16 平方公尺",
+    "63 平方公尺",
+    "32 平方公尺",
+    "72 平方公尺"
+   ],
+   "answer": "63 平方公尺",
+   "explanation": "長方形面積是長乘以寬，9×7＝63。"
+  },
+  {
+   "id": "g4-math-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "每張票 1600 元，200 張共要多少元？",
+   "options": [
+    "3200 元",
+    "3200000 元",
+    "320000 元",
+    "32000 元"
+   ],
+   "answer": "320000 元",
+   "explanation": "16×2＝32，後面共有 4 個 0，是 320000。"
+  },
+  {
+   "id": "g4-math-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "邊長 5 公分和 3 公分的正方形拼在一起，面積共是多少？",
+   "options": [
+    "16 平方公分",
+    "32 平方公分",
+    "64 平方公分",
+    "34 平方公分"
+   ],
+   "answer": "34 平方公分",
+   "explanation": "兩塊面積相加，5×5＋3×3＝34。"
+  },
+  {
+   "id": "g4-math-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "直角是幾度？",
+   "options": [
+    "90 度",
+    "45 度",
+    "180 度",
+    "360 度"
+   ],
+   "answer": "90 度",
+   "explanation": "直角是 90 度。"
+  },
+  {
+   "id": "g4-math-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "9/4 換成帶分數是多少？",
+   "options": [
+    "2 又 1/9",
+    "4 又 1/2",
+    "1 又 1/4",
+    "2 又 1/4"
+   ],
+   "answer": "2 又 1/4",
+   "explanation": "9÷4＝2…1，所以是 2 又 1/4。"
+  },
+  {
+   "id": "g4-math-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "長方形的長 8 公分、寬 5 公分，面積是幾平方公分？",
+   "options": [
+    "13 平方公分",
+    "40 平方公分",
+    "45 平方公分",
+    "26 平方公分"
+   ],
+   "answer": "40 平方公分",
+   "explanation": "長方形面積是長乘以寬，8×5＝40。"
+  },
+  {
+   "id": "g4-math-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3/5 換成小數是多少？",
+   "options": [
+    "3.5",
+    "0.3",
+    "0.6",
+    "0.35"
+   ],
+   "answer": "0.6",
+   "explanation": "3/5 和 6/10 一樣大，就是 0.6。"
+  },
+  {
+   "id": "g4-math-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個是真分數？",
+   "options": [
+    "5/6",
+    "7/7",
+    "6/5",
+    "1 又 1/5"
+   ],
+   "answer": "5/6",
+   "explanation": "真分數的分子比分母小，只有 5/6 符合。"
+  },
+  {
+   "id": "g4-math-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長方形面積 72 平方公分，長 9 公分，寬是幾公分？",
+   "options": [
+    "63 公分",
+    "8 公分",
+    "27 公分",
+    "9 公分"
+   ],
+   "answer": "8 公分",
+   "explanation": "面積除以長就是寬，72÷9＝8。"
+  },
+  {
+   "id": "g4-math-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3 個 1 和 5 個 0.01 合起來是多少？",
+   "options": [
+    "8.01",
+    "3.5",
+    "0.8",
+    "3.05"
+   ],
+   "answer": "3.05",
+   "explanation": "5 個 0.01 是 0.05，十分位要寫 0，是 3.05。"
+  },
+  {
+   "id": "g4-math-041",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "350÷48 的商是 8 嗎？",
+   "answer": "否",
+   "explanation": "48×8＝384，比 350 大，商只能是 7。"
+  },
+  {
+   "id": "g4-math-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有一個角是 120 度的三角形，是哪一種三角形？",
+   "options": [
+    "直角三角形",
+    "正三角形",
+    "鈍角三角形",
+    "銳角三角形"
+   ],
+   "answer": "鈍角三角形",
+   "explanation": "120 度比 90 度大，是鈍角，所以是鈍角三角形。"
+  },
+  {
+   "id": "g4-math-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "20－3×4 等於多少？",
+   "options": [
+    "8",
+    "68",
+    "13",
+    "17"
+   ],
+   "answer": "8",
+   "explanation": "要先乘再減，3×4＝12，20－12＝8。"
+  },
+  {
+   "id": "g4-math-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一瓶水 2/7 公升，3 瓶共有幾公升？",
+   "options": [
+    "5/7 公升",
+    "6/7 公升",
+    "6/21 公升",
+    "2/21 公升"
+   ],
+   "answer": "6/7 公升",
+   "explanation": "2 個七分之一的 3 倍，是 6 個七分之一，分母不變。"
+  },
+  {
+   "id": "g4-math-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3 枝一樣的筆要 45 元，買 8 枝要多少元？",
+   "options": [
+    "120 元",
+    "360 元",
+    "15 元",
+    "135 元"
+   ],
+   "answer": "120 元",
+   "explanation": "1 枝是 45÷3＝15 元，8 枝是 15×8＝120 元。"
+  },
+  {
+   "id": "g4-math-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "買 2350 元的鞋子，全部用 100 元鈔票付，至少要幾張？",
+   "options": [
+    "235 張",
+    "25 張",
+    "24 張",
+    "23 張"
+   ],
+   "answer": "24 張",
+   "explanation": "23 張只有 2300 元，不夠，要多 1 張，共 24 張。"
+  },
+  {
+   "id": "g4-math-047",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "99×21 的答案比 2100 小嗎？",
+   "answer": "是",
+   "explanation": "100×21＝2100，99 比 100 小，答案是 2079。"
+  },
+  {
+   "id": "g4-math-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "紙上兩條直線都和同一條直線垂直，這兩條直線會怎麼樣？",
+   "options": [
+    "一定一樣長",
+    "互相垂直",
+    "相交於一點",
+    "互相平行"
+   ],
+   "answer": "互相平行",
+   "explanation": "垂直於同一條直線的兩條直線，會互相平行。"
+  },
+  {
+   "id": "g4-math-049",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "時鐘的指針是照順時針方向轉的嗎？",
+   "answer": "是",
+   "explanation": "指針轉動的方向就叫做順時針方向。"
+  },
+  {
+   "id": "g4-math-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "6 公尺的繩子用掉 2.45 公尺，還剩幾公尺？",
+   "options": [
+    "4.45 公尺",
+    "3.55 公尺",
+    "4.55 公尺",
+    "3.65 公尺"
+   ],
+   "answer": "3.55 公尺",
+   "explanation": "把 6 看成 6.00 再減，6.00－2.45＝3.55。"
+  },
+  {
+   "id": "g4-math-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一排種 36 棵菜，24 排共種幾棵？",
+   "options": [
+    "764 棵",
+    "216 棵",
+    "864 棵",
+    "854 棵"
+   ],
+   "answer": "864 棵",
+   "explanation": "36×4＝144，36×20＝720，合起來是 864。"
+  },
+  {
+   "id": "g4-math-052",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用 8 個同樣的積木排成不同形狀，體積會不同嗎？",
+   "answer": "否",
+   "explanation": "積木一樣多，排法不同，占的空間還是一樣大。"
+  },
+  {
+   "id": "g4-math-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "100－(25＋15) 等於多少？",
+   "options": [
+    "90",
+    "85",
+    "40",
+    "60"
+   ],
+   "answer": "60",
+   "explanation": "要先算括號裡的，25＋15＝40，100－40＝60。"
+  },
+  {
+   "id": "g4-math-054",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "四捨五入到百位是 500 的整數，最小是多少？",
+   "options": [
+    "450",
+    "500",
+    "495",
+    "449"
+   ],
+   "answer": "450",
+   "explanation": "十位是 5 就會進到百位，449 會變成 400，450 才會變成 500。"
+  },
+  {
+   "id": "g4-math-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "5/8＋7/8 等於多少？",
+   "options": [
+    "12/8",
+    "11/8",
+    "12/16",
+    "2/8"
+   ],
+   "answer": "12/8",
+   "explanation": "分母不變，5 個加 7 個八分之一，是 12/8。"
+  },
+  {
+   "id": "g4-math-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "正方形的邊長 9 公分，面積是幾平方公分？",
+   "options": [
+    "36 平方公分",
+    "72 平方公分",
+    "18 平方公分",
+    "81 平方公分"
+   ],
+   "answer": "81 平方公分",
+   "explanation": "正方形面積是邊長乘以邊長，9×9＝81。"
+  },
+  {
+   "id": "g4-math-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "125×32 等於多少？",
+   "options": [
+    "4050",
+    "3900",
+    "4000",
+    "625"
+   ],
+   "answer": "4000",
+   "explanation": "125×2＝250，125×30＝3750，合起來是 4000。"
+  },
+  {
+   "id": "g4-math-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一枝筆 15 元，買 3 枝，付 100 元，用哪個算式算找回的錢？",
+   "options": [
+    "100×3－15",
+    "100－15×3",
+    "(100－15)×3",
+    "100－15＋3"
+   ],
+   "answer": "100－15×3",
+   "explanation": "先乘後減，總錢數減掉 3 枝筆的錢。"
+  },
+  {
+   "id": "g4-math-059",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "3.2＋0.18 的答案是 5 嗎？",
+   "answer": "否",
+   "explanation": "小數點要對齊，3.20＋0.18＝3.38。"
+  },
+  {
+   "id": "g4-math-060",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "240÷30 和 24÷3 的答案一樣嗎？",
+   "answer": "是",
+   "explanation": "被除數和除數同時去掉 1 個 0，商不變，都是 8。"
+  },
+  {
+   "id": "g4-math-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "10 個十萬合起來是多少？",
+   "options": [
+    "一億",
+    "一百萬",
+    "一千萬",
+    "十一萬"
+   ],
+   "answer": "一百萬",
+   "explanation": "每一位滿十就進一位，十萬的下一位是百萬。"
+  },
+  {
+   "id": "g4-math-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2/3 和 □/12 一樣大，□ 裡的數是多少？",
+   "options": [
+    "6",
+    "2",
+    "11",
+    "8"
+   ],
+   "answer": "8",
+   "explanation": "分母 3 乘以 4 是 12，分子 2 也要乘以 4，是 8。"
+  },
+  {
+   "id": "g4-math-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "21 時 40 分是什麼時候？",
+   "options": [
+    "晚上 9 時 40 分",
+    "晚上 11 時 40 分",
+    "晚上 7 時 40 分",
+    "晚上 8 時 40 分"
+   ],
+   "answer": "晚上 9 時 40 分",
+   "explanation": "21－12＝9，所以是晚上 9 時 40 分。"
+  },
+  {
+   "id": "g4-math-064",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "操場一圈 200 公尺，跑 5 圈剛好是 1 公里嗎？",
+   "answer": "是",
+   "explanation": "200×5＝1000，1000 公尺就是 1 公里。"
+  },
+  {
+   "id": "g4-math-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "(18＋6)÷3 等於多少？",
+   "options": [
+    "12",
+    "72",
+    "8",
+    "20"
+   ],
+   "answer": "8",
+   "explanation": "要先算括號裡的，18＋6＝24，24÷3＝8。"
+  },
+  {
+   "id": "g4-math-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鐘面上的長針從 12 走到 1，轉了幾度？",
+   "options": [
+    "60 度",
+    "5 度",
+    "12 度",
+    "30 度"
+   ],
+   "answer": "30 度",
+   "explanation": "一圈 360 度平分成 12 大格，一大格是 30 度。"
+  },
+  {
+   "id": "g4-math-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1 又 1/3 的 4 倍是多少？",
+   "options": [
+    "5 又 2/3",
+    "5 又 1/3",
+    "4 又 1/12",
+    "4 又 1/3"
+   ],
+   "answer": "5 又 1/3",
+   "explanation": "1 的 4 倍是 4，1/3 的 4 倍是 4/3，合起來是 5 又 1/3。"
+  },
+  {
+   "id": "g4-math-068",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "0.5 和 0.50 一樣大嗎？",
+   "answer": "是",
+   "explanation": "0.5 是 5 個 0.1，也就是 50 個 0.01，一樣大。"
+  },
+  {
+   "id": "g4-math-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "208×305 等於多少？",
+   "options": [
+    "63440",
+    "63340",
+    "7280",
+    "62440"
+   ],
+   "answer": "63440",
+   "explanation": "208×5＝1040，208×300＝62400，合起來是 63440。"
+  },
+  {
+   "id": "g4-math-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2.35＋1.8 等於多少？",
+   "options": [
+    "3.15",
+    "2.53",
+    "4.15",
+    "4.25"
+   ],
+   "answer": "4.15",
+   "explanation": "小數點要對齊，2.35＋1.80＝4.15。"
+  },
+  {
+   "id": "g4-math-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1 時 45 分開始上課，過了 50 分鐘是幾時幾分？",
+   "options": [
+    "1 時 35 分",
+    "2 時 35 分",
+    "3 時 35 分",
+    "2 時 25 分"
+   ],
+   "answer": "2 時 35 分",
+   "explanation": "45＋50＝95，95 分是 1 小時 35 分，所以是 2 時 35 分。"
+  },
+  {
+   "id": "g4-math-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "只有一組對邊平行的四邊形，叫做什麼？",
+   "options": [
+    "平行四邊形",
+    "菱形",
+    "梯形",
+    "長方形"
+   ],
+   "answer": "梯形",
+   "explanation": "其他三種都有兩組對邊平行，只有梯形是一組。"
+  },
+  {
+   "id": "g4-math-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "37×25×4 等於多少？",
+   "options": [
+    "3700",
+    "3800",
+    "925",
+    "370"
+   ],
+   "answer": "3700",
+   "explanation": "先算 25×4＝100，再算 37×100＝3700，比較快。"
+  },
+  {
+   "id": "g4-math-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "每臺電扇 4985 元，先四捨五入到千位再算，6 臺大約多少元？",
+   "options": [
+    "25000 元",
+    "24000 元",
+    "29910 元",
+    "30000 元"
+   ],
+   "answer": "30000 元",
+   "explanation": "4985 取到千位是 5000，5000×6＝30000。"
+  },
+  {
+   "id": "g4-math-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3 又 2/5 換成假分數是多少？",
+   "options": [
+    "32/5",
+    "6/5",
+    "17/5",
+    "13/5"
+   ],
+   "answer": "17/5",
+   "explanation": "3 是 15/5，再加 2/5 是 17/5。"
+  },
+  {
+   "id": "g4-math-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "500÷60 的餘數是多少？",
+   "options": [
+    "40",
+    "8",
+    "2",
+    "20"
+   ],
+   "answer": "20",
+   "explanation": "60×8＝480，500－480＝20，餘數是 20。"
+  },
+  {
+   "id": "g4-math-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "60000÷400 等於多少？",
+   "options": [
+    "150",
+    "1500",
+    "105",
+    "15"
+   ],
+   "answer": "150",
+   "explanation": "被除數和除數同時去掉 2 個 0，600÷4＝150。"
+  },
+  {
+   "id": "g4-math-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3 公里 50 公尺等於幾公尺？",
+   "options": [
+    "80 公尺",
+    "3050 公尺",
+    "350 公尺",
+    "3500 公尺"
+   ],
+   "answer": "3050 公尺",
+   "explanation": "3 公里是 3000 公尺，再加 50 公尺是 3050 公尺。"
+  },
+  {
+   "id": "g4-math-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "量教室地板的面積，用哪個單位最適合？",
+   "options": [
+    "平方公尺",
+    "公里",
+    "平方公分",
+    "公尺"
+   ],
+   "answer": "平方公尺",
+   "explanation": "教室地板很大，面積用平方公尺表示比較方便。"
+  },
+  {
+   "id": "g4-math-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "23456789 的 3 在哪一位？",
+   "options": [
+    "千萬位",
+    "萬位",
+    "十萬位",
+    "百萬位"
+   ],
+   "answer": "百萬位",
+   "explanation": "從個位往左數到第 7 位是百萬位。"
+  },
+  {
+   "id": "g4-math-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下午 3 時用 24 小時制表示是幾時？",
+   "options": [
+    "5 時",
+    "13 時",
+    "15 時",
+    "3 時"
+   ],
+   "answer": "15 時",
+   "explanation": "下午的時刻要加 12，3＋12＝15。"
+  },
+  {
+   "id": "g4-math-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一箱有 24 瓶水，15 箱平分給 30 人，每人幾瓶？",
+   "options": [
+    "45 瓶",
+    "12 瓶",
+    "10 瓶",
+    "6 瓶"
+   ],
+   "answer": "12 瓶",
+   "explanation": "24×15＝360，360÷30＝12。"
+  },
+  {
+   "id": "g4-math-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "三條邊都一樣長的三角形，叫做什麼？",
+   "options": [
+    "正三角形",
+    "直角三角形",
+    "鈍角三角形",
+    "平行四邊形"
+   ],
+   "answer": "正三角形",
+   "explanation": "三邊等長的三角形是正三角形，三個角也一樣大。"
+  },
+  {
+   "id": "g4-math-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "4.7、4.65、4.07、4.6，哪個數最大？",
+   "options": [
+    "4.65",
+    "4.6",
+    "4.7",
+    "4.07"
+   ],
+   "answer": "4.7",
+   "explanation": "個位都是 4，先比十分位，7 最大，所以 4.7 最大。"
+  },
+  {
+   "id": "g4-math-085",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "3/4 比 5/8 大嗎？",
+   "answer": "是",
+   "explanation": "3/4 和 6/8 一樣大，所以比 5/8 大。"
+  },
+  {
+   "id": "g4-math-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "四條邊一樣長，但沒有直角的四邊形，叫做什麼？",
+   "options": [
+    "梯形",
+    "長方形",
+    "正方形",
+    "菱形"
+   ],
+   "answer": "菱形",
+   "explanation": "四邊等長是菱形，正方形還要有 4 個直角。"
+  },
+  {
+   "id": "g4-math-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "正方形的周長是 28 公分，面積是幾平方公分？",
+   "options": [
+    "28 平方公分",
+    "49 平方公分",
+    "196 平方公分",
+    "14 平方公分"
+   ],
+   "answer": "49 平方公分",
+   "explanation": "邊長是 28÷4＝7，面積是 7×7＝49。"
+  },
+  {
+   "id": "g4-math-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "數線上 0 到 1 平分成 4 格，從 0 起第 2 格的刻度是多少？",
+   "options": [
+    "1/4",
+    "2",
+    "2/3",
+    "1/2"
+   ],
+   "answer": "1/2",
+   "explanation": "一格是 1/4，2 格是 2/4，和 1/2 一樣大。"
+  },
+  {
+   "id": "g4-math-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "晚上 9 時睡覺，隔天早上 6 時 30 分起床，睡了多久？",
+   "options": [
+    "8 小時 30 分",
+    "15 小時 30 分",
+    "9 小時 30 分",
+    "3 小時 30 分"
+   ],
+   "answer": "9 小時 30 分",
+   "explanation": "到半夜 12 時是 3 小時，再過 6 小時 30 分，共 9 小時 30 分。"
+  },
+  {
+   "id": "g4-math-090",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "1236÷12 等於多少？",
+   "options": [
+    "103",
+    "113",
+    "13",
+    "130"
+   ],
+   "answer": "103",
+   "explanation": "十位 3 不夠除以 12，商的十位要寫 0，是 103。"
+  },
+  {
+   "id": "g4-math-091",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "30 萬 1200 加 21 萬 300 等於多少？",
+   "options": [
+    "514200",
+    "511500",
+    "515000",
+    "51150"
+   ],
+   "answer": "511500",
+   "explanation": "30 萬加 21 萬是 51 萬，1200 加 300 是 1500。"
+  },
+  {
+   "id": "g4-math-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3 個千萬和 5 個十萬合起來是多少？",
+   "options": [
+    "35 萬",
+    "3050 萬",
+    "3500 萬",
+    "350 萬"
+   ],
+   "answer": "3050 萬",
+   "explanation": "3 個千萬是 3000 萬，5 個十萬是 50 萬，合起來 3050 萬。"
+  },
+  {
+   "id": "g4-math-093",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "9999 萬再多 1000，就是一億嗎？",
+   "answer": "否",
+   "explanation": "9999 萬要再多 1 萬，才是一億。"
+  },
+  {
+   "id": "g4-math-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "0.36×15 等於多少？",
+   "options": [
+    "54",
+    "0.54",
+    "5.4",
+    "5.04"
+   ],
+   "answer": "5.4",
+   "explanation": "36×15＝540，補上兩位小數是 5.40，就是 5.4。"
+  },
+  {
+   "id": "g4-math-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3412 用無條件進入法取概數到百位，是多少？",
+   "options": [
+    "3500",
+    "3400",
+    "3000",
+    "4000"
+   ],
+   "answer": "3500",
+   "explanation": "百位後面還有 12，就要向百位進 1，是 3500。"
+  },
+  {
+   "id": "g4-math-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "480 張紙平分給 4 班，每班再平分給 6 組，每組幾張？",
+   "options": [
+    "48 張",
+    "80 張",
+    "120 張",
+    "20 張"
+   ],
+   "answer": "20 張",
+   "explanation": "480÷4＝120，120÷6＝20。"
+  },
+  {
+   "id": "g4-math-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一袋米 1.25 公斤，4 袋共重幾公斤？",
+   "options": [
+    "4.8 公斤",
+    "50 公斤",
+    "4.1 公斤",
+    "5 公斤"
+   ],
+   "answer": "5 公斤",
+   "explanation": "125×4＝500，補上兩位小數是 5.00，就是 5。"
+  },
+  {
+   "id": "g4-math-098",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "步道長 1 公里 200 公尺，走了 450 公尺，還剩幾公尺？",
+   "options": [
+    "750 公尺",
+    "250 公尺",
+    "1650 公尺",
+    "850 公尺"
+   ],
+   "answer": "750 公尺",
+   "explanation": "1 公里 200 公尺是 1200 公尺，1200－450＝750。"
+  },
+  {
+   "id": "g4-math-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "月曆上 9 日正下方的那一格，是幾日？",
+   "options": [
+    "19 日",
+    "17 日",
+    "16 日",
+    "10 日"
+   ],
+   "answer": "16 日",
+   "explanation": "往下一格是下個星期的同一天，9＋7＝16。"
+  },
+  {
+   "id": "g4-math-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用 1 立方公分的積木，每層排 6 個，疊 3 層，體積是多少？",
+   "options": [
+    "6 立方公分",
+    "18 立方公分",
+    "9 立方公分",
+    "24 立方公分"
+   ],
+   "answer": "18 立方公分",
+   "explanation": "共用了 6×3＝18 個積木，體積是 18 立方公分。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

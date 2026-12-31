@@ -1,0 +1,116 @@
+{
+  "sheep": {
+    "url": "/launcher/animals/sheep.bin?v=97a508e3d3",
+    "size": 16790,
+    "prints": [
+      6293601276591791,
+      5463059388121630,
+      4199130277804053
+    ]
+  },
+  "duck": {
+    "url": "/launcher/animals/duck.bin?v=f29a103c29",
+    "size": 7163,
+    "prints": [
+      3604615689992337
+    ]
+  },
+  "rabbit": {
+    "url": "/launcher/animals/rabbit.bin?v=23fb77e5cb",
+    "size": 17413,
+    "prints": [
+      5594803717881850,
+      15799682415980,
+      4326506485356143
+    ]
+  },
+  "pig": {
+    "url": "/launcher/animals/pig.bin?v=1dafeac582",
+    "size": 14997,
+    "prints": [
+      2415162412997893,
+      6899808994844714,
+      6478031137942730
+    ]
+  },
+  "fox": {
+    "url": "/launcher/animals/fox.bin?v=7cadded930",
+    "size": 17087,
+    "prints": [
+      4326506485356143,
+      3851805771059241,
+      1106712238368769
+    ]
+  },
+  "cow": {
+    "url": "/launcher/animals/cow.bin?v=0c5f321eb7",
+    "size": 19901,
+    "prints": [
+      6478031137942730,
+      3894998273707522,
+      5019300354869016
+    ]
+  },
+  "deer": {
+    "url": "/launcher/animals/deer.bin?v=09600fc0c9",
+    "size": 16902,
+    "prints": [
+      6478031137942730,
+      655886785008631,
+      1585820768081078
+    ]
+  },
+  "otter": {
+    "url": "/launcher/animals/otter.bin?v=11744ded40",
+    "size": 18765,
+    "prints": [
+      810309923418995,
+      998684774123003
+    ]
+  },
+  "frog": {
+    "url": "/launcher/animals/frog.bin?v=2c3686abdd",
+    "size": 16548,
+    "prints": [
+      4326506485356143,
+      3143472808446301,
+      3918296995775371
+    ]
+  },
+  "squirrel": {
+    "url": "/launcher/animals/squirrel.bin?v=488fa345f8",
+    "size": 17831,
+    "prints": [
+      4326506485356143,
+      1345159461448866,
+      7489985243196481
+    ]
+  },
+  "pony": {
+    "url": "/launcher/animals/pony.bin?v=d58f028922",
+    "size": 17416,
+    "prints": [
+      6478031137942730,
+      7206455875983932,
+      375398000821734
+    ]
+  },
+  "egret": {
+    "url": "/launcher/animals/egret.bin?v=2672149451",
+    "size": 15426,
+    "prints": [
+      4326506485356143,
+      3510854562188334,
+      3955561776155353
+    ]
+  },
+  "bear": {
+    "url": "/launcher/animals/bear.bin?v=9e24c82306",
+    "size": 16987,
+    "prints": [
+      4326506485356143,
+      1607186299781332,
+      8621579545770869
+    ]
+  }
+}

@@ -1,0 +1,1308 @@
+{
+ "id": "g7-biology",
+ "title": "108 課綱 7 年級生物",
+ "grade": 7,
+ "subject": "自然",
+ "questions": [
+  {
+   "id": "g7-biology-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "人體阻擋細菌入侵的第一道防線是什麼？",
+   "options": [
+    "淋巴結",
+    "抗體",
+    "白血球",
+    "皮膚"
+   ],
+   "answer": "皮膚",
+   "explanation": "完整的皮膚和黏膜能把大部分病原體擋在體外。"
+  },
+  {
+   "id": "g7-biology-002",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "草履蟲只有一個細胞，也能攝食、生長和繁殖嗎？",
+   "answer": "是",
+   "explanation": "單細胞生物的一個細胞就是完整個體，能表現各種生命現象。"
+  },
+  {
+   "id": "g7-biology-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "唾液煮沸後放涼到 37°C，再和澱粉液混合 10 分鐘，滴碘液後會如何？",
+   "options": [
+    "變成磚紅色",
+    "變成綠色",
+    "變成藍黑色",
+    "維持黃褐色"
+   ],
+   "answer": "變成藍黑色",
+   "explanation": "煮沸使唾液中的酵素失去活性，澱粉沒有被分解，碘液仍變藍黑色。"
+  },
+  {
+   "id": "g7-biology-004",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一項會提高遺傳物質發生突變的機會？",
+   "options": [
+    "過量的紫外線",
+    "長時間看書",
+    "攝取過多水分",
+    "長時間聽音樂"
+   ],
+   "answer": "過量的紫外線",
+   "explanation": "紫外線、X 射線和某些化學物質，都可能使遺傳物質突變。"
+  },
+  {
+   "id": "g7-biology-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把血液中的尿素過濾出來、形成尿液的是哪個器官？",
+   "options": [
+    "膀胱",
+    "腎臟",
+    "肝臟",
+    "大腸"
+   ],
+   "answer": "腎臟",
+   "explanation": "腎臟過濾血液形成尿液，膀胱只是暫時儲存尿液。"
+  },
+  {
+   "id": "g7-biology-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把人的紅血球放進清水中，過一陣子會怎麼樣？",
+   "options": [
+    "吸水脹破",
+    "失水皺縮",
+    "分裂變多",
+    "大小不變"
+   ],
+   "answer": "吸水脹破",
+   "explanation": "清水的濃度比細胞內低，水會進入紅血球，沒有細胞壁就會脹破。"
+  },
+  {
+   "id": "g7-biology-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "高大的樹木能把水從根部拉到葉片，主要的動力來自什麼？",
+   "options": [
+    "呼吸作用",
+    "向光性",
+    "蒸散作用",
+    "光合作用"
+   ],
+   "answer": "蒸散作用",
+   "explanation": "葉片的水分蒸散後，會產生拉力，把水分往上拉。"
+  },
+  {
+   "id": "g7-biology-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "豌豆高莖（T）對矮莖（t）是顯性，Tt 和 Tt 交配，子代矮莖的機率是多少？",
+   "options": [
+    "1/2",
+    "1/4",
+    "3/4",
+    "1/3"
+   ],
+   "answer": "1/4",
+   "explanation": "子代的組合有 TT、Tt、Tt、tt 四種機會，只有 tt 是矮莖。"
+  },
+  {
+   "id": "g7-biology-009",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "人的左心室肌肉壁比右心室厚嗎？",
+   "answer": "是",
+   "explanation": "左心室要把血液送到全身，需要較大的力量，所以肌肉壁較厚。"
+  },
+  {
+   "id": "g7-biology-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用複式顯微鏡看到草履蟲在視野的右上方，要把牠移到中央，玻片應往哪裡推？",
+   "options": [
+    "左上方",
+    "右下方",
+    "左下方",
+    "右上方"
+   ],
+   "answer": "右上方",
+   "explanation": "影像的移動方向和玻片相反，影像要往左下移，玻片就往右上推。"
+  },
+  {
+   "id": "g7-biology-011",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "鳥類能靠自身代謝產生的熱，維持體溫大致穩定嗎？",
+   "answer": "是",
+   "explanation": "鳥類和哺乳類是內溫動物，主要靠代謝產熱維持體溫。"
+  },
+  {
+   "id": "g7-biology-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把人類的胰島素基因轉殖到細菌中，主要目的是什麼？",
+   "options": [
+    "大量生產胰島素",
+    "讓細菌提高血糖",
+    "製造新的抗生素",
+    "治療細菌感染"
+   ],
+   "answer": "大量生產胰島素",
+   "explanation": "細菌繁殖很快，能大量製造人類的胰島素，用來治療糖尿病。"
+  },
+  {
+   "id": "g7-biology-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看見球飛來，決定伸手去接，下達命令的中樞是什麼？",
+   "options": [
+    "小腦",
+    "腦幹",
+    "大腦",
+    "脊髓"
+   ],
+   "answer": "大腦",
+   "explanation": "接球是經過判斷的有意識動作，由大腦下達命令。"
+  },
+  {
+   "id": "g7-biology-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "生物的學名由兩個部分組成，寫在前面的是什麼？",
+   "options": [
+    "俗名",
+    "屬名",
+    "種小名",
+    "科名"
+   ],
+   "answer": "屬名",
+   "explanation": "學名是屬名加上種小名，例如人的學名是 Homo sapiens。"
+  },
+  {
+   "id": "g7-biology-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "人的體細胞一般有 46 條染色體，正常的精子有幾條？",
+   "options": [
+    "46 條",
+    "92 條",
+    "22 條",
+    "23 條"
+   ],
+   "answer": "23 條",
+   "explanation": "形成配子時染色體數目減半，受精後才會回到 46 條。"
+  },
+  {
+   "id": "g7-biology-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一般男性的體細胞中，性染色體是哪一種組合？",
+   "options": [
+    "XX",
+    "只有 X",
+    "XY",
+    "YY"
+   ],
+   "answer": "XY",
+   "explanation": "一般男性的性染色體是 XY，一般女性是 XX。"
+  },
+  {
+   "id": "g7-biology-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "觀察口腔皮膜細胞時常滴亞甲藍液，主要目的是什麼？",
+   "options": [
+    "讓細胞核更明顯",
+    "加快細胞的分裂",
+    "讓細胞變得更大",
+    "提高放大的倍率"
+   ],
+   "answer": "讓細胞核更明顯",
+   "explanation": "亞甲藍液會把細胞核染成較深的藍色，方便觀察。"
+  },
+  {
+   "id": "g7-biology-018",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "植物在白天行光合作用時，也同時進行呼吸作用嗎？",
+   "answer": "是",
+   "explanation": "植物的活細胞整天都要靠呼吸作用取得能量，白天也不例外。"
+  },
+  {
+   "id": "g7-biology-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蝙蝠會飛，卻被歸為哺乳類，最重要的依據是什麼？",
+   "options": [
+    "會在夜間活動",
+    "會分泌乳汁育幼",
+    "身體有脊椎骨",
+    "用肺來呼吸"
+   ],
+   "answer": "會分泌乳汁育幼",
+   "explanation": "分泌乳汁哺育幼體是哺乳類的特徵；鳥類也有脊椎、也用肺呼吸。"
+  },
+  {
+   "id": "g7-biology-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "食物消化後的養分，主要由哪個器官吸收？",
+   "options": [
+    "胃",
+    "大腸",
+    "食道",
+    "小腸"
+   ],
+   "answer": "小腸",
+   "explanation": "小腸內壁有許多絨毛，表面積很大，是吸收養分的主要場所。"
+  },
+  {
+   "id": "g7-biology-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "內分泌腺分泌的激素，靠什麼運送到全身？",
+   "options": [
+    "血液",
+    "汗液",
+    "消化液",
+    "神經"
+   ],
+   "answer": "血液",
+   "explanation": "激素直接進入血液，隨血液循環送到作用的部位。"
+  },
+  {
+   "id": "g7-biology-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "光源和光圈不變，顯微鏡由低倍物鏡換成高倍物鏡，視野會怎麼變？",
+   "options": [
+    "範圍變大、變暗",
+    "範圍變小、變亮",
+    "範圍變小、變暗",
+    "範圍變大、變亮"
+   ],
+   "answer": "範圍變小、變暗",
+   "explanation": "倍率越高，看到的範圍越小，進入鏡頭的光也越少，所以較暗。"
+  },
+  {
+   "id": "g7-biology-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吃完飯後血糖上升，哪一種激素能使血糖降低？",
+   "options": [
+    "生長激素",
+    "胰島素",
+    "升糖素",
+    "腎上腺素"
+   ],
+   "answer": "胰島素",
+   "explanation": "胰島素能促使細胞利用或儲存葡萄糖，讓血糖下降。"
+  },
+  {
+   "id": "g7-biology-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在動物體的組成層次中，心臟屬於哪一個？",
+   "options": [
+    "組織",
+    "細胞",
+    "器官系統",
+    "器官"
+   ],
+   "answer": "器官",
+   "explanation": "心臟由肌肉等多種組織組成，所以是器官。"
+  },
+  {
+   "id": "g7-biology-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "植物細胞泡在清水中不容易脹破，主要是靠哪個構造？",
+   "options": [
+    "細胞核",
+    "液胞",
+    "細胞壁",
+    "葉綠體"
+   ],
+   "answer": "細胞壁",
+   "explanation": "細胞壁堅韌，細胞吸水膨脹時能撐住，不容易脹破。"
+  },
+  {
+   "id": "g7-biology-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "筆筒樹、鐵線蕨等蕨類植物，用什麼繁殖？",
+   "options": [
+    "果實",
+    "孢子",
+    "種子",
+    "花粉"
+   ],
+   "answer": "孢子",
+   "explanation": "蕨類不開花也不結種子，葉背的孢子囊能產生孢子。"
+  },
+  {
+   "id": "g7-biology-027",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "淋巴管裡的淋巴液，最後會流回血液循環嗎？",
+   "answer": "是",
+   "explanation": "淋巴管收集組織間的液體，最後匯入靜脈，回到血液循環。"
+  },
+  {
+   "id": "g7-biology-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "依 ABO 血型的一般遺傳規則，AB 型和 O 型的父母，子女可能是什麼血型？",
+   "options": [
+    "A 型或 B 型",
+    "AB 型或 O 型",
+    "只有 AB 型",
+    "四種都可能"
+   ],
+   "answer": "A 型或 B 型",
+   "explanation": "AB 型父母給 A 或 B，O 型父母只能給 O，所以子女是 A 型或 B 型。"
+  },
+  {
+   "id": "g7-biology-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "皮膚被刺傷後，傷口出現紅、腫、熱、痛，這是哪一種防禦反應？",
+   "options": [
+    "消化作用",
+    "反射動作",
+    "排泄作用",
+    "發炎反應"
+   ],
+   "answer": "發炎反應",
+   "explanation": "組織受傷或有病原體入侵時，附近血管擴張、白血球聚集，就會發炎。"
+  },
+  {
+   "id": "g7-biology-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "豌豆高莖（T）對矮莖（t）是顯性。高莖和矮莖交配，子代高莖、矮莖都有，親代高莖是哪種組合？",
+   "options": [
+    "Tt",
+    "TT 或 Tt",
+    "TT",
+    "tt"
+   ],
+   "answer": "Tt",
+   "explanation": "矮莖子代是 tt，其中一個 t 來自高莖親代，所以高莖親代是 Tt。"
+  },
+  {
+   "id": "g7-biology-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "運動後大量流汗，能幫助身體降溫，主要原因是什麼？",
+   "options": [
+    "汗水排除尿素",
+    "汗水蒸發帶走熱",
+    "汗水帶走鹽分",
+    "汗水補充水分"
+   ],
+   "answer": "汗水蒸發帶走熱",
+   "explanation": "汗水蒸發時會吸收身體的熱，讓體溫不會過高。"
+  },
+  {
+   "id": "g7-biology-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "人吸氣時，橫膈和胸腔會怎麼變化？",
+   "options": [
+    "橫膈上升，胸腔變大",
+    "橫膈上升，胸腔變小",
+    "橫膈下降，胸腔變小",
+    "橫膈下降，胸腔變大"
+   ],
+   "answer": "橫膈下降，胸腔變大",
+   "explanation": "吸氣時橫膈下降、肋骨上舉，胸腔變大，空氣就進入肺部。"
+  },
+  {
+   "id": "g7-biology-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把碘液滴在米飯上，米飯會變成什麼顏色？",
+   "options": [
+    "磚紅色",
+    "白色",
+    "藍黑色",
+    "綠色"
+   ],
+   "answer": "藍黑色",
+   "explanation": "米飯含有澱粉，碘液遇到澱粉會變成藍黑色。"
+  },
+  {
+   "id": "g7-biology-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在池中捉 50 條魚做記號放回，混合均勻後再捉 40 條，其中 10 條有記號，池中約有幾條魚？",
+   "options": [
+    "80 條",
+    "500 條",
+    "200 條",
+    "90 條"
+   ],
+   "answer": "200 條",
+   "explanation": "有記號的占 10/40，所以總數約是 50÷(10/40)＝200 條。"
+  },
+  {
+   "id": "g7-biology-035",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "酵素催化反應後就會被消耗掉，沒辦法再使用嗎？",
+   "answer": "否",
+   "explanation": "酵素在反應前後不會被消耗，可以重複參與反應。"
+  },
+  {
+   "id": "g7-biology-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "不易分解的毒物沿著食物鏈累積，哪種生物體內的濃度通常最高？",
+   "options": [
+    "吃大魚的老鷹",
+    "吃小魚的大魚",
+    "吃藻類的小魚",
+    "水中的藻類"
+   ],
+   "answer": "吃大魚的老鷹",
+   "explanation": "毒物不容易排出，越高層的消費者累積越多，稱為生物放大。"
+  },
+  {
+   "id": "g7-biology-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "受傷流血時，血液中幫助凝血的是什麼？",
+   "options": [
+    "白血球",
+    "血小板",
+    "抗體",
+    "紅血球"
+   ],
+   "answer": "血小板",
+   "explanation": "血小板能幫助血液凝固，堵住傷口。"
+  },
+  {
+   "id": "g7-biology-038",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "在一個族群裡，表現顯性性狀的個體一定比隱性多嗎？",
+   "answer": "否",
+   "explanation": "顯性是指遺傳因子的表現方式，不代表人數多，例如多指症很少見。"
+  },
+  {
+   "id": "g7-biology-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "人類的精子和卵，自然受精時通常在哪裡結合？",
+   "options": [
+    "陰道",
+    "卵巢",
+    "子宮",
+    "輸卵管"
+   ],
+   "answer": "輸卵管",
+   "explanation": "卵從卵巢排出後進入輸卵管，通常在這裡和精子結合。"
+  },
+  {
+   "id": "g7-biology-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "分類階層中，哪一個包含的生物種類最多？",
+   "options": [
+    "界",
+    "門",
+    "科",
+    "種"
+   ],
+   "answer": "界",
+   "explanation": "由大到小是界、門、綱、目、科、屬、種，界的範圍最大。"
+  },
+  {
+   "id": "g7-biology-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "接種疫苗能預防特定疾病，主要是讓身體先產生對抗病原體的什麼？",
+   "options": [
+    "紅血球",
+    "抗體",
+    "消化酵素",
+    "血小板"
+   ],
+   "answer": "抗體",
+   "explanation": "疫苗讓身體先認識病原體並產生抗體，下次感染時反應更快。"
+  },
+  {
+   "id": "g7-biology-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一項是典型風媒花的特徵？",
+   "options": [
+    "花瓣大而鮮豔",
+    "香味特別濃烈",
+    "花粉多而輕",
+    "分泌很多花蜜"
+   ],
+   "answer": "花粉多而輕",
+   "explanation": "風媒花靠風傳粉，花粉多又輕才容易飄散，不必吸引動物。"
+  },
+  {
+   "id": "g7-biology-043",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "能量在生態系中，能像碳元素一樣一直循環再利用嗎？",
+   "answer": "否",
+   "explanation": "物質可以循環，能量則會逐層散失成熱，要靠太陽不斷補充。"
+  },
+  {
+   "id": "g7-biology-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "人的思考、記憶和語言，主要由中樞神經的哪個部分負責？",
+   "options": [
+    "脊髓",
+    "小腦",
+    "腦幹",
+    "大腦"
+   ],
+   "answer": "大腦",
+   "explanation": "大腦是意識的中樞，負責思考、記憶、語言和感覺。"
+  },
+  {
+   "id": "g7-biology-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "蜘蛛、蝦子和蝴蝶都是節肢動物，共同的特徵是什麼？",
+   "options": [
+    "都有六隻腳",
+    "都有翅膀",
+    "附肢分節",
+    "都用鰓呼吸"
+   ],
+   "answer": "附肢分節",
+   "explanation": "節肢動物有外骨骼，身體和附肢都分節；翅膀和腳的數目各不相同。"
+  },
+  {
+   "id": "g7-biology-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用顯微鏡觀察洋蔥鱗葉內側的表皮細胞，看不到哪個構造？",
+   "options": [
+    "細胞質",
+    "細胞壁",
+    "細胞核",
+    "葉綠體"
+   ],
+   "answer": "葉綠體",
+   "explanation": "洋蔥鱗葉長在地下，表皮細胞沒有葉綠體。"
+  },
+  {
+   "id": "g7-biology-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "化石燃料燃燒後，裡面的碳大多變成什麼進入大氣？",
+   "options": [
+    "碳酸鈣",
+    "二氧化碳",
+    "氧氣",
+    "葡萄糖"
+   ],
+   "answer": "二氧化碳",
+   "explanation": "燃燒使燃料中的碳和氧結合，主要產生二氧化碳。"
+  },
+  {
+   "id": "g7-biology-048",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "植物根部吸收的水分，主要經由韌皮部往上運送嗎？",
+   "answer": "否",
+   "explanation": "水分由木質部運送，韌皮部主要運送光合作用製造的養分。"
+  },
+  {
+   "id": "g7-biology-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "控制心跳與呼吸的生命中樞在哪裡？",
+   "options": [
+    "腦幹",
+    "大腦",
+    "脊髓",
+    "小腦"
+   ],
+   "answer": "腦幹",
+   "explanation": "腦幹控制心跳、呼吸等維持生命的活動。"
+  },
+  {
+   "id": "g7-biology-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "細胞內含有遺傳物質、控制細胞活動的構造是什麼？",
+   "options": [
+    "細胞核",
+    "細胞壁",
+    "細胞膜",
+    "液胞"
+   ],
+   "answer": "細胞核",
+   "explanation": "細胞核含有遺傳物質，是控制細胞活動的中心。"
+  },
+  {
+   "id": "g7-biology-051",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "病毒沒有細胞構造，要在活細胞內才能繁殖嗎？",
+   "answer": "是",
+   "explanation": "病毒主要由蛋白質外殼和遺傳物質組成，必須利用活細胞繁殖。"
+  },
+  {
+   "id": "g7-biology-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "胎兒和母體之間，主要透過什麼交換養分、氧氣和廢物？",
+   "options": [
+    "輸卵管",
+    "胎盤",
+    "羊水",
+    "卵巢"
+   ],
+   "answer": "胎盤",
+   "explanation": "母體和胎兒的血液在胎盤隔著薄膜交換物質，並不直接混合。"
+  },
+  {
+   "id": "g7-biology-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "人體產生精子的器官是什麼？",
+   "options": [
+    "卵巢",
+    "輸精管",
+    "睪丸",
+    "膀胱"
+   ],
+   "answer": "睪丸",
+   "explanation": "睪丸能產生精子，也會分泌雄性激素。"
+  },
+  {
+   "id": "g7-biology-054",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "人體主要在哪個器官，把有毒的氨轉變成尿素？",
+   "options": [
+    "腎臟",
+    "膀胱",
+    "胰臟",
+    "肝臟"
+   ],
+   "answer": "肝臟",
+   "explanation": "肝臟把氨轉變成毒性較低的尿素，再由腎臟排出。"
+  },
+  {
+   "id": "g7-biology-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "血液和組織細胞交換物質，主要發生在哪種血管？",
+   "options": [
+    "靜脈",
+    "肺動脈",
+    "微血管",
+    "動脈"
+   ],
+   "answer": "微血管",
+   "explanation": "微血管的管壁只有一層細胞，血流又慢，適合交換物質。"
+  },
+  {
+   "id": "g7-biology-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "唾液中的酵素能分解哪一種養分？",
+   "options": [
+    "維生素",
+    "蛋白質",
+    "脂質",
+    "澱粉"
+   ],
+   "answer": "澱粉",
+   "explanation": "唾液含有澱粉酶，能把澱粉初步分解成麥芽糖等醣類。"
+  },
+  {
+   "id": "g7-biology-057",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "含羞草的小葉被碰到就閉合，是靠神經系統傳遞訊息嗎？",
+   "answer": "否",
+   "explanation": "植物沒有神經系統，含羞草閉合是細胞內水分改變造成的。"
+  },
+  {
+   "id": "g7-biology-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兒童時期生長激素分泌不足，最可能造成什麼？",
+   "options": [
+    "心跳突然加快",
+    "身材過於矮小",
+    "手腳特別粗大",
+    "血糖一直過高"
+   ],
+   "answer": "身材過於矮小",
+   "explanation": "生長激素能促進骨骼和肌肉生長，兒童時期不足會長不高。"
+  },
+  {
+   "id": "g7-biology-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一條四季豆的豆莢裡有 8 顆成熟種子，形成時至少有幾個胚珠完成受精？",
+   "options": [
+    "8 個",
+    "4 個",
+    "1 個",
+    "16 個"
+   ],
+   "answer": "8 個",
+   "explanation": "一個胚珠受精後發育成一顆種子，8 顆種子來自 8 個胚珠。"
+  },
+  {
+   "id": "g7-biology-060",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "兩種生物屬於同一科，就一定屬於同一目嗎？",
+   "answer": "是",
+   "explanation": "科在目之下，同一科的生物一定在同一目、同一綱。"
+  },
+  {
+   "id": "g7-biology-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長期噴同一種殺蟲劑後，有抗藥性的害蟲比例越來越高，最適合用什麼解釋？",
+   "options": [
+    "恆定性",
+    "天擇",
+    "演替",
+    "無性生殖"
+   ],
+   "answer": "天擇",
+   "explanation": "原本就有抗藥性的個體較容易存活並留下後代，比例就上升。"
+  },
+  {
+   "id": "g7-biology-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "肺循環中，血液從心臟的哪一個腔室送往肺部？",
+   "options": [
+    "左心室",
+    "右心房",
+    "右心室",
+    "左心房"
+   ],
+   "answer": "右心室",
+   "explanation": "右心室把缺氧血經肺動脈送到肺部交換氣體。"
+  },
+  {
+   "id": "g7-biology-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一般情況下，受精卵的性染色體是 XX 或 XY，取決於什麼？",
+   "options": [
+    "精子帶 X 或 Y",
+    "卵帶 X 或 Y",
+    "受精的時間",
+    "母親的年齡"
+   ],
+   "answer": "精子帶 X 或 Y",
+   "explanation": "卵都帶 X，精子帶 X 或 Y，所以由精子決定是 XX 或 XY。"
+  },
+  {
+   "id": "g7-biology-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "植物細胞進行光合作用的場所是哪裡？",
+   "options": [
+    "細胞核",
+    "液胞",
+    "粒線體",
+    "葉綠體"
+   ],
+   "answer": "葉綠體",
+   "explanation": "葉綠體含有葉綠素，能吸收光能製造養分。"
+  },
+  {
+   "id": "g7-biology-065",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "香菇在分類上屬於哪一類？",
+   "options": [
+    "真菌",
+    "細菌",
+    "植物",
+    "原生生物"
+   ],
+   "answer": "真菌",
+   "explanation": "香菇沒有葉綠體，不能行光合作用，用孢子繁殖，屬於真菌界。"
+  },
+  {
+   "id": "g7-biology-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在手腕摸到的脈搏，是哪種血管的搏動？",
+   "options": [
+    "淋巴管",
+    "靜脈",
+    "微血管",
+    "動脈"
+   ],
+   "answer": "動脈",
+   "explanation": "心室收縮把血液壓入動脈，動脈管壁跟著搏動，就是脈搏。"
+  },
+  {
+   "id": "g7-biology-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「草→蝗蟲→青蛙→蛇」的食物鏈中，哪一層具有的總能量最少？",
+   "options": [
+    "蝗蟲",
+    "草",
+    "蛇",
+    "青蛙"
+   ],
+   "answer": "蛇",
+   "explanation": "能量每傳一層都會以熱等形式散失，越高層得到的能量越少。"
+  },
+  {
+   "id": "g7-biology-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "膽汁是由哪個器官製造的？",
+   "options": [
+    "胃",
+    "肝臟",
+    "膽囊",
+    "胰臟"
+   ],
+   "answer": "肝臟",
+   "explanation": "肝臟製造膽汁，膽囊只負責儲存與濃縮。"
+  },
+  {
+   "id": "g7-biology-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用複式顯微鏡觀察寫有字母 p 的玻片，看到的影像像哪個字母？",
+   "options": [
+    "p",
+    "b",
+    "d",
+    "q"
+   ],
+   "answer": "d",
+   "explanation": "複式顯微鏡的影像上下、左右都相反，p 轉半圈後看起來像 d。"
+  },
+  {
+   "id": "g7-biology-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "樹幹環狀剝皮一段時間後，切口上方常常膨大，主要是因為什麼堆積？",
+   "options": [
+    "水分",
+    "醣類養分",
+    "氧氣",
+    "礦物質"
+   ],
+   "answer": "醣類養分",
+   "explanation": "剝皮切斷了韌皮部，葉片製造的養分往下運不過去，堆在切口上方。"
+  },
+  {
+   "id": "g7-biology-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "植物細胞有、動物細胞沒有的構造是哪一個？",
+   "options": [
+    "細胞核",
+    "細胞膜",
+    "細胞質",
+    "細胞壁"
+   ],
+   "answer": "細胞壁",
+   "explanation": "細胞壁在細胞膜外面，能保護與支持植物細胞，動物細胞沒有。"
+  },
+  {
+   "id": "g7-biology-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "受到驚嚇時心跳加快，和哪種激素分泌增加最有關？",
+   "options": [
+    "腎上腺素",
+    "生長激素",
+    "胰島素",
+    "性激素"
+   ],
+   "answer": "腎上腺素",
+   "explanation": "腎上腺素能使心跳加快、血糖上升，幫助身體應付緊急狀況。"
+  },
+  {
+   "id": "g7-biology-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "花的哪個構造能產生花粉粒？",
+   "options": [
+    "柱頭",
+    "花萼",
+    "花藥",
+    "胚珠"
+   ],
+   "answer": "花藥",
+   "explanation": "雄蕊頂端的花藥能產生花粉粒，花粉粒內有精細胞。"
+  },
+  {
+   "id": "g7-biology-074",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一個人的突變只發生在皮膚細胞，這個突變會遺傳給子女嗎？",
+   "answer": "否",
+   "explanation": "子女的遺傳物質來自生殖細胞，皮膚細胞的突變不會傳下去。"
+  },
+  {
+   "id": "g7-biology-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "窗邊的豆苗朝光源的方向彎曲生長，這種現象稱為什麼？",
+   "options": [
+    "向溼性",
+    "向光性",
+    "向地性",
+    "睡眠運動"
+   ],
+   "answer": "向光性",
+   "explanation": "植物的莖朝光源生長，可以得到較多陽光，稱為向光性。"
+  },
+  {
+   "id": "g7-biology-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "細胞中，進行呼吸作用、釋放能量的主要場所是哪裡？",
+   "options": [
+    "葉綠體",
+    "液胞",
+    "細胞膜",
+    "粒線體"
+   ],
+   "answer": "粒線體",
+   "explanation": "粒線體能分解養分、釋放能量，供細胞使用。"
+  },
+  {
+   "id": "g7-biology-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "落葉中的養分能回到土壤，主要靠哪一類生物？",
+   "options": [
+    "分解者",
+    "初級消費者",
+    "次級消費者",
+    "生產者"
+   ],
+   "answer": "分解者",
+   "explanation": "細菌和真菌等分解者，會把遺體和落葉分解成簡單的物質。"
+  },
+  {
+   "id": "g7-biology-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "體操選手在平衡木上保持平衡，主要靠中樞神經的哪個部分協調？",
+   "options": [
+    "大腦",
+    "小腦",
+    "腦幹",
+    "脊髓"
+   ],
+   "answer": "小腦",
+   "explanation": "小腦協調全身肌肉活動，維持身體平衡。"
+  },
+  {
+   "id": "g7-biology-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小丑魚躲在海葵的觸手間，也幫海葵趕走天敵，這是哪種關係？",
+   "options": [
+    "競爭",
+    "捕食",
+    "寄生",
+    "互利共生"
+   ],
+   "answer": "互利共生",
+   "explanation": "雙方都得到好處，所以是互利共生。"
+  },
+  {
+   "id": "g7-biology-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "天氣寒冷時，皮膚的血管通常會怎樣，以減少熱量散失？",
+   "options": [
+    "血管收縮",
+    "血管擴張",
+    "血管增生",
+    "血管破裂"
+   ],
+   "answer": "血管收縮",
+   "explanation": "皮膚血管收縮，流到體表的血液變少，散失的熱就減少。"
+  },
+  {
+   "id": "g7-biology-081",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "膽汁含有分解脂質的酵素嗎？",
+   "answer": "否",
+   "explanation": "膽汁沒有消化酵素，只能把脂質乳化成小油滴，幫助酵素作用。"
+  },
+  {
+   "id": "g7-biology-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "血液中，主要負責運送氧氣的是什麼？",
+   "options": [
+    "血小板",
+    "抗體",
+    "紅血球",
+    "白血球"
+   ],
+   "answer": "紅血球",
+   "explanation": "紅血球含有血紅素，能和氧結合，把氧送到全身。"
+  },
+  {
+   "id": "g7-biology-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一個地區的所有生物，加上牠們生活的環境，合稱什麼？",
+   "options": [
+    "器官系統",
+    "生態系",
+    "群集",
+    "族群"
+   ],
+   "answer": "生態系",
+   "explanation": "群集和環境互相影響，合起來就是生態系。"
+  },
+  {
+   "id": "g7-biology-084",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "肺靜脈裡的血液，含氧量比肺動脈裡的血液高嗎？",
+   "answer": "是",
+   "explanation": "血液在肺部得到氧後，經肺靜脈流回左心房，所以含氧量較高。"
+  },
+  {
+   "id": "g7-biology-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "健康的人大量流汗又很少喝水時，尿液通常會怎麼變化？",
+   "options": [
+    "量少而濃",
+    "量多而淡",
+    "量多而濃",
+    "量少而淡"
+   ],
+   "answer": "量少而濃",
+   "explanation": "身體缺水時，腎臟會多回收水分，所以尿量少、顏色深。"
+  },
+  {
+   "id": "g7-biology-086",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用番薯的塊根長出新植株，屬於有性生殖嗎？",
+   "answer": "否",
+   "explanation": "沒有經過精、卵結合，由塊根長出新植株，是營養器官繁殖。"
+  },
+  {
+   "id": "g7-biology-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "顯微鏡的目鏡是 10 倍、物鏡是 40 倍，放大倍率是多少？",
+   "options": [
+    "40 倍",
+    "4 倍",
+    "50 倍",
+    "400 倍"
+   ],
+   "answer": "400 倍",
+   "explanation": "放大倍率是目鏡倍率乘以物鏡倍率：10×40＝400。"
+  },
+  {
+   "id": "g7-biology-088",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "外來種進入新環境後，一定都會大量繁殖並危害當地生物嗎？",
+   "answer": "否",
+   "explanation": "許多外來種無法適應新環境；能大量繁殖並造成危害的稱為外來入侵種。"
+  },
+  {
+   "id": "g7-biology-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個構造能控制物質進出細胞？",
+   "options": [
+    "細胞壁",
+    "細胞核",
+    "細胞膜",
+    "粒線體"
+   ],
+   "answer": "細胞膜",
+   "explanation": "細胞膜會篩選進出細胞的物質；細胞壁主要負責支持與保護。"
+  },
+  {
+   "id": "g7-biology-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "手碰到熱鍋立刻縮回，這個反射動作的中樞在哪裡？",
+   "options": [
+    "腦幹",
+    "小腦",
+    "大腦",
+    "脊髓"
+   ],
+   "answer": "脊髓",
+   "explanation": "縮手反射由脊髓直接下令，不必等大腦判斷，反應較快。"
+  },
+  {
+   "id": "g7-biology-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同一時間住在同一片森林裡的所有臺灣藍鵲，合起來稱為什麼？",
+   "options": [
+    "族群",
+    "生態系",
+    "群集",
+    "個體"
+   ],
+   "answer": "族群",
+   "explanation": "同一時間、同一地區的同種生物，合稱為一個族群。"
+  },
+  {
+   "id": "g7-biology-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一個是生物？",
+   "options": [
+    "鐘乳石",
+    "火焰",
+    "香菇",
+    "河水"
+   ],
+   "answer": "香菇",
+   "explanation": "香菇會生長和繁殖，具有生命現象；其他三個都沒有。"
+  },
+  {
+   "id": "g7-biology-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "胃液中的酵素主要分解哪一種養分？",
+   "options": [
+    "葡萄糖",
+    "蛋白質",
+    "澱粉",
+    "脂質"
+   ],
+   "answer": "蛋白質",
+   "explanation": "胃液含有胃蛋白酶，能初步分解蛋白質。"
+  },
+  {
+   "id": "g7-biology-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用本氏液檢驗葡萄糖時，混合後還要做什麼，顏色才會明顯改變？",
+   "options": [
+    "隔水加熱",
+    "放在暗處",
+    "加入碘液",
+    "放進冰箱"
+   ],
+   "answer": "隔水加熱",
+   "explanation": "本氏液和葡萄糖混合後要加熱，才會變成綠、黃到磚紅等顏色。"
+  },
+  {
+   "id": "g7-biology-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "果農常用扦插或嫁接繁殖優良果樹，主要的優點是什麼？",
+   "options": [
+    "能產生全新品種",
+    "果樹不會被感染",
+    "子代的變異較多",
+    "能保留優良特徵"
+   ],
+   "answer": "能保留優良特徵",
+   "explanation": "扦插和嫁接是無性生殖，新植株的遺傳特徵和原來的幾乎相同。"
+  },
+  {
+   "id": "g7-biology-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "水螅身體側面長出小個體，長大後脫離母體獨立生活，這是哪種生殖？",
+   "options": [
+    "孢子繁殖",
+    "有性生殖",
+    "出芽生殖",
+    "分裂生殖"
+   ],
+   "answer": "出芽生殖",
+   "explanation": "新個體由母體長出的芽體發育而成，屬於無性生殖的出芽生殖。"
+  },
+  {
+   "id": "g7-biology-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "葉片先放在暗處兩天，再用鋁箔遮住一部分並照光，只有遮光處檢驗不出澱粉，這個實驗想證明製造澱粉需要什麼？",
+   "options": [
+    "氧氣",
+    "光",
+    "水",
+    "二氧化碳"
+   ],
+   "answer": "光",
+   "explanation": "遮住與沒遮住的部分，主要差在有沒有照光，所以能看出光的影響。"
+  },
+  {
+   "id": "g7-biology-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "孟德爾用哪一種植物做雜交試驗，找出遺傳的規則？",
+   "options": [
+    "番茄",
+    "玉米",
+    "豌豆",
+    "水稻"
+   ],
+   "answer": "豌豆",
+   "explanation": "孟德爾以豌豆做雜交試驗，用成對的遺傳因子解釋結果。"
+  },
+  {
+   "id": "g7-biology-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "植物體的組成層次中，沒有哪一個層次？",
+   "options": [
+    "器官",
+    "細胞",
+    "組織",
+    "器官系統"
+   ],
+   "answer": "器官系統",
+   "explanation": "植物有細胞、組織、器官，但沒有器官系統這個層次。"
+  },
+  {
+   "id": "g7-biology-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "細菌和酵母菌的細胞相比，有什麼不同？",
+   "options": [
+    "細菌沒有細胞膜",
+    "細菌沒有細胞核",
+    "細菌沒有細胞質",
+    "細菌沒有遺傳物質"
+   ],
+   "answer": "細菌沒有細胞核",
+   "explanation": "細菌是原核生物，遺傳物質沒有核膜包圍；酵母菌有細胞核。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

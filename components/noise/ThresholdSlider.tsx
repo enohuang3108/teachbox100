@@ -1,50 +1,29 @@
 "use client";
 
 import { TickSlider } from "@/components/atoms/TickSlider";
+import { LevelFill } from "./LevelFill";
+import type { MeadowLive } from "./MeadowWorld";
+import { LAST, limitAt, sensitivityOf, wordAt } from "@/lib/noise/sensitivity";
 
 /**
- * 「敏感度」直立刻度尺，固定在螢幕最右邊、垂直置中。
- * 存的是「太吵的門檻」，畫面上反過來給老師看：往上 = 越敏感 = 門檻越低，一點聲音就算太吵。
- * 刻度每 5 一格、每 25 加深；粗線本身就是拉把，數字放在標題下面。
+ * 「敏感度」刻度尺，用文字說現在多敏感，不給數字；同一種說法裡還能再微調一兩格。底下的顏色是現在的音量，碰到把手就是太吵。
+ * 直的是遊玩時排在右邊圓鈕下面那一條，橫的放在設定卡裡。
  */
-export function ThresholdSlider({
-  value,
-  onChange,
-  min = 20,
-  max = 95,
-}: {
-  value: number;
-  onChange: (v: number) => void;
-  min?: number;
-  max?: number;
-}) {
-  // 門檻與敏感度互為反向：同一個範圍裡鏡射
-  // 只停在 5 的倍數；舊存檔可能留著 67 這種值，顯示時一併對齊
-  const sensitivity = Math.round((min + max - value) / 5) * 5;
+export function ThresholdSlider({ value, onChange, live, vertical = false }: { live: MeadowLive; value: number; onChange: (v: number) => void; vertical?: boolean }) {
+  const at = sensitivityOf(value), text = wordAt(at);
+  const slider = {
+    value: at, min: 0, max: LAST, step: 1, majorEvery: 5, label: "敏感度", valueText: text,
+    underlay: <LevelFill live={live} vertical={vertical} />,
+    onChange: (i: number) => onChange(limitAt(i)),
+  };
+  if (!vertical) return <TickSlider {...slider} />;
   return (
-    <div className="fixed top-1/2 right-4 z-(--z-sticky) flex h-[60vh] -translate-y-1/2 flex-col items-center gap-2">
-      <div className="flex flex-col items-center leading-none">
-        <span className="text-caption font-semibold text-muted-foreground">
-          敏感度
-        </span>
-        <output className="mt-1 text-h3 font-bold text-ink tabular-nums">
-          {sensitivity}
-        </output>
-      </div>
-      <div className="min-h-0 flex-1 rounded-2xl border border-border bg-card/60 px-2 py-4">
-        <TickSlider
-          orientation="vertical"
-          value={sensitivity}
-          min={min}
-          max={max}
-          step={5}
-          tickEvery={5}
-          majorEvery={25}
-          label="敏感度"
-          onChange={(v) => onChange(min + max - v)}
-          className="h-full"
-        />
-      </div>
+    <div className="border-border bg-card flex h-full max-h-120 min-h-0 flex-col items-center gap-2 rounded-full border px-1.5 pt-4 pb-4 shadow-xs">
+      <TickSlider {...slider} orientation="vertical" className="min-h-0 flex-1" />
+      {/* 固定兩行高，換字時刻度尺才不會跟著伸縮 */}
+      <span aria-hidden className="text-ink-soft flex h-[2lh] w-10 items-center justify-center text-center text-xs leading-tight font-bold">
+        <span>{text.length > 3 ? <>{text.slice(0, 2)}<br />{text.slice(2)}</> : text}</span>
+      </span>
     </div>
   );
 }

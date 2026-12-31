@@ -1,23 +1,22 @@
 ---
 name: design-system
-description: TeachBox100 的紙感設計語言 —— 色彩、字級、層級、動效的 token 與挑選規則。寫或改任何 UI 之前讀：新元件、改版型、調顏色、加動畫、開新頁。Read before writing or changing any UI in this repo.
+description: 教學箱子的紙感設計語言 —— 色彩、字級、層級、動效的 token 與挑選規則。寫或改任何 UI 之前讀：新元件、改版型、調顏色、加動畫、開新頁。Read before writing or changing any UI in this repo.
 ---
 
-# TeachBox100 design system
+# 教學箱子 design system
 
 **Token 的值住在 `styles/globals.css`，這份只講怎麼挑。** 值寫兩份就會有兩個版本。
 
 ## 動手前
 
 1. 跑 `pnpm storybook`，看 Foundations 三頁（色彩、字級、動效）與既有元件 —— **要的東西多半已經有了**。
-2. 開 `styles/globals.css`，看 `@theme inline`（產生 utility）與 `:root` / `.dark`（值）。
+2. 開 `styles/globals.css`，看 `@theme inline`（產生 utility）與 `:root`（值）。
 3. 照下面四張表挑 token。表上沒有的角色，先問這個角色是不是真的新的 —— 多半是既有 token 換個名字。
 4. 可按的東西補 `active:scale-[0.97]`；有位移的動畫在 `@media (prefers-reduced-motion: reduce)` 收掉位移、留住透明度。
 5. 跑 `pnpm lint:tokens`。改到共用元件再跑 `pnpm test:stories`（需要 Storybook 開著）。
 6. 改到 `--paper` / `--ink` / `--brand-*` 的值 → 同步 `lib/design-tokens.ts`，`pnpm test` 會比對兩邊。
 
-**完成條件：`pnpm lint:tokens` 乾淨，而且亮色與暗色都親眼看過。**
-站上還沒有暗色切換 UI，在 devtools 給 `<html>` 加 `class="dark"`；Storybook 有工具列可切。
+**完成條件：`pnpm lint:tokens` 乾淨，而且改動親眼看過。** 這個產品沒有暗色：不用檢查，也不要寫 `dark:`。
 
 ## 色彩
 
@@ -26,7 +25,7 @@ description: TeachBox100 的紙感設計語言 —— 色彩、字級、層級�
 
 | 要表達的 | 用 |
 |---|---|
-| 頁面底、卡片底 | `bg-paper`（頁）、`bg-card`（卡）、`bg-muted`（凹下去的區塊） |
+| 頁面底、卡片底 | 單元以外的頁一律用首頁的米白 `STAGE_COLORS[0]`（`components/home/stage.ts`，2026-12-29 定案）；單元頁 `bg-paper`；`bg-card`（卡）、`bg-muted`（凹下去的區塊） |
 | 次級底、選取態 | `bg-secondary` / `bg-accent`（hover） |
 | 主要文字 / 次要文字 | `text-foreground`、`text-muted-foreground` |
 | 分隔線 / 較實的邊 | `border-border`、`border-stone`、`border-ink` |
@@ -36,15 +35,17 @@ description: TeachBox100 的紙感設計語言 —— 色彩、字級、層級�
 `-soft` 是底色、`-ink` 是壓在 soft 上的字色。**`text-warning` 當字色對比不足，要字就用 `text-warning-ink`。**
 
 **顏色只出現在插圖、狀態、分類點。** 卡片本身一律 `bg-card` —— 八張卡各一個底色會變雜貨店。
+首頁是唯一例外（2026-12-07 定案）：每站一個素色底。最下面「找教具」的圖一律 `--sand`（2026-12-23 定案，六個淡色太花），彩色留給 3D 封面。
+站的顏色在 `components/home/stage.ts`，樣式在 `components/home/home.css`，別搬到其他頁。
 
 canvas 與 particle 引擎吃不到 CSS 變數，那裡 `import { BRAND } from "@/lib/design-tokens"`。
-DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，那條路徑才跟得上暗色。
+DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，改 token 時才會跟著變。
 
 ## 字級
 
 | 角色 | class |
 |---|---|
-| 品牌名 | `text-display` |
+| 品牌名 | `text-display`；頂列的名字跟著 logo（`AppChrome` 的 `Logo`） |
 | 分類頁標題 | `text-hero` |
 | 頁面副標 | `text-h1` |
 | 區塊標題 | `text-h2` |
@@ -90,7 +91,32 @@ DOM 與 inline SVG 走 class 或 `fill="var(--brand-red)"`，那條路徑才跟�
 
 鍵盤觸發的動作不做動畫 —— 一天按上百次的東西，動畫只會讓它變慢。
 
+換頁全站都是 view transition，舊頁先淡掉、新頁再淡入，共 0.2s，頂列不動（`styles/globals.css` 的 `::view-transition-*`），別在元件裡另寫時長。3D 還沒畫好時不要拿東西蓋著等。
+
 Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
+
+## 遊玩頁的共用元件
+
+開始之後就沒有頂列，按鈕直接浮在場景上。場景顏色有深有淺，所以這些元件都自帶底色。
+擺放順序與要傳的 props 在 unit-page skill，這裡只講長相。
+
+| 要做的 | 用 | 長相 |
+|---|---|---|
+| 遊玩頁的圓鈕 | `PLAY_BTN`（`lib/ui-classes.ts`），由 `PlayBar` 排好 | `bg-card` 加 `border-border` 加 `shadow-xs`，手機 `size-10`、桌機 `size-11`，icon 20px。桌機左右各一直排，手機上面一排 |
+| 圓鈕的說明泡泡 | `Tip`（`GamePageTemplate.tsx`） | 直排的鈕傳 `side="left"`／`"right"`，泡泡才不會蓋到上下那顆 |
+| 離開、重新開始的確認 | `ConfirmDialog`（`components/atoms/ConfirmDialog.tsx`） | 原生 `<dialog>`，背後 `bg-ink/40`，標題 `text-h3`，取消用 outline、確認用主色。第三個選項（例如「直接結算」）放 children，會排在兩顆中間 |
+| 暫停 | `PlayBar` 內建 | 全畫面 `bg-ink/45` 加上一顆 `bg-card` 的「繼續遊戲」藥丸，層級 `--z-sticky` |
+| 答題框 | `TeamQuestionCard` 加 `TeamQuestion` | 粗隊色外框，隊名卡在上緣。尺寸用 `cqw`，外層要有 `@container`。不分紅藍隊的傳 `color`（#rrggbb），字色會自己挑墨色或紙色 |
+
+圓鈕屬於工具，維持扁平，不用遊戲動作那種厚按鈕。厚按鈕只給遊戲動作與確認。
+
+`PlayBar` 的圓鈕在 `--z-overlay`，設定卡也在這一層，開著時會從上到下把圓鈕蓋住。
+
+## 首頁場景配色
+
+首頁浮島有六套配色：春、夏、秋、冬、峽谷、午夜。清單在 `components/home/theme.ts`，色票在 `components/home/islands/themes.js`。改了色票要重跑 `scripts/launcher/export-home.mjs`，正式首頁才會跟著變。
+沒選過的話跟著月份走，選了就記在這台裝置上。練習單元（時鐘、金錢、九九乘法、噪音計）的場景用同一套，跟著首頁選的季節走。這是場景的配色，別把它接到 token 上。
+在設定頁 `/my/settings` 的「主題」換（`components/settings/ThemePicker.tsx`），登入後跟著帳號。
 
 ## 已廢止（看到就改掉）
 
@@ -100,17 +126,18 @@ Tailwind v4 的 `hover:` 已內建包在 `@media (hover: hover)`。
 | `bg-white` / `bg-black` | `bg-card` / `bg-paper` / `bg-ink` |
 | `transition-all duration-300` | 列舉屬性 + `duration-hover` |
 | `hover:scale-105` | `hover:-translate-y-[3px]` |
-| `bg-gradient-to-br from-background via-muted/30` | `bg-paper` + 格線（`Background.tsx`） |
+| `bg-gradient-to-br from-background via-muted/30` | `bg-paper`，不加格線（`Background.tsx`） |
 | `backdrop-blur` 卡片、`blur-xl` 光暈 | 實色 `bg-card`（紙感語言不用玻璃） |
 | 常駐 `animate-pulse` 狀態點 | 刪掉 |
 | 每個選項一個色相的 RadioGroup | `SELECTED_OPTION`（`lib/ui-classes.ts`） |
 | 手寫 `text-[clamp(...)]` 的標題 | 字級 token |
+| 頂列的 ghost 圓鈕 `ACTION_BTN`、自己組一排 `actions` | `ACTION_BTN` 現在只是 `PLAY_BTN` 的別名。遊玩頁用 `setup.play`（`PlayBar`），`PageTemplate` 的 `actions` 改傳物件（`onSettings`、`sound`、`reset`、`hint`），不再傳 JSX |
+| 各單元自己做的答題框、確認視窗 | `TeamQuestionCard`、`ConfirmDialog` |
 
 ## Storybook
 
 共用元件的清單就是 Storybook 本身：`pnpm storybook`（6006 埠）。分四層 ——
 Foundations（token）、Primitives（vendored 的 shadcn）、Atoms、Molecules。
-工具列右上角可切亮暗，每個 story 兩邊都要看得下去。
 
 **新增共用元件就補一個 `.stories.tsx`**，放在元件旁邊。story 用真的 props 與真的文案，
 不要 lorem ipsum —— 中文的字寬與換行跟英文差很多，假字看不出版型會不會爆。
@@ -125,7 +152,9 @@ Foundations（token）、Primitives（vendored 的 shadcn）、Atoms、Molecules
 
 - `styles/globals.css` —— 所有 token、keyframes、全螢幕版型
 - `lib/design-tokens.ts` —— 給 canvas 的色票副本，由 `lib/design-tokens.test.ts` 守著
-- `lib/ui-classes.ts` —— 跨元件共用的 class 組合
+- `lib/ui-classes.ts` —— 跨元件共用的 class 組合（`PLAY_BTN`、`SELECTED_OPTION`、`ANSWER_GRID`…）
+- `components/molecules/PlayBar.tsx` —— 遊玩頁的圓鈕、確認與暫停
+- `components/organisms/TeamQuestionCard.tsx` —— 所有出題遊戲共用的答題框
 - `scripts/check-design-tokens.mjs` —— `pnpm lint:tokens` 跑的規則
 - `scripts/check-stories.mjs` —— `pnpm test:stories` 跑的 story 渲染檢查
 - `.storybook/` —— Storybook 設定與 Foundations 三頁

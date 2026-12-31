@@ -1,0 +1,8 @@
+#!/bin/sh
+# What a new worktree needs before an agent can work in it; `job create` calls it with the worktree's path.
+# Usage: .factory/worktree-setup <worktree>
+# .env.local is not copied on purpose: it points at the production Redis (README Doors 5, 10), and the specs mock that API.
+set -eu
+cd "${1:?usage: .factory/worktree-setup <worktree>}"
+pnpm install --frozen-lockfile --prefer-offline > /dev/null   # its prepare script also sets core.hooksPath=.githooks
+pnpm exec next typegen > /dev/null   # next-env.d.ts is git-ignored; without it tsc rejects every image import

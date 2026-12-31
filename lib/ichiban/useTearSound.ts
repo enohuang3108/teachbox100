@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
+import { useAudioStore } from "@/lib/audio";
 import { useIchibanStore } from "./store";
 import { shouldPlayTearTick, tearSoundSegment } from "./tear";
 
@@ -29,6 +30,7 @@ export function useTearSound() {
     const context = getContext();
     if (!context) return;
     const now = context.currentTime;
+    const volume = Math.max(0.01, useAudioStore.getState().sfxVolume);
 
     // 一點點高頻雜訊加上短促音高，像塑膠拉鍊卡進下一齒，而不會像撕紙。
     const source = context.createBufferSource();
@@ -38,7 +40,7 @@ export function useTearSound() {
     filter.frequency.value = 1850;
     filter.Q.value = 1.7;
     const noiseGain = context.createGain();
-    noiseGain.gain.setValueAtTime(0.075, now);
+    noiseGain.gain.setValueAtTime(0.107 * volume, now);
     noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
     source.connect(filter).connect(noiseGain).connect(context.destination);
 
@@ -47,7 +49,7 @@ export function useTearSound() {
     oscillator.frequency.setValueAtTime(960, now);
     oscillator.frequency.exponentialRampToValueAtTime(620, now + 0.03);
     const toneGain = context.createGain();
-    toneGain.gain.setValueAtTime(0.045, now);
+    toneGain.gain.setValueAtTime(0.064 * volume, now);
     toneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
     oscillator.connect(toneGain).connect(context.destination);
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { RosterPicker } from "@/components/organisms/RosterPicker";
 import { Button } from "@/components/atoms/shadcn/button";
 import { DialogDescription } from "@/components/atoms/shadcn/dialog";
 import { Switch } from "@/components/atoms/shadcn/switch";
@@ -10,12 +11,14 @@ import {
   TabsTrigger,
 } from "@/components/atoms/shadcn/tabs";
 import { OptionPills } from "@/components/molecules/OptionPills";
+import type { SetupPanelProps } from "@/components/draw/useSetupRound";
 import { StepSetup } from "@/components/organisms/StepSetup";
 import {
   MAX_GROUPS,
   MAX_PLAYERS,
   MAX_RESULT_LENGTH,
   MIN_GROUPS,
+  STARTER_NAMES,
   parseNames,
   parseResults,
   validateSetup,
@@ -27,7 +30,7 @@ import { Flag, ListOrdered, SlidersHorizontal } from "lucide-react";
 const TEXTAREA =
   "w-full resize-y rounded-2xl border border-border bg-background px-4 py-3 text-base leading-[1.75] text-ink placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({ startLabel, onStart, cancel, note, playing }: SetupPanelProps) {
   const store = useLadderStore();
   const { names, mode, results, groupCount, hideResults } = store;
   const nameList = parseNames(names);
@@ -46,8 +49,11 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
     <StepSetup
       title="爬格子設定"
       blocker={error}
-      startLabel="開始"
-      share={{
+      tabs
+      startLabel={startLabel}
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : {
         unit: "ladder",
         setup: { names, mode, results, groupCount, hideResults },
       }}
@@ -64,13 +70,14 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
                 <div>
                   <h3 className="text-h3 text-ink">誰要爬格子？</h3>
                   <DialogDescription className="mt-1">
-                    一行一個，名字會排在格子最上面。
+                    一行一個，每個人一顆彈珠。
                   </DialogDescription>
                 </div>
                 <span className="shrink-0 text-caption text-muted-foreground">
                   {nameList.length}／{MAX_PLAYERS}
                 </span>
               </header>
+              <RosterPicker text={names} starter={STARTER_NAMES} onPick={store.setNames} />
               <textarea
                 aria-label="名單，一行一個"
                 value={names}
@@ -169,7 +176,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
                     結果先蓋起來
                   </span>
                   <span className="mt-0.5 block text-caption text-muted-foreground">
-                    爬到底才打開那一格。
+                    彈珠到底才翻開那塊木牌。
                   </span>
                 </span>
                 <Switch

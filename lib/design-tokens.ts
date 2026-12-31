@@ -4,7 +4,7 @@
  *
  * 兩邊的值由 `lib/design-tokens.test.ts` 比對，改了 CSS 沒同步這裡會紅。
  * DOM 與 SVG 不要 import 這裡：用 `bg-brand-red`、`fill="var(--brand-red)"`，
- * 那條路徑會跟著暗色模式走，這份常數不會。
+ * 改 token 時那條路徑會自己跟著變，這份常數要手動同步。
  */
 export const BRAND = {
   paper: "#fdfcf8",
@@ -19,7 +19,7 @@ export const BRAND = {
   green: "#2c5427",
 } as const;
 
-/** 暗色的品牌四色。畫在暗底上的 canvas 用這組，亮色那組在暗底會太重。 */
+/** 品牌四色的亮一階，畫在深色底上用（大富翁金額變動的紅綠），BRAND 那組在深底會太重。不是暗色模式。 */
 export const BRAND_DARK = {
   yellow: "#f8b003",
   red: "#e4522f",

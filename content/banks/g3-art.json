@@ -1,0 +1,1308 @@
+{
+ "id": "g3-art",
+ "title": "108 課綱 3 年級藝術",
+ "grade": 3,
+ "subject": "藝術",
+ "questions": [
+  {
+   "id": "g3-art-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "眉頭皺緊、眼睛瞪大、握緊拳頭，最可能表現哪一種心情？",
+   "options": [
+    "害羞",
+    "放鬆",
+    "生氣",
+    "開心"
+   ],
+   "answer": "生氣",
+   "explanation": "皺眉、瞪眼、握拳，都是生氣時常見的表情和動作。"
+  },
+  {
+   "id": "g3-art-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同一個圖案一次又一次的出現，這種排列叫做什麼？",
+   "options": [
+    "反覆",
+    "漸層",
+    "對稱",
+    "擦印"
+   ],
+   "answer": "反覆",
+   "explanation": "相同的圖案重複出現，叫做反覆，看起來很有節奏感。"
+  },
+  {
+   "id": "g3-art-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一個英文字母是左右對稱的？",
+   "options": [
+    "R",
+    "F",
+    "G",
+    "A"
+   ],
+   "answer": "A",
+   "explanation": "把 A 從中間直直對摺，左右兩邊剛好重疊。"
+  },
+  {
+   "id": "g3-art-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "畫家馬諦斯年老生病後，常用哪一種方法創作？",
+   "options": [
+    "拍攝照片",
+    "剪紙拼貼",
+    "燒製陶器",
+    "雕刻石頭"
+   ],
+   "answer": "剪紙拼貼",
+   "explanation": "馬諦斯晚年用剪刀剪塗上顏色的紙，再拼貼成作品。"
+  },
+  {
+   "id": "g3-art-005",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「紅、橘、黃、綠」四個色塊只排一次，算是反覆的圖案嗎？",
+   "answer": "否",
+   "explanation": "同一組圖案要重複出現，才是反覆。"
+  },
+  {
+   "id": "g3-art-006",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個東西，表面摸起來最光滑？",
+   "options": [
+    "玻璃杯",
+    "砂紙",
+    "樹皮",
+    "菜瓜布"
+   ],
+   "answer": "玻璃杯",
+   "explanation": "玻璃杯表面平滑，另外三樣摸起來都粗粗的。"
+  },
+  {
+   "id": "g3-art-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種節奏樂器是木頭做的，中間挖空，用小槌子敲？",
+   "options": [
+    "鈴鼓",
+    "木魚",
+    "三角鐵",
+    "響板"
+   ],
+   "answer": "木魚",
+   "explanation": "木魚中間是空的，敲起來是清脆的木頭聲。"
+  },
+  {
+   "id": "g3-art-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小美想用類似色畫夕陽，選哪一組顏色最合適？",
+   "options": [
+    "黑、白、藍",
+    "紅、綠、藍",
+    "紅、橘、黃",
+    "黃、紫、綠"
+   ],
+   "answer": "紅、橘、黃",
+   "explanation": "紅、橘、黃互相接近，放在一起很協調。"
+  },
+  {
+   "id": "g3-art-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "4/4 拍下面的那個 4，表示什麼？",
+   "options": [
+    "要重複唱四次",
+    "樂曲有四小節",
+    "每小節有四拍",
+    "四分音符是一拍"
+   ],
+   "answer": "四分音符是一拍",
+   "explanation": "拍號下面的數字說明用哪一種音符當一拍，4 就是四分音符。"
+  },
+  {
+   "id": "g3-art-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種筆，筆頭最柔軟？",
+   "options": [
+    "毛筆",
+    "鉛筆",
+    "原子筆",
+    "色鉛筆"
+   ],
+   "answer": "毛筆",
+   "explanation": "毛筆的筆頭用毛做成，所以很柔軟，屬於軟筆。"
+  },
+  {
+   "id": "g3-art-011",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "畫夜晚的煙火時，用深色背景能讓亮色更明顯嗎？",
+   "answer": "是",
+   "explanation": "亮色放在深色旁邊，看起來會特別清楚。"
+  },
+  {
+   "id": "g3-art-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "4/4 拍的一小節裡，已經有一個二分音符和一個四分音符，還缺幾拍？",
+   "options": [
+    "半拍",
+    "2 拍",
+    "3 拍",
+    "1 拍"
+   ],
+   "answer": "1 拍",
+   "explanation": "二分音符兩拍，加四分音符一拍是三拍，還缺一拍。"
+  },
+  {
+   "id": "g3-art-013",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "大寫的英文字母 D，上下對摺後兩邊會重疊嗎？",
+   "answer": "是",
+   "explanation": "D 的上半和下半形狀一樣，是上下對稱的圖形。"
+  },
+  {
+   "id": "g3-art-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蝸牛的殼從中間一圈一圈往外繞，像哪一種線條？",
+   "options": [
+    "鋸齒線",
+    "螺旋線",
+    "直線",
+    "虛線"
+   ],
+   "answer": "螺旋線",
+   "explanation": "螺旋線從中心一圈圈往外繞，像蝸牛殼。"
+  },
+  {
+   "id": "g3-art-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個東西是「自然物」，不是人做出來的？",
+   "options": [
+    "鐵釘",
+    "磚塊",
+    "貝殼",
+    "玻璃珠"
+   ],
+   "answer": "貝殼",
+   "explanation": "貝殼是自然界本來就有的，另外三樣是人造物。"
+  },
+  {
+   "id": "g3-art-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種音符是空心的，而且沒有符桿？",
+   "options": [
+    "八分音符",
+    "四分音符",
+    "二分音符",
+    "全音符"
+   ],
+   "answer": "全音符",
+   "explanation": "全音符只有一個空心的符頭，在 4/4 拍裡是四拍。"
+  },
+  {
+   "id": "g3-art-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "上面寫著角色的臺詞和動作，讓演員排練用的，是什麼？",
+   "options": [
+    "門票",
+    "劇本",
+    "節目單",
+    "海報"
+   ],
+   "answer": "劇本",
+   "explanation": "演員和導演都要看劇本，才知道故事怎麼演。"
+  },
+  {
+   "id": "g3-art-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "顏色從深慢慢變淺，這種變化叫做什麼？",
+   "options": [
+    "漸層",
+    "反覆",
+    "拼貼",
+    "對稱"
+   ],
+   "answer": "漸層",
+   "explanation": "顏色或大小一點一點改變，叫做漸層。"
+  },
+  {
+   "id": "g3-art-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吹直笛吹出又尖又刺耳的聲音，可能是哪一個原因？",
+   "options": [
+    "身體坐太直",
+    "曲子太慢",
+    "吹氣太用力",
+    "吹氣太輕"
+   ],
+   "answer": "吹氣太用力",
+   "explanation": "吹太用力，音會變尖、不準；吹直笛要用溫和平穩的氣。"
+  },
+  {
+   "id": "g3-art-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用直笛吹 Si、La、Sol，按住的音孔數量會怎麼變？",
+   "options": [
+    "越來越少",
+    "都一樣多",
+    "越來越多",
+    "先變多再變少"
+   ],
+   "answer": "越來越多",
+   "explanation": "從 Si 到 La 再到 Sol，每次多按一個孔，音就越來越低。"
+  },
+  {
+   "id": "g3-art-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用軟筆和硬筆畫線，最大的差別是什麼？",
+   "options": [
+    "軟筆粗細變化大",
+    "硬筆一定比較黑",
+    "硬筆畫不出細線",
+    "軟筆只能畫直線"
+   ],
+   "answer": "軟筆粗細變化大",
+   "explanation": "軟筆會隨用力大小改變粗細，硬筆畫的線粗細比較固定。"
+  },
+  {
+   "id": "g3-art-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "五線譜是由幾條橫線組成的？",
+   "options": [
+    "6 條",
+    "3 條",
+    "4 條",
+    "5 條"
+   ],
+   "answer": "5 條",
+   "explanation": "五線譜有五條平行的橫線，線和線中間的空白叫做「間」。"
+  },
+  {
+   "id": "g3-art-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "直笛吹完以後，要怎麼保養？",
+   "options": [
+    "溼溼的收起來",
+    "擦乾裡面的水氣",
+    "用滾燙的水煮",
+    "放在太陽下晒"
+   ],
+   "answer": "擦乾裡面的水氣",
+   "explanation": "吹完用布條或通條擦乾笛管，才不會發霉。"
+  },
+  {
+   "id": "g3-art-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "樂譜上把音樂分成一小段一小段的直線，叫做什麼？",
+   "options": [
+    "五線譜",
+    "終止線",
+    "連結線",
+    "小節線"
+   ],
+   "answer": "小節線",
+   "explanation": "小節線把樂譜分成一個個小節，方便數拍子。"
+  },
+  {
+   "id": "g3-art-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "五線譜的線，要從哪裡開始數？",
+   "options": [
+    "從正中間往外數",
+    "從最左邊往右數",
+    "從最下面往上數",
+    "從最上面往下數"
+   ],
+   "answer": "從最下面往上數",
+   "explanation": "最下面的線是第一線，往上依序是第二線到第五線。"
+  },
+  {
+   "id": "g3-art-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一個完整的故事，通常按照什麼順序說？",
+   "options": [
+    "開始、經過、結果",
+    "結果、開始、經過",
+    "結果、經過、開始",
+    "經過、結果、開始"
+   ],
+   "answer": "開始、經過、結果",
+   "explanation": "先說開始，再說發生了什麼事，最後說結果，觀眾容易懂。"
+  },
+  {
+   "id": "g3-art-027",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "沒有歌詞、只用樂器演奏的音樂，也能描寫風景或故事嗎？",
+   "answer": "是",
+   "explanation": "作曲家可以用快慢、強弱和不同樂器，讓人想像畫面。"
+  },
+  {
+   "id": "g3-art-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "音符右邊加上一個小圓點，音的長度會怎麼樣？",
+   "options": [
+    "完全不變",
+    "變長一些",
+    "變成沒聲音",
+    "變短一些"
+   ],
+   "answer": "變長一些",
+   "explanation": "這個小圓點叫附點，會讓音多出原來長度的一半。"
+  },
+  {
+   "id": "g3-art-029",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "唱歌時，唱得越大聲，音就會變得越高嗎？",
+   "answer": "否",
+   "explanation": "大小聲是強弱，和音的高低不同，小聲也能唱高音。"
+  },
+  {
+   "id": "g3-art-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把高低不同的音連起來，成為可以哼唱的旋律，叫做什麼？",
+   "options": [
+    "節拍",
+    "拍號",
+    "休止符",
+    "曲調"
+   ],
+   "answer": "曲調",
+   "explanation": "曲調由高低和長短不同的音組成，是我們最容易記住的部分。"
+  },
+  {
+   "id": "g3-art-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種線條看起來像海浪，彎彎的上下起伏？",
+   "options": [
+    "波浪線",
+    "虛線",
+    "鋸齒線",
+    "直線"
+   ],
+   "answer": "波浪線",
+   "explanation": "波浪線是彎曲起伏的線，看起來柔和又流動。"
+  },
+  {
+   "id": "g3-art-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "只用拍手拍出一首歌、不唱出來，最聽不出歌曲的哪一部分？",
+   "options": [
+    "休止的地方",
+    "音的高低",
+    "音的長短",
+    "拍子的快慢"
+   ],
+   "answer": "音的高低",
+   "explanation": "拍手只能表現節奏和快慢，沒辦法表現曲調的高低。"
+  },
+  {
+   "id": "g3-art-033",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "故事裡的「旁白」，是兩個角色互相說話嗎？",
+   "answer": "否",
+   "explanation": "旁白是在旁邊說明故事的話，角色互相說話叫對白。"
+  },
+  {
+   "id": "g3-art-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "演員在表演時拿的雨傘、籃子、魔法棒，叫做什麼？",
+   "options": [
+    "劇本",
+    "燈光",
+    "道具",
+    "布景"
+   ],
+   "answer": "道具",
+   "explanation": "演出時使用的物品叫道具，可以幫助說故事。"
+  },
+  {
+   "id": "g3-art-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想把兩塊軟陶土黏得牢，接合的地方要先怎麼做？",
+   "options": [
+    "刮粗再塗泥漿",
+    "先完全晒乾",
+    "用蠟筆塗滿",
+    "包上保鮮膜"
+   ],
+   "answer": "刮粗再塗泥漿",
+   "explanation": "刮出刻痕、塗上泥漿再壓緊，陶土乾了才不容易裂開。"
+  },
+  {
+   "id": "g3-art-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "先塗滿淺色粉蠟筆，再蓋上深色，用竹籤刮一刮，會看到什麼？",
+   "options": [
+    "白色的粉末",
+    "更深的黑色",
+    "下層的淺色",
+    "透明的顏色"
+   ],
+   "answer": "下層的淺色",
+   "explanation": "刮掉上層的深色，下層的淺色就會露出來。"
+  },
+  {
+   "id": "g3-art-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用高音直笛吹 Si 的時候，除了大拇指，還要用左手哪一根手指按？",
+   "options": [
+    "無名指",
+    "食指",
+    "中指",
+    "小指"
+   ],
+   "answer": "食指",
+   "explanation": "吹 Si 要按住背面的孔和正面第一孔，第一孔用左手食指按。"
+  },
+  {
+   "id": "g3-art-038",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「小兔子要過河，橋卻斷了」，斷掉的橋在故事裡有什麼作用？",
+   "options": [
+    "說明故事結束",
+    "介紹演員名字",
+    "提醒觀眾鼓掌",
+    "讓角色遇到困難"
+   ],
+   "answer": "讓角色遇到困難",
+   "explanation": "角色遇到困難、想辦法解決，故事才會有趣。"
+  },
+  {
+   "id": "g3-art-039",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "吹直笛時，左手要放在上面、右手放在下面嗎？",
+   "answer": "是",
+   "explanation": "左手按靠近笛頭的音孔，右手按下面的音孔。"
+  },
+  {
+   "id": "g3-art-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "五線譜最左邊，那個彎彎的、最後捲住第二線的大記號，叫做什麼？",
+   "options": [
+    "拍號",
+    "高音譜號",
+    "四分休止符",
+    "終止線"
+   ],
+   "answer": "高音譜號",
+   "explanation": "高音譜號寫在五線譜開頭，用來確定音的高低位置。"
+  },
+  {
+   "id": "g3-art-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "3/4 拍的強弱規律是哪一種？",
+   "options": [
+    "強、強、弱",
+    "強、弱、強",
+    "強、弱、弱",
+    "弱、弱、強"
+   ],
+   "answer": "強、弱、弱",
+   "explanation": "三拍子的第一拍是強拍，後面兩拍是弱拍。"
+  },
+  {
+   "id": "g3-art-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "要演出「搬很重的箱子」，哪一種動作最像？",
+   "options": [
+    "彎腰慢慢抬起",
+    "邊跑邊往上拋",
+    "單手輕輕甩動",
+    "踮腳快速轉圈"
+   ],
+   "answer": "彎腰慢慢抬起",
+   "explanation": "東西很重時，身體會用力、動作會變慢。"
+  },
+  {
+   "id": "g3-art-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種樂器和直笛一樣，要用吹氣才會發出聲音？",
+   "options": [
+    "鋼琴",
+    "小提琴",
+    "木魚",
+    "小號"
+   ],
+   "answer": "小號",
+   "explanation": "小號和直笛都要吹氣；小提琴用弓拉，木魚用槌子敲。"
+  },
+  {
+   "id": "g3-art-044",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用毛線或鐵絲，也能做出線條的作品嗎？",
+   "answer": "是",
+   "explanation": "線條不只能用筆畫，毛線、鐵絲等線材也能做出線條。"
+  },
+  {
+   "id": "g3-art-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "音樂的「速度」是指什麼？",
+   "options": [
+    "長或短",
+    "高或低",
+    "強或弱",
+    "快或慢"
+   ],
+   "answer": "快或慢",
+   "explanation": "速度快的音樂聽起來有活力，速度慢的音樂比較平靜。"
+  },
+  {
+   "id": "g3-art-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把圖形從中間對摺，左右兩邊剛好重疊，表示它有什麼特性？",
+   "options": [
+    "漸層",
+    "對稱",
+    "反覆",
+    "粗糙"
+   ],
+   "answer": "對稱",
+   "explanation": "對摺後兩邊能重疊，就是左右對稱。"
+  },
+  {
+   "id": "g3-art-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Sol、Sol、Sol」連續唱好幾個一樣高的音，叫做什麼？",
+   "options": [
+    "同音反覆",
+    "上行",
+    "下行",
+    "休止"
+   ],
+   "answer": "同音反覆",
+   "explanation": "音沒有變高也沒有變低，一直重複，就是同音反覆。"
+  },
+  {
+   "id": "g3-art-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想用聲音演出巨大的怪獸，哪一種說話方式最適合？",
+   "options": [
+    "尖細又快速",
+    "輕柔又小聲",
+    "低沉又緩慢",
+    "清脆又活潑"
+   ],
+   "answer": "低沉又緩慢",
+   "explanation": "低沉、緩慢的聲音，會讓人覺得角色又大又重。"
+  },
+  {
+   "id": "g3-art-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "角色嘴巴說「沒關係」，卻低著頭、握緊拳頭，他心裡最可能怎麼樣？",
+   "options": [
+    "覺得很好笑",
+    "什麼都沒想",
+    "其實很在意",
+    "真的很開心"
+   ],
+   "answer": "其實很在意",
+   "explanation": "動作和臺詞不一樣時，動作常常會透露真正的心情。"
+  },
+  {
+   "id": "g3-art-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "演員在臺上說的話，叫做什麼？",
+   "options": [
+    "樂譜",
+    "臺詞",
+    "布景",
+    "道具"
+   ],
+   "answer": "臺詞",
+   "explanation": "演員照著劇本說出來的話，叫做臺詞。"
+  },
+  {
+   "id": "g3-art-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同一首歌用直笛吹和用鋼琴彈，聽起來不一樣，主要是什麼不同？",
+   "options": [
+    "歌名",
+    "拍號",
+    "唱名",
+    "音色"
+   ],
+   "answer": "音色",
+   "explanation": "每種樂器有自己的聲音特色，叫做音色。"
+  },
+  {
+   "id": "g3-art-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把樹葉壓進軟軟的陶土再拿開，土上會留下什麼？",
+   "options": [
+    "葉脈的紋路",
+    "樹葉的顏色",
+    "樹葉的香味",
+    "樹葉的影子"
+   ],
+   "answer": "葉脈的紋路",
+   "explanation": "用力壓下去，樹葉凹凸的葉脈會印在陶土上。"
+  },
+  {
+   "id": "g3-art-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "按下鋼琴的琴鍵，裡面是什麼東西去敲打琴弦？",
+   "options": [
+    "撥片",
+    "鼓棒",
+    "琴弓",
+    "琴槌"
+   ],
+   "answer": "琴槌",
+   "explanation": "琴鍵會帶動裡面包著毛氈的琴槌，敲打琴弦發出聲音。"
+  },
+  {
+   "id": "g3-art-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "C 大調音階裡，唱名 La 的音名是哪一個字母？",
+   "options": [
+    "C",
+    "F",
+    "A",
+    "L"
+   ],
+   "answer": "A",
+   "explanation": "C 大調的 Do 到 Si，音名依序是 C、D、E、F、G、A、B。"
+  },
+  {
+   "id": "g3-art-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "故事發生的時間和地點，叫做故事的什麼？",
+   "options": [
+    "道具",
+    "背景",
+    "角色",
+    "對白"
+   ],
+   "answer": "背景",
+   "explanation": "「很久以前的森林裡」就是在說故事的背景。"
+  },
+  {
+   "id": "g3-art-056",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同樣一句「有人在嗎」，用又小聲又發抖的聲音說，最可能表現什麼？",
+   "options": [
+    "害怕",
+    "得意",
+    "興奮",
+    "生氣"
+   ],
+   "answer": "害怕",
+   "explanation": "聲音變小、發抖，常常是害怕的表現。"
+  },
+  {
+   "id": "g3-art-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吹直笛「運舌」時，舌頭的動作像在輕輕唸哪一個音？",
+   "options": [
+    "ㄉㄨ",
+    "ㄏㄜ",
+    "ㄇㄚ",
+    "ㄨㄛ"
+   ],
+   "answer": "ㄉㄨ",
+   "explanation": "運舌是用舌尖點一下，像輕唸「ㄉㄨ」，讓每個音清楚分開。"
+  },
+  {
+   "id": "g3-art-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "敲三角鐵時，要拿著繩子，不能用手握住鐵身，為什麼？",
+   "options": [
+    "握住會變太重",
+    "握住會敲太快",
+    "握住聲音會悶掉",
+    "握住音會變高"
+   ],
+   "answer": "握住聲音會悶掉",
+   "explanation": "三角鐵要自由振動才會響亮，手碰到鐵身，聲音就停了。"
+  },
+  {
+   "id": "g3-art-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "4/4 拍的樂曲，每一小節有幾拍？",
+   "options": [
+    "3 拍",
+    "4 拍",
+    "2 拍",
+    "8 拍"
+   ],
+   "answer": "4 拍",
+   "explanation": "拍號上面的數字表示每小節有幾拍。"
+  },
+  {
+   "id": "g3-art-060",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "紅色和綠色是類似色嗎？",
+   "answer": "否",
+   "explanation": "紅色和綠色差別很大，不是類似色。"
+  },
+  {
+   "id": "g3-art-061",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "摸樹皮覺得粗粗的，摸絲巾覺得滑滑的，這種表面的感覺叫做什麼？",
+   "options": [
+    "漸層",
+    "節奏",
+    "比例",
+    "質感"
+   ],
+   "answer": "質感",
+   "explanation": "質感是物體表面看起來或摸起來的感覺。"
+  },
+  {
+   "id": "g3-art-062",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "直笛背面只有一個音孔，要用哪一根手指按？",
+   "options": [
+    "左手小指",
+    "左手大拇指",
+    "右手大拇指",
+    "右手食指"
+   ],
+   "answer": "左手大拇指",
+   "explanation": "直笛背面的音孔由左手大拇指負責。"
+  },
+  {
+   "id": "g3-art-063",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "五線譜上，音符的位置越高，聲音就越高嗎？",
+   "answer": "是",
+   "explanation": "在同一個譜號裡，音符的位置越往上，音就越高。"
+  },
+  {
+   "id": "g3-art-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種樂器是用兩片木片互相碰撞，發出「喀喀」聲？",
+   "options": [
+    "響板",
+    "鈴鼓",
+    "沙鈴",
+    "三角鐵"
+   ],
+   "answer": "響板",
+   "explanation": "響板用兩片木片相碰發聲，聲音短又清脆。"
+  },
+  {
+   "id": "g3-art-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "幾個八分音符合起來，和一個四分音符一樣長？",
+   "options": [
+    "8 個",
+    "1 個",
+    "2 個",
+    "4 個"
+   ],
+   "answer": "2 個",
+   "explanation": "一個八分音符是半拍，兩個合起來就是一拍。"
+  },
+  {
+   "id": "g3-art-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Do、Re、Mi、Fa」一個音比一個音高，這種曲調走向叫做什麼？",
+   "options": [
+    "下行",
+    "休止",
+    "同音反覆",
+    "上行"
+   ],
+   "answer": "上行",
+   "explanation": "音越來越高叫上行，越來越低叫下行。"
+  },
+  {
+   "id": "g3-art-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用高音譜號記譜時，五線譜的第二線是哪一個音？",
+   "options": [
+    "La",
+    "Mi",
+    "Do",
+    "Sol"
+   ],
+   "answer": "Sol",
+   "explanation": "高音譜號又叫 G 譜號，它捲住的第二線就是 G，也就是 Sol。"
+  },
+  {
+   "id": "g3-art-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把色紙對摺，剪掉半個愛心再打開，剪下來的形狀會怎麼樣？",
+   "options": [
+    "左右對稱",
+    "只有一半",
+    "分成兩塊",
+    "由淺到深"
+   ],
+   "answer": "左右對稱",
+   "explanation": "兩層紙一起剪，打開後兩邊一樣，就是左右對稱。"
+  },
+  {
+   "id": "g3-art-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把紙蓋在硬幣上，用鉛筆輕輕塗，讓花紋出現，這是什麼方法？",
+   "options": [
+    "噴畫",
+    "擦印",
+    "剪貼",
+    "壓印"
+   ],
+   "answer": "擦印",
+   "explanation": "把紙蓋在凹凸的東西上塗擦，印出花紋，就是擦印。"
+  },
+  {
+   "id": "g3-art-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用毛筆畫線，筆壓得越用力，線條會怎麼樣？",
+   "options": [
+    "越細",
+    "越短",
+    "越粗",
+    "越直"
+   ],
+   "answer": "越粗",
+   "explanation": "毛筆的筆毛柔軟，壓得越重，碰到紙的部分越多，線就越粗。"
+  },
+  {
+   "id": "g3-art-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "歌譜上方有像「V」的小記號，提醒唱歌的人做什麼？",
+   "options": [
+    "換氣",
+    "拍手",
+    "唱快一點",
+    "停止唱歌"
+   ],
+   "answer": "換氣",
+   "explanation": "「V」是換氣記號，看到它可以快速吸一口氣。"
+  },
+  {
+   "id": "g3-art-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把音樂創作出來、寫成樂譜的人，叫做什麼？",
+   "options": [
+    "歌唱家",
+    "作曲家",
+    "演奏家",
+    "指揮家"
+   ],
+   "answer": "作曲家",
+   "explanation": "作曲家創作音樂，演奏家和歌唱家把音樂表現出來。"
+  },
+  {
+   "id": "g3-art-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在 4/4 拍裡，一個四分音符要唱幾拍？",
+   "options": [
+    "2 拍",
+    "半拍",
+    "1 拍",
+    "4 拍"
+   ],
+   "answer": "1 拍",
+   "explanation": "四分音符在 4/4 拍裡是一拍。"
+  },
+  {
+   "id": "g3-art-074",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "二分音符的符頭是實心的嗎？",
+   "answer": "否",
+   "explanation": "二分音符的符頭是空心的，四分音符的符頭才是實心的。"
+  },
+  {
+   "id": "g3-art-075",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "英式直笛和德式直笛，每一個音的指法都一樣嗎？",
+   "answer": "否",
+   "explanation": "兩種直笛的 Fa 等音指法不同，買直笛時要先看清楚。"
+  },
+  {
+   "id": "g3-art-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "聽音樂時，怎麼聽出它是三拍子？",
+   "options": [
+    "速度越來越快",
+    "音樂只有三個音",
+    "每一拍都一樣強",
+    "每三拍有一次強拍"
+   ],
+   "answer": "每三拍有一次強拍",
+   "explanation": "三拍子是「強、弱、弱」，每三拍就會聽到一次強拍。"
+  },
+  {
+   "id": "g3-art-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用粉蠟筆塗兩種顏色，再用手指輕輕推抹，會出現什麼效果？",
+   "options": [
+    "顏色馬上消失",
+    "紙變成透明",
+    "顏色浮成立體",
+    "顏色混在一起"
+   ],
+   "answer": "顏色混在一起",
+   "explanation": "粉蠟筆很軟，用手指推抹可以讓顏色混合、變柔和。"
+  },
+  {
+   "id": "g3-art-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "唱歌時看到四分休止符，應該怎麼做？",
+   "options": [
+    "安靜一拍",
+    "多唱一拍",
+    "唱大聲一點",
+    "從頭再唱"
+   ],
+   "answer": "安靜一拍",
+   "explanation": "休止符表示停止發聲，四分休止符在 4/4 拍裡停一拍。"
+  },
+  {
+   "id": "g3-art-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "包裝紙上「星星、月亮、星星、月亮」一直排下去，用了哪一種排列？",
+   "options": [
+    "左右對稱",
+    "由大到小",
+    "反覆",
+    "漸層"
+   ],
+   "answer": "反覆",
+   "explanation": "星星和月亮這一組圖案一直重複，就是反覆。"
+  },
+  {
+   "id": "g3-art-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想畫出尖尖的、折來折去的閃電，用哪一種線條最合適？",
+   "options": [
+    "直線",
+    "鋸齒線",
+    "波浪線",
+    "虛線"
+   ],
+   "answer": "鋸齒線",
+   "explanation": "鋸齒線有尖尖的轉角，很像閃電的樣子。"
+  },
+  {
+   "id": "g3-art-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一首 3/4 拍的短曲剛好有 4 個小節，總共有幾拍？",
+   "options": [
+    "8 拍",
+    "12 拍",
+    "16 拍",
+    "7 拍"
+   ],
+   "answer": "12 拍",
+   "explanation": "3/4 拍每小節三拍，四個小節就是 3 乘以 4，共 12 拍。"
+  },
+  {
+   "id": "g3-art-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「類似色」是指什麼樣的顏色？",
+   "options": [
+    "看起來相近的顏色",
+    "特別暗的顏色",
+    "只有黑和白的顏色",
+    "差別最大的顏色"
+   ],
+   "answer": "看起來相近的顏色",
+   "explanation": "像黃色和橘色這樣，看起來很接近的顏色就是類似色。"
+  },
+  {
+   "id": "g3-art-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想讓觀眾看出角色覺得很冷，加上哪一個動作最清楚？",
+   "options": [
+    "用手搧風",
+    "擦額頭的汗",
+    "張開雙手伸懶腰",
+    "縮著身體發抖"
+   ],
+   "answer": "縮著身體發抖",
+   "explanation": "縮起身體、發抖，是人覺得冷的時候會出現的動作。"
+  },
+  {
+   "id": "g3-art-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "樂譜最後面有「一細一粗」兩條直線，表示什麼？",
+   "options": [
+    "休息一拍",
+    "在這裡換氣",
+    "樂曲結束",
+    "要唱得更快"
+   ],
+   "answer": "樂曲結束",
+   "explanation": "一細一粗的雙直線是終止線，表示樂曲到這裡結束。"
+  },
+  {
+   "id": "g3-art-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "作曲家想描寫狂風暴雨，最可能怎麼寫？",
+   "options": [
+    "只寫一個長音",
+    "全部寫休止符",
+    "用又快又強的音",
+    "用又慢又弱的音"
+   ],
+   "answer": "用又快又強的音",
+   "explanation": "又快又強的聲音，比較能表現風雨的緊張感。"
+  },
+  {
+   "id": "g3-art-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "玩「照鏡子」遊戲，要跟著對面的人做一樣的動作，主要是練習什麼？",
+   "options": [
+    "觀察和模仿",
+    "唱歌換氣",
+    "背誦臺詞",
+    "製作道具"
+   ],
+   "answer": "觀察和模仿",
+   "explanation": "要先仔細看，才能做出一樣的動作。"
+  },
+  {
+   "id": "g3-art-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "五線譜上，線和線之間的空白處叫做什麼？",
+   "options": [
+    "節",
+    "拍",
+    "格",
+    "間"
+   ],
+   "answer": "間",
+   "explanation": "五條線之間共有四個「間」，音符可以寫在線上或間裡。"
+  },
+  {
+   "id": "g3-art-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在 4/4 拍裡，二分音符的長度是幾拍？",
+   "options": [
+    "3 拍",
+    "2 拍",
+    "1 拍",
+    "4 拍"
+   ],
+   "answer": "2 拍",
+   "explanation": "二分音符等於兩個四分音符，所以是兩拍。"
+  },
+  {
+   "id": "g3-art-089",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "拍號寫著 3/4，表示整首樂曲只有三個小節嗎？",
+   "answer": "否",
+   "explanation": "3/4 是說四分音符為一拍，每小節三拍，跟小節總數無關。"
+  },
+  {
+   "id": "g3-art-090",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "音樂的節奏和聲音的長短有關嗎？",
+   "answer": "是",
+   "explanation": "節奏是由長短不同的聲音組合起來的。"
+  },
+  {
+   "id": "g3-art-091",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "把粗麻布壓在軟陶土上，陶土會留下粗粗的紋路嗎？",
+   "answer": "是",
+   "explanation": "麻布凹凸的紋路會印在陶土上，做出粗糙的質感。"
+  },
+  {
+   "id": "g3-art-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "高音直笛從上到下，可以分成哪三個部分？",
+   "options": [
+    "笛頭、笛膜、笛尾",
+    "笛頭、笛身、笛尾",
+    "吹嘴、按鍵、笛尾",
+    "笛頭、琴弦、笛尾"
+   ],
+   "answer": "笛頭、笛身、笛尾",
+   "explanation": "高音直笛由笛頭、笛身和笛尾三節組成。"
+  },
+  {
+   "id": "g3-art-093",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "只用響板和三角鐵，就能奏出〈小星星〉的曲調嗎？",
+   "answer": "否",
+   "explanation": "響板和三角鐵沒有固定的高低音，只能打節奏。"
+  },
+  {
+   "id": "g3-art-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "剪窗花時，常把紙多摺幾次再剪，主要是為了什麼？",
+   "options": [
+    "讓紙不會破掉",
+    "讓紙變得更硬",
+    "讓紙改變顏色",
+    "剪出反覆的圖案"
+   ],
+   "answer": "剪出反覆的圖案",
+   "explanation": "紙摺了很多層，剪一刀就會在每一層出現同樣的圖案。"
+  },
+  {
+   "id": "g3-art-095",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "劇本裡除了臺詞，也會寫出角色的動作嗎？",
+   "answer": "是",
+   "explanation": "劇本會用文字說明角色的動作和場景，演員才知道怎麼演。"
+  },
+  {
+   "id": "g3-art-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把圓形由小到大一個一個排好，是哪一種變化？",
+   "options": [
+    "對稱",
+    "壓印",
+    "漸層",
+    "反覆"
+   ],
+   "answer": "漸層",
+   "explanation": "大小一點一點改變，也是漸層，不是只有顏色才有漸層。"
+  },
+  {
+   "id": "g3-art-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一組顏色是類似色？",
+   "options": [
+    "黃色和橘色",
+    "黑色和白色",
+    "紅色和藍色",
+    "黃色和紫色"
+   ],
+   "answer": "黃色和橘色",
+   "explanation": "黃色和橘色很接近；其他三組的顏色差別都很大。"
+  },
+  {
+   "id": "g3-art-098",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在 4/4 拍裡，附點二分音符的長度是幾拍？",
+   "options": [
+    "2 拍",
+    "3 拍",
+    "4 拍",
+    "1 拍"
+   ],
+   "answer": "3 拍",
+   "explanation": "二分音符是兩拍，附點再加上它的一半，也就是一拍，共三拍。"
+  },
+  {
+   "id": "g3-art-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "作曲家想用音樂表現一蹦一跳的動物，哪一種寫法最合適？",
+   "options": [
+    "很慢很重的音",
+    "又低又長的音",
+    "輕快短促的音",
+    "一直都是休止符"
+   ],
+   "answer": "輕快短促的音",
+   "explanation": "短短的、輕快的音，聽起來就像小動物在跳。"
+  },
+  {
+   "id": "g3-art-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩個角色在臺上互相說的話，叫做什麼？",
+   "options": [
+    "對白",
+    "歌詞",
+    "旁白",
+    "獨白"
+   ],
+   "answer": "對白",
+   "explanation": "角色互相對話是對白；旁白是在旁邊說明故事的話。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

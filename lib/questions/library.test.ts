@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { migrateTerritory } from "@/lib/territory/store";
 import { useSpeechStore } from "./speech";
-import { activeQuestions, adoptLegacyBank, findBank, receiveSharedBank, useQuestionLibrary } from "./library";
+import { activeQuestions, adoptLegacyBank, bankOverLimit, copyTitle, findBank, MAX_BANKS, putJoined, receiveSharedBank, useQuestionLibrary } from "./library";
 import type { Question } from "./types";
 
 const q = (text: string): Question => ({ id: text, type: "boolean", text, answer: "是", difficulty: "easy" });
@@ -18,6 +18,24 @@ describe("共用題庫清單", () => {
     expect(useQuestionLibrary.getState().banks.map((b) => b.title)).toEqual(["數學 2", "自然"]);
     removeBank(nature);
     expect(findBank(useQuestionLibrary.getState().banks, nature)).toBeNull();
+  });
+
+  it("加入的題庫：同名的自己那份不會蓋掉它，也不能存成它；作者的新版在原位更新", () => {
+    useQuestionLibrary.setState({ banks: [] });
+    const joined = { id: "from-a", code: "K7M3QP", author: "阿明老師", version: 1, title: "自然", questions: [q("a")] };
+    const banks = () => useQuestionLibrary.getState().banks;
+    putJoined(joined);
+    const own = useQuestionLibrary.getState().saveBank({ title: "自然", questions: [q("b")], off: [] });
+    expect(own).not.toBe("from-a");
+    expect(useQuestionLibrary.getState().saveBank({ id: "from-a", title: "改名", questions: [q("c")], off: [] })).not.toBe("from-a");
+    expect(banks()).toHaveLength(3);
+    putJoined({ ...joined, version: 2, questions: [q("a2")] });
+    expect(banks().map((b) => b.id)[2]).toBe("from-a");
+    expect(banks()[2]).toMatchObject({ questions: [q("a2")], from: { code: "K7M3QP", version: 2 } });
+    // 分享連結的題目不會變，不能選到會跟著更新的那份
+    expect(receiveSharedBank([q("a2")], "自然")).not.toBe("from-a");
+    // 同名的是別人的，滿了就不能當成覆蓋
+    expect(bankOverLimit(Array(MAX_BANKS).fill(banks().find((b) => b.from)), { title: "自然" })).toBe(true);
   });
 
   it("舊版單元自己存的題庫搬進共用清單，重複搬不會多一份", () => {
@@ -56,7 +74,7 @@ describe("共用題庫清單", () => {
     expect(receiveSharedBank(null, "第三課")).toBeNull();
   });
 
-  it("收到的題目跟清單裡某份相同時，照分享者勾選的題目出", () => {
+  it("收到的題目跟清單裡某份相同時，選回那一份，自己停用的題目不會被勾回來", () => {
     useQuestionLibrary.setState({ banks: [] });
     const { saveBank } = useQuestionLibrary.getState();
     const two = [q("a"), q("b")];
@@ -65,9 +83,22 @@ describe("共用題庫清單", () => {
     // 自己現在出的題目就是連結那幾題：直接選回，不動勾選
     expect(receiveSharedBank([q("a")], "第四課")).toBe(mine);
     expect(findBank(banks(), mine)?.off).toEqual(["b"]);
-    // 連結帶全部題目：選回同一份並重新勾回來
+    // 打開自己以前分享的連結，裡面還有後來停用的那題：照自己現在的勾選，不多存一份
     expect(receiveSharedBank(two, "第四課")).toBe(mine);
-    expect(findBank(banks(), mine)?.off).toEqual([]);
+    expect(findBank(banks(), mine)?.off).toEqual(["b"]);
     expect(banks()).toHaveLength(1);
   });
+});
+
+it("複製題庫的名稱不會撞到既有的", () => {
+  expect(copyTitle("自然", [{ title: "自然" }])).toBe("自然（副本）");
+  expect(copyTitle("自然", [{ title: "自然（副本）" }, { title: "自然（副本 2）" }])).toBe("自然（副本 3）");
+});
+
+it("題庫滿了不能再新增，改既有的與同名覆蓋可以", () => {
+  const banks = Array.from({ length: MAX_BANKS }, (_, i) => ({ id: `b${i}`, title: `第 ${i} 份`, questions: [q("a")], off: [], updatedAt: 1 }));
+  expect(bankOverLimit(banks, { title: "新的" })).toBe(true);
+  expect(bankOverLimit(banks, { id: "b0", title: "改名" })).toBe(false);
+  expect(bankOverLimit(banks, { title: "第 3 份" })).toBe(false);
+  expect(bankOverLimit(banks.slice(1), { title: "新的" })).toBe(false);
 });

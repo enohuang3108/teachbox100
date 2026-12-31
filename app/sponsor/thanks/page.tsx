@@ -3,7 +3,7 @@ import { Newcomer } from "@/components/sponsor/Newcomer";
 import { PendingRefresh } from "@/components/sponsor/PendingRefresh";
 import { SponsorScene } from "@/components/sponsor/SponsorScene";
 import { lookOf, type Walker } from "@/lib/sponsor";
-import { findOrder } from "@/lib/sponsor-store";
+import { findOrder, hasFailed } from "@/lib/sponsor-store";
 import { sponsorWall } from "@/lib/sponsor-wall";
 import { plainMetadata } from "@/lib/seo";
 import { Link } from "next-view-transitions";
@@ -11,7 +11,7 @@ import { redirect } from "next/navigation";
 
 export const metadata = plainMetadata({
   title: "感謝您的支持",
-  description: "TeachBox100 的教材全部免費，謝謝你請我喝咖啡。",
+  description: "教學箱子的教材全部免費，謝謝你請我喝咖啡。",
   path: "/sponsor/thanks",
   robots: { index: false },
 });
@@ -27,6 +27,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
     return undefined;
   });
   if (order === null) redirect("/sponsor");
+  // 銀行後來說沒有付成功：不用再等。讀不到就當還在確認
+  if (id && order && !order.paid && (await hasFailed(id).catch(() => false))) redirect("/sponsor?status=failed");
   const paid = id && order?.paid ? order : null;
   // 以前用同一個名字請過的話，是同一個小人、杯數加起來
   const me: Walker | null = paid && id ? ((await sponsorWall(id)).walkers.find((w) => w.mine) ?? { name: paid.name, cups: paid.cups, look: lookOf(id) }) : null;
@@ -49,12 +51,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
           ) : (
             <>
               <h1>付款確認中</h1>
-              <p className="sponsor-lead">
-                <span>還在等付款結果，</span>
-                <span>確認後這一頁會自己更新。</span>
-                <span>請先不要重新付款。</span>
-                <PendingRefresh />
-              </p>
+              <PendingRefresh />
             </>
           )}
         </div>

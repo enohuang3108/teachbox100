@@ -1,0 +1,12 @@
+#!/bin/sh
+# Run a heavy test command in this machine's one test queue (~/agent-kit/factory/bin/testq), shared by every project,
+# worktree and agent; this project runs at most test_slots (.factory/config.json) at once.
+#   .factory/bin/slot <command> [args...]        who runs and who waits: ~/agent-kit/factory/bin/testq status
+# A call inside one that already holds a place runs straight through, so nesting never waits on itself.
+# Without agent-kit (cloud Linux) there is no queue: the command just runs.
+[ -n "${FACTORY_SLOT_HELD:-}" ] && exec "$@"
+q=$HOME/agent-kit/factory/bin/testq
+[ -x "$q" ] || exec "$@"
+# The main checkout, not this worktree: worktrees each carry .factory/config.json, and one queue per worktree is no queue.
+home=$(cd "$(git rev-parse --path-format=absolute --git-common-dir)/.." && pwd) || exec "$@"
+exec "$q" run -C "$home" -- "$@"

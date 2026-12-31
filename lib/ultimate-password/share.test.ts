@@ -20,6 +20,11 @@ it("範圍不合法的連結不收", async () => {
   expect(await ultimatePasswordShare.decode("#" + hash)).toBeNull();
 });
 
+it("舊連結自填的範圍換成最接近的正方形大小", async () => {
+  const hash = await raw.encode(["1", "e", "d", "", "0", "1000", "0"].join(US));
+  expect(await ultimatePasswordShare.decode("#" + hash)).toMatchObject({ low: 1, high: 324 });
+});
+
 it("1、2 分鐘限時可以帶進分享連結", async () => {
   const hash = await raw.encode(["1", "e", "d", "", "1", "100", "1"].join(US));
   expect(await ultimatePasswordShare.decode("#" + hash)).toMatchObject({ minutes: 1 });

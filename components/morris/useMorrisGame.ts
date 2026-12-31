@@ -1,5 +1,6 @@
 "use client";
 
+import { clearReview, logAnswer } from "@/lib/questions/review";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   answerQuestion,
@@ -24,48 +25,57 @@ export interface MorrisGame {
   restart: () => void;
 }
 
-export function useMorrisGame(bank: Question[], cap: Difficulty): MorrisGame {
+/** paused：遊戲中打開設定時，倒數與冷卻停住，關掉接著數 */
+export function useMorrisGame(bank: Question[], cap: Difficulty, names: [string, string], paused = false): MorrisGame {
   const makeGame = useCallback(() => createGame(bank, cap, defaultRng), [bank, cap]);
   const [state, setState] = useState<GameState>(makeGame);
 
-  const restart = useCallback(() => setState(makeGame()), [makeGame]);
+  const restart = useCallback(() => {
+    clearReview("quiz-morris");
+    setState(makeGame());
+  }, [makeGame]);
   useEffect(restart, [restart]);
 
   useEffect(() => {
-    if (state.phase !== "countdown") return;
+    if (paused || state.phase !== "countdown") return;
     const timeout = window.setTimeout(() => setState(tickCountdown), 1000);
     return () => window.clearTimeout(timeout);
-  }, [state.phase, state.countdown]);
+  }, [paused, state.phase, state.countdown]);
 
   const redCooldown = state.lanes.red.cooldown;
   const blueCooldown = state.lanes.blue.cooldown;
   useEffect(() => {
-    if (state.phase !== "quiz" || redCooldown <= 0) return;
+    if (paused || state.phase !== "quiz" || redCooldown <= 0) return;
     const timeout = window.setTimeout(
       () => setState((current) => tickCooldown(current, "red")),
       1000,
     );
     return () => window.clearTimeout(timeout);
-  }, [state.phase, redCooldown]);
+  }, [paused, state.phase, redCooldown]);
   useEffect(() => {
-    if (state.phase !== "quiz" || blueCooldown <= 0) return;
+    if (paused || state.phase !== "quiz" || blueCooldown <= 0) return;
     const timeout = window.setTimeout(
       () => setState((current) => tickCooldown(current, "blue")),
       1000,
     );
     return () => window.clearTimeout(timeout);
-  }, [state.phase, blueCooldown]);
+  }, [paused, state.phase, blueCooldown]);
 
   return useMemo(
     () => ({
       state,
       markReady: (side: Side) => setState((current) => markReady(current, side)),
-      answer: (side: Side, choice: string) =>
-        setState((current) => answerQuestion(current, side, choice)),
+      answer: (side: Side, choice: string) => {
+        const question = state.lanes[side].current;
+        // 規則說這一下不算（冷卻中、對方在下棋）就不記
+        if (question && answerQuestion(state, side, choice) !== state)
+          logAnswer("quiz-morris", question, { who: side === "red" ? names[0] || "紅隊" : names[1] || "藍隊", choice, correct: choice === question.answer });
+        setState((current) => answerQuestion(current, side, choice));
+      },
       chooseCell: (index: number) => setState((current) => chooseCell(current, index)),
       endAsDraw: () => setState(endAsDraw),
       restart,
     }),
-    [state, restart],
+    [state, restart, names],
   );
 }

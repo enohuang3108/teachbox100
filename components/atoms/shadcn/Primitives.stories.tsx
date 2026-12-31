@@ -18,7 +18,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./tool
 /**
  * shadcn 的原生元件，**vendored**：維持上游長相，升級時 diff 才乾淨，
  * 所以它們不吃專案的 `pnpm lint:tokens`。它們的顏色靠 `--primary`、`--border`
- * 這些語意變數接到紙感色票，切暗色會一起變。
+ * 這些語意變數接到紙感色票，改色票會一起變。
  */
 const meta = {
   title: "Primitives/表單與容器",

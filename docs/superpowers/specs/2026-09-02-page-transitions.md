@@ -58,8 +58,14 @@ y=0 path=/ h=1587                   ← 內頁（h=1587）被 Chrome 捲到 0
 這不是調參數能解的，是幾何上的必然：捲動位置不同時，「同一個元素該在哪」沒有共同答案。
 
 **規則**：只給**視口錨定**的元素 `view-transition-name`——`fixed` 或 `sticky`。
-目前站上只有 `.site-logo`（`AppChrome` 的 fixed logo ↔ `PageTitleBar` 的 sticky logo）符合。
+目前站上有 `.site-logo`（`AppChrome` 的 fixed logo ↔ `PageTitleBar` 的 sticky logo）與 `.site-chrome`（單元以外每頁同一個頂列）。
 背景色塊試過，因為這條理由整個移除了。
+
+從首頁的島進單元不靠共用元素：首頁用簡單模型、單元頁用精細模型，同一座島飛過去再換成 3D 會看到疊影。
+（2026-12-22 筆刷整套拿掉：3D 單元都在 0.5 秒內出現，進出一律 0.2 秒淡入淡出。以下是當時的做法。）
+
+改用筆刷遮住再換（`components/atoms/Wipe.tsx`）：首頁的筆刷像手繪動畫一格格刷到蓋滿（約 0.5 秒）→ 換頁 → 單元頁放著一模一樣、蓋滿的筆刷 →
+3D 畫好第一格且換頁淡入結束（`revealStage`）才倒著一格格收走。兩份筆刷的形狀要一樣，換頁時才接得上。
 
 同一時間畫面上不能有兩個同名元素，否則整個轉場被跳過。`display: none` 的不算，
 所以 `AppChrome` 手機／桌機那兩顆 logo 用 `md:hidden` 互斥是安全的。

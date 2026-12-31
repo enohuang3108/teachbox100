@@ -1,0 +1,322 @@
+{
+ "questions": {
+  "g8-technology-001": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-002": {
+   "topic": "設計流程與材料加工",
+   "source": "https://en.wikipedia.org/wiki/Thermoplastic"
+  },
+  "g8-technology-003": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-004": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-005": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-006": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-007": {
+   "topic": "科技系統與環境影響"
+  },
+  "g8-technology-008": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-009": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-010": {
+   "topic": "保養與能源動力",
+   "source": "https://en.wikipedia.org/wiki/Regenerative_braking"
+  },
+  "g8-technology-011": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-012": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-013": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-014": {
+   "topic": "保養與能源動力",
+   "source": "https://en.wikipedia.org/wiki/Four-stroke_engine"
+  },
+  "g8-technology-015": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-016": {
+   "topic": "設計流程與材料加工",
+   "source": "https://en.wikipedia.org/wiki/Plywood"
+  },
+  "g8-technology-017": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-018": {
+   "topic": "科技系統與環境影響"
+  },
+  "g8-technology-019": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-020": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-021": {
+   "topic": "科技系統與環境影響"
+  },
+  "g8-technology-022": {
+   "topic": "資訊倫理與法律"
+  },
+  "g8-technology-023": {
+   "topic": "資訊倫理與法律"
+  },
+  "g8-technology-024": {
+   "topic": "資訊倫理與法律"
+  },
+  "g8-technology-025": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-026": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-027": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-028": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-029": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-030": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-031": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-032": {
+   "topic": "保養與能源動力",
+   "source": "https://en.wikipedia.org/wiki/Hydraulic_press"
+  },
+  "g8-technology-033": {
+   "topic": "保養與能源動力",
+   "source": "經濟部能源署 https://www.moeaea.gov.tw/ECW/populace/QuestionAnswer/QuestionAnswer.aspx?kind=12&menu_id=22033"
+  },
+  "g8-technology-034": {
+   "topic": "科技系統與環境影響"
+  },
+  "g8-technology-035": {
+   "topic": "保養與能源動力",
+   "source": "https://en.wikipedia.org/wiki/Internal_combustion_engine"
+  },
+  "g8-technology-036": {
+   "topic": "保養與能源動力",
+   "source": "https://en.wikipedia.org/wiki/Crankshaft"
+  },
+  "g8-technology-037": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-038": {
+   "topic": "科技系統與環境影響"
+  },
+  "g8-technology-039": {
+   "topic": "資訊倫理與法律",
+   "source": "刑法第 310 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=310"
+  },
+  "g8-technology-040": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-041": {
+   "topic": "科技系統與環境影響",
+   "source": "https://en.wikipedia.org/wiki/Life-cycle_assessment"
+  },
+  "g8-technology-042": {
+   "topic": "科技系統與環境影響"
+  },
+  "g8-technology-043": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-044": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-045": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-046": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-047": {
+   "topic": "資訊倫理與法律"
+  },
+  "g8-technology-048": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-049": {
+   "topic": "資訊倫理與法律"
+  },
+  "g8-technology-050": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-051": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-052": {
+   "topic": "資訊倫理與法律",
+   "source": "刑法第 359 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=359"
+  },
+  "g8-technology-053": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-054": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-055": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-056": {
+   "topic": "保養與能源動力",
+   "source": "https://en.wikipedia.org/wiki/Internal_combustion_engine"
+  },
+  "g8-technology-057": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-058": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-059": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-060": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-061": {
+   "topic": "科技系統與環境影響"
+  },
+  "g8-technology-062": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-063": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-064": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-065": {
+   "topic": "資訊倫理與法律",
+   "source": "內政部警政署 https://www.npa.gov.tw/ch/app/faq/view?module=faq&id=2144&serno=A1078837"
+  },
+  "g8-technology-066": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-067": {
+   "topic": "科技系統與環境影響",
+   "source": "https://en.wikipedia.org/wiki/Space_debris"
+  },
+  "g8-technology-068": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-069": {
+   "topic": "科技系統與環境影響"
+  },
+  "g8-technology-070": {
+   "topic": "資訊倫理與法律",
+   "source": "刑法第 358 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=358"
+  },
+  "g8-technology-071": {
+   "topic": "資訊倫理與法律"
+  },
+  "g8-technology-072": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-073": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-074": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-075": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-076": {
+   "topic": "資訊倫理與法律",
+   "source": "刑法第 310 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=310"
+  },
+  "g8-technology-077": {
+   "topic": "設計流程與材料加工",
+   "source": "https://en.wikipedia.org/wiki/Composite_material"
+  },
+  "g8-technology-078": {
+   "topic": "資訊倫理與法律"
+  },
+  "g8-technology-079": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-080": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-081": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-082": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-083": {
+   "topic": "科技系統與環境影響"
+  },
+  "g8-technology-084": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-085": {
+   "topic": "資訊倫理與法律",
+   "source": "刑法第 309 條、憲法法庭 113 年憲判字第 3 號 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=309"
+  },
+  "g8-technology-086": {
+   "topic": "科技系統與環境影響"
+  },
+  "g8-technology-087": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-088": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-089": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-090": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-091": {
+   "topic": "資訊倫理與法律"
+  },
+  "g8-technology-092": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-093": {
+   "topic": "模組化程式設計"
+  },
+  "g8-technology-094": {
+   "topic": "保養與能源動力"
+  },
+  "g8-technology-095": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-096": {
+   "topic": "資訊倫理與法律"
+  },
+  "g8-technology-097": {
+   "topic": "設計流程與材料加工"
+  },
+  "g8-technology-098": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-099": {
+   "topic": "陣列與基本演算法"
+  },
+  "g8-technology-100": {
+   "topic": "資訊倫理與法律"
+  }
+ }
+}

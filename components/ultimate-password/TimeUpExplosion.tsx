@@ -2,15 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { StageConfetti } from "@/components/organisms/StageConfetti";
-import { PasswordLock } from "@/components/ultimate-password/WinCelebration";
 import { BRAND } from "@/lib/design-tokens";
 import { originOf, paperBurst } from "@/lib/helpers/confetti-effects";
 import { useSound } from "@/lib/hooks/useSound";
 
-/** 引信燒到這一刻爆炸；改了要一起改 globals.css .password-boom 的 --open */
+/** 引信燒到這一刻爆炸；改了要一起改 globals.css .password-boom 的 --open，也要重做 password-boom.mp3 */
 const BOOM_MS = 700;
-/** 引信的滴答，越來越急 */
-const FUSE_TICKS = [0, 200, 360, 480, 570, 630, 670];
 /** 爆炸碎片：焦黑、火紅、火光黃、灰燼 */
 const DEBRIS = [BRAND.ink, BRAND.red, BRAND.yellow, BRAND.stone, BRAND.inkSoft];
 
@@ -26,27 +23,22 @@ const BLAST_OUTER = starburst(12, [96, 78, 90, 70, 98, 82], 52);
 const BLAST_INNER = starburst(10, [64, 52, 60, 48, 66], 34);
 
 /**
- * 時間到：鎖跟著越來越急的滴答抖到撐不住，炸成一朵剪紙爆炸雲 ——
- * 鎖身碎開、畫面重震、焦黑碎片噴出來、煙散掉，然後揭曉密碼並貼上紅色紙膠帶。
+ * 時間到：引信越燒越急，炸開後揭曉密碼。石台自己退到看整個台面、只讓密碼那個洞發光。
  */
-export function TimeUpExplosion({
-  secret,
-  sound,
-}: {
-  secret: number;
-  sound: boolean;
-}) {
-  const lock = useRef<HTMLDivElement>(null);
-  const { playCountdownTick, playWrongSound } = useSound();
+export function TimeUpExplosion({ secret, sound }: { secret: number; sound: boolean }) {
+  const seal = useRef<HTMLDivElement>(null);
+  const { playFile, stopFile } = useSound();
 
   useEffect(() => {
     if (!sound) return;
-    const timers = [
-      ...FUSE_TICKS.map((ms) => setTimeout(playCountdownTick, ms)),
-      setTimeout(playWrongSound, BOOM_MS),
-    ];
-    return () => timers.forEach(clearTimeout);
-    // 只在這一次爆炸排一次，音量變動不重播
+    // 一個檔就是整段：引信滴答、炸開、字出現時的兩下
+    // 延後一拍：開發模式會掛上兩次，第一次的先取消
+    const timer = setTimeout(() => playFile("password-boom"));
+    return () => {
+      clearTimeout(timer);
+      stopFile("password-boom");
+    };
+    // 只在這一次爆炸響一次，音量變動不重播
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sound]);
 
@@ -55,7 +47,7 @@ export function TimeUpExplosion({
       <StageConfetti
         onReady={(fire) => {
           const timer = setTimeout(
-            () => paperBurst(fire, originOf(lock.current), 260, 360, DEBRIS),
+            () => paperBurst(fire, originOf(seal.current), 260, 360, DEBRIS),
             BOOM_MS,
           );
           return () => clearTimeout(timer);
@@ -79,8 +71,8 @@ export function TimeUpExplosion({
             <polygon points={BLAST_INNER} fill="var(--brand-yellow)" />
           </g>
         </svg>
-        <PasswordLock ref={lock} />
-        <p className="unlock-reveal relative text-[clamp(5rem,18vw,11rem)] font-black leading-none tabular-nums text-foreground">
+        <div ref={seal} aria-hidden className="absolute inset-[30%]" />
+        <p className="unlock-reveal text-paper relative rounded-full bg-ink px-8 py-2 text-[clamp(3rem,9vw,5.5rem)] leading-none font-black tabular-nums shadow-lg">
           {secret}
         </p>
       </div>

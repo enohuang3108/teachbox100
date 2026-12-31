@@ -35,7 +35,7 @@ export function prizeTotal(prizes: IchibanPrize[]) {
   return prizes.reduce((total, prize) => total + prize.quantity, 0);
 }
 
-/** 把剩下的每一張籤攤開成獎項索引並洗牌；輪播上的每張票對應其中一格。 */
+/** 把剩下的每一張籤攤開成獎項索引並洗牌；板上的每張票對應其中一格。 */
 export function buildTicketPool(prizes: IchibanPrize[], drawn: number[] = [], random = Math.random): number[] {
   const pool = prizes.flatMap((prize, index) =>
     Array.from({ length: Math.max(0, prize.quantity - (drawn[index] ?? 0)) }, () => index),

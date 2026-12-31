@@ -42,10 +42,10 @@ export const OfflineGuideDialog = () => (
     </DialogTrigger>
     <DialogContent className="max-h-[85dvh] max-w-lg overflow-y-auto bg-paper-warm">
       <DialogTitle className="text-xl font-bold text-ink">
-        把 TeachBox100 裝到裝置上
+        把教學箱子裝到裝置上
       </DialogTitle>
       <DialogDescription className="text-base leading-[1.75] text-muted-foreground">
-        裝好之後，桌面上會多一個 TeachBox100 的圖示，點開就像一般的 App。
+        裝好之後，桌面上會多一個教學箱子的圖示，點開就像一般的 App。
         教室網路不穩或斷線，也能照常上課。不用帳號、不用去 App Store 下載、不用付錢。
       </DialogDescription>
 
@@ -70,7 +70,8 @@ export const OfflineGuideDialog = () => (
       <p className="mt-2 rounded-2xl bg-sand px-4 py-3 text-sm leading-[1.7] text-ink-soft">
         <strong className="font-bold text-ink">裝好之後：</strong>
         從主畫面（或桌面）的圖示打開一次，它會自動把全部教材存進裝置，
-        大約一分鐘。請在有 Wi-Fi 的地方等它跑完，之後就完全不需要網路了。
+        大約一分鐘。請在有 Wi-Fi 的地方，等到出現「教材存好了，沒網路也能用」。
+        登入、分享和連線遊戲還是要有網路。
       </p>
     </DialogContent>
   </Dialog>

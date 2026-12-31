@@ -17,6 +17,8 @@
      一輪：清掉走得到的純底色像素，再把貼著透明區的那一圈改成半透明並反預乘。
      底色本身就髒的圖（時鐘的方格紋）跳過這一輪，維持原本行為。
 
+只剩抽籤分類頁（draw）還用這支；24 個單元的去背圖改由 scripts/covers/shoot.mjs 拍 3D 道具，別拿 warm 的圖蓋掉。
+
 用法：python3 scripts/cutout-covers.py
 """
 
@@ -125,7 +127,7 @@ def cutout(path: pathlib.Path) -> Image.Image:
 
 def main() -> None:
     DST.mkdir(parents=True, exist_ok=True)
-    for f in sorted(SRC.glob("*.webp")):
+    for f in [SRC / "draw.webp"]:
         img = cutout(f)
         img.save(DST / f.name, "WEBP", quality=88, method=6)
         print(f"{f.name}: cleared {100 * (np.asarray(img)[:, :, 3] == 0).mean():.0f}%")

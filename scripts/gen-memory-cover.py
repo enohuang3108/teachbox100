@@ -2,8 +2,8 @@
 
 API key 放 macOS 鑰匙圈：security add-generic-password -s openai-api-key-for-image -a openai -w <key>
 生出來的圖底色跟專案米色差幾階、也不是 4:3，所以事後把接近底色的像素統一成 BG、
-裁到圖形 bbox 置中成 1024x768，cutout-covers.py 才去得掉背景。
-用法：python3 scripts/gen-memory-cover.py && python3 scripts/cutout-covers.py
+裁到圖形 bbox 置中成 1024x768。
+用法：python3 scripts/gen-memory-cover.py（去背版是另外拍的 3D 道具，見 scripts/covers/shoot.mjs）
 """
 
 import base64

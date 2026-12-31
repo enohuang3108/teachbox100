@@ -1,0 +1,1302 @@
+{
+ "id": "g8-health",
+ "title": "108 課綱 8 年級健康與體育",
+ "grade": 8,
+ "subject": "健體",
+ "questions": [
+  {
+   "id": "g8-health-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "使用重量訓練器材前，最應該先檢查什麼？",
+   "options": [
+    "插銷和重量",
+    "器材的品牌",
+    "螢幕上的熱量",
+    "上一個人做幾下"
+   ],
+   "answer": "插銷和重量",
+   "explanation": "插銷沒有插好，重量片可能掉落而受傷。"
+  },
+  {
+   "id": "g8-health-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "菜花（尖圭濕疣）是由哪一種病原體引起？",
+   "options": [
+    "愛滋病毒",
+    "人類乳突病毒",
+    "淋病雙球菌",
+    "梅毒螺旋體"
+   ],
+   "answer": "人類乳突病毒",
+   "explanation": "人類乳突病毒（HPV）有許多型，有些會引起子宮頸癌。"
+  },
+  {
+   "id": "g8-health-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "成人胸外按壓的位置在哪裡？",
+   "options": [
+    "肚臍正上方",
+    "喉嚨下方凹陷",
+    "左邊肋骨下緣",
+    "胸部中央胸骨處"
+   ],
+   "answer": "胸部中央胸骨處",
+   "explanation": "按壓胸骨的下半段，才能有效推動血液。"
+  },
+  {
+   "id": "g8-health-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "臺灣因海鮮引起的食品中毒，常和哪一種喜歡鹽分的細菌有關？",
+   "options": [
+    "乳酸菌",
+    "結核桿菌",
+    "腸炎弧菌",
+    "肉毒桿菌"
+   ],
+   "answer": "腸炎弧菌",
+   "explanation": "腸炎弧菌存在海水中，海鮮要充分加熱並避免生熟食交叉汙染。"
+  },
+  {
+   "id": "g8-health-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "色情影片常讓人誤會性行為的真實樣子，最主要的原因是什麼？",
+   "options": [
+    "影片長度太短",
+    "情節經過表演設計",
+    "影片沒有字幕說明",
+    "拍攝的器材太舊"
+   ],
+   "answer": "情節經過表演設計",
+   "explanation": "色情影片為了吸引觀看而設計，常忽略同意、安全和尊重。"
+  },
+  {
+   "id": "g8-health-006",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "扭傷腫痛的當天，可以用力按摩推拿患部嗎？",
+   "answer": "否",
+   "explanation": "急性期按摩會讓出血和腫脹更嚴重。"
+  },
+  {
+   "id": "g8-health-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「大家都試過，只有你沒有。」這句勸人吸毒的話，利用了哪一種心理？",
+   "options": [
+    "擔心考試失敗",
+    "喜歡一個人安靜",
+    "怕和別人不一樣",
+    "想要幫助別人"
+   ],
+   "answer": "怕和別人不一樣",
+   "explanation": "說「大家都有」是常見的話術，事實上多數人並沒有吸毒。"
+  },
+  {
+   "id": "g8-health-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "自製真空包裝的食品放在室溫，最需要擔心哪一種在缺氧環境生長的細菌？",
+   "options": [
+    "肉毒桿菌",
+    "金黃色葡萄球菌",
+    "沙門氏桿菌",
+    "腸炎弧菌"
+   ],
+   "answer": "肉毒桿菌",
+   "explanation": "肉毒桿菌在缺氧、低酸的環境會產生神經毒素。"
+  },
+  {
+   "id": "g8-health-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「叫叫壓電」中，第二個「叫」要做什麼？",
+   "options": [
+    "叫大家離開",
+    "叫醒傷者",
+    "叫傷者深呼吸",
+    "求救並取得 AED"
+   ],
+   "answer": "求救並取得 AED",
+   "explanation": "第一個「叫」確認意識，第二個「叫」打 119 並取得 AED。"
+  },
+  {
+   "id": "g8-health-010",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "煮好的飯在室溫放一整天，即使再炒過，也可能引起食品中毒嗎？",
+   "answer": "是",
+   "explanation": "仙人掌桿菌會在米飯中繁殖，產生的毒素不怕高溫。"
+  },
+  {
+   "id": "g8-health-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有機農產品和一般農產品相比，生產時最大的不同是什麼？",
+   "options": [
+    "一定從國外進口",
+    "不用化學農藥肥料",
+    "一定種在室內",
+    "採收後不能清洗"
+   ],
+   "answer": "不用化學農藥肥料",
+   "explanation": "有機生產不使用化學農藥和化學肥料，並經過驗證。"
+  },
+  {
+   "id": "g8-health-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "食品業者發現自己的產品有安全問題，依法應該怎麼做？",
+   "options": [
+    "停售並主動回收",
+    "降價趕快賣完",
+    "等有人生病再說",
+    "換上新的日期"
+   ],
+   "answer": "停售並主動回收",
+   "explanation": "食品業者要主動停止販賣、回收，並通報衛生機關。"
+  },
+  {
+   "id": "g8-health-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "腎臟病的警訊「泡、水、高、貧、倦」中，「水」是指什麼？",
+   "options": [
+    "喝水太多",
+    "水痘",
+    "水腫",
+    "流鼻水"
+   ],
+   "answer": "水腫",
+   "explanation": "泡沫尿、水腫、高血壓、貧血和疲倦，都要檢查腎功能。"
+  },
+  {
+   "id": "g8-health-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "腳踝扭傷後腫得很厲害，連踩地都沒辦法，應該怎麼做？",
+   "options": [
+    "熱敷後繼續比賽",
+    "自己用力扳回去",
+    "多走路讓它鬆開",
+    "固定後盡快就醫"
+   ],
+   "answer": "固定後盡快就醫",
+   "explanation": "可能是韌帶斷裂或骨折，要由醫師檢查。"
+  },
+  {
+   "id": "g8-health-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "年紀增長後，骨頭裡的鈣流失變快，變得脆弱易斷，稱為什麼？",
+   "options": [
+    "脊椎側彎",
+    "關節炎",
+    "痛風",
+    "骨質疏鬆症"
+   ],
+   "answer": "骨質疏鬆症",
+   "explanation": "年輕時多運動和攝取足夠的鈣，可以儲存骨本。"
+  },
+  {
+   "id": "g8-health-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "肉毒桿菌的毒素主要影響人體哪一個系統，嚴重時會無法呼吸？",
+   "options": [
+    "骨骼系統",
+    "神經系統",
+    "泌尿系統",
+    "循環系統"
+   ],
+   "answer": "神經系統",
+   "explanation": "肉毒桿菌毒素會讓肌肉麻痺，出現眼皮下垂、說話困難。"
+  },
+  {
+   "id": "g8-health-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鼻血剛停下來時，哪一種做法最容易讓鼻子再次出血？",
+   "options": [
+    "冰敷鼻子周圍",
+    "用嘴巴慢慢呼吸",
+    "用力擤鼻涕",
+    "坐著安靜休息"
+   ],
+   "answer": "用力擤鼻涕",
+   "explanation": "剛止血的血塊還不牢固，擤鼻涕或挖鼻孔都會讓它脫落。"
+  },
+  {
+   "id": "g8-health-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "糖尿病「三多」的症狀，是吃多、喝多和什麼？",
+   "options": [
+    "尿多",
+    "痰多",
+    "睡多",
+    "汗多"
+   ],
+   "answer": "尿多",
+   "explanation": "血糖太高會從尿液排出，帶走水分，也讓體重減輕。"
+  },
+  {
+   "id": "g8-health-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長輩想學新事物、參加活動，對老年生活有什麼幫助？",
+   "options": [
+    "維持身心功能",
+    "讓皺紋馬上消失",
+    "讓身體不再老化",
+    "從此不會生病"
+   ],
+   "answer": "維持身心功能",
+   "explanation": "保持學習、運動和社交，有助於延緩身心退化。"
+  },
+  {
+   "id": "g8-health-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吃了沒煮熟的雞蛋而發燒、腹瀉，最常見的病原菌是哪一種？",
+   "options": [
+    "乳酸菌",
+    "沙門氏桿菌",
+    "肉毒桿菌",
+    "結核桿菌"
+   ],
+   "answer": "沙門氏桿菌",
+   "explanation": "沙門氏桿菌常汙染蛋和禽肉，充分加熱就能殺死它。"
+  },
+  {
+   "id": "g8-health-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "接種 HPV 疫苗，可以預防大部分的哪一種癌症？",
+   "options": [
+    "肺癌",
+    "胃癌",
+    "皮膚癌",
+    "子宮頸癌"
+   ],
+   "answer": "子宮頸癌",
+   "explanation": "多數子宮頸癌和高危險型 HPV 感染有關。"
+  },
+  {
+   "id": "g8-health-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想幫助自己或親友戒毒，可以撥打哪一支 24 小時專線？",
+   "options": [
+    "1950",
+    "0800-636363",
+    "0800-770-885",
+    "1966"
+   ],
+   "answer": "0800-770-885",
+   "explanation": "0800-770-885 是戒毒諮詢專線，0800-636363 是戒菸專線。"
+  },
+  {
+   "id": "g8-health-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "混合多種成分的毒品咖啡包特別危險，主要原因是什麼？",
+   "options": [
+    "成分和劑量都不明",
+    "包裝不能回收",
+    "咖啡因會不見",
+    "喝起來太苦"
+   ],
+   "answer": "成分和劑量都不明",
+   "explanation": "多種毒品混用會互相加強毒性，容易造成死亡。"
+  },
+  {
+   "id": "g8-health-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "梅毒初期常見的症狀是什麼？",
+   "options": [
+    "眼白變黃",
+    "劇烈的咳嗽",
+    "全身肌肉萎縮",
+    "無痛的潰瘍"
+   ],
+   "answer": "無痛的潰瘍",
+   "explanation": "梅毒初期會在接觸部位出現不痛的潰瘍，容易被忽略。"
+  },
+  {
+   "id": "g8-health-025",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "AED 分析心律時，可以同時碰觸患者嗎？",
+   "answer": "否",
+   "explanation": "碰觸會影響機器判斷，電擊時也可能傷到施救者。"
+  },
+  {
+   "id": "g8-health-026",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "對方原本答應擁抱，後來說「我不想了」，應該怎麼做？",
+   "options": [
+    "繼續抱完",
+    "立刻停止",
+    "說他說話不算話",
+    "等他生氣再停"
+   ],
+   "answer": "立刻停止",
+   "explanation": "同意隨時可以改變，對方不願意就要馬上停止。"
+  },
+  {
+   "id": "g8-health-027",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "伴侶要求拍私密照來證明愛，可以拒絕嗎？",
+   "answer": "是",
+   "explanation": "每個人都有身體自主權，影像一旦傳出就很難收回。"
+  },
+  {
+   "id": "g8-health-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "吃了不新鮮的鯖魚，臉潮紅、起疹子又頭痛，最可能是哪一種物質造成？",
+   "options": [
+    "茄鹼",
+    "重金屬",
+    "組織胺",
+    "農藥"
+   ],
+   "answer": "組織胺",
+   "explanation": "魚類保存不良會產生組織胺，煮熟也不能去除。"
+  },
+  {
+   "id": "g8-health-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "確認患者沒有意識，也沒有正常呼吸後，應該怎麼做？",
+   "options": [
+    "等他自己醒來",
+    "開始胸外按壓",
+    "餵他喝溫水",
+    "讓他坐起來"
+   ],
+   "answer": "開始胸外按壓",
+   "explanation": "越早開始按壓，越能維持腦部和心臟的血流。"
+  },
+  {
+   "id": "g8-health-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "被沾了泥土的鐵釘刺得很深，除了清洗傷口，還要預防哪一種疾病？",
+   "options": [
+    "破傷風",
+    "腸病毒",
+    "流感",
+    "登革熱"
+   ],
+   "answer": "破傷風",
+   "explanation": "破傷風桿菌喜歡缺氧的深傷口，要就醫評估是否打疫苗。"
+  },
+  {
+   "id": "g8-health-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "胸外按壓時，每次壓下後為什麼要讓胸部完全回彈？",
+   "options": [
+    "讓患者容易翻身",
+    "讓患者咳嗽",
+    "讓血液流回心臟",
+    "讓施救者換手"
+   ],
+   "answer": "讓血液流回心臟",
+   "explanation": "胸部回彈時，血液才能重新充滿心臟。"
+  },
+  {
+   "id": "g8-health-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "手臂包紮後，手指變得蒼白、冰冷又發麻，代表什麼？",
+   "options": [
+    "天氣變得太熱",
+    "傷口已經痊癒",
+    "需要再包一層",
+    "繃帶包得太緊"
+   ],
+   "answer": "繃帶包得太緊",
+   "explanation": "繃帶太緊會阻礙血液循環，要馬上鬆開重新包紮。"
+  },
+  {
+   "id": "g8-health-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "疑似食品中毒時，剩下的食物應該怎麼處理？",
+   "options": [
+    "密封冷藏送驗",
+    "煮熟再吃一次",
+    "分給別人試吃",
+    "馬上全部丟掉"
+   ],
+   "answer": "密封冷藏送驗",
+   "explanation": "保留食物和嘔吐物檢體，衛生單位才能找出原因。"
+  },
+  {
+   "id": "g8-health-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "愛滋感染者穩定服藥，病毒量一直維持在測不到，代表什麼？",
+   "options": [
+    "可以停止吃藥",
+    "不會經性行為傳染",
+    "已經完全治癒",
+    "可以捐血給別人"
+   ],
+   "answer": "不會經性行為傳染",
+   "explanation": "這就是 U=U，但仍要持續服藥，也不能捐血。"
+  },
+  {
+   "id": "g8-health-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "食品業者把原料來源和產品去向都記錄下來，最主要的好處是什麼？",
+   "options": [
+    "降低食品熱量",
+    "包裝比較漂亮",
+    "出問題能快速追查",
+    "讓食品更好吃"
+   ],
+   "answer": "出問題能快速追查",
+   "explanation": "發生食安問題時，可以快速找到來源並下架產品。"
+  },
+  {
+   "id": "g8-health-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長期吸食 K 他命，特別容易讓哪一個器官纖維化、頻尿疼痛？",
+   "options": [
+    "眼睛",
+    "耳朵",
+    "胃",
+    "膀胱"
+   ],
+   "answer": "膀胱",
+   "explanation": "K 他命會使膀胱壁變厚、容量縮小，嚴重時要手術。"
+  },
+  {
+   "id": "g8-health-037",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "刑法處罰「與未達法定年齡的人發生性行為」，雙方同意也一樣。主要目的是什麼？",
+   "options": [
+    "限制談戀愛",
+    "避免成績退步",
+    "保護身心發展",
+    "減少結婚人數"
+   ],
+   "answer": "保護身心發展",
+   "explanation": "未達法定年齡的人還不能成熟判斷，所以法律特別保護。"
+  },
+  {
+   "id": "g8-health-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "請疑似中風的人微笑，是要觀察什麼？",
+   "options": [
+    "牙齒是否整齊",
+    "嘴唇是否乾裂",
+    "心情是否愉快",
+    "臉部是否對稱"
+   ],
+   "answer": "臉部是否對稱",
+   "explanation": "中風會讓一邊臉部無力，笑的時候嘴角歪斜。"
+  },
+  {
+   "id": "g8-health-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "第一次和網友見面，下面哪一種安排比較安全？",
+   "options": [
+    "白天約在公共場所",
+    "不告訴任何人行程",
+    "搭對方的車去郊外",
+    "到對方家裡看電影"
+   ],
+   "answer": "白天約在公共場所",
+   "explanation": "選人多的地方並告訴家人行程，也可以請人陪同。"
+  },
+  {
+   "id": "g8-health-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「你如果愛我，就不可以和別人聊天。」這句話最值得注意的是什麼？",
+   "options": [
+    "表達關心",
+    "控制對方",
+    "提出承諾",
+    "尊重界線"
+   ],
+   "answer": "控制對方",
+   "explanation": "用愛當理由限制對方的交友，是控制，不是關心。"
+  },
+  {
+   "id": "g8-health-041",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "懷疑自己得了性病，自己買藥擦一擦就好嗎？",
+   "answer": "否",
+   "explanation": "性病要由醫師檢查治療，伴侶也要一起檢查。"
+  },
+  {
+   "id": "g8-health-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "幫別人處理流血的傷口前，自己應該先做什麼？",
+   "options": [
+    "對傷口吹氣",
+    "把傷口擠一擠",
+    "戴上乾淨手套",
+    "用力按摩傷口"
+   ],
+   "answer": "戴上乾淨手套",
+   "explanation": "手套能避免直接碰到血液，減少互相感染。"
+  },
+  {
+   "id": "g8-health-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "進行「預立醫療照護諮商」時，主要是和家人、醫療團隊討論什麼？",
+   "options": [
+    "健康檢查的日期",
+    "保險理賠的金額",
+    "遺產的分配方式",
+    "生命末期的照護"
+   ],
+   "answer": "生命末期的照護",
+   "explanation": "先說出想接受或拒絕的醫療，讓末期照顧符合自己的意願。"
+  },
+  {
+   "id": "g8-health-044",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "毒品可能偽裝成糖果、果凍或梅粉嗎？",
+   "answer": "是",
+   "explanation": "新興毒品常改變包裝，不要吃來路不明的東西。"
+  },
+  {
+   "id": "g8-health-045",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "對方沒有說「不要」，就代表同意親密行為嗎？",
+   "answer": "否",
+   "explanation": "沉默或害怕不等於同意，要清楚、自願地表示願意才算。"
+  },
+  {
+   "id": "g8-health-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "只有強烈的吸引力，彼此還不了解，也沒有長久打算，比較像哪一種愛？",
+   "options": [
+    "迷戀",
+    "友伴之愛",
+    "空洞之愛",
+    "完整之愛"
+   ],
+   "answer": "迷戀",
+   "explanation": "迷戀常來得快、去得也快，還不了解對方。"
+  },
+  {
+   "id": "g8-health-047",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只吸一次毒品，也可能上癮或有生命危險嗎？",
+   "answer": "是",
+   "explanation": "第一次使用就可能中毒或引發強烈渴求，沒有安全的嘗試。"
+  },
+  {
+   "id": "g8-health-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想要分手時，下面哪一種做法比較合適？",
+   "options": [
+    "突然封鎖不說明",
+    "平靜說清楚決定",
+    "答應後又反悔",
+    "請朋友去羞辱他"
+   ],
+   "answer": "平靜說清楚決定",
+   "explanation": "選安全的公開場合，清楚說明決定，也尊重對方的感受。"
+  },
+  {
+   "id": "g8-health-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "對方因為分手而威脅要傷害你，應該怎麼做？",
+   "options": [
+    "單獨赴約談清楚",
+    "全部自己承擔",
+    "告訴大人並求助",
+    "答應他所有條件"
+   ],
+   "answer": "告訴大人並求助",
+   "explanation": "受到威脅時不要單獨赴約，要保留證據並請大人協助。"
+  },
+  {
+   "id": "g8-health-050",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "廚師手上的傷口化膿，沒有戴手套就做三明治。最需要擔心哪一種細菌？",
+   "options": [
+    "腸炎弧菌",
+    "肉毒桿菌",
+    "結核桿菌",
+    "金黃色葡萄球菌"
+   ],
+   "answer": "金黃色葡萄球菌",
+   "explanation": "化膿的傷口有金黃色葡萄球菌，它的毒素加熱也不易破壞。"
+  },
+  {
+   "id": "g8-health-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "養殖動物時濫用抗生素，對人類健康最大的隱憂是什麼？",
+   "options": [
+    "動物長得比較慢",
+    "細菌產生抗藥性",
+    "肉的重量會變輕",
+    "肉的顏色會變淡"
+   ],
+   "answer": "細菌產生抗藥性",
+   "explanation": "細菌有了抗藥性，人類生病時就可能沒有有效的藥。"
+  },
+  {
+   "id": "g8-health-052",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "梅毒治好以後，還可能再次感染嗎？",
+   "answer": "是",
+   "explanation": "梅毒治癒後不會有終身免疫，再接觸病菌仍會感染。"
+  },
+  {
+   "id": "g8-health-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "私密影像被散布到網路上，可以向哪一個單位申訴下架？",
+   "options": [
+    "性影像處理中心",
+    "長期照顧中心",
+    "消費者服務中心",
+    "毒品防制中心"
+   ],
+   "answer": "性影像處理中心",
+   "explanation": "性影像處理中心能協助申訴下架，也會協助保留證據和報案。"
+  },
+  {
+   "id": "g8-health-054",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "海洛因作用在中樞神經，會讓人呼吸變慢甚至停止，屬於哪一類？",
+   "options": [
+    "營養補充劑",
+    "幻覺劑",
+    "中樞神經抑制劑",
+    "中樞神經興奮劑"
+   ],
+   "answer": "中樞神經抑制劑",
+   "explanation": "抑制劑會降低腦部活動，過量時可能因呼吸停止而死亡。"
+  },
+  {
+   "id": "g8-health-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "患者有呼吸但沒有意識，也沒有懷疑脊椎受傷，應該擺成什麼姿勢？",
+   "options": [
+    "趴著臉朝下",
+    "坐著靠在椅背上",
+    "平躺並墊高枕頭",
+    "側躺的復甦姿勢"
+   ],
+   "answer": "側躺的復甦姿勢",
+   "explanation": "側躺能讓嘔吐物流出，保持呼吸道通暢。"
+  },
+  {
+   "id": "g8-health-056",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "保險套全程正確使用，能降低感染性病的風險嗎？",
+   "answer": "是",
+   "explanation": "保險套能減少體液接觸，但不能百分之百預防所有性病。"
+  },
+  {
+   "id": "g8-health-057",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "高血壓患者覺得沒有不舒服，就可以自己停藥嗎？",
+   "answer": "否",
+   "explanation": "高血壓常沒有症狀，自行停藥可能讓血壓飆高。"
+  },
+  {
+   "id": "g8-health-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想幫行動不便的長輩申請長期照顧服務，可以撥打哪一支專線？",
+   "options": [
+    "1966",
+    "1922",
+    "1950",
+    "113"
+   ],
+   "answer": "1966",
+   "explanation": "1966 是長照服務專線，專人會協助評估需要。"
+  },
+  {
+   "id": "g8-health-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "使用同樣的量，效果卻越來越弱，需要增加用量，這種現象稱為什麼？",
+   "options": [
+    "戒斷症狀",
+    "耐受性",
+    "過敏反應",
+    "抗藥性"
+   ],
+   "answer": "耐受性",
+   "explanation": "身體適應後需要更多的量，也讓成癮和中毒的風險提高。"
+  },
+  {
+   "id": "g8-health-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "感染愛滋病毒後，血液還檢驗不出來的這段時間稱為什麼？",
+   "options": [
+    "恢復期",
+    "空窗期",
+    "急性期",
+    "潛伏期"
+   ],
+   "answer": "空窗期",
+   "explanation": "空窗期檢查可能是陰性，但已經能傳染給別人。"
+  },
+  {
+   "id": "g8-health-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "AED 送到現場後，第一個動作是什麼？",
+   "options": [
+    "貼片互相黏合",
+    "先接上插座",
+    "按下電擊鈕",
+    "打開電源"
+   ],
+   "answer": "打開電源",
+   "explanation": "打開電源後，依照語音指示貼片、分析和電擊。"
+  },
+  {
+   "id": "g8-health-062",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "轉傳別人的私密照，但照片不是自己拍的，就不會違法嗎？",
+   "answer": "否",
+   "explanation": "未經同意散布他人的性影像就可能觸法，收到也不要轉傳。"
+  },
+  {
+   "id": "g8-health-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "連接骨頭和骨頭，扭傷時常常受傷的組織是什麼？",
+   "options": [
+    "韌帶",
+    "軟骨",
+    "肌腱",
+    "神經"
+   ],
+   "answer": "韌帶",
+   "explanation": "韌帶連接骨頭和骨頭，肌腱則連接肌肉和骨頭。"
+  },
+  {
+   "id": "g8-health-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "二人以上吃了相同的食品而出現相似症狀，稱為什麼？",
+   "options": [
+    "營養不良",
+    "食物過敏",
+    "食品中毒案件",
+    "消化不良"
+   ],
+   "answer": "食品中毒案件",
+   "explanation": "這是食品中毒案件的定義，要保留食物並通報衛生單位。"
+  },
+  {
+   "id": "g8-health-065",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "同一鍋油反覆高溫油炸很多天，會產生有害的物質嗎？",
+   "answer": "是",
+   "explanation": "油反覆加熱會變質，顏色變深、起泡多就應該換掉。"
+  },
+  {
+   "id": "g8-health-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "懷疑小腿骨折，用夾板固定時，應該固定到哪裡？",
+   "options": [
+    "只固定骨折的地方",
+    "只包住腳趾",
+    "只固定膝蓋",
+    "超過上下兩個關節"
+   ],
+   "answer": "超過上下兩個關節",
+   "explanation": "固定骨折處上下兩端的關節，才能避免斷骨移動。"
+  },
+  {
+   "id": "g8-health-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "判斷中風的口訣是「微笑、舉手、說你好」。出現異常時應該怎麼做？",
+   "options": [
+    "自己騎車去看診",
+    "打 119 記下時間",
+    "吃一顆退燒藥",
+    "先睡一覺再觀察"
+   ],
+   "answer": "打 119 記下時間",
+   "explanation": "中風要搶時間治療，記下發作時間能幫助醫師判斷。"
+  },
+  {
+   "id": "g8-health-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "第 1 型糖尿病主要的原因是什麼？",
+   "options": [
+    "胰島素分泌不足",
+    "腎臟過濾太快",
+    "喝太少開水",
+    "吃太多糖果"
+   ],
+   "answer": "胰島素分泌不足",
+   "explanation": "第 1 型多因胰臟細胞被破壞，和飲食習慣沒有直接關係。"
+  },
+  {
+   "id": "g8-health-069",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "三高是指高血壓、高血糖和什麼？",
+   "options": [
+    "高尿酸",
+    "高度近視",
+    "高血脂",
+    "高體溫"
+   ],
+   "answer": "高血脂",
+   "explanation": "三高會傷害血管，增加心臟病和腦中風的風險。"
+  },
+  {
+   "id": "g8-health-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "止血帶只在什麼情況下才使用？",
+   "options": [
+    "流鼻血的時候",
+    "扭傷腫起來時",
+    "大量出血壓不住時",
+    "任何小傷口都用"
+   ],
+   "answer": "大量出血壓不住時",
+   "explanation": "使用止血帶會阻斷血流，要記下時間並盡快送醫。"
+  },
+  {
+   "id": "g8-health-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "腦中風分成出血性和哪一種？",
+   "options": [
+    "缺血性",
+    "遺傳性",
+    "感染性",
+    "過敏性"
+   ],
+   "answer": "缺血性",
+   "explanation": "缺血性中風是血管阻塞，出血性中風是血管破裂。"
+  },
+  {
+   "id": "g8-health-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "燙傷急救「沖脫泡蓋送」，第一步的「沖」要用什麼水？",
+   "options": [
+    "加鹽的水",
+    "流動的冷水",
+    "冰塊水",
+    "溫熱的水"
+   ],
+   "answer": "流動的冷水",
+   "explanation": "流動冷水能帶走熱量，直接冰敷可能凍傷皮膚。"
+  },
+  {
+   "id": "g8-health-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "沒問過醫師或藥師就長期吃止痛藥，可能會傷害腎臟嗎？",
+   "answer": "是",
+   "explanation": "有些止痛藥長期使用會傷腎，要依醫師或藥師指示。"
+  },
+  {
+   "id": "g8-health-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "急性運動傷害的處理口訣 PRICE，每個步驟主要是針對哪一個時期？",
+   "options": [
+    "完全康復以後",
+    "開始比賽以前",
+    "平常訓練的時候",
+    "剛受傷的時候"
+   ],
+   "answer": "剛受傷的時候",
+   "explanation": "PRICE 用在急性期，能減輕腫脹和疼痛。"
+  },
+  {
+   "id": "g8-health-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "癌細胞和正常細胞相比，最大的不同是什麼？",
+   "options": [
+    "不受控制地增生",
+    "顏色比較深",
+    "不需要養分",
+    "體積比較小"
+   ],
+   "answer": "不受控制地增生",
+   "explanation": "癌細胞不斷分裂，還可能侵犯或轉移到其他器官。"
+  },
+  {
+   "id": "g8-health-076",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "要確認倒地的人有沒有意識，應該怎麼做？",
+   "options": [
+    "捏住他的鼻子",
+    "用力搖晃頭部",
+    "往臉上潑冷水",
+    "拍肩並大聲呼喚"
+   ],
+   "answer": "拍肩並大聲呼喚",
+   "explanation": "輕拍肩膀並大聲叫他，沒有反應就要趕快求救。"
+  },
+  {
+   "id": "g8-health-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "男性感染淋病後，常見的症狀是什麼？",
+   "options": [
+    "聽力突然下降",
+    "頭髮大量變白",
+    "排尿疼痛並流膿",
+    "手腳關節變形"
+   ],
+   "answer": "排尿疼痛並流膿",
+   "explanation": "淋病會使尿道發炎化膿，女性則常常沒有明顯症狀。"
+  },
+  {
+   "id": "g8-health-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "心理學家史登伯格的愛情三角理論，三個元素是親密、激情和什麼？",
+   "options": [
+    "犧牲",
+    "承諾",
+    "占有",
+    "依賴"
+   ],
+   "answer": "承諾",
+   "explanation": "承諾是決定維持關係並為它努力。"
+  },
+  {
+   "id": "g8-health-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "腰圍過粗、血壓偏高等多項異常同時出現，容易發展成慢性病，稱為什麼？",
+   "options": [
+    "代謝症候群",
+    "唐氏症",
+    "戒斷症候群",
+    "經前症候群"
+   ],
+   "answer": "代謝症候群",
+   "explanation": "代謝症候群看腰圍、血壓、血糖和血脂等項目。"
+  },
+  {
+   "id": "g8-health-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長期反覆做同一個動作，慢慢累積造成的運動傷害稱為什麼？",
+   "options": [
+    "熱傷害",
+    "過度使用傷害",
+    "急性傷害",
+    "開放性傷口"
+   ],
+   "answer": "過度使用傷害",
+   "explanation": "像網球肘就是反覆用力造成，要調整運動量和動作。"
+  },
+  {
+   "id": "g8-health-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "HIV 是愛滋病毒，AIDS 指的是什麼？",
+   "options": [
+    "病毒性肝炎",
+    "先天免疫缺乏症",
+    "急性白血病",
+    "後天免疫缺乏症候群"
+   ],
+   "answer": "後天免疫缺乏症候群",
+   "explanation": "感染 HIV 後，免疫系統被嚴重破壞而發病，才稱為 AIDS。"
+  },
+  {
+   "id": "g8-health-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "血管硬化、變窄，心臟得不到足夠的血液，會引發哪一種疾病？",
+   "options": [
+    "肺結核",
+    "氣喘",
+    "冠心病",
+    "甲狀腺腫"
+   ],
+   "answer": "冠心病",
+   "explanation": "冠狀動脈負責供應心臟血液，阻塞時會造成心肌梗塞。"
+  },
+  {
+   "id": "g8-health-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "安非他命會讓人亢奮、不想睡覺，屬於哪一類作用的毒品？",
+   "options": [
+    "局部麻醉劑",
+    "中樞神經興奮劑",
+    "止痛消炎劑",
+    "中樞神經抑制劑"
+   ],
+   "answer": "中樞神經興奮劑",
+   "explanation": "興奮劑讓心跳、血壓上升，過量會造成猝死。"
+  },
+  {
+   "id": "g8-health-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "糖尿病患者的腳受傷要特別小心，主要原因是什麼？",
+   "options": [
+    "傷口不易癒合",
+    "血液變成白色",
+    "骨頭會變得更長",
+    "皮膚會變厚"
+   ],
+   "answer": "傷口不易癒合",
+   "explanation": "血糖控制不好會影響血液循環和神經，容易感染。"
+  },
+  {
+   "id": "g8-health-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "AED 電擊完成後，接著要做什麼？",
+   "options": [
+    "讓患者坐起來",
+    "馬上拆掉貼片",
+    "立刻繼續壓胸",
+    "等五分鐘再看"
+   ],
+   "answer": "立刻繼續壓胸",
+   "explanation": "電擊後馬上接著壓胸，直到醫護人員接手或患者會動。"
+  },
+  {
+   "id": "g8-health-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "衝刺時大腿後側的肌肉突然撕裂疼痛，屬於哪一種運動傷害？",
+   "options": [
+    "扭傷",
+    "骨折",
+    "脫臼",
+    "拉傷"
+   ],
+   "answer": "拉傷",
+   "explanation": "拉傷是肌肉或肌腱受傷，扭傷則是關節的韌帶受傷。"
+  },
+  {
+   "id": "g8-health-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "糞便潛血檢查，主要用來早期發現哪一種癌症？",
+   "options": [
+    "肺癌",
+    "大腸癌",
+    "肝癌",
+    "乳癌"
+   ],
+   "answer": "大腸癌",
+   "explanation": "大腸有瘜肉或腫瘤時可能少量出血，肉眼不一定看得見。"
+  },
+  {
+   "id": "g8-health-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "爺爺常忘記剛吃過飯，還在熟悉的地方迷路，可能是哪一種疾病的警訊？",
+   "options": [
+    "感冒",
+    "骨質疏鬆症",
+    "近視",
+    "失智症"
+   ],
+   "answer": "失智症",
+   "explanation": "這不是正常老化，要陪他就醫評估。"
+  },
+  {
+   "id": "g8-health-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在「校園食材登錄平臺」上，可以查到什麼資料？",
+   "options": [
+    "供餐的食材和來源",
+    "每個學生的身高體重",
+    "學生的用餐時間",
+    "餐廳員工的薪水"
+   ],
+   "answer": "供餐的食材和來源",
+   "explanation": "平臺能查到學校每天的菜色、食材和供應商。"
+  },
+  {
+   "id": "g8-health-090",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "不是為了治療，而自己大量或長期使用藥物，稱為什麼？",
+   "options": [
+    "正確用藥",
+    "藥物過敏",
+    "藥物濫用",
+    "藥物交互作用"
+   ],
+   "answer": "藥物濫用",
+   "explanation": "沒有醫療需要或不依指示使用，都可能是藥物濫用。"
+  },
+  {
+   "id": "g8-health-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有陌生人請你幫忙帶一個不能打開的包裹，應該怎麼做？",
+   "options": [
+    "打開後自己留著",
+    "收錢後照做",
+    "請同學幫忙帶",
+    "拒絕並告訴大人"
+   ],
+   "answer": "拒絕並告訴大人",
+   "explanation": "包裹可能是毒品，運送毒品是嚴重的犯罪行為。"
+  },
+  {
+   "id": "g8-health-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "臺灣的毒品是依據成癮性、濫用性和什麼來分級？",
+   "options": [
+    "產地的遠近",
+    "顏色和氣味",
+    "社會危害性",
+    "價格的高低"
+   ],
+   "answer": "社會危害性",
+   "explanation": "毒品依成癮性、濫用性和社會危害性分為四級。"
+  },
+  {
+   "id": "g8-health-093",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "生魚片沾了芥末，就能把所有的病菌和寄生蟲殺死嗎？",
+   "answer": "否",
+   "explanation": "芥末的殺菌效果有限，充分加熱才是比較可靠的方法。"
+  },
+  {
+   "id": "g8-health-094",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "失去親人的悲傷，每個人需要的時間可能不同嗎？",
+   "answer": "是",
+   "explanation": "每個人的悲傷步調不同，不需要和別人比較。"
+  },
+  {
+   "id": "g8-health-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "慢性病和急性傳染病相比，有什麼特點？",
+   "options": [
+    "病程長且緩慢發展",
+    "幾天內就會痊癒",
+    "一定會傳染給別人",
+    "只有老人才會得"
+   ],
+   "answer": "病程長且緩慢發展",
+   "explanation": "慢性病與生活習慣、遺傳等有關，需要長期控制。"
+  },
+  {
+   "id": "g8-health-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "受傷的關節已經不痛，馬上回到激烈比賽，最可能發生什麼事？",
+   "options": [
+    "柔軟度變好",
+    "再次受傷",
+    "不會再受傷",
+    "肌力馬上變強"
+   ],
+   "answer": "再次受傷",
+   "explanation": "要先恢復關節活動度和肌力，再逐步增加運動量。"
+  },
+  {
+   "id": "g8-health-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想讓一段親密關係長久維持，最基本的是什麼？",
+   "options": [
+    "隨時查看對方手機",
+    "由一方決定大小事",
+    "互相尊重與信任",
+    "每天都要見面"
+   ],
+   "answer": "互相尊重與信任",
+   "explanation": "尊重和信任讓雙方都能保有自己的想法和空間。"
+  },
+  {
+   "id": "g8-health-098",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "有人從高處摔下來，喊脖子很痛，可以馬上扶他坐起來嗎？",
+   "answer": "否",
+   "explanation": "可能傷到頸椎，要請他不要動，等救護人員來固定。"
+  },
+  {
+   "id": "g8-health-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "皮膚被強酸或強鹼噴到時，第一步應該怎麼做？",
+   "options": [
+    "用乾布用力擦拭",
+    "塗上相反性質的液體",
+    "貼上膠布隔絕",
+    "用大量清水沖洗"
+   ],
+   "answer": "用大量清水沖洗",
+   "explanation": "要立刻用流動的水沖掉，不可自行中和，再盡快就醫。"
+  },
+  {
+   "id": "g8-health-100",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "家人都沒有癌症病史，自己仍然可能得癌症嗎？",
+   "answer": "是",
+   "explanation": "癌症也和年齡、菸酒、飲食、環境等因素有關。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

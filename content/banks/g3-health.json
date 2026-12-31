@@ -1,0 +1,1260 @@
+{
+ "id": "g3-health",
+ "title": "108 課綱 3 年級健康與體育",
+ "grade": 3,
+ "subject": "健體",
+ "questions": [
+  {
+   "id": "g3-health-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "停好車要打開車門以前，先做哪件事最重要？",
+   "options": [
+    "先拿好書包",
+    "用力推開車門",
+    "先看後方來車",
+    "先把腳伸出去"
+   ],
+   "answer": "先看後方來車",
+   "explanation": "突然打開車門，後面的機車或腳踏車可能會撞上。"
+  },
+  {
+   "id": "g3-health-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下面哪一項最可能是遺傳來的？",
+   "options": [
+    "眼睛的顏色",
+    "喜歡的歌曲",
+    "會寫的國字",
+    "會騎腳踏車"
+   ],
+   "answer": "眼睛的顏色",
+   "explanation": "眼睛的顏色是天生的，騎車、寫字要靠後天學習。"
+  },
+  {
+   "id": "g3-health-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "看到電視上的炸雞廣告就很想吃，這是受到什麼影響？",
+   "options": [
+    "季節",
+    "宗教",
+    "遺傳",
+    "媒體"
+   ],
+   "answer": "媒體",
+   "explanation": "電視和網路廣告屬於媒體，常會影響我們想吃什麼。"
+  },
+  {
+   "id": "g3-health-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "吃藥後全身起紅疹，下一步怎麼做最好？",
+   "options": [
+    "再多吃一顆",
+    "停藥並趕快就醫",
+    "換同學的藥吃",
+    "全部吃完再說"
+   ],
+   "answer": "停藥並趕快就醫",
+   "explanation": "先停藥，帶著藥袋去看醫生，並記住是哪一種藥。"
+  },
+  {
+   "id": "g3-health-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "暖身活動應該在什麼時候做？",
+   "options": [
+    "運動開始以前",
+    "準備睡覺以前",
+    "運動結束以後",
+    "剛剛吃飽以後"
+   ],
+   "answer": "運動開始以前",
+   "explanation": "先暖身讓身體熱起來，運動時比較不會受傷。"
+  },
+  {
+   "id": "g3-health-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "同班同學年齡差不多，身高卻不一樣，哪個說法正確？",
+   "options": [
+    "矮的人一定挑食",
+    "高的人年紀較大",
+    "身高都由運動決定",
+    "成長速度各不相同"
+   ],
+   "answer": "成長速度各不相同",
+   "explanation": "每個人受遺傳和生活習慣影響，成長的快慢不同。"
+  },
+  {
+   "id": "g3-health-007",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "得過一次流感，就再也不會得流感了嗎？",
+   "answer": "否",
+   "explanation": "流感病毒有很多種，又常常改變，得過還是可能再得。"
+  },
+  {
+   "id": "g3-health-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "社區藥局除了領藥，還可以得到哪一種幫助？",
+   "options": [
+    "補牙洗牙",
+    "詢問用藥問題",
+    "寄送包裹",
+    "辦理借書"
+   ],
+   "answer": "詢問用藥問題",
+   "explanation": "社區藥局有藥師，可以回答大家的用藥問題。"
+  },
+  {
+   "id": "g3-health-009",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "擤鼻涕時，哪一種做法對耳朵比較安全？",
+   "options": [
+    "捏緊兩邊用力擤",
+    "閉著嘴巴用力擤",
+    "一次輕輕擤一邊",
+    "連續快速用力擤"
+   ],
+   "answer": "一次輕輕擤一邊",
+   "explanation": "兩邊一起用力，壓力會把鼻涕推向耳朵。"
+  },
+  {
+   "id": "g3-health-010",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "把水果打成果汁再過濾，會少掉一些纖維嗎？",
+   "answer": "是",
+   "explanation": "過濾會把果渣和纖維去掉，直接吃水果比較好。"
+  },
+  {
+   "id": "g3-health-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "夏天西瓜盛產又便宜，所以常買西瓜，這是受什麼影響？",
+   "options": [
+    "廣告",
+    "宗教",
+    "朋友",
+    "季節"
+   ],
+   "answer": "季節",
+   "explanation": "當季的蔬果產量多，通常新鮮又便宜。"
+  },
+  {
+   "id": "g3-health-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "孩子的長相常常和爸爸或媽媽有點像，主要是因為什麼？",
+   "options": [
+    "遺傳",
+    "穿一樣的衣服",
+    "吃一樣的菜",
+    "住在一起"
+   ],
+   "answer": "遺傳",
+   "explanation": "父母會把一些身體特徵傳給孩子，這就是遺傳。"
+  },
+  {
+   "id": "g3-health-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "人在哪一個階段，開始學說話和走路？",
+   "options": [
+    "成年期",
+    "嬰幼兒期",
+    "老年期",
+    "青少年期"
+   ],
+   "answer": "嬰幼兒期",
+   "explanation": "大多數人在一歲前後開始學走路，也開始學說話。"
+  },
+  {
+   "id": "g3-health-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在臺灣走到沒有紅綠燈的路口，過馬路時要先看哪一邊？",
+   "options": [
+    "上面",
+    "右邊",
+    "左邊",
+    "後面"
+   ],
+   "answer": "左邊",
+   "explanation": "在臺灣車子靠右走，先從左邊過來，所以先看左、再看右。"
+  },
+  {
+   "id": "g3-health-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "流感病人咳嗽時沒有遮口鼻，主要靠什麼把病傳給別人？",
+   "options": [
+    "蚊子",
+    "灰塵",
+    "汗水",
+    "飛沫"
+   ],
+   "answer": "飛沫",
+   "explanation": "咳嗽和打噴嚏會噴出帶有病菌的飛沫。"
+  },
+  {
+   "id": "g3-health-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "大車轉彎時，後輪會比前輪更靠近內側，這叫做什麼？",
+   "options": [
+    "車道線",
+    "內輪差",
+    "煞車距離",
+    "視力差"
+   ],
+   "answer": "內輪差",
+   "explanation": "轉彎時要離大車遠一點，才不會被後輪壓到。"
+  },
+  {
+   "id": "g3-health-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一直替同學取難聽的綽號來嘲笑他，是哪一種霸凌？",
+   "options": [
+    "網路霸凌",
+    "關係霸凌",
+    "言語霸凌",
+    "肢體霸凌"
+   ],
+   "answer": "言語霸凌",
+   "explanation": "用說的話傷害別人，屬於言語霸凌。"
+  },
+  {
+   "id": "g3-health-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "得流感的人出現哪一種情形，要馬上去醫院？",
+   "options": [
+    "呼吸很困難",
+    "流一點鼻水",
+    "有點想睡覺",
+    "打一個噴嚏"
+   ],
+   "answer": "呼吸很困難",
+   "explanation": "呼吸困難是危險的警訊，要馬上送醫。"
+  },
+  {
+   "id": "g3-health-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "到草叢多的地方活動，怎麼穿最能防蚊蟲？",
+   "options": [
+    "深色短袖短褲",
+    "背心和拖鞋",
+    "淺色長袖長褲",
+    "短裙和涼鞋"
+   ],
+   "answer": "淺色長袖長褲",
+   "explanation": "長袖長褲遮住皮膚，淺色也比較不會吸引蚊子。"
+  },
+  {
+   "id": "g3-health-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "牙齒最外面、最堅硬的一層，叫做什麼？",
+   "options": [
+    "琺瑯質",
+    "牙菌斑",
+    "牙根",
+    "牙齦"
+   ],
+   "answer": "琺瑯質",
+   "explanation": "琺瑯質像盔甲一樣保護牙齒，但會被細菌產生的酸破壞。"
+  },
+  {
+   "id": "g3-health-021",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "去年打過流感疫苗，今年就不用再打了嗎？",
+   "answer": "否",
+   "explanation": "流感病毒常常改變，疫苗保護力也會下降，所以要每年接種。"
+  },
+  {
+   "id": "g3-health-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "流行性感冒是由什麼引起的？",
+   "options": [
+    "花粉",
+    "塵蟎",
+    "蚊子",
+    "病毒"
+   ],
+   "answer": "病毒",
+   "explanation": "流感是流感病毒引起的，會在人和人之間傳染。"
+  },
+  {
+   "id": "g3-health-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "有人在太陽下中暑了，第一步應該怎麼做？",
+   "options": [
+    "幫他蓋厚棉被",
+    "帶他到陰涼處",
+    "叫他跑步流汗",
+    "讓他繼續曬"
+   ],
+   "answer": "帶他到陰涼處",
+   "explanation": "先離開高溫的地方，再鬆開衣服、幫他降溫，情況嚴重就打 119。"
+  },
+  {
+   "id": "g3-health-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "脫下用過的口罩時，手應該拿哪裡？",
+   "options": [
+    "兩邊的耳帶",
+    "口罩的外面",
+    "口罩的正中間",
+    "口罩的裡面"
+   ],
+   "answer": "兩邊的耳帶",
+   "explanation": "口罩表面可能有病菌，拿著耳帶脫下，丟掉後再洗手。"
+  },
+  {
+   "id": "g3-health-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "山區連續下大雨，要特別小心哪一種災害？",
+   "options": [
+    "雪崩",
+    "土石流",
+    "沙塵暴",
+    "火山爆發"
+   ],
+   "answer": "土石流",
+   "explanation": "大量雨水會讓山上的泥土和石頭一起往下衝。"
+  },
+  {
+   "id": "g3-health-026",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "人變老以後，就不能再學新的東西了嗎？",
+   "answer": "否",
+   "explanation": "年紀大了還是可以學習新事物，很多長輩也在上課和運動。"
+  },
+  {
+   "id": "g3-health-027",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在社區藥局裡，哪一種專業人員可以教我們怎麼用藥？",
+   "options": [
+    "護理師",
+    "營養師",
+    "藥師",
+    "牙醫師"
+   ],
+   "answer": "藥師",
+   "explanation": "藥師了解藥品的用法，有用藥問題可以請教藥師。"
+  },
+  {
+   "id": "g3-health-028",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在停車場的車子中間玩躲貓貓，安全嗎？",
+   "answer": "否",
+   "explanation": "車子可能突然開動，司機也看不到躲著的小朋友。"
+  },
+  {
+   "id": "g3-health-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種生活習慣最能幫助身體長高？",
+   "options": [
+    "天天喝汽水",
+    "整天坐著看書",
+    "只吃喜歡的菜",
+    "早睡又常運動"
+   ],
+   "answer": "早睡又常運動",
+   "explanation": "睡眠、運動和均衡飲食，都能幫助身體成長。"
+  },
+  {
+   "id": "g3-health-030",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "被同學霸凌時，可以告訴老師或家人嗎？",
+   "answer": "是",
+   "explanation": "被霸凌不是你的錯，告訴信任的大人才能得到幫助。"
+  },
+  {
+   "id": "g3-health-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "戴口罩時，有鼻梁壓條的那一邊要放在哪裡？",
+   "options": [
+    "左邊靠近耳朵",
+    "下方靠近下巴",
+    "上方靠近鼻子",
+    "右邊靠近耳朵"
+   ],
+   "answer": "上方靠近鼻子",
+   "explanation": "壓條要放在鼻梁上，再壓一壓，讓口罩貼緊臉。"
+  },
+  {
+   "id": "g3-health-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想預防近視，下課時做哪一件事最有幫助？",
+   "options": [
+    "到戶外活動",
+    "繼續看書",
+    "玩手機遊戲",
+    "在座位上畫圖"
+   ],
+   "answer": "到戶外活動",
+   "explanation": "到戶外看遠方，讓眼睛休息，能幫助預防近視。"
+  },
+  {
+   "id": "g3-health-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "浴室地板溼溼的，放哪一樣東西可以預防跌倒？",
+   "options": [
+    "塑膠袋",
+    "報紙",
+    "香皂",
+    "止滑墊"
+   ],
+   "answer": "止滑墊",
+   "explanation": "止滑墊能增加摩擦，讓人站得比較穩。"
+  },
+  {
+   "id": "g3-health-034",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "使用牙線時，牙線要貼著哪裡上下滑動？",
+   "options": [
+    "舌頭的表面",
+    "牙齒的側面",
+    "嘴唇的內側",
+    "牙齒的咬合面"
+   ],
+   "answer": "牙齒的側面",
+   "explanation": "牙縫的髒東西黏在牙齒側面，牙線要貼著側面刮。"
+  },
+  {
+   "id": "g3-health-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吃了不乾淨的食物後又吐又拉肚子，最可能得了什麼病？",
+   "options": [
+    "腸胃炎",
+    "鼻炎",
+    "中耳炎",
+    "結膜炎"
+   ],
+   "answer": "腸胃炎",
+   "explanation": "吃到有病菌的食物，容易引起腸胃炎。"
+  },
+  {
+   "id": "g3-health-036",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在空地上燒垃圾，會產生傷害健康的氣體嗎？",
+   "answer": "是",
+   "explanation": "燃燒塑膠等垃圾會產生有毒氣體，還會汙染空氣。"
+  },
+  {
+   "id": "g3-health-037",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "已經近視的人，還需要好好保護眼睛嗎？",
+   "answer": "是",
+   "explanation": "不好好保護，度數會繼續加深，也比較容易有眼睛疾病。"
+  },
+  {
+   "id": "g3-health-038",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "雙胞胎長大以後，身高和體重也可能不一樣嗎？",
+   "answer": "是",
+   "explanation": "雙胞胎也是兩個不同的人，成長的情形可能不一樣。"
+  },
+  {
+   "id": "g3-health-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下面哪一種情形，最符合「霸凌」的意思？",
+   "options": [
+    "比賽時輸給對方",
+    "一直故意排擠別人",
+    "兩人第一次吵架",
+    "不小心撞到同學"
+   ],
+   "answer": "一直故意排擠別人",
+   "explanation": "持續又故意地欺負或排擠別人，才是霸凌。"
+  },
+  {
+   "id": "g3-health-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想少吃一點油，點哪一道菜最合適？",
+   "options": [
+    "鹽酥雞",
+    "炸薯條",
+    "清蒸魚",
+    "炸排骨"
+   ],
+   "answer": "清蒸魚",
+   "explanation": "清蒸不用很多油，油炸的菜會吸進許多油。"
+  },
+  {
+   "id": "g3-health-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "腸胃炎的病菌，最常怎麼進到人的身體？",
+   "options": [
+    "被蚊子叮進去",
+    "從頭髮鑽進去",
+    "從耳朵跑進去",
+    "從嘴巴吃進去"
+   ],
+   "answer": "從嘴巴吃進去",
+   "explanation": "手或食物沾到病菌，再吃進嘴裡就會生病，所以要洗手。"
+  },
+  {
+   "id": "g3-health-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "吃堅果對身體好，「我的餐盤」建議每餐大約吃多少？",
+   "options": [
+    "一個手掌",
+    "一茶匙",
+    "一大碗",
+    "一個拳頭"
+   ],
+   "answer": "一茶匙",
+   "explanation": "堅果油脂多，每餐一茶匙就夠了。"
+  },
+  {
+   "id": "g3-health-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想清除兩顆牙齒中間的髒東西，用什麼最好？",
+   "options": [
+    "牙線",
+    "衛生紙",
+    "漱口水",
+    "棉花棒"
+   ],
+   "answer": "牙線",
+   "explanation": "牙刷刷不到牙縫，牙線可以伸進去清乾淨。"
+  },
+  {
+   "id": "g3-health-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "工廠排出的黑煙，最容易傷害人體的哪個部位？",
+   "options": [
+    "指甲",
+    "骨頭",
+    "肺",
+    "牙齒"
+   ],
+   "answer": "肺",
+   "explanation": "髒空氣會跟著呼吸進到肺裡，讓人咳嗽或氣喘。"
+  },
+  {
+   "id": "g3-health-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "寶寶在媽媽肚子裡，靠什麼得到養分？",
+   "options": [
+    "嘴巴",
+    "鼻子",
+    "皮膚",
+    "臍帶"
+   ],
+   "answer": "臍帶",
+   "explanation": "臍帶連接寶寶和媽媽，把養分和氧氣送給寶寶。"
+  },
+  {
+   "id": "g3-health-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「我的餐盤」裡，飯的分量要和哪一類食物一樣多？",
+   "options": [
+    "肉類",
+    "蔬菜",
+    "水果",
+    "堅果"
+   ],
+   "answer": "蔬菜",
+   "explanation": "口訣是「飯跟蔬菜一樣多」。"
+  },
+  {
+   "id": "g3-health-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臼齒長在嘴巴後面，又寬又平，主要用來做什麼？",
+   "options": [
+    "撕開食物",
+    "分泌口水",
+    "切斷食物",
+    "磨碎食物"
+   ],
+   "answer": "磨碎食物",
+   "explanation": "臼齒表面寬寬的，適合把食物磨碎。"
+  },
+  {
+   "id": "g3-health-048",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "這一次忘記吃藥，下一次可以自己吃兩倍的分量嗎？",
+   "answer": "否",
+   "explanation": "一次吃太多可能有危險，忘記吃藥要問醫師或藥師。"
+  },
+  {
+   "id": "g3-health-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "預防流感最有效的方法是什麼？",
+   "options": [
+    "接種流感疫苗",
+    "每天喝熱湯",
+    "多穿幾件衣服",
+    "多吃維他命"
+   ],
+   "answer": "接種流感疫苗",
+   "explanation": "接種疫苗能讓身體認識病毒，是預防流感最有效的方法。"
+  },
+  {
+   "id": "g3-health-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "室外空氣品質很差時，哪一種活動最應該暫停？",
+   "options": [
+    "在家裡畫圖",
+    "在室內下棋",
+    "在操場跑步",
+    "在教室看書"
+   ],
+   "answer": "在操場跑步",
+   "explanation": "跑步時會吸進更多空氣，也就吸進更多髒東西。"
+  },
+  {
+   "id": "g3-health-051",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "領到藥以後，要核對藥袋上的姓名是不是自己嗎？",
+   "answer": "是",
+   "explanation": "拿錯藥很危險，領藥時要先核對姓名和用法。"
+  },
+  {
+   "id": "g3-health-052",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "把熱鍋的把手伸出爐臺外面，比較安全嗎？",
+   "answer": "否",
+   "explanation": "把手伸出來容易被撞到，讓熱湯打翻，應該轉向裡面。"
+  },
+  {
+   "id": "g3-health-053",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一直上吐下瀉的人，照顧時最要注意補充什麼？",
+   "options": [
+    "油脂",
+    "水分",
+    "纖維",
+    "糖果"
+   ],
+   "answer": "水分",
+   "explanation": "吐和拉肚子會流失很多水分，嚴重時會脫水。"
+  },
+  {
+   "id": "g3-health-054",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "每天都有認真刷牙，就可以完全不用牙線嗎？",
+   "answer": "否",
+   "explanation": "牙刷刷不到牙縫，還是要用牙線把牙縫清乾淨。"
+  },
+  {
+   "id": "g3-health-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大部分的藥品，應該放在哪裡保存？",
+   "options": [
+    "陰涼乾燥的地方",
+    "陽光照到的窗邊",
+    "熱熱的瓦斯爐旁",
+    "潮溼的浴室"
+   ],
+   "answer": "陰涼乾燥的地方",
+   "explanation": "高溫、潮溼和陽光，都可能讓藥品變質。"
+  },
+  {
+   "id": "g3-health-056",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "有些藥配葡萄柚汁一起吃，可能會怎麼樣？",
+   "options": [
+    "藥變得好消化",
+    "藥變成維生素",
+    "藥完全沒味道",
+    "改變藥的效果"
+   ],
+   "answer": "改變藥的效果",
+   "explanation": "葡萄柚會影響身體處理某些藥，讓作用太強而有危險。"
+  },
+  {
+   "id": "g3-health-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "藥袋上寫「每日 3 次，每次 2 顆」，一天總共要吃幾顆？",
+   "options": [
+    "5 顆",
+    "3 顆",
+    "6 顆",
+    "2 顆"
+   ],
+   "answer": "6 顆",
+   "explanation": "一天吃 3 次，每次 2 顆，3×2＝6，總共 6 顆。"
+  },
+  {
+   "id": "g3-health-058",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "得腸胃炎的人，上完廁所更要用肥皂把手洗乾淨嗎？",
+   "answer": "是",
+   "explanation": "糞便裡有病菌，沒洗乾淨就可能傳給家人和同學。"
+  },
+  {
+   "id": "g3-health-059",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "每個人都會慢慢變老嗎？",
+   "answer": "是",
+   "explanation": "變老是人生自然的過程，頭髮變白、皮膚變皺都很正常。"
+  },
+  {
+   "id": "g3-health-060",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "近視以後，只要長大成人，視力就會自己恢復嗎？",
+   "answer": "否",
+   "explanation": "眼球變長以後不會自己變回來，要控制度數，不讓它加深。"
+  },
+  {
+   "id": "g3-health-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "近視的人沒戴眼鏡時，看哪裡的東西會模糊？",
+   "options": [
+    "手上",
+    "近處",
+    "書桌上",
+    "遠處"
+   ],
+   "answer": "遠處",
+   "explanation": "近視的人看近的東西比較清楚，看遠的東西會模糊。"
+  },
+  {
+   "id": "g3-health-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "教育部的反霸凌專線是哪一支？",
+   "options": [
+    "1953",
+    "1922",
+    "1968",
+    "1950"
+   ],
+   "answer": "1953",
+   "explanation": "1953 是反霸凌專線，1922 是防疫專線，1950 是消費者專線。"
+  },
+  {
+   "id": "g3-health-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一群人約好都不理某一位同學，這是哪一種霸凌？",
+   "options": [
+    "財物霸凌",
+    "關係霸凌",
+    "網路霸凌",
+    "肢體霸凌"
+   ],
+   "answer": "關係霸凌",
+   "explanation": "故意排擠、孤立別人，破壞他和大家的關係，是關係霸凌。"
+  },
+  {
+   "id": "g3-health-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "心情很差時，哪個方法能抒發情緒又不傷害人？",
+   "options": [
+    "罵弟弟妹妹",
+    "整天不吃東西",
+    "去跑步或聽音樂",
+    "用力摔東西"
+   ],
+   "answer": "去跑步或聽音樂",
+   "explanation": "運動、聽音樂或找人聊聊，都能讓心情慢慢平靜。"
+  },
+  {
+   "id": "g3-health-065",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「我的餐盤」裡，蔬菜的分量要比水果多一點嗎？",
+   "answer": "是",
+   "explanation": "口訣是「菜比水果多一點」。"
+  },
+  {
+   "id": "g3-health-066",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "家裡過期的一般藥丸，怎麼處理最合適？",
+   "options": [
+    "混茶葉渣密封丟棄",
+    "倒進馬桶沖掉",
+    "磨成粉倒水槽",
+    "埋進花盆裡"
+   ],
+   "answer": "混茶葉渣密封丟棄",
+   "explanation": "把藥丸和茶葉渣混在一起密封，再跟一般垃圾丟掉。"
+  },
+  {
+   "id": "g3-health-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看到廣告說「吃了一星期就長高」，怎麼做比較好？",
+   "options": [
+    "趕快多買幾包",
+    "每天加倍吃",
+    "先懷疑並查證",
+    "分給全班試吃"
+   ],
+   "answer": "先懷疑並查證",
+   "explanation": "廣告可能誇大，可以先問師長或查可靠的資料。"
+  },
+  {
+   "id": "g3-health-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "做伸展動作時，怎麼做比較正確？",
+   "options": [
+    "拉到非常痛",
+    "全程閉住呼吸",
+    "快速用力彈震",
+    "慢慢拉再停一下"
+   ],
+   "answer": "慢慢拉再停一下",
+   "explanation": "慢慢拉到有點緊，停一下並保持呼吸，才不容易拉傷。"
+  },
+  {
+   "id": "g3-health-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "空氣品質指標出現紅色，表示空氣怎麼樣？",
+   "options": [
+    "品質良好",
+    "對大家都不健康",
+    "只對病人不健康",
+    "品質普通"
+   ],
+   "answer": "對大家都不健康",
+   "explanation": "紅色表示對所有人的健康都有影響，要減少戶外活動。"
+  },
+  {
+   "id": "g3-health-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "晚餐有飯、煎魚和滷豆腐，依照「我的餐盤」最該再加什麼？",
+   "options": [
+    "炒麵和稀飯",
+    "荷包蛋和豆乾",
+    "香腸和貢丸",
+    "炒青菜和水果"
+   ],
+   "answer": "炒青菜和水果",
+   "explanation": "這一餐已有全穀雜糧和豆魚蛋肉，還缺少蔬菜和水果。"
+  },
+  {
+   "id": "g3-health-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在操場聽到打雷，應該怎麼做？",
+   "options": [
+    "進到室內",
+    "撐開雨傘",
+    "站在旗桿旁",
+    "躲到大樹下"
+   ],
+   "answer": "進到室內",
+   "explanation": "空曠的地方、大樹和旗桿都容易被雷打到，要進到室內。"
+  },
+  {
+   "id": "g3-health-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "接力賽跑時，跑完的人要把什麼交給下一位？",
+   "options": [
+    "哨子",
+    "接力棒",
+    "號碼布",
+    "計時器"
+   ],
+   "answer": "接力棒",
+   "explanation": "接力賽每一棒跑者都要把接力棒交給下一位。"
+  },
+  {
+   "id": "g3-health-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「我的餐盤」口訣說，每餐水果大約要吃多少？",
+   "options": [
+    "一個指節大",
+    "一茶匙",
+    "一個拳頭大",
+    "三個拳頭大"
+   ],
+   "answer": "一個拳頭大",
+   "explanation": "每餐吃大約一個拳頭大的水果，分量剛剛好。"
+  },
+  {
+   "id": "g3-health-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一個例子，是因為宗教信仰影響飲食？",
+   "options": [
+    "太辣所以不吃",
+    "信佛教所以吃素",
+    "太貴所以不買",
+    "太遠所以不去"
+   ],
+   "answer": "信佛教所以吃素",
+   "explanation": "有些宗教對吃的東西有規定，會影響人們選擇食物。"
+  },
+  {
+   "id": "g3-health-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "參加拔河比賽時，哪一種做法最危險？",
+   "options": [
+    "身體稍微後傾",
+    "雙手握緊繩子",
+    "聽口令再出力",
+    "把繩子纏在手上"
+   ],
+   "answer": "把繩子纏在手上",
+   "explanation": "繩子突然拉緊時，纏住的手來不及鬆開，會受重傷。"
+  },
+  {
+   "id": "g3-health-076",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "天氣很冷時，更需要把暖身做充足嗎？",
+   "answer": "是",
+   "explanation": "天冷時肌肉比較僵硬，暖身要做久一點，才不容易受傷。"
+  },
+  {
+   "id": "g3-health-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看病時，哪一件事一定要告訴醫師？",
+   "options": [
+    "對哪些藥過敏",
+    "家裡有幾個人",
+    "喜歡哪種口味",
+    "今天穿什麼"
+   ],
+   "answer": "對哪些藥過敏",
+   "explanation": "醫師知道你對哪些藥過敏，才能避開那些藥。"
+  },
+  {
+   "id": "g3-health-078",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "乳牙蛀得很嚴重，也可能影響後來長出的恆牙嗎？",
+   "answer": "是",
+   "explanation": "乳牙下面就是準備長出來的恆牙，所以乳牙也要保護。"
+  },
+  {
+   "id": "g3-health-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "發現看黑板變模糊，最好先怎麼做？",
+   "options": [
+    "請老師把字寫大",
+    "自己買眼藥水",
+    "請眼科醫師檢查",
+    "借同學的眼鏡"
+   ],
+   "answer": "請眼科醫師檢查",
+   "explanation": "眼科醫師能找出看不清楚的原因，再決定怎麼處理。"
+  },
+  {
+   "id": "g3-health-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "虎頭蜂在身邊飛，哪一種做法比較安全？",
+   "options": [
+    "用水噴牠",
+    "用手拍打牠",
+    "拿石頭丟牠",
+    "安靜離開不揮趕"
+   ],
+   "answer": "安靜離開不揮趕",
+   "explanation": "揮趕會激怒虎頭蜂，要保持安靜，趕快離開那裡。"
+  },
+  {
+   "id": "g3-health-081",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "溪邊沒有下雨，但上游正下大雨，這裡也可能有危險嗎？",
+   "answer": "是",
+   "explanation": "上游的雨水會流下來，讓溪水突然暴漲。"
+  },
+  {
+   "id": "g3-health-082",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "中耳炎最常在得了哪一種病之後發生？",
+   "options": [
+    "近視",
+    "感冒",
+    "扭傷",
+    "蛀牙"
+   ],
+   "answer": "感冒",
+   "explanation": "感冒時鼻子和喉嚨發炎，容易影響到中耳。"
+  },
+  {
+   "id": "g3-health-083",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "感冒還沒好，又覺得耳朵悶痛、聽不清楚，怎麼做最好？",
+   "options": [
+    "用力擤鼻涕",
+    "用棉花棒挖耳朵",
+    "請醫師檢查耳朵",
+    "在耳朵裡滴水"
+   ],
+   "answer": "請醫師檢查耳朵",
+   "explanation": "這可能是中耳炎，要請醫師檢查，不能自己亂挖。"
+  },
+  {
+   "id": "g3-health-084",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "中藥是天然的，所以可以隨便和西藥一起吃嗎？",
+   "answer": "否",
+   "explanation": "中藥和西藥可能互相影響，一起吃以前要先問醫師或藥師。"
+  },
+  {
+   "id": "g3-health-085",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "只有住在工廠旁邊的人，才會受空氣汙染影響嗎？",
+   "answer": "否",
+   "explanation": "風會把髒空氣吹到很遠的地方，大家都可能受影響。"
+  },
+  {
+   "id": "g3-health-086",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "人生階段中，兒童期之後接著是哪一期？",
+   "options": [
+    "青少年期",
+    "幼兒期",
+    "嬰兒期",
+    "老年期"
+   ],
+   "answer": "青少年期",
+   "explanation": "人會經過嬰兒、幼兒、兒童、青少年、成年和老年。"
+  },
+  {
+   "id": "g3-health-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "劇烈運動後做緩和伸展，主要有什麼幫助？",
+   "options": [
+    "讓流汗更多",
+    "讓心跳更快",
+    "讓骨頭變軟",
+    "幫助肌肉放鬆"
+   ],
+   "answer": "幫助肌肉放鬆",
+   "explanation": "慢慢伸展可以放鬆緊繃的肌肉，讓身體平靜下來。"
+  },
+  {
+   "id": "g3-health-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "和一般感冒比起來，流感比較常出現哪一種情形？",
+   "options": [
+    "只打幾個噴嚏",
+    "只流一點鼻水",
+    "高燒又全身痠痛",
+    "只有喉嚨癢"
+   ],
+   "answer": "高燒又全身痠痛",
+   "explanation": "流感發作比較快，常會發高燒、頭痛和肌肉痠痛。"
+  },
+  {
+   "id": "g3-health-089",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "河水被有毒的廢水汙染，毒物最可能怎麼進到人體？",
+   "options": [
+    "吃到河裡的魚",
+    "在橋上看風景",
+    "在河邊散步",
+    "在岸邊拍照"
+   ],
+   "answer": "吃到河裡的魚",
+   "explanation": "魚的身體裡會累積毒物，人吃了魚也會受害。"
+  },
+  {
+   "id": "g3-health-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把藥從原來的藥袋拿出來混在一起放，有什麼壞處？",
+   "options": [
+    "藥會變得比較苦",
+    "容易拿錯藥",
+    "藥會變得比較大",
+    "藥會變得比較多"
+   ],
+   "answer": "容易拿錯藥",
+   "explanation": "少了藥袋，就不知道是誰的藥、該怎麼吃，容易弄錯。"
+  },
+  {
+   "id": "g3-health-091",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "常常運動，可以讓骨骼變得更強壯嗎？",
+   "answer": "是",
+   "explanation": "跑跳時骨骼受到刺激，會長得更結實。"
+  },
+  {
+   "id": "g3-health-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "寶寶出生以前，住在媽媽身體的哪個地方？",
+   "options": [
+    "子宮",
+    "肺",
+    "胃",
+    "大腸"
+   ],
+   "answer": "子宮",
+   "explanation": "寶寶在媽媽的子宮裡慢慢長大，出生以後才離開。"
+  },
+  {
+   "id": "g3-health-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "門牙扁扁的像小鏟子，主要用來做什麼？",
+   "options": [
+    "分泌口水",
+    "切斷食物",
+    "磨碎食物",
+    "攪拌食物"
+   ],
+   "answer": "切斷食物",
+   "explanation": "門牙負責咬斷食物，後面的臼齒負責磨碎。"
+  },
+  {
+   "id": "g3-health-094",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "被蛇咬傷後，哪一種做法正確？",
+   "options": [
+    "割開傷口放血",
+    "用嘴吸出毒液",
+    "在傷口放冰塊",
+    "記住特徵快就醫"
+   ],
+   "answer": "記住特徵快就醫",
+   "explanation": "記住蛇的樣子，醫師才知道怎麼治療。"
+  },
+  {
+   "id": "g3-health-095",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "準備洗澡水時，怎麼放水比較不會被燙傷？",
+   "options": [
+    "只放熱水",
+    "先熱水再冷水",
+    "先冷水再熱水",
+    "先坐進去再放水"
+   ],
+   "answer": "先冷水再熱水",
+   "explanation": "先放熱水，不小心碰到就會燙傷，所以先放冷水。"
+  },
+  {
+   "id": "g3-health-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一直近距離用眼而近視，眼球通常會發生什麼變化？",
+   "options": [
+    "顏色變深",
+    "前後變短",
+    "變成方形",
+    "前後變長"
+   ],
+   "answer": "前後變長",
+   "explanation": "眼球前後變長，遠方的影像就無法清楚落在眼底。"
+  },
+  {
+   "id": "g3-health-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "流感流行時，教室的窗戶怎麼做比較好？",
+   "options": [
+    "貼上色紙",
+    "常打開通風",
+    "掛上厚窗簾",
+    "全部關緊"
+   ],
+   "answer": "常打開通風",
+   "explanation": "空氣流通，病毒比較不會一直留在教室裡。"
+  },
+  {
+   "id": "g3-health-098",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一家人的年齡和活動量不同，需要吃的分量也可能不同嗎？",
+   "answer": "是",
+   "explanation": "年齡、活動量不同，身體需要的食物分量也不同。"
+  },
+  {
+   "id": "g3-health-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "人的一生中，哪個時候身高長得最快？",
+   "options": [
+    "出生後第一年",
+    "二十歲時",
+    "五十歲時",
+    "小學一年級"
+   ],
+   "answer": "出生後第一年",
+   "explanation": "嬰兒出生後第一年長得最快，大約會長高 20 多公分。"
+  },
+  {
+   "id": "g3-health-100",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "被蜂螫以後覺得呼吸困難，要馬上打 119 嗎？",
+   "answer": "是",
+   "explanation": "這可能是嚴重的過敏反應，會有生命危險。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

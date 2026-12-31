@@ -2,27 +2,29 @@ import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-grou
 import { cn } from "@/lib/utils";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 
-interface CoinsOrderProps{
-    isOrdered:boolean,
-    setIsOrdered:(isOrdered: boolean) => void
-}
+const LABELS = {
+  ordered: "由小到大",
+  random: "隨機排列",
+};
 
-export const CoinsOrder:React.FC<CoinsOrderProps> = ({isOrdered, setIsOrdered}) => {
-  const labels = {
-    ordered: "按順序排列（由小到大）",
-    random: "隨機排列",
-  };
-
+export function CoinsOrder({
+  isOrdered,
+  setIsOrdered,
+}: {
+  isOrdered: boolean;
+  setIsOrdered: (isOrdered: boolean) => void;
+}) {
   return (
     <div className="space-y-2">
-      <h3 className="mb-2 text-sm font-medium text-foreground">硬幣排列</h3>
+      <h4 className="text-ink text-sm font-medium">錢的排列</h4>
       <RadioGroup
+        aria-label="錢的排列"
         value={isOrdered ? "ordered" : "random"}
         onValueChange={(value) => setIsOrdered(value === "ordered")}
         className="space-y-2"
       >
-        {Object.entries(labels).map(([value, label]) => (
-          <label key={value} className="group" htmlFor={`order-${value}`}>
+        {Object.entries(LABELS).map(([value, label]) => (
+          <label key={value} className="group block" htmlFor={`order-${value}`}>
             <div
               className={cn(
                 "flex w-full cursor-pointer items-center space-x-2 rounded-full border p-2 transition-colors",
@@ -36,5 +38,5 @@ export const CoinsOrder:React.FC<CoinsOrderProps> = ({isOrdered, setIsOrdered}) 
         ))}
       </RadioGroup>
     </div>
-  )
+  );
 }

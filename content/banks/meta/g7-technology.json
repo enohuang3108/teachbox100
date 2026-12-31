@@ -1,0 +1,319 @@
+{
+ "questions": {
+  "g7-technology-001": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-002": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-003": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-004": {
+   "topic": "資料搜尋與分析"
+  },
+  "g7-technology-005": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-006": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-007": {
+   "topic": "個資保護與資訊安全"
+  },
+  "g7-technology-008": {
+   "topic": "資料搜尋與分析"
+  },
+  "g7-technology-009": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-010": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-011": {
+   "topic": "科技的起源與社會"
+  },
+  "g7-technology-012": {
+   "topic": "產品選用與結構",
+   "source": "https://en.wikipedia.org/wiki/Arch"
+  },
+  "g7-technology-013": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-014": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-015": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-016": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-017": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-018": {
+   "topic": "科技的起源與社會",
+   "source": "https://en.wikipedia.org/wiki/Factory_system"
+  },
+  "g7-technology-019": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-020": {
+   "topic": "科技的起源與社會"
+  },
+  "g7-technology-021": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-022": {
+   "topic": "資料搜尋與分析",
+   "source": "https://support.google.com/websearch/answer/2466433"
+  },
+  "g7-technology-023": {
+   "topic": "科技的起源與社會",
+   "source": "https://en.wikipedia.org/wiki/Incandescent_light_bulb"
+  },
+  "g7-technology-024": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-025": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-026": {
+   "topic": "個資保護與資訊安全",
+   "source": "個人資料保護法第 3 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=3"
+  },
+  "g7-technology-027": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-028": {
+   "topic": "個資保護與資訊安全"
+  },
+  "g7-technology-029": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-030": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-031": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-032": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-033": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-034": {
+   "topic": "科技的起源與社會"
+  },
+  "g7-technology-035": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-036": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-037": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-038": {
+   "topic": "個資保護與資訊安全"
+  },
+  "g7-technology-039": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-040": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-041": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-042": {
+   "topic": "科技的起源與社會"
+  },
+  "g7-technology-043": {
+   "topic": "科技的起源與社會"
+  },
+  "g7-technology-044": {
+   "topic": "科技的起源與社會"
+  },
+  "g7-technology-045": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-046": {
+   "topic": "個資保護與資訊安全"
+  },
+  "g7-technology-047": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-048": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-049": {
+   "topic": "個資保護與資訊安全",
+   "source": "著作權法第 10、22 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=22"
+  },
+  "g7-technology-050": {
+   "topic": "資料搜尋與分析"
+  },
+  "g7-technology-051": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-052": {
+   "topic": "科技的起源與社會",
+   "source": "https://en.wikipedia.org/wiki/LED_lamp"
+  },
+  "g7-technology-053": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-054": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-055": {
+   "topic": "個資保護與資訊安全",
+   "source": "著作權法第 52、64 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&flno=64"
+  },
+  "g7-technology-056": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-057": {
+   "topic": "資料搜尋與分析"
+  },
+  "g7-technology-058": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-059": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-060": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-061": {
+   "topic": "個資保護與資訊安全",
+   "source": "個人資料保護法第 5 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=5"
+  },
+  "g7-technology-062": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-063": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-064": {
+   "topic": "產品選用與結構",
+   "source": "https://en.wikipedia.org/wiki/Suspension_bridge"
+  },
+  "g7-technology-065": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-066": {
+   "topic": "個資保護與資訊安全"
+  },
+  "g7-technology-067": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-068": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-069": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-070": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-071": {
+   "topic": "個資保護與資訊安全"
+  },
+  "g7-technology-072": {
+   "topic": "科技的起源與社會"
+  },
+  "g7-technology-073": {
+   "topic": "個資保護與資訊安全"
+  },
+  "g7-technology-074": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-075": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-076": {
+   "topic": "個資保護與資訊安全",
+   "source": "個人資料保護法第 2 條 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=2"
+  },
+  "g7-technology-077": {
+   "topic": "產品選用與結構",
+   "source": "經濟部能源署能源效率分級標示管理系統 https://ea03.moeaea.gov.tw/e0410/03/index.aspx"
+  },
+  "g7-technology-078": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-079": {
+   "topic": "科技的起源與社會"
+  },
+  "g7-technology-080": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-081": {
+   "topic": "個資保護與資訊安全"
+  },
+  "g7-technology-082": {
+   "topic": "程式語言與結構化程式"
+  },
+  "g7-technology-083": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-084": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-085": {
+   "topic": "個資保護與資訊安全",
+   "source": "https://creativecommons.org/licenses/by-nd/4.0/deed.zh-hant"
+  },
+  "g7-technology-086": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-087": {
+   "topic": "科技的起源與社會"
+  },
+  "g7-technology-088": {
+   "topic": "資料搜尋與分析"
+  },
+  "g7-technology-089": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-090": {
+   "topic": "產品選用與結構"
+  },
+  "g7-technology-091": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-092": {
+   "topic": "科技的起源與社會"
+  },
+  "g7-technology-093": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-094": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-095": {
+   "topic": "演算法基本概念"
+  },
+  "g7-technology-096": {
+   "topic": "創意設計圖與手工具"
+  },
+  "g7-technology-097": {
+   "topic": "科技的起源與社會",
+   "source": "https://en.wikipedia.org/wiki/Sundial"
+  },
+  "g7-technology-098": {
+   "topic": "個資保護與資訊安全",
+   "source": "https://creativecommons.org/share-your-work/cclicenses/"
+  },
+  "g7-technology-099": {
+   "topic": "個資保護與資訊安全"
+  },
+  "g7-technology-100": {
+   "topic": "程式語言與結構化程式"
+  }
+ }
+}

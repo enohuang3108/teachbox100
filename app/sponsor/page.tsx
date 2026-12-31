@@ -6,7 +6,7 @@ import { plainMetadata } from "@/lib/seo";
 
 export const metadata = plainMetadata({
   title: "買杯咖啡支持專案",
-  description: "TeachBox100 的教材全部免費。如果它幫上了你的課堂，歡迎請我喝杯咖啡。",
+  description: "教學箱子的教材全部免費。如果它幫上了你的課堂，歡迎請我喝杯咖啡。",
   path: "/sponsor",
   robots: { index: false },
 });

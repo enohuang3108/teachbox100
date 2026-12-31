@@ -1,5 +1,7 @@
 "use client";
 
+import { cn } from "@/lib/utils";
+
 export type AnswerFeedback = {
   kind: "correct" | "wrong";
   title: string;
@@ -12,12 +14,12 @@ export type AnswerFeedback = {
  * 答題回饋：一條斜貼的紙膠帶從左拉開，答對綠、答錯紅。
  * 答錯不搖 —— 答錯停得比答對久就夠了，不需要再用動作責備。
  */
-export function FeedbackOverlay({ feedback }: { feedback: AnswerFeedback }) {
+export function FeedbackOverlay({ feedback, className }: { feedback: AnswerFeedback; className?: string }) {
   const { kind, title, detail } = feedback;
 
   return (
     <div
-      className="password-fb absolute inset-0 z-10 flex items-center justify-center overflow-hidden rounded-3xl bg-paper/85"
+      className={cn("password-fb absolute inset-0 z-10 flex items-center justify-center overflow-hidden rounded-3xl bg-paper/85", className)}
       data-kind={kind}
       data-animated={feedback.animated || undefined}
       style={{ animationDuration: `${feedback.duration}ms` }}

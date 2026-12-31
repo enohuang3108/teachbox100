@@ -14,6 +14,17 @@ export function prizeRevealProgress(progress: number): number {
   return Math.min(1, Math.max(0, progress));
 }
 
+/** 封條撕開 k 成時，每一段變形各佔多少：寫進 weights（幾段就多長），相鄰兩段之間慢慢換過去 */
+export function peelWeights(k: number, weights: number[]) {
+  const n = weights.length, at = prizeRevealProgress(k) * n;
+  weights.fill(0);
+  if (at <= 1) { weights[0] = at; return weights; }
+  const low = Math.min(n - 1, Math.floor(at) - 1), rest = at - Math.floor(at);
+  weights[low] = 1 - rest;
+  if (low < n - 1) weights[low + 1] = rest;
+  return weights;
+}
+
 /** 將撕開距離均分為固定格數，音效判斷不受螢幕／票券寬度影響。 */
 export function tearSoundSegment(progress: number): number {
   return Math.floor(prizeRevealProgress(progress) * TEAR_SOUND_SEGMENTS);

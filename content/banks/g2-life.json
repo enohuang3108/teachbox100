@@ -1,0 +1,1275 @@
+{
+ "id": "g2-life",
+ "title": "108 課綱 2 年級生活",
+ "grade": 2,
+ "subject": "生活",
+ "questions": [
+  {
+   "id": "g2-life-001",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "失火時已經逃到外面了，可以再跑回去拿玩具嗎？",
+   "answer": "否",
+   "explanation": "東西可以再買，逃出去就不要再回去。"
+  },
+  {
+   "id": "g2-life-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩盆一樣的豆苗，一盆澆水，一盆不澆，是想知道什麼？",
+   "options": [
+    "土要多少",
+    "要不要花盆",
+    "要不要晒太陽",
+    "要不要水"
+   ],
+   "answer": "要不要水",
+   "explanation": "只有澆水不一樣，就能看出水對豆苗重不重要。"
+  },
+  {
+   "id": "g2-life-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下面哪一樣東西，磁鐵吸不起來？",
+   "options": [
+    "鋁箔紙",
+    "縫衣針",
+    "釘子",
+    "迴紋針"
+   ],
+   "answer": "鋁箔紙",
+   "explanation": "鋁箔紙是鋁做的，磁鐵不會吸鋁。"
+  },
+  {
+   "id": "g2-life-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用手電筒照下面的東西，哪一個影子最黑？",
+   "options": [
+    "透明的塑膠片",
+    "厚紙板",
+    "透明玻璃",
+    "薄衛生紙"
+   ],
+   "answer": "厚紙板",
+   "explanation": "厚紙板擋住最多光，影子最黑。"
+  },
+  {
+   "id": "g2-life-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "看到有人掉進水裡，小朋友應該怎麼做？",
+   "options": [
+    "走進水裡拉他",
+    "不告訴別人",
+    "大聲叫大人來",
+    "自己跳下去救"
+   ],
+   "answer": "大聲叫大人來",
+   "explanation": "自己下水很危險，要大叫找大人，也請人打 119。"
+  },
+  {
+   "id": "g2-life-006",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "塑膠袋掉進海裡，過幾天就會消失嗎？",
+   "answer": "否",
+   "explanation": "塑膠很難消失，會在海裡留很久，傷害動物。"
+  },
+  {
+   "id": "g2-life-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想吹出很大的泡泡，要怎麼吹？",
+   "options": [
+    "慢慢輕輕吹",
+    "邊跑邊吹",
+    "用嘴巴吸",
+    "很用力吹"
+   ],
+   "answer": "慢慢輕輕吹",
+   "explanation": "慢慢吹，空氣一點一點進去，泡泡才不容易破。"
+  },
+  {
+   "id": "g2-life-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想一次買到青菜、魚和水果，去哪裡最適合？",
+   "options": [
+    "銀行",
+    "理髮店",
+    "菜市場",
+    "圖書館"
+   ],
+   "answer": "菜市場",
+   "explanation": "菜市場有很多攤位，賣各種新鮮的食物。"
+  },
+  {
+   "id": "g2-life-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "很生氣的時候，先怎麼做比較好？",
+   "options": [
+    "亂丟東西",
+    "用力打人",
+    "大聲罵人",
+    "慢慢深呼吸"
+   ],
+   "answer": "慢慢深呼吸",
+   "explanation": "先深呼吸讓自己冷靜，再好好說出想法。"
+  },
+  {
+   "id": "g2-life-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下面哪一種食物，通常不是用米做的？",
+   "options": [
+    "米粉",
+    "吐司",
+    "湯圓",
+    "碗粿"
+   ],
+   "answer": "吐司",
+   "explanation": "吐司是用麵粉做的，米粉、碗粿、湯圓是用米做的。"
+  },
+  {
+   "id": "g2-life-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種水果的種子又小又多？",
+   "options": [
+    "芒果",
+    "火龍果",
+    "龍眼",
+    "荔枝"
+   ],
+   "answer": "火龍果",
+   "explanation": "火龍果有很多像黑芝麻的種子，其他三種只有一顆大種子。"
+  },
+  {
+   "id": "g2-life-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大人想把很多錢存起來，會去哪裡？",
+   "options": [
+    "菜市場",
+    "圖書館",
+    "公園",
+    "銀行"
+   ],
+   "answer": "銀行",
+   "explanation": "銀行和郵局都可以幫人存錢。"
+  },
+  {
+   "id": "g2-life-013",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鬼針草的果實會黏在褲子上，這樣對它有什麼好處？",
+   "options": [
+    "被帶到遠的地方",
+    "可以喝到水",
+    "可以變成花",
+    "不用再晒太陽"
+   ],
+   "answer": "被帶到遠的地方",
+   "explanation": "果實黏在人或動物身上，就能到別的地方發芽。"
+  },
+  {
+   "id": "g2-life-014",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "晴天時，身體擋住陽光，地上就會有影子嗎？",
+   "answer": "是",
+   "explanation": "東西擋住了光，照不到光的地方就是影子。"
+  },
+  {
+   "id": "g2-life-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "行人看到號誌上哪一種顏色的人，才可以過馬路？",
+   "options": [
+    "黃色",
+    "藍色",
+    "綠色",
+    "紅色"
+   ],
+   "answer": "綠色",
+   "explanation": "綠色的小人表示可以走，還是要先看左右。"
+  },
+  {
+   "id": "g2-life-016",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "把圓盤子拿在陽光下，斜著拿或立起來，影子都是圓的嗎？",
+   "answer": "否",
+   "explanation": "盤子立起來轉到側面時，影子會變成細長的樣子。"
+  },
+  {
+   "id": "g2-life-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用鏡子把陽光照到牆上，轉動鏡子，光點會怎麼樣？",
+   "options": [
+    "跟著移動",
+    "馬上消失",
+    "變成黑色",
+    "一直不動"
+   ],
+   "answer": "跟著移動",
+   "explanation": "鏡子的方向改變，光照到的地方也會改變。"
+  },
+  {
+   "id": "g2-life-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "地震停了，要從教室走到操場，可以用什麼保護頭？",
+   "options": [
+    "水壺",
+    "手帕",
+    "鉛筆盒",
+    "書包"
+   ],
+   "answer": "書包",
+   "explanation": "把書包放在頭上，可以擋住掉下來的東西。"
+  },
+  {
+   "id": "g2-life-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在太陽下看泡泡，泡泡上面常常有什麼？",
+   "options": [
+    "綠色的草",
+    "彩色的光",
+    "白色的線",
+    "黑色的字"
+   ],
+   "answer": "彩色的光",
+   "explanation": "陽光照在薄薄的泡泡上，會看到很多顏色。"
+  },
+  {
+   "id": "g2-life-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在教室裡突然地震，先躲在哪裡比較安全？",
+   "options": [
+    "書櫃旁",
+    "吊扇下",
+    "桌子下",
+    "窗戶旁"
+   ],
+   "answer": "桌子下",
+   "explanation": "桌子可以擋住掉下來的東西。"
+  },
+  {
+   "id": "g2-life-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "喝完水的空寶特瓶，要丟到哪裡？",
+   "options": [
+    "資源回收桶",
+    "馬桶",
+    "花園",
+    "水溝"
+   ],
+   "answer": "資源回收桶",
+   "explanation": "寶特瓶可以回收，做成別的東西。"
+  },
+  {
+   "id": "g2-life-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用正方形的框吹泡泡，飄在空中的泡泡是什麼形狀？",
+   "options": [
+    "三角形",
+    "圓球形",
+    "長條形",
+    "正方形"
+   ],
+   "answer": "圓球形",
+   "explanation": "不管框是什麼形狀，飄起來的泡泡都是圓圓的。"
+  },
+  {
+   "id": "g2-life-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "走在路上遇到地震，站在哪裡比較安全？",
+   "options": [
+    "電線桿旁",
+    "招牌下面",
+    "空曠的地方",
+    "圍牆旁邊"
+   ],
+   "answer": "空曠的地方",
+   "explanation": "要離開會掉下來或倒下來的東西。"
+  },
+  {
+   "id": "g2-life-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "颱風要來了，陽臺上的小花盆要怎麼辦？",
+   "options": [
+    "多澆一些水",
+    "放到牆上",
+    "排得更高",
+    "搬進屋裡"
+   ],
+   "answer": "搬進屋裡",
+   "explanation": "強風可能把花盆吹落，會打傷路人。"
+  },
+  {
+   "id": "g2-life-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "包粽子最常用哪一種米？",
+   "options": [
+    "糙米",
+    "白米",
+    "糯米",
+    "小米"
+   ],
+   "answer": "糯米",
+   "explanation": "糯米煮熟後很黏，適合包粽子。"
+  },
+  {
+   "id": "g2-life-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小美的玩具壞了，她低著頭流眼淚，可能覺得怎麼樣？",
+   "options": [
+    "難過",
+    "好笑",
+    "得意",
+    "高興"
+   ],
+   "answer": "難過",
+   "explanation": "玩具壞了又流眼淚，通常是因為難過。"
+  },
+  {
+   "id": "g2-life-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在路上撿到別人的錢包，可以送到哪裡？",
+   "options": [
+    "電影院",
+    "加油站",
+    "理髮店",
+    "派出所"
+   ],
+   "answer": "派出所",
+   "explanation": "交給派出所的警察，可以幫忙找到失主。"
+  },
+  {
+   "id": "g2-life-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "綠豆發芽時，通常最先從種子裡冒出來的是什麼？",
+   "options": [
+    "果實",
+    "根",
+    "葉子",
+    "花"
+   ],
+   "answer": "根",
+   "explanation": "種子發芽時，通常先長出根。"
+  },
+  {
+   "id": "g2-life-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "花盆底下為什麼要有小洞？",
+   "options": [
+    "讓種子掉出去",
+    "讓小蟲住",
+    "讓花盆變輕",
+    "讓多的水流走"
+   ],
+   "answer": "讓多的水流走",
+   "explanation": "水太多，根會爛掉，小洞可以讓多的水流出來。"
+  },
+  {
+   "id": "g2-life-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個是植物的種子？",
+   "options": [
+    "紅蘿蔔",
+    "紅豆",
+    "白菜",
+    "地瓜"
+   ],
+   "answer": "紅豆",
+   "explanation": "紅豆是種子，泡水以後可以發芽。"
+  },
+  {
+   "id": "g2-life-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "回收裝過果汁的瓶子以前，要先做什麼？",
+   "options": [
+    "再加一點果汁",
+    "裝滿沙子",
+    "倒空沖一沖",
+    "塞進垃圾"
+   ],
+   "answer": "倒空沖一沖",
+   "explanation": "沖乾淨才不會發臭，也不會引來蟲子。"
+  },
+  {
+   "id": "g2-life-032",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "兩塊磁鐵靠近時，有時候會互相推開嗎？",
+   "answer": "是",
+   "explanation": "磁鐵有兩邊，一樣的那邊靠近時會推開。"
+  },
+  {
+   "id": "g2-life-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "晚餐沒吃完的菜想留到明天，要放在哪裡？",
+   "options": [
+    "冰箱",
+    "書包",
+    "餐桌",
+    "陽臺"
+   ],
+   "answer": "冰箱",
+   "explanation": "冰箱溫度低，食物比較不容易壞掉。"
+  },
+  {
+   "id": "g2-life-034",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "把綠豆放在黑黑的盒子裡，只給它水，它有可能發芽嗎？",
+   "answer": "是",
+   "explanation": "綠豆發芽時不一定要有光，長葉子以後就需要光了。"
+  },
+  {
+   "id": "g2-life-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "公車到站了，有人要下車，等車的人應該怎麼做？",
+   "options": [
+    "先讓他們下車",
+    "站在車門中間",
+    "搶先擠上車",
+    "用力拍車門"
+   ],
+   "answer": "先讓他們下車",
+   "explanation": "先下後上，車門口才不會擠在一起。"
+  },
+  {
+   "id": "g2-life-036",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "過了有效日期的麵包，還可以拿來吃嗎？",
+   "answer": "否",
+   "explanation": "過期的食物可能壞掉，吃了會肚子痛。"
+  },
+  {
+   "id": "g2-life-037",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "種子越大顆，長出來的植物就一定越高大嗎？",
+   "answer": "否",
+   "explanation": "榕樹的種子很小，也能長成很大的樹。"
+  },
+  {
+   "id": "g2-life-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小豆苗剛長出來，怎麼澆水比較好？",
+   "options": [
+    "用熱水澆",
+    "開水龍頭沖",
+    "整盆泡在水裡",
+    "輕輕慢慢澆"
+   ],
+   "answer": "輕輕慢慢澆",
+   "explanation": "小苗很軟，水太大力會把它沖倒。"
+  },
+  {
+   "id": "g2-life-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "社區裡有房子失火，誰會來滅火？",
+   "options": [
+    "店員",
+    "廚師",
+    "消防員",
+    "郵差"
+   ],
+   "answer": "消防員",
+   "explanation": "消防員會滅火，也會幫忙救人。"
+  },
+  {
+   "id": "g2-life-040",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想做泡泡水，要在水裡加什麼？",
+   "options": [
+    "沙子",
+    "洗碗精",
+    "果汁",
+    "醬油"
+   ],
+   "answer": "洗碗精",
+   "explanation": "水加洗碗精，就能吹出泡泡。"
+  },
+  {
+   "id": "g2-life-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一條延長線上插滿電器一起用，可能會怎麼樣？",
+   "options": [
+    "電器變新",
+    "太燙而燒起來",
+    "變得更省電",
+    "燈會更漂亮"
+   ],
+   "answer": "太燙而燒起來",
+   "explanation": "用電太多，電線會發熱，可能會起火。"
+  },
+  {
+   "id": "g2-life-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "上學先經過書店，再經過公園。照原路回家，先經過哪裡？",
+   "options": [
+    "家裡",
+    "學校",
+    "書店",
+    "公園"
+   ],
+   "answer": "公園",
+   "explanation": "回家的順序和上學相反，所以先經過公園。"
+  },
+  {
+   "id": "g2-life-043",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣的父親節是哪一天？",
+   "options": [
+    "五月五日",
+    "一月一日",
+    "八月八日",
+    "十月十日"
+   ],
+   "answer": "八月八日",
+   "explanation": "八八的讀音很像爸爸，所以八月八日是父親節。"
+  },
+  {
+   "id": "g2-life-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在馬路上工作的人，為什麼常穿亮黃色背心？",
+   "options": [
+    "讓人容易看見",
+    "衣服比較便宜",
+    "可以跑得更快",
+    "穿起來比較香"
+   ],
+   "answer": "讓人容易看見",
+   "explanation": "亮亮的顏色很明顯，開車的人才會早點看到他們。"
+  },
+  {
+   "id": "g2-life-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一樣東西，可以用磁鐵吸起來？",
+   "options": [
+    "木尺",
+    "迴紋針",
+    "橡皮擦",
+    "紙杯"
+   ],
+   "answer": "迴紋針",
+   "explanation": "常見的迴紋針是鐵做的，會被磁鐵吸住。"
+  },
+  {
+   "id": "g2-life-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "我們吃的白米飯，米是從哪一種植物來的？",
+   "options": [
+    "玉米",
+    "花生",
+    "稻子",
+    "小麥"
+   ],
+   "answer": "稻子",
+   "explanation": "稻子成熟後收割、去殼，就得到米。"
+  },
+  {
+   "id": "g2-life-047",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "去買東西時，帶什麼去可以少用塑膠袋？",
+   "options": [
+    "購物袋",
+    "雨傘",
+    "球拍",
+    "書包裡的課本"
+   ],
+   "answer": "購物袋",
+   "explanation": "購物袋可以用很多次，就不用一直拿新的塑膠袋。"
+  },
+  {
+   "id": "g2-life-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "只有紅、黃、藍三種顏料，要怎麼調出橘色？",
+   "options": [
+    "紅色加藍色",
+    "黃色加藍色",
+    "三種都加",
+    "紅色加黃色"
+   ],
+   "answer": "紅色加黃色",
+   "explanation": "紅色和黃色混在一起，會變成橘色。"
+  },
+  {
+   "id": "g2-life-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用乾乾的手指去戳泡泡，泡泡會怎麼樣？",
+   "options": [
+    "破掉",
+    "變成兩倍大",
+    "飛得更高",
+    "變成方形"
+   ],
+   "answer": "破掉",
+   "explanation": "泡泡很薄，乾的手一碰就容易破。"
+  },
+  {
+   "id": "g2-life-050",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "你在房間裡，失火了，開門看到外面都是濃煙，要怎麼做？",
+   "options": [
+    "用力衝出去",
+    "躲進衣櫃",
+    "蹲在門口等",
+    "關門並求救"
+   ],
+   "answer": "關門並求救",
+   "explanation": "濃煙很危險，要關好門，再到窗邊求救和打 119。"
+  },
+  {
+   "id": "g2-life-051",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用手電筒把手影照在牆上，手怎麼移，影子會變大？",
+   "options": [
+    "靠近手電筒",
+    "停著不要動",
+    "靠近牆壁"
+   ],
+   "answer": "靠近手電筒",
+   "explanation": "手離手電筒越近，擋住的光越多，影子就越大。"
+  },
+  {
+   "id": "g2-life-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想把信寄給遠方的奶奶，要去哪裡寄？",
+   "options": [
+    "麵包店",
+    "公園",
+    "郵局",
+    "診所"
+   ],
+   "answer": "郵局",
+   "explanation": "在郵局可以寄信和寄包裹。"
+  },
+  {
+   "id": "g2-life-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "家裡的緊急避難包，裡面應該放什麼？",
+   "options": [
+    "作業和課本",
+    "水和手電筒",
+    "杯子和花瓶",
+    "玩具和彩色筆"
+   ],
+   "answer": "水和手電筒",
+   "explanation": "避難包要放水、食物、手電筒等需要的東西。"
+  },
+  {
+   "id": "g2-life-054",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "公園的溜滑梯，要排隊輪流玩嗎？",
+   "answer": "是",
+   "explanation": "公園是大家的，排隊輪流玩，安全又公平。"
+  },
+  {
+   "id": "g2-life-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "紅色和藍色的顏料混在一起，會變成什麼顏色？",
+   "options": [
+    "綠色",
+    "紫色",
+    "橘色",
+    "黃色"
+   ],
+   "answer": "紫色",
+   "explanation": "紅色加藍色會變成紫色。"
+  },
+  {
+   "id": "g2-life-056",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一樣可以用來吹泡泡？",
+   "options": [
+    "彈珠",
+    "鉛筆",
+    "積木",
+    "吸管"
+   ],
+   "answer": "吸管",
+   "explanation": "吸管中間有洞，空氣可以通過，就能吹出泡泡。"
+  },
+  {
+   "id": "g2-life-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "農夫種稻子，下面哪一件事最先做？",
+   "options": [
+    "收割稻穗",
+    "去掉稻殼",
+    "把秧苗種到田裡",
+    "晒乾稻穀"
+   ],
+   "answer": "把秧苗種到田裡",
+   "explanation": "先插秧，稻子長大成熟後才收割、晒乾、去殼。"
+  },
+  {
+   "id": "g2-life-058",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "看到正在工作的導盲犬，可以摸牠或餵牠嗎？",
+   "answer": "否",
+   "explanation": "導盲犬正在幫忙看路，摸牠會讓牠分心。"
+  },
+  {
+   "id": "g2-life-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣的母親節在哪一個月？",
+   "options": [
+    "五月",
+    "八月",
+    "十月",
+    "十二月"
+   ],
+   "answer": "五月",
+   "explanation": "臺灣的母親節在每年五月的第二個星期日。"
+  },
+  {
+   "id": "g2-life-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在臺灣的便利商店，通常不能做哪一件事？",
+   "options": [
+    "看牙齒",
+    "寄包裹",
+    "買麵包",
+    "買飲料"
+   ],
+   "answer": "看牙齒",
+   "explanation": "牙齒痛要去牙科診所，便利商店沒有醫生。"
+  },
+  {
+   "id": "g2-life-061",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "田裡的稻子成熟了，會變成金黃色嗎？",
+   "answer": "是",
+   "explanation": "稻穗成熟會變金黃色，也會彎彎的垂下來。"
+  },
+  {
+   "id": "g2-life-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "買東西時，哪一種做法最能減少塑膠垃圾？",
+   "options": [
+    "每次都拿新的",
+    "多拿幾個塑膠袋",
+    "拿了馬上丟掉",
+    "不拿多的塑膠袋"
+   ],
+   "answer": "不拿多的塑膠袋",
+   "explanation": "不需要的就不要拿，比用完再回收更好。"
+  },
+  {
+   "id": "g2-life-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一種食物，通常是用米做的？",
+   "options": [
+    "吐司",
+    "蘿蔔糕",
+    "蛋糕",
+    "饅頭"
+   ],
+   "answer": "蘿蔔糕",
+   "explanation": "傳統的蘿蔔糕用米漿做，其他三種常用麵粉做。"
+  },
+  {
+   "id": "g2-life-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想知道豆苗長高了多少，用什麼來量？",
+   "options": [
+    "時鐘",
+    "磅秤",
+    "尺",
+    "溫度計"
+   ],
+   "answer": "尺",
+   "explanation": "用尺量一量，再把數字記下來。"
+  },
+  {
+   "id": "g2-life-065",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "泡泡水可以喝嗎？",
+   "answer": "否",
+   "explanation": "泡泡水裡有清潔劑，喝了會不舒服。"
+  },
+  {
+   "id": "g2-life-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在紅色顏料裡加一些白色顏料，會變成什麼？",
+   "options": [
+    "粉紅色",
+    "黑色",
+    "綠色",
+    "紫色"
+   ],
+   "answer": "粉紅色",
+   "explanation": "加了白色，顏色會變淺，紅色就變成粉紅色。"
+  },
+  {
+   "id": "g2-life-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "藍色和黃色的顏料混在一起，會變成什麼顏色？",
+   "options": [
+    "白色",
+    "綠色",
+    "紅色",
+    "紫色"
+   ],
+   "answer": "綠色",
+   "explanation": "藍色加黃色會變成綠色。"
+  },
+  {
+   "id": "g2-life-068",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在黑黑的房間裡，哪一個東西會自己發光？",
+   "options": [
+    "鏡子",
+    "白紙",
+    "點亮的蠟燭",
+    "玻璃杯"
+   ],
+   "answer": "點亮的蠟燭",
+   "explanation": "蠟燭點亮會自己發光，鏡子只能把光照到別的地方。"
+  },
+  {
+   "id": "g2-life-069",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "磁鐵吸得住塑膠積木嗎？",
+   "answer": "否",
+   "explanation": "塑膠不是鐵，磁鐵吸不住。"
+  },
+  {
+   "id": "g2-life-070",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "可以用雷射筆照別人的眼睛嗎？",
+   "answer": "否",
+   "explanation": "雷射光很強，照到眼睛會受傷。"
+  },
+  {
+   "id": "g2-life-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "透過紅色的玻璃紙看白紙，白紙看起來是什麼顏色？",
+   "options": [
+    "綠色",
+    "白色",
+    "藍色",
+    "紅色"
+   ],
+   "answer": "紅色",
+   "explanation": "紅色玻璃紙讓紅色的光通過，看起來就是紅色。"
+  },
+  {
+   "id": "g2-life-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小安嘴角往上、笑瞇瞇的，他可能覺得怎麼樣？",
+   "options": [
+    "難過",
+    "害怕",
+    "生氣",
+    "開心"
+   ],
+   "answer": "開心",
+   "explanation": "笑瞇瞇的表情，通常表示很開心。"
+  },
+  {
+   "id": "g2-life-073",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "磁鐵和迴紋針中間隔著一張紙，還吸得到嗎？",
+   "answer": "是",
+   "explanation": "磁鐵的力量可以穿過薄薄的紙。"
+  },
+  {
+   "id": "g2-life-074",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在太陽下跳起來，地上的影子也會跟著動嗎？",
+   "answer": "是",
+   "explanation": "身體一動，擋住光的地方變了，影子也會跟著動。"
+  },
+  {
+   "id": "g2-life-075",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "九月二十八日，我們會特別感謝誰？",
+   "options": [
+    "警察",
+    "老師",
+    "醫生",
+    "農夫"
+   ],
+   "answer": "老師",
+   "explanation": "九月二十八日是教師節，可以對老師說謝謝。"
+  },
+  {
+   "id": "g2-life-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "郵局在學校左邊，公園在郵局左邊。哪一個在中間？",
+   "options": [
+    "公園",
+    "學校",
+    "郵局"
+   ],
+   "answer": "郵局",
+   "explanation": "從左到右是公園、郵局、學校，郵局在中間。"
+  },
+  {
+   "id": "g2-life-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用棉花種綠豆，棉花要保持怎麼樣才會發芽？",
+   "options": [
+    "燙燙的",
+    "油油的",
+    "溼溼的",
+    "乾乾的"
+   ],
+   "answer": "溼溼的",
+   "explanation": "種子吸了水，才會慢慢發芽。"
+  },
+  {
+   "id": "g2-life-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想吹一口氣就出現好多小泡泡，用哪一種工具最好？",
+   "options": [
+    "綁成一把的吸管",
+    "一個大圓圈",
+    "一根粗吸管",
+    "一支湯匙"
+   ],
+   "answer": "綁成一把的吸管",
+   "explanation": "一把吸管有很多洞，每個洞都能吹出泡泡。"
+  },
+  {
+   "id": "g2-life-079",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "覺得很難過的時候，可以找信任的大人說一說嗎？",
+   "answer": "是",
+   "explanation": "把心裡的話說出來，大人可以陪你一起想辦法。"
+  },
+  {
+   "id": "g2-life-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "很多小鐵釘掉進沙子裡，用什麼找最快又安全？",
+   "options": [
+    "磁鐵",
+    "手指",
+    "掃把",
+    "放大鏡"
+   ],
+   "answer": "磁鐵",
+   "explanation": "磁鐵不會吸普通的沙子，可以把鐵釘吸出來。"
+  },
+  {
+   "id": "g2-life-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "地震時保護自己的口訣是「趴下、掩護」，還有什麼？",
+   "options": [
+    "跳高",
+    "穩住",
+    "大叫",
+    "快跑"
+   ],
+   "answer": "穩住",
+   "explanation": "趴低身體、躲好、穩住不亂跑，等地震停下來。"
+  },
+  {
+   "id": "g2-life-082",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "家裡失火時，躲在浴室裡比較安全嗎？",
+   "answer": "否",
+   "explanation": "浴室的塑膠門怕熱，濃煙也會跑進去，不能躲。"
+  },
+  {
+   "id": "g2-life-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "坐輪椅的人要進商店，門口有什麼最方便？",
+   "options": [
+    "地毯",
+    "高門檻",
+    "樓梯",
+    "斜坡"
+   ],
+   "answer": "斜坡",
+   "explanation": "輪椅不能爬樓梯，有斜坡才進得去。"
+  },
+  {
+   "id": "g2-life-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "什麼時候比較容易看到彩虹？",
+   "options": [
+    "整天都是烏雲",
+    "沒有下雨的夜晚",
+    "雨停後出太陽",
+    "颱風的半夜"
+   ],
+   "answer": "雨停後出太陽",
+   "explanation": "空氣中有小水滴，又有陽光照著，就可能出現彩虹。"
+  },
+  {
+   "id": "g2-life-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想把紙條貼在鐵做的冰箱門上，可以用什麼？",
+   "options": [
+    "迴紋針",
+    "橡皮筋",
+    "積木",
+    "磁鐵"
+   ],
+   "answer": "磁鐵",
+   "explanation": "磁鐵會吸住鐵門，紙條就不會掉下來。"
+  },
+  {
+   "id": "g2-life-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "豆苗慢慢長大，結出果實以前，會先怎麼樣？",
+   "options": [
+    "開花",
+    "變回種子",
+    "葉子全部掉光",
+    "根長到葉子上"
+   ],
+   "answer": "開花",
+   "explanation": "豆苗先長葉子，再開花，花謝了才結果實。"
+  },
+  {
+   "id": "g2-life-087",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "手溼溼的時候，可以去插插頭嗎？",
+   "answer": "否",
+   "explanation": "手溼的時候碰插頭，容易觸電。"
+  },
+  {
+   "id": "g2-life-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "西瓜裡面黑黑硬硬的小顆粒是什麼？",
+   "options": [
+    "根",
+    "種子",
+    "花",
+    "葉子"
+   ],
+   "answer": "種子",
+   "explanation": "把西瓜的種子種在土裡，有機會長出西瓜苗。"
+  },
+  {
+   "id": "g2-life-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用完的舊電池，要怎麼處理？",
+   "options": [
+    "丟到火裡",
+    "埋在花園",
+    "拿去回收",
+    "丟進水溝"
+   ],
+   "answer": "拿去回收",
+   "explanation": "電池裡有的東西會弄髒土和水，一定要回收。"
+  },
+  {
+   "id": "g2-life-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "同學幫你撿起掉在地上的書，你可以說什麼？",
+   "options": [
+    "對不起",
+    "謝謝你",
+    "沒關係",
+    "再見"
+   ],
+   "answer": "謝謝你",
+   "explanation": "別人幫忙我們，要說謝謝。"
+  },
+  {
+   "id": "g2-life-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "海龜可能把漂在海裡的塑膠袋，當成哪一種動物吃掉？",
+   "options": [
+    "螃蟹",
+    "海星",
+    "鯊魚",
+    "水母"
+   ],
+   "answer": "水母",
+   "explanation": "塑膠袋漂在水裡很像水母，海龜吃了會生病。"
+  },
+  {
+   "id": "g2-life-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "吃飯時，怎麼盛飯比較不會浪費？",
+   "options": [
+    "盛了再倒掉",
+    "盛完放著不吃",
+    "吃多少盛多少",
+    "每次都盛滿"
+   ],
+   "answer": "吃多少盛多少",
+   "explanation": "先盛吃得完的量，不夠再加，就不會浪費。"
+  },
+  {
+   "id": "g2-life-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "地震時躲在桌子下，兩隻手要握住什麼？",
+   "options": [
+    "桌腳",
+    "水壺",
+    "書包",
+    "椅背"
+   ],
+   "answer": "桌腳",
+   "explanation": "握緊桌腳，桌子搖動時也能擋住身體。"
+  },
+  {
+   "id": "g2-life-094",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "吃水果留下的種子，種在土裡有機會發芽嗎？",
+   "answer": "是",
+   "explanation": "種子有水、空氣和適合的溫度，就有機會發芽。"
+  },
+  {
+   "id": "g2-life-095",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "地震的時候，可以搭電梯下樓嗎？",
+   "answer": "否",
+   "explanation": "地震時可能會停電，人會被關在電梯裡。"
+  },
+  {
+   "id": "g2-life-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "稻穀要去掉外面的什麼，才會變成米？",
+   "options": [
+    "小小的花",
+    "硬硬的殼",
+    "長長的根",
+    "綠色的葉子"
+   ],
+   "answer": "硬硬的殼",
+   "explanation": "把稻穀外面的殼去掉，裡面就是米。"
+  },
+  {
+   "id": "g2-life-097",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "買飲料時，自己帶什麼就不用拿塑膠杯？",
+   "options": [
+    "環保杯",
+    "雨衣",
+    "面紙",
+    "鉛筆盒"
+   ],
+   "answer": "環保杯",
+   "explanation": "環保杯洗乾淨可以一直用，垃圾就變少了。"
+  },
+  {
+   "id": "g2-life-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "早上太陽在你的前面，你的影子在哪一邊？",
+   "options": [
+    "前面",
+    "右邊",
+    "左邊",
+    "後面"
+   ],
+   "answer": "後面",
+   "explanation": "影子會出現在光的另一邊。"
+  },
+  {
+   "id": "g2-life-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "甲磁鐵最多吸 5 個迴紋針，乙磁鐵最多吸 9 個，哪個磁力大？",
+   "options": [
+    "兩個一樣大",
+    "乙磁鐵",
+    "甲磁鐵"
+   ],
+   "answer": "乙磁鐵",
+   "explanation": "用一樣的迴紋針來比，吸得越多，磁力越大。"
+  },
+  {
+   "id": "g2-life-100",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "早上和中午站在同一個地方，影子一樣長嗎？",
+   "answer": "否",
+   "explanation": "太陽的位置不一樣，影子的長短也會改變。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

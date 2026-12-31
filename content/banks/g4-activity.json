@@ -1,0 +1,1290 @@
+{
+ "id": "g4-activity",
+ "title": "108 課綱 4 年級綜合活動",
+ "grade": 4,
+ "subject": "綜合",
+ "questions": [
+  {
+   "id": "g4-activity-001",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "每個人覺得有壓力的事情，可能不一樣嗎？",
+   "answer": "是",
+   "explanation": "有人怕上臺，有人怕考試，每個人的壓力來源不同。"
+  },
+  {
+   "id": "g4-activity-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想參加別的族群的祭典，出發前先查什麼，最能避免失禮？",
+   "options": [
+    "有哪些規定和禁忌",
+    "當天的氣溫幾度",
+    "會場賣什麼小吃",
+    "哪裡可以停車"
+   ],
+   "answer": "有哪些規定和禁忌",
+   "explanation": "有些祭典不能隨意拍照或走動，先了解規定才是尊重。"
+  },
+  {
+   "id": "g4-activity-003",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "老師下課後還要改作業、準備教材，這些也算是工作的一部分嗎？",
+   "answer": "是",
+   "explanation": "很多工作有別人看不到的部分，也需要花時間和力氣。"
+  },
+  {
+   "id": "g4-activity-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "老闆在農曆年底請員工吃飯，感謝大家一年的辛苦，這叫做什麼？",
+   "options": [
+    "辦桌",
+    "頭牙",
+    "尾牙",
+    "圍爐"
+   ],
+   "answer": "尾牙",
+   "explanation": "農曆十二月十六日前後拜土地公、宴請員工，叫做尾牙。"
+  },
+  {
+   "id": "g4-activity-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在操場可以大聲叫朋友，在圖書館卻要小聲說，這是考慮到什麼？",
+   "options": [
+    "天氣",
+    "日期",
+    "長相",
+    "場合"
+   ],
+   "answer": "場合",
+   "explanation": "在不同的場合說話，音量、用詞和語氣要跟著調整。"
+  },
+  {
+   "id": "g4-activity-006",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "嬰兒四個月大時，把餅乾用紅線串起來掛在脖子上，這個習俗叫什麼？",
+   "options": [
+    "拜契",
+    "收涎",
+    "抓周",
+    "滿月"
+   ],
+   "answer": "收涎",
+   "explanation": "收涎用餅乾在嬰兒嘴邊擦一擦，希望他少流口水、平安長大。"
+  },
+  {
+   "id": "g4-activity-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小組討論時，誰拿到「發言棒」誰才能說話。這個方法主要解決什麼問題？",
+   "options": [
+    "大家搶著說話",
+    "說話內容太難",
+    "時間還剩太多",
+    "題目不夠有趣"
+   ],
+   "answer": "大家搶著說話",
+   "explanation": "一次只有一個人說，其他人聽，就不會互相搶話。"
+  },
+  {
+   "id": "g4-activity-008",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "農曆正月二十日，客家人放下工作休息，紀念女媧補天，是哪一個日子？",
+   "options": [
+    "頭牙",
+    "中元節",
+    "天公生",
+    "天穿日"
+   ],
+   "answer": "天穿日",
+   "explanation": "客家人過天穿日，傳說這天是女媧補天的日子，要休息不工作。"
+  },
+  {
+   "id": "g4-activity-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個例子，是把舊東西換成新的用途？",
+   "options": [
+    "髒掉的褲子洗乾淨",
+    "牛仔褲做成袋子",
+    "破掉的褲子補好",
+    "太短的褲子送人"
+   ],
+   "answer": "牛仔褲做成袋子",
+   "explanation": "褲子變成袋子，用途改變了，這也是一種創意。"
+  },
+  {
+   "id": "g4-activity-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「你每次都遲到，真討厭！」改成說自己感受的句子，是哪一句？",
+   "options": [
+    "你下次不准再遲到",
+    "你為什麼都不看時間",
+    "等這麼久，我很著急",
+    "大家都說你最會遲到"
+   ],
+   "answer": "等這麼久，我很著急",
+   "explanation": "說出自己的感受，不是責怪對方，對方比較願意聽。"
+  },
+  {
+   "id": "g4-activity-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "去一年級教室說故事當服務，選書時最先考慮什麼？",
+   "options": [
+    "他們聽不聽得懂",
+    "自己讀過幾次",
+    "封面漂不漂亮",
+    "故事夠不夠長"
+   ],
+   "answer": "他們聽不聽得懂",
+   "explanation": "服務對象是一年級，要選他們聽得懂的故事。"
+  },
+  {
+   "id": "g4-activity-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "四個人要做海報：畫圖、寫字、找資料、上色。哪一件必須最先做？",
+   "options": [
+    "畫圖",
+    "寫字",
+    "上色",
+    "找資料"
+   ],
+   "answer": "找資料",
+   "explanation": "有了資料才知道要寫什麼、畫什麼，最後才上色。"
+  },
+  {
+   "id": "g4-activity-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "自己願意、不拿薪水去幫忙別人的人，叫做什麼？",
+   "options": [
+    "老闆",
+    "志工",
+    "顧客",
+    "店員"
+   ],
+   "answer": "志工",
+   "explanation": "志工是自願付出時間和能力，不是為了賺錢。"
+  },
+  {
+   "id": "g4-activity-014",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "對方說「不要」時面帶笑容，就表示他其實願意嗎？",
+   "answer": "否",
+   "explanation": "有人不好意思時也會笑，聽到「不要」就應該停下來。"
+  },
+  {
+   "id": "g4-activity-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "組裡有一位同學一直沒說話。想知道他的想法，哪一種方法最有效？",
+   "options": [
+    "說完直接表決",
+    "由組長替他說",
+    "請每個人輪流說一次",
+    "只問舉手的人"
+   ],
+   "answer": "請每個人輪流說一次",
+   "explanation": "輪流說能讓每個人都有機會，安靜的人也說得出想法。"
+  },
+  {
+   "id": "g4-activity-016",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "班上想捐玩具給育幼院，還不知道對方缺什麼。先做哪一件事？",
+   "options": [
+    "先把紙箱裝滿",
+    "先買最新的玩具",
+    "打電話問院方",
+    "直接把玩具寄去"
+   ],
+   "answer": "打電話問院方",
+   "explanation": "先問清楚對方缺什麼，捐的東西才真的用得到。"
+  },
+  {
+   "id": "g4-activity-017",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "打電話找同學，接的人是他媽媽，電話接通後先說什麼？",
+   "options": [
+    "說出自己是誰",
+    "問對方是誰",
+    "馬上叫同學來聽",
+    "說出功課是什麼"
+   ],
+   "answer": "說出自己是誰",
+   "explanation": "對方看不到你，先報上名字，對方才知道是誰打來的。"
+  },
+  {
+   "id": "g4-activity-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "設計房子的樣子和格局，並畫出圖的，是哪一種工作？",
+   "options": [
+    "水電師傅",
+    "建築師",
+    "油漆師傅",
+    "木工師傅"
+   ],
+   "answer": "建築師",
+   "explanation": "建築師先畫出設計圖，其他師傅再照圖施工。"
+  },
+  {
+   "id": "g4-activity-019",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "自己的部分做完了，可以問還沒做完的組員要不要幫忙嗎？",
+   "answer": "是",
+   "explanation": "團隊要一起完成目標，先問對方需要什麼再幫忙。"
+  },
+  {
+   "id": "g4-activity-020",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "只有大人才能當志工，小學生沒辦法做任何服務嗎？",
+   "answer": "否",
+   "explanation": "小學生也能掃校園、說故事、陪伴長輩，做能力做得到的服務。"
+  },
+  {
+   "id": "g4-activity-021",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "爸爸在家帶小孩、做家事，沒有領薪水，也是在付出勞力嗎？",
+   "answer": "是",
+   "explanation": "做家事和照顧家人要花時間和力氣，也是很重要的工作。"
+  },
+  {
+   "id": "g4-activity-022",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "完整的道歉要說對不起、說出做錯的事，還要補救。哪一句三樣都有？",
+   "options": [
+    "對不起，我不是故意的",
+    "我會買一本新的給你",
+    "弄髒你的書，真對不起",
+    "對不起弄髒書，我賠你"
+   ],
+   "answer": "對不起弄髒書，我賠你",
+   "explanation": "「對不起」、「弄髒書」、「買新的」三樣都說到，才是完整的道歉。"
+  },
+  {
+   "id": "g4-activity-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想了解消防員工作的辛苦和樂趣，哪一種方法得到的資料最直接？",
+   "options": [
+    "問同學的想像",
+    "訪問一位消防員",
+    "看消防車的模型",
+    "玩滅火的電玩遊戲"
+   ],
+   "answer": "訪問一位消防員",
+   "explanation": "訪問做這份工作的人，可以知道他真正的經驗。"
+  },
+  {
+   "id": "g4-activity-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "建築工人戴安全帽、廚師戴帽子，兩者最主要的目的各是什麼？",
+   "options": [
+    "遮太陽、保持衛生",
+    "保護頭、遮太陽",
+    "保護頭、保持衛生",
+    "保持衛生、保護頭"
+   ],
+   "answer": "保護頭、保持衛生",
+   "explanation": "安全帽防止東西砸到頭，廚師帽防止頭髮掉進食物。"
+  },
+  {
+   "id": "g4-activity-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "到事情發生的地方採訪，再把消息寫成新聞的，是哪一種工作？",
+   "options": [
+    "記者",
+    "演員",
+    "畫家",
+    "編劇"
+   ],
+   "answer": "記者",
+   "explanation": "記者負責採訪和報導，讓大家知道發生了什麼事。"
+  },
+  {
+   "id": "g4-activity-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "說話時的表情、手勢和眼神，屬於哪一種表達方式？",
+   "options": [
+    "圖畫的表達",
+    "語言的表達",
+    "文字的表達",
+    "非語言的表達"
+   ],
+   "answer": "非語言的表達",
+   "explanation": "不靠說話，用表情和動作也能傳達意思，叫非語言表達。"
+  },
+  {
+   "id": "g4-activity-027",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「你的方法比較花時間」這句話，是在討論方法，不是在批評人嗎？",
+   "answer": "是",
+   "explanation": "這句話說的是方法；「你真笨」才是在批評人。"
+  },
+  {
+   "id": "g4-activity-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安的組每次都拖到最後一天才開始做。分工表上最需要加哪一欄？",
+   "options": [
+    "組員喜歡的科目",
+    "要用的紙的大小",
+    "組員的電話號碼",
+    "各部分完成的日期"
+   ],
+   "answer": "各部分完成的日期",
+   "explanation": "寫清楚完成的時間，大家才知道進度，不會拖到最後。"
+  },
+  {
+   "id": "g4-activity-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「一個人先把紙箱扶好，另一個人再貼膠帶」，這種做法最能說明什麼？",
+   "options": [
+    "貼膠帶不需要練習",
+    "分工又互相配合",
+    "一個人能做完全部",
+    "兩個人在比賽快慢"
+   ],
+   "answer": "分工又互相配合",
+   "explanation": "兩個人做不同的事，並互相配合，事情更快完成。"
+  },
+  {
+   "id": "g4-activity-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "農曆正月初二，結婚的女兒常會帶著家人做什麼？",
+   "options": [
+    "掃墓",
+    "圍爐",
+    "回娘家",
+    "送神"
+   ],
+   "answer": "回娘家",
+   "explanation": "正月初二回娘家，和爸媽、兄弟姊妹團聚。"
+  },
+  {
+   "id": "g4-activity-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "新北平溪放天燈、臺南鹽水放蜂炮，都是在哪一個節日前後舉行？",
+   "options": [
+    "元宵節",
+    "端午節",
+    "中元節",
+    "中秋節"
+   ],
+   "answer": "元宵節",
+   "explanation": "平溪天燈和鹽水蜂炮都是元宵節有名的活動。"
+  },
+  {
+   "id": "g4-activity-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下雨不能去遠足，哪一種想法是「換個角度看」？",
+   "options": [
+    "剛好在室內玩桌遊",
+    "以後不要去遠足了",
+    "都是下雨害的",
+    "我的運氣總是最差"
+   ],
+   "answer": "剛好在室內玩桌遊",
+   "explanation": "同一件事換個角度想，可以找到還能做的事。"
+  },
+  {
+   "id": "g4-activity-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "說自己感受時，可以說出事情、感受和期待。「你沒還筆，我很困擾」還缺哪個？",
+   "options": [
+    "三個都有了",
+    "感受",
+    "事情",
+    "期待"
+   ],
+   "answer": "期待",
+   "explanation": "「沒還筆」是事情，「困擾」是感受，還沒說希望對方怎麼做。"
+  },
+  {
+   "id": "g4-activity-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "事情太多或太難，讓人心裡覺得緊、睡不好，這種感覺叫做什麼？",
+   "options": [
+    "友情",
+    "專長",
+    "壓力",
+    "興趣"
+   ],
+   "answer": "壓力",
+   "explanation": "面對有挑戰的事，身體和心裡覺得緊繃，就是壓力。"
+  },
+  {
+   "id": "g4-activity-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小美考 70 分。下面哪一句是正向又實際的想法？",
+   "options": [
+    "一定是老師改錯",
+    "找出錯的再練習",
+    "我永遠都學不會",
+    "分數一點都不重要"
+   ],
+   "answer": "找出錯的再練習",
+   "explanation": "正向思考不是假裝沒事，是看清問題，再想能做什麼。"
+  },
+  {
+   "id": "g4-activity-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「我是笨蛋」可以換成哪一句話，比較能幫自己繼續努力？",
+   "options": [
+    "我只是還沒學會",
+    "這個根本不用學",
+    "別人比我更笨",
+    "我本來就不行"
+   ],
+   "answer": "我只是還沒學會",
+   "explanation": "加上「還沒」，提醒自己再練習就有機會學會。"
+  },
+  {
+   "id": "g4-activity-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "屏東東港每三年舉行一次，最後會把一艘大船燒掉的，是哪一種祭典？",
+   "options": [
+    "搶孤",
+    "炸寒單",
+    "迎王祭典",
+    "放天燈"
+   ],
+   "answer": "迎王祭典",
+   "explanation": "東港迎王平安祭典最後燒王船，象徵把瘟疫和災厄送走。"
+  },
+  {
+   "id": "g4-activity-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "考試前壓力很大，身體比較可能出現哪一種反應？",
+   "options": [
+    "身高突然變高",
+    "肚子不舒服、頭痛",
+    "視力突然變好",
+    "頭髮變得更多"
+   ],
+   "answer": "肚子不舒服、頭痛",
+   "explanation": "壓力大時可能肚子不舒服、頭痛，可以告訴大人。"
+  },
+  {
+   "id": "g4-activity-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小美雙手抱胸、眼睛看旁邊，嘴巴說「我沒有生氣」。她傳達的訊息怎麼樣？",
+   "options": [
+    "話和動作都很高興",
+    "只有話沒有動作",
+    "話和動作完全相同",
+    "話和動作不一致"
+   ],
+   "answer": "話和動作不一致",
+   "explanation": "嘴上說沒生氣，動作卻像在生氣，聽的人會覺得奇怪。"
+  },
+  {
+   "id": "g4-activity-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "服務活動結束後，全班討論「哪裡做得好、下次怎麼改」，這一步叫做什麼？",
+   "options": [
+    "報名與分組",
+    "反省與檢討",
+    "準備與練習",
+    "宣傳與募款"
+   ],
+   "answer": "反省與檢討",
+   "explanation": "服務後回想做法和感受，可以學到更多，下次做得更好。"
+  },
+  {
+   "id": "g4-activity-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小美想做「外婆家的拜拜習俗」報告，哪一種資料最能呈現自己家的特色？",
+   "options": [
+    "借同學寫好的報告",
+    "畫一張廟的圖片",
+    "抄網路上的節日介紹",
+    "訪問外婆並錄下來"
+   ],
+   "answer": "訪問外婆並錄下來",
+   "explanation": "每一家的做法不同，訪問外婆才能知道自己家的特色。"
+  },
+  {
+   "id": "g4-activity-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "比賽前有一點點緊張，這種小小的壓力可能有什麼好處？",
+   "options": [
+    "讓人更專心",
+    "讓人忘記規則",
+    "讓人不用練習",
+    "讓人更想睡"
+   ],
+   "answer": "讓人更專心",
+   "explanation": "適當的壓力會提醒我們專心和練習，太大才會有害。"
+  },
+  {
+   "id": "g4-activity-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "每年 5 月 1 日，是感謝和紀念工作者的哪一個節日？",
+   "options": [
+    "教師節",
+    "父親節",
+    "勞動節",
+    "護師節"
+   ],
+   "answer": "勞動節",
+   "explanation": "5 月 1 日是勞動節，提醒大家重視工作的人的權利。"
+  },
+  {
+   "id": "g4-activity-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一件事是自己可以控制的，所以最值得花力氣去做？",
+   "options": [
+    "明天會不會下雨",
+    "比賽抽到第幾號",
+    "別人跑得多快",
+    "每天練習的時間"
+   ],
+   "answer": "每天練習的時間",
+   "explanation": "把力氣放在自己能改變的事，壓力會變小。"
+  },
+  {
+   "id": "g4-activity-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "小安說：「我昨天沒睡好。」哪一種回應，最能確認自己有沒有聽懂？",
+   "options": [
+    "誰叫你要那麼晚睡",
+    "那你今天早一點睡",
+    "你是說昨晚睡不著嗎",
+    "我昨天睡得很好啊"
+   ],
+   "answer": "你是說昨晚睡不著嗎",
+   "explanation": "把聽到的意思再問一次，對方可以告訴你對不對。"
+  },
+  {
+   "id": "g4-activity-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "樂隊表演時，鼓手想打得比別人都快，結果會怎麼樣？",
+   "options": [
+    "別人會自動變得快",
+    "整首歌變得不整齊",
+    "歌曲會變得更好聽",
+    "只有鼓聲受影響"
+   ],
+   "answer": "整首歌變得不整齊",
+   "explanation": "團隊要互相配合，一個人只顧自己，整體就會亂掉。"
+  },
+  {
+   "id": "g4-activity-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下個月要表演，小安很有壓力。哪個方法最能直接減少這個壓力的來源？",
+   "options": [
+    "排時間分段練習",
+    "請大家不要來看",
+    "等到前一天再練",
+    "看卡通忘記這件事"
+   ],
+   "answer": "排時間分段練習",
+   "explanation": "壓力來自還沒準備好，分段練習能直接解決問題。"
+  },
+  {
+   "id": "g4-activity-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "水龍頭漏水、電燈不亮，要請哪一種師傅來修理？",
+   "options": [
+    "木工師傅",
+    "水電師傅",
+    "油漆師傅",
+    "裁縫師傅"
+   ],
+   "answer": "水電師傅",
+   "explanation": "水管和電線的安裝、修理，由水電師傅負責。"
+  },
+  {
+   "id": "g4-activity-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "從種菜到端上桌，下面哪一個順序正確？",
+   "options": [
+    "農夫、廚師、司機",
+    "廚師、農夫、司機",
+    "農夫、司機、廚師",
+    "司機、農夫、廚師"
+   ],
+   "answer": "農夫、司機、廚師",
+   "explanation": "農夫種菜，司機運送，廚師煮成菜，許多工作互相接力。"
+  },
+  {
+   "id": "g4-activity-050",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "球隊輸球以後開檢討會，討論哪一件事對下次最有幫助？",
+   "options": [
+    "哪個配合常失誤",
+    "裁判公不公平",
+    "誰害球隊輸了",
+    "對手有多厲害"
+   ],
+   "answer": "哪個配合常失誤",
+   "explanation": "找出自己可以改進的地方，比責怪別人更有幫助。"
+  },
+  {
+   "id": "g4-activity-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "看到坐輪椅的人在斜坡前停下來，想幫忙時第一步怎麼做？",
+   "options": [
+    "拉著他的手往上走",
+    "叫旁邊的人讓開",
+    "直接從後面推上去",
+    "先問需不需要幫忙"
+   ],
+   "answer": "先問需不需要幫忙",
+   "explanation": "對方也許自己可以，先問清楚需要什麼，才不會嚇到他。"
+  },
+  {
+   "id": "g4-activity-052",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "服務時拍了長輩的照片，不必問他就能放到網路上嗎？",
+   "answer": "否",
+   "explanation": "要先得到對方同意，才能拍照和公開，這是尊重隱私。"
+  },
+  {
+   "id": "g4-activity-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "清潔隊員常在很熱或下雨的天氣收垃圾，這說的是工作的哪一面？",
+   "options": [
+    "得到的成就感",
+    "需要的工具",
+    "要學的技術",
+    "辛苦的地方"
+   ],
+   "answer": "辛苦的地方",
+   "explanation": "很多工作有不方便的時間或環境，這是工作辛苦的一面。"
+  },
+  {
+   "id": "g4-activity-054",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "女生可以當飛機的機長嗎？",
+   "answer": "是",
+   "explanation": "工作看的是能力和訓練，不是性別。"
+  },
+  {
+   "id": "g4-activity-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "椅子太重，每次移動都很吃力。下面哪一個改良最能解決？",
+   "options": [
+    "在椅腳裝上輪子",
+    "把坐墊加厚一點",
+    "把椅背加高一點",
+    "在扶手加上軟墊"
+   ],
+   "answer": "在椅腳裝上輪子",
+   "explanation": "裝輪子可以用推的，不必搬起來，移動就省力了。"
+  },
+  {
+   "id": "g4-activity-056",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "組長的工作，就是把全組的事情都自己做完嗎？",
+   "answer": "否",
+   "explanation": "組長要幫忙安排和提醒，工作由全組一起分擔。"
+  },
+  {
+   "id": "g4-activity-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "想讓同學多說一點遠足的感想，用哪一種問法最好？",
+   "options": [
+    "你喜不喜歡遠足",
+    "你有沒有累到",
+    "你印象最深的是什麼",
+    "遠足好玩嗎"
+   ],
+   "answer": "你印象最深的是什麼",
+   "explanation": "只能答「好」或「不好」的問法，得到的內容比較少。"
+  },
+  {
+   "id": "g4-activity-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "帶旅行團出國，從出發到回國一路跟著照顧大家的人，叫做什麼？",
+   "options": [
+    "空服員",
+    "領隊",
+    "解說員",
+    "司機"
+   ],
+   "answer": "領隊",
+   "explanation": "領隊跟著旅行團出國，一路上照顧旅客和安排事情。"
+  },
+  {
+   "id": "g4-activity-059",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "照著醫師開的處方，準備藥品並說明怎麼吃的，是哪一種工作？",
+   "options": [
+    "藥師",
+    "護理師",
+    "營養師",
+    "獸醫師"
+   ],
+   "answer": "藥師",
+   "explanation": "藥師負責調配藥品，也會說明吃藥的方法。"
+  },
+  {
+   "id": "g4-activity-060",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "跳蚤市場把賣二手物的錢捐出去，這種活動叫做什麼？",
+   "options": [
+    "拍賣會",
+    "抽獎",
+    "義賣",
+    "團購"
+   ],
+   "answer": "義賣",
+   "explanation": "把賣東西得到的錢捐出去幫助別人，叫做義賣。"
+  },
+  {
+   "id": "g4-activity-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在海水浴場看守，發現有人溺水時下水救人的，是哪一種工作？",
+   "options": [
+    "裁判",
+    "救生員",
+    "船長",
+    "導遊"
+   ],
+   "answer": "救生員",
+   "explanation": "救生員負責看守水域，並救起溺水的人。"
+  },
+  {
+   "id": "g4-activity-062",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "別人覺得好看的東西，和我覺得好看的可以不一樣嗎？",
+   "answer": "是",
+   "explanation": "每個人對美的感受不同，可以互相欣賞和討論。"
+  },
+  {
+   "id": "g4-activity-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "替視障的人帶路，比較合適的方式是什麼？",
+   "options": [
+    "在前面喊他跟上",
+    "拉著他的手杖走",
+    "從後面推著他走",
+    "讓他搭著你的手臂"
+   ],
+   "answer": "讓他搭著你的手臂",
+   "explanation": "讓視障者搭著手臂，他能感覺你的方向，也比較安全。"
+  },
+  {
+   "id": "g4-activity-064",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「年夜飯一定要有火鍋才算過年」，每一家都是這樣嗎？",
+   "answer": "否",
+   "explanation": "各地各家的習慣不同，年菜也會不同，這就是各家的特色。"
+  },
+  {
+   "id": "g4-activity-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "家裡有嬰兒滿月，傳統上常送哪一種食物給親友？",
+   "options": [
+    "月餅和柚子",
+    "粽子和鹹蛋",
+    "油飯和紅蛋",
+    "潤餅和青草茶"
+   ],
+   "answer": "油飯和紅蛋",
+   "explanation": "嬰兒滿月時，常送油飯和紅蛋，和親友分享喜悅。"
+  },
+  {
+   "id": "g4-activity-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "麵包師傅說：「看到客人吃得開心，我就不累了。」他說的是工作的什麼？",
+   "options": [
+    "工作服裝",
+    "成就感",
+    "工作地點",
+    "工作時間"
+   ],
+   "answer": "成就感",
+   "explanation": "把事情做好、對別人有幫助，心裡覺得滿足，就是成就感。"
+  },
+  {
+   "id": "g4-activity-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "球隊比賽前圍成一圈喊口號，最主要的作用是什麼？",
+   "options": [
+    "提高全隊的士氣",
+    "決定誰先上場",
+    "讓裁判認識隊伍",
+    "讓身體先熱起來"
+   ],
+   "answer": "提高全隊的士氣",
+   "explanation": "一起喊口號可以互相打氣，讓大家更有團隊的感覺。"
+  },
+  {
+   "id": "g4-activity-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想不出點子時，大家先盡量說、先不批評，這種方法叫做什麼？",
+   "options": [
+    "角色扮演",
+    "投票表決",
+    "分組比賽",
+    "腦力激盪"
+   ],
+   "answer": "腦力激盪",
+   "explanation": "腦力激盪先求點子多，不急著批評，之後再挑選合適的。"
+  },
+  {
+   "id": "g4-activity-069",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小組討論時，負責提醒「還剩五分鐘」的人，擔任什麼工作？",
+   "options": [
+    "報告",
+    "計時",
+    "記錄",
+    "美工"
+   ],
+   "answer": "計時",
+   "explanation": "計時的人注意時間，讓討論能在時間內完成。"
+  },
+  {
+   "id": "g4-activity-070",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "聽別人說話時，問一句「後來呢」，也是傾聽的一種方法嗎？",
+   "answer": "是",
+   "explanation": "問相關的問題，能讓對方知道你在聽，也願意多說一點。"
+  },
+  {
+   "id": "g4-activity-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "鉛筆盒「太擠，找不到筆」。想用創意解決，第一步最好先做什麼？",
+   "options": [
+    "在外面貼上貼紙",
+    "買最大的鉛筆盒",
+    "想清楚為什麼會擠",
+    "換新顏色的筆"
+   ],
+   "answer": "想清楚為什麼會擠",
+   "explanation": "先找出原因，可能是東西太多或沒分類，再想辦法。"
+  },
+  {
+   "id": "g4-activity-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "替學校的午餐安排菜單，讓學生吃得均衡的，是哪一種工作？",
+   "options": [
+    "營養師",
+    "農夫",
+    "藥師",
+    "廚師"
+   ],
+   "answer": "營養師",
+   "explanation": "營養師安排菜單，廚師照著菜單煮。"
+  },
+  {
+   "id": "g4-activity-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "自己家的習俗和同學家不一樣，就表示其中一家做錯了嗎？",
+   "answer": "否",
+   "explanation": "習俗因為地區和家庭而不同，沒有誰對誰錯。"
+  },
+  {
+   "id": "g4-activity-074",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "正向思考的意思，就是遇到難過的事也要假裝很高興嗎？",
+   "answer": "否",
+   "explanation": "難過是可以的，正向思考是接受心情後，再想能做什麼。"
+  },
+  {
+   "id": "g4-activity-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一句話是在「批評人」，不是「說出事情」？",
+   "options": [
+    "地上有三張紙屑",
+    "這本書還沒有還",
+    "你今天沒有倒垃圾",
+    "你就是一個懶惰的人"
+   ],
+   "answer": "你就是一個懶惰的人",
+   "explanation": "「懶惰的人」是替別人貼標籤，其他三句說的是看得見的事。"
+  },
+  {
+   "id": "g4-activity-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大隊接力時，每一棒都跑得比對手快，卻還是輸了，最可能是哪裡沒配合好？",
+   "options": [
+    "加油的聲音",
+    "交接棒的動作",
+    "隊伍的名字",
+    "熱身的時間"
+   ],
+   "answer": "交接棒的動作",
+   "explanation": "接力要靠交接棒的配合，掉棒或等太久都會浪費時間。"
+  },
+  {
+   "id": "g4-activity-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小孩滿一歲時，在他面前放算盤、筆、聽診器讓他拿，這叫做什麼？",
+   "options": [
+    "滿月",
+    "收涎",
+    "圍爐",
+    "抓周"
+   ],
+   "answer": "抓周",
+   "explanation": "抓周是滿一歲的習俗，用拿到的東西祝福孩子的未來。"
+  },
+  {
+   "id": "g4-activity-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "撿校園垃圾的服務，下面哪一組工具最需要準備？",
+   "options": [
+    "手套、夾子",
+    "剪刀、膠水",
+    "水桶、拖把",
+    "抹布、海綿"
+   ],
+   "answer": "手套、夾子",
+   "explanation": "戴手套、用夾子撿，可以避免被尖銳的東西割傷。"
+  },
+  {
+   "id": "g4-activity-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用文字傳訊息，比當面說話更容易讓人誤會，主要是少了什麼？",
+   "options": [
+    "字數和標點",
+    "時間和日期",
+    "表情和語氣",
+    "名字和照片"
+   ],
+   "answer": "表情和語氣",
+   "explanation": "文字看不到表情，也聽不到語氣，開玩笑的話可能被當真。"
+  },
+  {
+   "id": "g4-activity-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "退休的工程師免費教小朋友修腳踏車，他得到的主要是什麼？",
+   "options": [
+    "幫助別人的滿足",
+    "比較多的薪水",
+    "比較高的職位",
+    "更長的假期"
+   ],
+   "answer": "幫助別人的滿足",
+   "explanation": "工作不只為了賺錢，能發揮能力、幫助別人也很有意義。"
+  },
+  {
+   "id": "g4-activity-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統的廟會活動，現在常在網路上直播，主要有什麼好處？",
+   "options": [
+    "到場的人可以進廟",
+    "廟會不必再準備",
+    "廟會的時間會變短",
+    "不能到場也看得到"
+   ],
+   "answer": "不能到場也看得到",
+   "explanation": "直播讓住得遠的人也能看到，幫助更多人認識這個文化。"
+  },
+  {
+   "id": "g4-activity-082",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "想法和我不一樣的人，就一定不能和我當好朋友嗎？",
+   "answer": "否",
+   "explanation": "每個人的想法不同，意見不一樣還是可以當朋友。"
+  },
+  {
+   "id": "g4-activity-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "走廊擺上植物和小燈，大家覺得變溫暖了。這改變了空間的什麼？",
+   "options": [
+    "長和寬",
+    "位置",
+    "給人的感覺",
+    "高和低"
+   ],
+   "answer": "給人的感覺",
+   "explanation": "走廊沒有變大，但加上布置後，給人的感覺不一樣了。"
+  },
+  {
+   "id": "g4-activity-084",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "過年常擺鳳梨，是因為它的臺語讀音很像哪一個吉祥話？",
+   "options": [
+    "多福",
+    "旺來",
+    "平安",
+    "有餘"
+   ],
+   "answer": "旺來",
+   "explanation": "鳳梨的臺語聽起來像「旺來」，表示好運旺旺來。"
+  },
+  {
+   "id": "g4-activity-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小組報告時，負責把大家說的話寫下來的人，擔任什麼工作？",
+   "options": [
+    "道具",
+    "計時",
+    "記錄",
+    "主持"
+   ],
+   "answer": "記錄",
+   "explanation": "記錄的人把討論內容寫下來，之後才能整理成報告。"
+  },
+  {
+   "id": "g4-activity-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "五個人要排好 20 張椅子，其中一人手受傷不能搬。怎麼分工最能讓大家都參與？",
+   "options": [
+    "受傷的人在旁邊等",
+    "受傷的人指揮排位置",
+    "受傷的人先回家休息",
+    "受傷的人只搬兩張"
+   ],
+   "answer": "受傷的人指揮排位置",
+   "explanation": "看位置、數椅子不用搬重物，受傷的人也能出力。"
+  },
+  {
+   "id": "g4-activity-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「聽完對方的話，再說出自己聽到的重點」，這是在練習哪一種能力？",
+   "options": [
+    "傾聽",
+    "說服",
+    "朗讀",
+    "命令"
+   ],
+   "answer": "傾聽",
+   "explanation": "傾聽不只是安靜，還要確認自己聽懂對方的意思。"
+  },
+  {
+   "id": "g4-activity-088",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "壓力很大、連續很多天睡不著，適合告訴信任的大人或輔導老師嗎？",
+   "answer": "是",
+   "explanation": "壓力太大時不用自己撐，大人和輔導老師可以一起想辦法。"
+  },
+  {
+   "id": "g4-activity-089",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "替社區服務以前，先練習要用到的技能，對被服務的人有幫助嗎？",
+   "answer": "是",
+   "explanation": "先練習好，服務時才不會出錯，也能真的幫上忙。"
+  },
+  {
+   "id": "g4-activity-090",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "生活裡的創意，一定要做出全世界沒有的東西才算嗎？",
+   "answer": "否",
+   "explanation": "把現有的東西改得更好用、換個用法，也是創意。"
+  },
+  {
+   "id": "g4-activity-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想替老人安養中心服務，出發前最先要知道什麼？",
+   "options": [
+    "能不能拿到禮物",
+    "會有多少人稱讚",
+    "哪裡可以拍照",
+    "老人家需要什麼"
+   ],
+   "answer": "老人家需要什麼",
+   "explanation": "先了解服務對象的需要，準備的活動才幫得上忙。"
+  },
+  {
+   "id": "g4-activity-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "替生病的貓和狗看病的，是哪一種工作？",
+   "options": [
+    "藥師",
+    "保育員",
+    "獸醫師",
+    "牙醫師"
+   ],
+   "answer": "獸醫師",
+   "explanation": "獸醫師是動物的醫師，負責替動物檢查和治療。"
+  },
+  {
+   "id": "g4-activity-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有人在湯碗兩邊加上把手，主要是解決什麼問題？",
+   "options": [
+    "碗洗不乾淨",
+    "湯喝起來太鹹",
+    "湯涼得太快",
+    "碗太燙不好拿"
+   ],
+   "answer": "碗太燙不好拿",
+   "explanation": "把手離熱湯比較遠，拿的時候不會燙到手。"
+  },
+  {
+   "id": "g4-activity-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "會做傳統手工藝的人越來越少，下面哪個做法能讓手藝傳下去？",
+   "options": [
+    "只放在玻璃櫃裡",
+    "開班教年輕人學",
+    "把作品收進倉庫",
+    "等老師傅來找人"
+   ],
+   "answer": "開班教年輕人學",
+   "explanation": "有人學、有人做，手藝才能一直傳下去。"
+  },
+  {
+   "id": "g4-activity-095",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "團隊裡每個人做的事不一樣，也能一起完成同一個目標嗎？",
+   "answer": "是",
+   "explanation": "每個人做不同的部分，合起來就是完整的成果。"
+  },
+  {
+   "id": "g4-activity-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「我今天要練琴，不能去你家，星期六可以嗎？」這句話用了哪一種方法拒絕？",
+   "options": [
+    "說原因並提別的辦法",
+    "說謊話來避開邀請",
+    "假裝沒有聽到邀請",
+    "先答應再臨時不去"
+   ],
+   "answer": "說原因並提別的辦法",
+   "explanation": "說明原因，再提出別的時間，對方知道你不是討厭他。"
+  },
+  {
+   "id": "g4-activity-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "上班時間，大路口的紅綠燈壞了，最需要哪一種工作的人來指揮？",
+   "options": [
+    "清潔隊員",
+    "郵差",
+    "交通警察",
+    "公車司機"
+   ],
+   "answer": "交通警察",
+   "explanation": "號誌故障時，由警察指揮交通，車子和行人才能安全通過。"
+  },
+  {
+   "id": "g4-activity-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "除夕吃的「長年菜」，傳統上代表哪一種祝福？",
+   "options": [
+    "團圓",
+    "考試順利",
+    "賺大錢",
+    "長壽"
+   ],
+   "answer": "長壽",
+   "explanation": "長年菜又長又不切斷，代表希望家人長壽。"
+  },
+  {
+   "id": "g4-activity-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "過年時，哪一組的工作人員大多還是要輪班上班？",
+   "options": [
+    "醫院、消防局",
+    "小學、區公所",
+    "銀行、補習班",
+    "郵局、圖書館"
+   ],
+   "answer": "醫院、消防局",
+   "explanation": "生病和火災隨時可能發生，醫院和消防局整年都要有人值班。"
+  },
+  {
+   "id": "g4-activity-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "壓力來自「作業忘記寫」，聽音樂放鬆以後，還要做哪一件事？",
+   "options": [
+    "告訴自己沒有作業",
+    "想辦法把作業補好",
+    "再多聽幾首音樂",
+    "把聯絡簿收起來"
+   ],
+   "answer": "想辦法把作業補好",
+   "explanation": "放鬆能讓心情平靜，但問題還在，仍要想辦法解決。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

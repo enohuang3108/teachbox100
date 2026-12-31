@@ -7,6 +7,7 @@ import { memo, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { BOARD } from "@/lib/monopoly/board";
 import { isProperty, type Player, type Tile } from "@/lib/monopoly/types";
 import { PlayerAvatar } from "./Avatar";
+import { tilePos } from "./tile-pos";
 
 // 玩家顏色的小房子（買地/蓋房後放在土地前方），可隨玩家顏色上色
 export function HouseMarker({ color, size }: { color: string; size: number }) {
@@ -79,14 +80,6 @@ export function HotelMarker({ color, size }: { color: string; size: number }) {
       </g>
     </svg>
   );
-}
-
-// 34 格沿 12×7 方框邊緣排列（1-indexed row/col）。起點(0)在左上角，順時針。
-function tilePos(i: number): { row: number; col: number } {
-  if (i <= 11) return { row: 1, col: i + 1 }; // 上排 0..11（第 1..12 欄）
-  if (i <= 17) return { row: i - 10, col: 12 }; // 右排 12..17（第 2..7 列）
-  if (i <= 28) return { row: 7, col: 29 - i }; // 下排 18..28（第 11..1 欄）
-  return { row: 35 - i, col: 1 }; // 左排 29..33（第 6..2 列）
 }
 
 // 房子放在土地「靠近遊戲中心」的內側邊緣（依格子在環上的位置決定方向）
@@ -169,6 +162,8 @@ const TileCard = memo(function TileCard({
             alt={tile.name}
             fill
             sizes="90px"
+            // 鏡頭會移過整個棋盤，等到入鏡才載會看到空格
+            loading="eager"
             className="object-contain p-0.5"
           />
         ) : special?.emoji ? (
@@ -264,18 +259,21 @@ export function Board({
   walking,
   landing,
   center,
+  still = false,
 }: {
   players: Player[];
   currentIndex: number;
   walking?: Walking | null;
   landing?: { pos: number; color: string } | null;
   center?: ReactNode;
+  /** 鏡頭還在動：棋子先不做位移動畫，它量的是畫面位置，會被鏡頭帶歪 */
+  still?: boolean;
 }) {
   const renderPos = (p: Player) =>
     walking && walking.playerId === p.id ? walking.pos : p.position;
 
   return (
-    <div className="aspect-[12/7] w-[min(98vw,calc((100vh_-_1.5rem)*1.714))]">
+    <div className="aspect-[12/7] w-[min(100cqw,100cqh*12/7)]">
       <LayoutGroup>
         <div className="relative grid h-full w-full grid-cols-[repeat(12,minmax(0,1fr))] grid-rows-[repeat(7,minmax(0,1fr))] gap-1 rounded-[1.25rem] border-[6px] border-ink/[0.05] bg-paper-warm p-1 shadow-[0_20px_48px_-24px_rgb(2_13_21/0.28)]">
           {BOARD.map((tile) => {
@@ -321,7 +319,7 @@ export function Board({
                 return (
                   <motion.div
                     key={p.id}
-                    layout
+                    layout={!still}
                     transition={{
                       type: "spring",
                       stiffness: 360,
@@ -408,7 +406,7 @@ export function Board({
  * 中央的玩家卡與骰子是照投影尺寸排的；手機直拿時棋盤縮得很小，
  * 整塊等比縮到塞得進中央格，不讓它壓到外圈地產格。
  */
-function FitBox({ children }: { children: ReactNode }) {
+export function FitBox({ children }: { children: ReactNode }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState({ width: 0, scale: 1 });

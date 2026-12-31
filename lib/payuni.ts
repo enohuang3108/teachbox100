@@ -34,7 +34,7 @@ export function unseal(sealed: string, { key, iv }: Keys): string {
 export const signOf = (sealed: string, { key, iv }: Keys) =>
   createHash("sha256").update(`${key}${sealed}${iv}`).digest("hex").toUpperCase();
 
-/** 瀏覽器要用表單 POST 到 PAYUNi 的網址與欄位。付款方式不寫死，照 PAYUNi 後台開啟的項目 */
+/** 瀏覽器要用表單 POST 到 PAYUNi 的網址與欄位。只收信用卡：ATM、超商要另外顯示繳費帳號，又要等幾天才知道有沒有付 */
 export function checkoutForm(config: PayuniConfig, order: { id: string; amount: number; desc: string }, origin: string) {
   const info = new URLSearchParams({
     MerID: config.merId,
@@ -45,6 +45,8 @@ export function checkoutForm(config: PayuniConfig, order: { id: string; amount: 
     ReturnURL: `${origin}/api/sponsor/return`,
     NotifyURL: `${origin}/api/sponsor/notify`,
     BackURL: `${origin}/sponsor`,
+    // 帶了任何一種，就只出現有帶的
+    Credit: "1",
   });
   const EncryptInfo = seal(info.toString(), config);
   return {

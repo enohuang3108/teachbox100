@@ -1,14 +1,24 @@
 /**
  * 分享連結的共用層：各單元把設定寫成純文字（不用 JSON：欄位名與引號在題庫裡佔掉約三成），
- * 這裡負責 deflate-raw → base64url，放在 `#setup=` 後面。
+ * 這裡負責 deflate-raw → base64url，前面加 `setup=`。存進資料庫的是這一串；
+ * 存過的都要一直解得開。
  *
  * 文字格式慣例：記錄以 RS 分隔、欄位以 US 分隔、欄位內清單以 GS 分隔；
  * 第一筆記錄的第一欄是版本號，改格式就加版本 —— 舊連結還在別人手上。
  */
 
 export const SHARE_KEY = "setup=";
-/** 短連結收的 hash 上限；文字設定都只有幾 KB（大富翁 40 題約 2KB），會碰到的只有翻牌照片 */
-export const SHARE_MAX_HASH = 64_000;
+/** 一份分享的上限；文字設定都只有幾 KB（大富翁 40 題約 2KB），會碰到的只有翻牌照片 */
+export const SHARE_MAX_HASH = 256_000;
+/** 解壓後的上限：小小一包可以解出上千倍，內容是別人給的，不能讓它吃光記憶體 */
+const MAX_TEXT = 1_000_000;
+/** 分隔字元的上限：幾 KB 可以解出上百萬個空欄位，切開它們很花 CPU。題庫一題約 10 個，五千題都還夠 */
+const MAX_MARKS = 50_000;
+function tooManyMarks(bytes: Uint8Array) {
+  let marks = 0;
+  for (const b of bytes) if (b >= 0x1d && b <= 0x1f && ++marks > MAX_MARKS) return true;
+  return false;
+}
 export const RS = "\x1e";
 export const US = "\x1f";
 export const GS = "\x1d";
@@ -53,7 +63,15 @@ async function pipe(
   bytes: Uint8Array<ArrayBuffer>,
   stream: GenericTransformStream,
 ) {
-  const out = new Blob([bytes]).stream().pipeThrough(stream);
+  let size = 0;
+  const limit = new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      size += chunk.length;
+      if (size > MAX_TEXT) controller.error(new Error("share payload too large"));
+      else controller.enqueue(chunk);
+    },
+  });
+  const out = new Blob([bytes]).stream().pipeThrough(stream).pipeThrough(limit);
   return new Uint8Array(await new Response(out).arrayBuffer());
 }
 
@@ -86,7 +104,7 @@ export function defineCodec<T>(
           .replace(/_/g, "/");
         const packed = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
         const text = await pipe(packed, new DecompressionStream("deflate-raw"));
-        return parse(new TextDecoder().decode(text));
+        return tooManyMarks(text) ? null : parse(new TextDecoder().decode(text));
       } catch {
         return null;
       }

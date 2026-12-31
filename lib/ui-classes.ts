@@ -17,6 +17,10 @@ export const SELECTED_OPTION =
 export const REPLAY_BTN =
   "h-auto rounded-full px-[3cqw] py-[1cqw] text-[clamp(1rem,1.8cqw,1.75rem)] transition-transform duration-press ease-out active:scale-[0.97]";
 
+/** 遊玩頁浮在場景上的圓鈕。場景深淺都有，所以自己帶底色與邊 */
+export const PLAY_BTN =
+  "bg-card text-ink border-border hover:bg-secondary grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border p-0 shadow-xs transition-[background-color,transform] duration-press ease-out active:scale-[0.97] md:size-11";
+
 /** 同組回答等寬等高；欄數與間距由各遊戲的空間決定。 */
 export const ANSWER_GRID = "grid auto-rows-fr items-stretch";
 export const ANSWER_CONTENT =

@@ -1,0 +1,6 @@
+#!/bin/sh
+# The factory Gate (job gate runs the main checkout's copy inside the job's worktree): the push checkpoint on the files
+# this branch changed against $FACTORY_BASE. Exit 0 passes. .factory/test is a gate path, so a branch cannot loosen it.
+set -eu
+base=$(git merge-base "${FACTORY_BASE:-origin/main}" HEAD)
+git diff --name-only --diff-filter=d -z "$base" HEAD | xargs -0 ./.factory/test push

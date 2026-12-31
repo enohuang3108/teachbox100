@@ -1,8 +1,9 @@
 "use client";
 
+import { AnswerReview } from "@/components/organisms/AnswerReview";
 import { Button } from "@/components/atoms/shadcn/button";
 import { realisticEffect } from "@/lib/helpers/confetti-effects";
-import { useSound } from "@/lib/hooks/useSound";
+import { loadSounds, useSound } from "@/lib/hooks/useSound";
 import { settle, type BonusAward, type SettlementRow } from "@/lib/monopoly/rules";
 import { BONUS_LABEL, type GameState, type Player } from "@/lib/monopoly/types";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,8 @@ function countText(a: BonusAward, count: number): string {
       return `機會 ${count} 次`;
     case "mostFate":
       return `命運 ${count} 次`;
+    case "lateStart":
+      return `第 ${count + 1} 個出發`;
   }
 }
 
@@ -48,14 +51,17 @@ export function Settlement({
   const { awards, rows } = useMemo(() => settle(game), [game]);
   const players = useMemo(() => game.players, [game.players]);
   const reduce = !!useReducedMotion();
-  const { playBonusSound, playCountdownTick, playVictorySound } = useSound();
+  const { playFile } = useSound();
   // scene：0 現金、1..n 第幾項加分、n+1 最終結果
   const finalScene = awards.length + 1;
   const [scene, setScene] = useState(0);
   const [drumming, setDrumming] = useState(false);
   const timers = useRef<number[]>([]);
 
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => {
+    loadSounds("monopoly-bonus", "monopoly-drum", "monopoly-victory");
+    return () => timers.current.forEach(clearTimeout);
+  }, []);
   const later = (fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
   };
@@ -66,23 +72,23 @@ export function Settlement({
     if (to < finalScene) {
       setScene(to);
       // 得獎者彈出來的那一刻響
-      if (awards[to - 1].winners.length > 0) later(playBonusSound, reduce ? 0 : 380);
+      if (awards[to - 1].winners.length > 0) later(() => playFile("monopoly-bonus"), reduce ? 0 : 380);
       return;
     }
     // 最後一步：先停頓「最終結果是...」，每個點一聲，再揭曉
     setDrumming(true);
-    [0, 1, 2].forEach((d) => later(playCountdownTick, 300 + d * 400));
+    [0, 1, 2].forEach((d) => later(() => playFile("monopoly-drum"), 300 + d * 400));
     later(() => {
       setDrumming(false);
       setScene(finalScene);
       later(() => {
-        playVictorySound();
+        playFile("monopoly-victory");
         realisticEffect();
       }, reduce ? 0 : 900);
     }, DRUM_MS);
     // later 只寫 ref，不必列進依賴
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [drumming, scene, finalScene, awards, reduce, playBonusSound, playCountdownTick, playVictorySound]);
+  }, [drumming, scene, finalScene, awards, reduce, playFile]);
 
   // 遙控筆／鍵盤翻頁：焦點在按鈕上時讓按鈕自己處理 Enter／空白，免得一次跳兩幕
   useEffect(() => {
@@ -112,7 +118,7 @@ export function Settlement({
       : "公佈最終結果";
 
   return (
-    <section className="flex min-h-[calc(100svh-5rem)] w-full max-w-5xl flex-col gap-6 px-2 py-4 sm:px-6">
+    <section className="mx-auto flex min-h-full w-full max-w-5xl flex-col gap-6 px-2 py-4 sm:px-6">
       <Progress awards={awards} scene={scene} />
 
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
@@ -140,10 +146,13 @@ export function Settlement({
 
       <div className="flex justify-end gap-3">
         {done ? (
-          <Button size="lg" className={cn("h-14 rounded-full px-8 text-lg font-bold", PRESS)} onClick={onRestart}>
-            <RotateCcw className="size-5" />
-            回到設定，再玩一局
-          </Button>
+          <>
+            <AnswerReview unit="monopoly" className="h-14 px-8 py-0 text-lg font-bold" />
+            <Button size="lg" className={cn("h-14 rounded-full px-8 text-lg font-bold", PRESS)} onClick={onRestart}>
+              <RotateCcw className="size-5" />
+              回到設定，再玩一局
+            </Button>
+          </>
         ) : (
           <Button
             size="lg"

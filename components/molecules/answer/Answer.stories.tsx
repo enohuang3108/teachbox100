@@ -3,10 +3,9 @@ import { useState } from "react";
 
 import DigitAnswer, { type DigitValue } from "./DigitAnswer";
 import KeypadAnswer from "./KeypadAnswer";
-import MultipleChoiceAnswer from "./MultipleChoiceAnswer";
 
 /**
- * 三種作答方式，由單元的設定面板選。它們吃同一種介面：
+ * 兩種作答方式，由單元的設定面板選。它們吃同一種介面：
  * 受控的 value + onChange，不自己記答案。
  */
 const meta = {
@@ -40,23 +39,6 @@ export const 鍵盤輸入: Story = {
     return (
       <div className="max-w-xs">
         <KeypadAnswer value={value} onChange={setValue} />
-      </div>
-    );
-  },
-};
-
-/** 選擇題：低年級的入門難度。 */
-export const 選擇題: Story = {
-  render: () => {
-    const [value, setValue] = useState("35");
-    return (
-      <div className="max-w-sm">
-        <MultipleChoiceAnswer
-          choices={[25, 35, 45, 55]}
-          selectedValue={value}
-          choicesText={(v) => `${v} 元`}
-          onSelect={setValue}
-        />
       </div>
     );
   },

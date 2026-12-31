@@ -1,0 +1,309 @@
+{
+ "questions": {
+  "g3-science-001": {
+   "topic": "空氣與水"
+  },
+  "g3-science-002": {
+   "topic": "溫度與物質變化",
+   "source": "https://mohw.gov.tw/cp-16-46202-1.html"
+  },
+  "g3-science-003": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-004": {
+   "topic": "植物的身體"
+  },
+  "g3-science-005": {
+   "topic": "磁鐵"
+  },
+  "g3-science-006": {
+   "topic": "空氣與水"
+  },
+  "g3-science-007": {
+   "topic": "動物的身體與運動",
+   "source": "https://zh.wikipedia.org/wiki/臺灣黑熊"
+  },
+  "g3-science-008": {
+   "topic": "空氣與水"
+  },
+  "g3-science-009": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-010": {
+   "topic": "天氣"
+  },
+  "g3-science-011": {
+   "topic": "溶解與酸鹼"
+  },
+  "g3-science-012": {
+   "topic": "空氣與水"
+  },
+  "g3-science-013": {
+   "topic": "空氣與水"
+  },
+  "g3-science-014": {
+   "topic": "磁鐵"
+  },
+  "g3-science-015": {
+   "topic": "溫度與物質變化"
+  },
+  "g3-science-016": {
+   "topic": "磁鐵"
+  },
+  "g3-science-017": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-018": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-019": {
+   "topic": "植物的身體"
+  },
+  "g3-science-020": {
+   "topic": "空氣與水"
+  },
+  "g3-science-021": {
+   "topic": "天氣"
+  },
+  "g3-science-022": {
+   "topic": "天氣",
+   "source": "https://www.cwa.gov.tw/V8/C/K/Encyclopedia/typhoon/typhoon.pdf"
+  },
+  "g3-science-023": {
+   "topic": "溫度與物質變化"
+  },
+  "g3-science-024": {
+   "topic": "溶解與酸鹼"
+  },
+  "g3-science-025": {
+   "topic": "植物的身體"
+  },
+  "g3-science-026": {
+   "topic": "植物的身體"
+  },
+  "g3-science-027": {
+   "topic": "磁鐵"
+  },
+  "g3-science-028": {
+   "topic": "天氣"
+  },
+  "g3-science-029": {
+   "topic": "溫度與物質變化"
+  },
+  "g3-science-030": {
+   "topic": "溫度與物質變化"
+  },
+  "g3-science-031": {
+   "topic": "空氣與水"
+  },
+  "g3-science-032": {
+   "topic": "種菜"
+  },
+  "g3-science-033": {
+   "topic": "植物的身體"
+  },
+  "g3-science-034": {
+   "topic": "磁鐵"
+  },
+  "g3-science-035": {
+   "topic": "溶解與酸鹼"
+  },
+  "g3-science-036": {
+   "topic": "空氣與水"
+  },
+  "g3-science-037": {
+   "topic": "植物的身體"
+  },
+  "g3-science-038": {
+   "topic": "天氣"
+  },
+  "g3-science-039": {
+   "topic": "溶解與酸鹼"
+  },
+  "g3-science-040": {
+   "topic": "溶解與酸鹼"
+  },
+  "g3-science-041": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-042": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-043": {
+   "topic": "天氣"
+  },
+  "g3-science-044": {
+   "topic": "磁鐵"
+  },
+  "g3-science-045": {
+   "topic": "磁鐵"
+  },
+  "g3-science-046": {
+   "topic": "種菜"
+  },
+  "g3-science-047": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-048": {
+   "topic": "種菜"
+  },
+  "g3-science-049": {
+   "topic": "植物的身體"
+  },
+  "g3-science-050": {
+   "topic": "種菜"
+  },
+  "g3-science-051": {
+   "topic": "種菜"
+  },
+  "g3-science-052": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-053": {
+   "topic": "溫度與物質變化"
+  },
+  "g3-science-054": {
+   "topic": "溫度與物質變化"
+  },
+  "g3-science-055": {
+   "topic": "植物的身體"
+  },
+  "g3-science-056": {
+   "topic": "溶解與酸鹼"
+  },
+  "g3-science-057": {
+   "topic": "植物的身體"
+  },
+  "g3-science-058": {
+   "topic": "種菜"
+  },
+  "g3-science-059": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-060": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-061": {
+   "topic": "植物的身體"
+  },
+  "g3-science-062": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-063": {
+   "topic": "空氣與水"
+  },
+  "g3-science-064": {
+   "topic": "植物的身體"
+  },
+  "g3-science-065": {
+   "topic": "植物的身體"
+  },
+  "g3-science-066": {
+   "topic": "空氣與水"
+  },
+  "g3-science-067": {
+   "topic": "溶解與酸鹼"
+  },
+  "g3-science-068": {
+   "topic": "溫度與物質變化",
+   "source": "https://mohw.gov.tw/cp-16-46202-1.html"
+  },
+  "g3-science-069": {
+   "topic": "植物的身體"
+  },
+  "g3-science-070": {
+   "topic": "種菜"
+  },
+  "g3-science-071": {
+   "topic": "溫度與物質變化"
+  },
+  "g3-science-072": {
+   "topic": "磁鐵"
+  },
+  "g3-science-073": {
+   "topic": "天氣"
+  },
+  "g3-science-074": {
+   "topic": "溫度與物質變化"
+  },
+  "g3-science-075": {
+   "topic": "空氣與水"
+  },
+  "g3-science-076": {
+   "topic": "溫度與物質變化"
+  },
+  "g3-science-077": {
+   "topic": "植物的身體"
+  },
+  "g3-science-078": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-079": {
+   "topic": "天氣",
+   "source": "https://uptogo.com.tw/科學/地面天氣圖怎麼看？/"
+  },
+  "g3-science-080": {
+   "topic": "植物的身體"
+  },
+  "g3-science-081": {
+   "topic": "植物的身體"
+  },
+  "g3-science-082": {
+   "topic": "空氣與水"
+  },
+  "g3-science-083": {
+   "topic": "植物的身體"
+  },
+  "g3-science-084": {
+   "topic": "空氣與水"
+  },
+  "g3-science-085": {
+   "topic": "磁鐵"
+  },
+  "g3-science-086": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-087": {
+   "topic": "磁鐵"
+  },
+  "g3-science-088": {
+   "topic": "空氣與水"
+  },
+  "g3-science-089": {
+   "topic": "溶解與酸鹼"
+  },
+  "g3-science-090": {
+   "topic": "空氣與水"
+  },
+  "g3-science-091": {
+   "topic": "動物的身體與運動"
+  },
+  "g3-science-092": {
+   "topic": "磁鐵"
+  },
+  "g3-science-093": {
+   "topic": "空氣與水"
+  },
+  "g3-science-094": {
+   "topic": "天氣"
+  },
+  "g3-science-095": {
+   "topic": "種菜"
+  },
+  "g3-science-096": {
+   "topic": "溫度與物質變化"
+  },
+  "g3-science-097": {
+   "topic": "植物的身體"
+  },
+  "g3-science-098": {
+   "topic": "天氣"
+  },
+  "g3-science-099": {
+   "topic": "磁鐵"
+  },
+  "g3-science-100": {
+   "topic": "動物的身體與運動"
+  }
+ }
+}

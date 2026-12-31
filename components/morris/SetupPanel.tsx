@@ -8,6 +8,8 @@ import {
 } from "@/components/atoms/shadcn/radio-group";
 import { QuestionBankStep } from "@/components/organisms/QuestionBankStep";
 import { StepSetup, type SetupStep } from "@/components/organisms/StepSetup";
+import { useFreshBank } from "@/components/organisms/useFreshBank";
+import { useFirstBank } from "@/lib/questions/first-bank";
 import { playableOf } from "@/lib/morris/game";
 import { DEFAULT_NAMES, useMorrisStore } from "@/lib/morris/store";
 import { DEFAULT_QUESTIONS } from "@/lib/questions/default-questions";
@@ -20,16 +22,29 @@ import {
 } from "@/lib/questions/types";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
-import { useZhuyinPreferences } from "@/lib/zhuyin";
+import { useZhuyin } from "@/lib/zhuyin";
 import { Accessibility, Library, SlidersHorizontal } from "lucide-react";
 
 const MIN_QUESTIONS = 6;
 /** 要當場判對錯：只出選擇與是非 */
 const playableAll = (questions: Question[]) => playableOf(questions, "hard");
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+  note,
+  playing,
+}: {
+  startLabel: string;
+  onStart: () => void;
+  cancel?: { label: string; onClick: () => void };
+  note?: string;
+  /** 遊戲中打開的，不給分享 */
+  playing: boolean;
+}) {
   const { bankId, cap, names, selectBank, setCap, setName } = useMorrisStore();
-  const zhuyin = useZhuyinPreferences((state) => state.units["/quiz/morris"] ?? false);
+  const zhuyin = useZhuyin("/quiz/morris");
   const saved = useSelectedBank(bankId);
   const active = saved ? activeQuestions(saved) : DEFAULT_QUESTIONS;
   const playable = playableOf(active, cap);
@@ -48,7 +63,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
       key: "bank",
       label: "題庫",
       icon: Library,
-      summary: `${saved ? saved.title : "內建題庫"} ${playableAll(active).length} 題`,
+      summary: `${saved ? saved.title : "示範題庫"} ${playableAll(active).length} 題`,
       done: playable.length >= MIN_QUESTIONS,
       content: (
         <QuestionBankStep
@@ -65,7 +80,7 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
       key: "rules",
       label: "遊戲設定",
       icon: SlidersHorizontal,
-      summary: `${playable.length} 題・紅圈藍叉`,
+      summary: `${DIFFICULTY_CAP_LABEL[cap]}・紅圈藍叉`,
       content: (
         <section className="space-y-6">
           <header>
@@ -120,17 +135,22 @@ export function SetupPanel({ onStart }: { onStart: () => void }) {
     },
   ];
 
+  useFirstBank({ game: "quiz-morris", bankId, playing, playable: playableAll, onSelect: selectBank });
+  const start = useFreshBank({ bankId, resuming: playing && !cancel, blocker, startLabel, onStart });
+
   return (
     <StepSetup
       title="圈叉搶答設定"
       zhuyinStepKey="assist"
       zhuyinPosition="after"
       steps={steps}
-      blocker={blocker}
-      startLabel="開始比賽"
-      onStart={onStart}
-      share={{
+      tabs
+      {...start}
+      cancel={cancel}
+      note={note}
+      share={playing ? undefined : {
         unit: "quiz-morris",
+        bankId: saved?.id ?? null,
         setup: { bank: saved ? activeQuestions(saved) : null, title: saved?.title, cap, names },
       }}
     />

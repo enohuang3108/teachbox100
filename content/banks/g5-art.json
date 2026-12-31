@@ -1,0 +1,1302 @@
+{
+ "id": "g5-art",
+ "title": "108 課綱 5 年級藝術",
+ "grade": 5,
+ "subject": "藝術",
+ "questions": [
+  {
+   "id": "g5-art-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺中東海大學的哪一座著名建築，是貝聿銘和陳其寬一起設計的？",
+   "options": [
+    "臺北 101 大樓",
+    "國立故宮博物院",
+    "臺中國家歌劇院",
+    "路思義教堂"
+   ],
+   "answer": "路思義教堂",
+   "explanation": "路思義教堂的四片曲面往上靠攏，像一雙合起來的手。"
+  },
+  {
+   "id": "g5-art-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用很多條線從上方拉動的戲偶，叫做什麼？",
+   "options": [
+    "懸絲傀儡",
+    "皮影戲偶",
+    "紙板人偶",
+    "布袋戲偶"
+   ],
+   "answer": "懸絲傀儡",
+   "explanation": "線連著戲偶的頭、手和腳，操偶師拉線讓它走路、行禮。"
+  },
+  {
+   "id": "g5-art-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "八分音符的三連音，是把一個四分音符的長度平均分成幾份？",
+   "options": [
+    "2 份",
+    "6 份",
+    "3 份",
+    "4 份"
+   ],
+   "answer": "3 份",
+   "explanation": "三連音把一拍平均分成三個一樣長的音。"
+  },
+  {
+   "id": "g5-art-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "布袋戲大師李天祿，創立的是哪一個劇團？",
+   "options": [
+    "雲門舞集",
+    "亦宛然",
+    "明華園",
+    "相聲瓦舍"
+   ],
+   "answer": "亦宛然",
+   "explanation": "李天祿從小學布袋戲，後來自己創立亦宛然掌中劇團。"
+  },
+  {
+   "id": "g5-art-005",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "歌仔戲是在臺灣發展成形的戲曲，傳統上主要用哪一種語言演唱？",
+   "options": [
+    "布農語",
+    "客語",
+    "日語",
+    "閩南語"
+   ],
+   "answer": "閩南語",
+   "explanation": "歌仔戲用觀眾熟悉的閩南語演唱，所以很快就受到歡迎。"
+  },
+  {
+   "id": "g5-art-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "漫畫裡，圈住臺詞的框畫成尖尖的爆炸形狀，通常表示角色在做什麼？",
+   "options": [
+    "安靜睡覺",
+    "小聲說話",
+    "大聲喊叫",
+    "心裡想事情"
+   ],
+   "answer": "大聲喊叫",
+   "explanation": "尖銳的框線讓人感覺聲音很大、情緒很強烈。"
+  },
+  {
+   "id": "g5-art-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "可以繞著走一圈，從前後左右各個角度欣賞的雕塑，叫做什麼？",
+   "options": [
+    "版畫",
+    "圓雕",
+    "浮雕",
+    "壁畫"
+   ],
+   "answer": "圓雕",
+   "explanation": "圓雕是完全立體的雕塑，每一面都有造形。"
+  },
+  {
+   "id": "g5-art-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "雕刻大理石時，藝術家主要用什麼方法做出形狀？",
+   "options": [
+    "去掉多餘的石頭",
+    "把石頭煮到變軟",
+    "在表面畫上陰影",
+    "把石粉倒進模子"
+   ],
+   "answer": "去掉多餘的石頭",
+   "explanation": "石雕是把不要的部分慢慢敲掉、磨掉，敲掉就補不回去。"
+  },
+  {
+   "id": "g5-art-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "圖案從平板上凸起，背面仍然連著底板的雕塑，叫做什麼？",
+   "options": [
+    "圓雕",
+    "浮雕",
+    "水墨畫",
+    "拼貼"
+   ],
+   "answer": "浮雕",
+   "explanation": "浮雕介於平面和立體之間，廟宇的牆面常看得到。"
+  },
+  {
+   "id": "g5-art-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "弦樂四重奏裡，哪一種樂器有兩把？",
+   "options": [
+    "大提琴",
+    "中提琴",
+    "低音提琴",
+    "小提琴"
+   ],
+   "answer": "小提琴",
+   "explanation": "弦樂四重奏是兩把小提琴、一把中提琴和一把大提琴。"
+  },
+  {
+   "id": "g5-art-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "廟會遊行裡高大的七爺、八爺神偶，是怎麼走動的？",
+   "options": [
+    "從高處用線拉",
+    "裝上馬達開動",
+    "人在裡面扛著走",
+    "用遙控器控制"
+   ],
+   "answer": "人在裡面扛著走",
+   "explanation": "表演者鑽進神偶裡，扛著架子走，雙手還會跟著擺動。"
+  },
+  {
+   "id": "g5-art-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "演奏琵琶時，通常怎麼做？",
+   "options": [
+    "抱在胸前彈撥",
+    "橫在嘴邊吹",
+    "放在架上敲",
+    "夾在下巴拉"
+   ],
+   "answer": "抱在胸前彈撥",
+   "explanation": "琵琶直抱在胸前，左手按弦、右手彈撥。"
+  },
+  {
+   "id": "g5-art-013",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "畫面裡兩個物體互相重疊，被遮住的那個看起來比較遠嗎？",
+   "answer": "是",
+   "explanation": "前面的物體會擋住後面的物體，所以重疊能表現遠近。"
+  },
+  {
+   "id": "g5-art-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩個音高完全相同的音，音程是幾度？",
+   "options": [
+    "八度",
+    "一度",
+    "零度",
+    "二度"
+   ],
+   "answer": "一度",
+   "explanation": "音程從自己開始算起，所以同音是一度，不是零度。"
+  },
+  {
+   "id": "g5-art-015",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "F 大調和 C 大調的音階，用的音完全一樣嗎？",
+   "answer": "否",
+   "explanation": "F 大調用降 Si，C 大調用一般的 Si，兩者不同。"
+  },
+  {
+   "id": "g5-art-016",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "音符前面有一個像小寫「b」的記號，這個音要怎麼變？",
+   "options": [
+    "演奏得更弱",
+    "升高半音",
+    "降低半音",
+    "減少一拍"
+   ],
+   "answer": "降低半音",
+   "explanation": "這是降記號，會讓音降低半音，例如 Si 變成降 Si。"
+  },
+  {
+   "id": "g5-art-017",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "水墨畫再加上彩色顏料，這種作品稱為彩墨畫嗎？",
+   "answer": "是",
+   "explanation": "彩墨畫同時使用墨和彩色顏料，花鳥和山水都常看到。"
+  },
+  {
+   "id": "g5-art-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "山水畫常留下沒有畫的空白，最常讓人想像成什麼？",
+   "options": [
+    "雲霧或水面",
+    "堅硬的岩石",
+    "熱鬧的人群",
+    "茂密的樹林"
+   ],
+   "answer": "雲霧或水面",
+   "explanation": "這種「留白」讓沒有畫的地方，也能表現雲、水或天空。"
+  },
+  {
+   "id": "g5-art-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "許多不同的樂器，各自負責不同的聲部一起演奏，叫做什麼？",
+   "options": [
+    "獨奏",
+    "齊唱",
+    "齊奏",
+    "合奏"
+   ],
+   "answer": "合奏",
+   "explanation": "齊奏是大家奏同一個曲調，合奏則有不同聲部互相配合。"
+  },
+  {
+   "id": "g5-art-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩個音「同時」發出聲音，形成的音程叫做什麼？",
+   "options": [
+    "和聲音程",
+    "曲調音程",
+    "節奏音程",
+    "休止音程"
+   ],
+   "answer": "和聲音程",
+   "explanation": "同時發聲是和聲音程，一前一後發聲是曲調音程。"
+  },
+  {
+   "id": "g5-art-021",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "室內樂通常由少數幾位演奏者一起演奏，每人負責一個聲部嗎？",
+   "answer": "是",
+   "explanation": "二重奏、三重奏、四重奏等，都是常見的室內樂。"
+  },
+  {
+   "id": "g5-art-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "漫畫裡，把角色說的話圈起來的框，叫做什麼？",
+   "options": [
+    "分鏡表",
+    "效果線",
+    "對話框",
+    "消失點"
+   ],
+   "answer": "對話框",
+   "explanation": "對話框會用尖角指向說話的角色。"
+  },
+  {
+   "id": "g5-art-023",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用黏土做雕塑時，可以一點一點把材料加上去嗎？",
+   "answer": "是",
+   "explanation": "黏土柔軟，可以慢慢加上去塑形，和把石頭敲掉的石雕不同。"
+  },
+  {
+   "id": "g5-art-024",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "常見的「鋼琴五重奏」，演奏時有幾架鋼琴？",
+   "options": [
+    "4 架",
+    "1 架",
+    "2 架",
+    "5 架"
+   ],
+   "answer": "1 架",
+   "explanation": "鋼琴五重奏通常是一架鋼琴加上四件弦樂器。"
+  },
+  {
+   "id": "g5-art-025",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "傳統布袋戲演出時，操偶的人怎麼讓戲偶動起來？",
+   "options": [
+    "踩踏板帶動",
+    "用遙控器按鈕",
+    "從上方拉很多線",
+    "手伸進戲偶裡"
+   ],
+   "answer": "手伸進戲偶裡",
+   "explanation": "食指撐著頭，拇指和其他手指撐著兩隻手，戲偶就能動作。"
+  },
+  {
+   "id": "g5-art-026",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "舒伯特的歌曲〈野玫瑰〉，歌詞是哪一位詩人的作品？",
+   "options": [
+    "莎士比亞",
+    "席勒",
+    "歌德",
+    "泰戈爾"
+   ],
+   "answer": "歌德",
+   "explanation": "〈野玫瑰〉是德國詩人歌德的詩，好幾位作曲家都為它譜過曲。"
+  },
+  {
+   "id": "g5-art-027",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "由一個人獨自說的相聲，叫做「對口相聲」嗎？",
+   "answer": "否",
+   "explanation": "一個人說是單口相聲，兩個人說才是對口相聲。"
+  },
+  {
+   "id": "g5-art-028",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "漫畫角色頭上出現一顆亮燈泡，通常表示他想到好主意嗎？",
+   "answer": "是",
+   "explanation": "漫畫常用燈泡、汗滴、愛心等符號，表現角色的想法和心情。"
+  },
+  {
+   "id": "g5-art-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「搖籃曲」通常有什麼特色？",
+   "options": [
+    "鑼鼓喧天",
+    "輕柔緩慢",
+    "激烈快速",
+    "節奏混亂"
+   ],
+   "answer": "輕柔緩慢",
+   "explanation": "搖籃曲是哄孩子睡覺的歌，所以曲調溫柔、速度緩慢。"
+  },
+  {
+   "id": "g5-art-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用管弦樂表現故事、詩或風景，通常只有一個樂章，這種曲子叫做什麼？",
+   "options": [
+    "藝術歌曲",
+    "搖籃曲",
+    "進行曲",
+    "交響詩"
+   ],
+   "answer": "交響詩",
+   "explanation": "交響詩用音樂說故事，聽眾可以從音樂想像情節。"
+  },
+  {
+   "id": "g5-art-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想畫出老鷹在天空往下看村莊的畫面，應該用哪一種視角？",
+   "options": [
+    "俯視",
+    "仰視",
+    "平視",
+    "側視"
+   ],
+   "answer": "俯視",
+   "explanation": "從高處往下看，叫做俯視。"
+  },
+  {
+   "id": "g5-art-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "故事開頭想先讓讀者看見整座城市，最適合用哪一種景別？",
+   "options": [
+    "遠景",
+    "中景",
+    "近景",
+    "特寫"
+   ],
+   "answer": "遠景",
+   "explanation": "遠景能表現環境，讓人知道故事發生在哪裡。"
+  },
+  {
+   "id": "g5-art-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「二部合唱」是什麼意思？",
+   "options": [
+    "一首歌唱兩遍",
+    "兩個聲部一起唱",
+    "只有兩個人唱",
+    "兩首歌輪流唱"
+   ],
+   "answer": "兩個聲部一起唱",
+   "explanation": "二部是指兩個不同的曲調聲部，每部都可以有很多人。"
+  },
+  {
+   "id": "g5-art-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "F 大調音階裡，音名是哪一個字母的音要降低半音？",
+   "options": [
+    "F",
+    "C",
+    "B",
+    "E"
+   ],
+   "answer": "B",
+   "explanation": "F 大調的調號有一個降記號，寫在 B，也就是 Si 的位置。"
+  },
+  {
+   "id": "g5-art-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "漫畫人物後面畫了很多條同方向的細線，通常用來表現什麼？",
+   "options": [
+    "角色在睡覺",
+    "天氣非常冷",
+    "時間停住了",
+    "移動速度很快"
+   ],
+   "answer": "移動速度很快",
+   "explanation": "這種線叫速度線，可以讓靜止的圖看起來有動感。"
+  },
+  {
+   "id": "g5-art-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "作曲家為詩譜曲，由歌者獨唱、通常用鋼琴伴奏，這種歌叫做什麼？",
+   "options": [
+    "進行曲",
+    "鑼鼓經",
+    "交響曲",
+    "藝術歌曲"
+   ],
+   "answer": "藝術歌曲",
+   "explanation": "藝術歌曲重視詩和音樂的結合，鋼琴也會表現詩的意境。"
+  },
+  {
+   "id": "g5-art-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "畫面只畫出主角流淚的眼睛，讓人看清楚他的情緒，這是哪一種景別？",
+   "options": [
+    "遠景",
+    "特寫",
+    "全景",
+    "中景"
+   ],
+   "answer": "特寫",
+   "explanation": "特寫把臉部或物品的一部分放大，強調細節。"
+  },
+  {
+   "id": "g5-art-038",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "演奏二胡時，弓毛在什麼位置？",
+   "options": [
+    "壓在琴筒下面",
+    "套在琴桿頂端",
+    "夾在兩條弦之間",
+    "放在兩弦上面"
+   ],
+   "answer": "夾在兩條弦之間",
+   "explanation": "二胡的弓毛夾在兩條弦中間，和小提琴的弓可以拿開不同。"
+  },
+  {
+   "id": "g5-art-039",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "二胡和小提琴都是用弓拉奏的弦樂器嗎？",
+   "answer": "是",
+   "explanation": "兩種樂器都用弓毛摩擦琴弦發聲，但外形和拿法不同。"
+  },
+  {
+   "id": "g5-art-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "華人傳統音樂常用的五聲音階，是哪五個音？",
+   "options": [
+    "Do Re Mi Sol La",
+    "Re Mi Fa La Si",
+    "Do Mi Fa Sol Si",
+    "Do Re Mi Fa Sol"
+   ],
+   "answer": "Do Re Mi Sol La",
+   "explanation": "五聲音階常說的宮、商、角、徵、羽，就是這五個音。"
+  },
+  {
+   "id": "g5-art-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "漫畫家想讓巨人看起來更高大、更有壓迫感，最適合用哪一種角度來畫？",
+   "options": [
+    "從正後方看",
+    "從很遠處看",
+    "從下往上看",
+    "從上往下看"
+   ],
+   "answer": "從下往上看",
+   "explanation": "從低處往上看，角色會顯得更高大。"
+  },
+  {
+   "id": "g5-art-042",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從 Do 往上到最靠近的 Sol，音程是幾度？",
+   "options": [
+    "五度",
+    "四度",
+    "六度",
+    "三度"
+   ],
+   "answer": "五度",
+   "explanation": "Do、Re、Mi、Fa、Sol，連頭尾一起算，共五度。"
+  },
+  {
+   "id": "g5-art-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「綠建築」最重要的想法是什麼？",
+   "options": [
+    "只用木頭來蓋",
+    "樓蓋得特別高",
+    "外牆全漆成綠色",
+    "減少對環境的傷害"
+   ],
+   "answer": "減少對環境的傷害",
+   "explanation": "綠建築重視省水、省電、減少廢棄物，和環境和平相處。"
+  },
+  {
+   "id": "g5-art-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩人合說的相聲，負責接話、幫忙襯托笑點的人，叫做什麼？",
+   "options": [
+    "旁白",
+    "捧哏",
+    "導演",
+    "逗哏"
+   ],
+   "answer": "捧哏",
+   "explanation": "主要說笑話的是逗哏，在旁邊接話襯托的是捧哏。"
+  },
+  {
+   "id": "g5-art-045",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "四格漫畫常用「起、承、轉、合」，出現意外變化的通常是第幾格？",
+   "options": [
+    "第四格",
+    "第一格",
+    "第二格",
+    "第三格"
+   ],
+   "answer": "第三格",
+   "explanation": "第三格是「轉」，常安排意外的變化，第四格再收尾。"
+  },
+  {
+   "id": "g5-art-046",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統戲曲的伴奏樂隊裡，「文場」主要負責什麼？",
+   "options": [
+    "搬動舞臺布景",
+    "演奏曲調伴奏",
+    "敲打鑼鼓節奏",
+    "替演員化妝"
+   ],
+   "answer": "演奏曲調伴奏",
+   "explanation": "文場用弦樂器、管樂器演奏曲調，為演員的唱腔伴奏。"
+  },
+  {
+   "id": "g5-art-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "古希臘戲劇的起源，和祭祀哪一位神的慶典有關？",
+   "options": [
+    "酒神",
+    "太陽神",
+    "海神",
+    "戰神"
+   ],
+   "answer": "酒神",
+   "explanation": "人們在酒神戴奧尼索斯的祭典上唱歌跳舞，慢慢發展成戲劇。"
+  },
+  {
+   "id": "g5-art-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "水墨畫說「墨分五彩」，指的是什麼？",
+   "options": [
+    "用五種顏色的墨",
+    "用五枝不同的筆",
+    "墨色濃淡的變化",
+    "畫在五張宣紙上"
+   ],
+   "answer": "墨色濃淡的變化",
+   "explanation": "墨裡加入不同分量的水，就能畫出深淺不同的層次。"
+  },
+  {
+   "id": "g5-art-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "提琴家族裡，體型最大、聲音最低的是哪一種？",
+   "options": [
+    "大提琴",
+    "中提琴",
+    "低音提琴",
+    "小提琴"
+   ],
+   "answer": "低音提琴",
+   "explanation": "提琴的體型越大，聲音通常越低。"
+  },
+  {
+   "id": "g5-art-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "水墨畫常用宣紙，主要因為宣紙有什麼特性？",
+   "options": [
+    "完全不吸水",
+    "表面會發亮",
+    "又厚又硬",
+    "吸水、能暈染"
+   ],
+   "answer": "吸水、能暈染",
+   "explanation": "宣紙會吸水，墨色能在紙上暈開，產生濃淡變化。"
+  },
+  {
+   "id": "g5-art-051",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "戲曲演員拿著馬鞭在臺上繞圈走，通常表示角色在做什麼？",
+   "options": [
+    "騎馬趕路",
+    "上山砍柴",
+    "坐船過河",
+    "在家睡覺"
+   ],
+   "answer": "騎馬趕路",
+   "explanation": "戲曲常用簡單的道具和動作，讓觀眾想像真實的情景。"
+  },
+  {
+   "id": "g5-art-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統戲曲的伴奏樂隊裡，「武場」主要使用哪一類樂器？",
+   "options": [
+    "弓弦樂器",
+    "打擊樂器",
+    "吹奏樂器",
+    "鍵盤樂器"
+   ],
+   "answer": "打擊樂器",
+   "explanation": "武場以鼓、鑼、鈸等打擊樂器為主，配合動作和氣氛。"
+  },
+  {
+   "id": "g5-art-053",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "畫筆直的鐵軌往遠方延伸，兩條鐵軌最後看起來會交會在哪裡？",
+   "options": [
+    "原點",
+    "圓心",
+    "對稱點",
+    "消失點"
+   ],
+   "answer": "消失點",
+   "explanation": "平行線往遠處延伸，看起來會慢慢靠近，交會在消失點。"
+  },
+  {
+   "id": "g5-art-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "二胡琴筒的一面，傳統上會蒙上什麼來傳出聲音？",
+   "options": [
+    "絲綢布",
+    "牛皮紙",
+    "蟒蛇皮",
+    "薄木片"
+   ],
+   "answer": "蟒蛇皮",
+   "explanation": "琴弦的振動傳到蛇皮，再由琴筒把聲音放大。"
+  },
+  {
+   "id": "g5-art-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統戲曲的「生、旦、淨、丑」，「旦」是指哪一類角色？",
+   "options": [
+    "滑稽的角色",
+    "女性角色",
+    "年老的男性",
+    "花臉的角色"
+   ],
+   "answer": "女性角色",
+   "explanation": "「旦」是女性角色，還可以再分青衣、花旦、老旦等。"
+  },
+  {
+   "id": "g5-art-056",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "布袋戲又叫做「掌中戲」嗎？",
+   "answer": "是",
+   "explanation": "戲偶套在手掌上操作，所以布袋戲又叫掌中戲。"
+  },
+  {
+   "id": "g5-art-057",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把鑼鼓的聲音用「倉、才、咚」等字唸出來，方便記憶，叫做什麼？",
+   "options": [
+    "鑼鼓經",
+    "三字經",
+    "五線譜",
+    "數來寶"
+   ],
+   "answer": "鑼鼓經",
+   "explanation": "學武場的人會先唸熟鑼鼓經，再用樂器打出來。"
+  },
+  {
+   "id": "g5-art-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一樣高的樹，在圖畫裡要怎麼畫，才會像在遠處？",
+   "options": [
+    "畫得更清楚",
+    "畫得比較小",
+    "畫得比較大",
+    "畫得更鮮豔"
+   ],
+   "answer": "畫得比較小",
+   "explanation": "近的東西看起來大，遠的東西看起來小。"
+  },
+  {
+   "id": "g5-art-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一位美國藝術家，以會隨空氣流動而轉動的懸掛作品聞名？",
+   "options": [
+    "貝聿銘",
+    "康丁斯基",
+    "馬諦斯",
+    "考爾德"
+   ],
+   "answer": "考爾德",
+   "explanation": "考爾德用金屬片和鐵絲，做出不需要馬達也會動的雕塑。"
+  },
+  {
+   "id": "g5-art-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "傳統戲曲中，臉上畫著鮮明圖案的「淨」角，又叫做什麼？",
+   "options": [
+    "花旦",
+    "小生",
+    "花臉",
+    "青衣"
+   ],
+   "answer": "花臉",
+   "explanation": "「淨」多演個性鮮明的人物，因為臉譜圖案，又稱花臉。"
+  },
+  {
+   "id": "g5-art-061",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "同一首歌可以換成不同的調，讓歌手唱起來更舒服嗎？",
+   "answer": "是",
+   "explanation": "換調會讓整首歌一起變高或變低，曲調的走向不變。"
+  },
+  {
+   "id": "g5-art-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "〈梆笛協奏曲〉是哪一位臺灣作曲家的作品？",
+   "options": [
+    "馬水龍",
+    "蕭泰然",
+    "鄧雨賢",
+    "呂泉生"
+   ],
+   "answer": "馬水龍",
+   "explanation": "馬水龍出生在基隆，這首曲子讓梆笛和樂團一起演出。"
+  },
+  {
+   "id": "g5-art-063",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "俄國出生的畫家康丁斯基，常把哪一種藝術的感受畫成抽象畫？",
+   "options": [
+    "建築",
+    "陶藝",
+    "音樂",
+    "默劇"
+   ],
+   "answer": "音樂",
+   "explanation": "康丁斯基覺得色彩和聲音很像，常用音樂名詞為畫命名。"
+  },
+  {
+   "id": "g5-art-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「協奏曲」通常是獨奏樂器和誰一起演出？",
+   "options": [
+    "管弦樂團",
+    "旁白演員",
+    "舞蹈團",
+    "合唱團"
+   ],
+   "answer": "管弦樂團",
+   "explanation": "協奏曲中，獨奏樂器和樂團互相對話、互相配合。"
+  },
+  {
+   "id": "g5-art-065",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「九腔十八調」常用來形容哪一種歌謠的腔調豐富？",
+   "options": [
+    "藝術歌曲",
+    "客家山歌",
+    "日本演歌",
+    "軍隊進行曲"
+   ],
+   "answer": "客家山歌",
+   "explanation": "「九腔十八調」形容客家歌謠的曲調和唱腔種類很多。"
+  },
+  {
+   "id": "g5-art-066",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用金屬片和鐵絲懸掛起來，會隨風慢慢轉動的雕塑，叫做什麼？",
+   "options": [
+    "石雕",
+    "馬賽克",
+    "浮雕",
+    "動態雕塑"
+   ],
+   "answer": "動態雕塑",
+   "explanation": "動態雕塑的各部分保持平衡，風一吹就會改變樣子。"
+  },
+  {
+   "id": "g5-art-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "古希臘的演員，常在臉上戴什麼，讓人看出角色和情緒？",
+   "options": [
+    "墨鏡",
+    "頭紗",
+    "假鬍子",
+    "面具"
+   ],
+   "answer": "面具",
+   "explanation": "劇場很大，面具的誇張表情能讓遠處的觀眾看清楚。"
+  },
+  {
+   "id": "g5-art-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "唱歌時想讓氣息又深又穩，吸氣時身體哪個部位會明顯向外擴張？",
+   "options": [
+    "臉頰",
+    "喉嚨",
+    "腹部",
+    "肩膀"
+   ],
+   "answer": "腹部",
+   "explanation": "這叫腹式呼吸，肩膀要放鬆，不要用力抬高。"
+  },
+  {
+   "id": "g5-art-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "傳統五聲音階的「宮、商、角、徵、羽」，「宮」相當於哪一個唱名？",
+   "options": [
+    "Do",
+    "La",
+    "Re",
+    "Sol"
+   ],
+   "answer": "Do",
+   "explanation": "宮、商、角、徵、羽，依序相當於 Do、Re、Mi、Sol、La。"
+  },
+  {
+   "id": "g5-art-070",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "弦樂四重奏演出時，一定要有一位指揮站在前面嗎？",
+   "answer": "否",
+   "explanation": "四位演奏者靠眼神、呼吸和聆聽互相配合，通常沒有指揮。"
+  },
+  {
+   "id": "g5-art-071",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "畫層層山峰時，想讓遠山看起來更遠，顏色和邊緣要怎麼處理？",
+   "options": [
+    "深一點、清楚",
+    "淡一點、模糊",
+    "用粗黑線描邊",
+    "鮮豔又清楚"
+   ],
+   "answer": "淡一點、模糊",
+   "explanation": "空氣中的水氣和灰塵，會讓遠方景物看起來比較淡、模糊。"
+  },
+  {
+   "id": "g5-art-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "相聲演員的基本功是「說、學、逗」和哪一項？",
+   "options": [
+    "畫",
+    "唱",
+    "跳",
+    "寫"
+   ],
+   "answer": "唱",
+   "explanation": "「說、學、逗、唱」是相聲的四種基本功夫。"
+  },
+  {
+   "id": "g5-art-073",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "在同一首歌裡，八分休止符和四分休止符，休息的時間一樣長嗎？",
+   "answer": "否",
+   "explanation": "八分休止符的長度，只有四分休止符的一半。"
+  },
+  {
+   "id": "g5-art-074",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一位奧地利作曲家寫了六百多首歌曲，被稱為「歌曲之王」？",
+   "options": [
+    "貝多芬",
+    "巴赫",
+    "韋瓦第",
+    "舒伯特"
+   ],
+   "answer": "舒伯特",
+   "explanation": "舒伯特一生只有 31 年，卻寫了六百多首藝術歌曲。"
+  },
+  {
+   "id": "g5-art-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在 4/4 拍裡看到一個八分休止符，要休息多久？",
+   "options": [
+    "半拍",
+    "2 拍",
+    "1 拍",
+    "4 拍"
+   ],
+   "answer": "半拍",
+   "explanation": "八分休止符和八分音符一樣長，都是半拍。"
+  },
+  {
+   "id": "g5-art-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "故事中衝突最激烈、最緊張的部分，叫做什麼？",
+   "options": [
+    "開端",
+    "背景",
+    "高潮",
+    "尾聲"
+   ],
+   "answer": "高潮",
+   "explanation": "情節慢慢累積到高潮，之後才走向結局。"
+  },
+  {
+   "id": "g5-art-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "兩個音之間的高低距離，叫做什麼？",
+   "options": [
+    "拍號",
+    "節奏",
+    "音程",
+    "音色"
+   ],
+   "answer": "音程",
+   "explanation": "音程用「度」來計算，例如三度、五度。"
+  },
+  {
+   "id": "g5-art-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "6/8 拍的第 1 拍是強拍，次強拍在第幾拍？",
+   "options": [
+    "第 4 拍",
+    "第 2 拍",
+    "第 3 拍",
+    "第 5 拍"
+   ],
+   "answer": "第 4 拍",
+   "explanation": "6/8 拍分成前三拍和後三拍，第 4 拍是後半的開頭。"
+  },
+  {
+   "id": "g5-art-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "演唱恆春民謠的老歌手，常一邊唱、一邊彈哪一種樂器？",
+   "options": [
+    "豎琴",
+    "嗩吶",
+    "大鼓",
+    "月琴"
+   ],
+   "answer": "月琴",
+   "explanation": "月琴琴身圓得像月亮，是恆春民謠最常見的伴奏樂器。"
+  },
+  {
+   "id": "g5-art-080",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "古希臘的劇場，大多蓋在室外、沒有屋頂嗎？",
+   "answer": "是",
+   "explanation": "古希臘劇場常順著山坡建造，觀眾坐在半圓形的階梯上。"
+  },
+  {
+   "id": "g5-art-081",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "布農族的〈祈禱小米豐收歌〉，演唱上最有名的特色是什麼？",
+   "options": [
+    "全程只有鼓聲",
+    "多聲部的和聲",
+    "鋼琴獨奏伴奏",
+    "一人快速唸唱"
+   ],
+   "answer": "多聲部的和聲",
+   "explanation": "族人圍成圓圈，從低音慢慢往上唱，形成豐富的和聲。"
+  },
+  {
+   "id": "g5-art-082",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "從 Do 往上到 Re 的音程，比從 Do 往上到 La 大嗎？",
+   "answer": "否",
+   "explanation": "Do 到 Re 是二度，Do 到 La 是六度，後者比較大。"
+  },
+  {
+   "id": "g5-art-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "利用物體的大小和線條的方向，在平面上表現遠近的畫法，叫做什麼？",
+   "options": [
+    "擦印法",
+    "透視法",
+    "點描法",
+    "拼貼法"
+   ],
+   "answer": "透視法",
+   "explanation": "透視法可以讓平的紙上出現有深度的空間。"
+  },
+  {
+   "id": "g5-art-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "歌謠〈丟丟銅仔〉，一般認為是哪一個地方的民謠？",
+   "options": [
+    "臺南",
+    "屏東",
+    "宜蘭",
+    "澎湖"
+   ],
+   "answer": "宜蘭",
+   "explanation": "〈丟丟銅仔〉是流傳在宜蘭地區的民謠。"
+  },
+  {
+   "id": "g5-art-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從 Do 往上到 Mi，音程是幾度？",
+   "options": [
+    "三度",
+    "五度",
+    "二度",
+    "四度"
+   ],
+   "answer": "三度",
+   "explanation": "計算音程時，開頭的音也要算：Do、Re、Mi，共三度。"
+  },
+  {
+   "id": "g5-art-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「八分音符、四分音符、八分音符」依序排在兩拍裡，是哪一種節奏？",
+   "options": [
+    "附點節奏",
+    "弱起拍",
+    "三連音",
+    "切分音"
+   ],
+   "answer": "切分音",
+   "explanation": "中間較長的四分音符從弱的位置開始，重音因此移位。"
+  },
+  {
+   "id": "g5-art-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2/2 拍裡，一個二分音符算幾拍？",
+   "options": [
+    "1 拍",
+    "4 拍",
+    "2 拍",
+    "3 拍"
+   ],
+   "answer": "1 拍",
+   "explanation": "拍號下面的 2 表示二分音符為一拍。"
+  },
+  {
+   "id": "g5-art-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "不畫出具體的人或物，只用形狀、線條和色彩表達感受，叫做什麼畫？",
+   "options": [
+    "肖像畫",
+    "風景畫",
+    "抽象畫",
+    "靜物畫"
+   ],
+   "answer": "抽象畫",
+   "explanation": "抽象畫不必像真實的東西，重點是感受和想像。"
+  },
+  {
+   "id": "g5-art-089",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「矮靈祭」是阿美族的傳統祭典嗎？",
+   "answer": "否",
+   "explanation": "矮靈祭是賽夏族的重要祭典。"
+  },
+  {
+   "id": "g5-art-090",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蹲在大樓旁邊，抬頭往上看樓頂，這是哪一種視角？",
+   "options": [
+    "俯視",
+    "平視",
+    "倒立",
+    "仰視"
+   ],
+   "answer": "仰視",
+   "explanation": "從低處往高處看，叫做仰視。"
+  },
+  {
+   "id": "g5-art-091",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把漫畫人物畫成大頭、小身體，看起來通常會怎麼樣？",
+   "options": [
+    "比較寫實",
+    "比較可愛",
+    "比較高大",
+    "比較蒼老"
+   ],
+   "answer": "比較可愛",
+   "explanation": "大頭小身體很像小寶寶的比例，所以顯得可愛。"
+  },
+  {
+   "id": "g5-art-092",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "二部合唱時，兩個聲部從頭到尾唱的曲調都一樣嗎？",
+   "answer": "否",
+   "explanation": "兩個聲部唱不同的曲調，合在一起產生和聲。"
+  },
+  {
+   "id": "g5-art-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "中提琴和小提琴相比，能拉出的最低音怎麼樣？",
+   "options": [
+    "沒有固定音高",
+    "比較高",
+    "比較低",
+    "完全一樣"
+   ],
+   "answer": "比較低",
+   "explanation": "中提琴比小提琴稍大，最低的弦也比小提琴低。"
+  },
+  {
+   "id": "g5-art-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "彈古箏時，手指常戴上什麼來撥弦？",
+   "options": [
+    "義甲",
+    "鼓棒",
+    "頂針",
+    "琴弓"
+   ],
+   "answer": "義甲",
+   "explanation": "義甲像假指甲，戴在手指上可以撥出清楚的聲音。"
+  },
+  {
+   "id": "g5-art-095",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "圓雕和浮雕一樣，背面都連著底板嗎？",
+   "answer": "否",
+   "explanation": "圓雕的每一面都有造形，浮雕的背面才連著底板。"
+  },
+  {
+   "id": "g5-art-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "傳統戲曲中，關公的紅色臉譜，用來表示哪一種個性？",
+   "options": [
+    "天真愛玩",
+    "陰險狡猾",
+    "膽小怕事",
+    "忠義勇敢"
+   ],
+   "answer": "忠義勇敢",
+   "explanation": "紅臉常代表忠義、正直的人物，關公就是最有名的例子。"
+  },
+  {
+   "id": "g5-art-097",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "傳統歌謠常靠口耳相傳，所以同一首歌會有不同的唱法嗎？",
+   "answer": "是",
+   "explanation": "一代一代用口傳唱，歌詞和曲調常會有些改變。"
+  },
+  {
+   "id": "g5-art-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "切分音最主要的效果是什麼？",
+   "options": [
+    "讓音高變低",
+    "改變強拍的位置",
+    "讓樂曲結束",
+    "讓速度變慢"
+   ],
+   "answer": "改變強拍的位置",
+   "explanation": "切分音把重音移到原本的弱拍，聽起來更有動感。"
+  },
+  {
+   "id": "g5-art-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "6/8 拍的拍號，表示以哪一種音符當作一拍？",
+   "options": [
+    "四分音符",
+    "八分音符",
+    "二分音符",
+    "全音符"
+   ],
+   "answer": "八分音符",
+   "explanation": "下面的 8 表示八分音符為一拍，上面的 6 表示每小節六拍。"
+  },
+  {
+   "id": "g5-art-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "放在公園、車站或廣場，讓大家都能欣賞的藝術作品，叫做什麼？",
+   "options": [
+    "公共藝術",
+    "舞臺布景",
+    "私人收藏",
+    "商業廣告"
+   ],
+   "answer": "公共藝術",
+   "explanation": "公共藝術走進生活空間，有些還能讓民眾互動。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

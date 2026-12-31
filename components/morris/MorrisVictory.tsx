@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Button } from "@/components/atoms/shadcn/button";
+import { AnswerReview } from "@/components/organisms/AnswerReview";
 import { StageConfetti } from "@/components/organisms/StageConfetti";
 import { BRAND } from "@/lib/design-tokens";
 import {
@@ -93,10 +94,11 @@ export function MorrisVictory({
           >
             {winnerName} 獲勝！
           </p>
-          <div className="victory-late mt-[2cqw] flex gap-[1cqw]">
+          <div className="victory-late mt-[2cqw] flex flex-wrap justify-center gap-[1cqw]">
             <Button size="lg" className={REPLAY_BTN} onClick={onRestart}>
               再玩一次
             </Button>
+            <AnswerReview unit="quiz-morris" />
             <Button size="lg" variant="outline" className={REPLAY_BTN} onClick={onSettings}>
               設定
             </Button>

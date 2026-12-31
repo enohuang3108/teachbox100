@@ -1,0 +1,1308 @@
+{
+ "id": "g7-math",
+ "title": "108 課綱 7 年級數學",
+ "grade": 7,
+ "subject": "數學",
+ "questions": [
+  {
+   "id": "g7-math-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "計算 (−6)×(−4)，結果是多少？",
+   "options": [
+    "10",
+    "−24",
+    "−10",
+    "24"
+   ],
+   "answer": "24",
+   "explanation": "負數乘以負數得到正數，6×4＝24。"
+  },
+  {
+   "id": "g7-math-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "直線 2x＋3y＝12 和 x 軸的交點是哪一點？",
+   "options": [
+    "(4, 0)",
+    "(6, 0)",
+    "(0, 6)",
+    "(0, 4)"
+   ],
+   "answer": "(6, 0)",
+   "explanation": "x 軸上的點 y＝0，代入得 2x＝12，x＝6。"
+  },
+  {
+   "id": "g7-math-003",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "y 和 x 成反比，x＝3 時 y＝8。x＝6 時，y 是多少？",
+   "options": [
+    "11",
+    "5",
+    "4",
+    "16"
+   ],
+   "answer": "4",
+   "explanation": "成反比時 x 和 y 的乘積固定是 24，24÷6＝4。"
+  },
+  {
+   "id": "g7-math-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "a 是負數，b 是正數，而且 a 的絕對值比 b 的絕對值大，a＋b 會是什麼？",
+   "options": [
+    "負數",
+    "正負都有可能",
+    "0",
+    "正數"
+   ],
+   "answer": "負數",
+   "explanation": "絕對值較大的是負數，相加後留下負號。"
+  },
+  {
+   "id": "g7-math-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "化簡 7x−2−3x＋6，結果是哪一個？",
+   "options": [
+    "4x−8",
+    "4x＋4",
+    "4x−4",
+    "10x＋4"
+   ],
+   "answer": "4x＋4",
+   "explanation": "7x−3x＝4x，−2＋6＝4。"
+  },
+  {
+   "id": "g7-math-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "大人票 100 元，兒童票 60 元，買了 10 張票共 760 元，大人票買了幾張？",
+   "options": [
+    "4 張",
+    "3 張",
+    "6 張",
+    "5 張"
+   ],
+   "answer": "4 張",
+   "explanation": "設大人票 x 張，100x＋60(10−x)＝760，x＝4。"
+  },
+  {
+   "id": "g7-math-007",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "x＝−2 時，3x＋7 的值是多少？",
+   "options": [
+    "2",
+    "−1",
+    "1",
+    "13"
+   ],
+   "answer": "1",
+   "explanation": "3×(−2)＋7＝−6＋7＝1。"
+  },
+  {
+   "id": "g7-math-008",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "2³×5³ 和 10³ 相等嗎？",
+   "answer": "是",
+   "explanation": "2³×5³＝(2×5)³＝10³。"
+  },
+  {
+   "id": "g7-math-009",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "0.5³ 比 0.5² 大嗎？",
+   "answer": "否",
+   "explanation": "0.5³＝0.125，0.5²＝0.25；底數在 0 和 1 之間，次方愈大愈小。"
+  },
+  {
+   "id": "g7-math-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "三個連續整數的和是 48，最大的數是多少？",
+   "options": [
+    "18",
+    "15",
+    "16",
+    "17"
+   ],
+   "answer": "17",
+   "explanation": "中間的數是 48÷3＝16，最大的是 17。"
+  },
+  {
+   "id": "g7-math-011",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "正方形的面積和邊長成正比嗎？",
+   "answer": "否",
+   "explanation": "邊長變 2 倍時，面積變 4 倍，比值不固定。"
+  },
+  {
+   "id": "g7-math-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "化簡 5x−(2x−3)，結果是哪一個？",
+   "options": [
+    "3x−3",
+    "7x＋3",
+    "7x−3",
+    "3x＋3"
+   ],
+   "answer": "3x＋3",
+   "explanation": "去括號時每一項都要變號，5x−2x＋3＝3x＋3。"
+  },
+  {
+   "id": "g7-math-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "果汁和水以 2：5 調成 1400 毫升的飲料，果汁用了幾毫升？",
+   "options": [
+    "280 毫升",
+    "1000 毫升",
+    "400 毫升",
+    "560 毫升"
+   ],
+   "answer": "400 毫升",
+   "explanation": "全部是 7 份，1400÷7×2＝400。"
+  },
+  {
+   "id": "g7-math-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2x＋3y＝12 且 2x−y＝4，y 是多少？",
+   "options": [
+    "2",
+    "−2",
+    "8",
+    "4"
+   ],
+   "answer": "2",
+   "explanation": "兩式相減得 4y＝8，y＝2。"
+  },
+  {
+   "id": "g7-math-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "解方程式 4x＝−28，x 是多少？",
+   "options": [
+    "−32",
+    "−7",
+    "−24",
+    "7"
+   ],
+   "answer": "−7",
+   "explanation": "兩邊同除以 4，x＝−7。"
+  },
+  {
+   "id": "g7-math-016",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "一組資料加入一個特別大的數，平均數受到的影響通常比中位數大嗎？",
+   "answer": "是",
+   "explanation": "平均數會用到每個數的大小，中位數只看排序的中間位置。"
+  },
+  {
+   "id": "g7-math-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2x＝3y，而且 x、y 都不是 0，x：y 是多少？",
+   "options": [
+    "2：3",
+    "4：9",
+    "3：2",
+    "3：5"
+   ],
+   "answer": "3：2",
+   "explanation": "x＝3、y＝2 時 2×3＝3×2，所以 x：y＝3：2。"
+  },
+  {
+   "id": "g7-math-018",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "坐標平面上，點 (−3, 5) 在第幾象限？",
+   "options": [
+    "第一象限",
+    "第三象限",
+    "第四象限",
+    "第二象限"
+   ],
+   "answer": "第二象限",
+   "explanation": "x 坐標是負、y 坐標是正，在第二象限。"
+  },
+  {
+   "id": "g7-math-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "計算 (−12)÷4×(−3)，結果是多少？",
+   "options": [
+    "9",
+    "−1",
+    "−9",
+    "1"
+   ],
+   "answer": "9",
+   "explanation": "乘除由左往右算，−12÷4＝−3，(−3)×(−3)＝9。"
+  },
+  {
+   "id": "g7-math-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "直線 ax＋2y＝8 通過點 (2, 1)，a 是多少？",
+   "options": [
+    "5",
+    "3",
+    "2",
+    "4"
+   ],
+   "answer": "3",
+   "explanation": "代入得 2a＋2＝8，a＝3。"
+  },
+  {
+   "id": "g7-math-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1 奈米是 0.000000001 公尺。5 奈米用科學記號表示，是幾公尺？",
+   "options": [
+    "5×10⁹",
+    "5×10⁻⁹",
+    "5×10⁻¹⁰",
+    "5×10⁻⁸"
+   ],
+   "answer": "5×10⁻⁹",
+   "explanation": "0.000000001＝10⁻⁹，所以 5 奈米是 5×10⁻⁹ 公尺。"
+  },
+  {
+   "id": "g7-math-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "想看出某地 1 月到 12 月的平均氣溫怎麼變化，用哪一種圖表最適合？",
+   "options": [
+    "列聯表",
+    "圓形圖",
+    "直方圖",
+    "折線圖"
+   ],
+   "answer": "折線圖",
+   "explanation": "折線圖適合看資料隨時間的變化；圓形圖適合看部分佔全體的多少。"
+  },
+  {
+   "id": "g7-math-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "3⁴＋3⁴＋3⁴＝3ⁿ，n 是多少？",
+   "options": [
+    "5",
+    "7",
+    "12",
+    "4"
+   ],
+   "answer": "5",
+   "explanation": "3 個 3⁴ 相加是 3×3⁴＝3⁵。"
+  },
+  {
+   "id": "g7-math-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "長 84 公分、寬 60 公分的地面，用一樣大的正方形磚剛好鋪滿，磚的邊長最大是幾公分？",
+   "options": [
+    "24 公分",
+    "6 公分",
+    "12 公分",
+    "420 公分"
+   ],
+   "answer": "12 公分",
+   "explanation": "求 84 和 60 的最大公因數，是 12。"
+  },
+  {
+   "id": "g7-math-025",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "兩個數的絕對值相等，這兩個數一定相等嗎？",
+   "answer": "否",
+   "explanation": "例如 3 和 −3 的絕對值都是 3，但兩數不相等。"
+  },
+  {
+   "id": "g7-math-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "50 和 60 之間有哪兩個質數？",
+   "options": [
+    "53 和 59",
+    "53 和 57",
+    "57 和 59",
+    "51 和 53"
+   ],
+   "answer": "53 和 59",
+   "explanation": "51＝3×17，57＝3×19，都不是質數；53 和 59 是質數。"
+  },
+  {
+   "id": "g7-math-027",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "坐標平面上，y＝3 的圖形是什麼？",
+   "options": [
+    "鉛垂線",
+    "水平線",
+    "通過原點的直線",
+    "一個點"
+   ],
+   "answer": "水平線",
+   "explanation": "圖形上每一點的 y 坐標都是 3，是一條水平線。"
+  },
+  {
+   "id": "g7-math-028",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把 0.00032 用科學記號表示，是哪一個？",
+   "options": [
+    "3.2×10⁻⁵",
+    "3.2×10⁻³",
+    "3.2×10⁴",
+    "3.2×10⁻⁴"
+   ],
+   "answer": "3.2×10⁻⁴",
+   "explanation": "0.00032 是 3.2 的小數點往左移 4 位，所以是 3.2×10⁻⁴。"
+  },
+  {
+   "id": "g7-math-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一組是方程式 2x＋y＝7 的解？",
+   "options": [
+    "x＝3，y＝2",
+    "x＝1，y＝4",
+    "x＝2，y＝3",
+    "x＝2，y＝4"
+   ],
+   "answer": "x＝2，y＝3",
+   "explanation": "代入 x＝2、y＝3，2×2＋3＝7，等號成立。"
+  },
+  {
+   "id": "g7-math-030",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "5⁰ 等於多少？",
+   "options": [
+    "1",
+    "5",
+    "1/5",
+    "0"
+   ],
+   "answer": "1",
+   "explanation": "不是 0 的數，0 次方都等於 1。"
+  },
+  {
+   "id": "g7-math-031",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鉛筆一枝 x 元，橡皮擦一個 y 元，買 3 枝鉛筆和 2 個橡皮擦共 60 元，怎麼列式？",
+   "options": [
+    "x＋y＝60",
+    "3x＋2y＝60",
+    "5xy＝60",
+    "2x＋3y＝60"
+   ],
+   "answer": "3x＋2y＝60",
+   "explanation": "3 枝鉛筆 3x 元，2 個橡皮擦 2y 元，合計 60 元。"
+  },
+  {
+   "id": "g7-math-032",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "x＝3 是方程式 2x−1＝5 的解嗎？",
+   "answer": "是",
+   "explanation": "代入得 2×3−1＝5，等號成立。"
+  },
+  {
+   "id": "g7-math-033",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "分糖果時，每人 5 顆會剩 8 顆，每人 7 顆會不夠 6 顆，一共有幾人？",
+   "options": [
+    "14 人",
+    "8 人",
+    "43 人",
+    "7 人"
+   ],
+   "answer": "7 人",
+   "explanation": "設有 x 人，5x＋8＝7x−6，x＝7。"
+  },
+  {
+   "id": "g7-math-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "計算 −7＋3，結果是多少？",
+   "options": [
+    "4",
+    "10",
+    "−4",
+    "−10"
+   ],
+   "answer": "−4",
+   "explanation": "從 −7 往正的方向走 3，到 −4。"
+  },
+  {
+   "id": "g7-math-035",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "弟弟 x 歲，哥哥比弟弟大 4 歲，兩人年齡的和是 26，可以列出哪個方程式？",
+   "options": [
+    "x＋4＝26",
+    "x＋4x＝26",
+    "x＋(x−4)＝26",
+    "x＋(x＋4)＝26"
+   ],
+   "answer": "x＋(x＋4)＝26",
+   "explanation": "哥哥是 (x＋4) 歲，兩人相加是 26。"
+  },
+  {
+   "id": "g7-math-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "−8 的絕對值是多少？",
+   "options": [
+    "8",
+    "0",
+    "16",
+    "−8"
+   ],
+   "answer": "8",
+   "explanation": "絕對值是數線上到原點的距離，−8 到 0 的距離是 8。"
+  },
+  {
+   "id": "g7-math-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "解 3x＋y＝11 和 2x−y＝4 的聯立方程式時，怎麼做可以直接消去 y？",
+   "options": [
+    "兩式相乘",
+    "兩式相加",
+    "兩式相減",
+    "兩式相除"
+   ],
+   "answer": "兩式相加",
+   "explanation": "y 和 −y 相加等於 0，所以兩式相加。"
+  },
+  {
+   "id": "g7-math-038",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "x＝−2 是不等式 x＋5＞4 的解嗎？",
+   "answer": "否",
+   "explanation": "代入得 −2＋5＝3，3 沒有大於 4。"
+  },
+  {
+   "id": "g7-math-039",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "7、2、9、4、5 這組資料的中位數是多少？",
+   "options": [
+    "7",
+    "9",
+    "5",
+    "4"
+   ],
+   "answer": "5",
+   "explanation": "由小到大排是 2、4、5、7、9，中間的是 5。"
+  },
+  {
+   "id": "g7-math-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面四個數，哪一個最小？",
+   "options": [
+    "−2.5",
+    "−3/2",
+    "−9/4",
+    "−2"
+   ],
+   "answer": "−2.5",
+   "explanation": "負數的絕對值愈大，數愈小；−9/4＝−2.25，所以 −2.5 最小。"
+  },
+  {
+   "id": "g7-math-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "直線 L 垂直平分線段 AB，P 在 L 上，AB＝10，PA＝8，PB 是多少？",
+   "options": [
+    "6",
+    "5",
+    "8",
+    "10"
+   ],
+   "answer": "8",
+   "explanation": "L 垂直平分 AB，A、B 對 L 對稱，所以 PB＝PA＝8。"
+  },
+  {
+   "id": "g7-math-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "7⁸÷7²＝7ⁿ，n 是多少？",
+   "options": [
+    "10",
+    "6",
+    "4",
+    "16"
+   ],
+   "answer": "6",
+   "explanation": "同底數相除，指數相減，8−2＝6。"
+  },
+  {
+   "id": "g7-math-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "滿足 5x＋3＜24 的最大整數 x 是多少？",
+   "options": [
+    "5",
+    "3",
+    "21",
+    "4"
+   ],
+   "answer": "4",
+   "explanation": "5x＜21，x＜4.2，最大的整數是 4。"
+  },
+  {
+   "id": "g7-math-044",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "正方形的周長和邊長成正比嗎？",
+   "answer": "是",
+   "explanation": "周長÷邊長永遠是 4，比值固定，所以成正比。"
+  },
+  {
+   "id": "g7-math-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2³×3 和 2²×3² 的最大公因數是多少？",
+   "options": [
+    "6",
+    "72",
+    "12",
+    "36"
+   ],
+   "answer": "12",
+   "explanation": "共同的質因數取次數較小的，2²×3＝12。"
+  },
+  {
+   "id": "g7-math-046",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "長方形的面積固定時，長和寬有什麼關係？",
+   "options": [
+    "成反比",
+    "差固定",
+    "成正比",
+    "和固定"
+   ],
+   "answer": "成反比",
+   "explanation": "長×寬＝面積，乘積固定，所以成反比。"
+  },
+  {
+   "id": "g7-math-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "小安有 500 元，先買一本 120 元的書，剩下的錢最多可以買幾本 35 元的筆記本？",
+   "options": [
+    "11 本",
+    "10 本",
+    "14 本",
+    "9 本"
+   ],
+   "answer": "10 本",
+   "explanation": "設買 x 本，35x≤380，x 最大是 10。"
+  },
+  {
+   "id": "g7-math-048",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "5x 和 5y 是同類項嗎？",
+   "answer": "否",
+   "explanation": "文字符號不同，x 和 y 不是同類項，不能合併。"
+  },
+  {
+   "id": "g7-math-049",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "6.07×10⁵ 等於多少？",
+   "options": [
+    "6070000",
+    "670000",
+    "60700",
+    "607000"
+   ],
+   "answer": "607000",
+   "explanation": "6.07×100000＝607000。"
+  },
+  {
+   "id": "g7-math-050",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "−9 比 −5 大嗎？",
+   "answer": "否",
+   "explanation": "在數線上，−9 在 −5 的左邊，所以比較小。"
+  },
+  {
+   "id": "g7-math-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "數線上，代表 −4 和 6 的兩點，距離是多少？",
+   "options": [
+    "10",
+    "−10",
+    "5",
+    "2"
+   ],
+   "answer": "10",
+   "explanation": "距離是｜−4−6｜＝10。"
+  },
+  {
+   "id": "g7-math-052",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "兩個負數相乘，結果一定是正數嗎？",
+   "answer": "是",
+   "explanation": "同號兩數相乘，結果是正數。"
+  },
+  {
+   "id": "g7-math-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "180 的標準分解式是哪一個？",
+   "options": [
+    "2³×3×5",
+    "2²×3²×5",
+    "2²×3×5",
+    "2×3²×5"
+   ],
+   "answer": "2²×3²×5",
+   "explanation": "180＝4×9×5＝2²×3²×5。"
+  },
+  {
+   "id": "g7-math-054",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "3 臺相同的影印機 20 分鐘印完一批講義，改用 5 臺，幾分鐘可以印完？",
+   "options": [
+    "15 分鐘",
+    "18 分鐘",
+    "12 分鐘",
+    "10 分鐘"
+   ],
+   "answer": "12 分鐘",
+   "explanation": "臺數和時間成反比，3×20÷5＝12。"
+  },
+  {
+   "id": "g7-math-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用篩法找 100 以內的質數，依序留下 2、3、5……並劃掉它們的其他倍數，做到哪個質數就可以停？",
+   "options": [
+    "5",
+    "11",
+    "13",
+    "7"
+   ],
+   "answer": "7",
+   "explanation": "下一個質數 11 的平方是 121，超過 100，所以做到 7 就可以停。"
+  },
+  {
+   "id": "g7-math-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "數線上和 −3 距離 5 個單位的點有兩個，這兩點代表的數相加是多少？",
+   "options": [
+    "−8",
+    "−6",
+    "2",
+    "0"
+   ],
+   "answer": "−6",
+   "explanation": "兩點是 −8 和 2，(−8)＋2＝−6。"
+  },
+  {
+   "id": "g7-math-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "解方程式 (x−1)/2＝(x＋2)/3，x 是多少？",
+   "options": [
+    "1",
+    "5",
+    "7",
+    "3"
+   ],
+   "answer": "7",
+   "explanation": "兩邊同乘以 6，3x−3＝2x＋4，x＝7。"
+  },
+  {
+   "id": "g7-math-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "不等式 −2x＞6 的解是哪一個？",
+   "options": [
+    "x＜−3",
+    "x＞3",
+    "x＜3",
+    "x＞−3"
+   ],
+   "answer": "x＜−3",
+   "explanation": "兩邊同除以負數，不等號的方向要改變，x＜−3。"
+  },
+  {
+   "id": "g7-math-059",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "所有的質數都是奇數嗎？",
+   "answer": "否",
+   "explanation": "2 是質數，也是偶數。"
+  },
+  {
+   "id": "g7-math-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "解方程式 x/2−x/3＝4，x 是多少？",
+   "options": [
+    "4",
+    "20",
+    "12",
+    "24"
+   ],
+   "answer": "24",
+   "explanation": "兩邊同乘以 6，3x−2x＝24，x＝24。"
+  },
+  {
+   "id": "g7-math-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "x＋y＝10 且 x−y＝4，x 是多少？",
+   "options": [
+    "7",
+    "6",
+    "14",
+    "3"
+   ],
+   "answer": "7",
+   "explanation": "兩式相加得 2x＝14，x＝7。"
+  },
+  {
+   "id": "g7-math-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "計算 (−25)×37＋(−25)×63，結果是多少？",
+   "options": [
+    "−2600",
+    "−650",
+    "2500",
+    "−2500"
+   ],
+   "answer": "−2500",
+   "explanation": "用分配律，(−25)×(37＋63)＝(−25)×100＝−2500。"
+  },
+  {
+   "id": "g7-math-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "(5²)³＝5ⁿ，n 是多少？",
+   "options": [
+    "8",
+    "6",
+    "9",
+    "5"
+   ],
+   "answer": "6",
+   "explanation": "次方的次方，指數相乘，2×3＝6。"
+  },
+  {
+   "id": "g7-math-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個數是 2²×3×7 的因數？",
+   "options": [
+    "49",
+    "9",
+    "21",
+    "8"
+   ],
+   "answer": "21",
+   "explanation": "21＝3×7，兩個質因數都在 2²×3×7 裡。"
+  },
+  {
+   "id": "g7-math-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "−2⁴ 等於多少？",
+   "options": [
+    "8",
+    "−16",
+    "16",
+    "−8"
+   ],
+   "answer": "−16",
+   "explanation": "先算 2⁴＝16，再加上負號，是 −16。"
+  },
+  {
+   "id": "g7-math-066",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "直線 x＋y＝3 和 x−y＝1 的交點是 (2, 1) 嗎？",
+   "answer": "是",
+   "explanation": "2＋1＝3，2−1＝1，兩個方程式都成立。"
+  },
+  {
+   "id": "g7-math-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "一件商品打八折後，再減 20 元，售價是 300 元，原價是幾元？",
+   "options": [
+    "400 元",
+    "350 元",
+    "256 元",
+    "375 元"
+   ],
+   "answer": "400 元",
+   "explanation": "設原價 x 元，0.8x−20＝300，x＝400。"
+  },
+  {
+   "id": "g7-math-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "x＝1、y＝2 同時是 ax＋y＝5 和 x＋by＝7 的解，a＋b 是多少？",
+   "options": [
+    "5",
+    "9",
+    "6",
+    "3"
+   ],
+   "answer": "6",
+   "explanation": "代入得 a＋2＝5、1＋2b＝7，a＝3、b＝3，和是 6。"
+  },
+  {
+   "id": "g7-math-069",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "6、8、15 這三個數的最小公倍數是多少？",
+   "options": [
+    "60",
+    "240",
+    "720",
+    "120"
+   ],
+   "answer": "120",
+   "explanation": "6＝2×3，8＝2³，15＝3×5，2³×3×5＝120。"
+  },
+  {
+   "id": "g7-math-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「x 小於或等於 8」用不等式怎麼寫？",
+   "options": [
+    "x≤8",
+    "x＞8",
+    "x≥8",
+    "x＜8"
+   ],
+   "answer": "x≤8",
+   "explanation": "小於或等於用「≤」表示。"
+  },
+  {
+   "id": "g7-math-071",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "兩個不同的質數，一定互質嗎？",
+   "answer": "是",
+   "explanation": "不同的質數除了 1 以外沒有共同的因數，所以互質。"
+  },
+  {
+   "id": "g7-math-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "51、83、87、91 這四個數，哪一個是質數？",
+   "options": [
+    "91",
+    "83",
+    "51",
+    "87"
+   ],
+   "answer": "83",
+   "explanation": "51＝3×17，87＝3×29，91＝7×13，只有 83 是質數。"
+  },
+  {
+   "id": "g7-math-073",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "y 和 x 成正比，x＝4 時 y＝12。x＝7 時，y 是多少？",
+   "options": [
+    "19",
+    "28",
+    "15",
+    "21"
+   ],
+   "answer": "21",
+   "explanation": "y 是 x 的 12÷4＝3 倍，7×3＝21。"
+  },
+  {
+   "id": "g7-math-074",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "72 最少要乘以哪個正整數，乘積才會是某個整數的平方？",
+   "options": [
+    "3",
+    "8",
+    "2",
+    "6"
+   ],
+   "answer": "2",
+   "explanation": "72＝2³×3²，再乘以 2 是 2⁴×3²＝12²＝144。"
+  },
+  {
+   "id": "g7-math-075",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2⁵ 等於多少？",
+   "options": [
+    "10",
+    "25",
+    "16",
+    "32"
+   ],
+   "answer": "32",
+   "explanation": "2⁵＝2×2×2×2×2＝32。"
+  },
+  {
+   "id": "g7-math-076",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "3.6×10⁷ 乘開後是 8 位數嗎？",
+   "answer": "是",
+   "explanation": "3.6×10⁷＝36000000，是 8 位數。"
+  },
+  {
+   "id": "g7-math-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2³×2⁴＝2ⁿ，n 是多少？",
+   "options": [
+    "7",
+    "14",
+    "1",
+    "12"
+   ],
+   "answer": "7",
+   "explanation": "同底數相乘，指數相加，3＋4＝7。"
+  },
+  {
+   "id": "g7-math-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "化簡 3x＋5x，結果是哪一個？",
+   "options": [
+    "2x",
+    "8x",
+    "15x",
+    "9x"
+   ],
+   "answer": "8x",
+   "explanation": "同類項的係數相加，3＋5＝8。"
+  },
+  {
+   "id": "g7-math-079",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2、3、3、6、7、9 這組資料的中位數是多少？",
+   "options": [
+    "3",
+    "5",
+    "4.5",
+    "6"
+   ],
+   "answer": "4.5",
+   "explanation": "有 6 個數，取中間兩個數 3 和 6 的平均，是 4.5。"
+  },
+  {
+   "id": "g7-math-080",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "A 點到對稱軸的距離是 6，A 和它的對稱點相距多少？",
+   "options": [
+    "6",
+    "36",
+    "3",
+    "12"
+   ],
+   "answer": "12",
+   "explanation": "對稱軸垂直平分兩點的連線，6×2＝12。"
+  },
+  {
+   "id": "g7-math-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "坐標平面上，點 (4, −2) 到 x 軸的距離是多少？",
+   "options": [
+    "−2",
+    "4",
+    "2",
+    "6"
+   ],
+   "answer": "2",
+   "explanation": "到 x 軸的距離是 y 坐標的絕對值，是 2。"
+  },
+  {
+   "id": "g7-math-082",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "方程式 x＋y＝5 只有一組解嗎？",
+   "answer": "否",
+   "explanation": "例如 x＝1、y＝4 和 x＝2、y＝3 都是解，有無限多組。"
+  },
+  {
+   "id": "g7-math-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "化簡 −2(3x−5)，結果是哪一個？",
+   "options": [
+    "−6x＋10",
+    "−6x−10",
+    "−6x−5",
+    "6x＋10"
+   ],
+   "answer": "−6x＋10",
+   "explanation": "−2 要分別乘以 3x 和 −5，得到 −6x＋10。"
+  },
+  {
+   "id": "g7-math-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "3x＋2y＝16 且 x−y＝2，x＋y 是多少？",
+   "options": [
+    "2",
+    "6",
+    "4",
+    "8"
+   ],
+   "answer": "6",
+   "explanation": "把 x＝y＋2 代入得 5y＋6＝16，y＝2、x＝4，和是 6。"
+  },
+  {
+   "id": "g7-math-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "計算 −1/2＋1/3，結果是多少？",
+   "options": [
+    "−5/6",
+    "−1/6",
+    "1/6",
+    "−2/5"
+   ],
+   "answer": "−1/6",
+   "explanation": "通分後是 −3/6＋2/6＝−1/6。"
+  },
+  {
+   "id": "g7-math-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "點 (a, b) 在第二象限，點 (b, a) 在第幾象限？",
+   "options": [
+    "第四象限",
+    "第三象限",
+    "第一象限",
+    "第二象限"
+   ],
+   "answer": "第四象限",
+   "explanation": "a 是負、b 是正，所以 (b, a) 是 (正, 負)，在第四象限。"
+  },
+  {
+   "id": "g7-math-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "不等式 3x−4＞11 的解是哪一個？",
+   "options": [
+    "x＞15",
+    "x＞7/3",
+    "x＞5",
+    "x＜5"
+   ],
+   "answer": "x＞5",
+   "explanation": "移項得 3x＞15，兩邊同除以 3，x＞5。"
+  },
+  {
+   "id": "g7-math-088",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "2²×5 和 2×3×5 的最小公倍數是多少？",
+   "options": [
+    "10",
+    "600",
+    "30",
+    "60"
+   ],
+   "answer": "60",
+   "explanation": "每個質因數取次數較大的，2²×3×5＝60。"
+  },
+  {
+   "id": "g7-math-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從點 (2, 1) 向左移 5 個單位，再向上移 3 個單位，會到哪一點？",
+   "options": [
+    "(−3, 4)",
+    "(7, 4)",
+    "(−3, −2)",
+    "(5, 6)"
+   ],
+   "answer": "(−3, 4)",
+   "explanation": "向左是 x 坐標減 5，向上是 y 坐標加 3。"
+  },
+  {
+   "id": "g7-math-090",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "每一個菱形都是線對稱圖形嗎？",
+   "answer": "是",
+   "explanation": "菱形的兩條對角線都是它的對稱軸。"
+  },
+  {
+   "id": "g7-math-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "3：x＝9：12，x 是多少？",
+   "options": [
+    "36",
+    "1",
+    "6",
+    "4"
+   ],
+   "answer": "4",
+   "explanation": "內項乘積等於外項乘積，9x＝36，x＝4。"
+  },
+  {
+   "id": "g7-math-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "若 a＝−4、b＝7，則｜a−b｜是多少？",
+   "options": [
+    "−11",
+    "3",
+    "11",
+    "−3"
+   ],
+   "answer": "11",
+   "explanation": "a−b＝−4−7＝−11，絕對值是 11。"
+  },
+  {
+   "id": "g7-math-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一枝筆 x 元，買 5 枝筆和一本 30 元的筆記本，一共要付幾元？",
+   "options": [
+    "35x",
+    "5x＋30",
+    "x＋35",
+    "5(x＋30)"
+   ],
+   "answer": "5x＋30",
+   "explanation": "5 枝筆是 5x 元，再加 30 元。"
+  },
+  {
+   "id": "g7-math-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把 45000 用科學記號表示，是哪一個？",
+   "options": [
+    "4.5×10⁴",
+    "45×10³",
+    "4.5×10³",
+    "4.5×10⁵"
+   ],
+   "answer": "4.5×10⁴",
+   "explanation": "45000＝4.5×10000＝4.5×10⁴，前面的數要大於或等於 1、小於 10。"
+  },
+  {
+   "id": "g7-math-095",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "−5 的相反數是多少？",
+   "options": [
+    "−5",
+    "5",
+    "1/5",
+    "−1/5"
+   ],
+   "answer": "5",
+   "explanation": "相反數和原數相加等於 0，−5＋5＝0。"
+  },
+  {
+   "id": "g7-math-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "y＝2x 且 3x＋y＝15，x 是多少？",
+   "options": [
+    "15",
+    "6",
+    "5",
+    "3"
+   ],
+   "answer": "3",
+   "explanation": "把 y 換成 2x，5x＝15，x＝3。"
+  },
+  {
+   "id": "g7-math-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哥哥和弟弟的錢數比是 5：3，哥哥給弟弟 20 元後，兩人一樣多，哥哥原來有幾元？",
+   "options": [
+    "60 元",
+    "50 元",
+    "100 元",
+    "80 元"
+   ],
+   "answer": "100 元",
+   "explanation": "設哥哥 5k 元、弟弟 3k 元，5k−20＝3k＋20，k＝20。"
+  },
+  {
+   "id": "g7-math-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "早上氣溫是 −3 度，中午上升 8 度，晚上又下降 6 度，晚上是幾度？",
+   "options": [
+    "−17 度",
+    "1 度",
+    "5 度",
+    "−1 度"
+   ],
+   "answer": "−1 度",
+   "explanation": "−3＋8−6＝−1，晚上是 −1 度。"
+  },
+  {
+   "id": "g7-math-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "正方形有幾條對稱軸？",
+   "options": [
+    "1 條",
+    "8 條",
+    "4 條",
+    "2 條"
+   ],
+   "answer": "4 條",
+   "explanation": "兩條對角線，加上兩條通過對邊中點的線，共 4 條。"
+  },
+  {
+   "id": "g7-math-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "解方程式 3x−7＝x＋5，x 是多少？",
+   "options": [
+    "3",
+    "6",
+    "1",
+    "−1"
+   ],
+   "answer": "6",
+   "explanation": "移項得 3x−x＝5＋7，2x＝12，x＝6。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

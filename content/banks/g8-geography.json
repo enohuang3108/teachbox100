@@ -1,0 +1,1260 @@
+{
+ "id": "g8-geography",
+ "title": "108 課綱 8 年級地理",
+ "grade": 8,
+ "subject": "社會",
+ "questions": [
+  {
+   "id": "g8-geography-001",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "印度和巴基斯坦長期爭執的是哪一個地區？",
+   "options": [
+    "喀什米爾",
+    "庫德斯坦",
+    "加泰隆尼亞",
+    "巴爾幹半島"
+   ],
+   "answer": "喀什米爾",
+   "explanation": "兩國獨立後都主張擁有喀什米爾，多次發生衝突。"
+  },
+  {
+   "id": "g8-geography-002",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "日本本州西側冬季多雪，主要因為西北季風先經過哪一片海域？",
+   "options": [
+    "太平洋",
+    "鄂霍次克海",
+    "日本海",
+    "東海"
+   ],
+   "answer": "日本海",
+   "explanation": "季風經過日本海時吸收水氣，遇到山地抬升就降下大雪。"
+  },
+  {
+   "id": "g8-geography-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "北海道附近海域是大漁場，主要因為哪兩股洋流在外海交會？",
+   "options": [
+    "黑潮與加那利寒流",
+    "灣流與祕魯寒流",
+    "親潮與巴西暖流",
+    "黑潮與親潮"
+   ],
+   "answer": "黑潮與親潮",
+   "explanation": "冷暖洋流交會處養分多、浮游生物多，吸引魚群聚集。"
+  },
+  {
+   "id": "g8-geography-004",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "日本許多工廠外移，使國內製造業萎縮、就業減少，稱為什麼？",
+   "options": [
+    "產業革命",
+    "產業空洞化",
+    "產業群聚",
+    "垂直整合"
+   ],
+   "answer": "產業空洞化",
+   "explanation": "企業到海外設廠降低成本，國內製造業的工作因此減少。"
+  },
+  {
+   "id": "g8-geography-005",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "巴基斯坦多數國民信仰印度教嗎？",
+   "answer": "否",
+   "explanation": "巴基斯坦多數國民信仰伊斯蘭教，印度則以印度教徒最多。"
+  },
+  {
+   "id": "g8-geography-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日本少子化、高齡化嚴重，最容易造成哪一個問題？",
+   "options": [
+    "學校不夠用",
+    "勞動力不足",
+    "耕地快速增加",
+    "都市人口太少"
+   ],
+   "answer": "勞動力不足",
+   "explanation": "工作年齡人口減少，因此日本引進外籍勞工並發展機器人。"
+  },
+  {
+   "id": "g8-geography-007",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "重男輕女的觀念加上一胎化政策，曾使中國男嬰比例偏高嗎？",
+   "answer": "是",
+   "explanation": "部分家庭只能生一胎又偏好兒子，造成出生性別比失衡。"
+  },
+  {
+   "id": "g8-geography-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "日本的工業區多分布在太平洋岸和瀨戶內海，主要原因是什麼？",
+   "options": [
+    "避開地震",
+    "靠近大煤礦",
+    "方便進出口",
+    "人口稀少"
+   ],
+   "answer": "方便進出口",
+   "explanation": "日本缺乏原料和能源，沿海港口方便輸入原料、輸出產品。"
+  },
+  {
+   "id": "g8-geography-009",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "日本多地震和火山，主要原因是什麼？",
+   "options": [
+    "境內河川太短",
+    "位在赤道附近",
+    "四周海水太淺",
+    "位在板塊交界"
+   ],
+   "answer": "位在板塊交界",
+   "explanation": "日本位在多個板塊的交界處，地殼活動頻繁。"
+  },
+  {
+   "id": "g8-geography-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "印尼人口中，信仰人數最多的是哪一種宗教？",
+   "options": [
+    "伊斯蘭教",
+    "天主教",
+    "佛教",
+    "印度教"
+   ],
+   "answer": "伊斯蘭教",
+   "explanation": "印尼是世界上穆斯林人口眾多的國家，多數國民信仰伊斯蘭教。"
+  },
+  {
+   "id": "g8-geography-011",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "中國目前允許一對夫妻生兩個以上的孩子嗎？",
+   "answer": "是",
+   "explanation": "一胎化已經停止，2016 年起開放生兩個，之後又放寬到三個。"
+  },
+  {
+   "id": "g8-geography-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "韓國由家族掌控、跨足多種產業的大型企業集團，稱為什麼？",
+   "options": [
+    "跨國農場",
+    "國營企業",
+    "中小企業",
+    "財閥"
+   ],
+   "answer": "財閥",
+   "explanation": "政府過去扶植大企業帶動經濟，形成影響力很大的財閥。"
+  },
+  {
+   "id": "g8-geography-013",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "牛在印度教中受到尊敬，多數印度教徒會避免吃牛肉嗎？",
+   "answer": "是",
+   "explanation": "印度教把牛視為神聖的動物，許多信徒不吃牛肉。"
+  },
+  {
+   "id": "g8-geography-014",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "推動公平貿易，最主要希望農民得到什麼？",
+   "options": [
+    "免費的農藥",
+    "單一的買主",
+    "合理的報酬",
+    "較低的收購價"
+   ],
+   "answer": "合理的報酬",
+   "explanation": "公平貿易保障合理的收購價格和勞動條件，改善農民生活。"
+  },
+  {
+   "id": "g8-geography-015",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "新疆居民開挖地下水道，把山區融雪滲入地下的水引到綠洲，這叫什麼？",
+   "options": [
+    "坎兒井",
+    "水車",
+    "梯田",
+    "埤塘"
+   ],
+   "answer": "坎兒井",
+   "explanation": "坎兒井在地下輸水，可以減少乾燥氣候下的蒸發。"
+  },
+  {
+   "id": "g8-geography-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "中國西北地區氣候乾燥，主要原因是什麼？",
+   "options": [
+    "地勢太低平",
+    "距離海洋遙遠",
+    "夏季吹東南季風",
+    "常受颱風影響"
+   ],
+   "answer": "距離海洋遙遠",
+   "explanation": "西北深居內陸，又有高山阻擋，海洋水氣很難到達。"
+  },
+  {
+   "id": "g8-geography-017",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "秦嶺—淮河一線，大致和哪一條等溫線接近？",
+   "options": [
+    "7 月均溫 10 度",
+    "1 月均溫 0 度",
+    "1 月均溫 18 度",
+    "1 月均溫零下 15 度"
+   ],
+   "answer": "1 月均溫 0 度",
+   "explanation": "此線以南冬季均溫多在 0 度以上，河川較不會結冰。"
+  },
+  {
+   "id": "g8-geography-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "撒哈拉沙漠南緣的薩赫勒地區，土地惡化常和哪種行為有關？",
+   "options": [
+    "興建港口",
+    "開採石油",
+    "發展觀光",
+    "過度放牧"
+   ],
+   "answer": "過度放牧",
+   "explanation": "牲畜吃光草、踩實土壤，加上乾旱，土地就容易沙漠化。"
+  },
+  {
+   "id": "g8-geography-019",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "印度德干高原的黑土，最適合種植哪一種經濟作物？",
+   "options": [
+    "油棕",
+    "椰棗",
+    "棉花",
+    "橡膠"
+   ],
+   "answer": "棉花",
+   "explanation": "德干高原西部的黑土由玄武岩風化而成，保水力好，適合種棉花。"
+  },
+  {
+   "id": "g8-geography-020",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "西非的象牙海岸和迦納，盛產哪一種製作巧克力的主要原料？",
+   "options": [
+    "可可",
+    "茶葉",
+    "椰棗",
+    "咖啡"
+   ],
+   "answer": "可可",
+   "explanation": "可可豆是巧克力的主要原料，西非高溫多雨，適合種植。"
+  },
+  {
+   "id": "g8-geography-021",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "伊朗人口最多的族群是阿拉伯人嗎？",
+   "answer": "否",
+   "explanation": "伊朗以波斯人最多，主要說波斯語，但多數人也信伊斯蘭教。"
+  },
+  {
+   "id": "g8-geography-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "埃及的人口和農業，主要集中在哪一條河的沿岸？",
+   "options": [
+    "萊茵河",
+    "亞馬孫河",
+    "尼羅河",
+    "恆河"
+   ],
+   "answer": "尼羅河",
+   "explanation": "埃及大部分是沙漠，只有尼羅河沿岸和三角洲有充足的水。"
+  },
+  {
+   "id": "g8-geography-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "撒哈拉沙漠終年少雨，主要受哪一種氣壓系統影響？",
+   "options": [
+    "赤道低壓",
+    "副熱帶高壓",
+    "熱帶低壓",
+    "極地高壓"
+   ],
+   "answer": "副熱帶高壓",
+   "explanation": "副熱帶高壓帶的空氣下沉，水氣不易凝結，所以乾燥少雨。"
+  },
+  {
+   "id": "g8-geography-024",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "公平貿易的組織會付額外的金額，幫助當地社區發展嗎？",
+   "answer": "是",
+   "explanation": "公平貿易會提供社區發展金，可用來興建學校、水井或改善生產。"
+  },
+  {
+   "id": "g8-geography-025",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "下列哪一項屬於伊斯蘭教的「五功」？",
+   "options": [
+    "朝覲",
+    "告解",
+    "受洗",
+    "剃度"
+   ],
+   "answer": "朝覲",
+   "explanation": "五功是念、禮、齋、課、朝，朝就是到麥加朝覲。"
+  },
+  {
+   "id": "g8-geography-026",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "漠南非洲有些國家的官方語言是英語或法語，是受到殖民的影響嗎？",
+   "answer": "是",
+   "explanation": "漠南非洲族群眾多、語言很多，許多國家沿用殖民國的語言溝通。"
+  },
+  {
+   "id": "g8-geography-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "剛果民主共和國的鈷礦備受重視，因為鈷可以用來製造什麼？",
+   "options": [
+    "木製家具",
+    "水泥",
+    "紙張",
+    "充電電池"
+   ],
+   "answer": "充電電池",
+   "explanation": "許多手機和電動車的鋰電池會用到鈷，但採礦也有童工問題。"
+  },
+  {
+   "id": "g8-geography-028",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "科威特的石油用油輪運往亞洲，通常必須通過哪一個海峽？",
+   "options": [
+    "荷莫茲海峽",
+    "直布羅陀海峽",
+    "土耳其海峽",
+    "白令海峽"
+   ],
+   "answer": "荷莫茲海峽",
+   "explanation": "荷莫茲海峽是波斯灣通往外海的唯一水路，戰略地位重要。"
+  },
+  {
+   "id": "g8-geography-029",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "非洲的地形以高原為主嗎？",
+   "answer": "是",
+   "explanation": "非洲大部分是高原，沿海平原狹窄，有「高原大陸」之稱。"
+  },
+  {
+   "id": "g8-geography-030",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "寮國是東南亞唯一沒有海岸線的國家嗎？",
+   "answer": "是",
+   "explanation": "寮國四周被中國、越南、柬埔寨、泰國與緬甸包圍。"
+  },
+  {
+   "id": "g8-geography-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "中國興建「南水北調」工程，主要要解決什麼問題？",
+   "options": [
+    "西南缺電",
+    "東北水災",
+    "華北缺水",
+    "華南缺水"
+   ],
+   "answer": "華北缺水",
+   "explanation": "華北雨量較少、用水多，所以把長江流域的水往北送。"
+  },
+  {
+   "id": "g8-geography-032",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "臺灣的新南向政策，除了紐西蘭、澳洲，主要加強和哪裡的合作？",
+   "options": [
+    "西歐與北歐",
+    "東南亞與南亞",
+    "北美與中美洲",
+    "南美洲與非洲"
+   ],
+   "answer": "東南亞與南亞",
+   "explanation": "新南向對象包括東協國家、南亞國家和紐西蘭、澳洲。"
+  },
+  {
+   "id": "g8-geography-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "韓國家庭過去在入冬前大量醃製泡菜，主要是為了什麼？",
+   "options": [
+    "祭祀家中祖先",
+    "保持蔬菜原味",
+    "增加蔬菜產量",
+    "保存過冬的蔬菜"
+   ],
+   "answer": "保存過冬的蔬菜",
+   "explanation": "韓國冬季寒冷，新鮮蔬菜少，醃製後可以長期保存。"
+  },
+  {
+   "id": "g8-geography-034",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "石油輸出國組織成立，主要是為了協調什麼？",
+   "options": [
+    "跨國旅遊簽證",
+    "石油生產與價格",
+    "難民安置與救援",
+    "糧食分配與運送"
+   ],
+   "answer": "石油生產與價格",
+   "explanation": "產油國透過協商調整產量，影響國際油價。"
+  },
+  {
+   "id": "g8-geography-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "南非過去依照種族限制黑人權利的政策，稱為什麼？",
+   "options": [
+    "種族隔離",
+    "計畫生育",
+    "種姓制度",
+    "白澳政策"
+   ],
+   "answer": "種族隔離",
+   "explanation": "種族隔離限制黑人的居住、教育和參政，1990 年代廢除。"
+  },
+  {
+   "id": "g8-geography-036",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "被販運到美洲的非洲人和後代，對哪一種音樂的形成影響很大？",
+   "options": [
+    "歌劇",
+    "進行曲",
+    "爵士樂",
+    "南管"
+   ],
+   "answer": "爵士樂",
+   "explanation": "非洲音樂的節奏和即興，在美國逐漸發展成藍調與爵士樂。"
+  },
+  {
+   "id": "g8-geography-037",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "日本的國土以平原為主嗎？",
+   "answer": "否",
+   "explanation": "日本約四分之三的土地是山地和丘陵，平原狹小。"
+  },
+  {
+   "id": "g8-geography-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "韓劇和流行音樂帶動韓國觀光與商品出口，這屬於哪一種產業？",
+   "options": [
+    "金融業",
+    "物流業",
+    "機械製造業",
+    "文化創意產業"
+   ],
+   "answer": "文化創意產業",
+   "explanation": "影視、音樂等以創意和文化創造產值，稱為文化創意產業。"
+  },
+  {
+   "id": "g8-geography-039",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "肯亞和坦尚尼亞有獅子、斑馬生活的廣大草原，屬於哪種景觀？",
+   "options": [
+    "溫帶針葉林",
+    "熱帶莽原",
+    "寒帶苔原",
+    "熱帶雨林"
+   ],
+   "answer": "熱帶莽原",
+   "explanation": "莽原有明顯的乾、溼季，以高草和稀疏樹木為主。"
+  },
+  {
+   "id": "g8-geography-040",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "東非大裂谷主要是哪一種作用形成的？",
+   "options": [
+    "冰河侵蝕",
+    "河流堆積",
+    "板塊張裂",
+    "板塊碰撞擠壓"
+   ],
+   "answer": "板塊張裂",
+   "explanation": "非洲大陸東部受到張力拉開，地層陷落成又長又深的谷地。"
+  },
+  {
+   "id": "g8-geography-041",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "中國從 1978 年起推行什麼政策，開始引進外國資金與技術？",
+   "options": [
+    "改革開放",
+    "人民公社",
+    "大躍進",
+    "文化大革命"
+   ],
+   "answer": "改革開放",
+   "explanation": "改革開放後設立經濟特區，吸引外商投資設廠。"
+  },
+  {
+   "id": "g8-geography-042",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "孟加拉常發生大範圍水災，和哪一項地形特色最有關？",
+   "options": [
+    "火山島嶼眾多",
+    "海岸線曲折",
+    "位在板塊交界",
+    "位在低平三角洲"
+   ],
+   "answer": "位在低平三角洲",
+   "explanation": "孟加拉多為恆河下游三角洲，地勢低平，雨季和氣旋易成災。"
+  },
+  {
+   "id": "g8-geography-043",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在伊斯蘭教的齋戒月，一般成年穆斯林白天會怎麼做？",
+   "options": [
+    "只吃素食",
+    "不吃也不喝",
+    "只吃一餐午飯",
+    "只喝水、不吃飯"
+   ],
+   "answer": "不吃也不喝",
+   "explanation": "從黎明到日落禁食禁水，老弱、病人和孕婦等可以不守齋。"
+  },
+  {
+   "id": "g8-geography-044",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "許多漠南非洲國家只靠出口一、兩種礦產或作物，最大風險是什麼？",
+   "options": [
+    "人口外流到鄉村",
+    "國內工資過高",
+    "受國際價格影響大",
+    "產品種類過多"
+   ],
+   "answer": "受國際價格影響大",
+   "explanation": "出口品單一，價格一下跌，國家收入就會大幅減少。"
+  },
+  {
+   "id": "g8-geography-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "2011 年日本東北外海大地震後，重創福島核電廠的是哪一種災害？",
+   "options": [
+    "山崩",
+    "土壤液化",
+    "火山爆發",
+    "海嘯"
+   ],
+   "answer": "海嘯",
+   "explanation": "海底強震引發海嘯，淹沒電廠設備，造成核子事故。"
+  },
+  {
+   "id": "g8-geography-046",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "朝鮮半島三面被海包圍嗎？",
+   "answer": "是",
+   "explanation": "朝鮮半島西、南、東三面臨海，只有北側和大陸相連。"
+  },
+  {
+   "id": "g8-geography-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "中國曾長期實施一胎化政策，對人口結構最明顯的影響是什麼？",
+   "options": [
+    "人口快速老化",
+    "幼年人口過多",
+    "都市人口大減",
+    "勞動力暴增"
+   ],
+   "answer": "人口快速老化",
+   "explanation": "出生人口減少，使老年人口比例快速升高。"
+  },
+  {
+   "id": "g8-geography-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從農村到都市工廠、工地工作的中國勞工，一般稱為什麼？",
+   "options": [
+    "農民工",
+    "自耕農",
+    "佃農",
+    "外籍移工"
+   ],
+   "answer": "農民工",
+   "explanation": "許多農村人口到沿海都市的工廠、工地工作，稱為農民工。"
+  },
+  {
+   "id": "g8-geography-049",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "中國推動「西部大開發」，最主要的目的是什麼？",
+   "options": [
+    "減少沿海耕地",
+    "縮小區域差距",
+    "關閉內陸工廠",
+    "禁止人口外移"
+   ],
+   "answer": "縮小區域差距",
+   "explanation": "沿海發展較快，政府在西部加強建設，希望拉近東西差距。"
+  },
+  {
+   "id": "g8-geography-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "秦嶺、淮河以南的地區，傳統上以哪一種作物為主食？",
+   "options": [
+    "高粱",
+    "小麥",
+    "稻米",
+    "青稞"
+   ],
+   "answer": "稻米",
+   "explanation": "南方氣候溫暖、雨量多，適合種植水稻。"
+  },
+  {
+   "id": "g8-geography-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "赤道附近的印尼和馬來西亞，大多屬於哪一種氣候？",
+   "options": [
+    "熱帶沙漠氣候",
+    "溫帶海洋性氣候",
+    "寒帶氣候",
+    "熱帶雨林氣候"
+   ],
+   "answer": "熱帶雨林氣候",
+   "explanation": "靠近赤道，全年高溫多雨。"
+  },
+  {
+   "id": "g8-geography-052",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "東南亞國家為了加強區域合作，組成了哪一個組織？",
+   "options": [
+    "阿拉伯國家聯盟",
+    "東協",
+    "歐盟",
+    "非洲聯盟"
+   ],
+   "answer": "東協",
+   "explanation": "東協全名是東南亞國家協會，1967 年成立。"
+  },
+  {
+   "id": "g8-geography-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "青藏高原居民常飼養哪一種牲畜，用來馱運、取奶？",
+   "options": [
+    "水牛",
+    "駱駝",
+    "氂牛",
+    "馴鹿"
+   ],
+   "answer": "氂牛",
+   "explanation": "氂牛毛長耐寒，適應高海拔的低溫和稀薄空氣。"
+  },
+  {
+   "id": "g8-geography-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "西亞傳統房屋常用厚牆和小窗，主要是為了什麼？",
+   "options": [
+    "防止淹水",
+    "保持室內潮溼",
+    "抵抗地震",
+    "隔絕熱氣"
+   ],
+   "answer": "隔絕熱氣",
+   "explanation": "當地日照強、氣溫高，厚牆和小窗可以減少熱氣進入屋內。"
+  },
+  {
+   "id": "g8-geography-055",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "印度阿薩姆和斯里蘭卡，都以生產哪一種飲料作物聞名？",
+   "options": [
+    "茶",
+    "咖啡",
+    "葡萄",
+    "可可"
+   ],
+   "answer": "茶",
+   "explanation": "這兩地高溫多雨、多丘陵坡地，紅茶世界知名。"
+  },
+  {
+   "id": "g8-geography-056",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "新加坡主要靠出口本國的礦產來發展經濟嗎？",
+   "answer": "否",
+   "explanation": "新加坡土地小、資源少，主要靠轉口貿易、金融和製造業。"
+  },
+  {
+   "id": "g8-geography-057",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "在中國，從農村來的勞工難以享有都市的福利，和哪一種制度最有關？",
+   "options": [
+    "配給制度",
+    "種姓制度",
+    "財閥制度",
+    "戶籍制度"
+   ],
+   "answer": "戶籍制度",
+   "explanation": "教育、醫療等福利常和戶籍連結，戶籍在農村就較難在都市享有。"
+  },
+  {
+   "id": "g8-geography-058",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一座城市同時是猶太教、基督宗教和伊斯蘭教的聖地？",
+   "options": [
+    "耶路撒冷",
+    "麥地那",
+    "巴格達",
+    "梵諦岡"
+   ],
+   "answer": "耶路撒冷",
+   "explanation": "三個宗教都有重要聖蹟在耶路撒冷，使它成為爭議的焦點。"
+  },
+  {
+   "id": "g8-geography-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "朝鮮半島的南北分界，大致在哪一條緯線附近？",
+   "options": [
+    "北緯 49 度",
+    "北緯 17 度",
+    "北緯 38 度",
+    "北緯 23.5 度"
+   ],
+   "answer": "北緯 38 度",
+   "explanation": "二戰後以北緯 38 度線分界，韓戰後的停戰線也在附近。"
+  },
+  {
+   "id": "g8-geography-060",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "杜拜積極發展觀光、航空和金融，主要目的是什麼？",
+   "options": [
+    "增加稻米產量",
+    "減少依賴石油",
+    "減少外國旅客",
+    "擴大遊牧範圍"
+   ],
+   "answer": "減少依賴石油",
+   "explanation": "石油會用完、價格也會波動，發展多種產業較穩定。"
+  },
+  {
+   "id": "g8-geography-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "內蒙古降雨少、草原廣，居民傳統上主要從事什麼？",
+   "options": [
+    "放牧牲畜",
+    "遠洋捕魚",
+    "種植橡膠",
+    "種植水稻"
+   ],
+   "answer": "放牧牲畜",
+   "explanation": "草原適合飼養羊、馬等牲畜，過去常逐水草而居。"
+  },
+  {
+   "id": "g8-geography-062",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "桂林特殊的山峰和岩洞，主要由石灰岩受水溶蝕形成嗎？",
+   "answer": "是",
+   "explanation": "石灰岩容易被含二氧化碳的水溶蝕，形成岩溶（喀斯特）地形。"
+  },
+  {
+   "id": "g8-geography-063",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "中南半島大部分地區，冬季的雨量比夏季多嗎？",
+   "answer": "否",
+   "explanation": "夏季西南季風從海洋帶來豐沛雨水，冬季風來自內陸，較乾燥。"
+  },
+  {
+   "id": "g8-geography-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "從剛果盆地往北走，自然景觀大致依什麼順序變化？",
+   "options": [
+    "莽原、雨林、沙漠",
+    "雨林、莽原、沙漠",
+    "沙漠、莽原、雨林",
+    "雨林、沙漠、莽原"
+   ],
+   "answer": "雨林、莽原、沙漠",
+   "explanation": "離赤道越遠雨量越少，植物由雨林變成莽原，再到沙漠。"
+  },
+  {
+   "id": "g8-geography-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "船隻從印度洋前往南海，最常經過哪一個海峽？",
+   "options": [
+    "白令海峽",
+    "荷莫茲海峽",
+    "直布羅陀海峽",
+    "麻六甲海峽"
+   ],
+   "answer": "麻六甲海峽",
+   "explanation": "麻六甲海峽在馬來半島與蘇門答臘島之間，是繁忙的航道。"
+  },
+  {
+   "id": "g8-geography-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "非洲有些國界是筆直的線，主要是怎麼來的？",
+   "options": [
+    "各族共同協議",
+    "沿著河流形成",
+    "殖民國家劃定",
+    "沿著山脈形成"
+   ],
+   "answer": "殖民國家劃定",
+   "explanation": "歐洲列強劃分勢力範圍時，很少考慮當地族群的分布。"
+  },
+  {
+   "id": "g8-geography-067",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "伊斯蘭教徒禮拜時，要面向哪一座聖城？",
+   "options": [
+    "麥加",
+    "伊斯坦堡",
+    "開羅",
+    "杜拜"
+   ],
+   "answer": "麥加",
+   "explanation": "麥加是伊斯蘭教最重要的聖地，位在沙烏地阿拉伯。"
+  },
+  {
+   "id": "g8-geography-068",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "中國的地勢大致是東高西低嗎？",
+   "answer": "否",
+   "explanation": "中國地勢西高東低，所以長江、黃河大致由西向東流。"
+  },
+  {
+   "id": "g8-geography-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "1980 年，中國在下列哪一個城市設立經濟特區？",
+   "options": [
+    "西安",
+    "重慶",
+    "深圳",
+    "北京"
+   ],
+   "answer": "深圳",
+   "explanation": "1980 年起設立深圳、珠海、汕頭、廈門四個經濟特區。"
+  },
+  {
+   "id": "g8-geography-070",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "沙烏地阿拉伯會把海水淡化，當作重要的用水來源嗎？",
+   "answer": "是",
+   "explanation": "當地雨量極少、沒有常年河川，靠海水淡化和地下水供水。"
+  },
+  {
+   "id": "g8-geography-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "日本常在東京灣、大阪灣沿海填海造陸，這些土地最主要的用途是什麼？",
+   "options": [
+    "水稻田",
+    "養殖魚塭",
+    "牧場",
+    "工業和港口用地"
+   ],
+   "answer": "工業和港口用地",
+   "explanation": "日本山多平原少，所以在沿海填出土地設工廠、港口和機場。"
+  },
+  {
+   "id": "g8-geography-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "印度傳統社會依出身區分階層，影響職業和婚姻的制度叫什麼？",
+   "options": [
+    "戶籍制度",
+    "種姓制度",
+    "莊園制度",
+    "種族隔離制度"
+   ],
+   "answer": "種姓制度",
+   "explanation": "印度憲法已禁止種姓歧視，但對部分社會仍有影響。"
+  },
+  {
+   "id": "g8-geography-073",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "明、清以來許多福建、廣東居民移往東南亞，家鄉的主要推力是什麼？",
+   "options": [
+    "當地工廠太多",
+    "人多耕地少",
+    "氣候太乾燥",
+    "稻米生產過剩"
+   ],
+   "answer": "人多耕地少",
+   "explanation": "東南沿海山多田少、人口壓力大，許多人出海謀生。"
+  },
+  {
+   "id": "g8-geography-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "菲律賓多數人信仰天主教，主要受到哪一國殖民的影響？",
+   "options": [
+    "西班牙",
+    "日本",
+    "荷蘭",
+    "英國"
+   ],
+   "answer": "西班牙",
+   "explanation": "西班牙統治菲律賓三百多年，傳入天主教。"
+  },
+  {
+   "id": "g8-geography-075",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "依照伊斯蘭教規，穆斯林可以吃豬肉嗎？",
+   "answer": "否",
+   "explanation": "豬肉不符合教規，穆斯林會選擇有清真認證的食品。"
+  },
+  {
+   "id": "g8-geography-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "黃河下游的河床比兩岸平地還高，主要原因是什麼？",
+   "options": [
+    "居民填土造田",
+    "地震抬升河床",
+    "海水長期倒灌",
+    "大量泥沙淤積"
+   ],
+   "answer": "大量泥沙淤積",
+   "explanation": "黃河流經黃土高原帶走大量泥沙，在下游堆積墊高河床。"
+  },
+  {
+   "id": "g8-geography-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "越南、泰國、柬埔寨都位在哪一個半島？",
+   "options": [
+    "阿拉伯半島",
+    "朝鮮半島",
+    "中南半島",
+    "伊比利半島"
+   ],
+   "answer": "中南半島",
+   "explanation": "中南半島在中國南方，包括越南、寮國、柬埔寨、泰國、緬甸等國。"
+  },
+  {
+   "id": "g8-geography-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "喜馬拉雅山脈，是歐亞板塊和哪一個板塊碰撞形成的？",
+   "options": [
+    "南極洲板塊",
+    "太平洋板塊",
+    "印澳板塊",
+    "南美洲板塊"
+   ],
+   "answer": "印澳板塊",
+   "explanation": "印澳板塊上的印度半島向北推擠，使地層隆起成高山。"
+  },
+  {
+   "id": "g8-geography-079",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "黃土高原居民在黃土層挖洞居住，這種傳統住宅叫什麼？",
+   "options": [
+    "蒙古包",
+    "窯洞",
+    "吊腳樓",
+    "四合院"
+   ],
+   "answer": "窯洞",
+   "explanation": "黃土層厚又能直立不塌，挖成窯洞冬暖夏涼。"
+  },
+  {
+   "id": "g8-geography-080",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "泰國多數國民信仰伊斯蘭教嗎？",
+   "answer": "否",
+   "explanation": "泰國以上座部佛教徒最多，寺廟遍布各地。"
+  },
+  {
+   "id": "g8-geography-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "隨著經濟成長，外國企業也把中國當成「世界市場」，主要因為什麼？",
+   "options": [
+    "國民消費力提高",
+    "停止對外貿易",
+    "勞工工資下降",
+    "人口快速減少"
+   ],
+   "answer": "國民消費力提高",
+   "explanation": "所得提高、人口眾多，使中國成為各國商品的重要市場。"
+  },
+  {
+   "id": "g8-geography-082",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "臺灣部分老房子有榻榻米，是受到日本文化的影響嗎？",
+   "answer": "是",
+   "explanation": "日治時期引進日式建築，榻榻米和拉門就是當時留下的特色。"
+  },
+  {
+   "id": "g8-geography-083",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "中國北方的自然環境，比南方更適合種水稻嗎？",
+   "answer": "否",
+   "explanation": "北方雨量較少、氣溫較低，傳統上多種小麥，所以常吃麵食。"
+  },
+  {
+   "id": "g8-geography-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "居民砍燒林地耕種，幾年後地力下降再換地，這種農業叫什麼？",
+   "options": [
+    "灌溉農業",
+    "酪農業",
+    "混合農業",
+    "遷移農業"
+   ],
+   "answer": "遷移農業",
+   "explanation": "遷移農業又稱游耕，靠休耕讓土地恢復地力。"
+  },
+  {
+   "id": "g8-geography-085",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "中國東部沿海的現代工商業，發展得比西部內陸早嗎？",
+   "answer": "是",
+   "explanation": "沿海交通便利、較早對外開放，吸引較多外資設廠。"
+  },
+  {
+   "id": "g8-geography-086",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在熱帶大面積種植油棕、橡膠等單一作物供出口，稱為什麼？",
+   "options": [
+    "酪農業",
+    "熱帶栽培業",
+    "遊牧",
+    "遷移農業"
+   ],
+   "answer": "熱帶栽培業",
+   "explanation": "歐洲殖民時期引進資金與技術，雇用當地勞工大量生產。"
+  },
+  {
+   "id": "g8-geography-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "從黑龍江黑河到雲南騰衝畫一條線，中國人口大多集中在哪裡？",
+   "options": [
+    "線的東南側",
+    "線經過的高原",
+    "線的西北側",
+    "線的最北端"
+   ],
+   "answer": "線的東南側",
+   "explanation": "東南側平原多、氣候溼潤，農業和工商業發達，人口密集。"
+  },
+  {
+   "id": "g8-geography-088",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "約旦是西亞主要的石油出口國嗎？",
+   "answer": "否",
+   "explanation": "石油集中在波斯灣沿岸，約旦的石油很少，能源多靠進口。"
+  },
+  {
+   "id": "g8-geography-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "新加坡能發展成國際轉運中心，最主要靠什麼條件？",
+   "options": [
+    "勞工工資低廉",
+    "內陸河川發達",
+    "航運位置重要",
+    "耕地面積廣大"
+   ],
+   "answer": "航運位置重要",
+   "explanation": "新加坡位在麻六甲海峽旁，是東西方航線的必經之地。"
+  },
+  {
+   "id": "g8-geography-090",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "長江的長度比黃河長嗎？",
+   "answer": "是",
+   "explanation": "長江是中國最長的河，黃河是第二長的河。"
+  },
+  {
+   "id": "g8-geography-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "東非草原的牛羚和斑馬每年大規模遷徙，主要是為了什麼？",
+   "options": [
+    "前往森林築巢",
+    "尋找鹽湖中的魚",
+    "躲避寒冷的冬天",
+    "尋找水和草"
+   ],
+   "answer": "尋找水和草",
+   "explanation": "乾、溼季交替，動物會跟著雨水和新長的草移動。"
+  },
+  {
+   "id": "g8-geography-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "印度能承接許多歐美的軟體與客服工作，主要靠哪一項優勢？",
+   "options": [
+    "官方語言是法語",
+    "鄰近歐美市場",
+    "英語與資訊人才",
+    "石油蘊藏豐富"
+   ],
+   "answer": "英語與資訊人才",
+   "explanation": "印度有大量會英語、懂資訊技術的人力，工資也較低。"
+  },
+  {
+   "id": "g8-geography-093",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "日本發展工業所需的石油和鐵礦，大多由國內生產嗎？",
+   "answer": "否",
+   "explanation": "日本的石油與鐵礦幾乎都靠進口，再加工製成產品出口。"
+  },
+  {
+   "id": "g8-geography-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "沙烏地阿拉伯、科威特、伊朗都瀕臨哪一個重要的石油產區？",
+   "options": [
+    "孟加拉灣",
+    "波斯灣",
+    "墨西哥灣",
+    "幾內亞灣"
+   ],
+   "answer": "波斯灣",
+   "explanation": "波斯灣及沿岸蘊藏大量石油，是世界重要的能源產地。"
+  },
+  {
+   "id": "g8-geography-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "華北春季常出現沙塵暴，和哪一個環境問題關係最大？",
+   "options": [
+    "熱帶雨林減少",
+    "海水倒灌",
+    "河川優養化",
+    "土地沙漠化"
+   ],
+   "answer": "土地沙漠化",
+   "explanation": "過度放牧和開墾使地表裸露，強風一吹就揚起沙塵。"
+  },
+  {
+   "id": "g8-geography-096",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "東南亞常出現跨國煙霾，主要和哪一種行為有關？",
+   "options": [
+    "焚燒林地開墾",
+    "漁船過度捕撈",
+    "遊牧民族遷移",
+    "工廠大量用水"
+   ],
+   "answer": "焚燒林地開墾",
+   "explanation": "印尼等地有人放火清除雨林、開闢油棕園，煙霧隨風飄到鄰國。"
+  },
+  {
+   "id": "g8-geography-097",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "新疆的塔里木盆地，大部分是乾燥的沙漠嗎？",
+   "answer": "是",
+   "explanation": "塔里木盆地深居內陸，四周高山阻擋水氣，中央是塔克拉瑪干沙漠。"
+  },
+  {
+   "id": "g8-geography-098",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "有「世界屋脊」之稱的是哪一個高原？",
+   "options": [
+    "雲貴高原",
+    "青藏高原",
+    "黃土高原",
+    "蒙古高原"
+   ],
+   "answer": "青藏高原",
+   "explanation": "青藏高原平均海拔超過 4,000 公尺，是世界最高的高原。"
+  },
+  {
+   "id": "g8-geography-099",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "東南亞傳統的高腳屋，把地板架高最主要的好處是什麼？",
+   "options": [
+    "增加耕地面積",
+    "保持室內溫暖",
+    "方便開鑿水井",
+    "通風防潮"
+   ],
+   "answer": "通風防潮",
+   "explanation": "當地溼熱多雨，架高房屋可以通風、防潮，也能避開淹水。"
+  },
+  {
+   "id": "g8-geography-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "蘇伊士運河連接哪兩個海域？",
+   "options": [
+    "地中海與黑海",
+    "紅海與波斯灣",
+    "地中海與紅海",
+    "黑海與裏海"
+   ],
+   "answer": "地中海與紅海",
+   "explanation": "船隻經過運河往來歐亞，不必繞過非洲南端。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

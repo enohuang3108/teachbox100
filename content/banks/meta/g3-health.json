@@ -1,0 +1,342 @@
+{
+ "questions": {
+  "g3-health-001": {
+   "topic": "居家、交通與戶外安全"
+  },
+  "g3-health-002": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-003": {
+   "topic": "飲食搭配與選擇"
+  },
+  "g3-health-004": {
+   "topic": "安全用藥與社區藥局"
+  },
+  "g3-health-005": {
+   "topic": "運動安全與運動會"
+  },
+  "g3-health-006": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-007": {
+   "topic": "傳染病預防與照護"
+  },
+  "g3-health-008": {
+   "topic": "安全用藥與社區藥局"
+  },
+  "g3-health-009": {
+   "topic": "眼睛、耳朵與牙齒保健",
+   "source": "https://bh.ntuh.gov.tw/?aid=303&iid=90&page_name=detail&pid=0"
+  },
+  "g3-health-010": {
+   "topic": "飲食搭配與選擇"
+  },
+  "g3-health-011": {
+   "topic": "飲食搭配與選擇"
+  },
+  "g3-health-012": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-013": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-014": {
+   "topic": "居家、交通與戶外安全",
+   "source": "https://168.motc.gov.tw/theme/news/post/1906121101958"
+  },
+  "g3-health-015": {
+   "topic": "傳染病預防與照護",
+   "source": "https://mohw.gov.tw/cp-16-28774-1.html"
+  },
+  "g3-health-016": {
+   "topic": "居家、交通與戶外安全",
+   "source": "https://www.construction.taichung.gov.tw/media/269538/75417464045.pdf"
+  },
+  "g3-health-017": {
+   "topic": "情緒調適與霸凌",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=H0020081"
+  },
+  "g3-health-018": {
+   "topic": "傳染病預防與照護",
+   "source": "https://www.health.taichung.gov.tw/media/392687/流感問答懶人包.pdf"
+  },
+  "g3-health-019": {
+   "topic": "居家、交通與戶外安全",
+   "source": "https://mohw.gov.tw/cp-16-75805-1.html"
+  },
+  "g3-health-020": {
+   "topic": "眼睛、耳朵與牙齒保健"
+  },
+  "g3-health-021": {
+   "topic": "傳染病預防與照護"
+  },
+  "g3-health-022": {
+   "topic": "傳染病預防與照護",
+   "source": "https://mohw.gov.tw/cp-16-28774-1.html"
+  },
+  "g3-health-023": {
+   "topic": "居家、交通與戶外安全",
+   "source": "https://www.mohw.gov.tw/fp-16-55022-1.html"
+  },
+  "g3-health-024": {
+   "topic": "傳染病預防與照護"
+  },
+  "g3-health-025": {
+   "topic": "居家、交通與戶外安全"
+  },
+  "g3-health-026": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-027": {
+   "topic": "安全用藥與社區藥局"
+  },
+  "g3-health-028": {
+   "topic": "居家、交通與戶外安全"
+  },
+  "g3-health-029": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-030": {
+   "topic": "情緒調適與霸凌"
+  },
+  "g3-health-031": {
+   "topic": "傳染病預防與照護"
+  },
+  "g3-health-032": {
+   "topic": "眼睛、耳朵與牙齒保健",
+   "source": "https://www.mohw.gov.tw/fp-2651-19671-1.html"
+  },
+  "g3-health-033": {
+   "topic": "居家、交通與戶外安全"
+  },
+  "g3-health-034": {
+   "topic": "眼睛、耳朵與牙齒保健"
+  },
+  "g3-health-035": {
+   "topic": "傳染病預防與照護",
+   "source": "https://www.cdc.gov.tw/uploads/Files/78029429-4b1f-4e4f-9a4f-f564b7bd9ccc.pdf"
+  },
+  "g3-health-036": {
+   "topic": "健康社區與環境汙染"
+  },
+  "g3-health-037": {
+   "topic": "眼睛、耳朵與牙齒保健",
+   "source": "https://www.cgmh.org.tw/cgmn/cgmn_file/1805015.pdf"
+  },
+  "g3-health-038": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-039": {
+   "topic": "情緒調適與霸凌",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=H0020081"
+  },
+  "g3-health-040": {
+   "topic": "飲食搭配與選擇"
+  },
+  "g3-health-041": {
+   "topic": "傳染病預防與照護",
+   "source": "https://www.cdc.gov.tw/uploads/Files/78029429-4b1f-4e4f-9a4f-f564b7bd9ccc.pdf"
+  },
+  "g3-health-042": {
+   "topic": "飲食搭配與選擇",
+   "source": "https://www.mohw.gov.tw/fp-16-41108-1.html"
+  },
+  "g3-health-043": {
+   "topic": "眼睛、耳朵與牙齒保健"
+  },
+  "g3-health-044": {
+   "topic": "健康社區與環境汙染"
+  },
+  "g3-health-045": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-046": {
+   "topic": "飲食搭配與選擇",
+   "source": "https://www.mohw.gov.tw/fp-16-41108-1.html"
+  },
+  "g3-health-047": {
+   "topic": "眼睛、耳朵與牙齒保健"
+  },
+  "g3-health-048": {
+   "topic": "安全用藥與社區藥局"
+  },
+  "g3-health-049": {
+   "topic": "傳染病預防與照護",
+   "source": "https://www.health.taichung.gov.tw/media/392687/流感問答懶人包.pdf"
+  },
+  "g3-health-050": {
+   "topic": "健康社區與環境汙染",
+   "source": "https://mohw.gov.tw/cp-16-85959-1.html"
+  },
+  "g3-health-051": {
+   "topic": "安全用藥與社區藥局"
+  },
+  "g3-health-052": {
+   "topic": "居家、交通與戶外安全"
+  },
+  "g3-health-053": {
+   "topic": "傳染病預防與照護",
+   "source": "https://www.cdc.gov.tw/uploads/Files/78029429-4b1f-4e4f-9a4f-f564b7bd9ccc.pdf"
+  },
+  "g3-health-054": {
+   "topic": "眼睛、耳朵與牙齒保健"
+  },
+  "g3-health-055": {
+   "topic": "安全用藥與社區藥局"
+  },
+  "g3-health-056": {
+   "topic": "安全用藥與社區藥局",
+   "source": "https://article-consumer.fda.gov.tw/subject.aspx?subjectid=2&id=1351&parentid=72"
+  },
+  "g3-health-057": {
+   "topic": "安全用藥與社區藥局"
+  },
+  "g3-health-058": {
+   "topic": "傳染病預防與照護",
+   "source": "https://www.cdc.gov.tw/uploads/Files/78029429-4b1f-4e4f-9a4f-f564b7bd9ccc.pdf"
+  },
+  "g3-health-059": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-060": {
+   "topic": "眼睛、耳朵與牙齒保健",
+   "source": "https://www.cgmh.org.tw/cgmn/cgmn_file/1805015.pdf"
+  },
+  "g3-health-061": {
+   "topic": "眼睛、耳朵與牙齒保健",
+   "source": "https://www.cgmh.org.tw/cgmn/cgmn_file/1805015.pdf"
+  },
+  "g3-health-062": {
+   "topic": "情緒調適與霸凌",
+   "source": "https://bully.moe.edu.tw/details/208"
+  },
+  "g3-health-063": {
+   "topic": "情緒調適與霸凌",
+   "source": "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=H0020081"
+  },
+  "g3-health-064": {
+   "topic": "情緒調適與霸凌"
+  },
+  "g3-health-065": {
+   "topic": "飲食搭配與選擇",
+   "source": "https://www.mohw.gov.tw/fp-16-41108-1.html"
+  },
+  "g3-health-066": {
+   "topic": "安全用藥與社區藥局",
+   "source": "https://mohw.gov.tw/cp-16-19178-1.html"
+  },
+  "g3-health-067": {
+   "topic": "飲食搭配與選擇"
+  },
+  "g3-health-068": {
+   "topic": "運動安全與運動會"
+  },
+  "g3-health-069": {
+   "topic": "健康社區與環境汙染",
+   "source": "https://mohw.gov.tw/cp-16-85959-1.html"
+  },
+  "g3-health-070": {
+   "topic": "飲食搭配與選擇",
+   "source": "https://www.mohw.gov.tw/fp-16-41108-1.html"
+  },
+  "g3-health-071": {
+   "topic": "居家、交通與戶外安全"
+  },
+  "g3-health-072": {
+   "topic": "運動安全與運動會"
+  },
+  "g3-health-073": {
+   "topic": "飲食搭配與選擇",
+   "source": "https://www.mohw.gov.tw/fp-16-41108-1.html"
+  },
+  "g3-health-074": {
+   "topic": "飲食搭配與選擇"
+  },
+  "g3-health-075": {
+   "topic": "運動安全與運動會"
+  },
+  "g3-health-076": {
+   "topic": "運動安全與運動會"
+  },
+  "g3-health-077": {
+   "topic": "安全用藥與社區藥局"
+  },
+  "g3-health-078": {
+   "topic": "眼睛、耳朵與牙齒保健"
+  },
+  "g3-health-079": {
+   "topic": "眼睛、耳朵與牙齒保健"
+  },
+  "g3-health-080": {
+   "topic": "居家、交通與戶外安全",
+   "source": "https://recreation.forest.gov.tw/News/News?id=20221011001"
+  },
+  "g3-health-081": {
+   "topic": "居家、交通與戶外安全"
+  },
+  "g3-health-082": {
+   "topic": "眼睛、耳朵與牙齒保健",
+   "source": "https://www.hch.gov.tw/?aid=626&pid=23&page_name=detail&iid=183"
+  },
+  "g3-health-083": {
+   "topic": "眼睛、耳朵與牙齒保健",
+   "source": "https://www.hch.gov.tw/?aid=626&pid=23&page_name=detail&iid=183"
+  },
+  "g3-health-084": {
+   "topic": "安全用藥與社區藥局"
+  },
+  "g3-health-085": {
+   "topic": "健康社區與環境汙染"
+  },
+  "g3-health-086": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-087": {
+   "topic": "運動安全與運動會"
+  },
+  "g3-health-088": {
+   "topic": "傳染病預防與照護",
+   "source": "https://www.health.taichung.gov.tw/media/392687/流感問答懶人包.pdf"
+  },
+  "g3-health-089": {
+   "topic": "健康社區與環境汙染"
+  },
+  "g3-health-090": {
+   "topic": "安全用藥與社區藥局"
+  },
+  "g3-health-091": {
+   "topic": "運動安全與運動會"
+  },
+  "g3-health-092": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-093": {
+   "topic": "眼睛、耳朵與牙齒保健"
+  },
+  "g3-health-094": {
+   "topic": "居家、交通與戶外安全",
+   "source": "https://mohw.gov.tw/cp-16-82064-1.html"
+  },
+  "g3-health-095": {
+   "topic": "居家、交通與戶外安全"
+  },
+  "g3-health-096": {
+   "topic": "眼睛、耳朵與牙齒保健",
+   "source": "https://www.cgmh.org.tw/cgmn/cgmn_file/1805015.pdf"
+  },
+  "g3-health-097": {
+   "topic": "傳染病預防與照護",
+   "source": "https://mohw.gov.tw/cp-16-28774-1.html"
+  },
+  "g3-health-098": {
+   "topic": "飲食搭配與選擇"
+  },
+  "g3-health-099": {
+   "topic": "成長與人生階段"
+  },
+  "g3-health-100": {
+   "topic": "居家、交通與戶外安全",
+   "source": "https://recreation.forest.gov.tw/News/News?id=20221011001"
+  }
+ }
+}

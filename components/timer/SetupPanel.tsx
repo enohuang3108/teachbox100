@@ -15,7 +15,7 @@ import {
 import type { TimerMode } from "@/lib/timer/share";
 import { useTimerStore } from "@/lib/timer/store";
 import { PRESETS } from "@/lib/timer/timer";
-import { CalendarClock, Hourglass, Timer } from "lucide-react";
+import { CalendarClock, Timer } from "lucide-react";
 import { useState } from "react";
 
 const MODES: { value: TimerMode; label: string; hint: string }[] = [
@@ -27,7 +27,7 @@ const MODES: { value: TimerMode; label: string; hint: string }[] = [
   {
     value: "exam",
     label: "考試時間",
-    hint: "排好一天的科目與午休，跟著真實時間自動開始、換科、響鈴，不用按開始。",
+    hint: "排好一天的科目與午休，時間到就自動開始、換科、響鈴。",
   },
 ];
 
@@ -37,79 +37,71 @@ const shortDate = (iso: string) => {
   return `${m}/${d}`;
 };
 
-export function SetupPanel({ onStart }: { onStart: () => void }) {
+export function SetupPanel({
+  startLabel,
+  onStart,
+  cancel,
+}: {
+  startLabel: string;
+  onStart: () => void;
+  cancel?: { label: string; onClick: () => void };
+}) {
   const { mode, seconds, date, slots, warnMin, setMode, setSeconds } =
     useTimerStore();
-  const error =
-    mode === "exam" ? examError(date, slots, new Date()) : undefined;
+  const exam = mode === "exam";
+  const error = exam ? examError(date, slots, new Date()) : undefined;
+  const current = MODES.find((m) => m.value === mode)!;
 
   return (
     <StepSetup
+      tabs
       title="計時器設定"
       blocker={error?.message}
-      startLabel="開始"
+      startLabel={startLabel}
       share={{ unit: "timer", setup: { mode, seconds, date, slots, warnMin } }}
       onStart={onStart}
+      cancel={cancel}
       steps={[
         {
-          key: "mode",
-          label: "模式",
-          icon: Timer,
-          summary: MODES.find((m) => m.value === mode)!.label,
+          key: "timer",
+          label: current.label,
+          icon: exam ? CalendarClock : Timer,
+          summary: exam
+            ? `${date ? shortDate(date) : "未選日期"}・${slots.filter((s) => !s.rest).length} 科`
+            : `倒數 ${seconds / 60} 分鐘`,
           content: (
-            <section className="space-y-3">
-              <header>
+            <div className="space-y-8">
+              <section className="space-y-3">
                 <h3 className="text-h3 text-ink">要用哪一種？</h3>
-                <DialogDescription className="mt-1">
-                  開始之後隨時可以從右上角的設定換。
-                </DialogDescription>
-              </header>
-              <OptionPills
-                name="timer-mode"
-                value={mode}
-                onChange={setMode}
-                options={MODES.map((m) => ({ value: m.value, label: m.label }))}
-              />
-              <p className="text-caption text-muted-foreground">
-                {MODES.find((m) => m.value === mode)!.hint}
-              </p>
-            </section>
-          ),
-        },
-        mode === "timer"
-          ? {
-              key: "time",
-              label: "時間",
-              icon: Hourglass,
-              summary: `${seconds / 60} 分鐘`,
-              content: (
+                <OptionPills
+                  name="timer-mode"
+                  value={mode}
+                  onChange={setMode}
+                  options={MODES.map((m) => ({ value: m.value, label: m.label }))}
+                />
+                <p className="text-caption text-muted-foreground">{current.hint}</p>
+              </section>
+              {exam ? (
+                <ScheduleEditor error={error} />
+              ) : (
                 <section className="space-y-3">
                   <header>
                     <h3 className="text-h3 text-ink">倒數多久？</h3>
                     <DialogDescription className="mt-1">
-                      按開始就倒數。之後也能從右下角換時間，或按「+1 分」加時。
+                      開始之後也能從右下角換時間，或按「+1 分」加時。
                     </DialogDescription>
                   </header>
                   <OptionPills
                     name="timer-seconds"
                     value={seconds}
                     onChange={setSeconds}
-                    options={PRESETS.map((s) => ({
-                      value: s,
-                      label: `${s / 60} 分鐘`,
-                    }))}
+                    options={PRESETS.map((s) => ({ value: s, label: `${s / 60} 分鐘` }))}
                   />
                 </section>
-              ),
-            }
-          : {
-              key: "exam",
-              label: "時間表",
-              icon: CalendarClock,
-              summary: `${date ? shortDate(date) : "未選日期"}・${slots.filter((s) => !s.rest).length} 科`,
-              done: !error,
-              content: <ScheduleEditor error={error} />,
-            },
+              )}
+            </div>
+          ),
+        },
       ]}
     />
   );
@@ -173,7 +165,7 @@ function ScheduleEditor({ error }: { error?: ExamError }) {
             按住 ⠿ 拖曳可以調整順序。午休這類休息時間也會照表倒數，但不算一科。
           </DialogDescription>
         </header>
-        <div className="space-y-3">
+        <div className="@container space-y-3">
           {slots.map((s, i) => (
             <div
               key={s.id}
@@ -191,8 +183,8 @@ function ScheduleEditor({ error }: { error?: ExamError }) {
                 if (dragId && dragId !== s.id) move(dragId, i);
               }}
               onDragOver={(e) => e.preventDefault()}
-              // 手機上科目一行、起訖時間換到第二行，不然科目欄會被兩個時間擠成一條縫
-              className={`grid grid-cols-[auto_1fr_auto] items-center gap-2 rounded-lg sm:flex ${dragId === s.id ? "opacity-40" : ""}`}
+              // 窄的時候科目一行、起訖時間換到第二行，不然科目欄會被兩個時間擠成一條縫
+              className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-lg @md:flex ${dragId === s.id ? "opacity-40" : ""}`}
             >
               {/* 原生 drag and drop，不為了排序多裝一包 dnd */}
               <button
@@ -216,13 +208,13 @@ function ScheduleEditor({ error }: { error?: ExamError }) {
                 className={`min-w-0 flex-1 ${INVALID}`}
                 onChange={(e) => patch(s.id, "subject", e.target.value)}
               />
-              <div className="col-start-2 row-start-2 flex gap-2 sm:contents">
+              <div className="col-start-2 row-start-2 flex gap-2 @md:contents">
                 <Input
                   type="time"
                   value={s.start}
                   aria-label="開始時間"
                   aria-invalid={error?.slotId === s.id}
-                  className={`flex-1 sm:w-32 sm:flex-none ${INVALID}`}
+                  className={`min-w-0 flex-1 @md:w-32 @md:flex-none ${INVALID}`}
                   onChange={(e) => patch(s.id, "start", e.target.value)}
                 />
                 <Input
@@ -230,7 +222,7 @@ function ScheduleEditor({ error }: { error?: ExamError }) {
                   value={s.end}
                   aria-label="結束時間"
                   aria-invalid={error?.slotId === s.id}
-                  className={`flex-1 sm:w-32 sm:flex-none ${INVALID}`}
+                  className={`min-w-0 flex-1 @md:w-32 @md:flex-none ${INVALID}`}
                   onChange={(e) => patch(s.id, "end", e.target.value)}
                 />
               </div>

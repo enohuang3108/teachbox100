@@ -1,0 +1,446 @@
+/* 首頁專用：捲動舞台與最下面的「找教具」。3D 開關看 .home[data-scene]，直式版面看 max-aspect-ratio: 4/5（跟 scene.js 的 phone 同一條線） */
+
+/* 標題字：Bungee，只切出 TEACHBOX10 這 10 個字元。授權在同一個資料夾 */
+@font-face {
+  font-family: "TeachBox Wordmark";
+  src: url("/fonts/bungee/wordmark.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* 首頁左右留白：頂列、開場、四站共用，跟著螢幕寬度放大，寬螢幕才不會只有文字縮在中間 */
+}
+.home {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--last);
+  color: var(--ink);
+}
+.home-canvas {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.home-canvas canvas {
+  /* 換配色時新舊兩張疊著淡入 */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.home[data-scene="ready"] .home-canvas {
+  opacity: 1;
+}
+/* 第一屏以下（四站、目錄、頁尾）捲到附近才排版：白板上整頁一起排版要 56ms，擋在第一次上畫面前面 */
+.home[data-scene="lite"] :is(.home-stop, .home-catalog, .home-foot) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100svh;
+}
+/* 自己的引擎起不來（沒有 WebGL2／OffscreenCanvas、顯示卡不給、引擎出錯）：啟動程式在 <html> 標 data-home-still，
+   才放開場的靜態圖。寫成背景圖：規則沒套用到就不會下載，一般瀏覽器不花這份流量 */
+html[data-home-still] .home .home-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100svh;
+  background: url("/images/home/corner.webp") center / contain no-repeat;
+}
+html[data-home-still] .home .home-canvas {
+  display: none;
+}
+html[data-home-still] .home .home-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* 跟 .home-still 同一個位置：寬 68%，單數站在左、雙數站在右 */
+  background: var(--still) left center / min(68%, 112svh) auto no-repeat;
+}
+html[data-home-still] .home .home-stop:nth-of-type(even) .home-pin::before {
+  background-position: right center;
+}
+/* 直式：圖在上、字在下，跟 .home-still 同一個位置 */
+@media (max-aspect-ratio: 4/5) {
+  html[data-home-still] .home .home-stop .home-pin::before {
+    background-position: center 30%;
+    background-size: 90% auto;
+  }
+}
+@media (max-aspect-ratio: 13/10) {
+  html[data-home-still] .home .home-open::after {
+    background-image: url("/images/home/corner-tall.webp");
+  }
+}
+/* 自己的引擎還沒接上捲動舞台時：畫布跟著開場那一屏，一出現就看得到，不淡入 */
+.home[data-scene="lite"] .home-canvas {
+  position: absolute;
+  height: 100svh;
+  opacity: 1;
+  transition: none;
+}
+
+/* ---------- 開場 ---------- */
+.home-open {
+  position: relative;
+  height: 100svh;
+}
+/* 沒有 3D 時的底色，3D 好了就淡掉、換畫布上的顏色 */
+.home-open::before,
+.home-stop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--open);
+}
+/* 左邊一欄字，右下角留給 3D 檯面（畫布或 .home-corner 靜態圖），其餘留白 */
+.home-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6svh var(--home-side) 0;
+  pointer-events: none;
+}
+.home-hero h1 {
+  /* 跟 3D 一樣照螢幕比例放大 */
+  font-size: clamp(34px, min(3.75vw, 6.8svh), 104px);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.28;
+}
+/* 名字平常在頂列；手機頂列放不下，改放標題上面 */
+.home-brand {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+@media (max-width: 767px) {
+  .home-brand {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin-bottom: 12px;
+    clip-path: none;
+    color: var(--brand-red);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+}
+.home-hero p {
+  margin-top: 1.05em;
+  color: var(--ink-soft);
+  font-size: clamp(16px, min(1.18vw, 2.1svh), 32px);
+  font-weight: 500;
+  line-height: 1.75;
+}
+.home-hero .home-go {
+  align-self: flex-start;
+  margin-top: 1.75em;
+  padding: 0.75em 1.5em;
+  font-size: clamp(16px, min(1.12vw, 2svh), 30px);
+  pointer-events: auto;
+}
+.home-corner {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100svh;
+  /* 跟鏡頭同一套縮放：太寬照高度、太窄照寬度，置中 */
+  object-fit: contain;
+  transition: opacity 0.2s;
+}
+/* 3D 正在啟動：先不放靜態圖，免得閃一下又換成 3D。超過 1.2 秒還沒好（或沒有 JS）才讓圖出來 */
+.home[data-boot] :is(.home-corner, .home-still) {
+  animation: home-late 0.2s 1.2s backwards;
+}
+@keyframes home-late {
+  from {
+    opacity: 0;
+  }
+}
+.home[data-scene="ready"] .home-hero {
+  position: fixed;
+}
+.home[data-scene="ready"] :is(.home-corner, .home-still) {
+  opacity: 0;
+}
+.home[data-scene="ready"] :is(.home-open, .home-stop)::before {
+  display: none;
+}
+
+/* ---------- 四站 ---------- */
+.home[data-arriving] .home-copy {
+  opacity: 0;
+}
+.home-stop {
+  position: relative;
+  height: var(--tall);
+}
+.home-stop::before {
+  background: linear-gradient(var(--from), var(--to) 45svh);
+}
+.home-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 2 * var(--home-side));
+  height: 100svh;
+  margin: auto;
+  pointer-events: none;
+}
+/* 島與文字一左一右，逐站交換（第一站文字在左） */
+.home-stop:nth-of-type(even) .home-pin {
+  flex-direction: row-reverse;
+}
+.home-still {
+  flex: none;
+  width: min(68%, 112svh);
+  margin: 0 -4%;
+  height: auto;
+  transition: opacity 0.2s;
+}
+.home-copy {
+  width: min(400px, 34vw);
+  pointer-events: auto;
+}
+.home-copy h2 {
+  font-size: clamp(38px, 4.5vw, 72px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.home-copy p {
+  margin-top: 16px;
+  font-size: clamp(17px, 1.5vw, 23px);
+  font-weight: 600;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+/* 3D 好了：梯田在右邊、四周留白，每一站的字都在左邊（跟開場標題同一欄） */
+@media not all and (max-aspect-ratio: 4/5) {
+  .home[data-scene="ready"] .home-pin {
+    flex-direction: row-reverse;
+  }
+}
+.home[data-scene="ready"] .home-try {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.home-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.home-go,
+.home-try {
+  padding: 15px 28px;
+  border-radius: 99px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    background-color 0.15s;
+}
+.home-go {
+  background: var(--ink);
+  color: var(--paper);
+}
+.home-try {
+  display: none;
+  background: var(--paper);
+}
+.home[data-scene="ready"] .home-try {
+  display: block;
+}
+.home-try:hover {
+  background: var(--brand-yellow);
+}
+:is(.home-go, .home-try):active {
+  transform: scale(0.97);
+}
+
+/* ---------- 目錄 ---------- */
+.home-wrap {
+  /* 寬螢幕跟頂列對齊；螢幕扁的時候收窄，四排才放得進一屏 */
+  width: min(100% - 2 * var(--home-side), max(1320px, 170svh));
+  margin: auto;
+}
+.home-catalog {
+  position: relative;
+  min-height: 100svh;
+  /* 上面讓出固定的頂列 */
+  padding: 96px 0 56px;
+}
+.home-catalog h2 {
+  font-size: clamp(34px, 4vw, 60px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.home-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 26px;
+  font-size: 17px;
+}
+.home-more a,
+.home-link {
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+.home-foot {
+  position: relative;
+  padding: 34px 0 46px;
+  border-top: 1px solid rgb(2 13 21 / 0.1);
+  background: var(--last);
+}
+.home-foot .home-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.home :is(a, button):focus-visible {
+  outline: 4px solid var(--brand-blue);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1000px) {
+  .home-wrap {
+    width: calc(100% - 56px);
+  }
+  .home-foot .home-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 比 13:10 窄：字在上、島在下（跟 scene.js 開場鏡頭同一條線） */
+@media (max-aspect-ratio: 13/10) {
+  .home-hero {
+    justify-content: flex-start;
+    padding-top: 15svh;
+  }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .home-hero {
+    padding-inline: max(24px, 4.2vw);
+  }
+  .home-hero h1 {
+    font-size: min(9vw, 5.2svh);
+  }
+  .home-hero p {
+    margin-top: 12px;
+    /* 320px 寬的手機縮一點，才不會多折一行、把按鈕擠到城堡上 */
+    font-size: clamp(min(15px, 4.4vw), 2vw, 24px);
+  }
+  .home-hero .home-go {
+    margin-top: 20px;
+  }
+  .home-pin,
+  .home-stop:nth-of-type(even) .home-pin {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    width: calc(100% - 40px);
+    padding-bottom: max(34px, 5svh);
+  }
+  .home-still {
+    align-self: center;
+    width: min(128%, 66svh);
+    margin: auto -14%;
+  }
+  .home-copy {
+    position: relative;
+    width: 100%;
+  }
+  /* 直式的梯田一路鋪到底，字的後面墊一塊該站的底色，往上淡掉 */
+  .home[data-scene="ready"] .home-copy::before {
+    content: "";
+    position: absolute;
+    inset: -110px -20px -20svh;
+    z-index: -1;
+    background: linear-gradient(transparent, var(--to) 110px);
+  }
+  .home-copy h2 {
+    font-size: 44px;
+  }
+  .home-copy p {
+    margin-top: 8px;
+    font-size: 18px;
+  }
+  .home-acts {
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .home-go,
+  .home-try {
+    padding: 14px 22px;
+    font-size: 18px;
+  }
+}
+
+/* 橫放的手機 */
+@media (max-height: 500px) {
+  .home-hero {
+    padding-top: 40px;
+  }
+  .home-brand {
+    margin-bottom: 4px;
+  }
+  .home-hero p {
+    margin-top: 0.3em;
+  }
+  .home-hero .home-go {
+    margin-top: 10px;
+  }
+  .home-acts {
+    flex-wrap: nowrap;
+    margin-top: 14px;
+  }
+  .home-go,
+  .home-try {
+    padding: 10px 18px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-wrap {
+    width: calc(100% - 32px);
+  }
+  .home-catalog {
+    padding: 72px 0 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1296 @@
+{
+ "id": "g9-technology",
+ "title": "108 課綱 9 年級科技",
+ "grade": 9,
+ "subject": "科技",
+ "questions": [
+  {
+   "id": "g9-technology-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用手機鏡頭對著房間，畫面上出現虛擬家具疊在真實的地板上。這是哪一種技術？",
+   "options": [
+    "擴增實境",
+    "語音辨識",
+    "全球定位",
+    "虛擬實境"
+   ],
+   "answer": "擴增實境",
+   "explanation": "擴增實境把虛擬影像疊加在真實環境中。"
+  },
+  {
+   "id": "g9-technology-002",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下列哪一項屬於輸入裝置？",
+   "options": [
+    "投影機",
+    "印表機",
+    "喇叭",
+    "麥克風"
+   ],
+   "answer": "麥克風",
+   "explanation": "麥克風把聲音送進電腦，是輸入裝置，其他三項都是輸出裝置。"
+  },
+  {
+   "id": "g9-technology-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "正式生產之前，先做一個樣品來測試功能和外觀，這個樣品稱為什麼？",
+   "options": [
+    "商標",
+    "零件",
+    "原型",
+    "專利"
+   ],
+   "answer": "原型",
+   "explanation": "原型可以提早發現問題，修改的成本比較低。"
+  },
+  {
+   "id": "g9-technology-004",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "人工智慧產生的文章看起來很通順，所以內容一定正確嗎？",
+   "answer": "否",
+   "explanation": "人工智慧可能產生錯誤或虛構的內容，仍要查證。"
+  },
+  {
+   "id": "g9-technology-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "工廠生產主機板和顯示器，屬於哪一種資訊產業？",
+   "options": [
+    "電子商務業",
+    "硬體製造業",
+    "網路通訊業",
+    "軟體設計業"
+   ],
+   "answer": "硬體製造業",
+   "explanation": "主機板和顯示器都是看得到、摸得到的硬體。"
+  },
+  {
+   "id": "g9-technology-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一種網路線材不受電磁干擾，最適合長距離高速傳輸？",
+   "options": [
+    "雙絞線",
+    "光纖",
+    "同軸電纜",
+    "電話線"
+   ],
+   "answer": "光纖",
+   "explanation": "光纖用光訊號傳送資料，不受電磁干擾；其他三種傳的是電訊號。"
+  },
+  {
+   "id": "g9-technology-007",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "醫師透過視訊替偏遠地區的病人看診，最能改善哪一個問題？",
+   "options": [
+    "住院的費用太高",
+    "藥品的種類太少",
+    "檢驗設備太老舊",
+    "就醫的距離太遠"
+   ],
+   "answer": "就醫的距離太遠",
+   "explanation": "遠距醫療減少病人長途往返，但不能取代所有的實體診療。"
+  },
+  {
+   "id": "g9-technology-008",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "自動化設備普及後，所有的工作都會消失，也不會出現新的職業嗎？",
+   "answer": "否",
+   "explanation": "有些工作會減少，但也會出現設備維護、資料分析等新工作。"
+  },
+  {
+   "id": "g9-technology-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "平均身高約 160 公分的班級，有一筆資料寫 1600 公分，而且找得到本人。最合理的處理是什麼？",
+   "options": [
+    "查證後再更正",
+    "直接刪掉這一筆",
+    "直接照樣計算",
+    "改成全班平均"
+   ],
+   "answer": "查證後再更正",
+   "explanation": "明顯不合理的數值可能是輸入錯誤，能查證就先查證再更正。"
+  },
+  {
+   "id": "g9-technology-010",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "自動夜燈在天黑時會亮起，常用哪一種元件來偵測明暗？",
+   "options": [
+    "熱敏電阻",
+    "保險絲",
+    "光敏電阻",
+    "電容器"
+   ],
+   "answer": "光敏電阻",
+   "explanation": "光敏電阻的電阻值會隨光線改變，控制電路就能判斷明暗。"
+  },
+  {
+   "id": "g9-technology-011",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "古人還不了解發酵的原理，就已經會釀酒。這個例子說明什麼？",
+   "options": [
+    "科技不需要經驗",
+    "科學一定先於科技",
+    "科技可能早於科學解釋",
+    "發酵和科學無關"
+   ],
+   "answer": "科技可能早於科學解釋",
+   "explanation": "人們可以先靠經驗發展技術，後來才由科學解釋原因。"
+  },
+  {
+   "id": "g9-technology-012",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "問卷的生日欄有人寫「2011/5/3」，有人寫「100 年 5 月 3 日」。分析前最需要做什麼處理？",
+   "options": [
+    "統一日期格式",
+    "刪除整個生日欄",
+    "依填寫長短排序",
+    "把資料壓縮"
+   ],
+   "answer": "統一日期格式",
+   "explanation": "同一天有不同寫法，要先轉換成一致的格式才能比較。"
+  },
+  {
+   "id": "g9-technology-013",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "電路中的 LED 原本正常發光，把它的兩支接腳對調後再接回去，通常會怎樣？",
+   "options": [
+    "變得更亮",
+    "一閃一閃地發光",
+    "改變發光顏色",
+    "不會發光"
+   ],
+   "answer": "不會發光",
+   "explanation": "LED 只讓電流往一個方向通過，接反時電流幾乎無法流通。"
+  },
+  {
+   "id": "g9-technology-014",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "設計師戴上模糊的眼鏡，體驗視力不佳的長輩怎麼用遙控器。這樣做主要是為了什麼？",
+   "options": [
+    "測試眼鏡是否耐用",
+    "站在使用者立場思考",
+    "降低零件的成本",
+    "加快生產的速度"
+   ],
+   "answer": "站在使用者立場思考",
+   "explanation": "親身體驗使用者的困難，才能找到真正的需求。"
+  },
+  {
+   "id": "g9-technology-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用二進位編碼表示 20 種不同的符號，每個符號用一樣多的位元，至少要幾個位元？",
+   "options": [
+    "20 個",
+    "10 個",
+    "5 個",
+    "4 個"
+   ],
+   "answer": "5 個",
+   "explanation": "4 個位元只有 16 種組合，5 個位元有 32 種，才夠用。"
+  },
+  {
+   "id": "g9-technology-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "在網路上，用來辨識一臺設備位置的編號，例如 192.0.2.10，稱為什麼？",
+   "options": [
+    "IP 位址",
+    "網頁標題",
+    "電子郵件地址",
+    "檔案名稱"
+   ],
+   "answer": "IP 位址",
+   "explanation": "資料要送到哪一臺設備，要靠 IP 位址辨識。"
+  },
+  {
+   "id": "g9-technology-017",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "電磁爐能讓鍋子發熱，主要應用哪一個原理？",
+   "options": [
+    "大氣壓力",
+    "浮力原理",
+    "光的折射",
+    "電磁感應"
+   ],
+   "answer": "電磁感應",
+   "explanation": "變化的磁場在鍋底產生感應電流，使鍋子發熱。"
+  },
+  {
+   "id": "g9-technology-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "奈米科技的「奈米」是長度單位，1 奈米等於多少？",
+   "options": [
+    "百萬分之一公尺",
+    "十億分之一公尺",
+    "百分之一公尺",
+    "千分之一公尺"
+   ],
+   "answer": "十億分之一公尺",
+   "explanation": "1 奈米是 10 的負 9 次方公尺，比細胞還小很多。"
+  },
+  {
+   "id": "g9-technology-019",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "還沒完成原型測試就先大量生產，通常能降低修改設計的成本嗎？",
+   "answer": "否",
+   "explanation": "量產後才發現問題，模具和成品都要重做，成本反而更高。"
+  },
+  {
+   "id": "g9-technology-020",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "設計橋梁時先用力學算出能承受的重量，這是把科學知識應用在科技上嗎？",
+   "answer": "是",
+   "explanation": "運用科學知識預測結果，可以讓設計更安全。"
+  },
+  {
+   "id": "g9-technology-021",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "輸入網站名稱後，電腦會先查出對應的 IP 位址。負責這種查詢的系統是什麼？",
+   "options": [
+    "CPU",
+    "DNS",
+    "RAM",
+    "USB"
+   ],
+   "answer": "DNS",
+   "explanation": "DNS 是網域名稱系統，把好記的網域名稱轉成 IP 位址。"
+  },
+  {
+   "id": "g9-technology-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "編輯到一半的文件還沒存檔就突然停電，內容不見了。這是因為資料當時主要放在哪裡？",
+   "options": [
+    "隨身碟",
+    "光碟",
+    "主記憶體",
+    "硬碟"
+   ],
+   "answer": "主記憶體",
+   "explanation": "主記憶體（RAM）斷電後資料會消失，存到硬碟等裝置才能保留。"
+  },
+  {
+   "id": "g9-technology-023",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在同一棟校舍裡，把多臺電腦連起來組成的小範圍網路稱為什麼？",
+   "options": [
+    "區域網路",
+    "有線電視網",
+    "人造衛星網路",
+    "廣域網路"
+   ],
+   "answer": "區域網路",
+   "explanation": "區域網路的範圍較小，例如一個家庭、辦公室或一所學校。"
+  },
+  {
+   "id": "g9-technology-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "設計新產品之前，用問卷和訪談了解顧客想要什麼，這項工作稱為什麼？",
+   "options": [
+    "售後服務",
+    "品質檢驗",
+    "大量生產",
+    "市場調查"
+   ],
+   "answer": "市場調查",
+   "explanation": "先了解顧客的需求與喜好，才能設計出適合的產品。"
+  },
+  {
+   "id": "g9-technology-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "利用細菌大量生產治療糖尿病所需的胰島素，屬於哪一種科技的應用？",
+   "options": [
+    "航太科技",
+    "奈米科技",
+    "通訊科技",
+    "生物科技"
+   ],
+   "answer": "生物科技",
+   "explanation": "把製造胰島素的基因放入細菌，讓細菌幫忙生產。"
+  },
+  {
+   "id": "g9-technology-026",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "文字檔用「無失真壓縮」後再解壓縮，內容會和原來完全相同嗎？",
+   "answer": "是",
+   "explanation": "無失真壓縮不會丟掉資料，解壓縮後可以完整還原。"
+  },
+  {
+   "id": "g9-technology-027",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把感測器裝在土壤中，透過網路回報溼度並自動澆水。這是哪一種技術的應用？",
+   "options": [
+    "文書處理",
+    "影像壓縮",
+    "物聯網",
+    "虛擬實境"
+   ],
+   "answer": "物聯網",
+   "explanation": "物聯網讓各種物品連上網路，互相傳遞資料並運作。"
+  },
+  {
+   "id": "g9-technology-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把電路設計圖製作在矽晶圓上，生產晶片的產業稱為什麼？",
+   "options": [
+    "電池產業",
+    "半導體產業",
+    "面板產業",
+    "汽車產業"
+   ],
+   "answer": "半導體產業",
+   "explanation": "晶片以矽等半導體材料製成，屬於半導體產業。"
+  },
+  {
+   "id": "g9-technology-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想保護新發明的技術，不讓別人未經同意就製造販賣，應該向主管機關申請什麼？",
+   "options": [
+    "專利",
+    "營業執照",
+    "著作權登記",
+    "商標"
+   ],
+   "answer": "專利",
+   "explanation": "專利保護發明的技術內容，商標保護的是識別品牌的標示。"
+  },
+  {
+   "id": "g9-technology-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "討論是否興建發電廠這類科技議題時，下列哪一種做法最能做出合理判斷？",
+   "options": [
+    "只聽一位專家的意見",
+    "看哪一方人數較多",
+    "比較各方資料與影響",
+    "只看自己贊成的意見"
+   ],
+   "answer": "比較各方資料與影響",
+   "explanation": "科技議題常有利有弊，要蒐集不同立場的資料再衡量。"
+  },
+  {
+   "id": "g9-technology-031",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "自動駕駛汽車發生事故，責任該由誰負擔的討論，最主要屬於哪一類問題？",
+   "options": [
+    "法律與倫理",
+    "生產與製造",
+    "材料與結構",
+    "能源與動力"
+   ],
+   "answer": "法律與倫理",
+   "explanation": "新科技出現後，責任分配與價值判斷都需要社會討論。"
+  },
+  {
+   "id": "g9-technology-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "假設某段單聲道聲音每秒取樣 4 次，每個樣本用 8 個位元記錄。錄 3 秒，未壓縮的資料共幾個位元？",
+   "options": [
+    "24 個",
+    "15 個",
+    "32 個",
+    "96 個"
+   ],
+   "answer": "96 個",
+   "explanation": "4×3＝12 個樣本，12×8＝96 個位元。"
+  },
+  {
+   "id": "g9-technology-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "影片看起來會動，是因為快速連續播放什麼？",
+   "options": [
+    "許多段旁白",
+    "許多張靜態畫面",
+    "同一張照片",
+    "許多個檔案名稱"
+   ],
+   "answer": "許多張靜態畫面",
+   "explanation": "每一張靜態畫面稱為影格，連續播放就產生動作的感覺。"
+  },
+  {
+   "id": "g9-technology-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "管理電腦的硬體與軟體資源，並讓使用者能操作電腦的系統軟體，稱為什麼？",
+   "options": [
+    "試算表",
+    "防毒軟體",
+    "作業系統",
+    "瀏覽器"
+   ],
+   "answer": "作業系統",
+   "explanation": "作業系統負責管理資源，其他軟體要在它上面執行。"
+  },
+  {
+   "id": "g9-technology-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把照片存在網路公司的伺服器上，用不同裝置登入都能看到。這是哪一種技術的應用？",
+   "options": [
+    "擴增實境",
+    "三維列印",
+    "語音辨識",
+    "雲端運算"
+   ],
+   "answer": "雲端運算",
+   "explanation": "雲端服務把資料與運算放在遠端伺服器，透過網路使用。"
+  },
+  {
+   "id": "g9-technology-036",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "戴上頭戴裝置後，眼前完全變成電腦製造的立體場景，這種技術稱為什麼？",
+   "options": [
+    "三維列印",
+    "虛擬實境",
+    "物聯網",
+    "雲端運算"
+   ],
+   "answer": "虛擬實境",
+   "explanation": "虛擬實境讓使用者沉浸在電腦產生的環境裡。"
+  },
+  {
+   "id": "g9-technology-037",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "校慶要做攤位用的活動招牌，每天都要搬進搬出。選擇材料時，除了價格還應該優先考慮什麼？",
+   "options": [
+    "重量輕又堅固",
+    "導電性要好",
+    "熔點越高越好",
+    "透明度要高"
+   ],
+   "answer": "重量輕又堅固",
+   "explanation": "要常常搬動，輕又不容易壞的材料最符合使用需求。"
+  },
+  {
+   "id": "g9-technology-038",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "電流過大時會自行熔斷，切斷電路來保護設備的元件是什麼？",
+   "options": [
+    "電阻器",
+    "電容器",
+    "保險絲",
+    "麵包板"
+   ],
+   "answer": "保險絲",
+   "explanation": "保險絲在電流過大時發熱熔斷，讓電路變成斷路。"
+  },
+  {
+   "id": "g9-technology-039",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "兩個開關串聯後控制一盞燈，哪一種情況燈才會亮？",
+   "options": [
+    "任意一個斷開",
+    "只要接通一個",
+    "兩個都斷開",
+    "兩個都接通"
+   ],
+   "answer": "兩個都接通",
+   "explanation": "串聯時兩個開關都要接通才形成通路，相當於「且」的邏輯。"
+  },
+  {
+   "id": "g9-technology-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "要用三用電表測量電池的電壓，兩支測試棒應該怎麼接？",
+   "options": [
+    "並聯在電池兩端",
+    "串聯在電路中間",
+    "兩支都接正極",
+    "只接其中一支"
+   ],
+   "answer": "並聯在電池兩端",
+   "explanation": "測量電壓要把電表並聯在待測物的兩端。"
+  },
+  {
+   "id": "g9-technology-041",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "專門開發手機遊戲和文書處理程式的公司，屬於哪一種資訊產業？",
+   "options": [
+    "電子零件業",
+    "軟體設計業",
+    "硬體製造業",
+    "網路通訊業"
+   ],
+   "answer": "軟體設計業",
+   "explanation": "手機遊戲和文書處理程式都是軟體，由軟體設計業開發。"
+  },
+  {
+   "id": "g9-technology-042",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "導航程式能建議避開塞車的路線，是因為它會參考即時的車流資料嗎？",
+   "answer": "是",
+   "explanation": "即時資料透過網路傳送，幫助駕駛選擇較順暢的路線。"
+  },
+  {
+   "id": "g9-technology-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "自動澆水器用土壤溼度感測器、控制器和水泵組成。水泵在這個控制系統中屬於哪一部分？",
+   "options": [
+    "電源",
+    "處理",
+    "輸入",
+    "輸出"
+   ],
+   "answer": "輸出",
+   "explanation": "感測器是輸入，控制器負責處理，水泵依指令動作，是輸出。"
+  },
+  {
+   "id": "g9-technology-044",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "1 個位元組（Byte）等於幾個位元（bit）？",
+   "options": [
+    "4 個",
+    "10 個",
+    "8 個",
+    "2 個"
+   ],
+   "answer": "8 個",
+   "explanation": "目前通用的 1 Byte 是 8 bits。"
+  },
+  {
+   "id": "g9-technology-045",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「設計圖定案、試產、量產」三個階段中，試產最主要的目的是什麼？",
+   "options": [
+    "決定產品的顧客是誰",
+    "找出生產時的問題",
+    "停止修改任何設計",
+    "增加廣告的次數"
+   ],
+   "answer": "找出生產時的問題",
+   "explanation": "先小量生產，確認製程與品質沒有問題，再大量製造。"
+  },
+  {
+   "id": "g9-technology-046",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "手機連上家中的無線基地臺，就一定能連上網際網路嗎？",
+   "answer": "否",
+   "explanation": "如果基地臺沒有接通網際網路，手機只是連上區域網路。"
+  },
+  {
+   "id": "g9-technology-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "筆電要用無線方式連上家中的基地臺來上網，最常使用哪一種技術？",
+   "options": [
+    "Wi-Fi",
+    "紅外線",
+    "NFC",
+    "藍牙"
+   ],
+   "answer": "Wi-Fi",
+   "explanation": "Wi-Fi 是無線區域網路技術，其他三項多用在更短的距離。"
+  },
+  {
+   "id": "g9-technology-048",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用 3 個位元來編碼，最多可以表示幾種不同的狀態？",
+   "options": [
+    "3 種",
+    "8 種",
+    "6 種",
+    "9 種"
+   ],
+   "answer": "8 種",
+   "explanation": "每個位元有 2 種可能，2×2×2＝8。"
+  },
+  {
+   "id": "g9-technology-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "三維列印製作物品時，最常見的方式是什麼？",
+   "options": [
+    "從大塊材料往下切削",
+    "把材料彎折成形",
+    "把材料一層層堆疊",
+    "把材料鋸開再黏合"
+   ],
+   "answer": "把材料一層層堆疊",
+   "explanation": "三維列印又稱積層製造，是逐層堆疊出立體形狀。"
+  },
+  {
+   "id": "g9-technology-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把程式寫進去後，能依程式讀取訊號並控制馬達、燈光的小型晶片，稱為什麼？",
+   "options": [
+    "微控制器",
+    "電磁鐵",
+    "繼電器",
+    "變壓器"
+   ],
+   "answer": "微控制器",
+   "explanation": "微控制器就像產品的小型大腦，依程式讀取訊號並控制輸出。"
+  },
+  {
+   "id": "g9-technology-051",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "把聲音轉成數位資料時，每隔固定的時間記錄一次聲音的大小。這個步驟稱為什麼？",
+   "options": [
+    "列印",
+    "壓縮",
+    "加密",
+    "取樣"
+   ],
+   "answer": "取樣",
+   "explanation": "取樣就是每隔一段固定時間，取出一個數值。"
+  },
+  {
+   "id": "g9-technology-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "公司商標要印在名片和大型看板上，放大後邊緣仍要清楚，最適合用哪一種圖？",
+   "options": [
+    "向量圖",
+    "低解析度點陣圖",
+    "縮圖",
+    "截圖畫面"
+   ],
+   "answer": "向量圖",
+   "explanation": "向量圖用數學方式記錄形狀，放大時不會出現鋸齒。"
+  },
+  {
+   "id": "g9-technology-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "壞掉的手機和電腦如果隨意丟棄，最可能造成什麼環境問題？",
+   "options": [
+    "臭氧層破洞",
+    "噪音汙染",
+    "有害物質汙染",
+    "水質優養化"
+   ],
+   "answer": "有害物質汙染",
+   "explanation": "電子產品可能含有害物質，也有可回收的金屬，要交給回收管道。"
+  },
+  {
+   "id": "g9-technology-054",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "負責規畫橋梁、道路和建築結構，確認它們安全耐用的是哪一種職業？",
+   "options": [
+    "平面設計師",
+    "土木工程師",
+    "生物技術人員",
+    "軟體工程師"
+   ],
+   "answer": "土木工程師",
+   "explanation": "土木工程師運用力學與材料知識，設計公共建設與結構。"
+  },
+  {
+   "id": "g9-technology-055",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "平板電腦和智慧型手機也需要作業系統才能運作嗎？",
+   "answer": "是",
+   "explanation": "行動裝置同樣要靠作業系統管理硬體並執行應用程式。"
+  },
+  {
+   "id": "g9-technology-056",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "電腦正常關機之後，已經存在硬碟裡的檔案會跟著消失嗎？",
+   "answer": "否",
+   "explanation": "硬碟斷電後仍能保存資料，主記憶體的內容才會消失。"
+  },
+  {
+   "id": "g9-technology-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "不必銲接，把電子元件的接腳插進小孔就能組成電路，這種實驗用的板子稱為什麼？",
+   "options": [
+    "散熱片",
+    "印刷電路板",
+    "電路圖",
+    "麵包板"
+   ],
+   "answer": "麵包板",
+   "explanation": "麵包板的孔內有金屬片相連，方便拆裝與測試電路。"
+  },
+  {
+   "id": "g9-technology-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "數位照片是由許多小格子組成，每一格記錄一種顏色。這種小格子稱為什麼？",
+   "options": [
+    "圖層",
+    "像素",
+    "封包",
+    "位址"
+   ],
+   "answer": "像素",
+   "explanation": "像素是組成點陣影像的最小單位。"
+  },
+  {
+   "id": "g9-technology-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "公司把不同廠商的硬體、軟體和網路組合起來，替醫院建立一套可用的系統。這屬於哪一種服務？",
+   "options": [
+    "數位學習",
+    "硬體製造",
+    "電子商務",
+    "系統整合"
+   ],
+   "answer": "系統整合",
+   "explanation": "系統整合業依客戶需求，把各種設備與軟體組合成完整的系統。"
+  },
+  {
+   "id": "g9-technology-060",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "個人面對科技議題時，可以參與公聽會或向民意代表表達意見嗎？",
+   "answer": "是",
+   "explanation": "公民參與能讓決策考慮更多人的意見。"
+  },
+  {
+   "id": "g9-technology-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "網際網路傳送大檔案時，通常會怎麼處理？",
+   "options": [
+    "整個檔案一次送出",
+    "固定走同一條路線",
+    "切成許多封包傳送",
+    "先轉成純文字"
+   ],
+   "answer": "切成許多封包傳送",
+   "explanation": "資料切成封包各自傳送，到達後再依順序組合起來。"
+  },
+  {
+   "id": "g9-technology-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "做 300 個杯子，每個材料費 20 元，另外開模具共花 6000 元。兩項都算進去，平均每個成本多少元？",
+   "options": [
+    "40 元",
+    "26 元",
+    "20 元",
+    "60 元"
+   ],
+   "answer": "40 元",
+   "explanation": "6000÷300＝20，再加上材料費 20 元，每個是 40 元。"
+  },
+  {
+   "id": "g9-technology-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "二進位的 101 換成十進位是多少？",
+   "options": [
+    "5",
+    "101",
+    "6",
+    "3"
+   ],
+   "answer": "5",
+   "explanation": "1×4＋0×2＋1×1＝5。"
+  },
+  {
+   "id": "g9-technology-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "規畫手機程式的操作流程和按鈕位置，讓人容易上手，主要是哪一種職業的工作？",
+   "options": [
+    "網路工程師",
+    "硬體組裝人員",
+    "資料輸入人員",
+    "介面設計師"
+   ],
+   "answer": "介面設計師",
+   "explanation": "介面設計師負責規畫操作方式與畫面呈現。"
+  },
+  {
+   "id": "g9-technology-065",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "設計手機殼時，只要想出第一個構想，就應該直接開模生產嗎？",
+   "answer": "否",
+   "explanation": "多畫幾種草圖比較優缺點，再測試修正，比較容易得到好設計。"
+  },
+  {
+   "id": "g9-technology-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "觸控螢幕既能顯示畫面，也能感應手指的位置。它屬於哪一種裝置？",
+   "options": [
+    "只有輸入",
+    "兼具輸入與輸出",
+    "只有輸出",
+    "只有儲存"
+   ],
+   "answer": "兼具輸入與輸出",
+   "explanation": "顯示畫面是輸出，感應手指的操作是輸入。"
+  },
+  {
+   "id": "g9-technology-067",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "產品原型在使用時會夾到手，就算功能都正常，也應該先修改再上市嗎？",
+   "answer": "是",
+   "explanation": "安全是產品設計的基本要求，不能只看功能是否正常。"
+  },
+  {
+   "id": "g9-technology-068",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "組裝或修改麵包板上的電路時，應該先切斷電源嗎？",
+   "answer": "是",
+   "explanation": "先斷電可以避免觸電，也能防止接錯造成短路。"
+  },
+  {
+   "id": "g9-technology-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "其他條件相同時，把錄音的取樣頻率提高，未壓縮的檔案通常會怎樣？",
+   "options": [
+    "不變",
+    "變小",
+    "變大",
+    "無法播放"
+   ],
+   "answer": "變大",
+   "explanation": "每秒記錄的次數變多，資料量也跟著增加。"
+  },
+  {
+   "id": "g9-technology-070",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "同時開啟很多程式時，電腦變得很慢，而且硬碟一直讀寫。最可能是哪一項資源不夠用？",
+   "options": [
+    "電源的瓦數",
+    "網路的頻寬",
+    "螢幕解析度",
+    "主記憶體"
+   ],
+   "answer": "主記憶體",
+   "explanation": "主記憶體不夠時，系統會拿硬碟空間暫時代替，速度就慢下來。"
+  },
+  {
+   "id": "g9-technology-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "能把電能儲存起來，需要時再放出來的電子元件是什麼？",
+   "options": [
+    "電容器",
+    "電阻器",
+    "開關",
+    "保險絲"
+   ],
+   "answer": "電容器",
+   "explanation": "電容器可以暫時儲存電荷，常用來穩定電壓。"
+  },
+  {
+   "id": "g9-technology-072",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一張點陣圖的寬是 200 像素、高是 100 像素，整張圖共有幾個像素？",
+   "options": [
+    "300 個",
+    "20000 個",
+    "600 個",
+    "2000 個"
+   ],
+   "answer": "20000 個",
+   "explanation": "像素總數等於寬乘以高，200×100＝20000。"
+  },
+  {
+   "id": "g9-technology-073",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "熱氣球能夠升空，主要是因為加熱後球內的空氣有什麼變化？",
+   "options": [
+    "質量變大",
+    "密度變大",
+    "密度變小",
+    "壓力消失"
+   ],
+   "answer": "密度變小",
+   "explanation": "熱空氣密度比外面的冷空氣小，浮力就能讓氣球上升。"
+  },
+  {
+   "id": "g9-technology-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "聲音數位化時，把量到的聲音大小對應到最接近的固定等級。這個步驟稱為什麼？",
+   "options": [
+    "取樣",
+    "壓縮",
+    "排序",
+    "量化"
+   ],
+   "answer": "量化",
+   "explanation": "量化把連續的大小分成有限的等級，才能用數字表示。"
+  },
+  {
+   "id": "g9-technology-075",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "兩份名單合併後，同一位學生出現兩次。分析前應該先做哪一種處理？",
+   "options": [
+    "增加更多的資料",
+    "刪除重複的資料",
+    "把檔案壓縮",
+    "依身高重新排序"
+   ],
+   "answer": "刪除重複的資料",
+   "explanation": "重複的資料會讓統計結果出錯，屬於資料清理。"
+  },
+  {
+   "id": "g9-technology-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "提供寬頻線路與行動上網服務的公司，屬於哪一種資訊產業？",
+   "options": [
+    "數位內容業",
+    "硬體製造業",
+    "網路通訊業",
+    "軟體設計業"
+   ],
+   "answer": "網路通訊業",
+   "explanation": "它們建置並經營網路，讓使用者可以連線。"
+  },
+  {
+   "id": "g9-technology-077",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "把一張很小的點陣圖放大很多倍，畫面會自動變得更清晰嗎？",
+   "answer": "否",
+   "explanation": "放大不會增加原來沒有的細節，畫面反而會模糊或出現鋸齒。"
+  },
+  {
+   "id": "g9-technology-078",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "保溫瓶的內外兩層瓶壁之間抽成真空，主要是為了減少哪些熱的傳播方式？",
+   "options": [
+    "傳導與對流",
+    "輻射與對流",
+    "輻射與傳導",
+    "只有輻射"
+   ],
+   "answer": "傳導與對流",
+   "explanation": "真空中沒有空氣，熱很難靠傳導與對流傳出去。"
+  },
+  {
+   "id": "g9-technology-079",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "核能發電運轉時，每度電產生的二氧化碳很少，但仍需面對哪一個長期的問題？",
+   "options": [
+    "燃煤產生的灰渣",
+    "受風力大小限制",
+    "核廢料的處理",
+    "受日照時間限制"
+   ],
+   "answer": "核廢料的處理",
+   "explanation": "高放射性廢棄物要長時間隔離，處理方式是重要議題。"
+  },
+  {
+   "id": "g9-technology-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "家中用來把內部網路和網際網路連接起來，並替資料選擇傳送路徑的設備是什麼？",
+   "options": [
+    "掃描器",
+    "讀卡機",
+    "顯示卡",
+    "路由器"
+   ],
+   "answer": "路由器",
+   "explanation": "路由器在不同網路之間轉送資料。"
+  },
+  {
+   "id": "g9-technology-081",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用手機付款和付現金相比，消費者多了哪一種風險？",
+   "options": [
+    "收到假的鈔票",
+    "支付帳號遭盜用",
+    "被找錯零錢",
+    "零錢掉在路上"
+   ],
+   "answer": "支付帳號遭盜用",
+   "explanation": "行動支付很方便，但帳號與手機要設好密碼，避免被人盜用。"
+  },
+  {
+   "id": "g9-technology-082",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "電腦用一組固定的數字來代表每個英文字母，例如用 65 代表 A。這種對應的做法稱為什麼？",
+   "options": [
+    "編碼",
+    "壓縮",
+    "排序",
+    "取樣"
+   ],
+   "answer": "編碼",
+   "explanation": "事先約定好每個符號的數字，電腦才能儲存與交換文字。"
+  },
+  {
+   "id": "g9-technology-083",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "掃地機器人碰到牆壁就轉彎。其中負責「察覺碰到牆壁」的是哪一種元件？",
+   "options": [
+    "電池",
+    "微控制器",
+    "馬達",
+    "感測器"
+   ],
+   "answer": "感測器",
+   "explanation": "感測器偵測外界狀況，再把訊號傳給控制器判斷。"
+  },
+  {
+   "id": "g9-technology-084",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "社群平臺依照你常看的內容來推薦貼文，可能讓你比較少看到不同的意見嗎？",
+   "answer": "是",
+   "explanation": "推薦機制偏向你喜歡的內容，長期下來接觸的觀點可能變窄。"
+  },
+  {
+   "id": "g9-technology-085",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "十進位的 6 換成二進位是多少？",
+   "options": [
+    "110",
+    "101",
+    "111",
+    "011"
+   ],
+   "answer": "110",
+   "explanation": "6＝4＋2，所以是 110。"
+  },
+  {
+   "id": "g9-technology-086",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "全球資訊網（WWW）和網際網路是同一件事嗎？",
+   "answer": "否",
+   "explanation": "網際網路是連接全球的網路，全球資訊網是在它上面運作的一種服務。"
+  },
+  {
+   "id": "g9-technology-087",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "早期的電子計算機常占滿整個房間，當時主要使用哪一種電子元件？",
+   "options": [
+    "積體電路",
+    "電晶體",
+    "真空管",
+    "微處理器"
+   ],
+   "answer": "真空管",
+   "explanation": "真空管體積大又耗電，後來才由電晶體與積體電路取代。"
+  },
+  {
+   "id": "g9-technology-088",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "車子停著，倒車雷達發出超音波，0.01 秒後收到回聲。聲速用每秒 340 公尺計算，障礙物大約多遠？",
+   "options": [
+    "3.4 公尺",
+    "1.7 公尺",
+    "0.17 公尺",
+    "34 公尺"
+   ],
+   "answer": "1.7 公尺",
+   "explanation": "聲音來回走了 340×0.01＝3.4 公尺，單程是一半，1.7 公尺。"
+  },
+  {
+   "id": "g9-technology-089",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "新的 LED 有兩支不一樣長的接腳，較長的通常要接到電源的哪一極？",
+   "options": [
+    "兩極都可以",
+    "負極",
+    "正極",
+    "只能接地線"
+   ],
+   "answer": "正極",
+   "explanation": "長腳通常是正極，短腳是負極。"
+  },
+  {
+   "id": "g9-technology-090",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "自動門讓提重物、推嬰兒車和坐輪椅的人都方便進出。這最符合哪一種設計理念？",
+   "options": [
+    "通用設計",
+    "計畫性淘汰",
+    "仿生設計",
+    "流行設計"
+   ],
+   "answer": "通用設計",
+   "explanation": "通用設計讓不同年齡與身體狀況的人都能方便使用。"
+  },
+  {
+   "id": "g9-technology-091",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "雲端硬碟開啟同步後，在電腦刪除一個檔案，其他裝置上的同一個檔案通常也會被刪除嗎？",
+   "answer": "是",
+   "explanation": "同步會讓各裝置的內容保持一致，所以同步不能取代備份。"
+  },
+  {
+   "id": "g9-technology-092",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用三用電表檢查一條導線有沒有斷掉，可以使用哪一種檔位？",
+   "options": [
+    "交流電壓檔",
+    "歐姆檔",
+    "溫度檔",
+    "直流電壓檔"
+   ],
+   "answer": "歐姆檔",
+   "explanation": "導線沒斷時電阻接近 0，斷掉時電阻非常大。"
+  },
+  {
+   "id": "g9-technology-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "探索自然現象的原因和規律，主要屬於哪一個領域的目的？",
+   "options": [
+    "商業",
+    "科技",
+    "藝術",
+    "科學"
+   ],
+   "answer": "科學",
+   "explanation": "科學探究「為什麼」，科技運用知識「解決問題」。"
+  },
+  {
+   "id": "g9-technology-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "電腦中負責執行指令、進行運算與控制的核心元件是什麼？",
+   "options": [
+    "電源供應器",
+    "CPU",
+    "硬碟",
+    "顯示器"
+   ],
+   "answer": "CPU",
+   "explanation": "CPU 是中央處理器，負責讀取並執行程式的指令。"
+  },
+  {
+   "id": "g9-technology-095",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "望遠鏡、顯微鏡等科技產品的進步，也會幫助科學研究有新的發現嗎？",
+   "answer": "是",
+   "explanation": "例如望遠鏡讓人觀察到木星的衛星，科技與科學會互相促進。"
+  },
+  {
+   "id": "g9-technology-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "在影音平臺上，想看哪一部電影，隨時都能點來播放。這種服務稱為什麼？",
+   "options": [
+    "隨選視訊",
+    "視訊會議",
+    "電子郵件",
+    "遠端列印"
+   ],
+   "answer": "隨選視訊",
+   "explanation": "隨選視訊讓使用者自己決定看什麼、什麼時候看。"
+  },
+  {
+   "id": "g9-technology-097",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "警報器的規則是「門被打開，或窗被打開，就會響」。現在門關著、窗開著，會響嗎？",
+   "answer": "是",
+   "explanation": "用「或」連接時，其中一個條件成立就會啟動。"
+  },
+  {
+   "id": "g9-technology-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "科學家發現電流會產生磁場，後來有人利用它做出馬達。「做出馬達」主要屬於什麼？",
+   "options": [
+    "科學的觀察",
+    "數學的證明",
+    "科技的應用",
+    "自然的現象"
+   ],
+   "answer": "科技的應用",
+   "explanation": "把科學原理用來製造有用的產品，是科技。"
+  },
+  {
+   "id": "g9-technology-099",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "觀察到帶刺的果實會勾在狗毛上，因而發明能重複黏貼的魔鬼氈。這屬於哪一種設計方法？",
+   "options": [
+    "通用設計",
+    "平面設計",
+    "模組設計",
+    "仿生設計"
+   ],
+   "answer": "仿生設計",
+   "explanation": "從生物的構造或功能得到靈感來設計產品，就是仿生設計。"
+  },
+  {
+   "id": "g9-technology-100",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "LED 直接接上電壓較高的電池容易燒壞，通常要串聯哪一種元件來保護它？",
+   "options": [
+    "另一顆電池",
+    "電阻器",
+    "一條更粗的導線",
+    "麵包板"
+   ],
+   "answer": "電阻器",
+   "explanation": "串聯電阻器能限制通過 LED 的電流。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

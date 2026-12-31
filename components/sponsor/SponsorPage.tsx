@@ -104,7 +104,7 @@ export function SponsorPage({ failed }: { failed: boolean }) {
         <p className="text-caption text-ink-soft mt-4 font-medium">
           按下後將會導到統一金流 PAYUNi 的頁面，
           <br />
-          請放心，TeachBox100 不會儲存任何卡片資訊。
+          請放心，教學箱子不會儲存任何卡片資訊。
         </p>
       </form>
       <SponsorScene page="sponsor" cups={cups} away={step === "leaving"} />

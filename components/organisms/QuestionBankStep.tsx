@@ -1,12 +1,18 @@
 "use client";
 
+import { SyncButton } from "@/components/my/Account";
 import { useState } from "react";
-import { Download, Pencil, Plus, Upload } from "lucide-react";
+import { Download, Eye, Pencil, Plus, Search, Upload } from "lucide-react";
+import { IconButton, IconTips } from "@/components/atoms/IconButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { RadioGroup, RadioGroupItem } from "@/components/atoms/shadcn/radio-group";
+import { OptionPills } from "@/components/molecules/OptionPills";
 import { BankEditor } from "@/components/organisms/BankEditor";
+import { JoinedBankViewer } from "@/components/organisms/JoinedBankViewer";
+import { saveEdited, useBankTools } from "@/components/organisms/useBankTools";
+import { SharedBanksDialog } from "@/components/organisms/SharedBanksDialog";
 import { AnswerLengthNotice, DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
-import { aiQuestionPrompt, buildTemplateBlob, parseQuestions, rowsFromFile } from "@/lib/questions/excel";
+import { bankFull } from "@/lib/library/full";
 import { activeQuestions, findBank, useQuestionLibrary, type BankDraft } from "@/lib/questions/library";
 import { DIFFICULTIES, DIFFICULTY_LABEL, difficultyOf, type Question } from "@/lib/questions/types";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
@@ -14,17 +20,11 @@ import { cn } from "@/lib/utils";
 
 const PRESS = "transition-transform duration-press ease-out active:scale-[0.97]";
 
-/** 在瀏覽器出題時先放範本的兩題，老師看得出格式再改 */
-const templateQuestions = (): Question[] => [
-  { id: crypto.randomUUID(), type: "choice", text: "台灣最高的山是？", options: ["玉山", "雪山", "合歡山", "阿里山"], answer: "玉山", difficulty: "easy" },
-  { id: crypto.randomUUID(), type: "boolean", text: "台北是台灣的首都", answer: "是", difficulty: "normal" },
-];
-
 const updated = (ms: number) =>
   new Date(ms).toLocaleString("zh-TW", { dateStyle: "short", timeStyle: "short" });
 
 /**
- * 出題遊戲共用的「題庫」步驟：內建題庫在最上面，下面是存在這個瀏覽器、各遊戲共用的題庫。
+ * 出題遊戲共用的「題庫」步驟：存在這個瀏覽器、各遊戲共用的題庫。示範題庫只在還沒有題庫，或這個遊戲正選著它時才列。
  * 清單單選、整個清單都能拖 Excel 進來、鉛筆開編輯器。遊戲只決定自己選哪份、能出哪些題。
  */
 export function QuestionBankStep({
@@ -34,6 +34,8 @@ export function QuestionBankStep({
   onSelect,
   allowShort,
   templateName,
+  ordered = false,
+  onOrderedChange,
 }: {
   builtIn: Question[];
   /** 這個遊戲出得了的題目；清單上的難度題數照這個算 */
@@ -43,67 +45,52 @@ export function QuestionBankStep({
   allowShort: boolean;
   /** 下載範本的檔名，例如「領地戰題庫範本.xlsx」 */
   templateName: string;
+  /** 出題順序：false 隨機、true 依照題庫順序；各遊戲自己記。兩隊搶答的遊戲不給，就不顯示 */
+  ordered?: boolean;
+  onOrderedChange?: (ordered: boolean) => void;
 }) {
-  const { banks, saveBank, removeBank } = useQuestionLibrary();
-  const [errors, setErrors] = useState<string[]>([]);
+  const { banks, removeBank } = useQuestionLibrary();
   const [skipped, setSkipped] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [editing, setEditing] = useState<BankDraft | null>(null);
+  const [finding, setFinding] = useState(false);
+  const [viewing, setViewing] = useState<string | null>(null);
+  const viewed = findBank(banks, viewing);
   const saved = findBank(banks, bankId);
+  // 從示範題庫點到別份時先留著：當場拿掉的話，整個清單會在手指底下往上跳
+  const [leftSample, setLeftSample] = useState(false);
+  const sample = !saved || leftSample;
   const active = saved ? activeQuestions(saved) : builtIn;
-
-  async function readFile(file: File | undefined) {
-    if (!file) return;
-    setErrors([]);
-    setSkipped(0);
-    try {
-      const result = parseQuestions(await rowsFromFile(file));
-      if (!result.ok) {
-        setErrors(result.errors.map((er) => `第 ${er.row} 列：${er.message}`));
-        return;
-      }
+  const { errors, importFile, copied, downloadTemplate } = useBankTools({
+    allowShort,
+    templateName,
+    onImported: (id, questions) => {
       // 題庫各遊戲共用，簡答題照存；這個遊戲出不了的講清楚，老師很可能直接拿大富翁的檔過來
-      setSkipped(result.questions.length - playable(result.questions).length);
-      // 檔名就是題庫名稱；同名再匯入一次是更新那份
-      onSelect(saveBank({ title: file.name.replace(/\.xlsx?$/i, "") || "自訂題庫", questions: result.questions, off: [] }));
-    } catch {
-      setErrors(["檔案讀取失敗，請確認為 .xlsx 格式"]);
-    }
-  }
-
-  function downloadTemplate() {
-    const opts = { allowShort };
-    const url = URL.createObjectURL(buildTemplateBlob(opts));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = templateName;
-    a.click();
-    URL.revokeObjectURL(url);
-    navigator.clipboard
-      .writeText(aiQuestionPrompt(opts))
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
-  }
+      setSkipped(questions.length - playable(questions).length);
+      onSelect(id);
+    },
+  });
+  const readFile = (file: File | undefined) => {
+    setSkipped(0);
+    void importFile(file);
+  };
 
   const rows = [
-    { id: "default", title: "內建題庫", questions: playable(builtIn), off: 0, time: "" },
+    ...(sample ? [{ id: "default", title: "示範題庫", questions: playable(builtIn), off: 0, time: "" }] : []),
     ...banks.map((b) => ({
       id: b.id,
       title: b.title,
       questions: playable(activeQuestions(b)),
       off: b.off.length,
-      time: updated(b.updatedAt),
+      time: b.from ? `來自${b.from.author}` : updated(b.updatedAt),
     })),
   ];
 
   return (
     <section className="space-y-5">
-      <header>
-        <h3 className="text-h3 text-ink">要用哪份題庫？</h3>
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-h3 text-ink whitespace-nowrap">要用哪份題庫？</h3>
+        <SyncButton href="/my/banks" />
       </header>
       {/* 整個清單都收拖進來的 Excel */}
       <div
@@ -127,9 +114,13 @@ export function QuestionBankStep({
         <RadioGroup
           aria-label="題庫"
           value={saved ? saved.id : "default"}
-          onValueChange={(v) => onSelect(v === "default" ? null : v)}
+          onValueChange={(v) => {
+            if (!saved) setLeftSample(true);
+            onSelect(v === "default" ? null : v);
+          }}
           className="gap-0"
         >
+          <IconTips>
           {rows.map((b) => {
             const own = banks.find((x) => x.id === b.id);
             return (
@@ -143,7 +134,7 @@ export function QuestionBankStep({
                 >
                   <RadioGroupItem value={b.id} id={`bank-${b.id}`} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink">{b.title}</span>
+                    <span className="line-clamp-2 text-sm font-semibold text-ink">{b.title}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-caption text-muted-foreground">
                       {DIFFICULTIES.map((d) => (
                         <span key={d} className="flex items-center gap-1.5">
@@ -152,30 +143,35 @@ export function QuestionBankStep({
                         </span>
                       ))}
                       {b.off > 0 && <span>停用 {b.off}</span>}
+                      {/* 手機放不下右邊那一欄：來自誰排到下面，更新時間不顯示，名稱才看得完 */}
+                      {b.time && banks.find((x) => x.id === b.id)?.from && <span className="sm:hidden">{b.time}</span>}
                     </span>
                   </span>
-                  {b.time && <span className="shrink-0 text-caption text-muted-foreground">{b.time}</span>}
+                  {b.time && <span className="max-w-[40%] shrink-0 truncate text-caption text-muted-foreground max-sm:hidden">{b.time}</span>}
                 </label>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className={cn("mx-2 shrink-0 rounded-full text-muted-foreground", PRESS)}
-                  aria-label={`編輯${b.title}`}
+                <IconButton
+                  tip={own?.from ? "查看" : "編輯"}
+                  label={`${own?.from ? "查看" : "編輯"}${b.title}`}
+                  className="mx-2"
                   onClick={() =>
-                    setEditing(
-                      own
-                        ? { id: own.id, title: own.title, questions: own.questions, off: own.off }
-                        : { title: "內建題庫（我的版本）", questions: builtIn, off: [] },
-                    )
+                    own?.from
+                      ? setViewing(own.id)
+                      : setEditing(
+                          own
+                            ? own
+                            : { title: "示範題庫（我的版本）", questions: builtIn, off: [] },
+                        )
                   }
                 >
-                  <Pencil className="size-4" aria-hidden />
-                </Button>
+                  {own?.from ? <Eye className="size-4" aria-hidden /> : <Pencil className="size-4" aria-hidden />}
+                </IconButton>
               </div>
             );
           })}
+          </IconTips>
         </RadioGroup>
-        <label className="flex cursor-pointer items-center gap-3 border-t border-dashed border-border px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors duration-hover hover:bg-muted/60">
+        {/* relative：看不見的檔案欄位要關在這裡，不然它拿到焦點時整張設定卡會被往上推 */}
+        <label className="relative flex cursor-pointer items-center gap-3 border-t border-dashed border-border px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors duration-hover hover:bg-muted/60">
           <Upload className="size-4" aria-hidden />
           匯入 .xlsx（點這裡選檔，或拖進清單）
           <input
@@ -189,16 +185,18 @@ export function QuestionBankStep({
           />
         </label>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-caption text-muted-foreground">
-          沒有題庫？下載題庫範本會附一段提示詞，貼給 AI 就能出題；也可以直接在瀏覽器出題。
-        </p>
+      <div>
+        <p className="text-caption text-muted-foreground mb-2">想用 AI 出題？下載範本和提示詞，貼給 AI 就好。</p>
         <div className="flex flex-wrap gap-2">
+          <Button variant="outline" size="sm" className={cn("rounded-full", PRESS)} onClick={() => setFinding(true)}>
+            <Search className="size-4" aria-hidden />
+            搜尋公開題庫
+          </Button>
           <Button
             variant="outline"
             size="sm"
             className={cn("rounded-full", PRESS)}
-            onClick={() => setEditing({ title: "", questions: templateQuestions(), off: [] })}
+            onClick={() => bankFull() || setEditing({ title: "", questions: [], off: [] })}
           >
             <Plus className="size-4" aria-hidden />
             在瀏覽器出題
@@ -207,7 +205,7 @@ export function QuestionBankStep({
             <Download className="size-4" aria-hidden />
             {/* 兩段文字疊在同一格，寬度固定取長的那段，換字不會把按鈕擠到下一行 */}
             <span className="grid">
-              <span className={cn("col-start-1 row-start-1", copied && "invisible")}>下載題庫範本</span>
+              <span className={cn("col-start-1 row-start-1", copied && "invisible")}>下載範本和提示詞</span>
               <span className={cn("col-start-1 row-start-1", !copied && "invisible")}>已複製提示詞</span>
             </span>
           </Button>
@@ -225,15 +223,45 @@ export function QuestionBankStep({
           ))}
         </ul>
       )}
+      {onOrderedChange && (
+        <div className="space-y-2">
+          <p className="text-sm font-semibold text-ink">出題順序</p>
+          <OptionPills
+            name="question-order"
+            value={ordered ? "ordered" : "random"}
+            options={[
+              { value: "random", label: "隨機" },
+              { value: "ordered", label: "依照題庫順序" },
+            ]}
+            onChange={(v) => onOrderedChange(v === "ordered")}
+          />
+        </div>
+      )}
       <AnswerLengthNotice questions={playable(active)} />
+      {finding && <SharedBanksDialog onUse={onSelect} onClose={() => setFinding(false)} />}
+      {viewed && (
+        <JoinedBankViewer
+          bank={viewed}
+          onSavedAsOwn={onSelect}
+          onClose={() => setViewing(null)}
+          onRemove={() => {
+            setViewing(null);
+            removeBank(viewed.id);
+            if (bankId === viewed.id) onSelect(null);
+          }}
+        />
+      )}
       {editing && (
         <BankEditor
           initial={editing}
           allowShort={allowShort}
           onClose={() => setEditing(null)}
           onSave={(draft) => {
-            onSelect(saveBank(draft));
+            const id = saveEdited(draft);
+            if (!id) return null;
+            onSelect(id);
             setEditing(null);
+            return id;
           }}
           onDelete={
             editing.id

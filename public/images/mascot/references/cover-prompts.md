@@ -37,6 +37,8 @@ Output: landscape 4:3 composition, ideally 1024×768. NO TEXT, NO NUMBERS, NO LE
 
 ## 2026-09-30 — 首頁主視覺「打開教具箱」（gpt-image，claude-design-v1）
 
+> 2026-12-07 首頁改成浮島後停用，`public/images/home/toolbox/` 已刪除，要找回來看 git 歷史。
+
 - Purpose: Home hero for the Paper Toolbox redesign. The PNG is split into seven layers (box + six tools) under `public/images/home/toolbox/` so each tool can pop out of the box separately.
 - Generated via: `codex exec` projectless task (built-in image generation), prompt on stdin.
 - References supplied: `public/images/mascot/barkley.webp`, `public/images/mascot/references/barkley-character-definition.png`, `public/images/covers/warm/monopoly.webp` (style).

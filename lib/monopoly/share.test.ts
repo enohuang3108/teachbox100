@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { decodeSetup, encodeSetup, type SharedSetup } from "./share";
+import { clean, defineCodec, RS, US } from "@/lib/share/codec";
 import { DEFAULT_SETTINGS } from "./types";
 
 const players = [
@@ -18,6 +19,7 @@ describe("分享連結", () => {
       settings: {
         ...DEFAULT_SETTINGS,
         endCondition: { type: "laps", count: 3 },
+        bonuses: { land: 500, house: 300 },
       },
       players,
       questions: [
@@ -49,8 +51,9 @@ describe("分享連結", () => {
         playerCount: 2,
         startingMoney: 8000,
         diceCount: 1,
-        passStartBonus: 2000,
-        endCondition: { type: "lastOneStanding" },
+        passStartBonus: 1500,
+        passStartQuizBonus: 2500,
+        endCondition: { type: "moneyGoal", amount: 20000 },
       },
       players,
       questions: null,
@@ -70,7 +73,8 @@ describe("分享連結的加分設定", () => {
     const setup: SharedSetup = {
       settings: {
         ...DEFAULT_SETTINGS,
-        bonuses: { land: 500, mostCorrect: 2000, mostFate: 300 },
+        endCondition: { type: "time", minutes: 20 },
+        bonuses: { land: 500, house: 300, mostCorrect: 2000, mostFate: 1000 },
       },
       players,
       questions: null,
@@ -78,18 +82,21 @@ describe("分享連結的加分設定", () => {
     expect(await decodeSetup("#" + (await encodeSetup(setup)))).toEqual(setup);
   });
 
-  it("沒設加分時編碼跟舊版一樣，舊連結解出來沒有加分", async () => {
-    const setup: SharedSetup = {
-      settings: DEFAULT_SETTINGS,
-      players,
-      questions: null,
+  it("舊連結照樣打得開：自己填的金額換成固定的，最後存活者換成預設時間", async () => {
+    const link = (end: string[]) => {
+      const head = ["1", "2", "50000", "2", "0", "1", "9000", "", ...end, "2", "d"].join(US);
+      const rows = players.map((p) => [clean(p.name), p.color, p.character, ""].join(US));
+      return defineCodec(() => [head, ...rows].join(RS), () => null).encode(null);
     };
-    const withEmpty = await encodeSetup({
-      ...setup,
-      settings: { ...DEFAULT_SETTINGS, bonuses: {} },
+    const open = async (...end: string[]) => (await decodeSetup("#" + (await link(end))))?.settings;
+    expect(await open("l", "")).toMatchObject({
+      startingMoney: 8000,
+      passStartBonus: 1500,
+      passStartQuizBonus: 2500,
+      endCondition: DEFAULT_SETTINGS.endCondition,
     });
-    expect(withEmpty).toBe(await encodeSetup(setup));
-    const decoded = await decodeSetup("#" + withEmpty);
-    expect(decoded?.settings.bonuses).toBeUndefined();
+    expect((await open("m", "50000"))?.endCondition).toEqual({ type: "moneyGoal", amount: 20000 });
+    expect(await open("t", "10")).toMatchObject({ endCondition: { type: "time", minutes: 20 }, bonuses: { land: 500, house: 300 } });
+    expect((await open("p", "20"))?.endCondition).toEqual({ type: "laps", count: 5 });
   });
 });

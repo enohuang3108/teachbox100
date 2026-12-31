@@ -1,0 +1,1308 @@
+{
+ "id": "g3-english",
+ "title": "108 課綱 3 年級英語",
+ "grade": 3,
+ "subject": "英語",
+ "questions": [
+  {
+   "id": "g3-english-001",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「cat」是哪一種動物？",
+   "options": [
+    "兔子",
+    "貓",
+    "狗",
+    "鳥"
+   ],
+   "answer": "貓",
+   "explanation": "cat 是貓。"
+  },
+  {
+   "id": "g3-english-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字中間的母音和 big 一樣？",
+   "options": [
+    "sun",
+    "dog",
+    "bag",
+    "pig"
+   ],
+   "answer": "pig",
+   "explanation": "big 和 pig 中間都是短母音 i。"
+  },
+  {
+   "id": "g3-english-003",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一個是母音字母？",
+   "options": [
+    "e",
+    "t",
+    "k",
+    "b"
+   ],
+   "answer": "e",
+   "explanation": "母音字母是 a、e、i、o、u。"
+  },
+  {
+   "id": "g3-english-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人指著東西問「What's this?」，可以怎麼回答？",
+   "options": [
+    "I'm fine.",
+    "I'm nine.",
+    "It's a book.",
+    "I'm a book."
+   ],
+   "answer": "It's a book.",
+   "explanation": "這句問「這是什麼？」，用 It's a…… 回答。"
+  },
+  {
+   "id": "g3-english-005",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "對方回答「I'm fine. Thank you.」，你剛才問了哪一句？",
+   "options": [
+    "How are you?",
+    "What's your name?",
+    "How old are you?",
+    "What's this?"
+   ],
+   "answer": "How are you?",
+   "explanation": "I'm fine. 是「我很好」，回答的是 How are you?"
+  },
+  {
+   "id": "g3-english-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "照字母順序：L、M、___、O，空格裡是哪一個？",
+   "options": [
+    "W",
+    "N",
+    "P",
+    "K"
+   ],
+   "answer": "N",
+   "explanation": "順序是 L、M、N、O。"
+  },
+  {
+   "id": "g3-english-007",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "cat 和 pen 中間的母音唸起來一樣嗎？",
+   "answer": "否",
+   "explanation": "cat 是短母音 a，pen 是短母音 e。"
+  },
+  {
+   "id": "g3-english-008",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「How are you?」，可以怎麼回答？",
+   "options": [
+    "I'm ten.",
+    "It's red.",
+    "I'm Amy.",
+    "I'm fine."
+   ],
+   "answer": "I'm fine.",
+   "explanation": "這句問「你好嗎？」，I'm fine. 是「我很好」。"
+  },
+  {
+   "id": "g3-english-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "黃色和藍色的水彩混在一起，會變成哪一種顏色？",
+   "options": [
+    "pink",
+    "white",
+    "green",
+    "red"
+   ],
+   "answer": "green",
+   "explanation": "黃色加藍色變成綠色，綠色是 green。"
+  },
+  {
+   "id": "g3-english-010",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "早上見到老師，可以說哪一句？",
+   "options": [
+    "Goodbye.",
+    "Good morning.",
+    "Thank you.",
+    "Good night."
+   ],
+   "answer": "Good morning.",
+   "explanation": "Good morning. 是「早安」。"
+  },
+  {
+   "id": "g3-english-011",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個字的開頭是字母 b 的音？",
+   "options": [
+    "pig",
+    "fan",
+    "dog",
+    "book"
+   ],
+   "answer": "book",
+   "explanation": "book 的開頭是 b 的音。"
+  },
+  {
+   "id": "g3-english-012",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一個字和 dog 開頭的音一樣？",
+   "options": [
+    "desk",
+    "pen",
+    "book",
+    "girl"
+   ],
+   "answer": "desk",
+   "explanation": "dog 和 desk 開頭都是 d 的音。"
+  },
+  {
+   "id": "g3-english-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「red」是哪一種顏色？",
+   "options": [
+    "黑色",
+    "黃色",
+    "紅色",
+    "綠色"
+   ],
+   "answer": "紅色",
+   "explanation": "red 是紅色。"
+  },
+  {
+   "id": "g3-english-014",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把 b、d、a、c 照字母順序排好，第三個是哪一個？",
+   "options": [
+    "b",
+    "c",
+    "d",
+    "a"
+   ],
+   "answer": "c",
+   "explanation": "排好是 a、b、c、d，第三個是 c。"
+  },
+  {
+   "id": "g3-english-015",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Amy is nine. 明年她幾歲？",
+   "options": [
+    "eleven",
+    "eight",
+    "ten",
+    "nine"
+   ],
+   "answer": "ten",
+   "explanation": "Amy 今年 9 歲，明年 10 歲，十是 ten。"
+  },
+  {
+   "id": "g3-english-016",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「Who's she?」，可以怎麼回答？",
+   "options": [
+    "She's my sister.",
+    "It's a cat.",
+    "He's my brother.",
+    "I'm fine."
+   ],
+   "answer": "She's my sister.",
+   "explanation": "這句問「她是誰？」，用 She's 回答。"
+  },
+  {
+   "id": "g3-english-017",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "照順序數：eleven、twelve、___，空格是哪一個？",
+   "options": [
+    "fifteen",
+    "fourteen",
+    "ten",
+    "thirteen"
+   ],
+   "answer": "thirteen",
+   "explanation": "11、12 的下一個是 13，也就是 thirteen。"
+  },
+  {
+   "id": "g3-english-018",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一組是同一個字母的大寫和小寫？",
+   "options": [
+    "D 和 d",
+    "N 和 m",
+    "B 和 d",
+    "P 和 q"
+   ],
+   "answer": "D 和 d",
+   "explanation": "D 的小寫是 d；B 配 b，P 配 p，N 配 n。"
+  },
+  {
+   "id": "g3-english-019",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字和 red 押韻，都有 ed 的音？",
+   "options": [
+    "run",
+    "big",
+    "bed",
+    "rat"
+   ],
+   "answer": "bed",
+   "explanation": "red 和 bed 後面都是 ed，唸起來押韻。"
+  },
+  {
+   "id": "g3-english-020",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「a red pen」是什麼意思？",
+   "options": [
+    "一枝藍筆",
+    "一枝紅筆",
+    "一本紅書",
+    "一把紅尺"
+   ],
+   "answer": "一枝紅筆",
+   "explanation": "red 是紅色，pen 是筆。"
+  },
+  {
+   "id": "g3-english-021",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「p___n」要拼成「原子筆」，空格填哪一個字母？",
+   "options": [
+    "o",
+    "a",
+    "i",
+    "e"
+   ],
+   "answer": "e",
+   "explanation": "原子筆是 pen。"
+  },
+  {
+   "id": "g3-english-022",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字中間的母音和 cat 一樣？",
+   "options": [
+    "pen",
+    "dog",
+    "big",
+    "bag"
+   ],
+   "answer": "bag",
+   "explanation": "cat 和 bag 中間都是短母音 a。"
+  },
+  {
+   "id": "g3-english-023",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想說「我會游泳」，要說哪一句？",
+   "options": [
+    "I can run.",
+    "Can you swim?",
+    "I can swim.",
+    "I can't swim."
+   ],
+   "answer": "I can swim.",
+   "explanation": "can 是「會」，swim 是「游泳」。"
+  },
+  {
+   "id": "g3-english-024",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "爸爸的爸爸，英文是哪一個？",
+   "options": [
+    "grandfather",
+    "father",
+    "brother",
+    "grandmother"
+   ],
+   "answer": "grandfather",
+   "explanation": "grandfather 是爺爺或外公。"
+  },
+  {
+   "id": "g3-english-025",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「一枝黑色的鉛筆」要怎麼說？",
+   "options": [
+    "black a pencil",
+    "a black pencil",
+    "a black pen",
+    "a pencil black"
+   ],
+   "answer": "a black pencil",
+   "explanation": "英文的顏色放在東西前面，順序是 a、black、pencil。"
+  },
+  {
+   "id": "g3-english-026",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「marker」是橡皮擦嗎？",
+   "answer": "否",
+   "explanation": "marker 是麥克筆，eraser 才是橡皮擦。"
+  },
+  {
+   "id": "g3-english-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個字和另外三個不是同一類？",
+   "options": [
+    "pen",
+    "book",
+    "pink",
+    "ruler"
+   ],
+   "answer": "pink",
+   "explanation": "pink 是粉紅色，pen、book、ruler 都是上學用的東西。"
+  },
+  {
+   "id": "g3-english-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "檸檬成熟時，皮通常是哪一種顏色？",
+   "options": [
+    "purple",
+    "black",
+    "blue",
+    "yellow"
+   ],
+   "answer": "yellow",
+   "explanation": "檸檬成熟時皮是黃色的，黃色是 yellow。"
+  },
+  {
+   "id": "g3-english-029",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「三」的英文是哪一個？",
+   "options": [
+    "ten",
+    "three",
+    "tree",
+    "two"
+   ],
+   "answer": "three",
+   "explanation": "three 是三；tree 是樹。"
+  },
+  {
+   "id": "g3-english-030",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "照字母順序，K 的前一個是哪一個？",
+   "options": [
+    "J",
+    "M",
+    "H",
+    "L"
+   ],
+   "answer": "J",
+   "explanation": "順序是 H、I、J、K、L，K 的前一個是 J。"
+  },
+  {
+   "id": "g3-english-031",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "晚上睡覺前，可以跟家人說「Good night.」嗎？",
+   "answer": "是",
+   "explanation": "Good night. 是「晚安」，睡前或晚上道別時說。"
+  },
+  {
+   "id": "g3-english-032",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「How old are you?」是在問什麼？",
+   "options": [
+    "名字",
+    "顏色",
+    "時間",
+    "年紀"
+   ],
+   "answer": "年紀",
+   "explanation": "How old are you? 是「你幾歲？」"
+  },
+  {
+   "id": "g3-english-033",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "照字母順序，D 的下一個是哪一個？",
+   "options": [
+    "B",
+    "F",
+    "E",
+    "C"
+   ],
+   "answer": "E",
+   "explanation": "順序是 C、D、E、F，D 的下一個是 E。"
+  },
+  {
+   "id": "g3-english-034",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小寫 q 的大寫是哪一個？",
+   "options": [
+    "G",
+    "Q",
+    "O",
+    "P"
+   ],
+   "answer": "Q",
+   "explanation": "小寫 q 的大寫是 Q，右下角有一條小尾巴。"
+  },
+  {
+   "id": "g3-english-035",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "英文字母表的第一個字母是哪一個？",
+   "options": [
+    "A",
+    "B",
+    "Z",
+    "E"
+   ],
+   "answer": "A",
+   "explanation": "字母表從 A 開始，到 Z 結束。"
+  },
+  {
+   "id": "g3-english-036",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一個字母的大寫和小寫形狀一樣，只差大小？",
+   "options": [
+    "A",
+    "R",
+    "S",
+    "G"
+   ],
+   "answer": "S",
+   "explanation": "S 和 s 形狀一樣；A 和 a、G 和 g、R 和 r 都不同。"
+  },
+  {
+   "id": "g3-english-037",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「鉛筆」的英文是哪一個？",
+   "options": [
+    "ruler",
+    "pen",
+    "eraser",
+    "pencil"
+   ],
+   "answer": "pencil",
+   "explanation": "pencil 是鉛筆，pen 是原子筆。"
+  },
+  {
+   "id": "g3-english-038",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "你會唱歌，別人問「Can you sing?」，要怎麼回答？",
+   "options": [
+    "Yes, I can.",
+    "Yes, it is.",
+    "Yes, I am.",
+    "No, I can't."
+   ],
+   "answer": "Yes, I can.",
+   "explanation": "問句用 Can you，會的話答 Yes, I can."
+  },
+  {
+   "id": "g3-english-039",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "老師說「Sit down.」，是請大家坐下嗎？",
+   "answer": "是",
+   "explanation": "Sit down. 是「坐下」。"
+  },
+  {
+   "id": "g3-english-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "老師說「Open your book.」，是要你做什麼？",
+   "options": [
+    "收起書",
+    "打開書",
+    "闔上書",
+    "拿出筆"
+   ],
+   "answer": "打開書",
+   "explanation": "open 是打開，book 是書。"
+  },
+  {
+   "id": "g3-english-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "book、dog、ant、cat 照第一個字母的順序排，哪個最前面？",
+   "options": [
+    "ant",
+    "book",
+    "dog",
+    "cat"
+   ],
+   "answer": "ant",
+   "explanation": "第一個字母是 a、b、c、d，ant 的 a 排最前面。"
+  },
+  {
+   "id": "g3-english-042",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「eight」是哪一個數字？",
+   "options": [
+    "7",
+    "6",
+    "8",
+    "9"
+   ],
+   "answer": "8",
+   "explanation": "eight 是 8。"
+  },
+  {
+   "id": "g3-english-043",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "pig 和 pen 開頭的音一樣嗎？",
+   "answer": "是",
+   "explanation": "pig 和 pen 開頭都是 p 的音。"
+  },
+  {
+   "id": "g3-english-044",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「十二」的英文是哪一個？",
+   "options": [
+    "two",
+    "eleven",
+    "twenty",
+    "twelve"
+   ],
+   "answer": "twelve",
+   "explanation": "twelve 是 12，twenty 是 20，eleven 是 11。"
+  },
+  {
+   "id": "g3-english-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "哪一種動物有翅膀？",
+   "options": [
+    "cat",
+    "bird",
+    "dog",
+    "rabbit"
+   ],
+   "answer": "bird",
+   "explanation": "bird 是鳥，鳥有翅膀。"
+  },
+  {
+   "id": "g3-english-046",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「eleven」是 12 嗎？",
+   "answer": "否",
+   "explanation": "eleven 是 11，twelve 才是 12。"
+  },
+  {
+   "id": "g3-english-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What's your name?」，可以怎麼回答？",
+   "options": [
+    "I'm fine.",
+    "I'm Ben.",
+    "I'm nine.",
+    "It's a pen."
+   ],
+   "answer": "I'm Ben.",
+   "explanation": "這句問「你叫什麼名字？」，要回答名字。"
+  },
+  {
+   "id": "g3-english-048",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "一隻手有幾根手指頭？",
+   "options": [
+    "three",
+    "ten",
+    "six",
+    "five"
+   ],
+   "answer": "five",
+   "explanation": "一隻手有五根手指頭，五是 five。"
+  },
+  {
+   "id": "g3-english-049",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「blue」是綠色嗎？",
+   "answer": "否",
+   "explanation": "blue 是藍色，green 才是綠色。"
+  },
+  {
+   "id": "g3-english-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "別人送你禮物，你該說哪一句？",
+   "options": [
+    "Good night.",
+    "You're welcome.",
+    "Thank you.",
+    "I'm sorry."
+   ],
+   "answer": "Thank you.",
+   "explanation": "收到禮物要說 Thank you.（謝謝你）。"
+  },
+  {
+   "id": "g3-english-051",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "小寫 e 的大寫是 F 嗎？",
+   "answer": "否",
+   "explanation": "小寫 e 的大寫是 E；F 的小寫是 f。"
+  },
+  {
+   "id": "g3-english-052",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個字的母音和另外三個不一樣？",
+   "options": [
+    "pen",
+    "bag",
+    "map",
+    "cat"
+   ],
+   "answer": "pen",
+   "explanation": "cat、bag、map 是短母音 a，pen 是短母音 e。"
+  },
+  {
+   "id": "g3-english-053",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "照字母順序，H 排在 G 的前面嗎？",
+   "answer": "否",
+   "explanation": "順序是 F、G、H，H 排在 G 的後面。"
+  },
+  {
+   "id": "g3-english-054",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "放學了，跟同學說再見，可以說哪一句？",
+   "options": [
+    "Good morning.",
+    "Goodbye.",
+    "I'm sorry.",
+    "Hello."
+   ],
+   "answer": "Goodbye.",
+   "explanation": "Goodbye. 是「再見」。"
+  },
+  {
+   "id": "g3-english-055",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "寫英文名字要注意大小寫，哪一個寫法正確？",
+   "options": [
+    "Amy",
+    "amY",
+    "aMy",
+    "amy"
+   ],
+   "answer": "Amy",
+   "explanation": "人的名字第一個字母要大寫，後面用小寫。"
+  },
+  {
+   "id": "g3-english-056",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「brother」可以指哥哥，也可以指弟弟嗎？",
+   "answer": "是",
+   "explanation": "英文的 brother 不分哥哥或弟弟。"
+  },
+  {
+   "id": "g3-english-057",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下午兩點見到老師，可以說哪一句？",
+   "options": [
+    "Good evening.",
+    "Good morning.",
+    "Good night.",
+    "Good afternoon."
+   ],
+   "answer": "Good afternoon.",
+   "explanation": "afternoon 是下午，Good afternoon. 是「午安」。"
+  },
+  {
+   "id": "g3-english-058",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用來量長度、畫直線的文具是哪一個？",
+   "options": [
+    "pen",
+    "book",
+    "ruler",
+    "eraser"
+   ],
+   "answer": "ruler",
+   "explanation": "ruler 是尺。"
+  },
+  {
+   "id": "g3-english-059",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把 bag 的 a 換成 i，會變成哪一個字？",
+   "options": [
+    "big",
+    "bed",
+    "bug",
+    "dig"
+   ],
+   "answer": "big",
+   "explanation": "只換中間，a 換成 i 就是 big。"
+  },
+  {
+   "id": "g3-english-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「A bird ___ fly.」要說鳥會飛，空格填哪一個？",
+   "options": [
+    "am",
+    "can",
+    "are",
+    "is"
+   ],
+   "answer": "can",
+   "explanation": "「會飛」是 can fly。"
+  },
+  {
+   "id": "g3-english-061",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「My father is a doctor.」他最可能在哪裡工作？",
+   "options": [
+    "學校",
+    "農場",
+    "醫院",
+    "餐廳"
+   ],
+   "answer": "醫院",
+   "explanation": "doctor 是醫生，醫生多半在醫院工作。"
+  },
+  {
+   "id": "g3-english-062",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "大寫 B 的小寫是哪一個？",
+   "options": [
+    "h",
+    "d",
+    "p",
+    "b"
+   ],
+   "answer": "b",
+   "explanation": "大寫 B 的小寫是 b，圓圈在右邊；d 的圓圈在左邊。"
+  },
+  {
+   "id": "g3-english-063",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "小寫 r 的大寫是哪一個？",
+   "options": [
+    "K",
+    "P",
+    "R",
+    "B"
+   ],
+   "answer": "R",
+   "explanation": "小寫 r 的大寫是 R。"
+  },
+  {
+   "id": "g3-english-064",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把 CAT 全部改成小寫，是哪一個？",
+   "options": [
+    "cat",
+    "cut",
+    "cot",
+    "eat"
+   ],
+   "answer": "cat",
+   "explanation": "C 的小寫是 c，A 是 a，T 是 t。"
+  },
+  {
+   "id": "g3-english-065",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「What color is it?」，可以怎麼回答？",
+   "options": [
+    "I'm fine.",
+    "It's green.",
+    "It's a pen.",
+    "It's ten."
+   ],
+   "answer": "It's green.",
+   "explanation": "這句問「它是什麼顏色？」，要回答顏色。"
+  },
+  {
+   "id": "g3-english-066",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「Hi.」和「Hello.」都可以用來打招呼嗎？",
+   "answer": "是",
+   "explanation": "Hi 和 Hello 都是「你好、嗨」的意思。"
+  },
+  {
+   "id": "g3-english-067",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "老師說「Raise your hand.」，你要怎麼做？",
+   "options": [
+    "揮手",
+    "拍手",
+    "洗手",
+    "舉手"
+   ],
+   "answer": "舉手",
+   "explanation": "raise 是舉起，hand 是手。"
+  },
+  {
+   "id": "g3-english-068",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「He's a teacher.」是說他做什麼工作？",
+   "options": [
+    "老師",
+    "醫生",
+    "農夫",
+    "廚師"
+   ],
+   "answer": "老師",
+   "explanation": "teacher 是老師。"
+  },
+  {
+   "id": "g3-english-069",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把 dog 全部改成大寫，是哪一個？",
+   "options": [
+    "BOG",
+    "DOG",
+    "DOQ",
+    "DUG"
+   ],
+   "answer": "DOG",
+   "explanation": "d 的大寫是 D，o 是 O，g 是 G。"
+  },
+  {
+   "id": "g3-english-070",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "老師說「Stand up.」，你要怎麼做？",
+   "options": [
+    "坐下",
+    "排隊",
+    "站起來",
+    "舉手"
+   ],
+   "answer": "站起來",
+   "explanation": "Stand up. 是「站起來」。"
+  },
+  {
+   "id": "g3-english-071",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "英文字母一共有幾個？",
+   "options": [
+    "28 個",
+    "24 個",
+    "25 個",
+    "26 個"
+   ],
+   "answer": "26 個",
+   "explanation": "從 A 到 Z 一共有 26 個字母。"
+  },
+  {
+   "id": "g3-english-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "不小心踩到同學的腳，該說哪一句？",
+   "options": [
+    "You're welcome.",
+    "Thank you.",
+    "Good morning.",
+    "I'm sorry."
+   ],
+   "answer": "I'm sorry.",
+   "explanation": "I'm sorry. 是「對不起」。"
+  },
+  {
+   "id": "g3-english-073",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「It's ___ eraser.」空格填哪一個？",
+   "options": [
+    "an",
+    "am",
+    "two",
+    "a"
+   ],
+   "answer": "an",
+   "explanation": "eraser 開頭是母音，前面要用 an。"
+  },
+  {
+   "id": "g3-english-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想知道對方叫什麼名字，要怎麼問？",
+   "options": [
+    "How are you?",
+    "What's this?",
+    "What's your name?",
+    "How old are you?"
+   ],
+   "answer": "What's your name?",
+   "explanation": "What's your name? 是「你叫什麼名字？」"
+  },
+  {
+   "id": "g3-english-075",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「How are you?」是在問對方幾歲嗎？",
+   "answer": "否",
+   "explanation": "How are you? 是「你好嗎？」；問幾歲是 How old are you?"
+  },
+  {
+   "id": "g3-english-076",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「Amy can run. She can't swim.」Amy 不會什麼？",
+   "options": [
+    "跳舞",
+    "游泳",
+    "唱歌",
+    "跑步"
+   ],
+   "answer": "游泳",
+   "explanation": "can't swim 是「不會游泳」。"
+  },
+  {
+   "id": "g3-english-077",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "萬聖節小朋友去要糖果時，會說哪一句？",
+   "options": [
+    "Trick or treat!",
+    "Happy birthday!",
+    "Happy New Year!",
+    "Merry Christmas!"
+   ],
+   "answer": "Trick or treat!",
+   "explanation": "Trick or treat! 是「不給糖就搗蛋」。"
+  },
+  {
+   "id": "g3-english-078",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "介紹爸爸：「___ my father.」空格填哪一個？",
+   "options": [
+    "I'm",
+    "She's",
+    "They're",
+    "He's"
+   ],
+   "answer": "He's",
+   "explanation": "爸爸是男生，用 He's。"
+  },
+  {
+   "id": "g3-english-079",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Ben 說「Hi, I'm Ben.」你叫 Amy，要怎麼介紹自己？",
+   "options": [
+    "I'm fine.",
+    "Hi, I'm Amy.",
+    "Hi, I'm Ben.",
+    "Hi, Amy."
+   ],
+   "answer": "Hi, I'm Amy.",
+   "explanation": "介紹自己用 I'm 加上自己的名字。"
+  },
+  {
+   "id": "g3-english-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "魚在水裡會做哪一件事？",
+   "options": [
+    "sing",
+    "fly",
+    "swim",
+    "run"
+   ],
+   "answer": "swim",
+   "explanation": "swim 是游泳，魚會游泳。"
+  },
+  {
+   "id": "g3-english-081",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「three」加「four」等於多少？",
+   "options": [
+    "six",
+    "eight",
+    "one",
+    "seven"
+   ],
+   "answer": "seven",
+   "explanation": "3＋4＝7，七是 seven。"
+  },
+  {
+   "id": "g3-english-082",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "「ten」的數字比「nine」大嗎？",
+   "answer": "是",
+   "explanation": "ten 是 10，nine 是 9，10 比較大。"
+  },
+  {
+   "id": "g3-english-083",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「I can't dance.」是說我會跳舞嗎？",
+   "answer": "否",
+   "explanation": "can't 是「不會」，這句是「我不會跳舞」。"
+  },
+  {
+   "id": "g3-english-084",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「Nice to meet you.」通常是什麼時候說的？",
+   "options": [
+    "踩到別人",
+    "第一次見面",
+    "上床睡覺",
+    "收到禮物"
+   ],
+   "answer": "第一次見面",
+   "explanation": "這句是「很高興認識你」，第一次見面時說。"
+  },
+  {
+   "id": "g3-english-085",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把 hat 的 h 換成 c，會變成哪一個字？",
+   "options": [
+    "cat",
+    "bat",
+    "hot",
+    "cut"
+   ],
+   "answer": "cat",
+   "explanation": "只換開頭，h 換成 c 就是 cat。"
+  },
+  {
+   "id": "g3-english-086",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "那不是尺，別人問「Is it a ruler?」，要怎麼回答？",
+   "options": [
+    "No, I can't.",
+    "No, I'm not.",
+    "No, it isn't.",
+    "Yes, it is."
+   ],
+   "answer": "No, it isn't.",
+   "explanation": "問句用 Is it，不是的時候答 No, it isn't."
+  },
+  {
+   "id": "g3-english-087",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "Ben is ten. 弟弟比他小兩歲，弟弟幾歲？",
+   "options": [
+    "six",
+    "twelve",
+    "eight",
+    "nine"
+   ],
+   "answer": "eight",
+   "explanation": "10－2＝8，八是 eight。"
+  },
+  {
+   "id": "g3-english-088",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "會汪汪叫的寵物是哪一個？",
+   "options": [
+    "rabbit",
+    "bird",
+    "cat",
+    "dog"
+   ],
+   "answer": "dog",
+   "explanation": "dog 是狗，叫聲是汪汪。"
+  },
+  {
+   "id": "g3-english-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「Merry Christmas!」是哪一個節日說的？",
+   "options": [
+    "母親節",
+    "耶誕節",
+    "農曆新年",
+    "萬聖節"
+   ],
+   "answer": "耶誕節",
+   "explanation": "Christmas 是耶誕節，這句是「耶誕快樂」。"
+  },
+  {
+   "id": "g3-english-090",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "字母表的最後一個字母是 Z 嗎？",
+   "answer": "是",
+   "explanation": "字母表從 A 到 Z，Z 是最後一個。"
+  },
+  {
+   "id": "g3-english-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「媽媽」的英文是哪一個？",
+   "options": [
+    "mother",
+    "brother",
+    "father",
+    "sister"
+   ],
+   "answer": "mother",
+   "explanation": "mother 是媽媽，father 是爸爸。"
+  },
+  {
+   "id": "g3-english-092",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "大寫 M 的小寫是 m 嗎？",
+   "answer": "是",
+   "explanation": "大寫 M 的小寫是 m。"
+  },
+  {
+   "id": "g3-english-093",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人說「Thank you.」，你可以回答哪一句？",
+   "options": [
+    "I'm sorry.",
+    "Good morning.",
+    "You're welcome.",
+    "I'm fine."
+   ],
+   "answer": "You're welcome.",
+   "explanation": "You're welcome. 是「不客氣」。"
+  },
+  {
+   "id": "g3-english-094",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "從一數到十，five 的下一個是哪一個？",
+   "options": [
+    "seven",
+    "six",
+    "four",
+    "nine"
+   ],
+   "answer": "six",
+   "explanation": "four、five、six，five 的下一個是 six。"
+  },
+  {
+   "id": "g3-english-095",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「___ name is Amy.」介紹自己時，空格填哪一個？",
+   "options": [
+    "I",
+    "I'm",
+    "You",
+    "My"
+   ],
+   "answer": "My",
+   "explanation": "「我的名字」是 my name。"
+  },
+  {
+   "id": "g3-english-096",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "鉛筆字寫錯了要擦掉，用哪一個？",
+   "options": [
+    "eraser",
+    "ruler",
+    "pencil",
+    "marker"
+   ],
+   "answer": "eraser",
+   "explanation": "eraser 是橡皮擦。"
+  },
+  {
+   "id": "g3-english-097",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "別人問「How old are you?」，可以怎麼回答？",
+   "options": [
+    "I'm fine.",
+    "I'm nine.",
+    "I'm Ben.",
+    "It's blue."
+   ],
+   "answer": "I'm nine.",
+   "explanation": "這句問「你幾歲？」，I'm nine. 是「我九歲」。"
+  },
+  {
+   "id": "g3-english-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "想問「它是什麼顏色？」，要說哪一句？",
+   "options": [
+    "What color is it?",
+    "What's this?",
+    "What's your name?",
+    "How old are you?"
+   ],
+   "answer": "What color is it?",
+   "explanation": "color 是顏色，問顏色用 What color is it?"
+  },
+  {
+   "id": "g3-english-099",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "15 的英文是「fifty」嗎？",
+   "answer": "否",
+   "explanation": "15 是 fifteen，fifty 是 50。"
+  },
+  {
+   "id": "g3-english-100",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "大寫 G 的小寫是哪一個？",
+   "options": [
+    "y",
+    "q",
+    "j",
+    "g"
+   ],
+   "answer": "g",
+   "explanation": "大寫 G 的小寫是 g。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

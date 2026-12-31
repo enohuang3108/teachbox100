@@ -1,0 +1,1302 @@
+{
+ "id": "g6-art",
+ "title": "108 課綱 6 年級藝術",
+ "grade": 6,
+ "subject": "藝術",
+ "questions": [
+  {
+   "id": "g6-art-001",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「鏡框式舞臺」的觀眾，坐在舞臺的哪一邊？",
+   "options": [
+    "只坐在正面",
+    "圍坐在四面",
+    "坐在舞臺後面",
+    "坐在左右兩側"
+   ],
+   "answer": "只坐在正面",
+   "explanation": "舞臺像一個畫框，觀眾從正面看進去，方便換布景。"
+  },
+  {
+   "id": "g6-art-002",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "拍完影片後，挑選片段、排好順序再接起來，這個工作叫做什麼？",
+   "options": [
+    "走位",
+    "試鏡",
+    "彩排",
+    "剪接"
+   ],
+   "answer": "剪接",
+   "explanation": "剪接會影響影片的節奏，也決定故事怎麼說。"
+  },
+  {
+   "id": "g6-art-003",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "樂譜最後寫著「D.C. al Fine」，奏到這裡時要怎麼做？",
+   "options": [
+    "直接停止不再演奏",
+    "回開頭奏到 Fine",
+    "越奏越快到最後",
+    "重複最後一小節"
+   ],
+   "answer": "回開頭奏到 Fine",
+   "explanation": "al Fine 是「到 Fine 為止」，所以從頭再奏到 Fine 結束。"
+  },
+  {
+   "id": "g6-art-004",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "舞臺在中間，觀眾圍坐在四面，這是哪一種舞臺？",
+   "options": [
+    "伸展式舞臺",
+    "鏡框式舞臺",
+    "中心式舞臺",
+    "旋轉式舞臺"
+   ],
+   "answer": "中心式舞臺",
+   "explanation": "中心式舞臺和觀眾很近，但不適合放高大的布景。"
+  },
+  {
+   "id": "g6-art-005",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "蘇格蘭的傳統樂器中，哪一種要先把空氣存在袋子裡再發聲？",
+   "options": [
+    "排笛",
+    "風笛",
+    "口琴",
+    "單簧管"
+   ],
+   "answer": "風笛",
+   "explanation": "吹奏者用手臂擠壓袋子，讓空氣持續通過簧片發聲。"
+  },
+  {
+   "id": "g6-art-006",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "普契尼的歌劇《杜蘭朵公主》，用了哪一首中國民歌的曲調？",
+   "options": [
+    "茉莉花",
+    "鳳陽花鼓",
+    "康定情歌",
+    "紫竹調"
+   ],
+   "answer": "茉莉花",
+   "explanation": "《杜蘭朵公主》的故事發生在北京，所以用了〈茉莉花〉的曲調。"
+  },
+  {
+   "id": "g6-art-007",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "大調音階和小調音階聽起來不一樣，最主要的原因是什麼？",
+   "options": [
+    "聲音的大小不同",
+    "演奏的速度不同",
+    "全音半音排列不同",
+    "使用的樂器不同"
+   ],
+   "answer": "全音半音排列不同",
+   "explanation": "全音和半音的位置改變，音階的色彩就會跟著改變。"
+  },
+  {
+   "id": "g6-art-008",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "樂譜上寫著「rit.」，表示速度要怎麼變化？",
+   "options": [
+    "漸漸變快",
+    "保持不變",
+    "忽快忽慢",
+    "漸漸變慢"
+   ],
+   "answer": "漸漸變慢",
+   "explanation": "rit. 是漸慢，常出現在樂曲快要結束的地方。"
+  },
+  {
+   "id": "g6-art-009",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "設計一齣古代戰爭劇的戲服，最需要先了解什麼？",
+   "options": [
+    "角色身分與時代",
+    "演員喜歡的顏色",
+    "觀眾席的座位數",
+    "最近流行的款式"
+   ],
+   "answer": "角色身分與時代",
+   "explanation": "服裝要讓觀眾看出角色是誰、生活在什麼時代。"
+  },
+  {
+   "id": "g6-art-010",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "把一張紙摺兩次，平均分成「三摺頁」，正反兩面一共有幾個版面？",
+   "options": [
+    "4 個",
+    "3 個",
+    "9 個",
+    "6 個"
+   ],
+   "answer": "6 個",
+   "explanation": "一面分成三個版面，正反兩面就是六個版面。"
+  },
+  {
+   "id": "g6-art-011",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「絹印」時，油墨是透過什麼印到紙或衣服上？",
+   "options": [
+    "銅板的刻痕",
+    "木板的凸面",
+    "網布的孔洞",
+    "石頭的表面"
+   ],
+   "answer": "網布的孔洞",
+   "explanation": "絹印屬於孔版，沒有被遮住的網孔，油墨才能通過。"
+  },
+  {
+   "id": "g6-art-012",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一個人先領唱一句，其他人再一起接著唱，這種非洲民歌常見的唱法叫做什麼？",
+   "options": [
+    "無伴奏獨唱",
+    "呼喚與回應",
+    "首調唱名",
+    "二部輪唱"
+   ],
+   "answer": "呼喚與回應",
+   "explanation": "工作或慶典時，領唱者和眾人一來一往的唱，氣氛很熱鬧。"
+  },
+  {
+   "id": "g6-art-013",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "用「首調唱名法」唱大調的歌，不管是哪一個大調，主音都唱成什麼？",
+   "options": [
+    "La",
+    "Sol",
+    "Fa",
+    "Do"
+   ],
+   "answer": "Do",
+   "explanation": "首調唱名把大調的主音當作 Do，再往上排出其他音。"
+  },
+  {
+   "id": "g6-art-014",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "日本的三味線和中國的二胡一樣，都是用弓拉奏嗎？",
+   "answer": "否",
+   "explanation": "三味線用撥子彈奏，二胡才是用弓拉奏。"
+  },
+  {
+   "id": "g6-art-015",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "音樂劇通常結合哪三種表演方式？",
+   "options": [
+    "歌唱、舞蹈、戲劇",
+    "攝影、剪紙、編織",
+    "書法、繪畫、雕塑",
+    "魔術、雜耍、相聲"
+   ],
+   "answer": "歌唱、舞蹈、戲劇",
+   "explanation": "音樂劇用歌、舞和演戲一起說故事。"
+  },
+  {
+   "id": "g6-art-016",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "拍照時光從主角背後照過來，主角的臉容易變暗嗎？",
+   "answer": "是",
+   "explanation": "這種情形叫逆光，也可以用來拍出只有輪廓的剪影。"
+  },
+  {
+   "id": "g6-art-017",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把長短不同的管子排成一排來吹，南美洲安地斯山區常見的樂器是哪一種？",
+   "options": [
+    "陶笛",
+    "風笛",
+    "排笛",
+    "手風琴"
+   ],
+   "answer": "排笛",
+   "explanation": "排笛的管子越長，吹出來的音越低。"
+  },
+  {
+   "id": "g6-art-018",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "鋼琴譜把高音譜表和低音譜表用括號連在一起，叫做什麼？",
+   "options": [
+    "總譜",
+    "大譜表",
+    "簡譜",
+    "圖形譜"
+   ],
+   "answer": "大譜表",
+   "explanation": "大譜表的上面多半由右手彈，下面多半由左手彈。"
+  },
+  {
+   "id": "g6-art-019",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "宣傳一場音樂會的海報，下面哪一項資訊最不能少？",
+   "options": [
+    "樂器的製造年分",
+    "設計者的簽名",
+    "作曲家的生日",
+    "時間和地點"
+   ],
+   "answer": "時間和地點",
+   "explanation": "觀眾需要知道什麼時候、在哪裡，才能前往參加。"
+  },
+  {
+   "id": "g6-art-020",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "哪一個大調和 a 小調一樣，調號沒有升記號也沒有降記號？",
+   "options": [
+    "C 大調",
+    "D 大調",
+    "G 大調",
+    "F 大調"
+   ],
+   "answer": "C 大調",
+   "explanation": "C 大調和 a 小調調號相同，但主音不同。"
+  },
+  {
+   "id": "g6-art-021",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "先奏出主題，再改變主題的節奏、曲調或伴奏，一段一段呈現，叫做什麼？",
+   "options": [
+    "搖籃曲",
+    "輪唱曲",
+    "變奏曲",
+    "進行曲"
+   ],
+   "answer": "變奏曲",
+   "explanation": "變奏曲讓同一個主題換上不同樣子，但仍聽得出關聯。"
+  },
+  {
+   "id": "g6-art-022",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "烏克麗麗是哪一個地方最有代表性的樂器？",
+   "options": [
+    "北海道",
+    "夏威夷",
+    "蘇格蘭",
+    "冰島"
+   ],
+   "answer": "夏威夷",
+   "explanation": "葡萄牙移民帶來小型吉他，在夏威夷發展成烏克麗麗。"
+  },
+  {
+   "id": "g6-art-023",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "數字簡譜的數字「上方」多了一個小圓點，表示什麼？",
+   "options": [
+    "多唱一拍",
+    "高八度",
+    "休息一拍",
+    "低八度"
+   ],
+   "answer": "高八度",
+   "explanation": "點在上方是高八度，點在下方是低八度。"
+  },
+  {
+   "id": "g6-art-024",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "歌劇《卡門》中有名的〈鬥牛士之歌〉，是哪一位作曲家寫的？",
+   "options": [
+    "比才",
+    "海頓",
+    "莫札特",
+    "蕭邦"
+   ],
+   "answer": "比才",
+   "explanation": "《卡門》是法國作曲家比才的作品。"
+  },
+  {
+   "id": "g6-art-025",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "繪本裡的圖畫和文字，通常怎麼一起說故事？",
+   "options": [
+    "內容完全不相關",
+    "一定要字比圖多",
+    "圖只能畫出人物",
+    "互相配合、補充"
+   ],
+   "answer": "互相配合、補充",
+   "explanation": "文字沒說的可以由圖畫表現，兩者合起來故事更完整。"
+  },
+  {
+   "id": "g6-art-026",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "國樂器常分成吹管、拉弦、彈撥，還有哪一類？",
+   "options": [
+    "鍵盤",
+    "電子",
+    "打擊",
+    "銅管"
+   ],
+   "answer": "打擊",
+   "explanation": "國樂團主要由吹管、拉弦、彈撥、打擊四類樂器組成。"
+  },
+  {
+   "id": "g6-art-027",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "嗩吶和哪一種西方樂器，都是用兩片合在一起的簧片發聲？",
+   "options": [
+    "小號",
+    "長笛",
+    "單簧管",
+    "雙簧管"
+   ],
+   "answer": "雙簧管",
+   "explanation": "這種簧片叫雙簧，雙簧管就是因此得名。"
+  },
+  {
+   "id": "g6-art-028",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "服裝秀常見的長條形舞臺，三面都有觀眾，叫做什麼？",
+   "options": [
+    "伸展式舞臺",
+    "鏡框式舞臺",
+    "旋轉式舞臺",
+    "中心式舞臺"
+   ],
+   "answer": "伸展式舞臺",
+   "explanation": "這種舞臺從後方向前延伸，演員更靠近觀眾，可以從三面欣賞。"
+  },
+  {
+   "id": "g6-art-029",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「巴拉萊卡琴」的琴身是三角形，用手彈奏，它是哪一國的傳統樂器？",
+   "options": [
+    "蘇格蘭",
+    "俄羅斯",
+    "墨西哥",
+    "日本"
+   ],
+   "answer": "俄羅斯",
+   "explanation": "巴拉萊卡琴又叫俄羅斯三角琴，通常有三條弦。"
+  },
+  {
+   "id": "g6-art-030",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "貝多芬的第五號交響曲，常被稱為什麼？",
+   "options": [
+    "驚愕",
+    "英雄",
+    "命運",
+    "田園"
+   ],
+   "answer": "命運",
+   "explanation": "開頭「短、短、短、長」的動機非常有名，常被稱為《命運》。"
+  },
+  {
+   "id": "g6-art-031",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "和傳統歌劇相比，現代音樂劇更常使用哪一種音樂？",
+   "options": [
+    "鑼鼓樂",
+    "流行音樂",
+    "宗教聖歌",
+    "宮廷舞曲"
+   ],
+   "answer": "流行音樂",
+   "explanation": "音樂劇常加入流行、搖滾或爵士風格，也常有說話的對白。"
+  },
+  {
+   "id": "g6-art-032",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "銅版畫先在版上刻出細線再印，印到紙上的油墨原本在版子的哪裡？",
+   "options": [
+    "刻出來的線裡",
+    "網布的孔洞",
+    "版子的背面",
+    "沒有刻的表面"
+   ],
+   "answer": "刻出來的線裡",
+   "explanation": "油墨填進刻線、擦淨表面，再用壓印機壓到紙上，屬於凹版。"
+  },
+  {
+   "id": "g6-art-033",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把物品布置在一個空間裡，讓觀眾走進去感受的藝術，叫做什麼？",
+   "options": [
+    "浮雕",
+    "水墨畫",
+    "裝置藝術",
+    "素描"
+   ],
+   "answer": "裝置藝術",
+   "explanation": "裝置藝術把整個空間當作作品，常使用現成物品。"
+  },
+  {
+   "id": "g6-art-034",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "民謠能反映當地人的生活和文化嗎？",
+   "answer": "是",
+   "explanation": "民謠常唱出人們的工作、感情和家鄉風景。"
+  },
+  {
+   "id": "g6-art-035",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "白底配淺黃色的字，很不容易看清楚，最主要的原因是什麼？",
+   "options": [
+    "紙張太大張",
+    "字數太少了",
+    "白色太鮮豔",
+    "明暗太接近"
+   ],
+   "answer": "明暗太接近",
+   "explanation": "文字和背景的明暗差別越大，越容易閱讀。"
+  },
+  {
+   "id": "g6-art-036",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "舞臺上的「聚光燈」，是用來把整個舞臺照得一樣亮嗎？",
+   "answer": "否",
+   "explanation": "聚光燈的光集中在小範圍，讓觀眾注意某個演員或物品。"
+  },
+  {
+   "id": "g6-art-037",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "京劇和歌劇，都結合了音樂和戲劇嗎？",
+   "answer": "是",
+   "explanation": "兩者都有歌唱和演戲，但唱法、服裝和伴奏樂器不同。"
+  },
+  {
+   "id": "g6-art-038",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "正式演出時，負責發出指令、控制燈光和換景時間的人是誰？",
+   "options": [
+    "舞臺監督",
+    "宣傳人員",
+    "編劇",
+    "服裝設計"
+   ],
+   "answer": "舞臺監督",
+   "explanation": "舞臺監督在演出中統一下指令，讓演出順利進行。"
+  },
+  {
+   "id": "g6-art-039",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "用小調寫的樂曲，聽起來一定都是悲傷的嗎？",
+   "answer": "否",
+   "explanation": "速度、節奏和強弱也會影響感覺，小調也能寫出活潑的音樂。"
+  },
+  {
+   "id": "g6-art-040",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把「火」字的筆畫畫成燃燒的火焰，這是哪一種文字設計方法？",
+   "options": [
+    "只把字放大",
+    "把字左右顛倒",
+    "用外形表現字義",
+    "讓每個字距離更遠"
+   ],
+   "answer": "用外形表現字義",
+   "explanation": "把文字的外形和意思結合，看一眼就能感受到內容。"
+  },
+  {
+   "id": "g6-art-041",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "用「固定唱名法」唱 D 大調音階，第一個音要唱成什麼？",
+   "options": [
+    "Mi",
+    "Re",
+    "Do",
+    "La"
+   ],
+   "answer": "Re",
+   "explanation": "固定唱名法裡 D 音永遠唱 Re，不會因為換調而改變。"
+  },
+  {
+   "id": "g6-art-042",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "演出時配合劇情播放的雨聲、門鈴聲，叫做「音效」嗎？",
+   "answer": "是",
+   "explanation": "音效可以告訴觀眾時間、地點，也能營造氣氛。"
+  },
+  {
+   "id": "g6-art-043",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "國樂器「笙」和一般的笛子相比，最特別的地方是什麼？",
+   "options": [
+    "要用琴弓來拉",
+    "不需要用力吹氣",
+    "只能吹出一個音",
+    "能同時吹出和聲"
+   ],
+   "answer": "能同時吹出和聲",
+   "explanation": "笙有很多根竹管，可以同時讓幾根管子發聲。"
+  },
+  {
+   "id": "g6-art-044",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "高音譜號和低音譜號的第三線，代表的音一樣嗎？",
+   "answer": "否",
+   "explanation": "高音譜號的第三線是 Si，低音譜號的第三線是 Re。"
+  },
+  {
+   "id": "g6-art-045",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "下面哪一種是國樂的吹管樂器？",
+   "options": [
+    "琵琶",
+    "嗩吶",
+    "揚琴",
+    "二胡"
+   ],
+   "answer": "嗩吶",
+   "explanation": "嗩吶用嘴吹奏，前端的喇叭口能讓聲音很響亮。"
+  },
+  {
+   "id": "g6-art-046",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「藍調」音樂，最早是由美國的哪一群人發展出來的？",
+   "options": [
+    "德國移民",
+    "日裔美國人",
+    "非裔美國人",
+    "義大利移民"
+   ],
+   "answer": "非裔美國人",
+   "explanation": "藍調源自美國南方非裔族群的歌曲，後來影響爵士和搖滾。"
+  },
+  {
+   "id": "g6-art-047",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "數字簡譜寫著「3 5 6」，唱名依序是哪一組？",
+   "options": [
+    "Fa、La、Si",
+    "Mi、Fa、Sol",
+    "Re、Fa、Sol",
+    "Mi、Sol、La"
+   ],
+   "answer": "Mi、Sol、La",
+   "explanation": "簡譜的 3 是 Mi、5 是 Sol、6 是 La。"
+  },
+  {
+   "id": "g6-art-048",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "負責規畫展覽主題、挑選展出作品的人，叫做什麼？",
+   "options": [
+    "策展人",
+    "舞臺監督",
+    "經紀人",
+    "攝影師"
+   ],
+   "answer": "策展人",
+   "explanation": "策展人決定展覽想說什麼，並安排作品的展出方式。"
+  },
+  {
+   "id": "g6-art-049",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "美術館要控制展覽室的溫度、溼度和光線，主要原因是什麼？",
+   "options": [
+    "保護作品",
+    "減少觀眾人數",
+    "讓作品變亮",
+    "節省用電"
+   ],
+   "answer": "保護作品",
+   "explanation": "太潮溼或光線太強，會讓紙、布和顏料損壞或褪色。"
+  },
+  {
+   "id": "g6-art-050",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "歌劇的演員，主要用什麼方式表現劇情？",
+   "options": [
+    "操作戲偶",
+    "歌唱",
+    "默劇動作",
+    "朗讀旁白"
+   ],
+   "answer": "歌唱",
+   "explanation": "歌劇結合音樂、戲劇和舞臺美術，角色多半用唱的對話。"
+  },
+  {
+   "id": "g6-art-051",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "歌劇演出時，樂團常坐在舞臺前方較低的樂池裡嗎？",
+   "answer": "是",
+   "explanation": "樂池比舞臺低，樂團才不會擋住觀眾看演員。"
+  },
+  {
+   "id": "g6-art-052",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "國樂器「揚琴」要怎麼演奏？",
+   "options": [
+    "用弓拉琴弦",
+    "用腳踩踏板",
+    "用嘴吹琴管",
+    "用竹槌敲琴弦"
+   ],
+   "answer": "用竹槌敲琴弦",
+   "explanation": "演奏者拿兩支輕巧的竹槌，敲打排列在琴身上的弦。"
+  },
+  {
+   "id": "g6-art-053",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「饒舌」最大的特色是什麼？",
+   "options": [
+    "把每個音拉得很長",
+    "只用樂器演奏",
+    "配合節奏唸歌詞",
+    "一定要多人合唱"
+   ],
+   "answer": "配合節奏唸歌詞",
+   "explanation": "饒舌把歌詞配合節拍有韻律的唸出來，常常會押韻。"
+  },
+  {
+   "id": "g6-art-054",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "精裝繪本裡，黏在封面內側、連接封面和內頁的紙頁叫做什麼？",
+   "options": [
+    "蝴蝶頁",
+    "書背",
+    "封底",
+    "書腰"
+   ],
+   "answer": "蝴蝶頁",
+   "explanation": "蝴蝶頁打開像蝴蝶翅膀，有些繪本會在這裡藏線索。"
+  },
+  {
+   "id": "g6-art-055",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "下面哪一種樂器的樂譜，最常使用低音譜號？",
+   "options": [
+    "小提琴",
+    "高音直笛",
+    "長笛",
+    "大提琴"
+   ],
+   "answer": "大提琴",
+   "explanation": "大提琴音域較低，用低音譜號可以少寫很多加線。"
+  },
+  {
+   "id": "g6-art-056",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "木刻版畫滾上油墨時，油墨會沾在版子的哪裡？",
+   "options": [
+    "刻掉的凹槽裡",
+    "沒有刻掉的地方",
+    "版子的背面",
+    "網布的孔洞"
+   ],
+   "answer": "沒有刻掉的地方",
+   "explanation": "刻掉的地方凹下去，沾不到油墨，所以木刻版畫屬於凸版。"
+  },
+  {
+   "id": "g6-art-057",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "音樂裡的「對比」，可以用強和弱、快和慢來表現嗎？",
+   "answer": "是",
+   "explanation": "強弱、快慢、高低的不同，都能讓樂曲產生對比。"
+  },
+  {
+   "id": "g6-art-058",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "版畫作品下方用鉛筆寫著「3/20」，最可能表示什麼？",
+   "options": [
+    "放大 20 倍",
+    "用了 3 到 20 色",
+    "印 20 張的第 3 張",
+    "3 月 20 日完成"
+   ],
+   "answer": "印 20 張的第 3 張",
+   "explanation": "分母是這一版印的總張數，分子是這一張的編號。"
+  },
+  {
+   "id": "g6-art-059",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "「三味線」是哪一個國家的傳統樂器？",
+   "options": [
+    "印度",
+    "日本",
+    "西班牙",
+    "越南"
+   ],
+   "answer": "日本",
+   "explanation": "三味線有三條弦，用撥子彈奏，常為歌舞伎伴奏。"
+  },
+  {
+   "id": "g6-art-060",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "長笛現在大多用金屬做成，在管弦樂團裡屬於哪一類樂器？",
+   "options": [
+    "木管樂器",
+    "打擊樂器",
+    "銅管樂器",
+    "弦樂器"
+   ],
+   "answer": "木管樂器",
+   "explanation": "分類看的是發聲方式和歷史，長笛早期是木頭做的。"
+  },
+  {
+   "id": "g6-art-061",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "每拍一張照片就把黏土人偶移動一點，再連續播放，這是哪一種動畫？",
+   "options": [
+    "手翻書",
+    "廣播劇",
+    "紀錄片",
+    "定格動畫"
+   ],
+   "answer": "定格動畫",
+   "explanation": "定格動畫一格一格拍攝，黏土、紙片和玩具都可以當主角。"
+  },
+  {
+   "id": "g6-art-062",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "和在大劇場演出相比，拍臉部特寫時，演員的表演通常要怎麼調整？",
+   "options": [
+    "動作越大越好",
+    "每句臺詞用力喊",
+    "動作和表情細微些",
+    "一直看著鏡頭"
+   ],
+   "answer": "動作和表情細微些",
+   "explanation": "鏡頭會把臉放大，太誇張的表情會顯得不自然。"
+  },
+  {
+   "id": "g6-art-063",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "不在一般劇場裡，直接利用校園、街道等真實場所來演出，叫做什麼？",
+   "options": [
+    "鏡框式劇場",
+    "皮影戲",
+    "廣播劇",
+    "環境劇場"
+   ],
+   "answer": "環境劇場",
+   "explanation": "環境劇場打破舞臺和觀眾席的界線，空間也參與說故事。"
+  },
+  {
+   "id": "g6-art-064",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "劇團裡，負責製作海報、發布演出消息的是哪一組？",
+   "options": [
+    "燈光組",
+    "宣傳組",
+    "音效組",
+    "道具組"
+   ],
+   "answer": "宣傳組",
+   "explanation": "宣傳組讓大家知道演出的時間、地點和內容。"
+  },
+  {
+   "id": "g6-art-065",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "在白色背景上，深藍色的字比淺灰色的字更容易看清楚嗎？",
+   "answer": "是",
+   "explanation": "深藍和白色的明暗差別大，文字會更清楚。"
+  },
+  {
+   "id": "g6-art-066",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "快速翻動一張張有點不同的圖，看起來會動，和眼睛的哪種現象有關？",
+   "options": [
+    "視覺暫留",
+    "色盲",
+    "散光",
+    "近視"
+   ],
+   "answer": "視覺暫留",
+   "explanation": "影像消失後，眼睛還會留下短暫的印象，讓圖片連成動作。"
+  },
+  {
+   "id": "g6-art-067",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "一般的管弦樂團裡，人數最多的是哪一組樂器？",
+   "options": [
+    "打擊樂器",
+    "銅管樂器",
+    "弦樂器",
+    "木管樂器"
+   ],
+   "answer": "弦樂器",
+   "explanation": "弦樂器音量較小，所以需要較多人，通常坐在樂團前方。"
+  },
+  {
+   "id": "g6-art-068",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "畫大人正面的臉時，眼睛大約在整個頭（頭頂到下巴）的哪個高度？",
+   "options": [
+    "靠近下巴",
+    "上面四分之一",
+    "靠近頭頂",
+    "大約一半的地方"
+   ],
+   "answer": "大約一半的地方",
+   "explanation": "很多人會把眼睛畫太高，忘了頭頂和頭髮也占了空間。"
+  },
+  {
+   "id": "g6-art-069",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "「編劇」的主要工作，是在演出時操作燈光嗎？",
+   "answer": "否",
+   "explanation": "編劇負責寫劇本，操作燈光的是燈光人員。"
+  },
+  {
+   "id": "g6-art-070",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "樂譜開頭寫著「Allegro」，表示要用哪一種速度演奏？",
+   "options": [
+    "中板",
+    "快板",
+    "慢板",
+    "行板"
+   ],
+   "answer": "快板",
+   "explanation": "Allegro 是義大利文，表示快板，要奏得輕快。"
+  },
+  {
+   "id": "g6-art-071",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "莫札特的歌劇《魔笛》裡，身穿羽毛衣、愛說笑的帕帕基諾，是做什麼工作的？",
+   "options": [
+    "捕鳥人",
+    "漁夫",
+    "鐵匠",
+    "樵夫"
+   ],
+   "answer": "捕鳥人",
+   "explanation": "帕帕基諾靠捕鳥維生，他唱的〈我是快樂的捕鳥人〉很有名。"
+  },
+  {
+   "id": "g6-art-072",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "達文西的名畫〈蒙娜麗莎〉，收藏在哪一座博物館？",
+   "options": [
+    "國立故宮博物院",
+    "大英博物館",
+    "法國羅浮宮",
+    "紐約現代美術館"
+   ],
+   "answer": "法國羅浮宮",
+   "explanation": "〈蒙娜麗莎〉收藏在法國巴黎的羅浮宮。"
+  },
+  {
+   "id": "g6-art-073",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "用圓滑線連起幾個不同高度的音，要奏得連貫、不中斷嗎？",
+   "answer": "是",
+   "explanation": "圓滑線表示這些音要圓滑連接，中間不要斷開。"
+  },
+  {
+   "id": "g6-art-074",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "普羅科菲夫的《彼得與狼》裡，靈活飛翔的小鳥用哪一種樂器表現？",
+   "options": [
+    "長笛",
+    "低音管",
+    "法國號",
+    "定音鼓"
+   ],
+   "answer": "長笛",
+   "explanation": "長笛聲音高又清亮，很適合表現小鳥。"
+  },
+  {
+   "id": "g6-art-075",
+   "difficulty": "hard",
+   "type": "boolean",
+   "text": "攝影技術剛發明時，拍出來的就是彩色照片嗎？",
+   "answer": "否",
+   "explanation": "早期的照片是單色的，彩色攝影後來才慢慢發展出來。"
+  },
+  {
+   "id": "g6-art-076",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "邦戈鼓和康加鼓，最常出現在哪一種音樂裡？",
+   "options": [
+    "日本雅樂",
+    "京劇音樂",
+    "拉丁音樂",
+    "歌仔戲音樂"
+   ],
+   "answer": "拉丁音樂",
+   "explanation": "這兩種鼓和古巴音樂關係密切，都用手直接拍打。"
+  },
+  {
+   "id": "g6-art-077",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "數字簡譜中，數字「1」代表哪一個唱名？",
+   "options": [
+    "Re",
+    "Mi",
+    "La",
+    "Do"
+   ],
+   "answer": "Do",
+   "explanation": "簡譜用 1 到 7 代表 Do 到 Si。"
+  },
+  {
+   "id": "g6-art-078",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "樂譜上寫著「Fine」，表示什麼？",
+   "options": [
+    "從這裡開始",
+    "樂曲到此結束",
+    "聲音要變強",
+    "速度要變快"
+   ],
+   "answer": "樂曲到此結束",
+   "explanation": "Fine 是義大利文「結束」的意思，常和 D.C. 一起使用。"
+  },
+  {
+   "id": "g6-art-079",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "「黑盒子劇場」最大的特色是什麼？",
+   "options": [
+    "布景固定不能更換",
+    "觀眾只能坐在正面",
+    "座位和舞臺可變動",
+    "一定要有大型樂池"
+   ],
+   "answer": "座位和舞臺可變動",
+   "explanation": "黑盒子是空曠的黑色空間，可以依照演出改變觀眾席位置。"
+  },
+  {
+   "id": "g6-art-080",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "製作繪本前先畫「分鏡表」，主要目的是什麼？",
+   "options": [
+    "介紹作者生平",
+    "計算印刷的費用",
+    "檢查有沒有錯字",
+    "規畫每頁的畫面"
+   ],
+   "answer": "規畫每頁的畫面",
+   "explanation": "分鏡表用小圖排出每頁內容，可以先檢查故事順不順。"
+  },
+  {
+   "id": "g6-art-081",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "動畫每秒播放的圖越多，動作看起來就越不流暢嗎？",
+   "answer": "否",
+   "explanation": "每秒的圖越多，每張之間的變化越小，動作就越流暢。"
+  },
+  {
+   "id": "g6-art-082",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "高音譜號又叫 G 譜號，那麼低音譜號又叫做什麼譜號？",
+   "options": [
+    "A 譜號",
+    "F 譜號",
+    "C 譜號",
+    "D 譜號"
+   ],
+   "answer": "F 譜號",
+   "explanation": "低音譜號的兩個點夾著第四線，那條線就是 F 音。"
+  },
+  {
+   "id": "g6-art-083",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "管弦樂團演奏時，站在前面用手勢帶領大家的人是誰？",
+   "options": [
+    "指揮",
+    "導演",
+    "舞臺監督",
+    "編劇"
+   ],
+   "answer": "指揮",
+   "explanation": "指揮用手勢和指揮棒，提示速度、強弱和進入的時間。"
+  },
+  {
+   "id": "g6-art-084",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "管弦樂團演奏前調音，通常由哪一種樂器先吹出 A 音？",
+   "options": [
+    "長笛",
+    "法國號",
+    "小號",
+    "雙簧管"
+   ],
+   "answer": "雙簧管",
+   "explanation": "雙簧管的音高穩定、聲音清楚，所以大家跟著它調音。"
+  },
+  {
+   "id": "g6-art-085",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "戲劇演出中，負責指導演員排練、決定整體呈現方式的人是誰？",
+   "options": [
+    "導演",
+    "編劇",
+    "售票員",
+    "道具管理"
+   ],
+   "answer": "導演",
+   "explanation": "導演把劇本變成舞臺上的畫面，並和各組溝通。"
+  },
+  {
+   "id": "g6-art-086",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "定音鼓是管弦樂團裡的銅管樂器嗎？",
+   "answer": "否",
+   "explanation": "定音鼓是打擊樂器，可以調出固定的音高。"
+  },
+  {
+   "id": "g6-art-087",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "「速寫」最主要的特色是什麼？",
+   "options": [
+    "只能畫靜止的東西",
+    "很快抓住特徵",
+    "細細描繪每個細節",
+    "一定要塗滿顏色"
+   ],
+   "answer": "很快抓住特徵",
+   "explanation": "速寫用簡單的線條，在短時間內畫下姿態和重點。"
+  },
+  {
+   "id": "g6-art-088",
+   "difficulty": "normal",
+   "type": "boolean",
+   "text": "海報要讓遠處的人看清楚，標題適合用又細又小的字嗎？",
+   "answer": "否",
+   "explanation": "標題要夠大、筆畫夠清楚，遠處的人才看得見。"
+  },
+  {
+   "id": "g6-art-089",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "演出結束後，演員回到臺上向觀眾行禮，叫做什麼？",
+   "options": [
+    "換景",
+    "走位",
+    "謝幕",
+    "彩排"
+   ],
+   "answer": "謝幕",
+   "explanation": "謝幕是向觀眾表達感謝，觀眾也會鼓掌回應。"
+  },
+  {
+   "id": "g6-art-090",
+   "difficulty": "easy",
+   "type": "boolean",
+   "text": "把別人畫的插圖放進自己要公開的海報，通常要先得到同意嗎？",
+   "answer": "是",
+   "explanation": "插圖受到著作權保護，公開使用前通常要先取得授權。"
+  },
+  {
+   "id": "g6-art-091",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "設計活動海報時，標題字通常要怎麼安排？",
+   "options": [
+    "藏在角落",
+    "小而密集",
+    "和背景同色",
+    "大而醒目"
+   ],
+   "answer": "大而醒目",
+   "explanation": "標題要讓人遠遠就看見，才知道海報在說什麼。"
+  },
+  {
+   "id": "g6-art-092",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "繪本中，一張圖連續畫滿左右兩頁，這種安排叫做什麼？",
+   "options": [
+    "版權頁",
+    "跨頁",
+    "書背",
+    "封底"
+   ],
+   "answer": "跨頁",
+   "explanation": "跨頁的畫面寬，適合表現壯觀的場景或重要的情節。"
+  },
+  {
+   "id": "g6-art-093",
+   "difficulty": "easy",
+   "type": "choice",
+   "text": "劇中兩個角色想法不同、互相對抗，在戲劇裡稱為什麼？",
+   "options": [
+    "布景",
+    "謝幕",
+    "衝突",
+    "旁白"
+   ],
+   "answer": "衝突",
+   "explanation": "有了衝突，故事才有張力，讓人想知道後來怎麼樣。"
+  },
+  {
+   "id": "g6-art-094",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "a 小調音階是從哪一個唱名（固定唱名）開始？",
+   "options": [
+    "La",
+    "Do",
+    "Sol",
+    "Mi"
+   ],
+   "answer": "La",
+   "explanation": "音名 A 的固定唱名是 La，所以 a 小調從 La 開始。"
+  },
+  {
+   "id": "g6-art-095",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一位波蘭作曲家寫了很多鋼琴曲，被稱為「鋼琴詩人」？",
+   "options": [
+    "韓德爾",
+    "蕭邦",
+    "比才",
+    "貝多芬"
+   ],
+   "answer": "蕭邦",
+   "explanation": "蕭邦的作品幾乎都和鋼琴有關，例如夜曲、練習曲。"
+  },
+  {
+   "id": "g6-art-096",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "哪一位作曲家聽力漸漸喪失，後來仍完成了第九號交響曲《合唱》？",
+   "options": [
+    "韓德爾",
+    "蕭邦",
+    "貝多芬",
+    "比才"
+   ],
+   "answer": "貝多芬",
+   "explanation": "貝多芬後來幾乎聽不見，仍靠內心的聽覺繼續作曲。"
+  },
+  {
+   "id": "g6-art-097",
+   "difficulty": "hard",
+   "type": "choice",
+   "text": "動畫每秒播放 12 張圖，要做 5 秒的動畫，需要幾張圖？",
+   "options": [
+    "50 張",
+    "24 張",
+    "17 張",
+    "60 張"
+   ],
+   "answer": "60 張",
+   "explanation": "每秒 12 張，5 秒就是 12 乘以 5，共 60 張。"
+  },
+  {
+   "id": "g6-art-098",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "把重要的內容放大、次要的內容縮小，主要是在安排版面的什麼？",
+   "options": [
+    "主從關係",
+    "紙張厚薄",
+    "印刷張數",
+    "色彩冷暖"
+   ],
+   "answer": "主從關係",
+   "explanation": "大小有差別，讀者就知道先看哪裡、再看哪裡。"
+  },
+  {
+   "id": "g6-art-099",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "演員扮演和自己性別不同的角色，現在一般常稱為什麼？",
+   "options": [
+    "即興",
+    "謝幕",
+    "反串",
+    "走位"
+   ],
+   "answer": "反串",
+   "explanation": "傳統戲曲裡，反串原本是指演出自己本行以外的角色。"
+  },
+  {
+   "id": "g6-art-100",
+   "difficulty": "normal",
+   "type": "choice",
+   "text": "用「設計思考」改造遊戲場，第一步通常要先做什麼？",
+   "options": [
+    "直接發表成果",
+    "馬上動工蓋好",
+    "先選油漆顏色",
+    "了解使用者需要"
+   ],
+   "answer": "了解使用者需要",
+   "explanation": "先觀察、訪問會使用的人，才知道要解決什麼問題。"
+  }
+ ],
+ "off": [],
+ "updatedAt": 1798416000000
+}

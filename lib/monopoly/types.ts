@@ -110,7 +110,6 @@ export interface PlayerInput {
 export type EndCondition =
   | { type: "time"; minutes: number }
   | { type: "moneyGoal"; amount: number }
-  | { type: "lastOneStanding" }
   | { type: "laps"; count: number };
 
 export interface GameSettings {
@@ -123,6 +122,7 @@ export interface GameSettings {
   differentiated?: boolean; // 差異化教學：開啟才依玩家難度出題；舊 persist 沒有 = 關閉
   endCondition: EndCondition;
   bonuses?: BonusSettings; // 結算加分；有列出的項目才算，舊 persist 沒有 = 不加分
+  ordered?: boolean; // 出題依照題庫順序；舊 persist 沒有 = 隨機
 }
 
 // === 結算加分 ===
@@ -147,17 +147,27 @@ export const BONUS_KEYS: BonusKey[] = [
   "mostFate",
 ];
 
-// 設定頁與結算畫面共用的文案；unit 是 NumberField 後面的單位說明
-export const BONUS_LABEL: Record<BonusKey, { title: string; unit: string }> = {
-  land: { title: "買到的土地", unit: "每塊" },
-  house: { title: "蓋的房子", unit: "每棟" },
+// 短局自動算、老師不能改（金額見 lengthBonus）
+export const FIXED_BONUS_KEYS: BonusKey[] = ["land", "house"];
+// 老師可以勾要不要算的
+export const OPTIONAL_BONUS_KEYS = BONUS_KEYS.filter((k) => !FIXED_BONUS_KEYS.includes(k));
+
+// 結算揭曉的項目；紳士風度（晚出發補償）由局長與人數決定，不是設定，所以不進 BONUS_KEYS 與分享連結
+export type AwardKey = BonusKey | "lateStart";
+
+// 設定頁與結算畫面共用的文案；unit 是金額前面的單位說明，
+// note 說明為什麼加，只有設定頁寫在標題後面的括號裡
+export const BONUS_LABEL: Record<AwardKey, { title: string; unit: string; note?: string }> = {
+  land: { title: "大地主", unit: "每塊", note: "買地平衡補償" },
+  house: { title: "大建商", unit: "每棟", note: "買房平衡補償" },
   mostCorrect: { title: "答對最多題", unit: "最多的人" },
   mostJail: { title: "進最多次監獄", unit: "最多的人" },
   mostChance: { title: "遇到最多次機會", unit: "最多的人" },
   mostFate: { title: "遇到最多次命運", unit: "最多的人" },
+  lateStart: { title: "紳士風度", unit: "每晚一位", note: "晚出發平衡補償" },
 };
 
-// 打勾時帶入的金額
+// 每項加分的固定金額
 export const BONUS_DEFAULT: Record<BonusKey, number> = {
   land: 500,
   house: 300,
@@ -179,12 +189,62 @@ export const DEFAULT_SETTINGS: GameSettings = {
   playerCount: 4,
   startingMoney: 8000,
   diceCount: 2,
-  passStartBonus: 2000,
+  passStartBonus: 1500,
   passStartQuiz: true,
-  passStartQuizBonus: 3000,
+  passStartQuizBonus: 2500,
   differentiated: false,
   endCondition: { type: "time", minutes: 40 },
 };
+
+// 結束條件能選的值；比 20 分鐘短的局買地來不及回本，不開放
+export const END_MINUTES = [20, 30, 40, 60];
+export const END_LAPS = [3, 5];
+export const GOAL_MONEY = 20000;
+
+/** 短局收不到幾次過路費，買地會虧，用土地與房子的加分補；40 分鐘以上不用補，補了領先者反而追不到 */
+export function lengthBonus(ec: EndCondition, playerCount: number): BonusSettings {
+  // 圈數局的長短看總圈數：4 人 3 圈約 22 分鐘、6 人 3 圈約 29 分鐘
+  const laps = ec.type === "laps" ? ec.count * playerCount : Infinity;
+  const minutes = ec.type === "time" ? ec.minutes : Infinity;
+  // 2 人 3 圈只有 13 分鐘，過路費幾乎收不到，土地要加更多才值得買
+  if (laps <= 6) return { land: 1000, house: 300 };
+  if (minutes <= 20 || laps <= 12) return { land: 500, house: 300 };
+  if (minutes <= 30 || laps <= 18) return { land: 300, house: 300 };
+  return {};
+}
+
+/**
+ * 先出發的人先搶到空地，時間到才結算的局給後面的人補錢：每晚一位多這麼多。
+ * 人越多，末位累積越多，單價要越低；局越長地產差距越大，補越多。取比拉平略低的值，不讓末位反過來有利
+ * （scripts/monopoly-sim/seats.mjs）。
+ */
+export function lateStartStep(ec: EndCondition, playerCount: number): number {
+  if (ec.type !== "time") return 0;
+  const base = playerCount <= 4 ? 600 : playerCount <= 6 ? 400 : playerCount <= 10 ? 300 : 200;
+  return Math.floor((base * ec.minutes) / 40 / 50) * 50;
+}
+
+const nearest = (options: number[], n: number) =>
+  options.reduce((best, o) => (Math.abs(o - n) < Math.abs(best - n) ? o : best));
+
+/** 金額不開放老師調：舊存檔與舊分享連結帶來的數字一律換成現在的；已拿掉的「最後存活者」改成預設時間 */
+export function fixedRules(s: GameSettings): GameSettings {
+  const ec = s.endCondition as EndCondition | { type: "lastOneStanding" };
+  const endCondition: EndCondition =
+    ec.type === "time"
+      ? { type: "time", minutes: nearest(END_MINUTES, ec.minutes) }
+      : ec.type === "laps"
+        ? { type: "laps", count: nearest(END_LAPS, ec.count) }
+        : ec.type === "moneyGoal"
+          ? { type: "moneyGoal", amount: GOAL_MONEY }
+          : DEFAULT_SETTINGS.endCondition;
+  const bonuses = lengthBonus(endCondition, s.playerCount);
+  for (const k of OPTIONAL_BONUS_KEYS) if ((s.bonuses?.[k] ?? 0) > 0) bonuses[k] = BONUS_DEFAULT[k];
+  const { startingMoney, passStartBonus, passStartQuizBonus } = DEFAULT_SETTINGS;
+  const next: GameSettings = { ...s, startingMoney, passStartBonus, passStartQuizBonus, endCondition, bonuses };
+  if (Object.keys(bonuses).length === 0) delete next.bonuses;
+  return next;
+}
 
 // 玩家代表色。此陣列的「順序」即是設定頁顏色選擇器的顯示順序，
 // 要調整排列直接改這裡即可（目前依色系排：紅→橙→黃→綠→青→藍→紫→粉→灰）。
@@ -280,6 +340,7 @@ export interface GameState {
   pendingAction: PendingAction;
   startedAt: number | null;
   lapsByPlayer: Record<string, number>;
+  timeUp?: boolean; // 限時局真的玩到時間到才有；提前結束的局沒有，不給晚出發補償
   cutsceneEvents?: CutsceneEvent[]; // 近期過場事件佇列（依序播放；seq 遞增供 UI 去重）
   stats?: Record<string, PlayerStats>; // 依玩家 id；舊 persist 的局沒有 = 全部 0
 }

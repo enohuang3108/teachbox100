@@ -1,0 +1,22 @@
+{
+  "cannon": { "path": "/quiz/cannon", "three": "/three/cannon", "setup": true },
+  "coin-intro": { "path": "/coin/introduction", "three": "/three/coin-intro", "scene": false },
+  "coin-hub": { "path": "/coin", "three": "/three/coin-hub", "practice": true },
+  "clock": { "path": "/clock/current-time", "three": "/three/clock", "setup": true, "practice": true },
+  "coin-buy": { "path": "/coin/buy", "three": "/three/coin-buy", "setup": true, "practice": true },
+  "coin-change": { "path": "/coin/change", "three": "/three/coin-change", "setup": true, "practice": true },
+  "coin-equivalent": { "path": "/coin/equivalent", "three": "/three/coin-equivalent", "setup": true, "practice": true },
+  "coin-value": { "path": "/coin/value", "three": "/three/coin-value", "setup": true, "practice": true },
+  "multiplication": { "path": "/multiplication", "three": "/three/multiplication", "setup": true, "practice": true },
+  "noise": { "path": "/noise", "three": "/three/noise", "setup": true, "practice": true },
+  "scoreboard": { "path": "/scoreboard", "three": "/three/scoreboard", "setup": true, "practice": true },
+  "coin-pay": { "path": "/coin/pay", "three": "/three/coin-pay", "setup": true, "practice": true },
+  "draw": { "path": "/draw", "also": ["/draw/wheel", "/draw/gacha", "/draw/ladder", "/draw/ichiban", "/draw/dice"], "three": "/three/draw", "setup": true, "export": { "global": "__draw" } },
+  "home": { "path": "/", "three": "/three/home" },
+  "rail-rush": { "path": "/rail-rush", "three": "/three/rail-rush", "setup": true, "scene": false },
+  "monopoly": { "path": "/monopoly", "three": "/three/monopoly", "setup": true, "export": { "global": "__monopoly" } },
+  "morris": { "path": "/quiz/morris", "three": "/three/morris", "setup": true, "export": { "global": "__morris" } },
+  "quest": { "path": "/quiz/quest", "three": "/three/quest", "setup": true, "export": { "global": "__quest" } },
+  "territory": { "path": "/quiz/territory", "three": "/three/territory", "setup": true, "export": { "global": "__territory" } },
+  "ultimate-password": { "path": "/ultimate-password", "three": "/three/ultimate-password", "setup": true, "export": { "global": "__password" } }
+}

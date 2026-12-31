@@ -73,14 +73,14 @@ export const FATE_CARDS: Card[] = [
   {
     id: "f1",
     deck: "fate",
-    text: "違規停車被開單，罰款 $1000",
-    effect: { kind: "money", amount: -1000 },
+    text: "違規停車被開單，罰款 $1500",
+    effect: { kind: "money", amount: -1500 },
   },
   {
     id: "f2",
     deck: "fate",
-    text: "繳交所得稅，罰款 $1500",
-    effect: { kind: "money", amount: -1500 },
+    text: "繳交所得稅，罰款 $2000",
+    effect: { kind: "money", amount: -2000 },
   },
   {
     id: "f3",
@@ -103,11 +103,11 @@ export const FATE_CARDS: Card[] = [
   {
     id: "f6",
     deck: "fate",
-    text: "突擊測驗：答錯罰 $1000（答對沒事）",
+    text: "突擊測驗：答錯罰 $1500（答對沒事）",
     effect: {
       kind: "quiz",
       reward: 0,
-      onWrong: { kind: "money", amount: 1000 },
+      onWrong: { kind: "money", amount: 1500 },
     },
   },
   {
@@ -119,8 +119,8 @@ export const FATE_CARDS: Card[] = [
   {
     id: "f8",
     deck: "fate",
-    text: "厄運降臨！擲骰子，點數 ×$300 罰款",
-    effect: { kind: "diceReward", perPip: -300 },
+    text: "厄運降臨！擲骰子，點數 ×$500 罰款",
+    effect: { kind: "diceReward", perPip: -500 },
   },
   {
     id: "f9",
@@ -131,8 +131,8 @@ export const FATE_CARDS: Card[] = [
   {
     id: "f10",
     deck: "fate",
-    text: "補繳水電費，罰款 $800",
-    effect: { kind: "money", amount: -800 },
+    text: "補繳水電費，罰款 $1200",
+    effect: { kind: "money", amount: -1200 },
   },
 ];
 
