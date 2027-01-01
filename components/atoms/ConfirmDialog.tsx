@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/atoms/shadcn/button";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * 會弄丟進度的動作先問一次。用原生 dialog：放在 #game-stage 裡，全螢幕時也看得到，Esc 等於取消。
@@ -45,6 +45,10 @@ export function ConfirmDialog({
     // 後面開著的 Radix 視窗會把其他東西都對報讀軟體藏起來，這個疊在最上面，要看得到
     dialog.current?.removeAttribute("aria-hidden");
   }, [open]);
+  // 沒打開過就不放內容：關著的 dialog 文字也在伺服器的 HTML 裡，每頁開頭都會多出「要登出嗎？」給搜尋引擎讀。
+  // 打開過就留著，關閉那一刻字才不會先消失
+  const [opened, setOpened] = useState(open);
+  if (open && !opened) setOpened(true);
   return (
     <dialog
       ref={dialog}
@@ -59,7 +63,7 @@ export function ConfirmDialog({
       // 後面開著 Radix 的視窗時，它把整頁的滑鼠都關掉了，這裡要自己打開
       className="bg-card text-foreground pointer-events-auto backdrop:bg-ink/40 m-auto w-[min(26rem,calc(100vw-1.5rem))] rounded-2xl"
     >
-      <div className="p-6">
+      {opened && <div className="p-6">
         <p className="text-h3 text-ink">{title}</p>
         <p className="text-body text-ink-soft mt-2">{description}</p>
         {extra}
@@ -72,7 +76,7 @@ export function ConfirmDialog({
             {confirm}
           </Button>
         </div>
-      </div>
+      </div>}
     </dialog>
   );
 }

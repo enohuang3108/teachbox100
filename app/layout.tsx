@@ -20,7 +20,8 @@ import type React from "react";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // robots.txt 只擋爬取，已經進索引的頁要靠 noindex 才會被移除
-  robots: INDEXABLE ? undefined : { index: false, follow: false },
+  // 搜尋結果可以用大張縮圖，沒寫的話由 Google 決定大小
+  robots: INDEXABLE ? { index: true, follow: true, "max-image-preview": "large" } : { index: false, follow: false },
   // Search Console 與 Bing Webmaster 的 meta 驗證碼，沒設就不輸出
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
@@ -106,7 +107,8 @@ export default function RootLayout({
         <body
           className="font-sans m-0 overflow-x-hidden p-0"
         >
-          <div className="hidden noscript:block">
+          {/* 每頁 HTML 最前面都是這段，data-nosnippet 讓它不會變成搜尋結果或 AI 摘要的文字 */}
+          <div data-nosnippet className="hidden noscript:block">
             <div className="fixed inset-0 bg-warning-soft z-(--z-modal) flex items-center justify-center p-4">
               <div className="max-w-md mx-auto bg-card rounded-lg shadow-lg p-6 text-center">
                 <div className="mb-4">

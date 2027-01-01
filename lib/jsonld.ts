@@ -94,6 +94,7 @@ export function getLearningResourceSchema(pageKey: string): JsonLdSchema {
     "educationalUse": "instruction",
     "learningResourceType": "interactive game",
     "teaches": seo?.teaches,
+    "dateModified": seo?.updated,
     // 課綱對應：頁面上 UnitSeoSection 有渲染同一份，schema 才不是空口說
     "educationalAlignment": seo?.curriculum?.map((code) => ({
       "@type": "AlignmentObject",
@@ -166,6 +167,7 @@ export function getHubSchema(hubKey: string): JsonLdSchema {
     "@type": "CollectionPage",
     "name": hub.title,
     "url": `${BASE_URL}${hub.path}`,
+    "dateModified": pageSeo[hubKey]?.updated,
     "inLanguage": "zh-TW",
     "audience": COMMON_AUDIENCE,
     "isPartOf": {

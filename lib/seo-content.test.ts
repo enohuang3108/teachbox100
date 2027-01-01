@@ -29,6 +29,19 @@ describe("每頁都有 SEO 文案", () => {
   });
 });
 
+describe("內容更新日", () => {
+  // 進 sitemap 的 lastmod 與 schema 的 dateModified，寫錯格式搜尋引擎會整個不信
+  it("是真的日期，而且不在未來", () => {
+    const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    const wrong = seoKeys.filter((key) => {
+      const date = new Date(pageSeo[key].updated);
+      return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== pageSeo[key].updated || pageSeo[key].updated > tomorrow;
+    });
+
+    expect(wrong).toEqual([]);
+  });
+});
+
 describe("分享縮圖", () => {
   // 圖上印著單元名稱與標語。紅了就跑 node scripts/og-image.mjs <key>
   it("每頁都有，而且名稱與標語是現在的", () => {
