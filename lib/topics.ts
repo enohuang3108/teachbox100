@@ -10,7 +10,7 @@ export interface Topic {
   path: string;
   /** 內容最後一次真的改動的日期，sitemap 的 lastmod 讀這裡 */
   updated: string;
-  /** 首頁頁尾連結的字 */
+  /** 首頁教具格子下面那行連結的字 */
   name: string;
   title: string;
   heading: string;

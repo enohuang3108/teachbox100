@@ -69,9 +69,9 @@ function Tags({ title, options, value, fits, onChange }: {
  * 首頁最下面的「找教具」：24 個單元一次全列（都在 HTML 裡，爬蟲讀得到），上面三組標籤可以一起選。
  * 電腦三欄，每欄 2×4 張圖，圖跟著螢幕高度縮，一屏看完；不符合的變淡、位置不動。
  * 手機一路往下滑，不符合的收起來，才不用滑過一堆淡掉的圖。
- * 「我的教材」用視窗開同一份（FindToolsDialog），heading 是視窗的標題
+ * 「我的教材」用視窗開同一份（FindToolsDialog），heading 是視窗的標題。more 是教具格子下面那行，首頁才有
  */
-export function HomeCatalog({ heading }: { heading?: ReactNode }) {
+export function HomeCatalog({ heading, more }: { heading?: ReactNode; more?: ReactNode }) {
   const [picks, setPicks] = useState(ANY);
   // server 不知道選了什麼，第一次 render 一律全部；在畫出來之前換過去，不會閃
   useLayoutEffect(() => setPicks(readPicks()), []);
@@ -158,6 +158,7 @@ export function HomeCatalog({ heading }: { heading?: ReactNode }) {
 
       {!heading && (
         <div className="home-more">
+          {more}
           <p>
             還缺哪一件教具？
             <FeedbackButton className="home-link" label="寫給我們" />

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { topics } from "../lib/topics";
 import { withoutScene } from "./without-webgl";
 
-test("主題頁的內容在伺服器的 HTML 裡、進 sitemap，首頁頁尾連得到", async ({ page, request }) => {
+test("主題頁的內容在伺服器的 HTML 裡、進 sitemap，首頁教具格子下面連得到", async ({ page, request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   await withoutScene(page);
   await page.goto("/");

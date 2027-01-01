@@ -171,7 +171,7 @@ def fonts():
     hero = font(chars(HERO_TEXT), PUBLIC / "hero.woff2")
     # 留一個 A，合併才找得到英數那片當底
     opening = font((chars((ROOT / "components/home/stage.ts").read_text()) | chars(OPEN_TEXT + glyphs)) - hero | {ord("A")}, PUBLIC / "open.woff2") - hero
-    topics = " ".join(re.findall(r'^    name: "(.*?)"', (ROOT / "lib/topics.ts").read_text(), re.M))  # 頁尾的主題頁連結
+    topics = " ".join(re.findall(r'^    name: "(.*?)"', (ROOT / "lib/topics.ts").read_text(), re.M))  # 教具格子下面的主題頁連結
     everything = chars(unit_names() + topics) | chars("".join((ROOT / f).read_text() for f in TEXT_SOURCES))
     rest = font((everything - opening - hero) | {ord("A")}, OUT / "home-text.woff2") - opening - hero
 
