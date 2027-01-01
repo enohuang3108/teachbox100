@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
 import { useZhuyin } from "@/lib/zhuyin";
 import { Accessibility, Library, SlidersHorizontal } from "lucide-react";
 
-/** 要當場判對錯：只出選擇與是非 */
+/** 要當場判對錯：只出選擇、是非與填空 */
 const playableAll = (questions: Question[]) => questions.filter((question) => question.type !== "short");
 
 export function SetupPanel({
@@ -50,7 +50,7 @@ export function SetupPanel({
   const blocker =
     playable === 0
       ? playableAll(active).length === 0
-        ? "這份題庫沒有選擇或是非題"
+        ? "這份題庫沒有選擇、是非或填空題"
         : "這個難度上限沒有題目，請調高難度上限"
       : null;
 

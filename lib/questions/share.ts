@@ -1,6 +1,7 @@
 import { clean, fail, GS, num, US } from "@/lib/share/codec";
 import {
   DIFFICULTIES,
+  hasOptions,
   type Difficulty,
   type Question,
   type QuestionType,
@@ -16,6 +17,7 @@ import {
 const TYPE_CODE: Record<QuestionType, string> = {
   choice: "c",
   boolean: "b",
+  blank: "f",
   short: "s",
 };
 
@@ -28,7 +30,7 @@ export function questionRow(q: Question): string {
     TYPE_CODE[q.type],
     clean(q.text),
     (q.options ?? []).map(clean).join(GS),
-    // 選擇題存選項索引，不重複存一份答案文字
+    // 有選項的存索引，不重複存一份答案文字
     q.options ? q.options.indexOf(q.answer) : clean(q.answer),
     clean(q.explanation ?? ""),
     diffCode(q.difficulty),
@@ -41,7 +43,7 @@ export function questionFrom(row: string, i: number): Question {
     (k) => TYPE_CODE[k] === t,
   );
   if (!type || !text) fail();
-  const options = type === "choice" ? opts.split(GS) : undefined;
+  const options = hasOptions(type) ? opts.split(GS) : undefined;
   const difficulty = readDiff(d);
   return {
     id: `q${i}`,

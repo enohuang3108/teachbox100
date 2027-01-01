@@ -1,6 +1,7 @@
 "use client";
 
 import type { ComponentProps, ReactNode } from "react";
+import { QuestionText } from "@/components/atoms/QuestionText";
 import { ReleaseButton } from "@/components/atoms/ReleaseButton";
 import { Button } from "@/components/atoms/shadcn/button";
 import { SpokenOption } from "@/components/organisms/SpokenOption";
@@ -118,7 +119,7 @@ export function TeamQuestion({
   side: TeamSide;
   color?: string;
   name: string;
-  question: { id: string; text: string; answer?: string; explanation?: string };
+  question: { id: string; type?: string; text: string; answer?: string; explanation?: string };
   options: string[];
   /** 先看題、倒數完才給選項的遊戲：位置先留著，出現時題目不會跳 */
   hideOptions?: boolean;
@@ -137,7 +138,7 @@ export function TeamQuestion({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex flex-1 items-center border-b-2 border-dashed border-border pb-2">
         <Heading className="zhuyin-text text-[clamp(1.1rem,1.9cqw,2.2rem)] leading-[1.5] font-bold text-balance text-ink">
-          {question.text}
+          <QuestionText type={question.type} text={question.text} answer={feedback ? question.answer : undefined} />
         </Heading>
       </div>
       <div className="min-h-12 md:min-h-[3cqw]">

@@ -170,7 +170,7 @@ export function resolveAnswer(
 }
 
 /**
- * 這個單元用得上的題目：要能自動判對錯，所以只收選擇與是非。
+ * 這個單元用得上的題目：要能自動判對錯，所以只收選擇、是非與填空。
  * 簡答不是壞資料 —— 大富翁的題庫直接拿過來就會有，匯入時略過並告知，不整份退件。
  */
 export function playableOf(bank: Question[], cap: Difficulty = "hard") {

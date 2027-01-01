@@ -76,7 +76,7 @@ function isQuestion(v: unknown): v is Question {
   if (!isObject(v) || !isText(v.id) || !isText(v.text) || !v.text || !isText(v.answer)) return false;
   if (v.explanation !== undefined && !isText(v.explanation)) return false;
   if (v.difficulty !== undefined && !DIFFICULTIES.includes(v.difficulty as never)) return false;
-  if (v.type === "choice") return isTexts(v.options) && v.options.includes(v.answer);
+  if (v.type === "choice" || v.type === "blank") return isTexts(v.options) && v.options.includes(v.answer);
   return v.type === "short" || (v.type === "boolean" && (v.answer === "是" || v.answer === "否"));
 }
 const isSource = (v: unknown) => isObject(v) && isBankCode(v.code) && isText(v.author) && v.author.length <= 40 && isTime(v.version) && (v.closed === undefined || typeof v.closed === "boolean");

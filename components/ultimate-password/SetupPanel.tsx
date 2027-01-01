@@ -29,7 +29,7 @@ import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { Library, SlidersHorizontal } from "lucide-react";
 
-/** 答對題目才能猜密碼：只出選擇與是非 */
+/** 答對題目才能猜密碼：只出選擇、是非與填空 */
 const playableAll = (questions: Question[]) => playableOf(questions, "hard");
 
 export function SetupPanel({
@@ -67,7 +67,7 @@ export function SetupPanel({
   const blocker =
     playable.length === 0
       ? playableAll(active).length === 0
-        ? "這份題庫沒有勾選可用的題目（只收選擇題與是非題）"
+        ? "這份題庫沒有勾選可用的題目（只收選擇、是非與填空題）"
         : "這個難度上限抽不到題目，放寬一點"
       : null;
 

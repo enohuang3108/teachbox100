@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import { useZhuyin } from "@/lib/zhuyin";
 import { Accessibility, Library, SlidersHorizontal } from "lucide-react";
 
-/** 要當場判對錯：只出選擇與是非 */
+/** 要當場判對錯：只出選擇、是非與填空 */
 const playableAll = (questions: Question[]) => playableOf(questions, "hard");
 
 export function SetupPanel({
@@ -55,7 +55,7 @@ export function SetupPanel({
   const blocker =
     playable.length < needed
       ? playableAll(active).length < needed
-        ? `這份題庫只有 ${playableAll(active).length} 題選擇或是非題，至少要 ${needed} 題`
+        ? `這份題庫只有 ${playableAll(active).length} 題選擇、是非或填空題，至少要 ${needed} 題`
         : `這個難度上限只有 ${playable.length} 題，至少要 ${needed} 題`
       : !names[0].trim() || !names[1].trim()
         ? "兩隊都要有名字"

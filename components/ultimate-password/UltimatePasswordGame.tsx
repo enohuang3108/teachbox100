@@ -31,7 +31,8 @@ import { useOptionReading, useQuestionReading } from "@/lib/questions/reading";
 import { REPLAY_BTN } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 import { clearReview, logAnswer } from "@/lib/questions/review";
-import { playableOf } from "@/lib/territory/rules";
+import { filledText } from "@/lib/questions/blank";
+import { optionsOf, playableOf } from "@/lib/territory/rules";
 import {
   useEffect,
   useMemo,
@@ -237,7 +238,7 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
         {
           kind: "correct",
           title: "答對了！",
-          detail: `正確答案：${question.answer}`,
+          detail: `正確答案：${question.type === "blank" ? filledText(question) : question.answer}`,
           animated: pointerActivated,
           duration: CORRECT_FEEDBACK_MS,
         },
@@ -250,7 +251,7 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
       {
         kind: "wrong",
         title: "答錯了",
-        detail: `正確答案：${question.answer}`,
+        detail: `正確答案：${question.type === "blank" ? filledText(question) : question.answer}`,
         animated: pointerActivated,
         duration: WRONG_FEEDBACK_MS,
       },
@@ -428,7 +429,7 @@ export function UltimatePasswordGame({ Scene, canvas }: { Scene: ComponentType<S
                       name=""
                       heading="h2"
                       question={question}
-                      options={question.type === "choice" ? (question.options ?? []) : ["是", "否"]}
+                      options={optionsOf(question)}
                       disabled={!!selectedAnswer || reading}
                       feedback={null}
                       message=""

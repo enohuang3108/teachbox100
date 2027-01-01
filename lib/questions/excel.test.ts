@@ -45,7 +45,7 @@ describe("parseQuestions", () => {
   });
 
   it("題型非法 → 回報錯誤列號", () => {
-    const r = parseQuestions([{ 題型: "填空", 題目: "x", 正確答案: "y" }]);
+    const r = parseQuestions([{ 題型: "配對", 題目: "x", 正確答案: "y" }]);
     expect(r.ok).toBe(false);
     if (!r.ok) {
       expect(r.errors[0].row).toBe(2); // 第1列表頭，資料從第2列起
@@ -65,7 +65,7 @@ describe("parseQuestions", () => {
 
   it("收集所有錯誤列，不是只回第一個", () => {
     const r = parseQuestions([
-      { 題型: "填空", 題目: "x", 正確答案: "y" },
+      { 題型: "配對", 題目: "x", 正確答案: "y" },
       { 題型: "是非", 題目: "", 正確答案: "是" },
     ]);
     expect(r.ok).toBe(false);
@@ -153,18 +153,18 @@ describe("parseQuestions", () => {
 });
 
 describe("AI 提示詞", () => {
-  it("預設請 AI 出三種題型", () => {
+  it("預設請 AI 出四種題型", () => {
     const p = aiQuestionPrompt();
-    expect(p).toContain("「選擇」「是非」「簡答」");
+    expect(p).toContain("「選擇」「是非」「填空」「簡答」");
     expect(p).toContain("簡答題：選項欄位留空");
-    expect(p).toContain("6. 難度");
+    expect(p).toContain("7. 難度");
   });
 
   it("關掉簡答時整份提示詞不出現簡答，編號也接得起來", () => {
     const p = aiQuestionPrompt({ allowShort: false });
     expect(p).not.toContain("簡答");
-    expect(p).toContain("「選擇」「是非」其中之一");
-    expect(p).toContain("4. 解析");
-    expect(p).toContain("5. 難度");
+    expect(p).toContain("「選擇」「是非」「填空」其中之一");
+    expect(p).toContain("5. 解析");
+    expect(p).toContain("6. 難度");
   });
 });

@@ -7,6 +7,7 @@ import {
   type Difficulty,
   type Question,
 } from "@/lib/questions/types";
+import { QuestionText } from "@/components/atoms/QuestionText";
 import { ANSWER_LENGTH_LIMIT, answerLengthWarnings } from "@/lib/questions/answer-length";
 import { cn } from "@/lib/utils";
 
@@ -61,7 +62,7 @@ export function QuestionPreview({ questions }: { questions: Question[] }) {
                     />
                   </td>
                   <td className="p-1 align-top">
-                    {q.text}
+                    <QuestionText type={q.type} text={q.text} />
                     {q.options && (
                       <span className="text-muted-foreground">
                         {" "}
