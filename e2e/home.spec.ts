@@ -112,56 +112,44 @@ test("按「找教具」（標題下面或右上角）跳到最下面：24 個�
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test("找教具的三組標籤一起篩選：怎麼按都找得到，再按一次取消，一次清除，進單元再回來還在", async ({ page }) => {
+test("找教具的分類一次選一個：只留符合的，按全部回來，進單元再回來還在", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await withoutScene(page);
   await page.goto("/");
   await page.getByRole("banner").getByRole("link", { name: "找教具" }).click();
   const games = page.getByRole("region", { name: "找教具" });
-  const tag = (group: string, name: string) => games.getByRole("radiogroup", { name: group }).getByRole("radio", { name, exact: true });
-  const found = games.locator("li:not([inert])");
-  const count = games.getByRole("status");
-  const clear = games.getByRole("button", { name: "清除" });
+  const tag = (name: string) => games.getByRole("radiogroup", { name: "分類" }).getByRole("radio", { name });
+  const found = games.getByRole("listitem");
   await expect(found).toHaveCount(24);
-  await expect(count).toBeEmpty();
-  await expect(clear).toHaveCount(0);
+  await expect(tag("全部")).toBeChecked();
 
-  await tag("類型", "遊戲").click();
-  await tag("人數", "單人").click();
-  await expect(found).toHaveText(["翻牌配對", "全線通車", "勇者大冒險"]);
-  await expect(count).toHaveText("3 個");
-  // 淡掉的還在原位，但按 Tab 會跳過去，直接到第一個符合的
-  await expect(games.getByText("城堡戰", { exact: true })).toBeVisible();
-  await tag("玩法", "不限").focus();
-  await page.keyboard.press("Tab");
-  await expect(games.getByRole("link", { name: "翻牌配對" })).toBeFocused();
+  await tag("全班合作").click();
+  await expect(found).toHaveText(["勇者大冒險", "全線通車", "終極密碼"]);
+  await tag("分組比賽").click();
+  await expect(found).toHaveText(["領地戰", "城堡戰", "圈叉搶答", "教學大富翁", "翻牌配對"]);
 
-  // 單人的遊戲沒有比賽：按下去換成比賽，人數讓開，類型不動
-  await tag("玩法", "比賽").click();
-  await expect(tag("人數", "不限")).toBeChecked();
-  await expect(tag("類型", "遊戲")).toBeChecked();
-  await expect(found).toHaveText(["教學大富翁", "領地戰", "城堡戰", "圈叉搶答"]);
-  await tag("玩法", "比賽").click();
-  await expect(tag("玩法", "不限")).toBeChecked();
-  await expect(count).toHaveText("8 個");
-  await clear.click();
-  await expect(found).toHaveCount(24);
-  await expect(clear).toHaveCount(0);
-
-  // 手機把不符合的收起來
-  await tag("類型", "教學").click();
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(games.getByRole("heading", { name: "工具" })).toBeHidden();
-  await expect(games.getByText("城堡戰", { exact: true })).toBeHidden();
+  // 每一類：鈕上寫幾個就有幾個，橫式螢幕一屏看完
+  for (const [width, height] of [[1440, 900], [1366, 620], [1024, 768]]) {
+    await page.setViewportSize({ width, height });
+    for (const radio of await games.getByRole("radio").all()) {
+      await radio.click();
+      await games.evaluate((el) => el.scrollIntoView());
+      const name = (await radio.getAttribute("aria-label"))!;
+      await expect(found, name).toHaveCount(Number(/\d+/.exec(name)![0]));
+      await expect(found.last(), `${width}x${height} ${name}`).toBeInViewport({ ratio: 1 });
+    }
+  }
 
   // 進單元看完再回來，選的還在、停在原位
+  await page.setViewportSize({ width: 390, height: 844 });
+  await tag("數學練習").click();
   await games.getByRole("link", { name: "九九乘法練習" }).click();
   await expect(page).toHaveURL(/\/multiplication$/, COLD);
   await page.goBack();
-  await expect(tag("類型", "教學")).toBeChecked();
-  await expect(count).toHaveText("8 個");
+  await expect(tag("數學練習")).toBeChecked();
+  await expect(found).toHaveCount(8);
   await expect(games.getByRole("link", { name: "九九乘法練習" })).toBeInViewport();
-  await clear.click();
+  await tag("全部").click();
   await page.reload();
   await expect(found).toHaveCount(24);
 });
@@ -177,9 +165,6 @@ test("首頁的字都在首頁專用的小字型裡，不會去抓完整字型",
   });
   await page.goto("/");
   await page.getByRole("banner").getByRole("link", { name: "找教具" }).click();
-  // 選了標籤才會出現的字也要在裡面（幾個、清除）
-  await page.getByRole("radio", { name: "單人" }).click();
-  await expect(page.getByRole("button", { name: "清除" })).toBeVisible();
   await page.getByRole("button", { name: "使用分享連結" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
