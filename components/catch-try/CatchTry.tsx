@@ -6,14 +6,14 @@ import { shuffleQuestions } from "@/lib/questions/deck";
 import type { Question } from "@/lib/questions/types";
 import { cn } from "@/lib/utils";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { LANE_COLORS, catchPlace } from "./places";
+import { IMPACT, LANE_COLORS, catchPlace } from "./places";
 import { BANKS } from "./questions";
 
 type Kind = "fruit" | "float" | "gates";
 const KINDS: { key: Kind; title: string; hint: string }[] = [
   { key: "fruit", title: "A 果園接果子", hint: "果子落下前，跑到正確答案下面" },
   { key: "float", title: "B 水上站浮台", hint: "時間到，站錯的浮台會沉下去" },
-  { key: "gates", title: "C 賽跑衝門", hint: "門靠近前，換到正確答案的跑道" },
+  { key: "gates", title: "C 賽跑衝門", hint: "先站好跑道，時間到就往前衝" },
 ];
 const SPEEDS = [{ key: "10", title: "慢" }, { key: "7", title: "普通" }, { key: "4", title: "快" }];
 const TEAMS = [
@@ -60,6 +60,7 @@ export default function CatchTry() {
   const [picks, setPicks] = useState<number[]>([-1, -1]);
   const [score, setScore] = useState([0, 0]);
   const [revealed, setRevealed] = useState(false);
+  const [locked, setLocked] = useState(false);
   const [failed, setFailed] = useState(false);
   const { kind, pk } = setup;
   const over = round !== null && index >= round.questions.length;
@@ -98,7 +99,7 @@ export default function CatchTry() {
   // 一題：倒數到落地，公布，再換下一題
   useEffect(() => {
     if (!question || !orders) return;
-    setPicks([-1, -1]); pickRef.current = [-1, -1]; setRevealed(false);
+    setPicks([-1, -1]); pickRef.current = [-1, -1]; setRevealed(false); setLocked(false);
     world.current?.call("ask", [orders]);
     // 字多的題目多給一點時間讀
     const seconds = Number(setup.speed) + Math.min(6, (question.text.length + orders[0].join("").length) * 0.07);
@@ -114,22 +115,26 @@ export default function CatchTry() {
       const now2 = pickRef.current, answers = orders.map((o) => o.indexOf(question.answer));
       const good = answers.map((a, s) => a === now2[s]);
       world.current?.call("reveal", [answers, now2.slice(0, orders.length)]);
-      setRevealed(true);
-      setScore((v) => v.map((n, s) => n + (good[s] ? 1 : 0)));
-      play(good.some(Boolean) ? "scoreboard-plus" : "scoreboard-minus");
-      timer = window.setTimeout(() => setIndex((i) => i + 1), REVEAL);
+      setLocked(true);
+      // 撞到門、掉進水裡的那一刻才公布，跟畫面同時
+      timer = window.setTimeout(() => {
+        setRevealed(true);
+        setScore((v) => v.map((n, s) => n + (good[s] ? 1 : 0)));
+        play(good.some(Boolean) ? "scoreboard-plus" : "scoreboard-minus");
+        timer = window.setTimeout(() => setIndex((i) => i + 1), REVEAL);
+      }, IMPACT[kind] * 1000);
     };
     raf = requestAnimationFrame(frame);
     return () => { cancelAnimationFrame(raf); clearTimeout(timer); };
-  }, [question, orders, setup.speed]);
+  }, [question, orders, setup.speed, kind]);
 
   useEffect(() => { if (over) play("territory-victory"); }, [over]);
 
   const pick = useCallback((side: number, lane: number) => {
-    if (!orders || revealed || !orders[side] || lane >= orders[side].length || pickRef.current[side] === lane) return;
+    if (!orders || locked || !orders[side] || lane >= orders[side].length || pickRef.current[side] === lane) return;
     world.current?.call("move", [side, lane, orders[side].length]);
     setPicks((v) => v.map((p, s) => (s === side ? lane : p)));
-  }, [orders, revealed]);
+  }, [orders, locked]);
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -184,7 +189,7 @@ export default function CatchTry() {
               {options.map((option, i) => {
                 const on = picks[s] === i, right = revealed && option === question.answer, wrong = revealed && on && !right;
                 return (
-                  <button key={option} type="button" aria-pressed={on} disabled={revealed} onPointerDown={() => pick(s, i)} onClick={() => pick(s, i)}
+                  <button key={option} type="button" aria-pressed={on} disabled={locked} onPointerDown={() => pick(s, i)} onClick={() => pick(s, i)}
                     className={cn("relative min-h-16 touch-manipulation rounded-2xl border-4 border-b-8 px-1.5 py-1 font-black break-words md:min-h-24", PRESS,
                       longest <= 2 ? "text-3xl md:text-5xl" : longest <= 6 ? "text-lg md:text-3xl" : "text-sm leading-snug md:text-xl",
                       right ? "border-success bg-success text-paper" : wrong ? "border-danger bg-danger-soft text-danger-ink" : on ? cn(TEAMS[s].solid, TEAMS[s].edge) : cn("bg-card text-ink", TEAMS[s].edge))}>
