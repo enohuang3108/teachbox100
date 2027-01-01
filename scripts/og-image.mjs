@@ -108,7 +108,7 @@ try {
     await page.waitForTimeout(800);
     // 關於與贊助頁有自己的 openGraph，不會沿用首頁的圖，所以各放一份
     const bytes = await shot(page);
-    for (const path of out ? ["/"] : ["/", "/about", "/sponsor", "/topics"]) save("home", path, `${appInfo.name}：${HOME_LINE}`, bytes);
+    for (const path of out ? ["/"] : ["/", "/about", "/sponsor"]) save("home", path, `${appInfo.name}：${HOME_LINE}`, bytes);
   }
 } finally {
   await browser.close();
