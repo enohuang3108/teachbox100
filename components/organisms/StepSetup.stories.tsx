@@ -4,6 +4,8 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription } from "@/components/atoms/shadcn/dialog";
 import { Switch } from "@/components/atoms/shadcn/switch";
 import { ListOrdered, SlidersHorizontal } from "lucide-react";
+import { pages } from "@/app/pages.config";
+import { SetupHelpContext } from "./SetupHelp";
 import { StepSetup } from "./StepSetup";
 
 /**
@@ -78,3 +80,12 @@ export const 擋住開始: Story = { render: () => <WheelLike initial="小明" /
 
 /** 設定頁（PageTemplate 的 setup）用：步驟是上方分頁，開始鈕一直都在 */
 export const 上方分頁: Story = { render: () => <WheelLike initial={"小明\n小華\n小美"} tabs /> };
+
+/** 單元頁開始前：SetupStage 給了單元，最後面多一個「說明」分頁 */
+export const 有說明分頁: Story = {
+  render: () => (
+    <SetupHelpContext value={{ ...pages.wheel, key: "wheel" }}>
+      <WheelLike initial={"小明\n小華\n小美"} tabs />
+    </SetupHelpContext>
+  ),
+};

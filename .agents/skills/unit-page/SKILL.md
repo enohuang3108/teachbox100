@@ -38,7 +38,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 
 `PageTemplate` 的順序：三段 JSON-LD → `PageTitleBar` → `#game-stage`（帶 `data-unit={key}`）→ `data-stage-inner` → children。`setup` 一定要傳，沒有另外的介紹頁。
 
-**`UnitSeoSection` 必須出現在 SSR 的 HTML 裡。** 遊戲本體多半在 client 才畫得出來，搜尋引擎與 AI 爬蟲只讀得到這一段文字 —— 它不能包進 `next/dynamic({ ssr: false })` 或 hydrate 之後才出現的分支。設定頁就是單元頁的單元放在頂列「?」裡。
+**`UnitSeoSection` 必須出現在 SSR 的 HTML 裡。** 遊戲本體多半在 client 才畫得出來，搜尋引擎與 AI 爬蟲只讀得到這一段文字 —— 它不能包進 `next/dynamic({ ssr: false })` 或 hydrate 之後才出現的分支。設定頁就是單元頁的單元放在設定卡最後的「說明」分頁（`SetupStage` 自動加，單元不用寫），開始後與分類頁放在「?」裡。相關教具寫在 `lib/related-units.ts`，每個單元最多五個，新單元也要讓至少兩個別的單元連過來。
 
 ## 零件
 
@@ -54,7 +54,7 @@ sitemap 與 llms.txt 自動展開 `pages` 與 `hubs`，不必改。`app/sitemap.
 
 2026-12-08 定案，全部單元都是這一套。`PageTemplate` 傳 `setup={{ open, started, panel, onClose }}`，照 `components/rail-rush/RailRushPage.tsx` 組：
 
-- 場景一直都在，設定卡浮在右邊；按開始卡片退場、鏡頭接進遊戲。沒有介紹頁、不能捲；說明與 FAQ 由 `UnitHelp` 收進頂列「?」，文字仍在 SSR 的 HTML 裡。
+- 場景一直都在，設定卡浮在右邊；按開始卡片退場、鏡頭接進遊戲。沒有介紹頁、不能捲；說明與 FAQ 在設定卡最後的「說明」分頁，文字仍在 SSR 的 HTML 裡；頂列開始前不放「?」。
 - 舞台高度自己給（桌機 `h-svh`、手機扣頂列 5rem），頂列浮在上面。設定頁的鏡頭避開設定卡與標題：用 `useInsets` 量一塊讓位的框，右邊讓 `--setup-w`。手機還沒開始時場景 `max-md:hidden`。
 - 面板用 `StepSetup` 的 `tabs`，開始鈕一直都在。
 - 用題庫的單元把 `useFreshBank` 的結果展開給 `StepSetup`：按開始前拿別人題庫的最新版，也算玩過一局。這一局的題目在開始時留一份，之後不讀活的題庫。

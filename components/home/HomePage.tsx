@@ -1,3 +1,4 @@
+import { topics } from "@/lib/topics";
 import { RenamedNotice } from "@/components/home/RenamedNotice";
 import {
   FACT_BADGE,
@@ -60,6 +61,13 @@ export function HomePage({ lite = false, scene }: { lite?: boolean; scene?: Reac
               <li>
                 <OfflineGuideDialog />
               </li>
+              {Object.values(topics).map(({ path, name }) => (
+                <li key={path} className={FACT_BADGE}>
+                  <Link href={path} className="underline decoration-2 underline-offset-4">
+                    {name}
+                  </Link>
+                </li>
+              ))}
               <li className={FACT_BADGE}>
                 <Link
                   href="/about"

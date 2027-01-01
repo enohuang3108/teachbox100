@@ -203,6 +203,8 @@ test("遊戲中改設定：只改輔助接著玩，改車速要重新開始，�
 test("遊玩時右側圓鈕依序排列，暫停倒數、確認後才換地圖或離開", async ({ page }) => {
   await setup(page);
   await tab(page, "開始遊戲");
+  // 設定卡退場時還在，裡面也有一顆「說明」
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 
   const names = ["全螢幕", "說明", "聲音設定", "設定", "重新開始", "暫停"];
   const controls = names.map((name) => page.getByRole("button", { name, exact: true }));
