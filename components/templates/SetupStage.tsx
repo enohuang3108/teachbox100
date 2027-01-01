@@ -2,6 +2,8 @@
 
 import type { PageWithKey } from "@/app/pages.config";
 import { PlayBar, type PlayControls } from "@/components/molecules/PlayBar";
+import { SetupHelpContext } from "@/components/organisms/SetupHelp";
+import { UnitSeoSection } from "@/components/organisms/UnitSeoSection";
 import { LessonAsk } from "@/components/organisms/LessonAsk";
 import { cn } from "@/lib/utils";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -41,6 +43,9 @@ export function SetupStage({
   // 退場動畫中留住關閉前的內容，按鈕字才不會在滑出去時變掉
   const shown = useRef(panel);
   if (open) shown.current = panel;
+  /** 開始前的設定卡多一個「說明」分頁；開始後改由遊玩頁的「?」給。退場時照關閉前的樣子 */
+  const help = useRef(!started);
+  if (open) help.current = !started;
   const asPage = plain && started;
 
   return (
@@ -87,6 +92,13 @@ export function SetupStage({
           )}
         />
 
+        {/* 設定卡等瀏覽器端準備好才出現，在那之前說明先放在伺服器的 HTML 裡；卡片開了就換成卡片裡那一份 */}
+        {!open && !started && (
+          <div hidden>
+            <UnitSeoSection pageKey={String(page.key)} page={page} illustration={false} />
+          </div>
+        )}
+
         <DialogPrimitive.Root open={open} modal={false} onOpenChange={(next) => !next && started && onClose()}>
           <DialogPrimitive.Content
             aria-describedby={undefined}
@@ -99,7 +111,7 @@ export function SetupStage({
               started && play ? "top-[calc(env(safe-area-inset-top)+0.75rem)]" : "top-[calc(env(safe-area-inset-top)+5rem)]",
             )}
           >
-            {shown.current}
+            <SetupHelpContext value={help.current ? page : null}>{shown.current}</SetupHelpContext>
           </DialogPrimitive.Content>
         </DialogPrimitive.Root>
       </div>

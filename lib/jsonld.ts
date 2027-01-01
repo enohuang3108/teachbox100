@@ -4,6 +4,7 @@
 
 import { appInfo, hubOf, hubs, pages } from "@/app/pages.config";
 import { CURRICULUM, pageSeo } from "@/lib/seo-content";
+import { topics } from "@/lib/topics";
 
 export interface JsonLdSchema {
   "@context": string;
@@ -210,4 +211,39 @@ export function getFaqSchema(pageKey: string): JsonLdSchema | null {
       },
     })),
   };
+}
+
+/** 主題頁：頁面本身、裡面比較的教具，與麵包屑 */
+export function getTopicSchemas(key: string): JsonLdSchema[] {
+  const topic = topics[key];
+  const url = `${BASE_URL}${topic.path}`;
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": topic.heading,
+      "description": topic.description,
+      "url": url,
+      "dateModified": topic.updated,
+      "inLanguage": "zh-TW",
+      "audience": COMMON_AUDIENCE,
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": topic.tools.map(({ key: unit }, i) => ({
+          "@type": "ListItem",
+          "position": i + 1,
+          "name": pages[unit].title,
+          "url": `${BASE_URL}${pages[unit].path}`,
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首頁", "item": BASE_URL },
+        { "@type": "ListItem", "position": 2, "name": topic.name, "item": url },
+      ],
+    },
+  ];
 }

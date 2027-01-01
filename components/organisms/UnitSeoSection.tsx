@@ -1,28 +1,31 @@
 import { pages, type Page } from "@/app/pages.config";
 import { CURRICULUM, pageSeo } from "@/lib/seo-content";
+import { RELATED } from "@/lib/related-units";
 import { getUnitIllustrationSrc } from "@/lib/unit-illustration";
 import { cn } from "@/lib/utils";
 import { HoverPrefetchLink } from "@/components/atoms/HoverPrefetchLink";
 import Image from "next/image";
 
 /**
- * 單元下方的說明、課綱對應、FAQ 與其他教材。
+ * 單元的說明、課綱對應、FAQ 與相關教具。
  * 遊戲本體是 client component，爬蟲拿到的 HTML 只有這段文字，
  * 所以必須留在 server 端渲染，不能包成互動元件。
- * 走 PageTemplate 的單元自動有；大富翁這種滿版遊戲在 layout 自己掛。
+ * 開始前放在設定卡的「說明」分頁（SetupStage、StepSetup），開始後與分類頁放在「?」（UnitHelp）。
  */
 export function UnitSeoSection({
   pageKey,
   page,
   className,
+  illustration = true,
 }: {
   pageKey: string;
   page: Page;
   className?: string;
+  /** 設定卡裡旁邊就是 3D 場景，不用再放一張插圖 */
+  illustration?: boolean;
 }) {
   const seo = pageSeo[pageKey];
   if (!seo) return null;
-  const others = Object.entries(pages).filter(([k]) => k !== pageKey);
 
   return (
     <section className={cn("border-ink/10 mx-auto mt-20 w-full max-w-4xl border-t pt-12", className)}>
@@ -65,7 +68,7 @@ export function UnitSeoSection({
             </dl>
           )}
         </div>
-        <div className="relative aspect-[4/3] w-full shrink-0 md:w-64">
+        {illustration && <div className="relative aspect-[4/3] w-full shrink-0 md:w-64">
           <Image
             fill
             src={getUnitIllustrationSrc(page)}
@@ -73,7 +76,7 @@ export function UnitSeoSection({
             alt=""
             className="object-contain"
           />
-        </div>
+        </div>}
       </div>
 
       {/* 分類頁才有：各單元的先後，只有這裡說得出來 */}
@@ -118,17 +121,21 @@ export function UnitSeoSection({
       </div>
 
       <h2 className="font-display text-ink mt-12 text-2xl font-extrabold">
-        其他教材
+        相關教具
       </h2>
-      <ul className="mt-4 flex flex-wrap gap-2.5">
-        {others.map(([key, other]) => (
+      <ul className="mt-4 flex flex-col gap-2">
+        {RELATED[pageKey as keyof typeof RELATED].map((key) => (
           <li key={key}>
-            {/* 二十幾個單元一進頁就全部預抓，白板的頻寬與記憶體吃不消；滑過去才抓 */}
+            {/* 一進頁就全部預抓，白板的頻寬與記憶體吃不消；滑過去才抓 */}
             <HoverPrefetchLink
-              href={other.path}
-              className="bg-sand text-ink-soft hover:text-ink inline-flex rounded-full px-4 py-2 text-sm font-semibold"
+              href={pages[key].path}
+              className="bg-paper-warm border-ink/10 hover:bg-sand duration-hover flex items-center gap-3 rounded-2xl border px-3 py-2 transition-colors ease-out"
             >
-              {other.title}
+              <Image src={getUnitIllustrationSrc(pages[key])} alt="" width={56} height={42} sizes="56px" className="h-auto w-14 shrink-0" />
+              <span className="min-w-0">
+                <span className="text-ink block font-semibold">{pages[key].title}</span>
+                <span className="text-muted-foreground block text-sm">{pages[key].slogan}</span>
+              </span>
             </HoverPrefetchLink>
           </li>
         ))}

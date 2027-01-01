@@ -9,7 +9,7 @@ const ICON_BTN =
   "hover:bg-ink/[0.06] grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition-[background-color,transform] duration-press ease-out active:scale-[0.97]";
 
 /**
- * 頂列的「?」：說明、課綱、FAQ 與其他教材。
+ * 開始後與分類頁的「?」：說明、課綱、FAQ 與相關教具。開始前在設定卡的「說明」分頁。
  * 用原生 dialog：關著時文字仍在 server 回傳的 HTML 裡，搜尋引擎讀得到。
  */
 export function UnitHelp({
