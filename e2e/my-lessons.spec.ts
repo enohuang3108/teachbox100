@@ -130,13 +130,13 @@ test("在我的教材按找教具：用視窗開目錄，不離開這一頁；�
   const dialog = page.getByRole("dialog", { name: "找教具" });
   for (const open of [page.getByRole("main").getByRole("button", { name: "找教具" }), page.getByRole("banner").getByRole("button", { name: "找教具" })]) {
     await open.click();
-    await expect(dialog.locator("li:not([inert])")).toHaveCount(24);
+    await expect(dialog.getByRole("listitem")).toHaveCount(24);
     await expect(page).toHaveURL(/\/my\/lessons$/);
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
   }
   await page.getByRole("main").getByRole("button", { name: "找教具" }).click();
-  await dialog.getByRole("radio", { name: "單人" }).click();
+  await dialog.getByRole("radio", { name: "分組比賽" }).click();
   await dialog.getByRole("link", { name: "翻牌配對" }).click();
   await expect(page).toHaveURL(/\/memory$/, { timeout: 30_000 });
   await expect(dialog).toHaveCount(0);

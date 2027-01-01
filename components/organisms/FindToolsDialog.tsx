@@ -15,7 +15,8 @@ export function FindToolsDialog({ onClose }: { onClose: () => void }) {
           (e.currentTarget as HTMLElement).focus();
         }}
         style={{ backgroundColor: STAGE_COLORS[0] }}
-        className="text-ink block max-h-[94dvh] w-[min(94vw,80rem)] max-w-none overflow-y-auto rounded-3xl p-5 outline-none md:px-8 md:py-6"
+        // 高度固定：換分類時視窗不會忽高忽低，分類鈕停在原位
+        className="text-ink block h-[94dvh] w-[min(94vw,80rem)] max-w-none overflow-y-auto rounded-3xl p-5 outline-none md:px-8 md:py-6"
       >
         <DialogDescription className="sr-only">全部教具，選一個打開</DialogDescription>
         <HomeCatalog heading={<DialogTitle className="text-h2 whitespace-nowrap">找教具</DialogTitle>} />
