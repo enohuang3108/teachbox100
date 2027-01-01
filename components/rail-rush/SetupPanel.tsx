@@ -17,7 +17,7 @@ import { playableOf } from "@/lib/territory/rules";
 import { SELECTED_OPTION } from "@/lib/ui-classes";
 import { cn } from "@/lib/utils";
 
-/** 要當場判對錯：只出選擇與是非 */
+/** 要當場判對錯：只出選擇、是非與填空 */
 const playableAll = (questions: Question[]) => playableOf(questions, "hard");
 
 const MODES: { value: Mode; label: string; hint: string }[] = [
@@ -55,7 +55,7 @@ export function SetupPanel({
     playable.length > 0
       ? null
       : playableAll(active).length === 0
-        ? "這份題庫沒有勾選可用的題目（只收選擇題與是非題）"
+        ? "這份題庫沒有勾選可用的題目（只收選擇、是非與填空題）"
         : "這個難度上限抽不到題目，放寬一點";
   useFirstBank({ game: "rail-rush", bankId, playing, playable: playableAll, onSelect: selectBank });
   const start = useFreshBank({ bankId, resuming: playing && !cancel, startsLater: mode === "team", blocker, startLabel, onStart });

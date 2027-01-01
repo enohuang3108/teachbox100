@@ -21,7 +21,7 @@ export function gridBounds({ low, high }: NumberRange): NumberRange | null {
 }
 
 export function playableQuestions(questions: Question[]): Question[] {
-  return questions.filter((question) => question.type === "choice" || question.type === "boolean");
+  return questions.filter((question) => question.type !== "short");
 }
 
 export function startRound(

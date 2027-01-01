@@ -1,6 +1,7 @@
-import type { Difficulty, Question } from "./types";
+import { blankError, withBlanks } from "./blank";
+import { hasOptions, type Difficulty, type Question } from "./types";
 
-/** 編輯器裡的一列。選擇題固定四格選項，answer 存正確選項的位置，改選項文字不會讓答案失效；簡答題 answer 是答案文字 */
+/** 編輯器裡的一列。選擇題與填空題固定四格選項，answer 存正確選項的位置，改選項文字不會讓答案失效；簡答題 answer 是答案文字 */
 export interface DraftRow {
   id: string;
   on: boolean;
@@ -14,14 +15,14 @@ export interface DraftRow {
 
 export function toRows(questions: Question[], off: string[]): DraftRow[] {
   return questions.map((q) => {
-    const options = q.type === "choice" ? [...(q.options ?? []), "", "", "", ""].slice(0, 4) : ["", "", "", ""];
+    const options = hasOptions(q.type) ? [...(q.options ?? []), "", "", "", ""].slice(0, 4) : ["", "", "", ""];
     return {
       id: q.id,
       on: !off.includes(q.id),
       type: q.type,
       text: q.text,
       options,
-      answer: q.type === "choice" ? String(Math.max(0, options.indexOf(q.answer))) : q.answer,
+      answer: hasOptions(q.type) ? String(Math.max(0, options.indexOf(q.answer))) : q.answer,
       difficulty: q.difficulty ?? "normal",
       explanation: q.explanation,
     };
@@ -38,9 +39,9 @@ export function rowErrors(rows: DraftRow[]): (string | null)[] {
     if (!r.text.trim()) return "題目還沒填";
     if (r.type === "boolean") return r.answer === "是" || r.answer === "否" ? null : "請選是或否";
     if (r.type === "short") return r.answer.trim() ? null : "答案還沒填";
-    if (r.options.filter((o) => o.trim()).length < 2) return "選擇題至少要兩個選項";
+    if (r.options.filter((o) => o.trim()).length < 2) return `${r.type === "blank" ? "填空" : "選擇"}題至少要兩個選項`;
     if (!r.options[Number(r.answer)]?.trim()) return "正確答案的選項是空的";
-    return null;
+    return r.type === "blank" ? blankError(r.text, r.options.filter((o) => o.trim())) : null;
   });
 }
 
@@ -49,9 +50,9 @@ export function toBank(rows: DraftRow[]): { questions: Question[]; off: string[]
     questions: rows.map((r) => ({
       id: r.id,
       type: r.type,
-      text: r.text.trim(),
-      ...(r.type === "choice" ? { options: r.options.map((o) => o.trim()).filter(Boolean) } : {}),
-      answer: r.type === "choice" ? r.options[Number(r.answer)].trim() : r.answer.trim(),
+      text: r.type === "blank" ? withBlanks(r.text.trim()) : r.text.trim(),
+      ...(hasOptions(r.type) ? { options: r.options.map((o) => o.trim()).filter(Boolean) } : {}),
+      answer: hasOptions(r.type) ? r.options[Number(r.answer)].trim() : r.answer.trim(),
       difficulty: r.difficulty,
       ...(r.explanation ? { explanation: r.explanation } : {}),
     })),

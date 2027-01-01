@@ -81,7 +81,8 @@
 | 過路費 | Toll | 停在他人地產要付的錢，金額依建設等級。_避免_：租金、rent |
 | 機會／命運 | Chance／Fate | 兩副內建卡牌，程式裡是 `deck` 的兩個值 |
 | 擲骰卡 | Dice card | 機會／命運裡要玩家自己再擲一次骰、依點數結算的卡（`diceReward`／`diceMove`／`diceBet`）。_避免_：擲骰問答、互動關卡 |
-| 題目 | Question | 老師從 Excel 匯入的一題，型別為 choice／boolean／short |
+| 題目 | Question | 老師從 Excel 匯入的一題，型別為 choice／boolean／blank／short（選擇／是非／填空／簡答） |
+| 填空題 | Fill-in-the-blank | 題目裡有空格、附 2 到 4 個選項的一題（`blank`）。空格存成「＿＿」，畫面上是方框，答完填入正確答案；兩個以上的空格，選項用「、」分段。_避免_：克漏字、挖空題 |
 | 角色 | Character | 玩家可選的動物（水豚、貓熊…），純外觀，不影響規則 |
 | 玩家頭像 | PlayerAvatar | 把 Character 畫出來、外圈帶玩家代表色的元件 |
 | 暫停回合 | Skip turns | 玩家被罰停的回合數，原因是監獄或休息 |

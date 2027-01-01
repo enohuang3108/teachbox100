@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { AskUpdate, DiscardDialog } from "@/components/atoms/ConfirmDialog";
 import { IconButton, IconTips } from "@/components/atoms/IconButton";
+import { QuestionText } from "@/components/atoms/QuestionText";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Checkbox } from "@/components/atoms/shadcn/checkbox";
 import {
@@ -17,6 +18,8 @@ import { GradeSubject } from "@/components/molecules/GradeSubject";
 import { DifficultyTabs } from "@/components/molecules/DifficultyTabs";
 import { useEditorSharing } from "@/components/organisms/EditorSharing";
 import { blankRow, rowErrors, toBank, toRows, type DraftRow } from "@/lib/questions/bank-draft";
+import { BLANK, blankParts } from "@/lib/questions/blank";
+import { hasOptions } from "@/lib/questions/types";
 import type { BankDraft } from "@/lib/questions/library";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +30,7 @@ const LETTERS = ["A", "B", "C", "D"];
 const EXAMPLE = {
   choice: { text: "例如：臺灣最高的山是？", options: ["玉山", "雪山", "合歡山", "阿里山"] },
   boolean: { text: "例如：臺北是臺灣的首都" },
+  blank: { text: `例如：祝大家${BLANK}年快樂！`, options: ["新", "心", "欣", "辛"] },
   short: { text: "例如：臺灣最高的山是？", answer: "玉山" },
 };
 
@@ -61,6 +65,18 @@ export function BankEditor({
 
   const patch = (i: number, change: Partial<DraftRow>) =>
     setRows((rs) => rs.map((r, j) => (j === i ? { ...r, ...change } : r)));
+
+  /** 空格放在游標的位置，選起來的字換成空格 */
+  function insertBlank(i: number) {
+    const input = document.getElementById(`bank-text-${rows[i].id}`) as HTMLInputElement;
+    const at = input.selectionStart ?? input.value.length;
+    const text = input.value.slice(0, at) + BLANK + input.value.slice(input.selectionEnd ?? at);
+    patch(i, { text });
+    requestAnimationFrame(() => {
+      input.focus();
+      input.setSelectionRange(at + BLANK.length, at + BLANK.length);
+    });
+  }
 
   /** 別的老師看得到的有沒有改；沒改就不用問 */
   const seen = (name: string, at: typeof place, list: DraftRow[]) => JSON.stringify([name.trim(), at.grade, at.subject, toBank(list)]);
@@ -134,12 +150,13 @@ export function BankEditor({
                   value={r.type}
                   onChange={(e) => {
                     const type = e.target.value as DraftRow["type"];
-                    patch(i, { type, answer: type === "choice" ? "0" : type === "boolean" ? "是" : "" });
+                    patch(i, { type, answer: hasOptions(type) ? (hasOptions(r.type) ? r.answer : "0") : type === "boolean" ? "是" : "" });
                   }}
                   className={SELECT}
                 >
                   <option value="choice">選擇</option>
                   <option value="boolean">是非</option>
+                  <option value="blank">填空</option>
                   {(allowShort || r.type === "short") && <option value="short">簡答</option>}
                 </select>
                 <DifficultyTabs label={`第 ${i + 1} 題難度`} value={r.difficulty} onChange={(difficulty) => patch(i, { difficulty })} />
@@ -148,12 +165,24 @@ export function BankEditor({
                 </IconButton>
               </div>
               <Input
+                id={`bank-text-${r.id}`}
                 aria-label={`第 ${i + 1} 題題目`}
                 value={r.text}
                 onChange={(e) => patch(i, { text: e.target.value })}
                 placeholder={i === 0 ? EXAMPLE[r.type].text : "題目"}
               />
-              {r.type === "choice" ? (
+              {r.type === "blank" && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <Button type="button" variant="outline" size="sm" className={cn("rounded-full", PRESS)} aria-label={`第 ${i + 1} 題插入空格`} onClick={() => insertBlank(i)}>
+                    <Plus className="size-4" aria-hidden />
+                    插入空格
+                  </Button>
+                  <p className="text-caption text-muted-foreground min-w-0 break-words">
+                    {blankParts(r.text).length > 1 ? <>學生看到：<QuestionText type="blank" text={r.text} /></> : `或直接打「${BLANK}」「（　）」`}
+                  </p>
+                </div>
+              )}
+              {hasOptions(r.type) ? (
                 <div className="grid gap-2 sm:grid-cols-2">
                   {r.options.map((o, k) => (
                     <label key={k} className="flex items-center gap-2">
@@ -169,11 +198,11 @@ export function BankEditor({
                         aria-label={`第 ${i + 1} 題選項 ${LETTERS[k]}`}
                         value={o}
                         onChange={(e) => patch(i, { options: r.options.map((x, j) => (j === k ? e.target.value : x)) })}
-                        placeholder={i === 0 ? EXAMPLE.choice.options[k] : `選項 ${LETTERS[k]}`}
+                        placeholder={i === 0 ? EXAMPLE[r.type === "blank" ? "blank" : "choice"].options[k] : `選項 ${LETTERS[k]}`}
                       />
                     </label>
                   ))}
-                  <p className="text-caption text-muted-foreground sm:col-span-2">圓點選的是正確答案</p>
+                  <p className="text-caption text-muted-foreground sm:col-span-2">圓點選的是正確答案{r.type === "blank" && "，答完會填進空格"}</p>
                 </div>
               ) : r.type === "short" ? (
                 <Input

@@ -1,5 +1,6 @@
 "use client";
 
+import { QuestionText } from "@/components/atoms/QuestionText";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/atoms/shadcn/dialog";
 import { DIFFICULTY_DOT } from "@/components/organisms/QuestionPreview";
 import { DIFFICULTY_LABEL, difficultyOf, type Question } from "@/lib/questions/types";
@@ -49,7 +50,7 @@ export function BankViewer({ title, description, notice, questions, total = ques
             <li key={q.id} ref={i === questions.length - EARLY ? near : undefined} className="border-border bg-card rounded-2xl border px-4 py-3">
               <p className="text-body text-ink break-words">
                 <span className="text-muted-foreground mr-2 tabular-nums">{i + 1}</span>
-                {q.text}
+                <QuestionText type={q.type} text={q.text} />
               </p>
               <p className="text-caption text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 break-words">
                 <span className="flex items-center gap-1.5">

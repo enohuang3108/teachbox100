@@ -61,7 +61,7 @@ export interface Run extends Rules {
   cooldowns?: Partial<Record<Weapon, number>>;
 }
 
-/** 要當場判對錯：只出選擇與是非，再照難度上限分成兩疊 */
+/** 要當場判對錯：只出選擇、是非與填空，再照難度上限分成兩疊 */
 export function poolsOf(bank: Question[], cap: Difficulty): Pools {
   const pools: Pools = { light: [], heavy: [] };
   for (const question of bank) {

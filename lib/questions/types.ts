@@ -1,6 +1,9 @@
 // 題庫的共通型別。**全站共通格式**，各單元都吃這一份（ADR-0001）。
 // 單元可以只支援其中一部分題型（領地戰不收 short），但欄位定義只有這裡一份。
-export type QuestionType = "choice" | "boolean" | "short";
+export type QuestionType = "choice" | "boolean" | "blank" | "short";
+
+/** 從幾個選項裡選一個：選擇題，以及題目裡有空格的填空題 */
+export const hasOptions = (type: QuestionType) => type === "choice" || type === "blank";
 
 // 難度：Excel 未填或舊題庫視為「普通」
 export type Difficulty = "easy" | "normal" | "hard";
@@ -18,7 +21,7 @@ export interface Question {
   type: QuestionType;
   text: string;
   options?: string[];
-  answer: string; // choice: 選項文字; boolean: "是"/"否"; short: 參考答案
+  answer: string; // choice、blank: 選項文字; boolean: "是"/"否"; short: 參考答案
   explanation?: string;
   difficulty?: Difficulty; // 未填 = normal
 }

@@ -37,6 +37,16 @@ export const 答錯: Story = {
   },
 };
 
+const blank = { ...question, question: { id: "q2", type: "blank", text: "祝大家＿＿年快樂！", answer: "新" }, options: ["新", "心", "欣", "辛"] };
+
+export const 填空題: Story = {
+  args: { children: <TeamQuestion {...blank} disabled={false} feedback={null} message="" /> },
+};
+
+export const 填空題答完: Story = {
+  args: { children: <TeamQuestion {...blank} disabled feedback={{ correct: false, choice: "心" }} message="砲台卡住了，3 秒後換題" /> },
+};
+
 export const 等準備: Story = {
   args: { side: "blue", name: "藍隊", children: <TeamReady name="藍隊" ready={false} onReady={() => {}} /> },
 };

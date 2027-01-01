@@ -1,7 +1,8 @@
 // SheetJS 壓縮後 155 KB：只有匯入檔案、下載範本時才載，出題遊戲一開頁不用等它
 const loadXlsx = () => import("xlsx");
 import { ANSWER_LENGTH_LIMIT } from "./answer-length";
-import type { Difficulty, Question, QuestionType } from "./types";
+import { BLANK, blankError, withBlanks } from "./blank";
+import { hasOptions, type Difficulty, type Question, type QuestionType } from "./types";
 
 export interface RawRow {
   題型?: string;
@@ -25,6 +26,7 @@ export type ParseResult =
 const TYPE_MAP: Record<string, QuestionType> = {
   選擇: "choice",
   是非: "boolean",
+  填空: "blank",
   簡答: "short",
 };
 
@@ -73,7 +75,7 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
     if (!type) {
       errors.push({
         row: rowNum,
-        message: `題型「${typeText}」不合法，須為 選擇／是非／簡答`,
+        message: `題型「${typeText}」不合法，須為 選擇／是非／填空／簡答`,
       });
       return;
     }
@@ -86,12 +88,17 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
       return;
     }
 
-    if (type === "choice") {
+    if (hasOptions(type)) {
       // 答案的字母指的是原本那四格，中間留空也不能往前移
       const cells = [raw.選項A, raw.選項B, raw.選項C, raw.選項D].map(str);
       const options = cells.filter((o) => o !== "");
       if (options.length < 2) {
-        errors.push({ row: rowNum, message: "選擇題至少需要兩個選項" });
+        errors.push({ row: rowNum, message: `${typeText}題至少需要兩個選項` });
+        return;
+      }
+      const mismatch = type === "blank" ? blankError(text, options) : null;
+      if (mismatch) {
+        errors.push({ row: rowNum, message: mismatch });
         return;
       }
       let answer: string;
@@ -117,7 +124,7 @@ export function parseQuestions(rows: RawRow[]): ParseResult {
       questions.push({
         id: `q${i}`,
         type,
-        text,
+        text: type === "blank" ? withBlanks(text) : text,
         options,
         answer,
         explanation,
@@ -182,7 +189,7 @@ export async function rowsFromFile(file: File): Promise<RawRow[]> {
  * 搶答要當場判對錯，收不了簡答。
  */
 export function aiQuestionPrompt({ allowShort = true } = {}): string {
-  const types = allowShort ? "「選擇」「是非」「簡答」" : "「選擇」「是非」";
+  const types = `「選擇」「是非」「填空」${allowShort ? "「簡答」" : ""}`;
   return `你是一位出題助手。請依照以下規格，幫我產生一份可直接匯入的 Excel (.xlsx) 題庫檔案。
 
 【欄位格式】第一列為下列標題，順序固定：
@@ -192,15 +199,17 @@ export function aiQuestionPrompt({ allowShort = true } = {}): string {
 1. 題型：限填${types}其中之一。
 2. 選擇題：選項A～D至少填兩個；正確答案填對應字母（A／B／C／D）或選項文字。
 3. 是非題：選項欄位留空；正確答案填「是」或「否」。
-${allowShort ? "4. 簡答題：選項欄位留空；正確答案直接填答案文字。\n" : ""}\
-${allowShort ? "5" : "4"}. 解析：可留空，建議簡短說明。
-${allowShort ? "6" : "5"}. 難度：限填「困難」「普通」「簡單」其中之一；留空視為普通。
+4. 填空題：題目裡要填的地方寫「${BLANK}」（兩個全形底線），一題只放一個空格；選項A～D至少填兩個，都是可以填進空格的字詞，只有一個填進去是對的；正確答案填對應字母或選項文字。
+${allowShort ? "5. 簡答題：選項欄位留空；正確答案直接填答案文字。\n" : ""}\
+${allowShort ? "6" : "5"}. 解析：可留空，建議簡短說明。
+${allowShort ? "7" : "6"}. 難度：限填「困難」「普通」「簡單」其中之一；留空視為普通。
 
-【答案長度】每個選項與答案最多 ${ANSWER_LENGTH_LIMIT} 個字（含標點；英文字母與數字兩個算一個字）；選擇題的所有選項都須遵守，請使用簡潔詞語，詳細說明放在解析。
+【答案長度】每個選項與答案最多 ${ANSWER_LENGTH_LIMIT} 個字（含標點；英文字母與數字兩個算一個字）；選擇題與填空題的所有選項都須遵守，請使用簡潔詞語，詳細說明放在解析。
 
 【範例】
 選擇｜台灣最高的山是？｜玉山｜雪山｜合歡山｜阿里山｜A｜玉山海拔3952公尺｜簡單
 是非｜台北是台灣的首都｜｜｜｜｜是｜｜普通
+填空｜祝大家${BLANK}年快樂！｜新｜心｜欣｜辛｜A｜｜簡單
 ${allowShort ? "簡答｜台灣最長的河川是？｜｜｜｜｜濁水溪｜｜困難\n" : "選擇｜一年有幾個月？｜10｜11｜12｜13｜C｜｜困難\n"}\
 
 【我的需求】
@@ -235,6 +244,17 @@ export async function buildTemplateBlob({ allowShort = true } = {}): Promise<Blo
       正確答案: "是",
       解析: "",
       難度: "普通",
+    },
+    {
+      題型: "填空",
+      題目: `祝大家${BLANK}年快樂！`,
+      選項A: "新",
+      選項B: "心",
+      選項C: "欣",
+      選項D: "辛",
+      正確答案: "A",
+      解析: "",
+      難度: "簡單",
     },
     allowShort
       ? {

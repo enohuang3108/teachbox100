@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { QuestionText } from "@/components/atoms/QuestionText";
 import { Button } from "@/components/atoms/shadcn/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/atoms/shadcn/dialog";
 import { missesOf, reviewOrder, useReview, type ReviewItem } from "@/lib/questions/review";
@@ -70,7 +71,7 @@ export function AnswerReview({ unit, className }: { unit: string; className?: st
                 >
                   <Mark right={missesOf(item) === 0} className="size-6" />
                   <span className="min-w-0 flex-1 space-y-1">
-                    <span className="zhuyin-text text-body-lg text-ink block font-bold">{item.question.text}</span>
+                    <span className="zhuyin-text text-body-lg text-ink block font-bold"><QuestionText {...item.question} /></span>
                     <span className="text-body text-success-ink block">答案：{item.question.answer}</span>
                     {missesOf(item) > 0 && <span className="text-body text-danger-ink block">{wrongText(item)}</span>}
                   </span>
@@ -104,7 +105,7 @@ function Explain({ item }: { item: ReviewItem }) {
   const options = question.type === "short" ? [question.answer] : question.type === "boolean" ? ["是", "否"] : (question.options ?? []);
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-5 py-6 md:gap-8 md:px-12 md:py-8">
-      <p className="zhuyin-text text-ink text-[clamp(1.5rem,3.4vw,3rem)] leading-[1.45] font-bold text-balance">{question.text}</p>
+      <p className="zhuyin-text text-ink text-[clamp(1.5rem,3.4vw,3rem)] leading-[1.45] font-bold text-balance"><QuestionText {...question} /></p>
       <ul className={cn("grid gap-3 md:gap-4", options.length > 1 && "md:grid-cols-2")}>
         {options.map((option, i) => {
           const right = option === question.answer;

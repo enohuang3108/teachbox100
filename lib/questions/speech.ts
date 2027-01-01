@@ -54,6 +54,7 @@ export const useSpeechStore = create<SpeechStore>()(
 
 /**
  * 唸一段題目，結束、失敗或放棄時呼叫 onDone 一次；回傳的函式停止朗讀並不再回呼。
+ * 底線唸成「空格」，不然有的聲音會跳過、有的會唸「底線」。
  * 自然結束時不 cancel —— 中斷音訊尾端會爆音。有些瀏覽器不回報自動播放被擋：
  * 未開始先等五秒，開始後留足長題時間。
  */
@@ -76,7 +77,7 @@ export function speakQuestion(
     window.clearTimeout(watchdog);
     onDone();
   };
-  const utterance = new SpeechSynthesisUtterance(text);
+  const utterance = new SpeechSynthesisUtterance(text.replace(/[_＿]+/g, "空格"));
   utterance.lang = "zh-TW";
   const voice = questionVoice(synth.getVoices(), voiceURI);
   if (voice) utterance.voice = voice;
