@@ -23,7 +23,7 @@ Before adding a teaching unit or a hub page, or restructuring an existing one, r
 1. Register the unit in `app/pages.config.ts` first. The home catalogue, sitemap, llms.txt, OG images, and the floating chrome all read from it. Then place the key in one of the three groups in `app/home.config.ts`.
 2. Add its `pageSeo` entry in `lib/seo-content.ts`. Without one, `buildMetadata` throws and `/llms.txt` returns 500.
 3. Reuse the shared parts: breadcrumb through `PageTitleBar`, the buttons shown during play through `setup.play` (`PlayBar`), fullscreen through the `#game-stage` trio.
-4. Keep `intro` and `faq` true to what the unit actually does. That copy is what the page, search engines, and AI crawlers all read, so a stale sentence is wrong in three places at once.
+4. Keep `intro` and `faq` true to what the unit actually does. That copy is what the page, search engines, and AI crawlers all read, so a stale sentence is wrong in three places at once. Changing it also changes `updated` in the same `pageSeo` entry, which the sitemap and the schema report as the last-modified date.
 
 Done means the unit is reachable from the home catalogue, `pnpm test` and `pnpm lint:tokens` are clean, and `docs/testing.md` describes its public behavior.
 

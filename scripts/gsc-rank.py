@@ -6,6 +6,7 @@
     python3 scripts/gsc-rank.py --days 7 --limit 50
     python3 scripts/gsc-rank.py --dimensions query,page
     python3 scripts/gsc-rank.py --json             # 原始 JSON
+    python3 scripts/gsc-rank.py --ai               # AI 摘要與 AI 模式裡各頁的曝光、點擊（沒有排名與搜尋字詞）
     python3 scripts/gsc-rank.py --record           # 追加到 docs/seo/history.md
 
 憑證: ~/.config/claude-seo/service_account.json（或設 GSC_SERVICE_ACCOUNT）
@@ -87,10 +88,17 @@ def main():
     p.add_argument("--property", default=os.environ.get("GSC_PROPERTY", "sc-domain:teachbox100.com"))
     p.add_argument("--days", type=int, default=28)
     p.add_argument("--limit", type=int, default=100)
-    p.add_argument("--dimensions", default="query")
+    p.add_argument("--dimensions", help="預設 query；--ai 時預設 page")
+    p.add_argument("--ai", action="store_true", help="只看 Google 生成式 AI 功能的成效，資料從 2026-05-18 起")
     p.add_argument("--json", action="store_true")
     p.add_argument("--record", action="store_true", help="追加一列到 docs/seo/history.md")
     a = p.parse_args()
+    if a.ai and a.record:
+        p.error("--record 的表格是一般搜尋排名，不能跟 --ai 一起用")
+    if a.dimensions is None:
+        a.dimensions = "page" if a.ai else "query"
+    if a.ai and "query" in a.dimensions:
+        p.error("AI 成效沒有搜尋字詞，--dimensions 改用 page、country、device 或 date")
 
     key = os.environ.get("GSC_SERVICE_ACCOUNT", DEFAULT_KEY)
     if not os.path.exists(key):
@@ -105,6 +113,8 @@ def main():
         "dimensions": dims,
         "type": "web",
     }
+    if a.ai:
+        body["scope"] = "generativeAi"
 
     creds = service_account.Credentials.from_service_account_file(key, scopes=[SCOPE])
     session = AuthorizedSession(creds)
@@ -114,6 +124,13 @@ def main():
     if a.json:
         print(json.dumps({"property": a.property, "range": [body["startDate"], body["endDate"]], "rows": rows},
                          ensure_ascii=False, indent=2))
+        return
+
+    if a.ai:
+        print(f"{a.property}  {body['startDate']} ~ {body['endDate']}  Google AI 功能，共 {len(rows)} 筆\n")
+        print(f"{'曝光':>7} {'點擊':>6} {'CTR':>6}  {' / '.join(dims)}")
+        for r in rows:
+            print(f"{r['impressions']:7d} {r['clicks']:6d} {r['ctr']*100:5.1f}%  {' / '.join(r.get('keys', []))}")
         return
 
     submitted, indexed = index_status(session, a.property)

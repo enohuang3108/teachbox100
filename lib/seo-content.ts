@@ -30,6 +30,8 @@ export const CURRICULUM = {
 export type CurriculumCode = keyof typeof CURRICULUM;
 
 export interface PageSeo {
+  /** 這頁的內容（文案、課綱、FAQ，或 pages.config 的 title、intro）最後一次真的改動的日期。sitemap 的 lastmod 與 schema 的 dateModified 都讀這裡，改內容就一起改；只改程式或樣式不要動 */
+  updated: string;
   /** 不含站名後綴，站名由 root layout 的 title.template 補上 */
   title: string;
   /** 一句話說這個單元教什麼，給 schema.org teaches 與 AI 摘要用 */
@@ -44,6 +46,7 @@ export interface PageSeo {
 
 export const pageSeo: Record<string, PageSeo> = {
   coin: {
+    updated: "2026-12-22",
     teaches: "認識新臺幣面額、等值換算、計算總額、付款、購物與找零",
     curriculum: ["N-1-4", "N-2-5"],
     title: "認識金錢 | 新臺幣教學",
@@ -91,6 +94,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "coin-introduction": {
+    updated: "2026-12-22",
     teaches: "辨認新臺幣硬幣與紙鈔的面額、外觀與等值關係",
     curriculum: ["N-1-4"],
     title: "認識新臺幣 | 硬幣和鈔票長什麼樣子",
@@ -112,6 +116,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "coin-equivalent": {
+    updated: "2026-12-22",
     teaches: "同一個金額可以用不同面額組合，理解錢幣之間的等值換算",
     curriculum: ["N-1-4"],
     title: "金錢等值換算 | 認識金錢",
@@ -133,6 +138,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "coin-value": {
+    updated: "2026-09-17",
     teaches: "把多枚硬幣與紙鈔加總，算出總金額",
     curriculum: ["N-1-4", "N-2-5"],
     title: "計算金錢價值 | 硬幣計算遊戲",
@@ -154,6 +160,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "coin-pay": {
+    updated: "2026-09-17",
     teaches: "依照應付金額挑選正確的硬幣與紙鈔付款",
     curriculum: ["N-1-4", "N-2-5"],
     title: "學習付款 | 認識金錢",
@@ -175,6 +182,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "coin-buy": {
+    updated: "2026-12-22",
     teaches: "完整的購物流程：挑選商品、計算總價、付款",
     curriculum: ["N-2-3", "N-2-5"],
     title: "學習購物 | 認識金錢",
@@ -196,6 +204,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "coin-change": {
+    updated: "2026-09-17",
     teaches: "用減法算出應找的差額，並用硬幣與紙鈔湊出找零",
     curriculum: ["N-2-3", "N-2-5"],
     title: "學習找零 | 認識金錢",
@@ -217,9 +226,10 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "clock-current-time": {
+    updated: "2027-01-01",
     teaches: "看時針與分針的位置，讀出幾時幾分",
     curriculum: ["N-2-13"],
-    title: "學習讀時鐘 | 時間遊戲",
+    title: "學習讀時鐘 | 幾點幾分線上練習",
     description:
       "鐘面隨機出題，學生用選擇題、數字調整或數字鍵盤回答幾點幾分。可以只出上午、只出下午或上下午隨機，適合國小低年級和特教班，練習分清楚兩根針、讀出時間。",
     faq: [
@@ -242,6 +252,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   memory: {
+    updated: "2026-12-29",
     teaches: "翻牌配對，練習詞彙、圖像與概念的對應關係，同時訓練記憶力",
     title: "翻牌配對 | 自訂卡片記憶遊戲",
     description:
@@ -274,6 +285,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   wheel: {
+    updated: "2026-12-30",
     teaches: "課堂隨機選人、分組與抽題的工具",
     title: "抽籤轉盤 | 線上抽籤、座號點名、分組",
     description:
@@ -310,6 +322,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   draw: {
+    updated: "2026-12-30",
     teaches: "課堂隨機選人、分組與抽題的工具",
     title: "線上抽籤 | 轉盤、扭蛋、一番賞、爬格子、骰子",
     description:
@@ -334,8 +347,9 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   gacha: {
+    updated: "2027-01-01",
     teaches: "課堂隨機選人、分組與抽題的工具，轉出一顆扭蛋再打開揭曉",
-    title: "扭蛋機 | 線上抽籤",
+    title: "線上扭蛋機 | 抽籤、點名、抽獎",
     description:
       "貼上班級名單，每個人會變成機器裡的一顆扭蛋。轉一下掉出一顆，打開才知道抽到誰，抽過的會記進紀錄。點名、分組、抽題、抽獎勵都能用。",
     faq: [
@@ -370,6 +384,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   ichiban: {
+    updated: "2026-12-29",
     teaches: "透過互動票券進行課堂獎勵抽獎與結果揭曉",
     title: "一番賞 | 線上抽籤",
     description:
@@ -402,6 +417,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   monopoly: {
+    updated: "2026-12-29",
     teaches: "答題複習各科知識，並在買地與付過路費中練習金錢加減",
     title: "教學大富翁 | 匯入自己的題目來玩",
     description:
@@ -430,6 +446,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   timer: {
+    updated: "2026-12-29",
     teaches:
       "課堂時間管理：限時作答、分組討論與活動輪替的計時，以及考試節次的時間掌握",
     title: "計時器 | 上課倒數、考試時間表",
@@ -475,6 +492,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   noise: {
+    updated: "2026-12-30",
     teaches: "教室音量的自我覺察與班級常規管理",
     title: "噪音計 | 看看教室有多吵",
     description:
@@ -511,6 +529,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "quiz-territory": {
+    updated: "2026-12-30",
     teaches: "分組搶答：判斷選擇題與是非題的正確答案，並比較兩隊領地大小",
     title: "領地戰 | 分組搶答占領地遊戲",
     description:
@@ -551,6 +570,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "quiz-morris": {
+    updated: "2026-12-29",
     teaches: "分組搶答：判斷選擇題與是非題，並規劃九宮格的放棋與移棋策略",
     title: "圈叉搶答 | 兩隊同時作答的課堂圈叉遊戲",
     description:
@@ -587,6 +607,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "quiz-quest": {
+    updated: "2026-12-29",
     teaches: "闖關問答：判斷選擇題與是非題，自己決定挑簡單或困難的題目，用答對的題數一路打倒怪物",
     title: "勇者大冒險 | 課堂闖關問答，匯入 Excel 題庫",
     description:
@@ -623,6 +644,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "rail-rush": {
+    updated: "2026-12-29",
     teaches: "全班問答與路線規劃：回答選擇題與是非題清除障礙，在火車到達前鋪出通往車站的鐵軌",
     title: "全線通車 | 課堂問答遊戲，匯入 Excel 題庫",
     description:
@@ -663,6 +685,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "quiz-cannon": {
+    updated: "2026-12-29",
     teaches: "分組問答：判斷選擇題與是非題，用答對的題數攻打對方城堡，練習團隊合作與競賽",
     title: "城堡戰 | 課堂分組問答遊戲，匯入 Excel 題庫",
     description:
@@ -703,6 +726,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   scoreboard: {
+    updated: "2026-12-30",
     teaches: "分組競賽的計分與比較：分數的累加、扣分與大小比較",
     title: "計分板 | 分組比賽計分、手機搶答",
     description:
@@ -747,6 +771,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   multiplication: {
+    updated: "2026-12-29",
     teaches: "九九乘法表的熟練與乘法算式的意義",
     curriculum: ["N-2-6"],
     title: "九九乘法練習 | 線上乘法表測驗",
@@ -780,6 +805,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   "ultimate-password": {
+    updated: "2026-12-29",
     teaches: "回答課堂題目，並透過輪流猜數字練習範圍推理",
     title: "終極密碼 | 輪流猜 1 到 100",
     description:
@@ -808,6 +834,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   ladder: {
+    updated: "2026-12-29",
     teaches: "課堂隨機分組與分配工作的爬格子抽籤",
     title: "爬格子 | 線上隨機分組、分配工作",
     description:
@@ -836,6 +863,7 @@ export const pageSeo: Record<string, PageSeo> = {
     ],
   },
   dice: {
+    updated: "2026-12-29",
     teaches: "課堂遊戲用的線上骰子，也能自訂六面文字當活動骰",
     title: "線上骰子 | 1 到 6 顆、自訂文字活動骰",
     description:

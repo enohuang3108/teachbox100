@@ -26,6 +26,7 @@ export function GET(): Response {
 
     const facts = [
       `- 練習重點：${seo.teaches}`,
+      `- 內容更新：${seo.updated}`,
       ...(seo.curriculum
         ? [`- 108 課綱學習內容：${seo.curriculum.map((c) => `${c} ${CURRICULUM[c]}`).join("；")}`]
         : []),
