@@ -52,6 +52,9 @@ test("首頁目錄列出全部單元，分類頁列出旗下所有單元", async
     "/rail-rush",
     "/scoreboard",
     "/timer",
+    // 教具格子下面那行的主題頁
+    "/topics/classroom-tools",
+    "/topics/quiz-games",
     "/ultimate-password",
   ]);
 

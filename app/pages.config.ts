@@ -292,7 +292,7 @@ export interface Hub {
 }
 
 /**
- * 分類頁。刻意不放進 pages —— pages 會被首頁卡片牆與各頁的「其他教材」
+ * 分類頁。刻意不放進 pages —— pages 會被首頁卡片牆與 sitemap
  * 直接展開，hub 混進去會跟教材卡片長得一樣，語意也不對。
  */
 export const hubs: Record<string, Hub> = {

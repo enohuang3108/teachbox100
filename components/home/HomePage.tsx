@@ -6,8 +6,10 @@ import {
 import { HomeCatalog } from "@/components/home/HomeCatalog";
 import { HomeStage } from "@/components/home/HomeStage";
 import { getOrganizationSchema, getWebsiteSchema } from "@/lib/jsonld";
+import { topics } from "@/lib/topics";
 import { Link } from "next-view-transitions";
 import Image from "next/image";
+import { Fragment } from "react";
 
 /** 首頁內容。lite：3D 用自己的引擎（正式頁）；不給是 three.js 版，只在開發時的 /three/home */
 export function HomePage({ lite = false, scene }: { lite?: boolean; scene?: React.ReactNode }) {
@@ -31,7 +33,19 @@ export function HomePage({ lite = false, scene }: { lite?: boolean; scene?: Reac
       <HomeStage lite={lite} scene={scene}>
         <section id="games" className="home-catalog" aria-labelledby="find-tools">
           <div className="home-wrap">
-            <HomeCatalog />
+            <HomeCatalog
+              more={
+                <p className="w-full">
+                  不知道選哪個？看看
+                  {Object.values(topics).map(({ path, name }, i) => (
+                    <Fragment key={path}>
+                      {i > 0 && "、"}
+                      <Link href={path} className="whitespace-nowrap">{name}</Link>
+                    </Fragment>
+                  ))}
+                </p>
+              }
+            />
           </div>
         </section>
 

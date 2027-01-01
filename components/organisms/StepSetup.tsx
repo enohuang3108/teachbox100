@@ -6,14 +6,19 @@ import { cn } from "@/lib/utils";
 import type { ShareConfig } from "@/lib/share/units";
 import { SaveLessonDialog, useLessonSaved } from "./SaveLessonDialog";
 import { ShareDialog } from "./ShareDialog";
-import { Bookmark, BookmarkCheck, Check, Share2, type LucideIcon } from "lucide-react";
-import { useId, useState } from "react";
+import { SetupHelpContext } from "./SetupHelp";
+import { UnitSeoSection } from "./UnitSeoSection";
+import { Bookmark, BookmarkCheck, Check, CircleHelp, Share2, type LucideIcon } from "lucide-react";
+import { useContext, useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Switch } from "@/components/atoms/shadcn/switch";
 import { loadZhuyinFont, useZhuyin, useZhuyinPreferences } from "@/lib/zhuyin";
 
 const PRESS =
   "transition-transform duration-press ease-out active:scale-[0.97]";
+
+/** 「說明」分頁的 key，單元自己的步驟不要用 */
+const HELP = "help";
 
 export interface SetupStep {
   key: string;
@@ -68,6 +73,8 @@ export function StepSetup({
   zhuyinPosition?: "before" | "after";
 }) {
   const [stepKey, setStepKey] = useState(steps[0].key);
+  const unit = useContext(SetupHelpContext);
+  const helpOpen = tabs && unit !== null && stepKey === HELP;
   const [sending, setSending] = useState<"save" | "share" | null>(null);
   const { saved, mark } = useLessonSaved(share);
   const path = usePathname();
@@ -129,8 +136,8 @@ export function StepSetup({
         <DialogTitle className={tabs ? "sr-only" : "sr-only font-display text-h3 text-ink md:not-sr-only md:mb-4 md:px-2 md:pt-1"}>
           {title}
         </DialogTitle>
-        {steps.map((s, i) => {
-          const on = i === index;
+        {(tabs && unit ? [...steps, { key: HELP, label: "說明", icon: CircleHelp, summary: "", done: false }] : steps).map((s, i) => {
+          const on = s.key === HELP ? helpOpen : !helpOpen && i === index;
           const Icon = s.icon;
           return (
             <button
@@ -147,6 +154,8 @@ export function StepSetup({
               <span
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-lg",
+                  // 手機放不下四個圖示加字，只留字
+                  tabs && unit && "max-sm:hidden",
                   !tabs && "md:size-8",
                   on
                     ? "bg-primary text-primary-foreground"
@@ -174,7 +183,13 @@ export function StepSetup({
       </nav>
 
       <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto]">
-        <div
+        {/* 一直都在、只是藏起來：文字不用等點了分頁才有，搜尋引擎讀得到 */}
+        {tabs && unit && (
+          <div hidden={!helpOpen} className="min-h-0 overflow-y-auto px-5 py-6">
+            <UnitSeoSection pageKey={String(unit.key)} page={unit} illustration={false} className="mt-0 border-t-0 pt-0" />
+          </div>
+        )}
+        {!helpOpen && <div
           key={current.key}
           className={cn(
             "min-h-0 overflow-y-auto px-5 py-6 animate-in fade-in-0 slide-in-from-bottom-1 duration-200 motion-reduce:slide-in-from-bottom-0",
@@ -184,7 +199,7 @@ export function StepSetup({
           {zhuyinPosition === "before" && zhuyinControl}
           {current.content}
           {zhuyinPosition === "after" && zhuyinControl}
-        </div>
+        </div>}
 
         <footer className={cn("flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-5 py-3", !tabs && "md:px-8")}>
           <p className="min-w-0 truncate text-caption text-muted-foreground">

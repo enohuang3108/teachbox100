@@ -1,6 +1,7 @@
 import { hubs, pages } from "@/app/pages.config";
 import { SITE_URL } from "@/lib/seo";
 import { pageSeo } from "@/lib/seo-content";
+import { topics } from "@/lib/topics";
 import { MetadataRoute } from "next";
 
 // 教材與分類頁的日期寫在 lib/seo-content.ts 的 updated，跟文案放在一起。
@@ -28,6 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.2,
     },
+    ...Object.values(topics).map((topic) => ({
+      url: `${SITE_URL}${topic.path}`,
+      lastModified: topic.updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...Object.entries(hubs).map(([key, hub]) => ({
       url: `${SITE_URL}${hub.path}`,
       lastModified: pageSeo[key].updated,

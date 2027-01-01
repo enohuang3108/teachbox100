@@ -31,7 +31,7 @@ export const PageTemplate = ({
 }: {
   page: PageWithKey;
   children: React.ReactNode;
-  /** 設定頁就是遊戲本身：場景鋪滿螢幕，左邊標題、右邊設定卡，按開始後卡片退場。說明與 FAQ 收進頂列的「?」 */
+  /** 設定頁就是遊戲本身：場景鋪滿螢幕，左邊標題、右邊設定卡，按開始後卡片退場。說明與 FAQ 在設定卡的「說明」分頁，開始後在「?」 */
   setup: SetupStageProps;
   /** 現在放哪一首背景音樂；不給就是遊玩那首 */
   track?: Track;
@@ -48,7 +48,8 @@ export const PageTemplate = ({
   const trail = getBreadcrumbTrail(key).map((crumb) => ({ ...crumb, path: linkOf(crumb.path) }));
   const siblings = siblingsOf(key).map((one) => ({ ...one, path: linkOf(one.path) }));
 
-  const help = <UnitHelp pageKey={key} page={page} className={PLAY_BTN} />;
+  // 開始前說明在設定卡的分頁裡，頂列不再放一顆「?」
+  const help = setup.started ? <UnitHelp pageKey={key} page={page} className={PLAY_BTN} /> : undefined;
   const toolbar = setup.started && !setup.play && hasMusic(key) ? (
     // 沒有設定的展示頁（認識新臺幣）：音樂還是要關得掉
     <TooltipProvider delayDuration={350} skipDelayDuration={600}>

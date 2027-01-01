@@ -9,6 +9,8 @@ export default defineConfig({
   esbuild: { jsx: "automatic" },
   test: {
     environment: "node",
+    // 它 import "next/link" 沒寫副檔名，Node 直接載會找不到；交給 vite 解析
+    server: { deps: { inline: ["next-view-transitions"] } },
     include: ["lib/**/*.test.ts", "app/**/*.test.ts"],
     coverage: { provider: "v8", include: ["lib/monopoly/**"] },
   },
