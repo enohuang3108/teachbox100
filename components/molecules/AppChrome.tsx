@@ -130,10 +130,6 @@ export const AppChrome = () => {
         <MyLink className={BUTTON} />
         <OpenShareLinkButton className={`${SOFT_PILL} ${BUTTON}`} label={<UseLabel>分享連結</UseLabel>} />
         <FeedbackButton className={`${SOFT_PILL} ${BUTTON}`} label={<UseLabel>回饋</UseLabel>} />
-        {/* 比 390 還窄的手機放不下 */}
-        <Link href="/sponsor" prefetch={false} className={cn(SOFT_PILL, BUTTON, home ? "max-[389px]:hidden" : "max-md:hidden")}>
-          支持專案
-        </Link>
         {home ? (
           !atCatalog && <FindToolsLink className={`${PILL} ${BUTTON}`} />
         ) : pathname?.startsWith("/my/") ? (
