@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("首頁右上角的「支持專案」進到贊助頁，手機也有；旁邊兩顆在手機縮短，名稱不變", async ({ page }) => {
+test("PAYUNi 開通前頂列不放「支持專案」；分享連結與回饋在手機縮短，名稱不變", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.getByRole("button", { name: "使用分享連結", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "使用回饋", exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "支持專案" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("買杯咖啡支持專案");
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect(page.getByRole("link", { name: "支持專案" })).toHaveCount(0);
+  }
 });
 
 // 只驗畫面怎麼接：金額、簽章、付款結果在 lib/payuni.test.ts、lib/sponsor-store.test.ts、app/api/sponsor/route.test.ts

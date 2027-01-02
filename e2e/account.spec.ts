@@ -261,7 +261,7 @@ test("桌機：首頁與其他頁的頂列，logo 與每顆按鈕的位置都一
     return bar.locator("a, button").evaluateAll((all) => all.map((el) => { const r = el.getBoundingClientRect(); return [el.textContent, Math.round(r.x), Math.round(r.y), Math.round(r.width)]; }));
   };
   const home = await layout("/");
-  expect(home).toHaveLength(7);
+  expect(home).toHaveLength(6);
   for (const path of ["/about", "/privacy", "/sponsor"]) expect(await layout(path), path).toEqual(home);
 });
 
